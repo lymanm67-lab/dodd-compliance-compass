@@ -6,6 +6,8 @@ import { Footer } from "@/components/Footer";
 import { CoreValuesSection } from "@/components/CoreValuesSection";
 import { FAQSection } from "@/components/FAQSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { PricingSection } from "@/components/PricingSection";
+import { ContactSection } from "@/components/ContactSection";
 import { 
   ClipboardCheck, 
   LayoutDashboard, 
@@ -489,8 +491,16 @@ export default function HomePage() {
         {/* Testimonials Section */}
         <TestimonialsSection />
 
+        {/* Pricing Section */}
+        <PricingSection />
+
         {/* FAQ Section */}
         <FAQSection />
+
+        {/* Contact Section */}
+        <div data-section="contact">
+          <ContactSection />
+        </div>
 
         {/* CTA Section */}
         <section className="py-16 px-4 bg-primary text-primary-foreground">
