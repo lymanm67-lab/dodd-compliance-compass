@@ -26,7 +26,7 @@ export function Header() {
               Focused Driven
             </span>
             <span className="block text-xs text-accent font-semibold tracking-wider uppercase">
-              Compliance Advisors
+              Compliance App
             </span>
           </div>
         </Link>
