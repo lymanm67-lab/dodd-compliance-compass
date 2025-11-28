@@ -7,10 +7,13 @@ import { Progress } from "@/components/ui/progress";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { cn } from "@/lib/utils";
+import { AIAssistant } from "@/components/AIAssistant";
+import { ConsultationForm } from "@/components/ConsultationForm";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
   LogEntry,
+  StaffMember,
   sitePrepItems,
   sampleStaff,
   trainingRequirements,
@@ -34,6 +37,7 @@ export default function CommandDashboard() {
   const [sitePrepStates] = useLocalStorage<SitePrepItemState[]>("sitePrepStates", []);
   const [trainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
   const [logs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
+  const [customStaff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
 
   // Calculate site prep progress
   const sitePrepStats = useMemo(() => {
@@ -66,12 +70,12 @@ export default function CommandDashboard() {
       }
     });
 
-    const totalRequired = sampleStaff.length * trainingRequirements.filter(t => 
-      t.appliesToRoles.some(r => sampleStaff.some(s => s.role === r || r === "DSP"))
+    const totalRequired = customStaff.length * trainingRequirements.filter(t => 
+      t.appliesToRoles.some(r => customStaff.some(s => s.role === r || r === "DSP"))
     ).length;
 
     return { current, expiringSoon, expired, total: totalRequired };
-  }, [trainingStatuses]);
+  }, [trainingStatuses, customStaff]);
 
   // Recent logs
   const recentLogs = useMemo(() => {
@@ -99,13 +103,16 @@ export default function CommandDashboard() {
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
           {/* Header */}
-          <div className="mb-6">
-            <h1 className="text-3xl font-display font-bold text-foreground">
-              Compliance Command Center
-            </h1>
-            <p className="text-muted-foreground mt-1">
-              {format(new Date(), "EEEE, MMMM d, yyyy")}
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 className="text-3xl font-display font-bold text-foreground">
+                Compliance Command Center
+              </h1>
+              <p className="text-muted-foreground mt-1">
+                {format(new Date(), "EEEE, MMMM d, yyyy")}
+              </p>
+            </div>
+            <ConsultationForm />
           </div>
 
           {/* Risk/Opportunity Snapshot */}
@@ -270,7 +277,7 @@ export default function CommandDashboard() {
                       <Users className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm">Staff Tracked</span>
                     </div>
-                    <span className="font-semibold">{sampleStaff.length}</span>
+                    <span className="font-semibold">{customStaff.length}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -333,6 +340,19 @@ export default function CommandDashboard() {
           </Card>
         </div>
       </div>
+
+      {/* AI Assistant */}
+      <AIAssistant 
+        context={{
+          sitePrepProgress: sitePrepStats.percentage,
+          trainingStatus: { 
+            current: trainingStats.current, 
+            expiring: trainingStats.expiringSoon, 
+            expired: trainingStats.expired 
+          },
+          recentLogs: logs.length,
+        }}
+      />
     </Layout>
   );
 }

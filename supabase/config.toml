@@ -1,1 +1,19 @@
 project_id = "wsnrbiavnlmjxadarsbd"
+
+[functions.send-notification]
+verify_jwt = false
+
+[functions.evaluate-idea]
+verify_jwt = false
+
+[functions.training-reminder]
+verify_jwt = false
+
+[functions.compliance-ai]
+verify_jwt = false
+
+[functions.transcribe-audio]
+verify_jwt = false
+
+[functions.consultation-request]
+verify_jwt = false

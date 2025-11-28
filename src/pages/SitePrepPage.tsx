@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { SitePrepPDFExport } from "@/components/SitePrepPDFExport";
 import {
   SitePrepItemState,
   SitePrepStatus,
@@ -105,10 +106,13 @@ export default function SitePrepPage() {
                 Prepare for your next DODD survey or audit
               </p>
             </div>
-            <Button variant="outline" onClick={resetAll} className="flex-shrink-0">
-              <RotateCcw className="h-4 w-4 mr-2" />
-              Reset All
-            </Button>
+            <div className="flex gap-2">
+              <SitePrepPDFExport states={itemStates} />
+              <Button variant="outline" onClick={resetAll}>
+                <RotateCcw className="h-4 w-4 mr-2" />
+                Reset
+              </Button>
+            </div>
           </div>
 
           {/* Risk Framing Note */}

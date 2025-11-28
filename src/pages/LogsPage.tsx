@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { VoiceRecorder } from "@/components/VoiceRecorder";
 import {
   Dialog,
   DialogContent,
@@ -324,9 +325,17 @@ export default function LogsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Notes</Label>
+                  <div className="flex items-center justify-between">
+                    <Label>Notes</Label>
+                    <VoiceRecorder 
+                      onTranscript={(text) => setNewLog(prev => ({ 
+                        ...prev, 
+                        notes: prev.notes ? `${prev.notes} ${text}` : text 
+                      }))} 
+                    />
+                  </div>
                   <Textarea
-                    placeholder="Optional details about this activity..."
+                    placeholder="Optional details about this activity... (or use voice input)"
                     value={newLog.notes}
                     onChange={(e) => setNewLog(prev => ({ ...prev, notes: e.target.value }))}
                     rows={3}

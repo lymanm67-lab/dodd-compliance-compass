@@ -23,6 +23,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { CustomStaffManager } from "@/components/CustomStaffManager";
 import {
   StaffMember,
   StaffTrainingStatus,
@@ -159,6 +160,13 @@ export default function TrainingPage() {
               </p>
             </div>
           </div>
+
+          {/* Custom Staff Manager */}
+          <Card className="mb-6">
+            <CardContent className="py-4">
+              <CustomStaffManager staff={staff} onStaffChange={setStaff} />
+            </CardContent>
+          </Card>
 
           {/* Risk Framing Note */}
           <Card className="mb-6 bg-navy/5 border-navy/20">
