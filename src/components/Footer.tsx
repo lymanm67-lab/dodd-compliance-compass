@@ -35,13 +35,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/assessment" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+                <Link to="/snapshot" className="text-sm text-muted-foreground hover:text-accent transition-colors">
                   Compliance Snapshot
                 </Link>
               </li>
               <li>
+                <Link to="/dashboard" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+                  Dashboard
+                </Link>
+              </li>
+              <li>
+                <Link to="/resources" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+                  Resources
+                </Link>
+              </li>
+              <li>
                 <a 
-                  href="https://www.focusdrivencompliance.com" 
+                  href="https://focuseddrivencompliance.com" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-accent transition-colors"
@@ -54,11 +64,13 @@ export function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="font-semibold text-foreground mb-4">Resources</h4>
+            <h4 className="font-semibold text-foreground mb-4">External Resources</h4>
             <ul className="space-y-2">
               <li>
                 <a 
-                  href="#scale-blueprint" 
+                  href="https://focuseddrivencompliance.com" 
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-accent transition-colors"
                 >
                   SCALE Effect Blueprint
@@ -66,7 +78,9 @@ export function Footer() {
               </li>
               <li>
                 <a 
-                  href="#persona-assessment" 
+                  href="https://drlymanmontgomery.involve.me/fmmpa" 
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-accent transition-colors"
                 >
                   5 Persona Types Assessment
