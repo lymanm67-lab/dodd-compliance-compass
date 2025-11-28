@@ -9,6 +9,7 @@ import HomePage from "./pages/HomePage";
 import SnapshotPage from "./pages/SnapshotPage";
 import DashboardPage from "./pages/DashboardPage";
 import ResourcesPage from "./pages/ResourcesPage";
+import IdeaEvaluatorPage from "./pages/IdeaEvaluatorPage";
 import AdminPage from "./pages/AdminPage";
 import AdminAuth from "./pages/AdminAuth";
 import Index from "./pages/Index";
@@ -29,6 +30,7 @@ const App = () => (
             {/* New simplified pages */}
             <Route path="/" element={<HomePage />} />
             <Route path="/snapshot" element={<SnapshotPage />} />
+            <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/resources" element={<ResourcesPage />} />
             

@@ -11,6 +11,7 @@ export function Header() {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/snapshot", label: "Snapshot" },
+    { href: "/evaluate", label: "Idea Evaluator" },
     { href: "/dashboard", label: "Dashboard" },
     { href: "/resources", label: "Resources" },
   ];

@@ -40,6 +40,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/evaluate" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+                  Idea Evaluator
+                </Link>
+              </li>
+              <li>
                 <Link to="/dashboard" className="text-sm text-muted-foreground hover:text-accent transition-colors">
                   Dashboard
                 </Link>

@@ -10,8 +10,11 @@ import {
   ArrowRight,
   Building2,
   Target,
-  Shield
+  Shield,
+  Lightbulb,
+  Zap
 } from "lucide-react";
+import ideaEvaluatorHero from "@/assets/idea-evaluator-hero.png";
 
 export default function HomePage() {
   // Check if there's a saved snapshot
@@ -158,6 +161,68 @@ export default function HomePage() {
                 </div>
               </CardContent>
             </Card>
+          </div>
+        </section>
+
+        {/* Idea Evaluator Section */}
+        <section className="py-16 px-4 bg-muted/50">
+          <div className="container mx-auto max-w-5xl">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div className="order-2 md:order-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/20 text-accent text-sm font-medium mb-4">
+                  <Zap className="h-4 w-4" />
+                  NEW TOOL
+                </div>
+                <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
+                  Evaluating a New Idea?
+                </h2>
+                <p className="text-muted-foreground mb-6">
+                  Thinking about launching a new service, hiring for a new role, or expanding your program? 
+                  Our AI-powered <strong>Idea Evaluator</strong> scores your idea across compliance risk, 
+                  financial potential, and operational complexity—so you know before you leap.
+                </p>
+                <ul className="space-y-3 mb-6">
+                  <li className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-[hsl(var(--traffic-green))]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <span className="text-xs font-bold text-[hsl(var(--traffic-green))]">✓</span>
+                    </div>
+                    <span className="text-muted-foreground">Get a color-coded risk assessment</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-[hsl(var(--traffic-yellow))]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <span className="text-xs font-bold text-[hsl(var(--traffic-yellow))]">!</span>
+                    </div>
+                    <span className="text-muted-foreground">Discover "gotchas" you might miss</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <span className="text-xs font-bold text-primary">→</span>
+                    </div>
+                    <span className="text-muted-foreground">Get a clear next step recommendation</span>
+                  </li>
+                </ul>
+                <Button 
+                  asChild 
+                  size="lg"
+                  className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-gold"
+                >
+                  <Link to="/evaluate">
+                    <Lightbulb className="mr-2 h-5 w-5" />
+                    Evaluate My Idea
+                  </Link>
+                </Button>
+              </div>
+              <div className="order-1 md:order-2">
+                <div className="relative rounded-2xl overflow-hidden shadow-xl">
+                  <img 
+                    src={ideaEvaluatorHero} 
+                    alt="Business growth and compliance success illustration" 
+                    className="w-full h-auto"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
