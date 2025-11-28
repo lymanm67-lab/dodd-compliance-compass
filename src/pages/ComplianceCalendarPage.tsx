@@ -25,6 +25,8 @@ import {
 import { useComplianceEvents } from "@/hooks/useComplianceEvents";
 import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
+import { Link } from "react-router-dom";
 import {
   Calendar,
   Plus,
@@ -52,6 +54,7 @@ const EVENT_TYPES = [
 
 export default function ComplianceCalendarPage() {
   const { user } = useAuth();
+  const { isDemoMode, demoData } = useDemo();
   const {
     upcomingEvents,
     completedEvents,
@@ -72,6 +75,38 @@ export default function ComplianceCalendarPage() {
     reminder_days: "7",
   });
   const [saving, setSaving] = useState(false);
+
+  // Use demo data when not logged in
+  const isAuthenticated = !!user;
+  const displayEvents = isAuthenticated ? upcomingEvents : demoData.events.filter(e => e.status === "upcoming");
+  const displayCompletedEvents = isAuthenticated ? completedEvents : [];
+  const displayUrgentEvents = isAuthenticated 
+    ? urgentEvents 
+    : demoData.events.filter(e => {
+        const days = differenceInDays(parseISO(e.event_date), new Date());
+        return days <= 7 && days >= 0;
+      });
+  const displayIWillEvents = isAuthenticated 
+    ? activeCommitments.filter((c) => c.target_date).map((c) => ({
+        id: `iwill-${c.id}`,
+        title: c.intent,
+        description: `Progress: ${c.progress}%`,
+        event_type: "iwill",
+        event_date: c.target_date!,
+        status: "upcoming",
+        isIWill: true,
+        progress: c.progress,
+      }))
+    : demoData.commitments.filter(c => c.status === "active" && c.target_date).map((c) => ({
+        id: `iwill-${c.id}`,
+        title: c.intent,
+        description: `Progress: ${c.progress}%`,
+        event_type: "iwill",
+        event_date: c.target_date,
+        status: "upcoming",
+        isIWill: true,
+        progress: c.progress,
+      }));
 
   const handleSubmit = async () => {
     if (!formData.title || !formData.event_date) return;
@@ -117,37 +152,9 @@ export default function ComplianceCalendarPage() {
     return "text-traffic-green bg-traffic-green/10 border-traffic-green";
   };
 
-  // Combine I WILL commitments with target dates into calendar
-  const iwillEvents = activeCommitments
-    .filter((c) => c.target_date)
-    .map((c) => ({
-      id: `iwill-${c.id}`,
-      title: c.intent,
-      description: `Progress: ${c.progress}%`,
-      event_type: "iwill",
-      event_date: c.target_date!,
-      status: "upcoming",
-      isIWill: true,
-      progress: c.progress,
-    }));
-
-  const allUpcomingEvents = [...upcomingEvents, ...iwillEvents].sort(
+  const allUpcomingEvents = [...displayEvents, ...displayIWillEvents].sort(
     (a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime()
   );
-
-  if (!user) {
-    return (
-      <Layout>
-        <div className="container py-8 text-center">
-          <Calendar className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-          <h2 className="text-2xl font-bold mb-2">Sign In Required</h2>
-          <p className="text-muted-foreground">
-            Please sign in to access your compliance calendar.
-          </p>
-        </div>
-      </Layout>
-    );
-  }
 
   return (
     <Layout>
@@ -163,13 +170,14 @@ export default function ComplianceCalendarPage() {
               Track deadlines, certifications, reviews, and I WILL commitments
             </p>
           </div>
-          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-            <DialogTrigger asChild>
-              <Button className="gap-2">
-                <Plus className="h-4 w-4" />
-                Add Event
-              </Button>
-            </DialogTrigger>
+          {isAuthenticated ? (
+            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+              <DialogTrigger asChild>
+                <Button className="gap-2">
+                  <Plus className="h-4 w-4" />
+                  Add Event
+                </Button>
+              </DialogTrigger>
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Add Compliance Event</DialogTitle>
@@ -264,15 +272,45 @@ export default function ComplianceCalendarPage() {
                 </Button>
               </DialogFooter>
             </DialogContent>
-          </Dialog>
+            </Dialog>
+          ) : (
+            <Button asChild className="gap-2">
+              <Link to="/auth">
+                <Plus className="h-4 w-4" />
+                Sign in to Add Events
+              </Link>
+            </Button>
+          )}
         </div>
+
+        {/* Demo Mode Banner */}
+        {!isAuthenticated && (
+          <Card className="border-primary/50 bg-primary/5">
+            <CardContent className="py-4">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <Calendar className="h-5 w-5 text-primary" />
+                  <div>
+                    <p className="font-medium">Viewing Demo Data</p>
+                    <p className="text-sm text-muted-foreground">
+                      Sign in to create and manage your own compliance events
+                    </p>
+                  </div>
+                </div>
+                <Button asChild size="sm">
+                  <Link to="/auth">Sign In</Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Stats Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <Card>
             <CardContent className="p-4 text-center">
               <AlertTriangle className="h-6 w-6 text-traffic-red mx-auto mb-2" />
-              <p className="text-2xl font-bold">{urgentEvents.length}</p>
+              <p className="text-2xl font-bold">{displayUrgentEvents.length}</p>
               <p className="text-xs text-muted-foreground">Urgent (7 days)</p>
             </CardContent>
           </Card>
@@ -286,21 +324,21 @@ export default function ComplianceCalendarPage() {
           <Card>
             <CardContent className="p-4 text-center">
               <Target className="h-6 w-6 text-purple-500 mx-auto mb-2" />
-              <p className="text-2xl font-bold">{iwillEvents.length}</p>
+              <p className="text-2xl font-bold">{displayIWillEvents.length}</p>
               <p className="text-xs text-muted-foreground">I WILL Targets</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4 text-center">
               <CheckCircle2 className="h-6 w-6 text-traffic-green mx-auto mb-2" />
-              <p className="text-2xl font-bold">{completedEvents.length}</p>
+              <p className="text-2xl font-bold">{displayCompletedEvents.length}</p>
               <p className="text-xs text-muted-foreground">Completed</p>
             </CardContent>
           </Card>
         </div>
 
         {/* Urgent Events Alert */}
-        {urgentEvents.length > 0 && (
+        {displayUrgentEvents.length > 0 && (
           <Card className="border-traffic-red/50 bg-traffic-red/5">
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center gap-2 text-traffic-red">
@@ -310,7 +348,7 @@ export default function ComplianceCalendarPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
-                {urgentEvents.map((event) => (
+                {displayUrgentEvents.map((event) => (
                   <div
                     key={event.id}
                     className="flex items-center justify-between p-2 rounded bg-background"
@@ -385,7 +423,7 @@ export default function ComplianceCalendarPage() {
                         <Badge variant="outline" className={getUrgencyColor(event.event_date)}>
                           {getDaysUntil(event.event_date)}
                         </Badge>
-                        {!isIWill && (
+                        {!isIWill && isAuthenticated && (
                           <>
                             <Button
                               variant="ghost"
@@ -415,17 +453,17 @@ export default function ComplianceCalendarPage() {
         </Card>
 
         {/* Completed Events */}
-        {completedEvents.length > 0 && (
+        {displayCompletedEvents.length > 0 && (
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5 text-traffic-green" />
-                Completed ({completedEvents.length})
+                Completed ({displayCompletedEvents.length})
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
-                {completedEvents.slice(0, 5).map((event) => {
+                {displayCompletedEvents.slice(0, 5).map((event) => {
                   const typeInfo = getEventTypeInfo(event.event_type);
                   return (
                     <div

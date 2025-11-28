@@ -21,7 +21,12 @@ import {
   UserCircle,
   ArrowRight,
   Calendar,
-  AlertTriangle
+  AlertTriangle,
+  CalendarDays,
+  Target,
+  GraduationCap,
+  FolderOpen,
+  FileText
 } from "lucide-react";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -175,6 +180,49 @@ export default function DashboardPage() {
                 </div>
               </CardContent>
             </Card>
+          </div>
+
+          {/* Quick Links */}
+          <div className="mb-8">
+            <h2 className="font-display text-xl font-bold mb-4">Quick Links</h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+              <Button asChild variant="outline" className="h-auto py-4 flex-col gap-2">
+                <Link to="/calendar">
+                  <CalendarDays className="h-5 w-5 text-primary" />
+                  <span className="text-xs">Calendar</span>
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-auto py-4 flex-col gap-2">
+                <Link to="/leader-clarity">
+                  <Target className="h-5 w-5 text-purple-500" />
+                  <span className="text-xs">I WILL</span>
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-auto py-4 flex-col gap-2">
+                <Link to="/certifications">
+                  <GraduationCap className="h-5 w-5 text-green-500" />
+                  <span className="text-xs">Certifications</span>
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-auto py-4 flex-col gap-2">
+                <Link to="/documents">
+                  <FolderOpen className="h-5 w-5 text-orange-500" />
+                  <span className="text-xs">Documents</span>
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-auto py-4 flex-col gap-2">
+                <Link to="/poc-helper">
+                  <FileText className="h-5 w-5 text-blue-500" />
+                  <span className="text-xs">POC Helper</span>
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-auto py-4 flex-col gap-2">
+                <Link to="/demo-training">
+                  <GraduationCap className="h-5 w-5 text-accent" />
+                  <span className="text-xs">Demo Training</span>
+                </Link>
+              </Button>
+            </div>
           </div>
 
           {/* Domain Cards Grid */}
