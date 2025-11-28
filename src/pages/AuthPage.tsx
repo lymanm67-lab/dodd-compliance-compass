@@ -220,10 +220,10 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-navy via-navy/95 to-navy flex flex-col">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black flex flex-col">
       {/* Header */}
       <header className="p-4">
-        <Link to="/" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors">
+        <Link to="/" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
           <ArrowLeft className="h-4 w-4" />
           Back to Home
         </Link>
@@ -235,14 +235,14 @@ export default function AuthPage() {
           {/* Logo */}
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-lg bg-gold flex items-center justify-center">
-                <Shield className="h-7 w-7 text-navy" />
+              <div className="w-12 h-12 rounded-lg bg-primary flex items-center justify-center">
+                <Shield className="h-7 w-7 text-white" />
               </div>
               <div className="text-left">
                 <span className="font-display font-bold text-xl text-white block">
                   Focused Driven
                 </span>
-                <span className="text-xs text-gold font-semibold tracking-wider uppercase">
+                <span className="text-xs text-primary font-semibold tracking-wider uppercase">
                   Compliance
                 </span>
               </div>
@@ -273,7 +273,7 @@ export default function AuthPage() {
                     </div>
                     <Button 
                       type="submit" 
-                      className="w-full bg-gold text-navy hover:bg-gold/90"
+                      className="w-full"
                       disabled={isSubmitting}
                     >
                       {isSubmitting ? (
@@ -342,7 +342,7 @@ export default function AuthPage() {
                         <Button
                           type="button"
                           variant="link"
-                          className="text-sm text-gold p-0 h-auto"
+                          className="text-sm text-primary p-0 h-auto"
                           onClick={() => setShowForgotPassword(true)}
                         >
                           Forgot password?
@@ -350,7 +350,7 @@ export default function AuthPage() {
                       </div>
                       <Button 
                         type="submit" 
-                        className="w-full bg-gold text-navy hover:bg-gold/90"
+                        className="w-full"
                         disabled={isSubmitting}
                       >
                         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
@@ -428,7 +428,7 @@ export default function AuthPage() {
                       </div>
                       <Button 
                         type="submit" 
-                        className="w-full bg-gold text-navy hover:bg-gold/90"
+                        className="w-full"
                         disabled={isSubmitting}
                       >
                         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
@@ -448,7 +448,7 @@ export default function AuthPage() {
 
       {/* Footer */}
       <footer className="p-4 text-center">
-        <p className="text-xs text-white/50">
+        <p className="text-xs text-gray-500">
           © {new Date().getFullYear()} Focused Driven Compliance • Part of the CoachLyman Family
         </p>
       </footer>
