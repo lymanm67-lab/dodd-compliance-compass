@@ -7,6 +7,7 @@ import HomePage from "./pages/HomePage";
 import SnapshotPage from "./pages/SnapshotPage";
 import DashboardPage from "./pages/DashboardPage";
 import ResourcesPage from "./pages/ResourcesPage";
+import AdminPage from "./pages/AdminPage";
 import Index from "./pages/Index";
 import Assessment from "./pages/Assessment";
 import Results from "./pages/Results";
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/snapshot" element={<SnapshotPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           
           {/* Legacy pages (kept for backward compatibility) */}
           <Route path="/legacy" element={<Index />} />
