@@ -32,3 +32,6 @@ verify_jwt = false
 
 [functions.certification-reminders]
 verify_jwt = false
+
+[functions.iwill-reminders]
+verify_jwt = false

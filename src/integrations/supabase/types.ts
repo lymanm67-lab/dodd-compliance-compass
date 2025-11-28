@@ -118,6 +118,57 @@ export type Database = {
         }
         Relationships: []
       }
+      iwill_commitments: {
+        Row: {
+          created_at: string
+          id: string
+          implement: string | null
+          intent: string
+          last_reminder_sent: string | null
+          launch: string | null
+          learn: string | null
+          progress: number | null
+          reminder_frequency: string | null
+          status: string
+          target_date: string | null
+          updated_at: string
+          user_id: string
+          why: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          implement?: string | null
+          intent: string
+          last_reminder_sent?: string | null
+          launch?: string | null
+          learn?: string | null
+          progress?: number | null
+          reminder_frequency?: string | null
+          status?: string
+          target_date?: string | null
+          updated_at?: string
+          user_id: string
+          why?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          implement?: string | null
+          intent?: string
+          last_reminder_sent?: string | null
+          launch?: string | null
+          learn?: string | null
+          progress?: number | null
+          reminder_frequency?: string | null
+          status?: string
+          target_date?: string | null
+          updated_at?: string
+          user_id?: string
+          why?: string | null
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           agency_name: string

@@ -102,6 +102,7 @@ export default function IdeaEvaluatorPage() {
     payorMix: "",
     complianceHistory: "",
     staffCapacity: "",
+    openCitations: "",
   });
 
   const totalSteps = 3;
@@ -155,6 +156,7 @@ export default function IdeaEvaluatorPage() {
       payorMix: "",
       complianceHistory: "",
       staffCapacity: "",
+      openCitations: "",
     });
   };
 
@@ -467,6 +469,19 @@ export default function IdeaEvaluatorPage() {
                       ))}
                     </SelectContent>
                   </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Open Citations or Issues (Optional)</Label>
+                  <Textarea
+                    placeholder="Any current citations, MUI investigations, or compliance issues we should factor in..."
+                    value={formData.openCitations}
+                    onChange={(e) => setFormData(prev => ({ ...prev, openCitations: e.target.value }))}
+                    rows={2}
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Be honest—this helps us give you more accurate guidance
+                  </p>
                 </div>
 
                 <div className="flex justify-between">

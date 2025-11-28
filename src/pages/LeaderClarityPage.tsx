@@ -10,6 +10,8 @@ import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "@/hooks/use-toast";
+import { IWillTracker } from "@/components/IWillTracker";
+import { VoiceRecorder } from "@/components/VoiceRecorder";
 import {
   Heart,
   Brain,
@@ -27,6 +29,7 @@ import {
   Calendar,
   ArrowRight,
   Save,
+  Mic,
 } from "lucide-react";
 import { format } from "date-fns";
 
@@ -644,57 +647,8 @@ export default function LeaderClarityPage() {
                 </CardHeader>
               </Card>
 
-              <div className="space-y-4">
-                {iwillFramework.steps.map((step, index) => (
-                  <Card key={`${step.letter}-${index}`} className="overflow-hidden hover-scale transition-all">
-                    <CardContent className="p-0">
-                      <div className="flex">
-                        <div className={`w-20 bg-gradient-to-b ${step.color} flex flex-col items-center justify-center py-6`}>
-                          <span className="text-3xl font-bold text-white">{step.letter}</span>
-                          <span className="text-xs text-white/80 mt-1">{step.word}</span>
-                        </div>
-                        <div className="flex-1 p-4">
-                          <div className="flex items-center gap-2 mb-2">
-                            <step.icon className="h-5 w-5 text-primary" />
-                            <p className="font-medium text-foreground">
-                              {step.prompt}
-                            </p>
-                          </div>
-                          <div className="bg-muted/50 rounded-lg p-3 mt-3">
-                            <p className="text-sm text-muted-foreground">
-                              <span className="font-medium text-foreground">Example: </span>
-                              {step.example}
-                            </p>
-                          </div>
-                          <Textarea
-                            placeholder={`Your commitment for "${step.word}"...`}
-                            className="mt-3"
-                            rows={2}
-                          />
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-
-              <Card className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground">
-                <CardContent className="py-6">
-                  <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-                      <TrendingUp className="h-8 w-8 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-lg mb-1">Commitment Tip</h4>
-                      <p className="text-white/90 text-sm">
-                        The I WILL framework turns good intentions into action. Review your commitments 
-                        weekly and celebrate progress. Small consistent actions lead to transformational 
-                        leadership over time. Share your "I WILL" statements with an accountability partner.
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+              {/* I WILL Tracker with Voice Input */}
+              <IWillTracker />
 
               {/* Quick I WILL Starters */}
               <Card>
@@ -727,6 +681,24 @@ export default function LeaderClarityPage() {
                         <span>{statement}</span>
                       </div>
                     ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground">
+                <CardContent className="py-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+                      <TrendingUp className="h-8 w-8 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-lg mb-1">Accountability Tip</h4>
+                      <p className="text-white/90 text-sm">
+                        Your I WILL commitments are now tracked with reminders! You'll receive notifications 
+                        based on your chosen frequency. Share your commitments with an accountability partner 
+                        for even better results.
+                      </p>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
