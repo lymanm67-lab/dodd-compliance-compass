@@ -6,16 +6,29 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import { AgencyAuthProvider } from "@/hooks/useAgencyAuth";
 import { ProtectedAdminRoute } from "@/components/ProtectedAdminRoute";
+
+// Main app pages
+import CommandDashboard from "./pages/CommandDashboard";
+import SitePrepPage from "./pages/SitePrepPage";
+import TrainingPage from "./pages/TrainingPage";
+import LogsPage from "./pages/LogsPage";
+import DecisionsPage from "./pages/DecisionsPage";
+
+// Certification tracker
+import CertificationTrackerPage from "./pages/CertificationTrackerPage";
+import AgencyAuthPage from "./pages/AgencyAuthPage";
+
+// Admin
+import AdminPage from "./pages/AdminPage";
+import AdminAuth from "./pages/AdminAuth";
+import ResetPassword from "./pages/ResetPassword";
+
+// Legacy/Other pages
 import HomePage from "./pages/HomePage";
 import SnapshotPage from "./pages/SnapshotPage";
 import DashboardPage from "./pages/DashboardPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import IdeaEvaluatorPage from "./pages/IdeaEvaluatorPage";
-import CertificationTrackerPage from "./pages/CertificationTrackerPage";
-import AgencyAuthPage from "./pages/AgencyAuthPage";
-import AdminPage from "./pages/AdminPage";
-import AdminAuth from "./pages/AdminAuth";
-import ResetPassword from "./pages/ResetPassword";
 import Index from "./pages/Index";
 import Assessment from "./pages/Assessment";
 import Results from "./pages/Results";
@@ -32,14 +45,14 @@ const App = () => (
         <AuthProvider>
           <AgencyAuthProvider>
             <Routes>
-              {/* New simplified pages */}
-              <Route path="/" element={<HomePage />} />
-              <Route path="/snapshot" element={<SnapshotPage />} />
-              <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
-              <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/resources" element={<ResourcesPage />} />
+              {/* Main compliance command center */}
+              <Route path="/" element={<CommandDashboard />} />
+              <Route path="/site-prep" element={<SitePrepPage />} />
+              <Route path="/training" element={<TrainingPage />} />
+              <Route path="/logs" element={<LogsPage />} />
+              <Route path="/decisions" element={<DecisionsPage />} />
               
-              {/* Certification Tracker */}
+              {/* Certification Tracker (database-backed) */}
               <Route path="/agency-auth" element={<AgencyAuthPage />} />
               <Route path="/certifications" element={<CertificationTrackerPage />} />
               
@@ -55,10 +68,15 @@ const App = () => (
                 } 
               />
               
-              {/* Legacy pages (kept for backward compatibility) */}
-              <Route path="/legacy" element={<Index />} />
+              {/* Legacy pages (original app) */}
+              <Route path="/legacy" element={<HomePage />} />
+              <Route path="/snapshot" element={<SnapshotPage />} />
+              <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/resources" element={<ResourcesPage />} />
               <Route path="/assessment" element={<Assessment />} />
               <Route path="/results" element={<Results />} />
+              <Route path="/scale" element={<Index />} />
               
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />

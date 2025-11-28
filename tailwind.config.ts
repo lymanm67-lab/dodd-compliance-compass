@@ -67,6 +67,7 @@ export default {
           red: "hsl(var(--traffic-red))",
         },
         navy: {
+          DEFAULT: "hsl(var(--navy-700))",
           50: "hsl(var(--navy-50))",
           100: "hsl(var(--navy-100))",
           200: "hsl(var(--navy-200))",
@@ -79,6 +80,7 @@ export default {
           900: "hsl(var(--navy-900))",
         },
         gold: {
+          DEFAULT: "hsl(var(--gold-400))",
           50: "hsl(var(--gold-50))",
           100: "hsl(var(--gold-100))",
           200: "hsl(var(--gold-200))",

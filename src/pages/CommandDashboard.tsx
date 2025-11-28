@@ -1,0 +1,284 @@
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Layout } from "@/components/Layout";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
+import {
+  SitePrepItemState,
+  StaffTrainingStatus,
+  LogEntry,
+  sitePrepItems,
+  sampleStaff,
+  trainingRequirements,
+} from "@/complianceModels";
+import {
+  ClipboardCheck,
+  GraduationCap,
+  FileText,
+  Lightbulb,
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  ArrowRight,
+  Calendar,
+  Users,
+  TrendingUp,
+} from "lucide-react";
+import { format, differenceInDays, isPast, parseISO } from "date-fns";
+
+export default function CommandDashboard() {
+  const [sitePrepStates] = useLocalStorage<SitePrepItemState[]>("sitePrepStates", []);
+  const [trainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
+  const [logs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
+
+  // Calculate site prep progress
+  const sitePrepStats = useMemo(() => {
+    const completed = sitePrepStates.filter(s => s.status === "done").length;
+    const inProgress = sitePrepStates.filter(s => s.status === "in_progress").length;
+    const total = sitePrepItems.length;
+    const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+    return { completed, inProgress, total, percentage };
+  }, [sitePrepStates]);
+
+  // Calculate training stats
+  const trainingStats = useMemo(() => {
+    const today = new Date();
+    let current = 0;
+    let expiringSoon = 0;
+    let expired = 0;
+
+    trainingStatuses.forEach(status => {
+      if (status.expiresOn) {
+        const expDate = parseISO(status.expiresOn);
+        const daysUntil = differenceInDays(expDate, today);
+        if (isPast(expDate)) {
+          expired++;
+        } else if (daysUntil <= 30) {
+          expiringSoon++;
+          current++;
+        } else {
+          current++;
+        }
+      }
+    });
+
+    const totalRequired = sampleStaff.length * trainingRequirements.filter(t => 
+      t.appliesToRoles.some(r => sampleStaff.some(s => s.role === r || r === "DSP"))
+    ).length;
+
+    return { current, expiringSoon, expired, total: totalRequired };
+  }, [trainingStatuses]);
+
+  // Recent logs
+  const recentLogs = useMemo(() => {
+    return [...logs]
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .slice(0, 3);
+  }, [logs]);
+
+  const quickActions = [
+    { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, color: "bg-blue-500" },
+    { href: "/training", label: "Training Matrix", icon: GraduationCap, color: "bg-green-500" },
+    { href: "/logs", label: "Add Log Entry", icon: FileText, color: "bg-purple-500" },
+    { href: "/decisions", label: "Evaluate Idea", icon: Lightbulb, color: "bg-gold" },
+  ];
+
+  return (
+    <Layout>
+      <div className="py-6 px-4">
+        <div className="container mx-auto max-w-6xl">
+          {/* Header */}
+          <div className="mb-8">
+            <h1 className="text-3xl font-display font-bold text-foreground">
+              Compliance Command Center
+            </h1>
+            <p className="text-muted-foreground mt-1">
+              {format(new Date(), "EEEE, MMMM d, yyyy")}
+            </p>
+          </div>
+
+          {/* Quick Actions */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            {quickActions.map((action) => (
+              <Link key={action.href} to={action.href}>
+                <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
+                  <CardContent className="p-4 flex flex-col items-center text-center">
+                    <div className={`w-12 h-12 rounded-full ${action.color} flex items-center justify-center mb-3`}>
+                      <action.icon className="h-6 w-6 text-white" />
+                    </div>
+                    <span className="text-sm font-medium text-foreground">{action.label}</span>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+
+          {/* Stats Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            {/* Site Prep Progress */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <ClipboardCheck className="h-5 w-5 text-blue-500" />
+                  Site Prep Readiness
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center gap-4 mb-3">
+                  <Progress value={sitePrepStats.percentage} className="flex-1 h-3" />
+                  <span className="text-2xl font-bold text-foreground">
+                    {sitePrepStats.percentage}%
+                  </span>
+                </div>
+                <div className="flex justify-between text-sm text-muted-foreground">
+                  <span>{sitePrepStats.completed} completed</span>
+                  <span>{sitePrepStats.inProgress} in progress</span>
+                  <span>{sitePrepStats.total - sitePrepStats.completed - sitePrepStats.inProgress} remaining</span>
+                </div>
+                <Link to="/site-prep">
+                  <Button variant="outline" size="sm" className="w-full mt-4">
+                    View Checklist
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Training Status */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <GraduationCap className="h-5 w-5 text-green-500" />
+                  Training Status
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                      <span className="text-sm">Current</span>
+                    </div>
+                    <Badge variant="outline" className="bg-traffic-green/10 text-traffic-green border-traffic-green/30">
+                      {trainingStats.current}
+                    </Badge>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-traffic-yellow" />
+                      <span className="text-sm">Expiring Soon</span>
+                    </div>
+                    <Badge variant="outline" className="bg-traffic-yellow/10 text-traffic-yellow border-traffic-yellow/30">
+                      {trainingStats.expiringSoon}
+                    </Badge>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <AlertTriangle className="h-4 w-4 text-traffic-red" />
+                      <span className="text-sm">Expired</span>
+                    </div>
+                    <Badge variant="outline" className="bg-traffic-red/10 text-traffic-red border-traffic-red/30">
+                      {trainingStats.expired}
+                    </Badge>
+                  </div>
+                </div>
+                <Link to="/training">
+                  <Button variant="outline" size="sm" className="w-full mt-4">
+                    View Matrix
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Activity Summary */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5 text-purple-500" />
+                  Activity Summary
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <FileText className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-sm">Total Logs</span>
+                    </div>
+                    <span className="font-semibold">{logs.length}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Users className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-sm">Staff Tracked</span>
+                    </div>
+                    <span className="font-semibold">{sampleStaff.length}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-sm">This Week</span>
+                    </div>
+                    <span className="font-semibold">
+                      {logs.filter(l => differenceInDays(new Date(), parseISO(l.date)) <= 7).length} logs
+                    </span>
+                  </div>
+                </div>
+                <Link to="/logs">
+                  <Button variant="outline" size="sm" className="w-full mt-4">
+                    View All Logs
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Recent Activity */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Recent Activity</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {recentLogs.length > 0 ? (
+                <div className="space-y-3">
+                  {recentLogs.map((log) => (
+                    <div key={log.id} className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
+                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <FileText className="h-5 w-5 text-primary" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <Badge variant="secondary">{log.type}</Badge>
+                          <span className="text-sm text-muted-foreground">{log.location}</span>
+                        </div>
+                        <p className="text-sm text-foreground mt-1 truncate">{log.notes}</p>
+                        <p className="text-xs text-muted-foreground mt-1">
+                          {format(parseISO(log.date), "MMM d, yyyy")}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
+                  <p className="text-muted-foreground">No logs yet</p>
+                  <Link to="/logs">
+                    <Button variant="outline" size="sm" className="mt-3">
+                      Add Your First Log
+                    </Button>
+                  </Link>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </Layout>
+  );
+}
