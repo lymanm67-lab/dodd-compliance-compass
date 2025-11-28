@@ -69,7 +69,7 @@ export function ConsultationForm() {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className="bg-gold text-navy hover:bg-gold/90 gap-2">
+        <Button variant="default" className="gap-2">
           <Calendar className="h-4 w-4" />
           Request Consultation
         </Button>
