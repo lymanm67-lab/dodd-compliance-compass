@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -28,16 +27,16 @@ import {
   TrendingUp,
   FileText,
   DollarSign,
-  Settings,
+  Users,
   Clock,
   Phone,
   Download,
   GraduationCap,
-  ClipboardCheck,
-  Sparkles,
-  Target,
   Shield,
-  Zap
+  Zap,
+  Heart,
+  Target,
+  Brain
 } from "lucide-react";
 
 interface EvaluationResult {
@@ -46,47 +45,64 @@ interface EvaluationResult {
   summary: string;
   dimensions: {
     complianceRisk: { score: number; label: string; explanation: string };
+    operationalCapacity: { score: number; label: string; explanation: string };
+    financialReality: { score: number; label: string; explanation: string };
     documentationLoad: { score: number; label: string; explanation: string };
-    financialPotential: { score: number; label: string; explanation: string };
-    operationalComplexity: { score: number; label: string; explanation: string };
-    timelineReality: { score: number; label: string; explanation: string };
+    leadershipImpact: { score: number; label: string; explanation: string };
   };
-  gotchas: Array<{ title: string; description: string }>;
-  nextStep: {
-    action: string;
-    title: string;
-    description: string;
+  actionItems: {
+    fixFirst: { title: string; description: string };
+    monitoringStep: { title: string; description: string };
+    trainingGap: { title: string; description: string };
   };
+  recommendedCTA: "strategy_call" | "checklist" | "course";
 }
 
-const IDEA_TYPES = [
-  { value: "new_service", label: "Launch a New Service Line" },
-  { value: "new_hire", label: "Hire for a New Role" },
-  { value: "expand_program", label: "Expand an Existing Program" },
-  { value: "new_facility", label: "Open a New Facility/Location" },
-  { value: "technology", label: "Implement New Technology" },
-  { value: "other", label: "Other Change" },
+// Screen 1: What are you thinking about?
+const IDEA_CATEGORIES = [
+  { value: "new_service", label: "Add a new service", description: "Launch a new service line like Adult Day, Remote Support, etc." },
+  { value: "expand_county", label: "Expand to a new county", description: "Grow your geographic coverage area" },
+  { value: "staffing_change", label: "Change staffing model or schedules", description: "Restructure how you staff services" },
+  { value: "new_program_location", label: "Launch a new program or location", description: "Open a new facility or start a new program" },
+  { value: "citation_response", label: "Respond to a citation or corrective action", description: "Address compliance issues proactively" },
 ];
 
-const STAFFING_LEVELS = [
-  { value: "1-5", label: "1-5 employees" },
-  { value: "6-15", label: "6-15 employees" },
-  { value: "16-30", label: "16-30 employees" },
-  { value: "31-50", label: "31-50 employees" },
-  { value: "50+", label: "50+ employees" },
+const INDIVIDUALS_AFFECTED = [
+  { value: "1-5", label: "1-5 individuals" },
+  { value: "6-15", label: "6-15 individuals" },
+  { value: "16-30", label: "16-30 individuals" },
+  { value: "31-50", label: "31-50 individuals" },
+  { value: "50+", label: "50+ individuals" },
 ];
 
-const COMPLIANCE_HISTORY = [
-  { value: "clean", label: "Clean - No citations in past 2 years" },
-  { value: "minor", label: "Minor - A few small citations, all corrected" },
-  { value: "moderate", label: "Moderate - Some recurring issues" },
-  { value: "major", label: "Major - Significant citations or ongoing concerns" },
+const STAFF_COUNT = [
+  { value: "1-3", label: "1-3 staff" },
+  { value: "4-10", label: "4-10 staff" },
+  { value: "11-20", label: "11-20 staff" },
+  { value: "21-40", label: "21-40 staff" },
+  { value: "40+", label: "40+ staff" },
 ];
 
-const STAFF_CAPACITY = [
-  { value: "stretched", label: "Stretched thin - staff is maxed out" },
-  { value: "adequate", label: "Adequate - can handle current load" },
-  { value: "room", label: "Room to grow - have capacity for more" },
+const CITATION_HISTORY = [
+  { value: "none", label: "No citations in this area" },
+  { value: "past_resolved", label: "Past citations, all resolved" },
+  { value: "recurring", label: "Recurring issues in this area" },
+  { value: "current", label: "Currently addressing citations" },
+];
+
+const POLICY_STATUS = [
+  { value: "complete", label: "Yes, policies and training are current" },
+  { value: "partial", label: "Partially - some gaps exist" },
+  { value: "minimal", label: "Minimal - significant work needed" },
+  { value: "none", label: "No - would need to create from scratch" },
+];
+
+const TIMELINE = [
+  { value: "30_days", label: "Within 30 days" },
+  { value: "60_days", label: "Within 60 days" },
+  { value: "90_days", label: "Within 90 days" },
+  { value: "6_months", label: "Within 6 months" },
+  { value: "1_year", label: "Within a year" },
 ];
 
 export default function IdeaEvaluatorPage() {
@@ -95,28 +111,27 @@ export default function IdeaEvaluatorPage() {
   const [result, setResult] = useState<EvaluationResult | null>(null);
   
   const [formData, setFormData] = useState({
-    ideaType: "",
+    ideaCategory: "",
     description: "",
-    countiesServed: "",
-    staffingLevel: "",
-    payorMix: "",
-    complianceHistory: "",
-    staffCapacity: "",
-    openCitations: "",
+    individualsAffected: "",
+    staffCount: "",
+    citationHistory: "",
+    policyStatus: "",
+    timeline: "",
+    biggestFear: "",
   });
 
-  const totalSteps = 3;
-  const progressPercent = (step / totalSteps) * 100;
+  const totalSteps = 2;
+  const progressPercent = step === 1 ? 50 : 100;
 
   const canProceed = () => {
     if (step === 1) {
-      return formData.ideaType && formData.description.trim().length >= 20;
+      return formData.ideaCategory && formData.description.trim().length >= 10;
     }
     if (step === 2) {
-      return formData.countiesServed && formData.staffingLevel && formData.payorMix;
-    }
-    if (step === 3) {
-      return formData.complianceHistory && formData.staffCapacity;
+      return formData.individualsAffected && formData.staffCount && 
+             formData.citationHistory && formData.policyStatus && 
+             formData.timeline;
     }
     return false;
   };
@@ -136,8 +151,8 @@ export default function IdeaEvaluatorPage() {
       }
 
       setResult(data);
-      setStep(4);
-    } catch (err: any) {
+      setStep(3);
+    } catch (err: unknown) {
       console.error("Evaluation error:", err);
       toast.error("Failed to evaluate your idea. Please try again.");
     } finally {
@@ -149,14 +164,14 @@ export default function IdeaEvaluatorPage() {
     setStep(1);
     setResult(null);
     setFormData({
-      ideaType: "",
+      ideaCategory: "",
       description: "",
-      countiesServed: "",
-      staffingLevel: "",
-      payorMix: "",
-      complianceHistory: "",
-      staffCapacity: "",
-      openCitations: "",
+      individualsAffected: "",
+      staffCount: "",
+      citationHistory: "",
+      policyStatus: "",
+      timeline: "",
+      biggestFear: "",
     });
   };
 
@@ -168,8 +183,8 @@ export default function IdeaEvaluatorPage() {
           color: "text-[hsl(var(--traffic-green))]",
           bg: "bg-[hsl(var(--traffic-green))]/10",
           border: "border-[hsl(var(--traffic-green))]/30",
-          label: "Go For It!",
-          message: "This idea looks promising with manageable risk.",
+          label: "Looking Good!",
+          message: "This idea has strong potential with manageable risk.",
         };
       case "yellow":
         return {
@@ -178,7 +193,7 @@ export default function IdeaEvaluatorPage() {
           bg: "bg-[hsl(var(--traffic-yellow))]/10",
           border: "border-[hsl(var(--traffic-yellow))]/30",
           label: "Proceed With Caution",
-          message: "This idea has potential but needs careful planning.",
+          message: "High potential, but your compliance and capacity scores need attention.",
         };
       case "red":
         return {
@@ -186,8 +201,8 @@ export default function IdeaEvaluatorPage() {
           color: "text-[hsl(var(--traffic-red))]",
           bg: "bg-[hsl(var(--traffic-red))]/10",
           border: "border-[hsl(var(--traffic-red))]/30",
-          label: "Reconsider",
-          message: "Significant risks detected. Consider alternatives.",
+          label: "Citation Risk High",
+          message: "If you launch in the next 60 days, your risk of citations and burnout is high.",
         };
       default:
         return {
@@ -204,57 +219,22 @@ export default function IdeaEvaluatorPage() {
   const getDimensionIcon = (dimension: string) => {
     switch (dimension) {
       case "complianceRisk": return Shield;
+      case "operationalCapacity": return Users;
+      case "financialReality": return DollarSign;
       case "documentationLoad": return FileText;
-      case "financialPotential": return DollarSign;
-      case "operationalComplexity": return Settings;
-      case "timelineReality": return Clock;
+      case "leadershipImpact": return Brain;
       default: return Target;
     }
   };
 
   const getDimensionLabel = (dimension: string) => {
     switch (dimension) {
-      case "complianceRisk": return "Compliance Risk";
+      case "complianceRisk": return "Compliance Risk Score";
+      case "operationalCapacity": return "Operational Capacity Score";
+      case "financialReality": return "Financial Reality Score";
       case "documentationLoad": return "Documentation & Training Load";
-      case "financialPotential": return "Financial Potential";
-      case "operationalComplexity": return "Operational Complexity";
-      case "timelineReality": return "Timeline & Staffing Reality";
+      case "leadershipImpact": return "Leadership & Stress Impact";
       default: return dimension;
-    }
-  };
-
-  const getNextStepConfig = (action: string) => {
-    switch (action) {
-      case "strategy_call":
-        return {
-          icon: Phone,
-          href: "https://focuseddrivencompliance.com",
-          buttonText: "Book a Strategy Call",
-        };
-      case "checklist":
-        return {
-          icon: Download,
-          href: "/resources",
-          buttonText: "Download Checklist",
-        };
-      case "course":
-        return {
-          icon: GraduationCap,
-          href: "https://focuseddrivencompliance.com",
-          buttonText: "Explore Training",
-        };
-      case "snapshot":
-        return {
-          icon: ClipboardCheck,
-          href: "/snapshot",
-          buttonText: "Take Compliance Snapshot",
-        };
-      default:
-        return {
-          icon: ArrowRight,
-          href: "https://focuseddrivencompliance.com",
-          buttonText: "Learn More",
-        };
     }
   };
 
@@ -265,7 +245,7 @@ export default function IdeaEvaluatorPage() {
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-3xl">
           
-          {step < 4 && (
+          {step < 3 && (
             <>
               {/* Hero Section */}
               <div className="text-center mb-10">
@@ -273,11 +253,13 @@ export default function IdeaEvaluatorPage() {
                   <Lightbulb className="h-10 w-10 text-accent-foreground" />
                 </div>
                 <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
-                  DODD Idea Evaluator
+                  FDCA Compliance Idea Checker
                 </h1>
-                <p className="text-muted-foreground max-w-xl mx-auto">
-                  Will your new program, hire, or expansion keep you compliant and profitable—or 
-                  put your license at risk? Find out in 2 minutes.
+                <p className="text-muted-foreground max-w-xl mx-auto text-lg">
+                  In 5-7 questions, find out if your next idea is smart, compliant, and sustainable—or if it&apos;s a citation waiting to happen.
+                </p>
+                <p className="text-sm text-muted-foreground mt-2">
+                  For DODD agency owners, DOOs, HR leads, and QIDPs
                 </p>
               </div>
 
@@ -285,59 +267,49 @@ export default function IdeaEvaluatorPage() {
               <div className="mb-8">
                 <div className="flex justify-between text-sm mb-2">
                   <span className="text-muted-foreground">Step {step} of {totalSteps}</span>
-                  <span className="text-muted-foreground">{Math.round(progressPercent)}% complete</span>
+                  <span className="text-muted-foreground">{progressPercent}% complete</span>
                 </div>
                 <Progress value={progressPercent} className="h-2" />
               </div>
             </>
           )}
 
-          {/* Step 1: What's Your Idea */}
+          {/* Step 1: Choose what you are thinking about */}
           {step === 1 && (
             <Card className="border-t-4 border-t-accent animate-fade-up">
               <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center">
-                    <Sparkles className="h-5 w-5 text-accent" />
-                  </div>
-                  <div>
-                    <CardTitle>What Are You Considering?</CardTitle>
-                    <CardDescription>Tell us about the change you're evaluating</CardDescription>
-                  </div>
-                </div>
+                <CardTitle className="text-xl">What are you thinking about?</CardTitle>
+                <CardDescription>Select the type of change you&apos;re considering</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="space-y-2">
-                  <Label>Type of Change</Label>
-                  <Select
-                    value={formData.ideaType}
-                    onValueChange={(v) => setFormData(prev => ({ ...prev, ideaType: v }))}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select the type of change..." />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {IDEA_TYPES.map(t => (
-                        <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                <div className="grid gap-3">
+                  {IDEA_CATEGORIES.map((category) => (
+                    <button
+                      key={category.value}
+                      onClick={() => setFormData(prev => ({ ...prev, ideaCategory: category.value }))}
+                      className={`p-4 rounded-lg border-2 text-left transition-all ${
+                        formData.ideaCategory === category.value
+                          ? "border-accent bg-accent/10"
+                          : "border-border hover:border-accent/50 hover:bg-muted/50"
+                      }`}
+                    >
+                      <div className="font-semibold text-foreground">{category.label}</div>
+                      <div className="text-sm text-muted-foreground">{category.description}</div>
+                    </button>
+                  ))}
                 </div>
 
-                <div className="space-y-2">
-                  <Label>Describe Your Idea</Label>
+                <div className="space-y-2 pt-4">
+                  <Label className="text-base font-semibold">What exactly do you want to launch or change?</Label>
                   <Textarea
-                    placeholder="Example: We want to start offering Adult Day Services in Franklin County. We've had requests from 3 families and think there's demand..."
+                    placeholder="Be specific—the more detail you give, the better our analysis. Example: We want to start offering Adult Day Services in Franklin County. We've had requests from 3 families and think there's demand..."
                     value={formData.description}
                     onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
                     rows={4}
                   />
-                  <p className="text-xs text-muted-foreground">
-                    Be specific—the more detail, the better our analysis.
-                  </p>
                 </div>
 
-                <div className="flex justify-end">
+                <div className="flex justify-end pt-2">
                   <Button
                     onClick={() => setStep(2)}
                     disabled={!canProceed()}
@@ -351,141 +323,111 @@ export default function IdeaEvaluatorPage() {
             </Card>
           )}
 
-          {/* Step 2: Your Agency Profile */}
+          {/* Step 2: Guided Questions */}
           {step === 2 && (
             <Card className="border-t-4 border-t-primary animate-fade-up">
               <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Target className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <CardTitle>Your Agency Profile</CardTitle>
-                    <CardDescription>Help us understand your current situation</CardDescription>
-                  </div>
-                </div>
+                <CardTitle className="text-xl">Tell us more about your situation</CardTitle>
+                <CardDescription>These questions help us give you accurate, personalized guidance</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="space-y-2">
-                  <Label>Counties Served</Label>
-                  <Input
-                    placeholder="e.g., Franklin, Delaware, Licking"
-                    value={formData.countiesServed}
-                    onChange={(e) => setFormData(prev => ({ ...prev, countiesServed: e.target.value }))}
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label>Current Staffing Level</Label>
+                  <Label>How many individuals would this affect in year one?</Label>
                   <Select
-                    value={formData.staffingLevel}
-                    onValueChange={(v) => setFormData(prev => ({ ...prev, staffingLevel: v }))}
+                    value={formData.individualsAffected}
+                    onValueChange={(v) => setFormData(prev => ({ ...prev, individualsAffected: v }))}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Select staffing level..." />
+                      <SelectValue placeholder="Select number of individuals..." />
                     </SelectTrigger>
                     <SelectContent>
-                      {STAFFING_LEVELS.map(s => (
-                        <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>
+                      {INDIVIDUALS_AFFECTED.map(opt => (
+                        <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Payor Mix</Label>
-                  <Input
-                    placeholder="e.g., 80% Medicaid, 15% Private Pay, 5% Grant"
-                    value={formData.payorMix}
-                    onChange={(e) => setFormData(prev => ({ ...prev, payorMix: e.target.value }))}
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    Approximate percentages are fine
-                  </p>
-                </div>
-
-                <div className="flex justify-between">
-                  <Button variant="outline" onClick={() => setStep(1)}>
-                    <ArrowLeft className="mr-2 h-4 w-4" />
-                    Back
-                  </Button>
-                  <Button
-                    onClick={() => setStep(3)}
-                    disabled={!canProceed()}
-                    className="bg-accent text-accent-foreground hover:bg-accent/90"
-                  >
-                    Continue
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
-          {/* Step 3: Compliance & Capacity */}
-          {step === 3 && (
-            <Card className="border-t-4 border-t-[hsl(var(--traffic-green))] animate-fade-up">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[hsl(var(--traffic-green))]/10 flex items-center justify-center">
-                    <Shield className="h-5 w-5 text-[hsl(var(--traffic-green))]" />
-                  </div>
-                  <div>
-                    <CardTitle>Compliance & Capacity</CardTitle>
-                    <CardDescription>Be honest—this helps us give accurate advice</CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="space-y-2">
-                  <Label>Compliance History</Label>
+                  <Label>How many staff do you currently have for this service?</Label>
                   <Select
-                    value={formData.complianceHistory}
-                    onValueChange={(v) => setFormData(prev => ({ ...prev, complianceHistory: v }))}
+                    value={formData.staffCount}
+                    onValueChange={(v) => setFormData(prev => ({ ...prev, staffCount: v }))}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Select compliance history..." />
+                      <SelectValue placeholder="Select staff count..." />
                     </SelectTrigger>
                     <SelectContent>
-                      {COMPLIANCE_HISTORY.map(c => (
-                        <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>
+                      {STAFF_COUNT.map(opt => (
+                        <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Staff Capacity</Label>
+                  <Label>What is your history with citations in this area?</Label>
                   <Select
-                    value={formData.staffCapacity}
-                    onValueChange={(v) => setFormData(prev => ({ ...prev, staffCapacity: v }))}
+                    value={formData.citationHistory}
+                    onValueChange={(v) => setFormData(prev => ({ ...prev, citationHistory: v }))}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Select staff capacity..." />
+                      <SelectValue placeholder="Select citation history..." />
                     </SelectTrigger>
                     <SelectContent>
-                      {STAFF_CAPACITY.map(c => (
-                        <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>
+                      {CITATION_HISTORY.map(opt => (
+                        <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Open Citations or Issues (Optional)</Label>
+                  <Label>Do you already have policies and training that cover this type of service?</Label>
+                  <Select
+                    value={formData.policyStatus}
+                    onValueChange={(v) => setFormData(prev => ({ ...prev, policyStatus: v }))}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select policy status..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {POLICY_STATUS.map(opt => (
+                        <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>What is your target timeframe to launch?</Label>
+                  <Select
+                    value={formData.timeline}
+                    onValueChange={(v) => setFormData(prev => ({ ...prev, timeline: v }))}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select timeline..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {TIMELINE.map(opt => (
+                        <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>What is your biggest fear about this idea? (Optional)</Label>
                   <Textarea
-                    placeholder="Any current citations, MUI investigations, or compliance issues we should factor in..."
-                    value={formData.openCitations}
-                    onChange={(e) => setFormData(prev => ({ ...prev, openCitations: e.target.value }))}
+                    placeholder="What keeps you up at night about this change? What could go wrong?"
+                    value={formData.biggestFear}
+                    onChange={(e) => setFormData(prev => ({ ...prev, biggestFear: e.target.value }))}
                     rows={2}
                   />
-                  <p className="text-xs text-muted-foreground">
-                    Be honest—this helps us give you more accurate guidance
-                  </p>
                 </div>
 
-                <div className="flex justify-between">
-                  <Button variant="outline" onClick={() => setStep(2)}>
+                <div className="flex justify-between pt-2">
+                  <Button variant="outline" onClick={() => setStep(1)}>
                     <ArrowLeft className="mr-2 h-4 w-4" />
                     Back
                   </Button>
@@ -502,7 +444,7 @@ export default function IdeaEvaluatorPage() {
                     ) : (
                       <>
                         <Zap className="mr-2 h-4 w-4" />
-                        Evaluate My Idea
+                        Check My Idea
                       </>
                     )}
                   </Button>
@@ -511,8 +453,8 @@ export default function IdeaEvaluatorPage() {
             </Card>
           )}
 
-          {/* Step 4: Results */}
-          {step === 4 && result && (
+          {/* Step 3: Results */}
+          {step === 3 && result && (
             <div className="space-y-8 animate-fade-up">
               {/* Overall Score Card */}
               {(() => {
@@ -529,14 +471,8 @@ export default function IdeaEvaluatorPage() {
                           {statusConfig.label}
                         </h2>
                         <p className="text-muted-foreground mb-4">{statusConfig.message}</p>
-                        <div className="flex items-center justify-center gap-2">
-                          <span className="text-sm text-muted-foreground">Overall Score:</span>
-                          <span className={`text-2xl font-bold ${statusConfig.color}`}>
-                            {result.overallScore}/10
-                          </span>
-                        </div>
                       </div>
-                      <p className="text-center text-foreground mt-6 max-w-lg mx-auto">
+                      <p className="text-center text-foreground mt-6 max-w-lg mx-auto text-lg">
                         {result.summary}
                       </p>
                     </CardContent>
@@ -544,13 +480,14 @@ export default function IdeaEvaluatorPage() {
                 );
               })()}
 
-              {/* Dimension Scores */}
+              {/* Dimension Scores - SCALE & 5S Framework */}
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <TrendingUp className="h-5 w-5 text-accent" />
-                    Detailed Analysis
+                    Your Scores
                   </CardTitle>
+                  <CardDescription>Based on SCALE & 5S frameworks: Structure, Compliance, Accountability, Leadership, Excellence</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="grid gap-4">
@@ -559,8 +496,11 @@ export default function IdeaEvaluatorPage() {
                       const scoreColor = dim.score >= 7 ? "text-[hsl(var(--traffic-green))]" : 
                                         dim.score >= 4 ? "text-[hsl(var(--traffic-yellow))]" : 
                                         "text-[hsl(var(--traffic-red))]";
+                      const scoreBg = dim.score >= 7 ? "bg-[hsl(var(--traffic-green))]/10" : 
+                                     dim.score >= 4 ? "bg-[hsl(var(--traffic-yellow))]/10" : 
+                                     "bg-[hsl(var(--traffic-red))]/10";
                       return (
-                        <div key={key} className="p-4 rounded-lg bg-muted/50 border border-border">
+                        <div key={key} className={`p-4 rounded-lg ${scoreBg} border border-border`}>
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex items-start gap-3">
                               <div className="w-10 h-10 rounded-lg bg-card flex items-center justify-center flex-shrink-0">
@@ -576,10 +516,10 @@ export default function IdeaEvaluatorPage() {
                               </div>
                             </div>
                             <div className="text-right flex-shrink-0">
-                              <span className={`text-xl font-bold ${scoreColor}`}>
+                              <span className={`text-2xl font-bold ${scoreColor}`}>
                                 {dim.score}/10
                               </span>
-                              <p className={`text-xs ${scoreColor}`}>{dim.label}</p>
+                              <p className={`text-xs font-medium ${scoreColor}`}>{dim.label}</p>
                             </div>
                           </div>
                         </div>
@@ -589,74 +529,112 @@ export default function IdeaEvaluatorPage() {
                 </CardContent>
               </Card>
 
-              {/* Gotchas */}
-              <Card className="border-[hsl(var(--traffic-yellow))]/30 bg-[hsl(var(--traffic-yellow))]/5">
+              {/* Action Items - 3 Bullets */}
+              <Card className="border-accent/30">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-[hsl(var(--traffic-yellow))]">
-                    <AlertTriangle className="h-5 w-5" />
-                    Watch Out For These
+                  <CardTitle className="flex items-center gap-2">
+                    <Target className="h-5 w-5 text-accent" />
+                    Before You Move Forward
                   </CardTitle>
                   <CardDescription>
-                    Things agencies often miss before making this kind of change
+                    Three things to address based on your situation
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {result.gotchas.map((gotcha, i) => (
-                      <div key={i} className="flex gap-3">
-                        <div className="w-8 h-8 rounded-full bg-[hsl(var(--traffic-yellow))]/20 flex items-center justify-center flex-shrink-0">
-                          <span className="text-sm font-bold text-[hsl(var(--traffic-yellow))]">{i + 1}</span>
-                        </div>
-                        <div>
-                          <h4 className="font-semibold text-foreground">{gotcha.title}</h4>
-                          <p className="text-sm text-muted-foreground">{gotcha.description}</p>
-                        </div>
+                    {/* Fix First */}
+                    <div className="flex gap-3 p-4 rounded-lg bg-[hsl(var(--traffic-red))]/5 border border-[hsl(var(--traffic-red))]/20">
+                      <div className="w-8 h-8 rounded-full bg-[hsl(var(--traffic-red))]/20 flex items-center justify-center flex-shrink-0">
+                        <AlertTriangle className="h-4 w-4 text-[hsl(var(--traffic-red))]" />
                       </div>
-                    ))}
+                      <div>
+                        <h4 className="font-semibold text-foreground">Fix First: {result.actionItems.fixFirst.title}</h4>
+                        <p className="text-sm text-muted-foreground">{result.actionItems.fixFirst.description}</p>
+                      </div>
+                    </div>
+
+                    {/* Monitoring Step */}
+                    <div className="flex gap-3 p-4 rounded-lg bg-[hsl(var(--traffic-yellow))]/5 border border-[hsl(var(--traffic-yellow))]/20">
+                      <div className="w-8 h-8 rounded-full bg-[hsl(var(--traffic-yellow))]/20 flex items-center justify-center flex-shrink-0">
+                        <Clock className="h-4 w-4 text-[hsl(var(--traffic-yellow))]" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-foreground">Add Monitoring: {result.actionItems.monitoringStep.title}</h4>
+                        <p className="text-sm text-muted-foreground">{result.actionItems.monitoringStep.description}</p>
+                      </div>
+                    </div>
+
+                    {/* Training Gap */}
+                    <div className="flex gap-3 p-4 rounded-lg bg-primary/5 border border-primary/20">
+                      <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                        <GraduationCap className="h-4 w-4 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-foreground">Close Gap: {result.actionItems.trainingGap.title}</h4>
+                        <p className="text-sm text-muted-foreground">{result.actionItems.trainingGap.description}</p>
+                      </div>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Next Step CTA */}
-              {(() => {
-                const nextStepConfig = getNextStepConfig(result.nextStep.action);
-                const NextStepIcon = nextStepConfig.icon;
-                return (
-                  <Card className="bg-gradient-hero text-primary-foreground">
-                    <CardContent className="py-8">
-                      <div className="text-center">
-                        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-foreground/20 mb-4">
-                          <NextStepIcon className="h-8 w-8 text-primary-foreground" />
-                        </div>
-                        <h3 className="font-display text-2xl font-bold mb-2">
-                          {result.nextStep.title}
-                        </h3>
-                        <p className="text-primary-foreground/80 mb-6 max-w-md mx-auto">
-                          {result.nextStep.description}
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                          <Button 
-                            asChild 
-                            className="bg-accent text-accent-foreground hover:bg-accent/90"
-                          >
-                            <a href={nextStepConfig.href} target="_blank" rel="noopener noreferrer">
-                              {nextStepConfig.buttonText}
-                              <ArrowRight className="ml-2 h-4 w-4" />
-                            </a>
-                          </Button>
-                          <Button 
-                            variant="outline" 
-                            onClick={handleReset}
-                            className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
-                          >
-                            Evaluate Another Idea
-                          </Button>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })()}
+              {/* CTA Section */}
+              <Card className="bg-gradient-hero text-primary-foreground">
+                <CardContent className="py-8">
+                  <div className="text-center">
+                    <Heart className="h-12 w-12 mx-auto mb-4 text-accent" />
+                    <h3 className="font-display text-2xl font-bold mb-2">
+                      Ready to Make This Idea Work?
+                    </h3>
+                    <p className="text-primary-foreground/80 mb-6 max-w-md mx-auto">
+                      Get expert guidance tailored to your agency&apos;s specific situation.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                      <Button 
+                        asChild 
+                        className="bg-accent text-accent-foreground hover:bg-accent/90"
+                      >
+                        <a href="https://focuseddrivencompliance.com" target="_blank" rel="noopener noreferrer">
+                          <Phone className="mr-2 h-4 w-4" />
+                          Book a Compliance Strategy Session
+                        </a>
+                      </Button>
+                      <Button 
+                        asChild
+                        variant="outline"
+                        className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+                      >
+                        <a href="/resources">
+                          <Download className="mr-2 h-4 w-4" />
+                          Download Monitoring Checklist
+                        </a>
+                      </Button>
+                    </div>
+                    <div className="mt-4">
+                      <Button 
+                        asChild
+                        variant="link"
+                        className="text-primary-foreground/70 hover:text-primary-foreground"
+                      >
+                        <a href="https://focuseddrivencompliance.com" target="_blank" rel="noopener noreferrer">
+                          <GraduationCap className="mr-2 h-4 w-4" />
+                          View courses that address this gap
+                        </a>
+                      </Button>
+                    </div>
+                    <div className="mt-6 pt-6 border-t border-primary-foreground/20">
+                      <Button 
+                        variant="ghost" 
+                        onClick={handleReset}
+                        className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      >
+                        <ArrowLeft className="mr-2 h-4 w-4" />
+                        Evaluate Another Idea
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           )}
         </div>

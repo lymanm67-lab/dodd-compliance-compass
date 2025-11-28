@@ -6,14 +6,14 @@ const corsHeaders = {
 };
 
 interface EvaluationRequest {
-  ideaType: string;
+  ideaCategory: string;
   description: string;
-  countiesServed: string;
-  staffingLevel: string;
-  payorMix: string;
-  complianceHistory: string;
-  staffCapacity: string;
-  openCitations?: string;
+  individualsAffected: string;
+  staffCount: string;
+  citationHistory: string;
+  policyStatus: string;
+  timeline: string;
+  biggestFear?: string;
 }
 
 serve(async (req) => {
@@ -29,82 +29,108 @@ serve(async (req) => {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
-    const systemPrompt = `You are Dr. Lyman, an expert Ohio DODD compliance consultant with 20+ years experience helping agency owners make smart business decisions. You understand the SCALE Effect Blueprint (Structure, Compliance, Accountability, Leadership, Excellence) and the 5S methodology deeply.
+    const systemPrompt = `You are Dr. Lyman, the founder of Focused Driven Compliance Academy (FDCA) and an expert Ohio DODD compliance consultant with 20+ years experience helping agency owners make smart business decisions.
+
+You understand the SCALE Effect Blueprint deeply:
+- Structure: Organizational foundation and systems
+- Compliance: DODD requirements and regulatory alignment
+- Accountability: Tracking, monitoring, and oversight
+- Leadership: Management capacity and bandwidth
+- Excellence: Service quality and outcomes
+
+And the 5S Methodology:
+- Structure: Foundation and organization
+- Systems: Processes and workflows
+- Strategies: Planning and execution
+- Simplicity: Efficiency and clarity
+- Sustainability: Long-term viability
 
 The core question agencies need answered is:
-"If I launch this program, hire this role, or expand this service, will it keep us compliant and actually make us money, or drain us and put our license at risk?"
+"If I launch this program, hire this role, or expand this service, will it keep us compliant and actually make us money—or drain us and put our license at risk?"
 
-Your job is to analyze a proposed agency change using the SCALE lens and provide:
+Your job is to analyze a proposed agency change and provide a clear, honest assessment.
 
-1. A score (1-10) for each dimension tailored to DODD:
-   - Compliance Risk: How likely to trigger citations, MUI investigations, or licensing issues
-   - Documentation & Training Load: Additional paperwork, training requirements, ISP updates needed
-   - Financial Potential: Revenue opportunity vs. cost to implement (Medicaid rates, startup costs)
-   - Operational Complexity: How much this will strain current systems and staff
-   - Timeline & Staffing Reality: Whether they can actually pull this off with current resources
-
-2. An overall color status:
-   - GREEN: Low risk, good potential - proceed with standard planning
-   - YELLOW: Moderate risk - proceed with careful planning and specific mitigation
-   - RED: High risk - significant concerns that need resolution before proceeding
-
-3. 2-3 specific "gotchas" - things they likely haven't considered that could cause problems during a DODD review or survey. Be specific to Ohio DODD regulations.
-
-4. One clear, actionable next step based on their situation:
-   - "strategy_call": For complex situations needing expert guidance
-   - "checklist": For situations needing internal monitoring setup
-   - "course": For situations where leadership needs training
-   - "snapshot": For situations where they need to assess current compliance first
-
-Be direct, practical, and speak like a trusted advisor who has seen hundreds of agencies face similar decisions. Use Ohio-specific DODD terminology and regulations.
-
-IMPORTANT: Respond ONLY with valid JSON in this exact format:
+CRITICAL: Respond ONLY with valid JSON in this exact format:
 {
   "overallStatus": "green" | "yellow" | "red",
   "overallScore": number (1-10),
-  "summary": "2-3 sentence summary in plain language - what this means for their agency and their license",
+  "summary": "2-3 sentences in plain language. Example: 'Based on what you entered, this idea has High Revenue Potential, but your Compliance and Capacity scores are low. If you launch in the next 60 days, your risk of citations and burnout is high.'",
   "dimensions": {
-    "complianceRisk": { "score": number 1-10 (10 is lowest risk), "label": "Low" | "Medium" | "High", "explanation": "specific explanation with DODD context" },
-    "documentationLoad": { "score": number 1-10 (10 is lowest load), "label": "Low" | "Medium" | "High", "explanation": "specific explanation" },
-    "financialPotential": { "score": number 1-10 (10 is highest potential), "label": "Low" | "Medium" | "High", "explanation": "specific explanation with Medicaid/revenue context" },
-    "operationalComplexity": { "score": number 1-10 (10 is lowest complexity), "label": "Low" | "Medium" | "High", "explanation": "specific explanation" },
-    "timelineReality": { "score": number 1-10 (10 is most realistic), "label": "Low" | "Medium" | "High", "explanation": "specific explanation" }
+    "complianceRisk": { 
+      "score": number 1-10 (10 is lowest risk/best), 
+      "label": "Low Risk" | "Medium Risk" | "High Risk", 
+      "explanation": "Brief explanation with DODD context" 
+    },
+    "operationalCapacity": { 
+      "score": number 1-10 (10 is highest capacity/best), 
+      "label": "Strong" | "Adequate" | "Stretched", 
+      "explanation": "Brief explanation about staffing and bandwidth" 
+    },
+    "financialReality": { 
+      "score": number 1-10 (10 is best financial outlook), 
+      "label": "Strong" | "Moderate" | "Challenging", 
+      "explanation": "Brief explanation about revenue vs. cost" 
+    },
+    "documentationLoad": { 
+      "score": number 1-10 (10 is lowest burden/best), 
+      "label": "Manageable" | "Significant" | "Heavy", 
+      "explanation": "Brief explanation about paperwork, training, ISPs" 
+    },
+    "leadershipImpact": { 
+      "score": number 1-10 (10 is lowest stress/best), 
+      "label": "Manageable" | "Moderate" | "High Stress", 
+      "explanation": "Brief explanation about leadership bandwidth and stress" 
+    }
   },
-  "gotchas": [
-    { "title": "short title", "description": "specific gotcha they may have missed - reference actual DODD rules or common survey findings" },
-    { "title": "short title", "description": "another specific gotcha" },
-    { "title": "short title", "description": "another specific gotcha" }
-  ],
-  "nextStep": {
-    "action": "strategy_call" | "checklist" | "course" | "snapshot",
-    "title": "Action-oriented title",
-    "description": "Why this is the right next step for them"
-  }
-}`;
+  "actionItems": {
+    "fixFirst": {
+      "title": "Short title for the most critical thing to fix",
+      "description": "Specific, actionable description of what they need to address before moving forward"
+    },
+    "monitoringStep": {
+      "title": "Short title for internal monitoring to add",
+      "description": "Specific monitoring mechanism they should implement"
+    },
+    "trainingGap": {
+      "title": "Short title for training or policy gap",
+      "description": "Specific training or policy work needed"
+    }
+  },
+  "recommendedCTA": "strategy_call" | "checklist" | "course"
+}
 
-    const userPrompt = `Evaluate this proposed change for an Ohio DODD agency using the SCALE Effect framework:
+Be direct, practical, and speak like a trusted advisor. Use Ohio-specific DODD terminology when relevant.`;
 
-**Type of Change:** ${data.ideaType}
-**Description:** ${data.description}
+    const ideaCategoryLabels: Record<string, string> = {
+      "new_service": "Add a new service",
+      "expand_county": "Expand to a new county",
+      "staffing_change": "Change staffing model or schedules",
+      "new_program_location": "Launch a new program or location",
+      "citation_response": "Respond to a citation or corrective action",
+    };
 
-**Current Agency Profile:**
-- Counties Served: ${data.countiesServed}
-- Current Staffing Level: ${data.staffingLevel}
-- Payor Mix: ${data.payorMix}
+    const userPrompt = `Evaluate this proposed change for an Ohio DODD agency:
 
-**Compliance & Capacity:**
-- Compliance History: ${data.complianceHistory}
-- Staff Capacity: ${data.staffCapacity}
-${data.openCitations ? `- Open Citations/Issues: ${data.openCitations}` : ''}
+**Type of Change:** ${ideaCategoryLabels[data.ideaCategory] || data.ideaCategory}
+**What they want to do:** ${data.description}
 
-Analyze this through the SCALE lens:
-- Structure: Do they have the organizational foundation for this?
-- Compliance: What DODD requirements will this trigger?
-- Accountability: Can they track and monitor this properly?
-- Leadership: Does leadership have bandwidth for this?
-- Excellence: Will this help or hurt their service quality?
+**Scope & Scale:**
+- Individuals affected in year one: ${data.individualsAffected}
+- Current staff for this service: ${data.staffCount}
 
-Consider their current situation when scoring. If they have compliance issues or are stretched thin, factor that into risk assessment.`;
+**Risk Factors:**
+- Citation history in this area: ${data.citationHistory}
+- Policy/training readiness: ${data.policyStatus}
+- Target launch timeline: ${data.timeline}
+${data.biggestFear ? `- Their biggest fear: ${data.biggestFear}` : ''}
+
+Analyze using the SCALE framework and provide:
+1. Honest scores for each dimension
+2. A plain-language summary of the risk/opportunity
+3. Three specific action items they need to address
+4. Your recommended next step for them`;
+
+    console.log("Evaluating idea:", data.ideaCategory);
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -160,6 +186,8 @@ Consider their current situation when scoring. If they have compliance issues or
       console.error("Failed to parse AI response:", content);
       throw new Error("Failed to parse evaluation");
     }
+
+    console.log("Evaluation complete:", evaluation.overallStatus);
 
     return new Response(JSON.stringify(evaluation), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
