@@ -49,6 +49,33 @@ export type Database = {
           },
         ]
       }
+      certification_types: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_required: boolean | null
+          name: string
+          validity_months: number
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_required?: boolean | null
+          name: string
+          validity_months?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_required?: boolean | null
+          name?: string
+          validity_months?: number
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           agency_name: string
@@ -79,6 +106,105 @@ export type Database = {
           job_title?: string | null
           last_name?: string
           phone?: string | null
+        }
+        Relationships: []
+      }
+      staff_certifications: {
+        Row: {
+          certificate_number: string | null
+          certification_type_id: string
+          created_at: string
+          expiration_date: string
+          id: string
+          issue_date: string
+          issuing_organization: string | null
+          notes: string | null
+          staff_id: string
+          updated_at: string
+        }
+        Insert: {
+          certificate_number?: string | null
+          certification_type_id: string
+          created_at?: string
+          expiration_date: string
+          id?: string
+          issue_date: string
+          issuing_organization?: string | null
+          notes?: string | null
+          staff_id: string
+          updated_at?: string
+        }
+        Update: {
+          certificate_number?: string | null
+          certification_type_id?: string
+          created_at?: string
+          expiration_date?: string
+          id?: string
+          issue_date?: string
+          issuing_organization?: string | null
+          notes?: string | null
+          staff_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_certifications_certification_type_id_fkey"
+            columns: ["certification_type_id"]
+            isOneToOne: false
+            referencedRelation: "certification_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "staff_certifications_staff_id_fkey"
+            columns: ["staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff_members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      staff_members: {
+        Row: {
+          created_at: string
+          email: string | null
+          first_name: string
+          hire_date: string | null
+          id: string
+          last_name: string
+          notes: string | null
+          phone: string | null
+          position: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          first_name: string
+          hire_date?: string | null
+          id?: string
+          last_name: string
+          notes?: string | null
+          phone?: string | null
+          position?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          first_name?: string
+          hire_date?: string | null
+          id?: string
+          last_name?: string
+          notes?: string | null
+          phone?: string | null
+          position?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
