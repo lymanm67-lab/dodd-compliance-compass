@@ -160,6 +160,17 @@ export default function TrainingPage() {
             </div>
           </div>
 
+          {/* Risk Framing Note */}
+          <Card className="mb-6 bg-navy/5 border-navy/20">
+            <CardContent className="py-4">
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">Why this matters:</strong> Expired training doesn't just mean 
+                a checkbox is missing — it's a citation waiting to happen, a liability risk, and potential burnout 
+                for staff covering gaps. Current training protects your individuals, your staff, and your agency.
+              </p>
+            </CardContent>
+          </Card>
+
           {/* Search */}
           <div className="relative mb-6">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />

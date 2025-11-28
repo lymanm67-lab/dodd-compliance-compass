@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { cn } from "@/lib/utils";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
@@ -86,12 +87,19 @@ export default function CommandDashboard() {
     { href: "/decisions", label: "Evaluate Idea", icon: Lightbulb, color: "bg-gold" },
   ];
 
+  // Risk assessment summary
+  const riskLevel = trainingStats.expired > 0 || sitePrepStats.percentage < 50 
+    ? "high" 
+    : trainingStats.expiringSoon > 2 || sitePrepStats.percentage < 80 
+    ? "medium" 
+    : "low";
+
   return (
     <Layout>
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
           {/* Header */}
-          <div className="mb-8">
+          <div className="mb-6">
             <h1 className="text-3xl font-display font-bold text-foreground">
               Compliance Command Center
             </h1>
@@ -99,6 +107,52 @@ export default function CommandDashboard() {
               {format(new Date(), "EEEE, MMMM d, yyyy")}
             </p>
           </div>
+
+          {/* Risk/Opportunity Snapshot */}
+          <Card className={cn(
+            "mb-6 border-2",
+            riskLevel === "high" ? "bg-traffic-red/5 border-traffic-red/30" :
+            riskLevel === "medium" ? "bg-traffic-yellow/5 border-traffic-yellow/30" :
+            "bg-traffic-green/5 border-traffic-green/30"
+          )}>
+            <CardContent className="py-4">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className={cn(
+                  "w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0",
+                  riskLevel === "high" ? "bg-traffic-red/20" :
+                  riskLevel === "medium" ? "bg-traffic-yellow/20" :
+                  "bg-traffic-green/20"
+                )}>
+                  {riskLevel === "high" ? (
+                    <AlertTriangle className="h-6 w-6 text-traffic-red" />
+                  ) : riskLevel === "medium" ? (
+                    <Clock className="h-6 w-6 text-traffic-yellow" />
+                  ) : (
+                    <CheckCircle2 className="h-6 w-6 text-traffic-green" />
+                  )}
+                </div>
+                <div className="flex-1">
+                  <h3 className={cn(
+                    "font-semibold",
+                    riskLevel === "high" ? "text-traffic-red" :
+                    riskLevel === "medium" ? "text-traffic-yellow" :
+                    "text-traffic-green"
+                  )}>
+                    {riskLevel === "high" ? "Action Required: Elevated Risk" :
+                     riskLevel === "medium" ? "Attention Needed: Moderate Risk" :
+                     "Looking Good: Low Risk"}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {riskLevel === "high" 
+                      ? "Current gaps could lead to citations, financial penalties, or staff burnout. Address red items first."
+                      : riskLevel === "medium"
+                      ? "Some areas need attention to maintain compliance and quality of care. Review yellow items."
+                      : "Your compliance posture supports quality care and reduces survey risk. Keep up the good work!"}
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Quick Actions */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
