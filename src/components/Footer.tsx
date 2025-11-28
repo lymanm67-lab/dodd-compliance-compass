@@ -20,8 +20,11 @@ export function Footer() {
                 </span>
               </div>
             </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-sm text-muted-foreground leading-relaxed mb-3">
               Helping Ohio DODD agencies stay audit-ready without the guesswork.
+            </p>
+            <p className="text-xs text-accent font-medium">
+              We <span className="font-bold">SERVE</span> — Stewardship • Excellence • Respect • Vision • Empowerment
             </p>
           </div>
 

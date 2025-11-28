@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { CoreValuesSection } from "@/components/CoreValuesSection";
 import { 
   ClipboardCheck, 
   LayoutDashboard, 
@@ -225,6 +226,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* Core Values Section */}
+        <CoreValuesSection />
 
         {/* CTA Section */}
         <section className="py-16 px-4 bg-primary text-primary-foreground">
