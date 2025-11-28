@@ -1,16 +1,24 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { Slider } from "@/components/ui/slider";
 import { Link } from "react-router-dom";
-import { Check, Star, Zap, Crown, ArrowRight, X, Minus } from "lucide-react";
-import { motion } from "framer-motion";
+import { Check, Star, Zap, Crown, ArrowRight, X, Calculator, TrendingUp, Clock, DollarSign, Award } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import bestOfBestAward from "@/assets/best-of-best-award.png";
+
+interface PlanPricing {
+  monthly: number | string;
+  annual: number | string;
+}
 
 const plans = [
   {
     name: "Snapshot",
     description: "Self-service compliance check-in",
-    price: "Free",
-    priceDetail: "Always free",
+    pricing: { monthly: "Free", annual: "Free" } as PlanPricing,
     icon: Zap,
     featured: false,
     features: [
@@ -27,8 +35,7 @@ const plans = [
   {
     name: "Pro Tools",
     description: "For agencies serious about compliance",
-    price: "$49",
-    priceDetail: "per month",
+    pricing: { monthly: 49, annual: 39 } as PlanPricing,
     icon: Star,
     featured: true,
     features: [
@@ -48,8 +55,7 @@ const plans = [
   {
     name: "Enterprise",
     description: "Full compliance partnership",
-    price: "Custom",
-    priceDetail: "Contact us",
+    pricing: { monthly: "Custom", annual: "Custom" } as PlanPricing,
     icon: Crown,
     featured: false,
     features: [
@@ -160,7 +166,140 @@ function FeatureValue({ value }: { value: boolean | string }) {
   return <span className="text-sm font-medium text-foreground">{value}</span>;
 }
 
+function ROICalculator() {
+  const [staffCount, setStaffCount] = useState([10]);
+  const [hoursPerWeek, setHoursPerWeek] = useState([5]);
+  
+  const hourlyRate = 25; // Average admin hourly rate
+  const weeksPerYear = 52;
+  const toolCostPerMonth = 49;
+  const timeSavingsPercent = 0.6; // 60% time savings
+  
+  const currentAnnualCost = staffCount[0] * hoursPerWeek[0] * hourlyRate * weeksPerYear;
+  const savedHours = staffCount[0] * hoursPerWeek[0] * weeksPerYear * timeSavingsPercent;
+  const savedMoney = savedHours * hourlyRate;
+  const toolCostAnnual = toolCostPerMonth * 12;
+  const netSavings = savedMoney - toolCostAnnual;
+  const roi = ((netSavings / toolCostAnnual) * 100).toFixed(0);
+
+  return (
+    <motion.div
+      className="mt-16 bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-8 md:p-12"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+    >
+      <div className="grid lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <Calculator className="h-4 w-4" />
+            ROI CALCULATOR
+          </div>
+          <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
+            See Your Potential Savings
+          </h3>
+          <p className="text-muted-foreground mb-8">
+            Adjust the sliders to estimate how much time and money you could save with our compliance tools.
+          </p>
+          
+          <div className="space-y-8">
+            <div>
+              <div className="flex justify-between mb-3">
+                <label className="text-sm font-medium text-foreground">Staff members doing compliance work</label>
+                <span className="text-sm font-bold text-primary">{staffCount[0]} staff</span>
+              </div>
+              <Slider
+                value={staffCount}
+                onValueChange={setStaffCount}
+                min={1}
+                max={50}
+                step={1}
+                className="w-full"
+              />
+            </div>
+            
+            <div>
+              <div className="flex justify-between mb-3">
+                <label className="text-sm font-medium text-foreground">Hours per week on compliance admin</label>
+                <span className="text-sm font-bold text-primary">{hoursPerWeek[0]} hours</span>
+              </div>
+              <Slider
+                value={hoursPerWeek}
+                onValueChange={setHoursPerWeek}
+                min={1}
+                max={20}
+                step={1}
+                className="w-full"
+              />
+            </div>
+          </div>
+        </div>
+        
+        <div className="grid grid-cols-2 gap-4">
+          <motion.div 
+            className="bg-card rounded-xl p-6 border border-border/50"
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Clock className="h-8 w-8 text-primary mb-3" />
+            <p className="text-3xl font-display font-bold text-foreground">
+              {savedHours.toLocaleString()}
+            </p>
+            <p className="text-sm text-muted-foreground">Hours saved per year</p>
+          </motion.div>
+          
+          <motion.div 
+            className="bg-card rounded-xl p-6 border border-border/50"
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.2 }}
+          >
+            <DollarSign className="h-8 w-8 text-accent mb-3" />
+            <p className="text-3xl font-display font-bold text-foreground">
+              ${savedMoney.toLocaleString()}
+            </p>
+            <p className="text-sm text-muted-foreground">Labor cost savings</p>
+          </motion.div>
+          
+          <motion.div 
+            className="bg-card rounded-xl p-6 border border-border/50"
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.2 }}
+          >
+            <TrendingUp className="h-8 w-8 text-[hsl(var(--traffic-green))] mb-3" />
+            <p className="text-3xl font-display font-bold text-[hsl(var(--traffic-green))]">
+              ${netSavings.toLocaleString()}
+            </p>
+            <p className="text-sm text-muted-foreground">Net annual savings</p>
+          </motion.div>
+          
+          <motion.div 
+            className="bg-gradient-hero rounded-xl p-6"
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Award className="h-8 w-8 text-accent mb-3" />
+            <p className="text-3xl font-display font-bold text-primary-foreground">
+              {roi}%
+            </p>
+            <p className="text-sm text-primary-foreground/80">Return on investment</p>
+          </motion.div>
+        </div>
+      </div>
+      
+      <div className="mt-8 pt-6 border-t border-border/30 text-center">
+        <p className="text-sm text-muted-foreground">
+          *Calculations based on ${hourlyRate}/hour average admin rate and 60% time savings from automated compliance tracking.
+          Actual results may vary based on agency size and current processes.
+        </p>
+      </div>
+    </motion.div>
+  );
+}
+
 export function PricingSection() {
+  const [isAnnual, setIsAnnual] = useState(false);
+  
   const scrollToContact = (e: React.MouseEvent, link: string) => {
     if (link === "#contact") {
       e.preventDefault();
@@ -169,6 +308,26 @@ export function PricingSection() {
         contactSection.scrollIntoView({ behavior: "smooth" });
       }
     }
+  };
+
+  const getPrice = (pricing: PlanPricing) => {
+    const price = isAnnual ? pricing.annual : pricing.monthly;
+    if (typeof price === "string") return price;
+    return `$${price}`;
+  };
+
+  const getPriceDetail = (pricing: PlanPricing) => {
+    if (typeof pricing.monthly === "string") {
+      return pricing.monthly === "Free" ? "Always free" : "Contact us";
+    }
+    return isAnnual ? "per month, billed annually" : "per month";
+  };
+
+  const getAnnualSavings = (pricing: PlanPricing) => {
+    if (typeof pricing.monthly === "number" && typeof pricing.annual === "number") {
+      return (pricing.monthly - pricing.annual) * 12;
+    }
+    return 0;
   };
 
   return (
@@ -188,9 +347,45 @@ export function PricingSection() {
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
             Simple, Transparent Pricing
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
             Choose the plan that fits your agency. Start free and upgrade when you're ready.
           </p>
+          
+          {/* Pricing Toggle */}
+          <motion.div 
+            className="inline-flex items-center gap-4 bg-muted/50 rounded-full p-2"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+          >
+            <span className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              !isAnnual ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
+            }`}>
+              Monthly
+            </span>
+            <Switch
+              checked={isAnnual}
+              onCheckedChange={setIsAnnual}
+              className="data-[state=checked]:bg-primary"
+            />
+            <span className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              isAnnual ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
+            }`}>
+              Annual
+            </span>
+            <AnimatePresence>
+              {isAnnual && (
+                <motion.span
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -10 }}
+                  className="ml-2 px-3 py-1 bg-accent text-accent-foreground text-xs font-bold rounded-full"
+                >
+                  Save 20%
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </motion.div>
         </motion.div>
 
         <motion.div 
@@ -221,7 +416,7 @@ export function PricingSection() {
                     className="absolute top-0 right-0 left-0"
                     initial={{ opacity: 0, scale: 0 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.5, type: "spring" }}
+                    transition={{ delay: 0.5, type: "spring" as const }}
                   >
                     <Badge className="absolute top-4 right-4 bg-accent text-accent-foreground">
                       Most Popular
@@ -245,8 +440,30 @@ export function PricingSection() {
                   <CardDescription>{plan.description}</CardDescription>
                   
                   <div className="mt-4">
-                    <span className="text-4xl font-display font-bold text-foreground">{plan.price}</span>
-                    <span className="text-muted-foreground ml-2">{plan.priceDetail}</span>
+                    <AnimatePresence mode="wait">
+                      <motion.span 
+                        key={`${plan.name}-${isAnnual}`}
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 10 }}
+                        className="text-4xl font-display font-bold text-foreground"
+                      >
+                        {getPrice(plan.pricing)}
+                      </motion.span>
+                    </AnimatePresence>
+                    <span className="text-muted-foreground ml-2 text-sm">
+                      {getPriceDetail(plan.pricing)}
+                    </span>
+                    
+                    {isAnnual && getAnnualSavings(plan.pricing) > 0 && (
+                      <motion.p
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        className="text-sm text-[hsl(var(--traffic-green))] font-medium mt-1"
+                      >
+                        Save ${getAnnualSavings(plan.pricing)}/year
+                      </motion.p>
+                    )}
                   </div>
                 </CardHeader>
                 
@@ -286,9 +503,30 @@ export function PricingSection() {
           ))}
         </motion.div>
 
+        {/* Award Badge */}
+        <motion.div 
+          className="flex justify-center mt-10"
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.3 }}
+        >
+          <div className="flex items-center gap-4 bg-card border border-border/50 rounded-xl px-6 py-4">
+            <img 
+              src={bestOfBestAward} 
+              alt="Best of Best Review Winner 2024" 
+              className="h-16 w-16 object-contain"
+            />
+            <div>
+              <p className="font-semibold text-foreground">Award-Winning Platform</p>
+              <p className="text-sm text-muted-foreground">Best of Best Review Winner 2024</p>
+            </div>
+          </div>
+        </motion.div>
+
         {/* Bottom Note */}
         <motion.div 
-          className="mt-12 text-center"
+          className="mt-8 text-center"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -307,6 +545,9 @@ export function PricingSection() {
             </a>
           </p>
         </motion.div>
+
+        {/* ROI Calculator */}
+        <ROICalculator />
 
         {/* Feature Comparison Table */}
         <motion.div
@@ -341,7 +582,9 @@ export function PricingSection() {
                     <div className="flex flex-col items-center gap-1">
                       <Star className="h-5 w-5 text-primary" />
                       <span className="font-semibold text-foreground">Pro Tools</span>
-                      <span className="text-sm text-primary font-medium">$49/mo</span>
+                      <span className="text-sm text-primary font-medium">
+                        {isAnnual ? "$39/mo" : "$49/mo"}
+                      </span>
                     </div>
                   </th>
                   <th className="text-center py-4 px-4 min-w-[120px]">
