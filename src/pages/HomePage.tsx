@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { CoreValuesSection } from "@/components/CoreValuesSection";
 import { FAQSection } from "@/components/FAQSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { SurveyResultsSection } from "@/components/SurveyResultsSection";
 import { PricingSection } from "@/components/PricingSection";
 import { ContactSection } from "@/components/ContactSection";
 import { 
@@ -490,6 +491,9 @@ export default function HomePage() {
 
         {/* Testimonials Section */}
         <TestimonialsSection />
+
+        {/* Survey Results Section */}
+        <SurveyResultsSection />
 
         {/* Pricing Section */}
         <PricingSection />
