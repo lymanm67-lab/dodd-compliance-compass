@@ -10,7 +10,7 @@ import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, ArrowLeft, Mail } from "lucide-react";
-import fdcLogo from "@/assets/fdc-logo.png";
+import fdcLogo from "@/assets/fdc-app-logo.png";
 
 export default function AuthPage() {
   const navigate = useNavigate();
