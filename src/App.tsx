@@ -12,6 +12,7 @@ import ResourcesPage from "./pages/ResourcesPage";
 import IdeaEvaluatorPage from "./pages/IdeaEvaluatorPage";
 import AdminPage from "./pages/AdminPage";
 import AdminAuth from "./pages/AdminAuth";
+import ResetPassword from "./pages/ResetPassword";
 import Index from "./pages/Index";
 import Assessment from "./pages/Assessment";
 import Results from "./pages/Results";
@@ -36,6 +37,7 @@ const App = () => (
             
             {/* Admin routes */}
             <Route path="/admin/auth" element={<AdminAuth />} />
+            <Route path="/admin/reset-password" element={<ResetPassword />} />
             <Route 
               path="/admin" 
               element={

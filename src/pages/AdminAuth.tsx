@@ -9,7 +9,7 @@ import { Footer } from "@/components/Footer";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { z } from "zod";
-import { Lock, Mail, ArrowRight, Loader2 } from "lucide-react";
+import { Lock, Mail, ArrowRight, Loader2, ArrowLeft, CheckCircle } from "lucide-react";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address"),
@@ -18,11 +18,13 @@ const loginSchema = z.object({
 
 export default function AdminAuth() {
   const navigate = useNavigate();
-  const { user, isAdmin, loading, signIn, signUp } = useAuth();
+  const { user, isAdmin, loading, signIn, signUp, resetPassword } = useAuth();
   const [isLogin, setIsLogin] = useState(true);
+  const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
   useEffect(() => {
@@ -31,21 +33,47 @@ export default function AdminAuth() {
     }
   }, [user, isAdmin, loading, navigate]);
 
-  const validateForm = () => {
+  const validateForm = (emailOnly = false) => {
     try {
-      loginSchema.parse({ email, password });
+      if (emailOnly) {
+        z.string().trim().email("Please enter a valid email address").parse(email);
+      } else {
+        loginSchema.parse({ email, password });
+      }
       setErrors({});
       return true;
     } catch (err) {
       if (err instanceof z.ZodError) {
         const fieldErrors: { email?: string; password?: string } = {};
         err.errors.forEach((error) => {
-          if (error.path[0] === "email") fieldErrors.email = error.message;
+          if (error.path[0] === "email" || error.path.length === 0) fieldErrors.email = error.message;
           if (error.path[0] === "password") fieldErrors.password = error.message;
         });
         setErrors(fieldErrors);
       }
       return false;
+    }
+  };
+
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!validateForm(true)) return;
+    
+    setSubmitting(true);
+
+    try {
+      const { error } = await resetPassword(email);
+      
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
+
+      setResetSent(true);
+      toast.success("Password reset email sent! Check your inbox.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -136,6 +164,120 @@ export default function AdminAuth() {
     );
   }
 
+  // Forgot Password - Reset Sent Confirmation
+  if (isForgotPassword && resetSent) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        <main className="flex-grow flex items-center justify-center py-16 px-4">
+          <Card className="max-w-md w-full">
+            <CardContent className="pt-8 pb-8 text-center">
+              <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
+                <CheckCircle className="h-8 w-8 text-green-600" />
+              </div>
+              <h2 className="font-display text-2xl font-bold text-foreground mb-3">
+                Check Your Email
+              </h2>
+              <p className="text-muted-foreground mb-6">
+                We've sent a password reset link to <strong>{email}</strong>. 
+                Click the link in the email to reset your password.
+              </p>
+              <Button 
+                variant="outline" 
+                onClick={() => {
+                  setIsForgotPassword(false);
+                  setResetSent(false);
+                  setEmail("");
+                }}
+              >
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back to Login
+              </Button>
+            </CardContent>
+          </Card>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  // Forgot Password Form
+  if (isForgotPassword) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        
+        <main className="flex-grow flex items-center justify-center py-16 px-4">
+          <Card className="max-w-md w-full">
+            <CardHeader className="text-center">
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                <Mail className="h-7 w-7 text-primary" />
+              </div>
+              <CardTitle className="font-display text-2xl">
+                Forgot Password
+              </CardTitle>
+              <CardDescription>
+                Enter your email address and we'll send you a link to reset your password
+              </CardDescription>
+            </CardHeader>
+            
+            <CardContent>
+              <form onSubmit={handleForgotPassword} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="admin@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className={`pl-10 ${errors.email ? "border-destructive" : ""}`}
+                      disabled={submitting}
+                    />
+                  </div>
+                  {errors.email && (
+                    <p className="text-sm text-destructive">{errors.email}</p>
+                  )}
+                </div>
+                
+                <Button 
+                  type="submit" 
+                  className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+                  disabled={submitting}
+                >
+                  {submitting ? (
+                    <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                  ) : null}
+                  Send Reset Link
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </form>
+              
+              <div className="mt-6 text-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsForgotPassword(false);
+                    setErrors({});
+                  }}
+                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                  disabled={submitting}
+                >
+                  <ArrowLeft className="inline mr-1 h-3 w-3" />
+                  Back to Login
+                </button>
+              </div>
+            </CardContent>
+          </Card>
+        </main>
+
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
@@ -178,7 +320,21 @@ export default function AdminAuth() {
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="password">Password</Label>
+                  {isLogin && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsForgotPassword(true);
+                        setErrors({});
+                      }}
+                      className="text-xs text-accent hover:underline"
+                    >
+                      Forgot password?
+                    </button>
+                  )}
+                </div>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
