@@ -44,6 +44,7 @@ import Assessment from "./pages/Assessment";
 import Results from "./pages/Results";
 import NotFound from "./pages/NotFound";
 import TeamsPage from "./pages/TeamsPage";
+import OnboardingPage from "./pages/OnboardingPage";
 
 const queryClient = new QueryClient();
 
@@ -104,6 +105,7 @@ const App = () => (
               <Route path="/results" element={<Results />} />
               <Route path="/scale" element={<Index />} />
               <Route path="/teams" element={<TeamsPage />} />
+              <Route path="/get-started" element={<OnboardingPage />} />
               
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />

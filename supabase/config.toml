@@ -26,3 +26,9 @@ verify_jwt = false
 
 [functions.custom-auth-email]
 verify_jwt = false
+
+[functions.push-notifications]
+verify_jwt = false
+
+[functions.certification-reminders]
+verify_jwt = false
