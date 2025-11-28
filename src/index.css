@@ -2,43 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
-/* Sacred Greeks Life - Royal Purple, Gold, Marble Design System */
+/* Royal Blue, Black, White with Gray Accents Design System */
 
 @layer base {
   :root {
-    --background: 30 20% 98%;
-    --foreground: 270 50% 15%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
 
-    --card: 30 30% 99%;
-    --card-foreground: 270 50% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
 
-    --popover: 30 30% 99%;
-    --popover-foreground: 270 50% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
 
-    /* Royal Purple primary */
-    --primary: 270 60% 35%;
-    --primary-foreground: 30 30% 98%;
+    /* Royal Blue primary */
+    --primary: 225 73% 45%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Warm marble secondary */
-    --secondary: 30 25% 95%;
-    --secondary-foreground: 270 50% 15%;
+    /* Light gray secondary */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 0 0% 8%;
 
-    /* Muted purple tones */
-    --muted: 270 15% 92%;
-    --muted-foreground: 270 20% 45%;
+    /* Gray muted tones */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
 
-    /* Gold accent */
-    --accent: 43 85% 48%;
-    --accent-foreground: 270 50% 15%;
+    /* Royal Blue accent */
+    --accent: 225 73% 45%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 270 15% 88%;
-    --input: 270 15% 88%;
-    --ring: 270 60% 35%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 225 73% 45%;
 
     --radius: 0.75rem;
 
@@ -47,92 +47,93 @@
     --traffic-yellow: 43 96% 56%;
     --traffic-red: 0 72% 51%;
 
-    /* Extended purple palette */
-    --purple-50: 270 40% 98%;
-    --purple-100: 270 35% 94%;
-    --purple-200: 270 30% 88%;
-    --purple-300: 270 30% 75%;
-    --purple-400: 270 40% 55%;
-    --purple-500: 270 50% 45%;
-    --purple-600: 270 55% 38%;
-    --purple-700: 270 60% 35%;
-    --purple-800: 270 65% 28%;
-    --purple-900: 270 70% 20%;
+    /* Extended blue palette */
+    --blue-50: 225 100% 97%;
+    --blue-100: 225 95% 93%;
+    --blue-200: 225 90% 85%;
+    --blue-300: 225 85% 72%;
+    --blue-400: 225 78% 58%;
+    --blue-500: 225 73% 45%;
+    --blue-600: 225 75% 38%;
+    --blue-700: 225 78% 32%;
+    --blue-800: 225 80% 25%;
+    --blue-900: 225 85% 18%;
 
-    /* Gold palette */
-    --gold-50: 43 100% 97%;
-    --gold-100: 43 95% 90%;
-    --gold-200: 43 90% 78%;
-    --gold-300: 43 88% 65%;
-    --gold-400: 43 85% 48%;
-    --gold-500: 43 90% 40%;
+    /* Gray palette */
+    --gray-50: 220 14% 98%;
+    --gray-100: 220 14% 96%;
+    --gray-200: 220 13% 91%;
+    --gray-300: 220 11% 82%;
+    --gray-400: 220 9% 64%;
+    --gray-500: 220 9% 46%;
+    --gray-600: 220 10% 38%;
+    --gray-700: 220 11% 28%;
+    --gray-800: 220 14% 18%;
+    --gray-900: 220 18% 10%;
 
-    /* Navy for dark elements */
-    --navy-700: 220 60% 20%;
-    --navy-800: 220 65% 15%;
-    --navy-900: 220 70% 10%;
+    /* Gold for highlights */
+    --gold-400: 43 90% 50%;
+    --gold-500: 43 92% 42%;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(270 60% 35%) 0%, hsl(270 50% 45%) 50%, hsl(270 55% 38%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(43 85% 48%) 0%, hsl(43 80% 40%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(30 30% 99%) 0%, hsl(30 20% 96%) 100%);
-    --gradient-greek: linear-gradient(135deg, hsl(270 60% 35%) 0%, hsl(220 60% 30%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(225 73% 45%) 0%, hsl(225 78% 32%) 100%);
+    --gradient-dark: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(220 18% 15%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 14% 98%) 100%);
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(270 60% 35% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(270 60% 35% / 0.1), 0 2px 4px -2px hsl(270 60% 35% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(270 60% 35% / 0.1), 0 4px 6px -4px hsl(270 60% 35% / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(270 60% 35% / 0.1), 0 8px 10px -6px hsl(270 60% 35% / 0.1);
-    --shadow-gold: 0 4px 14px 0 hsl(43 85% 48% / 0.35);
-    --shadow-purple: 0 4px 14px 0 hsl(270 60% 35% / 0.25);
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -4px hsl(0 0% 0% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.1), 0 8px 10px -6px hsl(0 0% 0% / 0.1);
+    --shadow-blue: 0 4px 14px 0 hsl(225 73% 45% / 0.25);
 
-    --sidebar-background: 270 60% 35%;
-    --sidebar-foreground: 30 30% 98%;
-    --sidebar-primary: 43 85% 48%;
-    --sidebar-primary-foreground: 270 50% 15%;
-    --sidebar-accent: 270 50% 45%;
-    --sidebar-accent-foreground: 30 30% 98%;
-    --sidebar-border: 270 50% 45%;
-    --sidebar-ring: 43 85% 48%;
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 225 73% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 14% 18%;
+    --sidebar-ring: 225 73% 45%;
   }
 
   .dark {
-    --background: 270 50% 6%;
-    --foreground: 30 20% 96%;
+    --background: 220 18% 6%;
+    --foreground: 220 14% 96%;
 
-    --card: 270 45% 10%;
-    --card-foreground: 30 20% 96%;
+    --card: 220 18% 10%;
+    --card-foreground: 220 14% 96%;
 
-    --popover: 270 45% 10%;
-    --popover-foreground: 30 20% 96%;
+    --popover: 220 18% 10%;
+    --popover-foreground: 220 14% 96%;
 
-    --primary: 43 85% 48%;
-    --primary-foreground: 270 50% 15%;
+    --primary: 225 73% 55%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 270 40% 15%;
-    --secondary-foreground: 30 20% 96%;
+    --secondary: 220 14% 15%;
+    --secondary-foreground: 220 14% 96%;
 
-    --muted: 270 40% 15%;
-    --muted-foreground: 270 15% 60%;
+    --muted: 220 14% 15%;
+    --muted-foreground: 220 9% 60%;
 
-    --accent: 43 85% 48%;
-    --accent-foreground: 270 50% 15%;
+    --accent: 225 73% 55%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 30 20% 96%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 220 14% 96%;
 
-    --border: 270 40% 20%;
-    --input: 270 40% 20%;
-    --ring: 43 85% 48%;
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 225 73% 55%;
 
-    --sidebar-background: 270 55% 8%;
-    --sidebar-foreground: 30 20% 96%;
-    --sidebar-primary: 43 85% 48%;
-    --sidebar-primary-foreground: 270 50% 15%;
-    --sidebar-accent: 270 45% 15%;
-    --sidebar-accent-foreground: 30 20% 96%;
-    --sidebar-border: 270 40% 18%;
-    --sidebar-ring: 43 85% 48%;
+    --sidebar-background: 220 18% 4%;
+    --sidebar-foreground: 220 14% 96%;
+    --sidebar-primary: 225 73% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 12%;
+    --sidebar-accent-foreground: 220 14% 96%;
+    --sidebar-border: 220 14% 15%;
+    --sidebar-ring: 225 73% 55%;
   }
 }
 
@@ -153,22 +154,22 @@
 
 @layer utilities {
   .font-display {
-    font-family: 'Cinzel', serif;
+    font-family: 'Montserrat', sans-serif;
   }
 
   .font-sans {
     font-family: 'Inter', system-ui, sans-serif;
   }
 
-  .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(43 85% 48%) 0%, hsl(43 80% 40%) 100%);
+  .text-gradient-blue {
+    background: linear-gradient(135deg, hsl(225 73% 45%) 0%, hsl(225 78% 58%) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .text-gradient-purple {
-    background: linear-gradient(135deg, hsl(270 60% 35%) 0%, hsl(270 50% 55%) 100%);
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(43 90% 50%) 0%, hsl(43 85% 42%) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -178,31 +179,12 @@
     background: var(--gradient-hero);
   }
 
-  .bg-gradient-gold {
-    background: var(--gradient-gold);
+  .bg-gradient-dark {
+    background: var(--gradient-dark);
   }
 
-  .bg-gradient-greek {
-    background: var(--gradient-greek);
-  }
-
-  .shadow-gold {
-    box-shadow: var(--shadow-gold);
-  }
-
-  .shadow-purple {
-    box-shadow: var(--shadow-purple);
-  }
-
-  /* Greek pattern decorative border */
-  .greek-border {
-    border-image: repeating-linear-gradient(
-      90deg,
-      hsl(43 85% 48%) 0px,
-      hsl(43 85% 48%) 10px,
-      transparent 10px,
-      transparent 20px
-    ) 1;
+  .shadow-blue {
+    box-shadow: var(--shadow-blue);
   }
 
   .animate-fade-up {
@@ -217,8 +199,8 @@
     animation: scale-in 0.3s ease-out forwards;
   }
 
-  .animate-shimmer {
-    animation: shimmer 2s linear infinite;
+  .animate-slide-in-right {
+    animation: slide-in-right 0.4s ease-out forwards;
   }
 
   @keyframes fade-up {
@@ -252,12 +234,14 @@
     }
   }
 
-  @keyframes shimmer {
-    0% {
-      background-position: -200% 0;
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
     }
-    100% {
-      background-position: 200% 0;
+    to {
+      opacity: 1;
+      transform: translateX(0);
     }
   }
 
