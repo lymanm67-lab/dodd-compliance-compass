@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog,
@@ -11,9 +13,49 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { Calendar, Loader2, Phone, Mail, Building2 } from "lucide-react";
+
+const consultationSchema = z.object({
+  name: z
+    .string()
+    .min(1, "Name is required")
+    .max(100, "Name must be less than 100 characters")
+    .trim(),
+  email: z
+    .string()
+    .min(1, "Email is required")
+    .max(255, "Email must be less than 255 characters")
+    .email("Please enter a valid email address")
+    .trim(),
+  phone: z
+    .string()
+    .max(20, "Phone must be less than 20 characters")
+    .regex(/^[\d\s\-\(\)\+]*$/, "Please enter a valid phone number")
+    .optional()
+    .or(z.literal("")),
+  agencyName: z
+    .string()
+    .max(200, "Agency name must be less than 200 characters")
+    .optional()
+    .or(z.literal("")),
+  message: z
+    .string()
+    .min(1, "Message is required")
+    .max(5000, "Message must be less than 5000 characters")
+    .trim(),
+});
+
+type ConsultationFormData = z.infer<typeof consultationSchema>;
 
 interface ConsultationFormProps {
   variant?: "default" | "hero";
@@ -22,31 +64,24 @@ interface ConsultationFormProps {
 export function ConsultationForm({ variant = "default" }: ConsultationFormProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    agencyName: "",
-    message: "",
+
+  const form = useForm<ConsultationFormData>({
+    resolver: zodResolver(consultationSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      agencyName: "",
+      message: "",
+    },
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!formData.name || !formData.email || !formData.message) {
-      toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields.",
-        variant: "destructive",
-      });
-      return;
-    }
-
+  const onSubmit = async (data: ConsultationFormData) => {
     setIsSubmitting(true);
 
     try {
       const { error } = await supabase.functions.invoke("consultation-request", {
-        body: formData,
+        body: data,
       });
 
       if (error) throw error;
@@ -57,12 +92,12 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
       });
       
       setIsOpen(false);
-      setFormData({ name: "", email: "", phone: "", agencyName: "", message: "" });
-    } catch (error: any) {
-      console.error("Consultation request error:", error);
+      form.reset();
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to send request. Please try again.";
       toast({
         title: "Error",
-        description: error.message || "Failed to send request. Please try again.",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
@@ -90,103 +125,134 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4 mt-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">Name *</Label>
-              <Input
-                id="name"
-                value={formData.name}
-                onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                placeholder="Your name"
-                required
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 mt-4">
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Name *</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Your name" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email *</FormLabel>
+                    <FormControl>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input 
+                          type="email" 
+                          placeholder="you@agency.com" 
+                          className="pl-10" 
+                          {...field} 
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email *</Label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                  placeholder="you@agency.com"
-                  className="pl-10"
-                  required
-                />
-              </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="phone"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Phone</FormLabel>
+                    <FormControl>
+                      <div className="relative">
+                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input 
+                          type="tel" 
+                          placeholder="(555) 123-4567" 
+                          className="pl-10" 
+                          {...field} 
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="agencyName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Agency Name</FormLabel>
+                    <FormControl>
+                      <div className="relative">
+                        <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input 
+                          placeholder="Your agency" 
+                          className="pl-10" 
+                          {...field} 
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </div>
-          </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="phone">Phone</Label>
-              <div className="relative">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="phone"
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                  placeholder="(555) 123-4567"
-                  className="pl-10"
-                />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="agency">Agency Name</Label>
-              <div className="relative">
-                <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="agency"
-                  value={formData.agencyName}
-                  onChange={(e) => setFormData(prev => ({ ...prev, agencyName: e.target.value }))}
-                  placeholder="Your agency"
-                  className="pl-10"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="message">How can we help? *</Label>
-            <Textarea
-              id="message"
-              value={formData.message}
-              onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
-              placeholder="Tell us about your compliance needs, upcoming surveys, or areas where you'd like support..."
-              rows={4}
-              required
-            />
-          </div>
-
-          <div className="bg-muted/50 p-4 rounded-lg text-sm text-muted-foreground">
-            <p>
-              <strong>What to expect:</strong> A compliance advisor will review your request and reach out to schedule a call or provide initial guidance via email.
-            </p>
-          </div>
-
-          <div className="flex justify-end gap-3">
-            <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              variant="default"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  Sending...
-                </>
-              ) : (
-                "Send Request"
+            <FormField
+              control={form.control}
+              name="message"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>How can we help? *</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      placeholder="Tell us about your compliance needs, upcoming surveys, or areas where you'd like support..."
+                      rows={4}
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
               )}
-            </Button>
-          </div>
-        </form>
+            />
+
+            <div className="bg-muted/50 p-4 rounded-lg text-sm text-muted-foreground">
+              <p>
+                <strong>What to expect:</strong> A compliance advisor will review your request and reach out to schedule a call or provide initial guidance via email.
+              </p>
+            </div>
+
+            <div className="flex justify-end gap-3">
+              <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>
+                Cancel
+              </Button>
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                variant="default"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    Sending...
+                  </>
+                ) : (
+                  "Send Request"
+                )}
+              </Button>
+            </div>
+          </form>
+        </Form>
       </DialogContent>
     </Dialog>
   );

@@ -3,6 +3,17 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
+// HTML escape function to prevent XSS in emails
+function escapeHtml(unsafe: string | number | undefined | null): string {
+  if (unsafe === undefined || unsafe === null) return "";
+  return String(unsafe)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 async function sendEmail(to: string, subject: string, html: string) {
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -91,7 +102,7 @@ serve(async (req) => {
       }
 
       const userEmail = userData.user.email;
-      const userName = userData.user.user_metadata?.name || "Leader";
+      const userName = escapeHtml(userData.user.user_metadata?.name || "Leader");
 
       // Check if any commitments are overdue or due soon
       const urgentCommitments = userCmts.filter((c) => {
@@ -101,14 +112,15 @@ serve(async (req) => {
         return daysUntil <= 7;
       });
 
-      // Build email content
+      // Build email content with HTML sanitization
       const commitmentList = userCmts.map((c) => {
+        const safeIntent = escapeHtml(c.intent);
         const isUrgent = c.target_date && 
           new Date(c.target_date) <= new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
         return `
           <tr>
             <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
-              ${isUrgent ? '⚠️ ' : ''}${c.intent}
+              ${isUrgent ? '⚠️ ' : ''}${safeIntent}
             </td>
             <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">
               ${c.progress}%
@@ -158,7 +170,7 @@ serve(async (req) => {
             </table>
             
             <div style="text-align: center; margin-top: 30px;">
-              <a href="${Deno.env.get("SUPABASE_URL")?.replace('.supabase.co', '.lovable.app')}/leader-clarity" 
+              <a href="https://focusdrivencompliance.lovable.app/leader-clarity" 
                  style="display: inline-block; background: #3b82f6; color: white; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: bold;">
                 Update Your Progress
               </a>
@@ -212,6 +224,8 @@ serve(async (req) => {
         if (!partner.iwill_commitments) continue;
         
         const commitment = partner.iwill_commitments as IWillCommitment;
+        const safePartnerName = escapeHtml(partner.partner_name);
+        const safeIntent = escapeHtml(commitment.intent);
         
         try {
           const partnerHtml = `
@@ -219,10 +233,10 @@ serve(async (req) => {
             <html>
             <body style="font-family: Arial, sans-serif; padding: 20px;">
               <h2>Accountability Partner Update</h2>
-              <p>Hi ${partner.partner_name},</p>
+              <p>Hi ${safePartnerName},</p>
               <p>Your accountability partner has a commitment update:</p>
               <div style="background: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                <h3 style="margin-top: 0;">${commitment.intent}</h3>
+                <h3 style="margin-top: 0;">${safeIntent}</h3>
                 <p><strong>Progress:</strong> ${commitment.progress}%</p>
                 ${commitment.target_date ? `<p><strong>Target Date:</strong> ${new Date(commitment.target_date).toLocaleDateString()}</p>` : ''}
               </div>
@@ -232,7 +246,7 @@ serve(async (req) => {
           `;
           await sendEmail(
             partner.partner_email,
-            `Accountability Update: ${commitment.intent.slice(0, 50)}...`,
+            `Accountability Update: ${safeIntent.slice(0, 50)}...`,
             partnerHtml
           );
           console.log(`Partner notification sent to ${partner.partner_email}`);

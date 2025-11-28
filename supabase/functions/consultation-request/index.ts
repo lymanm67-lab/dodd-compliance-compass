@@ -8,6 +8,39 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+// Simple in-memory rate limiting (resets on function cold start)
+const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+const MAX_REQUESTS_PER_WINDOW = 5;
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const record = rateLimitMap.get(ip);
+  
+  if (!record || now > record.resetTime) {
+    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+  
+  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
+    return true;
+  }
+  
+  record.count++;
+  return false;
+}
+
+// HTML escape function to prevent XSS in emails
+function escapeHtml(unsafe: string): string {
+  if (!unsafe) return "";
+  return String(unsafe)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 interface ConsultationRequest {
   name: string;
   email: string;
@@ -22,14 +55,57 @@ serve(async (req) => {
   }
 
   try {
+    // Rate limiting check
+    const clientIP = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || 
+                     req.headers.get("x-real-ip") || 
+                     "unknown";
+    
+    if (isRateLimited(clientIP)) {
+      console.log(`Rate limited IP: ${clientIP}`);
+      return new Response(
+        JSON.stringify({ error: "Too many requests. Please try again later." }),
+        { 
+          status: 429, 
+          headers: { ...corsHeaders, "Content-Type": "application/json" } 
+        }
+      );
+    }
+
     const { name, email, phone, agencyName, message }: ConsultationRequest = await req.json();
 
+    // Validate required fields
     if (!name || !email || !message) {
       return new Response(
         JSON.stringify({ error: "Name, email, and message are required" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid email format" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // Validate field lengths
+    if (name.length > 100 || email.length > 255 || message.length > 5000) {
+      return new Response(
+        JSON.stringify({ error: "Field length exceeds maximum allowed" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // Sanitize all user inputs for HTML
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safePhone = escapeHtml(phone || "");
+    const safeAgencyName = escapeHtml(agencyName || "");
+    const safeMessage = escapeHtml(message);
+
+    console.log(`Processing consultation request from: ${email}`);
 
     // Send notification to admin
     const adminEmailHtml = `
@@ -52,29 +128,29 @@ serve(async (req) => {
             <table style="width: 100%; border-collapse: collapse;">
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; width: 120px;">Name:</td>
-                <td style="padding: 8px 0;">${name}</td>
+                <td style="padding: 8px 0;">${safeName}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Email:</td>
-                <td style="padding: 8px 0;"><a href="mailto:${email}">${email}</a></td>
+                <td style="padding: 8px 0;">${safeEmail}</td>
               </tr>
-              ${phone ? `
+              ${safePhone ? `
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Phone:</td>
-                <td style="padding: 8px 0;"><a href="tel:${phone}">${phone}</a></td>
+                <td style="padding: 8px 0;">${safePhone}</td>
               </tr>
               ` : ''}
-              ${agencyName ? `
+              ${safeAgencyName ? `
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Agency:</td>
-                <td style="padding: 8px 0;">${agencyName}</td>
+                <td style="padding: 8px 0;">${safeAgencyName}</td>
               </tr>
               ` : ''}
             </table>
             
             <h2 style="color: #1a365d; margin-top: 24px;">Message</h2>
             <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid #e5e7eb;">
-              ${message.replace(/\n/g, '<br>')}
+              ${safeMessage.replace(/\n/g, '<br>')}
             </div>
           </div>
           
@@ -103,12 +179,12 @@ serve(async (req) => {
           </div>
           
           <div style="padding: 20px;">
-            <p>Hi ${name},</p>
+            <p>Hi ${safeName},</p>
             <p>Thank you for reaching out to Focused Driven Compliance. We've received your consultation request and will get back to you within 1-2 business days.</p>
             
             <div style="background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 16px; margin: 24px 0;">
               <p style="margin: 0;"><strong>Your message:</strong></p>
-              <p style="margin: 8px 0 0 0; color: #666;">${message}</p>
+              <p style="margin: 8px 0 0 0; color: #666;">${safeMessage}</p>
             </div>
             
             <p>In the meantime, feel free to explore our compliance tools to help prepare for your next site visit.</p>
@@ -129,7 +205,7 @@ serve(async (req) => {
       resend.emails.send({
         from: "Focused Driven Compliance <onboarding@resend.dev>",
         to: ["onboarding@resend.dev"], // Replace with actual admin email
-        subject: `New Consultation Request from ${name}`,
+        subject: `New Consultation Request from ${safeName}`,
         html: adminEmailHtml,
       }),
       resend.emails.send({
@@ -146,7 +222,7 @@ serve(async (req) => {
       JSON.stringify({ success: true, message: "Consultation request sent successfully" }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
-} catch (error: unknown) {
+  } catch (error: unknown) {
     console.error("Error in consultation-request function:", error);
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : "Unknown error" }),

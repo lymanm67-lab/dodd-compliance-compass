@@ -1,13 +1,24 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
+
+// HTML escape function to prevent XSS in emails
+function escapeHtml(unsafe: string | number | undefined | null): string {
+  if (unsafe === undefined || unsafe === null) return "";
+  return String(unsafe)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
 
 interface NotificationRequest {
   to: string;
@@ -22,6 +33,10 @@ interface NotificationRequest {
 }
 
 const getEmailContent = (type: string, firstName: string, data?: NotificationRequest["data"]) => {
+  // Sanitize all user inputs
+  const safeFirstName = escapeHtml(firstName);
+  const safeAgencyName = escapeHtml(data?.agencyName);
+  
   switch (type) {
     case "welcome":
       return {
@@ -33,7 +48,7 @@ const getEmailContent = (type: string, firstName: string, data?: NotificationReq
               <p style="color: rgba(255,255,255,0.8); margin: 10px 0 0 0; font-size: 14px;">COMPLIANCE APP</p>
             </div>
             <div style="background: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
-              <h2 style="color: #1a365d; margin-top: 0;">Welcome, ${firstName}!</h2>
+              <h2 style="color: #1a365d; margin-top: 0;">Welcome, ${safeFirstName}!</h2>
               <p style="color: #4a5568; line-height: 1.6;">
                 Thank you for starting your Compliance Snapshot with Focused Driven Compliance App.
               </p>
@@ -73,9 +88,9 @@ const getEmailContent = (type: string, firstName: string, data?: NotificationReq
               <p style="color: rgba(255,255,255,0.8); margin: 10px 0 0 0; font-size: 14px;">COMPLIANCE APP</p>
             </div>
             <div style="background: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
-              <h2 style="color: #1a365d; margin-top: 0;">Hi ${firstName}, Your Results Are In!</h2>
+              <h2 style="color: #1a365d; margin-top: 0;">Hi ${safeFirstName}, Your Results Are In!</h2>
               <p style="color: #4a5568; line-height: 1.6;">
-                ${data?.agencyName ? `Thank you for completing the Compliance Snapshot for <strong>${data.agencyName}</strong>.` : 'Thank you for completing your Compliance Snapshot.'}
+                ${safeAgencyName ? `Thank you for completing the Compliance Snapshot for <strong>${safeAgencyName}</strong>.` : 'Thank you for completing your Compliance Snapshot.'}
               </p>
               
               <div style="display: flex; gap: 15px; margin: 25px 0;">
@@ -124,7 +139,7 @@ const getEmailContent = (type: string, firstName: string, data?: NotificationReq
               <p style="color: rgba(255,255,255,0.8); margin: 10px 0 0 0; font-size: 14px;">COMPLIANCE APP</p>
             </div>
             <div style="background: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
-              <h2 style="color: #1a365d; margin-top: 0;">Hi ${firstName}, just checking in!</h2>
+              <h2 style="color: #1a365d; margin-top: 0;">Hi ${safeFirstName}, just checking in!</h2>
               <p style="color: #4a5568; line-height: 1.6;">
                 We hope your Compliance Snapshot gave you valuable insights into your agency's readiness.
               </p>
@@ -162,7 +177,7 @@ const getEmailContent = (type: string, firstName: string, data?: NotificationReq
     default:
       return {
         subject: "Message from Focused Driven Compliance",
-        html: `<p>Hello ${firstName}</p>`,
+        html: `<p>Hello ${safeFirstName}</p>`,
       };
   }
 };
@@ -173,14 +188,58 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
+    // Verify JWT token - this function now requires authentication
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      return new Response(
+        JSON.stringify({ error: "Missing authorization header" }),
+        { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    const token = authHeader.replace("Bearer ", "");
+    const { data: { user }, error: authError } = await supabase.auth.getUser(token);
+
+    if (authError || !user) {
+      console.error("Auth error:", authError);
+      return new Response(
+        JSON.stringify({ error: "Invalid or expired token" }),
+        { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
     const { to, firstName, type, data }: NotificationRequest = await req.json();
 
+    // Validate required fields
     if (!to || !firstName || !type) {
       return new Response(
         JSON.stringify({ error: "Missing required fields: to, firstName, type" }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(to)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid email format" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Validate field lengths
+    if (firstName.length > 100 || to.length > 255) {
+      return new Response(
+        JSON.stringify({ error: "Field length exceeds maximum allowed" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    console.log(`Sending ${type} notification to ${to} for user ${user.id}`);
 
     const emailContent = getEmailContent(type, firstName, data);
 
@@ -197,10 +256,10 @@ const handler = async (req: Request): Promise<Response> => {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error in send-notification function:", error);
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: error instanceof Error ? error.message : "Unknown error" }),
       { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
