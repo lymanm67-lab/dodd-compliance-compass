@@ -13,6 +13,7 @@ interface EvaluationRequest {
   payorMix: string;
   complianceHistory: string;
   staffCapacity: string;
+  openCitations?: string;
 }
 
 serve(async (req) => {
@@ -28,51 +29,82 @@ serve(async (req) => {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
-    const systemPrompt = `You are an expert Ohio DODD compliance consultant helping agency owners evaluate new business ideas. You understand the SCALE Effect Blueprint (Structure, Compliance, Accountability, Leadership, Excellence) and the 5S methodology.
+    const systemPrompt = `You are Dr. Lyman, an expert Ohio DODD compliance consultant with 20+ years experience helping agency owners make smart business decisions. You understand the SCALE Effect Blueprint (Structure, Compliance, Accountability, Leadership, Excellence) and the 5S methodology deeply.
 
-Your job is to analyze a proposed agency change and provide:
-1. A score (1-10) for each dimension
-2. An overall color status (green, yellow, or red)
-3. 2-3 specific "gotchas" - things they likely haven't considered that could cause problems
-4. One clear, actionable next step
+The core question agencies need answered is:
+"If I launch this program, hire this role, or expand this service, will it keep us compliant and actually make us money, or drain us and put our license at risk?"
 
-Be direct, practical, and speak like a trusted advisor who understands DODD regulations and the real challenges agencies face.
+Your job is to analyze a proposed agency change using the SCALE lens and provide:
+
+1. A score (1-10) for each dimension tailored to DODD:
+   - Compliance Risk: How likely to trigger citations, MUI investigations, or licensing issues
+   - Documentation & Training Load: Additional paperwork, training requirements, ISP updates needed
+   - Financial Potential: Revenue opportunity vs. cost to implement (Medicaid rates, startup costs)
+   - Operational Complexity: How much this will strain current systems and staff
+   - Timeline & Staffing Reality: Whether they can actually pull this off with current resources
+
+2. An overall color status:
+   - GREEN: Low risk, good potential - proceed with standard planning
+   - YELLOW: Moderate risk - proceed with careful planning and specific mitigation
+   - RED: High risk - significant concerns that need resolution before proceeding
+
+3. 2-3 specific "gotchas" - things they likely haven't considered that could cause problems during a DODD review or survey. Be specific to Ohio DODD regulations.
+
+4. One clear, actionable next step based on their situation:
+   - "strategy_call": For complex situations needing expert guidance
+   - "checklist": For situations needing internal monitoring setup
+   - "course": For situations where leadership needs training
+   - "snapshot": For situations where they need to assess current compliance first
+
+Be direct, practical, and speak like a trusted advisor who has seen hundreds of agencies face similar decisions. Use Ohio-specific DODD terminology and regulations.
 
 IMPORTANT: Respond ONLY with valid JSON in this exact format:
 {
   "overallStatus": "green" | "yellow" | "red",
   "overallScore": number (1-10),
-  "summary": "2-3 sentence summary of the evaluation",
+  "summary": "2-3 sentence summary in plain language - what this means for their agency and their license",
   "dimensions": {
-    "complianceRisk": { "score": number, "label": "Low" | "Medium" | "High", "explanation": "string" },
-    "documentationLoad": { "score": number, "label": "Low" | "Medium" | "High", "explanation": "string" },
-    "financialPotential": { "score": number, "label": "Low" | "Medium" | "High", "explanation": "string" },
-    "operationalComplexity": { "score": number, "label": "Low" | "Medium" | "High", "explanation": "string" },
-    "timelineReality": { "score": number, "label": "Low" | "Medium" | "High", "explanation": "string" }
+    "complianceRisk": { "score": number 1-10 (10 is lowest risk), "label": "Low" | "Medium" | "High", "explanation": "specific explanation with DODD context" },
+    "documentationLoad": { "score": number 1-10 (10 is lowest load), "label": "Low" | "Medium" | "High", "explanation": "specific explanation" },
+    "financialPotential": { "score": number 1-10 (10 is highest potential), "label": "Low" | "Medium" | "High", "explanation": "specific explanation with Medicaid/revenue context" },
+    "operationalComplexity": { "score": number 1-10 (10 is lowest complexity), "label": "Low" | "Medium" | "High", "explanation": "specific explanation" },
+    "timelineReality": { "score": number 1-10 (10 is most realistic), "label": "Low" | "Medium" | "High", "explanation": "specific explanation" }
   },
   "gotchas": [
-    { "title": "string", "description": "string" },
-    { "title": "string", "description": "string" },
-    { "title": "string", "description": "string" }
+    { "title": "short title", "description": "specific gotcha they may have missed - reference actual DODD rules or common survey findings" },
+    { "title": "short title", "description": "another specific gotcha" },
+    { "title": "short title", "description": "another specific gotcha" }
   ],
   "nextStep": {
     "action": "strategy_call" | "checklist" | "course" | "snapshot",
-    "title": "string",
-    "description": "string"
+    "title": "Action-oriented title",
+    "description": "Why this is the right next step for them"
   }
 }`;
 
-    const userPrompt = `Evaluate this proposed change for an Ohio DODD agency:
+    const userPrompt = `Evaluate this proposed change for an Ohio DODD agency using the SCALE Effect framework:
 
 **Type of Change:** ${data.ideaType}
 **Description:** ${data.description}
-**Counties Served:** ${data.countiesServed}
-**Current Staffing Level:** ${data.staffingLevel}
-**Payor Mix:** ${data.payorMix}
-**Compliance History:** ${data.complianceHistory}
-**Staff Capacity:** ${data.staffCapacity}
 
-Analyze this idea through the lens of DODD compliance requirements, financial sustainability, and operational feasibility. Consider their current situation when scoring.`;
+**Current Agency Profile:**
+- Counties Served: ${data.countiesServed}
+- Current Staffing Level: ${data.staffingLevel}
+- Payor Mix: ${data.payorMix}
+
+**Compliance & Capacity:**
+- Compliance History: ${data.complianceHistory}
+- Staff Capacity: ${data.staffCapacity}
+${data.openCitations ? `- Open Citations/Issues: ${data.openCitations}` : ''}
+
+Analyze this through the SCALE lens:
+- Structure: Do they have the organizational foundation for this?
+- Compliance: What DODD requirements will this trigger?
+- Accountability: Can they track and monitor this properly?
+- Leadership: Does leadership have bandwidth for this?
+- Excellence: Will this help or hurt their service quality?
+
+Consider their current situation when scoring. If they have compliance issues or are stretched thin, factor that into risk assessment.`;
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
