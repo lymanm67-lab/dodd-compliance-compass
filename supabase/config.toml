@@ -23,3 +23,6 @@ verify_jwt = false
 
 [functions.signup-notification]
 verify_jwt = false
+
+[functions.custom-auth-email]
+verify_jwt = false
