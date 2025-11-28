@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => ({
         name: "Focused Driven Compliance",
         short_name: "FD Compliance",
         description: "Stay audit-ready with the #1 compliance management platform for Ohio DODD agencies",
-        theme_color: "#6B21A8",
+        theme_color: "#1a365d",
         background_color: "#FAF9F7",
         display: "standalone",
         orientation: "portrait",
