@@ -12,7 +12,8 @@ import {
   Menu,
   X,
   Shield,
-  UserPlus
+  UserPlus,
+  PlayCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -26,10 +27,11 @@ const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck },
   { href: "/training", label: "Training", icon: GraduationCap },
+  { href: "/videos", label: "Videos", icon: PlayCircle },
   { href: "/onboarding", label: "Onboarding", icon: UserPlus },
   { href: "/logs", label: "Logs", icon: FileText },
-  { href: "/documents", label: "Documents", icon: FolderOpen },
-  { href: "/poc-helper", label: "POC Helper", icon: AlertCircle },
+  { href: "/documents", label: "Docs", icon: FolderOpen },
+  { href: "/poc-helper", label: "POC", icon: AlertCircle },
   { href: "/decisions", label: "Decisions", icon: Lightbulb },
 ];
 

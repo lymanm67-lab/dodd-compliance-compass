@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,13 +16,24 @@ import {
   ShieldCheck, 
   Clock,
   CheckCircle2,
-  Circle,
   AlertCircle,
   Download,
   Plus,
-  Trash2
+  Trash2,
+  Paperclip,
+  FileText,
+  X,
+  Eye
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { supabase } from "@/integrations/supabase/client";
+
+interface TaskAttachment {
+  id: string;
+  fileName: string;
+  fileUrl: string;
+  uploadedAt: string;
+}
 
 interface OnboardingTask {
   id: string;
@@ -33,6 +44,7 @@ interface OnboardingTask {
   dueInDays: number;
   completed: boolean;
   completedDate?: string;
+  attachments: TaskAttachment[];
 }
 
 interface NewHire {
@@ -44,7 +56,7 @@ interface NewHire {
   tasks: OnboardingTask[];
 }
 
-const defaultTasks: Omit<OnboardingTask, "id" | "completed" | "completedDate">[] = [
+const defaultTasks: Omit<OnboardingTask, "id" | "completed" | "completedDate" | "attachments">[] = [
   // Pre-Hire Documentation
   { category: "documentation", title: "Background Check (BCI/FBI)", description: "Complete criminal background check through WebCheck", required: true, dueInDays: -7 },
   { category: "documentation", title: "Abuser Registry Check", description: "Verify against Ohio Abuser Registry", required: true, dueInDays: -7 },
@@ -78,6 +90,9 @@ const defaultTasks: Omit<OnboardingTask, "id" | "completed" | "completedDate">[]
 export default function StaffOnboardingPage() {
   const [newHires, setNewHires] = useLocalStorage<NewHire[]>("onboarding-new-hires", []);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [uploadingTaskId, setUploadingTaskId] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [currentUploadContext, setCurrentUploadContext] = useState<{ hireId: string; taskId: string } | null>(null);
   const [newHireForm, setNewHireForm] = useState({
     firstName: "",
     lastName: "",
@@ -101,7 +116,8 @@ export default function StaffOnboardingPage() {
       tasks: defaultTasks.map(task => ({
         ...task,
         id: crypto.randomUUID(),
-        completed: false
+        completed: false,
+        attachments: []
       }))
     };
 
@@ -133,6 +149,113 @@ export default function StaffOnboardingPage() {
       }
       return hire;
     }));
+  };
+
+  const handleFileUpload = (hireId: string, taskId: string) => {
+    setCurrentUploadContext({ hireId, taskId });
+    fileInputRef.current?.click();
+  };
+
+  const processFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file || !currentUploadContext) return;
+
+    const { hireId, taskId } = currentUploadContext;
+    setUploadingTaskId(taskId);
+
+    try {
+      // For now, store files locally as base64 data URLs
+      // In production, this would upload to Supabase Storage
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const fileUrl = e.target?.result as string;
+        
+        const attachment: TaskAttachment = {
+          id: crypto.randomUUID(),
+          fileName: file.name,
+          fileUrl: fileUrl,
+          uploadedAt: new Date().toISOString()
+        };
+
+        setNewHires(newHires.map(hire => {
+          if (hire.id === hireId) {
+            return {
+              ...hire,
+              tasks: hire.tasks.map(task => {
+                if (task.id === taskId) {
+                  return {
+                    ...task,
+                    attachments: [...task.attachments, attachment]
+                  };
+                }
+                return task;
+              })
+            };
+          }
+          return hire;
+        }));
+
+        toast({
+          title: "File Attached",
+          description: `${file.name} has been attached to the task.`
+        });
+      };
+      reader.readAsDataURL(file);
+    } catch (error) {
+      toast({
+        title: "Upload Failed",
+        description: "There was an error uploading the file. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setUploadingTaskId(null);
+      setCurrentUploadContext(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
+  };
+
+  const removeAttachment = (hireId: string, taskId: string, attachmentId: string) => {
+    setNewHires(newHires.map(hire => {
+      if (hire.id === hireId) {
+        return {
+          ...hire,
+          tasks: hire.tasks.map(task => {
+            if (task.id === taskId) {
+              return {
+                ...task,
+                attachments: task.attachments.filter(a => a.id !== attachmentId)
+              };
+            }
+            return task;
+          })
+        };
+      }
+      return hire;
+    }));
+    toast({
+      title: "Attachment Removed",
+      description: "The file has been removed from the task."
+    });
+  };
+
+  const viewAttachment = (attachment: TaskAttachment) => {
+    // Open the file in a new tab
+    const newWindow = window.open();
+    if (newWindow) {
+      if (attachment.fileUrl.startsWith('data:application/pdf') || attachment.fileName.endsWith('.pdf')) {
+        newWindow.document.write(`<iframe src="${attachment.fileUrl}" width="100%" height="100%" style="border:none;"></iframe>`);
+      } else if (attachment.fileUrl.startsWith('data:image')) {
+        newWindow.document.write(`<img src="${attachment.fileUrl}" style="max-width:100%;" />`);
+      } else {
+        // For other file types, trigger a download
+        const link = document.createElement('a');
+        link.href = attachment.fileUrl;
+        link.download = attachment.fileName;
+        link.click();
+      }
+    }
   };
 
   const removeHire = (hireId: string) => {
@@ -185,6 +308,15 @@ export default function StaffOnboardingPage() {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-8 max-w-6xl">
+        {/* Hidden file input */}
+        <input
+          type="file"
+          ref={fileInputRef}
+          onChange={processFileUpload}
+          className="hidden"
+          accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif"
+        />
+
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-display font-bold text-foreground">Staff Onboarding Workflow</h1>
@@ -320,47 +452,97 @@ export default function StaffOnboardingPage() {
                               return (
                                 <div
                                   key={task.id}
-                                  className={`flex items-start gap-3 p-3 rounded-lg border transition-colors ${
+                                  className={`p-3 rounded-lg border transition-colors ${
                                     status === "completed" ? "bg-[hsl(var(--traffic-green))]/10 border-[hsl(var(--traffic-green))]/30" :
                                     status === "overdue" ? "bg-[hsl(var(--traffic-red))]/10 border-[hsl(var(--traffic-red))]/30" :
                                     status === "due-soon" ? "bg-[hsl(var(--traffic-yellow))]/10 border-[hsl(var(--traffic-yellow))]/30" :
                                     "bg-card border-border"
                                   }`}
                                 >
-                                  <Checkbox
-                                    checked={task.completed}
-                                    onCheckedChange={() => toggleTask(hire.id, task.id)}
-                                  />
-                                  <div className="flex-1">
-                                    <div className="flex items-center gap-2">
-                                      <span className={`font-medium ${task.completed ? "line-through text-muted-foreground" : "text-foreground"}`}>
-                                        {task.title}
-                                      </span>
-                                      {task.required && (
-                                        <Badge variant="outline" className="text-xs">Required</Badge>
-                                      )}
-                                      {status === "overdue" && (
-                                        <Badge variant="destructive" className="text-xs gap-1">
-                                          <AlertCircle className="h-3 w-3" />
-                                          Overdue
-                                        </Badge>
-                                      )}
-                                      {status === "due-soon" && (
-                                        <Badge className="text-xs gap-1 bg-[hsl(var(--traffic-yellow))] text-[hsl(var(--traffic-yellow-foreground))]">
-                                          <Clock className="h-3 w-3" />
-                                          Due Soon
-                                        </Badge>
+                                  <div className="flex items-start gap-3">
+                                    <Checkbox
+                                      checked={task.completed}
+                                      onCheckedChange={() => toggleTask(hire.id, task.id)}
+                                    />
+                                    <div className="flex-1">
+                                      <div className="flex items-center gap-2 flex-wrap">
+                                        <span className={`font-medium ${task.completed ? "line-through text-muted-foreground" : "text-foreground"}`}>
+                                          {task.title}
+                                        </span>
+                                        {task.required && (
+                                          <Badge variant="outline" className="text-xs">Required</Badge>
+                                        )}
+                                        {status === "overdue" && (
+                                          <Badge variant="destructive" className="text-xs gap-1">
+                                            <AlertCircle className="h-3 w-3" />
+                                            Overdue
+                                          </Badge>
+                                        )}
+                                        {status === "due-soon" && (
+                                          <Badge className="text-xs gap-1 bg-[hsl(var(--traffic-yellow))] text-[hsl(var(--traffic-yellow-foreground))]">
+                                            <Clock className="h-3 w-3" />
+                                            Due Soon
+                                          </Badge>
+                                        )}
+                                        {task.attachments.length > 0 && (
+                                          <Badge variant="secondary" className="text-xs gap-1">
+                                            <Paperclip className="h-3 w-3" />
+                                            {task.attachments.length} file{task.attachments.length > 1 ? 's' : ''}
+                                          </Badge>
+                                        )}
+                                      </div>
+                                      <p className="text-sm text-muted-foreground">{task.description}</p>
+                                      <div className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+                                        <Clock className="h-3 w-3" />
+                                        Due: {task.dueInDays <= 0 ? `${Math.abs(task.dueInDays)} days before start` : `${task.dueInDays} days after start`}
+                                      </div>
+                                      
+                                      {/* Attachments */}
+                                      {task.attachments.length > 0 && (
+                                        <div className="mt-2 flex flex-wrap gap-2">
+                                          {task.attachments.map(attachment => (
+                                            <div 
+                                              key={attachment.id}
+                                              className="flex items-center gap-2 bg-muted/50 px-2 py-1 rounded text-xs"
+                                            >
+                                              <FileText className="h-3 w-3 text-muted-foreground" />
+                                              <span className="truncate max-w-[150px]">{attachment.fileName}</span>
+                                              <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                className="h-5 w-5 p-0"
+                                                onClick={() => viewAttachment(attachment)}
+                                              >
+                                                <Eye className="h-3 w-3" />
+                                              </Button>
+                                              <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                className="h-5 w-5 p-0 text-destructive"
+                                                onClick={() => removeAttachment(hire.id, task.id, attachment.id)}
+                                              >
+                                                <X className="h-3 w-3" />
+                                              </Button>
+                                            </div>
+                                          ))}
+                                        </div>
                                       )}
                                     </div>
-                                    <p className="text-sm text-muted-foreground">{task.description}</p>
-                                    <div className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-                                      <Clock className="h-3 w-3" />
-                                      Due: {task.dueInDays <= 0 ? `${Math.abs(task.dueInDays)} days before start` : `${task.dueInDays} days after start`}
+                                    <div className="flex items-center gap-2">
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-8 w-8 p-0"
+                                        onClick={() => handleFileUpload(hire.id, task.id)}
+                                        disabled={uploadingTaskId === task.id}
+                                      >
+                                        <Paperclip className={`h-4 w-4 ${uploadingTaskId === task.id ? 'animate-pulse' : ''}`} />
+                                      </Button>
+                                      {task.completed && (
+                                        <CheckCircle2 className="h-5 w-5 text-[hsl(var(--traffic-green))]" />
+                                      )}
                                     </div>
                                   </div>
-                                  {task.completed && (
-                                    <CheckCircle2 className="h-5 w-5 text-[hsl(var(--traffic-green))]" />
-                                  )}
                                 </div>
                               );
                             })}
@@ -413,6 +595,7 @@ function generatePrintableChecklist(hire: NewHire): string {
         .task-title { font-weight: 500; }
         .task-desc { font-size: 12px; color: #666; }
         .required { font-size: 10px; color: #ef4444; margin-left: 4px; }
+        .attachments { font-size: 11px; color: #3b82f6; margin-top: 4px; }
         .footer { margin-top: 40px; text-align: center; color: #666; font-size: 12px; }
         @media print { body { padding: 20px; } }
       </style>
@@ -440,6 +623,11 @@ function generatePrintableChecklist(hire: NewHire): string {
                   ${task.required ? '<span class="required">*Required</span>' : ''}
                 </div>
                 <div class="task-desc">${task.description}</div>
+                ${task.attachments.length > 0 ? `
+                  <div class="attachments">
+                    📎 Attachments: ${task.attachments.map(a => a.fileName).join(', ')}
+                  </div>
+                ` : ''}
               </div>
             </div>
           `).join('')}
