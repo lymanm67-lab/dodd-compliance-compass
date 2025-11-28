@@ -9,6 +9,7 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { cn } from "@/lib/utils";
 import { AIAssistant } from "@/components/AIAssistant";
 import { ConsultationForm } from "@/components/ConsultationForm";
+import { ReviewCountdown } from "@/components/ReviewCountdown";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
@@ -178,7 +179,10 @@ export default function CommandDashboard() {
           </div>
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {/* Review Countdown */}
+            <ReviewCountdown />
+            
             {/* Site Prep Progress */}
             <Card>
               <CardHeader className="pb-2">

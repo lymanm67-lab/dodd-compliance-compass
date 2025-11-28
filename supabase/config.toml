@@ -17,3 +17,6 @@ verify_jwt = false
 
 [functions.consultation-request]
 verify_jwt = false
+
+[functions.scheduled-reminders]
+verify_jwt = false

@@ -7,12 +7,15 @@ import {
   GraduationCap, 
   FileText, 
   Lightbulb,
+  FolderOpen,
+  AlertCircle,
   Menu,
   X,
   Shield
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { NotificationCenter } from "@/components/NotificationCenter";
 
 interface LayoutProps {
   children: ReactNode;
@@ -23,6 +26,8 @@ const navItems = [
   { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck },
   { href: "/training", label: "Training", icon: GraduationCap },
   { href: "/logs", label: "Logs", icon: FileText },
+  { href: "/documents", label: "Documents", icon: FolderOpen },
+  { href: "/poc-helper", label: "POC Helper", icon: AlertCircle },
   { href: "/decisions", label: "Decisions", icon: Lightbulb },
 ];
 
@@ -57,17 +62,21 @@ export function Layout({ children }: LayoutProps) {
                 <Link key={item.href} to={item.href}>
                   <Button
                     variant="ghost"
+                    size="sm"
                     className={cn(
                       "text-white/70 hover:text-white hover:bg-white/10",
                       isActive && "text-gold bg-white/10"
                     )}
                   >
-                    <item.icon className="h-4 w-4 mr-2" />
+                    <item.icon className="h-4 w-4 mr-1" />
                     {item.label}
                   </Button>
                 </Link>
               );
             })}
+            <div className="ml-2 border-l border-white/20 pl-2">
+              <NotificationCenter />
+            </div>
           </nav>
 
           {/* Mobile Menu Button */}

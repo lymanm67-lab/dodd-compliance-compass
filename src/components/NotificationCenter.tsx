@@ -1,0 +1,239 @@
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { Bell, Check, Trash2, GraduationCap, CalendarClock, FileText, Info } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { format, parseISO, differenceInDays } from "date-fns";
+import type { StaffMember, StaffTrainingStatus } from "@/complianceModels";
+import { trainingRequirements, sampleStaff } from "@/complianceModels";
+
+interface Notification {
+  id: string;
+  type: "training_reminder" | "review_reminder" | "document_expiry" | "system";
+  title: string;
+  message: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+const typeIcons = {
+  training_reminder: GraduationCap,
+  review_reminder: CalendarClock,
+  document_expiry: FileText,
+  system: Info,
+};
+
+const typeColors = {
+  training_reminder: "bg-green-500",
+  review_reminder: "bg-blue-500",
+  document_expiry: "bg-orange-500",
+  system: "bg-gray-500",
+};
+
+export function NotificationCenter() {
+  const [notifications, setNotifications] = useLocalStorage<Notification[]>("notifications", []);
+  const [trainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
+  const [staff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
+  const [reviewSettings] = useLocalStorage<{ nextReviewDate: string | null }>("reviewSettings", { nextReviewDate: null });
+  const [isOpen, setIsOpen] = useState(false);
+
+  // Generate notifications based on current status
+  useEffect(() => {
+    const newNotifications: Notification[] = [];
+    const today = new Date();
+    const existingIds = new Set(notifications.map(n => n.id));
+
+    // Check for training expirations
+    trainingStatuses.forEach(status => {
+      if (status.expiresOn) {
+        const expDate = parseISO(status.expiresOn);
+        const daysUntil = differenceInDays(expDate, today);
+        const staffMember = staff.find(s => s.id === status.staffId);
+        const training = trainingRequirements.find(t => t.id === status.trainingId);
+
+        [30, 15, 5, 1].forEach(milestone => {
+          if (daysUntil === milestone || (daysUntil < milestone && daysUntil > milestone - 1)) {
+            const id = `training_${status.staffId}_${status.trainingId}_${milestone}`;
+            if (!existingIds.has(id)) {
+              newNotifications.push({
+                id,
+                type: "training_reminder",
+                title: `Training expiring in ${milestone} day${milestone !== 1 ? "s" : ""}`,
+                message: `${staffMember?.name || "Staff member"}'s ${training?.name || "training"} expires on ${format(expDate, "MMM d, yyyy")}`,
+                isRead: false,
+                createdAt: today.toISOString(),
+              });
+            }
+          }
+        });
+
+        // Expired notification
+        if (daysUntil < 0 && daysUntil > -7) {
+          const id = `training_expired_${status.staffId}_${status.trainingId}`;
+          if (!existingIds.has(id)) {
+            newNotifications.push({
+              id,
+              type: "training_reminder",
+              title: "Training Expired",
+              message: `${staffMember?.name || "Staff member"}'s ${training?.name || "training"} has expired`,
+              isRead: false,
+              createdAt: today.toISOString(),
+            });
+          }
+        }
+      }
+    });
+
+    // Check for review countdown
+    if (reviewSettings.nextReviewDate) {
+      const reviewDate = parseISO(reviewSettings.nextReviewDate);
+      const daysUntil = differenceInDays(reviewDate, today);
+
+      [60, 30, 15, 5, 1].forEach(milestone => {
+        if (daysUntil === milestone) {
+          const id = `review_${reviewSettings.nextReviewDate}_${milestone}`;
+          if (!existingIds.has(id)) {
+            newNotifications.push({
+              id,
+              type: "review_reminder",
+              title: `Review in ${milestone} day${milestone !== 1 ? "s" : ""}`,
+              message: `Your DODD review is scheduled for ${format(reviewDate, "MMMM d, yyyy")}`,
+              isRead: false,
+              createdAt: today.toISOString(),
+            });
+          }
+        }
+      });
+    }
+
+    if (newNotifications.length > 0) {
+      setNotifications(prev => [...newNotifications, ...prev].slice(0, 50));
+    }
+  }, [trainingStatuses, reviewSettings.nextReviewDate]);
+
+  const unreadCount = notifications.filter(n => !n.isRead).length;
+
+  const markAsRead = (id: string) => {
+    setNotifications(prev =>
+      prev.map(n => n.id === id ? { ...n, isRead: true } : n)
+    );
+  };
+
+  const markAllAsRead = () => {
+    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
+  };
+
+  const deleteNotification = (id: string) => {
+    setNotifications(prev => prev.filter(n => n.id !== id));
+  };
+
+  const clearAll = () => {
+    setNotifications([]);
+  };
+
+  return (
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <PopoverTrigger asChild>
+        <Button variant="ghost" size="icon" className="relative">
+          <Bell className="h-5 w-5" />
+          {unreadCount > 0 && (
+            <Badge
+              variant="destructive"
+              className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs"
+            >
+              {unreadCount > 9 ? "9+" : unreadCount}
+            </Badge>
+          )}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-80 p-0" align="end">
+        <div className="flex items-center justify-between p-3 border-b">
+          <h4 className="font-semibold">Notifications</h4>
+          <div className="flex gap-1">
+            {unreadCount > 0 && (
+              <Button variant="ghost" size="sm" onClick={markAllAsRead} className="text-xs h-7">
+                Mark all read
+              </Button>
+            )}
+            {notifications.length > 0 && (
+              <Button variant="ghost" size="sm" onClick={clearAll} className="text-xs h-7 text-destructive">
+                Clear
+              </Button>
+            )}
+          </div>
+        </div>
+
+        <ScrollArea className="h-80">
+          {notifications.length > 0 ? (
+            <div className="divide-y">
+              {notifications.map(notification => {
+                const Icon = typeIcons[notification.type];
+                return (
+                  <div
+                    key={notification.id}
+                    className={cn(
+                      "p-3 hover:bg-muted/50 transition-colors cursor-pointer",
+                      !notification.isRead && "bg-muted/30"
+                    )}
+                    onClick={() => markAsRead(notification.id)}
+                  >
+                    <div className="flex gap-3">
+                      <div className={cn(
+                        "w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0",
+                        typeColors[notification.type]
+                      )}>
+                        <Icon className="h-4 w-4 text-white" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <p className={cn(
+                            "text-sm",
+                            !notification.isRead && "font-medium"
+                          )}>
+                            {notification.title}
+                          </p>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-6 w-6 flex-shrink-0"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              deleteNotification(notification.id);
+                            }}
+                          >
+                            <Trash2 className="h-3 w-3" />
+                          </Button>
+                        </div>
+                        <p className="text-xs text-muted-foreground line-clamp-2">
+                          {notification.message}
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-1">
+                          {format(parseISO(notification.createdAt), "MMM d, h:mm a")}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center justify-center py-8 text-center">
+              <Bell className="h-10 w-10 text-muted-foreground mb-2" />
+              <p className="text-sm text-muted-foreground">No notifications yet</p>
+              <p className="text-xs text-muted-foreground">
+                You'll see alerts for training expirations and review dates here
+              </p>
+            </div>
+          )}
+        </ScrollArea>
+      </PopoverContent>
+    </Popover>
+  );
+}
