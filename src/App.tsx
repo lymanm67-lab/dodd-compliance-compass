@@ -2,8 +2,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { AuthProvider } from "@/hooks/useAuth";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import { AgencyAuthProvider } from "@/hooks/useAgencyAuth";
 import { ProtectedAdminRoute } from "@/components/ProtectedAdminRoute";
 
@@ -20,6 +20,7 @@ import TrainingVideoLibraryPage from "./pages/TrainingVideoLibraryPage";
 import MindsetFrameworkPage from "./pages/MindsetFrameworkPage";
 import MindsetJournalPage from "./pages/MindsetJournalPage";
 import MindsetWorksheetPage from "./pages/MindsetWorksheetPage";
+import LeaderClarityPage from "./pages/LeaderClarityPage";
 import AuthPage from "./pages/AuthPage";
 import ComplianceReportPage from "./pages/ComplianceReportPage";
 import ProgressAnalyticsPage from "./pages/ProgressAnalyticsPage";
@@ -36,7 +37,6 @@ import ResetPassword from "./pages/ResetPassword";
 // Legacy/Other pages
 import HomePage from "./pages/HomePage";
 import SnapshotPage from "./pages/SnapshotPage";
-import DashboardPage from "./pages/DashboardPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import IdeaEvaluatorPage from "./pages/IdeaEvaluatorPage";
 import Index from "./pages/Index";
@@ -48,6 +48,27 @@ import OnboardingPage from "./pages/OnboardingPage";
 
 const queryClient = new QueryClient();
 
+// Component to handle smart routing based on auth state
+function SmartHome() {
+  const { user, loading } = useAuth();
+  
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+  
+  // If user is not logged in, show landing page
+  if (!user) {
+    return <Index />;
+  }
+  
+  // If user is logged in, show dashboard
+  return <CommandDashboard />;
+}
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -57,8 +78,10 @@ const App = () => (
         <AuthProvider>
           <AgencyAuthProvider>
             <Routes>
-              {/* Main compliance command center */}
-              <Route path="/" element={<CommandDashboard />} />
+              {/* Smart home route - shows landing for guests, dashboard for users */}
+              <Route path="/" element={<SmartHome />} />
+              
+              {/* Main compliance features */}
               <Route path="/site-prep" element={<SitePrepPage />} />
               <Route path="/training" element={<TrainingPage />} />
               <Route path="/logs" element={<LogsPage />} />
@@ -70,8 +93,11 @@ const App = () => (
               <Route path="/mindset" element={<MindsetFrameworkPage />} />
               <Route path="/mindset/journal" element={<MindsetJournalPage />} />
               <Route path="/mindset/worksheet" element={<MindsetWorksheetPage />} />
+              <Route path="/leader-clarity" element={<LeaderClarityPage />} />
               <Route path="/report" element={<ComplianceReportPage />} />
               <Route path="/analytics" element={<ProgressAnalyticsPage />} />
+              <Route path="/resources" element={<ResourcesPage />} />
+              <Route path="/teams" element={<TeamsPage />} />
               
               {/* Auth */}
               <Route path="/auth" element={<AuthPage />} />
@@ -92,20 +118,20 @@ const App = () => (
                 } 
               />
               
-              {/* Landing page for new visitors */}
+              {/* Public pages */}
               <Route path="/welcome" element={<Index />} />
-              
-              {/* Legacy pages (original app) */}
-              <Route path="/legacy" element={<HomePage />} />
               <Route path="/snapshot" element={<SnapshotPage />} />
               <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
-              <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/resources" element={<ResourcesPage />} />
+              <Route path="/get-started" element={<OnboardingPage />} />
+              
+              {/* Legacy redirects for backwards compatibility */}
+              <Route path="/dashboard" element={<Navigate to="/" replace />} />
+              <Route path="/compliance-report" element={<Navigate to="/report" replace />} />
+              <Route path="/install" element={<Navigate to="/get-started" replace />} />
+              <Route path="/scale" element={<Navigate to="/welcome" replace />} />
+              <Route path="/legacy" element={<HomePage />} />
               <Route path="/assessment" element={<Assessment />} />
               <Route path="/results" element={<Results />} />
-              <Route path="/scale" element={<Index />} />
-              <Route path="/teams" element={<TeamsPage />} />
-              <Route path="/get-started" element={<OnboardingPage />} />
               
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
