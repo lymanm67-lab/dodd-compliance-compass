@@ -213,9 +213,19 @@ export default function DecisionsPage() {
                 <h1 className="text-3xl font-display font-bold text-foreground">
                   Decision Tool
                 </h1>
-                <p className="text-muted-foreground mt-1">
-                  Evaluate new programs, services, or roles before committing
+                <p className="text-muted-foreground mt-1 max-w-md mx-auto">
+                  Before you commit, let's find out:
                 </p>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center mt-4">
+                  <Badge variant="outline" className="bg-traffic-red/10 text-traffic-red border-traffic-red/30 px-4 py-2">
+                    <AlertTriangle className="h-4 w-4 mr-2" />
+                    Could this get you cited, broke, or burned out?
+                  </Badge>
+                  <Badge variant="outline" className="bg-traffic-green/10 text-traffic-green border-traffic-green/30 px-4 py-2">
+                    <CheckCircle2 className="h-4 w-4 mr-2" />
+                    Could this increase revenue and quality of care?
+                  </Badge>
+                </div>
               </div>
 
               {/* Progress */}
@@ -390,6 +400,40 @@ export default function DecisionsPage() {
           {/* Step 4: Results */}
           {step === 4 && result && (
             <div className="space-y-6">
+              {/* Risk vs Opportunity Summary */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Card className={result.overallColor === "red" ? "border-traffic-red/50 bg-traffic-red/5" : "border-muted"}>
+                  <CardContent className="py-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <AlertTriangle className={cn("h-5 w-5", result.overallColor === "red" ? "text-traffic-red" : "text-muted-foreground")} />
+                      <span className="font-semibold text-foreground">Risk Assessment</span>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      {result.overallColor === "red" 
+                        ? "This idea is likely to get you cited, financially strained, or burned out."
+                        : result.overallColor === "yellow"
+                        ? "Some risk factors need attention before moving forward."
+                        : "Risk factors are manageable with proper planning."}
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className={result.overallColor === "green" ? "border-traffic-green/50 bg-traffic-green/5" : "border-muted"}>
+                  <CardContent className="py-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <DollarSign className={cn("h-5 w-5", result.overallColor === "green" ? "text-traffic-green" : "text-muted-foreground")} />
+                      <span className="font-semibold text-foreground">Opportunity Assessment</span>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      {result.overallColor === "green" 
+                        ? "This idea is likely to increase revenue and quality of care."
+                        : result.overallColor === "yellow"
+                        ? "Potential exists but requires addressing concerns first."
+                        : "Opportunity may not justify the current risks."}
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+
               <Card className={cn("border-2", getStatusConfig(result.overallColor).bg)}>
                 <CardContent className="py-8 text-center">
                   {(() => {
@@ -428,6 +472,15 @@ export default function DecisionsPage() {
                       </li>
                     ))}
                   </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-muted/30">
+                <CardContent className="py-4">
+                  <p className="text-sm text-muted-foreground text-center">
+                    <strong className="text-foreground">Remember:</strong> This tool helps you think through decisions — 
+                    it doesn't replace expert advice. Consider discussing yellow or red results with your compliance advisor.
+                  </p>
                 </CardContent>
               </Card>
 

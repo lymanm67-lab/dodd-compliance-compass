@@ -138,6 +138,17 @@ export default function LogsPage() {
             </Button>
           </div>
 
+          {/* Risk Framing Note */}
+          <Card className="mb-6 bg-navy/5 border-navy/20">
+            <CardContent className="py-4">
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">More than record keeping:</strong> Regular monitoring catches 
+                small problems before they become citations. Each log entry here is evidence of your proactive 
+                quality assurance — and protection if questions arise later.
+              </p>
+            </CardContent>
+          </Card>
+
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
             {logTypes.map(type => {

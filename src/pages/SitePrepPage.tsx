@@ -111,6 +111,17 @@ export default function SitePrepPage() {
             </Button>
           </div>
 
+          {/* Risk Framing Note */}
+          <Card className="mb-6 bg-navy/5 border-navy/20">
+            <CardContent className="py-4">
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">Not just a checklist:</strong> Each incomplete item represents 
+                potential risk — to your certification, your finances, or your team's wellbeing. 
+                Completing these items reduces your chances of being cited and increases confidence for your next survey.
+              </p>
+            </CardContent>
+          </Card>
+
           {/* Progress Overview */}
           <Card className="mb-6">
             <CardContent className="py-6">
