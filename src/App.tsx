@@ -90,6 +90,9 @@ const App = () => (
                 } 
               />
               
+              {/* Landing page for new visitors */}
+              <Route path="/welcome" element={<Index />} />
+              
               {/* Legacy pages (original app) */}
               <Route path="/legacy" element={<HomePage />} />
               <Route path="/snapshot" element={<SnapshotPage />} />

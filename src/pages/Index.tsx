@@ -4,6 +4,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CoreValuesSection } from "@/components/CoreValuesSection";
+import { BenefitsSection } from "@/components/BenefitsSection";
+import { SocialProofSection } from "@/components/SocialProofSection";
+import { ShareDialog } from "@/components/ShareDialog";
 import { domains } from "@/complianceContent";
 import { 
   Shield, 
@@ -13,7 +16,10 @@ import {
   Users, 
   Compass, 
   Award,
-  Sparkles
+  Sparkles,
+  Share2,
+  Play,
+  Star
 } from "lucide-react";
 
 const iconMap = {
@@ -36,14 +42,27 @@ export default function Index() {
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-40 -right-40 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
             <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl" />
           </div>
           
           <div className="container relative z-10 px-4">
-            <div className="max-w-3xl mx-auto text-center">
-              <div className="inline-flex items-center gap-2 bg-primary-foreground/10 border border-primary-foreground/20 rounded-full px-4 py-2 mb-6 animate-fade-up">
-                <Sparkles className="w-4 h-4 text-accent" />
+            <div className="max-w-4xl mx-auto text-center">
+              {/* Social Proof Badge */}
+              <div className="inline-flex items-center gap-3 bg-primary-foreground/10 border border-primary-foreground/20 rounded-full px-4 py-2 mb-6 animate-fade-up">
+                <div className="flex -space-x-2">
+                  {[1,2,3,4].map((i) => (
+                    <div key={i} className="w-6 h-6 rounded-full bg-accent/80 border-2 border-primary flex items-center justify-center">
+                      <span className="text-[10px] font-bold text-navy">{i}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex items-center gap-1">
+                  {[1,2,3,4,5].map((i) => (
+                    <Star key={i} className="w-3 h-3 fill-accent text-accent" />
+                  ))}
+                </div>
                 <span className="text-sm font-medium text-primary-foreground">
-                  For Ohio DODD Agency Leaders
+                  Trusted by 500+ Ohio Agencies
                 </span>
               </div>
               
@@ -53,15 +72,16 @@ export default function Index() {
               </h1>
               
               <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 animate-fade-up stagger-2 max-w-2xl mx-auto">
-                Take our quick Compliance Snapshot to see where your agency stands across key DODD domains. 
-                Get actionable insights in minutes, not months.
+                The #1 compliance management platform for Ohio DODD agencies. 
+                Get your Compliance Snapshot in 5 minutes and know exactly where you stand.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up stagger-3">
-                <Link to="/assessment">
+                <Link to="/snapshot">
                   <Button variant="hero" size="xl" className="w-full sm:w-auto group">
-                    Start Your Snapshot
-                    <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                    <Play className="w-5 h-5 mr-2" />
+                    Start Free Snapshot
+                    <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </Link>
                 <a href="#scale-framework">
@@ -69,6 +89,21 @@ export default function Index() {
                     Learn About SCALE
                   </Button>
                 </a>
+              </div>
+
+              {/* Share CTA */}
+              <div className="mt-8 flex items-center justify-center gap-4 animate-fade-up stagger-4">
+                <span className="text-sm text-primary-foreground/60">Love this tool?</span>
+                <ShareDialog 
+                  title="Focused Driven Compliance"
+                  description="Stay audit-ready with the Focused Driven Compliance app - the #1 platform for Ohio DODD agencies!"
+                  trigger={
+                    <Button variant="ghost" size="sm" className="text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10 gap-2">
+                      <Share2 className="w-4 h-4" />
+                      Share with a colleague
+                    </Button>
+                  }
+                />
               </div>
             </div>
           </div>
@@ -122,8 +157,14 @@ export default function Index() {
           </div>
         </section>
 
+        {/* Benefits Section */}
+        <BenefitsSection />
+
+        {/* Social Proof Section */}
+        <SocialProofSection />
+
         {/* SCALE Framework Section */}
-        <section id="scale-framework" className="py-16 md:py-24 bg-muted/50">
+        <section id="scale-framework" className="py-16 md:py-24 bg-background">
           <div className="container px-4">
             <div className="text-center mb-12">
               <span className="text-accent font-semibold text-sm uppercase tracking-wider">
@@ -169,7 +210,7 @@ export default function Index() {
         {/* Core Values Section */}
         <CoreValuesSection />
 
-        {/* CTA Section */}
+        {/* CTA Section with Share */}
         <section className="py-16 md:py-24 bg-background">
           <div className="container px-4">
             <Card className="max-w-4xl mx-auto overflow-hidden">
@@ -182,34 +223,64 @@ export default function Index() {
                     The Compliance Snapshot takes just 5-10 minutes. You&apos;ll get immediate results 
                     with clear recommendations for every domain.
                   </p>
-                  <Link to="/assessment">
-                    <Button variant="hero" size="lg" className="w-full sm:w-auto group">
-                      Take the Snapshot
-                      <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-                    </Button>
-                  </Link>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Link to="/snapshot">
+                      <Button variant="hero" size="lg" className="w-full sm:w-auto group">
+                        Take the Snapshot
+                        <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                      </Button>
+                    </Link>
+                    <ShareDialog 
+                      title="Focused Driven Compliance"
+                      description="Check out this amazing compliance tool for Ohio DODD agencies!"
+                      trigger={
+                        <Button variant="heroOutline" size="lg" className="w-full sm:w-auto gap-2">
+                          <Share2 className="w-4 h-4" />
+                          Share App
+                        </Button>
+                      }
+                    />
+                  </div>
                 </div>
                 
                 <div className="p-8 md:p-12 bg-card">
                   <h4 className="font-semibold text-foreground mb-4">Also explore:</h4>
                   <ul className="space-y-4">
                     <li>
-                      <a 
-                        href="#persona-assessment" 
+                      <Link 
+                        to="/evaluate" 
                         className="flex items-start gap-3 group"
                       >
                         <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent transition-colors">
-                          <Compass className="w-5 h-5 text-accent group-hover:text-accent-foreground" />
+                          <Sparkles className="w-5 h-5 text-accent group-hover:text-accent-foreground" />
                         </div>
                         <div>
                           <span className="font-semibold text-foreground group-hover:text-accent transition-colors">
-                            5 Persona Types Assessment
+                            AI Idea Evaluator
                           </span>
                           <p className="text-sm text-muted-foreground">
-                            Discover your leadership architecture for growth
+                            Score new ideas across compliance, finance, and operations
                           </p>
                         </div>
-                      </a>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link 
+                        to="/certifications" 
+                        className="flex items-start gap-3 group"
+                      >
+                        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent transition-colors">
+                          <Award className="w-5 h-5 text-accent group-hover:text-accent-foreground" />
+                        </div>
+                        <div>
+                          <span className="font-semibold text-foreground group-hover:text-accent transition-colors">
+                            Certification Tracker
+                          </span>
+                          <p className="text-sm text-muted-foreground">
+                            Never miss a staff certification renewal
+                          </p>
+                        </div>
+                      </Link>
                     </li>
                     <li>
                       <a 
