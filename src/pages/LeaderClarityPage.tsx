@@ -153,6 +153,54 @@ const icantFramework = {
   ],
 };
 
+// I WILL Framework - Action-Oriented Leadership
+const iwillFramework = {
+  title: "I WILL Action Framework",
+  description: "Turn intentions into committed actions for leadership excellence",
+  steps: [
+    {
+      letter: "I",
+      word: "Intent",
+      prompt: "What specific outcome do I want to achieve?",
+      example: "I want to improve team communication and reduce misunderstandings.",
+      icon: Target,
+      color: "from-blue-500 to-blue-600",
+    },
+    {
+      letter: "W",
+      word: "Why",
+      prompt: "Why does this matter to me and my team? What's the deeper purpose?",
+      example: "Clear communication builds trust and helps us deliver better services to our clients.",
+      icon: Heart,
+      color: "from-pink-500 to-rose-600",
+    },
+    {
+      letter: "I",
+      word: "Implement",
+      prompt: "What specific actions will I take? Be concrete and measurable.",
+      example: "I will hold 15-minute daily standups and send weekly written updates every Friday.",
+      icon: CheckCircle2,
+      color: "from-green-500 to-emerald-600",
+    },
+    {
+      letter: "L",
+      word: "Learn",
+      prompt: "What resources, skills, or support do I need? Who can help me?",
+      example: "I'll research effective meeting frameworks and ask my mentor for feedback.",
+      icon: Brain,
+      color: "from-purple-500 to-violet-600",
+    },
+    {
+      letter: "L",
+      word: "Launch",
+      prompt: "When will I start? Set a specific date and first action.",
+      example: "I will start this Monday with our first standup at 9 AM and review after 2 weeks.",
+      icon: Sparkles,
+      color: "from-amber-500 to-orange-600",
+    },
+  ],
+};
+
 export default function LeaderClarityPage() {
   const [entries, setEntries] = useLocalStorage<ClarityEntry[]>("leaderClarityEntries", []);
   const [profile, setProfile] = useLocalStorage<LeaderProfile>("leaderProfile", {
@@ -300,9 +348,10 @@ export default function LeaderClarityPage() {
           )}
 
           <Tabs defaultValue="checkin" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-5">
               <TabsTrigger value="checkin">Daily Check-In</TabsTrigger>
               <TabsTrigger value="icant">I CANT Framework</TabsTrigger>
+              <TabsTrigger value="iwill">I WILL Framework</TabsTrigger>
               <TabsTrigger value="selfcare">Self-Care Toolkit</TabsTrigger>
               <TabsTrigger value="history">History</TabsTrigger>
             </TabsList>
@@ -572,6 +621,112 @@ export default function LeaderClarityPage() {
                         a fixed mindset to a growth mindset, one reframe at a time.
                       </p>
                     </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* I WILL Framework Tab */}
+            <TabsContent value="iwill" className="space-y-6">
+              <Card className="bg-gradient-to-r from-blue-500/10 via-green-500/10 to-amber-500/10 border-blue-500/20">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-green-500 flex items-center justify-center">
+                      <Target className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <span className="text-xl">{iwillFramework.title}</span>
+                      <p className="text-sm font-normal text-muted-foreground mt-1">
+                        {iwillFramework.description}
+                      </p>
+                    </div>
+                  </CardTitle>
+                </CardHeader>
+              </Card>
+
+              <div className="space-y-4">
+                {iwillFramework.steps.map((step, index) => (
+                  <Card key={`${step.letter}-${index}`} className="overflow-hidden hover-scale transition-all">
+                    <CardContent className="p-0">
+                      <div className="flex">
+                        <div className={`w-20 bg-gradient-to-b ${step.color} flex flex-col items-center justify-center py-6`}>
+                          <span className="text-3xl font-bold text-white">{step.letter}</span>
+                          <span className="text-xs text-white/80 mt-1">{step.word}</span>
+                        </div>
+                        <div className="flex-1 p-4">
+                          <div className="flex items-center gap-2 mb-2">
+                            <step.icon className="h-5 w-5 text-primary" />
+                            <p className="font-medium text-foreground">
+                              {step.prompt}
+                            </p>
+                          </div>
+                          <div className="bg-muted/50 rounded-lg p-3 mt-3">
+                            <p className="text-sm text-muted-foreground">
+                              <span className="font-medium text-foreground">Example: </span>
+                              {step.example}
+                            </p>
+                          </div>
+                          <Textarea
+                            placeholder={`Your commitment for "${step.word}"...`}
+                            className="mt-3"
+                            rows={2}
+                          />
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <Card className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground">
+                <CardContent className="py-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+                      <TrendingUp className="h-8 w-8 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-lg mb-1">Commitment Tip</h4>
+                      <p className="text-white/90 text-sm">
+                        The I WILL framework turns good intentions into action. Review your commitments 
+                        weekly and celebrate progress. Small consistent actions lead to transformational 
+                        leadership over time. Share your "I WILL" statements with an accountability partner.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Quick I WILL Starters */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Lightbulb className="h-5 w-5 text-amber-500" />
+                    Quick "I WILL" Starters
+                  </CardTitle>
+                  <CardDescription>
+                    Common leadership commitments to inspire your own
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {[
+                      "I WILL delegate one task this week that I've been holding onto",
+                      "I WILL leave work on time twice this week",
+                      "I WILL give specific recognition to 3 team members",
+                      "I WILL take a real lunch break away from my desk",
+                      "I WILL say no to one non-essential meeting",
+                      "I WILL spend 15 minutes planning my week on Monday",
+                      "I WILL ask for help when I'm overwhelmed",
+                      "I WILL celebrate one team win publicly this week",
+                    ].map((statement, index) => (
+                      <div 
+                        key={index} 
+                        className="p-3 bg-muted/50 rounded-lg text-sm flex items-start gap-2 hover:bg-muted transition-colors cursor-pointer"
+                      >
+                        <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span>{statement}</span>
+                      </div>
+                    ))}
                   </div>
                 </CardContent>
               </Card>
