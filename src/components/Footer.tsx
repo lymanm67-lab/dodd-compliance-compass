@@ -16,7 +16,7 @@ export function Footer() {
                   Focused Driven
                 </span>
                 <span className="block text-xs text-accent font-semibold tracking-wider uppercase">
-                  Compliance Advisors
+                  Compliance App
                 </span>
               </div>
             </div>
@@ -88,7 +88,7 @@ export function Footer() {
 
         <div className="border-t border-border mt-8 pt-8 text-center">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Focused Driven Compliance Advisors. All rights reserved.
+            © {new Date().getFullYear()} Focused Driven Compliance App. All rights reserved.
           </p>
         </div>
       </div>

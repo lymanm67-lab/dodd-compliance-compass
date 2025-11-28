@@ -194,7 +194,7 @@ function generatePrintableContent(
     </head>
     <body>
       <div class="header">
-        <h1>Focused Driven Compliance</h1>
+        <h1>Focused Driven Compliance App</h1>
         <div class="subtitle">COMPLIANCE ADVISORS</div>
         <div class="meta">
           ${agencyName ? `<div><strong>${agencyName}</strong></div>` : ''}
@@ -230,7 +230,7 @@ function generatePrintableContent(
       </div>
 
       <div class="footer">
-        <p>© ${new Date().getFullYear()} Focused Driven Compliance Advisors</p>
+        <p>© ${new Date().getFullYear()} Focused Driven Compliance App</p>
         <p>This assessment is for informational purposes. Always consult with compliance professionals for specific guidance.</p>
       </div>
     </body>
