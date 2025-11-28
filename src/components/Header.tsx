@@ -5,11 +5,11 @@ import { navCategories } from "@/config/navigation";
 import { 
   Menu, 
   X, 
-  Shield, 
   ChevronDown,
   LogIn,
   LogOut
 } from "lucide-react";
+import fdcLogo from "@/assets/fdc-logo.png";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -35,17 +35,11 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="container flex h-16 items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 rounded-lg bg-gradient-hero flex items-center justify-center">
-            <Shield className="h-6 w-6 text-primary-foreground" />
-          </div>
-          <div className="hidden sm:block">
-            <span className="font-display font-semibold text-foreground text-lg">
-              Focused Driven
-            </span>
-            <span className="block text-xs text-accent font-semibold tracking-wider uppercase">
-              Compliance App
-            </span>
-          </div>
+          <img 
+            src={fdcLogo} 
+            alt="Focused Driven Compliance" 
+            className="h-12 w-auto object-contain"
+          />
         </Link>
 
         {/* Desktop Navigation */}

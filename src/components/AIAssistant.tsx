@@ -17,10 +17,11 @@ import {
   User,
   X,
   Sparkles,
-  Mic,
+  Volume2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { TextToSpeech } from "@/components/TextToSpeech";
 
 interface Message {
   role: "user" | "assistant";
@@ -239,13 +240,18 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                   )}
                   <div
                     className={cn(
-                      "max-w-[80%] rounded-lg px-3 py-2 text-sm",
+                      "max-w-[80%] rounded-lg px-3 py-2 text-sm relative group",
                       msg.role === "user"
                         ? "bg-navy text-white"
                         : "bg-muted"
                     )}
                   >
                     {msg.content}
+                    {msg.role === "assistant" && (
+                      <div className="absolute -bottom-1 -right-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <TextToSpeech text={msg.content} className="bg-background shadow-sm rounded-full" />
+                      </div>
+                    )}
                   </div>
                   {msg.role === "user" && (
                     <div className="h-7 w-7 rounded-full bg-gold flex items-center justify-center flex-shrink-0">
@@ -384,11 +390,17 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                 />
               </div>
               <div>
-                <label className="text-sm font-medium">Your Notes</label>
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium">Your Notes</label>
+                  <VoiceRecorder 
+                    onTranscript={(text) => setReportInput(prev => ({ ...prev, notes: prev.notes + (prev.notes ? " " : "") + text }))} 
+                    className="scale-90"
+                  />
+                </div>
                 <textarea
                   value={reportInput.notes}
                   onChange={(e) => setReportInput(prev => ({ ...prev, notes: e.target.value }))}
-                  placeholder="Enter your observations and notes..."
+                  placeholder="Enter your observations and notes or use voice input..."
                   className="w-full mt-1 p-2 border rounded-md text-sm min-h-[100px]"
                 />
               </div>
@@ -407,19 +419,24 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
 
               {generatedReport && (
                 <Card className="mt-4 p-3 bg-muted/50">
-                  <h4 className="font-medium text-sm mb-2">Generated Report</h4>
+                  <div className="flex items-center justify-between mb-2">
+                    <h4 className="font-medium text-sm">Generated Report</h4>
+                    <TextToSpeech text={generatedReport} />
+                  </div>
                   <div className="text-xs whitespace-pre-wrap">{generatedReport}</div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="mt-2"
-                    onClick={() => {
-                      navigator.clipboard.writeText(generatedReport);
-                      toast({ title: "Copied to clipboard" });
-                    }}
-                  >
-                    Copy Report
-                  </Button>
+                  <div className="flex gap-2 mt-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        navigator.clipboard.writeText(generatedReport);
+                        toast({ title: "Copied to clipboard" });
+                      }}
+                    >
+                      Copy Report
+                    </Button>
+                    <TextToSpeech text={generatedReport} variant="button" label="Listen" />
+                  </div>
                 </Card>
               )}
             </div>
