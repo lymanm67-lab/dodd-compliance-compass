@@ -15,6 +15,7 @@ import LogsPage from "./pages/LogsPage";
 import DecisionsPage from "./pages/DecisionsPage";
 import DocumentVaultPage from "./pages/DocumentVaultPage";
 import POCHelperPage from "./pages/POCHelperPage";
+import StaffOnboardingPage from "./pages/StaffOnboardingPage";
 
 // Certification tracker
 import CertificationTrackerPage from "./pages/CertificationTrackerPage";
@@ -55,6 +56,7 @@ const App = () => (
               <Route path="/decisions" element={<DecisionsPage />} />
               <Route path="/documents" element={<DocumentVaultPage />} />
               <Route path="/poc-helper" element={<POCHelperPage />} />
+              <Route path="/onboarding" element={<StaffOnboardingPage />} />
               
               {/* Certification Tracker (database-backed) */}
               <Route path="/agency-auth" element={<AgencyAuthPage />} />
