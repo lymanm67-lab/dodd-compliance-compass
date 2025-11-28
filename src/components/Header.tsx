@@ -10,8 +10,9 @@ export function Header() {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/assessment", label: "Compliance Snapshot" },
-    { href: "/results", label: "Results" },
+    { href: "/snapshot", label: "Snapshot" },
+    { href: "/dashboard", label: "Dashboard" },
+    { href: "/resources", label: "Resources" },
   ];
 
   return (
@@ -46,9 +47,9 @@ export function Header() {
               </Button>
             </Link>
           ))}
-          <Link to="/assessment" className="ml-2">
-            <Button variant="gold" size="sm">
-              Start Assessment
+          <Link to="/snapshot" className="ml-2">
+            <Button className="bg-accent text-accent-foreground hover:bg-accent/90" size="sm">
+              Start Snapshot
             </Button>
           </Link>
         </nav>
@@ -85,9 +86,9 @@ export function Header() {
                 </Button>
               </Link>
             ))}
-            <Link to="/assessment" onClick={() => setMobileMenuOpen(false)}>
-              <Button variant="gold" className="w-full mt-2">
-                Start Assessment
+            <Link to="/snapshot" onClick={() => setMobileMenuOpen(false)}>
+              <Button className="w-full mt-2 bg-accent text-accent-foreground hover:bg-accent/90">
+                Start Snapshot
               </Button>
             </Link>
           </nav>
