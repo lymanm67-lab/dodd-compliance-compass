@@ -18,6 +18,9 @@ import POCHelperPage from "./pages/POCHelperPage";
 import StaffOnboardingPage from "./pages/StaffOnboardingPage";
 import TrainingVideoLibraryPage from "./pages/TrainingVideoLibraryPage";
 import MindsetFrameworkPage from "./pages/MindsetFrameworkPage";
+import MindsetJournalPage from "./pages/MindsetJournalPage";
+import MindsetWorksheetPage from "./pages/MindsetWorksheetPage";
+import AuthPage from "./pages/AuthPage";
 
 // Certification tracker
 import CertificationTrackerPage from "./pages/CertificationTrackerPage";
@@ -61,6 +64,11 @@ const App = () => (
               <Route path="/onboarding" element={<StaffOnboardingPage />} />
               <Route path="/videos" element={<TrainingVideoLibraryPage />} />
               <Route path="/mindset" element={<MindsetFrameworkPage />} />
+              <Route path="/mindset/journal" element={<MindsetJournalPage />} />
+              <Route path="/mindset/worksheet" element={<MindsetWorksheetPage />} />
+              
+              {/* Auth */}
+              <Route path="/auth" element={<AuthPage />} />
               
               {/* Certification Tracker (database-backed) */}
               <Route path="/agency-auth" element={<AgencyAuthPage />} />

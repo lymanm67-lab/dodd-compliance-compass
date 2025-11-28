@@ -13,11 +13,16 @@ import {
   X,
   Shield,
   UserPlus,
-  PlayCircle
+  PlayCircle,
+  Brain,
+  LogOut,
+  LogIn
 } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { NotificationCenter } from "@/components/NotificationCenter";
+import { AIAssistant } from "@/components/AIAssistant";
 
 interface LayoutProps {
   children: ReactNode;
@@ -29,6 +34,7 @@ const navItems = [
   { href: "/training", label: "Training", icon: GraduationCap },
   { href: "/videos", label: "Videos", icon: PlayCircle },
   { href: "/onboarding", label: "Onboarding", icon: UserPlus },
+  { href: "/mindset", label: "Mindset", icon: Brain },
   { href: "/logs", label: "Logs", icon: FileText },
   { href: "/documents", label: "Docs", icon: FolderOpen },
   { href: "/poc-helper", label: "POC", icon: AlertCircle },
@@ -38,6 +44,7 @@ const navItems = [
 export function Layout({ children }: LayoutProps) {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, signOut } = useAuth();
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -78,8 +85,30 @@ export function Layout({ children }: LayoutProps) {
                 </Link>
               );
             })}
-            <div className="ml-2 border-l border-white/20 pl-2">
+            <div className="ml-2 border-l border-white/20 pl-2 flex items-center gap-2">
               <NotificationCenter />
+              {user ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => signOut()}
+                  className="text-white/70 hover:text-white hover:bg-white/10"
+                >
+                  <LogOut className="h-4 w-4 mr-1" />
+                  Logout
+                </Button>
+              ) : (
+                <Link to="/auth">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="text-white/70 hover:text-white hover:bg-white/10"
+                  >
+                    <LogIn className="h-4 w-4 mr-1" />
+                    Login
+                  </Button>
+                </Link>
+              )}
             </div>
           </nav>
 
@@ -140,6 +169,9 @@ export function Layout({ children }: LayoutProps) {
           </p>
         </div>
       </footer>
+
+      {/* AI Assistant */}
+      <AIAssistant />
     </div>
   );
 }
