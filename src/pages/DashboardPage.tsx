@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { FeatureTour, useFeatureTour } from "@/components/FeatureTour";
 import { 
   domains, 
   getRecommendation,
@@ -26,7 +27,9 @@ import {
   Target,
   GraduationCap,
   FolderOpen,
-  FileText
+  FileText,
+  Sparkles,
+  Play
 } from "lucide-react";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -69,6 +72,7 @@ type ResultsMap = Record<string, TrafficLight>;
 export default function DashboardPage() {
   const [results, setResults] = useState<ResultsMap | null>(null);
   const [snapshotDate, setSnapshotDate] = useState<string | null>(null);
+  const { showTour, startTour, endTour } = useFeatureTour();
 
   useEffect(() => {
     const savedResults = localStorage.getItem("complianceResults");
@@ -86,32 +90,160 @@ export default function DashboardPage() {
     return (
       <div className="min-h-screen flex flex-col bg-background">
         <Header />
-        <main className="flex-grow flex items-center justify-center py-16 px-4">
-          <Card className="max-w-md w-full text-center">
-            <CardContent className="pt-8 pb-8">
-              <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-6">
-                <ClipboardCheck className="h-8 w-8 text-muted-foreground" />
+        {showTour && <FeatureTour onComplete={endTour} onSkip={endTour} />}
+        <main className="flex-grow py-12 px-4">
+          <div className="container mx-auto max-w-4xl">
+            {/* Welcome Section */}
+            <div className="text-center mb-10">
+              <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
+                <Shield className="h-10 w-10 text-primary" />
               </div>
-              <h2 className="font-display text-2xl font-bold text-foreground mb-3">
-                No Snapshot Found
-              </h2>
-              <p className="text-muted-foreground mb-6">
-                You haven't completed a compliance snapshot yet. Take a few minutes to answer 
-                the questions and get your personalized dashboard.
+              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
+                Welcome to Your Compliance Command Center
+              </h1>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+                Get started by taking a compliance snapshot or explore the features below
               </p>
-              <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
-                <Link to="/snapshot">
-                  Start My Snapshot
-                  <ArrowRight className="ml-2 h-4 w-4" />
+            </div>
+
+            {/* Primary CTA */}
+            <Card className="bg-gradient-hero text-primary-foreground mb-8">
+              <CardContent className="py-8 text-center">
+                <ClipboardCheck className="h-12 w-12 mx-auto mb-4 opacity-90" />
+                <h2 className="font-display text-2xl font-bold mb-3">
+                  Start With Your Compliance Snapshot
+                </h2>
+                <p className="text-primary-foreground/80 mb-6 max-w-md mx-auto">
+                  Answer a few questions to get a personalized view of your compliance status across 5 key domains.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Link to="/snapshot">
+                      Start Free Snapshot
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </Link>
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="lg" 
+                    onClick={startTour}
+                    className="bg-primary-foreground/10 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20"
+                  >
+                    <Play className="mr-2 h-4 w-4" />
+                    Take Feature Tour
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Links Grid */}
+            <div className="mb-8">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="font-display text-xl font-bold text-foreground">Explore Features</h2>
+                <Button variant="ghost" size="sm" onClick={startTour} className="gap-2 text-muted-foreground">
+                  <Sparkles className="h-4 w-4" />
+                  Feature Tour
+                </Button>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <Link to="/calendar" className="group">
+                  <Card className="h-full transition-all hover:shadow-md hover:border-primary/50">
+                    <CardContent className="p-5 text-center">
+                      <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                        <CalendarDays className="h-6 w-6 text-blue-500" />
+                      </div>
+                      <h3 className="font-semibold text-foreground mb-1">Compliance Calendar</h3>
+                      <p className="text-xs text-muted-foreground">Track deadlines & events</p>
+                    </CardContent>
+                  </Card>
                 </Link>
-              </Button>
-            </CardContent>
-          </Card>
+                <Link to="/leader-clarity" className="group">
+                  <Card className="h-full transition-all hover:shadow-md hover:border-primary/50">
+                    <CardContent className="p-5 text-center">
+                      <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                        <Target className="h-6 w-6 text-purple-500" />
+                      </div>
+                      <h3 className="font-semibold text-foreground mb-1">I WILL Tracker</h3>
+                      <p className="text-xs text-muted-foreground">Set & achieve goals</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+                <Link to="/certifications" className="group">
+                  <Card className="h-full transition-all hover:shadow-md hover:border-primary/50">
+                    <CardContent className="p-5 text-center">
+                      <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                        <GraduationCap className="h-6 w-6 text-green-500" />
+                      </div>
+                      <h3 className="font-semibold text-foreground mb-1">Certifications</h3>
+                      <p className="text-xs text-muted-foreground">Manage staff training</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+                <Link to="/documents" className="group">
+                  <Card className="h-full transition-all hover:shadow-md hover:border-primary/50">
+                    <CardContent className="p-5 text-center">
+                      <div className="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                        <FolderOpen className="h-6 w-6 text-orange-500" />
+                      </div>
+                      <h3 className="font-semibold text-foreground mb-1">Document Vault</h3>
+                      <p className="text-xs text-muted-foreground">Store & organize files</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+                <Link to="/poc-helper" className="group">
+                  <Card className="h-full transition-all hover:shadow-md hover:border-primary/50">
+                    <CardContent className="p-5 text-center">
+                      <div className="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                        <FileText className="h-6 w-6 text-red-500" />
+                      </div>
+                      <h3 className="font-semibold text-foreground mb-1">POC Helper</h3>
+                      <p className="text-xs text-muted-foreground">Create correction plans</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+                <Link to="/demo-training" className="group">
+                  <Card className="h-full transition-all hover:shadow-md hover:border-primary/50">
+                    <CardContent className="p-5 text-center">
+                      <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                        <Sparkles className="h-6 w-6 text-accent" />
+                      </div>
+                      <h3 className="font-semibold text-foreground mb-1">Demo Training</h3>
+                      <p className="text-xs text-muted-foreground">Learn how to use app</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              </div>
+            </div>
+
+            {/* Help Section */}
+            <Card className="bg-muted/30">
+              <CardContent className="py-6">
+                <div className="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+                  <div className="w-14 h-14 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                    <Phone className="h-7 w-7 text-accent" />
+                  </div>
+                  <div className="flex-grow">
+                    <h3 className="font-semibold text-foreground mb-1">Need Help Getting Started?</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Our compliance advisors are ready to guide you through the process.
+                    </p>
+                  </div>
+                  <Button asChild variant="outline">
+                    <a href="https://focuseddrivencompliance.com" target="_blank" rel="noopener noreferrer">
+                      Request Consultation
+                    </a>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </main>
         <Footer />
       </div>
     );
   }
+
+  // Rest of the component for when results exist...
 
   const greenCount = Object.values(results).filter(s => s === "green").length;
   const yellowCount = Object.values(results).filter(s => s === "yellow").length;
@@ -128,6 +260,7 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+      {showTour && <FeatureTour onComplete={endTour} onSkip={endTour} />}
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-6xl">
