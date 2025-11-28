@@ -14,7 +14,74 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      assessment_results: {
+        Row: {
+          answers: Json
+          created_at: string
+          domain_id: string
+          id: string
+          lead_id: string
+          status: string
+        }
+        Insert: {
+          answers?: Json
+          created_at?: string
+          domain_id: string
+          id?: string
+          lead_id: string
+          status: string
+        }
+        Update: {
+          answers?: Json
+          created_at?: string
+          domain_id?: string
+          id?: string
+          lead_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assessment_results_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leads: {
+        Row: {
+          agency_name: string
+          created_at: string
+          email: string
+          first_name: string
+          id: string
+          job_title: string | null
+          last_name: string
+          phone: string | null
+        }
+        Insert: {
+          agency_name: string
+          created_at?: string
+          email: string
+          first_name: string
+          id?: string
+          job_title?: string | null
+          last_name: string
+          phone?: string | null
+        }
+        Update: {
+          agency_name?: string
+          created_at?: string
+          email?: string
+          first_name?: string
+          id?: string
+          job_title?: string | null
+          last_name?: string
+          phone?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
