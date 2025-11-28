@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -22,6 +22,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { 
   Users, 
@@ -35,7 +36,8 @@ import {
   RefreshCw,
   CheckCircle2,
   AlertCircle,
-  Circle
+  Circle,
+  LogOut
 } from "lucide-react";
 
 interface Lead {
@@ -60,12 +62,20 @@ interface AssessmentResult {
 type StatusFilter = "all" | "green" | "yellow" | "red" | "no-results";
 
 export default function AdminPage() {
+  const navigate = useNavigate();
+  const { user, signOut } = useAuth();
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
   const [sendingEmail, setSendingEmail] = useState<string | null>(null);
+
+  const handleSignOut = async () => {
+    await signOut();
+    toast.success("Signed out successfully");
+    navigate("/");
+  };
 
   useEffect(() => {
     fetchLeads();
@@ -261,10 +271,10 @@ export default function AdminPage() {
                 Admin Dashboard
               </h1>
               <p className="text-muted-foreground mt-1">
-                Manage leads and send notifications
+                Logged in as {user?.email}
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="outline" onClick={fetchLeads} disabled={loading}>
                 <RefreshCw className={`h-4 w-4 mr-2 ${loading ? "animate-spin" : ""}`} />
                 Refresh
@@ -272,6 +282,10 @@ export default function AdminPage() {
               <Button onClick={exportToCSV} disabled={filteredLeads.length === 0}>
                 <Download className="h-4 w-4 mr-2" />
                 Export CSV
+              </Button>
+              <Button variant="outline" onClick={handleSignOut} className="text-destructive hover:text-destructive">
+                <LogOut className="h-4 w-4 mr-2" />
+                Sign Out
               </Button>
             </div>
           </div>
