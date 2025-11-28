@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { SurveyResultsSection } from "@/components/SurveyResultsSection";
 import { 
   FileText, 
   ClipboardList, 
@@ -11,7 +12,8 @@ import {
   FolderOpen,
   Link2,
   Upload,
-  ArrowRight
+  ArrowRight,
+  BarChart3
 } from "lucide-react";
 
 const resourceSections = [
@@ -66,7 +68,7 @@ export default function ResourcesPage() {
               Compliance Resources
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              A central hub for policies, checklists, and training materials. 
+              A central hub for policies, checklists, training materials, and industry insights. 
               This space will grow as you work with your compliance team.
             </p>
           </div>
@@ -161,6 +163,20 @@ export default function ResourcesPage() {
                 </Card>
               );
             })}
+          </div>
+
+          {/* Industry Insights Section */}
+          <div className="mt-12">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                <BarChart3 className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <h2 className="font-display text-2xl font-bold text-foreground">Industry Insights</h2>
+                <p className="text-sm text-muted-foreground">Data from Ohio DODD provider surveys</p>
+              </div>
+            </div>
+            <SurveyResultsSection />
           </div>
 
           {/* Bottom CTA */}

@@ -49,6 +49,7 @@ import ComplianceCalendarPage from "./pages/ComplianceCalendarPage";
 import DemoTrainingPage from "./pages/DemoTrainingPage";
 import { DemoProvider } from "./contexts/DemoContext";
 import InstallPage from "./pages/InstallPage";
+import AboutPage from "./pages/AboutPage";
 
 const queryClient = new QueryClient();
 
@@ -130,6 +131,7 @@ const App = () => (
               <Route path="/snapshot" element={<SnapshotPage />} />
               <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
               <Route path="/get-started" element={<OnboardingPage />} />
+              <Route path="/about" element={<AboutPage />} />
               
               {/* Legacy redirects for backwards compatibility */}
               <Route path="/dashboard" element={<Navigate to="/" replace />} />

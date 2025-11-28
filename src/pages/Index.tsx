@@ -4,9 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { CoreValuesSection } from "@/components/CoreValuesSection";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { SocialProofSection } from "@/components/SocialProofSection";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { FAQSection } from "@/components/FAQSection";
+import { ContactSection } from "@/components/ContactSection";
 import { ShareDialog } from "@/components/ShareDialog";
 import { domains } from "@/complianceContent";
 import { ConsultationForm } from "@/components/ConsultationForm";
@@ -23,12 +25,6 @@ import {
   Share2,
   Play,
   Star,
-  Calendar,
-  CalendarDays,
-  Target,
-  GraduationCap,
-  FolderOpen,
-  FileText
 } from "lucide-react";
 
 const iconMap = {
@@ -105,15 +101,11 @@ export default function Index() {
                     Learn About SCALE
                   </Button>
                 </a>
-                <Button 
-                  variant="heroOutline" 
-                  size="lg" 
-                  className="gap-2"
-                  onClick={startTour}
-                >
-                  <Play className="w-4 h-4" />
-                  Feature Tour
-                </Button>
+                <Link to="/auth">
+                  <Button variant="heroOutline" size="lg" className="gap-2">
+                    Sign In / Sign Up
+                  </Button>
+                </Link>
               </div>
 
               {/* Share CTA */}
@@ -185,53 +177,6 @@ export default function Index() {
         {/* Benefits Section */}
         <BenefitsSection />
 
-        {/* Explore Features Section */}
-        <section className="py-16 bg-muted/30">
-          <div className="container px-4">
-            <div className="text-center mb-10">
-              <span className="text-accent font-semibold text-sm uppercase tracking-wider">
-                Explore the Platform
-              </span>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mt-2 mb-4">
-                Powerful Tools at Your Fingertips
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Everything you need to manage compliance in one place
-              </p>
-            </div>
-            
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-5xl mx-auto">
-              {[
-                { icon: CalendarDays, label: "Calendar", desc: "Track deadlines", link: "/calendar", color: "text-blue-500", bg: "bg-blue-500/10" },
-                { icon: Target, label: "I WILL", desc: "Set goals", link: "/leader-clarity", color: "text-purple-500", bg: "bg-purple-500/10" },
-                { icon: GraduationCap, label: "Certifications", desc: "Staff training", link: "/certifications", color: "text-green-500", bg: "bg-green-500/10" },
-                { icon: FolderOpen, label: "Documents", desc: "File vault", link: "/documents", color: "text-orange-500", bg: "bg-orange-500/10" },
-                { icon: FileText, label: "POC Helper", desc: "Corrections", link: "/poc-helper", color: "text-red-500", bg: "bg-red-500/10" },
-                { icon: Sparkles, label: "Demo", desc: "Try it out", link: "/demo-training", color: "text-accent", bg: "bg-accent/10" },
-              ].map((item, index) => (
-                <Link key={index} to={item.link} className="group">
-                  <Card className="h-full transition-all hover:shadow-md hover:border-primary/50 hover:-translate-y-1">
-                    <CardContent className="p-4 text-center">
-                      <div className={`w-10 h-10 rounded-xl ${item.bg} flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform`}>
-                        <item.icon className={`h-5 w-5 ${item.color}`} />
-                      </div>
-                      <h3 className="font-semibold text-foreground text-sm">{item.label}</h3>
-                      <p className="text-xs text-muted-foreground">{item.desc}</p>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
-            </div>
-            
-            <div className="text-center mt-8">
-              <Button variant="outline" onClick={startTour} className="gap-2">
-                <Play className="w-4 h-4" />
-                Take Feature Tour
-              </Button>
-            </div>
-          </div>
-        </section>
-
         {/* Social Proof Section */}
         <SocialProofSection />
 
@@ -279,109 +224,51 @@ export default function Index() {
           </div>
         </section>
 
-        {/* Core Values Section */}
-        <CoreValuesSection />
+        {/* Testimonials */}
+        <TestimonialsSection />
 
-        {/* CTA Section with Share */}
-        <section className="py-16 md:py-24 bg-background">
+        {/* FAQ Section */}
+        <FAQSection />
+
+        {/* Contact Section */}
+        <div data-section="contact">
+          <ContactSection />
+        </div>
+
+        {/* CTA Section */}
+        <section className="py-16 md:py-24 bg-primary text-primary-foreground">
           <div className="container px-4">
-            <Card className="max-w-4xl mx-auto overflow-hidden">
-              <div className="grid md:grid-cols-2">
-                <div className="bg-gradient-hero p-8 md:p-12 flex flex-col justify-center">
-                  <h3 className="text-2xl md:text-3xl font-display font-bold text-primary-foreground mb-4">
-                    Ready to Know Where You Stand?
-                  </h3>
-                  <p className="text-primary-foreground/80 mb-6">
-                    The Compliance Snapshot takes just 5-10 minutes. You&apos;ll get immediate results 
-                    with clear recommendations for every domain.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <Link to="/snapshot">
-                      <Button variant="hero" size="lg" className="w-full sm:w-auto group">
-                        Take the Snapshot
-                        <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-                      </Button>
-                    </Link>
-                    <ShareDialog 
-                      title="Focused Driven Compliance"
-                      description="Check out this amazing compliance tool for Ohio DODD agencies!"
-                      trigger={
-                        <Button variant="heroOutline" size="lg" className="w-full sm:w-auto gap-2">
-                          <Share2 className="w-4 h-4" />
-                          Share App
-                        </Button>
-                      }
-                    />
-                  </div>
-                </div>
-                
-                <div className="p-8 md:p-12 bg-card">
-                  <h4 className="font-semibold text-foreground mb-4">Also explore:</h4>
-                  <ul className="space-y-4">
-                    <li>
-                      <Link 
-                        to="/evaluate" 
-                        className="flex items-start gap-3 group"
-                      >
-                        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent transition-colors">
-                          <Sparkles className="w-5 h-5 text-accent group-hover:text-accent-foreground" />
-                        </div>
-                        <div>
-                          <span className="font-semibold text-foreground group-hover:text-accent transition-colors">
-                            AI Idea Evaluator
-                          </span>
-                          <p className="text-sm text-muted-foreground">
-                            Score new ideas across compliance, finance, and operations
-                          </p>
-                        </div>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link 
-                        to="/certifications" 
-                        className="flex items-start gap-3 group"
-                      >
-                        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent transition-colors">
-                          <Award className="w-5 h-5 text-accent group-hover:text-accent-foreground" />
-                        </div>
-                        <div>
-                          <span className="font-semibold text-foreground group-hover:text-accent transition-colors">
-                            Certification Tracker
-                          </span>
-                          <p className="text-sm text-muted-foreground">
-                            Never miss a staff certification renewal
-                          </p>
-                        </div>
-                      </Link>
-                    </li>
-                    <li>
-                      <a 
-                        href="https://www.focusdrivencompliance.com" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="flex items-start gap-3 group"
-                      >
-                        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent transition-colors">
-                          <Users className="w-5 h-5 text-accent group-hover:text-accent-foreground" />
-                        </div>
-                        <div>
-                          <span className="font-semibold text-foreground group-hover:text-accent transition-colors">
-                            Work With Our Advisors
-                          </span>
-                          <p className="text-sm text-muted-foreground">
-                            Get hands-on compliance support from experts
-                          </p>
-                        </div>
-                      </a>
-                    </li>
-                  </ul>
-                </div>
+            <div className="max-w-3xl mx-auto text-center">
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
+                Ready to Know Where You Stand?
+              </h2>
+              <p className="text-primary-foreground/80 mb-8 text-lg">
+                The Compliance Snapshot takes just 5-10 minutes. You'll get immediate results 
+                with clear recommendations for every domain.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link to="/snapshot">
+                  <Button variant="hero" size="xl" className="w-full sm:w-auto group">
+                    Start My Compliance Snapshot
+                    <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+                  </Button>
+                </Link>
+                <ShareDialog 
+                  title="Focused Driven Compliance"
+                  description="Check out this amazing compliance tool for Ohio DODD agencies!"
+                  trigger={
+                    <Button variant="heroOutline" size="lg" className="w-full sm:w-auto gap-2">
+                      <Share2 className="w-4 h-4" />
+                      Share App
+                    </Button>
+                  }
+                />
               </div>
-            </Card>
+            </div>
           </div>
         </section>
       </main>
-      
+
       <Footer />
     </div>
   );
