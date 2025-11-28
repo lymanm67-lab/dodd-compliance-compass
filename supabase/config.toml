@@ -1,7 +1,7 @@
 project_id = "wsnrbiavnlmjxadarsbd"
 
 [functions.send-notification]
-verify_jwt = false
+verify_jwt = true
 
 [functions.evaluate-idea]
 verify_jwt = false
@@ -28,7 +28,7 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.push-notifications]
-verify_jwt = false
+verify_jwt = true
 
 [functions.certification-reminders]
 verify_jwt = false
