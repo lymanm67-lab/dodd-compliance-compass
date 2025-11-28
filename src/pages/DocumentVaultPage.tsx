@@ -40,6 +40,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { AudioTranscription } from "@/components/AudioTranscription";
 import { cn } from "@/lib/utils";
 import { format, parseISO, isPast, differenceInDays } from "date-fns";
 
@@ -198,6 +199,25 @@ const getExpirationStatus = (date?: string) => {
               </p>
             </CardContent>
           </Card>
+
+          {/* Audio Transcription Section */}
+          <div className="mb-6">
+            <AudioTranscription 
+              onTranscript={(text) => {
+                setUploadForm(prev => ({ 
+                  ...prev, 
+                  description: prev.description 
+                    ? `${prev.description}\n\n${text}` 
+                    : text 
+                }));
+                setShowUpload(true);
+                toast({
+                  title: "Transcription ready",
+                  description: "Use the transcribed text as a document description or notes.",
+                });
+              }}
+            />
+          </div>
 
           {/* Category Stats */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
