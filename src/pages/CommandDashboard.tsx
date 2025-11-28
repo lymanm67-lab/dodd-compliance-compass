@@ -89,7 +89,9 @@ export default function CommandDashboard() {
     { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, color: "bg-blue-500" },
     { href: "/training", label: "Training Matrix", icon: GraduationCap, color: "bg-green-500" },
     { href: "/logs", label: "Add Log Entry", icon: FileText, color: "bg-purple-500" },
-    { href: "/decisions", label: "Evaluate Idea", icon: Lightbulb, color: "bg-gold" },
+    { href: "/evaluate", label: "AI Idea Evaluator", icon: Lightbulb, color: "bg-gold" },
+    { href: "/onboarding", label: "Staff Onboarding", icon: Users, color: "bg-orange-500" },
+    { href: "/calendar", label: "Compliance Calendar", icon: Calendar, color: "bg-indigo-500" },
   ];
 
   // Risk assessment summary

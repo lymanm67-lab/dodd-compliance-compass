@@ -38,18 +38,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/evaluate" className="text-sm text-muted-foreground hover:text-accent transition-colors">
-                  Idea Evaluator
-                </Link>
-              </li>
-              <li>
-                <Link to="/dashboard" className="text-sm text-muted-foreground hover:text-accent transition-colors">
-                  Dashboard
+                <Link to="/about" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+                  About Us
                 </Link>
               </li>
               <li>
                 <Link to="/resources" className="text-sm text-muted-foreground hover:text-accent transition-colors">
                   Resources
+                </Link>
+              </li>
+              <li>
+                <Link to="/install" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+                  Install App
                 </Link>
               </li>
               <li>
@@ -61,11 +61,6 @@ export function Footer() {
                 >
                   Our Services
                 </a>
-              </li>
-              <li>
-                <Link to="/install" className="text-sm text-muted-foreground hover:text-accent transition-colors">
-                  Install App
-                </Link>
               </li>
             </ul>
           </div>
