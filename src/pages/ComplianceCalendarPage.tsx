@@ -1,0 +1,452 @@
+import { useState } from "react";
+import { Layout } from "@/components/Layout";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useComplianceEvents } from "@/hooks/useComplianceEvents";
+import { useIWillCommitments } from "@/hooks/useIWillCommitments";
+import { useAuth } from "@/hooks/useAuth";
+import {
+  Calendar,
+  Plus,
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  FileText,
+  Award,
+  Target,
+  Flame,
+  Trash2,
+  CalendarDays,
+} from "lucide-react";
+import { format, parseISO, differenceInDays, isToday, isPast } from "date-fns";
+import { cn } from "@/lib/utils";
+
+const EVENT_TYPES = [
+  { value: "review", label: "Site Review", icon: FileText, color: "text-blue-500" },
+  { value: "certification", label: "Certification", icon: Award, color: "text-green-500" },
+  { value: "deadline", label: "Deadline", icon: Clock, color: "text-orange-500" },
+  { value: "drill", label: "Safety Drill", icon: Flame, color: "text-red-500" },
+  { value: "iwill", label: "I WILL Target", icon: Target, color: "text-purple-500" },
+  { value: "other", label: "Other", icon: Calendar, color: "text-gray-500" },
+];
+
+export default function ComplianceCalendarPage() {
+  const { user } = useAuth();
+  const {
+    upcomingEvents,
+    completedEvents,
+    urgentEvents,
+    loading,
+    createEvent,
+    deleteEvent,
+    markComplete,
+  } = useComplianceEvents();
+  const { activeCommitments } = useIWillCommitments();
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    title: "",
+    description: "",
+    event_type: "deadline",
+    event_date: "",
+    reminder_days: "7",
+  });
+  const [saving, setSaving] = useState(false);
+
+  const handleSubmit = async () => {
+    if (!formData.title || !formData.event_date) return;
+
+    setSaving(true);
+    await createEvent({
+      title: formData.title,
+      description: formData.description,
+      event_type: formData.event_type,
+      event_date: formData.event_date,
+      reminder_days: parseInt(formData.reminder_days),
+    });
+    setFormData({
+      title: "",
+      description: "",
+      event_type: "deadline",
+      event_date: "",
+      reminder_days: "7",
+    });
+    setDialogOpen(false);
+    setSaving(false);
+  };
+
+  const getEventTypeInfo = (type: string) => {
+    return EVENT_TYPES.find((t) => t.value === type) || EVENT_TYPES[5];
+  };
+
+  const getDaysUntil = (date: string) => {
+    const eventDate = parseISO(date);
+    if (isToday(eventDate)) return "Today";
+    if (isPast(eventDate)) return "Overdue";
+    const days = differenceInDays(eventDate, new Date());
+    if (days === 1) return "Tomorrow";
+    return `${days} days`;
+  };
+
+  const getUrgencyColor = (date: string) => {
+    const eventDate = parseISO(date);
+    if (isPast(eventDate)) return "text-traffic-red bg-traffic-red/10 border-traffic-red";
+    const days = differenceInDays(eventDate, new Date());
+    if (days <= 3) return "text-traffic-red bg-traffic-red/10 border-traffic-red";
+    if (days <= 7) return "text-traffic-yellow bg-traffic-yellow/10 border-traffic-yellow";
+    return "text-traffic-green bg-traffic-green/10 border-traffic-green";
+  };
+
+  // Combine I WILL commitments with target dates into calendar
+  const iwillEvents = activeCommitments
+    .filter((c) => c.target_date)
+    .map((c) => ({
+      id: `iwill-${c.id}`,
+      title: c.intent,
+      description: `Progress: ${c.progress}%`,
+      event_type: "iwill",
+      event_date: c.target_date!,
+      status: "upcoming",
+      isIWill: true,
+      progress: c.progress,
+    }));
+
+  const allUpcomingEvents = [...upcomingEvents, ...iwillEvents].sort(
+    (a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime()
+  );
+
+  if (!user) {
+    return (
+      <Layout>
+        <div className="container py-8 text-center">
+          <Calendar className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
+          <h2 className="text-2xl font-bold mb-2">Sign In Required</h2>
+          <p className="text-muted-foreground">
+            Please sign in to access your compliance calendar.
+          </p>
+        </div>
+      </Layout>
+    );
+  }
+
+  return (
+    <Layout>
+      <div className="container py-6 space-y-6">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold flex items-center gap-2">
+              <CalendarDays className="h-8 w-8 text-primary" />
+              Compliance Calendar
+            </h1>
+            <p className="text-muted-foreground">
+              Track deadlines, certifications, reviews, and I WILL commitments
+            </p>
+          </div>
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="gap-2">
+                <Plus className="h-4 w-4" />
+                Add Event
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Add Compliance Event</DialogTitle>
+                <DialogDescription>
+                  Create a new deadline, review, or reminder.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4 py-4">
+                <div className="space-y-2">
+                  <Label>Event Title *</Label>
+                  <Input
+                    value={formData.title}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, title: e.target.value }))
+                    }
+                    placeholder="DODD Annual Review"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Description</Label>
+                  <Textarea
+                    value={formData.description}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, description: e.target.value }))
+                    }
+                    placeholder="Additional details..."
+                    rows={2}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Event Type</Label>
+                    <Select
+                      value={formData.event_type}
+                      onValueChange={(v) =>
+                        setFormData((prev) => ({ ...prev, event_type: v }))
+                      }
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {EVENT_TYPES.filter((t) => t.value !== "iwill").map((type) => (
+                          <SelectItem key={type.value} value={type.value}>
+                            {type.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Event Date *</Label>
+                    <Input
+                      type="date"
+                      value={formData.event_date}
+                      onChange={(e) =>
+                        setFormData((prev) => ({ ...prev, event_date: e.target.value }))
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label>Remind me (days before)</Label>
+                  <Select
+                    value={formData.reminder_days}
+                    onValueChange={(v) =>
+                      setFormData((prev) => ({ ...prev, reminder_days: v }))
+                    }
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1">1 day</SelectItem>
+                      <SelectItem value="3">3 days</SelectItem>
+                      <SelectItem value="7">1 week</SelectItem>
+                      <SelectItem value="14">2 weeks</SelectItem>
+                      <SelectItem value="30">1 month</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setDialogOpen(false)}>
+                  Cancel
+                </Button>
+                <Button
+                  onClick={handleSubmit}
+                  disabled={!formData.title || !formData.event_date || saving}
+                >
+                  {saving ? "Adding..." : "Add Event"}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        </div>
+
+        {/* Stats Cards */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <Card>
+            <CardContent className="p-4 text-center">
+              <AlertTriangle className="h-6 w-6 text-traffic-red mx-auto mb-2" />
+              <p className="text-2xl font-bold">{urgentEvents.length}</p>
+              <p className="text-xs text-muted-foreground">Urgent (7 days)</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4 text-center">
+              <Clock className="h-6 w-6 text-traffic-yellow mx-auto mb-2" />
+              <p className="text-2xl font-bold">{allUpcomingEvents.length}</p>
+              <p className="text-xs text-muted-foreground">Upcoming</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4 text-center">
+              <Target className="h-6 w-6 text-purple-500 mx-auto mb-2" />
+              <p className="text-2xl font-bold">{iwillEvents.length}</p>
+              <p className="text-xs text-muted-foreground">I WILL Targets</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4 text-center">
+              <CheckCircle2 className="h-6 w-6 text-traffic-green mx-auto mb-2" />
+              <p className="text-2xl font-bold">{completedEvents.length}</p>
+              <p className="text-xs text-muted-foreground">Completed</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Urgent Events Alert */}
+        {urgentEvents.length > 0 && (
+          <Card className="border-traffic-red/50 bg-traffic-red/5">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-lg flex items-center gap-2 text-traffic-red">
+                <AlertTriangle className="h-5 w-5" />
+                Urgent Deadlines
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                {urgentEvents.map((event) => (
+                  <div
+                    key={event.id}
+                    className="flex items-center justify-between p-2 rounded bg-background"
+                  >
+                    <span className="font-medium">{event.title}</span>
+                    <Badge variant="destructive">{getDaysUntil(event.event_date)}</Badge>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Main Calendar List */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Upcoming Events</CardTitle>
+            <CardDescription>
+              All deadlines, reviews, and commitments sorted by date
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {loading ? (
+              <div className="flex justify-center py-8">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+              </div>
+            ) : allUpcomingEvents.length === 0 ? (
+              <div className="text-center py-12">
+                <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                <p className="text-muted-foreground">
+                  No upcoming events. Add deadlines and set I WILL target dates to see them here.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {allUpcomingEvents.map((event: any) => {
+                  const typeInfo = getEventTypeInfo(event.event_type);
+                  const IconComponent = typeInfo.icon;
+                  const isIWill = event.isIWill;
+
+                  return (
+                    <div
+                      key={event.id}
+                      className={cn(
+                        "flex items-center justify-between p-4 rounded-lg border",
+                        isIWill && "bg-purple-500/5 border-purple-500/30"
+                      )}
+                    >
+                      <div className="flex items-center gap-4">
+                        <div
+                          className={cn(
+                            "h-10 w-10 rounded-full flex items-center justify-center",
+                            isIWill ? "bg-purple-500/10" : "bg-muted"
+                          )}
+                        >
+                          <IconComponent className={cn("h-5 w-5", typeInfo.color)} />
+                        </div>
+                        <div>
+                          <p className="font-medium line-clamp-1">{event.title}</p>
+                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <span>{format(parseISO(event.event_date), "MMM d, yyyy")}</span>
+                            {event.description && (
+                              <>
+                                <span>•</span>
+                                <span className="line-clamp-1">{event.description}</span>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="outline" className={getUrgencyColor(event.event_date)}>
+                          {getDaysUntil(event.event_date)}
+                        </Badge>
+                        {!isIWill && (
+                          <>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => markComplete(event.id)}
+                              className="text-muted-foreground hover:text-traffic-green"
+                            >
+                              <CheckCircle2 className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => deleteEvent(event.id)}
+                              className="text-muted-foreground hover:text-destructive"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Completed Events */}
+        {completedEvents.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-traffic-green" />
+                Completed ({completedEvents.length})
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                {completedEvents.slice(0, 5).map((event) => {
+                  const typeInfo = getEventTypeInfo(event.event_type);
+                  return (
+                    <div
+                      key={event.id}
+                      className="flex items-center justify-between p-3 rounded-lg border opacity-70"
+                    >
+                      <div className="flex items-center gap-3">
+                        <CheckCircle2 className="h-5 w-5 text-traffic-green" />
+                        <span className="line-through">{event.title}</span>
+                      </div>
+                      <span className="text-sm text-muted-foreground">
+                        {format(parseISO(event.event_date), "MMM d")}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </Layout>
+  );
+}

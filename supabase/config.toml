@@ -35,3 +35,6 @@ verify_jwt = false
 
 [functions.iwill-reminders]
 verify_jwt = false
+
+[functions.send-email-reminder]
+verify_jwt = false

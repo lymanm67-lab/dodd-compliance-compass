@@ -68,6 +68,7 @@ export const navCategories: NavCategory[] = [
     icon: BarChart3,
     items: [
       { href: "/certifications", label: "Certifications", icon: Award },
+      { href: "/calendar", label: "Compliance Calendar", icon: FileCheck },
       { href: "/analytics", label: "Progress Analytics", icon: BarChart3 },
       { href: "/logs", label: "Activity Logs", icon: FileText },
     ],
@@ -80,6 +81,7 @@ export const navCategories: NavCategory[] = [
       { href: "/teams", label: "Teams", icon: Users },
       { href: "/report", label: "Compliance Report", icon: FileCheck },
       { href: "/decisions", label: "Decision Log", icon: Lightbulb },
+      { href: "/demo-training", label: "App Demo/Training", icon: Download },
       { href: "/get-started", label: "Get Started", icon: Download },
     ],
   },

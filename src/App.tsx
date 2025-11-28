@@ -45,6 +45,9 @@ import Results from "./pages/Results";
 import NotFound from "./pages/NotFound";
 import TeamsPage from "./pages/TeamsPage";
 import OnboardingPage from "./pages/OnboardingPage";
+import ComplianceCalendarPage from "./pages/ComplianceCalendarPage";
+import DemoTrainingPage from "./pages/DemoTrainingPage";
+import { DemoProvider } from "./contexts/DemoContext";
 
 const queryClient = new QueryClient();
 
@@ -77,6 +80,7 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <AgencyAuthProvider>
+            <DemoProvider>
             <Routes>
               {/* Smart home route - shows landing for guests, dashboard for users */}
               <Route path="/" element={<SmartHome />} />
@@ -98,6 +102,8 @@ const App = () => (
               <Route path="/analytics" element={<ProgressAnalyticsPage />} />
               <Route path="/resources" element={<ResourcesPage />} />
               <Route path="/teams" element={<TeamsPage />} />
+              <Route path="/calendar" element={<ComplianceCalendarPage />} />
+              <Route path="/demo-training" element={<DemoTrainingPage />} />
               
               {/* Auth */}
               <Route path="/auth" element={<AuthPage />} />
@@ -136,6 +142,7 @@ const App = () => (
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </DemoProvider>
           </AgencyAuthProvider>
         </AuthProvider>
       </BrowserRouter>

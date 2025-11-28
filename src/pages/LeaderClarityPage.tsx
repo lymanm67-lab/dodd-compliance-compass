@@ -12,6 +12,7 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "@/hooks/use-toast";
 import { IWillTracker } from "@/components/IWillTracker";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { AccountabilityPartners } from "@/components/AccountabilityPartners";
 import {
   Heart,
   Brain,
@@ -649,6 +650,9 @@ export default function LeaderClarityPage() {
 
               {/* I WILL Tracker with Voice Input */}
               <IWillTracker />
+
+              {/* Accountability Partners */}
+              <AccountabilityPartners />
 
               {/* Quick I WILL Starters */}
               <Card>

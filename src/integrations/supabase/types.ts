@@ -14,6 +14,47 @@ export type Database = {
   }
   public: {
     Tables: {
+      accountability_partners: {
+        Row: {
+          commitment_id: string | null
+          created_at: string
+          id: string
+          partner_email: string
+          partner_name: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          commitment_id?: string | null
+          created_at?: string
+          id?: string
+          partner_email: string
+          partner_name: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          commitment_id?: string | null
+          created_at?: string
+          id?: string
+          partner_email?: string
+          partner_name?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accountability_partners_commitment_id_fkey"
+            columns: ["commitment_id"]
+            isOneToOne: false
+            referencedRelation: "iwill_commitments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       assessment_results: {
         Row: {
           answers: Json
@@ -73,6 +114,57 @@ export type Database = {
           is_required?: boolean | null
           name?: string
           validity_months?: number
+        }
+        Relationships: []
+      }
+      compliance_events: {
+        Row: {
+          created_at: string
+          description: string | null
+          event_date: string
+          event_type: string
+          id: string
+          is_recurring: boolean | null
+          recurrence_pattern: string | null
+          related_entity_id: string | null
+          related_entity_type: string | null
+          reminder_days: number | null
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          event_date: string
+          event_type?: string
+          id?: string
+          is_recurring?: boolean | null
+          recurrence_pattern?: string | null
+          related_entity_id?: string | null
+          related_entity_type?: string | null
+          reminder_days?: number | null
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          event_date?: string
+          event_type?: string
+          id?: string
+          is_recurring?: boolean | null
+          recurrence_pattern?: string | null
+          related_entity_id?: string | null
+          related_entity_type?: string | null
+          reminder_days?: number | null
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
