@@ -12,6 +12,7 @@ export function Header() {
     { href: "/", label: "Home" },
     { href: "/snapshot", label: "Snapshot" },
     { href: "/evaluate", label: "Idea Evaluator" },
+    { href: "/certifications", label: "Certifications" },
     { href: "/dashboard", label: "Dashboard" },
     { href: "/resources", label: "Resources" },
   ];
