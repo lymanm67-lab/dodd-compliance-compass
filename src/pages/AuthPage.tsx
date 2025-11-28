@@ -9,7 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Shield, Loader2, ArrowLeft, Mail } from "lucide-react";
+import { Loader2, ArrowLeft, Mail } from "lucide-react";
+import fdcLogo from "@/assets/fdc-logo.png";
 
 export default function AuthPage() {
   const navigate = useNavigate();
@@ -234,19 +235,11 @@ export default function AuthPage() {
         <div className="w-full max-w-md">
           {/* Logo */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-lg bg-primary flex items-center justify-center">
-                <Shield className="h-7 w-7 text-white" />
-              </div>
-              <div className="text-left">
-                <span className="font-display font-bold text-xl text-white block">
-                  Focused Driven
-                </span>
-                <span className="text-xs text-primary font-semibold tracking-wider uppercase">
-                  Compliance
-                </span>
-              </div>
-            </div>
+            <img 
+              src={fdcLogo} 
+              alt="Focused Driven Compliance" 
+              className="h-24 w-auto mx-auto object-contain"
+            />
           </div>
 
           <Card className="border-white/10 bg-card/95 backdrop-blur">

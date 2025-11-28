@@ -5,11 +5,11 @@ import { navCategories } from "@/config/navigation";
 import { 
   Menu,
   X,
-  Crown,
   LogOut,
   LogIn,
   ChevronDown,
 } from "lucide-react";
+import fdcLogo from "@/assets/fdc-logo.png";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { NotificationCenter } from "@/components/NotificationCenter";
@@ -45,17 +45,11 @@ export function Layout({ children }: LayoutProps) {
       <header className="sticky top-0 z-50 w-full border-b border-border bg-primary text-primary-foreground">
         <div className="container flex h-16 items-center justify-between px-4">
           <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center">
-              <Crown className="h-6 w-6 text-accent-foreground" />
-            </div>
-            <div className="hidden sm:block">
-              <span className="font-display font-bold text-lg text-white">
-                Focused Driven
-              </span>
-              <span className="block text-xs text-gold font-semibold tracking-wider uppercase">
-                Compliance
-              </span>
-            </div>
+            <img 
+              src={fdcLogo} 
+              alt="Focused Driven Compliance" 
+              className="h-12 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation */}
