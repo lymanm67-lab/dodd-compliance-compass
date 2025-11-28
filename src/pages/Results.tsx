@@ -4,18 +4,24 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { DomainResultCard } from "@/components/DomainCard";
 import { TrafficLightLarge } from "@/components/TrafficLight";
+import { ComplianceChecklist } from "@/components/ComplianceChecklist";
+import { BenchmarkComparison } from "@/components/BenchmarkComparison";
+import { PDFExport } from "@/components/PDFExport";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { domains, type TrafficLight } from "@/complianceContent";
 import { cn } from "@/lib/utils";
 import { 
   ArrowRight, 
   RotateCcw, 
-  Download, 
   ExternalLink,
   CheckCircle2,
   AlertTriangle,
-  XCircle
+  XCircle,
+  ClipboardList,
+  BarChart3,
+  FileText
 } from "lucide-react";
 
 type ResultsMap = Record<string, TrafficLight>;
@@ -23,11 +29,20 @@ type ResultsMap = Record<string, TrafficLight>;
 export default function Results() {
   const navigate = useNavigate();
   const [results, setResults] = useState<ResultsMap | null>(null);
+  const [leadInfo, setLeadInfo] = useState<{ name: string; agency: string } | null>(null);
 
   useEffect(() => {
     const storedResults = sessionStorage.getItem("complianceResults");
     if (storedResults) {
       setResults(JSON.parse(storedResults));
+    }
+
+    // Try to get lead info from session (you'd typically fetch this from DB)
+    const leadId = sessionStorage.getItem("leadId");
+    if (leadId) {
+      // For now, we'll just show generic info
+      // In production, you'd fetch the lead details from the database
+      setLeadInfo({ name: "", agency: "" });
     }
   }, []);
 
@@ -77,6 +92,7 @@ export default function Results() {
   const handleRetake = () => {
     sessionStorage.removeItem("complianceResults");
     sessionStorage.removeItem("complianceAnswers");
+    sessionStorage.removeItem("leadId");
     navigate("/assessment");
   };
 
@@ -87,7 +103,7 @@ export default function Results() {
       <main className="flex-1 py-8 md:py-12">
         <div className="container px-4">
           {/* Summary Header */}
-          <div className="text-center mb-12 animate-fade-up">
+          <div className="text-center mb-8 animate-fade-up">
             <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
               Your Compliance Snapshot Results
             </h1>
@@ -97,7 +113,7 @@ export default function Results() {
           </div>
 
           {/* Overall Status Card */}
-          <Card className="max-w-4xl mx-auto mb-12 overflow-hidden animate-fade-up stagger-1">
+          <Card className="max-w-4xl mx-auto mb-8 overflow-hidden animate-fade-up stagger-1">
             <div className={cn(
               "h-2",
               overallStatus === "green" && "bg-traffic-green",
@@ -117,7 +133,7 @@ export default function Results() {
                   </p>
                   
                   {/* Status counts */}
-                  <div className="flex flex-wrap justify-center md:justify-start gap-4">
+                  <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-4">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-5 h-5 text-traffic-green" />
                       <span className="font-medium">{greenCount} On Track</span>
@@ -131,29 +147,72 @@ export default function Results() {
                       <span className="font-medium">{redCount} At Risk</span>
                     </div>
                   </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+                    <PDFExport 
+                      results={results} 
+                      leadName={leadInfo?.name}
+                      agencyName={leadInfo?.agency}
+                    />
+                    <Button variant="outline" onClick={handleRetake} className="gap-2">
+                      <RotateCcw className="w-4 h-4" />
+                      Retake Assessment
+                    </Button>
+                  </div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          {/* Domain Results */}
-          <div className="max-w-4xl mx-auto space-y-6">
-            <h3 className="text-xl font-semibold text-foreground">
-              Domain-by-Domain Breakdown
-            </h3>
-            
-            {domains.map((domain, index) => (
-              <div 
-                key={domain.id}
-                className="opacity-0 animate-fade-up"
-                style={{ animationDelay: `${(index + 2) * 100}ms`, animationFillMode: "forwards" }}
-              >
-                <DomainResultCard
-                  domain={domain}
-                  status={results[domain.id]}
-                />
-              </div>
-            ))}
+          {/* Tabbed Content */}
+          <div className="max-w-4xl mx-auto">
+            <Tabs defaultValue="results" className="w-full">
+              <TabsList className="grid w-full grid-cols-3 mb-8">
+                <TabsTrigger value="results" className="gap-2">
+                  <FileText className="w-4 h-4" />
+                  <span className="hidden sm:inline">Domain Results</span>
+                  <span className="sm:hidden">Results</span>
+                </TabsTrigger>
+                <TabsTrigger value="checklist" className="gap-2">
+                  <ClipboardList className="w-4 h-4" />
+                  <span className="hidden sm:inline">Action Checklist</span>
+                  <span className="sm:hidden">Checklist</span>
+                </TabsTrigger>
+                <TabsTrigger value="benchmark" className="gap-2">
+                  <BarChart3 className="w-4 h-4" />
+                  <span className="hidden sm:inline">Benchmark</span>
+                  <span className="sm:hidden">Compare</span>
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="results" className="space-y-6">
+                <h3 className="text-xl font-semibold text-foreground">
+                  Domain-by-Domain Breakdown
+                </h3>
+                
+                {domains.map((domain, index) => (
+                  <div 
+                    key={domain.id}
+                    className="opacity-0 animate-fade-up"
+                    style={{ animationDelay: `${(index + 2) * 100}ms`, animationFillMode: "forwards" }}
+                  >
+                    <DomainResultCard
+                      domain={domain}
+                      status={results[domain.id]}
+                    />
+                  </div>
+                ))}
+              </TabsContent>
+
+              <TabsContent value="checklist">
+                <ComplianceChecklist results={results} />
+              </TabsContent>
+
+              <TabsContent value="benchmark">
+                <BenchmarkComparison results={results} />
+              </TabsContent>
+            </Tabs>
           </div>
 
           {/* CTA Section */}
@@ -190,22 +249,6 @@ export default function Results() {
                 </div>
               </CardContent>
             </Card>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="max-w-4xl mx-auto mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="outline" onClick={handleRetake} className="gap-2">
-              <RotateCcw className="w-4 h-4" />
-              Retake Assessment
-            </Button>
-            <Button 
-              variant="secondary" 
-              className="gap-2"
-              onClick={() => window.print()}
-            >
-              <Download className="w-4 h-4" />
-              Print Results
-            </Button>
           </div>
         </div>
       </main>
