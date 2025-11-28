@@ -16,13 +16,15 @@ import {
   PlayCircle,
   Brain,
   LogOut,
-  LogIn
+  LogIn,
+  BarChart3
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { NotificationCenter } from "@/components/NotificationCenter";
 import { AIAssistant } from "@/components/AIAssistant";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface LayoutProps {
   children: ReactNode;
@@ -35,6 +37,7 @@ const navItems = [
   { href: "/videos", label: "Videos", icon: PlayCircle },
   { href: "/onboarding", label: "Onboarding", icon: UserPlus },
   { href: "/mindset", label: "Mindset", icon: Brain },
+  { href: "/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/logs", label: "Logs", icon: FileText },
   { href: "/documents", label: "Docs", icon: FolderOpen },
   { href: "/poc-helper", label: "POC", icon: AlertCircle },
@@ -86,6 +89,7 @@ export function Layout({ children }: LayoutProps) {
               );
             })}
             <div className="ml-2 border-l border-white/20 pl-2 flex items-center gap-2">
+              <ThemeToggle />
               <NotificationCenter />
               {user ? (
                 <Button

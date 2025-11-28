@@ -21,6 +21,8 @@ import MindsetFrameworkPage from "./pages/MindsetFrameworkPage";
 import MindsetJournalPage from "./pages/MindsetJournalPage";
 import MindsetWorksheetPage from "./pages/MindsetWorksheetPage";
 import AuthPage from "./pages/AuthPage";
+import ComplianceReportPage from "./pages/ComplianceReportPage";
+import ProgressAnalyticsPage from "./pages/ProgressAnalyticsPage";
 
 // Certification tracker
 import CertificationTrackerPage from "./pages/CertificationTrackerPage";
@@ -66,6 +68,8 @@ const App = () => (
               <Route path="/mindset" element={<MindsetFrameworkPage />} />
               <Route path="/mindset/journal" element={<MindsetJournalPage />} />
               <Route path="/mindset/worksheet" element={<MindsetWorksheetPage />} />
+              <Route path="/report" element={<ComplianceReportPage />} />
+              <Route path="/analytics" element={<ProgressAnalyticsPage />} />
               
               {/* Auth */}
               <Route path="/auth" element={<AuthPage />} />
