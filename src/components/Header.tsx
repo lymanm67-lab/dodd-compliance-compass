@@ -1,29 +1,12 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { navCategories } from "@/config/navigation";
 import { 
   Menu, 
   X, 
   Shield, 
   ChevronDown,
-  LayoutDashboard,
-  Target,
-  GraduationCap,
-  BarChart3,
-  FolderOpen,
-  ClipboardCheck,
-  Camera,
-  Lightbulb,
-  AlertCircle,
-  PlayCircle,
-  BookOpen,
-  UserPlus,
-  Brain,
-  Award,
-  FileText,
-  Users,
-  FileCheck,
-  Download,
   LogIn,
   LogOut
 } from "lucide-react";
@@ -36,57 +19,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
-const navCategories = [
-  {
-    label: "Home",
-    href: "/",
-    icon: LayoutDashboard,
-  },
-  {
-    label: "Prepare",
-    icon: Target,
-    items: [
-      { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck },
-      { href: "/snapshot", label: "Snapshot", icon: Camera },
-      { href: "/evaluate", label: "Idea Evaluator", icon: Lightbulb },
-      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle },
-      { href: "/welcome", label: "About / Landing", icon: BookOpen },
-    ],
-  },
-  {
-    label: "Learn",
-    icon: GraduationCap,
-    items: [
-      { href: "/training", label: "Training", icon: GraduationCap },
-      { href: "/videos", label: "Video Library", icon: PlayCircle },
-      { href: "/resources", label: "Resources", icon: BookOpen },
-      { href: "/onboarding", label: "Staff Onboarding", icon: UserPlus },
-      { href: "/mindset", label: "Mindset Framework", icon: Brain },
-    ],
-  },
-  {
-    label: "Track",
-    icon: BarChart3,
-    items: [
-      { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-      { href: "/certifications", label: "Certifications", icon: Award },
-      { href: "/analytics", label: "Progress Analytics", icon: BarChart3 },
-      { href: "/logs", label: "Activity Logs", icon: FileText },
-    ],
-  },
-  {
-    label: "Manage",
-    icon: FolderOpen,
-    items: [
-      { href: "/documents", label: "Document Vault", icon: FolderOpen },
-      { href: "/teams", label: "Teams", icon: Users },
-      { href: "/compliance-report", label: "Compliance Report", icon: FileCheck },
-      { href: "/decisions", label: "Decision Log", icon: Lightbulb },
-      { href: "/install", label: "Install App", icon: Download },
-    ],
-  },
-];
 
 export function Header() {
   const location = useLocation();
