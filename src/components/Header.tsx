@@ -51,6 +51,7 @@ const navCategories = [
       { href: "/snapshot", label: "Snapshot", icon: Camera },
       { href: "/evaluate", label: "Idea Evaluator", icon: Lightbulb },
       { href: "/poc-helper", label: "POC Helper", icon: AlertCircle },
+      { href: "/welcome", label: "About / Landing", icon: BookOpen },
     ],
   },
   {
