@@ -2,43 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
-/* Focused Driven Compliance - Navy, White, Gold Design System */
+/* Sacred Greeks Life - Royal Purple, Gold, Marble Design System */
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 220 40% 13%;
+    --background: 30 20% 98%;
+    --foreground: 270 50% 15%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 40% 13%;
+    --card: 30 30% 99%;
+    --card-foreground: 270 50% 15%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 40% 13%;
+    --popover: 30 30% 99%;
+    --popover-foreground: 270 50% 15%;
 
-    /* Navy primary */
-    --primary: 220 60% 20%;
-    --primary-foreground: 0 0% 100%;
+    /* Royal Purple primary */
+    --primary: 270 60% 35%;
+    --primary-foreground: 30 30% 98%;
 
-    /* Light gray secondary */
-    --secondary: 210 20% 96%;
-    --secondary-foreground: 220 40% 13%;
+    /* Warm marble secondary */
+    --secondary: 30 25% 95%;
+    --secondary-foreground: 270 50% 15%;
 
-    /* Muted navy tones */
-    --muted: 210 20% 94%;
-    --muted-foreground: 220 20% 40%;
+    /* Muted purple tones */
+    --muted: 270 15% 92%;
+    --muted-foreground: 270 20% 45%;
 
     /* Gold accent */
-    --accent: 43 90% 50%;
-    --accent-foreground: 220 40% 13%;
+    --accent: 43 85% 48%;
+    --accent-foreground: 270 50% 15%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 20% 88%;
-    --input: 220 20% 88%;
-    --ring: 220 60% 20%;
+    --border: 270 15% 88%;
+    --input: 270 15% 88%;
+    --ring: 270 60% 35%;
 
     --radius: 0.75rem;
 
@@ -47,84 +47,92 @@
     --traffic-yellow: 43 96% 56%;
     --traffic-red: 0 72% 51%;
 
-    /* Extended palette */
-    --navy-50: 220 40% 97%;
-    --navy-100: 220 35% 93%;
-    --navy-200: 220 30% 85%;
-    --navy-300: 220 25% 70%;
-    --navy-400: 220 30% 50%;
-    --navy-500: 220 45% 35%;
-    --navy-600: 220 55% 25%;
-    --navy-700: 220 60% 20%;
-    --navy-800: 220 65% 15%;
-    --navy-900: 220 70% 10%;
+    /* Extended purple palette */
+    --purple-50: 270 40% 98%;
+    --purple-100: 270 35% 94%;
+    --purple-200: 270 30% 88%;
+    --purple-300: 270 30% 75%;
+    --purple-400: 270 40% 55%;
+    --purple-500: 270 50% 45%;
+    --purple-600: 270 55% 38%;
+    --purple-700: 270 60% 35%;
+    --purple-800: 270 65% 28%;
+    --purple-900: 270 70% 20%;
 
+    /* Gold palette */
     --gold-50: 43 100% 97%;
     --gold-100: 43 95% 90%;
     --gold-200: 43 90% 78%;
     --gold-300: 43 88% 65%;
-    --gold-400: 43 90% 50%;
-    --gold-500: 43 92% 42%;
+    --gold-400: 43 85% 48%;
+    --gold-500: 43 90% 40%;
+
+    /* Navy for dark elements */
+    --navy-700: 220 60% 20%;
+    --navy-800: 220 65% 15%;
+    --navy-900: 220 70% 10%;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(220 60% 20%) 0%, hsl(220 55% 28%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(43 90% 50%) 0%, hsl(43 85% 42%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 20% 98%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(270 60% 35%) 0%, hsl(270 50% 45%) 50%, hsl(270 55% 38%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43 85% 48%) 0%, hsl(43 80% 40%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(30 30% 99%) 0%, hsl(30 20% 96%) 100%);
+    --gradient-greek: linear-gradient(135deg, hsl(270 60% 35%) 0%, hsl(220 60% 30%) 100%);
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(220 60% 20% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(220 60% 20% / 0.1), 0 2px 4px -2px hsl(220 60% 20% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(220 60% 20% / 0.1), 0 4px 6px -4px hsl(220 60% 20% / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(220 60% 20% / 0.1), 0 8px 10px -6px hsl(220 60% 20% / 0.1);
-    --shadow-gold: 0 4px 14px 0 hsl(43 90% 50% / 0.3);
+    --shadow-sm: 0 1px 2px 0 hsl(270 60% 35% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(270 60% 35% / 0.1), 0 2px 4px -2px hsl(270 60% 35% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(270 60% 35% / 0.1), 0 4px 6px -4px hsl(270 60% 35% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(270 60% 35% / 0.1), 0 8px 10px -6px hsl(270 60% 35% / 0.1);
+    --shadow-gold: 0 4px 14px 0 hsl(43 85% 48% / 0.35);
+    --shadow-purple: 0 4px 14px 0 hsl(270 60% 35% / 0.25);
 
-    --sidebar-background: 220 60% 20%;
-    --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 43 90% 50%;
-    --sidebar-primary-foreground: 220 40% 13%;
-    --sidebar-accent: 220 55% 28%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 220 50% 30%;
-    --sidebar-ring: 43 90% 50%;
+    --sidebar-background: 270 60% 35%;
+    --sidebar-foreground: 30 30% 98%;
+    --sidebar-primary: 43 85% 48%;
+    --sidebar-primary-foreground: 270 50% 15%;
+    --sidebar-accent: 270 50% 45%;
+    --sidebar-accent-foreground: 30 30% 98%;
+    --sidebar-border: 270 50% 45%;
+    --sidebar-ring: 43 85% 48%;
   }
 
   .dark {
-    --background: 220 65% 8%;
-    --foreground: 210 20% 96%;
+    --background: 270 50% 6%;
+    --foreground: 30 20% 96%;
 
-    --card: 220 60% 12%;
-    --card-foreground: 210 20% 96%;
+    --card: 270 45% 10%;
+    --card-foreground: 30 20% 96%;
 
-    --popover: 220 60% 12%;
-    --popover-foreground: 210 20% 96%;
+    --popover: 270 45% 10%;
+    --popover-foreground: 30 20% 96%;
 
-    --primary: 43 90% 50%;
-    --primary-foreground: 220 40% 13%;
+    --primary: 43 85% 48%;
+    --primary-foreground: 270 50% 15%;
 
-    --secondary: 220 50% 18%;
-    --secondary-foreground: 210 20% 96%;
+    --secondary: 270 40% 15%;
+    --secondary-foreground: 30 20% 96%;
 
-    --muted: 220 50% 18%;
-    --muted-foreground: 210 15% 60%;
+    --muted: 270 40% 15%;
+    --muted-foreground: 270 15% 60%;
 
-    --accent: 43 90% 50%;
-    --accent-foreground: 220 40% 13%;
+    --accent: 43 85% 48%;
+    --accent-foreground: 270 50% 15%;
 
     --destructive: 0 62% 30%;
-    --destructive-foreground: 210 20% 96%;
+    --destructive-foreground: 30 20% 96%;
 
-    --border: 220 50% 22%;
-    --input: 220 50% 22%;
-    --ring: 43 90% 50%;
+    --border: 270 40% 20%;
+    --input: 270 40% 20%;
+    --ring: 43 85% 48%;
 
-    --sidebar-background: 220 70% 6%;
-    --sidebar-foreground: 210 20% 96%;
-    --sidebar-primary: 43 90% 50%;
-    --sidebar-primary-foreground: 220 40% 13%;
-    --sidebar-accent: 220 55% 15%;
-    --sidebar-accent-foreground: 210 20% 96%;
-    --sidebar-border: 220 50% 18%;
-    --sidebar-ring: 43 90% 50%;
+    --sidebar-background: 270 55% 8%;
+    --sidebar-foreground: 30 20% 96%;
+    --sidebar-primary: 43 85% 48%;
+    --sidebar-primary-foreground: 270 50% 15%;
+    --sidebar-accent: 270 45% 15%;
+    --sidebar-accent-foreground: 30 20% 96%;
+    --sidebar-border: 270 40% 18%;
+    --sidebar-ring: 43 85% 48%;
   }
 }
 
@@ -145,7 +153,7 @@
 
 @layer utilities {
   .font-display {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Cinzel', serif;
   }
 
   .font-sans {
@@ -153,7 +161,14 @@
   }
 
   .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(43 90% 50%) 0%, hsl(43 85% 42%) 100%);
+    background: linear-gradient(135deg, hsl(43 85% 48%) 0%, hsl(43 80% 40%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(135deg, hsl(270 60% 35%) 0%, hsl(270 50% 55%) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -167,8 +182,27 @@
     background: var(--gradient-gold);
   }
 
+  .bg-gradient-greek {
+    background: var(--gradient-greek);
+  }
+
   .shadow-gold {
     box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-purple {
+    box-shadow: var(--shadow-purple);
+  }
+
+  /* Greek pattern decorative border */
+  .greek-border {
+    border-image: repeating-linear-gradient(
+      90deg,
+      hsl(43 85% 48%) 0px,
+      hsl(43 85% 48%) 10px,
+      transparent 10px,
+      transparent 20px
+    ) 1;
   }
 
   .animate-fade-up {
@@ -181,6 +215,10 @@
 
   .animate-scale-in {
     animation: scale-in 0.3s ease-out forwards;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
   }
 
   @keyframes fade-up {
@@ -211,6 +249,15 @@
     to {
       opacity: 1;
       transform: scale(1);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
     }
   }
 

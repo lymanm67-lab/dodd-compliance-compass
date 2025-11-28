@@ -11,7 +11,7 @@ import {
   AlertCircle,
   Menu,
   X,
-  Shield,
+  Crown,
   UserPlus,
   PlayCircle,
   Brain,
@@ -33,6 +33,7 @@ import { Button } from "@/components/ui/button";
 import { NotificationCenter } from "@/components/NotificationCenter";
 import { AIAssistant } from "@/components/AIAssistant";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { InstallBanner } from "@/components/InstallBanner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -110,11 +111,11 @@ export function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-border bg-navy text-white">
+      <header className="sticky top-0 z-50 w-full border-b border-border bg-primary text-primary-foreground">
         <div className="container flex h-16 items-center justify-between px-4">
           <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-gold flex items-center justify-center">
-              <Shield className="h-6 w-6 text-navy" />
+            <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center">
+              <Crown className="h-6 w-6 text-accent-foreground" />
             </div>
             <div className="hidden sm:block">
               <span className="font-display font-bold text-lg text-white">
@@ -362,11 +363,14 @@ export function Layout({ children }: LayoutProps) {
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} Focused Driven Compliance • Part of the CoachLyman Family
           </p>
-          <p className="text-xs text-gold mt-1 font-medium">
+          <p className="text-xs text-accent mt-1 font-medium">
             We SERVE — Stewardship • Excellence • Respect • Vision • Empowerment
           </p>
         </div>
       </footer>
+
+      {/* PWA Install Banner */}
+      <InstallBanner />
 
       {/* AI Assistant */}
       <AIAssistant />

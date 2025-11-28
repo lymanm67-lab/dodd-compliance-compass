@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'Playfair Display'", "serif"],
+        display: ["'Cinzel'", "serif"],
         sans: ["'Inter'", "system-ui", "sans-serif"],
       },
       colors: {
@@ -66,18 +66,18 @@ export default {
           yellow: "hsl(var(--traffic-yellow))",
           red: "hsl(var(--traffic-red))",
         },
-        navy: {
-          DEFAULT: "hsl(var(--navy-700))",
-          50: "hsl(var(--navy-50))",
-          100: "hsl(var(--navy-100))",
-          200: "hsl(var(--navy-200))",
-          300: "hsl(var(--navy-300))",
-          400: "hsl(var(--navy-400))",
-          500: "hsl(var(--navy-500))",
-          600: "hsl(var(--navy-600))",
-          700: "hsl(var(--navy-700))",
-          800: "hsl(var(--navy-800))",
-          900: "hsl(var(--navy-900))",
+        purple: {
+          DEFAULT: "hsl(var(--purple-700))",
+          50: "hsl(var(--purple-50))",
+          100: "hsl(var(--purple-100))",
+          200: "hsl(var(--purple-200))",
+          300: "hsl(var(--purple-300))",
+          400: "hsl(var(--purple-400))",
+          500: "hsl(var(--purple-500))",
+          600: "hsl(var(--purple-600))",
+          700: "hsl(var(--purple-700))",
+          800: "hsl(var(--purple-800))",
+          900: "hsl(var(--purple-900))",
         },
         gold: {
           DEFAULT: "hsl(var(--gold-400))",
@@ -87,6 +87,12 @@ export default {
           300: "hsl(var(--gold-300))",
           400: "hsl(var(--gold-400))",
           500: "hsl(var(--gold-500))",
+        },
+        navy: {
+          DEFAULT: "hsl(var(--navy-700))",
+          700: "hsl(var(--navy-700))",
+          800: "hsl(var(--navy-800))",
+          900: "hsl(var(--navy-900))",
         },
       },
       borderRadius: {
@@ -100,6 +106,7 @@ export default {
         lg: "var(--shadow-lg)",
         xl: "var(--shadow-xl)",
         gold: "var(--shadow-gold)",
+        purple: "var(--shadow-purple)",
       },
       keyframes: {
         "accordion-down": {
