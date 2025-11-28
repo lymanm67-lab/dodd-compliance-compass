@@ -1,0 +1,428 @@
+import { useState } from "react";
+import { Layout } from "@/components/Layout";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { toast } from "@/hooks/use-toast";
+import { format } from "date-fns";
+import {
+  BookOpen,
+  Plus,
+  Trash2,
+  Calendar,
+  Target,
+  Heart,
+  Lightbulb,
+  Users,
+  Award,
+  Compass,
+  Crown,
+  Briefcase,
+  Mic,
+  Save,
+} from "lucide-react";
+
+interface JournalEntry {
+  id: string;
+  date: string;
+  type: "leadership" | "staff";
+  icantReflection: string;
+  iwillCommitment: string;
+  gratitude: string;
+  todaysFocus: string;
+  wins: string;
+  challenges: string;
+  tomorrowIntention: string;
+}
+
+const leadershipPrompts = [
+  { icon: Compass, label: "Intention", question: "What direction am I choosing today for my agency?" },
+  { icon: Award, label: "Worthiness", question: "How am I investing in growth today?" },
+  { icon: Target, label: "Integrity", question: "Are my actions aligned with my stated values?" },
+  { icon: Lightbulb, label: "Learning", question: "What feedback am I open to receiving?" },
+  { icon: Crown, label: "Leverage", question: "How am I using my strengths strategically?" },
+];
+
+const staffPrompts = [
+  { icon: Heart, label: "Service", question: "How did I serve individuals with excellence today?" },
+  { icon: Users, label: "Team", question: "How did I support my teammates?" },
+  { icon: Target, label: "Growth", question: "What skill am I developing?" },
+  { icon: Briefcase, label: "Compliance", question: "What compliance task did I complete thoroughly?" },
+  { icon: Lightbulb, label: "Learning", question: "What did I learn today?" },
+];
+
+export default function MindsetJournalPage() {
+  const [entries, setEntries] = useLocalStorage<JournalEntry[]>("mindset-journal-entries", []);
+  const [activeTab, setActiveTab] = useState<"leadership" | "staff">("leadership");
+  const [showForm, setShowForm] = useState(false);
+  const [activeField, setActiveField] = useState<string | null>(null);
+  
+  const [formData, setFormData] = useState({
+    icantReflection: "",
+    iwillCommitment: "",
+    gratitude: "",
+    todaysFocus: "",
+    wins: "",
+    challenges: "",
+    tomorrowIntention: "",
+  });
+
+  const handleVoiceTranscript = (text: string) => {
+    if (activeField) {
+      setFormData(prev => ({
+        ...prev,
+        [activeField]: prev[activeField as keyof typeof prev] + " " + text,
+      }));
+      toast({
+        title: "Voice captured",
+        description: "Your speech has been added to the field.",
+      });
+    }
+  };
+
+  const handleSaveEntry = () => {
+    if (!formData.iwillCommitment.trim()) {
+      toast({
+        title: "Required Field",
+        description: "Please enter at least your I WILL commitment.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const newEntry: JournalEntry = {
+      id: Date.now().toString(),
+      date: new Date().toISOString(),
+      type: activeTab,
+      ...formData,
+    };
+
+    setEntries(prev => [newEntry, ...prev]);
+    setFormData({
+      icantReflection: "",
+      iwillCommitment: "",
+      gratitude: "",
+      todaysFocus: "",
+      wins: "",
+      challenges: "",
+      tomorrowIntention: "",
+    });
+    setShowForm(false);
+
+    toast({
+      title: "Entry Saved",
+      description: "Your mindset journal entry has been recorded.",
+    });
+  };
+
+  const handleDeleteEntry = (id: string) => {
+    setEntries(prev => prev.filter(e => e.id !== id));
+    toast({
+      title: "Entry Deleted",
+      description: "The journal entry has been removed.",
+    });
+  };
+
+  const filteredEntries = entries.filter(e => e.type === activeTab);
+  const prompts = activeTab === "leadership" ? leadershipPrompts : staffPrompts;
+
+  const renderField = (
+    label: string,
+    field: keyof typeof formData,
+    placeholder: string,
+    multiline = true
+  ) => (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <label className="text-sm font-medium">{label}</label>
+        <VoiceRecorder
+          onTranscript={handleVoiceTranscript}
+          className="scale-90"
+        />
+      </div>
+      {multiline ? (
+        <Textarea
+          placeholder={placeholder}
+          value={formData[field]}
+          onChange={(e) => setFormData(prev => ({ ...prev, [field]: e.target.value }))}
+          onFocus={() => setActiveField(field)}
+          className="min-h-[80px]"
+        />
+      ) : (
+        <Input
+          placeholder={placeholder}
+          value={formData[field]}
+          onChange={(e) => setFormData(prev => ({ ...prev, [field]: e.target.value }))}
+          onFocus={() => setActiveField(field)}
+        />
+      )}
+    </div>
+  );
+
+  return (
+    <Layout>
+      <div className="container mx-auto px-4 py-8 max-w-4xl">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+          <div>
+            <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-2">
+              <BookOpen className="h-8 w-8 text-gold" />
+              Mindset Journal
+            </h1>
+            <p className="text-muted-foreground mt-1">
+              Daily reflection to transform from I CAN'T to I WILL
+            </p>
+          </div>
+          <Button
+            onClick={() => setShowForm(!showForm)}
+            className="bg-gold text-navy hover:bg-gold/90"
+          >
+            <Plus className="h-4 w-4 mr-2" />
+            New Entry
+          </Button>
+        </div>
+
+        {/* Journal Type Tabs */}
+        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "leadership" | "staff")}>
+          <TabsList className="grid w-full grid-cols-2 mb-6">
+            <TabsTrigger value="leadership" className="gap-2">
+              <Crown className="h-4 w-4" />
+              Leadership Journal
+            </TabsTrigger>
+            <TabsTrigger value="staff" className="gap-2">
+              <Briefcase className="h-4 w-4" />
+              Staff Journal
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Daily Prompts */}
+          <Card className="mb-6 bg-gradient-to-r from-navy/5 to-gold/5 border-gold/20">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg">
+                Today's {activeTab === "leadership" ? "Leadership" : "Staff"} Prompts
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
+                {prompts.map((prompt, i) => (
+                  <div
+                    key={i}
+                    className="flex flex-col items-center text-center p-3 bg-card rounded-lg border"
+                  >
+                    <prompt.icon className="h-5 w-5 text-gold mb-2" />
+                    <span className="text-xs font-semibold text-foreground">{prompt.label}</span>
+                    <span className="text-[10px] text-muted-foreground mt-1">{prompt.question}</span>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* New Entry Form */}
+          {showForm && (
+            <Card className="mb-6 border-gold/30">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Calendar className="h-5 w-5 text-gold" />
+                  {format(new Date(), "EEEE, MMMM d, yyyy")}
+                </CardTitle>
+                <CardDescription>
+                  {activeTab === "leadership" 
+                    ? "Reflect on your leadership journey and commitments"
+                    : "Document your daily service and growth"
+                  }
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {/* I CAN'T Reflection */}
+                <div className="p-4 bg-destructive/5 rounded-lg border border-destructive/20">
+                  <h4 className="font-semibold text-destructive mb-3">I CAN'T Reflection</h4>
+                  {renderField(
+                    "What I CAN'T thinking showed up today?",
+                    "icantReflection",
+                    "What excuses, fears, or limiting beliefs did you notice?"
+                  )}
+                </div>
+
+                {/* I WILL Commitment */}
+                <div className="p-4 bg-[hsl(var(--traffic-green))]/5 rounded-lg border border-[hsl(var(--traffic-green))]/20">
+                  <h4 className="font-semibold text-[hsl(var(--traffic-green))] mb-3">I WILL Commitment</h4>
+                  {renderField(
+                    "My I WILL statement for today/tomorrow *",
+                    "iwillCommitment",
+                    "Transform your I CAN'T into a specific I WILL commitment"
+                  )}
+                </div>
+
+                {/* Gratitude */}
+                {renderField(
+                  "What am I grateful for?",
+                  "gratitude",
+                  "List 3 things you're grateful for today"
+                )}
+
+                {/* Today's Focus */}
+                {renderField(
+                  "Today's main focus",
+                  "todaysFocus",
+                  "What's the one thing that matters most today?",
+                  false
+                )}
+
+                {/* Wins */}
+                {renderField(
+                  "Today's wins",
+                  "wins",
+                  "What went well today? Celebrate small victories!"
+                )}
+
+                {/* Challenges */}
+                {renderField(
+                  "Challenges faced",
+                  "challenges",
+                  "What obstacles did you encounter? How did you handle them?"
+                )}
+
+                {/* Tomorrow's Intention */}
+                {renderField(
+                  "Tomorrow's intention",
+                  "tomorrowIntention",
+                  "How will you show up tomorrow?",
+                  false
+                )}
+
+                <div className="flex gap-3 pt-4">
+                  <Button
+                    onClick={handleSaveEntry}
+                    className="flex-1 bg-gold text-navy hover:bg-gold/90"
+                  >
+                    <Save className="h-4 w-4 mr-2" />
+                    Save Entry
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowForm(false)}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Previous Entries */}
+          <TabsContent value={activeTab} className="mt-0">
+            <Card>
+              <CardHeader>
+                <CardTitle>Your {activeTab === "leadership" ? "Leadership" : "Staff"} Journal Entries</CardTitle>
+                <CardDescription>
+                  {filteredEntries.length} {filteredEntries.length === 1 ? "entry" : "entries"} recorded
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {filteredEntries.length === 0 ? (
+                  <div className="text-center py-12">
+                    <BookOpen className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                    <p className="text-muted-foreground">
+                      No journal entries yet. Start your mindset journey today!
+                    </p>
+                    <Button
+                      onClick={() => setShowForm(true)}
+                      className="mt-4 bg-gold text-navy hover:bg-gold/90"
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      Create Your First Entry
+                    </Button>
+                  </div>
+                ) : (
+                  <ScrollArea className="h-[500px] pr-4">
+                    <div className="space-y-4">
+                      {filteredEntries.map((entry) => (
+                        <Card key={entry.id} className="bg-muted/30">
+                          <CardContent className="pt-4">
+                            <div className="flex items-start justify-between mb-3">
+                              <div className="flex items-center gap-2">
+                                <Calendar className="h-4 w-4 text-muted-foreground" />
+                                <span className="text-sm font-medium">
+                                  {format(new Date(entry.date), "EEEE, MMMM d, yyyy 'at' h:mm a")}
+                                </span>
+                              </div>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-8 w-8 text-destructive hover:text-destructive"
+                                onClick={() => handleDeleteEntry(entry.id)}
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
+                            </div>
+
+                            {entry.icantReflection && (
+                              <div className="mb-3 p-3 bg-destructive/5 rounded-lg">
+                                <Badge variant="outline" className="mb-2 text-destructive border-destructive/30">
+                                  I CAN'T Reflection
+                                </Badge>
+                                <p className="text-sm text-muted-foreground">{entry.icantReflection}</p>
+                              </div>
+                            )}
+
+                            <div className="mb-3 p-3 bg-[hsl(var(--traffic-green))]/5 rounded-lg">
+                              <Badge variant="outline" className="mb-2 text-[hsl(var(--traffic-green))] border-[hsl(var(--traffic-green))]/30">
+                                I WILL Commitment
+                              </Badge>
+                              <p className="text-sm font-medium">{entry.iwillCommitment}</p>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-3 text-sm">
+                              {entry.gratitude && (
+                                <div>
+                                  <span className="font-medium text-gold">Gratitude:</span>
+                                  <p className="text-muted-foreground">{entry.gratitude}</p>
+                                </div>
+                              )}
+                              {entry.todaysFocus && (
+                                <div>
+                                  <span className="font-medium text-gold">Focus:</span>
+                                  <p className="text-muted-foreground">{entry.todaysFocus}</p>
+                                </div>
+                              )}
+                              {entry.wins && (
+                                <div>
+                                  <span className="font-medium text-[hsl(var(--traffic-green))]">Wins:</span>
+                                  <p className="text-muted-foreground">{entry.wins}</p>
+                                </div>
+                              )}
+                              {entry.challenges && (
+                                <div>
+                                  <span className="font-medium text-traffic-yellow">Challenges:</span>
+                                  <p className="text-muted-foreground">{entry.challenges}</p>
+                                </div>
+                              )}
+                            </div>
+
+                            {entry.tomorrowIntention && (
+                              <div className="mt-3 pt-3 border-t">
+                                <span className="font-medium text-accent">Tomorrow:</span>
+                                <p className="text-sm text-muted-foreground">{entry.tomorrowIntention}</p>
+                              </div>
+                            )}
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </ScrollArea>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </Layout>
+  );
+}

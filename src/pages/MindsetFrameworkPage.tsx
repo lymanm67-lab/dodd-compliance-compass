@@ -343,6 +343,12 @@ export default function MindsetFrameworkPage() {
             Ready to take action? Use these tools to shift from I CAN'T to I WILL:
           </p>
           <div className="flex flex-wrap justify-center gap-4">
+            <Button asChild className="bg-gold text-navy hover:bg-gold/90">
+              <Link to="/mindset/journal">Mindset Journal</Link>
+            </Button>
+            <Button asChild className="bg-gold text-navy hover:bg-gold/90">
+              <Link to="/mindset/worksheet">Printable Worksheet</Link>
+            </Button>
             <Button asChild variant="outline" size="sm">
               <Link to="/site-prep">Site Prep Checklist</Link>
             </Button>

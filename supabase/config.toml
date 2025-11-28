@@ -20,3 +20,6 @@ verify_jwt = false
 
 [functions.scheduled-reminders]
 verify_jwt = false
+
+[functions.signup-notification]
+verify_jwt = false

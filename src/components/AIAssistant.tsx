@@ -17,8 +17,10 @@ import {
   User,
   X,
   Sparkles,
+  Mic,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { VoiceRecorder } from "@/components/VoiceRecorder";
 
 interface Message {
   role: "user" | "assistant";
@@ -57,6 +59,10 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
   const [reportInput, setReportInput] = useState({ type: "", location: "", notes: "" });
   const [generatedReport, setGeneratedReport] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const handleVoiceTranscript = (text: string) => {
+    setInput(prev => prev + (prev ? " " : "") + text);
+  };
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -266,23 +272,29 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                 e.preventDefault();
                 sendMessage();
               }}
-              className="flex gap-2"
+              className="flex flex-col gap-2"
             >
-              <Input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about compliance..."
-                disabled={isLoading}
-                className="flex-1"
-              />
-              <Button
-                type="submit"
-                size="icon"
-                disabled={isLoading || !input.trim()}
-                className="bg-gold text-navy hover:bg-gold/90"
-              >
-                <Send className="h-4 w-4" />
-              </Button>
+              <div className="flex gap-2">
+                <Input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Ask about compliance..."
+                  disabled={isLoading}
+                  className="flex-1"
+                />
+                <Button
+                  type="submit"
+                  size="icon"
+                  disabled={isLoading || !input.trim()}
+                  className="bg-gold text-navy hover:bg-gold/90"
+                >
+                  <Send className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="flex justify-between items-center">
+                <VoiceRecorder onTranscript={handleVoiceTranscript} />
+                <span className="text-xs text-muted-foreground">Speak or type your question</span>
+              </div>
             </form>
           </div>
         </TabsContent>
