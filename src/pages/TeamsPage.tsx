@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -38,7 +38,9 @@ import {
   Copy,
   Link2,
   Trash2,
-  MoreVertical
+  MoreVertical,
+  Loader2,
+  Plus
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -46,60 +48,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
-interface TeamMember {
-  id: string;
-  name: string;
-  email: string;
-  role: "owner" | "admin" | "member" | "viewer";
-  status: "active" | "pending" | "inactive";
-  joinedAt: string;
-  complianceScore: number;
-  tasksCompleted: number;
-}
-
-const mockMembers: TeamMember[] = [
-  {
-    id: "1",
-    name: "Sarah Johnson",
-    email: "sarah@agency.com",
-    role: "owner",
-    status: "active",
-    joinedAt: "2024-01-15",
-    complianceScore: 92,
-    tasksCompleted: 45
-  },
-  {
-    id: "2",
-    name: "Michael Chen",
-    email: "michael@agency.com",
-    role: "admin",
-    status: "active",
-    joinedAt: "2024-02-20",
-    complianceScore: 88,
-    tasksCompleted: 38
-  },
-  {
-    id: "3",
-    name: "Emily Davis",
-    email: "emily@agency.com",
-    role: "member",
-    status: "active",
-    joinedAt: "2024-03-10",
-    complianceScore: 75,
-    tasksCompleted: 22
-  },
-  {
-    id: "4",
-    name: "James Wilson",
-    email: "james@agency.com",
-    role: "member",
-    status: "pending",
-    joinedAt: "2024-11-25",
-    complianceScore: 0,
-    tasksCompleted: 0
-  }
-];
+import { useTeams } from "@/hooks/useTeams";
+import { useAuth } from "@/hooks/useAuth";
 
 const roleIcons = {
   owner: Crown,
@@ -116,61 +66,102 @@ const roleColors = {
 };
 
 export default function TeamsPage() {
-  const [members, setMembers] = useState<TeamMember[]>(mockMembers);
+  const { user } = useAuth();
+  const { 
+    teams, 
+    currentTeam,
+    setCurrentTeam,
+    members, 
+    loading, 
+    createTeam, 
+    inviteMember,
+    updateMemberRole, 
+    removeMember,
+    refresh
+  } = useTeams();
+  
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<"admin" | "member" | "viewer">("member");
   const [inviteDialogOpen, setInviteDialogOpen] = useState(false);
+  const [createTeamDialogOpen, setCreateTeamDialogOpen] = useState(false);
+  const [newTeamName, setNewTeamName] = useState("");
+
+  const isOwner = currentTeam?.owner_id === user?.id;
 
   const teamStats = {
     totalMembers: members.length,
     activeMembers: members.filter(m => m.status === "active").length,
     pendingInvites: members.filter(m => m.status === "pending").length,
-    avgComplianceScore: Math.round(
-      members.filter(m => m.status === "active").reduce((sum, m) => sum + m.complianceScore, 0) / 
-      members.filter(m => m.status === "active").length
-    ) || 0
+    avgComplianceScore: 0
   };
 
-  const handleInvite = () => {
-    if (!inviteEmail) {
+  const handleCreateTeam = async () => {
+    if (!newTeamName.trim()) {
+      toast.error("Please enter a team name");
+      return;
+    }
+    await createTeam(newTeamName.trim());
+    setNewTeamName("");
+    setCreateTeamDialogOpen(false);
+  };
+
+  const handleInvite = async () => {
+    if (!inviteEmail || !currentTeam) {
       toast.error("Please enter an email address");
       return;
     }
 
-    const newMember: TeamMember = {
-      id: Date.now().toString(),
-      name: inviteEmail.split("@")[0],
-      email: inviteEmail,
-      role: inviteRole,
-      status: "pending",
-      joinedAt: new Date().toISOString().split("T")[0],
-      complianceScore: 0,
-      tasksCompleted: 0
-    };
-
-    setMembers([...members, newMember]);
+    await inviteMember(inviteEmail, inviteRole);
     setInviteEmail("");
     setInviteDialogOpen(false);
-    toast.success(`Invitation sent to ${inviteEmail}`);
   };
 
   const handleCopyInviteLink = () => {
-    const inviteLink = `${window.location.origin}/join?team=focused-driven`;
+    const inviteLink = `${window.location.origin}/join?team=${currentTeam?.id}`;
     navigator.clipboard.writeText(inviteLink);
     toast.success("Invite link copied to clipboard!");
   };
 
-  const handleRemoveMember = (id: string) => {
-    setMembers(members.filter(m => m.id !== id));
-    toast.success("Team member removed");
+  const handleRemoveMember = async (id: string) => {
+    if (confirm("Remove this team member?")) {
+      await removeMember(id);
+    }
   };
 
-  const handleChangeRole = (id: string, newRole: TeamMember["role"]) => {
-    setMembers(members.map(m => 
-      m.id === id ? { ...m, role: newRole } : m
-    ));
-    toast.success("Role updated successfully");
+  const handleChangeRole = async (id: string, newRole: "admin" | "member" | "viewer") => {
+    await updateMemberRole(id, newRole);
   };
+
+  if (!user) {
+    return (
+      <Layout>
+        <div className="container py-8 px-4 text-center">
+          <Card className="max-w-md mx-auto">
+            <CardContent className="py-12">
+              <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <h2 className="text-xl font-semibold mb-2">Sign In Required</h2>
+              <p className="text-muted-foreground mb-4">
+                Please sign in to access team management features.
+              </p>
+              <Button asChild>
+                <a href="/auth">Sign In</a>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </Layout>
+    );
+  }
+
+  if (loading) {
+    return (
+      <Layout>
+        <div className="container py-8 px-4 flex items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>
@@ -343,12 +334,7 @@ export default function TeamsPage() {
                       {member.status === "active" && (
                         <div className="hidden md:flex items-center gap-6">
                           <div className="text-center">
-                            <p className="text-lg font-semibold text-foreground">{member.complianceScore}%</p>
-                            <p className="text-xs text-muted-foreground">Compliance</p>
-                          </div>
-                          <div className="text-center">
-                            <p className="text-lg font-semibold text-foreground">{member.tasksCompleted}</p>
-                            <p className="text-xs text-muted-foreground">Tasks</p>
+                            <Badge variant="secondary">{member.role}</Badge>
                           </div>
                         </div>
                       )}
@@ -390,75 +376,55 @@ export default function TeamsPage() {
           <TabsContent value="progress" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Team Compliance Progress</CardTitle>
-                <CardDescription>Track how your team is performing across compliance areas</CardDescription>
+                <CardTitle>Team Members</CardTitle>
+                <CardDescription>Overview of your team members and their roles</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                {members.filter(m => m.status === "active").map((member) => (
-                  <div key={member.id} className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Avatar className="h-8 w-8">
-                          <AvatarFallback className="bg-primary/10 text-primary text-xs">
+                {members.filter(m => m.status === "active").length === 0 ? (
+                  <p className="text-muted-foreground text-center py-8">No active team members yet.</p>
+                ) : (
+                  members.filter(m => m.status === "active").map((member) => (
+                    <div key={member.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
+                      <div className="flex items-center gap-3">
+                        <Avatar className="h-10 w-10">
+                          <AvatarFallback className="bg-primary/10 text-primary">
                             {member.name.split(" ").map(n => n[0]).join("")}
                           </AvatarFallback>
                         </Avatar>
-                        <span className="font-medium text-foreground">{member.name}</span>
+                        <div>
+                          <p className="font-medium text-foreground">{member.name}</p>
+                          <p className="text-sm text-muted-foreground">{member.email}</p>
+                        </div>
                       </div>
-                      <span className="text-sm font-semibold text-foreground">{member.complianceScore}%</span>
+                      <Badge variant="secondary">{member.role}</Badge>
                     </div>
-                    <Progress value={member.complianceScore} className="h-2" />
-                  </div>
-                ))}
+                  ))
+                )}
               </CardContent>
             </Card>
 
-            <div className="grid md:grid-cols-2 gap-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Top Performers</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {members
-                      .filter(m => m.status === "active")
-                      .sort((a, b) => b.complianceScore - a.complianceScore)
-                      .slice(0, 3)
-                      .map((member, index) => (
-                        <div key={member.id} className="flex items-center gap-3">
-                          <span className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center text-sm font-bold text-accent">
-                            {index + 1}
-                          </span>
-                          <span className="flex-1 text-foreground">{member.name}</span>
-                          <span className="text-sm font-semibold text-accent">{member.complianceScore}%</span>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Pending Invitations</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {members.filter(m => m.status === "pending").length === 0 ? (
+                    <p className="text-muted-foreground text-sm">No pending invitations.</p>
+                  ) : (
+                    members.filter(m => m.status === "pending").map((member) => (
+                      <div key={member.id} className="flex items-center gap-3 p-3 rounded-lg bg-muted/50">
+                        <Clock className="w-5 h-5 text-traffic-yellow" />
+                        <div className="flex-1">
+                          <span className="text-foreground">{member.email}</span>
+                          <Badge variant="outline" className="ml-2">{member.role}</Badge>
                         </div>
-                      ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Needs Attention</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {members
-                      .filter(m => m.status === "active" && m.complianceScore < 80)
-                      .map((member) => (
-                        <div key={member.id} className="flex items-center gap-3">
-                          <AlertCircle className="w-5 h-5 text-traffic-yellow" />
-                          <span className="flex-1 text-foreground">{member.name}</span>
-                          <span className="text-sm font-semibold text-traffic-yellow">{member.complianceScore}%</span>
-                        </div>
-                      ))}
-                    {members.filter(m => m.status === "active" && m.complianceScore < 80).length === 0 && (
-                      <p className="text-muted-foreground text-sm">All team members are performing well!</p>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
 
           <TabsContent value="settings" className="space-y-6">

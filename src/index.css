@@ -250,4 +250,61 @@
   .stagger-3 { animation-delay: 0.3s; }
   .stagger-4 { animation-delay: 0.4s; }
   .stagger-5 { animation-delay: 0.5s; }
+
+  /* Blinking animation for urgent/red items */
+  @keyframes blink-urgent {
+    0%, 100% { 
+      opacity: 1;
+    }
+    50% { 
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes pulse-urgent {
+    0%, 100% { 
+      transform: scale(1);
+      box-shadow: 0 0 0 0 hsl(var(--traffic-red) / 0.4);
+    }
+    50% { 
+      transform: scale(1.02);
+      box-shadow: 0 0 0 8px hsl(var(--traffic-red) / 0);
+    }
+  }
+
+  @keyframes glow-urgent {
+    0%, 100% {
+      box-shadow: 0 0 5px hsl(var(--traffic-red) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--traffic-red) / 0.6);
+    }
+  }
+
+  .animate-blink-urgent {
+    animation: blink-urgent 1.2s ease-in-out infinite;
+  }
+
+  .animate-pulse-urgent {
+    animation: pulse-urgent 2s ease-in-out infinite;
+  }
+
+  .animate-glow-urgent {
+    animation: glow-urgent 1.5s ease-in-out infinite;
+  }
+
+  /* Hover scale effect */
+  .hover-scale {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hover-scale:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Card entrance animation */
+  .animate-card-enter {
+    animation: fade-up 0.4s ease-out forwards;
+    opacity: 0;
+  }
 }
