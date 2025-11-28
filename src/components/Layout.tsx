@@ -9,7 +9,7 @@ import {
   LogIn,
   ChevronDown,
 } from "lucide-react";
-import fdcLogo from "@/assets/fdc-logo.png";
+import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { NotificationCenter } from "@/components/NotificationCenter";
