@@ -76,6 +76,48 @@ export type Database = {
         }
         Relationships: []
       }
+      documents: {
+        Row: {
+          category: string
+          created_at: string
+          description: string | null
+          expiration_date: string | null
+          file_name: string
+          file_path: string
+          file_size: number | null
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          description?: string | null
+          expiration_date?: string | null
+          file_name: string
+          file_path: string
+          file_size?: number | null
+          id?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          expiration_date?: string | null
+          file_name?: string
+          file_path?: string
+          file_size?: number | null
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           agency_name: string
@@ -106,6 +148,123 @@ export type Database = {
           job_title?: string | null
           last_name?: string
           phone?: string | null
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          created_at: string
+          id: string
+          is_read: boolean
+          message: string
+          metadata: Json | null
+          scheduled_for: string | null
+          sent_at: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          message: string
+          metadata?: Json | null
+          scheduled_for?: string | null
+          sent_at?: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          message?: string
+          metadata?: Json | null
+          scheduled_for?: string | null
+          sent_at?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      poc_templates: {
+        Row: {
+          citation_description: string | null
+          citation_type: string
+          corrective_action: string | null
+          created_at: string
+          id: string
+          responsible_party: string | null
+          root_cause: string | null
+          status: string
+          target_date: string | null
+          title: string
+          updated_at: string
+          user_id: string
+          verification_method: string | null
+        }
+        Insert: {
+          citation_description?: string | null
+          citation_type: string
+          corrective_action?: string | null
+          created_at?: string
+          id?: string
+          responsible_party?: string | null
+          root_cause?: string | null
+          status?: string
+          target_date?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+          verification_method?: string | null
+        }
+        Update: {
+          citation_description?: string | null
+          citation_type?: string
+          corrective_action?: string | null
+          created_at?: string
+          id?: string
+          responsible_party?: string | null
+          root_cause?: string | null
+          status?: string
+          target_date?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+          verification_method?: string | null
+        }
+        Relationships: []
+      }
+      review_settings: {
+        Row: {
+          created_at: string
+          id: string
+          next_review_date: string | null
+          notes: string | null
+          review_type: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          next_review_date?: string | null
+          notes?: string | null
+          review_type?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          next_review_date?: string | null
+          notes?: string | null
+          review_type?: string | null
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }

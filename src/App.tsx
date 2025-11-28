@@ -13,6 +13,8 @@ import SitePrepPage from "./pages/SitePrepPage";
 import TrainingPage from "./pages/TrainingPage";
 import LogsPage from "./pages/LogsPage";
 import DecisionsPage from "./pages/DecisionsPage";
+import DocumentVaultPage from "./pages/DocumentVaultPage";
+import POCHelperPage from "./pages/POCHelperPage";
 
 // Certification tracker
 import CertificationTrackerPage from "./pages/CertificationTrackerPage";
@@ -51,6 +53,8 @@ const App = () => (
               <Route path="/training" element={<TrainingPage />} />
               <Route path="/logs" element={<LogsPage />} />
               <Route path="/decisions" element={<DecisionsPage />} />
+              <Route path="/documents" element={<DocumentVaultPage />} />
+              <Route path="/poc-helper" element={<POCHelperPage />} />
               
               {/* Certification Tracker (database-backed) */}
               <Route path="/agency-auth" element={<AgencyAuthPage />} />
