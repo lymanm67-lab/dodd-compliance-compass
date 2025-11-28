@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import fdcLogo from "@/assets/fdc-app-logo.png";
 
 export function Footer() {
   return (
@@ -7,18 +8,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-gradient-hero flex items-center justify-center">
-                <span className="text-primary-foreground font-display font-bold text-lg">FD</span>
-              </div>
-              <div>
-                <span className="font-display font-semibold text-foreground">
-                  Focused Driven
-                </span>
-                <span className="block text-xs text-accent font-semibold tracking-wider uppercase">
-                  Compliance App
-                </span>
-              </div>
+            <div className="flex items-center gap-3 mb-4">
+              <img 
+                src={fdcLogo} 
+                alt="Focused Driven Compliance" 
+                className="h-14 w-auto object-contain"
+              />
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed mb-3">
               Helping Ohio DODD agencies stay audit-ready without the guesswork.

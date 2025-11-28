@@ -9,7 +9,7 @@ import {
   LogIn,
   LogOut
 } from "lucide-react";
-import fdcLogo from "@/assets/fdc-logo.png";
+import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "@/components/ThemeToggle";
