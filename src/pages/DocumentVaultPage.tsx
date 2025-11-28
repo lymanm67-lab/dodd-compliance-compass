@@ -37,7 +37,9 @@ import {
   GraduationCap,
   ClipboardList,
   File,
+  Volume2,
 } from "lucide-react";
+import { TextToSpeech } from "@/components/TextToSpeech";
 import { cn } from "@/lib/utils";
 import { format, parseISO, isPast, differenceInDays } from "date-fns";
 
@@ -157,13 +159,13 @@ export default function DocumentVaultPage() {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
-  const getExpirationStatus = (date?: string) => {
+const getExpirationStatus = (date?: string) => {
     if (!date) return null;
     const expDate = parseISO(date);
-    if (isPast(expDate)) return { label: "Expired", color: "text-traffic-red bg-traffic-red/10" };
+    if (isPast(expDate)) return { label: "Expired", color: "text-traffic-red bg-traffic-red/10", urgent: true };
     const days = differenceInDays(expDate, new Date());
-    if (days <= 30) return { label: `${days}d left`, color: "text-traffic-yellow bg-traffic-yellow/10" };
-    return { label: "Valid", color: "text-traffic-green bg-traffic-green/10" };
+    if (days <= 30) return { label: `${days}d left`, color: "text-traffic-yellow bg-traffic-yellow/10", urgent: days <= 7 };
+    return { label: "Valid", color: "text-traffic-green bg-traffic-green/10", urgent: false };
   };
 
   return (
@@ -271,7 +273,13 @@ export default function DocumentVaultPage() {
                                 <p className="font-medium">{doc.title}</p>
                                 <Badge variant="secondary">{config.label}</Badge>
                                 {expStatus && (
-                                  <Badge variant="outline" className={expStatus.color}>
+                                  <Badge 
+                                    variant="outline" 
+                                    className={cn(
+                                      expStatus.color,
+                                      expStatus.urgent && "animate-blink-urgent"
+                                    )}
+                                  >
                                     {expStatus.label}
                                   </Badge>
                                 )}
@@ -286,6 +294,12 @@ export default function DocumentVaultPage() {
                               </div>
                             </div>
                             <div className="flex gap-1">
+                              {doc.description && (
+                                <TextToSpeech 
+                                  text={`${doc.title}. ${doc.description}`} 
+                                  className="h-8 w-8"
+                                />
+                              )}
                               <Button variant="ghost" size="icon" className="h-8 w-8">
                                 <Download className="h-4 w-4" />
                               </Button>

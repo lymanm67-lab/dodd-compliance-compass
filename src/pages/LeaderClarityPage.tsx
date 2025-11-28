@@ -115,6 +115,44 @@ const leadershipAffirmations = [
   "My leadership matters and makes a difference.",
 ];
 
+// I CANT Framework - Mindset Reframing Tool
+const icantFramework = {
+  title: "I CANT → I CAN Framework",
+  description: "Transform limiting beliefs into empowering action statements",
+  steps: [
+    {
+      letter: "I",
+      word: "Identify",
+      prompt: "What limiting belief or 'I can't' statement is holding you back?",
+      example: "I can't find time for self-care with my workload.",
+    },
+    {
+      letter: "C",
+      word: "Challenge",
+      prompt: "What evidence contradicts this belief? When have you overcome similar challenges?",
+      example: "I've successfully managed my time before during busy periods.",
+    },
+    {
+      letter: "A",
+      word: "Alternatives",
+      prompt: "What are 2-3 alternative perspectives or solutions?",
+      example: "I can delegate, set boundaries, or start with 5-minute self-care.",
+    },
+    {
+      letter: "N",
+      word: "New Belief",
+      prompt: "Reframe your 'I can't' into an 'I can' or 'I will' statement.",
+      example: "I CAN prioritize 10 minutes of self-care daily by blocking my calendar.",
+    },
+    {
+      letter: "T",
+      word: "Take Action",
+      prompt: "What's one small step you'll take today to reinforce this new belief?",
+      example: "I will block 10 minutes tomorrow morning before my first meeting.",
+    },
+  ],
+};
+
 export default function LeaderClarityPage() {
   const [entries, setEntries] = useLocalStorage<ClarityEntry[]>("leaderClarityEntries", []);
   const [profile, setProfile] = useLocalStorage<LeaderProfile>("leaderProfile", {
@@ -262,8 +300,9 @@ export default function LeaderClarityPage() {
           )}
 
           <Tabs defaultValue="checkin" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="checkin">Daily Check-In</TabsTrigger>
+              <TabsTrigger value="icant">I CANT Framework</TabsTrigger>
               <TabsTrigger value="selfcare">Self-Care Toolkit</TabsTrigger>
               <TabsTrigger value="history">History</TabsTrigger>
             </TabsList>
@@ -468,6 +507,74 @@ export default function LeaderClarityPage() {
                   Save Today's Check-In
                 </Button>
               </div>
+            </TabsContent>
+
+            {/* I CANT Framework Tab */}
+            <TabsContent value="icant" className="space-y-6">
+              <Card className="bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-orange-500/10 border-purple-500/20">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                      <Sparkles className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <span className="text-xl">{icantFramework.title}</span>
+                      <p className="text-sm font-normal text-muted-foreground mt-1">
+                        {icantFramework.description}
+                      </p>
+                    </div>
+                  </CardTitle>
+                </CardHeader>
+              </Card>
+
+              <div className="space-y-4">
+                {icantFramework.steps.map((step, index) => (
+                  <Card key={step.letter} className="overflow-hidden hover-scale transition-all">
+                    <CardContent className="p-0">
+                      <div className="flex">
+                        <div className="w-20 bg-gradient-to-b from-primary to-primary/80 flex flex-col items-center justify-center py-6">
+                          <span className="text-3xl font-bold text-white">{step.letter}</span>
+                          <span className="text-xs text-white/80 mt-1">{step.word}</span>
+                        </div>
+                        <div className="flex-1 p-4">
+                          <p className="font-medium text-foreground mb-2">
+                            {step.prompt}
+                          </p>
+                          <div className="bg-muted/50 rounded-lg p-3 mt-3">
+                            <p className="text-sm text-muted-foreground">
+                              <span className="font-medium text-foreground">Example: </span>
+                              {step.example}
+                            </p>
+                          </div>
+                          <Textarea
+                            placeholder={`Your response for "${step.word}"...`}
+                            className="mt-3"
+                            rows={2}
+                          />
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <Card className="bg-navy text-white">
+                <CardContent className="py-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                      <Lightbulb className="h-8 w-8 text-gold" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-lg mb-1">Pro Tip</h4>
+                      <p className="text-white/80 text-sm">
+                        Use this framework whenever you catch yourself saying "I can't" - whether about 
+                        delegation, boundaries, time management, or self-care. The goal is to shift from 
+                        a fixed mindset to a growth mindset, one reframe at a time.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
 
             {/* Self-Care Toolkit Tab */}
