@@ -15,7 +15,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { Calendar, Loader2, Phone, Mail, Building2 } from "lucide-react";
 
-export function ConsultationForm() {
+interface ConsultationFormProps {
+  variant?: "default" | "hero";
+}
+
+export function ConsultationForm({ variant = "default" }: ConsultationFormProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -69,7 +73,11 @@ export function ConsultationForm() {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="default" className="gap-2">
+        <Button 
+          variant={variant === "hero" ? "secondary" : "default"} 
+          size={variant === "hero" ? "xl" : "default"}
+          className={variant === "hero" ? "gap-2 bg-white text-primary hover:bg-white/90 font-bold" : "gap-2"}
+        >
           <Calendar className="h-4 w-4" />
           Request Consultation
         </Button>
@@ -166,7 +174,7 @@ export function ConsultationForm() {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="bg-gold text-navy hover:bg-gold/90"
+              variant="default"
             >
               {isSubmitting ? (
                 <>

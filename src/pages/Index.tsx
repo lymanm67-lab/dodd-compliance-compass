@@ -8,6 +8,7 @@ import { BenefitsSection } from "@/components/BenefitsSection";
 import { SocialProofSection } from "@/components/SocialProofSection";
 import { ShareDialog } from "@/components/ShareDialog";
 import { domains } from "@/complianceContent";
+import { ConsultationForm } from "@/components/ConsultationForm";
 import { 
   Shield, 
   CheckCircle2, 
@@ -19,7 +20,8 @@ import {
   Sparkles,
   Share2,
   Play,
-  Star
+  Star,
+  Calendar
 } from "lucide-react";
 
 const iconMap = {
@@ -84,8 +86,12 @@ export default function Index() {
                     <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </Link>
+                <ConsultationForm variant="hero" />
+              </div>
+              
+              <div className="mt-4 animate-fade-up stagger-4">
                 <a href="#scale-framework">
-                  <Button variant="heroOutline" size="xl" className="w-full sm:w-auto">
+                  <Button variant="heroOutline" size="lg" className="gap-2">
                     Learn About SCALE
                   </Button>
                 </a>
