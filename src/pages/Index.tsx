@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { CoreValuesSection } from "@/components/CoreValuesSection";
 import { domains } from "@/complianceContent";
 import { 
   Shield, 
@@ -165,6 +166,9 @@ export default function Index() {
           </div>
         </section>
 
+        {/* Core Values Section */}
+        <CoreValuesSection />
+
         {/* CTA Section */}
         <section className="py-16 md:py-24 bg-background">
           <div className="container px-4">
@@ -175,7 +179,7 @@ export default function Index() {
                     Ready to Know Where You Stand?
                   </h3>
                   <p className="text-primary-foreground/80 mb-6">
-                    The Compliance Snapshot takes just 5-10 minutes. You'll get immediate results 
+                    The Compliance Snapshot takes just 5-10 minutes. You&apos;ll get immediate results 
                     with clear recommendations for every domain.
                   </p>
                   <Link to="/assessment">
