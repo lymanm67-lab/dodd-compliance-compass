@@ -490,6 +490,28 @@ export default function DecisionsPage() {
                   Evaluate Another Idea
                 </Button>
               </div>
+
+              {/* Mindset Framework CTA */}
+              <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-accent/30">
+                <CardContent className="py-6">
+                  <div className="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+                    <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                      <Target className="h-6 w-6 text-accent" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-foreground mb-1">Feeling Stuck in "I CAN'T" Thinking?</h3>
+                      <p className="text-sm text-muted-foreground">
+                        Learn the I CAN'T to I WILL framework to transform your agency mindset and break free from stuck patterns.
+                      </p>
+                    </div>
+                    <Button asChild variant="outline" className="border-accent text-accent hover:bg-accent/10">
+                      <a href="/mindset">
+                        Learn the Framework <ArrowRight className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           )}
         </div>
