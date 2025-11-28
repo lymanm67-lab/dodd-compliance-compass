@@ -12,6 +12,7 @@ export interface ComplianceQuestion {
   domainId: string;
   text: string;
   hint: string;
+  oacReference?: string;
 }
 
 export interface RecommendationSet {
@@ -19,6 +20,14 @@ export interface RecommendationSet {
   forGreen: string;
   forYellow: string;
   forRed: string;
+}
+
+export interface ChecklistItem {
+  id: string;
+  domainId: string;
+  text: string;
+  oacReference?: string;
+  priority: "critical" | "high" | "medium";
 }
 
 export const domains: ComplianceDomain[] = [
@@ -55,72 +64,145 @@ export const domains: ComplianceDomain[] = [
 ];
 
 export const questions: ComplianceQuestion[] = [
-  // Structure questions
+  // Structure questions (6)
   {
     id: "s1",
     domainId: "structure",
-    text: "Are all agency policies documented and accessible to staff?",
+    text: "Are all agency policies documented, current, and accessible to staff?",
     hint: "Think about your policy manual and how staff access it.",
+    oacReference: "OAC 5123-2-02",
   },
   {
     id: "s2",
     domainId: "structure",
-    text: "Do you have a formal organizational chart that reflects current roles?",
+    text: "Do you have a formal organizational chart that reflects current roles and reporting relationships?",
     hint: "Consider if your org chart matches who actually does what.",
+    oacReference: "OAC 5123-2-02(A)(1)",
   },
   {
     id: "s3",
     domainId: "structure",
-    text: "Are job descriptions current and aligned with actual duties?",
+    text: "Are job descriptions current and aligned with actual duties performed?",
     hint: "When were job descriptions last reviewed?",
+    oacReference: "OAC 5123-2-02(A)(2)",
+  },
+  {
+    id: "s4",
+    domainId: "structure",
+    text: "Is there a documented process for policy review and updates at least annually?",
+    hint: "How do you ensure policies stay current with regulation changes?",
+    oacReference: "OAC 5123-2-02(D)",
+  },
+  {
+    id: "s5",
+    domainId: "structure",
+    text: "Do you have documented emergency procedures and evacuation plans?",
+    hint: "Consider fire drills, natural disasters, medical emergencies.",
+    oacReference: "OAC 5123-17-02(I)",
+  },
+  {
+    id: "s6",
+    domainId: "structure",
+    text: "Is there a formal process for staff to acknowledge receipt of policy updates?",
+    hint: "How do you verify staff have read and understood policy changes?",
+    oacReference: "OAC 5123-2-02",
   },
 
-  // Compliance questions
+  // Compliance questions (6)
   {
     id: "c1",
     domainId: "compliance",
-    text: "Are all required certifications current and properly filed?",
-    hint: "Think CPR, First Aid, DODD trainings, etc.",
+    text: "Are all required staff certifications current and properly filed (CPR, First Aid, DODD trainings)?",
+    hint: "Think CPR, First Aid, medication administration, etc.",
+    oacReference: "OAC 5123-2-08",
   },
   {
     id: "c2",
     domainId: "compliance",
-    text: "Do you have a system to track certification expiration dates?",
+    text: "Do you have a system to track certification expiration dates and send advance renewal notices?",
     hint: "How do you know when renewals are due?",
+    oacReference: "OAC 5123-2-08(C)",
   },
   {
     id: "c3",
     domainId: "compliance",
-    text: "Are incident reports filed within required timeframes?",
-    hint: "Consider your MUI reporting process.",
+    text: "Are Major Unusual Incidents (MUIs) reported within required timeframes?",
+    hint: "Consider your MUI reporting process and response times.",
+    oacReference: "OAC 5123-17-02",
+  },
+  {
+    id: "c4",
+    domainId: "compliance",
+    text: "Are background checks completed and documented for all staff before working with individuals?",
+    hint: "BCI/FBI checks, ABUSER registry checks, etc.",
+    oacReference: "OAC 5123-2-02(C)",
+  },
+  {
+    id: "c5",
+    domainId: "compliance",
+    text: "Do you maintain compliant documentation for all billable services?",
+    hint: "Service notes, ISP documentation, billing records.",
+    oacReference: "OAC 5123-9-33",
+  },
+  {
+    id: "c6",
+    domainId: "compliance",
+    text: "Are rights restrictions properly documented with Human Rights Committee approval?",
+    hint: "Consider behavior support plans and any individual rights limitations.",
+    oacReference: "OAC 5123-2-06",
   },
 
-  // Accountability questions
+  // Accountability questions (6)
   {
     id: "a1",
     domainId: "accountability",
-    text: "Do all staff have documented annual performance reviews?",
+    text: "Do all staff have documented annual performance reviews completed within required timeframes?",
     hint: "When was the last review cycle completed?",
+    oacReference: "OAC 5123-2-02(A)",
   },
   {
     id: "a2",
     domainId: "accountability",
-    text: "Is supervision documented for all direct support professionals?",
+    text: "Is supervision documented for all direct support professionals with required frequency?",
     hint: "Think about supervision logs and meeting notes.",
+    oacReference: "OAC 5123-2-08(D)",
   },
   {
     id: "a3",
     domainId: "accountability",
-    text: "Are training completions tracked and easily reportable?",
+    text: "Are training completions tracked and easily reportable for survey requests?",
     hint: "Could you produce a training report today?",
+    oacReference: "OAC 5123-2-08",
+  },
+  {
+    id: "a4",
+    domainId: "accountability",
+    text: "Is there a documented corrective action process for performance issues?",
+    hint: "Consider verbal warnings, written warnings, PIPs.",
+    oacReference: "OAC 5123-2-02",
+  },
+  {
+    id: "a5",
+    domainId: "accountability",
+    text: "Do you track and follow up on staff attendance and scheduling compliance?",
+    hint: "No-call no-shows, late arrivals, shift coverage gaps.",
+    oacReference: "OAC 5123-2-02",
+  },
+  {
+    id: "a6",
+    domainId: "accountability",
+    text: "Are medication administration records reviewed regularly for errors or patterns?",
+    hint: "MAR audits, error tracking, follow-up actions.",
+    oacReference: "OAC 5123-2-08(G)",
   },
 
-  // Leadership questions
+  // Leadership questions (6)
   {
     id: "l1",
     domainId: "leadership",
     text: "Do you have a documented succession plan for key positions?",
     hint: "What happens if a director leaves unexpectedly?",
+    oacReference: "OAC 5123-2-02(A)",
   },
   {
     id: "l2",
@@ -131,28 +213,72 @@ export const questions: ComplianceQuestion[] = [
   {
     id: "l3",
     domainId: "leadership",
-    text: "Is there a clear vision statement that staff can articulate?",
+    text: "Is there a clear mission and vision statement that staff can articulate?",
     hint: "Ask three staff members - would they give similar answers?",
+    oacReference: "OAC 5123-2-02(A)(1)",
+  },
+  {
+    id: "l4",
+    domainId: "leadership",
+    text: "Do you conduct regular strategic planning sessions with documented goals?",
+    hint: "Annual planning, quarterly reviews, goal tracking.",
+  },
+  {
+    id: "l5",
+    domainId: "leadership",
+    text: "Is there a documented communication structure for disseminating information to all levels?",
+    hint: "Staff meetings, newsletters, policy updates, etc.",
+    oacReference: "OAC 5123-2-02",
+  },
+  {
+    id: "l6",
+    domainId: "leadership",
+    text: "Do leaders model compliance behavior and hold themselves accountable?",
+    hint: "Consider whether leadership completes required trainings, follows policies.",
   },
 
-  // Excellence questions
+  // Excellence questions (6)
   {
     id: "e1",
     domainId: "excellence",
-    text: "Do you track and review individual outcomes regularly?",
+    text: "Do you track and review individual outcomes against ISP goals regularly?",
     hint: "How do you measure if individuals are meeting their goals?",
+    oacReference: "OAC 5123-2-03",
   },
   {
     id: "e2",
     domainId: "excellence",
-    text: "Is there a quality improvement process in place?",
+    text: "Is there a quality improvement process with documented findings and action plans?",
     hint: "Think about how you identify and address service gaps.",
+    oacReference: "OAC 5123-2-02(D)",
   },
   {
     id: "e3",
     domainId: "excellence",
-    text: "Do you gather and act on feedback from individuals served?",
+    text: "Do you gather and act on feedback from individuals served and their families?",
     hint: "Surveys, meetings, satisfaction measures, etc.",
+    oacReference: "OAC 5123-2-03",
+  },
+  {
+    id: "e4",
+    domainId: "excellence",
+    text: "Are ISPs reviewed and updated timely with individual and team input?",
+    hint: "Consider the annual ISP process and interim reviews.",
+    oacReference: "OAC 5123-2-03(C)",
+  },
+  {
+    id: "e5",
+    domainId: "excellence",
+    text: "Do you track and trend incident data to identify patterns and prevent recurrence?",
+    hint: "UI trending, root cause analysis, preventive actions.",
+    oacReference: "OAC 5123-17-02(K)",
+  },
+  {
+    id: "e6",
+    domainId: "excellence",
+    text: "Is person-centered thinking evident in documentation and daily practices?",
+    hint: "Choice, dignity, respect in all interactions and records.",
+    oacReference: "OAC 5123-2-03(A)",
   },
 ];
 
@@ -189,6 +315,48 @@ export const recommendations: RecommendationSet[] = [
   },
 ];
 
+export const checklists: ChecklistItem[] = [
+  // Structure checklist
+  { id: "sc1", domainId: "structure", text: "Policy manual reviewed and updated within last 12 months", oacReference: "OAC 5123-2-02", priority: "critical" },
+  { id: "sc2", domainId: "structure", text: "Organizational chart current with all positions filled", oacReference: "OAC 5123-2-02(A)(1)", priority: "high" },
+  { id: "sc3", domainId: "structure", text: "Job descriptions on file for all positions", oacReference: "OAC 5123-2-02(A)(2)", priority: "high" },
+  { id: "sc4", domainId: "structure", text: "Emergency procedures posted and staff trained", oacReference: "OAC 5123-17-02(I)", priority: "critical" },
+  { id: "sc5", domainId: "structure", text: "Policy acknowledgment signatures on file", priority: "medium" },
+  { id: "sc6", domainId: "structure", text: "Corporate compliance program documented", oacReference: "OAC 5123-2-02", priority: "high" },
+
+  // Compliance checklist
+  { id: "cc1", domainId: "compliance", text: "All staff certifications current (CPR, First Aid, Med Admin)", oacReference: "OAC 5123-2-08", priority: "critical" },
+  { id: "cc2", domainId: "compliance", text: "Background checks complete for all staff", oacReference: "OAC 5123-2-02(C)", priority: "critical" },
+  { id: "cc3", domainId: "compliance", text: "MUI reporting system in place with timely submissions", oacReference: "OAC 5123-17-02", priority: "critical" },
+  { id: "cc4", domainId: "compliance", text: "Service documentation complete and billable", oacReference: "OAC 5123-9-33", priority: "high" },
+  { id: "cc5", domainId: "compliance", text: "Rights restrictions properly documented and approved", oacReference: "OAC 5123-2-06", priority: "critical" },
+  { id: "cc6", domainId: "compliance", text: "Certification expiration tracking system active", oacReference: "OAC 5123-2-08(C)", priority: "high" },
+
+  // Accountability checklist
+  { id: "ac1", domainId: "accountability", text: "Annual performance reviews completed for all staff", oacReference: "OAC 5123-2-02(A)", priority: "high" },
+  { id: "ac2", domainId: "accountability", text: "DSP supervision documented at required frequency", oacReference: "OAC 5123-2-08(D)", priority: "critical" },
+  { id: "ac3", domainId: "accountability", text: "Training tracking system current and reportable", oacReference: "OAC 5123-2-08", priority: "high" },
+  { id: "ac4", domainId: "accountability", text: "Corrective action process documented and followed", priority: "medium" },
+  { id: "ac5", domainId: "accountability", text: "MAR audits conducted regularly", oacReference: "OAC 5123-2-08(G)", priority: "high" },
+  { id: "ac6", domainId: "accountability", text: "Staff scheduling ensures adequate coverage", priority: "medium" },
+
+  // Leadership checklist
+  { id: "lc1", domainId: "leadership", text: "Succession plan documented for key positions", oacReference: "OAC 5123-2-02(A)", priority: "medium" },
+  { id: "lc2", domainId: "leadership", text: "Mission and vision statements current and communicated", oacReference: "OAC 5123-2-02(A)(1)", priority: "medium" },
+  { id: "lc3", domainId: "leadership", text: "Strategic plan with measurable goals", priority: "medium" },
+  { id: "lc4", domainId: "leadership", text: "Leadership development program in place", priority: "medium" },
+  { id: "lc5", domainId: "leadership", text: "Regular staff communication structure documented", oacReference: "OAC 5123-2-02", priority: "high" },
+  { id: "lc6", domainId: "leadership", text: "Leadership compliance training current", priority: "high" },
+
+  // Excellence checklist
+  { id: "ec1", domainId: "excellence", text: "ISP outcomes tracked and reviewed regularly", oacReference: "OAC 5123-2-03", priority: "critical" },
+  { id: "ec2", domainId: "excellence", text: "Quality improvement process with documented actions", oacReference: "OAC 5123-2-02(D)", priority: "high" },
+  { id: "ec3", domainId: "excellence", text: "Individual/family satisfaction surveys conducted", oacReference: "OAC 5123-2-03", priority: "medium" },
+  { id: "ec4", domainId: "excellence", text: "ISPs current and reviewed timely", oacReference: "OAC 5123-2-03(C)", priority: "critical" },
+  { id: "ec5", domainId: "excellence", text: "Incident trending and prevention program active", oacReference: "OAC 5123-17-02(K)", priority: "high" },
+  { id: "ec6", domainId: "excellence", text: "Person-centered practices documented and trained", oacReference: "OAC 5123-2-03(A)", priority: "high" },
+];
+
 export const getQuestionsByDomain = (domainId: string): ComplianceQuestion[] => {
   return questions.filter((q) => q.domainId === domainId);
 };
@@ -209,4 +377,15 @@ export const getRecommendation = (domainId: string, status: TrafficLight): strin
     case "red":
       return rec.forRed;
   }
+};
+
+export const getChecklistByDomain = (domainId: string): ChecklistItem[] => {
+  return checklists.filter((c) => c.domainId === domainId);
+};
+
+export const getChecklistByStatus = (domainId: string, status: TrafficLight): ChecklistItem[] => {
+  const items = getChecklistByDomain(domainId);
+  if (status === "red") return items; // Show all for red
+  if (status === "yellow") return items.filter(i => i.priority === "critical" || i.priority === "high");
+  return items.filter(i => i.priority === "critical"); // Green just shows critical maintenance items
 };

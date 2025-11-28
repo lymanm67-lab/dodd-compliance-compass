@@ -1,8 +1,9 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import type { ComplianceQuestion } from "@/complianceContent";
 import { cn } from "@/lib/utils";
-import { Check, X, HelpCircle } from "lucide-react";
+import { Check, X, HelpCircle, ExternalLink } from "lucide-react";
 
 type Answer = "yes" | "no" | "unsure" | null;
 
@@ -31,9 +32,24 @@ export function QuestionCard({
       </div>
       
       <CardHeader className="text-center pb-4">
-        <span className="text-sm font-medium text-muted-foreground">
-          Question {questionNumber} of {totalQuestions}
-        </span>
+        <div className="flex items-center justify-center gap-2 mb-2">
+          <span className="text-sm font-medium text-muted-foreground">
+            Question {questionNumber} of {totalQuestions}
+          </span>
+          {question.oacReference && (
+            <a
+              href={`https://codes.ohio.gov/ohio-administrative-code/rule-${question.oacReference.replace("OAC ", "").replace(/\(.*\)/, "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Badge variant="outline" className="text-xs gap-1 hover:bg-accent/10 cursor-pointer">
+                {question.oacReference}
+                <ExternalLink className="w-3 h-3" />
+              </Badge>
+            </a>
+          )}
+        </div>
         <CardTitle className="text-xl md:text-2xl font-display leading-relaxed">
           {question.text}
         </CardTitle>
