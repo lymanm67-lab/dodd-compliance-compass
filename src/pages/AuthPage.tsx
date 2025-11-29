@@ -11,6 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, ArrowLeft, Mail } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
+import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 
 export default function AuthPage() {
   const navigate = useNavigate();
@@ -119,6 +120,15 @@ export default function AuthPage() {
       toast({
         title: "Weak Password",
         description: "Password must be at least 6 characters long.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (isDisposableEmail(signupEmail)) {
+      toast({
+        title: "Invalid Email",
+        description: "Disposable email addresses are not allowed. Please use a permanent email address.",
         variant: "destructive",
       });
       return;

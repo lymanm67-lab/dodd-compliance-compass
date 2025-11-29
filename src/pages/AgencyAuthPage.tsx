@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { useAgencyAuth } from "@/hooks/useAgencyAuth";
 import { toast } from "sonner";
 import { Loader2, Shield, UserPlus, LogIn } from "lucide-react";
+import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 
 export default function AgencyAuthPage() {
   const navigate = useNavigate();
@@ -40,6 +41,11 @@ export default function AgencyAuthPage() {
 
     if (password.length < 6) {
       toast.error("Password must be at least 6 characters");
+      return;
+    }
+
+    if (!isLogin && isDisposableEmail(email)) {
+      toast.error("Disposable email addresses are not allowed. Please use a permanent email address.");
       return;
     }
 
