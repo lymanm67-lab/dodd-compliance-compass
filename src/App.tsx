@@ -39,6 +39,7 @@ import HomePage from "./pages/HomePage";
 import SnapshotPage from "./pages/SnapshotPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import IdeaEvaluatorPage from "./pages/IdeaEvaluatorPage";
+import SavedIdeasPage from "./pages/SavedIdeasPage";
 import Index from "./pages/Index";
 import Assessment from "./pages/Assessment";
 import Results from "./pages/Results";
@@ -145,6 +146,7 @@ const App = () => (
               <Route path="/snapshot" element={<SnapshotPage />} />
               <Route path="/scale-effect-blueprint" element={<ScaleEffectBlueprintPage />} />
               <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
+              <Route path="/saved-ideas" element={<SavedIdeasPage />} />
               <Route path="/get-started" element={<OnboardingPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/pricing" element={<PricingPage />} />
