@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { CaseStudyPDFExport } from "@/components/CaseStudyPDFExport";
 import { 
   ArrowLeft, 
   ArrowRight, 
@@ -120,6 +121,11 @@ export default function CaseStudyPage() {
                       <p className="font-semibold text-foreground">{caseStudy.name}</p>
                       <p className="text-sm text-muted-foreground">{caseStudy.role}</p>
                     </div>
+                  </div>
+
+                  {/* PDF Download Button */}
+                  <div className="mt-6">
+                    <CaseStudyPDFExport caseStudy={caseStudy} />
                   </div>
                 </div>
 

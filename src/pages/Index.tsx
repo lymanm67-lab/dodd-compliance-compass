@@ -13,6 +13,8 @@ import { ShareDialog } from "@/components/ShareDialog";
 import { domains } from "@/complianceContent";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { FeatureTour, useFeatureTour } from "@/components/FeatureTour";
+import { PlanComparisonModal } from "@/components/PlanComparisonModal";
+import { SuccessMetricsDashboard } from "@/components/SuccessMetricsDashboard";
 import { 
   Shield, 
   CheckCircle2, 
@@ -25,6 +27,7 @@ import {
   Share2,
   Play,
   Star,
+  LayoutGrid,
 } from "lucide-react";
 
 const iconMap = {
@@ -227,6 +230,9 @@ export default function Index() {
         {/* Testimonials */}
         <TestimonialsSection />
 
+        {/* Success Metrics Dashboard */}
+        <SuccessMetricsDashboard />
+
         {/* FAQ Section */}
         <FAQSection />
 
@@ -253,11 +259,21 @@ export default function Index() {
                     <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </Link>
+                <PlanComparisonModal 
+                  trigger={
+                    <Button variant="heroOutline" size="lg" className="w-full sm:w-auto gap-2">
+                      <LayoutGrid className="w-4 h-4" />
+                      Compare Plans
+                    </Button>
+                  }
+                />
+              </div>
+              <div className="mt-4">
                 <ShareDialog 
                   title="Focused Driven Compliance"
                   description="Check out this amazing compliance tool for Ohio DODD agencies!"
                   trigger={
-                    <Button variant="heroOutline" size="lg" className="w-full sm:w-auto gap-2">
+                    <Button variant="ghost" size="sm" className="text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10 gap-2">
                       <Share2 className="w-4 h-4" />
                       Share App
                     </Button>
