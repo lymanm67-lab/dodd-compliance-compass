@@ -1,0 +1,325 @@
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  ClipboardList,
+  PartyPopper,
+  History,
+  Plus,
+  ChevronRight,
+  Calendar,
+  FileWarning,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import { format, parseISO } from "date-fns";
+import { cn } from "@/lib/utils";
+import { useSiteVisitResults, VisitOutcome, SiteVisitResult } from "@/hooks/useSiteVisitResults";
+import confetti from "canvas-confetti";
+
+const outcomeConfig: Record<VisitOutcome, { label: string; icon: React.ElementType; color: string; bgColor: string }> = {
+  passed: { label: "Passed - No Citations", icon: CheckCircle2, color: "text-traffic-green", bgColor: "bg-traffic-green/10" },
+  minor_citations: { label: "Minor Citations", icon: AlertTriangle, color: "text-traffic-yellow", bgColor: "bg-traffic-yellow/10" },
+  major_citations: { label: "Major Citations", icon: XCircle, color: "text-traffic-red", bgColor: "bg-traffic-red/10" },
+};
+
+interface PostVisitResultsProps {
+  visitDate?: Date;
+  onResultSaved?: () => void;
+}
+
+export function PostVisitResults({ visitDate, onResultSaved }: PostVisitResultsProps) {
+  const { results, loading, saving, saveResult, isLoggedIn } = useSiteVisitResults();
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    outcome: "" as VisitOutcome | "",
+    citations_count: 0,
+    surveyor_notes: "",
+    internal_notes: "",
+    follow_up_required: false,
+  });
+
+  const handleSubmit = async () => {
+    if (!formData.outcome || !visitDate) return;
+
+    const result = await saveResult({
+      visit_date: visitDate.toISOString().split("T")[0],
+      outcome: formData.outcome,
+      citations_count: formData.citations_count,
+      surveyor_notes: formData.surveyor_notes,
+      internal_notes: formData.internal_notes,
+      follow_up_required: formData.follow_up_required,
+    });
+
+    if (result) {
+      // Trigger confetti for passed visits
+      if (formData.outcome === "passed") {
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ["#22c55e", "#eab308", "#3b82f6"],
+        });
+      }
+
+      setDialogOpen(false);
+      setFormData({
+        outcome: "",
+        citations_count: 0,
+        surveyor_notes: "",
+        internal_notes: "",
+        follow_up_required: false,
+      });
+      onResultSaved?.();
+    }
+  };
+
+  // Check if we already have a result for this visit date
+  const existingResult = visitDate
+    ? results.find(r => r.visit_date === visitDate.toISOString().split("T")[0])
+    : null;
+
+  if (!isLoggedIn) {
+    return (
+      <Card className="border-dashed border-muted-foreground/30">
+        <CardContent className="py-6 text-center">
+          <ClipboardList className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+          <p className="text-sm text-muted-foreground">
+            <Link to="/auth" className="text-primary hover:underline">Sign in</Link> to log your visit results
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {/* Existing Result Display */}
+      {existingResult ? (
+        <Card className={cn("border-2", outcomeConfig[existingResult.outcome].bgColor)}>
+          <CardContent className="py-6">
+            <div className="flex items-center gap-4">
+              <div className={cn("p-3 rounded-full", outcomeConfig[existingResult.outcome].bgColor)}>
+                {(() => {
+                  const Icon = outcomeConfig[existingResult.outcome].icon;
+                  return <Icon className={cn("h-8 w-8", outcomeConfig[existingResult.outcome].color)} />;
+                })()}
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-foreground">
+                  {existingResult.outcome === "passed" ? "Congratulations!" : "Visit Completed"}
+                </h3>
+                <p className={cn("font-medium", outcomeConfig[existingResult.outcome].color)}>
+                  {outcomeConfig[existingResult.outcome].label}
+                </p>
+                {existingResult.citations_count > 0 && (
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {existingResult.citations_count} citation{existingResult.citations_count !== 1 ? "s" : ""} received
+                  </p>
+                )}
+              </div>
+              {existingResult.outcome !== "passed" && (
+                <Button asChild>
+                  <Link to="/poc-helper">
+                    Create POC
+                    <ChevronRight className="h-4 w-4 ml-1" />
+                  </Link>
+                </Button>
+              )}
+            </div>
+            {existingResult.surveyor_notes && (
+              <div className="mt-4 p-3 bg-background/50 rounded-lg">
+                <p className="text-xs font-medium text-muted-foreground mb-1">Surveyor Notes</p>
+                <p className="text-sm">{existingResult.surveyor_notes}</p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      ) : (
+        /* Log Results CTA */
+        <Card className="border-2 border-primary/50 bg-primary/5">
+          <CardContent className="py-6">
+            <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+              <div className="p-3 rounded-full bg-primary/20">
+                <ClipboardList className="h-8 w-8 text-primary" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-foreground">How did your visit go?</h3>
+                <p className="text-sm text-muted-foreground">
+                  Log your site visit results to track your compliance history
+                </p>
+              </div>
+              <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button>
+                    <Plus className="h-4 w-4 mr-2" />
+                    Log Results
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-md">
+                  <DialogHeader>
+                    <DialogTitle>Log Site Visit Results</DialogTitle>
+                  </DialogHeader>
+                  <div className="space-y-4 py-4">
+                    <div className="space-y-2">
+                      <Label>Visit Outcome</Label>
+                      <Select
+                        value={formData.outcome}
+                        onValueChange={(v) => setFormData(prev => ({ ...prev, outcome: v as VisitOutcome }))}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select outcome..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {Object.entries(outcomeConfig).map(([key, config]) => (
+                            <SelectItem key={key} value={key}>
+                              <span className="flex items-center gap-2">
+                                <config.icon className={cn("h-4 w-4", config.color)} />
+                                {config.label}
+                              </span>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {formData.outcome && formData.outcome !== "passed" && (
+                      <div className="space-y-2">
+                        <Label>Number of Citations</Label>
+                        <Input
+                          type="number"
+                          min={0}
+                          value={formData.citations_count}
+                          onChange={(e) => setFormData(prev => ({ ...prev, citations_count: parseInt(e.target.value) || 0 }))}
+                        />
+                      </div>
+                    )}
+
+                    <div className="space-y-2">
+                      <Label>Surveyor Notes/Feedback</Label>
+                      <Textarea
+                        placeholder="Key feedback from the surveyor..."
+                        value={formData.surveyor_notes}
+                        onChange={(e) => setFormData(prev => ({ ...prev, surveyor_notes: e.target.value }))}
+                        rows={3}
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label>Internal Notes</Label>
+                      <Textarea
+                        placeholder="Your own notes about the visit..."
+                        value={formData.internal_notes}
+                        onChange={(e) => setFormData(prev => ({ ...prev, internal_notes: e.target.value }))}
+                        rows={2}
+                      />
+                    </div>
+
+                    {formData.outcome && formData.outcome !== "passed" && (
+                      <div className="flex items-center justify-between">
+                        <Label htmlFor="follow-up">Follow-up Required</Label>
+                        <Switch
+                          id="follow-up"
+                          checked={formData.follow_up_required}
+                          onCheckedChange={(checked) => setFormData(prev => ({ ...prev, follow_up_required: checked }))}
+                        />
+                      </div>
+                    )}
+
+                    <Button
+                      className="w-full"
+                      onClick={handleSubmit}
+                      disabled={!formData.outcome || saving}
+                    >
+                      {saving ? "Saving..." : "Save Results"}
+                    </Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Visit History */}
+      {results.length > 0 && (
+        <Dialog open={historyOpen} onOpenChange={setHistoryOpen}>
+          <DialogTrigger asChild>
+            <Button variant="outline" className="w-full">
+              <History className="h-4 w-4 mr-2" />
+              View Visit History ({results.length})
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-lg">
+            <DialogHeader>
+              <DialogTitle>Site Visit History</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-3 max-h-96 overflow-y-auto py-4">
+              {results.map((result) => {
+                const config = outcomeConfig[result.outcome];
+                const Icon = config.icon;
+                return (
+                  <div
+                    key={result.id}
+                    className={cn("p-4 rounded-lg border", config.bgColor)}
+                  >
+                    <div className="flex items-start gap-3">
+                      <Icon className={cn("h-5 w-5 mt-0.5", config.color)} />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="font-medium">{config.label}</p>
+                          <Badge variant="outline" className="text-xs">
+                            <Calendar className="h-3 w-3 mr-1" />
+                            {format(parseISO(result.visit_date), "MMM d, yyyy")}
+                          </Badge>
+                        </div>
+                        {result.citations_count > 0 && (
+                          <p className="text-sm text-muted-foreground">
+                            {result.citations_count} citation{result.citations_count !== 1 ? "s" : ""}
+                          </p>
+                        )}
+                        {result.surveyor_notes && (
+                          <p className="text-sm mt-2 text-muted-foreground line-clamp-2">
+                            {result.surveyor_notes}
+                          </p>
+                        )}
+                        {result.follow_up_required && !result.follow_up_completed && (
+                          <Badge variant="destructive" className="mt-2 text-xs">
+                            <FileWarning className="h-3 w-3 mr-1" />
+                            Follow-up needed
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+    </div>
+  );
+}

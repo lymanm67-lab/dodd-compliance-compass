@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Layout } from "@/components/Layout";
 import { SitePrepPDFExport } from "@/components/SitePrepPDFExport";
 import { SitePrepItemDialog } from "@/components/SitePrepItemDialog";
+import { PostVisitResults } from "@/components/PostVisitResults";
 import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
 import {
@@ -703,6 +704,17 @@ export default function SitePrepPage() {
               )}
             </CardContent>
           </Card>
+
+          {/* Post-Visit Results Section - Shows after visit date */}
+          {siteVisitDate && countdown && (countdown.isPastDate || countdown.isToday) && (
+            <div className="mt-8">
+              <h3 className="text-lg font-semibold text-foreground mb-4">Post-Visit Results</h3>
+              <PostVisitResults 
+                visitDate={siteVisitDate} 
+                onResultSaved={() => setSiteVisitDate(undefined)} 
+              />
+            </div>
+          )}
 
           {/* Bottom Actions */}
           <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6 pb-4">

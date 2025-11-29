@@ -627,6 +627,48 @@ export type Database = {
         }
         Relationships: []
       }
+      site_visit_results: {
+        Row: {
+          citations_count: number | null
+          created_at: string
+          follow_up_completed: boolean | null
+          follow_up_required: boolean | null
+          id: string
+          internal_notes: string | null
+          outcome: string
+          surveyor_notes: string | null
+          updated_at: string
+          user_id: string
+          visit_date: string
+        }
+        Insert: {
+          citations_count?: number | null
+          created_at?: string
+          follow_up_completed?: boolean | null
+          follow_up_required?: boolean | null
+          id?: string
+          internal_notes?: string | null
+          outcome: string
+          surveyor_notes?: string | null
+          updated_at?: string
+          user_id: string
+          visit_date: string
+        }
+        Update: {
+          citations_count?: number | null
+          created_at?: string
+          follow_up_completed?: boolean | null
+          follow_up_required?: boolean | null
+          id?: string
+          internal_notes?: string | null
+          outcome?: string
+          surveyor_notes?: string | null
+          updated_at?: string
+          user_id?: string
+          visit_date?: string
+        }
+        Relationships: []
+      }
       site_visit_settings: {
         Row: {
           created_at: string
