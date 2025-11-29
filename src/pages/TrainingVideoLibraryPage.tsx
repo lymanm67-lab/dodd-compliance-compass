@@ -341,19 +341,27 @@ export default function TrainingVideoLibraryPage() {
                     } ${isWatched(video.id) ? "bg-[hsl(var(--traffic-green))]/5" : ""}`}
                     onClick={() => handleVideoSelect(video)}
                   >
-                    <CardContent className="p-3">
+                    <CardContent className="p-2">
                       <div className="flex items-start gap-3">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-                          isWatched(video.id) ? "bg-[hsl(var(--traffic-green))]/20" : "bg-primary/10"
-                        }`}>
-                          {isWatched(video.id) ? (
-                            <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))]" />
-                          ) : (
-                            <Play className="h-4 w-4 text-primary" />
-                          )}
+                        {/* Video Thumbnail */}
+                        <div className="relative flex-shrink-0 w-24 h-14 rounded overflow-hidden bg-muted">
+                          <img 
+                            src={`https://img.youtube.com/vi/${video.youtubeId}/mqdefault.jpg`}
+                            alt={video.title}
+                            className="w-full h-full object-cover"
+                          />
+                          <div className={`absolute inset-0 flex items-center justify-center ${
+                            isWatched(video.id) ? "bg-[hsl(var(--traffic-green))]/60" : "bg-black/30"
+                          }`}>
+                            {isWatched(video.id) ? (
+                              <CheckCircle2 className="h-5 w-5 text-white" />
+                            ) : (
+                              <Play className="h-5 w-5 text-white" />
+                            )}
+                          </div>
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h4 className="font-medium text-sm text-foreground truncate">{video.title}</h4>
+                          <h4 className="font-medium text-sm text-foreground line-clamp-2 leading-tight">{video.title}</h4>
                           <div className="flex items-center gap-2 mt-1">
                             <span className="text-xs text-muted-foreground">{video.duration}</span>
                             {video.required && (
