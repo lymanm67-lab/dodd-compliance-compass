@@ -8,7 +8,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { Bell, Check, Trash2, GraduationCap, CalendarClock, FileText, Info } from "lucide-react";
+import { Bell, Check, Trash2, GraduationCap, CalendarClock, FileText, Info, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format, parseISO, differenceInDays } from "date-fns";
 import type { StaffMember, StaffTrainingStatus } from "@/complianceModels";
@@ -16,7 +16,7 @@ import { trainingRequirements, sampleStaff } from "@/complianceModels";
 
 interface Notification {
   id: string;
-  type: "training_reminder" | "review_reminder" | "document_expiry" | "system";
+  type: "training_reminder" | "review_reminder" | "document_expiry" | "system" | "site_visit";
   title: string;
   message: string;
   isRead: boolean;
@@ -28,6 +28,7 @@ const typeIcons = {
   review_reminder: CalendarClock,
   document_expiry: FileText,
   system: Info,
+  site_visit: Building2,
 };
 
 const typeColors = {
@@ -35,6 +36,7 @@ const typeColors = {
   review_reminder: "bg-blue-500",
   document_expiry: "bg-orange-500",
   system: "bg-gray-500",
+  site_visit: "bg-primary",
 };
 
 export function NotificationCenter() {
@@ -43,12 +45,44 @@ export function NotificationCenter() {
   const [staff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
   const [reviewSettings] = useLocalStorage<{ nextReviewDate: string | null }>("reviewSettings", { nextReviewDate: null });
   const [isOpen, setIsOpen] = useState(false);
+  
+  // Get site visit date from local storage
+  const siteVisitDateStr = localStorage.getItem("siteVisitDate");
 
   // Generate notifications based on current status
   useEffect(() => {
     const newNotifications: Notification[] = [];
     const today = new Date();
     const existingIds = new Set(notifications.map(n => n.id));
+
+    // Check for site visit countdown
+    if (siteVisitDateStr) {
+      const visitDate = new Date(siteVisitDateStr);
+      const daysUntil = differenceInDays(visitDate, today);
+
+      // Notify at various milestones
+      [14, 7, 3, 1, 0].forEach(milestone => {
+        if (daysUntil === milestone) {
+          const id = `site_visit_${siteVisitDateStr}_${milestone}`;
+          if (!existingIds.has(id)) {
+            const title = milestone === 0 
+              ? "🏢 Site Visit is TODAY!" 
+              : milestone === 1 
+                ? "🏢 Site Visit is TOMORROW!" 
+                : `🏢 Site Visit in ${milestone} days`;
+            
+            newNotifications.push({
+              id,
+              type: "site_visit",
+              title,
+              message: `Your site visit is scheduled for ${format(visitDate, "EEEE, MMMM d, yyyy")}. Make sure all prep items are complete!`,
+              isRead: false,
+              createdAt: today.toISOString(),
+            });
+          }
+        }
+      });
+    }
 
     // Check for training expirations
     trainingStatuses.forEach(status => {
@@ -116,7 +150,7 @@ export function NotificationCenter() {
     if (newNotifications.length > 0) {
       setNotifications(prev => [...newNotifications, ...prev].slice(0, 50));
     }
-  }, [trainingStatuses, reviewSettings.nextReviewDate]);
+  }, [trainingStatuses, reviewSettings.nextReviewDate, siteVisitDateStr]);
 
   const unreadCount = notifications.filter(n => !n.isRead).length;
 
@@ -228,7 +262,7 @@ export function NotificationCenter() {
               <Bell className="h-10 w-10 text-muted-foreground mb-2" />
               <p className="text-sm text-muted-foreground">No notifications yet</p>
               <p className="text-xs text-muted-foreground">
-                You'll see alerts for training expirations and review dates here
+                You'll see alerts for site visits, training expirations, and review dates here
               </p>
             </div>
           )}
