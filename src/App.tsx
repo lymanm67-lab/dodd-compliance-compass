@@ -60,6 +60,8 @@ import ConsultationPage from "./pages/ConsultationPage";
 import AdminAnalyticsPage from "./pages/AdminAnalyticsPage";
 import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
+import DODDChangesPage from "./pages/DODDChangesPage";
+import AgencyStartupPage from "./pages/AgencyStartupPage";
 
 const queryClient = new QueryClient();
 
@@ -118,6 +120,8 @@ const App = () => (
               <Route path="/teams" element={<TeamsPage />} />
               <Route path="/calendar" element={<ComplianceCalendarPage />} />
               <Route path="/demo-training" element={<DemoTrainingPage />} />
+              <Route path="/dodd-changes" element={<DODDChangesPage />} />
+              <Route path="/start-agency" element={<AgencyStartupPage />} />
               
               {/* Auth */}
               <Route path="/auth" element={<AuthPage />} />

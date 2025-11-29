@@ -15,10 +15,11 @@ interface FeatureGateProps {
 
 // Map features to minimum required tier
 const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
-  // Starter features
+  // Free/Starter features
   snapshot_limited: "starter",
   static_resources: "free",
   basic_training: "free",
+  dodd_changes_basic: "free",
   
   // Growth features
   idea_evaluator_limited: "growth",
@@ -39,6 +40,8 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   iwill_tracker: "agency",
   mindset_tools: "agency",
   ai_assistant: "agency",
+  dodd_changes_full: "agency",
+  agency_startup_full: "agency",
   
   // Enterprise features
   teams: "enterprise",

@@ -1,0 +1,661 @@
+import { useState, useEffect } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { Layout } from "@/components/Layout";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Textarea } from "@/components/ui/textarea";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { 
+  BookOpen, 
+  Building2, 
+  CheckCircle2, 
+  ChevronRight, 
+  ClipboardList, 
+  DollarSign, 
+  FileText, 
+  Lock,
+  Rocket, 
+  Scale, 
+  Shield, 
+  Users,
+  Sparkles
+} from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useTierAccess } from "@/components/FeatureGate";
+import { Link } from "react-router-dom";
+import { toast } from "sonner";
+
+interface Module {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+  steps: Step[];
+  estimatedTime: string;
+}
+
+interface Step {
+  id: string;
+  title: string;
+  description: string;
+  content: string;
+  resources?: { title: string; url: string }[];
+  tips?: string[];
+}
+
+const AGENCY_MODULES: Module[] = [
+  {
+    id: "foundation",
+    title: "Foundation & Planning",
+    description: "Essential groundwork before you begin",
+    icon: Building2,
+    estimatedTime: "2-3 weeks",
+    steps: [
+      {
+        id: "vision",
+        title: "Define Your Vision",
+        description: "Clarify your agency's mission and goals",
+        content: "Before diving into paperwork, take time to define what kind of agency you want to create. Consider the populations you want to serve (developmental disabilities, mental health, aging, etc.), your service delivery model, and your long-term goals. Write a clear mission statement that will guide all your decisions.",
+        tips: [
+          "Visit existing agencies to understand different models",
+          "Talk to individuals currently receiving services",
+          "Consider your unique strengths and experience",
+        ],
+      },
+      {
+        id: "market",
+        title: "Market Research",
+        description: "Understand your local service landscape",
+        content: "Research the current provider landscape in your target service area. Identify gaps in services, understand waitlist situations, and learn about the demographics you'll serve. Contact your local County Board of DD to understand current needs and opportunities.",
+        tips: [
+          "Request waitlist data from county boards",
+          "Identify underserved populations or service types",
+          "Research competitor strengths and weaknesses",
+        ],
+      },
+      {
+        id: "business-plan",
+        title: "Business Plan Development",
+        description: "Create a comprehensive business strategy",
+        content: "Develop a detailed business plan including startup costs, revenue projections, staffing needs, and growth strategy. DD agencies typically have 60-90 day payment cycles, so plan for adequate working capital. Include contingency plans for common challenges.",
+        resources: [
+          { title: "SBA Business Plan Template", url: "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan" },
+        ],
+        tips: [
+          "Plan for 6 months of operating expenses",
+          "Factor in credentialing timelines",
+          "Include technology and training costs",
+        ],
+      },
+    ],
+  },
+  {
+    id: "legal",
+    title: "Legal & Business Structure",
+    description: "Set up your legal entity properly",
+    icon: Scale,
+    estimatedTime: "2-4 weeks",
+    steps: [
+      {
+        id: "entity",
+        title: "Choose Business Entity",
+        description: "Select the right legal structure",
+        content: "Most DD agencies operate as LLCs or Corporations. Consider liability protection, tax implications, and future growth plans. Non-profit status may be advantageous for certain funding but adds complexity. Consult with an attorney and accountant familiar with healthcare businesses.",
+        tips: [
+          "LLC offers flexibility and liability protection",
+          "S-Corp can provide tax advantages at scale",
+          "Non-profit requires board governance",
+        ],
+      },
+      {
+        id: "registration",
+        title: "Business Registration",
+        description: "Register with state and federal agencies",
+        content: "Register your business with the Ohio Secretary of State, obtain an EIN from the IRS, and register for state taxes. If planning to bill Medicaid, you'll also need an NPI number. Keep all registration documents organized and accessible.",
+        tips: [
+          "Use your registered agent address consistently",
+          "Set calendar reminders for renewal dates",
+          "Keep digital and physical copies of all documents",
+        ],
+      },
+      {
+        id: "insurance",
+        title: "Insurance Requirements",
+        description: "Secure necessary coverage",
+        content: "DD agencies need several types of insurance: General Liability, Professional Liability (malpractice), Workers Compensation, and Vehicle Insurance if transporting individuals. Some counties require specific coverage minimums. Shop multiple carriers for best rates.",
+        tips: [
+          "Work with an agent experienced in healthcare",
+          "Consider umbrella policies for additional protection",
+          "Review coverage annually as you grow",
+        ],
+      },
+    ],
+  },
+  {
+    id: "certification",
+    title: "DODD Certification",
+    description: "Navigate the certification process",
+    icon: Shield,
+    estimatedTime: "3-6 months",
+    steps: [
+      {
+        id: "pre-cert",
+        title: "Pre-Certification Requirements",
+        description: "Prepare for the certification process",
+        content: "Before applying for DODD certification, ensure you have: a physical location meeting accessibility requirements, required policies and procedures, staff training plans, and quality assurance systems. Review the DODD Provider Certification manual thoroughly.",
+        tips: [
+          "Contact DODD early to understand current requirements",
+          "Attend provider orientation sessions if available",
+          "Connect with other new providers for peer support",
+        ],
+      },
+      {
+        id: "application",
+        title: "Certification Application",
+        description: "Complete and submit your application",
+        content: "The certification application requires detailed information about your agency, services, staff, and policies. Be thorough and accurate—incomplete applications delay the process. Include all required attachments and fees. Expect follow-up questions from DODD.",
+        tips: [
+          "Double-check all forms before submission",
+          "Keep copies of everything submitted",
+          "Respond promptly to DODD requests",
+        ],
+      },
+      {
+        id: "site-review",
+        title: "Site Review Preparation",
+        description: "Prepare for your certification survey",
+        content: "DODD will conduct a site review before granting certification. Prepare by ensuring your location is fully compliant, staff files are complete, policies are accessible, and you can demonstrate all required processes. Practice explaining your services and quality measures.",
+        tips: [
+          "Do a mock survey before the real one",
+          "Ensure all staff know key policies",
+          "Have documentation organized and accessible",
+        ],
+      },
+    ],
+  },
+  {
+    id: "medicaid",
+    title: "Medicaid Enrollment",
+    description: "Get set up to bill for services",
+    icon: DollarSign,
+    estimatedTime: "2-4 months",
+    steps: [
+      {
+        id: "npi",
+        title: "NPI Application",
+        description: "Obtain your National Provider Identifier",
+        content: "Apply for your Type 2 NPI through NPPES. This is required before Medicaid enrollment. The process is free but requires accurate information. Your NPI will be used for all billing and must match your other registrations exactly.",
+        resources: [
+          { title: "NPPES NPI Registry", url: "https://nppes.cms.hhs.gov/" },
+        ],
+        tips: [
+          "Ensure business name matches exactly across all documents",
+          "Keep your NPI information updated",
+          "Individual providers also need Type 1 NPIs",
+        ],
+      },
+      {
+        id: "medicaid-enrollment",
+        title: "Medicaid Provider Enrollment",
+        description: "Complete Ohio Medicaid enrollment",
+        content: "Enroll as a Medicaid provider through the Ohio Medicaid Provider Enrollment portal. You'll need your NPI, DODD certification, and business documents. The process involves background checks and can take 60-90 days. Plan your launch timeline accordingly.",
+        tips: [
+          "Start enrollment immediately after DODD certification",
+          "Check application status regularly",
+          "Have all documents ready before starting",
+        ],
+      },
+      {
+        id: "billing-setup",
+        title: "Billing System Setup",
+        description: "Establish your billing processes",
+        content: "Set up systems for documentation, service verification, and claims submission. Consider billing software designed for DD services. Understand EVV requirements and ensure your processes are compliant. Train staff on proper documentation from day one.",
+        tips: [
+          "Invest in good billing software early",
+          "Establish clear documentation procedures",
+          "Consider outsourcing billing initially",
+        ],
+      },
+    ],
+  },
+  {
+    id: "operations",
+    title: "Operations Setup",
+    description: "Build your operational foundation",
+    icon: ClipboardList,
+    estimatedTime: "2-4 weeks",
+    steps: [
+      {
+        id: "policies",
+        title: "Policy Development",
+        description: "Create required policies and procedures",
+        content: "Develop comprehensive policies covering: rights protection, incident reporting, medication administration, behavior support, staff conduct, grievance procedures, and more. Policies must align with DODD requirements and be practically implementable.",
+        tips: [
+          "Use DODD guidance as your framework",
+          "Make policies practical and readable",
+          "Train staff on policies before they need them",
+        ],
+      },
+      {
+        id: "location",
+        title: "Physical Location",
+        description: "Secure and prepare your space",
+        content: "If providing facility-based services, ensure your location meets all accessibility requirements, fire codes, and zoning regulations. Non-facility agencies still need an administrative office. Consider technology needs, file storage, and meeting spaces.",
+        tips: [
+          "Get fire marshal approval early",
+          "Ensure ADA compliance",
+          "Plan for future growth",
+        ],
+      },
+      {
+        id: "technology",
+        title: "Technology Systems",
+        description: "Set up essential technology",
+        content: "Implement systems for: electronic documentation, scheduling, communication, training tracking, and compliance management. Consider HIPAA requirements for all technology choices. Establish data backup and security procedures.",
+        tips: [
+          "Choose systems designed for DD/healthcare",
+          "Train staff thoroughly on all systems",
+          "Have backup plans for technology failures",
+        ],
+      },
+    ],
+  },
+  {
+    id: "staffing",
+    title: "Staffing & Training",
+    description: "Build and develop your team",
+    icon: Users,
+    estimatedTime: "Ongoing",
+    steps: [
+      {
+        id: "hiring",
+        title: "Recruitment & Hiring",
+        description: "Find and hire quality staff",
+        content: "Develop job descriptions, posting strategies, and interview processes. All DD staff require background checks (BCI/FBI) and must meet specific training requirements. Build relationships with training programs and job placement services.",
+        tips: [
+          "Start recruiting before you need staff",
+          "Develop strong onboarding processes",
+          "Consider retention strategies from day one",
+        ],
+      },
+      {
+        id: "training",
+        title: "Training Programs",
+        description: "Ensure staff competency",
+        content: "Establish training programs covering: DODD requirements, your specific policies, person-centered practices, rights and dignity, safety procedures, and service-specific skills. Track all training and maintain documentation.",
+        tips: [
+          "Create a training calendar and stick to it",
+          "Use multiple training methods",
+          "Make training engaging and practical",
+        ],
+      },
+      {
+        id: "culture",
+        title: "Building Culture",
+        description: "Create a positive workplace",
+        content: "Your agency culture directly impacts service quality. Establish values, communication practices, and recognition systems that support staff. Happy, well-supported staff provide better services and stay longer.",
+        tips: [
+          "Live your values visibly",
+          "Create feedback mechanisms",
+          "Celebrate successes regularly",
+        ],
+      },
+    ],
+  },
+];
+
+export default function AgencyStartupPage() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const hasFullAccess = useTierAccess("agency");
+  const [activeModule, setActiveModule] = useState<string>("foundation");
+  const [notes, setNotes] = useState<Record<string, string>>({});
+
+  // Fetch progress
+  const { data: progress = [] } = useQuery({
+    queryKey: ["agency-startup-progress", user?.id],
+    queryFn: async () => {
+      if (!user) return [];
+      const { data, error } = await supabase
+        .from("agency_startup_progress")
+        .select("*")
+        .eq("user_id", user.id);
+      
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!user,
+  });
+
+  // Save progress mutation
+  const saveProgress = useMutation({
+    mutationFn: async ({ moduleId, stepId, completed, notes }: {
+      moduleId: string;
+      stepId: string;
+      completed: boolean;
+      notes?: string;
+    }) => {
+      if (!user) throw new Error("Must be logged in");
+
+      const { error } = await supabase
+        .from("agency_startup_progress")
+        .upsert({
+          user_id: user.id,
+          module_id: moduleId,
+          step_id: stepId,
+          completed,
+          notes: notes || null,
+          updated_at: new Date().toISOString(),
+        }, {
+          onConflict: "user_id,module_id,step_id",
+        });
+
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["agency-startup-progress"] });
+    },
+    onError: () => {
+      toast.error("Failed to save progress");
+    },
+  });
+
+  const isStepCompleted = (moduleId: string, stepId: string) => {
+    return progress.some(p => p.module_id === moduleId && p.step_id === stepId && p.completed);
+  };
+
+  const getModuleProgress = (moduleId: string) => {
+    const module = AGENCY_MODULES.find(m => m.id === moduleId);
+    if (!module) return 0;
+    const completedSteps = module.steps.filter(s => isStepCompleted(moduleId, s.id)).length;
+    return Math.round((completedSteps / module.steps.length) * 100);
+  };
+
+  const totalProgress = () => {
+    const totalSteps = AGENCY_MODULES.reduce((acc, m) => acc + m.steps.length, 0);
+    const completedSteps = progress.filter(p => p.completed).length;
+    return Math.round((completedSteps / totalSteps) * 100);
+  };
+
+  const currentModule = AGENCY_MODULES.find(m => m.id === activeModule);
+
+  // Preview mode for lower tiers
+  const isPreviewMode = !hasFullAccess;
+
+  return (
+    <Layout>
+      <div className="container py-8 space-y-8">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <Rocket className="h-8 w-8 text-primary" />
+              <h1 className="text-3xl font-bold tracking-tight">Start Your Agency</h1>
+            </div>
+            <p className="text-muted-foreground">
+              Complete guide to launching your DD agency in Ohio
+            </p>
+          </div>
+          {user && (
+            <div className="flex items-center gap-4">
+              <div className="text-right">
+                <div className="text-sm text-muted-foreground">Overall Progress</div>
+                <div className="text-2xl font-bold">{totalProgress()}%</div>
+              </div>
+              <div className="w-24">
+                <Progress value={totalProgress()} className="h-3" />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Preview Banner */}
+        {isPreviewMode && (
+          <Card className="border-primary/50 bg-primary/5">
+            <CardContent className="py-4 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Sparkles className="h-5 w-5 text-primary" />
+                <div>
+                  <p className="font-medium">Preview Mode</p>
+                  <p className="text-sm text-muted-foreground">
+                    Upgrade to Agency tier to access full content, progress tracking, and resources
+                  </p>
+                </div>
+              </div>
+              <Button asChild>
+                <Link to="/pricing">Upgrade Now</Link>
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        <div className="grid lg:grid-cols-4 gap-8">
+          {/* Module Navigation */}
+          <div className="lg:col-span-1 space-y-2">
+            <h2 className="text-sm font-semibold text-muted-foreground mb-4">MODULES</h2>
+            {AGENCY_MODULES.map((module, index) => {
+              const Icon = module.icon;
+              const moduleProgress = getModuleProgress(module.id);
+              const isLocked = isPreviewMode && index > 1;
+              
+              return (
+                <button
+                  key={module.id}
+                  onClick={() => !isLocked && setActiveModule(module.id)}
+                  disabled={isLocked}
+                  className={`w-full text-left p-4 rounded-lg border transition-all ${
+                    activeModule === module.id
+                      ? "border-primary bg-primary/5"
+                      : isLocked
+                      ? "border-muted bg-muted/50 opacity-60 cursor-not-allowed"
+                      : "border-border hover:border-primary/50 hover:bg-muted/50"
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    <div className={`p-2 rounded-lg ${
+                      activeModule === module.id ? "bg-primary/10" : "bg-muted"
+                    }`}>
+                      {isLocked ? (
+                        <Lock className="h-4 w-4 text-muted-foreground" />
+                      ) : (
+                        <Icon className={`h-4 w-4 ${
+                          activeModule === module.id ? "text-primary" : "text-muted-foreground"
+                        }`} />
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-medium text-sm">{module.title}</div>
+                      <div className="text-xs text-muted-foreground">{module.estimatedTime}</div>
+                      {!isLocked && user && (
+                        <Progress value={moduleProgress} className="h-1 mt-2" />
+                      )}
+                    </div>
+                    {!isLocked && moduleProgress === 100 && (
+                      <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Module Content */}
+          <div className="lg:col-span-3">
+            {currentModule && (
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 rounded-xl bg-primary/10">
+                      <currentModule.icon className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <CardTitle>{currentModule.title}</CardTitle>
+                      <CardDescription>{currentModule.description}</CardDescription>
+                    </div>
+                  </div>
+                  {user && !isPreviewMode && (
+                    <div className="mt-4">
+                      <div className="flex items-center justify-between text-sm mb-2">
+                        <span className="text-muted-foreground">Module Progress</span>
+                        <span className="font-medium">{getModuleProgress(currentModule.id)}%</span>
+                      </div>
+                      <Progress value={getModuleProgress(currentModule.id)} className="h-2" />
+                    </div>
+                  )}
+                </CardHeader>
+                <CardContent>
+                  <Accordion type="single" collapsible className="space-y-4">
+                    {currentModule.steps.map((step, index) => {
+                      const isCompleted = isStepCompleted(currentModule.id, step.id);
+                      const stepNote = progress.find(
+                        p => p.module_id === currentModule.id && p.step_id === step.id
+                      )?.notes || "";
+
+                      return (
+                        <AccordionItem 
+                          key={step.id} 
+                          value={step.id}
+                          className="border rounded-lg px-4"
+                        >
+                          <AccordionTrigger className="hover:no-underline py-4">
+                            <div className="flex items-center gap-4 text-left">
+                              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                                isCompleted 
+                                  ? "bg-emerald-500/10 text-emerald-600" 
+                                  : "bg-muted text-muted-foreground"
+                              }`}>
+                                {isCompleted ? (
+                                  <CheckCircle2 className="h-4 w-4" />
+                                ) : (
+                                  index + 1
+                                )}
+                              </div>
+                              <div>
+                                <div className="font-medium">{step.title}</div>
+                                <div className="text-sm text-muted-foreground">{step.description}</div>
+                              </div>
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent className="pt-2 pb-6">
+                            <div className="space-y-6 pl-12">
+                              <p className="text-muted-foreground leading-relaxed">
+                                {step.content}
+                              </p>
+
+                              {step.tips && step.tips.length > 0 && (
+                                <div className="space-y-2">
+                                  <div className="text-sm font-medium flex items-center gap-2">
+                                    <BookOpen className="h-4 w-4" />
+                                    Pro Tips
+                                  </div>
+                                  <ul className="space-y-2">
+                                    {step.tips.map((tip, i) => (
+                                      <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                        <ChevronRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                                        {tip}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+
+                              {step.resources && step.resources.length > 0 && !isPreviewMode && (
+                                <div className="space-y-2">
+                                  <div className="text-sm font-medium flex items-center gap-2">
+                                    <FileText className="h-4 w-4" />
+                                    Resources
+                                  </div>
+                                  <div className="flex gap-2 flex-wrap">
+                                    {step.resources.map((resource, i) => (
+                                      <Button key={i} variant="outline" size="sm" asChild>
+                                        <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                                          {resource.title}
+                                        </a>
+                                      </Button>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+
+                              {user && !isPreviewMode && (
+                                <>
+                                  <div className="space-y-2">
+                                    <div className="text-sm font-medium">Your Notes</div>
+                                    <Textarea
+                                      placeholder="Add notes about this step..."
+                                      value={notes[`${currentModule.id}-${step.id}`] ?? stepNote}
+                                      onChange={(e) => setNotes(prev => ({
+                                        ...prev,
+                                        [`${currentModule.id}-${step.id}`]: e.target.value
+                                      }))}
+                                      onBlur={() => {
+                                        const noteValue = notes[`${currentModule.id}-${step.id}`];
+                                        if (noteValue !== undefined && noteValue !== stepNote) {
+                                          saveProgress.mutate({
+                                            moduleId: currentModule.id,
+                                            stepId: step.id,
+                                            completed: isCompleted,
+                                            notes: noteValue,
+                                          });
+                                        }
+                                      }}
+                                      className="min-h-[80px]"
+                                    />
+                                  </div>
+
+                                  <div className="flex items-center space-x-2">
+                                    <Checkbox
+                                      id={`complete-${step.id}`}
+                                      checked={isCompleted}
+                                      onCheckedChange={(checked) => {
+                                        saveProgress.mutate({
+                                          moduleId: currentModule.id,
+                                          stepId: step.id,
+                                          completed: !!checked,
+                                          notes: notes[`${currentModule.id}-${step.id}`] ?? stepNote,
+                                        });
+                                        if (checked) {
+                                          toast.success("Step completed!");
+                                        }
+                                      }}
+                                    />
+                                    <label
+                                      htmlFor={`complete-${step.id}`}
+                                      className="text-sm font-medium leading-none cursor-pointer"
+                                    >
+                                      Mark as completed
+                                    </label>
+                                  </div>
+                                </>
+                              )}
+
+                              {isPreviewMode && (
+                                <div className="p-4 rounded-lg bg-muted/50 border border-dashed flex items-center gap-3">
+                                  <Lock className="h-5 w-5 text-muted-foreground" />
+                                  <div className="text-sm">
+                                    <span className="font-medium">Premium Feature:</span>
+                                    <span className="text-muted-foreground ml-1">
+                                      Progress tracking and notes available with Agency tier
+                                    </span>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      );
+                    })}
+                  </Accordion>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        </div>
+      </div>
+    </Layout>
+  );
+}

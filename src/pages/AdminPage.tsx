@@ -22,6 +22,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ConsultingClientAdmin } from "@/components/ConsultingClientAdmin";
+import { DODDChangesAdmin } from "@/components/admin/DODDChangesAdmin";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
@@ -501,6 +502,9 @@ export default function AdminPage() {
 
           {/* Consulting Clients Section */}
           <ConsultingClientAdmin />
+
+          {/* DODD Changes Admin */}
+          <DODDChangesAdmin />
         </div>
       </main>
 
