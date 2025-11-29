@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FeatureTour, useFeatureTour } from "@/components/FeatureTour";
 import { FeaturedToolsSection } from "@/components/FeaturedToolsSection";
+import { PlanComparisonWidget } from "@/components/PlanComparisonWidget";
 import { 
   domains, 
   getRecommendation,
@@ -217,6 +218,11 @@ export default function DashboardPage() {
                   </Card>
                 </Link>
               </div>
+            </div>
+
+            {/* Plan Comparison Widget */}
+            <div className="mb-8">
+              <PlanComparisonWidget />
             </div>
 
             {/* Help Section */}
