@@ -31,8 +31,10 @@ import {
   FolderOpen,
   FileText,
   Sparkles,
-  Play
+  Play,
+  Printer
 } from "lucide-react";
+import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 
 const iconMap: Record<string, React.ElementType> = {
   Structure: Building2,
@@ -288,12 +290,15 @@ export default function DashboardPage() {
                   </p>
                 )}
               </div>
-              <Button asChild variant="outline">
-                <Link to="/snapshot">
-                  <ClipboardCheck className="mr-2 h-4 w-4" />
-                  Retake Snapshot
-                </Link>
-              </Button>
+              <div className="flex gap-3">
+                <SnapshotPDFExport results={results} snapshotDate={snapshotDate} />
+                <Button asChild variant="outline">
+                  <Link to="/snapshot">
+                    <ClipboardCheck className="mr-2 h-4 w-4" />
+                    Retake Snapshot
+                  </Link>
+                </Button>
+              </div>
             </div>
             
             <Card className="bg-muted/30 border-border">
