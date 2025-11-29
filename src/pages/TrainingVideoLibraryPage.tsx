@@ -1,10 +1,10 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Play, 
   Search, 
@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { PullToRefresh } from "@/components/PullToRefresh";
+import { toast } from "sonner";
 
 interface Video {
   id: string;
@@ -115,9 +117,19 @@ export default function TrainingVideoLibraryPage() {
   const requiredCount = trainingVideos.filter(v => v.required).length;
   const completedRequired = trainingVideos.filter(v => v.required && isWatched(v.id)).length;
 
+  const handleRefresh = async () => {
+    // Simulate a refresh delay
+    await new Promise(resolve => setTimeout(resolve, 800));
+    setSelectedVideo(null);
+    setSearchQuery("");
+    setActiveCategory("all");
+    toast.success("Video library refreshed");
+  };
+
   return (
     <Layout>
-      <div className="container mx-auto px-4 py-8 max-w-7xl">
+      <PullToRefresh onRefresh={handleRefresh} className="h-full">
+        <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
@@ -378,6 +390,7 @@ export default function TrainingVideoLibraryPage() {
           </div>
         )}
       </div>
+      </PullToRefresh>
     </Layout>
   );
 }
