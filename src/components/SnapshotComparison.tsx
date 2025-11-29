@@ -16,6 +16,7 @@ import {
 import { format } from "date-fns";
 import { TrafficLight, domains } from "@/complianceContent";
 import { motion, AnimatePresence } from "framer-motion";
+import { ComparisonPDFExport } from "@/components/ComparisonPDFExport";
 
 interface SnapshotResult {
   id: string;
@@ -303,6 +304,15 @@ export function SnapshotComparison({ currentResults, userEmail }: SnapshotCompar
                       <div className={`text-2xl font-bold ${getStatusColor("red")}`}>{trend.declined}</div>
                       <p className="text-xs text-muted-foreground">Declined</p>
                     </div>
+                  </div>
+                  
+                  {/* Export Buttons */}
+                  <div className="mt-4 pt-4 border-t flex justify-center gap-2">
+                    <ComparisonPDFExport 
+                      currentResults={currentResults}
+                      previousSnapshots={previousSnapshots}
+                      currentDate={new Date().toISOString()}
+                    />
                   </div>
                 </div>
               )}
