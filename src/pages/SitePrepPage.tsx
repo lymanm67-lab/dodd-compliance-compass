@@ -487,6 +487,57 @@ export default function SitePrepPage() {
             </TabsContent>
           </Tabs>
 
+          {/* Bottom CTA Section */}
+          <Card className={cn(
+            "mt-8 border-2 transition-all",
+            isAllComplete 
+              ? "border-traffic-green bg-traffic-green/10" 
+              : "border-dashed border-muted-foreground/30 bg-muted/20"
+          )}>
+            <CardContent className="py-8">
+              {isAllComplete ? (
+                <div className="flex flex-col items-center text-center gap-4">
+                  <div className="p-4 rounded-full bg-traffic-green/20">
+                    <PartyPopper className="h-10 w-10 text-traffic-green" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-foreground">You're All Set!</h3>
+                    <p className="text-muted-foreground mt-2 max-w-md mx-auto">
+                      All {stats.total} items are complete. You're well-prepared for your site visit. 
+                      Export your checklist or explore other tools to continue your compliance journey.
+                    </p>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-3 mt-2">
+                    <SitePrepPDFExport states={itemStates} />
+                    <Button asChild>
+                      <Link to="/dashboard">
+                        Go to Dashboard
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-col items-center text-center gap-4">
+                  <div className="text-4xl font-bold text-primary">{stats.percentage}%</div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground">
+                      {stats.remaining} items remaining
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      Keep going! Complete all items to be fully prepared for your site visit.
+                    </p>
+                  </div>
+                  {stats.percentage >= 75 && (
+                    <Badge variant="secondary" className="text-traffic-yellow border-traffic-yellow/30">
+                      Almost there!
+                    </Badge>
+                  )}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
           {/* Item Detail Dialog */}
           <SitePrepItemDialog
             item={selectedItem}
