@@ -1,0 +1,287 @@
+import { useState, useEffect, useCallback, createContext, useContext, ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+
+export type SubscriptionTier = "free" | "starter" | "growth" | "professional" | "agency" | "enterprise";
+
+interface SubscriptionState {
+  subscribed: boolean;
+  tier: SubscriptionTier;
+  subscriptionEnd: string | null;
+  isConsultingClient: boolean;
+  isTrial: boolean;
+  trialEnd: string | null;
+  loading: boolean;
+  error: string | null;
+}
+
+interface SubscriptionContextType extends SubscriptionState {
+  checkSubscription: () => Promise<void>;
+  createCheckout: (priceId: string, isAnnual?: boolean) => Promise<string | null>;
+  openCustomerPortal: () => Promise<void>;
+  hasFeatureAccess: (feature: string) => boolean;
+}
+
+// Feature access by tier
+const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
+  free: ["snapshot_limited", "static_resources", "basic_training"],
+  starter: ["snapshot_limited", "static_resources", "basic_training"],
+  growth: [
+    "snapshot_limited", "static_resources", "basic_training",
+    "idea_evaluator_limited", "saved_ideas", "compliance_calendar"
+  ],
+  professional: [
+    "snapshot_unlimited", "static_resources", "basic_training",
+    "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
+    "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync"
+  ],
+  agency: [
+    "snapshot_unlimited", "static_resources", "basic_training",
+    "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
+    "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
+    "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant"
+  ],
+  enterprise: [
+    "snapshot_unlimited", "static_resources", "basic_training",
+    "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
+    "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
+    "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant",
+    "teams", "command_dashboard", "progress_analytics", "priority_support"
+  ],
+};
+
+// Price configuration
+export const SUBSCRIPTION_TIERS: Record<string, {
+  name: string;
+  monthlyPrice: number;
+  annualPrice: number;
+  annualDiscount?: number;
+  priceId: string;
+  productId: string;
+  features: string[];
+  popular?: boolean;
+}> = {
+  starter: {
+    name: "Starter",
+    monthlyPrice: 39,
+    annualPrice: 39,
+    priceId: "price_1SYtxALMtnFcNpvTIHPT53o6",
+    productId: "prod_TVvoaBMY56VTfg",
+    features: [
+      "SCALE Snapshot (2 assessments)",
+      "Static compliance resources",
+      "Basic training content",
+    ],
+  },
+  growth: {
+    name: "Growth",
+    monthlyPrice: 59,
+    annualPrice: 59,
+    priceId: "price_1SYtxwLMtnFcNpvTlAxmEEl2",
+    productId: "prod_TVvpZWgNXau2rh",
+    features: [
+      "Everything in Starter",
+      "Idea Evaluator (5/month)",
+      "Saved Ideas Dashboard",
+      "Compliance Calendar",
+    ],
+  },
+  professional: {
+    name: "Professional",
+    monthlyPrice: 79,
+    annualPrice: 55,
+    annualDiscount: 30,
+    priceId: "price_1SYty5LMtnFcNpvTg1e2QnzD",
+    productId: "prod_TVvp6tylA42gqP",
+    features: [
+      "Everything in Growth",
+      "Unlimited Idea Evaluations",
+      "PDF Exports",
+      "Certification Tracker",
+      "Site Prep Checklist",
+      "Live DODD Data Sync",
+    ],
+    popular: true,
+  },
+  agency: {
+    name: "Agency",
+    monthlyPrice: 150,
+    annualPrice: 105,
+    annualDiscount: 30,
+    priceId: "price_1SYty7LMtnFcNpvT0KzMs9Bc",
+    productId: "prod_TVvp9zARrVjj4V",
+    features: [
+      "Everything in Professional",
+      "Document Vault",
+      "POC Helper",
+      "I Will Tracker",
+      "Mindset Tools",
+      "AI Assistant",
+    ],
+  },
+  enterprise: {
+    name: "Enterprise",
+    monthlyPrice: 199,
+    annualPrice: 139,
+    annualDiscount: 30,
+    priceId: "price_1SYty8LMtnFcNpvTqhol1dq6",
+    productId: "prod_TVvpVlNdJ97pDd",
+    features: [
+      "Everything in Agency",
+      "Teams & Collaboration",
+      "Command Dashboard",
+      "Progress Analytics",
+      "Priority Support",
+    ],
+  },
+};
+
+const SubscriptionContext = createContext<SubscriptionContextType | undefined>(undefined);
+
+export function SubscriptionProvider({ children }: { children: ReactNode }) {
+  const { user, session } = useAuth();
+  const [state, setState] = useState<SubscriptionState>({
+    subscribed: false,
+    tier: "free",
+    subscriptionEnd: null,
+    isConsultingClient: false,
+    isTrial: false,
+    trialEnd: null,
+    loading: true,
+    error: null,
+  });
+
+  const checkSubscription = useCallback(async () => {
+    if (!session?.access_token) {
+      setState(prev => ({ 
+        ...prev, 
+        subscribed: false, 
+        tier: "free", 
+        loading: false 
+      }));
+      return;
+    }
+
+    try {
+      setState(prev => ({ ...prev, loading: true, error: null }));
+      
+      const { data, error } = await supabase.functions.invoke("check-subscription", {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+
+      if (error) throw error;
+
+      setState({
+        subscribed: data.subscribed,
+        tier: data.tier as SubscriptionTier,
+        subscriptionEnd: data.subscription_end,
+        isConsultingClient: data.is_consulting_client || false,
+        isTrial: data.is_trial || false,
+        trialEnd: data.trial_end || null,
+        loading: false,
+        error: null,
+      });
+    } catch (error) {
+      console.error("Error checking subscription:", error);
+      setState(prev => ({
+        ...prev,
+        loading: false,
+        error: error instanceof Error ? error.message : "Failed to check subscription",
+      }));
+    }
+  }, [session?.access_token]);
+
+  const createCheckout = useCallback(async (priceId: string, isAnnual = false): Promise<string | null> => {
+    if (!session?.access_token) {
+      throw new Error("You must be logged in to subscribe");
+    }
+
+    try {
+      const { data, error } = await supabase.functions.invoke("create-checkout", {
+        body: { priceId, isAnnual },
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+
+      if (error) throw error;
+      return data.url;
+    } catch (error) {
+      console.error("Error creating checkout:", error);
+      throw error;
+    }
+  }, [session?.access_token]);
+
+  const openCustomerPortal = useCallback(async () => {
+    if (!session?.access_token) {
+      throw new Error("You must be logged in to manage subscription");
+    }
+
+    try {
+      const { data, error } = await supabase.functions.invoke("customer-portal", {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+
+      if (error) throw error;
+      
+      if (data.url) {
+        window.open(data.url, "_blank");
+      }
+    } catch (error) {
+      console.error("Error opening customer portal:", error);
+      throw error;
+    }
+  }, [session?.access_token]);
+
+  const hasFeatureAccess = useCallback((feature: string): boolean => {
+    return TIER_FEATURES[state.tier]?.includes(feature) || false;
+  }, [state.tier]);
+
+  // Check subscription on mount and when user changes
+  useEffect(() => {
+    if (user) {
+      checkSubscription();
+    } else {
+      setState(prev => ({ 
+        ...prev, 
+        subscribed: false, 
+        tier: "free", 
+        loading: false 
+      }));
+    }
+  }, [user, checkSubscription]);
+
+  // Periodic refresh every 5 minutes
+  useEffect(() => {
+    if (!user) return;
+    
+    const interval = setInterval(checkSubscription, 5 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [user, checkSubscription]);
+
+  return (
+    <SubscriptionContext.Provider
+      value={{
+        ...state,
+        checkSubscription,
+        createCheckout,
+        openCustomerPortal,
+        hasFeatureAccess,
+      }}
+    >
+      {children}
+    </SubscriptionContext.Provider>
+  );
+}
+
+export function useSubscription() {
+  const context = useContext(SubscriptionContext);
+  if (context === undefined) {
+    throw new Error("useSubscription must be used within a SubscriptionProvider");
+  }
+  return context;
+}

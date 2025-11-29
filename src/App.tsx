@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import { AgencyAuthProvider } from "@/hooks/useAgencyAuth";
+import { SubscriptionProvider } from "@/hooks/useSubscription";
 import { ProtectedAdminRoute } from "@/components/ProtectedAdminRoute";
 
 // Main app pages
@@ -57,6 +58,7 @@ import UserGuidePage from "./pages/UserGuidePage";
 import ConsultationPage from "./pages/ConsultationPage";
 import AdminAnalyticsPage from "./pages/AdminAnalyticsPage";
 import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
+import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 
 const queryClient = new QueryClient();
 
@@ -88,11 +90,12 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
-          <AgencyAuthProvider>
-            <DemoProvider>
-            <Routes>
-              {/* Smart home route - shows landing for guests, dashboard for users */}
-              <Route path="/" element={<SmartHome />} />
+          <SubscriptionProvider>
+            <AgencyAuthProvider>
+              <DemoProvider>
+              <Routes>
+                {/* Smart home route - shows landing for guests, dashboard for users */}
+                <Route path="/" element={<SmartHome />} />
               
               {/* Main compliance features */}
               <Route path="/site-prep" element={<SitePrepPage />} />
@@ -150,6 +153,7 @@ const App = () => (
               <Route path="/get-started" element={<OnboardingPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/pricing" element={<PricingPage />} />
+              <Route path="/subscription-success" element={<SubscriptionSuccessPage />} />
               <Route path="/case-study/:id" element={<CaseStudyPage />} />
               <Route path="/user-guide" element={<UserGuidePage />} />
               <Route path="/consultation" element={<ConsultationPage />} />
@@ -168,6 +172,7 @@ const App = () => (
             </Routes>
             </DemoProvider>
           </AgencyAuthProvider>
+          </SubscriptionProvider>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

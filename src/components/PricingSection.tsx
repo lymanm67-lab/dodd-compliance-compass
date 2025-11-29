@@ -4,127 +4,28 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
-import { Link } from "react-router-dom";
-import { Check, Star, Zap, Crown, ArrowRight, X, Calculator, TrendingUp, Clock, DollarSign, Award } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Check, Star, Zap, Crown, ArrowRight, X, Calculator, TrendingUp, Clock, DollarSign, Award, Loader2, Building2, Rocket } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSubscription, SUBSCRIPTION_TIERS, SubscriptionTier } from "@/hooks/useSubscription";
+import { useAuth } from "@/hooks/useAuth";
+import { toast } from "sonner";
 import bestOfBestAward from "@/assets/best-of-best-award.png";
 
-interface PlanPricing {
-  monthly: number | string;
-  annual: number | string;
-}
-
-const plans = [
-  {
-    name: "Snapshot",
-    description: "Self-service compliance check-in",
-    pricing: { monthly: "Free", annual: "Free" } as PlanPricing,
-    icon: Zap,
-    featured: false,
-    features: [
-      "Compliance Snapshot assessment",
-      "Traffic light dashboard",
-      "Basic PDF export",
-      "I-Will commitment tracker",
-      "Staff onboarding checklist",
-    ],
-    cta: "Start Snapshot",
-    ctaLink: "/snapshot",
-    ctaVariant: "outline" as const,
-  },
-  {
-    name: "Pro Tools",
-    description: "For agencies serious about compliance",
-    pricing: { monthly: 49, annual: 39 } as PlanPricing,
-    icon: Star,
-    featured: true,
-    features: [
-      "Everything in Snapshot, plus:",
-      "AI Idea Evaluator",
-      "Certification Tracker with alerts",
-      "Document Vault storage",
-      "POC Helper templates",
-      "Compliance Calendar",
-      "Team collaboration",
-      "Priority email support",
-    ],
-    cta: "Start Free Trial",
-    ctaLink: "/auth",
-    ctaVariant: "default" as const,
-  },
-  {
-    name: "Enterprise",
-    description: "Full compliance partnership",
-    pricing: { monthly: "Custom", annual: "Custom" } as PlanPricing,
-    icon: Crown,
-    featured: false,
-    features: [
-      "Everything in Pro Tools, plus:",
-      "Dedicated compliance advisor",
-      "Custom training programs",
-      "On-site consultation",
-      "Multi-location support",
-      "White-label reporting",
-      "API access",
-      "24/7 phone support",
-    ],
-    cta: "Contact Sales",
-    ctaLink: "#contact",
-    ctaVariant: "outline" as const,
-  },
-];
-
-const comparisonFeatures = [
-  { 
-    category: "Core Features",
-    features: [
-      { name: "Compliance Snapshot Assessment", snapshot: true, pro: true, enterprise: true },
-      { name: "Traffic Light Dashboard", snapshot: true, pro: true, enterprise: true },
-      { name: "PDF Report Export", snapshot: "Basic", pro: "Advanced", enterprise: "Custom branded" },
-      { name: "I-Will Commitment Tracker", snapshot: true, pro: true, enterprise: true },
-      { name: "Staff Onboarding Checklist", snapshot: true, pro: true, enterprise: true },
-    ]
-  },
-  {
-    category: "Advanced Tools",
-    features: [
-      { name: "AI Idea Evaluator", snapshot: false, pro: true, enterprise: true },
-      { name: "Certification Tracker", snapshot: false, pro: true, enterprise: true },
-      { name: "Expiration Alerts", snapshot: false, pro: true, enterprise: true },
-      { name: "Document Vault Storage", snapshot: false, pro: "5GB", enterprise: "Unlimited" },
-      { name: "POC Helper Templates", snapshot: false, pro: true, enterprise: true },
-      { name: "Compliance Calendar", snapshot: false, pro: true, enterprise: true },
-    ]
-  },
-  {
-    category: "Collaboration & Support",
-    features: [
-      { name: "Team Members", snapshot: "1", pro: "Up to 10", enterprise: "Unlimited" },
-      { name: "Accountability Partners", snapshot: true, pro: true, enterprise: true },
-      { name: "Multi-location Support", snapshot: false, pro: false, enterprise: true },
-      { name: "Email Support", snapshot: false, pro: "Priority", enterprise: "Dedicated" },
-      { name: "Phone Support", snapshot: false, pro: false, enterprise: "24/7" },
-      { name: "Dedicated Compliance Advisor", snapshot: false, pro: false, enterprise: true },
-    ]
-  },
-  {
-    category: "Enterprise Features",
-    features: [
-      { name: "Custom Training Programs", snapshot: false, pro: false, enterprise: true },
-      { name: "On-site Consultation", snapshot: false, pro: false, enterprise: true },
-      { name: "White-label Reporting", snapshot: false, pro: false, enterprise: true },
-      { name: "API Access", snapshot: false, pro: false, enterprise: true },
-      { name: "SSO Integration", snapshot: false, pro: false, enterprise: true },
-    ]
-  }
-];
+const tierIcons = {
+  starter: Zap,
+  growth: Star,
+  professional: Rocket,
+  agency: Building2,
+  enterprise: Crown,
+};
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.1,
     },
   },
 };
@@ -147,33 +48,14 @@ const cardVariants = {
   },
 };
 
-const tableRowVariants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: { 
-    opacity: 1, 
-    x: 0,
-    transition: { duration: 0.3 }
-  },
-};
-
-function FeatureValue({ value }: { value: boolean | string }) {
-  if (value === true) {
-    return <Check className="h-5 w-5 text-primary mx-auto" />;
-  }
-  if (value === false) {
-    return <X className="h-5 w-5 text-muted-foreground/40 mx-auto" />;
-  }
-  return <span className="text-sm font-medium text-foreground">{value}</span>;
-}
-
 function ROICalculator() {
   const [staffCount, setStaffCount] = useState([10]);
   const [hoursPerWeek, setHoursPerWeek] = useState([5]);
   
-  const hourlyRate = 25; // Average admin hourly rate
+  const hourlyRate = 25;
   const weeksPerYear = 52;
-  const toolCostPerMonth = 49;
-  const timeSavingsPercent = 0.6; // 60% time savings
+  const toolCostPerMonth = 79;
+  const timeSavingsPercent = 0.6;
   
   const currentAnnualCost = staffCount[0] * hoursPerWeek[0] * hourlyRate * weeksPerYear;
   const savedHours = staffCount[0] * hoursPerWeek[0] * weeksPerYear * timeSavingsPercent;
@@ -290,7 +172,6 @@ function ROICalculator() {
       <div className="mt-8 pt-6 border-t border-border/30 text-center">
         <p className="text-sm text-muted-foreground">
           *Calculations based on ${hourlyRate}/hour average admin rate and 60% time savings from automated compliance tracking.
-          Actual results may vary based on agency size and current processes.
         </p>
       </div>
     </motion.div>
@@ -299,35 +180,66 @@ function ROICalculator() {
 
 export function PricingSection() {
   const [isAnnual, setIsAnnual] = useState(false);
-  
-  const scrollToContact = (e: React.MouseEvent, link: string) => {
-    if (link === "#contact") {
-      e.preventDefault();
-      const contactSection = document.querySelector('[data-section="contact"]');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: "smooth" });
+  const [loadingTier, setLoadingTier] = useState<string | null>(null);
+  const { user } = useAuth();
+  const { tier: currentTier, createCheckout, openCustomerPortal, subscribed, isConsultingClient, isTrial } = useSubscription();
+  const navigate = useNavigate();
+
+  const tiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
+
+  const handleSubscribe = async (tierKey: string, priceId: string) => {
+    if (!user) {
+      toast.info("Please sign in to subscribe");
+      navigate("/auth?redirect=/pricing");
+      return;
+    }
+
+    setLoadingTier(tierKey);
+    try {
+      const url = await createCheckout(priceId, isAnnual);
+      if (url) {
+        window.location.href = url;
       }
+    } catch (error) {
+      console.error("Checkout error:", error);
+      toast.error("Failed to start checkout. Please try again.");
+    } finally {
+      setLoadingTier(null);
     }
   };
 
-  const getPrice = (pricing: PlanPricing) => {
-    const price = isAnnual ? pricing.annual : pricing.monthly;
-    if (typeof price === "string") return price;
-    return `$${price}`;
-  };
-
-  const getPriceDetail = (pricing: PlanPricing) => {
-    if (typeof pricing.monthly === "string") {
-      return pricing.monthly === "Free" ? "Always free" : "Contact us";
+  const handleManageSubscription = async () => {
+    try {
+      await openCustomerPortal();
+    } catch (error) {
+      toast.error("Failed to open subscription management");
     }
-    return isAnnual ? "per month, billed annually" : "per month";
   };
 
-  const getAnnualSavings = (pricing: PlanPricing) => {
-    if (typeof pricing.monthly === "number" && typeof pricing.annual === "number") {
-      return (pricing.monthly - pricing.annual) * 12;
+  const getPrice = (tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
+    if (isAnnual && tier.annualPrice) {
+      return tier.annualPrice;
+    }
+    return tier.monthlyPrice;
+  };
+
+  const getAnnualSavings = (tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
+    if (tier.annualDiscount) {
+      return Math.round((tier.monthlyPrice - tier.annualPrice) * 12);
     }
     return 0;
+  };
+
+  const isCurrentPlan = (tierKey: string) => {
+    return currentTier === tierKey && subscribed;
+  };
+
+  const scrollToContact = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const contactSection = document.querySelector('[data-section="contact"]');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -345,11 +257,19 @@ export function PricingSection() {
             PRICING
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-            Simple, Transparent Pricing
+            Choose Your Compliance Plan
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Choose the plan that fits your agency. Start free and upgrade when you're ready.
+            Start with a 30-day free trial on any plan. No credit card required to explore.
           </p>
+          
+          {isConsultingClient && (
+            <div className="mb-8 p-4 bg-accent/10 rounded-lg border border-accent/20 max-w-md mx-auto">
+              <p className="text-accent font-medium">
+                🎉 As a consulting client, you have Enterprise access included!
+              </p>
+            </div>
+          )}
           
           {/* Pricing Toggle */}
           <motion.div 
@@ -381,7 +301,7 @@ export function PricingSection() {
                   exit={{ opacity: 0, x: -10 }}
                   className="ml-2 px-3 py-1 bg-accent text-accent-foreground text-xs font-bold rounded-full"
                 >
-                  Save 20%
+                  Save up to 30%
                 </motion.span>
               )}
             </AnimatePresence>
@@ -389,284 +309,152 @@ export function PricingSection() {
         </motion.div>
 
         <motion.div 
-          className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto"
+          className="grid md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-7xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
         >
-          {plans.map((plan, index) => (
-            <motion.div
-              key={index}
-              variants={cardVariants}
-              whileHover={{ 
-                y: plan.featured ? 0 : -8,
-                transition: { duration: 0.2 }
-              }}
-            >
-              <Card 
-                className={`relative overflow-hidden h-full transition-shadow duration-300 hover:shadow-xl ${
-                  plan.featured 
-                    ? "border-primary shadow-lg md:scale-105 z-10" 
-                    : "border-border/50"
-                }`}
+          {tiers.map(([key, tier], index) => {
+            const Icon = tierIcons[key as keyof typeof tierIcons] || Star;
+            const isPopular = tier.popular;
+            const isCurrent = isCurrentPlan(key);
+            
+            return (
+              <motion.div
+                key={key}
+                variants={cardVariants}
+                whileHover={{ 
+                  y: isPopular ? 0 : -8,
+                  transition: { duration: 0.2 }
+                }}
               >
-                {plan.featured && (
-                  <motion.div 
-                    className="absolute top-0 right-0 left-0"
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.5, type: "spring" as const }}
-                  >
+                <Card 
+                  className={`relative overflow-hidden h-full transition-shadow duration-300 hover:shadow-xl ${
+                    isPopular 
+                      ? "border-primary shadow-lg md:scale-105 z-10" 
+                      : isCurrent
+                      ? "border-[hsl(var(--traffic-green))] border-2"
+                      : "border-border/50"
+                  }`}
+                >
+                  {isPopular && (
                     <Badge className="absolute top-4 right-4 bg-accent text-accent-foreground">
                       Most Popular
                     </Badge>
-                  </motion.div>
-                )}
-                
-                <CardHeader className={plan.featured ? "pt-12" : ""}>
-                  <div className="flex items-center gap-3 mb-2">
-                    <motion.div 
-                      className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                        plan.featured ? "bg-primary/10" : "bg-muted"
-                      }`}
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.5 }}
-                    >
-                      <plan.icon className={`h-5 w-5 ${plan.featured ? "text-primary" : "text-muted-foreground"}`} />
-                    </motion.div>
-                    <CardTitle className="text-xl">{plan.name}</CardTitle>
-                  </div>
-                  <CardDescription>{plan.description}</CardDescription>
+                  )}
                   
-                  <div className="mt-4">
-                    <AnimatePresence mode="wait">
-                      <motion.span 
-                        key={`${plan.name}-${isAnnual}`}
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        className="text-4xl font-display font-bold text-foreground"
-                      >
-                        {getPrice(plan.pricing)}
-                      </motion.span>
-                    </AnimatePresence>
-                    <span className="text-muted-foreground ml-2 text-sm">
-                      {getPriceDetail(plan.pricing)}
-                    </span>
+                  {isCurrent && (
+                    <Badge className="absolute top-4 left-4 bg-[hsl(var(--traffic-green))] text-white">
+                      {isTrial ? "Trial Active" : "Current Plan"}
+                    </Badge>
+                  )}
+                  
+                  <CardHeader className={isPopular || isCurrent ? "pt-12" : ""}>
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                        isPopular ? "bg-primary/10" : "bg-muted"
+                      }`}>
+                        <Icon className={`h-4 w-4 ${isPopular ? "text-primary" : "text-muted-foreground"}`} />
+                      </div>
+                      <CardTitle className="text-lg">{tier.name}</CardTitle>
+                    </div>
                     
-                    {isAnnual && getAnnualSavings(plan.pricing) > 0 && (
-                      <motion.p
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        className="text-sm text-[hsl(var(--traffic-green))] font-medium mt-1"
-                      >
-                        Save ${getAnnualSavings(plan.pricing)}/year
-                      </motion.p>
-                    )}
-                  </div>
-                </CardHeader>
-                
-                <CardContent>
-                  <ul className="space-y-3 mb-6">
-                    {plan.features.map((feature, featureIndex) => (
-                      <motion.li 
-                        key={featureIndex} 
-                        className="flex items-start gap-3"
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: featureIndex * 0.05 }}
-                      >
-                        <Check className={`h-5 w-5 flex-shrink-0 mt-0.5 ${
-                          plan.featured ? "text-primary" : "text-muted-foreground"
-                        }`} />
-                        <span className="text-sm text-foreground">{feature}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
+                    <div className="mt-2">
+                      <AnimatePresence mode="wait">
+                        <motion.div 
+                          key={`${key}-${isAnnual}`}
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 10 }}
+                        >
+                          <span className="text-3xl font-display font-bold text-foreground">
+                            ${getPrice(tier)}
+                          </span>
+                          <span className="text-muted-foreground text-sm">/mo</span>
+                        </motion.div>
+                      </AnimatePresence>
+                      
+                      {isAnnual && tier.annualDiscount && (
+                        <motion.p
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          className="text-xs text-[hsl(var(--traffic-green))] font-medium mt-1"
+                        >
+                          Save ${getAnnualSavings(tier)}/year
+                        </motion.p>
+                      )}
+                    </div>
+                  </CardHeader>
                   
-                  <Button 
-                    asChild 
-                    variant={plan.ctaVariant}
-                    className={`w-full gap-2 ${plan.featured ? "shadow-md" : ""}`}
-                    onClick={(e) => scrollToContact(e, plan.ctaLink)}
-                  >
-                    <Link to={plan.ctaLink}>
-                      {plan.cta}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+                  <CardContent className="space-y-4">
+                    <ul className="space-y-2 text-sm">
+                      {tier.features.slice(0, 5).map((feature, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <Check className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0 mt-0.5" />
+                          <span className="text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                      {tier.features.length > 5 && (
+                        <li className="text-xs text-muted-foreground pl-6">
+                          +{tier.features.length - 5} more features
+                        </li>
+                      )}
+                    </ul>
+                    
+                    {isCurrent ? (
+                      <Button 
+                        variant="outline" 
+                        className="w-full"
+                        onClick={handleManageSubscription}
+                      >
+                        Manage Subscription
+                      </Button>
+                    ) : key === "enterprise" ? (
+                      <Button 
+                        variant={isPopular ? "default" : "outline"}
+                        className="w-full"
+                        onClick={scrollToContact}
+                      >
+                        Contact Sales
+                      </Button>
+                    ) : (
+                      <Button 
+                        variant={isPopular ? "default" : "outline"}
+                        className="w-full gap-2"
+                        onClick={() => handleSubscribe(key, tier.priceId)}
+                        disabled={loadingTier === key}
+                      >
+                        {loadingTier === key ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            Loading...
+                          </>
+                        ) : (
+                          <>
+                            Start Free Trial
+                            <ArrowRight className="h-4 w-4" />
+                          </>
+                        )}
+                      </Button>
+                    )}
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
         </motion.div>
 
-        {/* Award Badge */}
-        <motion.div 
-          className="flex justify-center mt-10"
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
-          <div className="flex items-center gap-4 bg-card border border-border/50 rounded-xl px-6 py-4">
-            <img 
-              src={bestOfBestAward} 
-              alt="Best of Best Review Winner 2024" 
-              className="h-16 w-16 object-contain"
-            />
-            <div>
-              <p className="font-semibold text-foreground">Award-Winning Platform</p>
-              <p className="text-sm text-muted-foreground">Best of Best Review Winner 2024</p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Bottom Note */}
-        <motion.div 
-          className="mt-8 text-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
-          <p className="text-muted-foreground">
-            All plans include a <strong>14-day free trial</strong>. No credit card required to start.
+        <div className="mt-8 text-center">
+          <p className="text-sm text-muted-foreground">
+            All plans include a <strong>30-day free trial</strong>. Cancel anytime.
           </p>
           <p className="text-sm text-muted-foreground mt-2">
-            Need a custom solution for your multi-location agency?{" "}
-            <a href="#contact" className="text-primary hover:underline" onClick={(e) => {
-              e.preventDefault();
-              document.querySelector('[data-section="contact"]')?.scrollIntoView({ behavior: "smooth" });
-            }}>
-              Let's talk
-            </a>
+            Consulting clients receive <strong>Enterprise access free</strong> for the duration of their engagement.
           </p>
-        </motion.div>
+        </div>
 
-        {/* ROI Calculator */}
         <ROICalculator />
-
-        {/* Feature Comparison Table */}
-        <motion.div
-          className="mt-20"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="text-center mb-10">
-            <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
-              Compare All Features
-            </h3>
-            <p className="text-muted-foreground">
-              See exactly what you get with each plan
-            </p>
-          </div>
-
-          <div className="max-w-5xl mx-auto overflow-x-auto">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left py-4 px-4 font-semibold text-foreground min-w-[200px]">Features</th>
-                  <th className="text-center py-4 px-4 min-w-[120px]">
-                    <div className="flex flex-col items-center gap-1">
-                      <Zap className="h-5 w-5 text-muted-foreground" />
-                      <span className="font-semibold text-foreground">Snapshot</span>
-                      <span className="text-sm text-muted-foreground">Free</span>
-                    </div>
-                  </th>
-                  <th className="text-center py-4 px-4 min-w-[120px] bg-primary/5 rounded-t-lg">
-                    <div className="flex flex-col items-center gap-1">
-                      <Star className="h-5 w-5 text-primary" />
-                      <span className="font-semibold text-foreground">Pro Tools</span>
-                      <span className="text-sm text-primary font-medium">
-                        {isAnnual ? "$39/mo" : "$49/mo"}
-                      </span>
-                    </div>
-                  </th>
-                  <th className="text-center py-4 px-4 min-w-[120px]">
-                    <div className="flex flex-col items-center gap-1">
-                      <Crown className="h-5 w-5 text-muted-foreground" />
-                      <span className="font-semibold text-foreground">Enterprise</span>
-                      <span className="text-sm text-muted-foreground">Custom</span>
-                    </div>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonFeatures.map((category, categoryIndex) => (
-                  <motion.tbody
-                    key={categoryIndex}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={{
-                      visible: {
-                        transition: { staggerChildren: 0.05 }
-                      }
-                    }}
-                  >
-                    <tr>
-                      <td colSpan={4} className="pt-6 pb-2 px-4">
-                        <span className="text-sm font-semibold text-primary uppercase tracking-wider">
-                          {category.category}
-                        </span>
-                      </td>
-                    </tr>
-                    {category.features.map((feature, featureIndex) => (
-                      <motion.tr 
-                        key={featureIndex}
-                        variants={tableRowVariants}
-                        className="border-b border-border/50 hover:bg-muted/30 transition-colors"
-                      >
-                        <td className="py-3 px-4 text-sm text-foreground">{feature.name}</td>
-                        <td className="py-3 px-4 text-center">
-                          <FeatureValue value={feature.snapshot} />
-                        </td>
-                        <td className="py-3 px-4 text-center bg-primary/5">
-                          <FeatureValue value={feature.pro} />
-                        </td>
-                        <td className="py-3 px-4 text-center">
-                          <FeatureValue value={feature.enterprise} />
-                        </td>
-                      </motion.tr>
-                    ))}
-                  </motion.tbody>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* CTA Below Table */}
-          <motion.div 
-            className="flex flex-col sm:flex-row gap-4 justify-center mt-10"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            <Button asChild size="lg" className="gap-2">
-              <Link to="/auth">
-                Start Free Trial
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="gap-2"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('[data-section="contact"]')?.scrollIntoView({ behavior: "smooth" });
-              }}
-            >
-              Talk to Sales
-            </Button>
-          </motion.div>
-        </motion.div>
       </div>
     </section>
   );
