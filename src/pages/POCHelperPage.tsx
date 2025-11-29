@@ -27,6 +27,8 @@ import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { FeatureGate } from "@/components/FeatureGate";
 import { GenericPOCTemplate } from "@/components/GenericPOCTemplate";
+import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { TextToSpeech } from "@/components/TextToSpeech";
 import {
   AlertCircle,
   Plus,
@@ -434,7 +436,20 @@ ${poc.verificationMethod}
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Citation Description *</Label>
+                  <div className="flex items-center justify-between">
+                    <Label>Citation Description *</Label>
+                    <div className="flex items-center gap-1">
+                      <VoiceRecorder 
+                        onTranscript={(text) => setFormData(prev => ({ 
+                          ...prev, 
+                          citationDescription: prev.citationDescription ? `${prev.citationDescription} ${text}` : text 
+                        }))}
+                      />
+                      {formData.citationDescription && (
+                        <TextToSpeech text={formData.citationDescription} />
+                      )}
+                    </div>
+                  </div>
                   <Textarea
                     value={formData.citationDescription}
                     onChange={(e) => setFormData(prev => ({ ...prev, citationDescription: e.target.value }))}
@@ -495,7 +510,20 @@ ${poc.verificationMethod}
                 )}
 
                 <div className="space-y-2">
-                  <Label>Root Cause Analysis</Label>
+                  <div className="flex items-center justify-between">
+                    <Label>Root Cause Analysis</Label>
+                    <div className="flex items-center gap-1">
+                      <VoiceRecorder 
+                        onTranscript={(text) => setFormData(prev => ({ 
+                          ...prev, 
+                          rootCause: prev.rootCause ? `${prev.rootCause} ${text}` : text 
+                        }))}
+                      />
+                      {formData.rootCause && (
+                        <TextToSpeech text={formData.rootCause} />
+                      )}
+                    </div>
+                  </div>
                   <Textarea
                     value={formData.rootCause}
                     onChange={(e) => setFormData(prev => ({ ...prev, rootCause: e.target.value }))}
@@ -505,7 +533,20 @@ ${poc.verificationMethod}
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Corrective Action</Label>
+                  <div className="flex items-center justify-between">
+                    <Label>Corrective Action</Label>
+                    <div className="flex items-center gap-1">
+                      <VoiceRecorder 
+                        onTranscript={(text) => setFormData(prev => ({ 
+                          ...prev, 
+                          correctiveAction: prev.correctiveAction ? `${prev.correctiveAction} ${text}` : text 
+                        }))}
+                      />
+                      {formData.correctiveAction && (
+                        <TextToSpeech text={formData.correctiveAction} />
+                      )}
+                    </div>
+                  </div>
                   <Textarea
                     value={formData.correctiveAction}
                     onChange={(e) => setFormData(prev => ({ ...prev, correctiveAction: e.target.value }))}
@@ -534,7 +575,20 @@ ${poc.verificationMethod}
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Verification Method</Label>
+                  <div className="flex items-center justify-between">
+                    <Label>Verification Method</Label>
+                    <div className="flex items-center gap-1">
+                      <VoiceRecorder 
+                        onTranscript={(text) => setFormData(prev => ({ 
+                          ...prev, 
+                          verificationMethod: prev.verificationMethod ? `${prev.verificationMethod} ${text}` : text 
+                        }))}
+                      />
+                      {formData.verificationMethod && (
+                        <TextToSpeech text={formData.verificationMethod} />
+                      )}
+                    </div>
+                  </div>
                   <Textarea
                     value={formData.verificationMethod}
                     onChange={(e) => setFormData(prev => ({ ...prev, verificationMethod: e.target.value }))}
