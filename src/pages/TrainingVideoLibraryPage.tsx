@@ -38,41 +38,27 @@ interface WatchedVideo {
   completed: boolean;
 }
 
-// Training videos - can be expanded
+// Training videos
 const trainingVideos: Video[] = [
-  // Individual Rights & Dignity
-  { id: "1", title: "DODD Individual Rights Overview", description: "Understanding the rights of individuals receiving services", youtubeId: "LZ4v_iL-MT8", category: "rights", duration: "15 min", required: true },
-  { id: "2", title: "Person-Centered Planning Basics", description: "How to develop and implement person-centered ISPs", youtubeId: "LZ4v_iL-MT8", category: "rights", duration: "20 min", required: true },
-  { id: "3", title: "Dignity of Risk", description: "Balancing safety with individual choice and autonomy", youtubeId: "LZ4v_iL-MT8", category: "rights", duration: "12 min", required: false },
-  
-  // Health & Safety
-  { id: "4", title: "Medication Administration Training", description: "Proper procedures for administering medications", youtubeId: "LZ4v_iL-MT8", category: "health", duration: "30 min", required: true },
-  { id: "5", title: "First Aid Basics for DSPs", description: "Essential first aid knowledge for direct support", youtubeId: "LZ4v_iL-MT8", category: "health", duration: "25 min", required: true },
-  { id: "6", title: "Infection Control & Prevention", description: "Preventing the spread of illness in care settings", youtubeId: "LZ4v_iL-MT8", category: "health", duration: "18 min", required: true },
-  
-  // Abuse Prevention
-  { id: "7", title: "MUI/UI Recognition & Reporting", description: "How to identify and report major unusual incidents", youtubeId: "LZ4v_iL-MT8", category: "abuse", duration: "22 min", required: true },
-  { id: "8", title: "Abuse, Neglect & Exploitation Prevention", description: "Recognizing signs and prevention strategies", youtubeId: "LZ4v_iL-MT8", category: "abuse", duration: "28 min", required: true },
-  { id: "9", title: "Mandatory Reporting Requirements", description: "Legal obligations for reporting suspected abuse", youtubeId: "LZ4v_iL-MT8", category: "abuse", duration: "15 min", required: true },
-  
-  // Documentation
-  { id: "10", title: "Documentation Best Practices", description: "How to write clear, compliant documentation", youtubeId: "LZ4v_iL-MT8", category: "documentation", duration: "20 min", required: true },
-  { id: "11", title: "ISP Implementation & Tracking", description: "Following and documenting ISP goals", youtubeId: "LZ4v_iL-MT8", category: "documentation", duration: "18 min", required: true },
-  { id: "12", title: "HIPAA Compliance for DSPs", description: "Protecting individual privacy and confidentiality", youtubeId: "LZ4v_iL-MT8", category: "documentation", duration: "15 min", required: true },
-  
-  // Professional Development
-  { id: "13", title: "Communication Skills for DSPs", description: "Effective communication with individuals and teams", youtubeId: "LZ4v_iL-MT8", category: "professional", duration: "20 min", required: false },
-  { id: "14", title: "De-escalation Techniques", description: "Managing challenging behaviors safely", youtubeId: "LZ4v_iL-MT8", category: "professional", duration: "25 min", required: false },
-  { id: "15", title: "Self-Care for Caregivers", description: "Preventing burnout and maintaining wellness", youtubeId: "LZ4v_iL-MT8", category: "professional", duration: "15 min", required: false },
+  { id: "1", title: "DODD Compliance Made Easy: Choose Focused Driven Compliance Advisor Now!", description: "Introduction to Focused Driven Compliance and how we can help your agency", youtubeId: "LZ4v_iL-MT8", category: "overview", duration: "10 min", required: true },
+  { id: "2", title: "Unlock the Secrets of DODD Service Planning", description: "Learn the key elements of effective DODD service planning", youtubeId: "EMdua1YGqxw", category: "planning", duration: "12 min", required: true },
+  { id: "3", title: "Mastering DODD Medication Administration: Essential Tips", description: "Proper procedures and best practices for medication administration", youtubeId: "_fbfIOxyAAU", category: "health", duration: "15 min", required: true },
+  { id: "4", title: "The Surprising Truth About Recordkeeping Nobody Tells You", description: "Documentation secrets that keep your agency compliant", youtubeId: "L8UzD6vmgpY", category: "documentation", duration: "10 min", required: true },
+  { id: "5", title: "Breaking Down DODD Personnel & Policy Rules!", description: "Understanding personnel requirements and policy compliance", youtubeId: "L9rRrv-Whog", category: "policy", duration: "12 min", required: true },
+  { id: "6", title: "Discover the Hidden Loopholes in DODD Personal Funds Rule!", description: "Navigate personal funds management with confidence", youtubeId: "Aem61nyWcJc", category: "policy", duration: "10 min", required: true },
+  { id: "7", title: "Avoid 5 Costly Errors: These Can Get You Closed Down", description: "Critical mistakes to avoid that could jeopardize your agency", youtubeId: "MTep43ZIr4A", category: "compliance", duration: "15 min", required: true },
+  { id: "8", title: "DODD Agency Setup Made EASY in Indiana with These Tricks!", description: "Step-by-step guide to setting up your DODD agency", youtubeId: "uLJLVz5M9Ds", category: "startup", duration: "12 min", required: false },
 ];
 
 const categories = [
   { id: "all", label: "All Videos", icon: ListVideo },
-  { id: "rights", label: "Individual Rights", icon: Heart },
+  { id: "overview", label: "Overview", icon: BookOpen },
+  { id: "planning", label: "Service Planning", icon: Heart },
   { id: "health", label: "Health & Safety", icon: Shield },
-  { id: "abuse", label: "Abuse Prevention", icon: AlertTriangle },
   { id: "documentation", label: "Documentation", icon: FileText },
-  { id: "professional", label: "Professional Dev", icon: Users },
+  { id: "policy", label: "Policy & Personnel", icon: Users },
+  { id: "compliance", label: "Compliance", icon: AlertTriangle },
+  { id: "startup", label: "Agency Setup", icon: Users },
 ];
 
 const PLAYLIST_ID = "PLLJ-NqFs_FU5ZVIxLxcS5yo5YNNI9oFQU";
@@ -183,8 +169,8 @@ export default function TrainingVideoLibraryPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">Est. Total Time</p>
-                  <p className="text-2xl font-bold text-foreground">~5 hours</p>
+                <p className="text-sm text-muted-foreground">Est. Total Time</p>
+                  <p className="text-2xl font-bold text-foreground">~1.5 hours</p>
                 </div>
                 <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center">
                   <Clock className="h-6 w-6 text-muted-foreground" />
@@ -315,16 +301,16 @@ export default function TrainingVideoLibraryPage() {
 
               {/* Category Tabs */}
               <Tabs value={activeCategory} onValueChange={setActiveCategory}>
-                <TabsList className="grid grid-cols-3 h-auto">
-                  {categories.slice(0, 3).map(cat => (
+                <TabsList className="grid grid-cols-4 h-auto">
+                  {categories.slice(0, 4).map(cat => (
                     <TabsTrigger key={cat.id} value={cat.id} className="text-xs py-2">
                       <cat.icon className="h-3 w-3 mr-1" />
                       {cat.id === "all" ? "All" : cat.label.split(" ")[0]}
                     </TabsTrigger>
                   ))}
                 </TabsList>
-                <TabsList className="grid grid-cols-3 h-auto mt-1">
-                  {categories.slice(3).map(cat => (
+                <TabsList className="grid grid-cols-4 h-auto mt-1">
+                  {categories.slice(4).map(cat => (
                     <TabsTrigger key={cat.id} value={cat.id} className="text-xs py-2">
                       <cat.icon className="h-3 w-3 mr-1" />
                       {cat.label.split(" ")[0]}
