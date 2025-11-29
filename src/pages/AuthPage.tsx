@@ -149,7 +149,7 @@ export default function AuthPage() {
 
       toast({
         title: "Account Created!",
-        description: "Welcome to Focused Driven Compliance. You can now log in.",
+        description: "Welcome to Compliance Compass App. You can now log in.",
       });
       
       // Auto login after signup
@@ -442,7 +442,7 @@ export default function AuthPage() {
       {/* Footer */}
       <footer className="p-4 text-center">
         <p className="text-xs text-gray-500">
-          © {new Date().getFullYear()} Focused Driven Compliance • Part of the CoachLyman Family
+          © {new Date().getFullYear()} Compliance Compass App • Part of the CoachLyman Family
         </p>
       </footer>
     </div>

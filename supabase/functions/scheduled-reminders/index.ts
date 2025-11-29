@@ -133,7 +133,7 @@ serve(async (req) => {
 
         try {
           await resend.emails.send({
-            from: "Focused Driven Compliance <onboarding@resend.dev>",
+            from: "Compliance Compass App <onboarding@resend.dev>",
             to: [cert.staff_members.email],
             subject: `${urgencyText}: ${trainingName} expires in ${matchedMilestone} day${matchedMilestone !== 1 ? 's' : ''}`,
             html: emailHtml,

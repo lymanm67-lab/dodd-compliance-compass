@@ -286,7 +286,7 @@ export function Layout({ children }: LayoutProps) {
       <footer className="border-t border-border bg-muted/30 py-6">
         <div className="container px-4 text-center">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Focused Driven Compliance • Part of the CoachLyman Family
+            © {new Date().getFullYear()} Compliance Compass App • Part of the CoachLyman Family
           </p>
           <p className="text-xs text-accent mt-1 font-medium">
             We SERVE — Stewardship • Excellence • Respect • Vision • Empowerment

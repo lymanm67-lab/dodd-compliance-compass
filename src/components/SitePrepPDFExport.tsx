@@ -262,7 +262,7 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
         ${domainSections}
 
         <div class="footer">
-          <p>© ${new Date().getFullYear()} Focused Driven Compliance</p>
+          <p>© ${new Date().getFullYear()} Compliance Compass App</p>
           <p>This checklist is for self-assessment purposes. Always consult official OAC guidance for specific requirements.</p>
         </div>
       </body>

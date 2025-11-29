@@ -371,7 +371,7 @@ export default function InstallPage() {
       {/* Footer */}
       <footer className="p-6 text-center">
         <p className="text-sm text-primary-foreground/50">
-          © {new Date().getFullYear()} Focused Driven Compliance
+          © {new Date().getFullYear()} Compliance Compass App
         </p>
       </footer>
     </div>
