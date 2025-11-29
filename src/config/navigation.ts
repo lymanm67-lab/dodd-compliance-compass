@@ -43,42 +43,45 @@ export const navCategories: NavCategory[] = [
     icon: LayoutDashboard,
   },
   {
+    // Step 1-3: Assessment → Preparation → Execution
     label: "Prepare",
     icon: Target,
     items: [
-      { href: "/snapshot", label: "Compliance Snapshot", icon: Camera },
-      { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck },
-      { href: "/game-plan", label: "30-Day Game Plan", icon: Calendar },
+      { href: "/snapshot", label: "1. Compliance Snapshot", icon: Camera },
+      { href: "/site-prep", label: "2. Site Prep Checklist", icon: ClipboardCheck },
+      { href: "/game-plan", label: "3. 30-Day Game Plan", icon: Calendar },
+      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle },
       { href: "/evaluate", label: "Idea Evaluator", icon: Lightbulb },
       { href: "/saved-ideas", label: "Saved Ideas", icon: Lightbulb },
-      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle },
-      { href: "/about", label: "About the App", icon: BookOpen },
     ],
   },
   {
+    // Learning flow: Guide → Onboard → Train → Develop
     label: "Learn",
     icon: GraduationCap,
     items: [
+      { href: "/user-guide", label: "User Guide", icon: FileText },
+      { href: "/onboarding", label: "Staff Onboarding", icon: UserPlus },
       { href: "/training", label: "Training Matrix", icon: GraduationCap },
       { href: "/videos", label: "Video Library", icon: PlayCircle },
       { href: "/resources", label: "Resources", icon: BookOpen },
-      { href: "/user-guide", label: "User Guide", icon: FileText },
-      { href: "/onboarding", label: "Staff Onboarding", icon: UserPlus },
       { href: "/mindset", label: "Mindset Framework", icon: Brain },
       { href: "/leader-clarity", label: "Leader Self-Care", icon: Heart },
     ],
   },
   {
+    // Tracking flow: Schedule → Certify → Analyze → Log
     label: "Track",
     icon: BarChart3,
     items: [
-      { href: "/certifications", label: "Certifications", icon: Award },
       { href: "/calendar", label: "Compliance Calendar", icon: FileCheck },
+      { href: "/certifications", label: "Certifications", icon: Award },
       { href: "/analytics", label: "Progress Analytics", icon: BarChart3 },
       { href: "/logs", label: "Activity Logs", icon: FileText },
     ],
   },
   {
+    // Management flow: Documents → Team → Reports → Decisions
     label: "Manage",
     icon: FolderOpen,
     items: [
