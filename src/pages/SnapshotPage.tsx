@@ -32,7 +32,9 @@ import {
   Phone,
   Mail,
   FileText,
-  DollarSign
+  DollarSign,
+  Save,
+  Trash2
 } from "lucide-react";
 import { toast } from "sonner";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
@@ -314,7 +316,7 @@ export default function SnapshotPage() {
     switch (status) {
       case "green": return "bg-[hsl(var(--traffic-green))]";
       case "yellow": return "bg-[hsl(var(--traffic-yellow))]";
-      case "red": return "bg-[hsl(var(--traffic-red))]";
+      case "red": return "bg-[hsl(var(--traffic-red))] animate-glow-urgent";
     }
   };
 
@@ -323,6 +325,14 @@ export default function SnapshotPage() {
       case "green": return "Strong";
       case "yellow": return "Needs Attention";
       case "red": return "Critical";
+    }
+  };
+
+  const getStatusBadgeClasses = (status: TrafficLight) => {
+    switch (status) {
+      case "green": return "bg-[hsl(var(--traffic-green))]/20 text-[hsl(var(--traffic-green))] border-[hsl(var(--traffic-green))]/30";
+      case "yellow": return "bg-[hsl(var(--traffic-yellow))]/20 text-[hsl(var(--traffic-yellow))] border-[hsl(var(--traffic-yellow))]/30";
+      case "red": return "bg-[hsl(var(--traffic-red))]/20 text-[hsl(var(--traffic-red))] border-[hsl(var(--traffic-red))]/30 animate-pulse";
     }
   };
 
@@ -584,13 +594,7 @@ export default function SnapshotPage() {
                             <CardDescription>{domain.scaleKey}</CardDescription>
                           </div>
                         </div>
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                          status === "green" 
-                            ? "bg-[hsl(var(--traffic-green))]/20 text-[hsl(var(--traffic-green))]"
-                            : status === "yellow"
-                            ? "bg-[hsl(var(--traffic-yellow))]/20 text-[hsl(var(--traffic-yellow))]"
-                            : "bg-[hsl(var(--traffic-red))]/20 text-[hsl(var(--traffic-red))]"
-                        }`}>
+                        <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getStatusBadgeClasses(status)}`}>
                           {getStatusLabel(status)}
                         </span>
                       </div>
@@ -707,14 +711,71 @@ export default function SnapshotPage() {
 
   // Assessment View
   const unansweredInCurrentDomain = getUnansweredInDomain(currentDomain.id);
+
+  const handleManualSave = () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers,
+      currentDomainIndex,
+      savedAt: new Date().toISOString()
+    }));
+    toast.success("Progress saved!", { description: `${answeredQuestions} answers stored` });
+  };
+
+  const handleClearProgress = () => {
+    if (confirm("Are you sure you want to clear all progress? This cannot be undone.")) {
+      localStorage.removeItem(STORAGE_KEY);
+      setAnswers({});
+      setCurrentDomainIndex(0);
+      setDirection(0);
+      toast.success("Progress cleared");
+    }
+  };
   
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       
+      {/* Sticky Progress Header */}
+      <div className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">
+        <div className="container mx-auto max-w-4xl px-4 py-3">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-xs font-medium text-muted-foreground">
+                  Section {currentDomainIndex + 1}/{domains.length}: {currentDomain.scaleKey}
+                </span>
+                <span className="text-xs font-semibold text-primary">
+                  {Math.round(progressPercent)}% Complete
+                </span>
+              </div>
+              <Progress value={progressPercent} className="h-2" />
+            </div>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleManualSave}
+                className="text-xs"
+              >
+                <Save className="h-3 w-3 mr-1" />
+                Save
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleClearProgress}
+                className="text-xs text-muted-foreground hover:text-destructive"
+              >
+                <Trash2 className="h-3 w-3" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-4xl">
-          {/* Progress Header */}
+          {/* Progress Header - kept for detailed view */}
           <div className="mb-8">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium text-muted-foreground">
