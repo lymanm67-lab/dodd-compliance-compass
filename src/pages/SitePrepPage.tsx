@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
+import confetti from "canvas-confetti";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -117,6 +118,38 @@ export default function SitePrepPage() {
   }, [activeTab, statusFilter, itemStates]);
 
   const isAllComplete = stats.percentage === 100;
+  const prevCompleteRef = useRef(false);
+
+  // Trigger confetti when all items are completed
+  useEffect(() => {
+    if (isAllComplete && !prevCompleteRef.current && !loading) {
+      const duration = 3000;
+      const end = Date.now() + duration;
+
+      const frame = () => {
+        confetti({
+          particleCount: 3,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#22c55e', '#eab308', '#3b82f6']
+        });
+        confetti({
+          particleCount: 3,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#22c55e', '#eab308', '#3b82f6']
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      };
+      frame();
+    }
+    prevCompleteRef.current = isAllComplete;
+  }, [isAllComplete, loading]);
 
   return (
     <Layout>
