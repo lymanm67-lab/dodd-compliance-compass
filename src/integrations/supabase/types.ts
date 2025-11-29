@@ -55,6 +55,39 @@ export type Database = {
           },
         ]
       }
+      agency_startup_progress: {
+        Row: {
+          completed: boolean | null
+          created_at: string
+          id: string
+          module_id: string
+          notes: string | null
+          step_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean | null
+          created_at?: string
+          id?: string
+          module_id: string
+          notes?: string | null
+          step_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean | null
+          created_at?: string
+          id?: string
+          module_id?: string
+          notes?: string | null
+          step_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       assessment_results: {
         Row: {
           answers: Json
@@ -318,6 +351,69 @@ export type Database = {
           title?: string
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      dodd_changes: {
+        Row: {
+          action_items: string[] | null
+          affected_areas: string[] | null
+          announcement_date: string | null
+          change_type: string
+          created_at: string
+          created_by: string | null
+          description: string
+          effective_date: string | null
+          full_details: string | null
+          id: string
+          impact_level: string
+          is_featured: boolean | null
+          oac_reference: string | null
+          orc_reference: string | null
+          source_url: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          action_items?: string[] | null
+          affected_areas?: string[] | null
+          announcement_date?: string | null
+          change_type: string
+          created_at?: string
+          created_by?: string | null
+          description: string
+          effective_date?: string | null
+          full_details?: string | null
+          id?: string
+          impact_level?: string
+          is_featured?: boolean | null
+          oac_reference?: string | null
+          orc_reference?: string | null
+          source_url?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          action_items?: string[] | null
+          affected_areas?: string[] | null
+          announcement_date?: string | null
+          change_type?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          effective_date?: string | null
+          full_details?: string | null
+          id?: string
+          impact_level?: string
+          is_featured?: boolean | null
+          oac_reference?: string | null
+          orc_reference?: string | null
+          source_url?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
         }
         Relationships: []
       }

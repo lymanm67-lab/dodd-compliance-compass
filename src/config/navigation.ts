@@ -20,6 +20,8 @@ import {
   Heart,
   Calendar,
   Rocket,
+  Building2,
+  Bell,
   type LucideIcon,
 } from "lucide-react";
 
@@ -74,6 +76,7 @@ export const navCategories: NavCategory[] = [
     label: "Track",
     icon: BarChart3,
     items: [
+      { href: "/dodd-changes", label: "DODD Changes", icon: Bell },
       { href: "/calendar", label: "Compliance Calendar", icon: FileCheck },
       { href: "/certifications", label: "Certifications", icon: Award },
       { href: "/analytics", label: "Progress Analytics", icon: BarChart3 },
@@ -90,6 +93,14 @@ export const navCategories: NavCategory[] = [
       { href: "/report", label: "Compliance Report", icon: FileCheck },
       { href: "/decisions", label: "Decision Log", icon: Lightbulb },
       { href: "/demo-training", label: "App Demo/Training", icon: Download },
+    ],
+  },
+  {
+    // New category for starting an agency
+    label: "Start Agency",
+    icon: Building2,
+    items: [
+      { href: "/start-agency", label: "Agency Startup Guide", icon: Rocket },
     ],
   },
   {

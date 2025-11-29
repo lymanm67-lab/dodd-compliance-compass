@@ -24,14 +24,14 @@ interface SubscriptionContextType extends SubscriptionState {
 
 // Feature access by tier
 const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
-  free: ["snapshot_limited", "static_resources", "basic_training"],
-  starter: ["snapshot_limited", "static_resources", "basic_training"],
+  free: ["snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic"],
+  starter: ["snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic"],
   growth: [
-    "snapshot_limited", "static_resources", "basic_training",
+    "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
     "idea_evaluator_limited", "saved_ideas", "compliance_calendar"
   ],
   professional: [
-    "snapshot_unlimited", "static_resources", "basic_training",
+    "snapshot_unlimited", "static_resources", "basic_training", "dodd_changes_basic",
     "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync"
   ],
@@ -39,13 +39,15 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "snapshot_unlimited", "static_resources", "basic_training",
     "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
-    "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant"
+    "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant",
+    "dodd_changes_full", "agency_startup_full"
   ],
   enterprise: [
     "snapshot_unlimited", "static_resources", "basic_training",
     "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
     "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant",
+    "dodd_changes_full", "agency_startup_full",
     "teams", "command_dashboard", "progress_analytics", "priority_support"
   ],
 };
