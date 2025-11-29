@@ -1,172 +1,566 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SurveyResultsSection } from "@/components/SurveyResultsSection";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import { 
   FileText, 
   ClipboardList, 
   GraduationCap,
   AlertCircle,
-  FolderOpen,
-  Link2,
-  Upload,
+  ExternalLink,
   ArrowRight,
-  BarChart3
+  BarChart3,
+  Shield,
+  Users,
+  BookOpen,
+  Scale,
+  RefreshCw,
+  Clock,
+  CheckCircle2,
+  Loader2
 } from "lucide-react";
 
-const resourceSections = [
+interface DODDContent {
+  id: string;
+  url: string;
+  title: string;
+  content: string;
+  category: string;
+  last_scraped: string;
+}
+
+// Static DODD Resources (always available)
+const oacRules = [
   {
-    id: "policies",
-    title: "Policy And Procedure Templates",
-    description: "Standard templates and sample policies aligned with Ohio DODD requirements.",
-    icon: FileText,
-    items: [
-      { label: "Upload your policy PDFs here in the future.", type: "placeholder" },
-      { label: "Add links to DODD rules and guidance here.", type: "placeholder" },
-      { label: "Corporate compliance program template", type: "placeholder" },
-      { label: "Emergency procedures template", type: "placeholder" },
-    ],
+    id: "5123-2-02",
+    title: "OAC 5123-2-02: Provider Certification",
+    description: "Requirements for initial and ongoing provider certification including organizational structure, policies, and documentation.",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02",
+    category: "certification",
+    keyPoints: [
+      "Policies and procedures must be documented and accessible",
+      "Organizational chart required with clear reporting structure",
+      "Job descriptions for all positions",
+      "Annual policy review required"
+    ]
   },
   {
-    id: "monitoring",
-    title: "Internal Monitoring Tools",
-    description: "Checklists and tracking tools to maintain ongoing compliance.",
-    icon: ClipboardList,
-    items: [
-      { label: "Staff certification tracking spreadsheet", type: "placeholder" },
-      { label: "MUI reporting checklist", type: "placeholder" },
-      { label: "Monthly compliance audit form", type: "placeholder" },
-      { label: "ISP review tracking tool", type: "placeholder" },
-    ],
+    id: "5123-2-03",
+    title: "OAC 5123-2-03: Individual Service Plans",
+    description: "Requirements for developing, implementing, and reviewing Individual Service Plans (ISPs).",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-03",
+    category: "services",
+    keyPoints: [
+      "ISPs must be person-centered",
+      "Annual review required at minimum",
+      "Individual and team input required",
+      "Outcomes must be measurable and tracked"
+    ]
   },
   {
-    id: "training",
-    title: "Training And Development",
-    description: "Resources for staff onboarding and ongoing professional development.",
-    icon: GraduationCap,
-    items: [
-      { label: "New hire orientation checklist", type: "placeholder" },
-      { label: "Required training tracker", type: "placeholder" },
-      { label: "Leadership development resources", type: "placeholder" },
-      { label: "Person-centered thinking training materials", type: "placeholder" },
-    ],
+    id: "5123-2-06",
+    title: "OAC 5123-2-06: Rights of Individuals",
+    description: "Protections for individuals' rights and requirements for any restrictions.",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-06",
+    category: "rights",
+    keyPoints: [
+      "Rights restrictions require Human Rights Committee approval",
+      "Behavior support plans must document necessity",
+      "Least restrictive interventions required",
+      "Regular review of any restrictions"
+    ]
   },
+  {
+    id: "5123-2-08",
+    title: "OAC 5123-2-08: Staff Training Requirements",
+    description: "Required training, certifications, and supervision for direct support professionals.",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08",
+    category: "training",
+    keyPoints: [
+      "CPR/First Aid certification required",
+      "Medication administration training required",
+      "Supervision documentation at required frequency",
+      "Annual training compliance tracking"
+    ]
+  },
+  {
+    id: "5123-9-33",
+    title: "OAC 5123-9-33: Service Documentation",
+    description: "Documentation requirements for Medicaid billable services.",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-9-33",
+    category: "billing",
+    keyPoints: [
+      "Service notes must be contemporaneous",
+      "Documentation must support billing",
+      "ISP goals must align with services",
+      "Signatures and dates required"
+    ]
+  },
+  {
+    id: "5123-17-02",
+    title: "OAC 5123-17-02: Major Unusual Incidents",
+    description: "Reporting requirements and timeframes for MUIs and UIs.",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02",
+    category: "incidents",
+    keyPoints: [
+      "Immediate reporting for certain incidents",
+      "24-hour reporting requirement for MUIs",
+      "Investigation procedures required",
+      "Trending and prevention planning"
+    ]
+  }
+];
+
+const trainingResources = [
+  {
+    title: "DODD Learning Management System",
+    description: "Access required online trainings through the official DODD LMS portal.",
+    url: "https://doddportal.dodd.ohio.gov/",
+    type: "Training Portal"
+  },
+  {
+    title: "Person-Centered Thinking Training",
+    description: "Resources for implementing person-centered practices in service delivery.",
+    url: "https://dodd.ohio.gov/providers-and-agencies/training-development",
+    type: "Training"
+  },
+  {
+    title: "Medication Administration Training",
+    description: "Requirements and resources for medication administration certification.",
+    url: "https://dodd.ohio.gov/providers-and-agencies/training-development",
+    type: "Certification"
+  },
+  {
+    title: "Rights and Dignity Training",
+    description: "Understanding and protecting the rights of individuals served.",
+    url: "https://dodd.ohio.gov/about-us/resources",
+    type: "Training"
+  }
+];
+
+const quickLinks = [
+  { title: "DODD Provider Portal", url: "https://dodd.ohio.gov/providers-and-agencies", icon: Users },
+  { title: "Rules in Effect", url: "https://dodd.ohio.gov/about-us/resources/rules-in-effect", icon: Scale },
+  { title: "Provider Certification", url: "https://dodd.ohio.gov/providers-and-agencies/provider-certification", icon: Shield },
+  { title: "Training & Development", url: "https://dodd.ohio.gov/providers-and-agencies/training-development", icon: GraduationCap },
+  { title: "Ohio Administrative Code 5123", url: "https://codes.ohio.gov/ohio-administrative-code/chapter-5123", icon: BookOpen },
+  { title: "MUI/UI Information", url: "https://dodd.ohio.gov/providers-and-agencies/major-unusual-incidents", icon: AlertCircle },
 ];
 
 export default function ResourcesPage() {
+  const [scrapedContent, setScrapedContent] = useState<DODDContent[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const [lastSync, setLastSync] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchScrapedContent();
+  }, []);
+
+  const fetchScrapedContent = async () => {
+    setLoading(true);
+    try {
+      // Using any to avoid type issues since dodd_content is newly created
+      const { data, error } = await (supabase as any)
+        .from("dodd_content")
+        .select("*")
+        .order("last_scraped", { ascending: false });
+
+      if (error) {
+        // Table might not exist yet, that's okay
+        console.log("No scraped content available yet:", error.message);
+      } else if (data && data.length > 0) {
+        setScrapedContent(data as DODDContent[]);
+        setLastSync(data[0].last_scraped);
+      }
+    } catch (err) {
+      console.error("Error fetching content:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSyncContent = async () => {
+    setSyncing(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("scrape-dodd");
+      
+      if (error) throw error;
+      
+      toast.success(data.message || "Content synced successfully");
+      await fetchScrapedContent();
+    } catch (err) {
+      console.error("Error syncing content:", err);
+      toast.error("Failed to sync content. Try again later.");
+    } finally {
+      setSyncing(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       
       <main className="flex-grow py-8 px-4">
-        <div className="container mx-auto max-w-5xl">
+        <div className="container mx-auto max-w-6xl">
           {/* Header */}
           <div className="mb-10 text-center">
             <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Compliance Resources
+              Ohio DODD Compliance Resources
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              A central hub for policies, checklists, training materials, and industry insights. 
-              This space will grow as you work with your compliance team.
+            <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
+              Comprehensive resources for Ohio DODD provider compliance including OAC rules, 
+              training requirements, and official guidance.
             </p>
+            <div className="flex items-center justify-center gap-4 flex-wrap">
+              <Button
+                onClick={handleSyncContent}
+                disabled={syncing}
+                variant="outline"
+                className="gap-2"
+              >
+                {syncing ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <RefreshCw className="h-4 w-4" />
+                )}
+                Sync Latest from DODD
+              </Button>
+              {lastSync && (
+                <Badge variant="secondary" className="gap-1">
+                  <Clock className="h-3 w-3" />
+                  Last synced: {new Date(lastSync).toLocaleDateString()}
+                </Badge>
+              )}
+            </div>
           </div>
 
-          {/* Notice Card */}
-          <Card className="mb-10 bg-accent/10 border-accent/30">
-            <CardContent className="py-6">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
-                  <AlertCircle className="h-5 w-5 text-accent" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">
-                    Sample Content Notice
-                  </h3>
-                  <p className="text-muted-foreground text-sm">
-                    This version of the app uses sample text and placeholder content. 
-                    Work with <strong>Focused Driven Compliance Advisors</strong> to customize 
-                    this space with your own policies, checklists, and rule summaries tailored 
-                    to your agency's specific needs.
-                  </p>
-                  <Button 
-                    asChild 
-                    variant="link" 
-                    className="px-0 text-accent hover:text-accent/80 mt-2"
-                  >
-                    <a 
-                      href="https://focuseddrivencompliance.com" 
-                      target="_blank" 
+          {/* Quick Links */}
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ExternalLink className="h-5 w-5 text-primary" />
+                Quick Links to Official Resources
+              </CardTitle>
+              <CardDescription>
+                Direct access to Ohio DODD official websites and portals
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {quickLinks.map((link) => {
+                  const Icon = link.icon;
+                  return (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
                       rel="noopener noreferrer"
+                      className="flex items-center gap-3 p-4 rounded-lg border border-border hover:bg-accent/10 hover:border-accent/30 transition-colors group"
                     >
-                      Contact Focused Driven Compliance
-                      <ArrowRight className="ml-1 h-4 w-4" />
+                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                        <Icon className="h-5 w-5 text-primary" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <span className="text-sm font-medium text-foreground block truncate">
+                          {link.title}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          Official Resource
+                        </span>
+                      </div>
+                      <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                     </a>
-                  </Button>
-                </div>
+                  );
+                })}
               </div>
             </CardContent>
           </Card>
 
-          {/* Resource Sections */}
-          <div className="space-y-8">
-            {resourceSections.map(section => {
-              const Icon = section.icon;
-              
-              return (
-                <Card key={section.id} className="border-border">
-                  <CardHeader>
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <Icon className="h-6 w-6 text-primary" />
-                      </div>
-                      <div>
-                        <CardTitle className="text-xl">{section.title}</CardTitle>
-                        <CardDescription>{section.description}</CardDescription>
-                      </div>
-                    </div>
-                  </CardHeader>
-                  
-                  <CardContent>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      {section.items.map((item, index) => (
-                        <div 
-                          key={index}
-                          className="flex items-center gap-3 p-4 rounded-lg bg-muted/50 border border-dashed border-border"
-                        >
-                          <div className="w-8 h-8 rounded bg-muted flex items-center justify-center flex-shrink-0">
-                            {item.type === "placeholder" ? (
-                              <Upload className="h-4 w-4 text-muted-foreground" />
-                            ) : (
-                              <Link2 className="h-4 w-4 text-muted-foreground" />
-                            )}
+          {/* Main Content Tabs */}
+          <Tabs defaultValue="rules" className="mb-10">
+            <TabsList className="grid w-full grid-cols-4">
+              <TabsTrigger value="rules" className="gap-2">
+                <Scale className="h-4 w-4" />
+                <span className="hidden sm:inline">OAC Rules</span>
+              </TabsTrigger>
+              <TabsTrigger value="training" className="gap-2">
+                <GraduationCap className="h-4 w-4" />
+                <span className="hidden sm:inline">Training</span>
+              </TabsTrigger>
+              <TabsTrigger value="checklists" className="gap-2">
+                <ClipboardList className="h-4 w-4" />
+                <span className="hidden sm:inline">Checklists</span>
+              </TabsTrigger>
+              <TabsTrigger value="synced" className="gap-2">
+                <RefreshCw className="h-4 w-4" />
+                <span className="hidden sm:inline">Live Data</span>
+              </TabsTrigger>
+            </TabsList>
+
+            {/* OAC Rules Tab */}
+            <TabsContent value="rules" className="mt-6">
+              <div className="space-y-4">
+                <Accordion type="single" collapsible className="space-y-4">
+                  {oacRules.map((rule) => (
+                    <AccordionItem key={rule.id} value={rule.id} className="border rounded-lg px-4">
+                      <AccordionTrigger className="hover:no-underline py-4">
+                        <div className="flex items-start gap-4 text-left">
+                          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <FileText className="h-5 w-5 text-primary" />
                           </div>
-                          <span className="text-sm text-muted-foreground">
-                            {item.label}
-                          </span>
+                          <div>
+                            <h3 className="font-semibold text-foreground">{rule.title}</h3>
+                            <p className="text-sm text-muted-foreground mt-1">{rule.description}</p>
+                          </div>
                         </div>
-                      ))}
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-4">
+                        <div className="pl-14 space-y-4">
+                          <div>
+                            <h4 className="font-medium text-sm text-foreground mb-2">Key Requirements:</h4>
+                            <ul className="space-y-2">
+                              {rule.keyPoints.map((point, idx) => (
+                                <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                  <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                                  {point}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          <Button asChild variant="outline" size="sm">
+                            <a href={rule.url} target="_blank" rel="noopener noreferrer">
+                              View Full Rule
+                              <ExternalLink className="h-3 w-3 ml-2" />
+                            </a>
+                          </Button>
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </TabsContent>
+
+            {/* Training Tab */}
+            <TabsContent value="training" className="mt-6">
+              <div className="grid md:grid-cols-2 gap-4">
+                {trainingResources.map((resource, idx) => (
+                  <Card key={idx} className="hover:border-primary/30 transition-colors">
+                    <CardHeader className="pb-2">
+                      <div className="flex items-start justify-between">
+                        <CardTitle className="text-lg">{resource.title}</CardTitle>
+                        <Badge variant="secondary">{resource.type}</Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground mb-4">{resource.description}</p>
+                      <Button asChild variant="outline" size="sm">
+                        <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                          Access Resource
+                          <ExternalLink className="h-3 w-3 ml-2" />
+                        </a>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <Card className="mt-6 border-accent/30 bg-accent/5">
+                <CardContent className="py-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center flex-shrink-0">
+                      <GraduationCap className="h-6 w-6 text-accent" />
                     </div>
-                    
-                    <div className="mt-4 pt-4 border-t border-border flex items-center justify-center">
-                      <Button 
-                        variant="ghost" 
-                        className="text-muted-foreground"
-                        disabled
-                      >
-                        <FolderOpen className="mr-2 h-4 w-4" />
-                        More resources coming soon
+                    <div>
+                      <h3 className="font-semibold text-foreground mb-2">
+                        Track Staff Training with FDC SCALE
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        Use our Certification Tracker to monitor staff training compliance, 
+                        set up expiration alerts, and ensure your team stays certified.
+                      </p>
+                      <Button asChild>
+                        <Link to="/certifications">
+                          Open Certification Tracker
+                          <ArrowRight className="h-4 w-4 ml-2" />
+                        </Link>
                       </Button>
                     </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Checklists Tab */}
+            <TabsContent value="checklists" className="mt-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Shield className="h-5 w-5 text-primary" />
+                      Survey Preparation Checklist
+                    </CardTitle>
+                    <CardDescription>
+                      Essential items to review before your DODD survey
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {[
+                        "All staff certifications current and accessible",
+                        "Policy manual updated within 12 months",
+                        "Background checks complete for all staff",
+                        "ISPs current with documented reviews",
+                        "MUI reports filed within required timeframes",
+                        "Training records organized and accessible",
+                        "Service documentation complete and billable"
+                      ].map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-sm">
+                          <CheckCircle2 className="h-4 w-4 text-muted-foreground mt-0.5" />
+                          <span className="text-muted-foreground">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Button asChild className="w-full mt-4" variant="outline">
+                      <Link to="/site-prep">
+                        Use Interactive Site Prep Checklist
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Link>
+                    </Button>
                   </CardContent>
                 </Card>
-              );
-            })}
-          </div>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <AlertCircle className="h-5 w-5 text-primary" />
+                      Common Citation Areas
+                    </CardTitle>
+                    <CardDescription>
+                      Top areas where providers receive citations
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {[
+                        "Staff training and certification gaps",
+                        "ISP implementation documentation",
+                        "Rights restriction procedures",
+                        "MUI reporting timeliness",
+                        "Medication administration records",
+                        "Service note documentation",
+                        "Supervision documentation frequency"
+                      ].map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-sm">
+                          <AlertCircle className="h-4 w-4 text-destructive/60 mt-0.5" />
+                          <span className="text-muted-foreground">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Button asChild className="w-full mt-4" variant="outline">
+                      <Link to="/snapshot">
+                        Take Compliance Snapshot
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Synced Content Tab */}
+            <TabsContent value="synced" className="mt-6">
+              {loading ? (
+                <div className="flex items-center justify-center py-12">
+                  <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+                </div>
+              ) : scrapedContent.length > 0 ? (
+                <div className="space-y-4">
+                  <Card className="bg-accent/5 border-accent/30">
+                    <CardContent className="py-4">
+                      <p className="text-sm text-muted-foreground flex items-center gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-accent" />
+                        Live data synced from official DODD and ORC sources. 
+                        Click "Sync Latest" to update.
+                      </p>
+                    </CardContent>
+                  </Card>
+                  
+                  <Accordion type="single" collapsible className="space-y-2">
+                    {scrapedContent.map((content) => (
+                      <AccordionItem 
+                        key={content.id} 
+                        value={content.id}
+                        className="border rounded-lg px-4"
+                      >
+                        <AccordionTrigger className="hover:no-underline py-3">
+                          <div className="flex items-center gap-3 text-left">
+                            <Badge variant="outline" className="capitalize">
+                              {content.category}
+                            </Badge>
+                            <span className="font-medium">{content.title}</span>
+                          </div>
+                        </AccordionTrigger>
+                        <AccordionContent className="pb-4">
+                          <div className="prose prose-sm max-w-none text-muted-foreground">
+                            <div 
+                              className="whitespace-pre-wrap text-sm max-h-96 overflow-y-auto"
+                              dangerouslySetInnerHTML={{ 
+                                __html: content.content.substring(0, 2000) + 
+                                  (content.content.length > 2000 ? '...' : '') 
+                              }}
+                            />
+                          </div>
+                          <div className="mt-4 flex items-center justify-between">
+                            <span className="text-xs text-muted-foreground">
+                              Last updated: {new Date(content.last_scraped).toLocaleString()}
+                            </span>
+                            <Button asChild variant="outline" size="sm">
+                              <a href={content.url} target="_blank" rel="noopener noreferrer">
+                                View Source
+                                <ExternalLink className="h-3 w-3 ml-2" />
+                              </a>
+                            </Button>
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </div>
+              ) : (
+                <Card className="py-12">
+                  <CardContent className="text-center">
+                    <RefreshCw className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                    <h3 className="font-semibold text-lg mb-2">No Synced Content Yet</h3>
+                    <p className="text-muted-foreground mb-4">
+                      Click "Sync Latest from DODD" to fetch the latest rules and guidance 
+                      directly from official sources.
+                    </p>
+                    <Button onClick={handleSyncContent} disabled={syncing}>
+                      {syncing ? (
+                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      ) : (
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                      )}
+                      Sync Now
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
+            </TabsContent>
+          </Tabs>
 
           {/* Industry Insights Section */}
-          <div className="mt-12">
+          <div className="mb-10">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                 <BarChart3 className="h-5 w-5 text-primary" />
@@ -180,14 +574,14 @@ export default function ResourcesPage() {
           </div>
 
           {/* Bottom CTA */}
-          <Card className="mt-10 bg-gradient-hero text-primary-foreground">
+          <Card className="bg-gradient-hero text-primary-foreground">
             <CardContent className="py-10 text-center">
               <h3 className="font-display text-2xl font-bold mb-3">
-                Need Custom Resources?
+                Need Help With Compliance?
               </h3>
               <p className="text-primary-foreground/80 mb-6 max-w-xl mx-auto">
-                Focused Driven Compliance Advisors can help you build a complete resource library 
-                with policies, procedures, and checklists tailored to your Ohio DODD agency.
+                Focused Driven Compliance Advisors can help you navigate Ohio DODD requirements, 
+                prepare for surveys, and build sustainable compliance systems.
               </p>
               <Button 
                 asChild 

@@ -53,3 +53,9 @@ verify_jwt = false
 
 [functions.site-prep-reminders]
 verify_jwt = false
+
+[functions.scrape-dodd]
+verify_jwt = false
+
+[functions.send-idea-reminders]
+verify_jwt = false
