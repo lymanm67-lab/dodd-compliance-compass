@@ -54,6 +54,8 @@ import PricingPage from "./pages/PricingPage";
 import CaseStudyPage from "./pages/CaseStudyPage";
 import UserGuidePage from "./pages/UserGuidePage";
 import ConsultationPage from "./pages/ConsultationPage";
+import AdminAnalyticsPage from "./pages/AdminAnalyticsPage";
+import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 
 const queryClient = new QueryClient();
 
@@ -129,10 +131,19 @@ const App = () => (
                   </ProtectedAdminRoute>
                 } 
               />
+              <Route 
+                path="/admin/analytics" 
+                element={
+                  <ProtectedAdminRoute>
+                    <AdminAnalyticsPage />
+                  </ProtectedAdminRoute>
+                } 
+              />
               
               {/* Public pages */}
               <Route path="/welcome" element={<Index />} />
               <Route path="/snapshot" element={<SnapshotPage />} />
+              <Route path="/scale-effect-blueprint" element={<ScaleEffectBlueprintPage />} />
               <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
               <Route path="/get-started" element={<OnboardingPage />} />
               <Route path="/about" element={<AboutPage />} />

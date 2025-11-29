@@ -20,6 +20,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
+  FormDescription,
 } from "@/components/ui/form";
 import {
   Select,
@@ -32,8 +33,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
-import { Calendar, Loader2, Phone, Mail, Building2, MapPin, Briefcase } from "lucide-react";
+import { Calendar, Loader2, Phone, Mail, Building2, MapPin, Briefcase, AlertCircle } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { validateEmailDomain } from "@/lib/emailValidator";
 
 const consultationSchema = z.object({
   name: z
