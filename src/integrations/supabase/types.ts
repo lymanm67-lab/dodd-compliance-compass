@@ -627,6 +627,36 @@ export type Database = {
         }
         Relationships: []
       }
+      site_visit_settings: {
+        Row: {
+          created_at: string
+          id: string
+          reminder_days_before: number | null
+          reminder_sent: boolean | null
+          updated_at: string
+          user_id: string
+          visit_date: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          reminder_days_before?: number | null
+          reminder_sent?: boolean | null
+          updated_at?: string
+          user_id: string
+          visit_date?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          reminder_days_before?: number | null
+          reminder_sent?: boolean | null
+          updated_at?: string
+          user_id?: string
+          visit_date?: string | null
+        }
+        Relationships: []
+      }
       snapshot_results: {
         Row: {
           answers: Json
