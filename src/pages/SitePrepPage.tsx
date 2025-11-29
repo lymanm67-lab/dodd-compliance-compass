@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { SitePrepPDFExport } from "@/components/SitePrepPDFExport";
@@ -23,8 +24,12 @@ import {
   Users,
   Crown,
   Star,
+  PartyPopper,
+  ArrowRight,
+  MousePointerClick,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Link } from "react-router-dom";
 
 const domainIcons: Record<string, React.ElementType> = {
   structure: Building2,
@@ -40,9 +45,12 @@ const statusConfig: Record<SitePrepStatus, { label: string; icon: React.ElementT
   done: { label: "Done", icon: CheckCircle2, color: "text-traffic-green" },
 };
 
+type StatusFilter = "all" | "done" | "in_progress" | "not_started";
+
 export default function SitePrepPage() {
   const [itemStates, setItemStates] = useLocalStorage<SitePrepItemState[]>("sitePrepStates", []);
   const [activeTab, setActiveTab] = useState("all");
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
   const getItemStatus = (itemId: string): SitePrepStatus => {
     const state = itemStates.find(s => s.itemId === itemId);
@@ -74,8 +82,9 @@ export default function SitePrepPage() {
     const completed = itemStates.filter(s => s.status === "done").length;
     const inProgress = itemStates.filter(s => s.status === "in_progress").length;
     const total = sitePrepItems.length;
+    const remaining = total - completed - inProgress;
     const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
-    return { completed, inProgress, total, percentage };
+    return { completed, inProgress, remaining, total, percentage };
   }, [itemStates]);
 
   const domainStats = useMemo(() => {
@@ -88,9 +97,22 @@ export default function SitePrepPage() {
   }, [itemStates]);
 
   const filteredItems = useMemo(() => {
-    if (activeTab === "all") return sitePrepItems;
-    return sitePrepItems.filter(item => item.domainId === activeTab);
-  }, [activeTab]);
+    let items = sitePrepItems;
+    
+    // Filter by domain
+    if (activeTab !== "all") {
+      items = items.filter(item => item.domainId === activeTab);
+    }
+    
+    // Filter by status
+    if (statusFilter !== "all") {
+      items = items.filter(item => getItemStatus(item.id) === statusFilter);
+    }
+    
+    return items;
+  }, [activeTab, statusFilter, itemStates]);
+
+  const isAllComplete = stats.percentage === 100;
 
   return (
     <Layout>
@@ -115,6 +137,65 @@ export default function SitePrepPage() {
             </div>
           </div>
 
+          {/* How to Use Instructions - Now at top with visual guide */}
+          <Card className="mb-6 border-gold/50 bg-gold/5">
+            <CardContent className="py-4">
+              <div className="flex items-start gap-3">
+                <MousePointerClick className="h-5 w-5 text-gold flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-foreground mb-2">How to Use This Checklist</p>
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Click any item to update its status. Each click moves to the next stage:
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
+                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-muted/50">
+                      <Circle className="h-4 w-4 text-muted-foreground" />
+                      <span>Not Started</span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-yellow/10">
+                      <Clock className="h-4 w-4 text-traffic-yellow" />
+                      <span>In Progress</span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-green/10">
+                      <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                      <span>Done</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Completion CTA - Shows when 100% complete */}
+          {isAllComplete && (
+            <Card className="mb-6 border-traffic-green bg-traffic-green/10 animate-fade-in">
+              <CardContent className="py-6">
+                <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                  <div className="p-3 rounded-full bg-traffic-green/20">
+                    <PartyPopper className="h-8 w-8 text-traffic-green" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-foreground">You're Ready for Your Site Visit!</h3>
+                    <p className="text-muted-foreground mt-1">
+                      All {stats.total} items are complete. Export your checklist or head to the dashboard.
+                    </p>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <SitePrepPDFExport states={itemStates} />
+                    <Button asChild>
+                      <Link to="/dashboard">
+                        Go to Dashboard
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
           {/* Risk Framing Note */}
           <Card className="mb-6 bg-navy/5 border-navy/20">
             <CardContent className="py-4">
@@ -136,19 +217,44 @@ export default function SitePrepPage() {
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
+                <button
+                  onClick={() => setStatusFilter(statusFilter === "done" ? "all" : "done")}
+                  className={cn(
+                    "p-3 rounded-lg transition-all",
+                    statusFilter === "done" ? "bg-traffic-green/20 ring-2 ring-traffic-green" : "hover:bg-muted"
+                  )}
+                >
                   <p className="text-2xl font-bold text-traffic-green">{stats.completed}</p>
                   <p className="text-sm text-muted-foreground">Completed</p>
-                </div>
-                <div>
+                </button>
+                <button
+                  onClick={() => setStatusFilter(statusFilter === "in_progress" ? "all" : "in_progress")}
+                  className={cn(
+                    "p-3 rounded-lg transition-all",
+                    statusFilter === "in_progress" ? "bg-traffic-yellow/20 ring-2 ring-traffic-yellow" : "hover:bg-muted"
+                  )}
+                >
                   <p className="text-2xl font-bold text-traffic-yellow">{stats.inProgress}</p>
                   <p className="text-sm text-muted-foreground">In Progress</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-muted-foreground">{stats.total - stats.completed - stats.inProgress}</p>
+                </button>
+                <button
+                  onClick={() => setStatusFilter(statusFilter === "not_started" ? "all" : "not_started")}
+                  className={cn(
+                    "p-3 rounded-lg transition-all",
+                    statusFilter === "not_started" ? "bg-muted ring-2 ring-border" : "hover:bg-muted"
+                  )}
+                >
+                  <p className="text-2xl font-bold text-muted-foreground">{stats.remaining}</p>
                   <p className="text-sm text-muted-foreground">Remaining</p>
-                </div>
+                </button>
               </div>
+              {statusFilter !== "all" && (
+                <div className="text-center mt-4">
+                  <Button variant="ghost" size="sm" onClick={() => setStatusFilter("all")}>
+                    Clear Filter
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
 
@@ -163,7 +269,7 @@ export default function SitePrepPage() {
                     "cursor-pointer transition-all hover:shadow-md",
                     activeTab === domain.id && "ring-2 ring-gold"
                   )}
-                  onClick={() => setActiveTab(domain.id)}
+                  onClick={() => setActiveTab(activeTab === domain.id ? "all" : domain.id)}
                 >
                   <CardContent className="p-3 text-center">
                     <Icon className="h-5 w-5 mx-auto mb-1 text-navy" />
@@ -173,6 +279,36 @@ export default function SitePrepPage() {
                 </Card>
               );
             })}
+          </div>
+
+          {/* Status Filter Dropdown for Mobile */}
+          <div className="flex flex-col sm:flex-row gap-3 mb-4">
+            <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v as StatusFilter)}>
+              <SelectTrigger className="w-full sm:w-48">
+                <SelectValue placeholder="Filter by status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Statuses</SelectItem>
+                <SelectItem value="done">
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                    Completed ({stats.completed})
+                  </span>
+                </SelectItem>
+                <SelectItem value="in_progress">
+                  <span className="flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-traffic-yellow" />
+                    In Progress ({stats.inProgress})
+                  </span>
+                </SelectItem>
+                <SelectItem value="not_started">
+                  <span className="flex items-center gap-2">
+                    <Circle className="h-4 w-4 text-muted-foreground" />
+                    Remaining ({stats.remaining})
+                  </span>
+                </SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Tabs */}
@@ -189,59 +325,63 @@ export default function SitePrepPage() {
             <TabsContent value={activeTab}>
               <Card>
                 <CardContent className="p-4">
-                  <div className="space-y-2">
-                    {filteredItems.map(item => {
-                      const status = getItemStatus(item.id);
-                      const config = statusConfig[status];
-                      const StatusIcon = config.icon;
-                      const domain = complianceDomains.find(d => d.id === item.domainId);
+                  {filteredItems.length === 0 ? (
+                    <div className="text-center py-8 text-muted-foreground">
+                      <p>No items match your current filters.</p>
+                      <Button variant="link" onClick={() => { setStatusFilter("all"); setActiveTab("all"); }}>
+                        Clear all filters
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {filteredItems.map(item => {
+                        const status = getItemStatus(item.id);
+                        const config = statusConfig[status];
+                        const StatusIcon = config.icon;
+                        const domain = complianceDomains.find(d => d.id === item.domainId);
 
-                      return (
-                        <div
-                          key={item.id}
-                          className={cn(
-                            "flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-all",
-                            status === "done" ? "bg-traffic-green/10" :
-                            status === "in_progress" ? "bg-traffic-yellow/10" :
-                            "bg-muted/50 hover:bg-muted"
-                          )}
-                          onClick={() => cycleStatus(item.id)}
-                        >
-                          <StatusIcon className={cn("h-5 w-5 mt-0.5 flex-shrink-0", config.color)} />
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <p className={cn(
-                                "font-medium",
-                                status === "done" && "line-through text-muted-foreground"
-                              )}>
-                                {item.text}
-                              </p>
-                              {activeTab === "all" && domain && (
-                                <Badge variant="secondary" className="text-xs">
-                                  {domain.name}
-                                </Badge>
+                        return (
+                          <div
+                            key={item.id}
+                            className={cn(
+                              "flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-all",
+                              status === "done" ? "bg-traffic-green/10" :
+                              status === "in_progress" ? "bg-traffic-yellow/10" :
+                              "bg-muted/50 hover:bg-muted"
+                            )}
+                            onClick={() => cycleStatus(item.id)}
+                          >
+                            <StatusIcon className={cn("h-5 w-5 mt-0.5 flex-shrink-0", config.color)} />
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <p className={cn(
+                                  "font-medium",
+                                  status === "done" && "line-through text-muted-foreground"
+                                )}>
+                                  {item.text}
+                                </p>
+                                {activeTab === "all" && domain && (
+                                  <Badge variant="secondary" className="text-xs">
+                                    {domain.name}
+                                  </Badge>
+                                )}
+                              </div>
+                              {item.hint && (
+                                <p className="text-sm text-muted-foreground mt-0.5">{item.hint}</p>
                               )}
                             </div>
-                            {item.hint && (
-                              <p className="text-sm text-muted-foreground mt-0.5">{item.hint}</p>
-                            )}
+                            <Badge variant="outline" className={cn("flex-shrink-0 text-xs", config.color)}>
+                              {config.label}
+                            </Badge>
                           </div>
-                          <Badge variant="outline" className={cn("flex-shrink-0 text-xs", config.color)}>
-                            {config.label}
-                          </Badge>
-                        </div>
-                      );
-                    })}
-                  </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
           </Tabs>
-
-          {/* Instructions */}
-          <p className="text-sm text-muted-foreground text-center mt-4">
-            Click any item to cycle through: Not Started → In Progress → Done
-          </p>
         </div>
       </div>
     </Layout>
