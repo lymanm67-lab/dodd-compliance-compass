@@ -324,7 +324,7 @@ export default function ComplianceReportPage() {
                 />
               </div>
 
-              <Button onClick={handleGenerateReport} className="w-full bg-gold text-navy hover:bg-gold/90">
+              <Button onClick={handleGenerateReport} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
                 <FileText className="h-4 w-4 mr-2" />
                 Generate Compliance Report
               </Button>
