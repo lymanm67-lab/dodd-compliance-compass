@@ -11,6 +11,7 @@ import { AIAssistant } from "@/components/AIAssistant";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { ReviewCountdown } from "@/components/ReviewCountdown";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
+import { SuccessJourney } from "@/components/SuccessJourney";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
@@ -237,6 +238,11 @@ export default function CommandDashboard() {
           </CardContent>
           </Card>
 
+          {/* Success Journey */}
+          <div className="mb-6">
+            <SuccessJourney variant="full" />
+          </div>
+
           {/* Snapshot Results Section */}
           {snapshotResults && (
             <Card className="mb-6 border-2 border-accent/30">
@@ -295,6 +301,32 @@ export default function CommandDashboard() {
                   <AlertTriangle className="h-4 w-4 inline mr-1" />
                   This is a conversation starter, not a formal audit. Use it to guide discussions with your team.
                 </p>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Start Journey CTA for users without Snapshot */}
+          {!snapshotResults && (
+            <Card className="mb-6 border-2 border-dashed border-primary/50 bg-gradient-to-r from-primary/5 to-accent/5">
+              <CardContent className="py-8">
+                <div className="text-center">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                    <Shield className="h-8 w-8 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-display font-bold text-foreground mb-2">
+                    Start Your Compliance Journey
+                  </h3>
+                  <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                    Take our 5-minute Compliance Snapshot to identify your strengths and areas for improvement. 
+                    This is the first step toward being audit-ready.
+                  </p>
+                  <Button asChild size="lg" className="gap-2">
+                    <Link to="/snapshot">
+                      Take Compliance Snapshot
+                      <ArrowRight className="h-5 w-5" />
+                    </Link>
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           )}

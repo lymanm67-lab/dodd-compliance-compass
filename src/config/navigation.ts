@@ -18,6 +18,8 @@ import {
   FileCheck,
   Download,
   Heart,
+  Calendar,
+  Rocket,
   type LucideIcon,
 } from "lucide-react";
 
@@ -44,8 +46,9 @@ export const navCategories: NavCategory[] = [
     label: "Prepare",
     icon: Target,
     items: [
-      { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck },
       { href: "/snapshot", label: "Compliance Snapshot", icon: Camera },
+      { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck },
+      { href: "/game-plan", label: "30-Day Game Plan", icon: Calendar },
       { href: "/evaluate", label: "Idea Evaluator", icon: Lightbulb },
       { href: "/saved-ideas", label: "Saved Ideas", icon: Lightbulb },
       { href: "/poc-helper", label: "POC Helper", icon: AlertCircle },
@@ -84,7 +87,11 @@ export const navCategories: NavCategory[] = [
       { href: "/report", label: "Compliance Report", icon: FileCheck },
       { href: "/decisions", label: "Decision Log", icon: Lightbulb },
       { href: "/demo-training", label: "App Demo/Training", icon: Download },
-      { href: "/get-started", label: "Get Started", icon: Download },
     ],
+  },
+  {
+    label: "Get Started",
+    href: "/snapshot",
+    icon: Rocket,
   },
 ];

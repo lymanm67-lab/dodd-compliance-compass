@@ -12,6 +12,7 @@ import { Layout } from "@/components/Layout";
 import { SitePrepPDFExport } from "@/components/SitePrepPDFExport";
 import { SitePrepItemDialog } from "@/components/SitePrepItemDialog";
 import { PostVisitResults } from "@/components/PostVisitResults";
+import { SuccessJourney } from "@/components/SuccessJourney";
 import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
 import {
@@ -209,6 +210,11 @@ export default function SitePrepPage() {
             <p className="text-muted-foreground mt-1">
               Prepare for your next DODD survey or audit
             </p>
+          </div>
+
+          {/* Journey Context */}
+          <div className="mb-6">
+            <SuccessJourney variant="compact" currentStep="site-prep" />
           </div>
 
           {/* Site Visit Countdown */}

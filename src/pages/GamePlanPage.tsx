@@ -9,6 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Checkbox } from "@/components/ui/checkbox";
 import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
 import { useGamePlanProgress } from "@/hooks/useGamePlanProgress";
+import { SuccessJourney } from "@/components/SuccessJourney";
 import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule } from "@/data/gamePlanContent";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -160,6 +161,11 @@ export default function GamePlanPage() {
             <p className="text-muted-foreground mt-1">
               Your step-by-step guide to being mentally and procedurally ready
             </p>
+          </div>
+
+          {/* Journey Context */}
+          <div className="mb-6">
+            <SuccessJourney variant="compact" currentStep="game-plan" />
           </div>
 
           {/* Visit Date & Current Phase */}
