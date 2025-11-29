@@ -115,7 +115,10 @@ export function Footer() {
 
         <div className="border-t border-border mt-8 pt-8 text-center">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Focused Driven Compliance App. All rights reserved.
+            © {new Date().getFullYear()} Compliance Compass App. All rights reserved.
+          </p>
+          <p className="text-xs text-muted-foreground mt-2">
+            Created by Focused Driven Compliance Advisors, LLC
           </p>
         </div>
       </div>
