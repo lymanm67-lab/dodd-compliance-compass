@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Printer } from "lucide-react";
+import { Printer, Eye } from "lucide-react";
 import { 
   domains, 
   getRecommendation, 
@@ -25,8 +25,39 @@ const statusColors: Record<TrafficLight, string> = {
   red: "#ef4444",
 };
 
+const priorityLabels = {
+  critical: { label: "CRITICAL", color: "#ef4444", bgColor: "#fef2f2", timeline: "Immediate (0-7 days)" },
+  high: { label: "HIGH", color: "#f97316", bgColor: "#fff7ed", timeline: "Urgent (1-2 weeks)" },
+  medium: { label: "MEDIUM", color: "#3b82f6", bgColor: "#eff6ff", timeline: "Soon (2-4 weeks)" },
+  low: { label: "LOW", color: "#22c55e", bgColor: "#f0fdf4", timeline: "Scheduled (1-3 months)" },
+};
+
+// Problem descriptions and importance for each domain
+const domainProblems: Record<string, { problem: string; importance: string }> = {
+  structure: {
+    problem: "Missing or outdated policies, unclear organizational structure, and inadequate documentation create operational chaos and compliance vulnerabilities.",
+    importance: "Surveyors check policies first. Without a solid structural foundation, every other compliance effort is built on shaky ground. This is often cited as a root cause in survey deficiencies.",
+  },
+  compliance: {
+    problem: "Expired certifications, late MUI reporting, incomplete background checks, and billing documentation gaps put your agency's license and revenue at direct risk.",
+    importance: "Compliance failures can result in immediate sanctions, recoupment of funds, and even license revocation. These issues directly threaten your ability to serve individuals.",
+  },
+  accountability: {
+    problem: "Missing supervision logs, incomplete training records, and lack of performance documentation make it impossible to demonstrate staff competency.",
+    importance: "Staff accountability is heavily scrutinized during surveys. Without documentation, you cannot prove your team is qualified to provide services—even if they are.",
+  },
+  leadership: {
+    problem: "No succession planning, unclear vision, and poor communication structures leave your agency vulnerable when key personnel leave.",
+    importance: "Leadership stability directly impacts service quality and staff retention. Agencies without leadership development struggle to grow and often face higher turnover.",
+  },
+  excellence: {
+    problem: "ISP goals not tracked, quality improvement processes absent, and individual outcomes not measured mean you cannot demonstrate the value of your services.",
+    importance: "Person-centered outcomes are the heart of what you do. Without measuring and improving them, you risk providing services that don't actually benefit individuals.",
+  },
+};
+
 export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportProps) {
-  const generatePDF = () => {
+  const generateHTMLContent = () => {
     const formattedDate = snapshotDate 
       ? new Date(snapshotDate).toLocaleDateString("en-US", {
           year: "numeric",
@@ -43,44 +74,97 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
     const yellowCount = Object.values(results).filter(s => s === "yellow").length;
     const redCount = Object.values(results).filter(s => s === "red").length;
 
+    // Find most critical issue
+    const criticalDomains = domains.filter(d => results[d.id] === "red");
+    const mostCriticalDomain = criticalDomains.length > 0 ? criticalDomains[0] : null;
+
     const domainSections = domains.map(domain => {
       const status = results[domain.id] || "red";
       const recommendation = getRecommendation(domain.id, status);
       const checklist = getChecklistByStatus(domain.id, status);
+      const problems = domainProblems[domain.id];
+      
+      const showProblemSection = status === "yellow" || status === "red";
       
       return `
         <div class="domain-card ${status}">
           <div class="domain-header">
             <div class="domain-title">
               <h3>${domain.title}</h3>
-              <span class="scale-key">${domain.scaleKey}</span>
+              <span class="scale-key">${domain.scaleKey} in SCALE</span>
             </div>
             <span class="status-badge ${status}">${statusLabels[status]}</span>
           </div>
           <p class="domain-description">${domain.description}</p>
           
+          ${showProblemSection ? `
+            <div class="problem-section">
+              <div class="problem-box">
+                <h4>⚠️ The Problem</h4>
+                <p>${problems.problem}</p>
+              </div>
+              <div class="importance-box">
+                <h4>💡 Why This Matters</h4>
+                <p>${problems.importance}</p>
+              </div>
+            </div>
+          ` : ''}
+          
           <div class="recommendation">
-            <h4>Recommendation:</h4>
+            <h4>📋 Recommendation</h4>
             <p>${recommendation}</p>
           </div>
           
           <div class="checklist">
-            <h4>Action Items:</h4>
-            <ul>
-              ${checklist.map(item => `
-                <li class="priority-${item.priority}">
-                  <span class="priority">[${item.priority.toUpperCase()}]</span>
-                  ${item.text}
-                  ${item.oacReference ? `<span class="reference">(${item.oacReference})</span>` : ''}
-                </li>
-              `).join('')}
-            </ul>
+            <h4>✅ Action Items Checklist</h4>
+            <table class="checklist-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Action Item</th>
+                  <th>Timeline</th>
+                  <th>Reference</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${checklist.map(item => {
+                  const priority = priorityLabels[item.priority];
+                  return `
+                    <tr class="priority-${item.priority}">
+                      <td>
+                        <span class="priority-badge" style="background: ${priority.bgColor}; color: ${priority.color};">
+                          ${priority.label}
+                        </span>
+                      </td>
+                      <td>${item.text}</td>
+                      <td class="timeline">${priority.timeline}</td>
+                      <td class="reference">${item.oacReference || '—'}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="how-to-fix">
+            <h4>🔧 How to Fix This</h4>
+            <p>
+              ${status === "red" 
+                ? "This area requires immediate professional attention. Our compliance experts can help you develop a remediation plan that addresses these gaps before your next survey."
+                : status === "yellow"
+                  ? "These issues can be addressed with focused effort. Our team can provide templates, checklists, and guidance to get you back on track quickly."
+                  : "Maintain your success with periodic reviews. Our experts can help you optimize and document your processes for continued compliance."
+              }
+            </p>
+            <p class="cta-inline">
+              <strong>→ Contact us for a FREE consultation to discuss your ${domain.title} challenges.</strong>
+            </p>
           </div>
         </div>
       `;
     }).join('');
 
-    const htmlContent = `
+    return `
       <!DOCTYPE html>
       <html>
       <head>
@@ -96,18 +180,26 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             color: #1f2937;
             line-height: 1.5;
             padding: 40px;
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
+            background: #fff;
           }
           .header {
             text-align: center;
             margin-bottom: 30px;
             padding-bottom: 20px;
-            border-bottom: 3px solid #2563eb;
+            border-bottom: 3px solid #1a365d;
           }
           .header h1 {
-            color: #2563eb;
+            color: #1a365d;
             font-size: 28px;
+            margin-bottom: 4px;
+          }
+          .header .subtitle {
+            color: #d69e2e;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
             margin-bottom: 8px;
           }
           .header p {
@@ -118,7 +210,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             display: flex;
             justify-content: center;
             gap: 30px;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             padding: 20px;
             background: #f8fafc;
             border-radius: 8px;
@@ -140,12 +232,42 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             font-weight: 600;
             font-size: 14px;
           }
+          .critical-alert {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border: 2px solid #ef4444;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+          }
+          .critical-alert h3 {
+            color: #dc2626;
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          }
+          .critical-alert p {
+            font-size: 14px;
+            color: #1f2937;
+            margin-bottom: 12px;
+          }
+          .critical-alert .cta-button {
+            display: inline-block;
+            background: #dc2626;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+          }
           .disclaimer {
             background: #fef3c7;
             border: 1px solid #f59e0b;
             border-radius: 8px;
             padding: 15px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             font-size: 13px;
           }
           .disclaimer strong {
@@ -156,7 +278,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             border: 1px solid #e5e7eb;
             border-radius: 8px;
             padding: 20px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             page-break-inside: avoid;
           }
           .domain-card.green {
@@ -180,8 +302,8 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             margin-bottom: 2px;
           }
           .scale-key {
-            font-size: 12px;
-            color: #f59e0b;
+            font-size: 11px;
+            color: #d69e2e;
             font-weight: 600;
             text-transform: uppercase;
           }
@@ -200,64 +322,115 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             font-size: 13px;
             margin-bottom: 15px;
           }
+          .problem-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+          }
+          .problem-box, .importance-box {
+            padding: 12px;
+            border-radius: 6px;
+          }
+          .problem-box {
+            background: #fef2f2;
+            border-left: 3px solid #ef4444;
+          }
+          .importance-box {
+            background: #fef3c7;
+            border-left: 3px solid #f59e0b;
+          }
+          .problem-box h4, .importance-box h4 {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #374151;
+          }
+          .problem-box p, .importance-box p {
+            font-size: 12px;
+            color: #4b5563;
+          }
           .recommendation {
             background: #f0f9ff;
             border-radius: 6px;
             padding: 12px;
             margin-bottom: 15px;
+            border-left: 3px solid #3b82f6;
           }
           .recommendation h4 {
-            font-size: 13px;
-            color: #2563eb;
+            font-size: 12px;
+            color: #1d4ed8;
+            font-weight: 700;
             margin-bottom: 5px;
           }
           .recommendation p {
             font-size: 13px;
             color: #1f2937;
           }
+          .checklist {
+            margin-bottom: 15px;
+          }
           .checklist h4 {
             font-size: 13px;
             color: #374151;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            font-weight: 700;
           }
-          .checklist ul {
-            list-style: none;
-            padding: 0;
+          .checklist-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
           }
-          .checklist li {
-            font-size: 12px;
-            padding: 6px 0;
+          .checklist-table th {
+            background: #f8fafc;
+            padding: 8px;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            border-bottom: 2px solid #e5e7eb;
+          }
+          .checklist-table td {
+            padding: 8px;
             border-bottom: 1px solid #f3f4f6;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            align-items: baseline;
+            vertical-align: top;
           }
-          .checklist li:last-child {
-            border-bottom: none;
-          }
-          .priority {
+          .priority-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
             font-size: 10px;
             font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 3px;
           }
-          .priority-critical .priority {
-            background: #fef2f2;
-            color: ${statusColors.red};
-          }
-          .priority-high .priority {
-            background: #fef3c7;
-            color: #d97706;
-          }
-          .priority-medium .priority {
-            background: #f0f9ff;
-            color: #2563eb;
+          .timeline {
+            font-size: 10px;
+            color: #6b7280;
+            white-space: nowrap;
           }
           .reference {
             font-size: 10px;
             color: #9ca3af;
             font-style: italic;
+          }
+          .how-to-fix {
+            background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+            border-radius: 6px;
+            padding: 12px;
+            border-left: 3px solid #22c55e;
+          }
+          .how-to-fix h4 {
+            font-size: 12px;
+            color: #16a34a;
+            font-weight: 700;
+            margin-bottom: 6px;
+          }
+          .how-to-fix p {
+            font-size: 12px;
+            color: #374151;
+            margin-bottom: 8px;
+          }
+          .cta-inline {
+            color: #1a365d;
+            font-size: 12px;
           }
           .footer {
             margin-top: 40px;
@@ -266,8 +439,8 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             text-align: center;
           }
           .footer h3 {
-            color: #2563eb;
-            font-size: 16px;
+            color: #1a365d;
+            font-size: 18px;
             margin-bottom: 10px;
           }
           .footer p {
@@ -276,24 +449,48 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             margin-bottom: 15px;
           }
           .cta-box {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            background: linear-gradient(135deg, #1a365d, #2d4a7c);
             color: white;
-            padding: 20px;
+            padding: 25px;
             border-radius: 8px;
             margin-top: 20px;
           }
           .cta-box h4 {
-            font-size: 16px;
-            margin-bottom: 8px;
+            font-size: 18px;
+            margin-bottom: 10px;
           }
           .cta-box p {
-            font-size: 13px;
+            font-size: 14px;
             opacity: 0.9;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
+          }
+          .cta-box .benefits {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+          }
+          .cta-box .benefit {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
           }
           .cta-box a {
-            color: #fbbf24;
-            font-weight: 600;
+            display: inline-block;
+            background: #d69e2e;
+            color: #1a365d;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+          }
+          .cta-box .contact-info {
+            margin-top: 15px;
+            font-size: 13px;
+            opacity: 0.9;
           }
           @media print {
             body {
@@ -302,12 +499,16 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             .domain-card {
               break-inside: avoid;
             }
+            .cta-box a {
+              color: #1a365d !important;
+            }
           }
         </style>
       </head>
       <body>
         <div class="header">
-          <h1>Compliance Snapshot Results</h1>
+          <h1>Compliance Snapshot Report</h1>
+          <div class="subtitle">FOCUSED DRIVEN COMPLIANCE ADVISORS</div>
           <p>Generated on ${formattedDate}</p>
         </div>
 
@@ -326,6 +527,15 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
           </div>
         </div>
 
+        ${mostCriticalDomain ? `
+          <div class="critical-alert">
+            <h3>🚨 Most Critical Issue Identified: ${mostCriticalDomain.title}</h3>
+            <p>${domainProblems[mostCriticalDomain.id].problem}</p>
+            <p><strong>Recommended Action:</strong> Schedule a FREE consultation with our compliance experts to develop a remediation plan before this becomes a survey finding.</p>
+            <a href="https://focusdrivencompliance.com/consultation" class="cta-button">Request Free Consultation →</a>
+          </div>
+        ` : ''}
+
         <div class="disclaimer">
           <strong>Important:</strong> This is not a formal review or audit. It is a conversation starter 
           so you can decide your next best move. Use it to guide discussions with your team and compliance advisors.
@@ -334,19 +544,43 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
         ${domainSections}
 
         <div class="footer">
-          <h3>Ready to Take Action?</h3>
-          <p>Your compliance journey doesn't stop here. Let us help you turn these insights into results.</p>
+          <h3>Ready to Turn These Insights Into Action?</h3>
+          <p>Our compliance experts specialize in helping Ohio DODD agencies close gaps and build sustainable compliance systems.</p>
           
           <div class="cta-box">
-            <h4>Talk With Focused Driven Compliance Advisors</h4>
-            <p>Get expert guidance on closing your compliance gaps. Schedule a no-pressure strategy call to discuss your snapshot results.</p>
-            <a href="https://focuseddrivencompliance.com" target="_blank">Visit focuseddrivencompliance.com</a>
+            <h4>🎯 FREE Compliance Consultation</h4>
+            <p>Let us analyze your most critical issues and provide a customized action plan—no obligation.</p>
+            <div class="benefits">
+              <span class="benefit">✓ Review your snapshot results</span>
+              <span class="benefit">✓ Identify quick wins</span>
+              <span class="benefit">✓ Prioritize your action items</span>
+              <span class="benefit">✓ Get expert recommendations</span>
+            </div>
+            <a href="https://focusdrivencompliance.com/consultation" target="_blank">Schedule Your Free Consultation</a>
+            <div class="contact-info">
+              <p>📧 info@focusdrivencompliance.com | 🌐 www.focusdrivencompliance.com</p>
+            </div>
           </div>
         </div>
       </body>
       </html>
     `;
+  };
 
+  const handleView = () => {
+    const htmlContent = generateHTMLContent();
+    const viewWindow = window.open('', '_blank');
+    if (viewWindow) {
+      viewWindow.document.write(htmlContent);
+      viewWindow.document.close();
+      toast.success("Report opened in new tab!");
+    } else {
+      toast.error("Please allow popups to view your report");
+    }
+  };
+
+  const handlePrint = () => {
+    const htmlContent = generateHTMLContent();
     const printWindow = window.open('', '_blank');
     if (printWindow) {
       printWindow.document.write(htmlContent);
@@ -362,9 +596,15 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
   };
 
   return (
-    <Button onClick={generatePDF} variant="outline" className="gap-2">
-      <Printer className="h-4 w-4" />
-      Print Results
-    </Button>
+    <div className="flex gap-2">
+      <Button onClick={handleView} variant="outline" className="gap-2">
+        <Eye className="h-4 w-4" />
+        View PDF Report
+      </Button>
+      <Button onClick={handlePrint} variant="default" className="gap-2">
+        <Printer className="h-4 w-4" />
+        Print Report
+      </Button>
+    </div>
   );
 }
