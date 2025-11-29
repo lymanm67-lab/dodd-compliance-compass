@@ -529,18 +529,19 @@ export default function SitePrepPage() {
           )}>
             <CardContent className="py-8">
               {isAllComplete ? (
-                <div className="flex flex-col items-center text-center gap-4">
+                <div className="flex flex-col items-center text-center gap-6">
                   <div className="p-4 rounded-full bg-traffic-green/20">
                     <PartyPopper className="h-10 w-10 text-traffic-green" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-foreground">You're All Set!</h3>
                     <p className="text-muted-foreground mt-2 max-w-md mx-auto">
-                      All {stats.total} items are complete. You're well-prepared for your site visit. 
-                      Export your checklist or explore other tools to continue your compliance journey.
+                      All {stats.total} items are complete. You're well-prepared for your site visit.
                     </p>
                   </div>
-                  <div className="flex flex-col sm:flex-row gap-3 mt-2">
+                  
+                  {/* Export Actions */}
+                  <div className="flex flex-col sm:flex-row gap-3">
                     <SitePrepPDFExport states={itemStates} />
                     <Button asChild>
                       <Link to="/dashboard">
@@ -548,6 +549,39 @@ export default function SitePrepPage() {
                         <ArrowRight className="h-4 w-4 ml-2" />
                       </Link>
                     </Button>
+                  </div>
+
+                  {/* Next Steps */}
+                  <div className="w-full max-w-2xl pt-6 border-t border-border/50">
+                    <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-4">
+                      Recommended Next Steps
+                    </h4>
+                    <div className="grid sm:grid-cols-3 gap-3">
+                      <Link 
+                        to="/compliance-calendar" 
+                        className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                      >
+                        <CalendarDays className="h-5 w-5 text-primary mb-2" />
+                        <p className="font-medium text-foreground group-hover:text-primary transition-colors">Review Calendar</p>
+                        <p className="text-xs text-muted-foreground mt-1">Check upcoming compliance dates</p>
+                      </Link>
+                      <Link 
+                        to="/certifications" 
+                        className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                      >
+                        <Shield className="h-5 w-5 text-primary mb-2" />
+                        <p className="font-medium text-foreground group-hover:text-primary transition-colors">Check Certifications</p>
+                        <p className="text-xs text-muted-foreground mt-1">Verify staff credentials are current</p>
+                      </Link>
+                      <Link 
+                        to="/training" 
+                        className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                      >
+                        <Users className="h-5 w-5 text-primary mb-2" />
+                        <p className="font-medium text-foreground group-hover:text-primary transition-colors">Training Status</p>
+                        <p className="text-xs text-muted-foreground mt-1">Ensure all training is up to date</p>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               ) : (
