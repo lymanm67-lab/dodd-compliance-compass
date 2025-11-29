@@ -31,11 +31,14 @@ import {
   ChevronRight,
   Calendar,
   FileWarning,
+  CalendarPlus,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { format, parseISO } from "date-fns";
+import { format, parseISO, addDays } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useSiteVisitResults, VisitOutcome, SiteVisitResult } from "@/hooks/useSiteVisitResults";
+import { useComplianceEvents } from "@/hooks/useComplianceEvents";
+import { SuccessCertificate } from "@/components/SuccessCertificate";
 import confetti from "canvas-confetti";
 
 const outcomeConfig: Record<VisitOutcome, { label: string; icon: React.ElementType; color: string; bgColor: string }> = {
@@ -51,6 +54,7 @@ interface PostVisitResultsProps {
 
 export function PostVisitResults({ visitDate, onResultSaved }: PostVisitResultsProps) {
   const { results, loading, saving, saveResult, isLoggedIn } = useSiteVisitResults();
+  const { createEvent } = useComplianceEvents();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [formData, setFormData] = useState({
@@ -81,6 +85,20 @@ export function PostVisitResults({ visitDate, onResultSaved }: PostVisitResultsP
           spread: 70,
           origin: { y: 0.6 },
           colors: ["#22c55e", "#eab308", "#3b82f6"],
+        });
+      }
+
+      // Create calendar events for citations if follow-up is required
+      if (formData.outcome !== "passed" && formData.follow_up_required && formData.citations_count > 0) {
+        const pocDeadline = addDays(visitDate, 10); // Typical 10-day POC deadline
+        await createEvent({
+          title: `POC Due: ${formData.citations_count} Citation${formData.citations_count !== 1 ? "s" : ""} from Site Visit`,
+          description: `Plan of Correction deadline for citations received during ${format(visitDate, "MMM d, yyyy")} site visit.\n\nSurveyor Notes: ${formData.surveyor_notes || "None provided"}`,
+          event_type: "deadline",
+          event_date: pocDeadline.toISOString().split("T")[0],
+          reminder_days: 3,
+          related_entity_type: "site_visit_result",
+          related_entity_id: result.id,
         });
       }
 
@@ -140,14 +158,26 @@ export function PostVisitResults({ visitDate, onResultSaved }: PostVisitResultsP
                   </p>
                 )}
               </div>
-              {existingResult.outcome !== "passed" && (
-                <Button asChild>
-                  <Link to="/poc-helper">
-                    Create POC
-                    <ChevronRight className="h-4 w-4 ml-1" />
-                  </Link>
-                </Button>
-              )}
+              <div className="flex gap-2 flex-col sm:flex-row">
+                {existingResult.outcome === "passed" ? (
+                  <SuccessCertificate visitDate={existingResult.visit_date} />
+                ) : (
+                  <>
+                    <Button asChild>
+                      <Link to="/poc-helper">
+                        Create POC
+                        <ChevronRight className="h-4 w-4 ml-1" />
+                      </Link>
+                    </Button>
+                    <Button variant="outline" asChild>
+                      <Link to="/calendar">
+                        <CalendarPlus className="h-4 w-4 mr-2" />
+                        View Calendar
+                      </Link>
+                    </Button>
+                  </>
+                )}
+              </div>
             </div>
             {existingResult.surveyor_notes && (
               <div className="mt-4 p-3 bg-background/50 rounded-lg">
