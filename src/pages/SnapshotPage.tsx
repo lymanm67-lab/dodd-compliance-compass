@@ -6,6 +6,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,7 +17,7 @@ import {
   getRecommendation,
   TrafficLight 
 } from "@/complianceContent";
-import { 
+import {
   Building2, 
   Shield, 
   Users, 
@@ -34,7 +35,8 @@ import {
   FileText,
   DollarSign,
   Save,
-  Trash2
+  Trash2,
+  ClipboardCheck
 } from "lucide-react";
 import { toast } from "sonner";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
@@ -585,6 +587,34 @@ export default function SnapshotPage() {
               userEmail={qualifyingAnswers.email}
             />
 
+            {/* Primary Next Step CTA */}
+            <Card className="mb-6 border-2 border-traffic-green bg-gradient-to-r from-traffic-green/10 to-traffic-green/5">
+              <CardContent className="py-6">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-14 h-14 rounded-full bg-traffic-green/20 flex items-center justify-center">
+                      <ClipboardCheck className="h-7 w-7 text-traffic-green" />
+                    </div>
+                    <div className="text-center sm:text-left">
+                      <Badge className="bg-traffic-green text-white mb-2">Recommended Next Step</Badge>
+                      <h3 className="font-display font-bold text-lg text-foreground">
+                        Start Your Site Prep Checklist
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        Get audit-ready with our step-by-step preparation guide
+                      </p>
+                    </div>
+                  </div>
+                  <Button asChild size="lg" className="bg-traffic-green hover:bg-traffic-green/90 text-white whitespace-nowrap">
+                    <Link to="/site-prep">
+                      Start Site Prep
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* View Your Blueprint CTA */}
             <Card className="mb-8 border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-accent/5">
               <CardContent className="py-6">
@@ -597,7 +627,7 @@ export default function SnapshotPage() {
                       See specific strategies for improving your {redCount > 0 ? 'critical' : yellowCount > 0 ? 'yellow' : 'strong'} areas
                     </p>
                   </div>
-                  <Button asChild className="bg-primary hover:bg-primary/90 whitespace-nowrap">
+                  <Button asChild variant="outline" className="whitespace-nowrap">
                     <Link to={`/scale-effect-blueprint?${Object.entries(results).map(([k, v]) => `${k}=${v}`).join('&')}`}>
                       View Your Blueprint
                       <ArrowRight className="ml-2 h-4 w-4" />
