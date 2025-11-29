@@ -277,6 +277,30 @@ export default function SnapshotPage() {
             </CardContent>
           </Card>
 
+          {/* Completion Status Banner */}
+          {allDomainsComplete && (
+            <Card className="mb-6 bg-[hsl(var(--traffic-green))]/10 border-[hsl(var(--traffic-green))]/30">
+              <CardContent className="py-4">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="h-6 w-6 text-[hsl(var(--traffic-green))]" />
+                    <div>
+                      <p className="font-medium text-foreground">All questions answered!</p>
+                      <p className="text-sm text-muted-foreground">You're ready to see your compliance snapshot results.</p>
+                    </div>
+                  </div>
+                  <Button
+                    onClick={handleCalculate}
+                    className="bg-accent text-accent-foreground hover:bg-accent/90"
+                  >
+                    Calculate My Snapshot
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
           {/* Navigation */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex gap-2">
@@ -317,10 +341,18 @@ export default function SnapshotPage() {
             </div>
           </div>
 
-          {!allDomainsComplete && currentDomainIndex === domains.length - 1 && (
-            <p className="text-center text-sm text-muted-foreground mt-4">
-              Please answer all questions across all sections to calculate your snapshot.
-            </p>
+          {/* Remaining Questions Indicator */}
+          {!allDomainsComplete && (
+            <Card className="mt-6 bg-muted/50">
+              <CardContent className="py-4">
+                <div className="flex items-center gap-3">
+                  <AlertCircle className="h-5 w-5 text-muted-foreground" />
+                  <p className="text-sm text-muted-foreground">
+                    <strong className="text-foreground">{totalQuestions - answeredQuestions} questions remaining</strong> — Answer all questions across all 5 sections to calculate your snapshot.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
           )}
         </div>
       </main>
