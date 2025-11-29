@@ -398,6 +398,45 @@ export default function ResourcesPage() {
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Compliance Video Playlist */}
+              <Card className="mt-6">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <GraduationCap className="h-5 w-5 text-primary" />
+                    DODD Compliance Training Playlist
+                  </CardTitle>
+                  <CardDescription>
+                    Quick training videos covering key compliance topics
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="aspect-video rounded-lg overflow-hidden bg-muted">
+                    <iframe
+                      src="https://www.youtube.com/embed/videoseries?list=PLLJ-NqFs_FU5ZVIxLxcS5yo5YNNI9oFQU"
+                      title="DODD Compliance Training Playlist"
+                      className="w-full h-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                  <div className="mt-4 flex items-center justify-between">
+                    <p className="text-sm text-muted-foreground">
+                      A curated collection of compliance training videos
+                    </p>
+                    <Button asChild variant="outline" size="sm">
+                      <a 
+                        href="https://www.youtube.com/watch?v=LZ4v_iL-MT8&list=PLLJ-NqFs_FU5ZVIxLxcS5yo5YNNI9oFQU" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                      >
+                        View Full Playlist
+                        <ExternalLink className="h-3 w-3 ml-2" />
+                      </a>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
 
             {/* Checklists Tab */}

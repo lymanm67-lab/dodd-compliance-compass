@@ -25,6 +25,8 @@ import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { FeatureGate } from "@/components/FeatureGate";
+import { GenericPOCTemplate } from "@/components/GenericPOCTemplate";
 import {
   AlertCircle,
   Plus,
@@ -308,16 +310,26 @@ ${poc.verificationMethod}
                 Create and manage Plans of Correction
               </p>
             </div>
-            <Button onClick={() => { resetForm(); setShowCreate(true); }} className="bg-gold text-navy hover:bg-gold/90">
-              <Plus className="h-4 w-4 mr-2" />
-              New POC
-            </Button>
           </div>
 
-          {/* Risk Framing Note */}
-          <Card className="mb-6 bg-navy/5 border-navy/20">
-            <CardContent className="py-4">
-              <p className="text-sm text-muted-foreground">
+          {/* Generic Template for All Users */}
+          <GenericPOCTemplate />
+
+          {/* Full POC Builder - Gated for Agency+ */}
+          <FeatureGate feature="poc_helper" showUpgradePrompt={false}>
+            <div className="mt-8">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-xl font-semibold">Your Plans of Correction</h2>
+                <Button onClick={() => { resetForm(); setShowCreate(true); }} className="bg-gold text-navy hover:bg-gold/90">
+                  <Plus className="h-4 w-4 mr-2" />
+                  New POC
+                </Button>
+              </div>
+
+              {/* Risk Framing Note */}
+              <Card className="mb-6 bg-navy/5 border-navy/20">
+                <CardContent className="py-4">
+                  <p className="text-sm text-muted-foreground">
                 <strong className="text-foreground">Turn citations into improvements:</strong> A well-written POC 
                 doesn't just satisfy DODD — it prevents the same issue from happening again. Use this tool to 
                 create thorough, professional plans with language that works.
@@ -379,6 +391,9 @@ ${poc.verificationMethod}
               </CardContent>
             </Card>
           )}
+
+            </div>
+          </FeatureGate>
 
           {/* Create/Edit Dialog */}
           <Dialog open={showCreate} onOpenChange={(open) => { setShowCreate(open); if (!open) resetForm(); }}>

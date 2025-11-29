@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/table";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ConsultingClientAdmin } from "@/components/ConsultingClientAdmin";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
@@ -497,6 +498,9 @@ export default function AdminPage() {
               )}
             </CardContent>
           </Card>
+
+          {/* Consulting Clients Section */}
+          <ConsultingClientAdmin />
         </div>
       </main>
 
