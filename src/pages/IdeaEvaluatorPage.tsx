@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -109,6 +109,15 @@ export default function IdeaEvaluatorPage() {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<EvaluationResult | null>(null);
+  const [ideaName, setIdeaName] = useState("");
+  const [savedIdeas, setSavedIdeas] = useState<Array<{
+    id: string;
+    name: string;
+    category: string;
+    result: EvaluationResult | null;
+    date: string;
+  }>>([]);
+  const [showSavedIdeas, setShowSavedIdeas] = useState(false);
   
   const [formData, setFormData] = useState({
     ideaCategory: "",
@@ -120,6 +129,18 @@ export default function IdeaEvaluatorPage() {
     timeline: "",
     biggestFear: "",
   });
+
+  // Load saved ideas from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem("evaluatedIdeas");
+    if (saved) {
+      try {
+        setSavedIdeas(JSON.parse(saved));
+      } catch (e) {
+        console.error("Error loading saved ideas:", e);
+      }
+    }
+  }, []);
 
   const totalSteps = 2;
   const progressPercent = step === 1 ? 50 : 100;
@@ -253,7 +274,7 @@ export default function IdeaEvaluatorPage() {
                   <Lightbulb className="h-10 w-10 text-accent-foreground" />
                 </div>
                 <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
-                  FDCA Compliance Idea Checker
+                  Compliance Compass Idea Checker
                 </h1>
                 <p className="text-muted-foreground max-w-xl mx-auto text-lg">
                   In 5-7 questions, find out if your next idea is smart, compliant, and sustainable—or if it&apos;s a citation waiting to happen.

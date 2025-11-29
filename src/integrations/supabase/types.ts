@@ -282,6 +282,45 @@ export type Database = {
         }
         Relationships: []
       }
+      evaluated_ideas: {
+        Row: {
+          created_at: string
+          description: string
+          form_data: Json
+          id: string
+          idea_category: string
+          idea_name: string
+          result: Json | null
+          status: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          form_data?: Json
+          id?: string
+          idea_category: string
+          idea_name: string
+          result?: Json | null
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          form_data?: Json
+          id?: string
+          idea_category?: string
+          idea_name?: string
+          result?: Json | null
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       iwill_commitments: {
         Row: {
           created_at: string
@@ -478,6 +517,42 @@ export type Database = {
           next_review_date?: string | null
           notes?: string | null
           review_type?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      site_prep_progress: {
+        Row: {
+          assigned_to: string | null
+          created_at: string
+          due_date: string | null
+          id: string
+          item_id: string
+          notes: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          item_id: string
+          notes?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          assigned_to?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          item_id?: string
+          notes?: string | null
+          status?: string
           updated_at?: string
           user_id?: string
         }
