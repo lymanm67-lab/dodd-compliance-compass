@@ -168,6 +168,36 @@ export type Database = {
         }
         Relationships: []
       }
+      consultation_analytics: {
+        Row: {
+          budget_range: string | null
+          created_at: string
+          id: string
+          primary_need: string | null
+          state: string | null
+          timeline: string | null
+          worked_with_consultant: string | null
+        }
+        Insert: {
+          budget_range?: string | null
+          created_at?: string
+          id?: string
+          primary_need?: string | null
+          state?: string | null
+          timeline?: string | null
+          worked_with_consultant?: string | null
+        }
+        Update: {
+          budget_range?: string | null
+          created_at?: string
+          id?: string
+          primary_need?: string | null
+          state?: string | null
+          timeline?: string | null
+          worked_with_consultant?: string | null
+        }
+        Relationships: []
+      }
       documents: {
         Row: {
           category: string

@@ -85,6 +85,10 @@ const consultationSchema = z.object({
     .string()
     .optional()
     .or(z.literal("")),
+  budgetRange: z
+    .string()
+    .optional()
+    .or(z.literal("")),
   message: z
     .string()
     .max(5000, "Message must be less than 5000 characters")
@@ -119,6 +123,15 @@ const timelineOptions = [
   { value: "not-sure", label: "Not sure yet - need guidance first" },
 ];
 
+const budgetRanges = [
+  { value: "under-1k", label: "Under $1,000", description: "Basic consultation or single-topic training" },
+  { value: "1k-3k", label: "$1,000 - $3,000", description: "Targeted support or short-term engagement" },
+  { value: "3k-5k", label: "$3,000 - $5,000", description: "Comprehensive assessment or multi-week project" },
+  { value: "5k-10k", label: "$5,000 - $10,000", description: "Extended partnership or survey preparation" },
+  { value: "10k-plus", label: "$10,000+", description: "Full-service compliance transformation" },
+  { value: "discuss", label: "Prefer to discuss", description: "Let's talk about what fits your needs" },
+];
+
 const ohioStates = [
   "Ohio",
   "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", 
@@ -147,19 +160,40 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
       primaryNeed: "",
       workedWithConsultant: "",
       timeline: "",
+      budgetRange: "",
       message: "",
     },
   });
+
+  // Track analytics when form is submitted
+  const trackAnalytics = async (data: ConsultationFormData) => {
+    try {
+      await supabase.from('consultation_analytics').insert({
+        primary_need: data.primaryNeed,
+        budget_range: data.budgetRange,
+        timeline: data.timeline,
+        worked_with_consultant: data.workedWithConsultant,
+        state: data.state,
+      });
+    } catch (error) {
+      console.error('Analytics tracking error:', error);
+      // Don't fail the form submission if analytics fails
+    }
+  };
 
   const onSubmit = async (data: ConsultationFormData) => {
     setIsSubmitting(true);
 
     try {
+      // Track analytics first (non-blocking)
+      trackAnalytics(data);
+      
       const { error } = await supabase.functions.invoke("consultation-request", {
         body: {
           ...data,
           primaryNeed: primaryNeeds.find(n => n.value === data.primaryNeed)?.label || data.primaryNeed,
           timeline: timelineOptions.find(t => t.value === data.timeline)?.label || data.timeline,
+          budgetRange: budgetRanges.find(b => b.value === data.budgetRange)?.label || data.budgetRange,
         },
       });
 
@@ -437,6 +471,38 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                     </Select>
                     <p className="text-xs text-muted-foreground mt-1">
                       This helps us tailor our recommendations to your situation.
+                    </p>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {/* Budget Range */}
+              <FormField
+                control={form.control}
+                name="budgetRange"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>What investment level feels right for your needs?</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="bg-background">
+                          <SelectValue placeholder="Select a range" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent className="bg-background z-50">
+                        {budgetRanges.map((option) => (
+                          <SelectItem key={option.value} value={option.value}>
+                            <div className="flex flex-col">
+                              <span>{option.label}</span>
+                              <span className="text-xs text-muted-foreground">{option.description}</span>
+                            </div>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      This helps us recommend the right services. No pressure - we'll work with any budget.
                     </p>
                     <FormMessage />
                   </FormItem>
