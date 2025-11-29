@@ -1,11 +1,13 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Star, Quote, Twitter, Facebook, Linkedin, Link2, CheckCircle, MessageSquare } from "lucide-react";
+import { Star, Quote, Twitter, Facebook, Linkedin, Link2, CheckCircle, MessageSquare, ArrowRight } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const testimonials = [
   {
+    id: "maria-johnson",
     name: "Maria Johnson",
     role: "Agency Owner",
     agency: "Sunrise Care Services",
@@ -16,6 +18,7 @@ const testimonials = [
     result: "Zero citations on annual survey"
   },
   {
+    id: "david-chen",
     name: "David Chen",
     role: "Director of Operations",
     agency: "Community Living Partners",
@@ -26,6 +29,7 @@ const testimonials = [
     result: "10+ hours saved weekly"
   },
   {
+    id: "patricia-williams",
     name: "Patricia Williams",
     role: "HR Lead & QIDP",
     agency: "Helping Hands Agency",
@@ -36,6 +40,7 @@ const testimonials = [
     result: "100% audit readiness"
   },
   {
+    id: "robert-martinez",
     name: "Robert Martinez",
     role: "DOO",
     agency: "Premier Support Services",
@@ -194,9 +199,17 @@ export function TestimonialsSection() {
                   
                   {testimonial.result && (
                     <div className="mt-4 pt-4 border-t border-border">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-medium text-muted-foreground">Result:</span>
-                        <span className="text-sm font-semibold text-primary">{testimonial.result}</span>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-medium text-muted-foreground">Result:</span>
+                          <span className="text-sm font-semibold text-primary">{testimonial.result}</span>
+                        </div>
+                        <Button variant="link" asChild className="p-0 h-auto text-xs">
+                          <Link to={`/case-study/${testimonial.id}`}>
+                            Read Case Study
+                            <ArrowRight className="ml-1 h-3 w-3" />
+                          </Link>
+                        </Button>
                       </div>
                     </div>
                   )}
