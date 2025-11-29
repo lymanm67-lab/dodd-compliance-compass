@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ClipboardCheck, Download, Users, AlertTriangle, CheckCircle2, XCircle, FileText, Printer } from "lucide-react";
+import { ClipboardCheck, Download, Users, AlertTriangle, CheckCircle2, XCircle, FileText, Printer, Share2, Mail, Copy } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 interface ScoringCategory {
@@ -170,6 +170,42 @@ export default function PeerReviewScoringSheet() {
     
     toast({ title: "Saved!", description: "Peer review saved to your device" });
   };
+
+  const generateShareText = () => {
+    const failedItems = scoringCategories
+      .flatMap(cat => cat.items)
+      .filter(item => scores[item.id]?.status === "fail")
+      .map(item => `- ${item.description}${item.critical ? " (CRITICAL)" : ""}${scores[item.id]?.notes ? `: ${scores[item.id].notes}` : ""}`);
+
+    return `PEER REVIEW RESULTS
+Date: ${reviewDate}
+Location: ${locationName}
+Reviewer: ${reviewerName}
+
+SUMMARY:
+✓ Passed: ${stats.passed}
+✗ Failed: ${stats.failed}
+⚠ Critical Issues: ${stats.criticalFailed}
+Pass Rate: ${stats.percentage}%
+
+${failedItems.length > 0 ? `ITEMS NEEDING ATTENTION:\n${failedItems.join("\n")}` : "All items passed!"}
+
+${generalNotes ? `NOTES:\n${generalNotes}` : ""}`;
+  };
+
+  const handleCopyToClipboard = () => {
+    navigator.clipboard.writeText(generateShareText());
+    toast({ title: "Copied!", description: "Review results copied to clipboard" });
+  };
+
+  const handleEmailShare = () => {
+    const subject = encodeURIComponent(`Peer Review Results - ${locationName} - ${reviewDate}`);
+    const body = encodeURIComponent(generateShareText());
+    window.open(`mailto:?subject=${subject}&body=${body}`);
+    toast({ title: "Email opened", description: "Share the review via email" });
+  };
+
+  const [showShareOptions, setShowShareOptions] = useState(false);
 
   return (
     <Dialog>
@@ -351,6 +387,38 @@ export default function PeerReviewScoringSheet() {
                 <Download className="h-4 w-4" />
                 Export JSON
               </Button>
+              <div className="relative">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowShareOptions(!showShareOptions)} 
+                  className="gap-2"
+                >
+                  <Share2 className="h-4 w-4" />
+                  Share
+                </Button>
+                {showShareOptions && (
+                  <div className="absolute bottom-full right-0 mb-2 bg-popover border rounded-lg shadow-lg p-2 min-w-[160px] z-50">
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={handleEmailShare}
+                      className="w-full justify-start gap-2"
+                    >
+                      <Mail className="h-4 w-4" />
+                      Email Results
+                    </Button>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={handleCopyToClipboard}
+                      className="w-full justify-start gap-2"
+                    >
+                      <Copy className="h-4 w-4" />
+                      Copy to Clipboard
+                    </Button>
+                  </div>
+                )}
+              </div>
               <Button onClick={handleSaveToLocal} className="gap-2">
                 <FileText className="h-4 w-4" />
                 Save Review
