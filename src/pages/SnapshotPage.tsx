@@ -124,7 +124,7 @@ export default function SnapshotPage() {
     localStorage.setItem("snapshotDate", new Date().toISOString());
     
     toast.success("Snapshot calculated! Redirecting to your dashboard...");
-    navigate("/dashboard");
+    navigate("/");
   };
 
   const Icon = iconMap[currentDomain.scaleKey] || Building2;

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { AIAssistant } from "@/components/AIAssistant";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { ReviewCountdown } from "@/components/ReviewCountdown";
+import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
@@ -19,6 +20,11 @@ import {
   sampleStaff,
   trainingRequirements,
 } from "@/complianceModels";
+import {
+  domains,
+  getRecommendation,
+  TrafficLight,
+} from "@/complianceContent";
 import {
   ClipboardCheck,
   GraduationCap,
@@ -31,14 +37,81 @@ import {
   Calendar,
   Users,
   TrendingUp,
+  Building2,
+  Shield,
+  Crown,
+  Star,
+  Printer,
+  RotateCcw,
 } from "lucide-react";
 import { format, differenceInDays, isPast, parseISO } from "date-fns";
+
+const iconMap: Record<string, React.ElementType> = {
+  Structure: Building2,
+  Compliance: Shield,
+  Accountability: Users,
+  Leadership: Crown,
+  Excellence: Star,
+};
+
+const statusConfig = {
+  green: {
+    label: "On Track",
+    bgClass: "bg-[hsl(var(--traffic-green))]/10",
+    textClass: "text-[hsl(var(--traffic-green))]",
+    borderClass: "border-[hsl(var(--traffic-green))]/30",
+    badgeClass: "bg-[hsl(var(--traffic-green))] text-white",
+  },
+  yellow: {
+    label: "Needs Attention",
+    bgClass: "bg-[hsl(var(--traffic-yellow))]/10",
+    textClass: "text-[hsl(var(--traffic-yellow))]",
+    borderClass: "border-[hsl(var(--traffic-yellow))]/30",
+    badgeClass: "bg-[hsl(var(--traffic-yellow))] text-foreground",
+  },
+  red: {
+    label: "Action Required",
+    bgClass: "bg-[hsl(var(--traffic-red))]/10",
+    textClass: "text-[hsl(var(--traffic-red))]",
+    borderClass: "border-[hsl(var(--traffic-red))]/30",
+    badgeClass: "bg-[hsl(var(--traffic-red))] text-white",
+  },
+};
+
+type ResultsMap = Record<string, TrafficLight>;
 
 export default function CommandDashboard() {
   const [sitePrepStates] = useLocalStorage<SitePrepItemState[]>("sitePrepStates", []);
   const [trainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
   const [logs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
   const [customStaff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
+  
+  // Snapshot results from localStorage
+  const [snapshotResults, setSnapshotResults] = useState<ResultsMap | null>(null);
+  const [snapshotDate, setSnapshotDate] = useState<string | null>(null);
+  
+  useEffect(() => {
+    const savedResults = localStorage.getItem("complianceResults");
+    const savedDate = localStorage.getItem("snapshotDate");
+    if (savedResults) {
+      setSnapshotResults(JSON.parse(savedResults));
+    }
+    if (savedDate) {
+      setSnapshotDate(savedDate);
+    }
+  }, []);
+  
+  const clearSnapshot = () => {
+    localStorage.removeItem("complianceResults");
+    localStorage.removeItem("complianceAnswers");
+    localStorage.removeItem("snapshotDate");
+    setSnapshotResults(null);
+    setSnapshotDate(null);
+  };
+  
+  const formattedSnapshotDate = snapshotDate 
+    ? format(parseISO(snapshotDate), "MMMM d, yyyy")
+    : null;
 
   // Calculate site prep progress
   const sitePrepStats = useMemo(() => {
@@ -161,8 +234,70 @@ export default function CommandDashboard() {
                   </p>
                 </div>
               </div>
-            </CardContent>
+          </CardContent>
           </Card>
+
+          {/* Snapshot Results Section */}
+          {snapshotResults && (
+            <Card className="mb-6 border-2 border-accent/30">
+              <CardHeader className="pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <CardTitle className="text-xl flex items-center gap-2">
+                      <Shield className="h-5 w-5 text-accent" />
+                      Your Compliance Snapshot
+                    </CardTitle>
+                    {formattedSnapshotDate && (
+                      <p className="text-sm text-muted-foreground mt-1">
+                        Taken on {formattedSnapshotDate}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex gap-2">
+                    <SnapshotPDFExport results={snapshotResults} snapshotDate={snapshotDate} />
+                    <Button variant="outline" size="sm" asChild>
+                      <Link to="/snapshot">
+                        <RotateCcw className="h-4 w-4 mr-2" />
+                        Retake
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
+                  {domains.map(domain => {
+                    const status = snapshotResults[domain.id] || "red";
+                    const config = statusConfig[status];
+                    const Icon = iconMap[domain.scaleKey] || Building2;
+                    
+                    return (
+                      <div 
+                        key={domain.id}
+                        className={cn(
+                          "p-3 rounded-lg border",
+                          config.bgClass,
+                          config.borderClass
+                        )}
+                      >
+                        <div className="flex items-center gap-2 mb-2">
+                          <Icon className={cn("h-4 w-4", config.textClass)} />
+                          <span className="font-medium text-sm">{domain.scaleKey}</span>
+                        </div>
+                        <Badge className={config.badgeClass}>
+                          {config.label}
+                        </Badge>
+                      </div>
+                    );
+                  })}
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  <AlertTriangle className="h-4 w-4 inline mr-1" />
+                  This is a conversation starter, not a formal audit. Use it to guide discussions with your team.
+                </p>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Quick Actions */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
