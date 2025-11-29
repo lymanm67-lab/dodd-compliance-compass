@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -25,7 +25,11 @@ import {
   ArrowRight,
   RotateCcw,
   Download,
-  Home
+  Home,
+  Phone,
+  Mail,
+  FileText,
+  DollarSign
 } from "lucide-react";
 import { toast } from "sonner";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
@@ -41,11 +45,50 @@ const iconMap: Record<string, React.ElementType> = {
 
 type AnswerMap = Record<string, TrafficLight>;
 
+interface QualifyingAnswers {
+  workedWithConsultant: "yes" | "no" | null;
+  budgetTier: string | null;
+}
+
+const budgetTiers = [
+  {
+    id: "tier-1",
+    range: "$500 - $1,000",
+    title: "Compliance Quick Start",
+    description: "Basic compliance review, gap identification, and prioritized action checklist. Ideal for agencies seeking initial guidance."
+  },
+  {
+    id: "tier-2",
+    range: "$1,000 - $2,500",
+    title: "Guided Improvement Plan",
+    description: "Comprehensive assessment, customized improvement roadmap, template documents, and 2 coaching sessions. Perfect for targeted improvements."
+  },
+  {
+    id: "tier-3",
+    range: "$2,500 - $5,000",
+    title: "Compliance Overhaul",
+    description: "Full policy review, staff training, documentation system setup, and 90-day support. Recommended for agencies with multiple critical areas."
+  },
+  {
+    id: "tier-4",
+    range: "$5,000+",
+    title: "Full-Service Implementation",
+    description: "Complete compliance transformation with dedicated consultant, ongoing support, staff certification tracking, and review preparation. Best for comprehensive organizational change."
+  }
+];
+
 export default function SnapshotPage() {
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [currentDomainIndex, setCurrentDomainIndex] = useState(0);
   const [showResults, setShowResults] = useState(false);
+  const [showQualifyingQuestions, setShowQualifyingQuestions] = useState(false);
+  const [qualifyingAnswers, setQualifyingAnswers] = useState<QualifyingAnswers>({
+    workedWithConsultant: null,
+    budgetTier: null
+  });
   const [results, setResults] = useState<Record<string, TrafficLight>>({});
+  
+  const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   const currentDomain = domains[currentDomainIndex];
   const domainQuestions = useMemo(() => 
@@ -62,6 +105,11 @@ export default function SnapshotPage() {
     return domainQs.every(q => answers[q.id]);
   };
 
+  const getUnansweredInDomain = (domainId: string): string[] => {
+    const domainQs = getQuestionsByDomain(domainId);
+    return domainQs.filter(q => !answers[q.id]).map(q => q.id);
+  };
+
   const allDomainsComplete = domains.every(d => isDomainComplete(d.id));
 
   const handleAnswer = (questionId: string, value: TrafficLight) => {
@@ -76,6 +124,25 @@ export default function SnapshotPage() {
   };
 
   const handleNextDomain = () => {
+    const unanswered = getUnansweredInDomain(currentDomain.id);
+    
+    if (unanswered.length > 0) {
+      // Find first unanswered question and scroll to it
+      const firstUnanswered = unanswered[0];
+      const questionEl = questionRefs.current[firstUnanswered];
+      
+      if (questionEl) {
+        questionEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        questionEl.classList.add("ring-2", "ring-[hsl(var(--traffic-red))]", "ring-offset-2");
+        setTimeout(() => {
+          questionEl.classList.remove("ring-2", "ring-[hsl(var(--traffic-red))]", "ring-offset-2");
+        }, 2000);
+      }
+      
+      toast.error(`Please answer all ${unanswered.length} remaining question${unanswered.length > 1 ? 's' : ''} in this section before continuing.`);
+      return;
+    }
+    
     if (currentDomainIndex < domains.length - 1) {
       setCurrentDomainIndex(prev => prev + 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -86,6 +153,8 @@ export default function SnapshotPage() {
     setAnswers({});
     setCurrentDomainIndex(0);
     setShowResults(false);
+    setShowQualifyingQuestions(false);
+    setQualifyingAnswers({ workedWithConsultant: null, budgetTier: null });
     setResults({});
     toast.success("Snapshot reset. Start fresh!");
   };
@@ -136,14 +205,31 @@ export default function SnapshotPage() {
     
     // Set state synchronously
     setResults(calculatedResults);
-    setShowResults(true);
+    setShowQualifyingQuestions(true);
     
     // Scroll after state update
     setTimeout(() => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }, 100);
     
-    toast.success("Snapshot calculated!");
+    toast.success("Snapshot calculated! A few more questions...");
+  };
+
+  const handleQualifyingComplete = () => {
+    if (!qualifyingAnswers.workedWithConsultant || !qualifyingAnswers.budgetTier) {
+      toast.error("Please answer both questions to continue.");
+      return;
+    }
+    
+    // Save qualifying answers
+    localStorage.setItem("qualifyingAnswers", JSON.stringify(qualifyingAnswers));
+    
+    setShowQualifyingQuestions(false);
+    setShowResults(true);
+    
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 100);
   };
 
   const getStatusColor = (status: TrafficLight) => {
@@ -165,11 +251,148 @@ export default function SnapshotPage() {
   const Icon = iconMap[currentDomain.scaleKey] || Building2;
   const snapshotDate = new Date().toISOString();
 
+  // Qualifying Questions View
+  if (showQualifyingQuestions) {
+    const selectedTier = budgetTiers.find(t => t.id === qualifyingAnswers.budgetTier);
+    
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        
+        <main className="flex-grow py-8 px-4">
+          <div className="container mx-auto max-w-2xl">
+            <div className="text-center mb-8">
+              <h1 className="text-3xl font-display font-bold text-foreground mb-2">
+                Almost There!
+              </h1>
+              <p className="text-muted-foreground">
+                Help us understand your needs so we can provide the best recommendations.
+              </p>
+            </div>
+
+            {/* Question 1: Consultant Experience */}
+            <Card className="mb-6">
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Users className="h-5 w-5 text-primary" />
+                  Previous Consulting Experience
+                </CardTitle>
+                <CardDescription>
+                  Have you worked with a compliance consultant or coach before?
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <RadioGroup
+                  value={qualifyingAnswers.workedWithConsultant || ""}
+                  onValueChange={(value) => setQualifyingAnswers(prev => ({
+                    ...prev,
+                    workedWithConsultant: value as "yes" | "no"
+                  }))}
+                  className="grid grid-cols-2 gap-4"
+                >
+                  <div>
+                    <RadioGroupItem
+                      value="yes"
+                      id="consultant-yes"
+                      className="peer sr-only"
+                    />
+                    <Label
+                      htmlFor="consultant-yes"
+                      className="flex flex-col items-center justify-center rounded-lg border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer"
+                    >
+                      <CheckCircle2 className="mb-2 h-6 w-6" />
+                      <span className="font-medium">Yes</span>
+                      <span className="text-xs text-muted-foreground">I have experience</span>
+                    </Label>
+                  </div>
+                  <div>
+                    <RadioGroupItem
+                      value="no"
+                      id="consultant-no"
+                      className="peer sr-only"
+                    />
+                    <Label
+                      htmlFor="consultant-no"
+                      className="flex flex-col items-center justify-center rounded-lg border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer"
+                    >
+                      <Circle className="mb-2 h-6 w-6" />
+                      <span className="font-medium">No</span>
+                      <span className="text-xs text-muted-foreground">This would be my first time</span>
+                    </Label>
+                  </div>
+                </RadioGroup>
+              </CardContent>
+            </Card>
+
+            {/* Question 2: Budget Tier */}
+            <Card className="mb-6">
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <DollarSign className="h-5 w-5 text-primary" />
+                  Investment Range
+                </CardTitle>
+                <CardDescription>
+                  What budget range are you considering to address compliance improvements?
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <RadioGroup
+                  value={qualifyingAnswers.budgetTier || ""}
+                  onValueChange={(value) => setQualifyingAnswers(prev => ({
+                    ...prev,
+                    budgetTier: value
+                  }))}
+                  className="space-y-3"
+                >
+                  {budgetTiers.map((tier) => (
+                    <div key={tier.id}>
+                      <RadioGroupItem
+                        value={tier.id}
+                        id={tier.id}
+                        className="peer sr-only"
+                      />
+                      <Label
+                        htmlFor={tier.id}
+                        className="flex flex-col rounded-lg border-2 border-muted bg-popover p-4 hover:bg-accent/5 peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all"
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="font-bold text-primary">{tier.range}</span>
+                          <span className="text-sm font-medium text-foreground">{tier.title}</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{tier.description}</p>
+                      </Label>
+                    </div>
+                  ))}
+                </RadioGroup>
+              </CardContent>
+            </Card>
+
+            {/* Continue Button */}
+            <div className="flex justify-center">
+              <Button
+                onClick={handleQualifyingComplete}
+                disabled={!qualifyingAnswers.workedWithConsultant || !qualifyingAnswers.budgetTier}
+                className="bg-accent text-accent-foreground hover:bg-accent/90"
+                size="lg"
+              >
+                View My Results
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </main>
+
+        <Footer />
+      </div>
+    );
+  }
+
   // Results View
   if (showResults) {
     const greenCount = Object.values(results).filter(r => r === "green").length;
     const yellowCount = Object.values(results).filter(r => r === "yellow").length;
     const redCount = Object.values(results).filter(r => r === "red").length;
+    const selectedTier = budgetTiers.find(t => t.id === qualifyingAnswers.budgetTier);
 
     return (
       <div className="min-h-screen flex flex-col bg-background">
@@ -250,13 +473,13 @@ export default function SnapshotPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
               <SnapshotPDFExport results={results} snapshotDate={snapshotDate} />
               <Button variant="outline" onClick={handleReset}>
                 <RotateCcw className="h-4 w-4 mr-2" />
                 Take Again
               </Button>
-              <Button asChild>
+              <Button asChild variant="outline">
                 <Link to="/">
                   <Home className="h-4 w-4 mr-2" />
                   Go to Dashboard
@@ -264,29 +487,83 @@ export default function SnapshotPage() {
               </Button>
             </div>
 
-            {/* Next Steps */}
-            <Card className="mt-8 bg-accent/5 border-accent/20">
+            {/* Personalized CTA based on qualifying answers */}
+            <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
               <CardHeader>
-                <CardTitle className="text-lg">What's Next?</CardTitle>
+                <CardTitle className="text-xl flex items-center gap-2">
+                  <Star className="h-5 w-5 text-accent" />
+                  Ready to Take the Next Step?
+                </CardTitle>
+                <CardDescription>
+                  {qualifyingAnswers.workedWithConsultant === "no" 
+                    ? "As a first-time client, we'll guide you through every step of the compliance improvement process."
+                    : "Welcome back! Let's build on your previous experience and take your compliance to the next level."
+                  }
+                </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  Your snapshot has been saved. Here's what you can do:
-                </p>
-                <ul className="text-sm text-muted-foreground space-y-2">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
-                    <span><strong>Print your results</strong> to share with your leadership team</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
-                    <span><strong>Focus on red areas first</strong> — these are your highest risk domains</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
-                    <span><strong>Schedule a consultation</strong> to discuss your personalized improvement plan</span>
-                  </li>
-                </ul>
+              <CardContent className="space-y-6">
+                {/* Selected Tier Highlight */}
+                {selectedTier && (
+                  <div className="p-4 rounded-lg bg-background border">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm text-muted-foreground">Your Selected Investment Range:</span>
+                      <span className="font-bold text-primary">{selectedTier.range}</span>
+                    </div>
+                    <p className="font-medium text-foreground mb-1">{selectedTier.title}</p>
+                    <p className="text-sm text-muted-foreground">{selectedTier.description}</p>
+                  </div>
+                )}
+
+                {/* Contact Options */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <Card className="border-2 hover:border-primary/50 transition-all cursor-pointer">
+                    <CardContent className="pt-6 text-center">
+                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                        <Mail className="h-6 w-6 text-primary" />
+                      </div>
+                      <h3 className="font-semibold mb-2">Contact Our Office</h3>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        Reach out directly to discuss your needs
+                      </p>
+                      <Button asChild variant="outline" className="w-full">
+                        <a href="mailto:info@focuseddriven.com">
+                          info@focuseddriven.com
+                        </a>
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-2 border-accent/30 bg-accent/5 hover:border-accent/50 transition-all cursor-pointer">
+                    <CardContent className="pt-6 text-center">
+                      <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
+                        <FileText className="h-6 w-6 text-accent" />
+                      </div>
+                      <h3 className="font-semibold mb-2">Complete Application</h3>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        Start your compliance improvement journey today
+                      </p>
+                      <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                        <Link to="/consultation">
+                          Start Application
+                        </Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Phone CTA */}
+                <div className="text-center pt-4 border-t">
+                  <p className="text-sm text-muted-foreground mb-2">
+                    Prefer to talk? Call us directly:
+                  </p>
+                  <a 
+                    href="tel:+1234567890" 
+                    className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Schedule a Call
+                  </a>
+                </div>
               </CardContent>
             </Card>
           </div>
@@ -297,7 +574,9 @@ export default function SnapshotPage() {
     );
   }
 
-  // Assessment View (original)
+  // Assessment View
+  const unansweredInCurrentDomain = getUnansweredInDomain(currentDomain.id);
+  
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
@@ -327,7 +606,11 @@ export default function SnapshotPage() {
               return (
                 <button
                   key={domain.id}
-                  onClick={() => setCurrentDomainIndex(index)}
+                  onClick={() => {
+                    // Allow navigation to any section
+                    setCurrentDomainIndex(index);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
                     isCurrent
                       ? "bg-primary text-primary-foreground"
@@ -366,10 +649,12 @@ export default function SnapshotPage() {
             <CardContent className="space-y-6">
               {domainQuestions.map((question, qIndex) => {
                 const currentAnswer = answers[question.id];
+                const isUnanswered = !currentAnswer;
                 
                 return (
                   <div 
-                    key={question.id} 
+                    key={question.id}
+                    ref={(el) => { questionRefs.current[question.id] = el; }}
                     className={`p-6 rounded-lg border transition-all ${
                       currentAnswer 
                         ? "bg-muted/30 border-border" 
@@ -377,9 +662,16 @@ export default function SnapshotPage() {
                     }`}
                   >
                     <div className="mb-4">
-                      <p className="font-medium text-foreground mb-1">
-                        {qIndex + 1}. {question.text}
-                      </p>
+                      <div className="flex items-start gap-2">
+                        <p className="font-medium text-foreground mb-1">
+                          {qIndex + 1}. {question.text}
+                        </p>
+                        {isUnanswered && (
+                          <span className="text-xs bg-[hsl(var(--traffic-yellow))]/20 text-[hsl(var(--traffic-yellow))] px-2 py-0.5 rounded-full whitespace-nowrap">
+                            Required
+                          </span>
+                        )}
+                      </div>
                       <p className="text-sm text-muted-foreground">
                         {question.hint}
                       </p>
@@ -445,6 +737,20 @@ export default function SnapshotPage() {
               })}
             </CardContent>
           </Card>
+
+          {/* Unanswered Questions Warning */}
+          {unansweredInCurrentDomain.length > 0 && (
+            <Card className="mb-6 bg-[hsl(var(--traffic-yellow))]/10 border-[hsl(var(--traffic-yellow))]/30">
+              <CardContent className="py-4">
+                <div className="flex items-center gap-3">
+                  <AlertCircle className="h-5 w-5 text-[hsl(var(--traffic-yellow))]" />
+                  <p className="text-sm text-muted-foreground">
+                    <strong className="text-foreground">{unansweredInCurrentDomain.length} question{unansweredInCurrentDomain.length > 1 ? 's' : ''} remaining</strong> in this section. Please answer all questions to continue.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Completion Status Banner */}
           {allDomainsComplete && (
