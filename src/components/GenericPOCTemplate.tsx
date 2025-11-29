@@ -1,7 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { 
   FileText, 
   Download, 
@@ -10,9 +9,17 @@ import {
   ArrowRight,
   Target,
   Wrench,
-  ShieldCheck
+  ShieldCheck,
+  FolderOpen,
+  BookOpen
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { TextToSpeech } from "@/components/TextToSpeech";
+
+// Content for text-to-speech
+const pipFrameworkContent = `The P.I.P. Framework for Plans of Correction has three steps. First, PLAN: Identify the root cause, define corrective actions, and set clear goals. Second, IMPLEMENTATION: Assign responsible parties, set target dates, and execute the steps. Third, PROOF: Define your verification method, collect evidence, and set up ongoing monitoring.`;
+
+const fiveSContent = `5S Organization for Audit Readiness. The five S's are: Sort - remove unnecessary items. Set in Order - a place for everything. Shine - keep area clean. Standardize - make it consistent. Sustain - maintain daily. For your office setup: keep only current work visible on your desk and store completed files immediately. Label files clearly with active files within reach and archive annually. For digital files, mirror your physical folders with consistent naming and regular backups. Your audit binder should have tabbed sections for: Agency Info, Policies and Procedures, Staff Training Records, Certification Copies, Individual Plans, Incident Reports, Health and Safety Checks, and Previous Survey Results.`;
 
 export function GenericPOCTemplate() {
   const downloadTemplate = () => {
@@ -160,7 +167,14 @@ Upgrade to Agency plan for AI-powered POC assistance.
                 A simple, effective approach to audit preparation and citation response
               </CardDescription>
             </div>
-            <Badge variant="secondary">Free Resource</Badge>
+            <div className="flex items-center gap-2">
+              <TextToSpeech 
+                text={pipFrameworkContent} 
+                variant="button" 
+                label="Listen"
+              />
+              <Badge variant="secondary">Free Resource</Badge>
+            </div>
           </div>
         </CardHeader>
         <CardContent>
@@ -280,6 +294,92 @@ Upgrade to Agency plan for AI-powered POC assistance.
               <Download className="h-4 w-4" />
               Download Template
             </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* 5S Organization & Audit Binder Setup */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <FolderOpen className="h-5 w-5 text-primary" />
+                5S Organization for Audit Readiness
+              </CardTitle>
+              <CardDescription className="mt-1">
+                Keep your workspace organized - only what's needed, nothing extra
+              </CardDescription>
+            </div>
+            <TextToSpeech 
+              text={fiveSContent} 
+              variant="button" 
+              label="Listen"
+            />
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          {/* 5S Principles */}
+          <div className="grid md:grid-cols-5 gap-3">
+            {[
+              { title: "Sort", desc: "Remove unnecessary items" },
+              { title: "Set in Order", desc: "A place for everything" },
+              { title: "Shine", desc: "Keep area clean" },
+              { title: "Standardize", desc: "Make it consistent" },
+              { title: "Sustain", desc: "Maintain daily" },
+            ].map((item, i) => (
+              <div key={i} className="text-center p-3 rounded-lg bg-muted/50">
+                <div className="font-bold text-primary">{item.title}</div>
+                <p className="text-xs text-muted-foreground mt-1">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Office Organization */}
+          <div>
+            <h4 className="font-semibold flex items-center gap-2 mb-3">
+              <BookOpen className="h-4 w-4" />
+              Office & Work Area Setup
+            </h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                <span><strong>Desk:</strong> Only current work visible. Store completed files immediately.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                <span><strong>Filing:</strong> Label clearly. Active files within reach. Archive annually.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                <span><strong>Digital:</strong> Mirror physical folders. Consistent naming. Regular backups.</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Audit Binder Setup */}
+          <div className="bg-primary/5 rounded-lg p-4">
+            <h4 className="font-semibold mb-3">Audit Binder Setup</h4>
+            <p className="text-sm text-muted-foreground mb-3">
+              One binder. Tabbed sections. Updated monthly.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-2 text-sm">
+              {[
+                "Tab 1: Agency Info & Contacts",
+                "Tab 2: Policies & Procedures",
+                "Tab 3: Staff Training Records",
+                "Tab 4: Certification Copies",
+                "Tab 5: Individual Plans (ISPs)",
+                "Tab 6: Incident Reports",
+                "Tab 7: Health & Safety Checks",
+                "Tab 8: Previous Survey Results",
+              ].map((tab, i) => (
+                <div key={i} className="flex items-center gap-2 text-muted-foreground">
+                  <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                  {tab}
+                </div>
+              ))}
+            </div>
           </div>
         </CardContent>
       </Card>
