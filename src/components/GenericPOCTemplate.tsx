@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { 
   FileText, 
-  Download, 
   ClipboardList, 
   CheckCircle2, 
   ArrowRight,
@@ -15,6 +14,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { POCTemplatePDF } from "@/components/POCTemplatePDF";
 
 // Content for text-to-speech
 const pipFrameworkContent = `The P.I.P. Framework for Plans of Correction has three steps. First, PLAN: Identify the root cause, define corrective actions, and set clear goals. Second, IMPLEMENTATION: Assign responsible parties, set target dates, and execute the steps. Third, PROOF: Define your verification method, collect evidence, and set up ongoing monitoring.`;
@@ -22,136 +22,6 @@ const pipFrameworkContent = `The P.I.P. Framework for Plans of Correction has th
 const fiveSContent = `5S Organization for Audit Readiness. The five S's are: Sort - remove unnecessary items. Set in Order - a place for everything. Shine - keep area clean. Standardize - make it consistent. Sustain - maintain daily. For your office setup: keep only current work visible on your desk and store completed files immediately. Label files clearly with active files within reach and archive annually. For digital files, mirror your physical folders with consistent naming and regular backups. Your audit binder should have tabbed sections for: Agency Info, Policies and Procedures, Staff Training Records, Certification Copies, Individual Plans, Incident Reports, Health and Safety Checks, and Previous Survey Results.`;
 
 export function GenericPOCTemplate() {
-  const downloadTemplate = () => {
-    const template = `
-PLAN OF CORRECTION (POC) TEMPLATE
-Ohio DODD Provider Compliance
-===================================
-
-Using the P.I.P. Framework:
-• PLAN - What will you do?
-• IMPLEMENTATION - How will you do it?
-• PROOF/VALIDATION - How will you verify it worked?
-
----
-
-SECTION 1: CITATION IDENTIFICATION
------------------------------------
-Citation Number: [Enter citation number]
-Date of Survey: [MM/DD/YYYY]
-Surveyor: [Name]
-Citation Category: [Select: Documentation, Training, Health & Safety, Rights, etc.]
-
-Citation Description:
-[Copy the exact citation language from the survey report]
-
-
-SECTION 2: PLAN (What will you do?)
-------------------------------------
-Root Cause Analysis:
-[Identify WHY the deficiency occurred. Be specific and honest.]
-
-Example root causes:
-- Inadequate training on documentation requirements
-- System gaps in tracking/monitoring
-- Unclear policies or procedures
-- Staffing challenges
-- Communication breakdowns
-
-
-Corrective Action Plan:
-[List specific actions to address the root cause]
-
-1. Immediate Action (within 24-48 hours):
-   • [Action item]
-   
-2. Short-term Correction (within 30 days):
-   • [Action item]
-   • [Action item]
-   
-3. Long-term Prevention (ongoing):
-   • [Action item]
-   • [Action item]
-
-
-SECTION 3: IMPLEMENTATION (How will you do it?)
-------------------------------------------------
-Responsible Party: [Name and Title]
-Target Completion Date: [MM/DD/YYYY]
-
-Implementation Steps:
-☐ Step 1: [Describe action] - Due: [Date]
-☐ Step 2: [Describe action] - Due: [Date]
-☐ Step 3: [Describe action] - Due: [Date]
-☐ Step 4: [Describe action] - Due: [Date]
-
-Resources Needed:
-- [Staff time, training materials, system updates, etc.]
-
-Training Requirements:
-- Who needs training: [Specify staff/roles]
-- Training content: [What they need to learn]
-- Training date: [When]
-
-
-SECTION 4: PROOF/VALIDATION (How will you verify?)
----------------------------------------------------
-Verification Method:
-[How will you prove the correction is working?]
-
-Examples:
-- Weekly documentation audits by supervisor
-- Monthly compliance reports
-- Quarterly staff competency assessments
-- Annual policy reviews
-
-Ongoing Monitoring Plan:
-- Frequency: [Daily/Weekly/Monthly]
-- Responsible party: [Name/Title]
-- Documentation method: [How you'll track]
-
-Evidence to Collect:
-☐ Updated policies/procedures (dated)
-☐ Training sign-in sheets
-☐ Audit results/checklists
-☐ Staff competency assessments
-☐ Corrected documentation samples
-
-
-SECTION 5: SIGNATURES
-----------------------
-Prepared by: _________________________ Date: _________
-Title: _________________________
-
-Reviewed by: _________________________ Date: _________
-Title: _________________________
-
-Agency Administrator: _________________________ Date: _________
-
-
----
-TIPS FOR SUCCESS:
-1. Be specific - vague responses get rejected
-2. Address the root cause, not just the symptom
-3. Include realistic timelines
-4. Name specific responsible parties
-5. Describe measurable outcomes
-6. Keep copies of all evidence
-
-Need help creating a comprehensive POC?
-Upgrade to Agency plan for AI-powered POC assistance.
-===================================
-`.trim();
-
-    const blob = new Blob([template], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "POC_Template_PIP_Framework.txt";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <div className="space-y-6">
       {/* P.I.P. Framework Introduction */}
@@ -287,13 +157,10 @@ Upgrade to Agency plan for AI-powered POC assistance.
             <div>
               <p className="text-sm text-muted-foreground">
                 This template includes all required sections for an Ohio DODD Plan of Correction
-                with examples and tips for success.
+                with professional branding and tips for success.
               </p>
             </div>
-            <Button onClick={downloadTemplate} className="gap-2 shrink-0">
-              <Download className="h-4 w-4" />
-              Download Template
-            </Button>
+            <POCTemplatePDF />
           </div>
         </CardContent>
       </Card>
