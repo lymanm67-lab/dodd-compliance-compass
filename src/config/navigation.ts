@@ -49,7 +49,7 @@ export const navCategories: NavCategory[] = [
       { href: "/evaluate", label: "Idea Evaluator", icon: Lightbulb },
       { href: "/saved-ideas", label: "Saved Ideas", icon: Lightbulb },
       { href: "/poc-helper", label: "POC Helper", icon: AlertCircle },
-      { href: "/welcome", label: "About / Landing", icon: BookOpen },
+      { href: "/about", label: "About the App", icon: BookOpen },
     ],
   },
   {
