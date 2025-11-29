@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,7 @@ import {
   ListVideo
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Video {
   id: string;
@@ -82,6 +83,18 @@ export default function TrainingVideoLibraryPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
   const [showPlaylist, setShowPlaylist] = useState(false);
+  const isMobile = useIsMobile();
+  const playerRef = useRef<HTMLDivElement>(null);
+
+  const handleVideoSelect = (video: Video) => {
+    setSelectedVideo(video);
+    // On mobile, scroll to the player when a video is selected
+    if (isMobile && playerRef.current) {
+      setTimeout(() => {
+        playerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  };
 
   const markAsWatched = (videoId: string) => {
     const existing = watchedVideos.find(w => w.videoId === videoId);
@@ -226,8 +239,69 @@ export default function TrainingVideoLibraryPage() {
         ) : (
           /* Individual Videos View */
           <div className="grid lg:grid-cols-3 gap-6">
+            {/* Video Player - Show first on mobile */}
+            <div ref={playerRef} className="lg:col-span-2 order-first lg:order-last">
+              {selectedVideo ? (
+                <Card>
+                  <CardContent className="p-0">
+                    <div className="aspect-video rounded-t-lg overflow-hidden bg-muted">
+                      <iframe
+                        width="100%"
+                        height="100%"
+                        src={`https://www.youtube.com/embed/${selectedVideo.youtubeId}?rel=0`}
+                        title={selectedVideo.title}
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowFullScreen
+                        className="w-full h-full"
+                      />
+                    </div>
+                    <div className="p-4 sm:p-6">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div>
+                          <h2 className="text-lg sm:text-xl font-display font-bold text-foreground">{selectedVideo.title}</h2>
+                          <p className="text-muted-foreground mt-1 text-sm sm:text-base">{selectedVideo.description}</p>
+                          <div className="flex flex-wrap items-center gap-2 mt-3">
+                            <Badge variant="secondary" className="gap-1">
+                              <Clock className="h-3 w-3" />
+                              {selectedVideo.duration}
+                            </Badge>
+                            {selectedVideo.required && (
+                              <Badge className="bg-accent text-accent-foreground">Required Training</Badge>
+                            )}
+                            {isWatched(selectedVideo.id) && (
+                              <Badge className="bg-[hsl(var(--traffic-green))] text-white gap-1">
+                                <CheckCircle2 className="h-3 w-3" />
+                                Completed
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                        {!isWatched(selectedVideo.id) && (
+                          <Button onClick={() => markAsWatched(selectedVideo.id)} className="gap-2 w-full sm:w-auto">
+                            <CheckCircle2 className="h-4 w-4" />
+                            Mark Complete
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : (
+                <Card className="h-full min-h-[200px] lg:min-h-[400px]">
+                  <CardContent className="flex flex-col items-center justify-center h-full py-8">
+                    <BookOpen className="h-12 w-12 lg:h-16 lg:w-16 text-muted-foreground/30 mb-4" />
+                    <h3 className="text-lg font-semibold text-foreground mb-2">Select a Video</h3>
+                    <p className="text-muted-foreground text-center max-w-md text-sm">
+                      Choose a training video from the list below to start watching.
+                    </p>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+
             {/* Video List */}
-            <div className="lg:col-span-1 space-y-4">
+            <div className="lg:col-span-1 space-y-4 order-last lg:order-first">
               {/* Search */}
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -260,14 +334,14 @@ export default function TrainingVideoLibraryPage() {
               </Tabs>
 
               {/* Video List */}
-              <div className="space-y-2 max-h-[600px] overflow-y-auto pr-2">
+              <div className="space-y-2 max-h-[400px] lg:max-h-[600px] overflow-y-auto pr-2">
                 {filteredVideos.map(video => (
                   <Card 
                     key={video.id}
                     className={`cursor-pointer transition-all hover:shadow-md ${
                       selectedVideo?.id === video.id ? "ring-2 ring-accent" : ""
                     } ${isWatched(video.id) ? "bg-[hsl(var(--traffic-green))]/5" : ""}`}
-                    onClick={() => setSelectedVideo(video)}
+                    onClick={() => handleVideoSelect(video)}
                   >
                     <CardContent className="p-3">
                       <div className="flex items-start gap-3">
@@ -294,67 +368,6 @@ export default function TrainingVideoLibraryPage() {
                   </Card>
                 ))}
               </div>
-            </div>
-
-            {/* Video Player */}
-            <div className="lg:col-span-2">
-              {selectedVideo ? (
-                <Card>
-                  <CardContent className="p-0">
-                    <div className="aspect-video rounded-t-lg overflow-hidden bg-muted">
-                      <iframe
-                        width="100%"
-                        height="100%"
-                        src={`https://www.youtube.com/embed/${selectedVideo.youtubeId}?rel=0`}
-                        title={selectedVideo.title}
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                        className="w-full h-full"
-                      />
-                    </div>
-                    <div className="p-6">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <h2 className="text-xl font-display font-bold text-foreground">{selectedVideo.title}</h2>
-                          <p className="text-muted-foreground mt-1">{selectedVideo.description}</p>
-                          <div className="flex items-center gap-3 mt-3">
-                            <Badge variant="secondary" className="gap-1">
-                              <Clock className="h-3 w-3" />
-                              {selectedVideo.duration}
-                            </Badge>
-                            {selectedVideo.required && (
-                              <Badge className="bg-accent text-accent-foreground">Required Training</Badge>
-                            )}
-                            {isWatched(selectedVideo.id) && (
-                              <Badge className="bg-[hsl(var(--traffic-green))] text-white gap-1">
-                                <CheckCircle2 className="h-3 w-3" />
-                                Completed
-                              </Badge>
-                            )}
-                          </div>
-                        </div>
-                        {!isWatched(selectedVideo.id) && (
-                          <Button onClick={() => markAsWatched(selectedVideo.id)} className="gap-2">
-                            <CheckCircle2 className="h-4 w-4" />
-                            Mark Complete
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ) : (
-                <Card className="h-full">
-                  <CardContent className="flex flex-col items-center justify-center h-full min-h-[400px]">
-                    <BookOpen className="h-16 w-16 text-muted-foreground/30 mb-4" />
-                    <h3 className="text-lg font-semibold text-foreground mb-2">Select a Video</h3>
-                    <p className="text-muted-foreground text-center max-w-md">
-                      Choose a training video from the list to start watching. Required videos are marked for easy identification.
-                    </p>
-                  </CardContent>
-                </Card>
-              )}
             </div>
           </div>
         )}
