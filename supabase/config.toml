@@ -50,3 +50,6 @@ verify_jwt = false
 
 [functions.snapshot-results-email]
 verify_jwt = false
+
+[functions.site-prep-reminders]
+verify_jwt = false

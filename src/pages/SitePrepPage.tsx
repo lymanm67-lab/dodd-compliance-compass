@@ -6,9 +6,9 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Layout } from "@/components/Layout";
-import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { SitePrepPDFExport } from "@/components/SitePrepPDFExport";
 import { SitePrepItemDialog } from "@/components/SitePrepItemDialog";
+import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import {
   SitePrepItemState,
   SitePrepStatus,
@@ -34,6 +34,9 @@ import {
   User,
   FileText,
   Settings2,
+  Cloud,
+  CloudOff,
+  Loader2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
@@ -56,56 +59,27 @@ const statusConfig: Record<SitePrepStatus, { label: string; icon: React.ElementT
 type StatusFilter = "all" | "done" | "in_progress" | "not_started";
 
 export default function SitePrepPage() {
-  const [itemStates, setItemStates] = useLocalStorage<SitePrepItemState[]>("sitePrepStates", []);
+  const {
+    itemStates,
+    loading,
+    syncing,
+    isLoggedIn,
+    updateItem,
+    cycleStatus,
+    resetAll,
+    getItemState,
+    getItemStatus,
+  } = useSitePrepProgress();
+  
   const [activeTab, setActiveTab] = useState("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [selectedItem, setSelectedItem] = useState<SitePrepItem | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
 
-  const getItemState = (itemId: string): SitePrepItemState | undefined => {
-    return itemStates.find(s => s.itemId === itemId);
-  };
-
-  const getItemStatus = (itemId: string): SitePrepStatus => {
-    const state = getItemState(itemId);
-    return state?.status || "not_started";
-  };
-
-  const cycleStatus = (itemId: string) => {
-    const currentStatus = getItemStatus(itemId);
-    const nextStatus: SitePrepStatus = 
-      currentStatus === "not_started" ? "in_progress" :
-      currentStatus === "in_progress" ? "done" : "not_started";
-
-    setItemStates(prev => {
-      const existing = prev.find(s => s.itemId === itemId);
-      if (existing) {
-        return prev.map(s => s.itemId === itemId ? { ...s, status: nextStatus } : s);
-      }
-      return [...prev, { itemId, status: nextStatus }];
-    });
-  };
-
-  const updateItemState = (itemId: string, updates: Partial<SitePrepItemState>) => {
-    setItemStates(prev => {
-      const existing = prev.find(s => s.itemId === itemId);
-      if (existing) {
-        return prev.map(s => s.itemId === itemId ? { ...s, ...updates } : s);
-      }
-      return [...prev, { itemId, status: "not_started", ...updates }];
-    });
-  };
-
   const openItemDialog = (item: SitePrepItem, e: React.MouseEvent) => {
     e.stopPropagation();
     setSelectedItem(item);
     setDialogOpen(true);
-  };
-
-  const resetAll = () => {
-    if (confirm("Reset all checklist items? This cannot be undone.")) {
-      setItemStates([]);
-    }
   };
 
   const stats = useMemo(() => {
@@ -148,6 +122,31 @@ export default function SitePrepPage() {
     <Layout>
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
+          {/* Sync Status Banner */}
+          {(loading || syncing) && (
+            <div className="mb-4 flex items-center justify-center gap-2 p-2 bg-primary/10 rounded-lg text-sm text-primary">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              {syncing ? "Syncing your progress to your account..." : "Loading your progress..."}
+            </div>
+          )}
+          
+          {/* Logged-in indicator */}
+          {!loading && !syncing && (
+            <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
+              {isLoggedIn ? (
+                <>
+                  <Cloud className="h-4 w-4 text-traffic-green" />
+                  <span>Progress synced to your account</span>
+                </>
+              ) : (
+                <>
+                  <CloudOff className="h-4 w-4" />
+                  <span>Progress saved locally • <Link to="/auth" className="text-primary hover:underline">Sign in</Link> to sync across devices</span>
+                </>
+              )}
+            </div>
+          )}
+
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
@@ -160,7 +159,7 @@ export default function SitePrepPage() {
             </div>
             <div className="flex gap-2">
               <SitePrepPDFExport states={itemStates} />
-              <Button variant="outline" onClick={resetAll}>
+              <Button variant="outline" onClick={resetAll} disabled={loading || syncing}>
                 <RotateCcw className="h-4 w-4 mr-2" />
                 Reset
               </Button>
@@ -494,7 +493,7 @@ export default function SitePrepPage() {
             state={selectedItem ? getItemState(selectedItem.id) : undefined}
             open={dialogOpen}
             onOpenChange={setDialogOpen}
-            onUpdate={updateItemState}
+            onUpdate={updateItem}
             onStatusChange={cycleStatus}
           />
         </div>

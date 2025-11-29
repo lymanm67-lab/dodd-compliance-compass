@@ -1,7 +1,29 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { Resend } from "npm:resend@2.0.0";
 
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+
+async function sendEmail(to: string, subject: string, html: string) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: "Focused Driven Compliance <onboarding@resend.dev>",
+      to: [to],
+      subject,
+      html,
+    }),
+  });
+  
+  if (!response.ok) {
+    const error = await response.text();
+    throw new Error(`Resend error: ${error}`);
+  }
+  
+  return response.json();
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -202,12 +224,8 @@ const handler = async (req: Request): Promise<Response> => {
 
     console.log("Sending email via Resend");
 
-    const emailResponse = await resend.emails.send({
-      from: "Focused Driven Compliance <onboarding@resend.dev>",
-      to: [email],
-      subject: `Your SCALE Compliance Snapshot Results - ${counts.green} Strong, ${counts.yellow} Attention, ${counts.red} Critical`,
-      html,
-    });
+    const emailSubject = `Your SCALE Compliance Snapshot Results - ${counts.green} Strong, ${counts.yellow} Attention, ${counts.red} Critical`;
+    const emailResponse = await sendEmail(email, emailSubject, html);
 
     console.log("Email sent successfully:", emailResponse);
 
