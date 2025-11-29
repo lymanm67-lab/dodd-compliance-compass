@@ -10,36 +10,39 @@ import {
   Wrench,
   ShieldCheck,
   FolderOpen,
-  BookOpen
+  BookOpen,
+  Search,
+  Shield,
+  Bell,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { POCTemplatePDF } from "@/components/POCTemplatePDF";
 
 // Content for text-to-speech
-const pipFrameworkContent = `The P.I.P. Framework for Plans of Correction has three steps. First, PLAN: Identify the root cause, define corrective actions, and set clear goals. Second, IMPLEMENTATION: Assign responsible parties, set target dates, and execute the steps. Third, PROOF: Define your verification method, collect evidence, and set up ongoing monitoring.`;
+const drivenFrameworkContent = `The DRIVEN Framework for Plans of Correction has six steps. D is for Define the Issue - what citation or deficiency occurred? R is for Root Cause Analysis - why did this happen? I is for Implement Corrective Action - how will you fix it? V is for Verify Effectiveness - did the fix work? E is for Ensure Sustainability - how will you prevent recurrence? N is for Notify Completion - document and communicate closure.`;
 
-const fiveSContent = `5S Organization for Audit Readiness. The five S's are: Sort - remove unnecessary items. Set in Order - a place for everything. Shine - keep area clean. Standardize - make it consistent. Sustain - maintain daily. For your office setup: keep only current work visible on your desk and store completed files immediately. Label files clearly with active files within reach and archive annually. For digital files, mirror your physical folders with consistent naming and regular backups. Your audit binder should have tabbed sections for: Agency Info, Policies and Procedures, Staff Training Records, Certification Copies, Individual Plans, Incident Reports, Health and Safety Checks, and Previous Survey Results.`;
+const fiveSContent = `5S Organization for Audit Readiness. Structure - create a clear organizational framework. Systems - establish consistent processes. Strategies - develop targeted approaches. Simplicity - remove unnecessary complexity. Sustainability - maintain improvements over time. For your office setup: keep only current work visible on your desk and store completed files immediately. Label files clearly with active files within reach and archive annually. For digital files, mirror your physical folders with consistent naming and regular backups. Your audit binder should have tabbed sections for: Agency Info, Policies and Procedures, Staff Training Records, Certification Copies, Individual Plans, Incident Reports, Health and Safety Checks, and Previous Survey Results.`;
 
 export function GenericPOCTemplate() {
   return (
     <div className="space-y-6">
-      {/* P.I.P. Framework Introduction */}
+      {/* DRIVEN Framework Introduction */}
       <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="h-5 w-5 text-primary" />
-                The P.I.P. Framework for Plans of Correction
+                The DRIVEN Framework™ for Plans of Correction
               </CardTitle>
               <CardDescription className="mt-1">
-                A simple, effective approach to audit preparation and citation response
+                A comprehensive approach to audit preparation and citation response
               </CardDescription>
             </div>
             <div className="flex items-center gap-2">
               <TextToSpeech 
-                text={pipFrameworkContent} 
+                text={drivenFrameworkContent} 
                 variant="button" 
                 label="Listen"
               />
@@ -49,82 +52,112 @@ export function GenericPOCTemplate() {
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground mb-6">
-            Every successful Plan of Correction follows three essential steps. 
-            Master this framework and you'll never struggle with POCs again.
+            Master the DRIVEN framework and transform how you handle citations. 
+            Six essential steps to ensure compliance excellence.
           </p>
           
-          <div className="grid md:grid-cols-3 gap-4">
-            <Card className="bg-card">
+          <div className="grid md:grid-cols-3 gap-4 mb-4">
+            <Card className="bg-card border-l-4 border-l-primary">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
                     <Target className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">PLAN</h3>
-                    <p className="text-xs text-muted-foreground">What will you do?</p>
+                    <h3 className="font-bold text-lg">D - DEFINE</h3>
+                    <p className="text-xs text-muted-foreground">Define the Issue</p>
                   </div>
                 </div>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
-                    Identify the root cause
+                    Identify the citation
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
-                    Define corrective actions
+                    Document the deficiency
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
-                    Set clear goals
+                    Establish scope & impact
                   </li>
                 </ul>
               </CardContent>
             </Card>
 
-            <Card className="bg-card">
+            <Card className="bg-card border-l-4 border-l-red-500">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center">
+                    <Search className="h-5 w-5 text-red-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg">R - ROOT CAUSE</h3>
+                    <p className="text-xs text-muted-foreground">Analyze the Why</p>
+                  </div>
+                </div>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                    Ask "5 Whys"
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                    Identify systemic issues
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                    Document contributing factors
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card border-l-4 border-l-accent">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
                     <Wrench className="h-5 w-5 text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">IMPLEMENTATION</h3>
-                    <p className="text-xs text-muted-foreground">How will you do it?</p>
+                    <h3 className="font-bold text-lg">I - IMPLEMENT</h3>
+                    <p className="text-xs text-muted-foreground">Take Corrective Action</p>
                   </div>
                 </div>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
-                    Assign responsible parties
+                    Define corrective steps
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                    Assign responsibilities
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
                     Set target dates
                   </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
-                    Execute the steps
-                  </li>
                 </ul>
               </CardContent>
             </Card>
+          </div>
 
-            <Card className="bg-card">
+          <div className="grid md:grid-cols-3 gap-4">
+            <Card className="bg-card border-l-4 border-l-[hsl(var(--traffic-green))]">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full bg-[hsl(var(--traffic-green))]/10 flex items-center justify-center">
                     <ShieldCheck className="h-5 w-5 text-[hsl(var(--traffic-green))]" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">PROOF</h3>
-                    <p className="text-xs text-muted-foreground">How will you verify?</p>
+                    <h3 className="font-bold text-lg">V - VERIFY</h3>
+                    <p className="text-xs text-muted-foreground">Confirm Effectiveness</p>
                   </div>
                 </div>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
-                    Define verification method
+                    Test the solution
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
@@ -132,7 +165,63 @@ export function GenericPOCTemplate() {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
-                    Ongoing monitoring
+                    Document results
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card border-l-4 border-l-purple-500">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center">
+                    <Shield className="h-5 w-5 text-purple-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg">E - ENSURE</h3>
+                    <p className="text-xs text-muted-foreground">Ensure Sustainability</p>
+                  </div>
+                </div>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                    Update policies
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                    Train staff
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                    Set up monitoring
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card border-l-4 border-l-sky-500">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-full bg-sky-500/10 flex items-center justify-center">
+                    <Bell className="h-5 w-5 text-sky-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg">N - NOTIFY</h3>
+                    <p className="text-xs text-muted-foreground">Notify Completion</p>
+                  </div>
+                </div>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                    Document closure
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                    Communicate to stakeholders
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                    Archive for reference
                   </li>
                 </ul>
               </CardContent>
@@ -146,10 +235,10 @@ export function GenericPOCTemplate() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <ClipboardList className="h-5 w-5 text-primary" />
-            Download Generic POC Template
+            Download DRIVEN POC Template
           </CardTitle>
           <CardDescription>
-            A ready-to-use template following the P.I.P. framework
+            A ready-to-use template following the DRIVEN framework
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -175,7 +264,7 @@ export function GenericPOCTemplate() {
                 5S Organization for Audit Readiness
               </CardTitle>
               <CardDescription className="mt-1">
-                Keep your workspace organized - only what's needed, nothing extra
+                Structure, Systems, Strategies, Simplicity, Sustainability
               </CardDescription>
             </div>
             <TextToSpeech 
@@ -189,11 +278,11 @@ export function GenericPOCTemplate() {
           {/* 5S Principles */}
           <div className="grid md:grid-cols-5 gap-3">
             {[
-              { title: "Sort", desc: "Remove unnecessary items" },
-              { title: "Set in Order", desc: "A place for everything" },
-              { title: "Shine", desc: "Keep area clean" },
-              { title: "Standardize", desc: "Make it consistent" },
-              { title: "Sustain", desc: "Maintain daily" },
+              { title: "Structure", desc: "Clear organizational framework" },
+              { title: "Systems", desc: "Consistent processes" },
+              { title: "Strategies", desc: "Targeted approaches" },
+              { title: "Simplicity", desc: "Remove complexity" },
+              { title: "Sustainability", desc: "Maintain improvements" },
             ].map((item, i) => (
               <div key={i} className="text-center p-3 rounded-lg bg-muted/50">
                 <div className="font-bold text-primary">{item.title}</div>
