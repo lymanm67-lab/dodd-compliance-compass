@@ -23,7 +23,9 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  ExternalLink
+  ExternalLink,
+  Play,
+  Video
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -42,6 +44,8 @@ interface GuideSection {
   icon: React.ReactNode;
   image: string;
   link: string;
+  videoId?: string;
+  videoTitle?: string;
   steps: string[];
   tips: string[];
 }
@@ -54,6 +58,8 @@ const guideSections: GuideSection[] = [
     icon: <LayoutDashboard className="h-6 w-6" />,
     image: dashboardMockup,
     link: "/dashboard",
+    videoId: "LZ4v_iL-MT8",
+    videoTitle: "DODD Compliance Made Easy - Platform Overview",
     steps: [
       "View your overall compliance risk level at a glance",
       "Check the Review Countdown timer for upcoming inspections",
@@ -74,6 +80,8 @@ const guideSections: GuideSection[] = [
     icon: <ClipboardCheck className="h-6 w-6" />,
     image: snapshotMockup,
     link: "/snapshot",
+    videoId: "MTep43ZIr4A",
+    videoTitle: "Avoid 5 Costly Errors - Compliance Assessment Guide",
     steps: [
       "Click 'Take Assessment' to begin",
       "Answer questions for each compliance domain",
@@ -94,6 +102,8 @@ const guideSections: GuideSection[] = [
     icon: <CheckSquare className="h-6 w-6" />,
     image: siteprepMockup,
     link: "/site-prep",
+    videoId: "L8UzD6vmgpY",
+    videoTitle: "The Surprising Truth About Recordkeeping",
     steps: [
       "Review each category (Prepare, Plan, Train, Certify, Success)",
       "Click on items to cycle through statuses",
@@ -114,6 +124,8 @@ const guideSections: GuideSection[] = [
     icon: <GraduationCap className="h-6 w-6" />,
     image: trainingMockup,
     link: "/videos",
+    videoId: "EMdua1YGqxw",
+    videoTitle: "Unlock the Secrets of DODD Service Planning",
     steps: [
       "Browse videos by category using filter tabs",
       "Search for specific training topics",
@@ -134,6 +146,8 @@ const guideSections: GuideSection[] = [
     icon: <Award className="h-6 w-6" />,
     image: certificationMockup,
     link: "/certifications",
+    videoId: "L9rRrv-Whog",
+    videoTitle: "Breaking Down DODD Personnel & Policy Rules",
     steps: [
       "Sign in to access your certification dashboard",
       "Add staff members to the system",
@@ -154,6 +168,8 @@ const guideSections: GuideSection[] = [
     icon: <Calendar className="h-6 w-6" />,
     image: calendarMockup,
     link: "/calendar",
+    videoId: "Aem61nyWcJc",
+    videoTitle: "Discover the Hidden Loopholes in DODD Personal Funds",
     steps: [
       "View urgent deadlines at the top",
       "Browse upcoming events sorted by date",
@@ -660,14 +676,46 @@ export default function UserGuidePage() {
                     </div>
                   </div>
 
+                  {/* Video Demo */}
+                  {section.videoId && (
+                    <div className="mb-6">
+                      <h4 className="font-semibold mb-3 flex items-center gap-2">
+                        <Video className="h-4 w-4 text-primary" />
+                        Video Demo
+                      </h4>
+                      <div className="aspect-video rounded-lg overflow-hidden border shadow-sm bg-muted">
+                        <iframe
+                          src={`https://www.youtube.com/embed/${section.videoId}?rel=0`}
+                          title={section.videoTitle || `${section.title} Demo`}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="w-full h-full"
+                        />
+                      </div>
+                      <p className="text-sm text-muted-foreground mt-2 text-center">
+                        {section.videoTitle}
+                      </p>
+                    </div>
+                  )}
+
                   {/* Try It Button (always visible) */}
-                  <div className="mb-6 flex justify-center">
+                  <div className="mb-6 flex justify-center gap-3">
                     <Button asChild variant="outline" size="lg">
                       <Link to={section.link}>
                         <ExternalLink className="h-4 w-4 mr-2" />
                         Open {section.title}
                       </Link>
                     </Button>
+                    {section.videoId && (
+                      <Button 
+                        variant="secondary" 
+                        size="lg"
+                        onClick={() => window.open(`https://www.youtube.com/watch?v=${section.videoId}`, '_blank')}
+                      >
+                        <Play className="h-4 w-4 mr-2" />
+                        Watch Full Video
+                      </Button>
+                    )}
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-6">
