@@ -257,7 +257,7 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                   name="title"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Title/Role</FormLabel>
+                      <FormLabel>Title/Role *</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -302,7 +302,7 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Phone</FormLabel>
+                      <FormLabel>Phone *</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -326,7 +326,7 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                 name="agencyName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Agency/Organization Name</FormLabel>
+                    <FormLabel>Agency/Organization Name *</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -349,7 +349,7 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                   name="city"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>City</FormLabel>
+                      <FormLabel>City *</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -369,7 +369,7 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                   name="state"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>State</FormLabel>
+                      <FormLabel>State *</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-background">
@@ -396,7 +396,7 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                 name="primaryNeed"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>What brings you to us today?</FormLabel>
+                    <FormLabel>What brings you to us today? *</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger className="bg-background">
@@ -422,7 +422,7 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                 name="workedWithConsultant"
                 render={({ field }) => (
                   <FormItem className="space-y-3">
-                    <FormLabel>Have you worked with a compliance consultant or coach before?</FormLabel>
+                    <FormLabel>Have you worked with a compliance consultant or coach before? *</FormLabel>
                     <FormControl>
                       <RadioGroup
                         onValueChange={field.onChange}
@@ -450,7 +450,7 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                 name="timeline"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>When are you hoping to get started?</FormLabel>
+                    <FormLabel>When are you hoping to get started? *</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger className="bg-background">
@@ -479,7 +479,7 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                 name="budgetRange"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>What investment level feels right for your needs?</FormLabel>
+                    <FormLabel>What investment level feels right for your needs? *</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger className="bg-background">
