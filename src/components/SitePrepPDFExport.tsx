@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { complianceDomains, sitePrepItems, type SitePrepItemState, type SitePrepStatus } from "@/complianceModels";
+import { PDF_BRANDING } from "@/lib/pdfBranding";
+import fdcLogo from "@/assets/fdc-logo.png";
 
 interface SitePrepPDFExportProps {
   states: SitePrepItemState[];
@@ -81,7 +83,7 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
       <head>
         <title>Site Visit Preparation Checklist</title>
         <style>
-          * { box-sizing: border-box; }
+          * { box-sizing: border-box; margin: 0; padding: 0; }
           body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             max-width: 850px; 
@@ -91,29 +93,24 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
             line-height: 1.5;
             font-size: 12px;
           }
-          .header { 
-            text-align: center; 
-            margin-bottom: 30px;
-            border-bottom: 3px solid #1a365d;
-            padding-bottom: 20px;
+          .pdf-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 3px solid ${PDF_BRANDING.primaryColor};
+            margin-bottom: 20px;
           }
-          .header h1 { 
-            color: #1a365d; 
-            margin: 0;
-            font-size: 24px;
+          .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
           }
-          .header .subtitle { 
-            color: #d69e2e; 
-            font-weight: 600;
-            font-size: 14px;
-            letter-spacing: 1px;
-            margin-top: 4px;
-          }
-          .meta { 
-            color: #666; 
-            margin-top: 12px;
-            font-size: 12px;
-          }
+          .logo { width: 45px; height: auto; }
+          .company-info h1 { font-size: 12pt; color: ${PDF_BRANDING.primaryColor}; font-weight: 700; margin: 0; }
+          .company-info p { font-size: 9pt; color: ${PDF_BRANDING.accentColor}; font-weight: 600; margin: 0; }
+          .header-right h2 { font-size: 12pt; color: ${PDF_BRANDING.primaryColor}; margin: 0 0 4px 0; text-align: right; }
+          .header-right p { font-size: 9pt; color: #666; margin: 0; text-align: right; }
           .summary { 
             display: flex; 
             justify-content: center; 
@@ -144,7 +141,7 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #1a365d;
+            background: ${PDF_BRANDING.primaryColor};
             color: white;
             padding: 10px 16px;
             border-radius: 6px 6px 0 0;
@@ -155,7 +152,7 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
           }
           .domain-progress {
             font-size: 12px;
-            color: #d69e2e;
+            color: ${PDF_BRANDING.accentColor};
           }
           .domain-desc {
             background: #f0f4f8;
@@ -184,14 +181,8 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
             border-bottom: 1px solid #e2e8f0;
             vertical-align: top;
           }
-          .item-text {
-            font-size: 12px;
-          }
-          .item-hint {
-            font-size: 10px;
-            color: #666;
-            margin-top: 4px;
-          }
+          .item-text { font-size: 12px; }
+          .item-hint { font-size: 10px; color: #666; margin-top: 4px; }
           .status-badge {
             display: inline-block;
             padding: 3px 8px;
@@ -199,17 +190,17 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
             font-size: 10px;
             font-weight: 600;
           }
-          .notes-cell {
-            min-height: 40px;
-          }
-          .footer { 
-            margin-top: 40px; 
-            padding-top: 20px; 
-            border-top: 1px solid #e2e8f0;
-            text-align: center;
+          .notes-cell { min-height: 40px; }
+          .pdf-footer { 
+            margin-top: 30px; 
+            padding-top: 15px; 
+            border-top: 2px solid ${PDF_BRANDING.primaryColor};
+            display: flex;
+            justify-content: space-between;
+            font-size: 9pt;
             color: #666;
-            font-size: 10px;
           }
+          .footer-brand { color: ${PDF_BRANDING.primaryColor}; font-weight: 600; }
           .risk-note {
             background: #fef3c7;
             border-left: 4px solid #d97706;
@@ -224,11 +215,17 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
         </style>
       </head>
       <body>
-        <div class="header">
-          <h1>Focused Driven Compliance</h1>
-          <div class="subtitle">SITE VISIT PREPARATION CHECKLIST</div>
-          <div class="meta">
-            <div>Generated: ${date}</div>
+        <div class="pdf-header">
+          <div class="header-left">
+            <img src="${fdcLogo}" class="logo" alt="FDC Logo" />
+            <div class="company-info">
+              <h1>${PDF_BRANDING.companyName}</h1>
+              <p>${PDF_BRANDING.appName}</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <h2>Site Visit Preparation Checklist</h2>
+            <p>Generated: ${date}</p>
           </div>
         </div>
 
@@ -261,9 +258,9 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
 
         ${domainSections}
 
-        <div class="footer">
-          <p>© ${new Date().getFullYear()} Compliance Compass App</p>
-          <p>This checklist is for self-assessment purposes. Always consult official OAC guidance for specific requirements.</p>
+        <div class="pdf-footer">
+          <span class="footer-brand">${PDF_BRANDING.companyName} | ${PDF_BRANDING.appName}</span>
+          <span>This checklist is for self-assessment purposes. Always consult official OAC guidance.</span>
         </div>
       </body>
       </html>

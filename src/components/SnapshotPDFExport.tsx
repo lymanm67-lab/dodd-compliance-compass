@@ -15,6 +15,8 @@ import {
   TrafficLight 
 } from "@/complianceContent";
 import { toast } from "sonner";
+import { PDF_BRANDING } from "@/lib/pdfBranding";
+import fdcLogo from "@/assets/fdc-logo.png";
 
 interface SnapshotPDFExportProps {
   results: Record<string, TrafficLight>;
@@ -195,28 +197,25 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             margin: 0 auto;
             background: #fff;
           }
-          .header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 3px solid #1a365d;
+          .pdf-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 3px solid ${PDF_BRANDING.primaryColor};
+            margin-bottom: 25px;
           }
-          .header h1 {
-            color: #1a365d;
-            font-size: 28px;
-            margin-bottom: 4px;
+          .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
           }
-          .header .subtitle {
-            color: #d69e2e;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-          }
-          .header p {
-            color: #6b7280;
-            font-size: 14px;
-          }
+          .logo { width: 50px; height: auto; }
+          .company-info h1 { font-size: 14pt; color: ${PDF_BRANDING.primaryColor}; font-weight: 700; margin: 0; }
+          .company-info p { font-size: 10pt; color: ${PDF_BRANDING.accentColor}; font-weight: 600; margin: 0; }
+          .header-right { text-align: right; }
+          .header-right h2 { font-size: 14pt; color: ${PDF_BRANDING.primaryColor}; margin: 0 0 4px 0; }
+          .header-right p { font-size: 9pt; color: #6b7280; margin: 0; }
           .summary {
             display: flex;
             justify-content: center;
@@ -514,13 +513,20 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
               color: #1a365d !important;
             }
           }
-        </style>
       </head>
       <body>
-        <div class="header">
-          <h1>Compliance Snapshot Report</h1>
-          <div class="subtitle">FOCUSED DRIVEN COMPLIANCE ADVISORS</div>
-          <p>Generated on ${formattedDate}</p>
+        <div class="pdf-header">
+          <div class="header-left">
+            <img src="${fdcLogo}" class="logo" alt="FDC Logo" />
+            <div class="company-info">
+              <h1>${PDF_BRANDING.companyName}</h1>
+              <p>${PDF_BRANDING.appName}</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <h2>Compliance Snapshot Report</h2>
+            <p>Generated on ${formattedDate}</p>
+          </div>
         </div>
 
         <div class="summary">
@@ -567,11 +573,16 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
               <span class="benefit">✓ Prioritize your action items</span>
               <span class="benefit">✓ Get expert recommendations</span>
             </div>
-            <a href="https://focusdrivencompliance.com/consultation" target="_blank">Schedule Your Free Consultation</a>
+            <a href="https://${PDF_BRANDING.website}/consultation" target="_blank">Schedule Your Free Consultation</a>
             <div class="contact-info">
-              <p>📧 info@focusdrivencompliance.com | 🌐 www.focusdrivencompliance.com</p>
+              <p>📧 info@focusdrivencompliance.com | 🌐 ${PDF_BRANDING.website}</p>
             </div>
           </div>
+        </div>
+
+        <div style="margin-top: 20px; padding-top: 15px; border-top: 2px solid ${PDF_BRANDING.primaryColor}; display: flex; justify-content: space-between; font-size: 9pt; color: #666;">
+          <span style="color: ${PDF_BRANDING.primaryColor}; font-weight: 600;">${PDF_BRANDING.companyName} | ${PDF_BRANDING.appName}</span>
+          <span>© ${new Date().getFullYear()} All Rights Reserved</span>
         </div>
       </body>
       </html>
