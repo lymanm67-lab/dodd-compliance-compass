@@ -12,6 +12,7 @@ import { toast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import fdcLogo from "@/assets/fdc-logo.png";
 import {
   FileText,
   Printer,
@@ -24,6 +25,11 @@ import {
   Calendar,
   User,
   TrendingUp,
+  Search,
+  Eye,
+  ClipboardCheck,
+  Zap,
+  ListChecks,
 } from "lucide-react";
 
 interface ReportData {
@@ -327,18 +333,54 @@ export default function ComplianceReportPage() {
         ) : (
           /* Generated Report */
           <div ref={printRef}>
-            {/* Print Header */}
-            <div className="hidden print:block mb-8 border-b-4 border-navy pb-4">
+            {/* Print Header with FOCUS Branding */}
+            <div className="hidden print:block mb-6 pb-4 border-b-4 border-[#1e3a5f]">
               <div className="flex justify-between items-start">
-                <div>
-                  <h1 className="text-2xl font-bold text-navy">COMPLIANCE STATUS REPORT</h1>
-                  <p className="text-lg font-semibold mt-1">{reportData.agencyName}</p>
+                <div className="flex items-center gap-4">
+                  <img src={fdcLogo} alt="FDC Logo" className="w-14 h-auto" />
+                  <div>
+                    <h1 className="text-lg font-bold text-[#1e3a5f]">Focused Driven Compliance Advisors, LLC</h1>
+                    <p className="text-sm text-[#f59e0b] font-semibold">Compliance Compass App</p>
+                  </div>
                 </div>
                 <div className="text-right text-sm">
-                  <p><strong>Report Date:</strong> {format(new Date(reportData.reportDate), "MMMM d, yyyy")}</p>
-                  <p><strong>Prepared By:</strong> {reportData.preparedBy}</p>
-                  {reportData.reviewPeriod && <p><strong>Review Period:</strong> {reportData.reviewPeriod}</p>}
+                  <h2 className="text-lg font-bold text-[#1e3a5f]">Compliance Status Report</h2>
+                  <p className="text-gray-600">{format(new Date(reportData.reportDate), "MMMM d, yyyy")}</p>
                 </div>
+              </div>
+              
+              {/* FOCUS Framework Banner */}
+              <div className="mt-4 p-3 bg-gradient-to-r from-[#f0f7ff] to-[#fff7ed] border border-[#1e3a5f] rounded-lg">
+                <p className="text-xs font-bold text-[#1e3a5f] text-center mb-2">The FOCUS Framework™</p>
+                <div className="flex justify-between text-[10px] text-center">
+                  <div className="flex-1 px-1">
+                    <span className="font-bold text-[#1e3a5f]">F</span>
+                    <span className="text-gray-600"> - Findings</span>
+                  </div>
+                  <div className="flex-1 px-1">
+                    <span className="font-bold text-[#dc2626]">O</span>
+                    <span className="text-gray-600"> - Observations</span>
+                  </div>
+                  <div className="flex-1 px-1">
+                    <span className="font-bold text-[#f59e0b]">C</span>
+                    <span className="text-gray-600"> - Compliance</span>
+                  </div>
+                  <div className="flex-1 px-1">
+                    <span className="font-bold text-[#22c55e]">U</span>
+                    <span className="text-gray-600"> - Urgent Actions</span>
+                  </div>
+                  <div className="flex-1 px-1">
+                    <span className="font-bold text-[#8b5cf6]">S</span>
+                    <span className="text-gray-600"> - Summary</span>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Agency Info */}
+              <div className="mt-3 grid grid-cols-3 gap-4 text-sm">
+                <div><strong>Agency:</strong> {reportData.agencyName}</div>
+                <div><strong>Prepared By:</strong> {reportData.preparedBy}</div>
+                <div><strong>Review Period:</strong> {reportData.reviewPeriod || "N/A"}</div>
               </div>
             </div>
 
@@ -358,8 +400,51 @@ export default function ComplianceReportPage() {
               </CardContent>
             </Card>
 
-            {/* Overall Score */}
-            <Card className="mb-6 print:shadow-none print:border-2">
+            {/* FOCUS Framework Visual - Screen Only */}
+            <Card className="mb-6 print:hidden bg-gradient-to-r from-navy/5 to-gold/5 border-navy/20">
+              <CardContent className="pt-6">
+                <h3 className="text-lg font-bold text-navy mb-4 flex items-center gap-2">
+                  <ClipboardCheck className="h-5 w-5" />
+                  The FOCUS Framework™
+                </h3>
+                <div className="grid grid-cols-5 gap-2 text-center text-sm">
+                  <div className="p-3 rounded-lg bg-navy/10 border-l-4 border-navy">
+                    <Search className="h-5 w-5 mx-auto mb-1 text-navy" />
+                    <p className="font-bold text-navy">F</p>
+                    <p className="text-xs text-muted-foreground">Findings Overview</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-red-500/10 border-l-4 border-red-500">
+                    <Eye className="h-5 w-5 mx-auto mb-1 text-red-500" />
+                    <p className="font-bold text-red-500">O</p>
+                    <p className="text-xs text-muted-foreground">Observations</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-gold/10 border-l-4 border-gold">
+                    <ClipboardCheck className="h-5 w-5 mx-auto mb-1 text-gold" />
+                    <p className="font-bold text-gold">C</p>
+                    <p className="text-xs text-muted-foreground">Compliance Status</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-green-500/10 border-l-4 border-green-500">
+                    <Zap className="h-5 w-5 mx-auto mb-1 text-green-500" />
+                    <p className="font-bold text-green-500">U</p>
+                    <p className="text-xs text-muted-foreground">Urgent Actions</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-purple-500/10 border-l-4 border-purple-500">
+                    <ListChecks className="h-5 w-5 mx-auto mb-1 text-purple-500" />
+                    <p className="font-bold text-purple-500">S</p>
+                    <p className="text-xs text-muted-foreground">Summary & Next</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* F - FINDINGS: Overall Score */}
+            <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#1e3a5f]">
+              <CardHeader className="bg-navy/5 print:bg-gray-50">
+                <CardTitle className="flex items-center gap-2 text-navy">
+                  <Search className="h-5 w-5" />
+                  F - Findings Overview
+                </CardTitle>
+              </CardHeader>
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-xl font-semibold flex items-center gap-2">
@@ -377,72 +462,77 @@ export default function ComplianceReportPage() {
               </CardContent>
             </Card>
 
-            {/* Score Breakdown */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-              {[
-                { label: "Site Prep", score: reportData.sitePrepScore, icon: Shield },
-                { label: "Training", score: reportData.trainingScore, icon: CheckCircle2 },
-                { label: "Documentation", score: reportData.documentationScore, icon: FileText },
-                { label: "Staffing", score: reportData.staffingScore, icon: User },
-              ].map((item) => (
-                <Card key={item.label} className={`${getScoreBg(item.score)} print:shadow-none`}>
-                  <CardContent className="pt-6 text-center">
-                    <item.icon className={`h-8 w-8 mx-auto mb-2 ${getScoreColor(item.score)}`} />
-                    <h4 className="font-semibold text-sm">{item.label}</h4>
-                    <p className={`text-2xl font-bold ${getScoreColor(item.score)}`}>{item.score}%</p>
-                    <div className="mt-2">{getScoreIcon(item.score)}</div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+            {/* O - OBSERVATIONS: Score Breakdown */}
+            <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#dc2626]">
+              <CardHeader className="bg-red-500/5 print:bg-gray-50">
+                <CardTitle className="flex items-center gap-2 text-red-600">
+                  <Eye className="h-5 w-5" />
+                  O - Observations & Analysis
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-6">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {[
+                    { label: "Site Prep", score: reportData.sitePrepScore, icon: Shield },
+                    { label: "Training", score: reportData.trainingScore, icon: CheckCircle2 },
+                    { label: "Documentation", score: reportData.documentationScore, icon: FileText },
+                    { label: "Staffing", score: reportData.staffingScore, icon: User },
+                  ].map((item) => (
+                    <div key={item.label} className={`${getScoreBg(item.score)} rounded-lg p-4 text-center`}>
+                      <item.icon className={`h-8 w-8 mx-auto mb-2 ${getScoreColor(item.score)}`} />
+                      <h4 className="font-semibold text-sm">{item.label}</h4>
+                      <p className={`text-2xl font-bold ${getScoreColor(item.score)}`}>{item.score}%</p>
+                      <div className="mt-2">{getScoreIcon(item.score)}</div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
 
-            {/* Executive Summary */}
-            {reportData.executiveSummary && (
-              <Card className="mb-6 print:shadow-none print:border-2">
-                <CardHeader>
-                  <CardTitle>Executive Summary</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="whitespace-pre-wrap">{reportData.executiveSummary}</p>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Strengths & Improvements */}
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              {reportData.strengths && (
-                <Card className="print:shadow-none print:border-2">
-                  <CardHeader className="bg-[hsl(var(--traffic-green))]/10 print:bg-gray-100">
-                    <CardTitle className="text-[hsl(var(--traffic-green))] print:text-black flex items-center gap-2">
-                      <CheckCircle2 className="h-5 w-5" />
+            {/* C - COMPLIANCE STATUS: Executive Summary & Strengths */}
+            <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#f59e0b]">
+              <CardHeader className="bg-gold/5 print:bg-gray-50">
+                <CardTitle className="flex items-center gap-2 text-amber-600">
+                  <ClipboardCheck className="h-5 w-5" />
+                  C - Compliance Status
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-6 space-y-6">
+                {reportData.executiveSummary && (
+                  <div>
+                    <h4 className="font-semibold text-navy mb-2">Executive Summary</h4>
+                    <p className="whitespace-pre-wrap text-muted-foreground">{reportData.executiveSummary}</p>
+                  </div>
+                )}
+                {reportData.strengths && (
+                  <div className="p-4 rounded-lg bg-[hsl(var(--traffic-green))]/10 border-l-4 border-[hsl(var(--traffic-green))]">
+                    <h4 className="font-semibold text-[hsl(var(--traffic-green))] mb-2 flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4" />
                       Key Strengths
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="pt-4">
+                    </h4>
                     <p className="whitespace-pre-wrap">{reportData.strengths}</p>
-                  </CardContent>
-                </Card>
-              )}
-              {reportData.areasForImprovement && (
-                <Card className="print:shadow-none print:border-2">
-                  <CardHeader className="bg-traffic-yellow/10 print:bg-gray-100">
-                    <CardTitle className="text-traffic-yellow print:text-black flex items-center gap-2">
-                      <AlertTriangle className="h-5 w-5" />
+                  </div>
+                )}
+                {reportData.areasForImprovement && (
+                  <div className="p-4 rounded-lg bg-traffic-yellow/10 border-l-4 border-traffic-yellow">
+                    <h4 className="font-semibold text-traffic-yellow mb-2 flex items-center gap-2">
+                      <AlertTriangle className="h-4 w-4" />
                       Areas for Improvement
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="pt-4">
+                    </h4>
                     <p className="whitespace-pre-wrap">{reportData.areasForImprovement}</p>
-                  </CardContent>
-                </Card>
-              )}
-            </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
 
-            {/* Action Items */}
+            {/* U - URGENT ACTIONS: Action Items */}
             {reportData.actionItems && (
-              <Card className="mb-6 print:shadow-none print:border-2">
-                <CardHeader className="bg-gold/10 print:bg-gray-100">
-                  <CardTitle className="text-navy print:text-black">Action Items</CardTitle>
+              <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#22c55e]">
+                <CardHeader className="bg-green-500/5 print:bg-gray-50">
+                  <CardTitle className="flex items-center gap-2 text-green-600">
+                    <Zap className="h-5 w-5" />
+                    U - Urgent Actions Needed
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <p className="whitespace-pre-wrap">{reportData.actionItems}</p>
@@ -450,22 +540,28 @@ export default function ComplianceReportPage() {
               </Card>
             )}
 
-            {/* Notes */}
+            {/* S - SUMMARY: Notes & Next Steps */}
             {reportData.notes && (
-              <Card className="mb-6 print:shadow-none print:border-2">
-                <CardHeader>
-                  <CardTitle>Additional Notes</CardTitle>
+              <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#8b5cf6]">
+                <CardHeader className="bg-purple-500/5 print:bg-gray-50">
+                  <CardTitle className="flex items-center gap-2 text-purple-600">
+                    <ListChecks className="h-5 w-5" />
+                    S - Summary & Next Steps
+                  </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pt-4">
                   <p className="whitespace-pre-wrap">{reportData.notes}</p>
                 </CardContent>
               </Card>
             )}
 
             {/* Print Footer */}
-            <div className="hidden print:block mt-8 pt-4 border-t-2 text-center text-sm text-gray-500">
-              <p>© {new Date().getFullYear()} Compliance Compass App • www.focusdrivencompliance.com</p>
-              <p className="mt-1">This report is for internal use only. Part of the CoachLyman Family.</p>
+            <div className="hidden print:block mt-6 pt-4 border-t-2 border-[#1e3a5f]">
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-[#1e3a5f] font-semibold">Focused Driven Compliance Advisors, LLC | Compliance Compass App</span>
+                <span className="text-gray-500">Generated: {format(new Date(), "MMMM d, yyyy")}</span>
+              </div>
+              <p className="text-center text-xs text-gray-400 mt-2">www.focusdrivencompliance.com • Part of the CoachLyman Family</p>
             </div>
 
             {/* Back Button */}

@@ -269,26 +269,36 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
           <div class="framework-box">
             <div class="framework-title">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
               </svg>
-              The P.I.P. Framework
+              The DRIVEN Framework™
             </div>
-            <div class="framework-grid">
-              <div class="framework-item plan">
-                <h3>📋 PLAN</h3>
-                <p>What will you do? Identify root cause, define actions, set goals.</p>
+            <div class="framework-grid" style="grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, auto);">
+              <div class="framework-item" style="border-left-color: #1e3a5f;">
+                <h3 style="color: #1e3a5f;">🎯 D - DEFINE</h3>
+                <p>Define the Issue - What citation/deficiency occurred?</p>
               </div>
-              <div class="framework-item impl">
-                <h3>🔧 IMPLEMENTATION</h3>
-                <p>How will you do it? Assign parties, set dates, execute steps.</p>
+              <div class="framework-item" style="border-left-color: #dc2626;">
+                <h3 style="color: #dc2626;">🔍 R - ROOT CAUSE</h3>
+                <p>Root Cause Analysis - Why did this happen?</p>
               </div>
-              <div class="framework-item proof">
-                <h3>✅ PROOF</h3>
-                <p>How will you verify? Define method, collect evidence, monitor.</p>
+              <div class="framework-item" style="border-left-color: #f59e0b;">
+                <h3 style="color: #f59e0b;">🔧 I - IMPLEMENT</h3>
+                <p>Implement Corrective Action - How will you fix it?</p>
+              </div>
+              <div class="framework-item" style="border-left-color: #22c55e;">
+                <h3 style="color: #22c55e;">✅ V - VERIFY</h3>
+                <p>Verify Effectiveness - Did the fix work?</p>
+              </div>
+              <div class="framework-item" style="border-left-color: #8b5cf6;">
+                <h3 style="color: #8b5cf6;">🛡️ E - ENSURE</h3>
+                <p>Ensure Sustainability - How will you prevent recurrence?</p>
+              </div>
+              <div class="framework-item" style="border-left-color: #0ea5e9;">
+                <h3 style="color: #0ea5e9;">📣 N - NOTIFY</h3>
+                <p>Notify Completion - Document and communicate closure.</p>
               </div>
             </div>
           </div>
@@ -300,7 +310,7 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
                 <line x1="12" y1="8" x2="12" y2="12"></line>
                 <line x1="12" y1="16" x2="12.01" y2="16"></line>
               </svg>
-              SECTION 1: CITATION IDENTIFICATION
+              D - DEFINE THE ISSUE
             </div>
             <div class="section-content">
               <div class="inline-fields">
@@ -331,13 +341,12 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
           </div>
 
           <div class="section">
-            <div class="section-header" style="background: #1e3a5f;">
+            <div class="section-header" style="background: #dc2626;">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <circle cx="12" cy="12" r="6"></circle>
-                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
               </svg>
-              SECTION 2: PLAN - What will you do?
+              R - ROOT CAUSE ANALYSIS
             </div>
             <div class="section-content">
               <div class="field-group">
@@ -360,11 +369,11 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
           </div>
 
           <div class="section">
-            <div class="section-header" style="background: #b45309;">
+            <div class="section-header" style="background: #f59e0b;">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
               </svg>
-              SECTION 3: IMPLEMENTATION - How will you do it?
+              I - IMPLEMENT CORRECTIVE ACTION
             </div>
             <div class="section-content">
               <div class="inline-fields">
@@ -394,12 +403,12 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
           </div>
 
           <div class="section">
-            <div class="section-header" style="background: #16a34a;">
+            <div class="section-header" style="background: #22c55e;">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <polyline points="9 12 12 15 15 10"></polyline>
+                <polyline points="9 11 12 14 22 4"></polyline>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
               </svg>
-              SECTION 4: PROOF/VALIDATION - How will you verify?
+              V - VERIFY EFFECTIVENESS
             </div>
             <div class="section-content">
               <div class="field-group">
@@ -429,12 +438,67 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
             </div>
           </div>
 
+          <div class="section" style="margin-top: 15px;">
+            <div class="section-header" style="background: #8b5cf6;">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              E - ENSURE SUSTAINABILITY
+            </div>
+            <div class="section-content">
+              <div class="field-group">
+                <div class="field-label">Prevention Plan (How will you prevent recurrence?)</div>
+                <div class="field-input large"></div>
+              </div>
+              <div class="field-group">
+                <div class="field-label">Policy/Procedure Updates Needed</div>
+                <div class="field-input large"></div>
+              </div>
+              <div class="inline-fields">
+                <div class="field-group">
+                  <div class="field-label">Ongoing Monitoring Schedule</div>
+                  <div class="field-input"></div>
+                </div>
+                <div class="field-group">
+                  <div class="field-label">Review Date</div>
+                  <div class="field-input"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header" style="background: #0ea5e9;">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              N - NOTIFY COMPLETION
+            </div>
+            <div class="section-content">
+              <div class="inline-fields">
+                <div class="field-group">
+                  <div class="field-label">Completion Date</div>
+                  <div class="field-input"></div>
+                </div>
+                <div class="field-group">
+                  <div class="field-label">Notification Sent To</div>
+                  <div class="field-input"></div>
+                </div>
+              </div>
+              <div class="field-group">
+                <div class="field-label">Closure Summary</div>
+                <div class="field-input large"></div>
+              </div>
+            </div>
+          </div>
+
           <div class="signature-section">
             <div class="section-header">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
                 <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
               </svg>
-              SECTION 5: SIGNATURES
+              SIGNATURES & APPROVAL
             </div>
             <div class="section-content">
               <div class="signature-grid">
