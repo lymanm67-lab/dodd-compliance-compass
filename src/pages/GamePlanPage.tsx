@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Checkbox } from "@/components/ui/checkbox";
 import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
 import { useGamePlanProgress } from "@/hooks/useGamePlanProgress";
+import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import { SuccessJourney } from "@/components/SuccessJourney";
+import SmartRecommendations from "@/components/SmartRecommendations";
+import PeerReviewScoringSheet from "@/components/PeerReviewScoringSheet";
 import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule } from "@/data/gamePlanContent";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -101,8 +104,28 @@ const phaseTextColors: Record<string, string> = {
 export default function GamePlanPage() {
   const { siteVisitDate } = useSiteVisitDate();
   const { completedTasks, toggleTask, isTaskCompleted, getModuleProgress, resetProgress, resetPhase } = useGamePlanProgress();
+  const { itemStates } = useSitePrepProgress();
   const [showAllPhases, setShowAllPhases] = useState(true);
   const [activePhase, setActivePhase] = useState<string>("all");
+  const [snapshotCompleted, setSnapshotCompleted] = useState(false);
+  const [certificationsDue, setCertificationsDue] = useState(0);
+
+  // Calculate site prep progress percentage
+  const sitePrepProgress = useMemo(() => {
+    const completed = itemStates.filter(i => i.status === "done").length;
+    const total = itemStates.length || 1;
+    return Math.round((completed / total) * 100);
+  }, [itemStates]);
+
+  useEffect(() => {
+    // Check if snapshot was completed
+    const snapshotResults = localStorage.getItem("snapshotResults");
+    setSnapshotCompleted(!!snapshotResults);
+    
+    // Get certifications due count from localStorage
+    const certData = localStorage.getItem("certificationsDueCount");
+    if (certData) setCertificationsDue(parseInt(certData) || 0);
+  }, []);
 
   const daysRemaining = useMemo(() => {
     if (!siteVisitDate) return null;
@@ -235,6 +258,33 @@ export default function GamePlanPage() {
               <div className="flex items-center gap-4">
                 <Progress value={overallProgress} className="flex-1 h-3" />
                 <span className="text-2xl font-bold text-foreground">{overallProgress}%</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Smart Recommendations */}
+          <div className="mb-6">
+            <SmartRecommendations
+              siteVisitDate={siteVisitDate}
+              sitePrepProgress={sitePrepProgress}
+              gamePlanProgress={overallProgress}
+              certificationsDue={certificationsDue}
+              snapshotCompleted={snapshotCompleted}
+            />
+          </div>
+
+          {/* Peer Review Scoring Sheet Quick Access */}
+          <Card className="mb-6 border-primary/30 bg-primary/5">
+            <CardContent className="py-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <Users className="h-6 w-6 text-primary" />
+                  <div>
+                    <p className="font-medium">Ready for a Mock Survey?</p>
+                    <p className="text-sm text-muted-foreground">Use our scoring sheet during peer reviews</p>
+                  </div>
+                </div>
+                <PeerReviewScoringSheet />
               </div>
             </CardContent>
           </Card>
