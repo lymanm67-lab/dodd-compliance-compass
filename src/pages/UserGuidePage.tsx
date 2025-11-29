@@ -1,0 +1,737 @@
+import { useState } from "react";
+import { Layout } from "@/components/Layout";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { 
+  FileText, 
+  Download, 
+  Printer, 
+  Eye,
+  LayoutDashboard,
+  ClipboardCheck,
+  CheckSquare,
+  GraduationCap,
+  Award,
+  Calendar,
+  BookOpen,
+  Users,
+  FileBarChart,
+  Target,
+  ArrowRight,
+  ChevronDown,
+  ChevronUp
+} from "lucide-react";
+import { toast } from "sonner";
+
+// Import mockup images
+import dashboardMockup from "@/assets/guide/dashboard-mockup.png";
+import snapshotMockup from "@/assets/guide/snapshot-mockup.png";
+import siteprepMockup from "@/assets/guide/siteprep-mockup.png";
+import trainingMockup from "@/assets/guide/training-mockup.png";
+import certificationMockup from "@/assets/guide/certification-mockup.png";
+import calendarMockup from "@/assets/guide/calendar-mockup.png";
+
+interface GuideSection {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  image: string;
+  steps: string[];
+  tips: string[];
+}
+
+const guideSections: GuideSection[] = [
+  {
+    id: "dashboard",
+    title: "Command Dashboard",
+    description: "Your central hub for monitoring compliance status, upcoming deadlines, and quick access to all tools.",
+    icon: <LayoutDashboard className="h-6 w-6" />,
+    image: dashboardMockup,
+    steps: [
+      "View your overall compliance risk level at a glance",
+      "Check the Review Countdown timer for upcoming inspections",
+      "Monitor Site Prep and Training status cards",
+      "Access Quick Actions to navigate to specific tools",
+      "Review recent activity logs"
+    ],
+    tips: [
+      "Check the dashboard daily to stay on top of deadlines",
+      "Use the AI Assistant for instant compliance guidance",
+      "Export your compliance snapshot as PDF for records"
+    ]
+  },
+  {
+    id: "snapshot",
+    title: "Compliance Snapshot Assessment",
+    description: "A comprehensive self-assessment tool that evaluates your facility across 8 key compliance domains.",
+    icon: <ClipboardCheck className="h-6 w-6" />,
+    image: snapshotMockup,
+    steps: [
+      "Click 'Take Assessment' to begin",
+      "Answer questions for each compliance domain",
+      "Use the progress bar to track completion",
+      "Navigate between questions using Previous/Next buttons",
+      "Submit your assessment to receive your compliance report"
+    ],
+    tips: [
+      "Answer honestly for accurate results",
+      "Complete all 8 domains for a comprehensive report",
+      "Retake periodically to track improvement"
+    ]
+  },
+  {
+    id: "siteprep",
+    title: "Site Prep Checklist",
+    description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
+    icon: <CheckSquare className="h-6 w-6" />,
+    image: siteprepMockup,
+    steps: [
+      "Review each category (Administration, Environment, etc.)",
+      "Click on items to expand details",
+      "Update status: Not Started, In Progress, or Done",
+      "Track overall progress with the percentage indicator",
+      "Export checklist as PDF before inspections"
+    ],
+    tips: [
+      "Start preparations at least 2 weeks before reviews",
+      "Assign specific items to team members",
+      "Use the notes feature for item-specific details"
+    ]
+  },
+  {
+    id: "training",
+    title: "Training Tracker",
+    description: "Monitor staff training requirements, completions, and upcoming expirations.",
+    icon: <GraduationCap className="h-6 w-6" />,
+    image: trainingMockup,
+    steps: [
+      "View all staff training status in the table",
+      "Filter by training type or status",
+      "Click on a staff member to see their training history",
+      "Set up automatic reminders for expiring training",
+      "Export training reports for documentation"
+    ],
+    tips: [
+      "Set reminders 30 days before training expires",
+      "Keep digital copies of all training certificates",
+      "Schedule recurring training sessions in advance"
+    ]
+  },
+  {
+    id: "certifications",
+    title: "Certification Tracker",
+    description: "Manage staff certifications, track expiration dates, and ensure continuous compliance.",
+    icon: <Award className="h-6 w-6" />,
+    image: certificationMockup,
+    steps: [
+      "Add staff members to the system",
+      "Record certifications with issue and expiration dates",
+      "Set up automatic renewal reminders",
+      "View certification status dashboard",
+      "Generate certification reports"
+    ],
+    tips: [
+      "Upload digital copies of certificates",
+      "Create calendar events for renewal deadlines",
+      "Review certification requirements annually"
+    ]
+  },
+  {
+    id: "calendar",
+    title: "Compliance Calendar",
+    description: "Schedule and track all compliance-related events, deadlines, and reviews.",
+    icon: <Calendar className="h-6 w-6" />,
+    image: calendarMockup,
+    steps: [
+      "View events in monthly, weekly, or list format",
+      "Add new compliance events and deadlines",
+      "Set recurring events for regular activities",
+      "Configure email reminders",
+      "Sync with your external calendar"
+    ],
+    tips: [
+      "Color-code events by priority or category",
+      "Review upcoming week every Monday",
+      "Share calendar with your compliance team"
+    ]
+  }
+];
+
+const additionalFeatures = [
+  {
+    title: "Document Vault",
+    icon: <FileText className="h-5 w-5" />,
+    description: "Securely store and organize compliance documents with expiration tracking."
+  },
+  {
+    title: "POC Helper",
+    icon: <Target className="h-5 w-5" />,
+    description: "Create Plans of Correction with guided templates and best practices."
+  },
+  {
+    title: "Staff Management",
+    icon: <Users className="h-5 w-5" />,
+    description: "Manage staff records, roles, and compliance responsibilities."
+  },
+  {
+    title: "Progress Analytics",
+    icon: <FileBarChart className="h-5 w-5" />,
+    description: "Track compliance improvements over time with detailed reports."
+  },
+  {
+    title: "Mindset Journal",
+    icon: <BookOpen className="h-5 w-5" />,
+    description: "Leadership development tool for continuous improvement mindset."
+  }
+];
+
+export default function UserGuidePage() {
+  const [expandedSections, setExpandedSections] = useState<string[]>(guideSections.map(s => s.id));
+
+  const toggleSection = (id: string) => {
+    setExpandedSections(prev => 
+      prev.includes(id) 
+        ? prev.filter(s => s !== id) 
+        : [...prev, id]
+    );
+  };
+
+  const expandAll = () => setExpandedSections(guideSections.map(s => s.id));
+  const collapseAll = () => setExpandedSections([]);
+
+  const generatePDFContent = () => {
+    return `
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>FDC Compliance Hub - User Guide</title>
+        <style>
+          * { margin: 0; padding: 0; box-sizing: border-box; }
+          body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #333;
+            background: #fff;
+          }
+          .cover-page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            color: white;
+            text-align: center;
+            page-break-after: always;
+          }
+          .cover-page h1 { font-size: 48px; margin-bottom: 20px; }
+          .cover-page h2 { font-size: 24px; font-weight: normal; opacity: 0.9; }
+          .cover-page .version { margin-top: 40px; opacity: 0.7; }
+          
+          .toc-page {
+            padding: 60px;
+            page-break-after: always;
+          }
+          .toc-page h2 { 
+            color: #1e3a5f; 
+            font-size: 28px; 
+            margin-bottom: 30px;
+            border-bottom: 3px solid #1e3a5f;
+            padding-bottom: 10px;
+          }
+          .toc-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dotted #ddd;
+          }
+          .toc-item span:first-child { font-weight: 500; }
+          
+          .section {
+            padding: 40px 60px;
+            page-break-after: always;
+          }
+          .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+          }
+          .section-icon {
+            width: 50px;
+            height: 50px;
+            background: #1e3a5f;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+          }
+          .section h2 { 
+            color: #1e3a5f; 
+            font-size: 28px;
+          }
+          .section-description {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #1e3a5f;
+          }
+          .mockup-image {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            display: block;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+          }
+          .steps-section, .tips-section {
+            margin-top: 30px;
+          }
+          .steps-section h3, .tips-section h3 {
+            color: #1e3a5f;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          }
+          .steps-list, .tips-list {
+            list-style: none;
+            padding: 0;
+          }
+          .steps-list li {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: #f0f7ff;
+            border-radius: 6px;
+            position: relative;
+            padding-left: 45px;
+          }
+          .steps-list li::before {
+            content: counter(step);
+            counter-increment: step;
+            position: absolute;
+            left: 12px;
+            width: 24px;
+            height: 24px;
+            background: #1e3a5f;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+          }
+          .steps-list { counter-reset: step; }
+          
+          .tips-list li {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: #fff8e6;
+            border-radius: 6px;
+            border-left: 4px solid #f0ad4e;
+          }
+          .tips-list li::before {
+            content: "💡 ";
+          }
+          
+          .additional-features {
+            padding: 40px 60px;
+            page-break-after: always;
+          }
+          .additional-features h2 {
+            color: #1e3a5f;
+            font-size: 28px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #1e3a5f;
+            padding-bottom: 10px;
+          }
+          .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+          }
+          .feature-card {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+          }
+          .feature-card h4 {
+            color: #1e3a5f;
+            margin-bottom: 8px;
+          }
+          .feature-card p {
+            color: #666;
+            font-size: 14px;
+          }
+          
+          .contact-page {
+            padding: 60px;
+            text-align: center;
+          }
+          .contact-page h2 {
+            color: #1e3a5f;
+            font-size: 28px;
+            margin-bottom: 20px;
+          }
+          .contact-box {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 30px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            color: white;
+            border-radius: 12px;
+          }
+          .contact-box h3 { font-size: 22px; margin-bottom: 15px; }
+          .contact-box p { opacity: 0.9; margin-bottom: 20px; }
+          .contact-box a {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #1e3a5f;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+          }
+          
+          .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #ddd;
+          }
+          
+          @media print {
+            .section, .toc-page, .additional-features, .contact-page {
+              page-break-after: always;
+            }
+            .cover-page {
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <!-- Cover Page -->
+        <div class="cover-page">
+          <h1>📋 FDC Compliance Hub</h1>
+          <h2>Complete User Guide</h2>
+          <p class="version">Version 1.0 | ${new Date().toLocaleDateString()}</p>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div class="toc-page">
+          <h2>📑 Table of Contents</h2>
+          ${guideSections.map((section, index) => `
+            <div class="toc-item">
+              <span>${index + 1}. ${section.title}</span>
+              <span>Page ${index + 3}</span>
+            </div>
+          `).join('')}
+          <div class="toc-item">
+            <span>${guideSections.length + 1}. Additional Features</span>
+            <span>Page ${guideSections.length + 3}</span>
+          </div>
+          <div class="toc-item">
+            <span>${guideSections.length + 2}. Get Support</span>
+            <span>Page ${guideSections.length + 4}</span>
+          </div>
+        </div>
+        
+        <!-- Feature Sections -->
+        ${guideSections.map((section, index) => `
+          <div class="section">
+            <div class="section-header">
+              <div class="section-icon">${index + 1}</div>
+              <h2>${section.title}</h2>
+            </div>
+            <p class="section-description">${section.description}</p>
+            
+            <img src="${section.image}" alt="${section.title} Screenshot" class="mockup-image" />
+            
+            <div class="steps-section">
+              <h3>📝 How to Use</h3>
+              <ol class="steps-list">
+                ${section.steps.map(step => `<li>${step}</li>`).join('')}
+              </ol>
+            </div>
+            
+            <div class="tips-section">
+              <h3>Pro Tips</h3>
+              <ul class="tips-list">
+                ${section.tips.map(tip => `<li>${tip}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `).join('')}
+        
+        <!-- Additional Features -->
+        <div class="additional-features">
+          <h2>🔧 Additional Features</h2>
+          <div class="feature-grid">
+            ${additionalFeatures.map(feature => `
+              <div class="feature-card">
+                <h4>${feature.title}</h4>
+                <p>${feature.description}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        
+        <!-- Contact Page -->
+        <div class="contact-page">
+          <h2>Need Help?</h2>
+          <p>Our compliance experts are here to help you succeed.</p>
+          
+          <div class="contact-box">
+            <h3>🎯 Free Consultation</h3>
+            <p>Get personalized guidance from our team of compliance specialists.</p>
+            <a href="mailto:support@fdccompliance.com">Schedule a Call</a>
+          </div>
+          
+          <div class="footer">
+            <p>© ${new Date().getFullYear()} FDC Compliance Hub. All rights reserved.</p>
+            <p>This guide is for reference purposes. Always consult with regulatory experts for specific compliance requirements.</p>
+          </div>
+        </div>
+      </body>
+      </html>
+    `;
+  };
+
+  const handleViewPDF = () => {
+    const content = generatePDFContent();
+    const newWindow = window.open('', '_blank');
+    if (newWindow) {
+      newWindow.document.write(content);
+      newWindow.document.close();
+      toast.success("User guide opened in new tab");
+    } else {
+      toast.error("Please allow popups to view the PDF");
+    }
+  };
+
+  const handlePrintPDF = () => {
+    const content = generatePDFContent();
+    const printWindow = window.open('', '_blank');
+    if (printWindow) {
+      printWindow.document.write(content);
+      printWindow.document.close();
+      setTimeout(() => {
+        printWindow.print();
+      }, 500);
+      toast.success("Print dialog opened");
+    } else {
+      toast.error("Please allow popups to print");
+    }
+  };
+
+  return (
+    <Layout>
+      <div className="container max-w-6xl mx-auto py-8 px-4">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <Badge variant="outline" className="mb-4">Documentation</Badge>
+          <h1 className="text-4xl font-bold text-foreground mb-4">
+            User Guide
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Complete guide to using FDC Compliance Hub. Learn how to maximize your compliance management efficiency.
+          </p>
+        </div>
+
+        {/* Export Actions */}
+        <Card className="mb-8">
+          <CardContent className="pt-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h3 className="font-semibold text-lg">Export Options</h3>
+                <p className="text-sm text-muted-foreground">
+                  Download as PDF or print for PowerPoint conversion
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <Button onClick={handleViewPDF} variant="outline">
+                  <Eye className="h-4 w-4 mr-2" />
+                  View PDF
+                </Button>
+                <Button onClick={handlePrintPDF} variant="outline">
+                  <Printer className="h-4 w-4 mr-2" />
+                  Print PDF
+                </Button>
+                <Button onClick={handlePrintPDF}>
+                  <Download className="h-4 w-4 mr-2" />
+                  Save as PDF
+                </Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Quick Actions */}
+        <div className="flex justify-end gap-2 mb-4">
+          <Button variant="ghost" size="sm" onClick={expandAll}>
+            Expand All
+          </Button>
+          <Button variant="ghost" size="sm" onClick={collapseAll}>
+            Collapse All
+          </Button>
+        </div>
+
+        {/* Guide Sections */}
+        <div className="space-y-6">
+          {guideSections.map((section, index) => (
+            <Card key={section.id} className="overflow-hidden">
+              <CardHeader 
+                className="cursor-pointer hover:bg-muted/50 transition-colors"
+                onClick={() => toggleSection(section.id)}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-primary text-primary-foreground">
+                      {section.icon}
+                    </div>
+                    <div>
+                      <CardTitle className="flex items-center gap-2">
+                        <span className="text-muted-foreground text-sm font-normal">
+                          {index + 1}.
+                        </span>
+                        {section.title}
+                      </CardTitle>
+                      <CardDescription className="mt-1">
+                        {section.description}
+                      </CardDescription>
+                    </div>
+                  </div>
+                  {expandedSections.includes(section.id) ? (
+                    <ChevronUp className="h-5 w-5 text-muted-foreground" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                  )}
+                </div>
+              </CardHeader>
+              
+              {expandedSections.includes(section.id) && (
+                <CardContent className="pt-0">
+                  <Separator className="mb-6" />
+                  
+                  {/* Screenshot */}
+                  <div className="mb-6">
+                    <img 
+                      src={section.image} 
+                      alt={`${section.title} interface`}
+                      className="w-full rounded-lg border shadow-sm"
+                    />
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    {/* Steps */}
+                    <div>
+                      <h4 className="font-semibold mb-3 flex items-center gap-2">
+                        <ArrowRight className="h-4 w-4 text-primary" />
+                        How to Use
+                      </h4>
+                      <ol className="space-y-2">
+                        {section.steps.map((step, stepIndex) => (
+                          <li 
+                            key={stepIndex}
+                            className="flex items-start gap-3 text-sm"
+                          >
+                            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center font-medium">
+                              {stepIndex + 1}
+                            </span>
+                            <span className="pt-0.5">{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+
+                    {/* Tips */}
+                    <div>
+                      <h4 className="font-semibold mb-3 flex items-center gap-2">
+                        <span className="text-yellow-500">💡</span>
+                        Pro Tips
+                      </h4>
+                      <ul className="space-y-2">
+                        {section.tips.map((tip, tipIndex) => (
+                          <li 
+                            key={tipIndex}
+                            className="text-sm p-3 bg-yellow-50 dark:bg-yellow-950/20 rounded-lg border-l-4 border-yellow-400"
+                          >
+                            {tip}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </CardContent>
+              )}
+            </Card>
+          ))}
+        </div>
+
+        {/* Additional Features */}
+        <Card className="mt-8">
+          <CardHeader>
+            <CardTitle>Additional Features</CardTitle>
+            <CardDescription>
+              Explore more tools to enhance your compliance management
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {additionalFeatures.map((feature, index) => (
+                <div 
+                  key={index}
+                  className="p-4 rounded-lg border bg-card hover:bg-muted/50 transition-colors"
+                >
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="p-2 rounded-md bg-primary/10 text-primary">
+                      {feature.icon}
+                    </div>
+                    <h4 className="font-medium">{feature.title}</h4>
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    {feature.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Help CTA */}
+        <Card className="mt-8 bg-gradient-to-r from-primary to-primary/80 text-primary-foreground">
+          <CardContent className="pt-6">
+            <div className="text-center py-6">
+              <h3 className="text-2xl font-bold mb-2">Need Personalized Help?</h3>
+              <p className="opacity-90 mb-6 max-w-md mx-auto">
+                Our compliance experts are ready to help you navigate complex requirements and optimize your processes.
+              </p>
+              <Button variant="secondary" size="lg" asChild>
+                <a href="/dashboard">
+                  Schedule Free Consultation
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </a>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </Layout>
+  );
+}
