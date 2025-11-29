@@ -17,8 +17,8 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
       manifest: {
-        name: "Focused Driven Compliance",
-        short_name: "FD Compliance",
+        name: "Compliance Compass App",
+        short_name: "Compass",
         description: "Stay audit-ready with the #1 compliance management platform for Ohio DODD agencies",
         theme_color: "#1a365d",
         background_color: "#FAF9F7",
