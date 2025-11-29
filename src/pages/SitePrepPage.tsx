@@ -1,5 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import confetti from "canvas-confetti";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -41,7 +43,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
-import { format, isPast, isToday } from "date-fns";
+import { format, isPast, isToday, differenceInDays, differenceInHours } from "date-fns";
 
 const domainIcons: Record<string, React.ElementType> = {
   structure: Building2,
@@ -76,6 +78,29 @@ export default function SitePrepPage() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [selectedItem, setSelectedItem] = useState<SitePrepItem | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
+  
+  // Site visit date state with localStorage persistence
+  const [siteVisitDate, setSiteVisitDate] = useState<Date | undefined>(() => {
+    const saved = localStorage.getItem("siteVisitDate");
+    return saved ? new Date(saved) : undefined;
+  });
+
+  useEffect(() => {
+    if (siteVisitDate) {
+      localStorage.setItem("siteVisitDate", siteVisitDate.toISOString());
+    } else {
+      localStorage.removeItem("siteVisitDate");
+    }
+  }, [siteVisitDate]);
+
+  const countdown = useMemo(() => {
+    if (!siteVisitDate) return null;
+    const now = new Date();
+    const days = differenceInDays(siteVisitDate, now);
+    const hours = differenceInHours(siteVisitDate, now) % 24;
+    const isPastDate = isPast(siteVisitDate) && !isToday(siteVisitDate);
+    return { days, hours, isPastDate, isToday: isToday(siteVisitDate) };
+  }, [siteVisitDate]);
 
   const openItemDialog = (item: SitePrepItem, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -181,23 +206,97 @@ export default function SitePrepPage() {
           )}
 
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <h1 className="text-3xl font-display font-bold text-foreground">
-                Site Visit Prep
-              </h1>
-              <p className="text-muted-foreground mt-1">
-                Prepare for your next DODD survey or audit
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <SitePrepPDFExport states={itemStates} />
-              <Button variant="outline" onClick={resetAll} disabled={loading || syncing}>
-                <RotateCcw className="h-4 w-4 mr-2" />
-                Reset
-              </Button>
-            </div>
+          <div className="mb-6">
+            <h1 className="text-3xl font-display font-bold text-foreground">
+              Site Visit Prep
+            </h1>
+            <p className="text-muted-foreground mt-1">
+              Prepare for your next DODD survey or audit
+            </p>
           </div>
+
+          {/* Site Visit Countdown */}
+          <Card className={cn(
+            "mb-6 border",
+            countdown?.isPastDate ? "border-traffic-red bg-traffic-red/5" :
+            countdown?.isToday ? "border-traffic-yellow bg-traffic-yellow/5" :
+            countdown ? "border-primary bg-primary/5" : "border-border"
+          )}>
+            <CardContent className="py-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className={cn(
+                    "p-3 rounded-full",
+                    countdown?.isPastDate ? "bg-traffic-red/20" :
+                    countdown?.isToday ? "bg-traffic-yellow/20" :
+                    countdown ? "bg-primary/20" : "bg-muted"
+                  )}>
+                    <CalendarDays className={cn(
+                      "h-6 w-6",
+                      countdown?.isPastDate ? "text-traffic-red" :
+                      countdown?.isToday ? "text-traffic-yellow" :
+                      countdown ? "text-primary" : "text-muted-foreground"
+                    )} />
+                  </div>
+                  <div>
+                    {siteVisitDate ? (
+                      <>
+                        <p className="text-sm text-muted-foreground">Site Visit Date</p>
+                        <p className="font-semibold text-foreground">
+                          {format(siteVisitDate, "EEEE, MMMM d, yyyy")}
+                        </p>
+                        {countdown && (
+                          <p className={cn(
+                            "text-sm font-medium mt-1",
+                            countdown.isPastDate ? "text-traffic-red" :
+                            countdown.isToday ? "text-traffic-yellow" : "text-primary"
+                          )}>
+                            {countdown.isPastDate ? "Visit has passed" :
+                             countdown.isToday ? "Visit is TODAY!" :
+                             countdown.days === 0 ? `${countdown.hours} hours away` :
+                             countdown.days === 1 ? "Tomorrow!" :
+                             `${countdown.days} days away`}
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-medium text-foreground">Set Your Site Visit Date</p>
+                        <p className="text-sm text-muted-foreground">Track your countdown</p>
+                      </>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button variant={siteVisitDate ? "outline" : "default"} size="sm">
+                        <CalendarDays className="h-4 w-4 mr-2" />
+                        {siteVisitDate ? "Change Date" : "Set Date"}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="end">
+                      <Calendar
+                        mode="single"
+                        selected={siteVisitDate}
+                        onSelect={setSiteVisitDate}
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  {siteVisitDate && (
+                    <Button 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => setSiteVisitDate(undefined)}
+                    >
+                      Clear
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* How to Use Instructions - Enhanced with examples */}
           <Card className="mb-6 border-gold/50 bg-gold/5">
@@ -604,6 +703,15 @@ export default function SitePrepPage() {
               )}
             </CardContent>
           </Card>
+
+          {/* Bottom Actions */}
+          <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6 pb-4">
+            <SitePrepPDFExport states={itemStates} />
+            <Button variant="outline" onClick={resetAll} disabled={loading || syncing}>
+              <RotateCcw className="h-4 w-4 mr-2" />
+              Reset Progress
+            </Button>
+          </div>
 
           {/* Item Detail Dialog */}
           <SitePrepItemDialog
