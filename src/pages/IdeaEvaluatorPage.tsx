@@ -15,7 +15,9 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { Link } from "react-router-dom";
 import { 
   Lightbulb,
   ArrowRight,
@@ -36,7 +38,9 @@ import {
   Zap,
   Heart,
   Target,
-  Brain
+  Brain,
+  Save,
+  FolderOpen
 } from "lucide-react";
 
 interface EvaluationResult {
@@ -106,8 +110,10 @@ const TIMELINE = [
 ];
 
 export default function IdeaEvaluatorPage() {
+  const { user } = useAuth();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<EvaluationResult | null>(null);
   const [ideaName, setIdeaName] = useState("");
   const [savedIdeas, setSavedIdeas] = useState<Array<{
@@ -118,6 +124,7 @@ export default function IdeaEvaluatorPage() {
     date: string;
   }>>([]);
   const [showSavedIdeas, setShowSavedIdeas] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
   
   const [formData, setFormData] = useState({
     ideaCategory: "",
@@ -184,6 +191,8 @@ export default function IdeaEvaluatorPage() {
   const handleReset = () => {
     setStep(1);
     setResult(null);
+    setIdeaName("");
+    setIsSaved(false);
     setFormData({
       ideaCategory: "",
       description: "",
@@ -194,6 +203,43 @@ export default function IdeaEvaluatorPage() {
       timeline: "",
       biggestFear: "",
     });
+  };
+
+  const handleSaveIdea = async () => {
+    if (!user) {
+      toast.error("Please sign in to save your idea");
+      return;
+    }
+    
+    if (!ideaName.trim()) {
+      toast.error("Please enter a name for your idea");
+      return;
+    }
+    
+    setSaving(true);
+    try {
+      const { error } = await supabase
+        .from("evaluated_ideas")
+        .insert([{
+          user_id: user.id,
+          idea_name: ideaName.trim(),
+          idea_category: formData.ideaCategory,
+          description: formData.description,
+          form_data: JSON.parse(JSON.stringify(formData)),
+          result: result ? JSON.parse(JSON.stringify(result)) : null,
+          status: "evaluated"
+        }]);
+
+      if (error) throw error;
+      
+      setIsSaved(true);
+      toast.success("Idea saved to your dashboard!");
+    } catch (err) {
+      console.error("Error saving idea:", err);
+      toast.error("Failed to save idea");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const getStatusConfig = (status: string) => {
@@ -595,6 +641,60 @@ export default function IdeaEvaluatorPage() {
                         <p className="text-sm text-muted-foreground">{result.actionItems.trainingGap.description}</p>
                       </div>
                     </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Save Idea Card */}
+              <Card className="border-accent/30">
+                <CardContent className="py-6">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div className="flex-1">
+                      <h4 className="font-semibold text-foreground flex items-center gap-2">
+                        <Save className="h-5 w-5 text-accent" />
+                        Save This Evaluation
+                      </h4>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        {user ? "Save to your dashboard to track and compare later" : "Sign in to save your evaluations"}
+                      </p>
+                    </div>
+                    {user ? (
+                      <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                        {!isSaved ? (
+                          <>
+                            <Input
+                              placeholder="Name this idea..."
+                              value={ideaName}
+                              onChange={(e) => setIdeaName(e.target.value)}
+                              className="sm:w-48"
+                            />
+                            <Button 
+                              onClick={handleSaveIdea}
+                              disabled={saving || !ideaName.trim()}
+                              className="bg-accent text-accent-foreground hover:bg-accent/90"
+                            >
+                              {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
+                              Save
+                            </Button>
+                          </>
+                        ) : (
+                          <div className="flex items-center gap-2">
+                            <CheckCircle2 className="h-5 w-5 text-[hsl(var(--traffic-green))]" />
+                            <span className="text-sm text-[hsl(var(--traffic-green))] font-medium">Saved!</span>
+                            <Button variant="outline" size="sm" asChild>
+                              <Link to="/saved-ideas">
+                                <FolderOpen className="h-4 w-4 mr-2" />
+                                View All Ideas
+                              </Link>
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <Button variant="outline" asChild>
+                        <Link to="/auth">Sign In to Save</Link>
+                      </Button>
+                    )}
                   </div>
                 </CardContent>
               </Card>

@@ -21,21 +21,45 @@ function escapeHtml(unsafe: string | number | undefined | null): string {
 }
 
 interface NotificationRequest {
-  to: string;
-  firstName: string;
-  type: "welcome" | "results" | "followup";
+  to?: string;
+  to_email?: string;
+  firstName?: string;
+  type: "welcome" | "results" | "followup" | "idea_share";
   data?: {
     greenCount?: number;
     yellowCount?: number;
     redCount?: number;
     agencyName?: string;
   };
+  // For idea sharing
+  idea_name?: string;
+  idea_category?: string;
+  result_summary?: string;
+  overall_status?: string;
+  sender_message?: string;
 }
 
-const getEmailContent = (type: string, firstName: string, data?: NotificationRequest["data"]) => {
+const getEmailContent = (type: string, firstName: string, data?: NotificationRequest["data"], ideaData?: { 
+  idea_name?: string;
+  idea_category?: string; 
+  result_summary?: string;
+  overall_status?: string;
+  sender_message?: string;
+}) => {
   // Sanitize all user inputs
   const safeFirstName = escapeHtml(firstName);
   const safeAgencyName = escapeHtml(data?.agencyName);
+  const safeIdeaName = escapeHtml(ideaData?.idea_name);
+  const safeIdeaCategory = escapeHtml(ideaData?.idea_category);
+  const safeResultSummary = escapeHtml(ideaData?.result_summary);
+  const safeSenderMessage = escapeHtml(ideaData?.sender_message);
+  
+  const statusColors: Record<string, { bg: string; text: string; label: string }> = {
+    green: { bg: '#f0fff4', text: '#38a169', label: 'Looking Good' },
+    yellow: { bg: '#fffff0', text: '#d69e2e', label: 'Proceed With Caution' },
+    red: { bg: '#fff5f5', text: '#e53e3e', label: 'High Risk' },
+  };
+  const statusConfig = statusColors[ideaData?.overall_status || ''] || { bg: '#f7fafc', text: '#718096', label: 'Pending' };
   
   switch (type) {
     case "welcome":
@@ -174,6 +198,59 @@ const getEmailContent = (type: string, firstName: string, data?: NotificationReq
         `,
       };
 
+    case "idea_share":
+      return {
+        subject: `Shared Idea: ${safeIdeaName || 'Compliance Idea Evaluation'}`,
+        html: `
+          <div style="font-family: 'Inter', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+            <div style="background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%); padding: 30px; border-radius: 12px 12px 0 0;">
+              <h1 style="color: #ffffff; margin: 0; font-size: 24px;">Compliance Compass App</h1>
+              <p style="color: rgba(255,255,255,0.8); margin: 10px 0 0 0; font-size: 14px;">IDEA EVALUATION SHARED WITH YOU</p>
+            </div>
+            <div style="background: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
+              <h2 style="color: #1a365d; margin-top: 0;">Someone Shared an Idea Evaluation</h2>
+              
+              ${safeSenderMessage ? `
+              <div style="background: #f7fafc; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #d69e2e;">
+                <p style="color: #4a5568; margin: 0; font-style: italic;">"${safeSenderMessage}"</p>
+              </div>
+              ` : ''}
+              
+              <div style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin: 20px 0;">
+                <div style="background: ${statusConfig.bg}; padding: 15px; border-bottom: 1px solid #e2e8f0;">
+                  <h3 style="margin: 0; color: #1a365d;">${safeIdeaName}</h3>
+                  <span style="font-size: 12px; color: #718096;">${safeIdeaCategory}</span>
+                </div>
+                <div style="padding: 15px;">
+                  <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <span style="background: ${statusConfig.bg}; color: ${statusConfig.text}; padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: 600;">
+                      ${statusConfig.label}
+                    </span>
+                  </div>
+                  ${safeResultSummary ? `<p style="color: #4a5568; margin: 0;">${safeResultSummary}</p>` : '<p style="color: #718096; margin: 0;">No evaluation summary available</p>'}
+                </div>
+              </div>
+              
+              <p style="color: #4a5568; line-height: 1.6;">
+                Use the Compliance Compass Idea Checker to evaluate your own agency ideas and get personalized recommendations.
+              </p>
+              
+              <div style="text-align: center; margin: 30px 0;">
+                <a href="https://focuseddrivencompliance.com" 
+                   style="background: #d69e2e; color: #1a365d; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+                  Try the Idea Checker
+                </a>
+              </div>
+              
+              <p style="color: #718096; margin-top: 30px; font-size: 14px;">
+                Best regards,<br>
+                The Focused Driven Compliance Team
+              </p>
+            </div>
+          </div>
+        `,
+      };
+
     default:
       return {
         subject: "Message from Compliance Compass App",
@@ -212,19 +289,33 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    const { to, firstName, type, data }: NotificationRequest = await req.json();
+    const requestBody: NotificationRequest = await req.json();
+    const { to, to_email, firstName, type, data, idea_name, idea_category, result_summary, overall_status, sender_message } = requestBody;
+    
+    // Use to_email if to is not provided (for idea_share)
+    const recipientEmail = to || to_email;
+    const recipientName = firstName || "there";
 
-    // Validate required fields
-    if (!to || !firstName || !type) {
-      return new Response(
-        JSON.stringify({ error: "Missing required fields: to, firstName, type" }),
-        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
+    // Validate required fields based on type
+    if (type === "idea_share") {
+      if (!recipientEmail || !idea_name) {
+        return new Response(
+          JSON.stringify({ error: "Missing required fields for idea share: to_email, idea_name" }),
+          { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+        );
+      }
+    } else {
+      if (!recipientEmail || !recipientName || !type) {
+        return new Response(
+          JSON.stringify({ error: "Missing required fields: to, firstName, type" }),
+          { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+        );
+      }
     }
 
     // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(to)) {
+    if (!emailRegex.test(recipientEmail || "")) {
       return new Response(
         JSON.stringify({ error: "Invalid email format" }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
@@ -232,20 +323,21 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // Validate field lengths
-    if (firstName.length > 100 || to.length > 255) {
+    if ((recipientName?.length || 0) > 100 || (recipientEmail?.length || 0) > 255) {
       return new Response(
         JSON.stringify({ error: "Field length exceeds maximum allowed" }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
 
-    console.log(`Sending ${type} notification to ${to} for user ${user.id}`);
+    console.log(`Sending ${type} notification to ${recipientEmail} for user ${user.id}`);
 
-    const emailContent = getEmailContent(type, firstName, data);
+    const ideaData = type === "idea_share" ? { idea_name, idea_category, result_summary, overall_status, sender_message } : undefined;
+    const emailContent = getEmailContent(type, recipientName, data, ideaData);
 
     const emailResponse = await resend.emails.send({
       from: "Compliance Compass App <onboarding@resend.dev>",
-      to: [to],
+      to: [recipientEmail!],
       subject: emailContent.subject,
       html: emailContent.html,
     });
