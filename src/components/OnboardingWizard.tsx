@@ -54,7 +54,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
       // Save preferences
       localStorage.setItem("onboarding-complete", "true");
       localStorage.setItem("agency-settings", JSON.stringify(formData));
-      toast.success("Welcome to Focused Driven Compliance!");
+      toast.success("Welcome to Compliance Compass App!");
       onComplete();
     }
   };

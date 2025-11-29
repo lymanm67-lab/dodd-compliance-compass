@@ -397,7 +397,7 @@ export default function ComplianceReportPage() {
 
             {/* Print Footer */}
             <div className="hidden print:block mt-8 pt-4 border-t-2 text-center text-sm text-gray-500">
-              <p>© {new Date().getFullYear()} Focused Driven Compliance • www.focusdrivencompliance.com</p>
+              <p>© {new Date().getFullYear()} Compliance Compass App • www.focusdrivencompliance.com</p>
               <p className="mt-1">This report is for internal use only. Part of the CoachLyman Family.</p>
             </div>
 

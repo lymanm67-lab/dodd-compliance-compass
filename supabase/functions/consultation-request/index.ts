@@ -120,7 +120,7 @@ serve(async (req) => {
         <div style="max-width: 600px; margin: 0 auto;">
           <div style="background: #1a365d; color: white; padding: 20px; text-align: center;">
             <h1 style="margin: 0; font-size: 24px;">New Consultation Request</h1>
-            <p style="margin: 8px 0 0 0; color: #d69e2e;">Focused Driven Compliance</p>
+            <p style="margin: 8px 0 0 0; color: #d69e2e;">Compliance Compass App</p>
           </div>
           
           <div style="padding: 20px; background: #f9fafb;">
@@ -174,13 +174,13 @@ serve(async (req) => {
       <body style="padding: 20px;">
         <div style="max-width: 600px; margin: 0 auto;">
           <div style="background: #1a365d; color: white; padding: 20px; text-align: center;">
-            <h1 style="margin: 0; font-size: 24px;">Focused Driven Compliance</h1>
+            <h1 style="margin: 0; font-size: 24px;">Compliance Compass App</h1>
             <p style="margin: 8px 0 0 0; color: #d69e2e;">Consultation Request Received</p>
           </div>
           
           <div style="padding: 20px;">
             <p>Hi ${safeName},</p>
-            <p>Thank you for reaching out to Focused Driven Compliance. We've received your consultation request and will get back to you within 1-2 business days.</p>
+            <p>Thank you for reaching out to Focused Driven Compliance Advisors. We've received your consultation request and will get back to you within 1-2 business days.</p>
             
             <div style="background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 16px; margin: 24px 0;">
               <p style="margin: 0;"><strong>Your message:</strong></p>
@@ -189,11 +189,11 @@ serve(async (req) => {
             
             <p>In the meantime, feel free to explore our compliance tools to help prepare for your next site visit.</p>
             
-            <p style="margin-top: 24px;">Best regards,<br>The Focused Driven Compliance Team</p>
+            <p style="margin-top: 24px;">Best regards,<br>The Focused Driven Compliance Advisors Team</p>
           </div>
           
           <div style="background: #f3f4f6; padding: 16px; text-align: center; font-size: 12px; color: #666;">
-            <p style="margin: 0;">© ${new Date().getFullYear()} Focused Driven Compliance</p>
+            <p style="margin: 0;">© ${new Date().getFullYear()} Compliance Compass App</p>
           </div>
         </div>
       </body>
@@ -203,13 +203,13 @@ serve(async (req) => {
     // Send both emails
     await Promise.all([
       resend.emails.send({
-        from: "Focused Driven Compliance <onboarding@resend.dev>",
+        from: "Compliance Compass App <onboarding@resend.dev>",
         to: ["onboarding@resend.dev"], // Replace with actual admin email
         subject: `New Consultation Request from ${safeName}`,
         html: adminEmailHtml,
       }),
       resend.emails.send({
-        from: "Focused Driven Compliance <onboarding@resend.dev>",
+        from: "Compliance Compass App <onboarding@resend.dev>",
         to: [email],
         subject: "We received your consultation request",
         html: userEmailHtml,

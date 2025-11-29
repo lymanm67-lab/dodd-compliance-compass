@@ -113,10 +113,10 @@ export default function Index() {
 
               {/* Share CTA */}
               <div className="mt-8 flex items-center justify-center gap-4 animate-fade-up stagger-4">
-                <span className="text-sm text-primary-foreground/60">Love this tool?</span>
+              <span className="text-sm text-primary-foreground/60">Love this tool?</span>
                 <ShareDialog 
-                  title="Focused Driven Compliance"
-                  description="Stay audit-ready with the Focused Driven Compliance app - the #1 platform for Ohio DODD agencies!"
+                  title="Compliance Compass App"
+                  description="Stay audit-ready with the Compliance Compass App - the #1 platform for Ohio DODD agencies!"
                   trigger={
                     <Button variant="ghost" size="sm" className="text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10 gap-2">
                       <Share2 className="w-4 h-4" />

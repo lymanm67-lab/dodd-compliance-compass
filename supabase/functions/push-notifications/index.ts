@@ -124,13 +124,13 @@ serve(async (req) => {
             Authorization: `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
-            from: "Focused Driven Compliance <notifications@focuseddrivencompliance.com>",
+            from: "Compliance Compass App <notifications@focuseddrivencompliance.com>",
             to: [user.email],
             subject: safeTitle,
             html: `
               <div style="font-family: 'Inter', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
                 <div style="background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%); padding: 30px; border-radius: 12px 12px 0 0; text-align: center;">
-                  <h1 style="color: white; margin: 0; font-size: 24px;">Focused Driven Compliance</h1>
+                  <h1 style="color: white; margin: 0; font-size: 24px;">Compliance Compass App</h1>
                 </div>
                 <div style="background: #f8fafc; padding: 30px; border-radius: 0 0 12px 12px;">
                   <h2 style="color: #1e293b; margin-top: 0;">${safeTitle}</h2>

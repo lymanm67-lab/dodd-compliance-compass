@@ -40,17 +40,17 @@ const getEmailContent = (type: string, firstName: string, data?: NotificationReq
   switch (type) {
     case "welcome":
       return {
-        subject: "Welcome to Focused Driven Compliance App",
+        subject: "Welcome to Compliance Compass App",
         html: `
           <div style="font-family: 'Inter', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
             <div style="background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%); padding: 30px; border-radius: 12px 12px 0 0;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 24px;">Focused Driven Compliance</h1>
-              <p style="color: rgba(255,255,255,0.8); margin: 10px 0 0 0; font-size: 14px;">COMPLIANCE APP</p>
+              <h1 style="color: #ffffff; margin: 0; font-size: 24px;">Compliance Compass App</h1>
+              <p style="color: rgba(255,255,255,0.8); margin: 10px 0 0 0; font-size: 14px;">BY FOCUSED DRIVEN COMPLIANCE ADVISORS</p>
             </div>
             <div style="background: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
               <h2 style="color: #1a365d; margin-top: 0;">Welcome, ${safeFirstName}!</h2>
               <p style="color: #4a5568; line-height: 1.6;">
-                Thank you for starting your Compliance Snapshot with Focused Driven Compliance App.
+                Thank you for starting your Compliance Snapshot with Compliance Compass App.
               </p>
               <p style="color: #4a5568; line-height: 1.6;">
                 Our tool is designed to help Ohio DODD agency owners and Directors of Operations 
@@ -84,8 +84,8 @@ const getEmailContent = (type: string, firstName: string, data?: NotificationReq
         html: `
           <div style="font-family: 'Inter', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
             <div style="background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%); padding: 30px; border-radius: 12px 12px 0 0;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 24px;">Focused Driven Compliance</h1>
-              <p style="color: rgba(255,255,255,0.8); margin: 10px 0 0 0; font-size: 14px;">COMPLIANCE APP</p>
+              <h1 style="color: #ffffff; margin: 0; font-size: 24px;">Compliance Compass App</h1>
+              <p style="color: rgba(255,255,255,0.8); margin: 10px 0 0 0; font-size: 14px;">BY FOCUSED DRIVEN COMPLIANCE ADVISORS</p>
             </div>
             <div style="background: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
               <h2 style="color: #1a365d; margin-top: 0;">Hi ${safeFirstName}, Your Results Are In!</h2>
@@ -135,8 +135,8 @@ const getEmailContent = (type: string, firstName: string, data?: NotificationReq
         html: `
           <div style="font-family: 'Inter', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
             <div style="background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%); padding: 30px; border-radius: 12px 12px 0 0;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 24px;">Focused Driven Compliance</h1>
-              <p style="color: rgba(255,255,255,0.8); margin: 10px 0 0 0; font-size: 14px;">COMPLIANCE APP</p>
+              <h1 style="color: #ffffff; margin: 0; font-size: 24px;">Compliance Compass App</h1>
+              <p style="color: rgba(255,255,255,0.8); margin: 10px 0 0 0; font-size: 14px;">BY FOCUSED DRIVEN COMPLIANCE ADVISORS</p>
             </div>
             <div style="background: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px;">
               <h2 style="color: #1a365d; margin-top: 0;">Hi ${safeFirstName}, just checking in!</h2>
@@ -176,7 +176,7 @@ const getEmailContent = (type: string, firstName: string, data?: NotificationReq
 
     default:
       return {
-        subject: "Message from Focused Driven Compliance",
+        subject: "Message from Compliance Compass App",
         html: `<p>Hello ${safeFirstName}</p>`,
       };
   }
@@ -244,7 +244,7 @@ const handler = async (req: Request): Promise<Response> => {
     const emailContent = getEmailContent(type, firstName, data);
 
     const emailResponse = await resend.emails.send({
-      from: "Focused Driven Compliance <onboarding@resend.dev>",
+      from: "Compliance Compass App <onboarding@resend.dev>",
       to: [to],
       subject: emailContent.subject,
       html: emailContent.html,

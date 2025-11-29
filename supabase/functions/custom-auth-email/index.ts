@@ -214,7 +214,7 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${resendApiKey}`,
       },
       body: JSON.stringify({
-        from: "Focused Driven Compliance <onboarding@resend.dev>",
+        from: "Compliance Compass App <onboarding@resend.dev>",
         to: [email],
         subject: template.subject,
         html: template.html,
