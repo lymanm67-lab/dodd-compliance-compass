@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -7,6 +8,11 @@ const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
+
+// Initialize Supabase client for scheduling follow-ups
+const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
 // Simple in-memory rate limiting (resets on function cold start)
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
@@ -291,6 +297,36 @@ serve(async (req) => {
         html: userEmailHtml,
       })
     ]);
+
+    // Schedule follow-up emails (Day 3, Day 7, Day 14)
+    const now = new Date();
+    const followUpSchedule = [
+      { step: 1, daysFromNow: 3 },
+      { step: 2, daysFromNow: 7 },
+      { step: 3, daysFromNow: 14 },
+    ];
+
+    const followUpInserts = followUpSchedule.map(({ step, daysFromNow }) => ({
+      email,
+      name,
+      primary_need: primaryNeed || null,
+      budget_range: budgetRange || null,
+      timeline: timeline || null,
+      sequence_step: step,
+      scheduled_for: new Date(now.getTime() + daysFromNow * 24 * 60 * 60 * 1000).toISOString(),
+      status: 'pending',
+    }));
+
+    const { error: followUpError } = await supabase
+      .from('consultation_followups')
+      .insert(followUpInserts);
+
+    if (followUpError) {
+      console.error("Error scheduling follow-ups:", followUpError);
+      // Don't fail the request if follow-up scheduling fails
+    } else {
+      console.log(`Scheduled ${followUpSchedule.length} follow-up emails for ${email}`);
+    }
 
     console.log("Consultation request processed for:", email);
 

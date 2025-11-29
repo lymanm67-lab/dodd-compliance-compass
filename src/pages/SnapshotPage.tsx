@@ -494,6 +494,28 @@ export default function SnapshotPage() {
               </Card>
             </div>
 
+            {/* View Your Blueprint CTA */}
+            <Card className="mb-8 border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-accent/5">
+              <CardContent className="py-6">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="text-center sm:text-left">
+                    <h3 className="font-display font-bold text-lg text-foreground mb-1">
+                      Get Your Personalized SCALE Blueprint
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      See specific strategies for improving your {redCount > 0 ? 'critical' : yellowCount > 0 ? 'yellow' : 'strong'} areas
+                    </p>
+                  </div>
+                  <Button asChild className="bg-primary hover:bg-primary/90 whitespace-nowrap">
+                    <Link to={`/scale-effect-blueprint?${Object.entries(results).map(([k, v]) => `${k}=${v}`).join('&')}`}>
+                      View Your Blueprint
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Domain Results */}
             <div className="space-y-4 mb-8">
               {domains.map(domain => {

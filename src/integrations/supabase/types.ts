@@ -198,6 +198,48 @@ export type Database = {
         }
         Relationships: []
       }
+      consultation_followups: {
+        Row: {
+          budget_range: string | null
+          created_at: string
+          email: string
+          id: string
+          name: string
+          primary_need: string | null
+          scheduled_for: string
+          sent_at: string | null
+          sequence_step: number
+          status: string
+          timeline: string | null
+        }
+        Insert: {
+          budget_range?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          primary_need?: string | null
+          scheduled_for: string
+          sent_at?: string | null
+          sequence_step?: number
+          status?: string
+          timeline?: string | null
+        }
+        Update: {
+          budget_range?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          primary_need?: string | null
+          scheduled_for?: string
+          sent_at?: string | null
+          sequence_step?: number
+          status?: string
+          timeline?: string | null
+        }
+        Relationships: []
+      }
       documents: {
         Row: {
           category: string
