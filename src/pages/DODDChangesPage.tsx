@@ -47,10 +47,18 @@ const statusColors: Record<string, string> = {
 };
 
 const changeTypeLabels: Record<string, string> = {
-  rule_change: "Rule Change",
-  new_requirement: "New Requirement",
+  new_rule: "New Rule",
+  amendment: "Amendment",
+  retiring: "Retiring",
+  guidance: "Guidance",
   deadline: "Deadline",
-  guidance: "Guidance Update",
+};
+
+const statusLabels: Record<string, string> = {
+  upcoming: "Upcoming",
+  effective: "Effective",
+  retired: "Retired",
+  cancelled: "Cancelled",
 };
 
 export default function DODDChangesPage() {
