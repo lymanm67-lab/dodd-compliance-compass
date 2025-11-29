@@ -483,6 +483,36 @@ export type Database = {
         }
         Relationships: []
       }
+      snapshot_results: {
+        Row: {
+          answers: Json
+          created_at: string
+          email: string | null
+          id: string
+          qualifying_answers: Json | null
+          results: Json
+          user_id: string | null
+        }
+        Insert: {
+          answers?: Json
+          created_at?: string
+          email?: string | null
+          id?: string
+          qualifying_answers?: Json | null
+          results?: Json
+          user_id?: string | null
+        }
+        Update: {
+          answers?: Json
+          created_at?: string
+          email?: string | null
+          id?: string
+          qualifying_answers?: Json | null
+          results?: Json
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       staff_certifications: {
         Row: {
           certificate_number: string | null
