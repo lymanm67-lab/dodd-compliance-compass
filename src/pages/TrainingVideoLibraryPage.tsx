@@ -17,7 +17,8 @@ import {
   FileText,
   AlertTriangle,
   ExternalLink,
-  ListVideo
+  ListVideo,
+  ArrowLeft
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -230,7 +231,18 @@ export default function TrainingVideoLibraryPage() {
               {selectedVideo ? (
                 <Card>
                   <CardContent className="p-0">
-                    <div className="aspect-video rounded-t-lg overflow-hidden bg-muted">
+                    {/* Back to list button - mobile only */}
+                    {isMobile && (
+                      <Button 
+                        variant="ghost" 
+                        onClick={() => setSelectedVideo(null)}
+                        className="w-full justify-start gap-2 rounded-none border-b"
+                      >
+                        <ArrowLeft className="h-4 w-4" />
+                        Back to video list
+                      </Button>
+                    )}
+                    <div className="aspect-video rounded-t-lg lg:rounded-t-lg overflow-hidden bg-muted">
                       <iframe
                         width="100%"
                         height="100%"
