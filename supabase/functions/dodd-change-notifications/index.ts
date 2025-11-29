@@ -58,11 +58,11 @@ serve(async (req) => {
 
     console.log("Found DODD change:", change.title);
 
-    // Get all subscriptions
+    // Get all subscriptions that want instant notifications
     const { data: subscriptions, error: subError } = await supabase
       .from("dodd_subscriptions")
       .select("*")
-      .eq("email_notifications", true);
+      .eq("notification_frequency", "instant");
 
     if (subError) {
       throw new Error(`Failed to fetch subscriptions: ${subError.message}`);

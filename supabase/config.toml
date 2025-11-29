@@ -80,3 +80,6 @@ verify_jwt = false
 
 [functions.dodd-change-notifications]
 verify_jwt = false
+
+[functions.dodd-digest]
+verify_jwt = false

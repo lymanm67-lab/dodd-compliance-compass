@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import { Bell, BellOff, X } from "lucide-react";
+import { Bell, BellOff, X, Mail, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Dialog,
   DialogContent,
@@ -40,6 +40,29 @@ const COMMON_AREAS = [
   "Rights",
 ];
 
+const FREQUENCY_OPTIONS = [
+  { 
+    value: "instant", 
+    label: "Instant", 
+    description: "Get notified immediately when changes are published" 
+  },
+  { 
+    value: "daily", 
+    label: "Daily Digest", 
+    description: "Receive a daily summary of all new changes" 
+  },
+  { 
+    value: "weekly", 
+    label: "Weekly Digest", 
+    description: "Receive a weekly summary every Monday" 
+  },
+  { 
+    value: "none", 
+    label: "In-App Only", 
+    description: "No emails, just in-app notifications" 
+  },
+];
+
 export function DODDSubscriptionDialog() {
   const { user } = useAuth();
   const { subscription, isLoading, upsertSubscription, deleteSubscription, isUpdating, isDeleting } = useDODDSubscription();
@@ -50,6 +73,7 @@ export function DODDSubscriptionDialog() {
   const [customArea, setCustomArea] = useState("");
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [notifyAll, setNotifyAll] = useState(false);
+  const [notificationFrequency, setNotificationFrequency] = useState<'instant' | 'daily' | 'weekly' | 'none'>('instant');
 
   useEffect(() => {
     if (subscription) {
@@ -57,6 +81,7 @@ export function DODDSubscriptionDialog() {
       setAffectedAreas(subscription.affected_areas || []);
       setEmailNotifications(subscription.email_notifications);
       setNotifyAll(subscription.notify_all);
+      setNotificationFrequency(subscription.notification_frequency || 'instant');
     }
   }, [subscription]);
 
@@ -89,6 +114,7 @@ export function DODDSubscriptionDialog() {
       affected_areas: affectedAreas,
       email_notifications: emailNotifications,
       notify_all: notifyAll,
+      notification_frequency: notificationFrequency,
     });
   };
 
@@ -241,30 +267,58 @@ export function DODDSubscriptionDialog() {
               </>
             )}
 
-            {/* Email Toggle */}
-            <div className="flex items-center justify-between p-4 rounded-lg border">
-              <div>
-                <Label className="font-medium">Email Notifications</Label>
-                <p className="text-sm text-muted-foreground">
-                  Receive alerts via email
-                </p>
+            {/* Notification Frequency */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-muted-foreground" />
+                <Label className="font-medium">Email Frequency</Label>
               </div>
-              <Switch
-                checked={emailNotifications}
-                onCheckedChange={setEmailNotifications}
-              />
+              <RadioGroup
+                value={notificationFrequency}
+                onValueChange={(value) => setNotificationFrequency(value as typeof notificationFrequency)}
+                className="space-y-2"
+              >
+                {FREQUENCY_OPTIONS.map(option => (
+                  <div
+                    key={option.value}
+                    className={`flex items-start space-x-3 p-3 rounded-lg border cursor-pointer transition-all ${
+                      notificationFrequency === option.value 
+                        ? "border-primary bg-primary/5" 
+                        : "border-border hover:border-muted-foreground/50"
+                    }`}
+                    onClick={() => setNotificationFrequency(option.value as typeof notificationFrequency)}
+                  >
+                    <RadioGroupItem value={option.value} id={option.value} className="mt-0.5" />
+                    <div className="flex-1">
+                      <Label htmlFor={option.value} className="font-medium cursor-pointer">
+                        {option.label}
+                      </Label>
+                      <p className="text-sm text-muted-foreground">{option.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </RadioGroup>
             </div>
 
             {/* Summary */}
-            {!notifyAll && (impactLevels.length > 0 || affectedAreas.length > 0) && (
+            {(notifyAll || impactLevels.length > 0 || affectedAreas.length > 0) && (
               <div className="p-4 rounded-lg bg-muted/30 text-sm">
-                <p className="font-medium mb-2">You'll be notified when:</p>
+                <p className="font-medium mb-2 flex items-center gap-2">
+                  <Clock className="h-4 w-4" />
+                  You'll receive {notificationFrequency === 'instant' ? 'immediate' : notificationFrequency} notifications when:
+                </p>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  {impactLevels.length > 0 && (
-                    <li>Changes with {impactLevels.join(", ")} impact</li>
-                  )}
-                  {affectedAreas.length > 0 && (
-                    <li>Changes affecting: {affectedAreas.slice(0, 3).join(", ")}{affectedAreas.length > 3 && ` +${affectedAreas.length - 3} more`}</li>
+                  {notifyAll ? (
+                    <li>Any new DODD change is published</li>
+                  ) : (
+                    <>
+                      {impactLevels.length > 0 && (
+                        <li>Changes with {impactLevels.join(", ")} impact</li>
+                      )}
+                      {affectedAreas.length > 0 && (
+                        <li>Changes affecting: {affectedAreas.slice(0, 3).join(", ")}{affectedAreas.length > 3 && ` +${affectedAreas.length - 3} more`}</li>
+                      )}
+                    </>
                   )}
                 </ul>
               </div>
