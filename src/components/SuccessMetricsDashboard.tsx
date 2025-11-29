@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { AnimatedCounter, AnimatedValue } from "@/components/AnimatedCounter";
 import { 
   TrendingUp, 
   Clock, 
@@ -18,7 +19,9 @@ import { motion } from "framer-motion";
 const aggregateMetrics = [
   {
     icon: CheckCircle,
-    value: "100%",
+    value: 100,
+    displayValue: "100%",
+    isPercentage: true,
     label: "Average Audit Readiness",
     description: "Clients achieve full compliance",
     color: "text-primary",
@@ -26,7 +29,9 @@ const aggregateMetrics = [
   },
   {
     icon: Clock,
-    value: "85%",
+    value: 85,
+    displayValue: "85%",
+    isPercentage: true,
     label: "Time Saved",
     description: "On compliance administration",
     color: "text-accent",
@@ -34,7 +39,11 @@ const aggregateMetrics = [
   },
   {
     icon: DollarSign,
-    value: "$50K+",
+    value: 50000,
+    displayValue: "$50K+",
+    isPercentage: false,
+    prefix: "$",
+    suffix: "K+",
     label: "Average Savings",
     description: "Per agency annually",
     color: "text-[hsl(var(--traffic-green))]",
@@ -42,7 +51,9 @@ const aggregateMetrics = [
   },
   {
     icon: Award,
-    value: "0",
+    value: 0,
+    displayValue: "0",
+    isPercentage: false,
     label: "Citations",
     description: "On annual surveys",
     color: "text-primary",
@@ -107,9 +118,24 @@ export function SuccessMetricsDashboard() {
                   <div className={`w-12 h-12 rounded-xl ${metric.bgColor} flex items-center justify-center mx-auto mb-4`}>
                     <metric.icon className={`h-6 w-6 ${metric.color}`} />
                   </div>
-                  <p className={`text-3xl md:text-4xl font-display font-bold ${metric.color}`}>
-                    {metric.value}
-                  </p>
+                  <div className={`text-3xl md:text-4xl font-display font-bold ${metric.color}`}>
+                    {metric.isPercentage ? (
+                      <AnimatedCounter 
+                        value={metric.value} 
+                        suffix="%" 
+                        className={metric.color}
+                      />
+                    ) : metric.value === 0 ? (
+                      <AnimatedValue value="0" className={metric.color} />
+                    ) : (
+                      <AnimatedCounter 
+                        value={50} 
+                        prefix="$" 
+                        suffix="K+" 
+                        className={metric.color}
+                      />
+                    )}
+                  </div>
                   <p className="font-semibold text-foreground mt-1">{metric.label}</p>
                   <p className="text-sm text-muted-foreground">{metric.description}</p>
                 </CardContent>
