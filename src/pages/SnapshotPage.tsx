@@ -4,8 +4,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
+import { Input } from "@/components/ui/input";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { supabase } from "@/integrations/supabase/client";
 import { 
   domains, 
   questions, 
@@ -48,6 +50,7 @@ type AnswerMap = Record<string, TrafficLight>;
 interface QualifyingAnswers {
   workedWithConsultant: "yes" | "no" | null;
   budgetTier: string | null;
+  email: string;
 }
 
 const budgetTiers = [
@@ -84,7 +87,8 @@ export default function SnapshotPage() {
   const [showQualifyingQuestions, setShowQualifyingQuestions] = useState(false);
   const [qualifyingAnswers, setQualifyingAnswers] = useState<QualifyingAnswers>({
     workedWithConsultant: null,
-    budgetTier: null
+    budgetTier: null,
+    email: ""
   });
   const [results, setResults] = useState<Record<string, TrafficLight>>({});
   
@@ -154,7 +158,7 @@ export default function SnapshotPage() {
     setCurrentDomainIndex(0);
     setShowResults(false);
     setShowQualifyingQuestions(false);
-    setQualifyingAnswers({ workedWithConsultant: null, budgetTier: null });
+    setQualifyingAnswers({ workedWithConsultant: null, budgetTier: null, email: "" });
     setResults({});
     toast.success("Snapshot reset. Start fresh!");
   };
@@ -215,14 +219,41 @@ export default function SnapshotPage() {
     toast.success("Snapshot calculated! A few more questions...");
   };
 
-  const handleQualifyingComplete = () => {
+  const handleQualifyingComplete = async () => {
     if (!qualifyingAnswers.workedWithConsultant || !qualifyingAnswers.budgetTier) {
-      toast.error("Please answer both questions to continue.");
+      toast.error("Please answer all questions to continue.");
+      return;
+    }
+    
+    // Validate email if provided
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (qualifyingAnswers.email && !emailRegex.test(qualifyingAnswers.email)) {
+      toast.error("Please enter a valid email address.");
       return;
     }
     
     // Save qualifying answers
     localStorage.setItem("qualifyingAnswers", JSON.stringify(qualifyingAnswers));
+    
+    // Send email notification if email provided
+    if (qualifyingAnswers.email) {
+      try {
+        await supabase.functions.invoke("snapshot-completion-email", {
+          body: {
+            email: qualifyingAnswers.email,
+            results,
+            qualifyingAnswers: {
+              workedWithConsultant: qualifyingAnswers.workedWithConsultant,
+              budgetTier: qualifyingAnswers.budgetTier
+            }
+          }
+        });
+        toast.success("Results sent to your email!");
+      } catch (error) {
+        console.error("Failed to send email:", error);
+        // Don't block the flow if email fails
+      }
+    }
     
     setShowQualifyingQuestions(false);
     setShowResults(true);
@@ -364,6 +395,37 @@ export default function SnapshotPage() {
                     </div>
                   ))}
                 </RadioGroup>
+              </CardContent>
+            </Card>
+
+            {/* Email for Results */}
+            <Card className="mb-6">
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Mail className="h-5 w-5 text-primary" />
+                  Get Your Results via Email
+                </CardTitle>
+                <CardDescription>
+                  Enter your email to receive a copy of your snapshot results (optional)
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    type="email"
+                    placeholder="you@agency.com"
+                    className="pl-10"
+                    value={qualifyingAnswers.email}
+                    onChange={(e) => setQualifyingAnswers(prev => ({
+                      ...prev,
+                      email: e.target.value
+                    }))}
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground mt-2">
+                  We'll send your results summary along with next steps.
+                </p>
               </CardContent>
             </Card>
 

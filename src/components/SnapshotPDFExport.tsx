@@ -1,5 +1,13 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Printer, Eye } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Printer, Eye, X } from "lucide-react";
 import { 
   domains, 
   getRecommendation, 
@@ -57,6 +65,9 @@ const domainProblems: Record<string, { problem: string; importance: string }> = 
 };
 
 export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportProps) {
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [previewContent, setPreviewContent] = useState("");
+
   const generateHTMLContent = () => {
     const formattedDate = snapshotDate 
       ? new Date(snapshotDate).toLocaleDateString("en-US", {
@@ -569,14 +580,8 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
 
   const handleView = () => {
     const htmlContent = generateHTMLContent();
-    const viewWindow = window.open('', '_blank');
-    if (viewWindow) {
-      viewWindow.document.write(htmlContent);
-      viewWindow.document.close();
-      toast.success("Report opened in new tab!");
-    } else {
-      toast.error("Please allow popups to view your report");
-    }
+    setPreviewContent(htmlContent);
+    setIsPreviewOpen(true);
   };
 
   const handlePrint = () => {
@@ -595,16 +600,51 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
     }
   };
 
+  const handlePrintFromPreview = () => {
+    const iframe = document.getElementById('pdf-preview-iframe') as HTMLIFrameElement;
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.focus();
+      iframe.contentWindow.print();
+    }
+  };
+
   return (
-    <div className="flex gap-2">
-      <Button onClick={handleView} variant="outline" className="gap-2">
-        <Eye className="h-4 w-4" />
-        View PDF Report
-      </Button>
-      <Button onClick={handlePrint} variant="default" className="gap-2">
-        <Printer className="h-4 w-4" />
-        Print Report
-      </Button>
-    </div>
+    <>
+      <div className="flex gap-2">
+        <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
+          <DialogTrigger asChild>
+            <Button onClick={handleView} variant="outline" className="gap-2">
+              <Eye className="h-4 w-4" />
+              Preview Report
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-5xl h-[90vh] flex flex-col p-0">
+            <DialogHeader className="px-6 py-4 border-b flex-shrink-0">
+              <div className="flex items-center justify-between">
+                <DialogTitle>Compliance Snapshot Report Preview</DialogTitle>
+                <div className="flex items-center gap-2">
+                  <Button onClick={handlePrintFromPreview} size="sm" className="gap-2">
+                    <Printer className="h-4 w-4" />
+                    Print
+                  </Button>
+                </div>
+              </div>
+            </DialogHeader>
+            <div className="flex-1 overflow-hidden">
+              <iframe
+                id="pdf-preview-iframe"
+                srcDoc={previewContent}
+                className="w-full h-full border-0"
+                title="PDF Preview"
+              />
+            </div>
+          </DialogContent>
+        </Dialog>
+        <Button onClick={handlePrint} variant="default" className="gap-2">
+          <Printer className="h-4 w-4" />
+          Print Report
+        </Button>
+      </div>
+    </>
   );
 }

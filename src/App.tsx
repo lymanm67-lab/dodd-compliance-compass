@@ -53,6 +53,7 @@ import AboutPage from "./pages/AboutPage";
 import PricingPage from "./pages/PricingPage";
 import CaseStudyPage from "./pages/CaseStudyPage";
 import UserGuidePage from "./pages/UserGuidePage";
+import ConsultationPage from "./pages/ConsultationPage";
 
 const queryClient = new QueryClient();
 
@@ -138,6 +139,7 @@ const App = () => (
               <Route path="/pricing" element={<PricingPage />} />
               <Route path="/case-study/:id" element={<CaseStudyPage />} />
               <Route path="/user-guide" element={<UserGuidePage />} />
+              <Route path="/consultation" element={<ConsultationPage />} />
               
               {/* Legacy redirects for backwards compatibility */}
               <Route path="/dashboard" element={<Navigate to="/" replace />} />
