@@ -16,6 +16,7 @@ import { NotificationCenter } from "@/components/NotificationCenter";
 import { AIAssistant } from "@/components/AIAssistant";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { InstallBanner } from "@/components/InstallBanner";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -276,6 +277,9 @@ export function Layout({ children }: LayoutProps) {
           </div>
         )}
       </header>
+
+      {/* Breadcrumbs */}
+      <Breadcrumbs />
 
       {/* Main Content */}
       <main className="flex-1">
