@@ -284,25 +284,52 @@ export default function SnapshotPage() {
     // Save qualifying answers
     localStorage.setItem("qualifyingAnswers", JSON.stringify(qualifyingAnswers));
     
+    // Get current user if logged in
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    // Save to database
+    try {
+      const { error: dbError } = await supabase.from("snapshot_results").insert({
+        user_id: user?.id || null,
+        email: qualifyingAnswers.email || user?.email || null,
+        results: results,
+        answers: answers,
+        qualifying_answers: {
+          workedWithConsultant: qualifyingAnswers.workedWithConsultant,
+          budgetTier: qualifyingAnswers.budgetTier
+        }
+      });
+      
+      if (dbError) {
+        console.error("Failed to save to database:", dbError);
+      } else {
+        console.log("Snapshot results saved to database");
+      }
+    } catch (error) {
+      console.error("Database save error:", error);
+    }
+    
     // Send email notification if email provided
     if (qualifyingAnswers.email) {
       try {
-        await supabase.functions.invoke("snapshot-completion-email", {
+        await supabase.functions.invoke("snapshot-results-email", {
           body: {
             email: qualifyingAnswers.email,
             results,
-            qualifyingAnswers: {
-              workedWithConsultant: qualifyingAnswers.workedWithConsultant,
-              budgetTier: qualifyingAnswers.budgetTier
-            }
+            snapshotDate: new Date().toISOString()
           }
         });
-        toast.success("Results sent to your email!");
+        toast.success("Results saved and sent to your email!");
       } catch (error) {
         console.error("Failed to send email:", error);
-        // Don't block the flow if email fails
+        toast.success("Results saved! (Email sending failed)");
       }
+    } else {
+      toast.success("Results saved!");
     }
+    
+    // Clear localStorage progress since assessment is complete
+    localStorage.removeItem(STORAGE_KEY);
     
     setShowQualifyingQuestions(false);
     setShowResults(true);
