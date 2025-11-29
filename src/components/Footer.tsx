@@ -53,6 +53,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/user-guide" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+                  User Guide
+                </Link>
+              </li>
+              <li>
                 <Link to="/install" className="text-sm text-muted-foreground hover:text-accent transition-colors">
                   Install App
                 </Link>
