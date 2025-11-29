@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -11,6 +10,7 @@ import {
   domains, 
   questions, 
   getQuestionsByDomain,
+  getRecommendation,
   TrafficLight 
 } from "@/complianceContent";
 import { 
@@ -23,9 +23,13 @@ import {
   Circle,
   AlertCircle,
   ArrowRight,
-  RotateCcw
+  RotateCcw,
+  Download,
+  Home
 } from "lucide-react";
 import { toast } from "sonner";
+import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
+import { Link } from "react-router-dom";
 
 const iconMap: Record<string, React.ElementType> = {
   Structure: Building2,
@@ -38,9 +42,10 @@ const iconMap: Record<string, React.ElementType> = {
 type AnswerMap = Record<string, TrafficLight>;
 
 export default function SnapshotPage() {
-  const navigate = useNavigate();
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [currentDomainIndex, setCurrentDomainIndex] = useState(0);
+  const [showResults, setShowResults] = useState(false);
+  const [results, setResults] = useState<Record<string, TrafficLight>>({});
 
   const currentDomain = domains[currentDomainIndex];
   const domainQuestions = useMemo(() => 
@@ -80,18 +85,20 @@ export default function SnapshotPage() {
   const handleReset = () => {
     setAnswers({});
     setCurrentDomainIndex(0);
+    setShowResults(false);
+    setResults({});
     toast.success("Snapshot reset. Start fresh!");
   };
 
   const calculateResults = (): Record<string, TrafficLight> => {
-    const results: Record<string, TrafficLight> = {};
+    const calculatedResults: Record<string, TrafficLight> = {};
     
     domains.forEach(domain => {
       const domainQs = getQuestionsByDomain(domain.id);
       const domainAnswers = domainQs.map(q => answers[q.id]).filter(Boolean);
       
       if (domainAnswers.length === 0) {
-        results[domain.id] = "red";
+        calculatedResults[domain.id] = "red";
         return;
       }
       
@@ -99,17 +106,16 @@ export default function SnapshotPage() {
       const yellowCount = domainAnswers.filter(a => a === "yellow").length;
       const greenCount = domainAnswers.filter(a => a === "green").length;
       
-      // Scoring logic: if any red, domain is red; if mostly yellow/some green, yellow; mostly green, green
       if (redCount >= 2 || (redCount >= 1 && greenCount < 3)) {
-        results[domain.id] = "red";
+        calculatedResults[domain.id] = "red";
       } else if (yellowCount >= 2 || redCount === 1) {
-        results[domain.id] = "yellow";
+        calculatedResults[domain.id] = "yellow";
       } else {
-        results[domain.id] = "green";
+        calculatedResults[domain.id] = "green";
       }
     });
     
-    return results;
+    return calculatedResults;
   };
 
   const handleCalculate = () => {
@@ -118,17 +124,171 @@ export default function SnapshotPage() {
       return;
     }
 
-    const results = calculateResults();
-    localStorage.setItem("complianceResults", JSON.stringify(results));
+    const calculatedResults = calculateResults();
+    setResults(calculatedResults);
+    
+    // Save to localStorage for dashboard reference
+    localStorage.setItem("complianceResults", JSON.stringify(calculatedResults));
     localStorage.setItem("complianceAnswers", JSON.stringify(answers));
     localStorage.setItem("snapshotDate", new Date().toISOString());
     
-    toast.success("Snapshot calculated! Redirecting to your dashboard...");
-    navigate("/");
+    setShowResults(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    toast.success("Snapshot calculated! View your results below.");
+  };
+
+  const getStatusColor = (status: TrafficLight) => {
+    switch (status) {
+      case "green": return "bg-[hsl(var(--traffic-green))]";
+      case "yellow": return "bg-[hsl(var(--traffic-yellow))]";
+      case "red": return "bg-[hsl(var(--traffic-red))]";
+    }
+  };
+
+  const getStatusLabel = (status: TrafficLight) => {
+    switch (status) {
+      case "green": return "Strong";
+      case "yellow": return "Needs Attention";
+      case "red": return "Critical";
+    }
   };
 
   const Icon = iconMap[currentDomain.scaleKey] || Building2;
+  const snapshotDate = new Date().toISOString();
 
+  // Results View
+  if (showResults) {
+    const greenCount = Object.values(results).filter(r => r === "green").length;
+    const yellowCount = Object.values(results).filter(r => r === "yellow").length;
+    const redCount = Object.values(results).filter(r => r === "red").length;
+
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        
+        <main className="flex-grow py-8 px-4">
+          <div className="container mx-auto max-w-4xl">
+            {/* Results Header */}
+            <div className="text-center mb-8">
+              <h1 className="text-3xl font-display font-bold text-foreground mb-2">
+                Your Compliance Snapshot Results
+              </h1>
+              <p className="text-muted-foreground">
+                Based on your responses across all 5 SCALE domains
+              </p>
+            </div>
+
+            {/* Summary Cards */}
+            <div className="grid grid-cols-3 gap-4 mb-8">
+              <Card className="text-center border-[hsl(var(--traffic-green))]/30 bg-[hsl(var(--traffic-green))]/5">
+                <CardContent className="pt-6">
+                  <div className="text-3xl font-bold text-[hsl(var(--traffic-green))]">{greenCount}</div>
+                  <p className="text-sm text-muted-foreground">Strong</p>
+                </CardContent>
+              </Card>
+              <Card className="text-center border-[hsl(var(--traffic-yellow))]/30 bg-[hsl(var(--traffic-yellow))]/5">
+                <CardContent className="pt-6">
+                  <div className="text-3xl font-bold text-[hsl(var(--traffic-yellow))]">{yellowCount}</div>
+                  <p className="text-sm text-muted-foreground">Needs Attention</p>
+                </CardContent>
+              </Card>
+              <Card className="text-center border-[hsl(var(--traffic-red))]/30 bg-[hsl(var(--traffic-red))]/5">
+                <CardContent className="pt-6">
+                  <div className="text-3xl font-bold text-[hsl(var(--traffic-red))]">{redCount}</div>
+                  <p className="text-sm text-muted-foreground">Critical</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Domain Results */}
+            <div className="space-y-4 mb-8">
+              {domains.map(domain => {
+                const status = results[domain.id] || "red";
+                const DomainIcon = iconMap[domain.scaleKey] || Building2;
+                const recommendation = getRecommendation(domain.id, status);
+
+                return (
+                  <Card key={domain.id} className="overflow-hidden">
+                    <div className={`h-1 ${getStatusColor(status)}`} />
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                            <DomainIcon className="h-5 w-5 text-primary" />
+                          </div>
+                          <div>
+                            <CardTitle className="text-lg">{domain.title}</CardTitle>
+                            <CardDescription>{domain.scaleKey}</CardDescription>
+                          </div>
+                        </div>
+                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                          status === "green" 
+                            ? "bg-[hsl(var(--traffic-green))]/20 text-[hsl(var(--traffic-green))]"
+                            : status === "yellow"
+                            ? "bg-[hsl(var(--traffic-yellow))]/20 text-[hsl(var(--traffic-yellow))]"
+                            : "bg-[hsl(var(--traffic-red))]/20 text-[hsl(var(--traffic-red))]"
+                        }`}>
+                          {getStatusLabel(status)}
+                        </span>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">{recommendation}</p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <SnapshotPDFExport results={results} snapshotDate={snapshotDate} />
+              <Button variant="outline" onClick={handleReset}>
+                <RotateCcw className="h-4 w-4 mr-2" />
+                Take Again
+              </Button>
+              <Button asChild>
+                <Link to="/">
+                  <Home className="h-4 w-4 mr-2" />
+                  Go to Dashboard
+                </Link>
+              </Button>
+            </div>
+
+            {/* Next Steps */}
+            <Card className="mt-8 bg-accent/5 border-accent/20">
+              <CardHeader>
+                <CardTitle className="text-lg">What's Next?</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  Your snapshot has been saved. Here's what you can do:
+                </p>
+                <ul className="text-sm text-muted-foreground space-y-2">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
+                    <span><strong>Print your results</strong> to share with your leadership team</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
+                    <span><strong>Focus on red areas first</strong> — these are your highest risk domains</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
+                    <span><strong>Schedule a consultation</strong> to discuss your personalized improvement plan</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </main>
+
+        <Footer />
+      </div>
+    );
+  }
+
+  // Assessment View (original)
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
