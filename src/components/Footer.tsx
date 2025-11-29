@@ -38,6 +38,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/pricing" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+                  Pricing
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="text-sm text-muted-foreground hover:text-accent transition-colors">
                   About Us
                 </Link>

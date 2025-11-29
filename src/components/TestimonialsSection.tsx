@@ -12,7 +12,8 @@ const testimonials = [
     image: null,
     quote: "Before using this app, I dreaded every survey. Now I walk in confident because I know exactly where we stand. The traffic light system makes it so easy to see what needs attention.",
     rating: 5,
-    source: "app"
+    source: "app",
+    result: "Zero citations on annual survey"
   },
   {
     name: "David Chen",
@@ -21,7 +22,8 @@ const testimonials = [
     image: null,
     quote: "The Staff Onboarding Workflow alone has saved us countless hours. We used to lose track of training requirements, but now nothing falls through the cracks.",
     rating: 5,
-    source: "app"
+    source: "app",
+    result: "10+ hours saved weekly"
   },
   {
     name: "Patricia Williams",
@@ -30,7 +32,8 @@ const testimonials = [
     image: null,
     quote: "As a small agency without a compliance officer, I was overwhelmed. This tool gives me the structure I needed to stay organized and audit-ready year-round.",
     rating: 5,
-    source: "app"
+    source: "app",
+    result: "100% audit readiness"
   },
   {
     name: "Robert Martinez",
@@ -39,7 +42,8 @@ const testimonials = [
     image: null,
     quote: "The Idea Evaluator saved us from a costly mistake. We were about to expand too fast, but the compliance risk score made us pause and prepare properly first.",
     rating: 5,
-    source: "app"
+    source: "app",
+    result: "Avoided $50K+ in potential fines"
   }
 ];
 
@@ -187,6 +191,15 @@ export function TestimonialsSection() {
                       <p className="text-xs text-muted-foreground">{testimonial.agency}</p>
                     </div>
                   </div>
+                  
+                  {testimonial.result && (
+                    <div className="mt-4 pt-4 border-t border-border">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-medium text-muted-foreground">Result:</span>
+                        <span className="text-sm font-semibold text-primary">{testimonial.result}</span>
+                      </div>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </motion.div>

@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FeatureTour, useFeatureTour } from "@/components/FeatureTour";
+import { FeaturedToolsSection } from "@/components/FeaturedToolsSection";
 import { 
   domains, 
   getRecommendation,
@@ -105,6 +106,9 @@ export default function DashboardPage() {
                 Get started by taking a compliance snapshot or explore the features below
               </p>
             </div>
+
+            {/* Featured Tools Section */}
+            <FeaturedToolsSection />
 
             {/* Primary CTA */}
             <Card className="bg-gradient-hero text-primary-foreground mb-8">

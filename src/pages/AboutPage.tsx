@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CoreValuesSection } from "@/components/CoreValuesSection";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Award, ArrowRight, Mail, Phone, Globe } from "lucide-react";
@@ -122,6 +123,9 @@ export default function AboutPage() {
 
         {/* Core Values Section */}
         <CoreValuesSection />
+
+        {/* Testimonials Section */}
+        <TestimonialsSection />
 
         {/* Services & Contact */}
         <section className="py-16 px-4">
