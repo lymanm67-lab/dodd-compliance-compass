@@ -41,3 +41,6 @@ verify_jwt = false
 
 [functions.snapshot-completion-email]
 verify_jwt = false
+
+[functions.consultation-followup]
+verify_jwt = false
