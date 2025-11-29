@@ -12,6 +12,7 @@ import { Layout } from "@/components/Layout";
 import { SitePrepPDFExport } from "@/components/SitePrepPDFExport";
 import { SitePrepItemDialog } from "@/components/SitePrepItemDialog";
 import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
+import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
 import {
   SitePrepItemState,
   SitePrepStatus,
@@ -79,19 +80,13 @@ export default function SitePrepPage() {
   const [selectedItem, setSelectedItem] = useState<SitePrepItem | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   
-  // Site visit date state with localStorage persistence
-  const [siteVisitDate, setSiteVisitDate] = useState<Date | undefined>(() => {
-    const saved = localStorage.getItem("siteVisitDate");
-    return saved ? new Date(saved) : undefined;
-  });
-
-  useEffect(() => {
-    if (siteVisitDate) {
-      localStorage.setItem("siteVisitDate", siteVisitDate.toISOString());
-    } else {
-      localStorage.removeItem("siteVisitDate");
-    }
-  }, [siteVisitDate]);
+  // Site visit date with cloud sync
+  const { 
+    siteVisitDate, 
+    setSiteVisitDate, 
+    loading: visitDateLoading, 
+    syncing: visitDateSyncing 
+  } = useSiteVisitDate();
 
   const countdown = useMemo(() => {
     if (!siteVisitDate) return null;
@@ -241,7 +236,12 @@ export default function SitePrepPage() {
                   <div>
                     {siteVisitDate ? (
                       <>
-                        <p className="text-sm text-muted-foreground">Site Visit Date</p>
+                        <div className="flex items-center gap-2">
+                          <p className="text-sm text-muted-foreground">Site Visit Date</p>
+                          {visitDateSyncing && (
+                            <Loader2 className="h-3 w-3 animate-spin text-primary" />
+                          )}
+                        </div>
                         <p className="font-semibold text-foreground">
                           {format(siteVisitDate, "EEEE, MMMM d, yyyy")}
                         </p>
@@ -262,7 +262,7 @@ export default function SitePrepPage() {
                     ) : (
                       <>
                         <p className="font-medium text-foreground">Set Your Site Visit Date</p>
-                        <p className="text-sm text-muted-foreground">Track your countdown</p>
+                        <p className="text-sm text-muted-foreground">Track your countdown & get email reminders</p>
                       </>
                     )}
                   </div>
