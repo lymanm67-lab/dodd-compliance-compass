@@ -41,9 +41,9 @@ const impactColors: Record<string, string> = {
 
 const statusColors: Record<string, string> = {
   upcoming: "bg-blue-500/10 text-blue-700 dark:text-blue-400",
-  active: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  implemented: "bg-muted text-muted-foreground",
-  archived: "bg-muted/50 text-muted-foreground",
+  effective: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+  retired: "bg-muted text-muted-foreground",
+  cancelled: "bg-muted/50 text-muted-foreground",
 };
 
 const changeTypeLabels: Record<string, string> = {
@@ -93,7 +93,7 @@ export default function DODDChangesPage() {
 
   const featuredChanges = filteredChanges.filter((c) => c.is_featured);
   const upcomingChanges = filteredChanges.filter((c) => c.status === "upcoming");
-  const activeChanges = filteredChanges.filter((c) => c.status === "active");
+  const effectiveChanges = filteredChanges.filter((c) => c.status === "effective");
 
   return (
     <Layout>
@@ -162,8 +162,8 @@ export default function DODDChangesPage() {
             <SelectContent>
               <SelectItem value="all">All Status</SelectItem>
               <SelectItem value="upcoming">Upcoming</SelectItem>
-              <SelectItem value="active">Active</SelectItem>
-              <SelectItem value="implemented">Implemented</SelectItem>
+              <SelectItem value="effective">Effective</SelectItem>
+              <SelectItem value="retired">Retired</SelectItem>
             </SelectContent>
           </Select>
           <Select value={impactFilter} onValueChange={setImpactFilter}>
@@ -190,8 +190,8 @@ export default function DODDChangesPage() {
           </Card>
           <Card>
             <CardContent className="pt-6">
-              <div className="text-2xl font-bold">{activeChanges.length}</div>
-              <p className="text-sm text-muted-foreground">Active Changes</p>
+              <div className="text-2xl font-bold">{effectiveChanges.length}</div>
+              <p className="text-sm text-muted-foreground">Effective Changes</p>
             </CardContent>
           </Card>
           <Card>
@@ -215,7 +215,7 @@ export default function DODDChangesPage() {
           <TabsList>
             <TabsTrigger value="all">All Changes</TabsTrigger>
             <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
-            <TabsTrigger value="active">Active</TabsTrigger>
+            <TabsTrigger value="effective">Effective</TabsTrigger>
           </TabsList>
 
           <TabsContent value="all" className="space-y-4">
@@ -268,16 +268,16 @@ export default function DODDChangesPage() {
             )}
           </TabsContent>
 
-          <TabsContent value="active" className="space-y-4">
-            {activeChanges.length === 0 ? (
+          <TabsContent value="effective" className="space-y-4">
+            {effectiveChanges.length === 0 ? (
               <Card>
                 <CardContent className="py-12 text-center">
-                  <p className="text-muted-foreground">No active changes requiring attention</p>
+                  <p className="text-muted-foreground">No effective changes at this time</p>
                 </CardContent>
               </Card>
             ) : (
               <div className="space-y-4">
-                {activeChanges.map((change) => (
+                {effectiveChanges.map((change) => (
                   <ChangeCard 
                     key={change.id} 
                     change={change} 
