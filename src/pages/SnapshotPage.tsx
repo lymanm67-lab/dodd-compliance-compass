@@ -888,7 +888,7 @@ export default function SnapshotPage() {
                   Next Section
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-              ) : (
+              ) : !allDomainsComplete ? (
                 <Button
                   type="button"
                   onClick={(e) => handleCalculate(e)}
@@ -898,7 +898,7 @@ export default function SnapshotPage() {
                   Calculate My Snapshot
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-              )}
+              ) : null}
             </div>
           </div>
 
