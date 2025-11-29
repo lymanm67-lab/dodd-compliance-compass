@@ -13,6 +13,7 @@ import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import { SuccessJourney } from "@/components/SuccessJourney";
 import SmartRecommendations from "@/components/SmartRecommendations";
 import PeerReviewScoringSheet from "@/components/PeerReviewScoringSheet";
+import FlashCardPractice from "@/components/FlashCardPractice";
 import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule } from "@/data/gamePlanContent";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -51,6 +52,7 @@ import {
   FileEdit,
   Trophy,
   HeartHandshake,
+  Pill,
 } from "lucide-react";
 
 const phaseIcons: Record<string, React.ElementType> = {
@@ -81,6 +83,7 @@ const moduleIcons: Record<string, React.ElementType> = {
   HeartHandshake,
   FileEdit,
   Trophy,
+  Pill,
 };
 
 const phaseColors: Record<string, string> = {
@@ -285,6 +288,22 @@ export default function GamePlanPage() {
                   </div>
                 </div>
                 <PeerReviewScoringSheet />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Flash Card Practice Quick Access */}
+          <Card className="mb-6 border-amber-500/30 bg-amber-500/5">
+            <CardContent className="py-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <MessageCircle className="h-6 w-6 text-amber-600" />
+                  <div>
+                    <p className="font-medium">Practice Surveyor Questions</p>
+                    <p className="text-sm text-muted-foreground">Drill Q&A with interactive flash cards</p>
+                  </div>
+                </div>
+                <FlashCardPractice />
               </div>
             </CardContent>
           </Card>

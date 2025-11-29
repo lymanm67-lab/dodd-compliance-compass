@@ -259,6 +259,24 @@ export const gamePlanPhases: GamePlanPhase[] = [
           { id: "env-4", title: "Posted items current", description: "Menus, schedules, rights info, emergency numbers" },
           { id: "env-5", title: "Temperature logs current", description: "Refrigerator, freezer, and any other required logs" },
         ]
+      },
+      {
+        id: "med-pass-prep",
+        title: "Medication Pass Prep",
+        description: "Prepare for live medication observation during the survey",
+        icon: "Pill",
+        tasks: [
+          { id: "med-1", title: "Review the 6 Rights", description: "Right person, medication, dose, time, route, documentation - know these cold", isRequired: true },
+          { id: "med-2", title: "Check all MARs for completeness", description: "No blanks, all initials present, PRN follow-ups documented", isRequired: true },
+          { id: "med-3", title: "Verify medication counts", description: "Controlled substance counts match documentation exactly" },
+          { id: "med-4", title: "Check for expired medications", description: "Remove any expired meds and document disposal properly" },
+          { id: "med-5", title: "Practice narrating your process", description: "Quietly explain what you're doing: 'Verifying identity... checking MAR... confirming dose...'", tips: ["Stay calm and methodical", "Follow your normal routine", "Don't rush because you're being watched"] },
+          { id: "med-6", title: "Know your refusal protocol", description: "What to do if someone refuses during observation: document, notify, don't force" },
+          { id: "med-7", title: "Prepare for questions during pass", description: "Surveyor may ask about specific medications, interactions, or individual preferences" },
+          { id: "med-8", title: "Review PRN documentation", description: "PRN meds need: reason given, time given, effectiveness follow-up", tips: ["Follow-up typically within 1 hour", "Document effectiveness or lack thereof", "Know your agency's specific timeframes"] },
+          { id: "med-9", title: "Check medication storage temps", description: "Refrigerated meds in range, room temp appropriate, logs current" },
+          { id: "med-10", title: "Review recent medication errors", description: "Know about any recent errors and what corrective action was taken" },
+        ]
       }
     ]
   },
