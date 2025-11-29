@@ -739,6 +739,123 @@ export default function SitePrepPage() {
             </div>
           )}
 
+          {/* Score-Based Next Steps */}
+          <Card className="mt-6 border-primary/30 bg-primary/5">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <ArrowRight className="h-5 w-5 text-primary" />
+                Recommended Next Steps
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {stats.percentage === 100 ? (
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground">
+                    Excellent! Your checklist is complete. Now focus on mental and procedural readiness.
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <Link 
+                      to="/game-plan"
+                      className="group p-4 rounded-lg bg-background border-2 border-primary hover:bg-primary/10 transition-all text-left"
+                    >
+                      <CalendarDays className="h-6 w-6 text-primary mb-2 group-hover:scale-110 transition-transform" />
+                      <p className="font-semibold text-foreground group-hover:text-primary transition-colors">Start 30-Day Game Plan</p>
+                      <p className="text-xs text-muted-foreground mt-1">Mental & procedural prep for your visit</p>
+                    </Link>
+                    <Link 
+                      to="/report"
+                      className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                    >
+                      <FileText className="h-5 w-5 text-primary mb-2" />
+                      <p className="font-medium text-foreground group-hover:text-primary transition-colors">Generate Report</p>
+                      <p className="text-xs text-muted-foreground mt-1">Create a compliance status report</p>
+                    </Link>
+                  </div>
+                </div>
+              ) : stats.percentage >= 75 ? (
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground">
+                    You're almost there! Focus on completing the remaining {stats.remaining} items.
+                  </p>
+                  <div className="grid sm:grid-cols-3 gap-3">
+                    <Link 
+                      to="/game-plan"
+                      className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                    >
+                      <CalendarDays className="h-5 w-5 text-primary mb-2" />
+                      <p className="font-medium text-foreground group-hover:text-primary transition-colors">Preview Game Plan</p>
+                      <p className="text-xs text-muted-foreground mt-1">See what's next after completion</p>
+                    </Link>
+                    <Link 
+                      to="/certifications"
+                      className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                    >
+                      <Shield className="h-5 w-5 text-primary mb-2" />
+                      <p className="font-medium text-foreground group-hover:text-primary transition-colors">Check Certifications</p>
+                      <p className="text-xs text-muted-foreground mt-1">Verify staff credentials</p>
+                    </Link>
+                    <Link 
+                      to="/training"
+                      className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                    >
+                      <Users className="h-5 w-5 text-primary mb-2" />
+                      <p className="font-medium text-foreground group-hover:text-primary transition-colors">Training Status</p>
+                      <p className="text-xs text-muted-foreground mt-1">Review staff training</p>
+                    </Link>
+                  </div>
+                </div>
+              ) : stats.percentage >= 50 ? (
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground">
+                    Good progress! Keep going to reach 100% completion.
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <Link 
+                      to="/documents"
+                      className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                    >
+                      <FileText className="h-5 w-5 text-primary mb-2" />
+                      <p className="font-medium text-foreground group-hover:text-primary transition-colors">Document Vault</p>
+                      <p className="text-xs text-muted-foreground mt-1">Organize your documentation</p>
+                    </Link>
+                    <Link 
+                      to="/calendar"
+                      className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                    >
+                      <CalendarDays className="h-5 w-5 text-primary mb-2" />
+                      <p className="font-medium text-foreground group-hover:text-primary transition-colors">Compliance Calendar</p>
+                      <p className="text-xs text-muted-foreground mt-1">Track important dates</p>
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground">
+                    Just getting started? Focus on completing items one domain at a time.
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <Link 
+                      to="/mindset"
+                      className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                    >
+                      <Star className="h-5 w-5 text-primary mb-2" />
+                      <p className="font-medium text-foreground group-hover:text-primary transition-colors">Mindset Framework</p>
+                      <p className="text-xs text-muted-foreground mt-1">Build your "I WILL" mindset</p>
+                    </Link>
+                    <Link 
+                      to="/training"
+                      className="group p-4 rounded-lg bg-background border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left"
+                    >
+                      <Users className="h-5 w-5 text-primary mb-2" />
+                      <p className="font-medium text-foreground group-hover:text-primary transition-colors">Training Matrix</p>
+                      <p className="text-xs text-muted-foreground mt-1">Track staff training</p>
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
           {/* Bottom Actions */}
           <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6 pb-4">
             <SitePrepPDFExport states={itemStates} />

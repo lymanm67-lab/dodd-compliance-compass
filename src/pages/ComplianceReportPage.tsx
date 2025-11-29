@@ -144,9 +144,9 @@ export default function ComplianceReportPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 print:hidden">
           <div>
-            <Badge className="mb-2 bg-accent text-accent-foreground">PDF Export</Badge>
+            <Badge className="mb-2 bg-primary/10 text-primary border border-primary/20">PDF Export</Badge>
             <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-2">
-              <FileText className="h-8 w-8 text-gold" />
+              <FileText className="h-8 w-8 text-primary" />
               Compliance Report Generator
             </h1>
             <p className="text-muted-foreground mt-1">
@@ -154,7 +154,7 @@ export default function ComplianceReportPage() {
             </p>
           </div>
           {showReport && (
-            <Button onClick={handlePrint} className="bg-gold text-navy hover:bg-gold/90">
+            <Button onClick={handlePrint} className="bg-primary text-primary-foreground hover:bg-primary/90">
               <Printer className="h-4 w-4 mr-2" />
               Print Report
             </Button>
@@ -401,26 +401,26 @@ export default function ComplianceReportPage() {
             </Card>
 
             {/* FOCUS Framework Visual - Screen Only */}
-            <Card className="mb-6 print:hidden bg-gradient-to-r from-navy/5 to-gold/5 border-navy/20">
+            <Card className="mb-6 print:hidden bg-gradient-to-r from-primary/5 to-blue-500/5 border-primary/20">
               <CardContent className="pt-6">
-                <h3 className="text-lg font-bold text-navy mb-4 flex items-center gap-2">
+                <h3 className="text-lg font-bold text-primary mb-4 flex items-center gap-2">
                   <ClipboardCheck className="h-5 w-5" />
                   The FOCUS Framework™
                 </h3>
                 <div className="grid grid-cols-5 gap-2 text-center text-sm">
-                  <div className="p-3 rounded-lg bg-navy/10 border-l-4 border-navy">
-                    <Search className="h-5 w-5 mx-auto mb-1 text-navy" />
-                    <p className="font-bold text-navy">F</p>
+                  <div className="p-3 rounded-lg bg-primary/10 border-l-4 border-primary">
+                    <Search className="h-5 w-5 mx-auto mb-1 text-primary" />
+                    <p className="font-bold text-primary">F</p>
                     <p className="text-xs text-muted-foreground">Findings Overview</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-red-500/10 border-l-4 border-red-500">
-                    <Eye className="h-5 w-5 mx-auto mb-1 text-red-500" />
-                    <p className="font-bold text-red-500">O</p>
+                  <div className="p-3 rounded-lg bg-blue-500/10 border-l-4 border-blue-500">
+                    <Eye className="h-5 w-5 mx-auto mb-1 text-blue-500" />
+                    <p className="font-bold text-blue-500">O</p>
                     <p className="text-xs text-muted-foreground">Observations</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-gold/10 border-l-4 border-gold">
-                    <ClipboardCheck className="h-5 w-5 mx-auto mb-1 text-gold" />
-                    <p className="font-bold text-gold">C</p>
+                  <div className="p-3 rounded-lg bg-sky-500/10 border-l-4 border-sky-500">
+                    <ClipboardCheck className="h-5 w-5 mx-auto mb-1 text-sky-500" />
+                    <p className="font-bold text-sky-500">C</p>
                     <p className="text-xs text-muted-foreground">Compliance Status</p>
                   </div>
                   <div className="p-3 rounded-lg bg-green-500/10 border-l-4 border-green-500">
@@ -428,9 +428,9 @@ export default function ComplianceReportPage() {
                     <p className="font-bold text-green-500">U</p>
                     <p className="text-xs text-muted-foreground">Urgent Actions</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-purple-500/10 border-l-4 border-purple-500">
-                    <ListChecks className="h-5 w-5 mx-auto mb-1 text-purple-500" />
-                    <p className="font-bold text-purple-500">S</p>
+                  <div className="p-3 rounded-lg bg-indigo-500/10 border-l-4 border-indigo-500">
+                    <ListChecks className="h-5 w-5 mx-auto mb-1 text-indigo-500" />
+                    <p className="font-bold text-indigo-500">S</p>
                     <p className="text-xs text-muted-foreground">Summary & Next</p>
                   </div>
                 </div>
@@ -438,9 +438,9 @@ export default function ComplianceReportPage() {
             </Card>
 
             {/* F - FINDINGS: Overall Score */}
-            <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#1e3a5f]">
-              <CardHeader className="bg-navy/5 print:bg-gray-50">
-                <CardTitle className="flex items-center gap-2 text-navy">
+            <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#2563eb]">
+              <CardHeader className="bg-primary/5 print:bg-gray-50">
+                <CardTitle className="flex items-center gap-2 text-primary">
                   <Search className="h-5 w-5" />
                   F - Findings Overview
                 </CardTitle>
@@ -448,7 +448,7 @@ export default function ComplianceReportPage() {
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-xl font-semibold flex items-center gap-2">
-                    <TrendingUp className="h-5 w-5 text-gold" />
+                    <TrendingUp className="h-5 w-5 text-primary" />
                     Overall Compliance Score
                   </h3>
                   <div className={`text-4xl font-bold ${getScoreColor(overallScore)}`}>
@@ -463,9 +463,9 @@ export default function ComplianceReportPage() {
             </Card>
 
             {/* O - OBSERVATIONS: Score Breakdown */}
-            <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#dc2626]">
-              <CardHeader className="bg-red-500/5 print:bg-gray-50">
-                <CardTitle className="flex items-center gap-2 text-red-600">
+            <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#3b82f6]">
+              <CardHeader className="bg-blue-500/5 print:bg-gray-50">
+                <CardTitle className="flex items-center gap-2 text-blue-600">
                   <Eye className="h-5 w-5" />
                   O - Observations & Analysis
                 </CardTitle>
@@ -490,9 +490,9 @@ export default function ComplianceReportPage() {
             </Card>
 
             {/* C - COMPLIANCE STATUS: Executive Summary & Strengths */}
-            <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#f59e0b]">
-              <CardHeader className="bg-gold/5 print:bg-gray-50">
-                <CardTitle className="flex items-center gap-2 text-amber-600">
+            <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#0ea5e9]">
+              <CardHeader className="bg-sky-500/5 print:bg-gray-50">
+                <CardTitle className="flex items-center gap-2 text-sky-600">
                   <ClipboardCheck className="h-5 w-5" />
                   C - Compliance Status
                 </CardTitle>
@@ -500,7 +500,7 @@ export default function ComplianceReportPage() {
               <CardContent className="pt-6 space-y-6">
                 {reportData.executiveSummary && (
                   <div>
-                    <h4 className="font-semibold text-navy mb-2">Executive Summary</h4>
+                    <h4 className="font-semibold text-primary mb-2">Executive Summary</h4>
                     <p className="whitespace-pre-wrap text-muted-foreground">{reportData.executiveSummary}</p>
                   </div>
                 )}
@@ -542,9 +542,9 @@ export default function ComplianceReportPage() {
 
             {/* S - SUMMARY: Notes & Next Steps */}
             {reportData.notes && (
-              <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#8b5cf6]">
-                <CardHeader className="bg-purple-500/5 print:bg-gray-50">
-                  <CardTitle className="flex items-center gap-2 text-purple-600">
+              <Card className="mb-6 print:shadow-none print:border-2 print:border-l-4 print:border-l-[#6366f1]">
+                <CardHeader className="bg-indigo-500/5 print:bg-gray-50">
+                  <CardTitle className="flex items-center gap-2 text-indigo-600">
                     <ListChecks className="h-5 w-5" />
                     S - Summary & Next Steps
                   </CardTitle>
