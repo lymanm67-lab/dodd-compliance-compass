@@ -77,3 +77,6 @@ verify_jwt = false
 
 [functions.poc-deadline-reminders]
 verify_jwt = false
+
+[functions.dodd-change-notifications]
+verify_jwt = false

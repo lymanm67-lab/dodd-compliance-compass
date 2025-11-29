@@ -12,6 +12,7 @@ import { AlertTriangle, Calendar, CheckCircle, Clock, FileText, Filter, Search, 
 import { format } from "date-fns";
 import { useTierAccess } from "@/components/FeatureGate";
 import { Link } from "react-router-dom";
+import { DODDSubscriptionDialog } from "@/components/DODDSubscriptionDialog";
 
 interface DODDChange {
   id: string;
@@ -106,10 +107,13 @@ export default function DODDChangesPage() {
               Stay informed about regulatory updates and compliance requirements
             </p>
           </div>
-          <Badge variant="outline" className="self-start md:self-center gap-2">
-            <Clock className="h-3 w-3" />
-            Updated {changes.length > 0 ? format(new Date(changes[0]?.created_at), "MMM d, yyyy") : "—"}
-          </Badge>
+          <div className="flex items-center gap-3 self-start md:self-center">
+            <DODDSubscriptionDialog />
+            <Badge variant="outline" className="gap-2">
+              <Clock className="h-3 w-3" />
+              Updated {changes.length > 0 ? format(new Date(changes[0]?.created_at), "MMM d, yyyy") : "—"}
+            </Badge>
+          </div>
         </div>
 
         {/* Featured Alert */}

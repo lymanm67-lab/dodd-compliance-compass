@@ -76,16 +76,32 @@ export function DODDChangesAdmin() {
 
   const createMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      const { error } = await supabase
+      const { data: insertedData, error } = await supabase
         .from("dodd_changes")
-        .insert([data]);
+        .insert([data])
+        .select("id")
+        .single();
       
       if (error) throw error;
+      return insertedData;
     },
-    onSuccess: () => {
+    onSuccess: async (data) => {
       queryClient.invalidateQueries({ queryKey: ["admin-dodd-changes"] });
       queryClient.invalidateQueries({ queryKey: ["dodd-changes"] });
       toast.success("DODD change created successfully");
+      
+      // Trigger notifications in background
+      if (data?.id) {
+        try {
+          await supabase.functions.invoke("dodd-change-notifications", {
+            body: { change_id: data.id },
+          });
+          console.log("Notification function triggered for change:", data.id);
+        } catch (notifyError) {
+          console.error("Failed to trigger notifications:", notifyError);
+        }
+      }
+      
       setIsDialogOpen(false);
       resetForm();
     },
