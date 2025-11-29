@@ -288,24 +288,26 @@ export default function MindsetFrameworkPage() {
         </Card>
 
         {/* Work With Coach Lyman CTA */}
-        <Card className="bg-navy text-white border-0 overflow-hidden">
-          <CardContent className="p-8 md:p-12">
+        <Card className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground border-0 overflow-hidden relative">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50"></div>
+          <CardContent className="p-8 md:p-12 relative">
             <div className="flex flex-col md:flex-row gap-8 items-center">
               <div className="flex-shrink-0">
-                <div className="w-24 h-24 rounded-full bg-gold/20 flex items-center justify-center">
-                  <MessageCircle className="h-12 w-12 text-gold" />
+                <div className="w-28 h-28 rounded-full bg-accent/20 flex items-center justify-center ring-4 ring-accent/30 shadow-lg">
+                  <MessageCircle className="h-14 w-14 text-accent" />
                 </div>
               </div>
               <div className="flex-grow text-center md:text-left">
+                <Badge className="mb-3 bg-accent/20 text-accent border-accent/30">Personal Coaching</Badge>
                 <h2 className="font-display text-2xl md:text-3xl font-bold mb-4">
                   Work With Dr. Lyman
                 </h2>
-                <p className="text-white/80 mb-4">
+                <p className="text-primary-foreground/90 mb-4 text-lg">
                   You do not have to stay stuck in the I CAN'T cycle. Dr. Lyman helps leaders, 
                   teams, and agencies notice their patterns, challenge old scripts, and step into 
                   I WILL with support instead of shame.
                 </p>
-                <p className="text-white/70 text-sm mb-6">
+                <p className="text-primary-foreground/70 text-sm mb-6">
                   Together you will clarify where I CAN'T shows up in your decisions, replace those 
                   excuses with I WILL language and behaviors, and design simple systems so the change 
                   lasts in real life—not just in a workshop.
@@ -314,20 +316,21 @@ export default function MindsetFrameworkPage() {
                   <Button 
                     asChild
                     size="lg"
-                    className="bg-gold text-navy hover:bg-gold/90 font-semibold"
+                    className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5"
                   >
                     <a href="https://focuseddrivencompliance.com" target="_blank" rel="noopener noreferrer">
+                      <MessageCircle className="mr-2 h-5 w-5" />
                       Schedule a Consultation
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </a>
                   </Button>
                   <Button 
                     asChild
-                    variant="outline"
                     size="lg"
-                    className="border-white/30 text-white hover:bg-white/10"
+                    className="bg-primary-foreground/10 text-primary-foreground border-2 border-primary-foreground/30 hover:bg-primary-foreground/20 transition-all duration-300"
                   >
                     <Link to="/">
+                      <Target className="mr-2 h-5 w-5" />
                       Start Your Compliance Snapshot
                     </Link>
                   </Button>
@@ -337,30 +340,95 @@ export default function MindsetFrameworkPage() {
           </CardContent>
         </Card>
 
-        {/* Quick Links */}
-        <div className="mt-8 text-center">
-          <p className="text-sm text-muted-foreground mb-4">
-            Ready to take action? Use these tools to shift from I CAN'T to I WILL:
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild className="bg-gold text-navy hover:bg-gold/90">
-              <Link to="/mindset/journal">Mindset Journal</Link>
-            </Button>
-            <Button asChild className="bg-gold text-navy hover:bg-gold/90">
-              <Link to="/mindset/worksheet">Printable Worksheet</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/site-prep">Site Prep Checklist</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/training">Training Matrix</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/poc-helper">POC Helper</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link to="/decisions">Decision Support</Link>
-            </Button>
+        {/* Quick Links - Redesigned */}
+        <div className="mt-12">
+          <div className="text-center mb-8">
+            <h3 className="text-xl font-display font-semibold text-foreground mb-2">
+              Ready to Take Action?
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              Use these tools to shift from I CAN'T to I WILL:
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {/* Mindset Journal - Purple/Violet */}
+            <Link to="/mindset/journal" className="group">
+              <Card className="h-full bg-gradient-to-br from-violet-500/10 to-purple-500/10 border-violet-500/30 hover:border-violet-500/60 hover:shadow-lg hover:shadow-violet-500/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
+                    <BookOpen className="h-6 w-6 text-white" />
+                  </div>
+                  <h4 className="font-semibold text-sm text-foreground mb-1">Mindset Journal</h4>
+                  <p className="text-xs text-muted-foreground">Reflect & grow</p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Printable Worksheet - Teal */}
+            <Link to="/mindset/worksheet" className="group">
+              <Card className="h-full bg-gradient-to-br from-teal-500/10 to-cyan-500/10 border-teal-500/30 hover:border-teal-500/60 hover:shadow-lg hover:shadow-teal-500/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
+                    <CheckSquare className="h-6 w-6 text-white" />
+                  </div>
+                  <h4 className="font-semibold text-sm text-foreground mb-1">Printable Worksheet</h4>
+                  <p className="text-xs text-muted-foreground">Practice daily</p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Site Prep - Orange */}
+            <Link to="/site-prep" className="group">
+              <Card className="h-full bg-gradient-to-br from-orange-500/10 to-amber-500/10 border-orange-500/30 hover:border-orange-500/60 hover:shadow-lg hover:shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
+                    <Compass className="h-6 w-6 text-white" />
+                  </div>
+                  <h4 className="font-semibold text-sm text-foreground mb-1">Site Prep</h4>
+                  <p className="text-xs text-muted-foreground">Checklist guide</p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Training Matrix - Blue */}
+            <Link to="/training" className="group">
+              <Card className="h-full bg-gradient-to-br from-blue-500/10 to-indigo-500/10 border-blue-500/30 hover:border-blue-500/60 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
+                    <Award className="h-6 w-6 text-white" />
+                  </div>
+                  <h4 className="font-semibold text-sm text-foreground mb-1">Training Matrix</h4>
+                  <p className="text-xs text-muted-foreground">Track certifications</p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* POC Helper - Rose/Pink */}
+            <Link to="/poc-helper" className="group">
+              <Card className="h-full bg-gradient-to-br from-rose-500/10 to-pink-500/10 border-rose-500/30 hover:border-rose-500/60 hover:shadow-lg hover:shadow-rose-500/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
+                    <Target className="h-6 w-6 text-white" />
+                  </div>
+                  <h4 className="font-semibold text-sm text-foreground mb-1">POC Helper</h4>
+                  <p className="text-xs text-muted-foreground">Correction plans</p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Decision Support - Emerald/Green */}
+            <Link to="/decisions" className="group">
+              <Card className="h-full bg-gradient-to-br from-emerald-500/10 to-green-500/10 border-emerald-500/30 hover:border-emerald-500/60 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
+                    <Zap className="h-6 w-6 text-white" />
+                  </div>
+                  <h4 className="font-semibold text-sm text-foreground mb-1">Decision Support</h4>
+                  <p className="text-xs text-muted-foreground">Make better choices</p>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
         </div>
       </div>
