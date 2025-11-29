@@ -43,10 +43,17 @@ function escapeHtml(unsafe: string): string {
 
 interface ConsultationRequest {
   name: string;
+  title?: string;
   email: string;
   phone?: string;
   agencyName?: string;
-  message: string;
+  city?: string;
+  state?: string;
+  primaryNeed?: string;
+  workedWithConsultant?: string;
+  timeline?: string;
+  budgetRange?: string;
+  message?: string;
 }
 
 serve(async (req) => {
@@ -71,12 +78,25 @@ serve(async (req) => {
       );
     }
 
-    const { name, email, phone, agencyName, message }: ConsultationRequest = await req.json();
+    const { 
+      name, 
+      title,
+      email, 
+      phone, 
+      agencyName, 
+      city,
+      state,
+      primaryNeed,
+      workedWithConsultant,
+      timeline,
+      budgetRange,
+      message 
+    }: ConsultationRequest = await req.json();
 
     // Validate required fields
-    if (!name || !email || !message) {
+    if (!name || !email) {
       return new Response(
-        JSON.stringify({ error: "Name, email, and message are required" }),
+        JSON.stringify({ error: "Name and email are required" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
@@ -91,7 +111,7 @@ serve(async (req) => {
     }
 
     // Validate field lengths
-    if (name.length > 100 || email.length > 255 || message.length > 5000) {
+    if (name.length > 100 || email.length > 255 || (message && message.length > 5000)) {
       return new Response(
         JSON.stringify({ error: "Field length exceeds maximum allowed" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -100,12 +120,20 @@ serve(async (req) => {
 
     // Sanitize all user inputs for HTML
     const safeName = escapeHtml(name);
+    const safeTitle = escapeHtml(title || "");
     const safeEmail = escapeHtml(email);
     const safePhone = escapeHtml(phone || "");
     const safeAgencyName = escapeHtml(agencyName || "");
-    const safeMessage = escapeHtml(message);
+    const safeCity = escapeHtml(city || "");
+    const safeState = escapeHtml(state || "");
+    const safePrimaryNeed = escapeHtml(primaryNeed || "");
+    const safeWorkedWithConsultant = escapeHtml(workedWithConsultant || "");
+    const safeTimeline = escapeHtml(timeline || "");
+    const safeBudgetRange = escapeHtml(budgetRange || "");
+    const safeMessage = escapeHtml(message || "");
 
     console.log(`Processing consultation request from: ${email}`);
+    console.log(`Primary Need: ${primaryNeed}, Budget: ${budgetRange}, Timeline: ${timeline}`);
 
     // Send notification to admin
     const adminEmailHtml = `
@@ -127,12 +155,18 @@ serve(async (req) => {
             <h2 style="color: #1a365d; margin-top: 0;">Contact Details</h2>
             <table style="width: 100%; border-collapse: collapse;">
               <tr>
-                <td style="padding: 8px 0; font-weight: bold; width: 120px;">Name:</td>
+                <td style="padding: 8px 0; font-weight: bold; width: 150px;">Name:</td>
                 <td style="padding: 8px 0;">${safeName}</td>
               </tr>
+              ${safeTitle ? `
+              <tr>
+                <td style="padding: 8px 0; font-weight: bold;">Title/Role:</td>
+                <td style="padding: 8px 0;">${safeTitle}</td>
+              </tr>
+              ` : ''}
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Email:</td>
-                <td style="padding: 8px 0;">${safeEmail}</td>
+                <td style="padding: 8px 0;"><a href="mailto:${safeEmail}">${safeEmail}</a></td>
               </tr>
               ${safePhone ? `
               <tr>
@@ -146,12 +180,46 @@ serve(async (req) => {
                 <td style="padding: 8px 0;">${safeAgencyName}</td>
               </tr>
               ` : ''}
+              ${safeCity || safeState ? `
+              <tr>
+                <td style="padding: 8px 0; font-weight: bold;">Location:</td>
+                <td style="padding: 8px 0;">${safeCity}${safeCity && safeState ? ', ' : ''}${safeState}</td>
+              </tr>
+              ` : ''}
             </table>
             
-            <h2 style="color: #1a365d; margin-top: 24px;">Message</h2>
+            <h2 style="color: #1a365d; margin-top: 24px;">Consultation Needs</h2>
+            <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px;">
+              ${safePrimaryNeed ? `
+              <tr>
+                <td style="padding: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb; width: 150px;">Primary Need:</td>
+                <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; color: #1a365d; font-weight: 600;">${safePrimaryNeed}</td>
+              </tr>
+              ` : ''}
+              <tr>
+                <td style="padding: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb;">Previous Consultant:</td>
+                <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">${safeWorkedWithConsultant === 'yes' ? '✅ Yes, has worked with consultants before' : '🆕 First time working with a consultant'}</td>
+              </tr>
+              ${safeTimeline ? `
+              <tr>
+                <td style="padding: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb;">Timeline:</td>
+                <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">${safeTimeline}</td>
+              </tr>
+              ` : ''}
+              ${safeBudgetRange ? `
+              <tr>
+                <td style="padding: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb;">Budget Range:</td>
+                <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; color: #22c55e; font-weight: 600;">${safeBudgetRange}</td>
+              </tr>
+              ` : ''}
+            </table>
+            
+            ${safeMessage ? `
+            <h2 style="color: #1a365d; margin-top: 24px;">Additional Notes</h2>
             <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid #e5e7eb;">
               ${safeMessage.replace(/\n/g, '<br>')}
             </div>
+            ` : ''}
           </div>
           
           <div style="background: #f3f4f6; padding: 16px; text-align: center; font-size: 12px; color: #666;">
@@ -183,11 +251,19 @@ serve(async (req) => {
             <p>Thank you for reaching out to Focused Driven Compliance Advisors. We've received your consultation request and will get back to you within 1-2 business days.</p>
             
             <div style="background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 16px; margin: 24px 0;">
-              <p style="margin: 0;"><strong>Your message:</strong></p>
-              <p style="margin: 8px 0 0 0; color: #666;">${safeMessage}</p>
+              <p style="margin: 0;"><strong>What you told us:</strong></p>
+              ${safePrimaryNeed ? `<p style="margin: 8px 0 0 0;"><strong>Primary Need:</strong> ${safePrimaryNeed}</p>` : ''}
+              ${safeTimeline ? `<p style="margin: 8px 0 0 0;"><strong>Timeline:</strong> ${safeTimeline}</p>` : ''}
+              ${safeBudgetRange ? `<p style="margin: 8px 0 0 0;"><strong>Investment Level:</strong> ${safeBudgetRange}</p>` : ''}
+              ${safeMessage ? `<p style="margin: 8px 0 0 0; color: #666;"><strong>Notes:</strong> ${safeMessage}</p>` : ''}
             </div>
             
             <p>In the meantime, feel free to explore our compliance tools to help prepare for your next site visit.</p>
+            
+            <div style="background: #f8fafc; padding: 16px; border-radius: 8px; margin: 24px 0;">
+              <p style="margin: 0; font-size: 14px;"><strong>Questions?</strong> Contact us directly:</p>
+              <p style="margin: 8px 0 0 0; font-size: 14px;">📧 <a href="mailto:info@focuseddriven.com">info@focuseddriven.com</a></p>
+            </div>
             
             <p style="margin-top: 24px;">Best regards,<br>The Focused Driven Compliance Advisors Team</p>
           </div>
@@ -204,8 +280,8 @@ serve(async (req) => {
     await Promise.all([
       resend.emails.send({
         from: "Compliance Compass App <onboarding@resend.dev>",
-        to: ["onboarding@resend.dev"], // Replace with actual admin email
-        subject: `New Consultation Request from ${safeName}`,
+        to: ["info@focuseddriven.com"],
+        subject: `🆕 Consultation Request: ${safeName} - ${safePrimaryNeed || 'General Inquiry'}`,
         html: adminEmailHtml,
       }),
       resend.emails.send({
