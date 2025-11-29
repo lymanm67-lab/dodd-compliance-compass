@@ -25,6 +25,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { IdeaPDFExport } from "@/components/IdeaPDFExport";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
@@ -577,6 +578,7 @@ Summary: ${idea.result?.summary || "N/A"}
                       
                       {!compareMode && (
                         <div className="flex gap-2 flex-wrap">
+                          <IdeaPDFExport idea={idea} size="sm" />
                           <Button
                             size="sm"
                             variant="outline"

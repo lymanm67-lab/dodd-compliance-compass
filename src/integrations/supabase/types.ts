@@ -282,6 +282,36 @@ export type Database = {
         }
         Relationships: []
       }
+      dodd_content: {
+        Row: {
+          category: string
+          content: string
+          created_at: string
+          id: string
+          last_scraped: string
+          title: string
+          url: string
+        }
+        Insert: {
+          category: string
+          content: string
+          created_at?: string
+          id?: string
+          last_scraped?: string
+          title: string
+          url: string
+        }
+        Update: {
+          category?: string
+          content?: string
+          created_at?: string
+          id?: string
+          last_scraped?: string
+          title?: string
+          url?: string
+        }
+        Relationships: []
+      }
       evaluated_ideas: {
         Row: {
           created_at: string
