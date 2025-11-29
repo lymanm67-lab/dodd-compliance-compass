@@ -1,7 +1,12 @@
+import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { IWillTracker } from "@/components/IWillTracker";
+import { useIWillCommitments } from "@/hooks/useIWillCommitments";
+import { useAuth } from "@/hooks/useAuth";
 import { 
   CircleOff, 
   Target, 
@@ -19,9 +24,13 @@ import {
   RefreshCw,
   TrendingUp,
   Heart,
-  MessageCircle
+  MessageCircle,
+  Sparkles,
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { cn } from "@/lib/utils";
 
 const icantItems = [
   {
@@ -110,6 +119,16 @@ const iwillItems = [
 ];
 
 export default function MindsetFrameworkPage() {
+  const { user } = useAuth();
+  const { activeCommitments, completedCommitments } = useIWillCommitments();
+  const [showTracker, setShowTracker] = useState(false);
+  
+  // Calculate transformation progress
+  const totalCommitments = activeCommitments.length + completedCommitments.length;
+  const transformationProgress = totalCommitments > 0 
+    ? Math.round((completedCommitments.length / totalCommitments) * 100) 
+    : 0;
+  
   return (
     <Layout>
       <div className="container mx-auto px-4 py-8 max-w-6xl">
@@ -287,6 +306,102 @@ export default function MindsetFrameworkPage() {
           </CardContent>
         </Card>
 
+        {/* Transformation Progress & I WILL Tracker */}
+        <Card className="mb-12 bg-gradient-to-br from-[hsl(var(--traffic-green))]/5 via-accent/5 to-primary/5 border-[hsl(var(--traffic-green))]/30 overflow-hidden">
+          <CardHeader className="pb-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[hsl(var(--traffic-green))] to-emerald-600 flex items-center justify-center shadow-lg animate-pulse">
+                  <Sparkles className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <CardTitle className="text-xl flex items-center gap-2">
+                    Your Transformation Journey
+                  </CardTitle>
+                  <CardDescription>
+                    Track your I WILL commitments and measure your growth
+                  </CardDescription>
+                </div>
+              </div>
+              {user && totalCommitments > 0 && (
+                <div className="text-right hidden sm:block">
+                  <div className="text-3xl font-bold text-[hsl(var(--traffic-green))]">{transformationProgress}%</div>
+                  <div className="text-xs text-muted-foreground">Transformation</div>
+                </div>
+              )}
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {/* Progress Visualization */}
+            {user && totalCommitments > 0 && (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-muted-foreground">I CAN'T → I WILL Progress</span>
+                  <span className="font-medium">{completedCommitments.length} of {totalCommitments} completed</span>
+                </div>
+                <div className="relative h-4 bg-muted rounded-full overflow-hidden">
+                  <div 
+                    className="absolute inset-y-0 left-0 bg-gradient-to-r from-destructive via-amber-500 to-[hsl(var(--traffic-green))] transition-all duration-1000 ease-out rounded-full"
+                    style={{ width: `${transformationProgress}%` }}
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-xs font-bold text-white drop-shadow-md">
+                      {transformationProgress >= 50 ? "🎯 Making Progress!" : transformationProgress > 0 ? "Getting Started" : ""}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    <CircleOff className="h-3 w-3 text-destructive" /> I CAN'T
+                  </span>
+                  <span className="flex items-center gap-1">
+                    I WILL <TrendingUp className="h-3 w-3 text-[hsl(var(--traffic-green))]" />
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Toggle I WILL Tracker */}
+            <Button 
+              onClick={() => setShowTracker(!showTracker)}
+              variant="outline"
+              className={cn(
+                "w-full gap-2 transition-all duration-300",
+                showTracker && "bg-[hsl(var(--traffic-green))]/10 border-[hsl(var(--traffic-green))]/30"
+              )}
+            >
+              <Target className={cn(
+                "h-5 w-5 transition-transform duration-300",
+                showTracker && "rotate-180 text-[hsl(var(--traffic-green))]"
+              )} />
+              {showTracker ? "Hide I WILL Tracker" : "Open I WILL Tracker"}
+              {showTracker ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            </Button>
+
+            {/* I WILL Tracker Component */}
+            <div className={cn(
+              "overflow-hidden transition-all duration-500 ease-in-out",
+              showTracker ? "max-h-[2000px] opacity-100" : "max-h-0 opacity-0"
+            )}>
+              <div className="pt-4 border-t border-border/50">
+                <IWillTracker />
+              </div>
+            </div>
+
+            {/* Quick Start for Non-Users */}
+            {!user && !showTracker && (
+              <div className="text-center py-4 bg-muted/50 rounded-lg">
+                <p className="text-sm text-muted-foreground mb-2">
+                  Sign in to track your transformation from I CAN'T to I WILL
+                </p>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/auth">Get Started Free</Link>
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
         {/* Work With Coach Lyman CTA */}
         <Card className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground border-0 overflow-hidden relative">
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50"></div>
@@ -354,12 +469,12 @@ export default function MindsetFrameworkPage() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {/* Mindset Journal - Purple/Violet */}
             <Link to="/mindset/journal" className="group">
-              <Card className="h-full bg-gradient-to-br from-violet-500/10 to-purple-500/10 border-violet-500/30 hover:border-violet-500/60 hover:shadow-lg hover:shadow-violet-500/10 transition-all duration-300 hover:-translate-y-1">
+              <Card className="h-full bg-gradient-to-br from-violet-500/10 to-purple-500/10 border-violet-500/30 hover:border-violet-500/60 hover:shadow-lg hover:shadow-violet-500/10 transition-all duration-300 hover:-translate-y-2">
                 <CardContent className="p-4 text-center">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
-                    <BookOpen className="h-6 w-6 text-white" />
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                    <BookOpen className="h-6 w-6 text-white group-hover:animate-bounce" />
                   </div>
-                  <h4 className="font-semibold text-sm text-foreground mb-1">Mindset Journal</h4>
+                  <h4 className="font-semibold text-sm text-foreground mb-1 group-hover:text-violet-600 transition-colors">Mindset Journal</h4>
                   <p className="text-xs text-muted-foreground">Reflect & grow</p>
                 </CardContent>
               </Card>
@@ -367,12 +482,12 @@ export default function MindsetFrameworkPage() {
 
             {/* Printable Worksheet - Teal */}
             <Link to="/mindset/worksheet" className="group">
-              <Card className="h-full bg-gradient-to-br from-teal-500/10 to-cyan-500/10 border-teal-500/30 hover:border-teal-500/60 hover:shadow-lg hover:shadow-teal-500/10 transition-all duration-300 hover:-translate-y-1">
+              <Card className="h-full bg-gradient-to-br from-teal-500/10 to-cyan-500/10 border-teal-500/30 hover:border-teal-500/60 hover:shadow-lg hover:shadow-teal-500/10 transition-all duration-300 hover:-translate-y-2">
                 <CardContent className="p-4 text-center">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
-                    <CheckSquare className="h-6 w-6 text-white" />
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300">
+                    <CheckSquare className="h-6 w-6 text-white group-hover:animate-bounce" />
                   </div>
-                  <h4 className="font-semibold text-sm text-foreground mb-1">Printable Worksheet</h4>
+                  <h4 className="font-semibold text-sm text-foreground mb-1 group-hover:text-teal-600 transition-colors">Printable Worksheet</h4>
                   <p className="text-xs text-muted-foreground">Practice daily</p>
                 </CardContent>
               </Card>
@@ -380,12 +495,12 @@ export default function MindsetFrameworkPage() {
 
             {/* Site Prep - Orange */}
             <Link to="/site-prep" className="group">
-              <Card className="h-full bg-gradient-to-br from-orange-500/10 to-amber-500/10 border-orange-500/30 hover:border-orange-500/60 hover:shadow-lg hover:shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1">
+              <Card className="h-full bg-gradient-to-br from-orange-500/10 to-amber-500/10 border-orange-500/30 hover:border-orange-500/60 hover:shadow-lg hover:shadow-orange-500/10 transition-all duration-300 hover:-translate-y-2">
                 <CardContent className="p-4 text-center">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
-                    <Compass className="h-6 w-6 text-white" />
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
+                    <Compass className="h-6 w-6 text-white group-hover:animate-spin" style={{ animationDuration: '2s' }} />
                   </div>
-                  <h4 className="font-semibold text-sm text-foreground mb-1">Site Prep</h4>
+                  <h4 className="font-semibold text-sm text-foreground mb-1 group-hover:text-orange-600 transition-colors">Site Prep</h4>
                   <p className="text-xs text-muted-foreground">Checklist guide</p>
                 </CardContent>
               </Card>
@@ -393,12 +508,12 @@ export default function MindsetFrameworkPage() {
 
             {/* Training Matrix - Blue */}
             <Link to="/training" className="group">
-              <Card className="h-full bg-gradient-to-br from-blue-500/10 to-indigo-500/10 border-blue-500/30 hover:border-blue-500/60 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300 hover:-translate-y-1">
+              <Card className="h-full bg-gradient-to-br from-blue-500/10 to-indigo-500/10 border-blue-500/30 hover:border-blue-500/60 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300 hover:-translate-y-2">
                 <CardContent className="p-4 text-center">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
-                    <Award className="h-6 w-6 text-white" />
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300">
+                    <Award className="h-6 w-6 text-white group-hover:animate-bounce" />
                   </div>
-                  <h4 className="font-semibold text-sm text-foreground mb-1">Training Matrix</h4>
+                  <h4 className="font-semibold text-sm text-foreground mb-1 group-hover:text-blue-600 transition-colors">Training Matrix</h4>
                   <p className="text-xs text-muted-foreground">Track certifications</p>
                 </CardContent>
               </Card>
@@ -406,12 +521,12 @@ export default function MindsetFrameworkPage() {
 
             {/* POC Helper - Rose/Pink */}
             <Link to="/poc-helper" className="group">
-              <Card className="h-full bg-gradient-to-br from-rose-500/10 to-pink-500/10 border-rose-500/30 hover:border-rose-500/60 hover:shadow-lg hover:shadow-rose-500/10 transition-all duration-300 hover:-translate-y-1">
+              <Card className="h-full bg-gradient-to-br from-rose-500/10 to-pink-500/10 border-rose-500/30 hover:border-rose-500/60 hover:shadow-lg hover:shadow-rose-500/10 transition-all duration-300 hover:-translate-y-2">
                 <CardContent className="p-4 text-center">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
-                    <Target className="h-6 w-6 text-white" />
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                    <Target className="h-6 w-6 text-white group-hover:animate-pulse" />
                   </div>
-                  <h4 className="font-semibold text-sm text-foreground mb-1">POC Helper</h4>
+                  <h4 className="font-semibold text-sm text-foreground mb-1 group-hover:text-rose-600 transition-colors">POC Helper</h4>
                   <p className="text-xs text-muted-foreground">Correction plans</p>
                 </CardContent>
               </Card>
@@ -419,12 +534,12 @@ export default function MindsetFrameworkPage() {
 
             {/* Decision Support - Emerald/Green */}
             <Link to="/decisions" className="group">
-              <Card className="h-full bg-gradient-to-br from-emerald-500/10 to-green-500/10 border-emerald-500/30 hover:border-emerald-500/60 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300 hover:-translate-y-1">
+              <Card className="h-full bg-gradient-to-br from-emerald-500/10 to-green-500/10 border-emerald-500/30 hover:border-emerald-500/60 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300 hover:-translate-y-2">
                 <CardContent className="p-4 text-center">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform duration-300">
-                    <Zap className="h-6 w-6 text-white" />
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300">
+                    <Zap className="h-6 w-6 text-white group-hover:animate-pulse" />
                   </div>
-                  <h4 className="font-semibold text-sm text-foreground mb-1">Decision Support</h4>
+                  <h4 className="font-semibold text-sm text-foreground mb-1 group-hover:text-emerald-600 transition-colors">Decision Support</h4>
                   <p className="text-xs text-muted-foreground">Make better choices</p>
                 </CardContent>
               </Card>
