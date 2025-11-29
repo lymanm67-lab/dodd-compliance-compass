@@ -45,9 +45,9 @@ const consultationSchema = z.object({
     .trim(),
   title: z
     .string()
+    .min(1, "Title/Role is required")
     .max(100, "Title must be less than 100 characters")
-    .optional()
-    .or(z.literal("")),
+    .trim(),
   email: z
     .string()
     .min(1, "Email is required")
@@ -56,41 +56,35 @@ const consultationSchema = z.object({
     .trim(),
   phone: z
     .string()
+    .min(1, "Phone number is required")
     .max(20, "Phone must be less than 20 characters")
-    .regex(/^[\d\s\-\(\)\+]*$/, "Please enter a valid phone number")
-    .optional()
-    .or(z.literal("")),
+    .regex(/^[\d\s\-\(\)\+]+$/, "Please enter a valid phone number"),
   agencyName: z
     .string()
+    .min(1, "Agency/Organization name is required")
     .max(200, "Agency name must be less than 200 characters")
-    .optional()
-    .or(z.literal("")),
+    .trim(),
   city: z
     .string()
+    .min(1, "City is required")
     .max(100, "City must be less than 100 characters")
-    .optional()
-    .or(z.literal("")),
+    .trim(),
   state: z
     .string()
-    .max(50, "State must be less than 50 characters")
-    .optional()
-    .or(z.literal("")),
+    .min(1, "State is required")
+    .max(50, "State must be less than 50 characters"),
   primaryNeed: z
     .string()
-    .optional()
-    .or(z.literal("")),
+    .min(1, "Please select your primary need"),
   workedWithConsultant: z
     .string()
-    .optional()
-    .or(z.literal("")),
+    .min(1, "Please indicate your previous consultant experience"),
   timeline: z
     .string()
-    .optional()
-    .or(z.literal("")),
+    .min(1, "Please select your timeline"),
   budgetRange: z
     .string()
-    .optional()
-    .or(z.literal("")),
+    .min(1, "Please select an investment level"),
   message: z
     .string()
     .max(5000, "Message must be less than 5000 characters")
