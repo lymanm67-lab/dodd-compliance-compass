@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
+import { SnapshotComparison } from "@/components/SnapshotComparison";
 import { Link } from "react-router-dom";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -577,6 +578,12 @@ export default function SnapshotPage() {
                 </CardContent>
               </Card>
             </div>
+
+            {/* Progress Comparison */}
+            <SnapshotComparison 
+              currentResults={results} 
+              userEmail={qualifyingAnswers.email}
+            />
 
             {/* View Your Blueprint CTA */}
             <Card className="mb-8 border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-accent/5">
