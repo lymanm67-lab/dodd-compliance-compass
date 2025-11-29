@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { FileDown, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { PDF_BRANDING } from "@/lib/pdfBranding";
+import fdcLogo from "@/assets/fdc-logo.png";
 
 interface EvaluationResult {
   overallStatus: "green" | "yellow" | "red";
@@ -98,15 +100,31 @@ export function IdeaPDFExport({ idea, variant = "outline", size = "sm" }: IdeaPD
               max-width: 800px;
               margin: 0 auto;
             }
-            .header { 
-              background: linear-gradient(135deg, #1e3a8a, #3b82f6); 
+            .pdf-header {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding-bottom: 15px;
+              border-bottom: 3px solid ${PDF_BRANDING.primaryColor};
+              margin-bottom: 25px;
+            }
+            .header-left {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            }
+            .logo { width: 45px; height: auto; }
+            .company-info h1 { font-size: 12pt; color: ${PDF_BRANDING.primaryColor}; font-weight: 700; margin: 0; }
+            .company-info p { font-size: 9pt; color: ${PDF_BRANDING.accentColor}; font-weight: 600; margin: 0; }
+            .idea-header { 
+              background: linear-gradient(135deg, ${PDF_BRANDING.primaryColor}, #3b82f6); 
               color: white; 
               padding: 30px; 
               border-radius: 12px;
               margin-bottom: 30px;
             }
-            .header h1 { font-size: 28px; margin-bottom: 8px; }
-            .header .meta { opacity: 0.9; font-size: 14px; }
+            .idea-header h2 { font-size: 28px; margin-bottom: 8px; }
+            .idea-header .meta { opacity: 0.9; font-size: 14px; }
             .status-badge {
               display: inline-block;
               background: ${statusColor};
@@ -123,8 +141,8 @@ export function IdeaPDFExport({ idea, variant = "outline", size = "sm" }: IdeaPD
               padding: 24px; 
               margin-bottom: 20px;
             }
-            .section h2 { 
-              color: #1e3a8a; 
+            .section h3 { 
+              color: ${PDF_BRANDING.primaryColor}; 
               font-size: 18px; 
               margin-bottom: 16px;
               padding-bottom: 8px;
@@ -144,11 +162,8 @@ export function IdeaPDFExport({ idea, variant = "outline", size = "sm" }: IdeaPD
               align-items: center;
               margin-bottom: 8px;
             }
-            .dimension-name { font-weight: 600; color: #1e3a8a; }
-            .dimension-score {
-              font-weight: 700;
-              font-size: 18px;
-            }
+            .dimension-name { font-weight: 600; color: ${PDF_BRANDING.primaryColor}; }
+            .dimension-score { font-weight: 700; font-size: 18px; }
             .score-green { color: #22c55e; }
             .score-yellow { color: #eab308; }
             .score-red { color: #ef4444; }
@@ -156,31 +171,21 @@ export function IdeaPDFExport({ idea, variant = "outline", size = "sm" }: IdeaPD
             .action-items { display: grid; gap: 12px; }
             .action-item {
               background: white;
-              border-left: 4px solid #f59e0b;
+              border-left: 4px solid ${PDF_BRANDING.accentColor};
               padding: 16px;
             }
-            .action-item h3 { color: #1e3a8a; font-size: 14px; margin-bottom: 4px; }
+            .action-item h4 { color: ${PDF_BRANDING.primaryColor}; font-size: 14px; margin-bottom: 4px; }
             .action-item p { font-size: 14px; color: #4b5563; }
-            .footer {
-              text-align: center;
+            .pdf-footer {
               margin-top: 30px;
-              padding-top: 20px;
-              border-top: 1px solid #e2e8f0;
-              color: #6b7280;
-              font-size: 12px;
+              padding-top: 15px;
+              border-top: 2px solid ${PDF_BRANDING.primaryColor};
+              display: flex;
+              justify-content: space-between;
+              font-size: 9pt;
+              color: #666;
             }
-            .info-grid {
-              display: grid;
-              grid-template-columns: repeat(2, 1fr);
-              gap: 16px;
-            }
-            .info-item {
-              background: white;
-              padding: 12px;
-              border-radius: 6px;
-            }
-            .info-label { font-size: 12px; color: #6b7280; text-transform: uppercase; }
-            .info-value { font-weight: 600; color: #1f2937; }
+            .footer-brand { color: ${PDF_BRANDING.primaryColor}; font-weight: 600; }
             @media print {
               body { padding: 20px; }
               .section { break-inside: avoid; }
@@ -188,25 +193,35 @@ export function IdeaPDFExport({ idea, variant = "outline", size = "sm" }: IdeaPD
           </style>
         </head>
         <body>
-          <div class="header">
-            <h1>${idea.idea_name}</h1>
+          <div class="pdf-header">
+            <div class="header-left">
+              <img src="${fdcLogo}" class="logo" alt="FDC Logo" />
+              <div class="company-info">
+                <h1>${PDF_BRANDING.companyName}</h1>
+                <p>${PDF_BRANDING.appName}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="idea-header">
+            <h2>${idea.idea_name}</h2>
             <div class="meta">${categoryLabel} • Created ${date}</div>
             <div class="status-badge">${statusLabel}${idea.result?.overallScore ? ` (${idea.result.overallScore}/10)` : ''}</div>
           </div>
 
           <div class="section">
-            <h2>Description</h2>
+            <h3>Description</h3>
             <p class="summary">${idea.description}</p>
           </div>
 
           ${idea.result ? `
             <div class="section">
-              <h2>AI Evaluation Summary</h2>
+              <h3>AI Evaluation Summary</h3>
               <p class="summary">${idea.result.summary}</p>
             </div>
 
             <div class="section">
-              <h2>Dimension Scores</h2>
+              <h3>Dimension Scores</h3>
               <div class="dimensions">
                 ${Object.entries(idea.result.dimensions).map(([key, dim]) => `
                   <div class="dimension">
@@ -221,33 +236,32 @@ export function IdeaPDFExport({ idea, variant = "outline", size = "sm" }: IdeaPD
             </div>
 
             <div class="section">
-              <h2>Recommended Action Items</h2>
+              <h3>Recommended Action Items</h3>
               <div class="action-items">
                 <div class="action-item">
-                  <h3>🔧 Fix First</h3>
+                  <h4>🔧 Fix First</h4>
                   <p><strong>${idea.result.actionItems.fixFirst.title}</strong><br>${idea.result.actionItems.fixFirst.description}</p>
                 </div>
                 <div class="action-item">
-                  <h3>📊 Monitoring Step</h3>
+                  <h4>📊 Monitoring Step</h4>
                   <p><strong>${idea.result.actionItems.monitoringStep.title}</strong><br>${idea.result.actionItems.monitoringStep.description}</p>
                 </div>
                 <div class="action-item">
-                  <h3>📚 Training Gap</h3>
+                  <h4>📚 Training Gap</h4>
                   <p><strong>${idea.result.actionItems.trainingGap.title}</strong><br>${idea.result.actionItems.trainingGap.description}</p>
                 </div>
               </div>
             </div>
           ` : `
             <div class="section">
-              <h2>Evaluation Status</h2>
+              <h3>Evaluation Status</h3>
               <p>This idea has not been evaluated yet. Run an AI evaluation to get detailed scores and recommendations.</p>
             </div>
           `}
 
-          <div class="footer">
-            <p><strong>FDC SCALE App</strong> - Focused Driven Compliance Advisors</p>
-            <p>Generated on ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
-            <p>© ${new Date().getFullYear()} Focused Driven Compliance. All rights reserved.</p>
+          <div class="pdf-footer">
+            <span class="footer-brand">${PDF_BRANDING.companyName} | ${PDF_BRANDING.appName}</span>
+            <span>Generated: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
           </div>
         </body>
         </html>

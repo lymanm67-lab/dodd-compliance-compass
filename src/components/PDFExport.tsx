@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { domains, getRecommendation, getChecklistByDomain, type TrafficLight } from "@/complianceContent";
 import { Download, FileText } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { PDF_BRANDING, getPDFHeaderStyles, getPDFHeader, getPDFFooter } from "@/lib/pdfBranding";
 
 interface PDFExportProps {
   results: Record<string, TrafficLight>;
@@ -106,7 +107,7 @@ function generatePrintableContent(
     <head>
       <title>Compliance Snapshot Report - ${agencyName || 'Your Agency'}</title>
       <style>
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body { 
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
           max-width: 800px; 
@@ -115,28 +116,12 @@ function generatePrintableContent(
           color: #333;
           line-height: 1.6;
         }
-        .header { 
-          text-align: center; 
-          margin-bottom: 40px;
-          border-bottom: 2px solid #1a365d;
-          padding-bottom: 20px;
-        }
-        .header h1 { 
-          color: #1a365d; 
-          margin: 0;
-          font-size: 28px;
-        }
-        .header .subtitle { 
-          color: #d69e2e; 
-          font-weight: 600;
-          font-size: 14px;
-          letter-spacing: 1px;
-          margin-top: 4px;
-        }
+        ${getPDFHeaderStyles()}
         .meta { 
           color: #666; 
           margin-top: 16px;
           font-size: 14px;
+          text-align: center;
         }
         .summary { 
           display: flex; 
@@ -168,16 +153,8 @@ function generatePrintableContent(
           border-radius: 8px;
           page-break-inside: avoid;
         }
-        .footer { 
-          margin-top: 40px; 
-          padding-top: 20px; 
-          border-top: 1px solid #e2e8f0;
-          text-align: center;
-          color: #666;
-          font-size: 12px;
-        }
         .cta {
-          background: #1a365d;
+          background: ${PDF_BRANDING.primaryColor};
           color: white;
           padding: 20px;
           border-radius: 8px;
@@ -193,14 +170,11 @@ function generatePrintableContent(
       </style>
     </head>
     <body>
-      <div class="header">
-        <h1>Compliance Compass App</h1>
-        <div class="subtitle">BY FOCUSED DRIVEN COMPLIANCE ADVISORS</div>
-        <div class="meta">
-          ${agencyName ? `<div><strong>${agencyName}</strong></div>` : ''}
-          ${leadName ? `<div>Prepared for: ${leadName}</div>` : ''}
-          <div>Date: ${date}</div>
-        </div>
+      ${getPDFHeader("Compliance Snapshot Results", agencyName || "Your Agency")}
+      
+      <div class="meta">
+        ${leadName ? `<div>Prepared for: ${leadName}</div>` : ''}
+        <div>Date: ${date}</div>
       </div>
 
       <h2 style="text-align: center; color: #1a365d;">Compliance Snapshot Results</h2>
@@ -226,13 +200,11 @@ function generatePrintableContent(
       <div class="cta">
         <h3>Ready to Take Action?</h3>
         <p>Contact Focused Driven Compliance Advisors for personalized support.</p>
-        <p style="margin-top: 8px; font-size: 14px;">www.focusdrivencompliance.com</p>
+        <p style="margin-top: 8px; font-size: 14px;">${PDF_BRANDING.website}</p>
       </div>
 
-      <div class="footer">
-        <p>© ${new Date().getFullYear()} Compliance Compass App • Created by Focused Driven Compliance Advisors, LLC</p>
-        <p>This assessment is for informational purposes. Always consult with compliance professionals for specific guidance.</p>
-      </div>
+      ${getPDFFooter()}
+      <p style="text-align: center; color: #666; font-size: 11px; margin-top: 10px;">This assessment is for informational purposes. Always consult with compliance professionals for specific guidance.</p>
     </body>
     </html>
   `;

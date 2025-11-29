@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Download, FileText } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import type { CaseStudy } from "@/data/caseStudies";
+import { PDF_BRANDING, getPDFHeaderStyles } from "@/lib/pdfBranding";
+import fdcLogo from "@/assets/fdc-logo.png";
 
 interface CaseStudyPDFExportProps {
   caseStudy: CaseStudy;
@@ -21,15 +23,31 @@ export function CaseStudyPDFExport({ caseStudy, variant = "outline", size = "def
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #1a1a2e; padding: 40px; max-width: 800px; margin: 0 auto; }
-    .header { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d5a 100%); color: white; padding: 40px; margin: -40px -40px 30px -40px; }
-    .badge { display: inline-block; background: #d4af37; color: #1a1a2e; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
-    h1 { font-size: 28px; margin-bottom: 10px; }
+    .pdf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 15px;
+      border-bottom: 3px solid ${PDF_BRANDING.primaryColor};
+      margin-bottom: 25px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo { width: 45px; height: auto; }
+    .company-info h1 { font-size: 12pt; color: ${PDF_BRANDING.primaryColor}; font-weight: 700; margin: 0; }
+    .company-info p { font-size: 9pt; color: ${PDF_BRANDING.accentColor}; font-weight: 600; margin: 0; }
+    .case-header { background: linear-gradient(135deg, ${PDF_BRANDING.primaryColor} 0%, #2d4a7c 100%); color: white; padding: 30px; margin-bottom: 25px; border-radius: 8px; }
+    .badge { display: inline-block; background: ${PDF_BRANDING.accentColor}; color: ${PDF_BRANDING.primaryColor}; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .case-header h2 { font-size: 24px; margin-bottom: 10px; }
     .meta { display: flex; gap: 20px; font-size: 14px; opacity: 0.9; margin-bottom: 20px; }
-    .quote { font-style: italic; font-size: 18px; border-left: 4px solid #d4af37; padding-left: 20px; margin: 20px 0; }
+    .quote { font-style: italic; font-size: 18px; border-left: 4px solid ${PDF_BRANDING.accentColor}; padding-left: 20px; margin: 20px 0; }
     .person { display: flex; align-items: center; gap: 15px; margin-top: 20px; }
     .avatar { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
     .section { margin: 30px 0; }
-    .section-title { font-size: 20px; font-weight: 600; margin-bottom: 15px; color: #1a1a2e; border-bottom: 2px solid #d4af37; padding-bottom: 8px; }
+    .section-title { font-size: 20px; font-weight: 600; margin-bottom: 15px; color: ${PDF_BRANDING.primaryColor}; border-bottom: 2px solid ${PDF_BRANDING.accentColor}; padding-bottom: 8px; }
     .card { background: #f8f9fa; border-radius: 8px; padding: 20px; margin-bottom: 15px; }
     .card-red { background: #fef2f2; border-left: 4px solid #ef4444; }
     .card-green { background: #f0fdf4; border-left: 4px solid #22c55e; }
@@ -41,27 +59,38 @@ export function CaseStudyPDFExport({ caseStudy, variant = "outline", size = "def
     .improvement { display: inline-block; background: #22c55e; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-left: 10px; }
     .timeline { position: relative; padding-left: 30px; }
     .timeline-item { position: relative; padding-bottom: 20px; }
-    .timeline-item::before { content: ''; position: absolute; left: -24px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #1a1a2e; }
+    .timeline-item::before { content: ''; position: absolute; left: -24px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: ${PDF_BRANDING.primaryColor}; }
     .timeline-item::after { content: ''; position: absolute; left: -19px; top: 20px; width: 2px; height: calc(100% - 10px); background: #ddd; }
     .timeline-item:last-child::after { display: none; }
-    .timeline-phase { font-weight: 600; color: #1a1a2e; }
+    .timeline-phase { font-weight: 600; color: ${PDF_BRANDING.primaryColor}; }
     .timeline-duration { display: inline-block; background: #e5e7eb; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
     .tools { display: flex; flex-wrap: wrap; gap: 8px; }
     .tool-badge { background: #e5e7eb; padding: 6px 12px; border-radius: 4px; font-size: 13px; }
     .results-list { list-style: none; }
     .results-list li { padding: 8px 0; padding-left: 25px; position: relative; }
     .results-list li::before { content: '✓'; position: absolute; left: 0; color: #22c55e; font-weight: bold; }
-    .footer { margin-top: 40px; padding-top: 20px; border-top: 2px solid #eee; text-align: center; color: #888; font-size: 12px; }
-    .cta { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d5a 100%); color: white; padding: 30px; border-radius: 8px; text-align: center; margin-top: 30px; }
+    .footer { margin-top: 40px; padding-top: 20px; border-top: 2px solid ${PDF_BRANDING.primaryColor}; display: flex; justify-content: space-between; font-size: 12px; color: #888; }
+    .footer-brand { color: ${PDF_BRANDING.primaryColor}; font-weight: 600; }
+    .cta { background: linear-gradient(135deg, ${PDF_BRANDING.primaryColor} 0%, #2d4a7c 100%); color: white; padding: 30px; border-radius: 8px; text-align: center; margin-top: 30px; }
     .cta h3 { margin-bottom: 10px; }
-    .cta-btn { display: inline-block; background: #d4af37; color: #1a1a2e; padding: 12px 24px; border-radius: 6px; font-weight: 600; text-decoration: none; margin-top: 15px; }
-    @media print { body { padding: 20px; } .header { margin: -20px -20px 20px -20px; padding: 30px; } }
+    .cta-btn { display: inline-block; background: ${PDF_BRANDING.accentColor}; color: ${PDF_BRANDING.primaryColor}; padding: 12px 24px; border-radius: 6px; font-weight: 600; text-decoration: none; margin-top: 15px; }
+    @media print { body { padding: 20px; } }
   </style>
 </head>
 <body>
-  <div class="header">
+  <div class="pdf-header">
+    <div class="header-left">
+      <img src="${fdcLogo}" class="logo" alt="FDC Logo" />
+      <div class="company-info">
+        <h1>${PDF_BRANDING.companyName}</h1>
+        <p>${PDF_BRANDING.appName}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-header">
     <span class="badge">CASE STUDY</span>
-    <h1>${caseStudy.agency}</h1>
+    <h2>${caseStudy.agency}</h2>
     <div class="meta">
       <span>📍 ${caseStudy.location}</span>
       <span>🏢 ${caseStudy.industry}</span>
@@ -147,12 +176,12 @@ export function CaseStudyPDFExport({ caseStudy, variant = "outline", size = "def
   <div class="cta">
     <h3>Ready to Write Your Success Story?</h3>
     <p>Start your free Compliance Snapshot today and see where your agency stands.</p>
-    <a href="https://focuseddrivencompliance.com" class="cta-btn">Get Started Free →</a>
+    <a href="https://${PDF_BRANDING.website}" class="cta-btn">Get Started Free →</a>
   </div>
 
   <div class="footer">
-    <p>© ${new Date().getFullYear()} Focused Driven Compliance Advisors, LLC</p>
-    <p>This case study represents actual client results. Individual results may vary.</p>
+    <span class="footer-brand">${PDF_BRANDING.companyName} | ${PDF_BRANDING.appName}</span>
+    <span>© ${new Date().getFullYear()} • This case study represents actual client results. Individual results may vary.</span>
   </div>
 </body>
 </html>`;
