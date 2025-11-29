@@ -10,11 +10,13 @@ interface DODDSubscription {
   affected_areas: string[];
   email_notifications: boolean;
   notify_all: boolean;
+  notification_frequency: 'instant' | 'daily' | 'weekly' | 'none';
+  last_digest_sent: string | null;
   created_at: string;
   updated_at: string;
 }
 
-type SubscriptionInput = Omit<DODDSubscription, "id" | "user_id" | "created_at" | "updated_at">;
+type SubscriptionInput = Omit<DODDSubscription, "id" | "user_id" | "created_at" | "updated_at" | "last_digest_sent">;
 
 export function useDODDSubscription() {
   const { user } = useAuth();

@@ -454,6 +454,8 @@ export type Database = {
           email_notifications: boolean | null
           id: string
           impact_levels: string[] | null
+          last_digest_sent: string | null
+          notification_frequency: string
           notify_all: boolean | null
           updated_at: string
           user_id: string
@@ -464,6 +466,8 @@ export type Database = {
           email_notifications?: boolean | null
           id?: string
           impact_levels?: string[] | null
+          last_digest_sent?: string | null
+          notification_frequency?: string
           notify_all?: boolean | null
           updated_at?: string
           user_id: string
@@ -474,6 +478,8 @@ export type Database = {
           email_notifications?: boolean | null
           id?: string
           impact_levels?: string[] | null
+          last_digest_sent?: string | null
+          notification_frequency?: string
           notify_all?: boolean | null
           updated_at?: string
           user_id?: string
