@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,7 +22,8 @@ import {
   Target,
   ArrowRight,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  ExternalLink
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -39,6 +41,7 @@ interface GuideSection {
   description: string;
   icon: React.ReactNode;
   image: string;
+  link: string;
   steps: string[];
   tips: string[];
 }
@@ -50,6 +53,7 @@ const guideSections: GuideSection[] = [
     description: "Your central hub for monitoring compliance status, upcoming deadlines, and quick access to all tools.",
     icon: <LayoutDashboard className="h-6 w-6" />,
     image: dashboardMockup,
+    link: "/dashboard",
     steps: [
       "View your overall compliance risk level at a glance",
       "Check the Review Countdown timer for upcoming inspections",
@@ -66,9 +70,10 @@ const guideSections: GuideSection[] = [
   {
     id: "snapshot",
     title: "Compliance Snapshot Assessment",
-    description: "A comprehensive self-assessment tool that evaluates your facility across 8 key compliance domains.",
+    description: "A comprehensive self-assessment tool that evaluates your facility across 5 key compliance domains.",
     icon: <ClipboardCheck className="h-6 w-6" />,
     image: snapshotMockup,
+    link: "/snapshot",
     steps: [
       "Click 'Take Assessment' to begin",
       "Answer questions for each compliance domain",
@@ -78,7 +83,7 @@ const guideSections: GuideSection[] = [
     ],
     tips: [
       "Answer honestly for accurate results",
-      "Complete all 8 domains for a comprehensive report",
+      "Complete all 5 domains for a comprehensive report",
       "Retake periodically to track improvement"
     ]
   },
@@ -88,36 +93,38 @@ const guideSections: GuideSection[] = [
     description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
     icon: <CheckSquare className="h-6 w-6" />,
     image: siteprepMockup,
+    link: "/site-prep",
     steps: [
-      "Review each category (Administration, Environment, etc.)",
-      "Click on items to expand details",
-      "Update status: Not Started, In Progress, or Done",
+      "Review each category (Prepare, Plan, Train, Certify, Success)",
+      "Click on items to cycle through statuses",
+      "Update status: Not Started → In Progress → Done",
       "Track overall progress with the percentage indicator",
       "Export checklist as PDF before inspections"
     ],
     tips: [
       "Start preparations at least 2 weeks before reviews",
-      "Assign specific items to team members",
+      "Use the gear icon to assign staff and add due dates",
       "Use the notes feature for item-specific details"
     ]
   },
   {
     id: "training",
-    title: "Training Tracker",
-    description: "Monitor staff training requirements, completions, and upcoming expirations.",
+    title: "Training Video Library",
+    description: "Watch required and recommended training videos for DODD compliance.",
     icon: <GraduationCap className="h-6 w-6" />,
     image: trainingMockup,
+    link: "/videos",
     steps: [
-      "View all staff training status in the table",
-      "Filter by training type or status",
-      "Click on a staff member to see their training history",
-      "Set up automatic reminders for expiring training",
-      "Export training reports for documentation"
+      "Browse videos by category using filter tabs",
+      "Search for specific training topics",
+      "Click on a video to start watching",
+      "Track your progress with the completion indicators",
+      "Mark videos as completed when finished"
     ],
     tips: [
-      "Set reminders 30 days before training expires",
-      "Keep digital copies of all training certificates",
-      "Schedule recurring training sessions in advance"
+      "Complete required training videos first",
+      "Use the search to find specific compliance topics",
+      "Review videos periodically for refresher training"
     ]
   },
   {
@@ -126,12 +133,13 @@ const guideSections: GuideSection[] = [
     description: "Manage staff certifications, track expiration dates, and ensure continuous compliance.",
     icon: <Award className="h-6 w-6" />,
     image: certificationMockup,
+    link: "/certifications",
     steps: [
+      "Sign in to access your certification dashboard",
       "Add staff members to the system",
       "Record certifications with issue and expiration dates",
       "Set up automatic renewal reminders",
-      "View certification status dashboard",
-      "Generate certification reports"
+      "View certification status dashboard"
     ],
     tips: [
       "Upload digital copies of certificates",
@@ -142,20 +150,21 @@ const guideSections: GuideSection[] = [
   {
     id: "calendar",
     title: "Compliance Calendar",
-    description: "Schedule and track all compliance-related events, deadlines, and reviews.",
+    description: "Track deadlines, certifications, reviews, and I WILL commitments all in one place.",
     icon: <Calendar className="h-6 w-6" />,
     image: calendarMockup,
+    link: "/calendar",
     steps: [
-      "View events in monthly, weekly, or list format",
-      "Add new compliance events and deadlines",
-      "Set recurring events for regular activities",
-      "Configure email reminders",
-      "Sync with your external calendar"
+      "View urgent deadlines at the top",
+      "Browse upcoming events sorted by date",
+      "Sign in to add custom compliance events",
+      "Track I WILL commitment targets",
+      "Configure email reminders for important dates"
     ],
     tips: [
-      "Color-code events by priority or category",
+      "Check urgent deadlines weekly",
       "Review upcoming week every Monday",
-      "Share calendar with your compliance team"
+      "Sign in to sync events across devices"
     ]
   }
 ];
@@ -164,27 +173,32 @@ const additionalFeatures = [
   {
     title: "Document Vault",
     icon: <FileText className="h-5 w-5" />,
-    description: "Securely store and organize compliance documents with expiration tracking."
+    description: "Securely store and organize compliance documents with expiration tracking.",
+    link: "/document-vault"
   },
   {
     title: "POC Helper",
     icon: <Target className="h-5 w-5" />,
-    description: "Create Plans of Correction with guided templates and best practices."
+    description: "Create Plans of Correction with guided templates and best practices.",
+    link: "/poc-helper"
   },
   {
     title: "Staff Management",
     icon: <Users className="h-5 w-5" />,
-    description: "Manage staff records, roles, and compliance responsibilities."
+    description: "Manage staff records, roles, and compliance responsibilities.",
+    link: "/staff-onboarding"
   },
   {
     title: "Progress Analytics",
     icon: <FileBarChart className="h-5 w-5" />,
-    description: "Track compliance improvements over time with detailed reports."
+    description: "Track compliance improvements over time with detailed reports.",
+    link: "/progress-analytics"
   },
   {
     title: "Mindset Journal",
     icon: <BookOpen className="h-5 w-5" />,
-    description: "Leadership development tool for continuous improvement mindset."
+    description: "Leadership development tool for continuous improvement mindset.",
+    link: "/mindset-journal"
   }
 ];
 
@@ -629,13 +643,31 @@ export default function UserGuidePage() {
                 <CardContent className="pt-0">
                   <Separator className="mb-6" />
                   
-                  {/* Screenshot */}
-                  <div className="mb-6">
+                  {/* Screenshot with Try It button */}
+                  <div className="mb-6 relative group">
                     <img 
                       src={section.image} 
                       alt={`${section.title} interface`}
                       className="w-full rounded-lg border shadow-sm"
                     />
+                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                      <Button asChild size="lg" className="shadow-lg">
+                        <Link to={section.link}>
+                          <ExternalLink className="h-4 w-4 mr-2" />
+                          Try It Now
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Try It Button (always visible) */}
+                  <div className="mb-6 flex justify-center">
+                    <Button asChild variant="outline" size="lg">
+                      <Link to={section.link}>
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        Open {section.title}
+                      </Link>
+                    </Button>
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-6">
@@ -695,20 +727,22 @@ export default function UserGuidePage() {
           <CardContent>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {additionalFeatures.map((feature, index) => (
-                <div 
+                <Link 
                   key={index}
-                  className="p-4 rounded-lg border bg-card hover:bg-muted/50 transition-colors"
+                  to={feature.link}
+                  className="p-4 rounded-lg border bg-card hover:bg-muted/50 hover:border-primary/50 transition-colors group block"
                 >
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 rounded-md bg-primary/10 text-primary">
+                    <div className="p-2 rounded-md bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                       {feature.icon}
                     </div>
-                    <h4 className="font-medium">{feature.title}</h4>
+                    <h4 className="font-medium group-hover:text-primary transition-colors">{feature.title}</h4>
+                    <ExternalLink className="h-4 w-4 ml-auto text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                   <p className="text-sm text-muted-foreground">
                     {feature.description}
                   </p>
-                </div>
+                </Link>
               ))}
             </div>
           </CardContent>
