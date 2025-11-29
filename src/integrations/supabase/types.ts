@@ -447,6 +447,39 @@ export type Database = {
         }
         Relationships: []
       }
+      dodd_subscriptions: {
+        Row: {
+          affected_areas: string[] | null
+          created_at: string
+          email_notifications: boolean | null
+          id: string
+          impact_levels: string[] | null
+          notify_all: boolean | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          affected_areas?: string[] | null
+          created_at?: string
+          email_notifications?: boolean | null
+          id?: string
+          impact_levels?: string[] | null
+          notify_all?: boolean | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          affected_areas?: string[] | null
+          created_at?: string
+          email_notifications?: boolean | null
+          id?: string
+          impact_levels?: string[] | null
+          notify_all?: boolean | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       evaluated_ideas: {
         Row: {
           created_at: string
