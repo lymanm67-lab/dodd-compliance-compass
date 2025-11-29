@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   ChevronLeft, 
   ChevronRight, 
@@ -17,7 +18,15 @@ import {
   Eye,
   EyeOff,
   Trophy,
-  Sparkles
+  Sparkles,
+  Clock,
+  Target,
+  Award,
+  BookOpen,
+  AlertTriangle,
+  TrendingUp,
+  Play,
+  Timer
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -61,7 +70,24 @@ const flashCards: FlashCard[] = [
   { id: "m3", question: "How do I handle a med pass under observation?", answer: "Narrate what you're doing (softly). 'I'm checking the MAR... verifying the medication... checking expiration...' This shows your process is intentional.", tips: ["Stay calm and methodical", "Follow your normal process", "Narrate key steps quietly"], category: "Medication" },
 ];
 
+interface QuizResult {
+  totalQuestions: number;
+  correctAnswers: number;
+  incorrectAnswers: number;
+  categoryScores: Record<string, { correct: number; total: number }>;
+  timeSpent: number;
+  date: string;
+}
+
+interface QuizRecommendation {
+  category: string;
+  score: number;
+  message: string;
+  priority: "high" | "medium" | "low";
+}
+
 export default function FlashCardPractice() {
+  // Practice mode state
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
   const [knownCards, setKnownCards] = useState<string[]>([]);
@@ -69,6 +95,22 @@ export default function FlashCardPractice() {
   const [cards, setCards] = useState<FlashCard[]>(flashCards);
   const [isComplete, setIsComplete] = useState(false);
   const [filterCategory, setFilterCategory] = useState<string>("all");
+  
+  // Mode state
+  const [mode, setMode] = useState<"practice" | "quiz">("practice");
+  
+  // Quiz mode state
+  const [quizStarted, setQuizStarted] = useState(false);
+  const [quizQuestions, setQuizQuestions] = useState<FlashCard[]>([]);
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizAnswers, setQuizAnswers] = useState<Record<string, boolean>>({});
+  const [showQuizAnswer, setShowQuizAnswer] = useState(false);
+  const [quizComplete, setQuizComplete] = useState(false);
+  const [quizResults, setQuizResults] = useState<QuizResult | null>(null);
+  const [timer, setTimer] = useState(0);
+  const [questionTimer, setQuestionTimer] = useState(30);
+  const [timedMode, setTimedMode] = useState(false);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const categories = ["all", ...Array.from(new Set(flashCards.map(c => c.category)))];
 
@@ -90,6 +132,27 @@ export default function FlashCardPractice() {
     setCurrentIndex(0);
     setShowAnswer(false);
   }, [filterCategory]);
+
+  // Quiz timer
+  useEffect(() => {
+    if (quizStarted && !quizComplete) {
+      timerRef.current = setInterval(() => {
+        setTimer(prev => prev + 1);
+        if (timedMode) {
+          setQuestionTimer(prev => {
+            if (prev <= 1) {
+              handleQuizAnswer(false); // Auto-mark incorrect if time runs out
+              return 30;
+            }
+            return prev - 1;
+          });
+        }
+      }, 1000);
+    }
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [quizStarted, quizComplete, timedMode]);
 
   const currentCard = cards[currentIndex];
   const progress = ((knownCards.length + unknownCards.length) / flashCards.length) * 100;
@@ -172,6 +235,129 @@ export default function FlashCardPractice() {
     return "unseen";
   };
 
+  // Quiz functions
+  const startQuiz = (questionCount: number = 10) => {
+    const filtered = filterCategory === "all" ? flashCards : flashCards.filter(c => c.category === filterCategory);
+    const shuffled = [...filtered].sort(() => Math.random() - 0.5);
+    const questions = shuffled.slice(0, Math.min(questionCount, shuffled.length));
+    
+    setQuizQuestions(questions);
+    setQuizIndex(0);
+    setQuizAnswers({});
+    setShowQuizAnswer(false);
+    setQuizComplete(false);
+    setQuizResults(null);
+    setTimer(0);
+    setQuestionTimer(30);
+    setQuizStarted(true);
+  };
+
+  const handleQuizAnswer = (correct: boolean) => {
+    const currentQuestion = quizQuestions[quizIndex];
+    setQuizAnswers(prev => ({ ...prev, [currentQuestion.id]: correct }));
+    setShowQuizAnswer(true);
+  };
+
+  const nextQuizQuestion = () => {
+    setShowQuizAnswer(false);
+    setQuestionTimer(30);
+    
+    if (quizIndex < quizQuestions.length - 1) {
+      setQuizIndex(quizIndex + 1);
+    } else {
+      // Calculate results
+      finishQuiz();
+    }
+  };
+
+  const finishQuiz = () => {
+    const categoryScores: Record<string, { correct: number; total: number }> = {};
+    let correctCount = 0;
+    
+    quizQuestions.forEach(q => {
+      if (!categoryScores[q.category]) {
+        categoryScores[q.category] = { correct: 0, total: 0 };
+      }
+      categoryScores[q.category].total++;
+      
+      if (quizAnswers[q.id]) {
+        correctCount++;
+        categoryScores[q.category].correct++;
+      }
+    });
+
+    const results: QuizResult = {
+      totalQuestions: quizQuestions.length,
+      correctAnswers: correctCount,
+      incorrectAnswers: quizQuestions.length - correctCount,
+      categoryScores,
+      timeSpent: timer,
+      date: new Date().toISOString(),
+    };
+
+    setQuizResults(results);
+    setQuizComplete(true);
+    setQuizStarted(false);
+
+    // Save quiz history
+    const history = JSON.parse(localStorage.getItem("quizHistory") || "[]");
+    history.push(results);
+    localStorage.setItem("quizHistory", JSON.stringify(history.slice(-10))); // Keep last 10
+  };
+
+  const getRecommendations = (results: QuizResult): QuizRecommendation[] => {
+    const recommendations: QuizRecommendation[] = [];
+    
+    Object.entries(results.categoryScores).forEach(([category, scores]) => {
+      const percentage = Math.round((scores.correct / scores.total) * 100);
+      
+      if (percentage < 50) {
+        recommendations.push({
+          category,
+          score: percentage,
+          message: `Critical focus needed on ${category}. Review the basics and practice more in this area.`,
+          priority: "high"
+        });
+      } else if (percentage < 75) {
+        recommendations.push({
+          category,
+          score: percentage,
+          message: `${category} needs more practice. Focus on the questions you missed.`,
+          priority: "medium"
+        });
+      } else if (percentage < 100) {
+        recommendations.push({
+          category,
+          score: percentage,
+          message: `Good progress on ${category}! A bit more practice will help solidify your knowledge.`,
+          priority: "low"
+        });
+      }
+    });
+
+    return recommendations.sort((a, b) => {
+      const priorityOrder = { high: 0, medium: 1, low: 2 };
+      return priorityOrder[a.priority] - priorityOrder[b.priority];
+    });
+  };
+
+  const getOverallGrade = (results: QuizResult) => {
+    const percentage = Math.round((results.correctAnswers / results.totalQuestions) * 100);
+    if (percentage >= 90) return { grade: "A", message: "Excellent! You're survey-ready!", color: "text-green-600" };
+    if (percentage >= 80) return { grade: "B", message: "Great job! A little more practice will make you confident.", color: "text-green-500" };
+    if (percentage >= 70) return { grade: "C", message: "Good foundation. Focus on weak areas before the survey.", color: "text-amber-500" };
+    if (percentage >= 60) return { grade: "D", message: "More study needed. Review the materials and retake.", color: "text-orange-500" };
+    return { grade: "F", message: "Significant practice required. Don't worry - you'll improve!", color: "text-red-500" };
+  };
+
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const currentQuizCard = quizQuestions[quizIndex];
+
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -184,200 +370,511 @@ export default function FlashCardPractice() {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            Q&A Flash Card Practice
+            Q&A Flash Cards
           </DialogTitle>
           <DialogDescription>
-            Practice surveyor questions with swipeable flash cards
+            Practice or quiz yourself on surveyor questions
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
-          {/* Progress Bar */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Progress: {knownCards.length + unknownCards.length}/{flashCards.length}</span>
-              <span className="text-muted-foreground">Mastery: {masteryRate}%</span>
-            </div>
-            <Progress value={progress} className="h-2" />
-            <div className="flex gap-2 text-xs">
-              <Badge variant="outline" className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
-                ✓ {knownCards.length} Known
-              </Badge>
-              <Badge variant="outline" className="bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
-                ✗ {unknownCards.length} Review
-              </Badge>
-            </div>
-          </div>
+        <Tabs value={mode} onValueChange={(v) => setMode(v as "practice" | "quiz")} className="w-full">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="practice" className="gap-2">
+              <BookOpen className="h-4 w-4" />
+              Practice Mode
+            </TabsTrigger>
+            <TabsTrigger value="quiz" className="gap-2">
+              <Target className="h-4 w-4" />
+              Quiz Mode
+            </TabsTrigger>
+          </TabsList>
 
-          {/* Category Filter */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map(cat => (
-              <Button
-                key={cat}
-                variant={filterCategory === cat ? "default" : "outline"}
-                size="sm"
-                onClick={() => setFilterCategory(cat)}
-                className="text-xs"
-              >
-                {cat === "all" ? "All Cards" : cat}
-              </Button>
-            ))}
-          </div>
-
-          {/* Flash Card */}
-          {isComplete ? (
-            <Card className="min-h-[300px] flex items-center justify-center">
-              <CardContent className="text-center py-8">
-                <Trophy className="h-16 w-16 text-primary mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-2">Session Complete!</h3>
-                <p className="text-muted-foreground mb-4">
-                  You reviewed {cards.length} cards with {masteryRate}% mastery.
-                </p>
-                <div className="flex gap-2 justify-center flex-wrap">
-                  <Button onClick={shuffleCards} className="gap-2">
-                    <Shuffle className="h-4 w-4" />
-                    Practice Again
-                  </Button>
-                  {unknownCards.length > 0 && (
-                    <Button onClick={reviewMissed} variant="outline" className="gap-2">
-                      <RotateCcw className="h-4 w-4" />
-                      Review Missed ({unknownCards.length})
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          ) : currentCard ? (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentCard.id + showAnswer}
-                initial={{ opacity: 0, rotateY: showAnswer ? -90 : 90 }}
-                animate={{ opacity: 1, rotateY: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                <Card 
-                  className={cn(
-                    "min-h-[300px] cursor-pointer transition-all",
-                    showAnswer ? "bg-primary/5 border-primary/30" : "",
-                    getCardStatus(currentCard.id) === "known" && "ring-2 ring-green-500/50",
-                    getCardStatus(currentCard.id) === "unknown" && "ring-2 ring-red-500/50"
-                  )}
-                  onClick={() => setShowAnswer(!showAnswer)}
-                >
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center justify-between">
-                      <Badge variant="outline">{currentCard.category}</Badge>
-                      <span className="text-sm text-muted-foreground">
-                        {currentIndex + 1} / {cards.length}
-                      </span>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-full bg-primary/10">
-                        {showAnswer ? <Eye className="h-5 w-5 text-primary" /> : <EyeOff className="h-5 w-5 text-primary" />}
-                      </div>
-                      <div className="flex-1">
-                        <p className="font-medium text-lg mb-2">
-                          {showAnswer ? "Answer:" : "Question:"}
-                        </p>
-                        <p className={cn(
-                          "text-base",
-                          !showAnswer && "font-semibold text-foreground"
-                        )}>
-                          {showAnswer ? currentCard.answer : currentCard.question}
-                        </p>
-                      </div>
-                    </div>
-
-                    {showAnswer && currentCard.tips && (
-                      <div className="bg-amber-50 dark:bg-amber-950/20 rounded-lg p-3 mt-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Lightbulb className="h-4 w-4 text-amber-600" />
-                          <span className="text-sm font-medium text-amber-800 dark:text-amber-400">Tips</span>
-                        </div>
-                        <ul className="text-sm text-amber-700 dark:text-amber-300 space-y-1">
-                          {currentCard.tips.map((tip, i) => (
-                            <li key={i}>• {tip}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {!showAnswer && (
-                      <p className="text-sm text-muted-foreground text-center mt-4">
-                        Tap to reveal answer
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </AnimatePresence>
-          ) : (
-            <Card className="min-h-[300px] flex items-center justify-center">
-              <CardContent className="text-center py-8">
-                <p className="text-muted-foreground">No cards in this category</p>
-              </CardContent>
-            </Card>
-          )}
-
-          {/* Navigation & Actions */}
-          {!isComplete && currentCard && (
-            <div className="space-y-3">
-              {/* Know / Don't Know Buttons */}
-              {showAnswer && (
-                <div className="flex gap-3 justify-center">
-                  <Button
-                    onClick={markUnknown}
-                    variant="outline"
-                    className="flex-1 gap-2 border-red-300 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950/30"
-                  >
-                    <XCircle className="h-4 w-4" />
-                    Need Review
-                  </Button>
-                  <Button
-                    onClick={markKnown}
-                    className="flex-1 gap-2 bg-green-600 hover:bg-green-700"
-                  >
-                    <CheckCircle2 className="h-4 w-4" />
-                    Got It!
-                  </Button>
-                </div>
-              )}
-
-              {/* Navigation */}
-              <div className="flex items-center justify-between">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={prevCard}
-                  disabled={currentIndex === 0}
-                >
-                  <ChevronLeft className="h-4 w-4 mr-1" />
-                  Previous
-                </Button>
-                <div className="flex gap-2">
-                  <Button variant="ghost" size="sm" onClick={shuffleCards}>
-                    <Shuffle className="h-4 w-4" />
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={resetProgress}>
-                    <RotateCcw className="h-4 w-4" />
-                  </Button>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={nextCard}
-                  disabled={currentIndex === cards.length - 1}
-                >
-                  Next
-                  <ChevronRight className="h-4 w-4 ml-1" />
-                </Button>
+          {/* Practice Mode */}
+          <TabsContent value="practice" className="space-y-4 mt-4">
+            {/* Progress Bar */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-muted-foreground">Progress: {knownCards.length + unknownCards.length}/{flashCards.length}</span>
+                <span className="text-muted-foreground">Mastery: {masteryRate}%</span>
+              </div>
+              <Progress value={progress} className="h-2" />
+              <div className="flex gap-2 text-xs">
+                <Badge variant="outline" className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                  ✓ {knownCards.length} Known
+                </Badge>
+                <Badge variant="outline" className="bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
+                  ✗ {unknownCards.length} Review
+                </Badge>
               </div>
             </div>
-          )}
-        </div>
+
+            {/* Category Filter */}
+            <div className="flex flex-wrap gap-2">
+              {categories.map(cat => (
+                <Button
+                  key={cat}
+                  variant={filterCategory === cat ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setFilterCategory(cat)}
+                  className="text-xs"
+                >
+                  {cat === "all" ? "All Cards" : cat}
+                </Button>
+              ))}
+            </div>
+
+            {/* Flash Card */}
+            <ScrollArea className="h-[350px]">
+              {isComplete ? (
+                <Card className="min-h-[300px] flex items-center justify-center">
+                  <CardContent className="text-center py-8">
+                    <Trophy className="h-16 w-16 text-primary mx-auto mb-4" />
+                    <h3 className="text-xl font-bold mb-2">Session Complete!</h3>
+                    <p className="text-muted-foreground mb-4">
+                      You reviewed {cards.length} cards with {masteryRate}% mastery.
+                    </p>
+                    <div className="flex gap-2 justify-center flex-wrap">
+                      <Button onClick={shuffleCards} className="gap-2">
+                        <Shuffle className="h-4 w-4" />
+                        Practice Again
+                      </Button>
+                      {unknownCards.length > 0 && (
+                        <Button onClick={reviewMissed} variant="outline" className="gap-2">
+                          <RotateCcw className="h-4 w-4" />
+                          Review Missed ({unknownCards.length})
+                        </Button>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : currentCard ? (
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentCard.id + showAnswer}
+                    initial={{ opacity: 0, rotateY: showAnswer ? -90 : 90 }}
+                    animate={{ opacity: 1, rotateY: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Card 
+                      className={cn(
+                        "min-h-[280px] cursor-pointer transition-all",
+                        showAnswer ? "bg-primary/5 border-primary/30" : "",
+                        getCardStatus(currentCard.id) === "known" && "ring-2 ring-green-500/50",
+                        getCardStatus(currentCard.id) === "unknown" && "ring-2 ring-red-500/50"
+                      )}
+                      onClick={() => setShowAnswer(!showAnswer)}
+                    >
+                      <CardHeader className="pb-2">
+                        <div className="flex items-center justify-between">
+                          <Badge variant="outline">{currentCard.category}</Badge>
+                          <span className="text-sm text-muted-foreground">
+                            {currentIndex + 1} / {cards.length}
+                          </span>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-start gap-3">
+                          <div className="p-2 rounded-full bg-primary/10">
+                            {showAnswer ? <Eye className="h-5 w-5 text-primary" /> : <EyeOff className="h-5 w-5 text-primary" />}
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-medium text-lg mb-2">
+                              {showAnswer ? "Answer:" : "Question:"}
+                            </p>
+                            <p className={cn(
+                              "text-base",
+                              !showAnswer && "font-semibold text-foreground"
+                            )}>
+                              {showAnswer ? currentCard.answer : currentCard.question}
+                            </p>
+                          </div>
+                        </div>
+
+                        {showAnswer && currentCard.tips && (
+                          <div className="bg-amber-50 dark:bg-amber-950/20 rounded-lg p-3 mt-4">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Lightbulb className="h-4 w-4 text-amber-600" />
+                              <span className="text-sm font-medium text-amber-800 dark:text-amber-400">Tips</span>
+                            </div>
+                            <ul className="text-sm text-amber-700 dark:text-amber-300 space-y-1">
+                              {currentCard.tips.map((tip, i) => (
+                                <li key={i}>• {tip}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {!showAnswer && (
+                          <p className="text-sm text-muted-foreground text-center mt-4">
+                            Tap to reveal answer
+                          </p>
+                        )}
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                </AnimatePresence>
+              ) : (
+                <Card className="min-h-[300px] flex items-center justify-center">
+                  <CardContent className="text-center py-8">
+                    <p className="text-muted-foreground">No cards in this category</p>
+                  </CardContent>
+                </Card>
+              )}
+            </ScrollArea>
+
+            {/* Navigation & Actions */}
+            {!isComplete && currentCard && (
+              <div className="space-y-3">
+                {showAnswer && (
+                  <div className="flex gap-3 justify-center">
+                    <Button
+                      onClick={markUnknown}
+                      variant="outline"
+                      className="flex-1 gap-2 border-red-300 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950/30"
+                    >
+                      <XCircle className="h-4 w-4" />
+                      Need Review
+                    </Button>
+                    <Button
+                      onClick={markKnown}
+                      className="flex-1 gap-2 bg-green-600 hover:bg-green-700"
+                    >
+                      <CheckCircle2 className="h-4 w-4" />
+                      Got It!
+                    </Button>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between">
+                  <Button variant="ghost" size="sm" onClick={prevCard} disabled={currentIndex === 0}>
+                    <ChevronLeft className="h-4 w-4 mr-1" />
+                    Previous
+                  </Button>
+                  <div className="flex gap-2">
+                    <Button variant="ghost" size="sm" onClick={shuffleCards}>
+                      <Shuffle className="h-4 w-4" />
+                    </Button>
+                    <Button variant="ghost" size="sm" onClick={resetProgress}>
+                      <RotateCcw className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  <Button variant="ghost" size="sm" onClick={nextCard} disabled={currentIndex === cards.length - 1}>
+                    Next
+                    <ChevronRight className="h-4 w-4 ml-1" />
+                  </Button>
+                </div>
+              </div>
+            )}
+          </TabsContent>
+
+          {/* Quiz Mode */}
+          <TabsContent value="quiz" className="space-y-4 mt-4">
+            {!quizStarted && !quizComplete ? (
+              // Quiz Setup
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Target className="h-5 w-5" />
+                    Start a Quiz
+                  </CardTitle>
+                  <CardDescription>
+                    Test your knowledge and get personalized recommendations
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {/* Category Selection */}
+                  <div>
+                    <p className="text-sm font-medium mb-2">Select Category:</p>
+                    <div className="flex flex-wrap gap-2">
+                      {categories.map(cat => (
+                        <Button
+                          key={cat}
+                          variant={filterCategory === cat ? "default" : "outline"}
+                          size="sm"
+                          onClick={() => setFilterCategory(cat)}
+                        >
+                          {cat === "all" ? "All Categories" : cat}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Timer Option */}
+                  <div className="flex items-center gap-3">
+                    <Button
+                      variant={timedMode ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setTimedMode(!timedMode)}
+                      className="gap-2"
+                    >
+                      <Timer className="h-4 w-4" />
+                      {timedMode ? "Timed Mode ON" : "Timed Mode OFF"}
+                    </Button>
+                    <span className="text-xs text-muted-foreground">
+                      {timedMode ? "30 seconds per question" : "Take your time"}
+                    </span>
+                  </div>
+
+                  {/* Start Buttons */}
+                  <div className="grid grid-cols-3 gap-2 pt-2">
+                    <Button onClick={() => startQuiz(5)} variant="outline">
+                      Quick Quiz (5)
+                    </Button>
+                    <Button onClick={() => startQuiz(10)}>
+                      Standard (10)
+                    </Button>
+                    <Button onClick={() => startQuiz(20)} variant="outline">
+                      Full Test (20)
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ) : quizComplete && quizResults ? (
+              // Quiz Results
+              <ScrollArea className="h-[400px]">
+                <div className="space-y-4">
+                  {/* Score Card */}
+                  <Card className={cn(
+                    "border-2",
+                    quizResults.correctAnswers / quizResults.totalQuestions >= 0.8 
+                      ? "border-green-500/50 bg-green-50/50 dark:bg-green-950/20" 
+                      : quizResults.correctAnswers / quizResults.totalQuestions >= 0.6
+                      ? "border-amber-500/50 bg-amber-50/50 dark:bg-amber-950/20"
+                      : "border-red-500/50 bg-red-50/50 dark:bg-red-950/20"
+                  )}>
+                    <CardContent className="pt-6 text-center">
+                      <Trophy className={cn(
+                        "h-16 w-16 mx-auto mb-4",
+                        quizResults.correctAnswers / quizResults.totalQuestions >= 0.8 
+                          ? "text-green-600" 
+                          : quizResults.correctAnswers / quizResults.totalQuestions >= 0.6
+                          ? "text-amber-600"
+                          : "text-red-600"
+                      )} />
+                      <div className={cn("text-5xl font-bold mb-2", getOverallGrade(quizResults).color)}>
+                        {getOverallGrade(quizResults).grade}
+                      </div>
+                      <p className="text-lg font-medium">
+                        {quizResults.correctAnswers} / {quizResults.totalQuestions} Correct
+                      </p>
+                      <p className="text-2xl font-bold text-primary">
+                        {Math.round((quizResults.correctAnswers / quizResults.totalQuestions) * 100)}%
+                      </p>
+                      <p className="text-sm text-muted-foreground mt-2">
+                        {getOverallGrade(quizResults).message}
+                      </p>
+                      <div className="flex items-center justify-center gap-4 mt-4 text-sm text-muted-foreground">
+                        <span className="flex items-center gap-1">
+                          <Clock className="h-4 w-4" />
+                          {formatTime(quizResults.timeSpent)}
+                        </span>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Category Breakdown */}
+                  <Card>
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-base">Category Breakdown</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {Object.entries(quizResults.categoryScores).map(([category, scores]) => {
+                        const percentage = Math.round((scores.correct / scores.total) * 100);
+                        return (
+                          <div key={category}>
+                            <div className="flex justify-between text-sm mb-1">
+                              <span>{category}</span>
+                              <span className="font-medium">{scores.correct}/{scores.total} ({percentage}%)</span>
+                            </div>
+                            <Progress 
+                              value={percentage} 
+                              className={cn(
+                                "h-2",
+                                percentage >= 80 ? "[&>div]:bg-green-500" : 
+                                percentage >= 60 ? "[&>div]:bg-amber-500" : "[&>div]:bg-red-500"
+                              )}
+                            />
+                          </div>
+                        );
+                      })}
+                    </CardContent>
+                  </Card>
+
+                  {/* Recommendations */}
+                  {getRecommendations(quizResults).length > 0 && (
+                    <Card>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-base flex items-center gap-2">
+                          <TrendingUp className="h-4 w-4" />
+                          Recommendations
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        {getRecommendations(quizResults).map((rec, i) => (
+                          <div 
+                            key={i}
+                            className={cn(
+                              "p-3 rounded-lg border",
+                              rec.priority === "high" 
+                                ? "bg-red-50 border-red-200 dark:bg-red-950/20 dark:border-red-800" 
+                                : rec.priority === "medium"
+                                ? "bg-amber-50 border-amber-200 dark:bg-amber-950/20 dark:border-amber-800"
+                                : "bg-green-50 border-green-200 dark:bg-green-950/20 dark:border-green-800"
+                            )}
+                          >
+                            <div className="flex items-start gap-2">
+                              {rec.priority === "high" ? (
+                                <AlertTriangle className="h-4 w-4 text-red-600 mt-0.5" />
+                              ) : rec.priority === "medium" ? (
+                                <Target className="h-4 w-4 text-amber-600 mt-0.5" />
+                              ) : (
+                                <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5" />
+                              )}
+                              <div>
+                                <p className="text-sm font-medium">{rec.category} ({rec.score}%)</p>
+                                <p className="text-xs text-muted-foreground">{rec.message}</p>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+                  )}
+
+                  {/* Actions */}
+                  <div className="flex gap-2">
+                    <Button onClick={() => startQuiz(10)} className="flex-1 gap-2">
+                      <RotateCcw className="h-4 w-4" />
+                      Retake Quiz
+                    </Button>
+                    <Button 
+                      onClick={() => {
+                        setQuizComplete(false);
+                        setQuizResults(null);
+                      }} 
+                      variant="outline"
+                      className="flex-1"
+                    >
+                      Back to Setup
+                    </Button>
+                  </div>
+                </div>
+              </ScrollArea>
+            ) : currentQuizCard ? (
+              // Active Quiz
+              <div className="space-y-4">
+                {/* Quiz Header */}
+                <div className="flex items-center justify-between">
+                  <Badge variant="outline" className="gap-1">
+                    <Target className="h-3 w-3" />
+                    Question {quizIndex + 1} of {quizQuestions.length}
+                  </Badge>
+                  <div className="flex items-center gap-3">
+                    {timedMode && (
+                      <Badge 
+                        variant="outline" 
+                        className={cn(
+                          "gap-1",
+                          questionTimer <= 10 && "bg-red-100 text-red-800 border-red-300"
+                        )}
+                      >
+                        <Timer className="h-3 w-3" />
+                        {questionTimer}s
+                      </Badge>
+                    )}
+                    <Badge variant="secondary" className="gap-1">
+                      <Clock className="h-3 w-3" />
+                      {formatTime(timer)}
+                    </Badge>
+                  </div>
+                </div>
+
+                {/* Progress */}
+                <Progress value={((quizIndex + 1) / quizQuestions.length) * 100} className="h-2" />
+
+                {/* Question Card */}
+                <Card className={cn(
+                  "min-h-[250px]",
+                  showQuizAnswer && quizAnswers[currentQuizCard.id] && "border-green-500 bg-green-50/50 dark:bg-green-950/20",
+                  showQuizAnswer && !quizAnswers[currentQuizCard.id] && "border-red-500 bg-red-50/50 dark:bg-red-950/20"
+                )}>
+                  <CardHeader className="pb-2">
+                    <Badge variant="outline">{currentQuizCard.category}</Badge>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <p className="font-medium text-lg mb-4">{currentQuizCard.question}</p>
+                      
+                      {showQuizAnswer && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="space-y-3"
+                        >
+                          <div className="p-3 rounded-lg bg-primary/5 border">
+                            <p className="text-sm font-medium mb-1">Correct Answer:</p>
+                            <p className="text-sm">{currentQuizCard.answer}</p>
+                          </div>
+                          {currentQuizCard.tips && (
+                            <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/20">
+                              <p className="text-sm font-medium text-amber-800 dark:text-amber-400 mb-1">Tips:</p>
+                              <ul className="text-xs text-amber-700 dark:text-amber-300 space-y-1">
+                                {currentQuizCard.tips.map((tip, i) => (
+                                  <li key={i}>• {tip}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </motion.div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Answer Buttons */}
+                {!showQuizAnswer ? (
+                  <div className="space-y-2">
+                    <p className="text-sm text-center text-muted-foreground">
+                      Do you know the answer?
+                    </p>
+                    <div className="flex gap-3">
+                      <Button
+                        onClick={() => handleQuizAnswer(false)}
+                        variant="outline"
+                        className="flex-1 gap-2 border-red-300 hover:bg-red-50 hover:text-red-700"
+                      >
+                        <XCircle className="h-4 w-4" />
+                        I Don't Know
+                      </Button>
+                      <Button
+                        onClick={() => handleQuizAnswer(true)}
+                        className="flex-1 gap-2 bg-green-600 hover:bg-green-700"
+                      >
+                        <CheckCircle2 className="h-4 w-4" />
+                        I Know This
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <Button onClick={nextQuizQuestion} className="w-full gap-2">
+                    {quizIndex < quizQuestions.length - 1 ? (
+                      <>
+                        Next Question
+                        <ChevronRight className="h-4 w-4" />
+                      </>
+                    ) : (
+                      <>
+                        <Award className="h-4 w-4" />
+                        See Results
+                      </>
+                    )}
+                  </Button>
+                )}
+              </div>
+            ) : null}
+          </TabsContent>
+        </Tabs>
       </DialogContent>
     </Dialog>
   );
