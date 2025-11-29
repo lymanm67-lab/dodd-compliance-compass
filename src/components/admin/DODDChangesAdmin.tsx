@@ -39,7 +39,7 @@ type FormData = Omit<DODDChange, "id" | "created_at">;
 const initialFormData: FormData = {
   title: "",
   description: "",
-  change_type: "rule_change",
+  change_type: "new_rule",
   impact_level: "medium",
   effective_date: null,
   announcement_date: new Date().toISOString().split("T")[0],
@@ -272,10 +272,11 @@ export function DODDChangesAdmin() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="rule_change">Rule Change</SelectItem>
-                      <SelectItem value="new_requirement">New Requirement</SelectItem>
+                      <SelectItem value="new_rule">New Rule</SelectItem>
+                      <SelectItem value="amendment">Amendment</SelectItem>
+                      <SelectItem value="retiring">Retiring</SelectItem>
+                      <SelectItem value="guidance">Guidance</SelectItem>
                       <SelectItem value="deadline">Deadline</SelectItem>
-                      <SelectItem value="guidance">Guidance Update</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -309,9 +310,9 @@ export function DODDChangesAdmin() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="upcoming">Upcoming</SelectItem>
-                      <SelectItem value="active">Active</SelectItem>
-                      <SelectItem value="implemented">Implemented</SelectItem>
-                      <SelectItem value="archived">Archived</SelectItem>
+                      <SelectItem value="effective">Effective</SelectItem>
+                      <SelectItem value="retired">Retired</SelectItem>
+                      <SelectItem value="cancelled">Cancelled</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
