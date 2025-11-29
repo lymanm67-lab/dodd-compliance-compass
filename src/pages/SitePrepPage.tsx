@@ -8,11 +8,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { SitePrepPDFExport } from "@/components/SitePrepPDFExport";
+import { SitePrepItemDialog } from "@/components/SitePrepItemDialog";
 import {
   SitePrepItemState,
   SitePrepStatus,
   sitePrepItems,
   complianceDomains,
+  sampleStaff,
+  SitePrepItem,
 } from "@/complianceModels";
 import {
   CheckCircle2,
@@ -27,9 +30,14 @@ import {
   PartyPopper,
   ArrowRight,
   MousePointerClick,
+  CalendarDays,
+  User,
+  FileText,
+  Settings2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
+import { format, isPast, isToday } from "date-fns";
 
 const domainIcons: Record<string, React.ElementType> = {
   structure: Building2,
@@ -51,9 +59,15 @@ export default function SitePrepPage() {
   const [itemStates, setItemStates] = useLocalStorage<SitePrepItemState[]>("sitePrepStates", []);
   const [activeTab, setActiveTab] = useState("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [selectedItem, setSelectedItem] = useState<SitePrepItem | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+
+  const getItemState = (itemId: string): SitePrepItemState | undefined => {
+    return itemStates.find(s => s.itemId === itemId);
+  };
 
   const getItemStatus = (itemId: string): SitePrepStatus => {
-    const state = itemStates.find(s => s.itemId === itemId);
+    const state = getItemState(itemId);
     return state?.status || "not_started";
   };
 
@@ -70,6 +84,22 @@ export default function SitePrepPage() {
       }
       return [...prev, { itemId, status: nextStatus }];
     });
+  };
+
+  const updateItemState = (itemId: string, updates: Partial<SitePrepItemState>) => {
+    setItemStates(prev => {
+      const existing = prev.find(s => s.itemId === itemId);
+      if (existing) {
+        return prev.map(s => s.itemId === itemId ? { ...s, ...updates } : s);
+      }
+      return [...prev, { itemId, status: "not_started", ...updates }];
+    });
+  };
+
+  const openItemDialog = (item: SitePrepItem, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSelectedItem(item);
+    setDialogOpen(true);
   };
 
   const resetAll = () => {
@@ -137,30 +167,50 @@ export default function SitePrepPage() {
             </div>
           </div>
 
-          {/* How to Use Instructions - Now at top with visual guide */}
+          {/* How to Use Instructions - Enhanced with examples */}
           <Card className="mb-6 border-gold/50 bg-gold/5">
             <CardContent className="py-4">
               <div className="flex items-start gap-3">
                 <MousePointerClick className="h-5 w-5 text-gold flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-foreground mb-2">How to Use This Checklist</p>
-                  <p className="text-sm text-muted-foreground mb-3">
-                    Click any item to update its status. Each click moves to the next stage:
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-muted/50">
-                      <Circle className="h-4 w-4 text-muted-foreground" />
-                      <span>Not Started</span>
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-yellow/10">
-                      <Clock className="h-4 w-4 text-traffic-yellow" />
-                      <span>In Progress</span>
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-green/10">
-                      <CheckCircle2 className="h-4 w-4 text-traffic-green" />
-                      <span>Done</span>
+                <div className="space-y-4">
+                  <div>
+                    <p className="font-semibold text-foreground mb-2">How to Use This Checklist</p>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      <strong>Click the circle icon</strong> on any item to cycle through statuses:
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-muted/50 border border-border">
+                        <Circle className="h-4 w-4 text-muted-foreground" />
+                        <span>Not Started</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                      <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-yellow/10 border border-traffic-yellow/30">
+                        <Clock className="h-4 w-4 text-traffic-yellow" />
+                        <span>In Progress</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                      <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-green/10 border border-traffic-green/30">
+                        <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                        <span>Done</span>
+                      </span>
+                    </div>
+                  </div>
+                  
+                  {/* Example walkthrough */}
+                  <div className="p-3 bg-background/50 rounded-lg border border-border/50">
+                    <p className="text-sm font-medium text-foreground mb-2">Example:</p>
+                    <ol className="text-sm text-muted-foreground space-y-1 list-decimal list-inside">
+                      <li><strong>First click</strong> on "Policy manual is current" → turns <span className="text-traffic-yellow font-medium">yellow (In Progress)</span></li>
+                      <li><strong>Second click</strong> on the same item → turns <span className="text-traffic-green font-medium">green (Done)</span></li>
+                      <li><strong>Third click</strong> resets it back to gray (Not Started)</li>
+                    </ol>
+                  </div>
+
+                  {/* Additional features */}
+                  <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      <Settings2 className="h-3 w-3" />
+                      Click the gear icon to add due dates, assign staff, or add notes
                     </span>
                   </div>
                 </div>
@@ -336,22 +386,35 @@ export default function SitePrepPage() {
                     <div className="space-y-2">
                       {filteredItems.map(item => {
                         const status = getItemStatus(item.id);
+                        const itemState = getItemState(item.id);
                         const config = statusConfig[status];
                         const StatusIcon = config.icon;
                         const domain = complianceDomains.find(d => d.id === item.domainId);
+                        const assignedStaff = itemState?.assignedTo ? sampleStaff.find(s => s.id === itemState.assignedTo) : null;
+                        const dueDate = itemState?.dueDate ? new Date(itemState.dueDate) : null;
+                        const isOverdue = dueDate && isPast(dueDate) && !isToday(dueDate) && status !== "done";
+                        const isDueToday = dueDate && isToday(dueDate) && status !== "done";
 
                         return (
                           <div
                             key={item.id}
                             className={cn(
-                              "flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-all",
+                              "flex items-start gap-3 p-3 rounded-lg transition-all group",
                               status === "done" ? "bg-traffic-green/10" :
                               status === "in_progress" ? "bg-traffic-yellow/10" :
-                              "bg-muted/50 hover:bg-muted"
+                              "bg-muted/50 hover:bg-muted",
+                              isOverdue && "ring-2 ring-destructive/50"
                             )}
-                            onClick={() => cycleStatus(item.id)}
                           >
-                            <StatusIcon className={cn("h-5 w-5 mt-0.5 flex-shrink-0", config.color)} />
+                            {/* Clickable status icon */}
+                            <button
+                              onClick={() => cycleStatus(item.id)}
+                              className="flex-shrink-0 p-1 -m-1 rounded hover:bg-background/50 transition-colors"
+                              title="Click to change status"
+                            >
+                              <StatusIcon className={cn("h-5 w-5", config.color)} />
+                            </button>
+                            
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
                                 <p className={cn(
@@ -369,10 +432,52 @@ export default function SitePrepPage() {
                               {item.hint && (
                                 <p className="text-sm text-muted-foreground mt-0.5">{item.hint}</p>
                               )}
+                              
+                              {/* Item metadata row */}
+                              {(assignedStaff || dueDate || itemState?.notes) && (
+                                <div className="flex flex-wrap items-center gap-2 mt-2 text-xs">
+                                  {assignedStaff && (
+                                    <span className="flex items-center gap-1 text-muted-foreground">
+                                      <User className="h-3 w-3" />
+                                      {assignedStaff.name}
+                                    </span>
+                                  )}
+                                  {dueDate && (
+                                    <span className={cn(
+                                      "flex items-center gap-1",
+                                      isOverdue ? "text-destructive font-medium" :
+                                      isDueToday ? "text-traffic-yellow font-medium" :
+                                      "text-muted-foreground"
+                                    )}>
+                                      <CalendarDays className="h-3 w-3" />
+                                      {isOverdue ? "Overdue: " : isDueToday ? "Due today: " : ""}
+                                      {format(dueDate, "MMM d")}
+                                    </span>
+                                  )}
+                                  {itemState?.notes && (
+                                    <span className="flex items-center gap-1 text-muted-foreground">
+                                      <FileText className="h-3 w-3" />
+                                      Has notes
+                                    </span>
+                                  )}
+                                </div>
+                              )}
                             </div>
-                            <Badge variant="outline" className={cn("flex-shrink-0 text-xs", config.color)}>
-                              {config.label}
-                            </Badge>
+                            
+                            <div className="flex items-center gap-2 flex-shrink-0">
+                              <Badge variant="outline" className={cn("text-xs", config.color)}>
+                                {config.label}
+                              </Badge>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
+                                onClick={(e) => openItemDialog(item, e)}
+                                title="Edit details"
+                              >
+                                <Settings2 className="h-4 w-4" />
+                              </Button>
+                            </div>
                           </div>
                         );
                       })}
@@ -382,6 +487,16 @@ export default function SitePrepPage() {
               </Card>
             </TabsContent>
           </Tabs>
+
+          {/* Item Detail Dialog */}
+          <SitePrepItemDialog
+            item={selectedItem}
+            state={selectedItem ? getItemState(selectedItem.id) : undefined}
+            open={dialogOpen}
+            onOpenChange={setDialogOpen}
+            onUpdate={updateItemState}
+            onStatusChange={cycleStatus}
+          />
         </div>
       </div>
     </Layout>

@@ -18,6 +18,9 @@ export type SitePrepStatus = "not_started" | "in_progress" | "done";
 export interface SitePrepItemState {
   itemId: string;
   status: SitePrepStatus;
+  dueDate?: string;
+  assignedTo?: string;
+  notes?: string;
 }
 
 export interface StaffMember {
