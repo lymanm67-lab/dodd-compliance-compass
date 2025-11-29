@@ -352,26 +352,55 @@ export default function SitePrepPage() {
 
           {/* Completion CTA - Shows when 100% complete */}
           {isAllComplete && (
-            <Card className="mb-6 border-traffic-green bg-traffic-green/10 animate-fade-in">
-              <CardContent className="py-6">
-                <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                  <div className="p-3 rounded-full bg-traffic-green/20">
-                    <PartyPopper className="h-8 w-8 text-traffic-green" />
+            <Card className="mb-6 border-2 border-traffic-green bg-gradient-to-br from-traffic-green/20 via-traffic-green/10 to-primary/10 animate-fade-in overflow-hidden relative">
+              {/* Animated background pattern */}
+              <div className="absolute inset-0 opacity-10">
+                <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_20%,hsl(var(--traffic-green))_0%,transparent_50%)]" />
+                <div className="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(circle_at_70%_80%,hsl(var(--primary))_0%,transparent_50%)]" />
+              </div>
+              <CardContent className="py-8 relative">
+                <div className="flex flex-col items-center text-center gap-6">
+                  {/* Trophy animation */}
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-traffic-green/30 rounded-full blur-xl animate-pulse" />
+                    <div className="relative p-4 rounded-full bg-gradient-to-br from-traffic-green to-traffic-green/80 shadow-lg">
+                      <PartyPopper className="h-12 w-12 text-white animate-bounce" />
+                    </div>
+                    <div className="absolute -top-1 -right-1 bg-primary text-primary-foreground rounded-full p-1">
+                      <CheckCircle2 className="h-5 w-5" />
+                    </div>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-bold text-foreground">Checklist Complete!</h3>
-                    <p className="text-muted-foreground mt-1">
-                      All {stats.total} items done. Now prepare mentally with your 30-Day Game Plan.
+                  
+                  {/* Celebration message */}
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-bold text-foreground">
+                      🎉 Congratulations! You're Ready! 🎉
+                    </h3>
+                    <p className="text-lg text-traffic-green font-semibold">
+                      All {stats.total} checklist items completed!
+                    </p>
+                    <p className="text-muted-foreground max-w-md">
+                      Your preparation is complete. Now it's time to focus on your mental readiness with the 30-Day Game Plan.
                     </p>
                   </div>
-                  <div className="flex flex-col sm:flex-row gap-2">
-                    <SitePrepPDFExport states={itemStates} />
-                    <Button asChild className="bg-primary hover:bg-primary/90">
+                  
+                  {/* Achievement badge */}
+                  <div className="flex items-center gap-2 px-4 py-2 bg-background/80 rounded-full border border-traffic-green/30">
+                    <Star className="h-5 w-5 text-gold fill-gold" />
+                    <span className="text-sm font-medium">Site Prep Master</span>
+                    <Star className="h-5 w-5 text-gold fill-gold" />
+                  </div>
+                  
+                  {/* Action buttons */}
+                  <div className="flex flex-col sm:flex-row gap-3 mt-2">
+                    <Button asChild size="lg" className="bg-primary hover:bg-primary/90 shadow-lg">
                       <Link to="/game-plan">
+                        <CalendarDays className="h-5 w-5 mr-2" />
                         Start 30-Day Game Plan
-                        <ArrowRight className="h-4 w-4 ml-2" />
+                        <ArrowRight className="h-5 w-5 ml-2" />
                       </Link>
                     </Button>
+                    <SitePrepPDFExport states={itemStates} />
                   </div>
                 </div>
               </CardContent>
