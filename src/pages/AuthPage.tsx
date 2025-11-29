@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2, ArrowLeft, Mail } from "lucide-react";
+import { Loader2, ArrowLeft, Mail, CheckCircle, RefreshCw } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 
@@ -19,6 +19,8 @@ export default function AuthPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeTab, setActiveTab] = useState("login");
   const [showForgotPassword, setShowForgotPassword] = useState(false);
+  const [verificationPending, setVerificationPending] = useState(false);
+  const [pendingEmail, setPendingEmail] = useState("");
   
   // Login form
   const [loginEmail, setLoginEmail] = useState("");
@@ -157,19 +159,14 @@ export default function AuthPage() {
         // Don't fail signup if notification fails
       }
 
-      toast({
-        title: "Account Created!",
-        description: "Welcome to Compliance Compass App. You can now log in.",
-      });
+      // Show verification pending state
+      setPendingEmail(signupEmail);
+      setVerificationPending(true);
       
-      // Auto login after signup
-      const { error: loginError } = await signIn(signupEmail, signupPassword);
-      if (!loginError) {
-        navigate("/");
-      } else {
-        setActiveTab("login");
-        setLoginEmail(signupEmail);
-      }
+      toast({
+        title: "Check Your Email",
+        description: "We've sent a verification link to your email address.",
+      });
     } catch (error: any) {
       console.error("Signup error:", error);
       let message = "Failed to create account. Please try again.";
@@ -222,6 +219,33 @@ export default function AuthPage() {
     }
   };
 
+  const handleResendVerification = async () => {
+    if (!pendingEmail) return;
+    
+    setIsSubmitting(true);
+    try {
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email: pendingEmail,
+      });
+      
+      if (error) throw error;
+      
+      toast({
+        title: "Verification Email Sent",
+        description: "Please check your inbox for the verification link.",
+      });
+    } catch (error: any) {
+      toast({
+        title: "Failed to Resend",
+        description: error.message || "Please try again later.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -253,7 +277,49 @@ export default function AuthPage() {
           </div>
 
           <Card className="border-white/10 bg-card/95 backdrop-blur">
-            {showForgotPassword ? (
+            {verificationPending ? (
+              <>
+                <CardHeader className="text-center">
+                  <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle className="h-8 w-8 text-green-500" />
+                  </div>
+                  <CardTitle>Check Your Email</CardTitle>
+                  <CardDescription>
+                    We've sent a verification link to <span className="font-medium text-foreground">{pendingEmail}</span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-sm text-muted-foreground text-center">
+                    Click the link in the email to verify your account. If you don't see it, check your spam folder.
+                  </p>
+                  <div className="flex flex-col gap-2">
+                    <Button
+                      variant="outline"
+                      className="w-full"
+                      onClick={handleResendVerification}
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? (
+                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      ) : (
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                      )}
+                      Resend Verification Email
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      className="w-full"
+                      onClick={() => {
+                        setVerificationPending(false);
+                        setActiveTab("login");
+                      }}
+                    >
+                      Back to Login
+                    </Button>
+                  </div>
+                </CardContent>
+              </>
+            ) : showForgotPassword ? (
               <>
                 <CardHeader className="text-center">
                   <CardTitle>Reset Password</CardTitle>

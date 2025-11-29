@@ -8,8 +8,9 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { useAgencyAuth } from "@/hooks/useAgencyAuth";
 import { toast } from "sonner";
-import { Loader2, Shield, UserPlus, LogIn } from "lucide-react";
+import { Loader2, Shield, UserPlus, LogIn, CheckCircle, RefreshCw } from "lucide-react";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
+import { supabase } from "@/integrations/supabase/client";
 
 export default function AgencyAuthPage() {
   const navigate = useNavigate();
@@ -19,6 +20,8 @@ export default function AgencyAuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [verificationPending, setVerificationPending] = useState(false);
+  const [pendingEmail, setPendingEmail] = useState("");
 
   useEffect(() => {
     if (user && !authLoading) {
@@ -73,12 +76,32 @@ export default function AgencyAuthPage() {
             toast.error(error.message);
           }
         } else {
-          toast.success("Account created! You can now sign in.");
-          setIsLogin(true);
+          setPendingEmail(email);
+          setVerificationPending(true);
+          toast.success("Check your email for a verification link!");
         }
       }
     } catch (err) {
       toast.error("An unexpected error occurred");
+    } finally {
+    setLoading(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (!pendingEmail) return;
+    
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email: pendingEmail,
+      });
+      
+      if (error) throw error;
+      toast.success("Verification email sent!");
+    } catch (error: any) {
+      toast.error(error.message || "Failed to resend. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -98,22 +121,66 @@ export default function AgencyAuthPage() {
       
       <main className="flex-grow flex items-center justify-center py-12 px-4">
         <Card className="w-full max-w-md">
-          <CardHeader className="text-center">
-            <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
-              <Shield className="h-8 w-8 text-accent" />
-            </div>
-            <CardTitle className="text-2xl font-display">
-              {isLogin ? "Agency Sign In" : "Create Agency Account"}
-            </CardTitle>
-            <CardDescription>
-              {isLogin 
-                ? "Sign in to manage your staff certifications" 
-                : "Create an account to track your team's certifications"
-              }
-            </CardDescription>
-          </CardHeader>
-          
-          <CardContent>
+          {verificationPending ? (
+            <>
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle className="h-8 w-8 text-green-500" />
+                </div>
+                <CardTitle className="text-2xl font-display">Check Your Email</CardTitle>
+                <CardDescription>
+                  We've sent a verification link to <span className="font-medium text-foreground">{pendingEmail}</span>
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-muted-foreground text-center">
+                  Click the link in the email to verify your account. If you don't see it, check your spam folder.
+                </p>
+                <div className="flex flex-col gap-2">
+                  <Button
+                    variant="outline"
+                    className="w-full"
+                    onClick={handleResendVerification}
+                    disabled={loading}
+                  >
+                    {loading ? (
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    ) : (
+                      <RefreshCw className="h-4 w-4 mr-2" />
+                    )}
+                    Resend Verification Email
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="w-full"
+                    onClick={() => {
+                      setVerificationPending(false);
+                      setIsLogin(true);
+                    }}
+                  >
+                    Back to Sign In
+                  </Button>
+                </div>
+              </CardContent>
+            </>
+          ) : (
+            <>
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
+                  <Shield className="h-8 w-8 text-accent" />
+                </div>
+                <CardTitle className="text-2xl font-display">
+                  {isLogin ? "Agency Sign In" : "Create Agency Account"}
+                </CardTitle>
+                <CardDescription>
+                  {isLogin 
+                    ? "Sign in to manage your staff certifications" 
+                    : "Create an account to track your team's certifications"
+                  }
+                </CardDescription>
+              </CardHeader>
+              
+              <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
@@ -182,6 +249,8 @@ export default function AgencyAuthPage() {
               </button>
             </div>
           </CardContent>
+            </>
+          )}
         </Card>
       </main>
 
