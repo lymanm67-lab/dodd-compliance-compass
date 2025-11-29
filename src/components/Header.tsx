@@ -145,18 +145,18 @@ export function Header() {
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-border bg-card animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-white/10 bg-blue-800 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto">
           <nav className="container flex flex-col gap-1 p-4">
             {/* Auth buttons for mobile */}
             {!user && (
-              <div className="flex gap-2 mb-4 pb-4 border-b border-border">
+              <div className="flex gap-2 mb-4 pb-4 border-b border-white/20">
                 <Link to="/auth" className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="outline" className="w-full">
+                  <Button variant="outline" className="w-full border-white/30 text-white hover:bg-white/10">
                     Sign In
                   </Button>
                 </Link>
                 <Link to="/auth" className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                  <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                  <Button className="w-full bg-white text-blue-800 hover:bg-white/90">
                     Sign Up Free
                   </Button>
                 </Link>
@@ -175,8 +175,8 @@ export function Header() {
                     <Button
                       variant="ghost"
                       className={cn(
-                        "w-full justify-start text-muted-foreground hover:text-foreground",
-                        isActive && "text-foreground bg-muted"
+                        "w-full justify-start text-white/80 hover:text-white hover:bg-white/10",
+                        isActive && "text-white bg-white/20"
                       )}
                     >
                       <category.icon className="h-4 w-4 mr-2" />
@@ -194,8 +194,8 @@ export function Header() {
                   <Button
                     variant="ghost"
                     className={cn(
-                      "w-full justify-between text-muted-foreground hover:text-foreground",
-                      isActive && "text-foreground"
+                      "w-full justify-between text-white/80 hover:text-white hover:bg-white/10",
+                      isActive && "text-white"
                     )}
                     onClick={() => setOpenDropdown(isOpen ? null : category.label)}
                   >
@@ -206,7 +206,7 @@ export function Header() {
                     <ChevronDown className={cn("h-4 w-4 transition-transform", isOpen && "rotate-180")} />
                   </Button>
                   {isOpen && (
-                    <div className="ml-6 mt-1 space-y-1 border-l border-border pl-3">
+                    <div className="ml-6 mt-1 space-y-1 border-l border-white/20 pl-3">
                       {category.items?.map((item) => (
                         <Link
                           key={item.href}
@@ -217,8 +217,8 @@ export function Header() {
                             variant="ghost"
                             size="sm"
                             className={cn(
-                              "w-full justify-start text-muted-foreground hover:text-foreground",
-                              location.pathname === item.href && "text-foreground bg-muted"
+                              "w-full justify-start text-white/70 hover:text-white hover:bg-white/10",
+                              location.pathname === item.href && "text-white bg-white/20"
                             )}
                           >
                             <item.icon className="h-4 w-4 mr-2" />
@@ -234,10 +234,10 @@ export function Header() {
 
             {/* Logout for mobile */}
             {user && (
-              <div className="mt-4 pt-4 border-t border-border">
+              <div className="mt-4 pt-4 border-t border-white/20">
                 <Button
                   variant="ghost"
-                  className="w-full justify-start text-muted-foreground hover:text-foreground"
+                  className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10"
                   onClick={() => {
                     signOut();
                     setMobileMenuOpen(false);

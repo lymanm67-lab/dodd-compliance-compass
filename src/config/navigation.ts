@@ -40,6 +40,12 @@ export interface NavCategory {
 
 export const navCategories: NavCategory[] = [
   {
+    // Entry point - Get Started first for new users
+    label: "Get Started",
+    href: "/snapshot",
+    icon: Rocket,
+  },
+  {
     label: "Home",
     href: "/",
     icon: LayoutDashboard,
@@ -102,10 +108,5 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/start-agency", label: "Agency Startup Guide", icon: Rocket },
     ],
-  },
-  {
-    label: "Get Started",
-    href: "/snapshot",
-    icon: Rocket,
   },
 ];
