@@ -3,8 +3,8 @@ import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 import { IWillTracker } from "@/components/IWillTracker";
+import { TransformationMilestoneShare, useTransformationMilestones, MilestoneType } from "@/components/TransformationMilestoneShare";
 import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
 import { 
@@ -27,7 +27,8 @@ import {
   MessageCircle,
   Sparkles,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Share2
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -128,6 +129,25 @@ export default function MindsetFrameworkPage() {
   const transformationProgress = totalCommitments > 0 
     ? Math.round((completedCommitments.length / totalCommitments) * 100) 
     : 0;
+
+  // Get current milestone for sharing
+  const { currentMilestone, hasFirstCommitment } = useTransformationMilestones(
+    activeCommitments.length,
+    completedCommitments.length
+  );
+
+  // Determine which milestone to show for sharing
+  const getShareableMilestone = (): MilestoneType | null => {
+    if (transformationProgress >= 100) return "transformation_100";
+    if (transformationProgress >= 75) return "transformation_75";
+    if (transformationProgress >= 50) return "transformation_50";
+    if (transformationProgress >= 25) return "transformation_25";
+    if (completedCommitments.length > 0) return "commitment_completed";
+    if (hasFirstCommitment) return "first_commitment";
+    return null;
+  };
+
+  const shareableMilestone = getShareableMilestone();
   
   return (
     <Layout>
@@ -358,6 +378,25 @@ export default function MindsetFrameworkPage() {
                     I WILL <TrendingUp className="h-3 w-3 text-[hsl(var(--traffic-green))]" />
                   </span>
                 </div>
+                
+                {/* Share Achievement Button */}
+                {shareableMilestone && (
+                  <div className="pt-2">
+                    <TransformationMilestoneShare 
+                      milestone={shareableMilestone}
+                      trigger={
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="w-full gap-2 bg-gradient-to-r from-accent/10 to-primary/10 border-accent/30 hover:border-accent hover:bg-accent/20"
+                        >
+                          <Share2 className="h-4 w-4 text-accent" />
+                          Share Your Transformation Progress
+                        </Button>
+                      }
+                    />
+                  </div>
+                )}
               </div>
             )}
 
