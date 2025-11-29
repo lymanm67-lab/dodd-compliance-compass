@@ -42,6 +42,8 @@ import {
   Save,
   FolderOpen
 } from "lucide-react";
+import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { TextToSpeech } from "@/components/TextToSpeech";
 
 interface EvaluationResult {
   overallStatus: "green" | "yellow" | "red";
@@ -367,7 +369,20 @@ export default function IdeaEvaluatorPage() {
                 </div>
 
                 <div className="space-y-2 pt-4">
-                  <Label className="text-base font-semibold">What exactly do you want to launch or change?</Label>
+                  <div className="flex items-center justify-between">
+                    <Label className="text-base font-semibold">What exactly do you want to launch or change?</Label>
+                    <div className="flex items-center gap-1">
+                      <VoiceRecorder 
+                        onTranscript={(text) => setFormData(prev => ({ 
+                          ...prev, 
+                          description: prev.description ? `${prev.description} ${text}` : text 
+                        }))}
+                      />
+                      {formData.description && (
+                        <TextToSpeech text={formData.description} />
+                      )}
+                    </div>
+                  </div>
                   <Textarea
                     placeholder="Be specific—the more detail you give, the better our analysis. Example: We want to start offering Adult Day Services in Franklin County. We've had requests from 3 families and think there's demand..."
                     value={formData.description}
@@ -484,7 +499,20 @@ export default function IdeaEvaluatorPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>What is your biggest fear about this idea? (Optional)</Label>
+                  <div className="flex items-center justify-between">
+                    <Label>What is your biggest fear about this idea? (Optional)</Label>
+                    <div className="flex items-center gap-1">
+                      <VoiceRecorder 
+                        onTranscript={(text) => setFormData(prev => ({ 
+                          ...prev, 
+                          biggestFear: prev.biggestFear ? `${prev.biggestFear} ${text}` : text 
+                        }))}
+                      />
+                      {formData.biggestFear && (
+                        <TextToSpeech text={formData.biggestFear} />
+                      )}
+                    </div>
+                  </div>
                   <Textarea
                     placeholder="What keeps you up at night about this change? What could go wrong?"
                     value={formData.biggestFear}

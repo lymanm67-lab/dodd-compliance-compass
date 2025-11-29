@@ -36,6 +36,8 @@ import { toast } from "@/hooks/use-toast";
 import { Calendar, Loader2, Phone, Mail, Building2, MapPin, Briefcase, AlertCircle } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { validateEmailDomain } from "@/lib/emailValidator";
+import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { TextToSpeech } from "@/components/TextToSpeech";
 
 const consultationSchema = z.object({
   name: z
@@ -511,7 +513,17 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Anything else you'd like us to know?</FormLabel>
+                    <div className="flex items-center justify-between">
+                      <FormLabel>Anything else you'd like us to know?</FormLabel>
+                      <div className="flex items-center gap-1">
+                        <VoiceRecorder 
+                          onTranscript={(text) => field.onChange(field.value ? `${field.value} ${text}` : text)}
+                        />
+                        {field.value && (
+                          <TextToSpeech text={field.value} />
+                        )}
+                      </div>
+                    </div>
                     <FormControl>
                       <Textarea
                         placeholder="Share any additional details about your compliance needs, challenges, or questions..."

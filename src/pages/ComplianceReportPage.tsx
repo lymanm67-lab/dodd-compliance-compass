@@ -10,6 +10,8 @@ import { Progress } from "@/components/ui/progress";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "@/hooks/use-toast";
 import { format } from "date-fns";
+import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { TextToSpeech } from "@/components/TextToSpeech";
 import {
   FileText,
   Printer,
@@ -201,7 +203,20 @@ export default function ComplianceReportPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="executiveSummary">Executive Summary</Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="executiveSummary">Executive Summary</Label>
+                  <div className="flex items-center gap-1">
+                    <VoiceRecorder 
+                      onTranscript={(text) => setReportData(prev => ({ 
+                        ...prev, 
+                        executiveSummary: prev.executiveSummary ? `${prev.executiveSummary} ${text}` : text 
+                      }))}
+                    />
+                    {reportData.executiveSummary && (
+                      <TextToSpeech text={reportData.executiveSummary} />
+                    )}
+                  </div>
+                </div>
                 <Textarea
                   id="executiveSummary"
                   placeholder="Brief overview of compliance status..."
@@ -212,7 +227,20 @@ export default function ComplianceReportPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="strengths">Key Strengths</Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="strengths">Key Strengths</Label>
+                  <div className="flex items-center gap-1">
+                    <VoiceRecorder 
+                      onTranscript={(text) => setReportData(prev => ({ 
+                        ...prev, 
+                        strengths: prev.strengths ? `${prev.strengths} ${text}` : text 
+                      }))}
+                    />
+                    {reportData.strengths && (
+                      <TextToSpeech text={reportData.strengths} />
+                    )}
+                  </div>
+                </div>
                 <Textarea
                   id="strengths"
                   placeholder="List your agency's compliance strengths..."
@@ -222,7 +250,20 @@ export default function ComplianceReportPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="areasForImprovement">Areas for Improvement</Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="areasForImprovement">Areas for Improvement</Label>
+                  <div className="flex items-center gap-1">
+                    <VoiceRecorder 
+                      onTranscript={(text) => setReportData(prev => ({ 
+                        ...prev, 
+                        areasForImprovement: prev.areasForImprovement ? `${prev.areasForImprovement} ${text}` : text 
+                      }))}
+                    />
+                    {reportData.areasForImprovement && (
+                      <TextToSpeech text={reportData.areasForImprovement} />
+                    )}
+                  </div>
+                </div>
                 <Textarea
                   id="areasForImprovement"
                   placeholder="List areas needing attention..."
@@ -232,7 +273,20 @@ export default function ComplianceReportPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="actionItems">Action Items</Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="actionItems">Action Items</Label>
+                  <div className="flex items-center gap-1">
+                    <VoiceRecorder 
+                      onTranscript={(text) => setReportData(prev => ({ 
+                        ...prev, 
+                        actionItems: prev.actionItems ? `${prev.actionItems} ${text}` : text 
+                      }))}
+                    />
+                    {reportData.actionItems && (
+                      <TextToSpeech text={reportData.actionItems} />
+                    )}
+                  </div>
+                </div>
                 <Textarea
                   id="actionItems"
                   placeholder="Specific actions to be taken..."
@@ -242,7 +296,20 @@ export default function ComplianceReportPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="notes">Additional Notes</Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="notes">Additional Notes</Label>
+                  <div className="flex items-center gap-1">
+                    <VoiceRecorder 
+                      onTranscript={(text) => setReportData(prev => ({ 
+                        ...prev, 
+                        notes: prev.notes ? `${prev.notes} ${text}` : text 
+                      }))}
+                    />
+                    {reportData.notes && (
+                      <TextToSpeech text={reportData.notes} />
+                    )}
+                  </div>
+                </div>
                 <Textarea
                   id="notes"
                   placeholder="Any other relevant information..."
