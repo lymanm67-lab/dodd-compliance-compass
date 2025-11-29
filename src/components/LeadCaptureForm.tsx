@@ -63,18 +63,20 @@ export function LeadCaptureForm({ onSubmit, isSubmitting, setIsSubmitting }: Lea
     setIsSubmitting(true);
 
     try {
-      const { data, error } = await supabase
+      // Generate UUID client-side to avoid SELECT permission issues
+      const leadId = crypto.randomUUID();
+      
+      const { error } = await supabase
         .from("leads")
         .insert({
+          id: leadId,
           first_name: result.data.firstName,
           last_name: result.data.lastName,
           email: result.data.email,
           agency_name: result.data.agencyName,
           job_title: result.data.jobTitle || null,
           phone: result.data.phone || null,
-        })
-        .select("id")
-        .single();
+        });
 
       if (error) {
         throw error;
@@ -85,7 +87,7 @@ export function LeadCaptureForm({ onSubmit, isSubmitting, setIsSubmitting }: Lea
         description: "Loading your results...",
       });
 
-      onSubmit(data.id);
+      onSubmit(leadId);
     } catch (error) {
       console.error("Error saving lead:", error);
       toast({
