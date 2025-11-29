@@ -1,4 +1,5 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -80,9 +81,30 @@ const budgetTiers = [
   }
 ];
 
+const STORAGE_KEY = "snapshot-progress";
+
 export default function SnapshotPage() {
-  const [answers, setAnswers] = useState<AnswerMap>({});
-  const [currentDomainIndex, setCurrentDomainIndex] = useState(0);
+  // Load saved progress from localStorage
+  const loadSavedProgress = () => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          answers: parsed.answers || {},
+          currentDomainIndex: parsed.currentDomainIndex || 0
+        };
+      }
+    } catch (e) {
+      console.error("Failed to load saved progress:", e);
+    }
+    return { answers: {}, currentDomainIndex: 0 };
+  };
+
+  const savedProgress = loadSavedProgress();
+  
+  const [answers, setAnswers] = useState<AnswerMap>(savedProgress.answers);
+  const [currentDomainIndex, setCurrentDomainIndex] = useState(savedProgress.currentDomainIndex);
   const [showResults, setShowResults] = useState(false);
   const [showQualifyingQuestions, setShowQualifyingQuestions] = useState(false);
   const [qualifyingAnswers, setQualifyingAnswers] = useState<QualifyingAnswers>({
@@ -91,8 +113,29 @@ export default function SnapshotPage() {
     email: ""
   });
   const [results, setResults] = useState<Record<string, TrafficLight>>({});
+  const [direction, setDirection] = useState(0); // -1 for prev, 1 for next
   
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  // Save progress to localStorage whenever answers or domain index changes
+  useEffect(() => {
+    if (!showResults && !showQualifyingQuestions) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        answers,
+        currentDomainIndex,
+        savedAt: new Date().toISOString()
+      }));
+    }
+  }, [answers, currentDomainIndex, showResults, showQualifyingQuestions]);
+
+  // Show toast if progress was restored
+  useEffect(() => {
+    if (Object.keys(savedProgress.answers).length > 0) {
+      toast.success("Your previous progress has been restored!", {
+        description: `${Object.keys(savedProgress.answers).length} answers loaded`
+      });
+    }
+  }, []);
 
   const currentDomain = domains[currentDomainIndex];
   const domainQuestions = useMemo(() => 
@@ -122,6 +165,7 @@ export default function SnapshotPage() {
 
   const handlePrevDomain = () => {
     if (currentDomainIndex > 0) {
+      setDirection(-1);
       setCurrentDomainIndex(prev => prev - 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -148,6 +192,7 @@ export default function SnapshotPage() {
     }
     
     if (currentDomainIndex < domains.length - 1) {
+      setDirection(1);
       setCurrentDomainIndex(prev => prev + 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -160,6 +205,8 @@ export default function SnapshotPage() {
     setShowQualifyingQuestions(false);
     setQualifyingAnswers({ workedWithConsultant: null, budgetTier: null, email: "" });
     setResults({});
+    setDirection(0);
+    localStorage.removeItem(STORAGE_KEY);
     toast.success("Snapshot reset. Start fresh!");
   };
 
@@ -712,25 +759,33 @@ export default function SnapshotPage() {
           </div>
 
           {/* Current Domain Section */}
-          <Card className="mb-8 border-t-4 border-t-accent">
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Icon className="h-7 w-7 text-primary" />
-                </div>
-                <div>
-                  <CardTitle className="text-2xl font-display">
-                    {currentDomain.title}
-                  </CardTitle>
-                  <CardDescription className="text-base mt-1">
-                    <span className="font-semibold text-accent">{currentDomain.scaleKey}</span>
-                    {" — "}{currentDomain.description}
-                  </CardDescription>
-                </div>
-              </div>
-            </CardHeader>
-            
-            <CardContent className="space-y-6">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentDomain.id}
+              initial={{ opacity: 0, x: direction * 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: direction * -50 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+            >
+              <Card className="mb-8 border-t-4 border-t-accent">
+                <CardHeader>
+                  <div className="flex items-center gap-4">
+                    <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
+                      <Icon className="h-7 w-7 text-primary" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-2xl font-display">
+                        {currentDomain.title}
+                      </CardTitle>
+                      <CardDescription className="text-base mt-1">
+                        <span className="font-semibold text-accent">{currentDomain.scaleKey}</span>
+                        {" — "}{currentDomain.description}
+                      </CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                
+                <CardContent className="space-y-6">
               {domainQuestions.map((question, qIndex) => {
                 const currentAnswer = answers[question.id];
                 const isUnanswered = !currentAnswer;
@@ -820,7 +875,9 @@ export default function SnapshotPage() {
                 );
               })}
             </CardContent>
-          </Card>
+              </Card>
+            </motion.div>
+          </AnimatePresence>
 
           {/* Unanswered Questions Warning */}
           {unansweredInCurrentDomain.length > 0 && (
