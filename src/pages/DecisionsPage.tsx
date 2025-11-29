@@ -38,6 +38,8 @@ import {
   DollarSign,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { TextToSpeech } from "@/components/TextToSpeech";
 
 const ratingOptions: { value: RiskRating | CapacityRating; label: string }[] = [
   { value: "low", label: "Low" },
@@ -276,7 +278,20 @@ export default function DecisionsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Description *</Label>
+                  <div className="flex items-center justify-between">
+                    <Label>Description *</Label>
+                    <div className="flex items-center gap-1">
+                      <VoiceRecorder 
+                        onTranscript={(text) => setFormData(prev => ({ 
+                          ...prev, 
+                          description: prev.description ? `${prev.description} ${text}` : text 
+                        }))}
+                      />
+                      {formData.description && (
+                        <TextToSpeech text={formData.description} />
+                      )}
+                    </div>
+                  </div>
                   <Textarea
                     placeholder="Describe what you're planning..."
                     value={formData.description}
