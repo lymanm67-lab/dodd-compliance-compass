@@ -1,0 +1,500 @@
+import { useState, useMemo } from "react";
+import { Layout } from "@/components/Layout";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
+import { useGamePlanProgress } from "@/hooks/useGamePlanProgress";
+import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule } from "@/data/gamePlanContent";
+import { Link } from "react-router-dom";
+import { cn } from "@/lib/utils";
+import { format, differenceInDays, isPast, isToday } from "date-fns";
+import {
+  FileText,
+  Search,
+  MessageCircle,
+  Calendar,
+  Zap,
+  Flag,
+  CalendarDays,
+  ArrowRight,
+  Lock,
+  Unlock,
+  CheckCircle2,
+  RotateCcw,
+  ChevronRight,
+  Lightbulb,
+  AlertTriangle,
+  Eye,
+  EyeOff,
+  ClipboardCheck,
+  FileSearch,
+  FolderOpen,
+  Footprints,
+  Users,
+  HelpCircle,
+  Shield,
+  FileWarning,
+  CheckSquare,
+  Home,
+  Sun,
+  XCircle,
+  AlertCircle,
+  FileEdit,
+  Trophy,
+} from "lucide-react";
+
+const phaseIcons: Record<string, React.ElementType> = {
+  FileText,
+  Search,
+  MessageCircle,
+  Calendar,
+  Zap,
+  Flag,
+};
+
+const moduleIcons: Record<string, React.ElementType> = {
+  ClipboardCheck,
+  FileSearch,
+  FolderOpen,
+  Footprints,
+  Users,
+  AlertTriangle,
+  HelpCircle,
+  Shield,
+  FileWarning,
+  CheckSquare,
+  Home,
+  Sun,
+  XCircle,
+  Lightbulb,
+  AlertCircle,
+  FileEdit,
+  Trophy,
+};
+
+const phaseColors: Record<string, string> = {
+  blue: "from-blue-500/20 to-blue-600/10 border-blue-500/30",
+  purple: "from-purple-500/20 to-purple-600/10 border-purple-500/30",
+  amber: "from-amber-500/20 to-amber-600/10 border-amber-500/30",
+  orange: "from-orange-500/20 to-orange-600/10 border-orange-500/30",
+  red: "from-red-500/20 to-red-600/10 border-red-500/30",
+  green: "from-green-500/20 to-green-600/10 border-green-500/30",
+};
+
+const phaseTextColors: Record<string, string> = {
+  blue: "text-blue-600 dark:text-blue-400",
+  purple: "text-purple-600 dark:text-purple-400",
+  amber: "text-amber-600 dark:text-amber-400",
+  orange: "text-orange-600 dark:text-orange-400",
+  red: "text-red-600 dark:text-red-400",
+  green: "text-green-600 dark:text-green-400",
+};
+
+export default function GamePlanPage() {
+  const { siteVisitDate } = useSiteVisitDate();
+  const { completedTasks, toggleTask, isTaskCompleted, getModuleProgress, resetProgress, resetPhase } = useGamePlanProgress();
+  const [showAllPhases, setShowAllPhases] = useState(true);
+  const [activePhase, setActivePhase] = useState<string>("all");
+
+  const daysRemaining = useMemo(() => {
+    if (!siteVisitDate) return null;
+    const days = differenceInDays(siteVisitDate, new Date());
+    if (isPast(siteVisitDate) && !isToday(siteVisitDate)) return -1;
+    if (isToday(siteVisitDate)) return 0;
+    return days;
+  }, [siteVisitDate]);
+
+  const currentPhase = useMemo(() => {
+    if (daysRemaining === null) return null;
+    return getPhaseForDaysRemaining(daysRemaining);
+  }, [daysRemaining]);
+
+  const overallProgress = useMemo(() => {
+    const totalTasks = gamePlanPhases.reduce((sum, phase) => 
+      sum + phase.modules.reduce((mSum, mod) => mSum + mod.tasks.length, 0), 0);
+    if (totalTasks === 0) return 0;
+    return Math.round((completedTasks.length / totalTasks) * 100);
+  }, [completedTasks]);
+
+  const getPhaseProgress = (phase: GamePlanPhase) => {
+    const taskIds = phase.modules.flatMap(m => m.tasks.map(t => t.id));
+    return getModuleProgress(taskIds);
+  };
+
+  const isPhaseUnlocked = (phase: GamePlanPhase): boolean => {
+    if (showAllPhases) return true;
+    if (daysRemaining === null) return true;
+    if (daysRemaining < 0) return phase.id === "post-visit";
+    return daysRemaining <= phase.daysStart;
+  };
+
+  const filteredPhases = useMemo(() => {
+    if (activePhase === "all") return gamePlanPhases;
+    return gamePlanPhases.filter(p => p.id === activePhase);
+  }, [activePhase]);
+
+  const PhaseIcon = (iconName: string) => phaseIcons[iconName] || FileText;
+  const ModuleIcon = (iconName: string) => moduleIcons[iconName] || CheckSquare;
+
+  return (
+    <Layout>
+      <div className="py-6 px-4">
+        <div className="container mx-auto max-w-4xl">
+          {/* Header */}
+          <div className="mb-6">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+              <Link to="/site-prep" className="hover:text-primary transition-colors">Site Prep</Link>
+              <ChevronRight className="h-4 w-4" />
+              <span>30-Day Game Plan</span>
+            </div>
+            <h1 className="text-3xl font-display font-bold text-foreground">
+              30-Day Game Plan
+            </h1>
+            <p className="text-muted-foreground mt-1">
+              Your step-by-step guide to being mentally and procedurally ready
+            </p>
+          </div>
+
+          {/* Visit Date & Current Phase */}
+          <Card className="mb-6">
+            <CardContent className="py-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className={cn(
+                    "p-3 rounded-full",
+                    currentPhase ? `bg-gradient-to-br ${phaseColors[currentPhase.color]}` : "bg-muted"
+                  )}>
+                    <CalendarDays className={cn(
+                      "h-6 w-6",
+                      currentPhase ? phaseTextColors[currentPhase.color] : "text-muted-foreground"
+                    )} />
+                  </div>
+                  <div>
+                    {siteVisitDate ? (
+                      <>
+                        <p className="text-sm text-muted-foreground">Site Visit Date</p>
+                        <p className="font-semibold text-foreground">
+                          {format(siteVisitDate, "MMMM d, yyyy")}
+                        </p>
+                        {daysRemaining !== null && (
+                          <p className={cn(
+                            "text-sm font-medium",
+                            daysRemaining < 0 ? "text-traffic-green" :
+                            daysRemaining === 0 ? "text-traffic-red" :
+                            daysRemaining <= 7 ? "text-traffic-yellow" : "text-primary"
+                          )}>
+                            {daysRemaining < 0 ? "Visit completed!" :
+                             daysRemaining === 0 ? "Today is the day!" :
+                             `${daysRemaining} days remaining`}
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-medium text-foreground">No visit date set</p>
+                        <p className="text-sm text-muted-foreground">
+                          <Link to="/site-prep" className="text-primary hover:underline">
+                            Set your date on the Site Prep page
+                          </Link>
+                        </p>
+                      </>
+                    )}
+                  </div>
+                </div>
+                {currentPhase && (
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline" className={cn("px-3 py-1", phaseTextColors[currentPhase.color])}>
+                      Current: Phase {currentPhase.phase} - {currentPhase.title}
+                    </Badge>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Overall Progress */}
+          <Card className="mb-6">
+            <CardContent className="py-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium">Overall Progress</span>
+                <span className="text-sm text-muted-foreground">{completedTasks.length} tasks completed</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <Progress value={overallProgress} className="flex-1 h-3" />
+                <span className="text-2xl font-bold text-foreground">{overallProgress}%</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* View Toggle */}
+          <div className="flex items-center justify-between mb-4">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowAllPhases(!showAllPhases)}
+              className="gap-2"
+            >
+              {showAllPhases ? (
+                <>
+                  <EyeOff className="h-4 w-4" />
+                  Hide Future Phases
+                </>
+              ) : (
+                <>
+                  <Eye className="h-4 w-4" />
+                  Show All Phases
+                </>
+              )}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={resetProgress}
+              className="gap-2 text-muted-foreground hover:text-destructive"
+            >
+              <RotateCcw className="h-4 w-4" />
+              Reset All
+            </Button>
+          </div>
+
+          {/* Phase Tabs */}
+          <Tabs value={activePhase} onValueChange={setActivePhase} className="mb-6">
+            <TabsList className="w-full flex-wrap h-auto gap-1 p-1">
+              <TabsTrigger value="all" className="flex-1 min-w-[80px]">
+                All
+              </TabsTrigger>
+              {gamePlanPhases.map((phase) => {
+                const Icon = PhaseIcon(phase.icon);
+                const isUnlocked = isPhaseUnlocked(phase);
+                const progress = getPhaseProgress(phase);
+                return (
+                  <TabsTrigger
+                    key={phase.id}
+                    value={phase.id}
+                    disabled={!isUnlocked}
+                    className={cn(
+                      "flex-1 min-w-[80px] gap-1 relative",
+                      !isUnlocked && "opacity-50"
+                    )}
+                  >
+                    {!isUnlocked && <Lock className="h-3 w-3 absolute top-1 right-1" />}
+                    <Icon className="h-4 w-4 hidden sm:block" />
+                    <span className="text-xs sm:text-sm">{phase.phase}</span>
+                    {progress === 100 && <CheckCircle2 className="h-3 w-3 text-traffic-green" />}
+                  </TabsTrigger>
+                );
+              })}
+            </TabsList>
+          </Tabs>
+
+          {/* Phases Content */}
+          <div className="space-y-6">
+            {filteredPhases.map((phase) => {
+              const Icon = PhaseIcon(phase.icon);
+              const isUnlocked = isPhaseUnlocked(phase);
+              const progress = getPhaseProgress(phase);
+              const isCurrent = currentPhase?.id === phase.id;
+              const phaseTaskIds = phase.modules.flatMap(m => m.tasks.map(t => t.id));
+
+              if (!isUnlocked) {
+                return (
+                  <Card key={phase.id} className="opacity-60">
+                    <CardHeader className="pb-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 rounded-lg bg-muted">
+                            <Lock className="h-5 w-5 text-muted-foreground" />
+                          </div>
+                          <div>
+                            <CardTitle className="text-lg">Phase {phase.phase}: {phase.title}</CardTitle>
+                            <CardDescription>{phase.daysRange} • Unlocks when closer to visit</CardDescription>
+                          </div>
+                        </div>
+                      </div>
+                    </CardHeader>
+                  </Card>
+                );
+              }
+
+              return (
+                <Card 
+                  key={phase.id} 
+                  className={cn(
+                    "border transition-all",
+                    isCurrent && `bg-gradient-to-br ${phaseColors[phase.color]} border-2`
+                  )}
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className={cn(
+                          "p-2 rounded-lg",
+                          isCurrent ? `bg-gradient-to-br ${phaseColors[phase.color]}` : "bg-muted"
+                        )}>
+                          <Icon className={cn("h-5 w-5", phaseTextColors[phase.color])} />
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <CardTitle className="text-lg">Phase {phase.phase}: {phase.title}</CardTitle>
+                            {isCurrent && (
+                              <Badge className="bg-primary text-primary-foreground">Current</Badge>
+                            )}
+                            {progress === 100 && (
+                              <Badge variant="outline" className="text-traffic-green border-traffic-green">
+                                <CheckCircle2 className="h-3 w-3 mr-1" />
+                                Complete
+                              </Badge>
+                            )}
+                          </div>
+                          <CardDescription>{phase.subtitle} • {phase.daysRange}</CardDescription>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-2xl font-bold">{progress}%</p>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => resetPhase(phaseTaskIds)}
+                          className="text-xs text-muted-foreground h-6 px-2"
+                        >
+                          Reset
+                        </Button>
+                      </div>
+                    </div>
+                    <Progress value={progress} className="h-2 mt-3" />
+                  </CardHeader>
+                  <CardContent>
+                    <Accordion type="multiple" className="space-y-2">
+                      {phase.modules.map((module) => {
+                        const ModIcon = ModuleIcon(module.icon);
+                        const moduleTaskIds = module.tasks.map(t => t.id);
+                        const moduleProgress = getModuleProgress(moduleTaskIds);
+                        const completedCount = module.tasks.filter(t => isTaskCompleted(t.id)).length;
+
+                        return (
+                          <AccordionItem 
+                            key={module.id} 
+                            value={module.id}
+                            className="border rounded-lg px-4 bg-background/50"
+                          >
+                            <AccordionTrigger className="hover:no-underline py-3">
+                              <div className="flex items-center gap-3 flex-1">
+                                <ModIcon className="h-5 w-5 text-muted-foreground" />
+                                <div className="text-left flex-1">
+                                  <p className="font-medium">{module.title}</p>
+                                  <p className="text-xs text-muted-foreground">{module.description}</p>
+                                </div>
+                                <div className="flex items-center gap-2 mr-2">
+                                  <span className="text-sm text-muted-foreground">
+                                    {completedCount}/{module.tasks.length}
+                                  </span>
+                                  {moduleProgress === 100 && (
+                                    <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                                  )}
+                                </div>
+                              </div>
+                            </AccordionTrigger>
+                            <AccordionContent className="pb-4">
+                              <div className="space-y-3 pt-2">
+                                {module.tasks.map((task) => (
+                                  <div
+                                    key={task.id}
+                                    className={cn(
+                                      "flex items-start gap-3 p-3 rounded-lg border transition-all",
+                                      isTaskCompleted(task.id) 
+                                        ? "bg-traffic-green/10 border-traffic-green/30" 
+                                        : "bg-muted/30 border-border hover:border-primary/30"
+                                    )}
+                                  >
+                                    <Checkbox
+                                      id={task.id}
+                                      checked={isTaskCompleted(task.id)}
+                                      onCheckedChange={() => toggleTask(task.id)}
+                                      className="mt-0.5"
+                                    />
+                                    <div className="flex-1 min-w-0">
+                                      <label
+                                        htmlFor={task.id}
+                                        className={cn(
+                                          "font-medium cursor-pointer block",
+                                          isTaskCompleted(task.id) && "line-through text-muted-foreground"
+                                        )}
+                                      >
+                                        {task.title}
+                                        {task.isRequired && (
+                                          <Badge variant="destructive" className="ml-2 text-xs">Required</Badge>
+                                        )}
+                                      </label>
+                                      <p className="text-sm text-muted-foreground mt-1">
+                                        {task.description}
+                                      </p>
+                                      {task.tips && task.tips.length > 0 && (
+                                        <div className="mt-2 p-2 bg-primary/5 rounded border border-primary/10">
+                                          <div className="flex items-center gap-1 text-xs font-medium text-primary mb-1">
+                                            <Lightbulb className="h-3 w-3" />
+                                            Tips
+                                          </div>
+                                          <ul className="text-xs text-muted-foreground space-y-0.5">
+                                            {task.tips.map((tip, i) => (
+                                              <li key={i}>• {tip}</li>
+                                            ))}
+                                          </ul>
+                                        </div>
+                                      )}
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </AccordionContent>
+                          </AccordionItem>
+                        );
+                      })}
+                    </Accordion>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          {/* POC Helper Link for Post-Visit */}
+          {(activePhase === "post-visit" || activePhase === "all") && (
+            <Card className="mt-6 border-primary/30 bg-primary/5">
+              <CardContent className="py-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <FileEdit className="h-6 w-6 text-primary" />
+                    <div>
+                      <p className="font-semibold">Need to create a Plan of Correction?</p>
+                      <p className="text-sm text-muted-foreground">Use our guided POC Helper tool</p>
+                    </div>
+                  </div>
+                  <Button asChild>
+                    <Link to="/poc-helper">
+                      Go to POC Helper
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Back to Site Prep */}
+          <div className="mt-8 text-center">
+            <Button variant="outline" asChild>
+              <Link to="/site-prep">
+                <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                Back to Site Prep Checklist
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Layout>
+  );
+}

@@ -11,6 +11,7 @@ import { ProtectedAdminRoute } from "@/components/ProtectedAdminRoute";
 // Main app pages
 import CommandDashboard from "./pages/CommandDashboard";
 import SitePrepPage from "./pages/SitePrepPage";
+import GamePlanPage from "./pages/GamePlanPage";
 import TrainingPage from "./pages/TrainingPage";
 import LogsPage from "./pages/LogsPage";
 import DecisionsPage from "./pages/DecisionsPage";
@@ -99,6 +100,7 @@ const App = () => (
               
               {/* Main compliance features */}
               <Route path="/site-prep" element={<SitePrepPage />} />
+              <Route path="/game-plan" element={<GamePlanPage />} />
               <Route path="/training" element={<TrainingPage />} />
               <Route path="/logs" element={<LogsPage />} />
               <Route path="/decisions" element={<DecisionsPage />} />

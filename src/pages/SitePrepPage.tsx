@@ -359,20 +359,43 @@ export default function SitePrepPage() {
                     <PartyPopper className="h-8 w-8 text-traffic-green" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-foreground">You're Ready for Your Site Visit!</h3>
+                    <h3 className="text-xl font-bold text-foreground">Checklist Complete!</h3>
                     <p className="text-muted-foreground mt-1">
-                      All {stats.total} items are complete. Export your checklist or head to the dashboard.
+                      All {stats.total} items done. Now prepare mentally with your 30-Day Game Plan.
                     </p>
                   </div>
                   <div className="flex flex-col sm:flex-row gap-2">
                     <SitePrepPDFExport states={itemStates} />
-                    <Button asChild>
-                      <Link to="/dashboard">
-                        Go to Dashboard
+                    <Button asChild className="bg-primary hover:bg-primary/90">
+                      <Link to="/game-plan">
+                        Start 30-Day Game Plan
                         <ArrowRight className="h-4 w-4 ml-2" />
                       </Link>
                     </Button>
                   </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Game Plan CTA - Shows when progress is high but not complete */}
+          {stats.percentage >= 50 && stats.percentage < 100 && (
+            <Card className="mb-6 border-primary/30 bg-primary/5">
+              <CardContent className="py-4">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <CalendarDays className="h-6 w-6 text-primary" />
+                    <div>
+                      <p className="font-semibold text-foreground">Ready to level up?</p>
+                      <p className="text-sm text-muted-foreground">Start your 30-Day Game Plan for mental & procedural prep</p>
+                    </div>
+                  </div>
+                  <Button variant="outline" asChild>
+                    <Link to="/game-plan">
+                      View Game Plan
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
