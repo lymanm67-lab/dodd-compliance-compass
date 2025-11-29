@@ -46,6 +46,7 @@ import {
   AlertCircle,
   FileEdit,
   Trophy,
+  HeartHandshake,
 } from "lucide-react";
 
 const phaseIcons: Record<string, React.ElementType> = {
@@ -73,6 +74,7 @@ const moduleIcons: Record<string, React.ElementType> = {
   XCircle,
   Lightbulb,
   AlertCircle,
+  HeartHandshake,
   FileEdit,
   Trophy,
 };

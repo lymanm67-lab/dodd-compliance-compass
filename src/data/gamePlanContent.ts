@@ -190,6 +190,22 @@ export const gamePlanPhases: GamePlanPhase[] = [
           { id: "def-3", title: "Explaining gaps in service", description: "\"During this period, [individual] was hospitalized/chose not to participate...\"" },
           { id: "def-4", title: "Explaining missing signatures", description: "Be honest, show corrective action taken" },
         ]
+      },
+      {
+        id: "individual-interview",
+        title: "Individual Interview Prep",
+        description: "How to prepare individuals and staff for surveyor interviews",
+        icon: "HeartHandshake",
+        tasks: [
+          { id: "int-1", title: "Explain the visit in simple terms", description: "Help individuals understand that visitors are checking to make sure they're happy and safe", tips: ["Use person-centered language", "Reassure them it's not a test", "Let them know staff will be nearby"], isRequired: true },
+          { id: "int-2", title: "Common questions surveyors ask individuals", description: "Surveyors may ask: 'Do you like living here?', 'Do staff help you?', 'What do you do for fun?'", tips: ["Don't coach specific answers", "Focus on comfort, not script", "It's OK if they say negative things honestly"] },
+          { id: "int-3", title: "What surveyors look for in responses", description: "They assess happiness, safety, choice-making, and whether the person knows their rights" },
+          { id: "int-4", title: "Staff should NOT coach individuals", description: "Coaching is obvious and can result in citations - natural responses are best", isRequired: true },
+          { id: "int-5", title: "How to support anxious individuals", description: "Some individuals may be nervous - prepare calming strategies", tips: ["Have comfort items available", "Allow breaks if needed", "Staff can request to pause if individual is distressed"] },
+          { id: "int-6", title: "Handling difficult questions", description: "If an individual shares something concerning, don't interrupt - let them speak, then address with surveyor after" },
+          { id: "int-7", title: "Staff presence during interviews", description: "Staff should be present but not hovering - available for support without influencing answers", tips: ["Stay visible but not intrusive", "Don't answer for the individual", "Offer water or comfort items"] },
+          { id: "int-8", title: "After the interview", description: "Thank the individual, debrief privately with staff, document any follow-up needed" },
+        ]
       }
     ]
   },
