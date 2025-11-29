@@ -118,23 +118,32 @@ export default function SnapshotPage() {
     return calculatedResults;
   };
 
-  const handleCalculate = () => {
+  const handleCalculate = (e?: React.MouseEvent) => {
+    e?.preventDefault();
+    e?.stopPropagation();
+    
     if (!allDomainsComplete) {
       toast.error("Please answer all questions before calculating your snapshot.");
       return;
     }
 
     const calculatedResults = calculateResults();
-    setResults(calculatedResults);
     
     // Save to localStorage for dashboard reference
     localStorage.setItem("complianceResults", JSON.stringify(calculatedResults));
     localStorage.setItem("complianceAnswers", JSON.stringify(answers));
     localStorage.setItem("snapshotDate", new Date().toISOString());
     
+    // Set state synchronously
+    setResults(calculatedResults);
     setShowResults(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    toast.success("Snapshot calculated! View your results below.");
+    
+    // Scroll after state update
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 100);
+    
+    toast.success("Snapshot calculated!");
   };
 
   const getStatusColor = (status: TrafficLight) => {
@@ -450,7 +459,8 @@ export default function SnapshotPage() {
                     </div>
                   </div>
                   <Button
-                    onClick={handleCalculate}
+                    type="button"
+                    onClick={(e) => handleCalculate(e)}
                     className="bg-accent text-accent-foreground hover:bg-accent/90"
                   >
                     Calculate My Snapshot
@@ -490,7 +500,8 @@ export default function SnapshotPage() {
                 </Button>
               ) : (
                 <Button
-                  onClick={handleCalculate}
+                  type="button"
+                  onClick={(e) => handleCalculate(e)}
                   disabled={!allDomainsComplete}
                   className="bg-accent text-accent-foreground hover:bg-accent/90"
                 >
