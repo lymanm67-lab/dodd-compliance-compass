@@ -9,9 +9,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2, ArrowLeft, Mail, CheckCircle, RefreshCw, Eye, EyeOff } from "lucide-react";
+import { Loader2, ArrowLeft, Mail, CheckCircle, RefreshCw, Eye, EyeOff, AlertTriangle } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
+import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
 
 export default function AuthPage() {
   const navigate = useNavigate();
@@ -42,6 +43,8 @@ export default function AuthPage() {
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [checkingBreach, setCheckingBreach] = useState(false);
+  const [breachWarning, setBreachWarning] = useState<string | null>(null);
 
   // Load remembered email on mount
   useEffect(() => {
@@ -140,6 +143,27 @@ export default function AuthPage() {
       });
       return;
     }
+
+    // Check if password has been breached
+    setCheckingBreach(true);
+    setBreachWarning(null);
+    try {
+      const breachResult = await checkPasswordBreach(signupPassword);
+      if (breachResult.breached) {
+        setBreachWarning(`This password has appeared in ${formatBreachCount(breachResult.count)} data breaches. Please choose a different password.`);
+        toast({
+          title: "Compromised Password",
+          description: "This password has been found in data breaches. Please choose a stronger, unique password.",
+          variant: "destructive",
+        });
+        setCheckingBreach(false);
+        return;
+      }
+    } catch (error) {
+      console.error("Breach check error:", error);
+      // Continue with signup if breach check fails (don't block user)
+    }
+    setCheckingBreach(false);
 
     setIsSubmitting(true);
     try {
@@ -548,13 +572,19 @@ export default function AuthPage() {
                           </Button>
                         </div>
                       </div>
+                      {breachWarning && (
+                        <div className="flex items-start gap-2 p-3 bg-destructive/10 border border-destructive/20 rounded-md">
+                          <AlertTriangle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+                          <p className="text-sm text-destructive">{breachWarning}</p>
+                        </div>
+                      )}
                       <Button 
                         type="submit" 
                         className="w-full"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || checkingBreach}
                       >
-                        {isSubmitting && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
-                        Create Account
+                        {(isSubmitting || checkingBreach) && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+                        {checkingBreach ? "Checking password security..." : "Create Account"}
                       </Button>
                       <p className="text-xs text-muted-foreground text-center">
                         By signing up, you agree to our terms of service and privacy policy.

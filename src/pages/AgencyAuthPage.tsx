@@ -8,9 +8,10 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { useAgencyAuth } from "@/hooks/useAgencyAuth";
 import { toast } from "sonner";
-import { Loader2, Shield, UserPlus, LogIn, CheckCircle, RefreshCw } from "lucide-react";
+import { Loader2, Shield, UserPlus, LogIn, CheckCircle, RefreshCw, AlertTriangle } from "lucide-react";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { supabase } from "@/integrations/supabase/client";
+import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
 
 export default function AgencyAuthPage() {
   const navigate = useNavigate();
@@ -22,6 +23,8 @@ export default function AgencyAuthPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [verificationPending, setVerificationPending] = useState(false);
   const [pendingEmail, setPendingEmail] = useState("");
+  const [checkingBreach, setCheckingBreach] = useState(false);
+  const [breachWarning, setBreachWarning] = useState<string | null>(null);
 
   useEffect(() => {
     if (user && !authLoading) {
@@ -68,6 +71,22 @@ export default function AgencyAuthPage() {
           navigate("/certifications");
         }
       } else {
+        // Check if password has been breached before signup
+        setCheckingBreach(true);
+        setBreachWarning(null);
+        try {
+          const breachResult = await checkPasswordBreach(password);
+          if (breachResult.breached) {
+            setBreachWarning(`This password has appeared in ${formatBreachCount(breachResult.count)} data breaches.`);
+            toast.error("This password has been found in data breaches. Please choose a stronger, unique password.");
+            setCheckingBreach(false);
+            return;
+          }
+        } catch (error) {
+          console.error("Breach check error:", error);
+        }
+        setCheckingBreach(false);
+
         const { error } = await signUp(email, password);
         if (error) {
           if (error.message.includes("already registered")) {
@@ -215,24 +234,31 @@ export default function AgencyAuthPage() {
                     placeholder="••••••••"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    disabled={loading}
+                    disabled={loading || checkingBreach}
                   />
+                </div>
+              )}
+
+              {breachWarning && !isLogin && (
+                <div className="flex items-start gap-2 p-3 bg-destructive/10 border border-destructive/20 rounded-md">
+                  <AlertTriangle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+                  <p className="text-sm text-destructive">{breachWarning}</p>
                 </div>
               )}
 
               <Button 
                 type="submit" 
                 className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
-                disabled={loading}
+                disabled={loading || checkingBreach}
               >
-                {loading ? (
+                {(loading || checkingBreach) ? (
                   <Loader2 className="h-4 w-4 animate-spin mr-2" />
                 ) : isLogin ? (
                   <LogIn className="h-4 w-4 mr-2" />
                 ) : (
                   <UserPlus className="h-4 w-4 mr-2" />
                 )}
-                {isLogin ? "Sign In" : "Create Account"}
+                {checkingBreach ? "Checking password security..." : isLogin ? "Sign In" : "Create Account"}
               </Button>
             </form>
 
