@@ -1,6 +1,7 @@
 // Demo data seeder for generating screenshots with realistic mock data
 
 import { TrafficLight } from "@/complianceContent";
+import { LogEntry, IdeaEvaluationResult } from "@/complianceModels";
 
 export interface DemoDataConfig {
   snapshotResults: Record<string, TrafficLight>;
@@ -80,6 +81,146 @@ export const demoSitePrepProgress = [
 // Site visit date (30 days from now)
 export const demoSiteVisitDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
 
+// Demo compliance logs
+export const demoComplianceLogs: LogEntry[] = [
+  { id: "log-1", type: "Home visit", location: "John Smith's Residence", date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Monthly home visit completed. All documentation current. Reviewed ISP goals with individual." },
+  { id: "log-2", type: "File audit", location: "Main Office - Active Files", date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Audited 10 active files. 2 missing signatures identified and corrected same day." },
+  { id: "log-3", type: "Medication check", location: "North Site", date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "All medication counts accurate. MAR documentation complete." },
+  { id: "log-4", type: "Internal monitoring", location: "All Locations", date: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Quarterly internal monitoring review. No citations. 3 minor recommendations documented." },
+  { id: "log-5", type: "Home visit", location: "Mary Johnson's Residence", date: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Unannounced visit. Staff providing quality support. Individual engaged in community activities." },
+  { id: "log-6", type: "File audit", location: "Terminated Files - Archive", date: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Reviewed 5 terminated files for retention compliance. All properly stored." },
+  { id: "log-7", type: "Medication check", location: "South Community Home", date: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Weekly med check. One PRN discrepancy found - staff retrained." },
+  { id: "log-8", type: "Home visit", location: "Robert Davis's Residence", date: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Monthly visit with SSA present. Discussed upcoming ISP meeting." },
+];
+
+// Demo idea evaluations (for Decisions page)
+export const demoIdeaEvaluations: IdeaEvaluationResult[] = [
+  {
+    ideaId: "eval-1",
+    overallColor: "green",
+    summary: "This idea shows strong potential with manageable risks. Consider moving forward with careful planning.",
+    keyPoints: [
+      "Strong staff capacity supports expansion",
+      "Strong documentation practices reduce survey risk",
+      "High revenue potential justifies the investment",
+    ],
+  },
+  {
+    ideaId: "eval-2",
+    overallColor: "yellow",
+    summary: "This idea has merit but requires addressing some key concerns before implementation.",
+    keyPoints: [
+      "Limited staff capacity may strain operations",
+      "Documentation systems need strengthening before expansion",
+      "Significant training investment will be required",
+    ],
+  },
+  {
+    ideaId: "eval-3",
+    overallColor: "red",
+    summary: "Significant risks identified. Consider postponing or substantially modifying this initiative.",
+    keyPoints: [
+      "High current compliance risk increases implementation complexity",
+      "Limited staff capacity may strain operations",
+      "Large staffing requirement increases complexity",
+    ],
+  },
+];
+
+// Demo training matrix data
+export const demoTrainingMatrix = [
+  { id: "tm-1", staffName: "Sarah Johnson", certification: "First Aid/CPR", expirationDate: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString(), status: "current" },
+  { id: "tm-2", staffName: "Mike Williams", certification: "First Aid/CPR", expirationDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(), status: "expiring" },
+  { id: "tm-3", staffName: "Emma Davis", certification: "DSP Core Competency", expirationDate: new Date(Date.now() + 240 * 24 * 60 * 60 * 1000).toISOString(), status: "current" },
+  { id: "tm-4", staffName: "James Wilson", certification: "Medication Administration", expirationDate: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString(), status: "expiring" },
+  { id: "tm-5", staffName: "Maria Garcia", certification: "Medication Administration", expirationDate: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString(), status: "expiring" },
+  { id: "tm-6", staffName: "Robert Taylor", certification: "Background Check (BCI)", expirationDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(), status: "expired" },
+  { id: "tm-7", staffName: "Lisa Brown", certification: "Rights & Dignity", expirationDate: new Date(Date.now() + 300 * 24 * 60 * 60 * 1000).toISOString(), status: "current" },
+  { id: "tm-8", staffName: "Sarah Johnson", certification: "DODD Core Training", expirationDate: new Date(Date.now() + 120 * 24 * 60 * 60 * 1000).toISOString(), status: "current" },
+];
+
+// Demo site prep checklist (for Analytics)
+export const demoSitePrepChecklist = [
+  { id: "spc-1", name: "Policy Manual Review", completed: true },
+  { id: "spc-2", name: "Org Chart Updated", completed: true },
+  { id: "spc-3", name: "Job Descriptions Current", completed: true },
+  { id: "spc-4", name: "Staff Training Records", completed: false },
+  { id: "spc-5", name: "Background Checks Filed", completed: true },
+  { id: "spc-6", name: "Incident Reports Reviewed", completed: true },
+  { id: "spc-7", name: "ISP Documentation", completed: false },
+  { id: "spc-8", name: "Fire Drill Logs", completed: true },
+  { id: "spc-9", name: "Medication Records", completed: true },
+  { id: "spc-10", name: "Vehicle Maintenance Logs", completed: false },
+];
+
+// Demo mindset journal entries
+export const demoMindsetJournalEntries = [
+  { id: "mj-1", date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(), mood: "good", gratitude: "Team pulled together during a challenging week", challenge: "Balancing admin tasks with direct support", insight: "Delegation is key to sustainable leadership" },
+  { id: "mj-2", date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), mood: "great", gratitude: "Positive feedback from an individual's family", challenge: "Scheduling conflicts with training", insight: "Early communication prevents last-minute scrambles" },
+  { id: "mj-3", date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), mood: "okay", gratitude: "Coffee and quiet morning before the rush", challenge: "Documentation backlog building up", insight: "Need to block time daily for paperwork" },
+  { id: "mj-4", date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(), mood: "good", gratitude: "New staff member showing great initiative", challenge: "Budget constraints on equipment", insight: "Creative solutions often better than expensive ones" },
+  { id: "mj-5", date: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(), mood: "great", gratitude: "Successful community outing for individuals", challenge: "Weather disrupted planned activities", insight: "Flexibility is a core leadership skill" },
+];
+
+// Demo staff onboarding data
+export const demoStaffOnboarding = [
+  { 
+    id: "so-1", 
+    staffName: "Alex Thompson", 
+    startDate: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
+    tasks: [
+      { id: "t1", name: "Background Check Submitted", completed: true },
+      { id: "t2", name: "Orientation Complete", completed: true },
+      { id: "t3", name: "DSP Core Training Started", completed: true },
+      { id: "t4", name: "First Aid/CPR Scheduled", completed: false },
+      { id: "t5", name: "Shadow Shifts Complete", completed: false },
+    ]
+  },
+  { 
+    id: "so-2", 
+    staffName: "Jordan Rivera", 
+    startDate: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString(),
+    tasks: [
+      { id: "t1", name: "Background Check Submitted", completed: true },
+      { id: "t2", name: "Orientation Complete", completed: true },
+      { id: "t3", name: "DSP Core Training Started", completed: true },
+      { id: "t4", name: "First Aid/CPR Scheduled", completed: true },
+      { id: "t5", name: "Shadow Shifts Complete", completed: true },
+    ]
+  },
+  { 
+    id: "so-3", 
+    staffName: "Casey Martinez", 
+    startDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    tasks: [
+      { id: "t1", name: "Background Check Submitted", completed: true },
+      { id: "t2", name: "Orientation Complete", completed: false },
+      { id: "t3", name: "DSP Core Training Started", completed: false },
+      { id: "t4", name: "First Aid/CPR Scheduled", completed: false },
+      { id: "t5", name: "Shadow Shifts Complete", completed: false },
+    ]
+  },
+];
+
+// Demo game plan progress
+export const demoGamePlanProgress = {
+  week1: { completed: ["w1-task1", "w1-task2", "w1-task3", "w1-task4", "w1-task5"], total: 5 },
+  week2: { completed: ["w2-task1", "w2-task2", "w2-task3"], total: 5 },
+  week3: { completed: ["w3-task1"], total: 5 },
+  week4: { completed: [], total: 5 },
+};
+
+// Demo agency startup progress
+export const demoAgencyStartupProgress = [
+  { moduleId: "legal", stepId: "step-1", completed: true, notes: "LLC filed with Secretary of State" },
+  { moduleId: "legal", stepId: "step-2", completed: true, notes: "EIN obtained" },
+  { moduleId: "legal", stepId: "step-3", completed: false, notes: "" },
+  { moduleId: "dodd", stepId: "step-1", completed: true, notes: "Initial application submitted" },
+  { moduleId: "dodd", stepId: "step-2", completed: false, notes: "" },
+  { moduleId: "operations", stepId: "step-1", completed: true, notes: "Office space secured" },
+  { moduleId: "operations", stepId: "step-2", completed: true, notes: "Basic equipment purchased" },
+];
+
 // Function to seed all demo data to localStorage
 export function seedDemoData(): void {
   // Snapshot results for dashboard
@@ -122,6 +263,25 @@ export function seedDemoData(): void {
   ];
   localStorage.setItem("fdc-training-status", JSON.stringify(trainingStatuses));
   
+  // Compliance logs for Activity Logs page
+  localStorage.setItem("complianceLogs", JSON.stringify(demoComplianceLogs));
+  
+  // Idea evaluations for Decisions page
+  localStorage.setItem("ideaEvaluations", JSON.stringify(demoIdeaEvaluations));
+  
+  // Analytics page data
+  localStorage.setItem("sitePrep-checklist", JSON.stringify(demoSitePrepChecklist));
+  localStorage.setItem("training-matrix", JSON.stringify(demoTrainingMatrix));
+  localStorage.setItem("mindset-journal-entries", JSON.stringify(demoMindsetJournalEntries));
+  localStorage.setItem("staff-onboarding", JSON.stringify(demoStaffOnboarding));
+  localStorage.setItem("compliance-logs", JSON.stringify(demoComplianceLogs));
+  
+  // Game plan progress
+  localStorage.setItem("gamePlanProgress", JSON.stringify(demoGamePlanProgress));
+  
+  // Agency startup progress
+  localStorage.setItem("agencyStartupProgress", JSON.stringify(demoAgencyStartupProgress));
+  
   console.log("✅ Demo data seeded successfully!");
 }
 
@@ -135,6 +295,15 @@ export function clearDemoData(): void {
   localStorage.removeItem("fdc-site-visit-date");
   localStorage.removeItem("fdc-training-status");
   localStorage.removeItem("demo-mode");
+  localStorage.removeItem("complianceLogs");
+  localStorage.removeItem("ideaEvaluations");
+  localStorage.removeItem("sitePrep-checklist");
+  localStorage.removeItem("training-matrix");
+  localStorage.removeItem("mindset-journal-entries");
+  localStorage.removeItem("staff-onboarding");
+  localStorage.removeItem("compliance-logs");
+  localStorage.removeItem("gamePlanProgress");
+  localStorage.removeItem("agencyStartupProgress");
   
   console.log("🗑️ Demo data cleared!");
 }
