@@ -8,11 +8,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "@/hooks/use-toast";
 import { IWillTracker } from "@/components/IWillTracker";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { TextToSpeech } from "@/components/TextToSpeech";
 import { AccountabilityPartners } from "@/components/AccountabilityPartners";
+import { PDF_BRANDING } from "@/lib/pdfBranding";
+import fdcLogo from "@/assets/fdc-logo.png";
 import {
   Heart,
   Brain,
@@ -32,6 +36,11 @@ import {
   Save,
   Mic,
   ChevronDown,
+  ChevronUp,
+  FileDown,
+  Loader2,
+  BookOpen,
+  Volume2,
 } from "lucide-react";
 import { format } from "date-fns";
 
@@ -67,6 +76,11 @@ const selfCareCategories = [
       "Practice deep breathing exercises",
       "Stretch every hour",
     ],
+    examples: [
+      { title: "Morning Energizer", duration: "5 min", description: "Start your day with 10 jumping jacks, 10 arm circles, and 5 deep breaths to wake up your body and mind." },
+      { title: "Desk Stretch Routine", duration: "3 min", description: "Roll your shoulders back 10 times, stretch your neck side to side, and extend your arms overhead for a full body reset." },
+      { title: "Walking Meeting", duration: "15 min", description: "Take your next one-on-one outside. Walking increases creativity and reduces tension during difficult conversations." },
+    ],
   },
   {
     id: "mental",
@@ -79,6 +93,11 @@ const selfCareCategories = [
       "Limit decision fatigue - batch similar tasks",
       "Take breaks between high-stakes decisions",
       "Journal your thoughts weekly",
+    ],
+    examples: [
+      { title: "Brain Dump Session", duration: "10 min", description: "Write everything on your mind without filtering. Then categorize into: Act Now, Schedule Later, Delegate, or Release." },
+      { title: "Focus Block", duration: "25 min", description: "Use the Pomodoro technique: 25 minutes of focused work, then a 5-minute break. Repeat 4 times." },
+      { title: "Decision Clarity Framework", duration: "5 min", description: "For any decision, ask: What's the worst that could happen? What's the best? What's most likely? Then decide." },
     ],
   },
   {
@@ -93,6 +112,11 @@ const selfCareCategories = [
       "Connect with a peer or mentor",
       "Acknowledge difficult emotions, don't suppress them",
     ],
+    examples: [
+      { title: "Gratitude Reflection", duration: "3 min", description: "Name 3 specific things you're grateful for today. Be detailed: 'I'm grateful for Sarah's help with the report' not just 'grateful for my team.'" },
+      { title: "Emotion Check-In", duration: "2 min", description: "Pause and name what you're feeling. Say it aloud: 'I'm feeling anxious about the deadline.' Naming emotions reduces their intensity." },
+      { title: "Win Celebration", duration: "5 min", description: "Write down one thing that went well today, no matter how small. Share it with someone who cares about your success." },
+    ],
   },
   {
     id: "boundaries",
@@ -106,7 +130,23 @@ const selfCareCategories = [
       "Learn to say no to non-essential requests",
       "Protect your calendar for focused work",
     ],
+    examples: [
+      { title: "No Scripts", duration: "1 min", description: "Practice saying: 'I can't commit to that right now, but I can help with X instead.' Or: 'Let me check my priorities and get back to you.'" },
+      { title: "Calendar Audit", duration: "10 min", description: "Review this week's calendar. Cancel or delegate one meeting that doesn't require your presence. Protect that time for deep work." },
+      { title: "End-of-Day Ritual", duration: "5 min", description: "At 5 PM, write tomorrow's top 3 priorities. Close your laptop. Your evening self will thank your work self." },
+    ],
   },
+];
+
+const quickResetActions = [
+  { label: "Deep Breaths", desc: "5 slow breaths", icon: "🌬️", instruction: "Breathe in for 4 counts, hold for 4, exhale for 6. Repeat 5 times. This activates your parasympathetic nervous system." },
+  { label: "Stretch Break", desc: "Stand & stretch", icon: "🧘", instruction: "Stand up, reach your arms overhead, then touch your toes. Roll your shoulders back 5 times. Shake out your hands." },
+  { label: "Gratitude Pause", desc: "Name 3 good things", icon: "✨", instruction: "Close your eyes and mentally list 3 things you're grateful for right now. Feel the warmth of each one." },
+  { label: "Walk & Talk", desc: "Brief walk outside", icon: "🚶", instruction: "Step outside for just 2 minutes. Feel the air, notice the sky. This micro-break resets your nervous system." },
+  { label: "Hydrate", desc: "Drink a full glass", icon: "💧", instruction: "Drink a full glass of water slowly. Dehydration causes fatigue and brain fog. Your body will thank you." },
+  { label: "Music Moment", desc: "1 uplifting song", icon: "🎵", instruction: "Put on one song that energizes you. Let yourself feel it. Music releases dopamine and shifts your mood instantly." },
+  { label: "Quick Journal", desc: "Write 3 sentences", icon: "📝", instruction: "Write: What I'm feeling. What I need. What I'm grateful for. Three sentences can create massive clarity." },
+  { label: "Connect", desc: "Text someone", icon: "💬", instruction: "Send a quick text to someone you appreciate. 'Thinking of you' or 'Thanks for being you.' Connection heals stress." },
 ];
 
 const leadershipAffirmations = [
@@ -298,6 +338,30 @@ export default function LeaderClarityPage() {
     weeklyCheckInDay: "Monday",
   });
   
+  // Transformation Journal state
+  interface JournalEntry {
+    id: string;
+    date: string;
+    barrier: string;
+    barrierType: string;
+    action: string;
+    actionType: string;
+    reflection: string;
+  }
+  const [journalEntries, setJournalEntries] = useLocalStorage<JournalEntry[]>("transformationJournal", []);
+  const [newJournalEntry, setNewJournalEntry] = useState({
+    barrier: "",
+    barrierType: "Inaction",
+    action: "",
+    actionType: "Intent",
+    reflection: "",
+  });
+  
+  // Self-care card expansion state
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
+  const [selectedQuickReset, setSelectedQuickReset] = useState<number | null>(null);
+  const [generatingBridgePDF, setGeneratingBridgePDF] = useState(false);
+  
   const [currentEntry, setCurrentEntry] = useState<Partial<ClarityEntry>>({
     energyLevel: 5,
     clarityScore: 5,
@@ -360,6 +424,161 @@ export default function LeaderClarityPage() {
     const updated = [...(currentEntry.priorities || [])];
     updated.splice(index, 1);
     setCurrentEntry({ ...currentEntry, priorities: updated });
+  };
+
+  // Toggle self-care card expansion
+  const toggleCardExpansion = (cardId: string) => {
+    setExpandedCards(prev => ({ ...prev, [cardId]: !prev[cardId] }));
+  };
+
+  // Save transformation journal entry
+  const saveJournalEntry = () => {
+    if (!newJournalEntry.barrier.trim() || !newJournalEntry.action.trim()) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in both the barrier and action fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const entry = {
+      id: crypto.randomUUID(),
+      date: new Date().toISOString(),
+      ...newJournalEntry,
+    };
+
+    setJournalEntries([entry, ...journalEntries]);
+    setNewJournalEntry({
+      barrier: "",
+      barrierType: "Inaction",
+      action: "",
+      actionType: "Intent",
+      reflection: "",
+    });
+
+    toast({
+      title: "Transformation Saved",
+      description: "Your barrier-to-action transformation has been recorded!",
+    });
+  };
+
+  // Generate Bridge PDF
+  const handleBridgePDFExport = async () => {
+    setGeneratingBridgePDF(true);
+    try {
+      const date = new Date().toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+
+      const htmlContent = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8">
+          <title>Bridge Framework - Barrier to Action</title>
+          <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body { font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.6; color: #1f2937; padding: 40px; max-width: 800px; margin: 0 auto; }
+            .pdf-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 3px solid ${PDF_BRANDING.primaryColor}; margin-bottom: 25px; }
+            .header-left { display: flex; align-items: center; gap: 12px; }
+            .logo { width: 45px; height: auto; }
+            .company-info h1 { font-size: 12pt; color: ${PDF_BRANDING.primaryColor}; font-weight: 700; margin: 0; }
+            .company-info p { font-size: 9pt; color: ${PDF_BRANDING.accentColor}; font-weight: 600; margin: 0; }
+            .title-section { background: linear-gradient(135deg, #ef4444, #8b5cf6, #22c55e); color: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; text-align: center; }
+            .title-section h2 { font-size: 28px; margin-bottom: 8px; }
+            .bridge-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px; page-break-inside: avoid; }
+            .bridge-row { display: flex; align-items: center; gap: 20px; margin-bottom: 15px; }
+            .barrier-box, .action-box { flex: 1; padding: 15px; border-radius: 8px; }
+            .barrier-box { background: linear-gradient(135deg, #fef2f2, #fff); border-left: 4px solid #ef4444; }
+            .action-box { background: linear-gradient(135deg, #f0fdf4, #fff); border-left: 4px solid #22c55e; }
+            .letter { display: inline-block; width: 30px; height: 30px; border-radius: 6px; text-align: center; line-height: 30px; font-weight: bold; color: white; margin-right: 10px; }
+            .letter-barrier { background: linear-gradient(135deg, #ef4444, #dc2626); }
+            .letter-action { background: linear-gradient(135deg, #22c55e, #16a34a); }
+            .word { font-weight: 600; color: #1f2937; }
+            .description { font-size: 12px; color: #6b7280; margin-top: 4px; }
+            .arrow { font-size: 24px; color: #8b5cf6; font-weight: bold; }
+            .prompt { background: #f3f4f6; padding: 12px; border-radius: 6px; font-size: 13px; color: #4b5563; }
+            .prompt-label { font-weight: 600; color: ${PDF_BRANDING.primaryColor}; }
+            .journal-section { margin-top: 30px; }
+            .journal-entry { background: #fefce8; border: 1px solid #fde047; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
+            .pdf-footer { margin-top: 30px; padding-top: 15px; border-top: 2px solid ${PDF_BRANDING.primaryColor}; display: flex; justify-content: space-between; font-size: 9pt; color: #666; }
+            @media print { body { padding: 20px; } .bridge-item { break-inside: avoid; } }
+          </style>
+        </head>
+        <body>
+          <div class="pdf-header">
+            <div class="header-left">
+              <img src="${fdcLogo}" class="logo" alt="FDC Logo" />
+              <div class="company-info">
+                <h1>${PDF_BRANDING.companyName}</h1>
+                <p>${PDF_BRANDING.appName}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="title-section">
+            <h2>Bridge: From Barrier to Action</h2>
+            <p>Transform your I CAN'T barriers into I WILL actions</p>
+          </div>
+
+          ${barrierToBridge.map(item => `
+            <div class="bridge-item">
+              <div class="bridge-row">
+                <div class="barrier-box">
+                  <span class="letter letter-barrier">${item.barrier.letter}</span>
+                  <span class="word">${item.barrier.word}</span>
+                  <p class="description">${item.barrier.description}</p>
+                </div>
+                <span class="arrow">→</span>
+                <div class="action-box">
+                  <span class="letter letter-action">${item.action.letter}</span>
+                  <span class="word">${item.action.word}</span>
+                  <p class="description">${item.action.description}</p>
+                </div>
+              </div>
+              <div class="prompt">
+                <span class="prompt-label">Bridge Prompt: </span>${item.action.prompt}
+              </div>
+            </div>
+          `).join('')}
+
+          ${journalEntries.length > 0 ? `
+            <div class="journal-section">
+              <h3 style="margin-bottom: 15px; color: ${PDF_BRANDING.primaryColor};">My Transformation Journal</h3>
+              ${journalEntries.slice(0, 5).map(entry => `
+                <div class="journal-entry">
+                  <p><strong>Barrier (${entry.barrierType}):</strong> ${entry.barrier}</p>
+                  <p><strong>Action (${entry.actionType}):</strong> ${entry.action}</p>
+                  ${entry.reflection ? `<p><strong>Reflection:</strong> ${entry.reflection}</p>` : ''}
+                  <p style="font-size: 11px; color: #6b7280; margin-top: 8px;">${new Date(entry.date).toLocaleDateString()}</p>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="pdf-footer">
+            <span>${PDF_BRANDING.companyName} | ${PDF_BRANDING.appName}</span>
+            <span>Generated: ${date}</span>
+          </div>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob([htmlContent], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const printWindow = window.open(url, "_blank");
+      if (printWindow) {
+        printWindow.onload = () => printWindow.print();
+      }
+      toast({ title: "PDF Ready", description: "Your Bridge Framework PDF is ready for printing." });
+    } catch (error) {
+      toast({ title: "Error", description: "Failed to generate PDF", variant: "destructive" });
+    } finally {
+      setGeneratingBridgePDF(false);
+    }
   };
 
   const averageEnergy = entries.length > 0
@@ -437,11 +656,12 @@ export default function LeaderClarityPage() {
           )}
 
           <Tabs defaultValue="checkin" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-6">
+            <TabsList className="grid w-full grid-cols-7">
               <TabsTrigger value="checkin">Check-In</TabsTrigger>
               <TabsTrigger value="icant">I CAN'T</TabsTrigger>
               <TabsTrigger value="bridge">Bridge</TabsTrigger>
               <TabsTrigger value="iwill">I WILL</TabsTrigger>
+              <TabsTrigger value="journal">Journal</TabsTrigger>
               <TabsTrigger value="selfcare">Self-Care</TabsTrigger>
               <TabsTrigger value="history">History</TabsTrigger>
             </TabsList>
@@ -791,17 +1011,32 @@ export default function LeaderClarityPage() {
 
               <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
                 <CardContent className="py-6">
-                  <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <TrendingUp className="h-8 w-8 text-primary" />
+                  <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
+                    <div className="flex items-center gap-4 flex-1">
+                      <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                        <TrendingUp className="h-8 w-8 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-lg mb-1">Your Transformation Path</h4>
+                        <p className="text-muted-foreground text-sm">
+                          Start with the I CAN'T tab to identify your barriers. Then use this Bridge to connect each barrier 
+                          to action. Finally, complete your I WILL commitments to turn barriers into breakthroughs.
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-semibold text-lg mb-1">Your Transformation Path</h4>
-                      <p className="text-muted-foreground text-sm">
-                        Start with the I CAN'T tab to identify your barriers. Then use this Bridge to connect each barrier 
-                        to action. Finally, complete your I WILL commitments to turn barriers into breakthroughs.
-                      </p>
-                    </div>
+                    <Button 
+                      variant="outline" 
+                      onClick={handleBridgePDFExport}
+                      disabled={generatingBridgePDF}
+                      className="shrink-0"
+                    >
+                      {generatingBridgePDF ? (
+                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      ) : (
+                        <FileDown className="h-4 w-4 mr-2" />
+                      )}
+                      Export Bridge PDF
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -885,30 +1120,259 @@ export default function LeaderClarityPage() {
               </Card>
             </TabsContent>
 
+            {/* Transformation Journal Tab */}
+            <TabsContent value="journal" className="space-y-6">
+              <Card className="bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-red-500/10 border-amber-500/20">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
+                      <BookOpen className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <span className="text-xl">Transformation Journal</span>
+                      <p className="text-sm font-normal text-muted-foreground mt-1">
+                        Record your journey from barriers to breakthroughs
+                      </p>
+                    </div>
+                  </CardTitle>
+                </CardHeader>
+              </Card>
+
+              {/* New Journal Entry */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Save className="h-5 w-5 text-primary" />
+                    New Transformation Entry
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <Label>My Barrier (I CAN'T)</Label>
+                        <VoiceRecorder 
+                          onTranscript={(text) => setNewJournalEntry(prev => ({ 
+                            ...prev, 
+                            barrier: prev.barrier ? `${prev.barrier} ${text}` : text 
+                          }))}
+                        />
+                      </div>
+                      <select 
+                        className="w-full p-2 border rounded-lg bg-background text-sm"
+                        value={newJournalEntry.barrierType}
+                        onChange={(e) => setNewJournalEntry(prev => ({ ...prev, barrierType: e.target.value }))}
+                      >
+                        <option value="Inaction">I - Inaction</option>
+                        <option value="Cost">C - Cost</option>
+                        <option value="Authority">A - Authority</option>
+                        <option value="Need">N - Need</option>
+                        <option value="Trust">T - Trust</option>
+                      </select>
+                      <Textarea
+                        placeholder="What barrier am I facing? What's holding me back?"
+                        value={newJournalEntry.barrier}
+                        onChange={(e) => setNewJournalEntry(prev => ({ ...prev, barrier: e.target.value }))}
+                        rows={3}
+                      />
+                      {newJournalEntry.barrier && (
+                        <TextToSpeech text={newJournalEntry.barrier} variant="button" label="Listen" />
+                      )}
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <Label>My Action (I WILL)</Label>
+                        <VoiceRecorder 
+                          onTranscript={(text) => setNewJournalEntry(prev => ({ 
+                            ...prev, 
+                            action: prev.action ? `${prev.action} ${text}` : text 
+                          }))}
+                        />
+                      </div>
+                      <select 
+                        className="w-full p-2 border rounded-lg bg-background text-sm"
+                        value={newJournalEntry.actionType}
+                        onChange={(e) => setNewJournalEntry(prev => ({ ...prev, actionType: e.target.value }))}
+                      >
+                        <option value="Intent">I - Intent</option>
+                        <option value="Why">W - Why</option>
+                        <option value="Implement">I - Implement</option>
+                        <option value="Learn">L - Learn</option>
+                        <option value="Launch">L - Launch</option>
+                      </select>
+                      <Textarea
+                        placeholder="What action will I take to overcome this barrier?"
+                        value={newJournalEntry.action}
+                        onChange={(e) => setNewJournalEntry(prev => ({ ...prev, action: e.target.value }))}
+                        rows={3}
+                      />
+                      {newJournalEntry.action && (
+                        <TextToSpeech text={newJournalEntry.action} variant="button" label="Listen" />
+                      )}
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Label>Reflection (Optional)</Label>
+                      <VoiceRecorder 
+                        onTranscript={(text) => setNewJournalEntry(prev => ({ 
+                          ...prev, 
+                          reflection: prev.reflection ? `${prev.reflection} ${text}` : text 
+                        }))}
+                      />
+                    </div>
+                    <Textarea
+                      placeholder="What did I learn? How do I feel about this transformation?"
+                      value={newJournalEntry.reflection}
+                      onChange={(e) => setNewJournalEntry(prev => ({ ...prev, reflection: e.target.value }))}
+                      rows={2}
+                    />
+                  </div>
+                  <div className="flex justify-between items-center pt-2">
+                    <Button 
+                      variant="outline" 
+                      onClick={handleBridgePDFExport}
+                      disabled={generatingBridgePDF}
+                    >
+                      {generatingBridgePDF ? (
+                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      ) : (
+                        <FileDown className="h-4 w-4 mr-2" />
+                      )}
+                      Export Bridge PDF
+                    </Button>
+                    <Button onClick={saveJournalEntry} className="bg-accent text-accent-foreground hover:bg-accent/90">
+                      <Save className="h-4 w-4 mr-2" />
+                      Save Transformation
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Journal History */}
+              {journalEntries.length > 0 && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Clock className="h-5 w-5 text-muted-foreground" />
+                      My Transformations ({journalEntries.length})
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {journalEntries.map((entry) => (
+                      <Card key={entry.id} className="bg-muted/30">
+                        <CardContent className="p-4">
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-2">
+                              <Badge variant="outline" className="bg-red-500/10 text-red-600 border-red-500/30">
+                                {entry.barrierType}
+                              </Badge>
+                              <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                              <Badge variant="outline" className="bg-green-500/10 text-green-600 border-green-500/30">
+                                {entry.actionType}
+                              </Badge>
+                            </div>
+                            <span className="text-xs text-muted-foreground">
+                              {new Date(entry.date).toLocaleDateString()}
+                            </span>
+                          </div>
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div>
+                              <p className="text-sm font-medium text-red-600 mb-1">Barrier:</p>
+                              <p className="text-sm">{entry.barrier}</p>
+                              <TextToSpeech text={entry.barrier} className="mt-1" />
+                            </div>
+                            <div>
+                              <p className="text-sm font-medium text-green-600 mb-1">Action:</p>
+                              <p className="text-sm">{entry.action}</p>
+                              <TextToSpeech text={entry.action} className="mt-1" />
+                            </div>
+                          </div>
+                          {entry.reflection && (
+                            <div className="mt-3 pt-3 border-t">
+                              <p className="text-sm font-medium text-muted-foreground mb-1">Reflection:</p>
+                              <p className="text-sm italic">{entry.reflection}</p>
+                              <TextToSpeech text={entry.reflection} className="mt-1" />
+                            </div>
+                          )}
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </CardContent>
+                </Card>
+              )}
+            </TabsContent>
+
             {/* Self-Care Toolkit Tab */}
             <TabsContent value="selfcare" className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 {selfCareCategories.map((category) => (
-                  <Card key={category.id}>
-                    <CardHeader>
-                      <CardTitle className="flex items-center gap-2">
-                        <div className={`w-10 h-10 rounded-lg ${category.bgColor} flex items-center justify-center`}>
-                          <category.icon className={`h-5 w-5 ${category.color}`} />
-                        </div>
-                        {category.label}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <ul className="space-y-2">
-                        {category.tips.map((tip, index) => (
-                          <li key={index} className="flex items-start gap-2 text-sm">
-                            <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                            <span>{tip}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
+                  <Collapsible 
+                    key={category.id}
+                    open={expandedCards[category.id]}
+                    onOpenChange={() => toggleCardExpansion(category.id)}
+                  >
+                    <Card className="overflow-hidden">
+                      <CollapsibleTrigger asChild>
+                        <CardHeader className="cursor-pointer hover:bg-muted/50 transition-colors">
+                          <CardTitle className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <div className={`w-10 h-10 rounded-lg ${category.bgColor} flex items-center justify-center`}>
+                                <category.icon className={`h-5 w-5 ${category.color}`} />
+                              </div>
+                              {category.label}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <TextToSpeech 
+                                text={`${category.label}. Tips: ${category.tips.join('. ')}. Examples: ${category.examples.map(e => `${e.title}: ${e.description}`).join('. ')}`} 
+                              />
+                              {expandedCards[category.id] ? (
+                                <ChevronUp className="h-5 w-5 text-muted-foreground" />
+                              ) : (
+                                <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                              )}
+                            </div>
+                          </CardTitle>
+                        </CardHeader>
+                      </CollapsibleTrigger>
+                      <CardContent className="pb-2">
+                        <ul className="space-y-2">
+                          {category.tips.map((tip, index) => (
+                            <li key={index} className="flex items-start gap-2 text-sm">
+                              <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                              <span>{tip}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </CardContent>
+                      <CollapsibleContent>
+                        <CardContent className="pt-0">
+                          <div className="border-t pt-4 mt-2">
+                            <p className="text-sm font-semibold mb-3 flex items-center gap-2">
+                              <Sparkles className="h-4 w-4 text-accent" />
+                              Practical Examples
+                            </p>
+                            <div className="space-y-3">
+                              {category.examples.map((example, index) => (
+                                <div key={index} className={`p-3 rounded-lg ${category.bgColor}`}>
+                                  <div className="flex items-center justify-between mb-1">
+                                    <p className="font-medium text-sm">{example.title}</p>
+                                    <div className="flex items-center gap-2">
+                                      <Badge variant="outline" className="text-xs">
+                                        {example.duration}
+                                      </Badge>
+                                      <TextToSpeech text={`${example.title}. ${example.description}`} />
+                                    </div>
+                                  </div>
+                                  <p className="text-sm text-muted-foreground">{example.description}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </CardContent>
+                      </CollapsibleContent>
+                    </Card>
+                  </Collapsible>
                 ))}
               </div>
 
@@ -919,26 +1383,32 @@ export default function LeaderClarityPage() {
                     <Coffee className="h-5 w-5 text-amber-600" />
                     Quick Reset Actions (5 min or less)
                   </CardTitle>
+                  <CardDescription>Click any action to see detailed instructions</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    {[
-                      { label: "Deep Breaths", desc: "5 slow breaths", icon: "🌬️" },
-                      { label: "Stretch Break", desc: "Stand & stretch", icon: "🧘" },
-                      { label: "Gratitude Pause", desc: "Name 3 good things", icon: "✨" },
-                      { label: "Walk & Talk", desc: "Brief walk outside", icon: "🚶" },
-                      { label: "Hydrate", desc: "Drink a full glass", icon: "💧" },
-                      { label: "Music Moment", desc: "1 uplifting song", icon: "🎵" },
-                      { label: "Quick Journal", desc: "Write 3 sentences", icon: "📝" },
-                      { label: "Connect", desc: "Text someone you care about", icon: "💬" },
-                    ].map((action, index) => (
-                      <Card key={index} className="cursor-pointer hover:shadow-md transition-shadow">
-                        <CardContent className="p-4 text-center">
-                          <span className="text-2xl mb-2 block">{action.icon}</span>
-                          <p className="font-medium text-sm">{action.label}</p>
-                          <p className="text-xs text-muted-foreground">{action.desc}</p>
-                        </CardContent>
-                      </Card>
+                    {quickResetActions.map((action, index) => (
+                      <Collapsible key={index} open={selectedQuickReset === index} onOpenChange={() => setSelectedQuickReset(selectedQuickReset === index ? null : index)}>
+                        <CollapsibleTrigger asChild>
+                          <Card className={`cursor-pointer transition-all ${selectedQuickReset === index ? 'ring-2 ring-primary shadow-lg' : 'hover:shadow-md'}`}>
+                            <CardContent className="p-4 text-center">
+                              <span className="text-2xl mb-2 block">{action.icon}</span>
+                              <p className="font-medium text-sm">{action.label}</p>
+                              <p className="text-xs text-muted-foreground">{action.desc}</p>
+                            </CardContent>
+                          </Card>
+                        </CollapsibleTrigger>
+                        <CollapsibleContent className="mt-2">
+                          <Card className="bg-primary/5 border-primary/20">
+                            <CardContent className="p-4">
+                              <div className="flex items-start justify-between gap-2">
+                                <p className="text-sm">{action.instruction}</p>
+                                <TextToSpeech text={action.instruction} />
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </CollapsibleContent>
+                      </Collapsible>
                     ))}
                   </div>
                 </CardContent>
