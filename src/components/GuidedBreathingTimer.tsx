@@ -44,6 +44,16 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
     complete: "Complete!",
   };
 
+  const vibrate = (pattern: number | number[]) => {
+    if ('vibrate' in navigator) {
+      try {
+        navigator.vibrate(pattern);
+      } catch (error) {
+        // Vibration not supported or failed
+      }
+    }
+  };
+
   const playTone = (frequency: number, duration: number) => {
     if (!soundEnabled) return;
     
@@ -121,10 +131,12 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
           if (currentPhase === "inhale") {
             setCurrentPhase("hold");
             playTone(440, 200);
+            vibrate(50); // Short pulse for hold
             return 0;
           } else if (currentPhase === "hold") {
             setCurrentPhase("exhale");
             playTone(392, 200);
+            vibrate(50); // Short pulse for exhale
             return 0;
           } else if (currentPhase === "exhale") {
             const newCycleCount = cycleCount + 1;
@@ -134,6 +146,7 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
               setCurrentPhase("complete");
               speakPhase("complete");
               playTone(523, 500);
+              vibrate([100, 50, 100, 50, 200]); // Celebration vibration pattern
               setIsRunning(false);
               // Celebration confetti
               confetti({
@@ -161,6 +174,7 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
             } else {
               setCurrentPhase("inhale");
               playTone(349, 200);
+              vibrate(75); // Slightly longer pulse for new cycle
             }
             return 0;
           }
