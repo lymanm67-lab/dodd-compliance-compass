@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { clearDemoData, seedDemoData } from "@/lib/demoDataSeeder";
 import { cn } from "@/lib/utils";
 import { StartDemoWalkthroughButton } from "./DemoWalkthrough";
+import { DemoDataExport } from "./DemoDataExport";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -150,6 +151,9 @@ export function DemoSettingsPanel() {
             <>
               {/* Demo Walkthrough Button */}
               <StartDemoWalkthroughButton className="w-full" />
+
+              {/* Export Demo Data Button */}
+              <DemoDataExport />
 
               {/* Refresh Demo Data Button */}
               <Button
