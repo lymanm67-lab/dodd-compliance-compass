@@ -38,6 +38,9 @@ import ResetPassword from "./pages/ResetPassword";
 
 // Legal pages
 import { TermsPage, PrivacyPage, DisclaimerPage } from "./pages/LegalPages";
+import IPDocumentationPage from "./pages/IPDocumentationPage";
+import TrademarkTrackingPage from "./pages/TrademarkTrackingPage";
+import { TrademarkSplashScreen } from "./components/TrademarkSplashScreen";
 
 // Legacy/Other pages
 import HomePage from "./pages/HomePage";
@@ -97,6 +100,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <TrademarkSplashScreen />
       <BrowserRouter>
         <AuthProvider>
           <SubscriptionProvider>
@@ -177,6 +181,8 @@ const App = () => (
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/disclaimer" element={<DisclaimerPage />} />
+              <Route path="/ip-documentation" element={<IPDocumentationPage />} />
+              <Route path="/trademark-tracking" element={<TrademarkTrackingPage />} />
               
               {/* Legacy redirects for backwards compatibility */}
               <Route path="/dashboard" element={<Navigate to="/" replace />} />

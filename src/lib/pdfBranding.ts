@@ -24,6 +24,15 @@ export const PDF_BRANDING = {
   trademarkNotice: "Compliance Compass App™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks of Focused Driven Compliance Advisors, LLC.",
   copyrightNotice: `© ${new Date().getFullYear()} Focused Driven Compliance Advisors, LLC. All rights reserved.`,
   proprietaryNotice: "This application contains proprietary methodologies and intellectual property protected under applicable laws. Unauthorized reproduction, distribution, or use is strictly prohibited.",
+  // Watermark settings
+  watermark: {
+    text: "PROPRIETARY & CONFIDENTIAL",
+    subtext: "© Focused Driven Compliance Advisors, LLC",
+    opacity: 0.08,
+    rotation: -30,
+    fontSize: "48px",
+    color: "#1e3a5f",
+  },
 };
 
 export const getPDFHeader = (title: string, subtitle?: string) => `

@@ -374,6 +374,31 @@ export default function LeaderClarityPage() {
     Trust: "",
   });
 
+  // Demo data for I CAN'T
+  const demoIcantResponses: Record<string, string> = {
+    Inaction: "I've been avoiding updating our medication administration documentation system. It's been on my to-do list for 3 months, but I keep putting it off because it feels overwhelming.",
+    Cost: "I'm worried that implementing a new documentation system will cost too much staff training time. We're already stretched thin, and I can't afford to pull people away from direct care.",
+    Authority: "I feel like I need board approval to make major system changes, even though this falls within my operational scope. I keep waiting for the next board meeting instead of acting.",
+    Need: "I need a clear step-by-step implementation plan and someone who has done this before to guide us. We don't have internal IT expertise for this kind of change.",
+    Trust: "I don't trust that my team will embrace the change. Past attempts at new systems have been met with resistance, and I'm not confident I can get buy-in this time.",
+  };
+
+  const loadDemoIcantData = () => {
+    setIcantResponses(demoIcantResponses);
+    toast({ title: "Demo Data Loaded", description: "Sample I CAN'T responses have been added." });
+  };
+
+  const clearIcantData = () => {
+    setIcantResponses({
+      Inaction: "",
+      Cost: "",
+      Authority: "",
+      Need: "",
+      Trust: "",
+    });
+    toast({ title: "Data Cleared", description: "I CAN'T responses have been cleared." });
+  };
+
   // Monthly Goals state
   interface MonthlyGoal {
     id: string;
@@ -1079,11 +1104,20 @@ export default function LeaderClarityPage() {
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center">
                       <Shield className="h-6 w-6 text-white" />
                     </div>
-                    <div>
+                    <div className="flex-1">
                       <span className="text-xl">{icantFramework.title}</span>
                       <p className="text-sm font-normal text-muted-foreground mt-1">
                         {icantFramework.description}
                       </p>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" onClick={loadDemoIcantData} className="text-xs">
+                        <Sparkles className="h-3 w-3 mr-1" />
+                        Load Demo Data
+                      </Button>
+                      <Button variant="ghost" size="sm" onClick={clearIcantData} className="text-xs text-muted-foreground">
+                        Clear
+                      </Button>
                     </div>
                   </CardTitle>
                 </CardHeader>

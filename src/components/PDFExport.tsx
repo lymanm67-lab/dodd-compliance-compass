@@ -64,6 +64,27 @@ function generatePrintableContent(
     red: '#ef4444',
   };
 
+  // Watermark styles
+  const watermarkStyles = `
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(${PDF_BRANDING.watermark.rotation}deg);
+      font-size: ${PDF_BRANDING.watermark.fontSize};
+      color: ${PDF_BRANDING.watermark.color};
+      opacity: ${PDF_BRANDING.watermark.opacity};
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: -1;
+    }
+    .watermark-subtext {
+      font-size: 24px;
+      display: block;
+      text-align: center;
+    }
+  `;
+
   const domainSections = domains.map(domain => {
     const status = results[domain.id];
     const recommendation = getRecommendation(domain.id, status);
@@ -116,6 +137,7 @@ function generatePrintableContent(
           color: #333;
           line-height: 1.6;
         }
+        ${watermarkStyles}
         ${getPDFHeaderStyles()}
         .meta { 
           color: #666; 
@@ -170,6 +192,10 @@ function generatePrintableContent(
       </style>
     </head>
     <body>
+      <div class="watermark">
+        ${PDF_BRANDING.watermark.text}
+        <span class="watermark-subtext">${PDF_BRANDING.watermark.subtext}</span>
+      </div>
       ${getPDFHeader("Compliance Snapshot Results", agencyName || "Your Agency")}
       
       <div class="meta">
@@ -205,6 +231,7 @@ function generatePrintableContent(
 
       ${getPDFFooter()}
       <p style="text-align: center; color: #666; font-size: 11px; margin-top: 10px;">This assessment is for informational purposes. Always consult with compliance professionals for specific guidance.</p>
+      <p style="text-align: center; color: #999; font-size: 9px; margin-top: 5px;">${PDF_BRANDING.trademarkNotice}</p>
     </body>
     </html>
   `;
