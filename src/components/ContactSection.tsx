@@ -188,7 +188,7 @@ export function ContactSection() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Phone className="h-4 w-4" />
-                    <span>833-233-2777</span>
+                    <span>330-305-2639</span>
                   </div>
                 </div>
               </CardContent>
