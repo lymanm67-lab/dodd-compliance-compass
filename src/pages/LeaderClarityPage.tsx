@@ -2190,10 +2190,13 @@ export default function LeaderClarityPage() {
                               {/* Parasympathetic Nervous System Education for Deep Breaths */}
                               {'scienceNote' in action && action.scienceNote && (
                                 <div className="mt-4 p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-                                  <h4 className="font-semibold text-sm text-blue-700 dark:text-blue-300 mb-2 flex items-center gap-2">
-                                    <Brain className="h-4 w-4" />
-                                    {action.scienceNote.title}
-                                  </h4>
+                                  <div className="flex items-start justify-between gap-2 mb-2">
+                                    <h4 className="font-semibold text-sm text-blue-700 dark:text-blue-300 flex items-center gap-2">
+                                      <Brain className="h-4 w-4" />
+                                      {action.scienceNote.title}
+                                    </h4>
+                                    <TextToSpeech text={action.scienceNote.content} />
+                                  </div>
                                   <p className="text-sm text-muted-foreground leading-relaxed">
                                     {action.scienceNote.content}
                                   </p>
@@ -2207,7 +2210,6 @@ export default function LeaderClarityPage() {
                                       <p className="font-semibold text-sm">5 cycles</p>
                                     </div>
                                   </div>
-                                  <TextToSpeech text={action.scienceNote.content} className="mt-2" />
                                 </div>
                               )}
                             </CardContent>
