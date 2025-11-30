@@ -11,6 +11,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 import {
   Users,
@@ -196,23 +197,19 @@ export function ServiceScenario({ service, onAddToCalculator, onEvaluate }: Serv
   
   const estimatedRevenue = calculateRevenue();
   
-  const handleOpenDialog = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    e.preventDefault();
-    setOpen(true);
-  };
-  
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <Button 
-        variant="ghost" 
-        size="sm" 
-        className="gap-1"
-        onClick={handleOpenDialog}
-      >
-        <PlayCircle className="h-4 w-4" />
-        View Scenario
-      </Button>
+      <DialogTrigger asChild>
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          className="gap-1"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <PlayCircle className="h-4 w-4" />
+          View Scenario
+        </Button>
+      </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
