@@ -25,6 +25,8 @@ import { StartInteractiveDemoButton } from "./InteractiveDemoOnboarding";
 import { DemoScenarioComparison } from "./DemoScenarioComparison";
 import { DemoAutoEnableSettings } from "./DemoAutoEnable";
 import { DemoAnalyticsDashboard } from "./DemoAnalyticsDashboard";
+import { DemoPresets } from "./DemoPresets";
+import { DemoHighlightsReel } from "./DemoHighlightsReel";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -167,6 +169,9 @@ export function DemoSettingsPanel() {
               {/* Demo Walkthrough Button */}
               <StartDemoWalkthroughButton className="w-full" />
 
+              {/* Feature Highlights Reel */}
+              <DemoHighlightsReel className="w-full" />
+
               {/* Share Demo Link */}
               <DemoShareDialog className="w-full" />
 
@@ -175,6 +180,13 @@ export function DemoSettingsPanel() {
 
               {/* Demo Analytics */}
               <DemoAnalyticsDashboard className="w-full" />
+
+              {/* Demo Presets */}
+              <DemoPresets 
+                className="w-full"
+                currentScenario={scenario}
+                onApplyPreset={setScenario}
+              />
 
               {/* Demo Scenarios */}
               <DemoScenarios

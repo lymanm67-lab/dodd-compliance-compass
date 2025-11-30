@@ -4,6 +4,7 @@ import { FlaskConical, X, Share2, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DemoSettingsPanel } from "./DemoSettingsPanel";
 import { useDemoScenarioState } from "./DemoSettingsPanel";
+import { DemoProgressBadge } from "./DemoProgressBadge";
 import { toast } from "sonner";
 
 export function DemoModeBanner() {
@@ -39,6 +40,7 @@ export function DemoModeBanner() {
         <span>
           <strong>Demo Mode Active</strong> — Viewing sample data
         </span>
+        <DemoProgressBadge className="bg-amber-600/20 border-amber-700/30" />
         <DemoSettingsPanel />
         <Button
           variant="ghost"
