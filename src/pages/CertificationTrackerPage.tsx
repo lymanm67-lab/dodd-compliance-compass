@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Switch } from "@/components/ui/switch";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StaffList } from "@/components/certifications/StaffList";
@@ -23,7 +24,9 @@ import {
   LayoutDashboard,
   Users,
   Award,
-  ArrowLeft
+  ArrowLeft,
+  FlaskConical,
+  Sparkles,
 } from "lucide-react";
 import { format, differenceInDays, isPast } from "date-fns";
 
@@ -61,10 +64,11 @@ interface Certification {
 export default function CertificationTrackerPage() {
   const navigate = useNavigate();
   const { user, loading: authLoading, signOut } = useAgencyAuth();
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
   const { settings } = useDemoSettings();
   
   const [loading, setLoading] = useState(true);
+  const [showDemoGlow, setShowDemoGlow] = useState(false);
   const [realStaff, setRealStaff] = useState<StaffMember[]>([]);
   const [realCertificationTypes, setRealCertificationTypes] = useState<CertificationType[]>([]);
   const [realCertifications, setRealCertifications] = useState<Certification[]>([]);
@@ -75,6 +79,16 @@ export default function CertificationTrackerPage() {
   const [showAddCert, setShowAddCert] = useState(false);
   const [editingCert, setEditingCert] = useState<Certification | null>(null);
   const [preselectedCertType, setPreselectedCertType] = useState<string | undefined>();
+
+  const handleDemoToggle = (enabled: boolean) => {
+    if (enabled) {
+      enableDemoMode();
+      setShowDemoGlow(true);
+      setTimeout(() => setShowDemoGlow(false), 3000);
+    } else {
+      disableDemoMode();
+    }
+  };
 
   // Use demo data when in demo mode and showCertifications is enabled
   const staff = useMemo(() => {
@@ -381,11 +395,46 @@ export default function CertificationTrackerPage() {
   if (!user && !isDemoMode) return null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
       <Header />
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-7xl">
+          {/* Demo Mode Toggle */}
+          <div className={`mb-6 p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 ${
+            isDemoMode 
+              ? showDemoGlow 
+                ? 'bg-gold/20 border-gold shadow-[0_0_30px_hsl(var(--gold-400)/0.4)] animate-pulse' 
+                : 'bg-gold/10 border-gold/30'
+              : 'bg-muted/30 border-border'
+          }`}>
+            <div className="flex items-center gap-2">
+              {isDemoMode ? (
+                <>
+                  <Sparkles className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
+                  <span className="text-sm font-medium text-gold">
+                    {showDemoGlow ? 'Loading demo data...' : 'Demo Mode - Sample certifications loaded'}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <FlaskConical className="h-5 w-5 text-muted-foreground" />
+                  <span className="text-sm text-muted-foreground">
+                    Enable demo mode to see sample staff certifications
+                  </span>
+                </>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground">Demo</span>
+              <Switch 
+                checked={isDemoMode} 
+                onCheckedChange={handleDemoToggle}
+                className="data-[state=checked]:bg-gold"
+              />
+            </div>
+          </div>
+
           {/* Demo Data Indicator */}
           <DemoDataIndicator 
             show={isDemoMode && settings.showCertifications && realCertifications.length === 0} 
