@@ -15,9 +15,9 @@ import {
 } from "@/components/ui/select";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { useDemo } from "@/contexts/DemoContext";
+import { useDemo, demoDecisionEvaluations } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
-import { demoIdeaEvaluations } from "@/lib/demoDataSeeder";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import {
   IdeaInput,
   IdeaEvaluationResult,
@@ -39,6 +39,7 @@ import {
   Users,
   FileText,
   DollarSign,
+  History,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
@@ -56,10 +57,12 @@ export default function DecisionsPage() {
   const [storedEvaluations, setSavedEvaluations] = useLocalStorage<IdeaEvaluationResult[]>("ideaEvaluations", []);
   
   // Use demo data when demo mode is active and no stored data
-  const savedEvaluations = isDemoMode && settings.showAnalytics && storedEvaluations.length === 0 ? demoIdeaEvaluations : storedEvaluations;
+  const shouldUseDemoData = isDemoMode && storedEvaluations.length === 0;
+  const savedEvaluations = shouldUseDemoData ? demoDecisionEvaluations : storedEvaluations;
   
   const [step, setStep] = useState(1);
   const [result, setResult] = useState<IdeaEvaluationResult | null>(null);
+  const [showHistory, setShowHistory] = useState(false);
   
   const [formData, setFormData] = useState<Partial<IdeaInput>>({
     name: "",
@@ -214,6 +217,53 @@ export default function DecisionsPage() {
     <Layout>
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-3xl">
+          {/* Demo Data Indicator */}
+          <DemoDataIndicator 
+            show={shouldUseDemoData} 
+            label="Viewing sample decision evaluations" 
+            className="mb-6"
+          />
+          
+          {/* Previous Evaluations Quick Access */}
+          {savedEvaluations.length > 0 && step < 4 && (
+            <Card className="mb-6 border-muted">
+              <CardContent className="py-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <History className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm text-muted-foreground">
+                      {savedEvaluations.length} previous evaluation{savedEvaluations.length !== 1 ? 's' : ''}
+                    </span>
+                  </div>
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    onClick={() => setShowHistory(!showHistory)}
+                  >
+                    {showHistory ? 'Hide' : 'View'} History
+                  </Button>
+                </div>
+                {showHistory && (
+                  <div className="mt-3 space-y-2 max-h-48 overflow-y-auto">
+                    {savedEvaluations.map((eval_item, idx) => {
+                      const config = getStatusConfig(eval_item.overallColor);
+                      return (
+                        <div key={eval_item.ideaId || idx} className="flex items-center gap-3 p-2 rounded-lg bg-muted/50">
+                          <config.icon className={cn("h-4 w-4", config.color)} />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium truncate">{(eval_item as any).name || `Decision ${idx + 1}`}</p>
+                            <p className="text-xs text-muted-foreground">{(eval_item as any).serviceType || 'Evaluation'}</p>
+                          </div>
+                          <Badge variant="outline" className={cn("text-xs", config.color)}>{config.label}</Badge>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          )}
+          
           {step < 4 && (
             <>
               {/* Header */}
