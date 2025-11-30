@@ -42,7 +42,10 @@ import {
   Brain,
   Save,
   FolderOpen,
-  Sparkles
+  Sparkles,
+  Home,
+  ChevronRight,
+  Pencil
 } from "lucide-react";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TextToSpeech } from "@/components/TextToSpeech";
@@ -341,9 +344,48 @@ export default function IdeaEvaluatorPage() {
     }
   };
 
+  // Edit mode handler - keeps form data but returns to step 1
+  const handleEditEvaluation = () => {
+    setStep(1);
+    setResult(null);
+    setIsSaved(false);
+    toast.info("Edit your answers and re-evaluate");
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+      
+      {/* Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumb" className="bg-muted/30 border-b border-border">
+        <div className="container px-4 py-2">
+          <ol className="flex items-center flex-wrap gap-1 text-sm">
+            <li className="flex items-center">
+              <Link
+                to="/"
+                className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md hover:bg-muted"
+              >
+                <Home className="h-3.5 w-3.5" />
+                <span>Home</span>
+              </Link>
+            </li>
+            <ChevronRight className="h-4 w-4 text-muted-foreground mx-1 flex-shrink-0" />
+            <li className="flex items-center">
+              <span className="flex items-center gap-1.5 text-muted-foreground px-2 py-1">
+                <Target className="h-3.5 w-3.5" />
+                <span>Prepare</span>
+              </span>
+            </li>
+            <ChevronRight className="h-4 w-4 text-muted-foreground mx-1 flex-shrink-0" />
+            <li className="flex items-center">
+              <span className="flex items-center gap-1.5 font-medium text-foreground px-2 py-1 rounded-md bg-primary/10">
+                <Lightbulb className="h-3.5 w-3.5 text-primary" />
+                <span>Idea Evaluator</span>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </nav>
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-3xl">
@@ -650,15 +692,25 @@ export default function IdeaEvaluatorPage() {
           {step === 3 && result && (
             <div className="space-y-8 animate-fade-up">
               {/* Navigation - Start New Evaluation */}
-              <div className="flex items-center justify-between">
-                <Button 
-                  variant="outline" 
-                  onClick={handleReset}
-                  className="gap-2"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  Start New Evaluation
-                </Button>
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <div className="flex items-center gap-2">
+                  <Button 
+                    variant="outline" 
+                    onClick={handleReset}
+                    className="gap-2"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    Start New Evaluation
+                  </Button>
+                  <Button 
+                    variant="secondary" 
+                    onClick={handleEditEvaluation}
+                    className="gap-2"
+                  >
+                    <Pencil className="h-4 w-4" />
+                    Edit & Re-evaluate
+                  </Button>
+                </div>
                 {user && (
                   <Button variant="ghost" size="sm" asChild>
                     <Link to="/saved-ideas" className="gap-2">
