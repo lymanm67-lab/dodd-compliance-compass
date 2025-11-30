@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useDemo } from "@/contexts/DemoContext";
-import { FlaskConical, X, Share2, Check } from "lucide-react";
+import { FlaskConical, X, Share2, Check, Map } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DemoSettingsPanel } from "./DemoSettingsPanel";
 import { useDemoScenarioState } from "./DemoSettingsPanel";
 import { DemoProgressBadge } from "./DemoProgressBadge";
+import { DemoProgressTracker } from "./DemoProgressTracker";
 import { DemoAchievements } from "./DemoAchievements";
 import { useShowShortcutHints } from "./ShortcutHint";
 import { toast } from "sonner";
@@ -43,6 +44,7 @@ export function DemoModeBanner() {
         <span>
           <strong>Demo Mode Active</strong> — Viewing sample data
         </span>
+        <DemoProgressTracker className="h-6 px-2 bg-amber-600/20 border-amber-700/30 hover:bg-amber-600/40 text-amber-950" />
         <DemoProgressBadge className="bg-amber-600/20 border-amber-700/30" />
         <DemoAchievements triggerVariant="compact" className="bg-amber-600/20 border-amber-700/30 hover:bg-amber-600/40" />
         <DemoSettingsPanel />

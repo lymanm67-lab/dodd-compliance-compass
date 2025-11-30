@@ -30,6 +30,7 @@ import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { useDemo, demoAgencyStartupProgress } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 
 interface Module {
   id: string;
@@ -403,6 +404,13 @@ export default function AgencyStartupPage() {
   return (
     <Layout>
       <div className="container py-8 space-y-8">
+        {/* Demo Data Indicator */}
+        <DemoDataIndicator 
+          show={isDemoMode && settings.showAgencyStartup && progress.length === 0} 
+          label="Viewing sample agency startup progress" 
+          className="mb-0"
+        />
+        
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
