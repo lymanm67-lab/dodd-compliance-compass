@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +24,8 @@ import {
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { useIWillCommitments, IWillCommitment } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import {
   Target,
   Heart,
@@ -56,14 +58,68 @@ interface IWillTrackerProps {
 
 export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
   const { user } = useAuth();
+  const { isDemoMode, demoData } = useDemo();
+  const { settings } = useDemoSettings();
   const {
-    activeCommitments,
-    completedCommitments,
+    activeCommitments: realActiveCommitments,
+    completedCommitments: realCompletedCommitments,
     loading,
     createCommitment,
     updateProgress,
     deleteCommitment,
   } = useIWillCommitments();
+
+  // Use demo data when in demo mode and showCommitments is enabled
+  const { activeCommitments, completedCommitments } = useMemo(() => {
+    if (isDemoMode && settings.showCommitments && demoData.commitments.length > 0) {
+      const demoActive = demoData.commitments
+        .filter(c => c.status === "active")
+        .map(c => ({
+          id: c.id,
+          user_id: "demo-user",
+          intent: c.intent,
+          why: c.why,
+          implement: c.implement,
+          learn: c.learn,
+          launch: c.launch,
+          progress: c.progress,
+          status: c.status,
+          target_date: c.target_date,
+          created_at: c.created_at,
+          updated_at: c.created_at,
+          reminder_frequency: "weekly",
+          last_reminder_sent: null,
+        })) as IWillCommitment[];
+      
+      const demoCompleted = demoData.commitments
+        .filter(c => c.status === "completed")
+        .map(c => ({
+          id: c.id,
+          user_id: "demo-user",
+          intent: c.intent,
+          why: c.why,
+          implement: c.implement,
+          learn: c.learn,
+          launch: c.launch,
+          progress: c.progress,
+          status: c.status,
+          target_date: c.target_date,
+          created_at: c.created_at,
+          updated_at: c.created_at,
+          reminder_frequency: "weekly",
+          last_reminder_sent: null,
+        })) as IWillCommitment[];
+      
+      return {
+        activeCommitments: realActiveCommitments.length > 0 ? realActiveCommitments : demoActive,
+        completedCommitments: realCompletedCommitments.length > 0 ? realCompletedCommitments : demoCompleted,
+      };
+    }
+    return {
+      activeCommitments: realActiveCommitments,
+      completedCommitments: realCompletedCommitments,
+    };
+  }, [isDemoMode, settings.showCommitments, demoData.commitments, realActiveCommitments, realCompletedCommitments]);
 
   const [showNewCommitment, setShowNewCommitment] = useState(false);
   const [formData, setFormData] = useState<Record<string, string>>({

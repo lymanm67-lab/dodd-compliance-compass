@@ -13,6 +13,8 @@ import { CertificationDashboard } from "@/components/certifications/Certificatio
 import { useAgencyAuth } from "@/hooks/useAgencyAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useDemo, demoCertificationTypes, demoStaffCertifications, demoStaffMembers } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { 
   Loader2, 
   Shield, 
@@ -58,11 +60,13 @@ interface Certification {
 export default function CertificationTrackerPage() {
   const navigate = useNavigate();
   const { user, loading: authLoading, signOut } = useAgencyAuth();
+  const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
   
   const [loading, setLoading] = useState(true);
-  const [staff, setStaff] = useState<StaffMember[]>([]);
-  const [certificationTypes, setCertificationTypes] = useState<CertificationType[]>([]);
-  const [certifications, setCertifications] = useState<Certification[]>([]);
+  const [realStaff, setRealStaff] = useState<StaffMember[]>([]);
+  const [realCertificationTypes, setRealCertificationTypes] = useState<CertificationType[]>([]);
+  const [realCertifications, setRealCertifications] = useState<Certification[]>([]);
   const [selectedStaff, setSelectedStaff] = useState<StaffMember | null>(null);
   
   const [showAddStaff, setShowAddStaff] = useState(false);
@@ -71,17 +75,52 @@ export default function CertificationTrackerPage() {
   const [editingCert, setEditingCert] = useState<Certification | null>(null);
   const [preselectedCertType, setPreselectedCertType] = useState<string | undefined>();
 
+  // Use demo data when in demo mode and showCertifications is enabled
+  const staff = useMemo(() => {
+    if (isDemoMode && settings.showCertifications && realStaff.length === 0) {
+      return demoStaffMembers.map(s => ({
+        id: s.id,
+        user_id: "demo-user",
+        first_name: s.name.split(" ")[0],
+        last_name: s.name.split(" ").slice(1).join(" "),
+        email: `${s.name.toLowerCase().replace(" ", ".")}@agency.com`,
+        phone: null,
+        position: s.role,
+        hire_date: s.hireDate,
+        status: "active",
+        notes: null,
+      })) as StaffMember[];
+    }
+    return realStaff;
+  }, [isDemoMode, settings.showCertifications, realStaff]);
+
+  const certificationTypes = useMemo(() => {
+    if (isDemoMode && settings.showCertifications && realCertificationTypes.length === 0) {
+      return demoCertificationTypes as CertificationType[];
+    }
+    return realCertificationTypes;
+  }, [isDemoMode, settings.showCertifications, realCertificationTypes]);
+
+  const certifications = useMemo(() => {
+    if (isDemoMode && settings.showCertifications && realCertifications.length === 0) {
+      return demoStaffCertifications as Certification[];
+    }
+    return realCertifications;
+  }, [isDemoMode, settings.showCertifications, realCertifications]);
+
   useEffect(() => {
-    if (!authLoading && !user) {
+    if (!authLoading && !user && !isDemoMode) {
       navigate("/agency-auth");
     }
-  }, [user, authLoading, navigate]);
+  }, [user, authLoading, navigate, isDemoMode]);
 
   useEffect(() => {
     if (user) {
       fetchData();
+    } else if (isDemoMode) {
+      setLoading(false);
     }
-  }, [user]);
+  }, [user, isDemoMode]);
 
   const fetchData = async () => {
     setLoading(true);
@@ -96,9 +135,9 @@ export default function CertificationTrackerPage() {
       if (typesRes.error) throw typesRes.error;
       if (certsRes.error) throw certsRes.error;
 
-      setStaff(staffRes.data || []);
-      setCertificationTypes(typesRes.data || []);
-      setCertifications(certsRes.data || []);
+      setRealStaff(staffRes.data || []);
+      setRealCertificationTypes(typesRes.data || []);
+      setRealCertifications(certsRes.data || []);
     } catch (err) {
       console.error("Error fetching data:", err);
       toast.error("Failed to load data");
@@ -338,7 +377,7 @@ export default function CertificationTrackerPage() {
     );
   }
 
-  if (!user) return null;
+  if (!user && !isDemoMode) return null;
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -358,11 +397,13 @@ export default function CertificationTrackerPage() {
               </p>
             </div>
             <div className="flex items-center gap-3 mt-4 md:mt-0">
-              <span className="text-sm text-muted-foreground">{user.email}</span>
-              <Button variant="outline" size="sm" onClick={handleSignOut}>
-                <LogOut className="h-4 w-4 mr-2" />
-                Sign Out
-              </Button>
+              <span className="text-sm text-muted-foreground">{user?.email || (isDemoMode ? "Demo Mode" : "")}</span>
+              {user && (
+                <Button variant="outline" size="sm" onClick={handleSignOut}>
+                  <LogOut className="h-4 w-4 mr-2" />
+                  Sign Out
+                </Button>
+              )}
             </div>
           </div>
 
