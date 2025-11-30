@@ -307,4 +307,39 @@
     animation: fade-up 0.4s ease-out forwards;
     opacity: 0;
   }
+
+  /* Demo mode glow animation */
+  @keyframes demo-glow {
+    0%, 100% {
+      box-shadow: 0 0 10px hsl(var(--gold-400) / 0.3), 0 0 20px hsl(var(--gold-400) / 0.2);
+    }
+    50% {
+      box-shadow: 0 0 25px hsl(var(--gold-400) / 0.5), 0 0 50px hsl(var(--gold-400) / 0.3);
+    }
+  }
+
+  .animate-demo-glow {
+    animation: demo-glow 1.5s ease-in-out 3;
+    border-color: hsl(var(--gold-400)) !important;
+  }
+
+  /* Demo data loaded pulse */
+  @keyframes demo-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.02);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .animate-demo-pulse {
+    animation: demo-pulse 0.6s ease-in-out;
+  }
 }
