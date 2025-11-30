@@ -23,6 +23,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDemo, demoStaffMembers, demoTrainingStatuses } from "@/contexts/DemoContext";
 import { CustomStaffManager } from "@/components/CustomStaffManager";
 import {
   StaffMember,
@@ -44,13 +45,20 @@ import { cn } from "@/lib/utils";
 import { format, addMonths, parseISO, differenceInDays, isPast } from "date-fns";
 
 export default function TrainingPage() {
-  const [staff, setStaff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
-  const [trainingStatuses, setTrainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
+  const [storedStaff, setStoredStaff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
+  const [storedTrainingStatuses, setStoredTrainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
+  const { isDemoMode } = useDemo();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStaff, setSelectedStaff] = useState<StaffMember | null>(null);
   const [showAddTraining, setShowAddTraining] = useState(false);
   const [selectedTraining, setSelectedTraining] = useState("");
   const [completedDate, setCompletedDate] = useState<Date | undefined>();
+  
+  // Use demo data if in demo mode and no stored data
+  const staff = isDemoMode && storedStaff.length === sampleStaff.length ? (demoStaffMembers as StaffMember[]) : storedStaff;
+  const setStaff = setStoredStaff;
+  const trainingStatuses = isDemoMode && storedTrainingStatuses.length === 0 ? demoTrainingStatuses : storedTrainingStatuses;
+  const setTrainingStatuses = setStoredTrainingStatuses;
 
   const getTrainingStatus = (staffId: string, trainingId: string) => {
     const status = trainingStatuses.find(
