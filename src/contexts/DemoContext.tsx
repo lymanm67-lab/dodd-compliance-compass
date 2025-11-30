@@ -214,19 +214,39 @@ export const demoDocuments = [
   { id: "doc-10", title: "Incident Report Template", category: "other" as const, fileName: "incident-report-template.docx", fileSize: 45000, description: "Standard incident reporting form template", createdAt: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000).toISOString() },
 ];
 
-// Demo training statuses
+// Demo training statuses - comprehensive coverage for all staff
 export const demoTrainingStatuses = [
+  // Staff 1 - Sarah Johnson (Team Lead) - mostly current
   { staffId: "staff-1", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
   { staffId: "staff-1", trainingId: "med-admin", completedOn: new Date(Date.now() - 300 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 65 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
   { staffId: "staff-1", trainingId: "rights-dignity", completedOn: new Date(Date.now() - 200 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 165 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-1", trainingId: "dsp-core", completedOn: new Date(Date.now() - 100 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 265 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  // Staff 2 - Mike Williams (DSP) - one expiring soon
   { staffId: "staff-2", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 700 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
   { staffId: "staff-2", trainingId: "rights-dignity", completedOn: new Date(Date.now() - 100 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 265 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-2", trainingId: "dsp-core", completedOn: new Date(Date.now() - 150 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 215 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  // Staff 3 - Emma Davis (DSP) - med admin expiring soon
   { staffId: "staff-3", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 500 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 230 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
   { staffId: "staff-3", trainingId: "med-admin", completedOn: new Date(Date.now() - 320 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-3", trainingId: "rights-dignity", completedOn: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 275 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-3", trainingId: "dsp-core", completedOn: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 245 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  // Staff 4 - James Wilson (DSP) - has EXPIRED first aid
   { staffId: "staff-4", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 400 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-4", trainingId: "rights-dignity", completedOn: new Date(Date.now() - 200 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 165 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-4", trainingId: "dsp-core", completedOn: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 185 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  // Staff 5 - Maria Garcia (Supervisor) - all current
   { staffId: "staff-5", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 600 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 130 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
   { staffId: "staff-5", trainingId: "med-admin", completedOn: new Date(Date.now() - 250 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 115 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
   { staffId: "staff-5", trainingId: "rights-dignity", completedOn: new Date(Date.now() - 150 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 215 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-5", trainingId: "dsp-core", completedOn: new Date(Date.now() - 80 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 285 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  // Staff 6 - Robert Taylor (DSP) - newer employee, some missing
+  { staffId: "staff-6", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 305 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-6", trainingId: "dsp-core", completedOn: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 320 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  // Staff 7 - Lisa Brown (DSP) - good standing
+  { staffId: "staff-7", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 300 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 430 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-7", trainingId: "med-admin", completedOn: new Date(Date.now() - 200 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 165 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-7", trainingId: "rights-dignity", completedOn: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 185 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-7", trainingId: "dsp-core", completedOn: new Date(Date.now() - 250 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 115 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
 ];
 
 // Demo staff members for Training page
@@ -387,6 +407,47 @@ const demoData: DemoData = {
       event_type: "drill",
       event_date: new Date(Date.now() + 25 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       status: "upcoming",
+    },
+    // Completed events (past)
+    {
+      id: "event-13",
+      title: "Fire Drill - All Locations",
+      description: "Monthly fire drill completed successfully at all sites",
+      event_type: "drill",
+      event_date: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "completed",
+    },
+    {
+      id: "event-14",
+      title: "DSP Core Training - New Hires",
+      description: "Completed orientation and core competency training for 3 new staff",
+      event_type: "certification",
+      event_date: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "completed",
+    },
+    {
+      id: "event-15",
+      title: "ISP Team Meeting - Individual A",
+      description: "Annual ISP review and goal setting meeting",
+      event_type: "review",
+      event_date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "completed",
+    },
+    {
+      id: "event-16",
+      title: "Staff Meeting",
+      description: "Monthly all-staff meeting - policy updates discussed",
+      event_type: "other",
+      event_date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "completed",
+    },
+    {
+      id: "event-17",
+      title: "Quarterly Documentation Audit",
+      description: "Internal audit of ISP documentation completed - 2 findings addressed",
+      event_type: "review",
+      event_date: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "completed",
     },
   ],
   partners: [
