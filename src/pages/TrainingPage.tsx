@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +27,7 @@ import { useDemo, demoStaffMembers, demoTrainingStatuses } from "@/contexts/Demo
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { CustomStaffManager } from "@/components/CustomStaffManager";
+import { toast } from "sonner";
 import {
   StaffMember,
   StaffTrainingStatus,
@@ -56,12 +57,24 @@ export default function TrainingPage() {
   const [showAddTraining, setShowAddTraining] = useState(false);
   const [selectedTraining, setSelectedTraining] = useState("");
   const [completedDate, setCompletedDate] = useState<Date | undefined>();
+  const [showDemoGlow, setShowDemoGlow] = useState(false);
   
   // Use demo data if in demo mode and no stored data
-  const staff = isDemoMode && settings.showTraining && storedStaff.length === sampleStaff.length ? (demoStaffMembers as StaffMember[]) : storedStaff;
+  const shouldShowDemoData = isDemoMode && settings.showTraining && storedTrainingStatuses.length === 0;
+  const staff = shouldShowDemoData ? (demoStaffMembers as StaffMember[]) : storedStaff;
   const setStaff = setStoredStaff;
-  const trainingStatuses = isDemoMode && settings.showTraining && storedTrainingStatuses.length === 0 ? demoTrainingStatuses : storedTrainingStatuses;
+  const trainingStatuses = shouldShowDemoData ? demoTrainingStatuses : storedTrainingStatuses;
   const setTrainingStatuses = setStoredTrainingStatuses;
+
+  // Show glow effect when demo data loads
+  useEffect(() => {
+    if (shouldShowDemoData && !showDemoGlow) {
+      setShowDemoGlow(true);
+      toast.info("Demo data loaded", { description: "Viewing sample training data" });
+      const timer = setTimeout(() => setShowDemoGlow(false), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [shouldShowDemoData]);
 
   const getTrainingStatus = (staffId: string, trainingId: string) => {
     const status = trainingStatuses.find(
@@ -162,9 +175,10 @@ export default function TrainingPage() {
         <div className="container mx-auto max-w-6xl">
           {/* Demo Data Indicator */}
           <DemoDataIndicator 
-            show={isDemoMode && settings.showTraining && storedTrainingStatuses.length === 0} 
+            show={shouldShowDemoData} 
             label="Viewing sample training data" 
             className="mb-4"
+            showGlow={showDemoGlow}
           />
           
           {/* Header */}

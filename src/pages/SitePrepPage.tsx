@@ -18,6 +18,7 @@ import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
 import { useDemo, demoSitePrepProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { toast } from "sonner";
 import {
   SitePrepItemState,
   SitePrepStatus,
@@ -71,6 +72,7 @@ type StatusFilter = "all" | "done" | "in_progress" | "not_started";
 export default function SitePrepPage() {
   const { isDemoMode } = useDemo();
   const { settings } = useDemoSettings();
+  const [showDemoGlow, setShowDemoGlow] = useState(false);
   
   const {
     itemStates: realItemStates,
@@ -99,6 +101,16 @@ export default function SitePrepPage() {
 
   // Check if we should use demo data
   const shouldUseDemoData = isDemoMode && settings.showSitePrep && realItemStates.length === 0;
+
+  // Show glow effect when demo data loads
+  useEffect(() => {
+    if (shouldUseDemoData && !showDemoGlow) {
+      setShowDemoGlow(true);
+      toast.info("Demo data loaded", { description: "Viewing sample site prep progress" });
+      const timer = setTimeout(() => setShowDemoGlow(false), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [shouldUseDemoData]);
   
   // Create demo item states
   const demoItemStates: SitePrepItemState[] = useMemo(() => {
@@ -226,6 +238,7 @@ export default function SitePrepPage() {
               show={true} 
               label="Viewing sample site prep progress" 
               className="mb-4"
+              showGlow={showDemoGlow}
             />
           )}
           
