@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { navCategories } from "@/config/navigation";
@@ -22,6 +22,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
 import { WelcomeModal } from "@/components/WelcomeModal";
 import { GlobalHelpButton } from "@/components/GlobalHelpButton";
+import { DemoCompletionCelebration, useDemoCompletion } from "@/components/DemoCompletionCelebration";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,6 +36,18 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
+// Pages to track for demo completion
+const DEMO_PAGES: Record<string, string> = {
+  "/dashboard": "Dashboard",
+  "/calendar": "Calendar",
+  "/certifications": "Certifications",
+  "/training": "Training",
+  "/site-prep": "Site Prep",
+  "/game-plan": "Game Plan",
+  "/poc-helper": "POC Helper",
+  "/documents": "Documents",
+};
+
 interface LayoutProps {
   children: ReactNode;
 }
@@ -46,6 +59,14 @@ export function Layout({ children }: LayoutProps) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const { user, signOut } = useAuth();
   const { isDemoMode, toggleDemoMode } = useDemo();
+  const { pagesVisited, trackPageVisit } = useDemoCompletion();
+
+  // Track page visits in demo mode
+  useEffect(() => {
+    if (isDemoMode && DEMO_PAGES[location.pathname]) {
+      trackPageVisit(DEMO_PAGES[location.pathname]);
+    }
+  }, [isDemoMode, location.pathname, trackPageVisit]);
 
   const isActiveCategory = (items?: { href: string }[]) => {
     if (!items) return false;
@@ -359,6 +380,14 @@ export function Layout({ children }: LayoutProps) {
 
       {/* Welcome Modal for New Users */}
       <WelcomeModal />
+
+      {/* Demo Completion Celebration */}
+      {isDemoMode && (
+        <DemoCompletionCelebration 
+          pagesVisited={pagesVisited}
+          totalPages={Object.keys(DEMO_PAGES).length}
+        />
+      )}
     </div>
   );
 }
