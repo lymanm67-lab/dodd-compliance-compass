@@ -19,6 +19,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { ProductSchema } from "@/components/seo/StructuredData";
 import { 
   Lightbulb,
   ArrowRight,
@@ -587,6 +589,11 @@ export default function IdeaEvaluatorPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <PageSEOConfig page="evaluate" />
+      <ProductSchema 
+        name="AI-Powered Idea Evaluator" 
+        description="Evaluate new agency initiatives for compliance risk, financial impact, and operational complexity using AI."
+      />
       <Header />
       
       {/* Breadcrumb Navigation */}

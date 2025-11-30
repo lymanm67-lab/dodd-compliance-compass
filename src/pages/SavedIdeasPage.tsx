@@ -28,6 +28,7 @@ import { Footer } from "@/components/Footer";
 import { IdeaPDFExport } from "@/components/IdeaPDFExport";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { Link } from "react-router-dom";

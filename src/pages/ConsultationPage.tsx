@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { EventSchema } from "@/components/seo/StructuredData";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -255,6 +257,13 @@ export default function ConsultationPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <PageSEOConfig page="consultation" />
+      <EventSchema 
+        name="Free Compliance Consultation" 
+        description="Schedule a free consultation with Ohio DODD compliance experts to discuss your agency's specific compliance needs."
+        startDate={new Date().toISOString()}
+        eventType="BusinessEvent"
+      />
       <Header />
       
       <main className="flex-grow py-8 px-4">

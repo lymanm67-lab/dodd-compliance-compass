@@ -32,6 +32,8 @@ import { TextToSpeech } from "@/components/TextToSpeech";
 import { useDemo, demoPOCTemplates } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { HowToSchema } from "@/components/seo/StructuredData";
 import {
   AlertCircle,
   Plus,
@@ -316,8 +318,24 @@ ${poc.verificationMethod}
     URL.revokeObjectURL(url);
   };
 
+  const pocSteps = [
+    { name: "Identify the Citation", text: "Document the exact citation received from DODD including the rule reference and deficiency description." },
+    { name: "Analyze Root Cause", text: "Investigate why the deficiency occurred. Consider system issues, training gaps, or process failures." },
+    { name: "Develop Corrective Action", text: "Create specific, measurable actions to address the root cause and prevent recurrence." },
+    { name: "Assign Responsibility", text: "Identify who will be responsible for implementing each corrective action." },
+    { name: "Set Timeline", text: "Establish realistic deadlines for completion of each corrective action." },
+    { name: "Verify Implementation", text: "Define how you will verify the corrective actions have been completed and are effective." },
+  ];
+
   return (
     <Layout>
+      <PageSEOConfig page="pocHelper" />
+      <HowToSchema 
+        name="How to Create a Plan of Correction for Ohio DODD" 
+        description="Step-by-step guide to creating an effective Plan of Correction (POC) for Ohio DODD citations."
+        steps={pocSteps}
+        totalTime="PT2H"
+      />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
           {/* Demo Data Indicator */}

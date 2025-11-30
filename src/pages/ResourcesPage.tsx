@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
+import { ServiceSchema } from "@/components/seo/StructuredData";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -205,8 +207,20 @@ export default function ResourcesPage() {
     }
   };
 
+  const resourceFaqs = [
+    { question: "What are the key OAC rules for DODD compliance?", answer: "Key rules include OAC 5123-2-02 (Provider Certification), 5123-2-03 (ISPs), 5123-2-06 (Rights), 5123-2-08 (Staff Training), and 5123-17-02 (MUIs)." },
+    { question: "How often should I review training compliance?", answer: "Staff training should be tracked continuously with certifications reviewed before expiration. Annual reviews of all training requirements are recommended." },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <PageSEOConfig page="resources" />
+      <ServiceSchema 
+        name="Ohio DODD Compliance Resources" 
+        description="Comprehensive compliance resources, OAC rules, training requirements, and official guidance for Ohio DODD provider agencies."
+        serviceType="Compliance Resources"
+      />
+      <FAQSchema faqs={resourceFaqs} />
       <Header />
       
       <main className="flex-grow py-8 px-4">

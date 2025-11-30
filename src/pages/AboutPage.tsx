@@ -1,6 +1,8 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CoreValuesSection } from "@/components/CoreValuesSection";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { LocalBusinessSchema, ServiceSchema } from "@/components/seo/StructuredData";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { SuccessMetricsDashboard } from "@/components/SuccessMetricsDashboard";
 import { Card, CardContent } from "@/components/ui/card";
@@ -26,6 +28,13 @@ import bestOfBestAward from "@/assets/best-of-best-award.png";
 export default function AboutPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <PageSEOConfig page="about" />
+      <LocalBusinessSchema />
+      <ServiceSchema 
+        name="Ohio DODD Compliance Consulting" 
+        description="Expert compliance consulting services for Ohio DODD provider agencies, including audits, training, and POC guidance."
+        serviceType="Compliance Consulting"
+      />
       <Header />
       
       <main className="flex-grow">

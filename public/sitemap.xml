@@ -129,6 +129,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://focusdrivencompliance.com/saved-ideas</loc>
+    <lastmod>2025-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://focusdrivencompliance.com/poc-helper</loc>
     <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -147,6 +153,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://focusdrivencompliance.com/mindset/worksheet</loc>
+    <lastmod>2025-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://focusdrivencompliance.com/videos</loc>
+    <lastmod>2025-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://focusdrivencompliance.com/onboarding</loc>
     <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -156,6 +174,30 @@
     <loc>https://focusdrivencompliance.com/teams</loc>
     <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://focusdrivencompliance.com/decisions</loc>
+    <lastmod>2025-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://focusdrivencompliance.com/logs</loc>
+    <lastmod>2025-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://focusdrivencompliance.com/analytics</loc>
+    <lastmod>2025-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://focusdrivencompliance.com/report</loc>
+    <lastmod>2025-11-30</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   

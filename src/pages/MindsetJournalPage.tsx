@@ -18,6 +18,7 @@ import { JournalGuidedTour, useJournalTour } from "@/components/JournalGuidedTou
 import { JournalAnalytics } from "@/components/JournalAnalytics";
 import { JournalPDFExport } from "@/components/JournalPDFExport";
 import { JournalEntrySkeleton, PageHeaderSkeleton } from "@/components/LoadingSkeletons";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import {
   BookOpen,
   Plus,
