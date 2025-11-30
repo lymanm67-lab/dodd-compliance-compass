@@ -26,6 +26,7 @@ import { useComplianceEvents } from "@/hooks/useComplianceEvents";
 import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { Link } from "react-router-dom";
 import {
   Calendar,
@@ -55,6 +56,7 @@ const EVENT_TYPES = [
 export default function ComplianceCalendarPage() {
   const { user } = useAuth();
   const { isDemoMode, demoData } = useDemo();
+  const { settings } = useDemoSettings();
   const {
     upcomingEvents,
     completedEvents,
@@ -76,16 +78,17 @@ export default function ComplianceCalendarPage() {
   });
   const [saving, setSaving] = useState(false);
 
-  // Use demo data when not logged in
+  // Use demo data when not logged in and demo settings enabled
   const isAuthenticated = !!user;
-  const displayEvents = isAuthenticated ? upcomingEvents : demoData.events.filter(e => e.status === "upcoming");
+  const showDemoEvents = !isAuthenticated && isDemoMode && settings.showCalendarEvents;
+  const displayEvents = isAuthenticated ? upcomingEvents : (showDemoEvents ? demoData.events.filter(e => e.status === "upcoming") : []);
   const displayCompletedEvents = isAuthenticated ? completedEvents : [];
   const displayUrgentEvents = isAuthenticated 
     ? urgentEvents 
-    : demoData.events.filter(e => {
+    : (showDemoEvents ? demoData.events.filter(e => {
         const days = differenceInDays(parseISO(e.event_date), new Date());
         return days <= 7 && days >= 0;
-      });
+      }) : []);
   const displayIWillEvents = isAuthenticated 
     ? activeCommitments.filter((c) => c.target_date).map((c) => ({
         id: `iwill-${c.id}`,
@@ -97,7 +100,7 @@ export default function ComplianceCalendarPage() {
         isIWill: true,
         progress: c.progress,
       }))
-    : demoData.commitments.filter(c => c.status === "active" && c.target_date).map((c) => ({
+    : (showDemoEvents ? demoData.commitments.filter(c => c.status === "active" && c.target_date).map((c) => ({
         id: `iwill-${c.id}`,
         title: c.intent,
         description: `Progress: ${c.progress}%`,
@@ -106,7 +109,7 @@ export default function ComplianceCalendarPage() {
         status: "upcoming",
         isIWill: true,
         progress: c.progress,
-      }));
+      })) : []);
 
   const handleSubmit = async () => {
     if (!formData.title || !formData.event_date) return;

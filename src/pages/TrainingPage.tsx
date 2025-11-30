@@ -24,6 +24,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo, demoStaffMembers, demoTrainingStatuses } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { CustomStaffManager } from "@/components/CustomStaffManager";
 import {
   StaffMember,
@@ -48,6 +49,7 @@ export default function TrainingPage() {
   const [storedStaff, setStoredStaff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
   const [storedTrainingStatuses, setStoredTrainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
   const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStaff, setSelectedStaff] = useState<StaffMember | null>(null);
   const [showAddTraining, setShowAddTraining] = useState(false);
@@ -55,9 +57,9 @@ export default function TrainingPage() {
   const [completedDate, setCompletedDate] = useState<Date | undefined>();
   
   // Use demo data if in demo mode and no stored data
-  const staff = isDemoMode && storedStaff.length === sampleStaff.length ? (demoStaffMembers as StaffMember[]) : storedStaff;
+  const staff = isDemoMode && settings.showTraining && storedStaff.length === sampleStaff.length ? (demoStaffMembers as StaffMember[]) : storedStaff;
   const setStaff = setStoredStaff;
-  const trainingStatuses = isDemoMode && storedTrainingStatuses.length === 0 ? demoTrainingStatuses : storedTrainingStatuses;
+  const trainingStatuses = isDemoMode && settings.showTraining && storedTrainingStatuses.length === 0 ? demoTrainingStatuses : storedTrainingStatuses;
   const setTrainingStatuses = setStoredTrainingStatuses;
 
   const getTrainingStatus = (staffId: string, trainingId: string) => {

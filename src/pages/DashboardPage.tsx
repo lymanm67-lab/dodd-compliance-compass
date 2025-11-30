@@ -9,6 +9,7 @@ import { FeatureTour, useFeatureTour } from "@/components/FeatureTour";
 import { FeaturedToolsSection } from "@/components/FeaturedToolsSection";
 import { PlanComparisonWidget } from "@/components/PlanComparisonWidget";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { 
   domains, 
   getRecommendation,
@@ -79,6 +80,7 @@ export default function DashboardPage() {
   const [snapshotDate, setSnapshotDate] = useState<string | null>(null);
   const { showTour, startTour, endTour } = useFeatureTour();
   const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
 
   useEffect(() => {
     const savedResults = localStorage.getItem("complianceResults");
@@ -86,15 +88,15 @@ export default function DashboardPage() {
     
     if (savedResults) {
       setResults(JSON.parse(savedResults));
-    } else if (isDemoMode) {
+    } else if (isDemoMode && settings.showSnapshot) {
       setResults(demoSnapshotResults as ResultsMap);
     }
     if (savedDate) {
       setSnapshotDate(savedDate);
-    } else if (isDemoMode) {
+    } else if (isDemoMode && settings.showSnapshot) {
       setSnapshotDate(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString());
     }
-  }, [isDemoMode]);
+  }, [isDemoMode, settings.showSnapshot]);
 
   if (!results) {
     return (

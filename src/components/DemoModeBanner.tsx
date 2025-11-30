@@ -1,6 +1,7 @@
 import { useDemo } from "@/contexts/DemoContext";
 import { FlaskConical, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DemoSettingsPanel } from "./DemoSettingsPanel";
 
 export function DemoModeBanner() {
   const { isDemoMode, toggleDemoMode } = useDemo();
@@ -14,6 +15,7 @@ export function DemoModeBanner() {
         <span>
           <strong>Demo Mode Active</strong> — Viewing sample data for screenshots
         </span>
+        <DemoSettingsPanel />
         <Button
           variant="ghost"
           size="sm"

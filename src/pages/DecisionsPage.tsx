@@ -16,6 +16,7 @@ import {
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { demoIdeaEvaluations } from "@/lib/demoDataSeeder";
 import {
   IdeaInput,
@@ -51,10 +52,11 @@ const ratingOptions: { value: RiskRating | CapacityRating; label: string }[] = [
 
 export default function DecisionsPage() {
   const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
   const [storedEvaluations, setSavedEvaluations] = useLocalStorage<IdeaEvaluationResult[]>("ideaEvaluations", []);
   
   // Use demo data when demo mode is active and no stored data
-  const savedEvaluations = isDemoMode && storedEvaluations.length === 0 ? demoIdeaEvaluations : storedEvaluations;
+  const savedEvaluations = isDemoMode && settings.showAnalytics && storedEvaluations.length === 0 ? demoIdeaEvaluations : storedEvaluations;
   
   const [step, setStep] = useState(1);
   const [result, setResult] = useState<IdeaEvaluationResult | null>(null);

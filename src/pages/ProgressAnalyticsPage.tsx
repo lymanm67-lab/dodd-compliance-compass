@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { 
   demoSitePrepChecklist, 
   demoTrainingMatrix, 
@@ -49,6 +50,7 @@ const COLORS = ["hsl(142, 70%, 45%)", "hsl(43, 96%, 56%)", "hsl(0, 72%, 51%)", "
 
 export default function ProgressAnalyticsPage() {
   const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
   
   // Load data from localStorage
   const [storedSitePrepData] = useLocalStorage<any[]>("sitePrep-checklist", []);
@@ -58,11 +60,11 @@ export default function ProgressAnalyticsPage() {
   const [storedLogEntries] = useLocalStorage<any[]>("compliance-logs", []);
   
   // Use demo data when demo mode is active and no stored data
-  const sitePrepData = isDemoMode && storedSitePrepData.length === 0 ? demoSitePrepChecklist : storedSitePrepData;
-  const trainingData = isDemoMode && storedTrainingData.length === 0 ? demoTrainingMatrix : storedTrainingData;
-  const journalEntries = isDemoMode && storedJournalEntries.length === 0 ? demoMindsetJournalEntries : storedJournalEntries;
-  const onboardingData = isDemoMode && storedOnboardingData.length === 0 ? demoStaffOnboarding : storedOnboardingData;
-  const logEntries = isDemoMode && storedLogEntries.length === 0 ? demoComplianceLogs : storedLogEntries;
+  const sitePrepData = isDemoMode && settings.showAnalytics && storedSitePrepData.length === 0 ? demoSitePrepChecklist : storedSitePrepData;
+  const trainingData = isDemoMode && settings.showAnalytics && storedTrainingData.length === 0 ? demoTrainingMatrix : storedTrainingData;
+  const journalEntries = isDemoMode && settings.showAnalytics && storedJournalEntries.length === 0 ? demoMindsetJournalEntries : storedJournalEntries;
+  const onboardingData = isDemoMode && settings.showAnalytics && storedOnboardingData.length === 0 ? demoStaffOnboarding : storedOnboardingData;
+  const logEntries = isDemoMode && settings.showAnalytics && storedLogEntries.length === 0 ? demoComplianceLogs : storedLogEntries;
 
   // Calculate metrics
   const metrics = useMemo(() => {
