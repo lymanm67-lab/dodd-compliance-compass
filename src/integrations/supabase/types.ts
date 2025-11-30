@@ -96,6 +96,7 @@ export type Database = {
           id: string
           lead_id: string
           status: string
+          user_id: string | null
         }
         Insert: {
           answers?: Json
@@ -104,6 +105,7 @@ export type Database = {
           id?: string
           lead_id: string
           status: string
+          user_id?: string | null
         }
         Update: {
           answers?: Json
@@ -112,6 +114,7 @@ export type Database = {
           id?: string
           lead_id?: string
           status?: string
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -248,6 +251,7 @@ export type Database = {
           primary_need: string | null
           state: string | null
           timeline: string | null
+          user_id: string | null
           worked_with_consultant: string | null
         }
         Insert: {
@@ -257,6 +261,7 @@ export type Database = {
           primary_need?: string | null
           state?: string | null
           timeline?: string | null
+          user_id?: string | null
           worked_with_consultant?: string | null
         }
         Update: {
@@ -266,6 +271,7 @@ export type Database = {
           primary_need?: string | null
           state?: string | null
           timeline?: string | null
+          user_id?: string | null
           worked_with_consultant?: string | null
         }
         Relationships: []
