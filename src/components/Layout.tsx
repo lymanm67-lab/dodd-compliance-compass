@@ -25,6 +25,7 @@ import { GlobalHelpButton } from "@/components/GlobalHelpButton";
 import { DemoCompletionCelebration, useDemoCompletion } from "@/components/DemoCompletionCelebration";
 import { DemoNavigationButton } from "@/components/DemoNavigationButton";
 import { SkipLink } from "@/components/SkipLink";
+import { BetaFeedbackWidget } from "@/components/BetaFeedbackWidget";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -399,6 +400,9 @@ export function Layout({ children }: LayoutProps) {
 
       {/* Floating Demo Navigation Button */}
       <DemoNavigationButton />
+
+      {/* Beta Feedback Widget */}
+      <BetaFeedbackWidget />
     </div>
   );
 }

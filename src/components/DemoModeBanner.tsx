@@ -8,16 +8,14 @@ import { DemoProgressBadge } from "./DemoProgressBadge";
 import { DemoProgressTracker } from "./DemoProgressTracker";
 import { DemoAchievements } from "./DemoAchievements";
 import { DemoQuickTour } from "./DemoQuickTour";
-import { useShowShortcutHints } from "./ShortcutHint";
 import { toast } from "sonner";
 import { Badge } from "./ui/badge";
 
 export function DemoModeBanner() {
   const { isDemoMode, toggleDemoMode } = useDemo();
-  const { scenario, getScenarioName, getScenarioColor } = useDemoScenarioState();
+  const { scenario, getScenarioName } = useDemoScenarioState();
   const [copied, setCopied] = useState(false);
   const [showQuickTour, setShowQuickTour] = useState(false);
-  const showShortcutHints = useShowShortcutHints();
 
   if (!isDemoMode) return null;
 
@@ -75,22 +73,15 @@ export function DemoModeBanner() {
             {copied ? <Check className="h-3 w-3" /> : <Share2 className="h-3 w-3" />}
             {copied ? "Copied!" : "Share"}
           </Button>
-          <div className="relative">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleDemoMode}
-              className="h-6 px-2 text-amber-950 hover:bg-amber-600 hover:text-white"
-            >
-              <X className="h-3 w-3 mr-1" />
-              Exit
-            </Button>
-            {showShortcutHints && (
-              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-0.5 pointer-events-none">
-                <kbd className="px-1 py-0.5 text-[9px] font-mono bg-amber-800/80 text-amber-100 rounded">Alt+D</kbd>
-              </div>
-            )}
-          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={toggleDemoMode}
+            className="h-6 px-2 text-amber-950 hover:bg-amber-600 hover:text-white"
+          >
+            <X className="h-3 w-3 mr-1" />
+            Exit
+          </Button>
         </div>
       </div>
       {showQuickTour && (
