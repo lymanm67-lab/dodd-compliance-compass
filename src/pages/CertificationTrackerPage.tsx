@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { useDemo, demoCertificationTypes, demoStaffCertifications, demoStaffMembers } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { StatsGridSkeleton, ListSkeleton, TabsSkeleton } from "@/components/LoadingSkeletons";
 import { 
   Loader2, 
   Shield, 
@@ -386,8 +387,21 @@ export default function CertificationTrackerPage() {
 
   if (authLoading || loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-accent" />
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        <main className="flex-grow py-8 px-4">
+          <div className="container mx-auto max-w-7xl space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between mb-8">
+              <div>
+                <div className="h-8 w-64 bg-muted animate-pulse rounded mb-2" />
+                <div className="h-4 w-48 bg-muted animate-pulse rounded" />
+              </div>
+            </div>
+            <StatsGridSkeleton count={4} />
+            <TabsSkeleton tabCount={3} />
+          </div>
+        </main>
+        <Footer />
       </div>
     );
   }
