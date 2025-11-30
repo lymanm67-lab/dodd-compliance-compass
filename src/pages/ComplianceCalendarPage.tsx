@@ -27,6 +27,7 @@ import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { Link } from "react-router-dom";
 import {
   Calendar,
@@ -164,6 +165,13 @@ export default function ComplianceCalendarPage() {
   return (
     <Layout>
       <div className="container py-6 space-y-6">
+        {/* Demo Data Indicator */}
+        <DemoDataIndicator 
+          show={showDemoEvents && upcomingEvents.length === 0} 
+          label="Viewing sample calendar events and deadlines" 
+          className="mb-0"
+        />
+        
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>

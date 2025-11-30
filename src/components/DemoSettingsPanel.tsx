@@ -32,6 +32,7 @@ import { DemoCompletionCertificate } from "./DemoCompletionCertificate";
 import { DemoKeyboardShortcuts } from "./DemoKeyboardShortcuts";
 import { DemoAchievements } from "./DemoAchievements";
 import { StartFeatureTourButton } from "./DemoFeatureTour";
+import { DemoProgressTracker } from "./DemoProgressTracker";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -168,6 +169,9 @@ export function DemoSettingsPanel() {
           {/* Individual Settings */}
           {isDemoMode && (
             <>
+              {/* Demo Progress Tracker */}
+              <DemoProgressTracker variant="card" className="w-full" />
+
               {/* Interactive Demo Tour */}
               <StartInteractiveDemoButton className="w-full" />
 

@@ -15,6 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useDemo, demoCertificationTypes, demoStaffCertifications, demoStaffMembers } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { 
   Loader2, 
   Shield, 
@@ -385,6 +386,13 @@ export default function CertificationTrackerPage() {
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-7xl">
+          {/* Demo Data Indicator */}
+          <DemoDataIndicator 
+            show={isDemoMode && settings.showCertifications && realCertifications.length === 0} 
+            label="Viewing sample staff certifications" 
+            className="mb-6"
+          />
+          
           {/* Page Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between mb-8">
             <div>
