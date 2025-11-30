@@ -15,6 +15,8 @@ import { IWillTracker } from "@/components/IWillTracker";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { AccountabilityPartners } from "@/components/AccountabilityPartners";
+import { GuidedBreathingTimer } from "@/components/GuidedBreathingTimer";
+import { GuidedMeditation } from "@/components/GuidedMeditation";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
 import fdcLogo from "@/assets/fdc-logo.png";
 import {
@@ -161,7 +163,7 @@ const quickResetActions = [
   { label: "Walk & Talk", desc: "Brief walk outside", icon: "🚶", instruction: "Step outside for just 2 minutes. Feel the air, notice the sky. This micro-break resets your nervous system. Natural light exposure also helps regulate cortisol and melatonin." },
   { label: "Hydrate", desc: "Drink a full glass", icon: "💧", instruction: "Drink a full glass of water slowly. Dehydration causes fatigue and brain fog. Even mild dehydration (1-2%) can impair cognitive function. Your body will thank you." },
   { label: "Music Moment", desc: "1 uplifting song", icon: "🎵", instruction: "Put on one song that energizes you. Let yourself feel it. Music releases dopamine and shifts your mood instantly. It can also synchronize brain waves, improving focus and emotional regulation." },
-  { label: "Quick Journal", desc: "Write 3 sentences", icon: "📝", instruction: "Write: What I'm feeling. What I need. What I'm grateful for. Three sentences can create massive clarity. Writing engages the analytical brain and helps process emotions." },
+  { label: "Quick Journal", desc: "Write 3 sentences", icon: "📝", instruction: "Write: What I'm feeling. What I need. What I'm grateful for. Three sentences can create massive clarity. Writing engages the analytical brain and helps process emotions.", linkToJournal: true },
   { label: "Connect", desc: "Text someone", icon: "💬", instruction: "Send a quick text to someone you appreciate. 'Thinking of you' or 'Thanks for being you.' Social connection releases oxytocin, which reduces stress and builds resilience." },
 ];
 
@@ -542,6 +544,53 @@ export default function LeaderClarityPage() {
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
   const [selectedQuickReset, setSelectedQuickReset] = useState<number | null>(null);
   const [generatingBridgePDF, setGeneratingBridgePDF] = useState(false);
+  const [activeTab, setActiveTab] = useState("checkin");
+
+  // Demo data for Bridge tab responses
+  const demoBridgeResponses: Record<string, { barrier: string; action: string }> = {
+    "Inaction-Intention": {
+      barrier: "I've been avoiding restructuring our staff scheduling system. Every week I say I'll start, but I keep finding excuses to delay.",
+      action: "I intend to create a first draft of the new schedule template by this Friday. I've blocked 2 hours on Thursday morning to focus solely on this task without interruptions."
+    },
+    "Cost-Worthiness": {
+      barrier: "I think investing in leadership coaching for myself is too expensive and the organization can't afford it right now.",
+      action: "I am worthy of professional development that makes me a better leader. The cost of my growth is an investment in my team's success. I deserve to learn and improve."
+    },
+    "Authority-Integrity": {
+      barrier: "I feel like I need everyone's approval before making changes to our quality assurance processes.",
+      action: "I will act with integrity by starting with changes that fall clearly within my authority. I can pilot the new documentation format with my team first, staying true to my values of continuous improvement."
+    },
+    "Need-Learning": {
+      barrier: "I need more expertise in trauma-informed care to better support our clients, but I don't know where to start.",
+      action: "I will commit to learning by completing one online module per week on trauma-informed approaches. I've already identified three free courses and will start with the SAMHSA training this Monday."
+    },
+    "Trust-Leverage": {
+      barrier: "I don't trust that our new hires will maintain quality standards without constant supervision.",
+      action: "I will leverage our mentorship program by pairing each new hire with an experienced staff member. I'll also create clear quality checklists that build accountability while demonstrating trust in their capabilities."
+    }
+  };
+
+  const [bridgeResponses, setBridgeResponses] = useLocalStorage<Record<string, { barrier: string; action: string }>>("bridgeResponses", demoBridgeResponses);
+
+  const loadDemoBridgeData = () => {
+    setBridgeResponses(demoBridgeResponses);
+    toast({ title: "Demo Data Loaded", description: "Sample bridge transformations have been added." });
+  };
+
+  const clearBridgeData = () => {
+    setBridgeResponses({});
+    toast({ title: "Bridge Data Cleared", description: "All bridge responses have been removed." });
+  };
+
+  const updateBridgeResponse = (key: string, field: "barrier" | "action", value: string) => {
+    setBridgeResponses(prev => ({
+      ...prev,
+      [key]: {
+        ...prev[key],
+        [field]: value
+      }
+    }));
+  };
 
   // Calculate transformation progress data
   const getProgressData = () => {
@@ -987,7 +1036,7 @@ export default function LeaderClarityPage() {
             </div>
           )}
 
-          <Tabs defaultValue="checkin" className="space-y-6">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <TabsList className="grid w-full grid-cols-7">
               <TabsTrigger value="checkin">Check-In</TabsTrigger>
               <TabsTrigger value="icant">I CAN'T</TabsTrigger>
@@ -1300,11 +1349,20 @@ export default function LeaderClarityPage() {
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 via-purple-500 to-green-500 flex items-center justify-center">
                       <ArrowRight className="h-6 w-6 text-white" />
                     </div>
-                    <div>
+                    <div className="flex-1">
                       <span className="text-xl">Bridge: From Barrier to Action</span>
                       <p className="text-sm font-normal text-muted-foreground mt-1">
                         Connect each I CAN'T barrier to its corresponding I WILL action step
                       </p>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" onClick={loadDemoBridgeData} className="text-xs">
+                        <Sparkles className="h-3 w-3 mr-1" />
+                        Load Demo Data
+                      </Button>
+                      <Button variant="ghost" size="sm" onClick={clearBridgeData} className="text-xs text-muted-foreground">
+                        Clear
+                      </Button>
                     </div>
                   </CardTitle>
                 </CardHeader>
@@ -1355,10 +1413,34 @@ export default function LeaderClarityPage() {
 
                       {/* Prompt Section */}
                       <div className="px-5 py-4 bg-muted/30 border-t">
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted-foreground mb-4">
                           <span className="font-medium text-foreground">Bridge Prompt: </span>
                           {item.action.prompt}
                         </p>
+                        
+                        {/* Response Input Fields */}
+                        <div className="grid md:grid-cols-2 gap-4 mt-4">
+                          <div className="space-y-2">
+                            <Label className="text-xs text-red-600">My Barrier</Label>
+                            <Textarea
+                              placeholder={`Describe your ${item.barrier.word.toLowerCase()} barrier...`}
+                              value={bridgeResponses[`${item.barrier.word}-${item.action.word}`]?.barrier || ""}
+                              onChange={(e) => updateBridgeResponse(`${item.barrier.word}-${item.action.word}`, "barrier", e.target.value)}
+                              rows={2}
+                              className="text-sm"
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <Label className="text-xs text-green-600">My Action</Label>
+                            <Textarea
+                              placeholder={`Your ${item.action.word.toLowerCase()} action step...`}
+                              value={bridgeResponses[`${item.barrier.word}-${item.action.word}`]?.action || ""}
+                              onChange={(e) => updateBridgeResponse(`${item.barrier.word}-${item.action.word}`, "action", e.target.value)}
+                              rows={2}
+                              className="text-sm"
+                            />
+                          </div>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
@@ -2042,6 +2124,12 @@ export default function LeaderClarityPage() {
                 ))}
               </div>
 
+              {/* Guided Breathing & Meditation */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <GuidedBreathingTimer />
+                <GuidedMeditation />
+              </div>
+
               {/* Quick Self-Care Actions */}
               <Card>
                 <CardHeader>
@@ -2071,6 +2159,18 @@ export default function LeaderClarityPage() {
                                 <p className="text-sm">{action.instruction}</p>
                                 <TextToSpeech text={action.instruction} />
                               </div>
+                              {/* Link to Journal for Quick Journal */}
+                              {'linkToJournal' in action && action.linkToJournal && (
+                                <Button 
+                                  variant="outline" 
+                                  size="sm" 
+                                  onClick={() => setActiveTab("journal")}
+                                  className="w-full mt-2"
+                                >
+                                  <BookOpen className="h-4 w-4 mr-2" />
+                                  Open Transformation Journal
+                                </Button>
+                              )}
                               {/* Parasympathetic Nervous System Education for Deep Breaths */}
                               {'scienceNote' in action && action.scienceNote && (
                                 <div className="mt-4 p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg">
