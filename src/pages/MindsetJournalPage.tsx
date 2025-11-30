@@ -232,15 +232,15 @@ export default function MindsetJournalPage() {
         <div className={`mb-4 p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 ${
           isDemoMode 
             ? showDemoGlow 
-              ? 'bg-gold/20 border-gold shadow-[0_0_30px_hsl(var(--gold-400)/0.4)] animate-pulse' 
-              : 'bg-gold/10 border-gold/30'
+              ? 'bg-emerald-500/20 border-emerald-500 shadow-[0_0_30px_rgba(16,185,129,0.4)] animate-pulse' 
+              : 'bg-emerald-500/10 border-emerald-500/30'
             : 'bg-muted/30 border-border'
         }`}>
           <div className="flex items-center gap-2">
             {isDemoMode ? (
               <>
-                <Sparkles className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
-                <span className="text-sm font-medium text-gold">
+                <Sparkles className={`h-5 w-5 text-emerald-600 dark:text-emerald-400 ${showDemoGlow ? 'animate-spin' : ''}`} />
+                <span className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
                   {showDemoGlow ? 'Loading demo data...' : 'Demo Mode Active - Sample entries loaded'}
                 </span>
               </>
@@ -268,7 +268,7 @@ export default function MindsetJournalPage() {
               <Switch 
                 checked={isDemoMode} 
                 onCheckedChange={handleDemoToggle}
-                className="data-[state=checked]:bg-gold"
+                className="data-[state=checked]:bg-emerald-500"
               />
             </div>
           </div>
