@@ -127,6 +127,250 @@ export const demoIdeaEvaluations: IdeaEvaluationResult[] = [
   },
 ];
 
+// Demo data for Idea Evaluator page (full evaluation results)
+export interface DemoIdeaEvaluation {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  formData: {
+    ideaCategory: string;
+    description: string;
+    individualsAffected: string;
+    staffCount: string;
+    citationHistory: string;
+    policyStatus: string;
+    timeline: string;
+    biggestFear: string;
+  };
+  result: {
+    overallStatus: "green" | "yellow" | "red";
+    overallScore: number;
+    summary: string;
+    dimensions: {
+      complianceRisk: { score: number; label: string; explanation: string };
+      operationalCapacity: { score: number; label: string; explanation: string };
+      financialReality: { score: number; label: string; explanation: string };
+      documentationLoad: { score: number; label: string; explanation: string };
+      leadershipImpact: { score: number; label: string; explanation: string };
+    };
+    actionItems: {
+      fixFirst: { title: string; description: string };
+      monitoringStep: { title: string; description: string };
+      trainingGap: { title: string; description: string };
+    };
+    recommendedCTA: "strategy_call" | "checklist" | "course";
+  };
+  date: string;
+}
+
+export const demoIdeaEvaluatorData: DemoIdeaEvaluation[] = [
+  {
+    id: "demo-idea-1",
+    name: "Adult Day Services Expansion",
+    category: "new_service",
+    description: "We want to start offering Adult Day Services in Franklin County. We've had requests from 3 families and think there's strong demand. We already have a building with extra space that could be converted.",
+    formData: {
+      ideaCategory: "new_service",
+      description: "We want to start offering Adult Day Services in Franklin County. We've had requests from 3 families and think there's strong demand. We already have a building with extra space that could be converted.",
+      individualsAffected: "6-15",
+      staffCount: "4-10",
+      citationHistory: "none",
+      policyStatus: "partial",
+      timeline: "90_days",
+      biggestFear: "Not having enough trained staff to maintain quality",
+    },
+    result: {
+      overallStatus: "green",
+      overallScore: 78,
+      summary: "This idea has strong potential! Your clean compliance history and existing infrastructure give you a solid foundation. With proper planning and staff training, you can successfully launch Adult Day Services within your timeline.",
+      dimensions: {
+        complianceRisk: { 
+          score: 85, 
+          label: "Low Risk", 
+          explanation: "Your clean citation history and existing operational experience position you well. Adult Day requires specific certifications but you have the foundation." 
+        },
+        operationalCapacity: { 
+          score: 72, 
+          label: "Manageable", 
+          explanation: "You have adequate staff for initial launch. Plan for 1-2 additional hires within 90 days of opening to maintain quality ratios." 
+        },
+        financialReality: { 
+          score: 80, 
+          label: "Strong", 
+          explanation: "Using existing space significantly reduces startup costs. Break-even projected within 6-8 months with 8+ individuals enrolled." 
+        },
+        documentationLoad: { 
+          score: 68, 
+          label: "Moderate", 
+          explanation: "Adult Day has specific documentation requirements. Budget 40-60 hours for policy development and staff training on new forms." 
+        },
+        leadershipImpact: { 
+          score: 75, 
+          label: "Sustainable", 
+          explanation: "Initial launch will require significant leadership attention. Plan to delegate other responsibilities during the first 90 days." 
+        },
+      },
+      actionItems: {
+        fixFirst: { 
+          title: "Complete Adult Day certification requirements", 
+          description: "Review OAC 5123-2-14 requirements and ensure your space meets all physical requirements before certification inspection." 
+        },
+        monitoringStep: { 
+          title: "Develop quality metrics dashboard", 
+          description: "Create tracking for attendance, incidents, satisfaction, and goal progress specific to day services." 
+        },
+        trainingGap: { 
+          title: "Adult Day-specific staff training", 
+          description: "Staff need training on group facilitation, activity planning, and managing individuals with varying support needs in a day setting." 
+        },
+      },
+      recommendedCTA: "checklist",
+    },
+    date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "demo-idea-2",
+    name: "Remote Support Technology Pilot",
+    category: "staffing_change",
+    description: "We want to pilot remote support technology for 5 individuals who are mostly independent but need check-ins. This could help with our staffing challenges while still providing quality oversight.",
+    formData: {
+      ideaCategory: "staffing_change",
+      description: "We want to pilot remote support technology for 5 individuals who are mostly independent but need check-ins. This could help with our staffing challenges while still providing quality oversight.",
+      individualsAffected: "1-5",
+      staffCount: "1-3",
+      citationHistory: "past_resolved",
+      policyStatus: "minimal",
+      timeline: "60_days",
+      biggestFear: "Technology failure leading to safety issues",
+    },
+    result: {
+      overallStatus: "yellow",
+      overallScore: 62,
+      summary: "Remote support has potential but requires careful planning. Your past citation history means DODD will scrutinize this closely. Focus on developing comprehensive policies and backup systems before launch.",
+      dimensions: {
+        complianceRisk: { 
+          score: 55, 
+          label: "Elevated", 
+          explanation: "Remote support is under heightened DODD scrutiny. Your past citations mean you need flawless documentation and clear safety protocols." 
+        },
+        operationalCapacity: { 
+          score: 70, 
+          label: "Adequate", 
+          explanation: "Small pilot size is appropriate. Ensure staff have proper technology training and clear escalation procedures." 
+        },
+        financialReality: { 
+          score: 75, 
+          label: "Favorable", 
+          explanation: "Technology costs ($200-400/month per individual) are offset by staffing efficiencies. ROI positive if done correctly." 
+        },
+        documentationLoad: { 
+          score: 45, 
+          label: "Heavy", 
+          explanation: "Remote support requires extensive new policies, consent forms, backup plans, and monitoring documentation. Budget 60-80 hours minimum." 
+        },
+        leadershipImpact: { 
+          score: 58, 
+          label: "Significant", 
+          explanation: "You'll need to be highly involved in oversight during the pilot. This is not a 'set it and forget it' solution." 
+        },
+      },
+      actionItems: {
+        fixFirst: { 
+          title: "Develop comprehensive remote support policies", 
+          description: "Create detailed policies covering technology requirements, backup procedures, emergency protocols, and documentation standards." 
+        },
+        monitoringStep: { 
+          title: "Implement daily review process", 
+          description: "Establish a daily review of all remote support contacts, response times, and any technology issues for the first 90 days." 
+        },
+        trainingGap: { 
+          title: "Remote support staff competency", 
+          description: "Staff need training on the technology, remote communication skills, and recognizing signs of concern through video/audio." 
+        },
+      },
+      recommendedCTA: "strategy_call",
+    },
+    date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "demo-idea-3",
+    name: "Delaware County Expansion",
+    category: "expand_county",
+    description: "We want to expand services to Delaware County. We've had referrals from 2 SSAs there and the county board is actively looking for providers.",
+    formData: {
+      ideaCategory: "expand_county",
+      description: "We want to expand services to Delaware County. We've had referrals from 2 SSAs there and the county board is actively looking for providers.",
+      individualsAffected: "6-15",
+      staffCount: "4-10",
+      citationHistory: "recurring",
+      policyStatus: "partial",
+      timeline: "30_days",
+      biggestFear: "Spreading ourselves too thin and dropping quality",
+    },
+    result: {
+      overallStatus: "red",
+      overallScore: 38,
+      summary: "Hold on this expansion. Your recurring citation issues need to be fully resolved before taking on a new county. Expanding now significantly increases your risk of serious compliance problems.",
+      dimensions: {
+        complianceRisk: { 
+          score: 25, 
+          label: "High Risk", 
+          explanation: "Recurring citations are a red flag for DODD. Expanding before resolving these issues could trigger enhanced monitoring or sanctions." 
+        },
+        operationalCapacity: { 
+          score: 40, 
+          label: "Strained", 
+          explanation: "Your current staff is already stretched managing existing services. Adding geographic spread will dilute supervision." 
+        },
+        financialReality: { 
+          score: 55, 
+          label: "Uncertain", 
+          explanation: "Travel costs and potential for citations could eliminate projected margins. Hidden costs of expansion often exceed projections." 
+        },
+        documentationLoad: { 
+          score: 35, 
+          label: "Overwhelming", 
+          explanation: "With existing documentation gaps causing citations, adding more locations will make it harder to maintain compliance." 
+        },
+        leadershipImpact: { 
+          score: 30, 
+          label: "Critical", 
+          explanation: "Your attention needs to be on fixing current issues, not managing expansion. Leadership bandwidth is your limiting factor." 
+        },
+      },
+      actionItems: {
+        fixFirst: { 
+          title: "Resolve all open citations and implement POCs", 
+          description: "Complete all corrective actions and demonstrate sustained compliance for at least 6 months before considering expansion." 
+        },
+        monitoringStep: { 
+          title: "Achieve clean internal audit results", 
+          description: "Conduct monthly internal audits and achieve 3 consecutive months with no findings before reconsidering." 
+        },
+        trainingGap: { 
+          title: "Address root causes of recurring issues", 
+          description: "Identify why citations keep recurring and implement systemic fixes, not just reactive corrections." 
+        },
+      },
+      recommendedCTA: "strategy_call",
+    },
+    date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+];
+
+// Demo form data for pre-filling the Idea Evaluator form
+export const demoIdeaFormData = {
+  ideaCategory: "new_service",
+  description: "We want to start offering Adult Day Services in Franklin County. We've had requests from 3 families and think there's strong demand. We already have a building with extra space that could be converted.",
+  individualsAffected: "6-15",
+  staffCount: "4-10",
+  citationHistory: "none",
+  policyStatus: "partial",
+  timeline: "90_days",
+  biggestFear: "Not having enough trained staff to maintain quality",
+};
+
 // Demo training matrix data
 export const demoTrainingMatrix = [
   { id: "tm-1", staffName: "Sarah Johnson", certification: "First Aid/CPR", expirationDate: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString(), status: "current" },
@@ -269,6 +513,10 @@ export function seedDemoData(): void {
   // Idea evaluations for Decisions page
   localStorage.setItem("ideaEvaluations", JSON.stringify(demoIdeaEvaluations));
   
+  // Idea Evaluator page data (full evaluations)
+  localStorage.setItem("demoIdeaEvaluatorData", JSON.stringify(demoIdeaEvaluatorData));
+  localStorage.setItem("demoIdeaFormData", JSON.stringify(demoIdeaFormData));
+  
   // Analytics page data
   localStorage.setItem("sitePrep-checklist", JSON.stringify(demoSitePrepChecklist));
   localStorage.setItem("training-matrix", JSON.stringify(demoTrainingMatrix));
@@ -297,6 +545,8 @@ export function clearDemoData(): void {
   localStorage.removeItem("demo-mode");
   localStorage.removeItem("complianceLogs");
   localStorage.removeItem("ideaEvaluations");
+  localStorage.removeItem("demoIdeaEvaluatorData");
+  localStorage.removeItem("demoIdeaFormData");
   localStorage.removeItem("sitePrep-checklist");
   localStorage.removeItem("training-matrix");
   localStorage.removeItem("mindset-journal-entries");

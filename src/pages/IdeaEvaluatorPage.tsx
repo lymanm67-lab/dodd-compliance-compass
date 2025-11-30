@@ -16,6 +16,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { 
@@ -40,10 +41,13 @@ import {
   Target,
   Brain,
   Save,
-  FolderOpen
+  FolderOpen,
+  Sparkles
 } from "lucide-react";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { demoIdeaEvaluatorData, demoIdeaFormData, DemoIdeaEvaluation } from "@/lib/demoDataSeeder";
 
 interface EvaluationResult {
   overallStatus: "green" | "yellow" | "red";
@@ -113,6 +117,7 @@ const TIMELINE = [
 
 export default function IdeaEvaluatorPage() {
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -127,6 +132,8 @@ export default function IdeaEvaluatorPage() {
   }>>([]);
   const [showSavedIdeas, setShowSavedIdeas] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
+  const [demoSavedIdeas, setDemoSavedIdeas] = useState<DemoIdeaEvaluation[]>([]);
+  const [selectedDemoIdea, setSelectedDemoIdea] = useState<DemoIdeaEvaluation | null>(null);
   
   const [formData, setFormData] = useState({
     ideaCategory: "",
@@ -150,6 +157,32 @@ export default function IdeaEvaluatorPage() {
       }
     }
   }, []);
+
+  // Load demo data when demo mode is enabled
+  useEffect(() => {
+    if (isDemoMode) {
+      setDemoSavedIdeas(demoIdeaEvaluatorData);
+    } else {
+      setDemoSavedIdeas([]);
+      setSelectedDemoIdea(null);
+    }
+  }, [isDemoMode]);
+
+  // Function to load a demo evaluation
+  const loadDemoEvaluation = (demoIdea: DemoIdeaEvaluation) => {
+    setSelectedDemoIdea(demoIdea);
+    setFormData(demoIdea.formData);
+    setResult(demoIdea.result);
+    setIdeaName(demoIdea.name);
+    setStep(3);
+    toast.success(`Loaded demo evaluation: ${demoIdea.name}`);
+  };
+
+  // Function to pre-fill with demo form data
+  const prefillDemoForm = () => {
+    setFormData(demoIdeaFormData);
+    toast.success("Form pre-filled with demo data");
+  };
 
   const totalSteps = 2;
   const progressPercent = step === 1 ? 50 : 100;
@@ -195,6 +228,7 @@ export default function IdeaEvaluatorPage() {
     setResult(null);
     setIdeaName("");
     setIsSaved(false);
+    setSelectedDemoIdea(null);
     setFormData({
       ideaCategory: "",
       description: "",
@@ -340,6 +374,70 @@ export default function IdeaEvaluatorPage() {
                 </div>
                 <Progress value={progressPercent} className="h-2" />
               </div>
+
+              {/* Demo Mode Panel */}
+              {isDemoMode && (
+                <Card className="mb-6 border-accent/50 bg-accent/5">
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="h-5 w-5 text-accent" />
+                      <CardTitle className="text-lg">Demo Mode Active</CardTitle>
+                      <DemoDataBadge />
+                    </div>
+                    <CardDescription>
+                      Explore pre-evaluated ideas or pre-fill the form with sample data
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {/* Pre-fill form button */}
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      onClick={prefillDemoForm}
+                      className="w-full justify-start"
+                    >
+                      <Zap className="mr-2 h-4 w-4" />
+                      Pre-fill form with sample data
+                    </Button>
+                    
+                    {/* Demo saved evaluations */}
+                    {demoSavedIdeas.length > 0 && (
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium">View Demo Evaluations:</Label>
+                        <div className="grid gap-2">
+                          {demoSavedIdeas.map((idea) => {
+                            const statusColors = {
+                              green: "border-l-[hsl(var(--traffic-green))] bg-[hsl(var(--traffic-green))]/5",
+                              yellow: "border-l-[hsl(var(--traffic-yellow))] bg-[hsl(var(--traffic-yellow))]/5",
+                              red: "border-l-[hsl(var(--traffic-red))] bg-[hsl(var(--traffic-red))]/5",
+                            };
+                            const statusIcons = {
+                              green: <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))]" />,
+                              yellow: <AlertTriangle className="h-4 w-4 text-[hsl(var(--traffic-yellow))]" />,
+                              red: <XCircle className="h-4 w-4 text-[hsl(var(--traffic-red))]" />,
+                            };
+                            return (
+                              <button
+                                key={idea.id}
+                                onClick={() => loadDemoEvaluation(idea)}
+                                className={`p-3 rounded-lg border-l-4 text-left transition-all hover:opacity-80 ${statusColors[idea.result.overallStatus]}`}
+                              >
+                                <div className="flex items-center justify-between">
+                                  <span className="font-medium text-sm">{idea.name}</span>
+                                  {statusIcons[idea.result.overallStatus]}
+                                </div>
+                                <div className="text-xs text-muted-foreground mt-1">
+                                  Score: {idea.result.overallScore}/100
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
             </>
           )}
 
@@ -551,6 +649,17 @@ export default function IdeaEvaluatorPage() {
           {/* Step 3: Results */}
           {step === 3 && result && (
             <div className="space-y-8 animate-fade-up">
+              {/* Demo indicator */}
+              {isDemoMode && selectedDemoIdea && (
+                <div className="flex items-center justify-center gap-2 p-3 bg-accent/10 rounded-lg border border-accent/30">
+                  <Sparkles className="h-4 w-4 text-accent" />
+                  <span className="text-sm font-medium text-accent">
+                    Viewing demo evaluation: {selectedDemoIdea.name}
+                  </span>
+                  <DemoDataBadge />
+                </div>
+              )}
+              
               {/* Overall Score Card */}
               {(() => {
                 const statusConfig = getStatusConfig(result.overallStatus);
