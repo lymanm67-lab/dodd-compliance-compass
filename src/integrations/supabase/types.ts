@@ -351,6 +351,48 @@ export type Database = {
         }
         Relationships: []
       }
+      data_export_requests: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          download_expires_at: string | null
+          download_url: string | null
+          error_message: string | null
+          export_type: string
+          id: string
+          requested_at: string
+          status: string
+          tables_included: string[] | null
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          download_expires_at?: string | null
+          download_url?: string | null
+          error_message?: string | null
+          export_type?: string
+          id?: string
+          requested_at?: string
+          status?: string
+          tables_included?: string[] | null
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          download_expires_at?: string | null
+          download_url?: string | null
+          error_message?: string | null
+          export_type?: string
+          id?: string
+          requested_at?: string
+          status?: string
+          tables_included?: string[] | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       documents: {
         Row: {
           category: string
@@ -536,7 +578,7 @@ export type Database = {
           result: Json | null
           status: string
           updated_at: string
-          user_id: string | null
+          user_id: string
         }
         Insert: {
           created_at?: string
@@ -548,7 +590,7 @@ export type Database = {
           result?: Json | null
           status?: string
           updated_at?: string
-          user_id?: string | null
+          user_id: string
         }
         Update: {
           created_at?: string
@@ -560,7 +602,7 @@ export type Database = {
           result?: Json | null
           status?: string
           updated_at?: string
-          user_id?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -683,6 +725,45 @@ export type Database = {
           sent_at?: string | null
           title?: string
           type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      onboarding_progress: {
+        Row: {
+          completed: boolean | null
+          completed_at: string | null
+          created_at: string
+          id: string
+          metadata: Json | null
+          skipped: boolean | null
+          step_id: string
+          step_name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean | null
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          metadata?: Json | null
+          skipped?: boolean | null
+          step_id: string
+          step_name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean | null
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          metadata?: Json | null
+          skipped?: boolean | null
+          step_id?: string
+          step_name?: string
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
