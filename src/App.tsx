@@ -3,11 +3,13 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import { AgencyAuthProvider } from "@/hooks/useAgencyAuth";
 import { SubscriptionProvider } from "@/hooks/useSubscription";
 import { ProtectedAdminRoute } from "@/components/ProtectedAdminRoute";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { AnalyticsProvider } from "@/hooks/useAnalytics";
 import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
@@ -99,22 +101,24 @@ function SmartHome() {
 
 const App = () => (
   <ErrorBoundary>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <TrademarkSplashScreen />
-        <BrowserRouter>
-          <AuthProvider>
-          <SubscriptionProvider>
-            <AgencyAuthProvider>
-              <DemoProvider>
-              <DemoUrlHandler />
-              <DemoAutoEnablePrompt />
-              <KeyboardShortcutsDialog />
-              <Routes>
-                {/* Smart home route - shows landing for guests, dashboard for users */}
-                <Route path="/" element={<SmartHome />} />
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <TrademarkSplashScreen />
+          <BrowserRouter>
+            <AnalyticsProvider>
+              <AuthProvider>
+              <SubscriptionProvider>
+                <AgencyAuthProvider>
+                  <DemoProvider>
+                  <DemoUrlHandler />
+                  <DemoAutoEnablePrompt />
+                  <KeyboardShortcutsDialog />
+                  <Routes>
+                    {/* Smart home route - shows landing for guests, dashboard for users */}
+                    <Route path="/" element={<SmartHome />} />
               
               {/* Main compliance features */}
               <Route path="/site-prep" element={<SitePrepPage />} />
@@ -204,9 +208,11 @@ const App = () => (
           </AgencyAuthProvider>
           </SubscriptionProvider>
         </AuthProvider>
+        </AnalyticsProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
+  </HelmetProvider>
   </ErrorBoundary>
 );
 

@@ -1,8 +1,13 @@
+# Robots.txt for Compliance Compass App
+# https://focusdrivencompliance.com
+
 User-agent: Googlebot
 Allow: /
+Crawl-delay: 1
 
 User-agent: Bingbot
 Allow: /
+Crawl-delay: 1
 
 User-agent: Twitterbot
 Allow: /
@@ -10,5 +15,25 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
+User-agent: LinkedInBot
+Allow: /
+
 User-agent: *
 Allow: /
+Crawl-delay: 2
+
+# Sitemap location
+Sitemap: https://focusdrivencompliance.com/sitemap.xml
+
+# Disallow admin and auth pages from indexing
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/*
+
+# Allow important pages
+Allow: /snapshot
+Allow: /about
+Allow: /pricing
+Allow: /consultation
+Allow: /resources
+Allow: /case-study/*
