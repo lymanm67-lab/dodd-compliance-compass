@@ -27,6 +27,7 @@ import { useDemo, demoDocuments } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { toast } from "@/hooks/use-toast";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import {
   FileText,
   FolderOpen,
@@ -180,6 +181,7 @@ const getExpirationStatus = (date?: string) => {
 
   return (
     <Layout>
+      <PageSEOConfig page="documents" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
           {/* Demo Data Indicator */}

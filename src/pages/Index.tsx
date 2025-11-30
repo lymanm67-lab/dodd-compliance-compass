@@ -15,6 +15,8 @@ import { ConsultationForm } from "@/components/ConsultationForm";
 import { FeatureTour, useFeatureTour } from "@/components/FeatureTour";
 import { PlanComparisonModal } from "@/components/PlanComparisonModal";
 import { SuccessMetricsDashboard } from "@/components/SuccessMetricsDashboard";
+import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
+import { ProductSchema } from "@/components/seo/StructuredData";
 import { 
   Shield, 
   CheckCircle2, 
@@ -41,8 +43,20 @@ const iconMap = {
 export default function Index() {
   const { showTour, startTour, endTour } = useFeatureTour();
   
+  const homeFaqs = [
+    { question: "What is the SCALE Effect framework?", answer: "SCALE stands for Structure, Compliance, Accountability, Leadership, and Excellence - five key domains for Ohio DODD agency compliance." },
+    { question: "How does the Compliance Snapshot work?", answer: "Our free assessment evaluates your agency across 5 compliance domains and provides a traffic-light status with actionable recommendations." },
+    { question: "Is my data secure?", answer: "Yes, all data is encrypted and stored securely. We follow industry best practices for data protection." },
+  ];
+  
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <PageSEOConfig page="home" />
+      <ProductSchema 
+        name="Compliance Compass App" 
+        description="Stay audit-ready without the guesswork. The complete compliance management platform for Ohio DODD provider agencies."
+      />
+      <FAQSchema faqs={homeFaqs} />
       <Header />
       {showTour && <FeatureTour onComplete={endTour} onSkip={endTour} />}
       
