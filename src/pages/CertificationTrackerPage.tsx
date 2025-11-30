@@ -18,6 +18,7 @@ import { useDemo, demoCertificationTypes, demoStaffCertifications, demoStaffMemb
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { StatsGridSkeleton, ListSkeleton, TabsSkeleton } from "@/components/LoadingSkeletons";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { 
   Loader2, 
   Shield, 
@@ -410,6 +411,7 @@ export default function CertificationTrackerPage() {
 
   return (
     <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
+      <PageSEOConfig page="certifications" />
       <Header />
       
       <main className="flex-grow py-8 px-4">

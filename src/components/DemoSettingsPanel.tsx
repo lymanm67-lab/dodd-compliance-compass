@@ -34,6 +34,7 @@ import { DemoAchievements } from "./DemoAchievements";
 import { StartFeatureTourButton } from "./DemoFeatureTour";
 import { DemoProgressTracker } from "./DemoProgressTracker";
 import { StartQuickTourButton } from "./DemoQuickTour";
+import { StartDemoTourButton } from "./DemoTourGuide";
 import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 import { resetWelcomeModal } from "./WelcomeModal";
 
@@ -181,6 +182,9 @@ export function DemoSettingsPanel() {
 
               {/* Guided Feature Tour */}
               <StartFeatureTourButton className="w-full" />
+
+              {/* Enhanced Demo Tour with Voice */}
+              <StartDemoTourButton className="w-full" />
 
               {/* Demo Walkthrough Button */}
               <StartDemoWalkthroughButton className="w-full" />

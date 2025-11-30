@@ -11,6 +11,7 @@ import { PlanComparisonWidget } from "@/components/PlanComparisonWidget";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { 
   domains, 
   getRecommendation,
@@ -110,6 +111,7 @@ export default function DashboardPage() {
   if (!results) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
+        <PageSEOConfig page="dashboard" />
         <Header />
         {showTour && <FeatureTour onComplete={endTour} onSkip={endTour} />}
         <main className="flex-grow py-12 px-4">
@@ -288,6 +290,7 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <PageSEOConfig page="dashboard" />
       <Header />
       {showTour && <FeatureTour onComplete={endTour} onSkip={endTour} />}
       

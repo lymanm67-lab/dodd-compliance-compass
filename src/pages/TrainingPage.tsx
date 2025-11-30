@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import {
   Dialog,
   DialogContent,
@@ -171,6 +172,7 @@ export default function TrainingPage() {
 
   return (
     <Layout>
+      <PageSEOConfig page="training" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
           {/* Demo Data Indicator */}

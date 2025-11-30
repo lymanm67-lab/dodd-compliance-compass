@@ -18,6 +18,7 @@ import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
 import { useDemo, demoSitePrepProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { toast } from "sonner";
 import {
   SitePrepItemState,
@@ -230,6 +231,7 @@ export default function SitePrepPage() {
 
   return (
     <Layout>
+      <PageSEOConfig page="sitePrep" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
           {/* Demo Mode Indicator */}
