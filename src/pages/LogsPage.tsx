@@ -25,7 +25,9 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDemo } from "@/contexts/DemoContext";
 import { LogEntry, LogType, logTypes } from "@/complianceModels";
+import { demoComplianceLogs } from "@/lib/demoDataSeeder";
 import {
   Plus,
   CalendarIcon,
@@ -55,10 +57,15 @@ const logTypeColors: Record<LogType, string> = {
 };
 
 export default function LogsPage() {
-  const [logs, setLogs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
+  const [storedLogs, setStoredLogs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
+  const { isDemoMode } = useDemo();
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState<LogType | "all">("all");
   const [showAddLog, setShowAddLog] = useState(false);
+  
+  // Use demo data when demo mode is active and no stored logs
+  const logs = isDemoMode && storedLogs.length === 0 ? demoComplianceLogs : storedLogs;
+  const setLogs = setStoredLogs;
   
   const [newLog, setNewLog] = useState({
     type: "" as LogType | "",
