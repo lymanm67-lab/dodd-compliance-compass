@@ -20,6 +20,8 @@ import { cn } from "@/lib/utils";
 import { StartDemoWalkthroughButton } from "./DemoWalkthrough";
 import { DemoDataExport } from "./DemoDataExport";
 import { DemoScenarios, DemoScenario } from "./DemoScenarios";
+import { DemoShareDialog } from "./DemoShareDialog";
+import { StartInteractiveDemoButton } from "./InteractiveDemoOnboarding";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -156,11 +158,17 @@ export function DemoSettingsPanel() {
           {/* Individual Settings */}
           {isDemoMode && (
             <>
+              {/* Interactive Demo Tour */}
+              <StartInteractiveDemoButton className="w-full" />
+
               {/* Demo Walkthrough Button */}
               <StartDemoWalkthroughButton className="w-full" />
 
+              {/* Share Demo Link */}
+              <DemoShareDialog className="w-full" />
+
               {/* Demo Scenarios */}
-              <DemoScenarios 
+              <DemoScenarios
                 currentScenario={scenario} 
                 onSelectScenario={setScenario} 
               />
