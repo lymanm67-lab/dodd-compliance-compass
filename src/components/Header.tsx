@@ -16,6 +16,7 @@ import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { DemoModeBanner } from "@/components/DemoModeBanner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -295,6 +296,7 @@ export function Header() {
           </nav>
         </div>
       )}
+      <DemoModeBanner />
     </header>
   );
 }
