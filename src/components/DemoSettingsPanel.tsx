@@ -30,6 +30,7 @@ import { DemoHighlightsReel } from "./DemoHighlightsReel";
 import { DemoLeaderboard } from "./DemoLeaderboard";
 import { DemoCompletionCertificate } from "./DemoCompletionCertificate";
 import { DemoKeyboardShortcuts } from "./DemoKeyboardShortcuts";
+import { DemoAchievements } from "./DemoAchievements";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -177,6 +178,9 @@ export function DemoSettingsPanel() {
 
               {/* Demo Completion Certificate */}
               <DemoCompletionCertificate className="w-full" />
+
+              {/* Demo Achievements */}
+              <DemoAchievements className="w-full" />
 
               {/* Demo Leaderboard */}
               <DemoLeaderboard className="w-full" />
