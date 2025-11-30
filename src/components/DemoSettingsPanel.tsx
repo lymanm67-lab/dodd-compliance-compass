@@ -27,6 +27,9 @@ import { DemoAutoEnableSettings } from "./DemoAutoEnable";
 import { DemoAnalyticsDashboard } from "./DemoAnalyticsDashboard";
 import { DemoPresets } from "./DemoPresets";
 import { DemoHighlightsReel } from "./DemoHighlightsReel";
+import { DemoLeaderboard } from "./DemoLeaderboard";
+import { DemoCompletionCertificate } from "./DemoCompletionCertificate";
+import { DemoKeyboardShortcuts } from "./DemoKeyboardShortcuts";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -172,11 +175,20 @@ export function DemoSettingsPanel() {
               {/* Feature Highlights Reel */}
               <DemoHighlightsReel className="w-full" />
 
+              {/* Demo Completion Certificate */}
+              <DemoCompletionCertificate className="w-full" />
+
+              {/* Demo Leaderboard */}
+              <DemoLeaderboard className="w-full" />
+
               {/* Share Demo Link */}
               <DemoShareDialog className="w-full" />
 
               {/* Compare Scenarios */}
               <DemoScenarioComparison className="w-full" />
+
+              {/* Keyboard Shortcuts */}
+              <DemoKeyboardShortcuts className="w-full" />
 
               {/* Demo Analytics */}
               <DemoAnalyticsDashboard className="w-full" />
