@@ -41,6 +41,8 @@ import {
   Loader2,
   BookOpen,
   Volume2,
+  Bell,
+  BarChart3,
 } from "lucide-react";
 import { format } from "date-fns";
 
@@ -210,41 +212,41 @@ const iwillFramework = {
   steps: [
     {
       letter: "I",
-      word: "Intent",
-      prompt: "What specific outcome do I want to achieve?",
-      example: "I want to improve team communication and reduce misunderstandings.",
+      word: "Intention",
+      prompt: "What specific outcome do I want to achieve? Be clear and purposeful.",
+      example: "I intend to create a culture of open communication where team members feel safe to share concerns.",
       icon: Target,
       color: "from-blue-500 to-blue-600",
     },
     {
       letter: "W",
-      word: "Why",
-      prompt: "Why does this matter to me and my team? What's the deeper purpose?",
-      example: "Clear communication builds trust and helps us deliver better services to our clients.",
+      word: "Worthiness",
+      prompt: "Am I worth this investment? Why do I deserve this success?",
+      example: "I am worthy of being an effective leader. My team deserves a leader who shows up fully.",
       icon: Heart,
       color: "from-pink-500 to-rose-600",
     },
     {
       letter: "I",
-      word: "Implement",
-      prompt: "What specific actions will I take? Be concrete and measurable.",
-      example: "I will hold 15-minute daily standups and send weekly written updates every Friday.",
-      icon: CheckCircle2,
+      word: "Integrity",
+      prompt: "Does this align with my values? Am I being honest with myself and others?",
+      example: "This action aligns with my core value of transparency. I will lead by example.",
+      icon: Shield,
       color: "from-green-500 to-emerald-600",
     },
     {
       letter: "L",
-      word: "Learn",
-      prompt: "What resources, skills, or support do I need? Who can help me?",
-      example: "I'll research effective meeting frameworks and ask my mentor for feedback.",
+      word: "Learning",
+      prompt: "What do I need to learn? What skills or knowledge will help me grow?",
+      example: "I need to learn active listening techniques and practice giving constructive feedback.",
       icon: Brain,
       color: "from-purple-500 to-violet-600",
     },
     {
       letter: "L",
-      word: "Launch",
-      prompt: "When will I start? Set a specific date and first action.",
-      example: "I will start this Monday with our first standup at 9 AM and review after 2 weeks.",
+      word: "Leverage",
+      prompt: "What resources, relationships, or strengths can I leverage to succeed?",
+      example: "I can leverage my mentor's experience, my team's trust, and the training resources available.",
       icon: Sparkles,
       color: "from-amber-500 to-orange-600",
     },
@@ -262,9 +264,9 @@ const barrierToBridge = [
     bridge: "→",
     action: {
       letter: "I",
-      word: "Intent",
-      description: "Define exactly what you want to achieve",
-      prompt: "Convert your avoidance into a clear goal: 'I will [specific action] by [date]'",
+      word: "Intention",
+      description: "Set a clear, purposeful intention",
+      prompt: "Convert your avoidance into a clear intention: 'I intend to [specific action] because [purpose]'",
     },
     color: "from-red-500 to-blue-500",
   },
@@ -277,9 +279,9 @@ const barrierToBridge = [
     bridge: "→",
     action: {
       letter: "W",
-      word: "Why",
-      description: "Connect to your deeper purpose",
-      prompt: "Reframe the cost: What's the cost of NOT acting? Why is this worth the investment?",
+      word: "Worthiness",
+      description: "Affirm your worth and value",
+      prompt: "Remind yourself: You are worthy of investing in your growth. What's the cost of NOT believing in yourself?",
     },
     color: "from-orange-500 to-pink-500",
   },
@@ -292,9 +294,9 @@ const barrierToBridge = [
     bridge: "→",
     action: {
       letter: "I",
-      word: "Implement",
-      description: "Take ownership of what you CAN control",
-      prompt: "What actions are within your authority right now? Start there.",
+      word: "Integrity",
+      description: "Act in alignment with your values",
+      prompt: "What does integrity look like here? What can you do that aligns with your core values?",
     },
     color: "from-yellow-500 to-green-500",
   },
@@ -307,9 +309,9 @@ const barrierToBridge = [
     bridge: "→",
     action: {
       letter: "L",
-      word: "Learn",
-      description: "Identify resources and support",
-      prompt: "Who can help? What skills or resources do you need to acquire?",
+      word: "Learning",
+      description: "Commit to growth and learning",
+      prompt: "What do you need to learn? Who can teach you? Growth starts with curiosity.",
     },
     color: "from-blue-500 to-purple-500",
   },
@@ -322,9 +324,9 @@ const barrierToBridge = [
     bridge: "→",
     action: {
       letter: "L",
-      word: "Launch",
-      description: "Start small and build confidence",
-      prompt: "What small first step would build trust? Set a date and take action.",
+      word: "Leverage",
+      description: "Use your strengths and resources",
+      prompt: "What strengths, relationships, or resources can you leverage to build trust and take action?",
     },
     color: "from-purple-500 to-amber-500",
   },
@@ -353,14 +355,86 @@ export default function LeaderClarityPage() {
     barrier: "",
     barrierType: "Inaction",
     action: "",
-    actionType: "Intent",
+    actionType: "Intention",
     reflection: "",
+  });
+  
+  // Weekly Journal Reminders state
+  interface JournalReminderSettings {
+    enabled: boolean;
+    dayOfWeek: string;
+    reminderTime: string;
+    lastReminderSent: string | null;
+  }
+  const [journalReminders, setJournalReminders] = useLocalStorage<JournalReminderSettings>("journalReminderSettings", {
+    enabled: false,
+    dayOfWeek: "Sunday",
+    reminderTime: "09:00",
+    lastReminderSent: null,
   });
   
   // Self-care card expansion state
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
   const [selectedQuickReset, setSelectedQuickReset] = useState<number | null>(null);
   const [generatingBridgePDF, setGeneratingBridgePDF] = useState(false);
+
+  // Calculate transformation progress data
+  const getProgressData = () => {
+    const last4Weeks: { week: string; barriers: number; actions: number }[] = [];
+    const now = new Date();
+    
+    for (let i = 3; i >= 0; i--) {
+      const weekStart = new Date(now);
+      weekStart.setDate(now.getDate() - (i * 7 + now.getDay()));
+      weekStart.setHours(0, 0, 0, 0);
+      
+      const weekEnd = new Date(weekStart);
+      weekEnd.setDate(weekStart.getDate() + 6);
+      weekEnd.setHours(23, 59, 59, 999);
+      
+      const weekEntries = journalEntries.filter(entry => {
+        const entryDate = new Date(entry.date);
+        return entryDate >= weekStart && entryDate <= weekEnd;
+      });
+      
+      last4Weeks.push({
+        week: `Week ${4 - i}`,
+        barriers: weekEntries.length,
+        actions: weekEntries.filter(e => e.action.trim()).length,
+      });
+    }
+    
+    return last4Weeks;
+  };
+
+  const getBarrierTypeCounts = () => {
+    const counts: Record<string, number> = {
+      Inaction: 0,
+      Cost: 0,
+      Authority: 0,
+      Need: 0,
+      Trust: 0,
+    };
+    
+    journalEntries.forEach(entry => {
+      if (counts[entry.barrierType] !== undefined) {
+        counts[entry.barrierType]++;
+      }
+    });
+    
+    return Object.entries(counts).map(([name, value]) => ({ name, value }));
+  };
+
+  const toggleJournalReminders = () => {
+    const newEnabled = !journalReminders.enabled;
+    setJournalReminders({ ...journalReminders, enabled: newEnabled });
+    toast({
+      title: newEnabled ? "Reminders Enabled" : "Reminders Disabled",
+      description: newEnabled 
+        ? `You'll be reminded to journal every ${journalReminders.dayOfWeek} at ${journalReminders.reminderTime}`
+        : "Weekly journal reminders have been turned off",
+    });
+  };
   
   const [currentEntry, setCurrentEntry] = useState<Partial<ClarityEntry>>({
     energyLevel: 5,
@@ -1138,6 +1212,159 @@ export default function LeaderClarityPage() {
                 </CardHeader>
               </Card>
 
+              {/* Weekly Journal Reminders */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Bell className="h-5 w-5 text-blue-500" />
+                    Weekly Journal Reminders
+                  </CardTitle>
+                  <CardDescription>
+                    Get reminded to reflect and journal your transformations
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center ${journalReminders.enabled ? 'bg-green-500/20' : 'bg-muted'}`}>
+                        <Bell className={`h-5 w-5 ${journalReminders.enabled ? 'text-green-500' : 'text-muted-foreground'}`} />
+                      </div>
+                      <div>
+                        <p className="font-medium">Reminder Notifications</p>
+                        <p className="text-sm text-muted-foreground">
+                          {journalReminders.enabled ? 'Active' : 'Disabled'} - {journalReminders.dayOfWeek}s at {journalReminders.reminderTime}
+                        </p>
+                      </div>
+                    </div>
+                    <Button 
+                      variant={journalReminders.enabled ? "outline" : "default"}
+                      onClick={toggleJournalReminders}
+                    >
+                      {journalReminders.enabled ? 'Disable' : 'Enable'}
+                    </Button>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label>Reminder Day</Label>
+                      <select 
+                        className="w-full p-2 border rounded-lg bg-background text-sm"
+                        value={journalReminders.dayOfWeek}
+                        onChange={(e) => setJournalReminders({ ...journalReminders, dayOfWeek: e.target.value })}
+                      >
+                        {['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map(day => (
+                          <option key={day} value={day}>{day}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Reminder Time</Label>
+                      <input 
+                        type="time"
+                        className="w-full p-2 border rounded-lg bg-background text-sm"
+                        value={journalReminders.reminderTime}
+                        onChange={(e) => setJournalReminders({ ...journalReminders, reminderTime: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-blue-500/10 rounded-lg border border-blue-500/20">
+                    <p className="text-sm text-blue-700 dark:text-blue-300">
+                      <strong>Tip:</strong> Consistent journaling helps identify patterns in your barriers and accelerates your growth. 
+                      Sunday evenings are great for reflecting on the week ahead.
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Transformation Progress Chart */}
+              {journalEntries.length > 0 && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <BarChart3 className="h-5 w-5 text-purple-500" />
+                      Transformation Progress
+                    </CardTitle>
+                    <CardDescription>
+                      Track your barrier-to-action journey over time
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Weekly Activity */}
+                      <div className="space-y-4">
+                        <h4 className="font-medium text-sm text-muted-foreground">Weekly Journal Activity</h4>
+                        <div className="space-y-3">
+                          {getProgressData().map((week, index) => (
+                            <div key={index} className="space-y-1">
+                              <div className="flex justify-between text-sm">
+                                <span>{week.week}</span>
+                                <span className="text-muted-foreground">{week.barriers} entries</span>
+                              </div>
+                              <div className="h-3 bg-muted rounded-full overflow-hidden">
+                                <div 
+                                  className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-500"
+                                  style={{ width: `${Math.min(100, week.barriers * 25)}%` }}
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Barrier Type Breakdown */}
+                      <div className="space-y-4">
+                        <h4 className="font-medium text-sm text-muted-foreground">Barrier Type Breakdown</h4>
+                        <div className="space-y-3">
+                          {getBarrierTypeCounts().map((item, index) => {
+                            const colors = ['from-red-500 to-red-600', 'from-orange-500 to-orange-600', 'from-yellow-500 to-yellow-600', 'from-blue-500 to-blue-600', 'from-purple-500 to-purple-600'];
+                            const total = journalEntries.length;
+                            const percentage = total > 0 ? Math.round((item.value / total) * 100) : 0;
+                            return (
+                              <div key={item.name} className="space-y-1">
+                                <div className="flex justify-between text-sm">
+                                  <span className="flex items-center gap-2">
+                                    <span className={`w-3 h-3 rounded-full bg-gradient-to-r ${colors[index]}`} />
+                                    {item.name}
+                                  </span>
+                                  <span className="text-muted-foreground">{item.value} ({percentage}%)</span>
+                                </div>
+                                <div className="h-2 bg-muted rounded-full overflow-hidden">
+                                  <div 
+                                    className={`h-full bg-gradient-to-r ${colors[index]} rounded-full transition-all duration-500`}
+                                    style={{ width: `${percentage}%` }}
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Summary Stats */}
+                    <div className="grid grid-cols-3 gap-4 mt-6 pt-6 border-t">
+                      <div className="text-center p-3 bg-muted/50 rounded-lg">
+                        <p className="text-2xl font-bold text-primary">{journalEntries.length}</p>
+                        <p className="text-xs text-muted-foreground">Total Transformations</p>
+                      </div>
+                      <div className="text-center p-3 bg-muted/50 rounded-lg">
+                        <p className="text-2xl font-bold text-green-500">
+                          {journalEntries.filter(e => e.reflection?.trim()).length}
+                        </p>
+                        <p className="text-xs text-muted-foreground">With Reflections</p>
+                      </div>
+                      <div className="text-center p-3 bg-muted/50 rounded-lg">
+                        <p className="text-2xl font-bold text-purple-500">
+                          {getProgressData().reduce((sum, w) => sum + w.barriers, 0)}
+                        </p>
+                        <p className="text-xs text-muted-foreground">Last 4 Weeks</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
               {/* New Journal Entry */}
               <Card>
                 <CardHeader>
@@ -1194,11 +1421,11 @@ export default function LeaderClarityPage() {
                         value={newJournalEntry.actionType}
                         onChange={(e) => setNewJournalEntry(prev => ({ ...prev, actionType: e.target.value }))}
                       >
-                        <option value="Intent">I - Intent</option>
-                        <option value="Why">W - Why</option>
-                        <option value="Implement">I - Implement</option>
-                        <option value="Learn">L - Learn</option>
-                        <option value="Launch">L - Launch</option>
+                        <option value="Intention">I - Intention</option>
+                        <option value="Worthiness">W - Worthiness</option>
+                        <option value="Integrity">I - Integrity</option>
+                        <option value="Learning">L - Learning</option>
+                        <option value="Leverage">L - Leverage</option>
                       </select>
                       <Textarea
                         placeholder="What action will I take to overcome this barrier?"
