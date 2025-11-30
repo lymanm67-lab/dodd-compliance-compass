@@ -3,10 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Play, Pause, RotateCcw, Volume2, VolumeX, Brain, Wind, CheckCircle2, Mic, History, Clock, Trash2, Flame, Target } from "lucide-react";
+import { Play, Pause, RotateCcw, Volume2, VolumeX, Brain, Wind, CheckCircle2, Mic, History, Clock, Trash2, Flame, Target, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import confetti from "canvas-confetti";
 import { format, isToday, isYesterday, startOfDay, differenceInDays } from "date-fns";
+import { BreathingStatsDashboard } from "./BreathingStatsDashboard";
 
 interface GuidedBreathingTimerProps {
   className?: string;
@@ -51,6 +52,7 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
     return saved ? JSON.parse(saved) : getDefaultGoalData();
   });
   const [showHistory, setShowHistory] = useState(false);
+  const [showStats, setShowStats] = useState(false);
   const audioContextRef = useRef<AudioContext | null>(null);
   const lastSpokenPhaseRef = useRef<string>("");
   const sessionStartRef = useRef<Date | null>(null);
@@ -628,6 +630,29 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Statistics Dashboard */}
+        <div className="border-t pt-4">
+          <Button
+            variant="ghost"
+            className="w-full justify-between"
+            onClick={() => setShowStats(!showStats)}
+          >
+            <div className="flex items-center gap-2">
+              <BarChart3 className="h-4 w-4" />
+              <span>Statistics Dashboard</span>
+            </div>
+            <span className="text-muted-foreground text-sm">
+              {showStats ? "Hide" : "Show"}
+            </span>
+          </Button>
+
+          {showStats && (
+            <div className="mt-3">
+              <BreathingStatsDashboard sessions={sessionHistory} />
+            </div>
+          )}
         </div>
 
         {/* Session History */}
