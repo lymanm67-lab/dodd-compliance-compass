@@ -7,6 +7,8 @@ import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import { AgencyAuthProvider } from "@/hooks/useAgencyAuth";
 import { SubscriptionProvider } from "@/hooks/useSubscription";
 import { ProtectedAdminRoute } from "@/components/ProtectedAdminRoute";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
 import CommandDashboard from "./pages/CommandDashboard";
@@ -96,13 +98,14 @@ function SmartHome() {
 }
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <TrademarkSplashScreen />
-      <BrowserRouter>
-        <AuthProvider>
+  <ErrorBoundary>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <TrademarkSplashScreen />
+        <BrowserRouter>
+          <AuthProvider>
           <SubscriptionProvider>
             <AgencyAuthProvider>
               <DemoProvider>
@@ -125,6 +128,7 @@ const App = () => (
               <Route path="/videos" element={<TrainingVideoLibraryPage />} />
               <Route path="/mindset" element={<MindsetFrameworkPage />} />
               <Route path="/mindset/journal" element={<MindsetJournalPage />} />
+              <Route path="/journal" element={<MindsetJournalPage />} />
               <Route path="/mindset/worksheet" element={<MindsetWorksheetPage />} />
               <Route path="/leader-clarity" element={<LeaderClarityPage />} />
               <Route path="/report" element={<ComplianceReportPage />} />
@@ -203,6 +207,7 @@ const App = () => (
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
+  </ErrorBoundary>
 );
 
 export default App;
