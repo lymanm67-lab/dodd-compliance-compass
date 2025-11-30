@@ -9,7 +9,8 @@ import { Footer } from "@/components/Footer";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { z } from "zod";
-import { Lock, Mail, ArrowRight, Loader2, ArrowLeft, CheckCircle } from "lucide-react";
+import { Lock, Mail, ArrowRight, Loader2, ArrowLeft, CheckCircle, AlertTriangle } from "lucide-react";
+import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address"),
@@ -25,6 +26,8 @@ export default function AdminAuth() {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const [checkingBreach, setCheckingBreach] = useState(false);
+  const [breachWarning, setBreachWarning] = useState<string | null>(null);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
   useEffect(() => {
@@ -100,6 +103,22 @@ export default function AdminAuth() {
         toast.success("Login successful!");
         // The useEffect will handle redirect once isAdmin is confirmed
       } else {
+        // Check if password has been breached before signup
+        setCheckingBreach(true);
+        setBreachWarning(null);
+        try {
+          const breachResult = await checkPasswordBreach(password);
+          if (breachResult.breached) {
+            setBreachWarning(`This password has appeared in ${formatBreachCount(breachResult.count)} data breaches.`);
+            toast.error("This password has been found in data breaches. Please choose a stronger, unique password.");
+            setCheckingBreach(false);
+            return;
+          }
+        } catch (error) {
+          console.error("Breach check error:", error);
+        }
+        setCheckingBreach(false);
+
         const { error } = await signUp(email, password);
         
         if (error) {
@@ -350,17 +369,23 @@ export default function AdminAuth() {
                 {errors.password && (
                   <p className="text-sm text-destructive">{errors.password}</p>
                 )}
+                {breachWarning && !isLogin && (
+                  <div className="flex items-start gap-2 p-3 bg-destructive/10 border border-destructive/20 rounded-md">
+                    <AlertTriangle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+                    <p className="text-sm text-destructive">{breachWarning}</p>
+                  </div>
+                )}
               </div>
               
               <Button 
                 type="submit" 
                 className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
-                disabled={submitting}
+                disabled={submitting || checkingBreach}
               >
-                {submitting ? (
+                {(submitting || checkingBreach) ? (
                   <Loader2 className="h-4 w-4 animate-spin mr-2" />
                 ) : null}
-                {isLogin ? "Sign In" : "Create Account"}
+                {checkingBreach ? "Checking password security..." : isLogin ? "Sign In" : "Create Account"}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </form>
