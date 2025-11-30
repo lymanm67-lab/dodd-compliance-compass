@@ -20,6 +20,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { InstallBanner } from "@/components/InstallBanner";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
+import { WelcomeModal } from "@/components/WelcomeModal";
+import { GlobalHelpButton } from "@/components/GlobalHelpButton";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -351,6 +353,12 @@ export function Layout({ children }: LayoutProps) {
 
       {/* AI Assistant */}
       <AIAssistant />
+
+      {/* Global Help Button */}
+      <GlobalHelpButton />
+
+      {/* Welcome Modal for New Users */}
+      <WelcomeModal />
     </div>
   );
 }
