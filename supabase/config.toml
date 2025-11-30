@@ -83,3 +83,6 @@ verify_jwt = false
 
 [functions.dodd-digest]
 verify_jwt = false
+
+[functions.journal-reminder]
+verify_jwt = false

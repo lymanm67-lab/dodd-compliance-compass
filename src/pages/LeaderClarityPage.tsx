@@ -43,7 +43,12 @@ import {
   Volume2,
   Bell,
   BarChart3,
+  Mail,
+  Flag,
+  Trophy,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import { format } from "date-fns";
 
 interface ClarityEntry {
@@ -333,6 +338,7 @@ const barrierToBridge = [
 ];
 
 export default function LeaderClarityPage() {
+  const { user } = useAuth();
   const [entries, setEntries] = useLocalStorage<ClarityEntry[]>("leaderClarityEntries", []);
   const [profile, setProfile] = useLocalStorage<LeaderProfile>("leaderProfile", {
     role: "",
@@ -359,19 +365,49 @@ export default function LeaderClarityPage() {
     reflection: "",
   });
   
+  // I CAN'T Responses state for voice-to-text
+  const [icantResponses, setIcantResponses] = useLocalStorage<Record<string, string>>("icantResponses", {
+    Inaction: "",
+    Cost: "",
+    Authority: "",
+    Need: "",
+    Trust: "",
+  });
+
+  // Monthly Goals state
+  interface MonthlyGoal {
+    id: string;
+    month: string;
+    targetTransformations: number;
+    targetReflections: number;
+    focusBarrier: string;
+    notes: string;
+    createdAt: string;
+  }
+  const [monthlyGoals, setMonthlyGoals] = useLocalStorage<MonthlyGoal[]>("monthlyTransformationGoals", []);
+  const [newGoal, setNewGoal] = useState({
+    targetTransformations: 8,
+    targetReflections: 4,
+    focusBarrier: "Inaction",
+    notes: "",
+  });
+  
   // Weekly Journal Reminders state
   interface JournalReminderSettings {
     enabled: boolean;
     dayOfWeek: string;
     reminderTime: string;
     lastReminderSent: string | null;
+    emailEnabled: boolean;
   }
   const [journalReminders, setJournalReminders] = useLocalStorage<JournalReminderSettings>("journalReminderSettings", {
     enabled: false,
     dayOfWeek: "Sunday",
     reminderTime: "09:00",
     lastReminderSent: null,
+    emailEnabled: false,
   });
+  const [sendingEmail, setSendingEmail] = useState(false);
   
   // Self-care card expansion state
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
@@ -425,6 +461,94 @@ export default function LeaderClarityPage() {
     return Object.entries(counts).map(([name, value]) => ({ name, value }));
   };
 
+  // Get current month's goal progress
+  const getCurrentMonthGoal = () => {
+    const currentMonth = format(new Date(), "yyyy-MM");
+    return monthlyGoals.find(g => g.month === currentMonth);
+  };
+
+  const getCurrentMonthProgress = () => {
+    const currentMonth = format(new Date(), "yyyy-MM");
+    const monthEntries = journalEntries.filter(e => e.date.startsWith(currentMonth));
+    return {
+      transformations: monthEntries.length,
+      reflections: monthEntries.filter(e => e.reflection?.trim()).length,
+    };
+  };
+
+  // Save monthly goal
+  const saveMonthlyGoal = () => {
+    const currentMonth = format(new Date(), "yyyy-MM");
+    const existingIndex = monthlyGoals.findIndex(g => g.month === currentMonth);
+    
+    const goal: MonthlyGoal = {
+      id: existingIndex >= 0 ? monthlyGoals[existingIndex].id : crypto.randomUUID(),
+      month: currentMonth,
+      targetTransformations: newGoal.targetTransformations,
+      targetReflections: newGoal.targetReflections,
+      focusBarrier: newGoal.focusBarrier,
+      notes: newGoal.notes,
+      createdAt: existingIndex >= 0 ? monthlyGoals[existingIndex].createdAt : new Date().toISOString(),
+    };
+
+    if (existingIndex >= 0) {
+      const updated = [...monthlyGoals];
+      updated[existingIndex] = goal;
+      setMonthlyGoals(updated);
+    } else {
+      setMonthlyGoals([goal, ...monthlyGoals]);
+    }
+
+    toast({
+      title: "Goal Saved",
+      description: `Your ${format(new Date(), "MMMM yyyy")} transformation goal has been set!`,
+    });
+  };
+
+  // Send journal reminder email
+  const sendJournalReminderEmail = async () => {
+    if (!user?.email) {
+      toast({
+        title: "Email Required",
+        description: "Please log in to receive email reminders.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setSendingEmail(true);
+    try {
+      const { error } = await supabase.functions.invoke("journal-reminder", {
+        body: {
+          email: user.email,
+          userName: user.user_metadata?.name || "Leader",
+          reminderDay: journalReminders.dayOfWeek,
+        },
+      });
+
+      if (error) throw error;
+
+      setJournalReminders({
+        ...journalReminders,
+        lastReminderSent: new Date().toISOString(),
+      });
+
+      toast({
+        title: "Test Email Sent",
+        description: "Check your inbox for the journal reminder email.",
+      });
+    } catch (error) {
+      console.error("Error sending email:", error);
+      toast({
+        title: "Error",
+        description: "Failed to send email. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSendingEmail(false);
+    }
+  };
+
   const toggleJournalReminders = () => {
     const newEnabled = !journalReminders.enabled;
     setJournalReminders({ ...journalReminders, enabled: newEnabled });
@@ -434,6 +558,11 @@ export default function LeaderClarityPage() {
         ? `You'll be reminded to journal every ${journalReminders.dayOfWeek} at ${journalReminders.reminderTime}`
         : "Weekly journal reminders have been turned off",
     });
+  };
+
+  // Update I CAN'T response
+  const updateIcantResponse = (word: string, value: string) => {
+    setIcantResponses(prev => ({ ...prev, [word]: value }));
   };
   
   const [currentEntry, setCurrentEntry] = useState<Partial<ClarityEntry>>({
@@ -979,11 +1108,26 @@ export default function LeaderClarityPage() {
                               {step.example}
                             </p>
                           </div>
-                          <Textarea
-                            placeholder={`Your response for "${step.word}"...`}
-                            className="mt-3"
-                            rows={2}
-                          />
+                          <div className="mt-3 space-y-2">
+                            <div className="flex items-center justify-between">
+                              <Label className="text-sm">Your Response</Label>
+                              <VoiceRecorder 
+                                onTranscript={(text) => updateIcantResponse(
+                                  step.word, 
+                                  icantResponses[step.word] ? `${icantResponses[step.word]} ${text}` : text
+                                )}
+                              />
+                            </div>
+                            <Textarea
+                              placeholder={`Your response for "${step.word}"...`}
+                              value={icantResponses[step.word] || ""}
+                              onChange={(e) => updateIcantResponse(step.word, e.target.value)}
+                              rows={2}
+                            />
+                            {icantResponses[step.word] && (
+                              <TextToSpeech text={icantResponses[step.word]} variant="button" label="Listen" />
+                            )}
+                          </div>
                         </div>
                       </div>
                     </CardContent>
@@ -1267,12 +1411,160 @@ export default function LeaderClarityPage() {
                       />
                     </div>
                   </div>
+
+                  {/* Email Notification */}
+                  <div className="p-4 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-lg border border-blue-500/20">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <Mail className="h-5 w-5 text-blue-500" />
+                        <span className="font-medium">Email Notifications</span>
+                      </div>
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={sendJournalReminderEmail}
+                        disabled={sendingEmail || !user?.email}
+                      >
+                        {sendingEmail ? (
+                          <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                        ) : (
+                          <Mail className="h-4 w-4 mr-2" />
+                        )}
+                        Send Test Email
+                      </Button>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      {user?.email 
+                        ? `Reminders will be sent to ${user.email}`
+                        : "Log in to receive email reminders"}
+                    </p>
+                  </div>
                   
                   <div className="p-3 bg-blue-500/10 rounded-lg border border-blue-500/20">
                     <p className="text-sm text-blue-700 dark:text-blue-300">
                       <strong>Tip:</strong> Consistent journaling helps identify patterns in your barriers and accelerates your growth. 
                       Sunday evenings are great for reflecting on the week ahead.
                     </p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Monthly Transformation Goals */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Flag className="h-5 w-5 text-green-500" />
+                    Monthly Transformation Goals
+                  </CardTitle>
+                  <CardDescription>
+                    Set and track your monthly targets for growth
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {/* Current Month Progress */}
+                  {getCurrentMonthGoal() && (
+                    <div className="p-4 bg-gradient-to-r from-green-500/10 to-emerald-500/10 rounded-lg border border-green-500/20">
+                      <div className="flex items-center justify-between mb-3">
+                        <h4 className="font-semibold flex items-center gap-2">
+                          <Trophy className="h-5 w-5 text-amber-500" />
+                          {format(new Date(), "MMMM yyyy")} Progress
+                        </h4>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <p className="text-sm text-muted-foreground mb-1">Transformations</p>
+                          <div className="flex items-center gap-2">
+                            <Progress 
+                              value={Math.min(100, (getCurrentMonthProgress().transformations / getCurrentMonthGoal()!.targetTransformations) * 100)} 
+                              className="flex-1"
+                            />
+                            <span className="text-sm font-medium">
+                              {getCurrentMonthProgress().transformations}/{getCurrentMonthGoal()!.targetTransformations}
+                            </span>
+                          </div>
+                        </div>
+                        <div>
+                          <p className="text-sm text-muted-foreground mb-1">Reflections</p>
+                          <div className="flex items-center gap-2">
+                            <Progress 
+                              value={Math.min(100, (getCurrentMonthProgress().reflections / getCurrentMonthGoal()!.targetReflections) * 100)} 
+                              className="flex-1"
+                            />
+                            <span className="text-sm font-medium">
+                              {getCurrentMonthProgress().reflections}/{getCurrentMonthGoal()!.targetReflections}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      {getCurrentMonthGoal()!.focusBarrier && (
+                        <p className="text-sm mt-3">
+                          <span className="text-muted-foreground">Focus Barrier: </span>
+                          <Badge variant="outline">{getCurrentMonthGoal()!.focusBarrier}</Badge>
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Set New Goal */}
+                  <div className="space-y-4 pt-2">
+                    <h4 className="font-medium text-sm text-muted-foreground">
+                      Set {format(new Date(), "MMMM yyyy")} Goal
+                    </h4>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label>Target Transformations</Label>
+                        <div className="flex items-center gap-2">
+                          <Slider 
+                            value={[newGoal.targetTransformations]}
+                            onValueChange={([val]) => setNewGoal({ ...newGoal, targetTransformations: val })}
+                            max={20}
+                            min={1}
+                            step={1}
+                          />
+                          <span className="text-sm font-medium w-8">{newGoal.targetTransformations}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Target Reflections</Label>
+                        <div className="flex items-center gap-2">
+                          <Slider 
+                            value={[newGoal.targetReflections]}
+                            onValueChange={([val]) => setNewGoal({ ...newGoal, targetReflections: val })}
+                            max={20}
+                            min={1}
+                            step={1}
+                          />
+                          <span className="text-sm font-medium w-8">{newGoal.targetReflections}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Focus Barrier This Month</Label>
+                      <select 
+                        className="w-full p-2 border rounded-lg bg-background text-sm"
+                        value={newGoal.focusBarrier}
+                        onChange={(e) => setNewGoal({ ...newGoal, focusBarrier: e.target.value })}
+                      >
+                        <option value="Inaction">I - Inaction</option>
+                        <option value="Cost">C - Cost</option>
+                        <option value="Authority">A - Authority</option>
+                        <option value="Need">N - Need</option>
+                        <option value="Trust">T - Trust</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Goal Notes (optional)</Label>
+                      <Textarea
+                        placeholder="What specific outcomes do you want to achieve this month?"
+                        value={newGoal.notes}
+                        onChange={(e) => setNewGoal({ ...newGoal, notes: e.target.value })}
+                        rows={2}
+                      />
+                    </div>
+                    <Button onClick={saveMonthlyGoal} className="w-full">
+                      <Flag className="h-4 w-4 mr-2" />
+                      {getCurrentMonthGoal() ? "Update Goal" : "Set Goal"}
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
