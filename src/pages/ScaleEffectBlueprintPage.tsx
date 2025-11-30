@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { HowToSchema } from "@/components/seo/StructuredData";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -291,9 +293,23 @@ export default function ScaleEffectBlueprintPage() {
     }
   };
 
+  const scaleSteps = [
+    { name: "Take the Snapshot", text: "Complete the compliance assessment to identify your current status across all 5 domains." },
+    { name: "Review Your Results", text: "Analyze your traffic light indicators to understand which areas need immediate attention." },
+    { name: "Follow the Blueprint", text: "Use the domain-specific strategies based on your results to create an action plan." },
+    { name: "Track Progress", text: "Monitor improvements and retake the assessment to measure growth." },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+      <PageSEOConfig page="scaleBlueprint" />
+      <HowToSchema 
+        name="The SCALE Effect Blueprint for Compliance Excellence"
+        description="Transform your Ohio DODD agency compliance using the SCALE Effect framework"
+        steps={scaleSteps}
+        totalTime="PT30M"
+      />
       
       <main className="flex-grow">
         {/* Hero Section */}

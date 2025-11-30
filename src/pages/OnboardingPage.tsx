@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { OnboardingWizard } from "@/components/OnboardingWizard";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 
 export default function OnboardingPage() {
   const navigate = useNavigate();
@@ -21,5 +22,10 @@ export default function OnboardingPage() {
 
   if (!showWizard) return null;
 
-  return <OnboardingWizard onComplete={handleComplete} />;
+  return (
+    <>
+      <PageSEOConfig page="onboarding" />
+      <OnboardingWizard onComplete={handleComplete} />
+    </>
+  );
 }

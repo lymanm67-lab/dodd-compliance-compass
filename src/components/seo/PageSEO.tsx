@@ -152,6 +152,16 @@ export const pagesSEO = {
     description: "Generate detailed compliance reports for your Ohio DODD agency with actionable insights.",
     keywords: "compliance report, agency report, audit report, compliance summary",
   },
+  scaleBlueprint: {
+    title: "The SCALE Effect Blueprint",
+    description: "A strategic framework that transforms compliance from a burden into your competitive advantage across 5 key domains.",
+    keywords: "SCALE effect, compliance framework, strategic compliance, agency excellence, DODD best practices",
+  },
+  logs: {
+    title: "Activity Logs",
+    description: "View and track all compliance activities, changes, and audit history for your Ohio DODD agency.",
+    keywords: "activity logs, audit trail, compliance history, agency logs, tracking",
+  },
 };
 
 // Helper component for common page SEO patterns

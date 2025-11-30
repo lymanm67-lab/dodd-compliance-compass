@@ -2,6 +2,115 @@ import { Helmet } from "react-helmet-async";
 
 const BASE_URL = "https://focusdrivencompliance.com";
 
+// FAQ Schema for rich snippets
+export function FAQSchema({
+  faqs,
+}: {
+  faqs: Array<{ question: string; answer: string }>;
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
+  return (
+    <Helmet>
+      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+    </Helmet>
+  );
+}
+
+// BreadcrumbList Schema for navigation
+export function BreadcrumbSchema({
+  items,
+}: {
+  items: Array<{ name: string; url: string }>;
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${BASE_URL}${item.url}`,
+    })),
+  };
+
+  return (
+    <Helmet>
+      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+    </Helmet>
+  );
+}
+
+// SoftwareApplication Schema for the app itself
+export function SoftwareApplicationSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "FDC Compliance Hub",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: "50",
+    },
+    description: "Ohio DODD compliance management software for DD agencies",
+    url: BASE_URL,
+    author: {
+      "@type": "Organization",
+      name: "Focused Driven Compliance Advisors, LLC",
+    },
+  };
+
+  return (
+    <Helmet>
+      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+    </Helmet>
+  );
+}
+
+// Organization Schema
+export function OrganizationSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Focused Driven Compliance Advisors, LLC",
+    url: BASE_URL,
+    logo: `${BASE_URL}/favicon.png`,
+    description: "Expert Ohio DODD compliance consulting services",
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "OH",
+      addressCountry: "US",
+    },
+    sameAs: [
+      "https://twitter.com/FocusDrivenComp",
+    ],
+  };
+
+  return (
+    <Helmet>
+      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+    </Helmet>
+  );
+}
+
 // LocalBusiness Schema for better local SEO
 export function LocalBusinessSchema() {
   const schema = {

@@ -1,5 +1,7 @@
 import { useState, useRef } from "react";
 import { Layout } from "@/components/Layout";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { VideoSchema } from "@/components/seo/StructuredData";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -128,6 +130,11 @@ export default function TrainingVideoLibraryPage() {
 
   return (
     <Layout>
+      <PageSEOConfig page="trainingVideos" />
+      <VideoSchema 
+        name="DODD Compliance Training Videos"
+        description="On-demand training videos covering Ohio DODD compliance topics including medication administration, service planning, documentation, and policy requirements."
+      />
       <PullToRefresh onRefresh={handleRefresh} className="h-full">
         <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Header */}

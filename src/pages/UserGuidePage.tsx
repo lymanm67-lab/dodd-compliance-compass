@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { FAQSchema } from "@/components/seo/StructuredData";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -585,8 +587,16 @@ export default function UserGuidePage() {
     }
   };
 
+  const userGuideFAQs = [
+    { question: "How do I take the Compliance Snapshot?", answer: "Navigate to the Snapshot page, click 'Start Assessment', answer the questions across all 5 domains, and submit to get your results." },
+    { question: "Can I track my team's certifications?", answer: "Yes! The Certification Tracker allows you to add staff, record certifications with expiration dates, and receive renewal reminders." },
+    { question: "How does the Site Prep Checklist work?", answer: "The Site Prep Checklist guides you through preparing for regulatory inspections. Click items to mark them complete and track your overall progress." },
+  ];
+
   return (
     <Layout>
+      <PageSEOConfig page="userGuide" />
+      <FAQSchema faqs={userGuideFAQs} />
       <div className="container max-w-6xl mx-auto py-8 px-4">
         {/* Header */}
         <div className="text-center mb-8">

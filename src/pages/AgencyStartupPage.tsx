@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Layout } from "@/components/Layout";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { HowToSchema } from "@/components/seo/StructuredData";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -401,8 +403,24 @@ export default function AgencyStartupPage() {
   // Preview mode for lower tiers
   const isPreviewMode = !hasFullAccess;
 
+  const startupSteps = [
+    { name: "Foundation & Planning", text: "Define your vision, conduct market research, and develop a comprehensive business plan." },
+    { name: "Legal & Business Structure", text: "Choose your business entity, complete registration, and secure necessary insurance." },
+    { name: "DODD Certification", text: "Complete pre-certification requirements, submit application, and prepare for site review." },
+    { name: "Medicaid Enrollment", text: "Obtain NPI, enroll as Medicaid provider, and set up billing systems." },
+    { name: "Operations Setup", text: "Develop policies, prepare physical location, and implement technology systems." },
+    { name: "Staffing & Training", text: "Recruit quality staff, establish training programs, and build your agency culture." },
+  ];
+
   return (
     <Layout>
+      <PageSEOConfig page="agencyStartup" />
+      <HowToSchema 
+        name="How to Start an Ohio DODD Agency"
+        description="Step-by-step guide to launching your developmental disabilities agency in Ohio"
+        steps={startupSteps}
+        totalTime="P6M"
+      />
       <div className="container py-8 space-y-8">
         {/* Demo Data Indicator */}
         <DemoDataIndicator 

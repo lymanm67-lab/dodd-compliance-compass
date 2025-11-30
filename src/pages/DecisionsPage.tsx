@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Layout } from "@/components/Layout";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo, demoDecisionEvaluations } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
@@ -215,6 +216,7 @@ export default function DecisionsPage() {
 
   return (
     <Layout>
+      <PageSEOConfig page="decisions" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-3xl">
           {/* Demo Data Indicator */}

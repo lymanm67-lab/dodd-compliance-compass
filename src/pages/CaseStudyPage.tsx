@@ -1,6 +1,8 @@
 import { useParams, Link } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { SEOHead } from "@/components/SEOHead";
+import { ReviewSchema } from "@/components/seo/StructuredData";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -67,6 +69,18 @@ export default function CaseStudyPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+      <SEOHead 
+        title={`${caseStudy.agency} Case Study`}
+        description={`Learn how ${caseStudy.agency} transformed their compliance operations. ${caseStudy.quote}`}
+        keywords={`DODD case study, ${caseStudy.agency}, compliance success story, Ohio DD agency`}
+        url={`/case-study/${id}`}
+      />
+      <ReviewSchema 
+        itemReviewed="FDC Compliance Hub"
+        reviewRating={5}
+        author={caseStudy.name}
+        reviewBody={caseStudy.testimonialHighlight}
+      />
       
       <main className="flex-grow">
         {/* Hero Section */}

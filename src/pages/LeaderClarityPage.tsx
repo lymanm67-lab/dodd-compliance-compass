@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
-import { SEOHead } from "@/components/SEOHead";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { FAQSchema } from "@/components/seo/StructuredData";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -984,14 +985,16 @@ export default function LeaderClarityPage() {
     ? Math.round(entries.slice(0, 7).reduce((sum, e) => sum + e.clarityScore, 0) / Math.min(entries.length, 7))
     : 0;
 
+  const leaderClarityFAQs = [
+    { question: "What is the I WILL framework?", answer: "The I WILL framework helps leaders turn intentions into committed actions through Intention, Worthiness, Integrity, Learning, and Leverage." },
+    { question: "How does the I CAN'T assessment help?", answer: "The I CAN'T assessment identifies hidden barriers like Inaction, Cost concerns, Authority issues, Needs, and Trust that prevent leaders from taking action." },
+    { question: "What self-care tools are available?", answer: "Access physical wellness tips, mental clarity exercises, emotional balance practices, boundary-setting guidance, and quick reset actions for busy leaders." },
+  ];
+
   return (
     <Layout>
-      <SEOHead 
-        title="Leader Clarity & Self-Care Tools"
-        description="Powerful leadership clarity tools for DODD agency leaders. Access the I WILL and I CAN'T frameworks, self-care check-ins, and guided reflection exercises."
-        keywords="leadership clarity, self-care, DODD leadership, agency leader tools, mindset coaching, compliance leadership"
-        url="/leader-clarity"
-      />
+      <PageSEOConfig page="leaderClarity" additionalKeywords="I WILL framework, I CAN'T assessment, leadership self-care" />
+      <FAQSchema faqs={leaderClarityFAQs} />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
           {/* Header */}

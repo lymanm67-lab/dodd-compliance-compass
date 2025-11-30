@@ -24,6 +24,7 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Layout } from "@/components/Layout";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
@@ -130,6 +131,7 @@ export default function LogsPage() {
 
   return (
     <Layout>
+      <PageSEOConfig page="logs" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
           {/* Header */}

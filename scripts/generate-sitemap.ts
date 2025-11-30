@@ -1,6 +1,6 @@
 /**
  * Dynamic Sitemap Generator Script
- * Automatically generates sitemap.xml based on route configuration
+ * Automatically generates sitemap index and split sitemaps for better crawling
  * Run with: npx ts-node scripts/generate-sitemap.ts
  */
 
@@ -17,33 +17,40 @@ interface RouteConfig {
   path: string;
   changefreq: SitemapEntry['changefreq'];
   priority: number;
-  category: 'high' | 'core' | 'tools' | 'legal' | 'auth' | 'dynamic';
+  category: 'main' | 'features' | 'tools' | 'content';
 }
 
 // Centralized route configuration - add new routes here and sitemap auto-updates
 export const routeConfigs: RouteConfig[] = [
-  // High priority - main pages
-  { path: '/', changefreq: 'weekly', priority: 1.0, category: 'high' },
-  { path: '/snapshot', changefreq: 'monthly', priority: 0.9, category: 'high' },
-  { path: '/about', changefreq: 'monthly', priority: 0.8, category: 'high' },
-  { path: '/pricing', changefreq: 'monthly', priority: 0.8, category: 'high' },
-  { path: '/consultation', changefreq: 'monthly', priority: 0.8, category: 'high' },
+  // Main pages (sitemap-main.xml)
+  { path: '/', changefreq: 'weekly', priority: 1.0, category: 'main' },
+  { path: '/snapshot', changefreq: 'monthly', priority: 0.9, category: 'main' },
+  { path: '/about', changefreq: 'monthly', priority: 0.8, category: 'main' },
+  { path: '/pricing', changefreq: 'monthly', priority: 0.8, category: 'main' },
+  { path: '/consultation', changefreq: 'monthly', priority: 0.8, category: 'main' },
+  { path: '/dashboard', changefreq: 'weekly', priority: 0.8, category: 'main' },
+  { path: '/terms', changefreq: 'yearly', priority: 0.3, category: 'main' },
+  { path: '/privacy', changefreq: 'yearly', priority: 0.3, category: 'main' },
+  { path: '/disclaimer', changefreq: 'yearly', priority: 0.3, category: 'main' },
+  { path: '/auth', changefreq: 'monthly', priority: 0.4, category: 'main' },
+  { path: '/install', changefreq: 'monthly', priority: 0.4, category: 'main' },
+  { path: '/get-started', changefreq: 'monthly', priority: 0.5, category: 'main' },
   
-  // Core features - high engagement
-  { path: '/site-prep', changefreq: 'weekly', priority: 0.8, category: 'core' },
-  { path: '/game-plan', changefreq: 'weekly', priority: 0.8, category: 'core' },
-  { path: '/training', changefreq: 'weekly', priority: 0.7, category: 'core' },
-  { path: '/calendar', changefreq: 'weekly', priority: 0.7, category: 'core' },
-  { path: '/leader-clarity', changefreq: 'weekly', priority: 0.7, category: 'core' },
-  { path: '/journal', changefreq: 'weekly', priority: 0.7, category: 'core' },
-  { path: '/certifications', changefreq: 'weekly', priority: 0.7, category: 'core' },
-  { path: '/teams', changefreq: 'weekly', priority: 0.6, category: 'core' },
-  { path: '/decisions', changefreq: 'weekly', priority: 0.6, category: 'core' },
-  { path: '/logs', changefreq: 'weekly', priority: 0.6, category: 'core' },
-  { path: '/analytics', changefreq: 'weekly', priority: 0.6, category: 'core' },
-  { path: '/report', changefreq: 'weekly', priority: 0.6, category: 'core' },
+  // Core features (sitemap-features.xml)
+  { path: '/site-prep', changefreq: 'weekly', priority: 0.8, category: 'features' },
+  { path: '/game-plan', changefreq: 'weekly', priority: 0.8, category: 'features' },
+  { path: '/training', changefreq: 'weekly', priority: 0.7, category: 'features' },
+  { path: '/calendar', changefreq: 'weekly', priority: 0.7, category: 'features' },
+  { path: '/leader-clarity', changefreq: 'weekly', priority: 0.7, category: 'features' },
+  { path: '/journal', changefreq: 'weekly', priority: 0.7, category: 'features' },
+  { path: '/certifications', changefreq: 'weekly', priority: 0.7, category: 'features' },
+  { path: '/teams', changefreq: 'weekly', priority: 0.6, category: 'features' },
+  { path: '/decisions', changefreq: 'weekly', priority: 0.6, category: 'features' },
+  { path: '/logs', changefreq: 'weekly', priority: 0.6, category: 'features' },
+  { path: '/analytics', changefreq: 'weekly', priority: 0.6, category: 'features' },
+  { path: '/report', changefreq: 'weekly', priority: 0.6, category: 'features' },
   
-  // Resources & Tools
+  // Resources & Tools (sitemap-tools.xml)
   { path: '/resources', changefreq: 'weekly', priority: 0.7, category: 'tools' },
   { path: '/dodd-changes', changefreq: 'daily', priority: 0.7, category: 'tools' },
   { path: '/scale-effect-blueprint', changefreq: 'monthly', priority: 0.6, category: 'tools' },
@@ -58,19 +65,9 @@ export const routeConfigs: RouteConfig[] = [
   { path: '/mindset/worksheet', changefreq: 'monthly', priority: 0.5, category: 'tools' },
   { path: '/videos', changefreq: 'weekly', priority: 0.5, category: 'tools' },
   { path: '/onboarding', changefreq: 'monthly', priority: 0.5, category: 'tools' },
-  
-  // Legal pages
-  { path: '/terms', changefreq: 'yearly', priority: 0.3, category: 'legal' },
-  { path: '/privacy', changefreq: 'yearly', priority: 0.3, category: 'legal' },
-  { path: '/disclaimer', changefreq: 'yearly', priority: 0.3, category: 'legal' },
-  
-  // Auth/Install (lower priority)
-  { path: '/auth', changefreq: 'monthly', priority: 0.4, category: 'auth' },
-  { path: '/install', changefreq: 'monthly', priority: 0.4, category: 'auth' },
-  { path: '/get-started', changefreq: 'monthly', priority: 0.5, category: 'auth' },
 ];
 
-// Dynamic content routes (e.g., case studies)
+// Dynamic content routes (sitemap-content.xml)
 export const dynamicRoutes = {
   caseStudies: [
     'turning-chaos-into-confidence',
@@ -84,7 +81,7 @@ function generateDynamicRoutes(): RouteConfig[] {
     path: `/case-study/${id}`,
     changefreq: 'monthly' as const,
     priority: 0.6,
-    category: 'dynamic' as const,
+    category: 'content' as const,
   }));
 }
 
@@ -92,11 +89,13 @@ export function getAllRoutes(): RouteConfig[] {
   return [...routeConfigs, ...generateDynamicRoutes()];
 }
 
-export function generateSitemapXML(): string {
-  const today = new Date().toISOString().split('T')[0];
+export function getRoutesByCategory(category: RouteConfig['category']): RouteConfig[] {
   const allRoutes = getAllRoutes();
-  
-  const urlEntries = allRoutes.map(route => {
+  return allRoutes.filter(route => route.category === category);
+}
+
+function generateUrlEntries(routes: RouteConfig[], today: string): string {
+  return routes.map(route => {
     return `  <url>
     <loc>${BASE_URL}${route.path}</loc>
     <lastmod>${today}</lastmod>
@@ -104,6 +103,11 @@ export function generateSitemapXML(): string {
     <priority>${route.priority}</priority>
   </url>`;
   }).join('\n');
+}
+
+export function generateSitemapXML(routes: RouteConfig[]): string {
+  const today = new Date().toISOString().split('T')[0];
+  const urlEntries = generateUrlEntries(routes, today);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -112,6 +116,30 @@ export function generateSitemapXML(): string {
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 ${urlEntries}
 </urlset>`;
+}
+
+export function generateSitemapIndex(): string {
+  const today = new Date().toISOString().split('T')[0];
+  
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-main.xml</loc>
+    <lastmod>${today}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-features.xml</loc>
+    <lastmod>${today}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-tools.xml</loc>
+    <lastmod>${today}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-content.xml</loc>
+    <lastmod>${today}</lastmod>
+  </sitemap>
+</sitemapindex>`;
 }
 
 // Generate robots.txt dynamically
@@ -140,21 +168,49 @@ User-agent: *
 Allow: /
 Crawl-delay: 2
 
-# Sitemap location
+# Sitemap index location (contains multiple sitemaps)
+Sitemap: ${BASE_URL}/sitemap-index.xml
+
+# Individual sitemaps for better crawling
+Sitemap: ${BASE_URL}/sitemap-main.xml
+Sitemap: ${BASE_URL}/sitemap-features.xml
+Sitemap: ${BASE_URL}/sitemap-tools.xml
+Sitemap: ${BASE_URL}/sitemap-content.xml
+
+# Legacy sitemap (for backward compatibility)
 Sitemap: ${BASE_URL}/sitemap.xml
 
-# Disallow admin and auth pages from indexing
+# Disallow admin and auth-protected pages from indexing
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /api/*
+Disallow: /reset-password
 
 # Allow important pages
-${routeConfigs.filter(r => r.category === 'high').map(r => `Allow: ${r.path}`).join('\n')}
+Allow: /
+Allow: /snapshot
+Allow: /about
+Allow: /pricing
+Allow: /consultation
+Allow: /resources
+Allow: /case-study/*
 `;
 }
 
-// Generate sitemap and output
-const sitemap = generateSitemapXML();
-console.log(sitemap);
+// Output all sitemaps
+console.log('=== Sitemap Index ===');
+console.log(generateSitemapIndex());
+
+console.log('\n=== Sitemap Main ===');
+console.log(generateSitemapXML(getRoutesByCategory('main')));
+
+console.log('\n=== Sitemap Features ===');
+console.log(generateSitemapXML(getRoutesByCategory('features')));
+
+console.log('\n=== Sitemap Tools ===');
+console.log(generateSitemapXML(getRoutesByCategory('tools')));
+
+console.log('\n=== Sitemap Content ===');
+console.log(generateSitemapXML(getRoutesByCategory('content')));
 
 export { generateSitemapXML as default };

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Layout } from "@/components/Layout";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -180,6 +181,7 @@ export default function TeamsPage() {
 
   return (
     <Layout>
+      <PageSEOConfig page="teams" />
       <div className="container py-8 px-4">
         {/* Demo Data Indicator */}
         <DemoDataIndicator 

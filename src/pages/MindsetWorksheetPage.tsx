@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Layout } from "@/components/Layout";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -30,6 +31,7 @@ export default function MindsetWorksheetPage() {
 
   return (
     <Layout>
+      <PageSEOConfig page="mindsetWorksheet" />
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         {/* Header - Hidden on print */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 print:hidden">
