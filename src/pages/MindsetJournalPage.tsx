@@ -17,6 +17,7 @@ import { demoMindsetJournalEntries } from "@/lib/demoDataSeeder";
 import { JournalGuidedTour, useJournalTour } from "@/components/JournalGuidedTour";
 import { JournalAnalytics } from "@/components/JournalAnalytics";
 import { JournalPDFExport } from "@/components/JournalPDFExport";
+import { JournalEntrySkeleton, PageHeaderSkeleton } from "@/components/LoadingSkeletons";
 import {
   BookOpen,
   Plus,

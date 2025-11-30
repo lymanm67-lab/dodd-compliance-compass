@@ -29,6 +29,7 @@ import { useDemo } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { ListSkeleton, CardSkeleton } from "@/components/LoadingSkeletons";
 import { Link } from "react-router-dom";
 import {
   Calendar,
