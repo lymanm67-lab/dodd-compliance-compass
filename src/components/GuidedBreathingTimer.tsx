@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Play, Pause, RotateCcw, Volume2, VolumeX, Brain, Wind, CheckCircle2 } from "lucide-react";
+import { Play, Pause, RotateCcw, Volume2, VolumeX, Brain, Wind, CheckCircle2, Mic } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface GuidedBreathingTimerProps {
@@ -18,7 +18,9 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
   const [phaseTime, setPhaseTime] = useState(0);
   const [cycleCount, setCycleCount] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
   const audioContextRef = useRef<AudioContext | null>(null);
+  const lastSpokenPhaseRef = useRef<string>("");
   const totalCycles = 5;
 
   const phaseDurations = {
@@ -69,8 +71,45 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
     }
   };
 
+  const speakPhase = (phase: BreathPhase) => {
+    if (!voiceEnabled || !window.speechSynthesis) return;
+    if (lastSpokenPhaseRef.current === phase) return;
+    
+    lastSpokenPhaseRef.current = phase;
+    window.speechSynthesis.cancel();
+    
+    const messages: Record<BreathPhase, string> = {
+      inhale: "Breathe in",
+      hold: "Hold",
+      exhale: "Breathe out slowly",
+      complete: "Well done! You've completed the breathing exercise.",
+    };
+    
+    const utterance = new SpeechSynthesisUtterance(messages[phase]);
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
+    utterance.volume = 0.8;
+    
+    // Try to get a calm, soothing voice
+    const voices = window.speechSynthesis.getVoices();
+    const preferredVoice = voices.find(v => 
+      v.name.includes("Samantha") || 
+      v.name.includes("Karen") || 
+      v.name.includes("Female") ||
+      v.lang.startsWith("en")
+    );
+    if (preferredVoice) {
+      utterance.voice = preferredVoice;
+    }
+    
+    window.speechSynthesis.speak(utterance);
+  };
+
   useEffect(() => {
     if (!isRunning || currentPhase === "complete") return;
+
+    // Speak the phase when it changes
+    speakPhase(currentPhase);
 
     const interval = setInterval(() => {
       setPhaseTime((prev) => {
@@ -80,11 +119,11 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
           // Move to next phase
           if (currentPhase === "inhale") {
             setCurrentPhase("hold");
-            playTone(440, 200); // A4 note
+            playTone(440, 200);
             return 0;
           } else if (currentPhase === "hold") {
             setCurrentPhase("exhale");
-            playTone(392, 200); // G4 note
+            playTone(392, 200);
             return 0;
           } else if (currentPhase === "exhale") {
             const newCycleCount = cycleCount + 1;
@@ -92,11 +131,12 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
             
             if (newCycleCount >= totalCycles) {
               setCurrentPhase("complete");
-              playTone(523, 500); // C5 note - completion
+              speakPhase("complete");
+              playTone(523, 500);
               setIsRunning(false);
             } else {
               setCurrentPhase("inhale");
-              playTone(349, 200); // F4 note
+              playTone(349, 200);
             }
             return 0;
           }
@@ -106,14 +146,23 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
     }, 100);
 
     return () => clearInterval(interval);
-  }, [isRunning, currentPhase, cycleCount, soundEnabled]);
+  }, [isRunning, currentPhase, cycleCount, soundEnabled, voiceEnabled]);
+
+  // Speak phase on change
+  useEffect(() => {
+    if (isRunning && currentPhase !== "complete") {
+      speakPhase(currentPhase);
+    }
+  }, [currentPhase, isRunning, voiceEnabled]);
 
   const handleStart = () => {
     setIsRunning(true);
+    lastSpokenPhaseRef.current = "";
     if (currentPhase === "complete") {
       resetTimer();
     }
     playTone(349, 200);
+    setTimeout(() => speakPhase("inhale"), 200);
   };
 
   const handlePause = () => {
@@ -168,17 +217,29 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
             <Wind className="h-5 w-5 text-blue-500" />
             Guided Breathing Timer
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setSoundEnabled(!soundEnabled)}
-            className="h-8 w-8"
-          >
-            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-          </Button>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setVoiceEnabled(!voiceEnabled)}
+              className="h-8 w-8"
+              title={voiceEnabled ? "Voice guidance on" : "Voice guidance off"}
+            >
+              <Mic className={cn("h-4 w-4", voiceEnabled ? "text-primary" : "text-muted-foreground")} />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setSoundEnabled(!soundEnabled)}
+              className="h-8 w-8"
+              title={soundEnabled ? "Sound on" : "Sound off"}
+            >
+              {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            </Button>
+          </div>
         </CardTitle>
         <CardDescription>
-          4-4-6 breathing pattern • 5 cycles • Activates parasympathetic nervous system
+          4-4-6 breathing pattern • 5 cycles • Voice guided
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">

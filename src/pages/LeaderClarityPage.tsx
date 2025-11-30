@@ -17,6 +17,7 @@ import { TextToSpeech } from "@/components/TextToSpeech";
 import { AccountabilityPartners } from "@/components/AccountabilityPartners";
 import { GuidedBreathingTimer } from "@/components/GuidedBreathingTimer";
 import { GuidedMeditation } from "@/components/GuidedMeditation";
+import { WellnessStreakTracker } from "@/components/WellnessStreakTracker";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
 import fdcLogo from "@/assets/fdc-logo.png";
 import {
@@ -912,12 +913,24 @@ export default function LeaderClarityPage() {
                   <span class="letter letter-barrier">${item.barrier.letter}</span>
                   <span class="word">${item.barrier.word}</span>
                   <p class="description">${item.barrier.description}</p>
+                  ${bridgeResponses[`${item.barrier.word}-${item.action.word}`]?.barrier ? `
+                    <div style="margin-top: 12px; padding: 10px; background: #fff; border-radius: 6px; border: 1px solid #fecaca;">
+                      <p style="font-size: 11px; color: #991b1b; font-weight: 600; margin-bottom: 4px;">MY BARRIER:</p>
+                      <p style="font-size: 12px; color: #1f2937;">${bridgeResponses[`${item.barrier.word}-${item.action.word}`].barrier}</p>
+                    </div>
+                  ` : ''}
                 </div>
                 <span class="arrow">→</span>
                 <div class="action-box">
                   <span class="letter letter-action">${item.action.letter}</span>
                   <span class="word">${item.action.word}</span>
                   <p class="description">${item.action.description}</p>
+                  ${bridgeResponses[`${item.barrier.word}-${item.action.word}`]?.action ? `
+                    <div style="margin-top: 12px; padding: 10px; background: #fff; border-radius: 6px; border: 1px solid #bbf7d0;">
+                      <p style="font-size: 11px; color: #166534; font-weight: 600; margin-bottom: 4px;">MY ACTION:</p>
+                      <p style="font-size: 12px; color: #1f2937;">${bridgeResponses[`${item.barrier.word}-${item.action.word}`].action}</p>
+                    </div>
+                  ` : ''}
                 </div>
               </div>
               <div class="prompt">
@@ -2123,6 +2136,9 @@ export default function LeaderClarityPage() {
                   </Collapsible>
                 ))}
               </div>
+
+              {/* Wellness Streak Tracker */}
+              <WellnessStreakTracker />
 
               {/* Guided Breathing & Meditation */}
               <div className="grid md:grid-cols-2 gap-6">
