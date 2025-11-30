@@ -556,7 +556,10 @@ export function BillableServicesSection() {
                                         variant="outline" 
                                         size="sm" 
                                         className="gap-1"
-                                        onClick={() => handleEvaluate(scenarioData)}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          handleEvaluate(scenarioData);
+                                        }}
                                       >
                                         <ArrowRight className="h-4 w-4" />
                                         Evaluate Idea
