@@ -45,8 +45,11 @@ import {
   Sparkles,
   Home,
   ChevronRight,
-  Pencil
+  Pencil,
+  FileDown
 } from "lucide-react";
+import { PDF_BRANDING } from "@/lib/pdfBranding";
+import fdcLogo from "@/assets/fdc-logo.png";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
@@ -350,6 +353,236 @@ export default function IdeaEvaluatorPage() {
     setResult(null);
     setIsSaved(false);
     toast.info("Edit your answers and re-evaluate");
+  };
+
+  // PDF Export handler
+  const [generatingPDF, setGeneratingPDF] = useState(false);
+  
+  const handleExportPDF = async () => {
+    if (!result) return;
+    setGeneratingPDF(true);
+    
+    try {
+      const getStatusLabel = (status: string) => {
+        switch (status) {
+          case "green": return "Looking Good";
+          case "yellow": return "Proceed With Caution";
+          case "red": return "High Risk";
+          default: return "Not Evaluated";
+        }
+      };
+      
+      const getStatusColor = (status: string) => {
+        switch (status) {
+          case "green": return "#22c55e";
+          case "yellow": return "#eab308";
+          case "red": return "#ef4444";
+          default: return "#6b7280";
+        }
+      };
+
+      const statusColor = getStatusColor(result.overallStatus);
+      const statusLabel = getStatusLabel(result.overallStatus);
+      const categoryLabel = IDEA_CATEGORIES.find(c => c.value === formData.ideaCategory)?.label || formData.ideaCategory;
+      const date = new Date().toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+
+      const htmlContent = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8">
+          <title>${ideaName || "Idea Evaluation"} - Evaluation Report</title>
+          <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body { 
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+              line-height: 1.6; 
+              color: #1f2937; 
+              padding: 40px;
+              max-width: 800px;
+              margin: 0 auto;
+            }
+            .pdf-header {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding-bottom: 15px;
+              border-bottom: 3px solid ${PDF_BRANDING.primaryColor};
+              margin-bottom: 25px;
+            }
+            .header-left {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            }
+            .logo { width: 45px; height: auto; }
+            .company-info h1 { font-size: 12pt; color: ${PDF_BRANDING.primaryColor}; font-weight: 700; margin: 0; }
+            .company-info p { font-size: 9pt; color: ${PDF_BRANDING.accentColor}; font-weight: 600; margin: 0; }
+            .idea-header { 
+              background: linear-gradient(135deg, ${PDF_BRANDING.primaryColor}, #3b82f6); 
+              color: white; 
+              padding: 30px; 
+              border-radius: 12px;
+              margin-bottom: 30px;
+            }
+            .idea-header h2 { font-size: 28px; margin-bottom: 8px; }
+            .idea-header .meta { opacity: 0.9; font-size: 14px; }
+            .status-badge {
+              display: inline-block;
+              background: ${statusColor};
+              color: white;
+              padding: 8px 20px;
+              border-radius: 20px;
+              font-weight: 600;
+              margin-top: 15px;
+            }
+            .section { 
+              background: #f8fafc; 
+              border: 1px solid #e2e8f0;
+              border-radius: 8px; 
+              padding: 24px; 
+              margin-bottom: 20px;
+            }
+            .section h3 { 
+              color: ${PDF_BRANDING.primaryColor}; 
+              font-size: 18px; 
+              margin-bottom: 16px;
+              padding-bottom: 8px;
+              border-bottom: 2px solid #e2e8f0;
+            }
+            .summary { font-size: 16px; line-height: 1.8; }
+            .dimensions { display: grid; gap: 16px; }
+            .dimension {
+              background: white;
+              border: 1px solid #e2e8f0;
+              border-radius: 8px;
+              padding: 16px;
+            }
+            .dimension-header {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 8px;
+            }
+            .dimension-name { font-weight: 600; color: ${PDF_BRANDING.primaryColor}; }
+            .dimension-score { font-weight: 700; font-size: 18px; }
+            .score-green { color: #22c55e; }
+            .score-yellow { color: #eab308; }
+            .score-red { color: #ef4444; }
+            .dimension-explanation { font-size: 14px; color: #4b5563; }
+            .action-items { display: grid; gap: 12px; }
+            .action-item {
+              background: white;
+              border-left: 4px solid ${PDF_BRANDING.accentColor};
+              padding: 16px;
+            }
+            .action-item h4 { color: ${PDF_BRANDING.primaryColor}; font-size: 14px; margin-bottom: 4px; }
+            .action-item p { font-size: 14px; color: #4b5563; }
+            .pdf-footer {
+              margin-top: 30px;
+              padding-top: 15px;
+              border-top: 2px solid ${PDF_BRANDING.primaryColor};
+              display: flex;
+              justify-content: space-between;
+              font-size: 9pt;
+              color: #666;
+            }
+            .footer-brand { color: ${PDF_BRANDING.primaryColor}; font-weight: 600; }
+            @media print {
+              body { padding: 20px; }
+              .section { break-inside: avoid; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="pdf-header">
+            <div class="header-left">
+              <img src="${fdcLogo}" class="logo" alt="FDC Logo" />
+              <div class="company-info">
+                <h1>${PDF_BRANDING.companyName}</h1>
+                <p>${PDF_BRANDING.appName}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="idea-header">
+            <h2>${ideaName || "Idea Evaluation"}</h2>
+            <div class="meta">${categoryLabel} • ${date}</div>
+            <div class="status-badge">${statusLabel} (${result.overallScore}/10)</div>
+          </div>
+
+          <div class="section">
+            <h3>Description</h3>
+            <p class="summary">${formData.description}</p>
+          </div>
+
+          <div class="section">
+            <h3>AI Evaluation Summary</h3>
+            <p class="summary">${result.summary}</p>
+          </div>
+
+          <div class="section">
+            <h3>Dimension Scores</h3>
+            <div class="dimensions">
+              ${Object.entries(result.dimensions).map(([key, dim]) => `
+                <div class="dimension">
+                  <div class="dimension-header">
+                    <span class="dimension-name">${getDimensionLabel(key)}</span>
+                    <span class="dimension-score ${dim.score >= 7 ? 'score-green' : dim.score >= 4 ? 'score-yellow' : 'score-red'}">${dim.score}/10</span>
+                  </div>
+                  <div class="dimension-explanation">${dim.explanation}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Recommended Action Items</h3>
+            <div class="action-items">
+              <div class="action-item">
+                <h4>🔧 Fix First</h4>
+                <p><strong>${result.actionItems.fixFirst.title}</strong><br>${result.actionItems.fixFirst.description}</p>
+              </div>
+              <div class="action-item">
+                <h4>📊 Monitoring Step</h4>
+                <p><strong>${result.actionItems.monitoringStep.title}</strong><br>${result.actionItems.monitoringStep.description}</p>
+              </div>
+              <div class="action-item">
+                <h4>📚 Training Gap</h4>
+                <p><strong>${result.actionItems.trainingGap.title}</strong><br>${result.actionItems.trainingGap.description}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pdf-footer">
+            <span class="footer-brand">${PDF_BRANDING.companyName} | ${PDF_BRANDING.appName}</span>
+            <span>Generated: ${date}</span>
+          </div>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob([htmlContent], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      
+      const printWindow = window.open(url, "_blank");
+      if (printWindow) {
+        printWindow.onload = () => {
+          printWindow.print();
+        };
+      }
+      
+      toast.success("PDF ready for printing");
+    } catch (error) {
+      console.error("Error generating PDF:", error);
+      toast.error("Failed to generate PDF");
+    } finally {
+      setGeneratingPDF(false);
+    }
   };
 
   return (
@@ -854,56 +1087,84 @@ export default function IdeaEvaluatorPage() {
                 </CardContent>
               </Card>
 
-              {/* Save Idea Card */}
+              {/* Save & Export Card */}
               <Card className="border-accent/30">
                 <CardContent className="py-6">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                    <div className="flex-1">
-                      <h4 className="font-semibold text-foreground flex items-center gap-2">
-                        <Save className="h-5 w-5 text-accent" />
-                        Save This Evaluation
-                      </h4>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {user ? "Save to your dashboard to track and compare later" : "Sign in to save your evaluations"}
-                      </p>
-                    </div>
-                    {user ? (
-                      <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-                        {!isSaved ? (
-                          <>
-                            <Input
-                              placeholder="Name this idea..."
-                              value={ideaName}
-                              onChange={(e) => setIdeaName(e.target.value)}
-                              className="sm:w-48"
-                            />
-                            <Button 
-                              onClick={handleSaveIdea}
-                              disabled={saving || !ideaName.trim()}
-                              className="bg-accent text-accent-foreground hover:bg-accent/90"
-                            >
-                              {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
-                              Save
-                            </Button>
-                          </>
-                        ) : (
-                          <div className="flex items-center gap-2">
-                            <CheckCircle2 className="h-5 w-5 text-[hsl(var(--traffic-green))]" />
-                            <span className="text-sm text-[hsl(var(--traffic-green))] font-medium">Saved!</span>
-                            <Button variant="outline" size="sm" asChild>
-                              <Link to="/saved-ideas">
-                                <FolderOpen className="h-4 w-4 mr-2" />
-                                View All Ideas
-                              </Link>
-                            </Button>
-                          </div>
-                        )}
+                  <div className="flex flex-col gap-4">
+                    {/* Save Section */}
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-foreground flex items-center gap-2">
+                          <Save className="h-5 w-5 text-accent" />
+                          Save This Evaluation
+                        </h4>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          {user ? "Save to your dashboard to track and compare later" : "Sign in to save your evaluations"}
+                        </p>
                       </div>
-                    ) : (
-                      <Button variant="outline" asChild>
-                        <Link to="/auth">Sign In to Save</Link>
+                      {user ? (
+                        <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                          {!isSaved ? (
+                            <>
+                              <Input
+                                placeholder="Name this idea..."
+                                value={ideaName}
+                                onChange={(e) => setIdeaName(e.target.value)}
+                                className="sm:w-48"
+                              />
+                              <Button 
+                                onClick={handleSaveIdea}
+                                disabled={saving || !ideaName.trim()}
+                                className="bg-accent text-accent-foreground hover:bg-accent/90"
+                              >
+                                {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
+                                Save
+                              </Button>
+                            </>
+                          ) : (
+                            <div className="flex items-center gap-2">
+                              <CheckCircle2 className="h-5 w-5 text-[hsl(var(--traffic-green))]" />
+                              <span className="text-sm text-[hsl(var(--traffic-green))] font-medium">Saved!</span>
+                              <Button variant="outline" size="sm" asChild>
+                                <Link to="/saved-ideas">
+                                  <FolderOpen className="h-4 w-4 mr-2" />
+                                  View All Ideas
+                                </Link>
+                              </Button>
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <Button variant="outline" asChild>
+                          <Link to="/auth">Sign In to Save</Link>
+                        </Button>
+                      )}
+                    </div>
+                    
+                    {/* Export PDF Section */}
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-4 border-t border-border">
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-foreground flex items-center gap-2">
+                          <FileDown className="h-5 w-5 text-primary" />
+                          Export Report
+                        </h4>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          Download a PDF to share with your team
+                        </p>
+                      </div>
+                      <Button 
+                        variant="outline" 
+                        onClick={handleExportPDF}
+                        disabled={generatingPDF}
+                      >
+                        {generatingPDF ? (
+                          <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                        ) : (
+                          <FileDown className="h-4 w-4 mr-2" />
+                        )}
+                        Export PDF
                       </Button>
-                    )}
+                    </div>
                   </div>
                 </CardContent>
               </Card>

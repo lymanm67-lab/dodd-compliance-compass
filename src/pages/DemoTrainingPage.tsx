@@ -22,14 +22,17 @@ import {
   Lightbulb,
   FileText,
   Heart,
+  Home,
+  ArrowLeft,
 } from "lucide-react";
 import { format, parseISO, differenceInDays } from "date-fns";
 import { cn } from "@/lib/utils";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 export default function DemoTrainingPage() {
   const { isDemoMode, toggleDemoMode, demoData } = useDemo();
   const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState("overview");
 
   const features = [
     {
@@ -89,17 +92,52 @@ export default function DemoTrainingPage() {
 
   return (
     <Layout>
+      {/* Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumb" className="bg-muted/30 border-b border-border">
+        <div className="container px-4 py-2">
+          <ol className="flex items-center flex-wrap gap-1 text-sm">
+            <li className="flex items-center">
+              <Link
+                to="/"
+                className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md hover:bg-muted"
+              >
+                <Home className="h-3.5 w-3.5" />
+                <span>Home</span>
+              </Link>
+            </li>
+            <ChevronRight className="h-4 w-4 text-muted-foreground mx-1 flex-shrink-0" />
+            <li className="flex items-center">
+              <span className="flex items-center gap-1.5 font-medium text-foreground px-2 py-1 rounded-md bg-primary/10">
+                <GraduationCap className="h-3.5 w-3.5 text-primary" />
+                <span>App Training Demo</span>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </nav>
+
       <div className="container py-6 space-y-6">
-        {/* Header */}
+        {/* Header with Back Button */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold flex items-center gap-2">
-              <GraduationCap className="h-8 w-8 text-primary" />
-              App Training Demo
-            </h1>
-            <p className="text-muted-foreground">
-              Learn how to use the FDC Compliance Toolkit with sample data
-            </p>
+          <div className="flex items-center gap-4">
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => navigate(-1)}
+              className="shrink-0"
+            >
+              <ArrowLeft className="h-4 w-4 mr-1" />
+              Back
+            </Button>
+            <div>
+              <h1 className="text-3xl font-bold flex items-center gap-2">
+                <GraduationCap className="h-8 w-8 text-primary" />
+                App Training Demo
+              </h1>
+              <p className="text-muted-foreground">
+                Learn how to use the FDC Compliance Toolkit with sample data
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border">
             <Switch
@@ -133,7 +171,7 @@ export default function DemoTrainingPage() {
           </Card>
         )}
 
-        <Tabs defaultValue="overview" className="space-y-6">
+        <Tabs defaultValue="overview" value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList>
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="commitments">I WILL Demo</TabsTrigger>
