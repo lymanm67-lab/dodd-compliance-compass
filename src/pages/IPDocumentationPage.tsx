@@ -15,6 +15,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
 
 const currentYear = new Date().getFullYear();
 
@@ -179,12 +180,9 @@ export function IPDocumentationPage() {
       </html>
     `;
 
-    const printWindow = window.open('', '_blank');
-    if (printWindow) {
-      printWindow.document.write(content);
-      printWindow.document.close();
-      printWindow.onload = () => printWindow.print();
-    }
+    openPrintableContent(content, {
+      title: "Intellectual Property Documentation",
+    });
   };
 
   return (

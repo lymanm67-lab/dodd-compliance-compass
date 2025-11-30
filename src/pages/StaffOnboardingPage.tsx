@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { supabase } from "@/integrations/supabase/client";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
 
 interface TaskAttachment {
   id: string;
@@ -284,18 +285,16 @@ export default function StaffOnboardingPage() {
 
   const exportChecklist = (hire: NewHire) => {
     const content = generatePrintableChecklist(hire);
-    const printWindow = window.open('', '_blank');
-    if (!printWindow) {
-      toast({
-        title: "Popup Blocked",
-        description: "Please allow popups to download the checklist.",
-        variant: "destructive"
-      });
-      return;
-    }
-    printWindow.document.write(content);
-    printWindow.document.close();
-    printWindow.onload = () => printWindow.print();
+    openPrintableContent(content, {
+      title: `Staff Onboarding Checklist - ${hire.firstName} ${hire.lastName}`,
+      onError: (error) => {
+        toast({
+          title: "Export Failed",
+          description: error,
+          variant: "destructive"
+        });
+      }
+    });
   };
 
   const categories = [

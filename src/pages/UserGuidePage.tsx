@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { 
   FileText, 
   Download, 
@@ -562,29 +563,24 @@ export default function UserGuidePage() {
 
   const handleViewPDF = () => {
     const content = generatePDFContent();
-    const newWindow = window.open('', '_blank');
-    if (newWindow) {
-      newWindow.document.write(content);
-      newWindow.document.close();
-      toast.success("User guide opened in new tab");
-    } else {
-      toast.error("Please allow popups to view the PDF");
-    }
+    openPrintableContent(content, {
+      title: "FDC User Guide",
+      onError: (error) => {
+        toast.error(error);
+      }
+    });
+    toast.success("User guide opened");
   };
 
   const handlePrintPDF = () => {
     const content = generatePDFContent();
-    const printWindow = window.open('', '_blank');
-    if (printWindow) {
-      printWindow.document.write(content);
-      printWindow.document.close();
-      setTimeout(() => {
-        printWindow.print();
-      }, 500);
-      toast.success("Print dialog opened");
-    } else {
-      toast.error("Please allow popups to print");
-    }
+    openPrintableContent(content, {
+      title: "FDC User Guide",
+      onError: (error) => {
+        toast.error(error);
+      }
+    });
+    toast.success("Print dialog opened");
   };
 
   const userGuideFAQs = [

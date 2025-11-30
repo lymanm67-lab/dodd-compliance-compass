@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Download, FileText, Target, Wrench, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
 import fdcLogo from "@/assets/fdc-logo.png";
 
 interface POCTemplatePDFProps {
@@ -14,10 +15,7 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
     const printContent = printRef.current;
     if (!printContent) return;
 
-    const printWindow = window.open('', '_blank');
-    if (!printWindow) return;
-
-    printWindow.document.write(`
+    const htmlContent = `
       <!DOCTYPE html>
       <html>
         <head>
@@ -544,15 +542,11 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
           </div>
         </body>
       </html>
-    `);
+    `;
 
-    printWindow.document.close();
-    printWindow.focus();
-    
-    // Wait for images to load then print
-    setTimeout(() => {
-      printWindow.print();
-    }, 500);
+    openPrintableContent(htmlContent, {
+      title: "Plan of Correction Template",
+    });
   };
 
   return (

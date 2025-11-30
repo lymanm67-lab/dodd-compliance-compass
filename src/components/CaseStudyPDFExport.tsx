@@ -3,6 +3,7 @@ import { Download, FileText } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import type { CaseStudy } from "@/data/caseStudies";
 import { PDF_BRANDING, getPDFHeaderStyles } from "@/lib/pdfBranding";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
 import fdcLogo from "@/assets/fdc-logo.png";
 
 interface CaseStudyPDFExportProps {
@@ -186,30 +187,22 @@ export function CaseStudyPDFExport({ caseStudy, variant = "outline", size = "def
 </body>
 </html>`;
 
-    // Open in new window for printing/saving as PDF
-    const printWindow = window.open('', '_blank');
-    if (printWindow) {
-      printWindow.document.write(content);
-      printWindow.document.close();
+    // Open with mobile-friendly approach
+    openPrintableContent(content, {
+      title: `${caseStudy.agency} - Case Study`,
+      onError: (error) => {
+        toast({
+          title: "Export Failed",
+          description: error,
+          variant: "destructive",
+        });
+      }
+    });
       
-      // Auto-trigger print dialog after content loads
-      printWindow.onload = () => {
-        setTimeout(() => {
-          printWindow.print();
-        }, 250);
-      };
-      
-      toast({
-        title: "PDF Ready",
-        description: "Use your browser's Print dialog to save as PDF (Ctrl/Cmd + P).",
-      });
-    } else {
-      toast({
-        title: "Popup Blocked",
-        description: "Please allow popups to download the PDF.",
-        variant: "destructive",
-      });
-    }
+    toast({
+      title: "PDF Ready",
+      description: "Use your browser's Print dialog to save as PDF (Ctrl/Cmd + P).",
+    });
   };
 
   return (

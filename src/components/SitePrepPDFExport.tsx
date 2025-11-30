@@ -3,6 +3,7 @@ import { Download } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { complianceDomains, sitePrepItems, type SitePrepItemState, type SitePrepStatus } from "@/complianceModels";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
 import fdcLogo from "@/assets/fdc-logo.png";
 
 interface SitePrepPDFExportProps {
@@ -266,21 +267,16 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
       </html>
     `;
 
-    const printWindow = window.open("", "_blank");
-    if (!printWindow) {
-      toast({
-        title: "Popup Blocked",
-        description: "Please allow popups to download your checklist.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    printWindow.document.write(content);
-    printWindow.document.close();
-    printWindow.onload = () => {
-      printWindow.print();
-    };
+    openPrintableContent(content, {
+      title: "Site Visit Preparation Checklist",
+      onError: (error) => {
+        toast({
+          title: "Export Failed",
+          description: error,
+          variant: "destructive",
+        });
+      }
+    });
   };
 
   return (

@@ -3,6 +3,7 @@ import { domains, getRecommendation, getChecklistByDomain, type TrafficLight } f
 import { Download, FileText } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { PDF_BRANDING, getPDFHeaderStyles, getPDFHeader, getPDFFooter } from "@/lib/pdfBranding";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
 
 interface PDFExportProps {
   results: Record<string, TrafficLight>;
@@ -15,24 +16,17 @@ export function PDFExport({ results, leadName, agencyName }: PDFExportProps) {
     // Create printable HTML content
     const content = generatePrintableContent(results, leadName, agencyName);
     
-    // Open print dialog with the content
-    const printWindow = window.open('', '_blank');
-    if (!printWindow) {
-      toast({
-        title: "Popup Blocked",
-        description: "Please allow popups to download your report.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    printWindow.document.write(content);
-    printWindow.document.close();
-    
-    // Wait for content to load then print
-    printWindow.onload = () => {
-      printWindow.print();
-    };
+    // Open print dialog with mobile-friendly approach
+    openPrintableContent(content, {
+      title: `Compliance Report - ${agencyName || 'Your Agency'}`,
+      onError: (error) => {
+        toast({
+          title: "Export Failed",
+          description: error,
+          variant: "destructive",
+        });
+      }
+    });
   };
 
   return (
