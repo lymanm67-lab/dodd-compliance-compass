@@ -3,7 +3,8 @@ import fdcLogo from "@/assets/fdc-logo.png";
 
 export const PDF_BRANDING = {
   companyName: "Focused Driven Compliance Advisors, LLC",
-  appName: "Compliance Compass App",
+  appName: "Compliance Compass App™",
+  appNameShort: "Compliance Compass™",
   website: "www.focusdrivencompliance.com",
   primaryColor: "#1e3a5f",
   accentColor: "#f59e0b",
@@ -11,6 +12,18 @@ export const PDF_BRANDING = {
   yellowColor: "#eab308",
   redColor: "#ef4444",
   logo: fdcLogo,
+  // Proprietary Frameworks
+  frameworks: {
+    iCant: "I CAN'T™ Barrier Assessment Framework",
+    iWill: "I WILL™ Action Framework",
+    bridge: "Bridge to Action™ Methodology",
+    scaleEffect: "SCALE Effect™ Blueprint",
+    serve: "SERVE™ Values Framework",
+  },
+  // Legal notices
+  trademarkNotice: "Compliance Compass App™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks of Focused Driven Compliance Advisors, LLC.",
+  copyrightNotice: `© ${new Date().getFullYear()} Focused Driven Compliance Advisors, LLC. All rights reserved.`,
+  proprietaryNotice: "This application contains proprietary methodologies and intellectual property protected under applicable laws. Unauthorized reproduction, distribution, or use is strictly prohibited.",
 };
 
 export const getPDFHeader = (title: string, subtitle?: string) => `
@@ -24,14 +37,17 @@ export const getPDFHeader = (title: string, subtitle?: string) => `
     </div>
     <div class="header-right">
       <h2>${title}</h2>
-      ${subtitle ? `<p>${subtitle}</p>` : ''}
+      ${subtitle ? `<p>${subtitle}</p>` : ""}
     </div>
   </div>
 `;
 
 export const getPDFFooter = () => `
   <div class="pdf-footer">
-    <span class="footer-brand">${PDF_BRANDING.companyName} | ${PDF_BRANDING.appName}</span>
+    <div class="footer-legal">
+      <span class="footer-brand">${PDF_BRANDING.companyName} | ${PDF_BRANDING.appName}</span>
+      <span class="footer-trademark">${PDF_BRANDING.trademarkNotice}</span>
+    </div>
     <span class="footer-date">Generated: ${new Date().toLocaleDateString()}</span>
   </div>
 `;
@@ -85,11 +101,22 @@ export const getPDFHeaderStyles = () => `
     border-top: 2px solid ${PDF_BRANDING.primaryColor};
     display: flex;
     justify-content: space-between;
+    align-items: flex-end;
     font-size: 9pt;
     color: #666;
+  }
+  .footer-legal {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
   .footer-brand {
     color: ${PDF_BRANDING.primaryColor};
     font-weight: 600;
+  }
+  .footer-trademark {
+    font-size: 7pt;
+    color: #999;
+    max-width: 400px;
   }
 `;
