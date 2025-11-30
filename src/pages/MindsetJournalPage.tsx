@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,8 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { toast } from "@/hooks/use-toast";
 import { format } from "date-fns";
+import { useDemo } from "@/contexts/DemoContext";
+import { demoMindsetJournalEntries } from "@/lib/demoDataSeeder";
 import {
   BookOpen,
   Plus,
@@ -26,6 +28,7 @@ import {
   Briefcase,
   Mic,
   Save,
+  Sparkles,
 } from "lucide-react";
 
 interface JournalEntry {
@@ -62,6 +65,8 @@ export default function MindsetJournalPage() {
   const [activeTab, setActiveTab] = useState<"leadership" | "staff">("leadership");
   const [showForm, setShowForm] = useState(false);
   const [activeField, setActiveField] = useState<string | null>(null);
+  const [showDemoGlow, setShowDemoGlow] = useState(false);
+  const { isDemoMode } = useDemo();
   
   const [formData, setFormData] = useState({
     icantReflection: "",
@@ -72,6 +77,27 @@ export default function MindsetJournalPage() {
     challenges: "",
     tomorrowIntention: "",
   });
+
+  // Load demo data when demo mode is enabled
+  useEffect(() => {
+    if (isDemoMode) {
+      // Check if demo data needs to be loaded
+      const hasEntries = entries.length > 0;
+      const hasDemoEntries = entries.some(e => e.id.startsWith("mj-"));
+      
+      if (!hasDemoEntries) {
+        setEntries(demoMindsetJournalEntries as JournalEntry[]);
+        setShowDemoGlow(true);
+        toast({
+          title: "Demo Data Loaded",
+          description: "Sample journal entries have been added for demonstration.",
+        });
+        
+        // Remove glow effect after 3 seconds
+        setTimeout(() => setShowDemoGlow(false), 3000);
+      }
+    }
+  }, [isDemoMode]);
 
   const handleVoiceTranscript = (text: string) => {
     if (activeField) {
@@ -167,13 +193,27 @@ export default function MindsetJournalPage() {
 
   return (
     <Layout>
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <div className={`container mx-auto px-4 py-8 max-w-4xl transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
+        {/* Demo Mode Indicator */}
+        {isDemoMode && (
+          <div className={`mb-4 p-3 rounded-lg border flex items-center gap-2 transition-all duration-500 ${
+            showDemoGlow 
+              ? 'bg-gold/20 border-gold shadow-[0_0_30px_rgba(var(--gold-rgb),0.4)] animate-pulse' 
+              : 'bg-gold/10 border-gold/30'
+          }`}>
+            <Sparkles className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
+            <span className="text-sm font-medium text-gold">
+              {showDemoGlow ? 'Loading demo data...' : 'Demo Mode Active - Sample journal entries loaded'}
+            </span>
+          </div>
+        )}
+
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-2">
               <BookOpen className="h-8 w-8 text-gold" />
-              Mindset Journal
+              Transformation Journal
             </h1>
             <p className="text-muted-foreground mt-1">
               Daily reflection to transform from I CAN'T to I WILL

@@ -397,13 +397,80 @@ export const demoSitePrepChecklist = [
   { id: "spc-10", name: "Vehicle Maintenance Logs", completed: false },
 ];
 
-// Demo mindset journal entries
+// Demo mindset journal entries (Transformation Journal)
 export const demoMindsetJournalEntries = [
-  { id: "mj-1", date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(), mood: "good", gratitude: "Team pulled together during a challenging week", challenge: "Balancing admin tasks with direct support", insight: "Delegation is key to sustainable leadership" },
-  { id: "mj-2", date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), mood: "great", gratitude: "Positive feedback from an individual's family", challenge: "Scheduling conflicts with training", insight: "Early communication prevents last-minute scrambles" },
-  { id: "mj-3", date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), mood: "okay", gratitude: "Coffee and quiet morning before the rush", challenge: "Documentation backlog building up", insight: "Need to block time daily for paperwork" },
-  { id: "mj-4", date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(), mood: "good", gratitude: "New staff member showing great initiative", challenge: "Budget constraints on equipment", insight: "Creative solutions often better than expensive ones" },
-  { id: "mj-5", date: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(), mood: "great", gratitude: "Successful community outing for individuals", challenge: "Weather disrupted planned activities", insight: "Flexibility is a core leadership skill" },
+  {
+    id: "mj-1",
+    date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    type: "leadership" as const,
+    icantReflection: "I CAN'T seem to find enough time to complete all the documentation requirements while also being present for my team.",
+    iwillCommitment: "I WILL block 2 hours every morning specifically for documentation before meetings start.",
+    gratitude: "Grateful for Sarah's leadership during the difficult family meeting yesterday. Our team really showed up.",
+    todaysFocus: "Complete ISP reviews for 3 individuals",
+    wins: "Successfully navigated a challenging conversation with a guardian about service changes. They felt heard and we reached a good solution together.",
+    challenges: "Staff calling off at the last minute continues to be an issue. Need to address root cause.",
+    tomorrowIntention: "Start the day with intention-setting before checking email"
+  },
+  {
+    id: "mj-2", 
+    date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    type: "leadership" as const,
+    icantReflection: "I CAN'T delegate effectively because I worry no one will do it as well as I would.",
+    iwillCommitment: "I WILL delegate the training schedule to Maria this week and trust her to handle it.",
+    gratitude: "The positive feedback from DODD on our last monitoring visit. All that preparation paid off.",
+    todaysFocus: "Meet with each supervisor for 15-minute check-ins",
+    wins: "Onboarded our new DSP ahead of schedule. She's already showing great promise with individuals.",
+    challenges: "Budget review revealed we're overspending on overtime. Need to address scheduling.",
+    tomorrowIntention: "Lead the team meeting with vulnerability and ask for honest feedback"
+  },
+  {
+    id: "mj-3",
+    date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    type: "staff" as const,
+    icantReflection: "I CAN'T remember all the documentation requirements for the new MUI reporting process.",
+    iwillCommitment: "I WILL create a personal checklist and review it before each incident report submission.",
+    gratitude: "John smiled and said 'thank you' today during our community outing. Those moments matter.",
+    todaysFocus: "Complete medication administration refresher training",
+    wins: "Helped Mary achieve one of her ISP goals - she made her first purchase independently at the store!",
+    challenges: "Feeling overwhelmed with the number of training modules due this month.",
+    tomorrowIntention: "Arrive 15 minutes early to review my documentation from yesterday"
+  },
+  {
+    id: "mj-4",
+    date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    type: "leadership" as const,
+    icantReflection: "I CAN'T seem to get buy-in from the team on our new quality improvement initiative.",
+    iwillCommitment: "I WILL schedule individual conversations to understand each team member's concerns and ideas.",
+    gratitude: "Our board chair's unwavering support and trust in our direction. It means everything.",
+    todaysFocus: "Finalize Q4 strategic priorities",
+    wins: "Received notification of 100% compliance on medication administration audit.",
+    challenges: "Communication breakdown between day and evening shifts causing inconsistencies.",
+    tomorrowIntention: "Celebrate the team's wins publicly before diving into challenges"
+  },
+  {
+    id: "mj-5",
+    date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    type: "staff" as const,
+    icantReflection: "I CAN'T handle the family member who constantly criticizes our care.",
+    iwillCommitment: "I WILL approach the next interaction with curiosity about their concerns rather than defensiveness.",
+    gratitude: "My supervisor took time to recognize my hard work this week. Felt seen and appreciated.",
+    todaysFocus: "Shadow the new hire and share what I've learned",
+    wins: "Successfully de-escalated a challenging behavior situation using the techniques from training.",
+    challenges: "Balancing documentation requirements with being present for individuals in the moment.",
+    tomorrowIntention: "Focus on one individual at a time instead of multitasking during interactions"
+  },
+  {
+    id: "mj-6",
+    date: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    type: "leadership" as const,
+    icantReflection: "I CAN'T grow the organization without sacrificing quality of care.",
+    iwillCommitment: "I WILL develop a growth framework that ties expansion directly to quality metrics.",
+    gratitude: "The dedication of our staff who go above and beyond every single day.",
+    todaysFocus: "Review expansion proposal with realistic quality safeguards",
+    wins: "Secured partnership with county board for additional referrals based on our quality reputation.",
+    challenges: "Finding qualified candidates who share our values and commitment to person-centered care.",
+    tomorrowIntention: "Revisit our mission statement and ensure all decisions align with it"
+  }
 ];
 
 // Demo staff onboarding data
