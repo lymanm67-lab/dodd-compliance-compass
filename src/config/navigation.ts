@@ -73,6 +73,7 @@ export const navCategories: NavCategory[] = [
       { href: "/onboarding", label: "Staff Onboarding", icon: UserPlus },
       { href: "/training", label: "Training Matrix", icon: GraduationCap },
       { href: "/videos", label: "Video Library", icon: PlayCircle },
+      { href: "/billable-services", label: "Billable Services Guide", icon: FileCheck },
       { href: "/resources", label: "Resources", icon: BookOpen },
       { href: "/mindset", label: "Mindset Framework", icon: Brain },
       { href: "/leader-clarity", label: "Leader Self-Care", icon: Heart },

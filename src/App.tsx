@@ -75,6 +75,7 @@ import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import DODDChangesPage from "./pages/DODDChangesPage";
 import AgencyStartupPage from "./pages/AgencyStartupPage";
+import BillableServicesPage from "./pages/BillableServicesPage";
 
 const queryClient = new QueryClient();
 
@@ -143,6 +144,7 @@ const App = () => (
               <Route path="/demo-training" element={<DemoTrainingPage />} />
               <Route path="/dodd-changes" element={<DODDChangesPage />} />
               <Route path="/start-agency" element={<AgencyStartupPage />} />
+              <Route path="/billable-services" element={<BillableServicesPage />} />
               
               {/* Auth */}
               <Route path="/auth" element={<AuthPage />} />
