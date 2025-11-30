@@ -12,11 +12,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Settings, FlaskConical, RefreshCw, RotateCcw } from "lucide-react";
+import { Settings, FlaskConical, RefreshCw, RotateCcw, Play } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "sonner";
 import { clearDemoData, seedDemoData } from "@/lib/demoDataSeeder";
 import { cn } from "@/lib/utils";
+import { StartDemoWalkthroughButton } from "./DemoWalkthrough";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -147,11 +148,15 @@ export function DemoSettingsPanel() {
           {/* Individual Settings */}
           {isDemoMode && (
             <>
+              {/* Demo Walkthrough Button */}
+              <StartDemoWalkthroughButton className="w-full" />
+
               {/* Refresh Demo Data Button */}
               <Button
                 onClick={handleRefreshDemoData}
                 disabled={refreshing}
-                className="w-full gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600"
+                variant="outline"
+                className="w-full gap-2"
               >
                 <RotateCcw className={cn("h-4 w-4", refreshing && "animate-spin")} />
                 {refreshing ? "Refreshing..." : "Refresh All Demo Data"}

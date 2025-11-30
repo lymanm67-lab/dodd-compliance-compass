@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -9,8 +9,10 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ClipboardCheck, Download, Users, AlertTriangle, CheckCircle2, XCircle, FileText, Printer, Share2, Mail, Copy } from "lucide-react";
+import { ClipboardCheck, Download, Users, AlertTriangle, CheckCircle2, XCircle, FileText, Printer, Share2, Mail, Copy, FlaskConical } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { useDemo } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 
 interface ScoringCategory {
   id: string;
@@ -89,12 +91,73 @@ interface ScoreItem {
   notes: string;
 }
 
+// Demo data for peer review scoring
+const demoPeerReviewData = {
+  reviewerName: "Sarah Johnson",
+  reviewDate: new Date().toISOString().split("T")[0],
+  locationName: "Residential Site A",
+  generalNotes: "Overall, the site is well-maintained. Key areas for improvement include documentation timeliness and staff training record updates. Fire safety equipment is in excellent condition. Staff demonstrated good knowledge of individual needs and emergency procedures.",
+  scores: {
+    "doc-1": { itemId: "doc-1", status: "pass" as const, notes: "All ISPs reviewed and current within 30 days" },
+    "doc-2": { itemId: "doc-2", status: "fail" as const, notes: "Missing signatures on 3 MARs from last week - need immediate correction" },
+    "doc-3": { itemId: "doc-3", status: "pass" as const, notes: "All incidents reported within 24-hour requirement" },
+    "doc-4": { itemId: "doc-4", status: "fail" as const, notes: "2 staff members overdue for annual training review" },
+    "doc-5": { itemId: "doc-5", status: "pass" as const, notes: "Monthly drills documented with evacuation times" },
+    "doc-6": { itemId: "doc-6", status: "pass" as const, notes: "Rights documentation signed and accessible" },
+    "env-1": { itemId: "env-1", status: "pass" as const, notes: "All extinguishers inspected 10/15/2024" },
+    "env-2": { itemId: "env-2", status: "pass" as const, notes: "" },
+    "env-3": { itemId: "env-3", status: "pass" as const, notes: "Tested and functional" },
+    "env-4": { itemId: "env-4", status: "pass" as const, notes: "Double-locked medication storage verified" },
+    "env-5": { itemId: "env-5", status: "pass" as const, notes: "" },
+    "env-6": { itemId: "env-6", status: "pass" as const, notes: "Refrigerator logs current" },
+    "env-7": { itemId: "env-7", status: "pass" as const, notes: "Posted in kitchen and office areas" },
+    "staff-1": { itemId: "staff-1", status: "pass" as const, notes: "Staff demonstrated excellent knowledge" },
+    "staff-2": { itemId: "staff-2", status: "pass" as const, notes: "All staff could describe evacuation routes" },
+    "staff-3": { itemId: "staff-3", status: "na" as const, notes: "No current restrictions in place" },
+    "staff-4": { itemId: "staff-4", status: "pass" as const, notes: "" },
+    "staff-5": { itemId: "staff-5", status: "pass" as const, notes: "Observed positive, person-centered interactions" },
+    "ind-1": { itemId: "ind-1", status: "pass" as const, notes: "Individuals could identify rights and who to contact" },
+    "ind-2": { itemId: "ind-2", status: "pass" as const, notes: "" },
+    "ind-3": { itemId: "ind-3", status: "pass" as const, notes: "Individuals appeared happy and engaged in activities" },
+    "ind-4": { itemId: "ind-4", status: "pass" as const, notes: "" },
+    "ind-5": { itemId: "ind-5", status: "pass" as const, notes: "" },
+    "ops-1": { itemId: "ops-1", status: "pass" as const, notes: "Certification displayed in office" },
+    "ops-2": { itemId: "ops-2", status: "pass" as const, notes: "Ratios maintained during visit" },
+    "ops-3": { itemId: "ops-3", status: "pass" as const, notes: "Vehicle inspection current through 12/2024" },
+    "ops-4": { itemId: "ops-4", status: "pass" as const, notes: "All background checks verified in files" },
+    "ops-5": { itemId: "ops-5", status: "pass" as const, notes: "" },
+  },
+};
+
 export default function PeerReviewScoringSheet() {
+  const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
   const [reviewerName, setReviewerName] = useState("");
   const [reviewDate, setReviewDate] = useState(new Date().toISOString().split("T")[0]);
   const [locationName, setLocationName] = useState("");
   const [scores, setScores] = useState<Record<string, ScoreItem>>({});
   const [generalNotes, setGeneralNotes] = useState("");
+  const [demoDataLoaded, setDemoDataLoaded] = useState(false);
+
+  const loadDemoData = () => {
+    setReviewerName(demoPeerReviewData.reviewerName);
+    setReviewDate(demoPeerReviewData.reviewDate);
+    setLocationName(demoPeerReviewData.locationName);
+    setScores(demoPeerReviewData.scores);
+    setGeneralNotes(demoPeerReviewData.generalNotes);
+    setDemoDataLoaded(true);
+    toast({ title: "Demo data loaded", description: "Sample peer review scores have been loaded" });
+  };
+
+  const clearDemoData = () => {
+    setReviewerName("");
+    setReviewDate(new Date().toISOString().split("T")[0]);
+    setLocationName("");
+    setScores({});
+    setGeneralNotes("");
+    setDemoDataLoaded(false);
+    toast({ title: "Form cleared", description: "Ready for new peer review" });
+  };
 
   const updateScore = (itemId: string, status: "pass" | "fail" | "na") => {
     setScores((prev) => ({
@@ -228,6 +291,37 @@ ${generalNotes ? `NOTES:\n${generalNotes}` : ""}`;
 
         <ScrollArea className="h-[70vh] pr-4">
           <div className="space-y-6">
+            {/* Demo Mode Banner */}
+            {isDemoMode && (
+              <Card className="border-amber-500/50 bg-amber-500/5">
+                <CardContent className="py-4">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <FlaskConical className="h-4 w-4 text-amber-500" />
+                      <span className="text-sm font-medium">Demo Mode Active</span>
+                      {demoDataLoaded && (
+                        <Badge variant="outline" className="text-amber-600 border-amber-500/30 text-xs">
+                          Sample Data Loaded
+                        </Badge>
+                      )}
+                    </div>
+                    <div className="flex gap-2">
+                      {!demoDataLoaded ? (
+                        <Button onClick={loadDemoData} size="sm" variant="outline" className="gap-1">
+                          <FlaskConical className="h-3 w-3" />
+                          Load Demo Scores
+                        </Button>
+                      ) : (
+                        <Button onClick={clearDemoData} size="sm" variant="ghost" className="gap-1">
+                          Clear Demo Data
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
             {/* Review Info */}
             <Card>
               <CardHeader className="pb-3">
