@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
@@ -40,7 +41,8 @@ import {
   Save,
   Trash2,
   ClipboardCheck,
-  FlaskConical
+  FlaskConical,
+  Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
@@ -93,8 +95,20 @@ const budgetTiers = [
 const STORAGE_KEY = "snapshot-progress";
 
 export default function SnapshotPage() {
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
   const { settings } = useDemoSettings();
+  
+  const [showDemoGlow, setShowDemoGlow] = useState(false);
+
+  const handleDemoToggle = (enabled: boolean) => {
+    if (enabled) {
+      enableDemoMode();
+      setShowDemoGlow(true);
+      setTimeout(() => setShowDemoGlow(false), 3000);
+    } else {
+      disableDemoMode();
+    }
+  };
   
   // Load saved progress from localStorage
   const loadSavedProgress = () => {
@@ -931,30 +945,59 @@ export default function SnapshotPage() {
   };
   
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
       <Header />
       
-      {/* Demo Mode Banner */}
-      {isDemoMode && settings.showSnapshot && (
-        <div className="bg-amber-500/10 border-b border-amber-500/30">
-          <div className="container mx-auto max-w-4xl px-4 py-2">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-sm text-amber-700 dark:text-amber-300">
-                <FlaskConical className="h-4 w-4" />
-                <span>Demo mode is active. Want to see sample results?</span>
+      {/* Demo Mode Toggle Banner */}
+      <div className={`border-b transition-all duration-500 ${
+        isDemoMode 
+          ? showDemoGlow 
+            ? 'bg-gold/20 border-gold shadow-[0_0_30px_hsl(var(--gold-400)/0.4)]' 
+            : 'bg-gold/10 border-gold/30'
+          : 'bg-muted/30 border-border'
+      }`}>
+        <div className="container mx-auto max-w-4xl px-4 py-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              {isDemoMode ? (
+                <>
+                  <Sparkles className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
+                  <span className="text-sm font-medium text-gold">
+                    {showDemoGlow ? 'Loading demo mode...' : 'Demo Mode Active - View sample results'}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <FlaskConical className="h-5 w-5 text-muted-foreground" />
+                  <span className="text-sm text-muted-foreground">
+                    Enable demo mode to see sample compliance results
+                  </span>
+                </>
+              )}
+            </div>
+            <div className="flex items-center gap-3">
+              {isDemoMode && settings.showSnapshot && (
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => setShowDemoResults(true)}
+                  className="border-gold/50 hover:bg-gold/10 text-gold"
+                >
+                  View Demo Results
+                </Button>
+              )}
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-muted-foreground">Demo</span>
+                <Switch 
+                  checked={isDemoMode} 
+                  onCheckedChange={handleDemoToggle}
+                  className="data-[state=checked]:bg-gold"
+                />
               </div>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                onClick={() => setShowDemoResults(true)}
-                className="border-amber-500/50 hover:bg-amber-500/10"
-              >
-                View Demo Results
-              </Button>
             </div>
           </div>
         </div>
-      )}
+      </div>
       
       {/* Sticky Progress Header */}
       <div className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">

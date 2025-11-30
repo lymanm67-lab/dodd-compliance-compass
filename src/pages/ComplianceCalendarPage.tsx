@@ -42,9 +42,12 @@ import {
   Flame,
   Trash2,
   CalendarDays,
+  FlaskConical,
+  Sparkles,
 } from "lucide-react";
 import { format, parseISO, differenceInDays, isToday, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
+import { Switch } from "@/components/ui/switch";
 
 const EVENT_TYPES = [
   { value: "review", label: "Site Review", icon: FileText, color: "text-blue-500" },
@@ -57,7 +60,7 @@ const EVENT_TYPES = [
 
 export default function ComplianceCalendarPage() {
   const { user } = useAuth();
-  const { isDemoMode, demoData } = useDemo();
+  const { isDemoMode, demoData, enableDemoMode, disableDemoMode } = useDemo();
   const { settings } = useDemoSettings();
   const { scenario, calendarEvents: scenarioEvents, getScenarioName } = useDemoScenarioState();
   const {
@@ -72,6 +75,7 @@ export default function ComplianceCalendarPage() {
   const { activeCommitments } = useIWillCommitments();
 
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [showDemoGlow, setShowDemoGlow] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -80,6 +84,16 @@ export default function ComplianceCalendarPage() {
     reminder_days: "7",
   });
   const [saving, setSaving] = useState(false);
+
+  const handleDemoToggle = (enabled: boolean) => {
+    if (enabled) {
+      enableDemoMode();
+      setShowDemoGlow(true);
+      setTimeout(() => setShowDemoGlow(false), 3000);
+    } else {
+      disableDemoMode();
+    }
+  };
 
   // Use demo data when not logged in and demo settings enabled
   const isAuthenticated = !!user;
@@ -174,7 +188,42 @@ export default function ComplianceCalendarPage() {
 
   return (
     <Layout>
-      <div className="container py-6 space-y-6">
+      <div className={`container py-6 space-y-6 transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
+        {/* Demo Mode Toggle */}
+        <div className={`p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 ${
+          isDemoMode 
+            ? showDemoGlow 
+              ? 'bg-gold/20 border-gold shadow-[0_0_30px_hsl(var(--gold-400)/0.4)] animate-pulse' 
+              : 'bg-gold/10 border-gold/30'
+            : 'bg-muted/30 border-border'
+        }`}>
+          <div className="flex items-center gap-2">
+            {isDemoMode ? (
+              <>
+                <Sparkles className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
+                <span className="text-sm font-medium text-gold">
+                  {showDemoGlow ? 'Loading demo data...' : `Demo Mode - ${allDemoEvents.length} sample events`}
+                </span>
+              </>
+            ) : (
+              <>
+                <FlaskConical className="h-5 w-5 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">
+                  Enable demo mode to see sample calendar events
+                </span>
+              </>
+            )}
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-muted-foreground">Demo</span>
+            <Switch 
+              checked={isDemoMode} 
+              onCheckedChange={handleDemoToggle}
+              className="data-[state=checked]:bg-gold"
+            />
+          </div>
+        </div>
+        
         {/* Demo Data Indicator */}
         <DemoDataIndicator 
           show={showDemoEvents && upcomingEvents.length === 0} 

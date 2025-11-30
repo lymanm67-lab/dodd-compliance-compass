@@ -15,6 +15,8 @@ import { format } from "date-fns";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoMindsetJournalEntries } from "@/lib/demoDataSeeder";
 import { JournalGuidedTour, useJournalTour } from "@/components/JournalGuidedTour";
+import { JournalAnalytics } from "@/components/JournalAnalytics";
+import { JournalPDFExport } from "@/components/JournalPDFExport";
 import {
   BookOpen,
   Plus,
@@ -34,6 +36,7 @@ import {
   FlaskConical,
   HelpCircle,
   Play,
+  BarChart3,
 } from "lucide-react";
 
 interface JournalEntry {
@@ -67,7 +70,7 @@ const staffPrompts = [
 
 export default function MindsetJournalPage() {
   const [entries, setEntries] = useLocalStorage<JournalEntry[]>("mindset-journal-entries", []);
-  const [activeTab, setActiveTab] = useState<"leadership" | "staff">("leadership");
+  const [activeTab, setActiveTab] = useState<"leadership" | "staff" | "analytics">("leadership");
   const [showForm, setShowForm] = useState(false);
   const [activeField, setActiveField] = useState<string | null>(null);
   const [showDemoGlow, setShowDemoGlow] = useState(false);
@@ -149,7 +152,7 @@ export default function MindsetJournalPage() {
     const newEntry: JournalEntry = {
       id: Date.now().toString(),
       date: new Date().toISOString(),
-      type: activeTab,
+      type: activeTab === "analytics" ? "leadership" : activeTab,
       ...formData,
     };
 
@@ -179,8 +182,8 @@ export default function MindsetJournalPage() {
     });
   };
 
-  const filteredEntries = entries.filter(e => e.type === activeTab);
-  const prompts = activeTab === "leadership" ? leadershipPrompts : staffPrompts;
+  const filteredEntries = entries.filter(e => activeTab === "analytics" ? true : e.type === activeTab);
+  const prompts = activeTab === "staff" ? staffPrompts : leadershipPrompts;
 
   const renderField = (
     label: string,
@@ -282,25 +285,32 @@ export default function MindsetJournalPage() {
               Daily reflection to transform from I CAN'T to I WILL
             </p>
           </div>
-          <Button
-            onClick={() => setShowForm(!showForm)}
-            className="bg-gold text-navy hover:bg-gold/90"
-          >
-            <Plus className="h-4 w-4 mr-2" />
-            New Entry
-          </Button>
+          <div className="flex gap-2">
+            <JournalPDFExport entries={entries} type={activeTab === "analytics" ? "leadership" : activeTab} />
+            <Button
+              onClick={() => setShowForm(!showForm)}
+              className="bg-gold text-navy hover:bg-gold/90"
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              New Entry
+            </Button>
+          </div>
         </div>
 
         {/* Journal Type Tabs */}
-        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "leadership" | "staff")}>
-          <TabsList className="grid w-full grid-cols-2 mb-6">
+        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "leadership" | "staff" | "analytics")}>
+          <TabsList className="grid w-full grid-cols-3 mb-6">
             <TabsTrigger value="leadership" className="gap-2">
               <Crown className="h-4 w-4" />
-              Leadership Journal
+              Leadership
             </TabsTrigger>
             <TabsTrigger value="staff" className="gap-2">
               <Briefcase className="h-4 w-4" />
-              Staff Journal
+              Staff
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className="gap-2">
+              <BarChart3 className="h-4 w-4" />
+              Analytics
             </TabsTrigger>
           </TabsList>
 
@@ -523,6 +533,11 @@ export default function MindsetJournalPage() {
                 )}
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Analytics Tab */}
+          <TabsContent value="analytics" className="mt-0">
+            <JournalAnalytics entries={entries} />
           </TabsContent>
         </Tabs>
       </div>
