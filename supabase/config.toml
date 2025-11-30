@@ -86,3 +86,9 @@ verify_jwt = false
 
 [functions.journal-reminder]
 verify_jwt = false
+
+[functions.send-welcome-email]
+verify_jwt = false
+
+[functions.send-compliance-alert]
+verify_jwt = false

@@ -18,20 +18,22 @@ import {
   Calendar
 } from "lucide-react";
 import { toast } from "sonner";
+import { useOnboardingProgress } from "@/hooks/useOnboardingProgress";
 
 interface OnboardingWizardProps {
   onComplete: () => void;
 }
 
 const steps = [
-  { id: 1, title: "Agency Info", icon: Building2 },
-  { id: 2, title: "Team Setup", icon: Users },
-  { id: 3, title: "Notifications", icon: Bell },
-  { id: 4, title: "Goals", icon: Target },
+  { id: "agency_info", title: "Agency Info", icon: Building2 },
+  { id: "team_setup", title: "Team Setup", icon: Users },
+  { id: "notifications", title: "Notifications", icon: Bell },
+  { id: "goals", title: "Goals", icon: Target },
 ];
 
 export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
-  const [currentStep, setCurrentStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(0);
+  const { completeOnboarding } = useOnboardingProgress();
   const [formData, setFormData] = useState({
     agencyName: "",
     agencySize: "",
@@ -45,14 +47,21 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
     reviewDate: "",
   });
 
-  const progress = (currentStep / steps.length) * 100;
+  const progress = ((currentStep + 1) / steps.length) * 100;
 
-  const handleNext = () => {
-    if (currentStep < steps.length) {
+  const handleNext = async () => {
+    if (currentStep < steps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      // Save preferences
-      localStorage.setItem("onboarding-complete", "true");
+      // Save preferences to database and localStorage
+      const metadata = {
+        agency_info: { agencyName: formData.agencyName, agencySize: formData.agencySize, role: formData.role },
+        team_setup: { teamSize: formData.teamSize, inviteEmails: formData.inviteEmails },
+        notifications: { emailNotifications: formData.enableEmailNotifications, pushNotifications: formData.enablePushNotifications, reminderDays: formData.reminderDays },
+        goals: { primaryGoal: formData.primaryGoal, reviewDate: formData.reviewDate },
+      };
+      
+      await completeOnboarding(metadata);
       localStorage.setItem("agency-settings", JSON.stringify(formData));
       toast.success("Welcome to Compliance Compass App!");
       onComplete();
@@ -60,7 +69,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
   };
 
   const handleBack = () => {
-    if (currentStep > 1) {
+    if (currentStep > 0) {
       setCurrentStep(currentStep - 1);
     }
   };
@@ -83,10 +92,10 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
         </CardHeader>
 
         <CardContent className="space-y-6">
-          {/* Progress */}
+        {/* Progress */}
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">Step {currentStep} of {steps.length}</span>
+              <span className="text-muted-foreground">Step {currentStep + 1} of {steps.length}</span>
               <span className="font-medium text-primary">{Math.round(progress)}% complete</span>
             </div>
             <Progress value={progress} className="h-2" />
@@ -94,25 +103,25 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
 
           {/* Step indicators */}
           <div className="flex justify-between">
-            {steps.map((step) => (
+            {steps.map((step, index) => (
               <div 
                 key={step.id}
                 className={`flex flex-col items-center gap-1 ${
-                  step.id === currentStep 
+                  index === currentStep 
                     ? "text-primary" 
-                    : step.id < currentStep 
+                    : index < currentStep 
                       ? "text-primary/60" 
                       : "text-muted-foreground"
                 }`}
               >
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                  step.id === currentStep 
+                  index === currentStep 
                     ? "bg-primary text-primary-foreground" 
-                    : step.id < currentStep 
+                    : index < currentStep 
                       ? "bg-primary/20 text-primary" 
                       : "bg-muted text-muted-foreground"
                 }`}>
-                  {step.id < currentStep ? (
+                  {index < currentStep ? (
                     <CheckCircle2 className="w-5 h-5" />
                   ) : (
                     <step.icon className="w-5 h-5" />
@@ -125,7 +134,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
 
           {/* Step Content */}
           <div className="min-h-[280px] animate-fade-in">
-            {currentStep === 1 && (
+            {currentStep === 0 && (
               <div className="space-y-4">
                 <div className="text-center mb-6">
                   <h3 className="text-lg font-semibold text-foreground">Tell us about your agency</h3>
@@ -177,7 +186,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
               </div>
             )}
 
-            {currentStep === 2 && (
+            {currentStep === 1 && (
               <div className="space-y-4">
                 <div className="text-center mb-6">
                   <h3 className="text-lg font-semibold text-foreground">Set up your team</h3>
@@ -214,7 +223,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
               </div>
             )}
 
-            {currentStep === 3 && (
+            {currentStep === 2 && (
               <div className="space-y-4">
                 <div className="text-center mb-6">
                   <h3 className="text-lg font-semibold text-foreground">Notification Preferences</h3>
@@ -266,7 +275,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
               </div>
             )}
 
-            {currentStep === 4 && (
+            {currentStep === 3 && (
               <div className="space-y-4">
                 <div className="text-center mb-6">
                   <h3 className="text-lg font-semibold text-foreground">Set your compliance goals</h3>
@@ -323,14 +332,14 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
             <Button
               variant="outline"
               onClick={handleBack}
-              disabled={currentStep === 1}
+              disabled={currentStep === 0}
               className="gap-2"
             >
               <ArrowLeft className="w-4 h-4" />
               Back
             </Button>
             <Button onClick={handleNext} className="gap-2">
-              {currentStep === steps.length ? "Complete Setup" : "Continue"}
+              {currentStep === steps.length - 1 ? "Complete Setup" : "Continue"}
               <ArrowRight className="w-4 h-4" />
             </Button>
           </div>

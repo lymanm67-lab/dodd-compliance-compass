@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { checkRateLimit, rateLimitedResponse, getClientIdentifier, RateLimitPresets } from "../_shared/rate-limiter.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -24,6 +25,18 @@ const PRICE_IDS = {
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
+  }
+
+  // Rate limiting for checkout (standard API limits)
+  const clientId = getClientIdentifier(req);
+  const rateLimit = checkRateLimit(clientId, { 
+    ...RateLimitPresets.standard, 
+    keyPrefix: "create-checkout" 
+  });
+
+  if (rateLimit.limited) {
+    logStep("Rate limit exceeded", { clientId });
+    return rateLimitedResponse(rateLimit.headers, corsHeaders);
   }
 
   const supabaseClient = createClient(

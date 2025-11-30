@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { getWelcomeEmail, getOnboardingFollowUpEmail } from "../_shared/email-templates.ts";
+import { checkRateLimit, rateLimitedResponse, getClientIdentifier, RateLimitPresets } from "../_shared/rate-limiter.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -20,6 +21,18 @@ const handler = async (req: Request): Promise<Response> => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
+  }
+
+  // Rate limiting for email sending
+  const clientId = getClientIdentifier(req);
+  const rateLimit = checkRateLimit(clientId, { 
+    ...RateLimitPresets.email, 
+    keyPrefix: "welcome-email" 
+  });
+
+  if (rateLimit.limited) {
+    console.log(`Rate limit exceeded for client: ${clientId}`);
+    return rateLimitedResponse(rateLimit.headers, corsHeaders);
   }
 
   try {
