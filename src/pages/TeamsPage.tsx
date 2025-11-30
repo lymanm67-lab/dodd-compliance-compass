@@ -50,6 +50,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useTeams } from "@/hooks/useTeams";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo, demoTeamMembers, demoTeam } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 
 const roleIcons = {
   owner: Crown,
@@ -67,11 +70,13 @@ const roleColors = {
 
 export default function TeamsPage() {
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
   const { 
     teams, 
     currentTeam,
     setCurrentTeam,
-    members, 
+    members: realMembers, 
     loading, 
     createTeam, 
     inviteMember,
@@ -80,13 +85,23 @@ export default function TeamsPage() {
     refresh
   } = useTeams();
   
+  // Use demo data when in demo mode
+  const shouldUseDemoData = isDemoMode && realMembers.length === 0;
+  const members = shouldUseDemoData ? demoTeamMembers.map(m => ({
+    ...m,
+    user_id: m.id,
+    team_id: demoTeam.id,
+    created_at: m.joined_at || new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  })) : realMembers;
+  
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<"admin" | "member" | "viewer">("member");
   const [inviteDialogOpen, setInviteDialogOpen] = useState(false);
   const [createTeamDialogOpen, setCreateTeamDialogOpen] = useState(false);
   const [newTeamName, setNewTeamName] = useState("");
 
-  const isOwner = currentTeam?.owner_id === user?.id;
+  const isOwner = shouldUseDemoData ? true : currentTeam?.owner_id === user?.id;
 
   const teamStats = {
     totalMembers: members.length,
@@ -132,7 +147,7 @@ export default function TeamsPage() {
     await updateMemberRole(id, newRole);
   };
 
-  if (!user) {
+  if (!user && !isDemoMode) {
     return (
       <Layout>
         <div className="container py-8 px-4 text-center">
@@ -153,7 +168,7 @@ export default function TeamsPage() {
     );
   }
 
-  if (loading) {
+  if (loading && !isDemoMode) {
     return (
       <Layout>
         <div className="container py-8 px-4 flex items-center justify-center">
@@ -166,6 +181,13 @@ export default function TeamsPage() {
   return (
     <Layout>
       <div className="container py-8 px-4">
+        {/* Demo Data Indicator */}
+        <DemoDataIndicator 
+          show={shouldUseDemoData} 
+          label="Viewing sample team data" 
+          className="mb-6"
+        />
+        
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>

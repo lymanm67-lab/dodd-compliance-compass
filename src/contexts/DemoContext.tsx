@@ -260,6 +260,89 @@ export const demoStaffMembers = [
   { id: "staff-7", name: "Lisa Brown", role: "DSP", location: "Day Program", hireDate: "2021-08-22" },
 ];
 
+// Demo Team Members for Teams page
+export const demoTeamMembers = [
+  { id: "tm-1", name: "Sarah Johnson", email: "sarah.johnson@agency.com", role: "owner" as const, status: "active" as const, joined_at: new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "tm-2", name: "Mike Williams", email: "mike.williams@agency.com", role: "admin" as const, status: "active" as const, joined_at: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "tm-3", name: "Maria Garcia", email: "maria.garcia@agency.com", role: "admin" as const, status: "active" as const, joined_at: new Date(Date.now() - 300 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "tm-4", name: "Emma Davis", email: "emma.davis@agency.com", role: "member" as const, status: "active" as const, joined_at: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "tm-5", name: "Robert Taylor", email: "robert.taylor@agency.com", role: "member" as const, status: "active" as const, joined_at: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "tm-6", name: "Lisa Brown", email: "lisa.brown@agency.com", role: "viewer" as const, status: "pending" as const, joined_at: null },
+  { id: "tm-7", name: "James Wilson", email: "james.wilson@agency.com", role: "member" as const, status: "pending" as const, joined_at: null },
+];
+
+export const demoTeam = {
+  id: "demo-team-1",
+  name: "Focused Driven Agency",
+  description: "Main compliance and operations team",
+  owner_id: "tm-1",
+  created_at: new Date(Date.now() - 400 * 24 * 60 * 60 * 1000).toISOString(),
+};
+
+// Demo Decision Evaluations for Decisions page
+export const demoDecisionEvaluations = [
+  {
+    ideaId: "decision-1",
+    name: "Adult Day Services Expansion",
+    description: "Expand adult day services to serve 15 additional individuals in Franklin County, requiring new location and 8 additional staff",
+    serviceType: "Day Services",
+    overallColor: "green" as const,
+    summary: "This idea shows strong potential with manageable risks. County waitlist data supports demand and your documentation practices are solid.",
+    keyPoints: [
+      "Strong staff capacity supports expansion",
+      "Low compliance risk provides stable foundation",
+      "High revenue potential justifies investment",
+      "Documentation systems are survey-ready",
+    ],
+    createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    ideaId: "decision-2",
+    name: "Residential Services - 4-bed Home",
+    description: "Open new 4-bed residential home for adults with DD in Delaware County",
+    serviceType: "Residential",
+    overallColor: "yellow" as const,
+    summary: "This idea has merit but requires addressing some key concerns. Staff capacity is limited and training investment will be significant.",
+    keyPoints: [
+      "Limited staff capacity may strain operations",
+      "Significant training investment required",
+      "High revenue potential from residential rates",
+      "Need to strengthen documentation systems first",
+    ],
+    createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    ideaId: "decision-3",
+    name: "Remote Support Technology Pilot",
+    description: "Implement remote support technology for 5 individuals to increase independence while reducing staff hours",
+    serviceType: "Technology",
+    overallColor: "green" as const,
+    summary: "Strong potential with relatively low risk. Can start small and scale based on outcomes.",
+    keyPoints: [
+      "Low compliance risk with proper documentation",
+      "Moderate training requirements",
+      "Cost savings potential is significant",
+      "Aligns with DODD technology initiatives",
+    ],
+    createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    ideaId: "decision-4",
+    name: "Transportation Services Expansion",
+    description: "Add transportation services for individuals in program and community members",
+    serviceType: "Transportation",
+    overallColor: "red" as const,
+    summary: "Significant risks identified. Vehicle costs, liability insurance, and driver training create substantial barriers.",
+    keyPoints: [
+      "High compliance risk with vehicle regulations",
+      "Large staffing requirement (CDL drivers)",
+      "Limited revenue potential vs costs",
+      "Insurance costs may be prohibitive",
+    ],
+    createdAt: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+];
+
 const demoData: DemoData = {
   commitments: [
     {
