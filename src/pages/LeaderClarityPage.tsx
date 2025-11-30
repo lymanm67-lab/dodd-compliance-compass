@@ -146,14 +146,23 @@ const selfCareCategories = [
 ];
 
 const quickResetActions = [
-  { label: "Deep Breaths", desc: "5 slow breaths", icon: "🌬️", instruction: "Breathe in for 4 counts, hold for 4, exhale for 6. Repeat 5 times. This activates your parasympathetic nervous system." },
-  { label: "Stretch Break", desc: "Stand & stretch", icon: "🧘", instruction: "Stand up, reach your arms overhead, then touch your toes. Roll your shoulders back 5 times. Shake out your hands." },
-  { label: "Gratitude Pause", desc: "Name 3 good things", icon: "✨", instruction: "Close your eyes and mentally list 3 things you're grateful for right now. Feel the warmth of each one." },
-  { label: "Walk & Talk", desc: "Brief walk outside", icon: "🚶", instruction: "Step outside for just 2 minutes. Feel the air, notice the sky. This micro-break resets your nervous system." },
-  { label: "Hydrate", desc: "Drink a full glass", icon: "💧", instruction: "Drink a full glass of water slowly. Dehydration causes fatigue and brain fog. Your body will thank you." },
-  { label: "Music Moment", desc: "1 uplifting song", icon: "🎵", instruction: "Put on one song that energizes you. Let yourself feel it. Music releases dopamine and shifts your mood instantly." },
-  { label: "Quick Journal", desc: "Write 3 sentences", icon: "📝", instruction: "Write: What I'm feeling. What I need. What I'm grateful for. Three sentences can create massive clarity." },
-  { label: "Connect", desc: "Text someone", icon: "💬", instruction: "Send a quick text to someone you appreciate. 'Thinking of you' or 'Thanks for being you.' Connection heals stress." },
+  { 
+    label: "Deep Breaths", 
+    desc: "5 slow breaths", 
+    icon: "🌬️", 
+    instruction: "Breathe in for 4 counts, hold for 4, exhale for 6. Repeat 5 times. This activates your parasympathetic nervous system.",
+    scienceNote: {
+      title: "Why This Works: The Parasympathetic Nervous System",
+      content: "Your parasympathetic nervous system is your body's 'rest and digest' mode. When activated, it slows your heart rate, lowers blood pressure, and reduces cortisol (stress hormone) levels. The extended exhale (6 counts) is key—it stimulates the vagus nerve, which signals your brain to shift from 'fight or flight' to calm. Benefits include: reduced anxiety, improved focus, better decision-making, enhanced immune function, and faster recovery from stress. Just 5 breath cycles can measurably lower your stress response.",
+    }
+  },
+  { label: "Stretch Break", desc: "Stand & stretch", icon: "🧘", instruction: "Stand up, reach your arms overhead, then touch your toes. Roll your shoulders back 5 times. Shake out your hands. Movement releases tension stored in your muscles and increases blood flow to your brain." },
+  { label: "Gratitude Pause", desc: "Name 3 good things", icon: "✨", instruction: "Close your eyes and mentally list 3 things you're grateful for right now. Feel the warmth of each one. Gratitude activates the prefrontal cortex and releases dopamine and serotonin." },
+  { label: "Walk & Talk", desc: "Brief walk outside", icon: "🚶", instruction: "Step outside for just 2 minutes. Feel the air, notice the sky. This micro-break resets your nervous system. Natural light exposure also helps regulate cortisol and melatonin." },
+  { label: "Hydrate", desc: "Drink a full glass", icon: "💧", instruction: "Drink a full glass of water slowly. Dehydration causes fatigue and brain fog. Even mild dehydration (1-2%) can impair cognitive function. Your body will thank you." },
+  { label: "Music Moment", desc: "1 uplifting song", icon: "🎵", instruction: "Put on one song that energizes you. Let yourself feel it. Music releases dopamine and shifts your mood instantly. It can also synchronize brain waves, improving focus and emotional regulation." },
+  { label: "Quick Journal", desc: "Write 3 sentences", icon: "📝", instruction: "Write: What I'm feeling. What I need. What I'm grateful for. Three sentences can create massive clarity. Writing engages the analytical brain and helps process emotions." },
+  { label: "Connect", desc: "Text someone", icon: "💬", instruction: "Send a quick text to someone you appreciate. 'Thinking of you' or 'Thanks for being you.' Social connection releases oxytocin, which reduces stress and builds resilience." },
 ];
 
 const leadershipAffirmations = [
@@ -356,7 +365,48 @@ export default function LeaderClarityPage() {
     actionType: string;
     reflection: string;
   }
-  const [journalEntries, setJournalEntries] = useLocalStorage<JournalEntry[]>("transformationJournal", []);
+
+  // Demo journal entries
+  const demoJournalEntries: JournalEntry[] = [
+    {
+      id: "demo-1",
+      date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+      barrier: "I keep avoiding the difficult conversation with my team lead about their performance issues. Every time I schedule it, something 'more urgent' comes up.",
+      barrierType: "Inaction",
+      action: "I intend to have this conversation by Friday at 2pm. I've blocked my calendar and prepared specific examples and a coaching approach.",
+      actionType: "Intention",
+      reflection: "The conversation went better than expected. Being prepared made all the difference. They were actually relieved to get clear feedback.",
+    },
+    {
+      id: "demo-2",
+      date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+      barrier: "I don't feel like I have the authority to implement the new documentation system without going through three levels of approval.",
+      barrierType: "Authority",
+      action: "I will act with integrity by starting a pilot program within my direct scope. I can demonstrate results before requesting broader authority.",
+      actionType: "Integrity",
+      reflection: "Started the pilot with 2 staff members. Having evidence will make the approval conversation much easier.",
+    },
+    {
+      id: "demo-3",
+      date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+      barrier: "I don't trust that our new hire will be able to handle complex cases. I keep taking over instead of letting them learn.",
+      barrierType: "Trust",
+      action: "I will leverage our shadowing program. I'll assign them progressively challenging cases with structured check-ins, building their confidence and my trust.",
+      actionType: "Leverage",
+      reflection: "They surprised me today. Handled a challenging situation with more skill than I expected. Need to remember my own learning curve.",
+    },
+    {
+      id: "demo-4",
+      date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+      barrier: "I need more training on the new DODD regulations but I don't have time to attend the full certification course.",
+      barrierType: "Need",
+      action: "I will commit to learning by watching one 15-minute training video each morning before my day starts. Small consistent steps.",
+      actionType: "Learning",
+      reflection: "Three days in and I've already learned something that changed how we do ISP reviews. Consistency over intensity.",
+    },
+  ];
+
+  const [journalEntries, setJournalEntries] = useLocalStorage<JournalEntry[]>("transformationJournal", demoJournalEntries);
   const [newJournalEntry, setNewJournalEntry] = useState({
     barrier: "",
     barrierType: "Inaction",
@@ -364,6 +414,66 @@ export default function LeaderClarityPage() {
     actionType: "Intention",
     reflection: "",
   });
+
+  // Demo Self-Care entries
+  const demoSelfCareEntries: ClarityEntry[] = [
+    {
+      id: "demo-sc-1",
+      date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+      energyLevel: 7,
+      clarityScore: 8,
+      priorities: ["Complete quarterly compliance review", "One-on-one with new supervisor", "Submit training reimbursement"],
+      gratitude: "Grateful for my supportive team who covered for me during my training. Also grateful for the quiet morning to catch up on emails.",
+      challenges: "Feeling overwhelmed by the upcoming audit. Need to delegate more effectively.",
+      wins: "Successfully implemented the new incident reporting workflow. Team adapted faster than expected!",
+      selfCareAction: "Took a 20-minute walk at lunch. Made a huge difference in my afternoon focus.",
+      reflection: "I notice I'm most productive when I start my day with the hardest task. Need to protect my morning time better.",
+    },
+    {
+      id: "demo-sc-2",
+      date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+      energyLevel: 5,
+      clarityScore: 6,
+      priorities: ["Staff meeting preparation", "Review policy updates", "Call with county coordinator"],
+      gratitude: "Grateful for my mentor's advice yesterday. Her perspective helped me see the situation differently.",
+      challenges: "Struggling to balance administrative tasks with supporting direct care staff. Feeling pulled in too many directions.",
+      wins: "Got positive feedback from a family member about our team's communication. Small moments matter.",
+      selfCareAction: "Used the 4-4-6 breathing technique before a difficult meeting. It really helped me stay calm.",
+      reflection: "When I'm tired, I make worse decisions. Need to be more intentional about rest.",
+    },
+    {
+      id: "demo-sc-3",
+      date: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+      energyLevel: 8,
+      clarityScore: 9,
+      priorities: ["Finalize training schedule", "Budget review with finance", "Recognition for team achievements"],
+      gratitude: "Grateful for a full night's sleep! Also grateful for the progress we've made this quarter.",
+      challenges: "Need to have a difficult conversation about attendance. Putting it off is making it worse.",
+      wins: "Our compliance score improved by 15% this quarter. The whole team contributed to this success.",
+      selfCareAction: "Started the day with 10 minutes of journaling. Set a clear intention for how I wanted to show up as a leader.",
+      reflection: "Good days often start with intentional mornings. The extra 10 minutes of preparation pays off exponentially.",
+    },
+  ];
+
+  const loadDemoJournalData = () => {
+    setJournalEntries(demoJournalEntries);
+    toast({ title: "Demo Data Loaded", description: "Sample transformation journal entries have been added." });
+  };
+
+  const clearJournalData = () => {
+    setJournalEntries([]);
+    toast({ title: "Journal Cleared", description: "All journal entries have been removed." });
+  };
+
+  const loadDemoSelfCareData = () => {
+    setEntries(demoSelfCareEntries);
+    toast({ title: "Demo Data Loaded", description: "Sample self-care check-in entries have been added." });
+  };
+
+  const clearSelfCareData = () => {
+    setEntries([]);
+    toast({ title: "History Cleared", description: "All check-in entries have been removed." });
+  };
   
   // Demo data for I CAN'T - realistic compliance scenarios
   const demoIcantResponses: Record<string, string> = {
@@ -1374,11 +1484,20 @@ export default function LeaderClarityPage() {
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
                       <BookOpen className="h-6 w-6 text-white" />
                     </div>
-                    <div>
+                    <div className="flex-1">
                       <span className="text-xl">Transformation Journal</span>
                       <p className="text-sm font-normal text-muted-foreground mt-1">
                         Record your journey from barriers to breakthroughs
                       </p>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" onClick={loadDemoJournalData} className="text-xs">
+                        <Sparkles className="h-3 w-3 mr-1" />
+                        Load Demo
+                      </Button>
+                      <Button variant="ghost" size="sm" onClick={clearJournalData} className="text-xs text-muted-foreground">
+                        Clear
+                      </Button>
                     </div>
                   </CardTitle>
                 </CardHeader>
@@ -1947,11 +2066,34 @@ export default function LeaderClarityPage() {
                         </CollapsibleTrigger>
                         <CollapsibleContent className="mt-2">
                           <Card className="bg-primary/5 border-primary/20">
-                            <CardContent className="p-4">
+                            <CardContent className="p-4 space-y-4">
                               <div className="flex items-start justify-between gap-2">
                                 <p className="text-sm">{action.instruction}</p>
                                 <TextToSpeech text={action.instruction} />
                               </div>
+                              {/* Parasympathetic Nervous System Education for Deep Breaths */}
+                              {'scienceNote' in action && action.scienceNote && (
+                                <div className="mt-4 p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg">
+                                  <h4 className="font-semibold text-sm text-blue-700 dark:text-blue-300 mb-2 flex items-center gap-2">
+                                    <Brain className="h-4 w-4" />
+                                    {action.scienceNote.title}
+                                  </h4>
+                                  <p className="text-sm text-muted-foreground leading-relaxed">
+                                    {action.scienceNote.content}
+                                  </p>
+                                  <div className="mt-3 grid grid-cols-2 gap-2">
+                                    <div className="p-2 bg-background rounded text-center">
+                                      <p className="text-xs text-muted-foreground">Breathing Pattern</p>
+                                      <p className="font-semibold text-sm">4-4-6</p>
+                                    </div>
+                                    <div className="p-2 bg-background rounded text-center">
+                                      <p className="text-xs text-muted-foreground">Repetitions</p>
+                                      <p className="font-semibold text-sm">5 cycles</p>
+                                    </div>
+                                  </div>
+                                  <TextToSpeech text={action.scienceNote.content} className="mt-2" />
+                                </div>
+                              )}
                             </CardContent>
                           </Card>
                         </CollapsibleContent>
@@ -1964,6 +2106,27 @@ export default function LeaderClarityPage() {
 
             {/* History Tab */}
             <TabsContent value="history" className="space-y-6">
+              {/* Demo Data Controls */}
+              <Card className="bg-muted/50">
+                <CardContent className="py-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-5 w-5 text-primary" />
+                      <span className="font-medium">Self-Care Check-In History</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" onClick={loadDemoSelfCareData} className="text-xs">
+                        <Sparkles className="h-3 w-3 mr-1" />
+                        Load Demo Data
+                      </Button>
+                      <Button variant="ghost" size="sm" onClick={clearSelfCareData} className="text-xs text-muted-foreground">
+                        Clear All
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
               {entries.length === 0 ? (
                 <Card>
                   <CardContent className="py-12 text-center">
@@ -1972,10 +2135,16 @@ export default function LeaderClarityPage() {
                     <p className="text-muted-foreground mb-4">
                       Start your leadership clarity journey by completing your first check-in.
                     </p>
-                    <Button onClick={() => document.querySelector('[value="checkin"]')?.dispatchEvent(new Event('click'))}>
-                      Start Check-In
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </Button>
+                    <div className="flex gap-3 justify-center">
+                      <Button onClick={() => document.querySelector('[value="checkin"]')?.dispatchEvent(new Event('click'))}>
+                        Start Check-In
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Button>
+                      <Button variant="outline" onClick={loadDemoSelfCareData}>
+                        <Sparkles className="h-4 w-4 mr-2" />
+                        View Demo Data
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               ) : (
