@@ -3,189 +3,218 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+  <!-- High Priority Pages -->
   <url>
     <loc>https://focusdrivencompliance.com/</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/snapshot</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/about</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/pricing</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/consultation</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Core Features -->
+  <url>
+    <loc>https://focusdrivencompliance.com/dashboard</loc>
+    <lastmod>2025-11-30</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/site-prep</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/game-plan</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/training</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/calendar</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/leader-clarity</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/journal</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/certifications</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  
+  <!-- Resources & Tools -->
   <url>
     <loc>https://focusdrivencompliance.com/resources</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/dodd-changes</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/scale-effect-blueprint</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/start-agency</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/user-guide</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/demo-training</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/evaluate</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/poc-helper</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/documents</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/mindset</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://focusdrivencompliance.com/onboarding</loc>
+    <lastmod>2025-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://focusdrivencompliance.com/teams</loc>
+    <lastmod>2025-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <!-- Legal Pages -->
+  <url>
     <loc>https://focusdrivencompliance.com/terms</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/privacy</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/disclaimer</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  
+  <!-- Auth/Install -->
   <url>
     <loc>https://focusdrivencompliance.com/auth</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/install</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/get-started</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  
+  <!-- Case Studies -->
   <url>
     <loc>https://focusdrivencompliance.com/case-study/turning-chaos-into-confidence</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/case-study/scaling-without-sacrifice</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/case-study/from-struggling-to-stellar</loc>
-    <lastmod>2024-11-30</lastmod>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

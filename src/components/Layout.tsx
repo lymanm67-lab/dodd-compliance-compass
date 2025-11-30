@@ -24,6 +24,7 @@ import { WelcomeModal } from "@/components/WelcomeModal";
 import { GlobalHelpButton } from "@/components/GlobalHelpButton";
 import { DemoCompletionCelebration, useDemoCompletion } from "@/components/DemoCompletionCelebration";
 import { DemoNavigationButton } from "@/components/DemoNavigationButton";
+import { SkipLink } from "@/components/SkipLink";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -76,8 +77,14 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      {/* Skip Link for Accessibility */}
+      <SkipLink />
+      
       {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-border bg-primary text-primary-foreground">
+      <header 
+        className="sticky top-0 z-50 w-full border-b border-border bg-primary text-primary-foreground transition-all duration-200"
+        role="banner"
+      >
         <div className="container flex h-16 items-center justify-between px-4">
           <Link to="/" className="flex items-center gap-3">
             <img 
@@ -354,7 +361,7 @@ export function Layout({ children }: LayoutProps) {
       <Breadcrumbs />
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main id="main-content" className="flex-1" role="main" tabIndex={-1}>
         {children}
       </main>
 

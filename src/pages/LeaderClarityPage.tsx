@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
+import { SEOHead } from "@/components/SEOHead";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -985,6 +986,12 @@ export default function LeaderClarityPage() {
 
   return (
     <Layout>
+      <SEOHead 
+        title="Leader Clarity & Self-Care Tools"
+        description="Powerful leadership clarity tools for DODD agency leaders. Access the I WILL and I CAN'T frameworks, self-care check-ins, and guided reflection exercises."
+        keywords="leadership clarity, self-care, DODD leadership, agency leader tools, mindset coaching, compliance leadership"
+        url="/leader-clarity"
+      />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
           {/* Header */}

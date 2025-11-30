@@ -9,6 +9,8 @@ import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { SurveyResultsSection } from "@/components/SurveyResultsSection";
 import { PricingSection } from "@/components/PricingSection";
 import { ContactSection } from "@/components/ContactSection";
+import { SEOHead } from "@/components/SEOHead";
+import { ScrollAnimation, StaggerContainer, HoverScale } from "@/components/ScrollAnimation";
 import { 
   ClipboardCheck, 
   LayoutDashboard, 
@@ -38,9 +40,15 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEOHead 
+        title="Ohio DODD Compliance Snapshot Tool"
+        description="Stay audit-ready without the guesswork. Take our quick Compliance Snapshot to see where your Ohio DODD agency stands across key compliance domains."
+        keywords="Ohio DODD, compliance snapshot, audit ready, DD agency compliance, developmental disabilities Ohio"
+        url="/"
+      />
       <Header />
       
-      <main className="flex-grow">
+      <main id="main-content" className="flex-grow" role="main">
         {/* Hero Section */}
         <section className="bg-gradient-hero text-primary-foreground py-20 px-4">
           <div className="container mx-auto max-w-4xl text-center">

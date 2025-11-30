@@ -4,6 +4,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Improved Focus States for Accessibility */
+@layer base {
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background transition-shadow duration-200;
+  }
+  
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 rounded-sm;
+  }
+  
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-none ring-2 ring-ring border-ring;
+  }
+}
+
 /* Royal Blue, Black, White with Gray Accents Design System */
 
 @layer base {
@@ -341,5 +359,35 @@
 
   .animate-demo-pulse {
     animation: demo-pulse 0.6s ease-in-out;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Loading shimmer effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--muted-foreground) / 0.1) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Interactive card hover lift */
+  .card-interactive {
+    @apply transition-all duration-300;
+  }
+  .card-interactive:hover {
+    @apply -translate-y-1 shadow-lg;
+  }
+
+  /* Focus visible improvements for accessibility */
+  .focus-ring {
+    @apply focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none;
   }
 }
