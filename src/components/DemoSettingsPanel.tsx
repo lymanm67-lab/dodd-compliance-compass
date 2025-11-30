@@ -24,6 +24,7 @@ import { DemoShareDialog } from "./DemoShareDialog";
 import { StartInteractiveDemoButton } from "./InteractiveDemoOnboarding";
 import { DemoScenarioComparison } from "./DemoScenarioComparison";
 import { DemoAutoEnableSettings } from "./DemoAutoEnable";
+import { DemoAnalyticsDashboard } from "./DemoAnalyticsDashboard";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -171,6 +172,9 @@ export function DemoSettingsPanel() {
 
               {/* Compare Scenarios */}
               <DemoScenarioComparison className="w-full" />
+
+              {/* Demo Analytics */}
+              <DemoAnalyticsDashboard className="w-full" />
 
               {/* Demo Scenarios */}
               <DemoScenarios

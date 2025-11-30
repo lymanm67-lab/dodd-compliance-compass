@@ -25,6 +25,8 @@ import {
   MousePointer2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useDemoAnalytics } from "@/hooks/useDemoAnalytics";
+import { DemoFeedbackForm } from "./DemoFeedbackForm";
 
 interface OnboardingStep {
   id: string;
@@ -136,18 +138,28 @@ export function InteractiveDemoOnboarding({ onComplete }: InteractiveDemoOnboard
   const [currentStep, setCurrentStep] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const [visitedSteps, setVisitedSteps] = useState<Set<string>>(new Set(["welcome"]));
+  const [showFeedback, setShowFeedback] = useState(false);
   const navigate = useNavigate();
   const { enableDemoMode, isDemoMode } = useDemo();
+  const { startSession, trackFeatureVisit, trackTourCompletion } = useDemoAnalytics();
 
   const step = onboardingSteps[currentStep];
   const progress = ((currentStep + 1) / onboardingSteps.length) * 100;
 
   useEffect(() => {
-    // Enable demo mode when onboarding starts
+    // Enable demo mode and start analytics session when onboarding starts
     if (!isDemoMode) {
       enableDemoMode();
     }
-  }, [isDemoMode, enableDemoMode]);
+    startSession();
+  }, [isDemoMode, enableDemoMode, startSession]);
+
+  // Track feature visits when navigating
+  useEffect(() => {
+    if (step.id !== "welcome" && step.id !== "complete") {
+      trackFeatureVisit(step.title);
+    }
+  }, [step.id, step.title, trackFeatureVisit]);
 
   const handleNext = () => {
     if (currentStep < onboardingSteps.length - 1) {
@@ -179,6 +191,12 @@ export function InteractiveDemoOnboarding({ onComplete }: InteractiveDemoOnboard
   const handleComplete = () => {
     setIsVisible(false);
     localStorage.setItem("demo-onboarding-complete", "true");
+    trackTourCompletion();
+    setShowFeedback(true);
+  };
+
+  const handleFeedbackClose = () => {
+    setShowFeedback(false);
     toast.success("Demo tour complete! Enjoy exploring the platform.", {
       description: "You can restart the tour anytime from Demo Settings.",
     });
@@ -186,7 +204,17 @@ export function InteractiveDemoOnboarding({ onComplete }: InteractiveDemoOnboard
     navigate("/dashboard");
   };
 
-  if (!isVisible) return null;
+  if (!isVisible && !showFeedback) return null;
+
+  if (showFeedback) {
+    return (
+      <DemoFeedbackForm
+        open={showFeedback}
+        onOpenChange={setShowFeedback}
+        onSubmit={handleFeedbackClose}
+      />
+    );
+  }
 
   return (
     <AnimatePresence>
