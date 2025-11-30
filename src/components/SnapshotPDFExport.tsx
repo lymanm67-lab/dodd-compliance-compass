@@ -16,6 +16,7 @@ import {
 } from "@/complianceContent";
 import { toast } from "sonner";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
 import fdcLogo from "@/assets/fdc-logo.png";
 
 interface SnapshotPDFExportProps {
@@ -597,18 +598,13 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
 
   const handlePrint = () => {
     const htmlContent = generateHTMLContent();
-    const printWindow = window.open('', '_blank');
-    if (printWindow) {
-      printWindow.document.write(htmlContent);
-      printWindow.document.close();
-      printWindow.focus();
-      setTimeout(() => {
-        printWindow.print();
-      }, 250);
-      toast.success("Print dialog opened!");
-    } else {
-      toast.error("Please allow popups to print your results");
-    }
+    openPrintableContent(htmlContent, {
+      title: "Compliance Snapshot Report",
+      onError: (error) => {
+        toast.error(error);
+      }
+    });
+    toast.success("Print dialog opened!");
   };
 
   const handlePrintFromPreview = () => {

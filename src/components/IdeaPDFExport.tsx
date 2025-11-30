@@ -3,6 +3,7 @@ import { FileDown, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
 import fdcLogo from "@/assets/fdc-logo.png";
 
 interface EvaluationResult {
@@ -267,17 +268,13 @@ export function IdeaPDFExport({ idea, variant = "outline", size = "sm" }: IdeaPD
         </html>
       `;
 
-      // Create blob and download
-      const blob = new Blob([htmlContent], { type: "text/html" });
-      const url = URL.createObjectURL(blob);
-      
-      // Open in new window for printing
-      const printWindow = window.open(url, "_blank");
-      if (printWindow) {
-        printWindow.onload = () => {
-          printWindow.print();
-        };
-      }
+      // Use mobile-friendly print approach
+      openPrintableContent(htmlContent, {
+        title: `${idea.idea_name} - Idea Evaluation Report`,
+        onError: (error) => {
+          toast.error(error);
+        }
+      });
       
       toast.success("PDF ready for printing");
     } catch (error) {

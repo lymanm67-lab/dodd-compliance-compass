@@ -11,6 +11,7 @@ import { FileDown, Eye, TrendingUp, TrendingDown, Minus } from "lucide-react";
 import { domains, TrafficLight } from "@/complianceContent";
 import { toast } from "sonner";
 import { format } from "date-fns";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
 
 interface ComparisonData {
   id: string;
@@ -478,18 +479,13 @@ export function ComparisonPDFExport({
 
   const handlePrint = () => {
     const content = generateHTMLContent();
-    const printWindow = window.open("", "_blank");
-    if (printWindow) {
-      printWindow.document.write(content);
-      printWindow.document.close();
-      printWindow.focus();
-      setTimeout(() => {
-        printWindow.print();
-      }, 250);
-      toast.success("Progress report ready to print!");
-    } else {
-      toast.error("Could not open print window. Please check your popup blocker.");
-    }
+    openPrintableContent(content, {
+      title: "Compliance Progress Report",
+      onError: (error) => {
+        toast.error(error);
+      }
+    });
+    toast.success("Progress report ready to print!");
   };
 
   if (previousSnapshots.length === 0) {
