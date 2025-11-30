@@ -365,23 +365,17 @@ export default function LeaderClarityPage() {
     reflection: "",
   });
   
-  // I CAN'T Responses state for voice-to-text
-  const [icantResponses, setIcantResponses] = useLocalStorage<Record<string, string>>("icantResponses", {
-    Inaction: "",
-    Cost: "",
-    Authority: "",
-    Need: "",
-    Trust: "",
-  });
-
-  // Demo data for I CAN'T
+  // Demo data for I CAN'T - realistic compliance scenarios
   const demoIcantResponses: Record<string, string> = {
-    Inaction: "I've been avoiding updating our medication administration documentation system. It's been on my to-do list for 3 months, but I keep putting it off because it feels overwhelming.",
-    Cost: "I'm worried that implementing a new documentation system will cost too much staff training time. We're already stretched thin, and I can't afford to pull people away from direct care.",
-    Authority: "I feel like I need board approval to make major system changes, even though this falls within my operational scope. I keep waiting for the next board meeting instead of acting.",
-    Need: "I need a clear step-by-step implementation plan and someone who has done this before to guide us. We don't have internal IT expertise for this kind of change.",
-    Trust: "I don't trust that my team will embrace the change. Past attempts at new systems have been met with resistance, and I'm not confident I can get buy-in this time.",
+    Inaction: "I've been avoiding updating our medication administration documentation system. It's been on my to-do list for 3 months, but I keep putting it off because it feels overwhelming. Every time I think about starting, I find something else that seems more urgent.",
+    Cost: "I'm worried that implementing a new documentation system will cost too much staff training time. We're already stretched thin with direct care responsibilities, and I can't afford to pull people away. The budget for training materials also concerns me.",
+    Authority: "I feel like I need board approval to make major system changes, even though this falls within my operational scope. I keep waiting for the next board meeting instead of acting. I'm also unsure if I have the authority to allocate staff time for training.",
+    Need: "I need a clear step-by-step implementation plan and someone who has done this before to guide us. We don't have internal IT expertise for this kind of change. I also need buy-in from key staff members before proceeding.",
+    Trust: "I don't trust that my team will embrace the change. Past attempts at new systems have been met with resistance, and I'm not confident I can get buy-in this time. I also don't fully trust the new system will actually improve our compliance.",
   };
+
+  // I CAN'T Responses state - pre-populated with demo data
+  const [icantResponses, setIcantResponses] = useLocalStorage<Record<string, string>>("icantResponses", demoIcantResponses);
 
   const loadDemoIcantData = () => {
     setIcantResponses(demoIcantResponses);
