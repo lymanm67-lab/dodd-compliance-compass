@@ -12,17 +12,19 @@ import { toast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { demoComplianceReportData, scenarioReportData } from "@/data/demoComplianceReport";
+import { useDemoScenarioState } from "@/components/DemoSettingsPanel";
+import { scenarioConfigs } from "@/components/DemoScenarios";
 import fdcLogo from "@/assets/fdc-logo.png";
 import {
   FileText,
   Printer,
-  Download,
   Shield,
   CheckCircle2,
   AlertTriangle,
   XCircle,
-  Building2,
-  Calendar,
   User,
   TrendingUp,
   Search,
@@ -30,6 +32,7 @@ import {
   ClipboardCheck,
   Zap,
   ListChecks,
+  FlaskConical,
 } from "lucide-react";
 
 interface ReportData {
@@ -52,6 +55,8 @@ export default function ComplianceReportPage() {
   const [sitePrepData] = useLocalStorage<any[]>("sitePrep-checklist", []);
   const [trainingData] = useLocalStorage<any[]>("training-matrix", []);
   const printRef = useRef<HTMLDivElement>(null);
+  const { isDemoMode } = useDemo();
+  const { scenario } = useDemoScenarioState();
 
   const [reportData, setReportData] = useState<ReportData>({
     agencyName: "",
@@ -70,6 +75,29 @@ export default function ComplianceReportPage() {
   });
 
   const [showReport, setShowReport] = useState(false);
+  const [usingDemoData, setUsingDemoData] = useState(false);
+
+  const loadDemoData = () => {
+    const scenarioData = scenario && scenarioReportData[scenario] 
+      ? { ...demoComplianceReportData, ...scenarioReportData[scenario] }
+      : demoComplianceReportData;
+    
+    const scores = scenario && scenarioConfigs[scenario]
+      ? scenarioConfigs[scenario].reportScores
+      : { sitePrepScore: 78, trainingScore: 85, documentationScore: 72, staffingScore: 88 };
+
+    setReportData({
+      ...scenarioData,
+      ...scores,
+    });
+    setUsingDemoData(true);
+    toast({
+      title: "Demo Data Loaded",
+      description: scenario 
+        ? `Loaded ${scenario.replace("-", " ")} scenario data`
+        : "Sample compliance report data has been loaded",
+    });
+  };
 
   // Calculate scores from stored data
   const calculateSitePrepScore = () => {
@@ -144,7 +172,10 @@ export default function ComplianceReportPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 print:hidden">
           <div>
-            <Badge className="mb-2 bg-primary/10 text-primary border border-primary/20">PDF Export</Badge>
+            <div className="flex items-center gap-2 mb-2">
+              <Badge className="bg-primary/10 text-primary border border-primary/20">PDF Export</Badge>
+              {isDemoMode && usingDemoData && <DemoDataIndicator />}
+            </div>
             <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-2">
               <FileText className="h-8 w-8 text-primary" />
               Compliance Report Generator
@@ -153,12 +184,24 @@ export default function ComplianceReportPage() {
               Generate a comprehensive compliance status report for your agency
             </p>
           </div>
-          {showReport && (
-            <Button onClick={handlePrint} className="bg-primary text-primary-foreground hover:bg-primary/90">
-              <Printer className="h-4 w-4 mr-2" />
-              Print Report
-            </Button>
-          )}
+          <div className="flex items-center gap-2">
+            {isDemoMode && !showReport && (
+              <Button 
+                variant="outline" 
+                onClick={loadDemoData}
+                className="gap-2 border-amber-500/50 text-amber-600 hover:bg-amber-50"
+              >
+                <FlaskConical className="h-4 w-4" />
+                Load Demo Data
+              </Button>
+            )}
+            {showReport && (
+              <Button onClick={handlePrint} className="bg-primary text-primary-foreground hover:bg-primary/90">
+                <Printer className="h-4 w-4 mr-2" />
+                Print Report
+              </Button>
+            )}
+          </div>
         </div>
 
         {!showReport ? (

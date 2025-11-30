@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useDemo } from "@/contexts/DemoContext";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import {
@@ -12,13 +12,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Settings, FlaskConical, RefreshCw, RotateCcw, Play } from "lucide-react";
+import { Settings, FlaskConical, RefreshCw, RotateCcw } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "sonner";
 import { clearDemoData, seedDemoData } from "@/lib/demoDataSeeder";
 import { cn } from "@/lib/utils";
 import { StartDemoWalkthroughButton } from "./DemoWalkthrough";
 import { DemoDataExport } from "./DemoDataExport";
+import { DemoScenarios, DemoScenario } from "./DemoScenarios";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -53,9 +54,15 @@ export function useDemoSettings() {
   return { settings, setSettings };
 }
 
+export function useDemoScenarioState() {
+  const [scenario, setScenario] = useLocalStorage<DemoScenario>("demo-scenario", null);
+  return { scenario, setScenario };
+}
+
 export function DemoSettingsPanel() {
   const { isDemoMode, toggleDemoMode, enableDemoMode, refreshDemoData } = useDemo();
   const { settings, setSettings } = useDemoSettings();
+  const { scenario, setScenario } = useDemoScenarioState();
   const [open, setOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -110,7 +117,7 @@ export function DemoSettingsPanel() {
           Demo Settings
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <FlaskConical className="h-5 w-5 text-amber-500" />
@@ -152,6 +159,12 @@ export function DemoSettingsPanel() {
               {/* Demo Walkthrough Button */}
               <StartDemoWalkthroughButton className="w-full" />
 
+              {/* Demo Scenarios */}
+              <DemoScenarios 
+                currentScenario={scenario} 
+                onSelectScenario={setScenario} 
+              />
+
               {/* Export Demo Data Button */}
               <DemoDataExport />
 
@@ -177,7 +190,7 @@ export function DemoSettingsPanel() {
                 </Button>
               </div>
               
-              <div className="max-h-[250px] overflow-y-auto space-y-3 pr-2">
+              <div className="max-h-[200px] overflow-y-auto space-y-3 pr-2">
                 {settingsItems.map((item) => (
                   <div
                     key={item.key}
