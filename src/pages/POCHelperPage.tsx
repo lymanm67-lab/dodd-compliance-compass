@@ -31,6 +31,7 @@ import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { useDemo, demoPOCTemplates } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import {
   AlertCircle,
   Plus,
@@ -319,6 +320,13 @@ ${poc.verificationMethod}
     <Layout>
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
+          {/* Demo Data Indicator */}
+          <DemoDataIndicator 
+            show={isDemoMode && settings.showPOCs && storedPocs.length === 0} 
+            label="Viewing sample plans of correction" 
+            className="mb-4"
+          />
+          
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>

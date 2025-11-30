@@ -10,6 +10,9 @@ import { Badge } from "@/components/ui/badge";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
+import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { 
   domains, 
   questions, 
@@ -36,7 +39,8 @@ import {
   DollarSign,
   Save,
   Trash2,
-  ClipboardCheck
+  ClipboardCheck,
+  FlaskConical
 } from "lucide-react";
 import { toast } from "sonner";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
@@ -89,6 +93,9 @@ const budgetTiers = [
 const STORAGE_KEY = "snapshot-progress";
 
 export default function SnapshotPage() {
+  const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
+  
   // Load saved progress from localStorage
   const loadSavedProgress = () => {
     try {
@@ -111,6 +118,7 @@ export default function SnapshotPage() {
   const [answers, setAnswers] = useState<AnswerMap>(savedProgress.answers);
   const [currentDomainIndex, setCurrentDomainIndex] = useState(savedProgress.currentDomainIndex);
   const [showResults, setShowResults] = useState(false);
+  const [showDemoResults, setShowDemoResults] = useState(false);
   const [showQualifyingQuestions, setShowQualifyingQuestions] = useState(false);
   const [qualifyingAnswers, setQualifyingAnswers] = useState<QualifyingAnswers>({
     workedWithConsultant: null,
@@ -536,6 +544,133 @@ export default function SnapshotPage() {
     );
   }
 
+  // Demo Results View - Show sample results when in demo mode
+  if (showDemoResults && isDemoMode && settings.showSnapshot) {
+    const demoResults = demoSnapshotResults as Record<string, TrafficLight>;
+    const greenCount = Object.values(demoResults).filter(r => r === "green").length;
+    const yellowCount = Object.values(demoResults).filter(r => r === "yellow").length;
+    const redCount = Object.values(demoResults).filter(r => r === "red").length;
+    const demoDate = new Date().toISOString();
+
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        
+        <main className="flex-grow py-8 px-4">
+          <div className="container mx-auto max-w-4xl">
+            {/* Demo Indicator */}
+            <DemoDataIndicator 
+              show={true} 
+              label="Viewing sample snapshot results" 
+              className="mb-6"
+            />
+
+            {/* Results Header */}
+            <div className="text-center mb-8">
+              <h1 className="text-3xl font-display font-bold text-foreground mb-2">
+                Sample Compliance Snapshot Results
+              </h1>
+              <p className="text-muted-foreground">
+                Demo view showing sample results across all 5 SCALE domains
+              </p>
+            </div>
+
+            {/* Summary Cards */}
+            <div className="grid grid-cols-3 gap-4 mb-8">
+              <Card className="text-center border-[hsl(var(--traffic-green))]/30 bg-[hsl(var(--traffic-green))]/5">
+                <CardContent className="pt-6">
+                  <div className="text-3xl font-bold text-[hsl(var(--traffic-green))]">{greenCount}</div>
+                  <p className="text-sm text-muted-foreground">Strong</p>
+                </CardContent>
+              </Card>
+              <Card className="text-center border-[hsl(var(--traffic-yellow))]/30 bg-[hsl(var(--traffic-yellow))]/5">
+                <CardContent className="pt-6">
+                  <div className="text-3xl font-bold text-[hsl(var(--traffic-yellow))]">{yellowCount}</div>
+                  <p className="text-sm text-muted-foreground">Needs Attention</p>
+                </CardContent>
+              </Card>
+              <Card className="text-center border-[hsl(var(--traffic-red))]/30 bg-[hsl(var(--traffic-red))]/5">
+                <CardContent className="pt-6">
+                  <div className="text-3xl font-bold text-[hsl(var(--traffic-red))]">{redCount}</div>
+                  <p className="text-sm text-muted-foreground">Critical</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Domain Results */}
+            <div className="space-y-4 mb-8">
+              {domains.map(domain => {
+                const status = demoResults[domain.id] || "red";
+                const DomainIcon = iconMap[domain.scaleKey] || Building2;
+                const recommendation = getRecommendation(domain.id, status);
+
+                return (
+                  <Card key={domain.id} className="overflow-hidden">
+                    <div className={`h-1 ${getStatusColor(status)}`} />
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                            <DomainIcon className="h-5 w-5 text-primary" />
+                          </div>
+                          <div>
+                            <CardTitle className="text-lg">{domain.title}</CardTitle>
+                            <CardDescription>{domain.scaleKey}</CardDescription>
+                          </div>
+                        </div>
+                        <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getStatusBadgeClasses(status)}`}>
+                          {getStatusLabel(status)}
+                        </span>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">{recommendation}</p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+              <Button variant="outline" onClick={() => setShowDemoResults(false)}>
+                <RotateCcw className="h-4 w-4 mr-2" />
+                Take Real Snapshot
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/">
+                  <Home className="h-4 w-4 mr-2" />
+                  Go to Dashboard
+                </Link>
+              </Button>
+            </div>
+
+            {/* CTA */}
+            <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
+              <CardHeader>
+                <CardTitle className="text-xl flex items-center gap-2">
+                  <Star className="h-5 w-5 text-accent" />
+                  Ready to Take Your Real Snapshot?
+                </CardTitle>
+                <CardDescription>
+                  Complete your own compliance assessment to get personalized results and recommendations.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button onClick={() => setShowDemoResults(false)} className="w-full sm:w-auto">
+                  Start Your Compliance Snapshot
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </main>
+
+        <Footer />
+      </div>
+    );
+  }
+
   // Results View
   if (showResults) {
     const greenCount = Object.values(results).filter(r => r === "green").length;
@@ -798,6 +933,28 @@ export default function SnapshotPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+      
+      {/* Demo Mode Banner */}
+      {isDemoMode && settings.showSnapshot && (
+        <div className="bg-amber-500/10 border-b border-amber-500/30">
+          <div className="container mx-auto max-w-4xl px-4 py-2">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2 text-sm text-amber-700 dark:text-amber-300">
+                <FlaskConical className="h-4 w-4" />
+                <span>Demo mode is active. Want to see sample results?</span>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setShowDemoResults(true)}
+                className="border-amber-500/50 hover:bg-amber-500/10"
+              >
+                View Demo Results
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
       
       {/* Sticky Progress Header */}
       <div className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">

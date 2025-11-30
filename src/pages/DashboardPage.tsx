@@ -10,6 +10,7 @@ import { FeaturedToolsSection } from "@/components/FeaturedToolsSection";
 import { PlanComparisonWidget } from "@/components/PlanComparisonWidget";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { 
   domains, 
   getRecommendation,
@@ -78,6 +79,7 @@ type ResultsMap = Record<string, TrafficLight>;
 export default function DashboardPage() {
   const [results, setResults] = useState<ResultsMap | null>(null);
   const [snapshotDate, setSnapshotDate] = useState<string | null>(null);
+  const [isShowingDemoData, setIsShowingDemoData] = useState(false);
   const { showTour, startTour, endTour } = useFeatureTour();
   const { isDemoMode } = useDemo();
   const { settings } = useDemoSettings();
@@ -88,8 +90,10 @@ export default function DashboardPage() {
     
     if (savedResults) {
       setResults(JSON.parse(savedResults));
+      setIsShowingDemoData(false);
     } else if (isDemoMode && settings.showSnapshot) {
       setResults(demoSnapshotResults as ResultsMap);
+      setIsShowingDemoData(true);
     }
     if (savedDate) {
       setSnapshotDate(savedDate);
@@ -284,6 +288,15 @@ export default function DashboardPage() {
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-6xl">
+          {/* Demo Data Indicator */}
+          {isShowingDemoData && (
+            <DemoDataIndicator 
+              show={true} 
+              label="Viewing sample snapshot results" 
+              className="mb-6"
+            />
+          )}
+          
           {/* Summary Header */}
           <div className="mb-10">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">

@@ -15,6 +15,9 @@ import { PostVisitResults } from "@/components/PostVisitResults";
 import { SuccessJourney } from "@/components/SuccessJourney";
 import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
+import { useDemo, demoSitePrepProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import {
   SitePrepItemState,
   SitePrepStatus,
@@ -43,6 +46,7 @@ import {
   Cloud,
   CloudOff,
   Loader2,
+  FlaskConical,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
@@ -65,16 +69,19 @@ const statusConfig: Record<SitePrepStatus, { label: string; icon: React.ElementT
 type StatusFilter = "all" | "done" | "in_progress" | "not_started";
 
 export default function SitePrepPage() {
+  const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
+  
   const {
-    itemStates,
+    itemStates: realItemStates,
     loading,
     syncing,
     isLoggedIn,
     updateItem,
     cycleStatus,
     resetAll,
-    getItemState,
-    getItemStatus,
+    getItemState: getRealItemState,
+    getItemStatus: getRealItemStatus,
   } = useSitePrepProgress();
   
   const [activeTab, setActiveTab] = useState("all");
@@ -84,11 +91,47 @@ export default function SitePrepPage() {
   
   // Site visit date with cloud sync
   const { 
-    siteVisitDate, 
+    siteVisitDate: realSiteVisitDate, 
     setSiteVisitDate, 
     loading: visitDateLoading, 
     syncing: visitDateSyncing 
   } = useSiteVisitDate();
+
+  // Check if we should use demo data
+  const shouldUseDemoData = isDemoMode && settings.showSitePrep && realItemStates.length === 0;
+  
+  // Create demo item states
+  const demoItemStates: SitePrepItemState[] = useMemo(() => {
+    if (!shouldUseDemoData) return [];
+    return demoSitePrepProgress.map(item => ({
+      itemId: item.itemId,
+      status: item.status,
+      notes: item.notes || "",
+      assignedTo: item.assignedTo || "",
+      dueDate: item.dueDate || "",
+    }));
+  }, [shouldUseDemoData]);
+
+  // Use demo or real data
+  const itemStates = shouldUseDemoData ? demoItemStates : realItemStates;
+  
+  const getItemState = (itemId: string): SitePrepItemState | undefined => {
+    if (shouldUseDemoData) {
+      return demoItemStates.find(s => s.itemId === itemId);
+    }
+    return getRealItemState(itemId);
+  };
+  
+  const getItemStatus = (itemId: string): SitePrepStatus => {
+    if (shouldUseDemoData) {
+      const state = demoItemStates.find(s => s.itemId === itemId);
+      return state?.status || "not_started";
+    }
+    return getRealItemStatus(itemId);
+  };
+
+  // Use demo or real site visit date
+  const siteVisitDate = shouldUseDemoData ? new Date(demoSiteVisitDate) : realSiteVisitDate;
 
   const countdown = useMemo(() => {
     if (!siteVisitDate) return null;
@@ -177,8 +220,17 @@ export default function SitePrepPage() {
     <Layout>
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
+          {/* Demo Mode Indicator */}
+          {shouldUseDemoData && (
+            <DemoDataIndicator 
+              show={true} 
+              label="Viewing sample site prep progress" 
+              className="mb-4"
+            />
+          )}
+          
           {/* Sync Status Banner */}
-          {(loading || syncing) && (
+          {(loading || syncing) && !shouldUseDemoData && (
             <div className="mb-4 flex items-center justify-center gap-2 p-2 bg-primary/10 rounded-lg text-sm text-primary">
               <Loader2 className="h-4 w-4 animate-spin" />
               {syncing ? "Syncing your progress to your account..." : "Loading your progress..."}
