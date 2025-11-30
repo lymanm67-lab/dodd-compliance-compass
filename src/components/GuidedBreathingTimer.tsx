@@ -3,10 +3,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Play, Pause, RotateCcw, Volume2, VolumeX, Brain, Wind, CheckCircle2, Mic, History, Clock, Trash2 } from "lucide-react";
+import { Play, Pause, RotateCcw, Volume2, VolumeX, Brain, Wind, CheckCircle2, Mic, History, Clock, Trash2, Flame, Target } from "lucide-react";
 import { cn } from "@/lib/utils";
 import confetti from "canvas-confetti";
-import { format } from "date-fns";
+import { format, isToday, isYesterday, startOfDay, differenceInDays } from "date-fns";
 
 interface GuidedBreathingTimerProps {
   className?: string;
@@ -21,6 +21,20 @@ interface BreathingSession {
   duration: number; // in seconds
 }
 
+interface DailyGoalData {
+  dailyGoal: number;
+  lastActiveDate: string;
+  currentStreak: number;
+  longestStreak: number;
+}
+
+const getDefaultGoalData = (): DailyGoalData => ({
+  dailyGoal: 3,
+  lastActiveDate: "",
+  currentStreak: 0,
+  longestStreak: 0,
+});
+
 export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
   const [isRunning, setIsRunning] = useState(false);
   const [currentPhase, setCurrentPhase] = useState<BreathPhase>("inhale");
@@ -32,16 +46,72 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
     const saved = localStorage.getItem("breathing-session-history");
     return saved ? JSON.parse(saved) : [];
   });
+  const [goalData, setGoalData] = useState<DailyGoalData>(() => {
+    const saved = localStorage.getItem("breathing-goal-data");
+    return saved ? JSON.parse(saved) : getDefaultGoalData();
+  });
   const [showHistory, setShowHistory] = useState(false);
   const audioContextRef = useRef<AudioContext | null>(null);
   const lastSpokenPhaseRef = useRef<string>("");
   const sessionStartRef = useRef<Date | null>(null);
   const totalCycles = 5;
 
+  // Calculate today's sessions
+  const todaysSessions = sessionHistory.filter(s => isToday(new Date(s.completedAt))).length;
+  const goalProgress = Math.min((todaysSessions / goalData.dailyGoal) * 100, 100);
+  const goalMet = todaysSessions >= goalData.dailyGoal;
+
+  // Save goal data to localStorage
+  useEffect(() => {
+    localStorage.setItem("breathing-goal-data", JSON.stringify(goalData));
+  }, [goalData]);
+
   // Save session history to localStorage
   useEffect(() => {
     localStorage.setItem("breathing-session-history", JSON.stringify(sessionHistory));
   }, [sessionHistory]);
+
+  // Check and update streak on mount
+  useEffect(() => {
+    const today = startOfDay(new Date()).toISOString();
+    const lastActive = goalData.lastActiveDate ? startOfDay(new Date(goalData.lastActiveDate)).toISOString() : null;
+    
+    if (lastActive) {
+      const daysDiff = differenceInDays(new Date(today), new Date(lastActive));
+      
+      // If more than 1 day has passed without activity, reset streak
+      if (daysDiff > 1) {
+        setGoalData(prev => ({
+          ...prev,
+          currentStreak: 0,
+        }));
+      }
+    }
+  }, []);
+
+  const updateStreak = () => {
+    const today = startOfDay(new Date()).toISOString();
+    const lastActive = goalData.lastActiveDate ? new Date(goalData.lastActiveDate) : null;
+    
+    // Check if we already recorded activity today
+    if (lastActive && isToday(lastActive)) {
+      return; // Already updated streak today
+    }
+    
+    let newStreak = 1;
+    
+    if (lastActive && isYesterday(lastActive)) {
+      // Continuing streak from yesterday
+      newStreak = goalData.currentStreak + 1;
+    }
+    
+    setGoalData(prev => ({
+      ...prev,
+      lastActiveDate: today,
+      currentStreak: newStreak,
+      longestStreak: Math.max(prev.longestStreak, newStreak),
+    }));
+  };
 
   const saveSession = () => {
     const duration = sessionStartRef.current 
@@ -55,11 +125,25 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
       duration,
     };
     
-    setSessionHistory(prev => [newSession, ...prev].slice(0, 20)); // Keep last 20 sessions
+    setSessionHistory(prev => [newSession, ...prev].slice(0, 50)); // Keep last 50 sessions
+    
+    // Check if this completes today's goal and update streak
+    const todaysCount = sessionHistory.filter(s => isToday(new Date(s.completedAt))).length + 1;
+    if (todaysCount >= goalData.dailyGoal) {
+      updateStreak();
+    }
   };
 
   const clearHistory = () => {
     setSessionHistory([]);
+    setGoalData(getDefaultGoalData());
+  };
+
+  const adjustGoal = (delta: number) => {
+    setGoalData(prev => ({
+      ...prev,
+      dailyGoal: Math.max(1, Math.min(10, prev.dailyGoal + delta)),
+    }));
   };
 
   const phaseDurations = {
@@ -460,6 +544,73 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
             <RotateCcw className="h-5 w-5" />
             Reset
           </Button>
+        </div>
+
+        {/* Daily Goal & Streak */}
+        <div className="p-4 bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 rounded-lg space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Target className="h-5 w-5 text-amber-500" />
+              <span className="font-medium">Daily Goal</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-7 w-7"
+                onClick={() => adjustGoal(-1)}
+                disabled={goalData.dailyGoal <= 1}
+              >
+                -
+              </Button>
+              <span className="w-8 text-center font-bold">{goalData.dailyGoal}</span>
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-7 w-7"
+                onClick={() => adjustGoal(1)}
+                disabled={goalData.dailyGoal >= 10}
+              >
+                +
+              </Button>
+            </div>
+          </div>
+          
+          <div className="space-y-2">
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Today's Progress</span>
+              <span className={cn("font-medium", goalMet && "text-green-500")}>
+                {todaysSessions}/{goalData.dailyGoal} sessions
+              </span>
+            </div>
+            <Progress 
+              value={goalProgress} 
+              className={cn("h-2", goalMet && "[&>div]:bg-green-500")} 
+            />
+          </div>
+
+          <div className="flex items-center justify-between pt-2 border-t border-amber-500/20">
+            <div className="flex items-center gap-2">
+              <Flame className={cn(
+                "h-5 w-5",
+                goalData.currentStreak > 0 ? "text-orange-500" : "text-muted-foreground"
+              )} />
+              <div>
+                <p className="text-sm font-medium">
+                  {goalData.currentStreak} day streak
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Best: {goalData.longestStreak} days
+                </p>
+              </div>
+            </div>
+            {goalMet && (
+              <Badge className="bg-green-500/20 text-green-700 dark:text-green-300 border-green-500/30">
+                <CheckCircle2 className="h-3 w-3 mr-1" />
+                Goal Met!
+              </Badge>
+            )}
+          </div>
         </div>
 
         {/* Science Note */}
