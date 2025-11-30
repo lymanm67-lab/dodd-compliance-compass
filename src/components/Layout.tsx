@@ -161,7 +161,7 @@ export function Layout({ children }: LayoutProps) {
                     onClick={toggleDemoMode}
                     className={cn(
                       "text-white/70 hover:text-white hover:bg-white/10 gap-1.5",
-                      isDemoMode && "bg-amber-500 hover:bg-amber-600 text-white"
+                      isDemoMode && "bg-emerald-500 hover:bg-emerald-600 text-white"
                     )}
                   >
                     <FlaskConical className="h-4 w-4" />
@@ -219,7 +219,7 @@ export function Layout({ children }: LayoutProps) {
               onClick={toggleDemoMode}
               className={cn(
                 "text-white hover:bg-white/10",
-                isDemoMode && "bg-amber-500 hover:bg-amber-600 text-white"
+                isDemoMode && "bg-emerald-500 hover:bg-emerald-600 text-white"
               )}
             >
               <FlaskConical className="h-4 w-4" />
