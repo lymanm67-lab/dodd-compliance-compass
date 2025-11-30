@@ -25,6 +25,7 @@ import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo, demoDocuments } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { toast } from "@/hooks/use-toast";
 import {
   FileText,
@@ -181,6 +182,13 @@ const getExpirationStatus = (date?: string) => {
     <Layout>
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
+          {/* Demo Data Indicator */}
+          <DemoDataIndicator 
+            show={isDemoMode && settings.showDocuments && storedDocuments.length === 0} 
+            label="Viewing sample documents" 
+            className="mb-4"
+          />
+          
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>

@@ -29,6 +29,7 @@ export interface DemoSettings {
   showSnapshot: boolean;
   showLogs: boolean;
   showAnalytics: boolean;
+  showSitePrep: boolean;
 }
 
 const defaultSettings: DemoSettings = {
@@ -42,6 +43,7 @@ const defaultSettings: DemoSettings = {
   showSnapshot: true,
   showLogs: true,
   showAnalytics: true,
+  showSitePrep: true,
 };
 
 export function useDemoSettings() {
@@ -92,7 +94,8 @@ export function DemoSettingsPanel() {
     { key: "showTraining" as const, label: "Training Records", description: "Show demo training on Training page" },
     { key: "showPOCs" as const, label: "Plans of Correction", description: "Show demo POCs on POC Helper page" },
     { key: "showAgencyStartup" as const, label: "Agency Startup Progress", description: "Show demo progress on Agency Startup" },
-    { key: "showSnapshot" as const, label: "Snapshot Results", description: "Show demo results on Dashboard" },
+    { key: "showSnapshot" as const, label: "Snapshot Results", description: "Show demo results on Dashboard & Snapshot" },
+    { key: "showSitePrep" as const, label: "Site Prep Progress", description: "Show demo checklist progress on Site Prep" },
     { key: "showLogs" as const, label: "Activity Logs", description: "Show demo logs on Activity Log page" },
     { key: "showAnalytics" as const, label: "Analytics Data", description: "Show demo data on Analytics page" },
   ];

@@ -121,6 +121,28 @@ export const demoPOCTemplates = [
   },
 ];
 
+// Demo Site Prep progress data
+export const demoSitePrepProgress = [
+  { itemId: "structure-1", status: "done" as const, notes: "Policy manual updated and reviewed", assignedTo: "Sarah Johnson", dueDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { itemId: "structure-2", status: "done" as const, notes: "All job descriptions current", assignedTo: "Sarah Johnson" },
+  { itemId: "structure-3", status: "done" as const, notes: "Org chart updated with new hires" },
+  { itemId: "compliance-1", status: "done" as const, notes: "All ISPs reviewed and current" },
+  { itemId: "compliance-2", status: "in_progress" as const, notes: "3 files still need documentation updates", assignedTo: "Mike Williams", dueDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { itemId: "compliance-3", status: "done" as const },
+  { itemId: "accountability-1", status: "done" as const, notes: "Attendance records organized by date" },
+  { itemId: "accountability-2", status: "in_progress" as const, notes: "Preparing staff performance files", assignedTo: "Maria Garcia", dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { itemId: "accountability-3", status: "not_started" as const },
+  { itemId: "leadership-1", status: "done" as const, notes: "Strategic plan presented to board" },
+  { itemId: "leadership-2", status: "in_progress" as const, notes: "QI committee meeting scheduled", dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { itemId: "leadership-3", status: "not_started" as const },
+  { itemId: "excellence-1", status: "done" as const, notes: "Client satisfaction surveys collected" },
+  { itemId: "excellence-2", status: "in_progress" as const, notes: "Compiling outcome data", assignedTo: "Robert Taylor" },
+  { itemId: "excellence-3", status: "not_started" as const },
+];
+
+// Demo Site Visit Date
+export const demoSiteVisitDate = new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+
 // Demo Agency Startup progress
 export const demoAgencyStartupProgress = [
   { module_id: "foundation", step_id: "vision", completed: true, notes: "Mission statement finalized - focusing on community-based residential services" },

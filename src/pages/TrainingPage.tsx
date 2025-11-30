@@ -25,6 +25,7 @@ import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo, demoStaffMembers, demoTrainingStatuses } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { CustomStaffManager } from "@/components/CustomStaffManager";
 import {
   StaffMember,
@@ -159,6 +160,13 @@ export default function TrainingPage() {
     <Layout>
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
+          {/* Demo Data Indicator */}
+          <DemoDataIndicator 
+            show={isDemoMode && settings.showTraining && storedTrainingStatuses.length === 0} 
+            label="Viewing sample training data" 
+            className="mb-4"
+          />
+          
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
