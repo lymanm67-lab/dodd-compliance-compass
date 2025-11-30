@@ -12,6 +12,9 @@ import { ConsultationForm } from "@/components/ConsultationForm";
 import { ReviewCountdown } from "@/components/ReviewCountdown";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SuccessJourney } from "@/components/SuccessJourney";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { useDemo, demoSnapshotResults, demoSitePrepProgress, demoTrainingStatuses } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
@@ -44,6 +47,7 @@ import {
   Star,
   Printer,
   RotateCcw,
+  FlaskConical,
 } from "lucide-react";
 import { format, differenceInDays, isPast, parseISO } from "date-fns";
 
@@ -87,6 +91,11 @@ export default function CommandDashboard() {
   const [logs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
   const [customStaff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
   
+  // Demo mode
+  const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
+  const showDemoData = isDemoMode && settings.showAnalytics;
+  
   // Snapshot results from localStorage
   const [snapshotResults, setSnapshotResults] = useState<ResultsMap | null>(null);
   const [snapshotDate, setSnapshotDate] = useState<string | null>(null);
@@ -96,11 +105,15 @@ export default function CommandDashboard() {
     const savedDate = localStorage.getItem("snapshotDate");
     if (savedResults) {
       setSnapshotResults(JSON.parse(savedResults));
+    } else if (showDemoData) {
+      setSnapshotResults(demoSnapshotResults as ResultsMap);
     }
     if (savedDate) {
       setSnapshotDate(savedDate);
+    } else if (showDemoData) {
+      setSnapshotDate(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString());
     }
-  }, []);
+  }, [showDemoData]);
   
   const clearSnapshot = () => {
     localStorage.removeItem("complianceResults");
@@ -114,14 +127,29 @@ export default function CommandDashboard() {
     ? format(parseISO(snapshotDate), "MMMM d, yyyy")
     : null;
 
+  // Use demo data for site prep if no real data and demo mode is on
+  const effectiveSitePrepStates = sitePrepStates.length > 0 
+    ? sitePrepStates 
+    : (showDemoData ? demoSitePrepProgress.map(p => ({ itemId: p.itemId, status: p.status, notes: p.notes || "" })) : []);
+
   // Calculate site prep progress
   const sitePrepStats = useMemo(() => {
-    const completed = sitePrepStates.filter(s => s.status === "done").length;
-    const inProgress = sitePrepStates.filter(s => s.status === "in_progress").length;
+    const completed = effectiveSitePrepStates.filter(s => s.status === "done").length;
+    const inProgress = effectiveSitePrepStates.filter(s => s.status === "in_progress").length;
     const total = sitePrepItems.length;
     const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
     return { completed, inProgress, total, percentage };
-  }, [sitePrepStates]);
+  }, [effectiveSitePrepStates]);
+
+  // Use demo training data if no real data
+  const effectiveTrainingStatuses = trainingStatuses.length > 0
+    ? trainingStatuses
+    : (showDemoData ? demoTrainingStatuses.map(t => ({
+        staffId: t.staffId,
+        trainingId: t.trainingId,
+        completedOn: t.completedOn,
+        expiresOn: t.expiresOn,
+      })) : []);
 
   // Calculate training stats
   const trainingStats = useMemo(() => {
@@ -130,7 +158,7 @@ export default function CommandDashboard() {
     let expiringSoon = 0;
     let expired = 0;
 
-    trainingStatuses.forEach(status => {
+    effectiveTrainingStatuses.forEach(status => {
       if (status.expiresOn) {
         const expDate = parseISO(status.expiresOn);
         const daysUntil = differenceInDays(expDate, today);
@@ -150,7 +178,7 @@ export default function CommandDashboard() {
     ).length;
 
     return { current, expiringSoon, expired, total: totalRequired };
-  }, [trainingStatuses, customStaff]);
+  }, [effectiveTrainingStatuses, customStaff]);
 
   // Recent logs
   const recentLogs = useMemo(() => {
@@ -191,6 +219,15 @@ export default function CommandDashboard() {
             </div>
             <ConsultationForm />
           </div>
+
+          {/* Demo Data Indicator */}
+          {showDemoData && (sitePrepStates.length === 0 || trainingStatuses.length === 0) && (
+            <DemoDataIndicator 
+              show={true} 
+              label="Showing demo metrics - your real data will appear once you start using the app"
+              className="mb-6"
+            />
+          )}
 
           {/* Risk/Opportunity Snapshot */}
           <Card className={cn(
