@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { checkRateLimit, rateLimitedResponse, getClientIdentifier, RateLimitPresets } from "../_shared/rate-limiter.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -23,6 +24,18 @@ interface AIRequest {
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
+  }
+
+  // Rate limiting for AI operations
+  const clientId = getClientIdentifier(req);
+  const rateLimit = checkRateLimit(clientId, { 
+    ...RateLimitPresets.ai, 
+    keyPrefix: "compliance-ai" 
+  });
+
+  if (rateLimit.limited) {
+    console.log(`Rate limit exceeded for client: ${clientId}`);
+    return rateLimitedResponse(rateLimit.headers, corsHeaders);
   }
 
   try {
