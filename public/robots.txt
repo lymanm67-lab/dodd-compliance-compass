@@ -22,15 +22,26 @@ User-agent: *
 Allow: /
 Crawl-delay: 2
 
-# Sitemap location
+# Sitemap index location (contains multiple sitemaps)
+Sitemap: https://focusdrivencompliance.com/sitemap-index.xml
+
+# Individual sitemaps for better crawling
+Sitemap: https://focusdrivencompliance.com/sitemap-main.xml
+Sitemap: https://focusdrivencompliance.com/sitemap-features.xml
+Sitemap: https://focusdrivencompliance.com/sitemap-tools.xml
+Sitemap: https://focusdrivencompliance.com/sitemap-content.xml
+
+# Legacy sitemap (for backward compatibility)
 Sitemap: https://focusdrivencompliance.com/sitemap.xml
 
 # Disallow admin and auth pages from indexing
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /api/*
+Disallow: /reset-password
 
 # Allow important pages
+Allow: /
 Allow: /snapshot
 Allow: /about
 Allow: /pricing
