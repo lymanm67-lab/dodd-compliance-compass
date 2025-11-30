@@ -92,3 +92,6 @@ verify_jwt = false
 
 [functions.send-compliance-alert]
 verify_jwt = false
+
+[functions.cleanup-expired-invitations]
+verify_jwt = false
