@@ -649,6 +649,26 @@ export default function IdeaEvaluatorPage() {
           {/* Step 3: Results */}
           {step === 3 && result && (
             <div className="space-y-8 animate-fade-up">
+              {/* Navigation - Start New Evaluation */}
+              <div className="flex items-center justify-between">
+                <Button 
+                  variant="outline" 
+                  onClick={handleReset}
+                  className="gap-2"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Start New Evaluation
+                </Button>
+                {user && (
+                  <Button variant="ghost" size="sm" asChild>
+                    <Link to="/saved-ideas" className="gap-2">
+                      <FolderOpen className="h-4 w-4" />
+                      View Saved Ideas
+                    </Link>
+                  </Button>
+                )}
+              </div>
+
               {/* Demo indicator */}
               {isDemoMode && selectedDemoIdea && (
                 <div className="flex items-center justify-center gap-2 p-3 bg-accent/10 rounded-lg border border-accent/30">
