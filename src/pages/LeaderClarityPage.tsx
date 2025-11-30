@@ -119,40 +119,45 @@ const leadershipAffirmations = [
   "My leadership matters and makes a difference.",
 ];
 
-// I CANT Framework - Mindset Reframing Tool
+// I CAN'T Framework - Identifying Barriers to Action
 const icantFramework = {
-  title: "I CANT → I CAN Framework",
-  description: "Transform limiting beliefs into empowering action statements",
+  title: "I CAN'T Barrier Assessment",
+  description: "Identify the hidden barriers that hold you back from taking action. These are the negative forces to overcome.",
   steps: [
     {
       letter: "I",
-      word: "Identify",
-      prompt: "What limiting belief or 'I can't' statement is holding you back?",
-      example: "I can't find time for self-care with my workload.",
+      word: "Inaction",
+      prompt: "What am I avoiding or procrastinating on? What action am I not taking?",
+      example: "I'm avoiding having a difficult conversation with an underperforming staff member.",
+      color: "from-red-500 to-red-600",
     },
     {
       letter: "C",
-      word: "Challenge",
-      prompt: "What evidence contradicts this belief? When have you overcome similar challenges?",
-      example: "I've successfully managed my time before during busy periods.",
+      word: "Cost",
+      prompt: "What is the perceived cost (time, money, energy, reputation) holding me back?",
+      example: "I'm worried it will take too much time and create conflict on the team.",
+      color: "from-orange-500 to-orange-600",
     },
     {
       letter: "A",
-      word: "Alternatives",
-      prompt: "What are 2-3 alternative perspectives or solutions?",
-      example: "I can delegate, set boundaries, or start with 5-minute self-care.",
+      word: "Authority",
+      prompt: "Do I feel I have the authority or permission to act? Who am I waiting on?",
+      example: "I feel like I need approval from leadership before making this decision.",
+      color: "from-yellow-500 to-yellow-600",
     },
     {
       letter: "N",
-      word: "New Belief",
-      prompt: "Reframe your 'I can't' into an 'I can' or 'I will' statement.",
-      example: "I CAN prioritize 10 minutes of self-care daily by blocking my calendar.",
+      word: "Need",
+      prompt: "What need is not being met? What resource or support am I lacking?",
+      example: "I need more training on how to have difficult performance conversations.",
+      color: "from-blue-500 to-blue-600",
     },
     {
       letter: "T",
-      word: "Take Action",
-      prompt: "What's one small step you'll take today to reinforce this new belief?",
-      example: "I will block 10 minutes tomorrow morning before my first meeting.",
+      word: "Trust",
+      prompt: "Who or what am I not trusting? Myself? My team? The process?",
+      example: "I don't trust that the staff member will respond positively to feedback.",
+      color: "from-purple-500 to-purple-600",
     },
   ],
 };
@@ -564,11 +569,11 @@ export default function LeaderClarityPage() {
 
             {/* I CANT Framework Tab */}
             <TabsContent value="icant" className="space-y-6">
-              <Card className="bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-orange-500/10 border-purple-500/20">
+              <Card className="bg-gradient-to-r from-red-500/10 via-orange-500/10 to-yellow-500/10 border-red-500/20">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-                      <Sparkles className="h-6 w-6 text-white" />
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center">
+                      <Shield className="h-6 w-6 text-white" />
                     </div>
                     <div>
                       <span className="text-xl">{icantFramework.title}</span>
@@ -581,11 +586,11 @@ export default function LeaderClarityPage() {
               </Card>
 
               <div className="space-y-4">
-                {icantFramework.steps.map((step, index) => (
-                  <Card key={step.letter} className="overflow-hidden hover-scale transition-all">
+                {icantFramework.steps.map((step) => (
+                  <Card key={step.letter + step.word} className="overflow-hidden hover-scale transition-all">
                     <CardContent className="p-0">
                       <div className="flex">
-                        <div className="w-20 bg-gradient-to-b from-primary to-primary/80 flex flex-col items-center justify-center py-6">
+                        <div className={`w-20 bg-gradient-to-b ${step.color} flex flex-col items-center justify-center py-6`}>
                           <span className="text-3xl font-bold text-white">{step.letter}</span>
                           <span className="text-xs text-white/80 mt-1">{step.word}</span>
                         </div>
@@ -618,11 +623,11 @@ export default function LeaderClarityPage() {
                       <Lightbulb className="h-8 w-8 text-gold" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-lg mb-1">Pro Tip</h4>
+                      <h4 className="font-semibold text-lg mb-1">Understanding Your Barriers</h4>
                       <p className="text-white/80 text-sm">
-                        Use this framework whenever you catch yourself saying "I can't" - whether about 
-                        delegation, boundaries, time management, or self-care. The goal is to shift from 
-                        a fixed mindset to a growth mindset, one reframe at a time.
+                        The I CAN'T framework helps you identify the hidden barriers holding you back from action. 
+                        Once you name these obstacles—Inaction, Cost, Authority, Need, and Trust—you can develop 
+                        strategies to overcome them. Use this alongside the I WILL framework to move from awareness to action.
                       </p>
                     </div>
                   </div>
