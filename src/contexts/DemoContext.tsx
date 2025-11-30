@@ -200,6 +200,33 @@ export const demoSnapshotResults = {
   "quality-excellence": "red",
 };
 
+// Demo Game Plan progress - tasks completed across all phases
+export const demoGamePlanProgress = {
+  completedTasks: [
+    // Phase 1: Final Documentation (about 60% complete)
+    "doc-1", "doc-2", "doc-3", "doc-4", "doc-5",
+    "miss-1", "miss-2", "miss-3",
+    "org-1", "org-2",
+    // Phase 2: Mock Audit (about 75% complete)
+    "self-1", "self-2", "self-3", "self-4", "self-5", "self-6",
+    "peer-1", "peer-2", "peer-3", "peer-4",
+    "cite-1", "cite-2", "cite-3", "cite-4", "cite-5",
+    // Phase 3: Q&A Training (about 50% complete)
+    "qa-1", "qa-2", "qa-3", "qa-4",
+    "obj-1", "obj-2",
+    "def-1", "def-2",
+    "int-1", "int-2",
+    // Phase 4: Final Week (about 30% complete)
+    "before-1", "before-2",
+    "brief-1",
+    "env-1",
+    "med-1", "med-2",
+    // Phase 5: Visit Day (not started)
+    // Phase 6: Post-Visit (not started)
+  ],
+  lastUpdated: new Date().toISOString(),
+};
+
 // Demo documents for Document Vault
 export const demoDocuments = [
   { id: "doc-1", title: "Employee Handbook 2024", category: "policy" as const, fileName: "employee-handbook-2024.pdf", fileSize: 2456000, description: "Complete employee handbook with updated DODD policies and procedures", createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString() },

@@ -1,0 +1,207 @@
+import { useState, useEffect } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { useNavigate } from "react-router-dom";
+import { useDemo } from "@/contexts/DemoContext";
+import {
+  Sparkles,
+  Play,
+  BookOpen,
+  Camera,
+  ArrowRight,
+  CheckCircle2,
+  Rocket,
+  Target,
+  GraduationCap,
+} from "lucide-react";
+
+const WELCOME_MODAL_KEY = "welcome-modal-shown";
+
+export function WelcomeModal() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [step, setStep] = useState(0);
+  const navigate = useNavigate();
+  const { isDemoMode, enableDemoMode } = useDemo();
+
+  useEffect(() => {
+    const hasSeenWelcome = localStorage.getItem(WELCOME_MODAL_KEY);
+    if (!hasSeenWelcome) {
+      // Small delay to let the page load first
+      const timer = setTimeout(() => {
+        setIsOpen(true);
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const handleClose = () => {
+    localStorage.setItem(WELCOME_MODAL_KEY, "true");
+    setIsOpen(false);
+  };
+
+  const handleStartTour = () => {
+    handleClose();
+    if (!isDemoMode) {
+      enableDemoMode();
+    }
+    navigate("/user-guide");
+  };
+
+  const handleTakeSnapshot = () => {
+    handleClose();
+    navigate("/snapshot");
+  };
+
+  const handleExploreDashboard = () => {
+    handleClose();
+    if (!isDemoMode) {
+      enableDemoMode();
+    }
+    navigate("/dashboard");
+  };
+
+  const steps = [
+    {
+      title: "Welcome to Compliance Hub!",
+      description: "Your complete toolkit for DODD compliance success. Let's get you started on the right foot.",
+      content: (
+        <div className="space-y-4">
+          <div className="flex items-center justify-center py-6">
+            <div className="relative">
+              <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center animate-pulse">
+                <Rocket className="h-12 w-12 text-primary" />
+              </div>
+              <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gold flex items-center justify-center">
+                <Sparkles className="h-4 w-4 text-navy" />
+              </div>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-3 text-center">
+            <div className="p-3 rounded-lg bg-muted/50">
+              <Target className="h-6 w-6 mx-auto mb-2 text-primary" />
+              <p className="text-xs font-medium">Prepare</p>
+            </div>
+            <div className="p-3 rounded-lg bg-muted/50">
+              <GraduationCap className="h-6 w-6 mx-auto mb-2 text-primary" />
+              <p className="text-xs font-medium">Learn</p>
+            </div>
+            <div className="p-3 rounded-lg bg-muted/50">
+              <CheckCircle2 className="h-6 w-6 mx-auto mb-2 text-primary" />
+              <p className="text-xs font-medium">Succeed</p>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      title: "How would you like to start?",
+      description: "Choose the path that works best for you.",
+      content: (
+        <div className="space-y-3">
+          <Card 
+            className="cursor-pointer border-2 hover:border-primary transition-colors group"
+            onClick={handleStartTour}
+          >
+            <CardContent className="p-4 flex items-start gap-4">
+              <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                <Play className="h-5 w-5 text-primary" />
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-2">
+                  <h4 className="font-semibold">Take the Quick Tour</h4>
+                  <Badge className="bg-accent text-accent-foreground text-xs">Recommended</Badge>
+                </div>
+                <p className="text-sm text-muted-foreground mt-1">
+                  5-minute guided tour with demo data to see all features
+                </p>
+              </div>
+              <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="cursor-pointer border-2 hover:border-primary transition-colors group"
+            onClick={handleTakeSnapshot}
+          >
+            <CardContent className="p-4 flex items-start gap-4">
+              <div className="p-2 rounded-lg bg-amber-500/10 group-hover:bg-amber-500/20 transition-colors">
+                <Camera className="h-5 w-5 text-amber-600" />
+              </div>
+              <div className="flex-1">
+                <h4 className="font-semibold">Take Compliance Snapshot</h4>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Quick self-assessment to see where you stand
+                </p>
+              </div>
+              <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="cursor-pointer border-2 hover:border-primary transition-colors group"
+            onClick={handleExploreDashboard}
+          >
+            <CardContent className="p-4 flex items-start gap-4">
+              <div className="p-2 rounded-lg bg-green-500/10 group-hover:bg-green-500/20 transition-colors">
+                <BookOpen className="h-5 w-5 text-green-600" />
+              </div>
+              <div className="flex-1">
+                <h4 className="font-semibold">Explore with Demo Data</h4>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Jump in and explore at your own pace
+                </p>
+              </div>
+              <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+            </CardContent>
+          </Card>
+        </div>
+      ),
+    },
+  ];
+
+  const currentStep = steps[step];
+
+  return (
+    <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle className="text-xl">{currentStep.title}</DialogTitle>
+          <DialogDescription>{currentStep.description}</DialogDescription>
+        </DialogHeader>
+        
+        {currentStep.content}
+
+        <DialogFooter className="flex-row gap-2 sm:justify-between">
+          {step === 0 ? (
+            <>
+              <Button variant="ghost" onClick={handleClose}>
+                Skip for now
+              </Button>
+              <Button onClick={() => setStep(1)} className="gap-2">
+                Get Started
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </>
+          ) : (
+            <Button variant="ghost" onClick={handleClose} className="w-full">
+              I'll explore on my own
+            </Button>
+          )}
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function resetWelcomeModal() {
+  localStorage.removeItem(WELCOME_MODAL_KEY);
+}

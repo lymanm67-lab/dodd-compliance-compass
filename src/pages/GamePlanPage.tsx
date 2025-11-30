@@ -14,10 +14,13 @@ import { SuccessJourney } from "@/components/SuccessJourney";
 import SmartRecommendations from "@/components/SmartRecommendations";
 import PeerReviewScoringSheet from "@/components/PeerReviewScoringSheet";
 import FlashCardPractice from "@/components/FlashCardPractice";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { useDemo } from "@/contexts/DemoContext";
+import { demoGamePlanProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
 import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule } from "@/data/gamePlanContent";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { format, differenceInDays, isPast, isToday } from "date-fns";
+import { format, differenceInDays, isPast, isToday, parseISO } from "date-fns";
 import {
   FileText,
   Search,
@@ -105,13 +108,34 @@ const phaseTextColors: Record<string, string> = {
 };
 
 export default function GamePlanPage() {
-  const { siteVisitDate } = useSiteVisitDate();
-  const { completedTasks, toggleTask, isTaskCompleted, getModuleProgress, resetProgress, resetPhase } = useGamePlanProgress();
+  const { siteVisitDate: realSiteVisitDate } = useSiteVisitDate();
+  const { completedTasks: realCompletedTasks, toggleTask, isTaskCompleted: realIsTaskCompleted, getModuleProgress: realGetModuleProgress, resetProgress, resetPhase } = useGamePlanProgress();
   const { itemStates } = useSitePrepProgress();
+  const { isDemoMode } = useDemo();
   const [showAllPhases, setShowAllPhases] = useState(true);
   const [activePhase, setActivePhase] = useState<string>("all");
   const [snapshotCompleted, setSnapshotCompleted] = useState(false);
   const [certificationsDue, setCertificationsDue] = useState(0);
+
+  // Use demo data when in demo mode
+  const siteVisitDate = isDemoMode ? parseISO(demoSiteVisitDate) : realSiteVisitDate;
+  const completedTasks = isDemoMode ? demoGamePlanProgress.completedTasks : realCompletedTasks;
+  
+  const isTaskCompleted = (taskId: string): boolean => {
+    if (isDemoMode) {
+      return demoGamePlanProgress.completedTasks.includes(taskId);
+    }
+    return realIsTaskCompleted(taskId);
+  };
+
+  const getModuleProgress = (taskIds: string[]): number => {
+    if (isDemoMode) {
+      if (taskIds.length === 0) return 0;
+      const completed = taskIds.filter(id => demoGamePlanProgress.completedTasks.includes(id)).length;
+      return Math.round((completed / taskIds.length) * 100);
+    }
+    return realGetModuleProgress(taskIds);
+  };
 
   // Calculate site prep progress percentage
   const sitePrepProgress = useMemo(() => {
@@ -123,12 +147,13 @@ export default function GamePlanPage() {
   useEffect(() => {
     // Check if snapshot was completed
     const snapshotResults = localStorage.getItem("snapshotResults");
-    setSnapshotCompleted(!!snapshotResults);
+    setSnapshotCompleted(!!snapshotResults || isDemoMode);
     
     // Get certifications due count from localStorage
     const certData = localStorage.getItem("certificationsDueCount");
     if (certData) setCertificationsDue(parseInt(certData) || 0);
-  }, []);
+    else if (isDemoMode) setCertificationsDue(3);
+  }, [isDemoMode]);
 
   const daysRemaining = useMemo(() => {
     if (!siteVisitDate) return null;
@@ -174,19 +199,36 @@ export default function GamePlanPage() {
     <Layout>
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
-          {/* Header */}
+          {/* Header with Navigation */}
           <div className="mb-6">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-              <Link to="/site-prep" className="hover:text-primary transition-colors">Site Prep</Link>
-              <ChevronRight className="h-4 w-4" />
-              <span>30-Day Game Plan</span>
+            {/* Quick Navigation */}
+            <div className="flex items-center gap-2 text-sm mb-3">
+              <Link to="/" className="flex items-center gap-1 text-muted-foreground hover:text-primary transition-colors">
+                <Home className="h-4 w-4" />
+                Home
+              </Link>
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
+              <Link to="/snapshot" className="text-muted-foreground hover:text-primary transition-colors">
+                Prepare
+              </Link>
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
+              <Link to="/site-prep" className="text-muted-foreground hover:text-primary transition-colors">
+                Site Prep
+              </Link>
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
+              <span className="font-medium text-foreground">30-Day Game Plan</span>
             </div>
-            <h1 className="text-3xl font-display font-bold text-foreground">
-              30-Day Game Plan
-            </h1>
-            <p className="text-muted-foreground mt-1">
-              Your step-by-step guide to being mentally and procedurally ready
-            </p>
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h1 className="text-3xl font-display font-bold text-foreground">
+                  30-Day Game Plan
+                </h1>
+                <p className="text-muted-foreground mt-1">
+                  Your step-by-step guide to being mentally and procedurally ready
+                </p>
+              </div>
+              {isDemoMode && <DemoDataBadge />}
+            </div>
           </div>
 
           {/* Journey Context */}
