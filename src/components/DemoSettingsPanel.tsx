@@ -22,6 +22,8 @@ import { DemoDataExport } from "./DemoDataExport";
 import { DemoScenarios, DemoScenario } from "./DemoScenarios";
 import { DemoShareDialog } from "./DemoShareDialog";
 import { StartInteractiveDemoButton } from "./InteractiveDemoOnboarding";
+import { DemoScenarioComparison } from "./DemoScenarioComparison";
+import { DemoAutoEnableSettings } from "./DemoAutoEnable";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -167,6 +169,9 @@ export function DemoSettingsPanel() {
               {/* Share Demo Link */}
               <DemoShareDialog className="w-full" />
 
+              {/* Compare Scenarios */}
+              <DemoScenarioComparison className="w-full" />
+
               {/* Demo Scenarios */}
               <DemoScenarios
                 currentScenario={scenario} 
@@ -189,6 +194,11 @@ export function DemoSettingsPanel() {
               <p className="text-xs text-muted-foreground text-center">
                 Regenerates all demo data with dates relative to today
               </p>
+
+              {/* Reset First-Visit Prompt */}
+              <div className="flex justify-center">
+                <DemoAutoEnableSettings />
+              </div>
 
               <div className="flex items-center justify-between pt-2">
                 <Label className="text-sm font-medium text-muted-foreground">Data Categories</Label>

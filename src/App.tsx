@@ -52,6 +52,7 @@ import ComplianceCalendarPage from "./pages/ComplianceCalendarPage";
 import DemoTrainingPage from "./pages/DemoTrainingPage";
 import { DemoProvider } from "./contexts/DemoContext";
 import { DemoUrlHandler } from "./components/DemoUrlHandler";
+import { DemoAutoEnablePrompt } from "./components/DemoAutoEnable";
 import InstallPage from "./pages/InstallPage";
 import AboutPage from "./pages/AboutPage";
 import PricingPage from "./pages/PricingPage";
@@ -98,6 +99,7 @@ const App = () => (
             <AgencyAuthProvider>
               <DemoProvider>
               <DemoUrlHandler />
+              <DemoAutoEnablePrompt />
               <Routes>
                 {/* Smart home route - shows landing for guests, dashboard for users */}
                 <Route path="/" element={<SmartHome />} />

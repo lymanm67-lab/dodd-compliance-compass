@@ -11,11 +11,15 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Share2, Copy, Check, Link2, QrCode } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import { Share2, Copy, Check, Link2, QrCode, Linkedin, Twitter } from "lucide-react";
 import { toast } from "sonner";
 import { DemoScenario } from "./DemoScenarios";
 import { useDemoScenarioState } from "./DemoSettingsPanel";
 import { QRCodeSVG } from "qrcode.react";
+
+const SHARE_TEXT = "Check out this compliance management platform for Ohio DODD agencies! Take a demo and see how it helps agencies stay audit-ready.";
+const SHARE_HASHTAGS = ["DODD", "Compliance", "OhioAgencies"];
 
 interface DemoShareDialogProps {
   className?: string;
@@ -156,11 +160,43 @@ export function DemoShareDialog({ className }: DemoShareDialogProps) {
             )}
           </div>
 
+          <Separator />
+
+          {/* Social Media Sharing */}
+          <div className="space-y-3">
+            <Label className="text-sm font-medium">Share on Social Media</Label>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                className="flex-1 gap-2"
+                onClick={() => {
+                  const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+                  window.open(linkedInUrl, '_blank', 'width=600,height=600');
+                }}
+              >
+                <Linkedin className="h-4 w-4 text-[#0A66C2]" />
+                LinkedIn
+              </Button>
+              <Button
+                variant="outline"
+                className="flex-1 gap-2"
+                onClick={() => {
+                  const twitterUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(SHARE_TEXT)}&hashtags=${SHARE_HASHTAGS.join(',')}`;
+                  window.open(twitterUrl, '_blank', 'width=600,height=400');
+                }}
+              >
+                <Twitter className="h-4 w-4" />
+                X / Twitter
+              </Button>
+            </div>
+          </div>
+
           {/* Usage Instructions */}
           <div className="text-xs text-muted-foreground bg-muted/30 p-3 rounded-lg space-y-1">
             <p className="font-medium">URL Parameters:</p>
             <p><code className="bg-muted px-1 rounded">?demo=true</code> - Enable demo mode</p>
             <p><code className="bg-muted px-1 rounded">?scenario=new-agency</code> - Set scenario</p>
+            <p><code className="bg-muted px-1 rounded">?tour=true</code> - Start interactive tour</p>
           </div>
         </div>
       </DialogContent>
