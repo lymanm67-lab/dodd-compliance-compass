@@ -31,6 +31,7 @@ import {
   ArrowRight,
   Save,
   Mic,
+  ChevronDown,
 } from "lucide-react";
 import { format } from "date-fns";
 
@@ -210,6 +211,85 @@ const iwillFramework = {
   ],
 };
 
+// Bridge Framework - Connecting Barriers to Actions
+const barrierToBridge = [
+  {
+    barrier: {
+      letter: "I",
+      word: "Inaction",
+      description: "What am I avoiding?",
+    },
+    bridge: "→",
+    action: {
+      letter: "I",
+      word: "Intent",
+      description: "Define exactly what you want to achieve",
+      prompt: "Convert your avoidance into a clear goal: 'I will [specific action] by [date]'",
+    },
+    color: "from-red-500 to-blue-500",
+  },
+  {
+    barrier: {
+      letter: "C",
+      word: "Cost",
+      description: "What's the perceived cost?",
+    },
+    bridge: "→",
+    action: {
+      letter: "W",
+      word: "Why",
+      description: "Connect to your deeper purpose",
+      prompt: "Reframe the cost: What's the cost of NOT acting? Why is this worth the investment?",
+    },
+    color: "from-orange-500 to-pink-500",
+  },
+  {
+    barrier: {
+      letter: "A",
+      word: "Authority",
+      description: "Do I have permission?",
+    },
+    bridge: "→",
+    action: {
+      letter: "I",
+      word: "Implement",
+      description: "Take ownership of what you CAN control",
+      prompt: "What actions are within your authority right now? Start there.",
+    },
+    color: "from-yellow-500 to-green-500",
+  },
+  {
+    barrier: {
+      letter: "N",
+      word: "Need",
+      description: "What resource am I lacking?",
+    },
+    bridge: "→",
+    action: {
+      letter: "L",
+      word: "Learn",
+      description: "Identify resources and support",
+      prompt: "Who can help? What skills or resources do you need to acquire?",
+    },
+    color: "from-blue-500 to-purple-500",
+  },
+  {
+    barrier: {
+      letter: "T",
+      word: "Trust",
+      description: "What am I not trusting?",
+    },
+    bridge: "→",
+    action: {
+      letter: "L",
+      word: "Launch",
+      description: "Start small and build confidence",
+      prompt: "What small first step would build trust? Set a date and take action.",
+    },
+    color: "from-purple-500 to-amber-500",
+  },
+];
+
 export default function LeaderClarityPage() {
   const [entries, setEntries] = useLocalStorage<ClarityEntry[]>("leaderClarityEntries", []);
   const [profile, setProfile] = useLocalStorage<LeaderProfile>("leaderProfile", {
@@ -357,11 +437,12 @@ export default function LeaderClarityPage() {
           )}
 
           <Tabs defaultValue="checkin" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-5">
-              <TabsTrigger value="checkin">Daily Check-In</TabsTrigger>
-              <TabsTrigger value="icant">I CANT Framework</TabsTrigger>
-              <TabsTrigger value="iwill">I WILL Framework</TabsTrigger>
-              <TabsTrigger value="selfcare">Self-Care Toolkit</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-6">
+              <TabsTrigger value="checkin">Check-In</TabsTrigger>
+              <TabsTrigger value="icant">I CAN'T</TabsTrigger>
+              <TabsTrigger value="bridge">Bridge</TabsTrigger>
+              <TabsTrigger value="iwill">I WILL</TabsTrigger>
+              <TabsTrigger value="selfcare">Self-Care</TabsTrigger>
               <TabsTrigger value="history">History</TabsTrigger>
             </TabsList>
 
@@ -628,6 +709,97 @@ export default function LeaderClarityPage() {
                         The I CAN'T framework helps you identify the hidden barriers holding you back from action. 
                         Once you name these obstacles—Inaction, Cost, Authority, Need, and Trust—you can develop 
                         strategies to overcome them. Use this alongside the I WILL framework to move from awareness to action.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Bridge: Barrier to Action Tab */}
+            <TabsContent value="bridge" className="space-y-6">
+              <Card className="bg-gradient-to-r from-red-500/5 via-purple-500/10 to-green-500/5 border-purple-500/20">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 via-purple-500 to-green-500 flex items-center justify-center">
+                      <ArrowRight className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <span className="text-xl">Bridge: From Barrier to Action</span>
+                      <p className="text-sm font-normal text-muted-foreground mt-1">
+                        Connect each I CAN'T barrier to its corresponding I WILL action step
+                      </p>
+                    </div>
+                  </CardTitle>
+                </CardHeader>
+              </Card>
+
+              <div className="space-y-4">
+                {barrierToBridge.map((item, index) => (
+                  <Card key={index} className="overflow-hidden">
+                    <CardContent className="p-0">
+                      <div className="grid md:grid-cols-[1fr,auto,1fr] items-stretch">
+                        {/* Barrier Side */}
+                        <div className={`p-5 bg-gradient-to-br ${item.barrier.letter === 'I' ? 'from-red-500/10' : item.barrier.letter === 'C' ? 'from-orange-500/10' : item.barrier.letter === 'A' ? 'from-yellow-500/10' : item.barrier.letter === 'N' ? 'from-blue-500/10' : 'from-purple-500/10'} to-transparent`}>
+                          <div className="flex items-center gap-3 mb-3">
+                            <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${item.barrier.letter === 'I' ? 'from-red-500 to-red-600' : item.barrier.letter === 'C' ? 'from-orange-500 to-orange-600' : item.barrier.letter === 'A' ? 'from-yellow-500 to-yellow-600' : item.barrier.letter === 'N' ? 'from-blue-500 to-blue-600' : 'from-purple-500 to-purple-600'} flex items-center justify-center`}>
+                              <span className="text-lg font-bold text-white">{item.barrier.letter}</span>
+                            </div>
+                            <div>
+                              <p className="font-semibold text-foreground">{item.barrier.word}</p>
+                              <p className="text-xs text-muted-foreground">{item.barrier.description}</p>
+                            </div>
+                          </div>
+                          <Badge variant="outline" className="text-xs bg-background/50">I CAN'T Barrier</Badge>
+                        </div>
+
+                        {/* Bridge Arrow */}
+                        <div className={`flex items-center justify-center px-4 py-2 bg-gradient-to-r ${item.color}`}>
+                          <div className="flex flex-col items-center">
+                            <ArrowRight className="h-6 w-6 text-white hidden md:block" />
+                            <ChevronDown className="h-6 w-6 text-white md:hidden" />
+                            <span className="text-[10px] text-white/80 font-medium mt-1">BRIDGE</span>
+                          </div>
+                        </div>
+
+                        {/* Action Side */}
+                        <div className={`p-5 bg-gradient-to-bl ${item.action.letter === 'I' ? 'from-blue-500/10' : item.action.letter === 'W' ? 'from-pink-500/10' : item.action.letter === 'L' ? 'from-purple-500/10' : 'from-green-500/10'} to-transparent`}>
+                          <div className="flex items-center gap-3 mb-3">
+                            <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${item.action.letter === 'I' ? 'from-blue-500 to-blue-600' : item.action.letter === 'W' ? 'from-pink-500 to-rose-600' : item.action.letter === 'L' ? 'from-purple-500 to-violet-600' : 'from-green-500 to-emerald-600'} flex items-center justify-center`}>
+                              <span className="text-lg font-bold text-white">{item.action.letter}</span>
+                            </div>
+                            <div>
+                              <p className="font-semibold text-foreground">{item.action.word}</p>
+                              <p className="text-xs text-muted-foreground">{item.action.description}</p>
+                            </div>
+                          </div>
+                          <Badge variant="outline" className="text-xs bg-background/50 border-green-500/30 text-green-600">I WILL Action</Badge>
+                        </div>
+                      </div>
+
+                      {/* Prompt Section */}
+                      <div className="px-5 py-4 bg-muted/30 border-t">
+                        <p className="text-sm text-muted-foreground">
+                          <span className="font-medium text-foreground">Bridge Prompt: </span>
+                          {item.action.prompt}
+                        </p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
+                <CardContent className="py-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                      <TrendingUp className="h-8 w-8 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-lg mb-1">Your Transformation Path</h4>
+                      <p className="text-muted-foreground text-sm">
+                        Start with the I CAN'T tab to identify your barriers. Then use this Bridge to connect each barrier 
+                        to action. Finally, complete your I WILL commitments to turn barriers into breakthroughs.
                       </p>
                     </div>
                   </div>
