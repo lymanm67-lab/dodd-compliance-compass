@@ -86,6 +86,55 @@ export const demoStaffCertifications = [
   { id: "sc-13", staff_id: "staff-5", certification_type_id: "cert-type-6", issue_date: new Date(Date.now() - 200 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 880 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
 ];
 
+// Demo snapshot results for Dashboard
+export const demoSnapshotResults = {
+  "org-structure": "green",
+  "compliance-docs": "yellow",
+  "staff-accountability": "green",
+  "leadership-practices": "yellow",
+  "quality-excellence": "red",
+};
+
+// Demo documents for Document Vault
+export const demoDocuments = [
+  { id: "doc-1", title: "Employee Handbook 2024", category: "policy" as const, fileName: "employee-handbook-2024.pdf", fileSize: 2456000, description: "Complete employee handbook with updated DODD policies and procedures", createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "doc-2", title: "Fire Safety Drill Documentation", category: "monitoring" as const, fileName: "fire-drill-nov-2024.pdf", fileSize: 156000, description: "Monthly fire drill documentation and evacuation times", expirationDate: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "doc-3", title: "POC - Documentation Gap Resolution", category: "poc" as const, fileName: "poc-documentation-gap.pdf", fileSize: 89000, description: "Plan of correction for ISP documentation gaps identified during annual review", expirationDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "doc-4", title: "CPR Certification - Sarah Johnson", category: "certificate" as const, fileName: "cpr-cert-sarah-johnson.pdf", fileSize: 245000, description: "American Red Cross CPR/First Aid certification", expirationDate: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], createdAt: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "doc-5", title: "Medication Administration Policy", category: "policy" as const, fileName: "med-admin-policy.pdf", fileSize: 567000, description: "Updated medication administration procedures and documentation requirements", createdAt: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "doc-6", title: "DSP Core Competency - Mike Williams", category: "certificate" as const, fileName: "dsp-core-mike-williams.pdf", fileSize: 178000, description: "DSP core competency training completion certificate", expirationDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], createdAt: new Date(Date.now() - 350 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 350 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "doc-7", title: "Individual Rights Policy", category: "policy" as const, fileName: "individual-rights-policy.pdf", fileSize: 423000, description: "Policy on individual rights, dignity, and person-centered practices", createdAt: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "doc-8", title: "Monthly Monitoring Form - October", category: "monitoring" as const, fileName: "monitoring-oct-2024.pdf", fileSize: 234000, description: "Monthly quality monitoring checklist and findings", createdAt: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "doc-9", title: "Background Check - Robert Taylor", category: "certificate" as const, fileName: "bci-robert-taylor.pdf", fileSize: 89000, description: "BCI/FBI background check clearance", expirationDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], createdAt: new Date(Date.now() - 1800 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 1800 * 24 * 60 * 60 * 1000).toISOString() },
+  { id: "doc-10", title: "Incident Report Template", category: "other" as const, fileName: "incident-report-template.docx", fileSize: 45000, description: "Standard incident reporting form template", createdAt: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000).toISOString(), updatedAt: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000).toISOString() },
+];
+
+// Demo training statuses
+export const demoTrainingStatuses = [
+  { staffId: "staff-1", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-1", trainingId: "med-admin", completedOn: new Date(Date.now() - 300 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 65 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-1", trainingId: "rights-dignity", completedOn: new Date(Date.now() - 200 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 165 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-2", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 700 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-2", trainingId: "rights-dignity", completedOn: new Date(Date.now() - 100 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 265 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-3", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 500 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 230 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-3", trainingId: "med-admin", completedOn: new Date(Date.now() - 320 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-4", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 400 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-5", trainingId: "first-aid-cpr", completedOn: new Date(Date.now() - 600 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 130 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-5", trainingId: "med-admin", completedOn: new Date(Date.now() - 250 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 115 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { staffId: "staff-5", trainingId: "rights-dignity", completedOn: new Date(Date.now() - 150 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiresOn: new Date(Date.now() + 215 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+];
+
+// Demo staff members for Training page
+export const demoStaffMembers = [
+  { id: "staff-1", name: "Sarah Johnson", role: "Team Lead", location: "Main Office", hireDate: "2021-03-15" },
+  { id: "staff-2", name: "Mike Williams", role: "DSP", location: "Residential Site A", hireDate: "2022-06-01" },
+  { id: "staff-3", name: "Emma Davis", role: "DSP", location: "Day Program", hireDate: "2023-01-10" },
+  { id: "staff-4", name: "James Wilson", role: "DSP", location: "Residential Site B", hireDate: "2022-09-20" },
+  { id: "staff-5", name: "Maria Garcia", role: "Supervisor", location: "Main Office", hireDate: "2020-11-05" },
+  { id: "staff-6", name: "Robert Taylor", role: "DSP", location: "Residential Site A", hireDate: "2023-04-15" },
+  { id: "staff-7", name: "Lisa Brown", role: "DSP", location: "Day Program", hireDate: "2021-08-22" },
+];
+
 const demoData: DemoData = {
   commitments: [
     {

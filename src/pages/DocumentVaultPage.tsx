@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -23,6 +23,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDemo, demoDocuments } from "@/contexts/DemoContext";
 import { toast } from "@/hooks/use-toast";
 import {
   FileText,
@@ -65,11 +66,16 @@ const categoryConfig = {
 };
 
 export default function DocumentVaultPage() {
-  const [documents, setDocuments] = useLocalStorage<Document[]>("documentVault", []);
+  const [storedDocuments, setStoredDocuments] = useLocalStorage<Document[]>("documentVault", []);
+  const { isDemoMode } = useDemo();
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState("all");
   const [showUpload, setShowUpload] = useState(false);
   const [selectedDoc, setSelectedDoc] = useState<Document | null>(null);
+  
+  // Use demo data if in demo mode and no stored documents
+  const documents = isDemoMode && storedDocuments.length === 0 ? demoDocuments : storedDocuments;
+  const setDocuments = setStoredDocuments;
   
   const [uploadForm, setUploadForm] = useState({
     title: "",
