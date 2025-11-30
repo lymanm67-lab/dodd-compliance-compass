@@ -92,6 +92,66 @@ export const pagesSEO = {
     description: "Evaluate your new agency initiatives with our AI-powered tool that assesses compliance risk, financial impact, and operational complexity.",
     keywords: "idea evaluator, AI compliance tool, initiative assessment, risk analysis",
   },
+  onboarding: {
+    title: "Staff Onboarding Workflow",
+    description: "Never miss a step when onboarding new staff. Track background checks, training requirements, and orientation tasks.",
+    keywords: "staff onboarding, employee onboarding, HR workflow, new hire checklist",
+  },
+  teams: {
+    title: "Team Management",
+    description: "Manage your agency team members, assign roles, and collaborate on compliance tasks.",
+    keywords: "team management, staff management, agency collaboration, team roles",
+  },
+  agencyStartup: {
+    title: "Agency Startup Guide",
+    description: "Step-by-step guide to starting your Ohio DODD agency with compliance built in from day one.",
+    keywords: "start agency, DODD startup, new agency guide, compliance setup",
+  },
+  trainingVideos: {
+    title: "Training Video Library",
+    description: "Access on-demand training videos for Ohio DODD compliance topics and staff development.",
+    keywords: "training videos, compliance training, staff development, DODD education",
+  },
+  mindsetWorksheet: {
+    title: "Mindset Worksheet",
+    description: "Develop a growth mindset for compliance leadership with guided worksheets and exercises.",
+    keywords: "mindset worksheet, leadership development, growth mindset, compliance mindset",
+  },
+  mindsetFramework: {
+    title: "Mindset Framework",
+    description: "Learn the compliance mindset framework for effective agency leadership and team development.",
+    keywords: "mindset framework, leadership framework, compliance leadership, agency culture",
+  },
+  progressAnalytics: {
+    title: "Progress Analytics",
+    description: "Track your agency's compliance progress with detailed analytics and trend reports.",
+    keywords: "progress analytics, compliance metrics, agency reporting, trend analysis",
+  },
+  decisions: {
+    title: "Decision Tracker",
+    description: "Track and document important compliance decisions for your Ohio DODD agency.",
+    keywords: "decision tracking, compliance decisions, agency governance, decision log",
+  },
+  savedIdeas: {
+    title: "Saved Ideas",
+    description: "View and manage your saved idea evaluations and compliance improvement initiatives.",
+    keywords: "saved ideas, initiative tracking, improvement ideas, compliance initiatives",
+  },
+  userGuide: {
+    title: "User Guide",
+    description: "Learn how to use all features of the Compliance Compass app with our comprehensive user guide.",
+    keywords: "user guide, help documentation, app tutorial, feature guide",
+  },
+  caseStudies: {
+    title: "Case Studies",
+    description: "Read real success stories from Ohio DODD agencies that improved their compliance with our tools.",
+    keywords: "case studies, success stories, agency testimonials, compliance results",
+  },
+  complianceReport: {
+    title: "Compliance Report",
+    description: "Generate detailed compliance reports for your Ohio DODD agency with actionable insights.",
+    keywords: "compliance report, agency report, audit report, compliance summary",
+  },
 };
 
 // Helper component for common page SEO patterns
