@@ -33,6 +33,8 @@ import { DemoKeyboardShortcuts } from "./DemoKeyboardShortcuts";
 import { DemoAchievements } from "./DemoAchievements";
 import { StartFeatureTourButton } from "./DemoFeatureTour";
 import { DemoProgressTracker } from "./DemoProgressTracker";
+import { StartQuickTourButton } from "./DemoQuickTour";
+import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -67,15 +69,13 @@ export function useDemoSettings() {
   return { settings, setSettings };
 }
 
-export function useDemoScenarioState() {
-  const [scenario, setScenario] = useLocalStorage<DemoScenario>("demo-scenario", null);
-  return { scenario, setScenario };
-}
+// Re-export useDemoScenarioState from hooks for backward compatibility
+export { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 
 export function DemoSettingsPanel() {
   const { isDemoMode, toggleDemoMode, enableDemoMode, refreshDemoData } = useDemo();
   const { settings, setSettings } = useDemoSettings();
-  const { scenario, setScenario } = useDemoScenarioState();
+  const { scenario, updateScenario, getScenarioName } = useDemoScenarioState();
   const [open, setOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -172,6 +172,9 @@ export function DemoSettingsPanel() {
               {/* Demo Progress Tracker */}
               <DemoProgressTracker variant="card" className="w-full" />
 
+              {/* Quick Tour - Primary action */}
+              <StartQuickTourButton className="w-full" />
+
               {/* Interactive Demo Tour */}
               <StartInteractiveDemoButton className="w-full" />
 
@@ -209,13 +212,13 @@ export function DemoSettingsPanel() {
               <DemoPresets 
                 className="w-full"
                 currentScenario={scenario}
-                onApplyPreset={setScenario}
+                onApplyPreset={updateScenario}
               />
 
               {/* Demo Scenarios */}
               <DemoScenarios
                 currentScenario={scenario} 
-                onSelectScenario={setScenario} 
+                onSelectScenario={updateScenario} 
               />
 
               {/* Export Demo Data Button */}

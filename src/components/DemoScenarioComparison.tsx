@@ -81,11 +81,11 @@ interface DemoScenarioComparisonProps {
 }
 
 export function DemoScenarioComparison({ className }: DemoScenarioComparisonProps) {
-  const { scenario: currentScenario, setScenario } = useDemoScenarioState();
+  const { scenario: currentScenario, updateScenario } = useDemoScenarioState();
   const [open, setOpen] = useState(false);
 
   const handleSelectScenario = (scenarioId: DemoScenario) => {
-    setScenario(scenarioId);
+    updateScenario(scenarioId);
     setOpen(false);
     toast.success(`Switched to ${scenarios.find(s => s.id === scenarioId)?.name}`, {
       description: "Refreshing to apply changes..."

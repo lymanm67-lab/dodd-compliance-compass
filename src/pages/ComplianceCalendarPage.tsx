@@ -27,6 +27,7 @@ import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { Link } from "react-router-dom";
 import {
@@ -58,6 +59,7 @@ export default function ComplianceCalendarPage() {
   const { user } = useAuth();
   const { isDemoMode, demoData } = useDemo();
   const { settings } = useDemoSettings();
+  const { scenario, calendarEvents: scenarioEvents, getScenarioName } = useDemoScenarioState();
   const {
     upcomingEvents,
     completedEvents,
@@ -82,13 +84,21 @@ export default function ComplianceCalendarPage() {
   // Use demo data when not logged in and demo settings enabled
   const isAuthenticated = !!user;
   const showDemoEvents = !isAuthenticated && isDemoMode && settings.showCalendarEvents;
-  const displayEvents = isAuthenticated ? upcomingEvents : (showDemoEvents ? demoData.events.filter(e => e.status === "upcoming") : []);
+  
+  // Merge default demo events with scenario-specific events
+  const allDemoEvents = showDemoEvents 
+    ? [...demoData.events, ...scenarioEvents]
+    : [];
+  
+  const displayEvents = isAuthenticated 
+    ? upcomingEvents 
+    : (showDemoEvents ? allDemoEvents.filter(e => e.status === "upcoming") : []);
   const displayCompletedEvents = isAuthenticated 
     ? completedEvents 
-    : (showDemoEvents ? demoData.events.filter(e => e.status === "completed") : []);
+    : (showDemoEvents ? allDemoEvents.filter(e => e.status === "completed") : []);
   const displayUrgentEvents = isAuthenticated 
     ? urgentEvents 
-    : (showDemoEvents ? demoData.events.filter(e => {
+    : (showDemoEvents ? allDemoEvents.filter(e => {
         const days = differenceInDays(parseISO(e.event_date), new Date());
         return days <= 7 && days >= 0 && e.status === "upcoming";
       }) : []);
@@ -168,7 +178,10 @@ export default function ComplianceCalendarPage() {
         {/* Demo Data Indicator */}
         <DemoDataIndicator 
           show={showDemoEvents && upcomingEvents.length === 0} 
-          label="Viewing sample calendar events and deadlines" 
+          label={scenario 
+            ? `Viewing ${getScenarioName()} scenario calendar events (${allDemoEvents.length} events)` 
+            : `Viewing sample calendar events and deadlines (${allDemoEvents.length} events)`
+          } 
           className="mb-0"
         />
         
