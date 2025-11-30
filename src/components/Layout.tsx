@@ -17,6 +17,7 @@ import { AIAssistant } from "@/components/AIAssistant";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { InstallBanner } from "@/components/InstallBanner";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { DemoModeBanner } from "@/components/DemoModeBanner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -277,6 +278,9 @@ export function Layout({ children }: LayoutProps) {
           </div>
         )}
       </header>
+
+      {/* Demo Mode Banner */}
+      <DemoModeBanner />
 
       {/* Breadcrumbs */}
       <Breadcrumbs />
