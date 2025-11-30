@@ -3,15 +3,23 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Play, Pause, RotateCcw, Volume2, VolumeX, Brain, Wind, CheckCircle2, Mic } from "lucide-react";
+import { Play, Pause, RotateCcw, Volume2, VolumeX, Brain, Wind, CheckCircle2, Mic, History, Clock, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import confetti from "canvas-confetti";
+import { format } from "date-fns";
 
 interface GuidedBreathingTimerProps {
   className?: string;
 }
 
 type BreathPhase = "inhale" | "hold" | "exhale" | "complete";
+
+interface BreathingSession {
+  id: string;
+  completedAt: string;
+  cycles: number;
+  duration: number; // in seconds
+}
 
 export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
   const [isRunning, setIsRunning] = useState(false);
@@ -20,9 +28,39 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
   const [cycleCount, setCycleCount] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [sessionHistory, setSessionHistory] = useState<BreathingSession[]>(() => {
+    const saved = localStorage.getItem("breathing-session-history");
+    return saved ? JSON.parse(saved) : [];
+  });
+  const [showHistory, setShowHistory] = useState(false);
   const audioContextRef = useRef<AudioContext | null>(null);
   const lastSpokenPhaseRef = useRef<string>("");
+  const sessionStartRef = useRef<Date | null>(null);
   const totalCycles = 5;
+
+  // Save session history to localStorage
+  useEffect(() => {
+    localStorage.setItem("breathing-session-history", JSON.stringify(sessionHistory));
+  }, [sessionHistory]);
+
+  const saveSession = () => {
+    const duration = sessionStartRef.current 
+      ? Math.round((new Date().getTime() - sessionStartRef.current.getTime()) / 1000)
+      : totalCycles * (4 + 4 + 6); // Default duration if start time not recorded
+    
+    const newSession: BreathingSession = {
+      id: crypto.randomUUID(),
+      completedAt: new Date().toISOString(),
+      cycles: totalCycles,
+      duration,
+    };
+    
+    setSessionHistory(prev => [newSession, ...prev].slice(0, 20)); // Keep last 20 sessions
+  };
+
+  const clearHistory = () => {
+    setSessionHistory([]);
+  };
 
   const phaseDurations = {
     inhale: 4,
@@ -148,6 +186,7 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
               playTone(523, 500);
               vibrate([100, 50, 100, 50, 200]); // Celebration vibration pattern
               setIsRunning(false);
+              saveSession(); // Log completed session
               // Celebration confetti
               confetti({
                 particleCount: 100,
@@ -196,6 +235,9 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
   const handleStart = () => {
     setIsRunning(true);
     lastSpokenPhaseRef.current = "";
+    if (currentPhase === "complete" || cycleCount === 0) {
+      sessionStartRef.current = new Date(); // Record session start time
+    }
     if (currentPhase === "complete") {
       resetTimer();
     }
@@ -435,6 +477,78 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Session History */}
+        <div className="border-t pt-4">
+          <Button
+            variant="ghost"
+            className="w-full justify-between"
+            onClick={() => setShowHistory(!showHistory)}
+          >
+            <div className="flex items-center gap-2">
+              <History className="h-4 w-4" />
+              <span>Session History</span>
+              {sessionHistory.length > 0 && (
+                <Badge variant="secondary" className="ml-1">
+                  {sessionHistory.length}
+                </Badge>
+              )}
+            </div>
+            <span className="text-muted-foreground text-sm">
+              {showHistory ? "Hide" : "Show"}
+            </span>
+          </Button>
+
+          {showHistory && (
+            <div className="mt-3 space-y-2">
+              {sessionHistory.length === 0 ? (
+                <p className="text-sm text-muted-foreground text-center py-4">
+                  No sessions completed yet. Complete a breathing exercise to start tracking!
+                </p>
+              ) : (
+                <>
+                  <div className="flex justify-end mb-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={clearHistory}
+                      className="text-destructive hover:text-destructive h-7 text-xs"
+                    >
+                      <Trash2 className="h-3 w-3 mr-1" />
+                      Clear History
+                    </Button>
+                  </div>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    {sessionHistory.map((session) => (
+                      <div
+                        key={session.id}
+                        className="flex items-center justify-between p-3 bg-muted/50 rounded-lg"
+                      >
+                        <div className="flex items-center gap-3">
+                          <CheckCircle2 className="h-4 w-4 text-green-500" />
+                          <div>
+                            <p className="text-sm font-medium">
+                              {session.cycles} cycles completed
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {format(new Date(session.completedAt), "MMM d, yyyy 'at' h:mm a")}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1 text-muted-foreground">
+                          <Clock className="h-3 w-3" />
+                          <span className="text-xs">
+                            {Math.floor(session.duration / 60)}:{String(session.duration % 60).padStart(2, '0')}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>
