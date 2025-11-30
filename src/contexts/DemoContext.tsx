@@ -1,4 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { seedDemoData, clearDemoData, isDemoDataSeeded } from "@/lib/demoDataSeeder";
+import { toast } from "sonner";
 
 interface DemoData {
   commitments: {
@@ -34,11 +36,27 @@ interface DemoData {
     expiration_date: string;
     status: string;
   }[];
+  staffMembers: {
+    id: string;
+    name: string;
+    role: string;
+    email: string;
+    hire_date: string;
+  }[];
+  pocTemplates: {
+    id: string;
+    title: string;
+    citation_type: string;
+    status: string;
+    target_date: string;
+  }[];
 }
 
 interface DemoContextType {
   isDemoMode: boolean;
   toggleDemoMode: () => void;
+  enableDemoMode: () => void;
+  disableDemoMode: () => void;
   demoData: DemoData;
 }
 
@@ -51,7 +69,7 @@ const demoData: DemoData = {
       implement: "Schedule weekly training sessions, assign mentor for each new hire, track completion in certification tracker",
       learn: "Review OhioISP training modules, download competency checklists, schedule observation assessments",
       launch: "Starting Monday with orientation schedule",
-      progress: 65,
+      progress: 75,
       status: "active",
       target_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       created_at: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
@@ -63,7 +81,7 @@ const demoData: DemoData = {
       implement: "Create ISP update calendar, assign staff leads for each individual, schedule team meetings",
       learn: "Review OhioISP guidelines, attend ISP writing workshop next week",
       launch: "Begin with 5 ISPs due this month",
-      progress: 40,
+      progress: 45,
       status: "active",
       target_date: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       created_at: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
@@ -80,20 +98,32 @@ const demoData: DemoData = {
       target_date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       created_at: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
     },
+    {
+      id: "demo-4",
+      intent: "Establish quarterly staff satisfaction survey process",
+      why: "Staff retention improves service quality and reduces compliance risks from turnover",
+      implement: "Create anonymous survey, schedule quarterly distribution, establish feedback review meetings",
+      learn: "Research best practices for staff engagement surveys",
+      launch: "First survey goes out December 1st",
+      progress: 30,
+      status: "active",
+      target_date: new Date(Date.now() + 35 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      created_at: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    },
   ],
   events: [
     {
       id: "event-1",
       title: "DODD Annual Site Review",
-      description: "Scheduled compliance review - ensure all documentation is current",
+      description: "Scheduled compliance review - ensure all documentation is current and staff are prepared",
       event_type: "review",
       event_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       status: "upcoming",
     },
     {
       id: "event-2",
-      title: "CPR Certification Renewal - Staff Team A",
-      description: "5 staff members need renewal before expiration",
+      title: "CPR Certification Renewal - Team A",
+      description: "5 staff members need renewal: Sarah J., Mike W., Emma D., James W., Lisa B.",
       event_type: "certification",
       event_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       status: "upcoming",
@@ -101,7 +131,7 @@ const demoData: DemoData = {
     {
       id: "event-3",
       title: "Quarterly ISP Reviews Due",
-      description: "Complete quarterly progress notes for all individuals",
+      description: "Complete quarterly progress notes for all 12 individuals served",
       event_type: "deadline",
       event_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       status: "upcoming",
@@ -109,17 +139,33 @@ const demoData: DemoData = {
     {
       id: "event-4",
       title: "Fire Drill - Main Location",
-      description: "Monthly fire drill and documentation",
+      description: "Monthly fire drill and documentation - all shifts must participate",
       event_type: "drill",
       event_date: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       status: "upcoming",
     },
     {
       id: "event-5",
-      title: "Background Check Renewal - John Smith",
-      description: "BCI/FBI renewal required",
+      title: "Background Check Renewal - Robert Taylor",
+      description: "BCI/FBI renewal required - fingerprinting scheduled",
       event_type: "certification",
       event_date: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "upcoming",
+    },
+    {
+      id: "event-6",
+      title: "Medication Administration Recertification",
+      description: "Maria Garcia and James Wilson - annual med admin recert",
+      event_type: "certification",
+      event_date: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "upcoming",
+    },
+    {
+      id: "event-7",
+      title: "Quality Improvement Meeting",
+      description: "Monthly QI team meeting - review incidents and action items",
+      event_type: "other",
+      event_date: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       status: "upcoming",
     },
   ],
@@ -127,24 +173,50 @@ const demoData: DemoData = {
     {
       id: "partner-1",
       partner_name: "Sarah Johnson",
-      partner_email: "sarah.johnson@example.com",
+      partner_email: "sarah.johnson@agency.com",
       status: "active",
       commitment_id: "demo-1",
     },
     {
       id: "partner-2",
       partner_name: "Mike Williams",
-      partner_email: "mike.williams@example.com",
+      partner_email: "mike.williams@agency.com",
       status: "active",
       commitment_id: "demo-2",
     },
+    {
+      id: "partner-3",
+      partner_name: "Director Smith",
+      partner_email: "director@agency.com",
+      status: "active",
+      commitment_id: "demo-4",
+    },
   ],
   certifications: [
-    { name: "First Aid/CPR", staff_name: "Emma Davis", expiration_date: "2025-12-15", status: "valid" },
-    { name: "Medication Administration", staff_name: "James Wilson", expiration_date: "2025-12-01", status: "expiring" },
-    { name: "DSP Core Competency", staff_name: "Maria Garcia", expiration_date: "2026-03-20", status: "valid" },
-    { name: "Background Check (BCI)", staff_name: "Robert Taylor", expiration_date: "2025-11-30", status: "urgent" },
-    { name: "Rights & Dignity", staff_name: "Lisa Brown", expiration_date: "2026-01-15", status: "valid" },
+    { name: "First Aid/CPR", staff_name: "Sarah Johnson", expiration_date: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], status: "valid" },
+    { name: "First Aid/CPR", staff_name: "Mike Williams", expiration_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], status: "expiring" },
+    { name: "Medication Administration", staff_name: "Maria Garcia", expiration_date: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], status: "expiring" },
+    { name: "Medication Administration", staff_name: "James Wilson", expiration_date: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], status: "expiring" },
+    { name: "DSP Core Competency", staff_name: "Emma Davis", expiration_date: new Date(Date.now() + 240 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], status: "valid" },
+    { name: "Background Check (BCI)", staff_name: "Robert Taylor", expiration_date: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], status: "urgent" },
+    { name: "Rights & Dignity", staff_name: "Lisa Brown", expiration_date: new Date(Date.now() + 300 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], status: "valid" },
+    { name: "DODD Core Training", staff_name: "Sarah Johnson", expiration_date: new Date(Date.now() + 120 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], status: "valid" },
+    { name: "Driver Safety", staff_name: "Mike Williams", expiration_date: new Date(Date.now() + 400 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], status: "valid" },
+    { name: "Positive Behavior Support", staff_name: "Maria Garcia", expiration_date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], status: "valid" },
+  ],
+  staffMembers: [
+    { id: "staff-1", name: "Sarah Johnson", role: "Team Lead", email: "sarah.johnson@agency.com", hire_date: "2021-03-15" },
+    { id: "staff-2", name: "Mike Williams", role: "DSP", email: "mike.williams@agency.com", hire_date: "2022-06-01" },
+    { id: "staff-3", name: "Emma Davis", role: "DSP", email: "emma.davis@agency.com", hire_date: "2023-01-10" },
+    { id: "staff-4", name: "James Wilson", role: "DSP", email: "james.wilson@agency.com", hire_date: "2022-09-20" },
+    { id: "staff-5", name: "Maria Garcia", role: "Supervisor", email: "maria.garcia@agency.com", hire_date: "2020-11-05" },
+    { id: "staff-6", name: "Robert Taylor", role: "DSP", email: "robert.taylor@agency.com", hire_date: "2023-04-15" },
+    { id: "staff-7", name: "Lisa Brown", role: "DSP", email: "lisa.brown@agency.com", hire_date: "2021-08-22" },
+  ],
+  pocTemplates: [
+    { id: "poc-1", title: "Documentation Gap - ISP Goals", citation_type: "documentation", status: "in_progress", target_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+    { id: "poc-2", title: "Training Record Missing", citation_type: "training", status: "completed", target_date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+    { id: "poc-3", title: "Medication Count Discrepancy", citation_type: "health_safety", status: "pending", target_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
   ],
 };
 
@@ -159,10 +231,44 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("demo-mode", isDemoMode.toString());
   }, [isDemoMode]);
 
-  const toggleDemoMode = () => setIsDemoMode((prev) => !prev);
+  const toggleDemoMode = () => {
+    if (isDemoMode) {
+      clearDemoData();
+      setIsDemoMode(false);
+      toast.info("Demo mode disabled", {
+        description: "Refresh the page to clear demo data from views"
+      });
+    } else {
+      seedDemoData();
+      setIsDemoMode(true);
+      toast.success("Demo mode enabled!", {
+        description: "Pages now show sample data. Refresh to see changes."
+      });
+      // Auto-refresh after a short delay
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
+    }
+  };
+
+  const enableDemoMode = () => {
+    if (!isDemoMode) {
+      seedDemoData();
+      setIsDemoMode(true);
+      toast.success("Demo mode enabled!");
+    }
+  };
+
+  const disableDemoMode = () => {
+    if (isDemoMode) {
+      clearDemoData();
+      setIsDemoMode(false);
+      toast.info("Demo mode disabled");
+    }
+  };
 
   return (
-    <DemoContext.Provider value={{ isDemoMode, toggleDemoMode, demoData }}>
+    <DemoContext.Provider value={{ isDemoMode, toggleDemoMode, enableDemoMode, disableDemoMode, demoData }}>
       {children}
     </DemoContext.Provider>
   );

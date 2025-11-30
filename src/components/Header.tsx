@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { navCategories } from "@/config/navigation";
 import { 
@@ -7,11 +8,13 @@ import {
   X, 
   ChevronDown,
   LogIn,
-  LogOut
+  LogOut,
+  FlaskConical
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   DropdownMenu,
@@ -19,12 +22,19 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export function Header() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const { user, signOut } = useAuth();
+  const { isDemoMode, toggleDemoMode } = useDemo();
 
   const isActiveCategory = (items?: { href: string }[]) => {
     if (!items) return false;
@@ -102,6 +112,29 @@ export function Header() {
 
         {/* Right Side Actions */}
         <div className="hidden lg:flex items-center gap-2">
+          {/* Demo Mode Toggle */}
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant={isDemoMode ? "default" : "outline"}
+                  size="sm"
+                  onClick={toggleDemoMode}
+                  className={cn(
+                    "gap-1.5",
+                    isDemoMode && "bg-amber-500 hover:bg-amber-600 text-white"
+                  )}
+                >
+                  <FlaskConical className="h-4 w-4" />
+                  {isDemoMode ? "Demo ON" : "Demo"}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>{isDemoMode ? "Click to disable demo data" : "Enable demo data for screenshots"}</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+          
           <ThemeToggle />
           {user ? (
             <Button
@@ -132,6 +165,17 @@ export function Header() {
 
         {/* Mobile Menu Button */}
         <div className="flex lg:hidden items-center gap-2">
+          {/* Mobile Demo Toggle */}
+          <Button
+            variant={isDemoMode ? "default" : "outline"}
+            size="icon"
+            onClick={toggleDemoMode}
+            className={cn(
+              isDemoMode && "bg-amber-500 hover:bg-amber-600 text-white"
+            )}
+          >
+            <FlaskConical className="h-4 w-4" />
+          </Button>
           <ThemeToggle />
           <Button
             variant="ghost"
