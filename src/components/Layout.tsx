@@ -23,6 +23,7 @@ import { DemoModeBanner } from "@/components/DemoModeBanner";
 import { WelcomeModal } from "@/components/WelcomeModal";
 import { GlobalHelpButton } from "@/components/GlobalHelpButton";
 import { DemoCompletionCelebration, useDemoCompletion } from "@/components/DemoCompletionCelebration";
+import { DemoNavigationButton } from "@/components/DemoNavigationButton";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -388,6 +389,9 @@ export function Layout({ children }: LayoutProps) {
           totalPages={Object.keys(DEMO_PAGES).length}
         />
       )}
+
+      {/* Floating Demo Navigation Button */}
+      <DemoNavigationButton />
     </div>
   );
 }
