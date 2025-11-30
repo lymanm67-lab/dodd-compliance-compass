@@ -18,10 +18,13 @@ import {
   Zap,
   Wifi,
   Bell,
-  Shield
+  Shield,
+  PlayCircle,
+  Volume2
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { InstallWalkthrough } from "@/components/InstallWalkthrough";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -32,6 +35,7 @@ export default function InstallPage() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [platform, setPlatform] = useState<'ios' | 'android' | 'desktop' | 'unknown'>('unknown');
+  const [showWalkthrough, setShowWalkthrough] = useState<'ios' | 'android' | null>(null);
 
   useEffect(() => {
     // Detect platform
@@ -180,6 +184,19 @@ export default function InstallPage() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
+                {/* Walkthrough Button */}
+                <Button 
+                  onClick={() => setShowWalkthrough('ios')}
+                  className="w-full gap-2 bg-gradient-to-r from-primary to-primary/80 mb-4"
+                >
+                  <PlayCircle className="h-5 w-5" />
+                  Start Guided Walkthrough
+                  <Badge variant="secondary" className="ml-1 bg-white/20 text-white border-0 text-[10px]">
+                    <Volume2 className="h-3 w-3 mr-1" />
+                    Voice
+                  </Badge>
+                </Button>
+                
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
                     <span className="text-sm font-bold text-accent">1</span>
@@ -250,6 +267,19 @@ export default function InstallPage() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
+                {/* Walkthrough Button */}
+                <Button 
+                  onClick={() => setShowWalkthrough('android')}
+                  className="w-full gap-2 bg-gradient-to-r from-green-600 to-green-700 mb-4"
+                >
+                  <PlayCircle className="h-5 w-5" />
+                  Start Guided Walkthrough
+                  <Badge variant="secondary" className="ml-1 bg-white/20 text-white border-0 text-[10px]">
+                    <Volume2 className="h-3 w-3 mr-1" />
+                    Voice
+                  </Badge>
+                </Button>
+                
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
                     <span className="text-sm font-bold text-accent">1</span>
@@ -374,6 +404,16 @@ export default function InstallPage() {
           © {new Date().getFullYear()} Compliance Compass App
         </p>
       </footer>
+
+      {/* Walkthrough Modal */}
+      <AnimatePresence>
+        {showWalkthrough && (
+          <InstallWalkthrough
+            platform={showWalkthrough}
+            onClose={() => setShowWalkthrough(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
