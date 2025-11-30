@@ -55,12 +55,12 @@ export function DemoDataBadge({ className, variant = "default" }: DemoDataBadgeP
 }
 
 interface DemoDataIndicatorProps {
-  show: boolean;
+  show?: boolean;
   label?: string;
   className?: string;
 }
 
-export function DemoDataIndicator({ show, label = "Viewing sample demo data", className }: DemoDataIndicatorProps) {
+export function DemoDataIndicator({ show = true, label = "Viewing sample demo data", className }: DemoDataIndicatorProps) {
   const { isDemoMode } = useDemo();
   
   if (!isDemoMode || !show) return null;
