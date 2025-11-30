@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import {
   Dialog,
   DialogContent,
@@ -189,6 +190,7 @@ export default function ComplianceCalendarPage() {
 
   return (
     <Layout>
+      <PageSEOConfig page="calendar" />
       <div className={`container py-6 space-y-6 transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
         {/* Demo Mode Toggle */}
         <div className={`p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 ${

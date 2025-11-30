@@ -14,6 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { 
   domains, 
   questions, 
@@ -946,6 +947,7 @@ export default function SnapshotPage() {
   
   return (
     <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
+      <PageSEOConfig page="snapshot" />
       <Header />
       
       {/* Demo Mode Toggle Banner */}

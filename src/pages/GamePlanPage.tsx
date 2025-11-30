@@ -18,6 +18,7 @@ import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoGamePlanProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
 import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule } from "@/data/gamePlanContent";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { format, differenceInDays, isPast, isToday, parseISO } from "date-fns";
@@ -197,6 +198,7 @@ export default function GamePlanPage() {
 
   return (
     <Layout>
+      <PageSEOConfig page="gamePlan" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
           {/* Header with Navigation */}
