@@ -8,9 +8,11 @@ import {
   LogOut,
   LogIn,
   ChevronDown,
+  FlaskConical,
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
 import { Button } from "@/components/ui/button";
 import { NotificationCenter } from "@/components/NotificationCenter";
 import { AIAssistant } from "@/components/AIAssistant";
@@ -24,6 +26,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface LayoutProps {
   children: ReactNode;
@@ -35,6 +43,7 @@ export function Layout({ children }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const { user, signOut } = useAuth();
+  const { isDemoMode, toggleDemoMode } = useDemo();
 
   const isActiveCategory = (items?: { href: string }[]) => {
     if (!items) return false;
@@ -118,6 +127,29 @@ export function Layout({ children }: LayoutProps) {
 
           {/* Right Side Actions */}
           <div className="hidden lg:flex items-center gap-2 border-l border-white/20 pl-4 ml-2">
+            {/* Demo Mode Toggle */}
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={toggleDemoMode}
+                    className={cn(
+                      "text-white/70 hover:text-white hover:bg-white/10 gap-1.5",
+                      isDemoMode && "bg-amber-500 hover:bg-amber-600 text-white"
+                    )}
+                  >
+                    <FlaskConical className="h-4 w-4" />
+                    {isDemoMode ? "Demo ON" : "Demo"}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{isDemoMode ? "Click to disable demo data" : "Enable demo data for screenshots"}</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+            
             <ThemeToggle />
             <NotificationCenter />
             {user ? (
@@ -156,6 +188,18 @@ export function Layout({ children }: LayoutProps) {
 
           {/* Mobile Menu Button */}
           <div className="flex lg:hidden items-center gap-2">
+            {/* Mobile Demo Toggle */}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleDemoMode}
+              className={cn(
+                "text-white hover:bg-white/10",
+                isDemoMode && "bg-amber-500 hover:bg-amber-600 text-white"
+              )}
+            >
+              <FlaskConical className="h-4 w-4" />
+            </Button>
             <ThemeToggle />
             <NotificationCenter />
             <Button
