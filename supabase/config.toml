@@ -95,3 +95,6 @@ verify_jwt = false
 
 [functions.cleanup-expired-invitations]
 verify_jwt = false
+
+[functions.export-user-data]
+verify_jwt = true
