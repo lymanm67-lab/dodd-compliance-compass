@@ -58,6 +58,7 @@ interface DemoContextType {
   enableDemoMode: () => void;
   disableDemoMode: () => void;
   demoData: DemoData;
+  refreshDemoData: () => void;
 }
 
 // Demo POC templates for POC Helper page
@@ -424,8 +425,14 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const refreshDemoData = () => {
+    // Force re-render by toggling state
+    clearDemoData();
+    seedDemoData();
+  };
+
   return (
-    <DemoContext.Provider value={{ isDemoMode, toggleDemoMode, enableDemoMode, disableDemoMode, demoData }}>
+    <DemoContext.Provider value={{ isDemoMode, toggleDemoMode, enableDemoMode, disableDemoMode, demoData, refreshDemoData }}>
       {children}
     </DemoContext.Provider>
   );

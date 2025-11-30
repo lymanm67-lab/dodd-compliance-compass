@@ -12,9 +12,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Settings, FlaskConical, RefreshCw } from "lucide-react";
+import { Settings, FlaskConical, RefreshCw, RotateCcw } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "sonner";
+import { clearDemoData, seedDemoData } from "@/lib/demoDataSeeder";
+import { cn } from "@/lib/utils";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -48,9 +50,10 @@ export function useDemoSettings() {
 }
 
 export function DemoSettingsPanel() {
-  const { isDemoMode, toggleDemoMode, enableDemoMode } = useDemo();
+  const { isDemoMode, toggleDemoMode, enableDemoMode, refreshDemoData } = useDemo();
   const { settings, setSettings } = useDemoSettings();
   const [open, setOpen] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   const handleToggleSetting = (key: keyof DemoSettings) => {
     setSettings({ ...settings, [key]: !settings[key] });
@@ -59,6 +62,26 @@ export function DemoSettingsPanel() {
   const resetSettings = () => {
     setSettings(defaultSettings);
     toast.success("Demo settings reset to defaults");
+  };
+
+  const handleRefreshDemoData = async () => {
+    setRefreshing(true);
+    try {
+      // Clear existing demo data and reseed with fresh dates
+      clearDemoData();
+      seedDemoData();
+      refreshDemoData();
+      toast.success("Demo data refreshed with current dates!", {
+        description: "Refresh the page to see updated data"
+      });
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
+    } catch (error) {
+      toast.error("Failed to refresh demo data");
+    } finally {
+      setRefreshing(false);
+    }
   };
 
   const settingsItems = [
@@ -121,15 +144,28 @@ export function DemoSettingsPanel() {
           {/* Individual Settings */}
           {isDemoMode && (
             <>
-              <div className="flex items-center justify-between">
+              {/* Refresh Demo Data Button */}
+              <Button
+                onClick={handleRefreshDemoData}
+                disabled={refreshing}
+                className="w-full gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600"
+              >
+                <RotateCcw className={cn("h-4 w-4", refreshing && "animate-spin")} />
+                {refreshing ? "Refreshing..." : "Refresh All Demo Data"}
+              </Button>
+              <p className="text-xs text-muted-foreground text-center">
+                Regenerates all demo data with dates relative to today
+              </p>
+
+              <div className="flex items-center justify-between pt-2">
                 <Label className="text-sm font-medium text-muted-foreground">Data Categories</Label>
                 <Button variant="ghost" size="sm" onClick={resetSettings} className="h-8 gap-1 text-xs">
                   <RefreshCw className="h-3 w-3" />
-                  Reset All
+                  Reset Settings
                 </Button>
               </div>
               
-              <div className="max-h-[300px] overflow-y-auto space-y-3 pr-2">
+              <div className="max-h-[250px] overflow-y-auto space-y-3 pr-2">
                 {settingsItems.map((item) => (
                   <div
                     key={item.key}
