@@ -24,6 +24,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo, demoDocuments } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { toast } from "@/hooks/use-toast";
 import {
   FileText,
@@ -68,13 +69,14 @@ const categoryConfig = {
 export default function DocumentVaultPage() {
   const [storedDocuments, setStoredDocuments] = useLocalStorage<Document[]>("documentVault", []);
   const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState("all");
   const [showUpload, setShowUpload] = useState(false);
   const [selectedDoc, setSelectedDoc] = useState<Document | null>(null);
   
   // Use demo data if in demo mode and no stored documents
-  const documents = isDemoMode && storedDocuments.length === 0 ? demoDocuments : storedDocuments;
+  const documents = isDemoMode && settings.showDocuments && storedDocuments.length === 0 ? demoDocuments : storedDocuments;
   const setDocuments = setStoredDocuments;
   
   const [uploadForm, setUploadForm] = useState({

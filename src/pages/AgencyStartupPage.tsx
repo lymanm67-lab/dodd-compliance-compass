@@ -28,6 +28,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess } from "@/components/FeatureGate";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
+import { useDemo, demoAgencyStartupProgress } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 
 interface Module {
   id: string;
@@ -314,9 +316,11 @@ export default function AgencyStartupPage() {
   const hasFullAccess = useTierAccess("agency");
   const [activeModule, setActiveModule] = useState<string>("foundation");
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
 
   // Fetch progress
-  const { data: progress = [] } = useQuery({
+  const { data: dbProgress = [] } = useQuery({
     queryKey: ["agency-startup-progress", user?.id],
     queryFn: async () => {
       if (!user) return [];
@@ -330,6 +334,11 @@ export default function AgencyStartupPage() {
     },
     enabled: !!user,
   });
+
+  // Use demo data when in demo mode and no database progress exists
+  const progress = isDemoMode && settings.showAgencyStartup && dbProgress.length === 0 
+    ? demoAgencyStartupProgress 
+    : dbProgress;
 
   // Save progress mutation
   const saveProgress = useMutation({
@@ -366,6 +375,11 @@ export default function AgencyStartupPage() {
 
   const isStepCompleted = (moduleId: string, stepId: string) => {
     return progress.some(p => p.module_id === moduleId && p.step_id === stepId && p.completed);
+  };
+
+  const getStepNotes = (moduleId: string, stepId: string) => {
+    const item = progress.find(p => p.module_id === moduleId && p.step_id === stepId);
+    return item?.notes || "";
   };
 
   const getModuleProgress = (moduleId: string) => {

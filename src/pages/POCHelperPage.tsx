@@ -29,6 +29,8 @@ import { FeatureGate } from "@/components/FeatureGate";
 import { GenericPOCTemplate } from "@/components/GenericPOCTemplate";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { useDemo, demoPOCTemplates } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import {
   AlertCircle,
   Plus,
@@ -118,10 +120,25 @@ const statusConfig = {
 };
 
 export default function POCHelperPage() {
-  const [pocs, setPocs] = useLocalStorage<POCTemplate[]>("pocTemplates", []);
+  const [storedPocs, setStoredPocs] = useLocalStorage<POCTemplate[]>("pocTemplates", []);
   const [showCreate, setShowCreate] = useState(false);
   const [editingPoc, setEditingPoc] = useState<POCTemplate | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
+
+  // Use demo data when in demo mode and no stored data exists
+  const pocs = isDemoMode && settings.showPOCs && storedPocs.length === 0 
+    ? demoPOCTemplates 
+    : storedPocs;
+  
+  const setPocs = (updater: POCTemplate[] | ((prev: POCTemplate[]) => POCTemplate[])) => {
+    if (typeof updater === 'function') {
+      setStoredPocs(updater);
+    } else {
+      setStoredPocs(updater);
+    }
+  };
   
   const [formData, setFormData] = useState<Partial<POCTemplate>>({
     title: "",

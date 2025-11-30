@@ -60,6 +60,88 @@ interface DemoContextType {
   demoData: DemoData;
 }
 
+// Demo POC templates for POC Helper page
+export const demoPOCTemplates = [
+  {
+    id: "poc-demo-1",
+    title: "Documentation Gap - ISP Progress Notes",
+    citationType: "Documentation Deficiency",
+    citationDescription: "During the annual review, it was noted that progress notes for 3 individuals served did not include all required elements as specified in OAC 5123-2-08. Specifically, notes lacked documentation of progress toward ISP goals and were missing staff signatures.",
+    rootCause: "Staff were not adequately trained on the updated documentation requirements that went into effect in 2024. Additionally, the documentation system lacked clear prompts for required fields.",
+    correctiveAction: "• Provide targeted training on documentation requirements to all DSPs by December 15th\n• Revise documentation forms to include all required elements with clear prompts\n• Implement weekly documentation audits by supervisors\n• Create a documentation checklist for staff reference",
+    responsibleParty: "Program Director - Sarah Johnson",
+    targetDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+    verificationMethod: "• Monthly review of randomly selected documentation samples (minimum 10%)\n• Quarterly supervisor audits with documented findings\n• Annual competency assessment for all staff",
+    status: "submitted" as const,
+    createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    updatedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "poc-demo-2",
+    title: "Training Compliance - Med Admin Renewals",
+    citationType: "Training Requirement",
+    citationDescription: "Two staff members were found to have administered medications after their medication administration certification had expired. Certifications expired on October 15, 2024, but staff continued to administer medications until October 28, 2024.",
+    rootCause: "Training tracking system did not provide adequate advance notice of expiring certifications. Current system only sent reminders 7 days before expiration, which did not allow sufficient time to schedule and complete renewal training.",
+    correctiveAction: "• Both staff members completed recertification on October 30, 2024\n• Implement 60/30/15 day training expiration alerts\n• Schedule monthly training sessions to ensure availability\n• Cross-train additional staff as certified medication trainers",
+    responsibleParty: "Training Coordinator - Maria Garcia",
+    targetDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+    verificationMethod: "• Monthly training compliance reports reviewed by HR\n• Real-time dashboard monitoring of training status\n• Quarterly analysis of training completion rates",
+    status: "approved" as const,
+    createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
+    updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "poc-demo-3",
+    title: "Incident Reporting Delay",
+    citationType: "Incident Reporting",
+    citationDescription: "An incident involving a minor injury to an individual served was not reported to DODD within the required 24-hour timeframe. The incident occurred on November 5, 2024, but was not reported until November 8, 2024.",
+    rootCause: "The staff member who witnessed the incident was not clear on the reporting requirements and believed the incident did not meet the threshold for mandatory reporting. Supervisor was unavailable for consultation over the weekend.",
+    correctiveAction: "• Provide immediate refresher training on incident reporting to all staff\n• Create a quick-reference guide for incident classification\n• Establish on-call supervisor coverage for weekends\n• Implement incident reporting checklist",
+    responsibleParty: "Quality Assurance Manager - Robert Taylor",
+    targetDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+    verificationMethod: "• Weekly review of all incidents for appropriate classification\n• Monthly audit of incident reporting timelines\n• Quarterly staff competency assessments on reporting requirements",
+    status: "draft" as const,
+    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "poc-demo-4",
+    title: "Rights Restriction Documentation",
+    citationType: "Rights Violation",
+    citationDescription: "Documentation supporting a rights restriction for one individual did not include evidence of the team meeting or individual's informed consent as required by OAC 5123-2-06.",
+    rootCause: "The rights restriction was implemented as an emergency measure and the team meeting was held verbally. Staff did not understand that even emergency restrictions require documented consent and team discussion.",
+    correctiveAction: "• Complete all required documentation for the existing restriction\n• Develop emergency rights restriction protocol with documentation requirements\n• Train all team leads on rights restriction documentation\n• Add rights documentation to ISP review checklist",
+    responsibleParty: "Program Director - Sarah Johnson",
+    targetDate: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+    verificationMethod: "• Quarterly rights restriction audits\n• Annual policy review with SSA\n• Staff competency verification during performance reviews",
+    status: "implemented" as const,
+    createdAt: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString(),
+    updatedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+];
+
+// Demo Agency Startup progress
+export const demoAgencyStartupProgress = [
+  { module_id: "foundation", step_id: "vision", completed: true, notes: "Mission statement finalized - focusing on community-based residential services" },
+  { module_id: "foundation", step_id: "market", completed: true, notes: "County board contacted, identified need for residential services in south county area" },
+  { module_id: "foundation", step_id: "business-plan", completed: true, notes: "Business plan completed, secured $150k startup capital" },
+  { module_id: "legal", step_id: "entity", completed: true, notes: "LLC formed - ABC Community Services LLC" },
+  { module_id: "legal", step_id: "registration", completed: true, notes: "EIN obtained, state registration complete" },
+  { module_id: "legal", step_id: "insurance", completed: false, notes: "Getting quotes from 3 carriers this week" },
+  { module_id: "certification", step_id: "pre-cert", completed: true, notes: "Attended DODD provider orientation, completed pre-certification checklist" },
+  { module_id: "certification", step_id: "application", completed: false, notes: "Application in progress - 60% complete" },
+  { module_id: "certification", step_id: "site-review", completed: false, notes: "" },
+  { module_id: "medicaid", step_id: "npi", completed: true, notes: "NPI: 1234567890 - obtained 10/15/2024" },
+  { module_id: "medicaid", step_id: "medicaid-enrollment", completed: false, notes: "Waiting for DODD certification before enrollment" },
+  { module_id: "medicaid", step_id: "billing-setup", completed: false, notes: "" },
+  { module_id: "operations", step_id: "policies", completed: true, notes: "Policy manual completed using DODD templates" },
+  { module_id: "operations", step_id: "location", completed: true, notes: "Residential location secured, fire marshal inspection scheduled" },
+  { module_id: "operations", step_id: "technology", completed: false, notes: "Evaluating EHR systems" },
+  { module_id: "staffing", step_id: "hiring", completed: false, notes: "Job postings live, 5 applications received" },
+  { module_id: "staffing", step_id: "training", completed: false, notes: "" },
+  { module_id: "staffing", step_id: "culture", completed: false, notes: "" },
+];
+
 // Additional demo data for certifications page
 export const demoCertificationTypes = [
   { id: "cert-type-1", name: "First Aid/CPR", description: "American Red Cross First Aid and CPR certification", validity_months: 24, is_required: true },

@@ -26,6 +26,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo } from "@/contexts/DemoContext";
+import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { LogEntry, LogType, logTypes } from "@/complianceModels";
 import { demoComplianceLogs } from "@/lib/demoDataSeeder";
 import {
@@ -59,12 +60,13 @@ const logTypeColors: Record<LogType, string> = {
 export default function LogsPage() {
   const [storedLogs, setStoredLogs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
   const { isDemoMode } = useDemo();
+  const { settings } = useDemoSettings();
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState<LogType | "all">("all");
   const [showAddLog, setShowAddLog] = useState(false);
   
   // Use demo data when demo mode is active and no stored logs
-  const logs = isDemoMode && storedLogs.length === 0 ? demoComplianceLogs : storedLogs;
+  const logs = isDemoMode && settings.showLogs && storedLogs.length === 0 ? demoComplianceLogs : storedLogs;
   const setLogs = setStoredLogs;
   
   const [newLog, setNewLog] = useState({
