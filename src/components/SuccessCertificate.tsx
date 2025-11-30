@@ -8,10 +8,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Award, Download, Share2 } from "lucide-react";
+import { Award, Download, Share2, Shield } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import html2canvas from "html2canvas";
+import { PDF_BRANDING } from "@/lib/pdfBranding";
 
 interface SuccessCertificateProps {
   visitDate: string;
@@ -93,9 +94,27 @@ export function SuccessCertificate({ visitDate, agencyName = "Your Agency" }: Su
         {/* Certificate Preview */}
         <div 
           ref={certificateRef}
-          className="bg-white p-8 rounded-lg border-8 border-double border-primary/30"
+          className="bg-white p-8 rounded-lg border-8 border-double border-primary/30 relative overflow-hidden"
         >
-          <div className="text-center space-y-6">
+          {/* Watermark */}
+          <div 
+            className="absolute inset-0 flex items-center justify-center pointer-events-none z-0"
+            style={{ 
+              transform: `rotate(${PDF_BRANDING.watermark.rotation}deg)`,
+              opacity: PDF_BRANDING.watermark.opacity,
+            }}
+          >
+            <div className="text-center">
+              <p style={{ fontSize: PDF_BRANDING.watermark.fontSize, color: PDF_BRANDING.watermark.color }} className="font-bold whitespace-nowrap">
+                {PDF_BRANDING.watermark.text}
+              </p>
+              <p style={{ fontSize: "24px", color: PDF_BRANDING.watermark.color }} className="whitespace-nowrap">
+                {PDF_BRANDING.watermark.subtext}
+              </p>
+            </div>
+          </div>
+
+          <div className="text-center space-y-6 relative z-10">
             {/* Header Decorations */}
             <div className="flex justify-center gap-4">
               <div className="w-16 h-1 bg-primary rounded-full" />
@@ -146,11 +165,17 @@ export function SuccessCertificate({ visitDate, agencyName = "Your Agency" }: Su
               <p className="text-xs text-muted-foreground">
                 Certificate No: {certificateNumber}
               </p>
-              <p className="text-sm font-semibold text-primary mt-2">
-                Focused Driven Compliance
-              </p>
+              <div className="flex items-center justify-center gap-1 mt-2">
+                <Shield className="h-4 w-4 text-primary" />
+                <p className="text-sm font-semibold text-primary">
+                  {PDF_BRANDING.companyName}
+                </p>
+              </div>
               <p className="text-xs text-muted-foreground">
-                Excellence in Compliance Management
+                {PDF_BRANDING.appName}
+              </p>
+              <p className="text-[10px] text-muted-foreground/60 mt-2 max-w-sm mx-auto">
+                {PDF_BRANDING.trademarkNotice}
               </p>
             </div>
           </div>

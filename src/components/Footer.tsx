@@ -136,6 +136,14 @@ export function Footer() {
                 <span className="text-primary">•</span> SERVE™ Values Framework
               </li>
             </ul>
+            <div className="mt-4 pt-3 border-t border-border space-y-1">
+              <Link to="/ip-documentation" className="block text-xs text-muted-foreground hover:text-accent transition-colors">
+                IP Documentation →
+              </Link>
+              <Link to="/trademark-tracking" className="block text-xs text-muted-foreground hover:text-accent transition-colors">
+                Trademark Tracking →
+              </Link>
+            </div>
           </div>
         </div>
 
