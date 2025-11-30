@@ -7,7 +7,10 @@ import {
   ClipboardCheck,
   Check,
   X,
-  TrendingUp
+  TrendingUp,
+  Lightbulb,
+  DollarSign,
+  Handshake
 } from "lucide-react";
 
 const benefits = [
@@ -149,6 +152,101 @@ export function ComparisonSection() {
                 <p className="text-center text-muted-foreground text-sm">
                   <strong className="text-foreground">The difference is clear:</strong> While others help you bill, 
                   we help you <span className="text-accent font-semibold">stay licensed and audit-ready</span>.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </ScrollAnimation>
+
+        {/* Works Alongside Billing Tools */}
+        <ScrollAnimation variant="fadeUp" delay={0.1}>
+          <Card className="mt-8 bg-gradient-to-br from-primary/5 to-secondary border-primary/20">
+            <CardContent className="p-6">
+              <div className="flex flex-col md:flex-row items-center gap-4">
+                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                  <Handshake className="h-7 w-7 text-primary" />
+                </div>
+                <div className="text-center md:text-left">
+                  <h3 className="font-semibold text-lg text-foreground mb-1">
+                    Already Using Billing Software?
+                  </h3>
+                  <p className="text-muted-foreground text-sm">
+                    FDC works <strong>alongside</strong> your existing billing tools—we handle compliance so you can focus on operations. 
+                    No need to switch; we complement what you already use.
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </ScrollAnimation>
+
+        {/* Often Missed Billing Opportunities */}
+        <ScrollAnimation variant="fadeUp" delay={0.2}>
+          <Card className="mt-6 bg-card border-accent/30">
+            <CardContent className="p-6 md:p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                  <Lightbulb className="h-5 w-5 text-accent" />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-foreground">
+                    Often Missed Billing Opportunities
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Many providers leave money on the table by not knowing what services are billable
+                  </p>
+                </div>
+              </div>
+              
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  {
+                    service: "Money Management",
+                    description: "Assistance with budgeting, bill paying, and financial planning for individuals"
+                  },
+                  {
+                    service: "Community Integration",
+                    description: "Supporting individuals to participate in community activities and build connections"
+                  },
+                  {
+                    service: "Transportation Services",
+                    description: "Non-medical transportation to appointments, work, and community activities"
+                  },
+                  {
+                    service: "Remote Support Services",
+                    description: "Technology-based monitoring and support for individuals living independently"
+                  },
+                  {
+                    service: "Interpreter Services",
+                    description: "Language interpretation for individuals with communication barriers"
+                  },
+                  {
+                    service: "Nutrition Services",
+                    description: "Meal planning, dietary guidance, and nutrition education support"
+                  }
+                ].map((item, index) => (
+                  <div 
+                    key={index}
+                    className="p-4 rounded-lg bg-muted/50 border border-border/50 hover:border-accent/30 transition-colors"
+                  >
+                    <div className="flex items-start gap-3">
+                      <DollarSign className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                      <div>
+                        <h4 className="font-semibold text-foreground text-sm mb-1">{item.service}</h4>
+                        <p className="text-xs text-muted-foreground">{item.description}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="mt-6 p-4 rounded-lg bg-accent/5 border border-accent/20">
+                <p className="text-sm text-muted-foreground text-center">
+                  <strong className="text-foreground">Not sure what you can bill for?</strong> Our compliance advisors 
+                  can help you identify billable services you may be missing.{" "}
+                  <a href="#contact" className="text-accent hover:underline font-medium">
+                    Schedule a consultation →
+                  </a>
                 </p>
               </div>
             </CardContent>
