@@ -8,6 +8,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   DollarSign, 
   AlertTriangle,
@@ -18,8 +20,16 @@ import {
   Heart,
   Wrench,
   Users,
-  Info
+  Info,
+  PlayCircle,
+  ArrowRight,
+  BarChart3,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+import { ServiceScenario, ServiceScenarioData } from "@/components/billable/ServiceScenario";
+import { RevenueDashboard, RevenueItem } from "@/components/billable/RevenueDashboard";
+import { useRevenueCalculator } from "@/hooks/useRevenueCalculator";
 
 interface BillableService {
   name: string;
@@ -327,165 +337,363 @@ const underUtilizedCount = serviceCategories.reduce(
   0
 );
 
+// Parse rate for revenue calculation
+const parseRateForRevenue = (rate: string, hoursPerWeek: number, clientCount: number): number => {
+  const numbers = rate.match(/[\d.]+/g);
+  if (!numbers || numbers.length === 0) return 0;
+  
+  const min = parseFloat(numbers[0]);
+  const max = numbers.length > 1 ? parseFloat(numbers[1]) : min;
+  const avgRate = (min + max) / 2;
+  
+  if (rate.includes("/hr")) {
+    return avgRate * hoursPerWeek * clientCount * 52;
+  } else if (rate.includes("/day")) {
+    return avgRate * (hoursPerWeek / 8) * clientCount * 52;
+  } else if (rate.includes("/mile")) {
+    return avgRate * hoursPerWeek * 20 * clientCount * 52;
+  } else if (rate.includes("/month")) {
+    return avgRate * clientCount * 12;
+  } else if (rate.includes("/meal")) {
+    return avgRate * 2 * clientCount * 365;
+  } else if (rate.includes("/assessment")) {
+    return avgRate * clientCount * 2;
+  }
+  return avgRate * clientCount;
+};
+
 export function BillableServicesSection() {
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
+  const [activeTab, setActiveTab] = useState("services");
+  const navigate = useNavigate();
+  const { items, addItem, removeItem, clearAll } = useRevenueCalculator();
+  
+  const handleAddToCalculator = (service: ServiceScenarioData, clientCount: number, hoursPerWeek: number) => {
+    const estimatedAnnual = parseRateForRevenue(service.demoRate, hoursPerWeek, clientCount);
+    addItem({
+      serviceName: service.serviceName,
+      clientCount,
+      hoursPerWeek,
+      estimatedAnnual,
+    });
+  };
+  
+  const handleEvaluate = (service: ServiceScenarioData) => {
+    // Pre-fill idea evaluator with service info
+    const prefillData = {
+      ideaCategory: "new_service",
+      description: `Add ${service.serviceName} to our service offerings. ${service.description}${service.tip ? ` Pro tip: ${service.tip}` : ""}`,
+    };
+    
+    // Store in sessionStorage to pass to Idea Evaluator
+    sessionStorage.setItem("idea-evaluator-prefill", JSON.stringify(prefillData));
+    toast.success(`Evaluating ${service.serviceName}...`);
+    navigate("/idea-evaluator");
+  };
 
   return (
     <ScrollAnimation variant="fadeUp" delay={0.3}>
-      <Card className="mt-8 bg-card border-primary/20">
-        <CardContent className="p-6 md:p-8">
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                <DollarSign className="h-6 w-6 text-primary" />
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <TabsList>
+            <TabsTrigger value="services" className="gap-2">
+              <DollarSign className="h-4 w-4" />
+              Services Guide
+            </TabsTrigger>
+            <TabsTrigger value="calculator" className="gap-2">
+              <BarChart3 className="h-4 w-4" />
+              Revenue Calculator
+            </TabsTrigger>
+          </TabsList>
+          
+          <RevenueDashboard 
+            items={items}
+            onRemoveItem={removeItem}
+            onClearAll={clearAll}
+          />
+        </div>
+        
+        <TabsContent value="services">
+          <Card className="bg-card border-primary/20">
+            <CardContent className="p-6 md:p-8">
+              {/* Header */}
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <DollarSign className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-foreground">
+                      Ohio DODD Billable Services Guide
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      Interactive scenarios • Click any service to explore revenue potential
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <Badge variant="outline" className="bg-primary/5">
+                    {totalServices} Services
+                  </Badge>
+                  <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20">
+                    <AlertTriangle className="h-3 w-3 mr-1" />
+                    {underUtilizedCount} Under-Billed
+                  </Badge>
+                </div>
               </div>
-              <div>
-                <h3 className="font-display text-xl font-bold text-foreground">
-                  Ohio DODD Billable Services Guide
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  Official waiver services • Many providers leave money on the table
-                </p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <Badge variant="outline" className="bg-primary/5">
-                {totalServices} Services
-              </Badge>
-              <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20">
-                <AlertTriangle className="h-3 w-3 mr-1" />
-                {underUtilizedCount} Under-Billed
-              </Badge>
-            </div>
-          </div>
 
-          {/* Info Box */}
-          <div className="mb-6 p-4 rounded-lg bg-muted/50 border border-border/50">
-            <div className="flex items-start gap-3">
-              <Info className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
-              <div className="text-sm text-muted-foreground">
-                <strong className="text-foreground">Demo Data:</strong> Rates shown are estimates based on 2024-2025 Ohio DODD waiver reimbursement schedules. 
-                Actual rates vary by county and provider type. Services marked with{" "}
-                <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 text-xs mx-1">
-                  Under-Billed
-                </Badge>
-                are commonly missed by providers.
+              {/* Info Box */}
+              <div className="mb-6 p-4 rounded-lg bg-muted/50 border border-border/50">
+                <div className="flex items-start gap-3">
+                  <Info className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
+                  <div className="text-sm text-muted-foreground">
+                    <strong className="text-foreground">Interactive Scenarios:</strong> Click "View Scenario" on any service to see a real-world example, 
+                    calculate potential revenue, and evaluate the opportunity using our SCALE framework. Services marked with{" "}
+                    <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 text-xs mx-1">
+                      Under-Billed
+                    </Badge>
+                    are commonly missed by providers.
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
 
-          {/* Service Categories Accordion */}
-          <Accordion 
-            type="multiple" 
-            value={expandedCategories}
-            onValueChange={setExpandedCategories}
-            className="space-y-3"
-          >
-            {serviceCategories.map((category) => {
-              const CategoryIcon = category.icon;
-              const underBilledInCategory = category.services.filter(s => s.underUtilized).length;
-              
-              return (
-                <AccordionItem 
-                  key={category.id} 
-                  value={category.id}
-                  className="border border-border/50 rounded-lg overflow-hidden bg-background"
-                >
-                  <AccordionTrigger className="px-4 py-3 hover:bg-muted/50 hover:no-underline">
-                    <div className="flex items-center gap-3 text-left">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                        <CategoryIcon className="h-5 w-5 text-primary" />
-                      </div>
-                      <div className="flex-grow">
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-foreground">{category.name}</span>
-                          <Badge variant="secondary" className="text-xs">
-                            {category.services.length} services
-                          </Badge>
-                          {underBilledInCategory > 0 && (
-                            <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 text-xs">
-                              {underBilledInCategory} under-billed
-                            </Badge>
-                          )}
-                        </div>
-                        <p className="text-sm text-muted-foreground">{category.description}</p>
-                      </div>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="px-4 pb-4">
-                    <div className="space-y-3 pt-2">
-                      {category.services.map((service, idx) => (
-                        <div 
-                          key={idx}
-                          className={`p-4 rounded-lg border transition-colors ${
-                            service.underUtilized 
-                              ? "bg-destructive/5 border-destructive/20" 
-                              : "bg-muted/30 border-border/50"
-                          }`}
-                        >
-                          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
-                            <div className="flex-grow">
-                              <div className="flex items-center gap-2 mb-1">
-                                <h4 className="font-semibold text-foreground">{service.name}</h4>
-                                {service.underUtilized && (
-                                  <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 text-xs">
-                                    <AlertTriangle className="h-3 w-3 mr-1" />
-                                    Under-Billed
-                                  </Badge>
-                                )}
-                              </div>
-                              <p className="text-sm text-muted-foreground mb-2">{service.description}</p>
-                              <div className="flex flex-wrap gap-1">
-                                {service.waivers.map((waiver) => (
-                                  <Badge key={waiver} variant="outline" className="text-xs bg-background">
-                                    {waiver}
-                                  </Badge>
-                                ))}
-                              </div>
-                              {service.tip && (
-                                <div className="mt-3 p-2 rounded bg-accent/10 border border-accent/20">
-                                  <p className="text-xs text-accent flex items-start gap-2">
-                                    <TrendingUp className="h-3 w-3 shrink-0 mt-0.5" />
-                                    <span><strong>Pro Tip:</strong> {service.tip}</span>
-                                  </p>
-                                </div>
+              {/* Service Categories Accordion */}
+              <Accordion 
+                type="multiple" 
+                value={expandedCategories}
+                onValueChange={setExpandedCategories}
+                className="space-y-3"
+              >
+                {serviceCategories.map((category) => {
+                  const CategoryIcon = category.icon;
+                  const underBilledInCategory = category.services.filter(s => s.underUtilized).length;
+                  
+                  return (
+                    <AccordionItem 
+                      key={category.id} 
+                      value={category.id}
+                      className="border border-border/50 rounded-lg overflow-hidden bg-background"
+                    >
+                      <AccordionTrigger className="px-4 py-3 hover:bg-muted/50 hover:no-underline">
+                        <div className="flex items-center gap-3 text-left">
+                          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                            <CategoryIcon className="h-5 w-5 text-primary" />
+                          </div>
+                          <div className="flex-grow">
+                            <div className="flex items-center gap-2">
+                              <span className="font-semibold text-foreground">{category.name}</span>
+                              <Badge variant="secondary" className="text-xs">
+                                {category.services.length} services
+                              </Badge>
+                              {underBilledInCategory > 0 && (
+                                <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 text-xs">
+                                  {underBilledInCategory} under-billed
+                                </Badge>
                               )}
                             </div>
-                            <div className="md:text-right shrink-0">
-                              <div className="text-sm">
-                                <span className="text-muted-foreground">Rate: </span>
-                                <span className="font-medium text-foreground">{service.demoRate}</span>
-                              </div>
-                              {service.demoAnnual && (
-                                <div className="text-sm">
-                                  <span className="text-muted-foreground">Est. Annual: </span>
-                                  <span className="font-medium text-accent">{service.demoAnnual}</span>
-                                </div>
-                              )}
-                            </div>
+                            <p className="text-sm text-muted-foreground">{category.description}</p>
                           </div>
                         </div>
-                      ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              );
-            })}
-          </Accordion>
+                      </AccordionTrigger>
+                      <AccordionContent className="px-4 pb-4">
+                        <div className="space-y-3 pt-2">
+                          {category.services.map((service, idx) => {
+                            const scenarioData: ServiceScenarioData = {
+                              serviceName: service.name,
+                              description: service.description,
+                              waivers: service.waivers,
+                              underUtilized: service.underUtilized,
+                              demoRate: service.demoRate || "",
+                              demoAnnual: service.demoAnnual || "",
+                              tip: service.tip,
+                            };
+                            
+                            return (
+                              <div 
+                                key={idx}
+                                className={`p-4 rounded-lg border transition-colors ${
+                                  service.underUtilized 
+                                    ? "bg-destructive/5 border-destructive/20" 
+                                    : "bg-muted/30 border-border/50"
+                                }`}
+                              >
+                                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                                  <div className="flex-grow">
+                                    <div className="flex items-center gap-2 mb-1">
+                                      <h4 className="font-semibold text-foreground">{service.name}</h4>
+                                      {service.underUtilized && (
+                                        <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 text-xs">
+                                          <AlertTriangle className="h-3 w-3 mr-1" />
+                                          Under-Billed
+                                        </Badge>
+                                      )}
+                                    </div>
+                                    <p className="text-sm text-muted-foreground mb-2">{service.description}</p>
+                                    <div className="flex flex-wrap gap-1 mb-3">
+                                      {service.waivers.map((waiver) => (
+                                        <Badge key={waiver} variant="outline" className="text-xs bg-background">
+                                          {waiver}
+                                        </Badge>
+                                      ))}
+                                    </div>
+                                    {service.tip && (
+                                      <div className="p-2 rounded bg-accent/10 border border-accent/20 mb-3">
+                                        <p className="text-xs text-accent flex items-start gap-2">
+                                          <TrendingUp className="h-3 w-3 shrink-0 mt-0.5" />
+                                          <span><strong>Pro Tip:</strong> {service.tip}</span>
+                                        </p>
+                                      </div>
+                                    )}
+                                    
+                                    {/* Action Buttons */}
+                                    <div className="flex flex-wrap gap-2">
+                                      <ServiceScenario 
+                                        service={scenarioData}
+                                        onAddToCalculator={handleAddToCalculator}
+                                        onEvaluate={handleEvaluate}
+                                      />
+                                      <Button 
+                                        variant="outline" 
+                                        size="sm" 
+                                        className="gap-1"
+                                        onClick={() => handleEvaluate(scenarioData)}
+                                      >
+                                        <ArrowRight className="h-4 w-4" />
+                                        Evaluate Idea
+                                      </Button>
+                                    </div>
+                                  </div>
+                                  <div className="md:text-right shrink-0">
+                                    <div className="text-sm">
+                                      <span className="text-muted-foreground">Rate: </span>
+                                      <span className="font-medium text-foreground">{service.demoRate}</span>
+                                    </div>
+                                    {service.demoAnnual && (
+                                      <div className="text-sm">
+                                        <span className="text-muted-foreground">Est. Annual: </span>
+                                        <span className="font-medium text-accent">{service.demoAnnual}</span>
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  );
+                })}
+              </Accordion>
 
-          {/* Bottom CTA */}
-          <div className="mt-6 p-4 rounded-lg bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20">
-            <p className="text-sm text-muted-foreground text-center">
-              <strong className="text-foreground">Not maximizing your billing?</strong> Our compliance advisors 
-              can review your service plans and identify opportunities you may be missing.{" "}
-              <a href="#contact" className="text-accent hover:underline font-medium">
-                Schedule a billing review →
-              </a>
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+              {/* Bottom CTA */}
+              <div className="mt-6 p-4 rounded-lg bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20">
+                <p className="text-sm text-muted-foreground text-center">
+                  <strong className="text-foreground">Not maximizing your billing?</strong> Our compliance advisors 
+                  can review your service plans and identify opportunities you may be missing.{" "}
+                  <a href="/consultation" className="text-accent hover:underline font-medium">
+                    Schedule a billing review →
+                  </a>
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        
+        <TabsContent value="calculator">
+          <Card className="bg-card border-primary/20">
+            <CardContent className="p-6 md:p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+                  <BarChart3 className="h-6 w-6 text-accent" />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-foreground">
+                    Revenue Calculator
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Add services from the guide to calculate potential revenue
+                  </p>
+                </div>
+              </div>
+              
+              {items.length > 0 ? (
+                <div className="space-y-4">
+                  {/* Summary */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <Card className="bg-primary/5 border-primary/20">
+                      <CardContent className="p-4">
+                        <p className="text-sm text-muted-foreground">Total Potential Revenue</p>
+                        <p className="text-3xl font-bold text-primary">
+                          ${items.reduce((sum, i) => sum + i.estimatedAnnual, 0).toLocaleString()}
+                        </p>
+                        <p className="text-xs text-muted-foreground">per year</p>
+                      </CardContent>
+                    </Card>
+                    <Card>
+                      <CardContent className="p-4">
+                        <p className="text-sm text-muted-foreground">Services Selected</p>
+                        <p className="text-3xl font-bold">{items.length}</p>
+                        <p className="text-xs text-muted-foreground">billable services</p>
+                      </CardContent>
+                    </Card>
+                    <Card>
+                      <CardContent className="p-4">
+                        <p className="text-sm text-muted-foreground">Total Clients</p>
+                        <p className="text-3xl font-bold">
+                          {items.reduce((sum, i) => sum + i.clientCount, 0)}
+                        </p>
+                        <p className="text-xs text-muted-foreground">across all services</p>
+                      </CardContent>
+                    </Card>
+                  </div>
+                  
+                  {/* Items List */}
+                  <div className="space-y-2">
+                    {items.map((item) => (
+                      <div key={item.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/50 border">
+                        <div>
+                          <p className="font-medium">{item.serviceName}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {item.clientCount} clients • {item.hoursPerWeek} hrs/week
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="font-semibold text-accent">
+                            ${item.estimatedAnnual.toLocaleString()}/yr
+                          </span>
+                          <Button variant="ghost" size="sm" onClick={() => removeItem(item.id)}>
+                            ×
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div className="flex gap-3 justify-end">
+                    <Button variant="outline" onClick={clearAll}>Clear All</Button>
+                    <Button onClick={() => navigate("/consultation")} className="gap-2">
+                      Schedule Billing Review
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-12">
+                  <DollarSign className="h-12 w-12 mx-auto mb-4 text-muted-foreground/50" />
+                  <p className="text-muted-foreground mb-4">
+                    No services added yet. Browse the Services Guide tab and click "View Scenario" 
+                    on any service to add it to your calculator.
+                  </p>
+                  <Button variant="outline" onClick={() => setActiveTab("services")}>
+                    Browse Services
+                  </Button>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </ScrollAnimation>
   );
 }

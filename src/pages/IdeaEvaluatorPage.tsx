@@ -176,6 +176,25 @@ export default function IdeaEvaluatorPage() {
     }
   }, [isDemoMode]);
 
+  // Check for prefilled data from Billable Services page
+  useEffect(() => {
+    const prefillData = sessionStorage.getItem("idea-evaluator-prefill");
+    if (prefillData) {
+      try {
+        const { ideaCategory, description } = JSON.parse(prefillData);
+        setFormData(prev => ({
+          ...prev,
+          ideaCategory: ideaCategory || prev.ideaCategory,
+          description: description || prev.description,
+        }));
+        sessionStorage.removeItem("idea-evaluator-prefill");
+        toast.info("Service data loaded. Complete the form to evaluate.");
+      } catch (e) {
+        console.error("Error loading prefill data:", e);
+      }
+    }
+  }, []);
+
   // Function to load a demo evaluation
   const loadDemoEvaluation = (demoIdea: DemoIdeaEvaluation) => {
     setSelectedDemoIdea(demoIdea);
