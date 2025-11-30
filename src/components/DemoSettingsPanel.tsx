@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Settings, FlaskConical, RefreshCw, RotateCcw } from "lucide-react";
+import { Settings, FlaskConical, RefreshCw, RotateCcw, Sparkles } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "sonner";
 import { clearDemoData, seedDemoData } from "@/lib/demoDataSeeder";
@@ -35,6 +35,7 @@ import { StartFeatureTourButton } from "./DemoFeatureTour";
 import { DemoProgressTracker } from "./DemoProgressTracker";
 import { StartQuickTourButton } from "./DemoQuickTour";
 import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
+import { resetWelcomeModal } from "./WelcomeModal";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -242,6 +243,24 @@ export function DemoSettingsPanel() {
               <div className="flex justify-center">
                 <DemoAutoEnableSettings />
               </div>
+
+              {/* Reset Welcome Modal */}
+              <Button
+                onClick={() => {
+                  resetWelcomeModal();
+                  toast.success("Welcome modal reset!", {
+                    description: "Refresh the page to see the welcome modal again"
+                  });
+                }}
+                variant="outline"
+                className="w-full gap-2"
+              >
+                <Sparkles className="h-4 w-4" />
+                Reset Welcome Modal
+              </Button>
+              <p className="text-xs text-muted-foreground text-center">
+                Show the new user welcome modal again on next page load
+              </p>
 
               <div className="flex items-center justify-between pt-2">
                 <Label className="text-sm font-medium text-muted-foreground">Data Categories</Label>

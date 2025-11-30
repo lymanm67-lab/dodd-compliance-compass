@@ -346,10 +346,10 @@ export function GenericPOCTemplate() {
           <div className="flex flex-col md:flex-row items-start md:items-center gap-4 justify-between">
             <div>
               <h3 className="font-semibold text-foreground mb-1">
-                Need AI-Powered POC Assistance?
+                Need a Little Extra Help with Your POC?
               </h3>
               <p className="text-sm text-muted-foreground">
-                Upgrade to Agency plan for the full POC Helper with AI suggestions, 
+                Upgrade to Agency plan for the full POC Helper with smart suggestions, 
                 custom templates, save/edit functionality, and PDF export.
               </p>
             </div>
