@@ -302,7 +302,7 @@ export default function AboutPage() {
                       </li>
                       <li className="flex items-center gap-2 justify-center md:justify-start">
                         <Phone className="h-4 w-4" />
-                        833-233-2777
+                        330-305-2639
                       </li>
                       <li className="flex items-center gap-2 justify-center md:justify-start">
                         <Globe className="h-4 w-4" />

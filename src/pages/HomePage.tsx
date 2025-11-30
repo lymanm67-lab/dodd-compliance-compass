@@ -536,7 +536,7 @@ export default function HomePage() {
                       <h4 className="font-semibold text-foreground mb-2">Contact Us</h4>
                       <p className="text-sm text-muted-foreground">
                         info@focuseddrivencompliance.com<br />
-                        833-233-2777<br />
+                        330-305-2639<br />
                         <a href="https://www.focuseddrivencompliance.com" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
                           www.focuseddrivencompliance.com
                         </a>
