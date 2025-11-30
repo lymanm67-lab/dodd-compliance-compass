@@ -31,6 +31,7 @@ import { DemoLeaderboard } from "./DemoLeaderboard";
 import { DemoCompletionCertificate } from "./DemoCompletionCertificate";
 import { DemoKeyboardShortcuts } from "./DemoKeyboardShortcuts";
 import { DemoAchievements } from "./DemoAchievements";
+import { StartFeatureTourButton } from "./DemoFeatureTour";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -169,6 +170,9 @@ export function DemoSettingsPanel() {
             <>
               {/* Interactive Demo Tour */}
               <StartInteractiveDemoButton className="w-full" />
+
+              {/* Guided Feature Tour */}
+              <StartFeatureTourButton className="w-full" />
 
               {/* Demo Walkthrough Button */}
               <StartDemoWalkthroughButton className="w-full" />

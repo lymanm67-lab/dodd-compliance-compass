@@ -82,12 +82,14 @@ export default function ComplianceCalendarPage() {
   const isAuthenticated = !!user;
   const showDemoEvents = !isAuthenticated && isDemoMode && settings.showCalendarEvents;
   const displayEvents = isAuthenticated ? upcomingEvents : (showDemoEvents ? demoData.events.filter(e => e.status === "upcoming") : []);
-  const displayCompletedEvents = isAuthenticated ? completedEvents : [];
+  const displayCompletedEvents = isAuthenticated 
+    ? completedEvents 
+    : (showDemoEvents ? demoData.events.filter(e => e.status === "completed") : []);
   const displayUrgentEvents = isAuthenticated 
     ? urgentEvents 
     : (showDemoEvents ? demoData.events.filter(e => {
         const days = differenceInDays(parseISO(e.event_date), new Date());
-        return days <= 7 && days >= 0;
+        return days <= 7 && days >= 0 && e.status === "upcoming";
       }) : []);
   const displayIWillEvents = isAuthenticated 
     ? activeCommitments.filter((c) => c.target_date).map((c) => ({
