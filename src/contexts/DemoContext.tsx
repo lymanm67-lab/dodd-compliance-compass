@@ -60,6 +60,32 @@ interface DemoContextType {
   demoData: DemoData;
 }
 
+// Additional demo data for certifications page
+export const demoCertificationTypes = [
+  { id: "cert-type-1", name: "First Aid/CPR", description: "American Red Cross First Aid and CPR certification", validity_months: 24, is_required: true },
+  { id: "cert-type-2", name: "Medication Administration", description: "DODD approved medication administration course", validity_months: 12, is_required: true },
+  { id: "cert-type-3", name: "DSP Core Competency", description: "Direct Support Professional core competency training", validity_months: 12, is_required: true },
+  { id: "cert-type-4", name: "Background Check (BCI/FBI)", description: "Bureau of Criminal Investigation background check", validity_months: 60, is_required: true },
+  { id: "cert-type-5", name: "Rights & Dignity", description: "Individual rights and dignity training", validity_months: 12, is_required: true },
+  { id: "cert-type-6", name: "Driver Safety", description: "Defensive driving and transportation safety", validity_months: 36, is_required: false },
+];
+
+export const demoStaffCertifications = [
+  { id: "sc-1", staff_id: "staff-1", certification_type_id: "cert-type-1", issue_date: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-2", staff_id: "staff-1", certification_type_id: "cert-type-2", issue_date: new Date(Date.now() - 300 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 65 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-3", staff_id: "staff-1", certification_type_id: "cert-type-3", issue_date: new Date(Date.now() - 200 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 165 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-4", staff_id: "staff-2", certification_type_id: "cert-type-1", issue_date: new Date(Date.now() - 700 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-5", staff_id: "staff-2", certification_type_id: "cert-type-3", issue_date: new Date(Date.now() - 100 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 265 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-6", staff_id: "staff-3", certification_type_id: "cert-type-1", issue_date: new Date(Date.now() - 500 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 230 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-7", staff_id: "staff-3", certification_type_id: "cert-type-2", issue_date: new Date(Date.now() - 320 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-8", staff_id: "staff-3", certification_type_id: "cert-type-3", issue_date: new Date(Date.now() - 50 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 315 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-9", staff_id: "staff-4", certification_type_id: "cert-type-1", issue_date: new Date(Date.now() - 400 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] }, // Expired!
+  { id: "sc-10", staff_id: "staff-5", certification_type_id: "cert-type-1", issue_date: new Date(Date.now() - 600 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 130 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-11", staff_id: "staff-5", certification_type_id: "cert-type-2", issue_date: new Date(Date.now() - 250 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 115 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-12", staff_id: "staff-5", certification_type_id: "cert-type-3", issue_date: new Date(Date.now() - 150 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 215 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { id: "sc-13", staff_id: "staff-5", certification_type_id: "cert-type-6", issue_date: new Date(Date.now() - 200 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], expiration_date: new Date(Date.now() + 880 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+];
+
 const demoData: DemoData = {
   commitments: [
     {

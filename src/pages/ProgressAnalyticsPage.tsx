@@ -4,6 +4,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDemo } from "@/contexts/DemoContext";
+import { 
+  demoSitePrepChecklist, 
+  demoTrainingMatrix, 
+  demoMindsetJournalEntries, 
+  demoStaffOnboarding, 
+  demoComplianceLogs 
+} from "@/lib/demoDataSeeder";
 import { format, subDays, isAfter, isBefore, differenceInDays } from "date-fns";
 import {
   LineChart,
@@ -40,12 +48,21 @@ import {
 const COLORS = ["hsl(142, 70%, 45%)", "hsl(43, 96%, 56%)", "hsl(0, 72%, 51%)", "hsl(220, 60%, 20%)"];
 
 export default function ProgressAnalyticsPage() {
+  const { isDemoMode } = useDemo();
+  
   // Load data from localStorage
-  const [sitePrepData] = useLocalStorage<any[]>("sitePrep-checklist", []);
-  const [trainingData] = useLocalStorage<any[]>("training-matrix", []);
-  const [journalEntries] = useLocalStorage<any[]>("mindset-journal-entries", []);
-  const [onboardingData] = useLocalStorage<any[]>("staff-onboarding", []);
-  const [logEntries] = useLocalStorage<any[]>("compliance-logs", []);
+  const [storedSitePrepData] = useLocalStorage<any[]>("sitePrep-checklist", []);
+  const [storedTrainingData] = useLocalStorage<any[]>("training-matrix", []);
+  const [storedJournalEntries] = useLocalStorage<any[]>("mindset-journal-entries", []);
+  const [storedOnboardingData] = useLocalStorage<any[]>("staff-onboarding", []);
+  const [storedLogEntries] = useLocalStorage<any[]>("compliance-logs", []);
+  
+  // Use demo data when demo mode is active and no stored data
+  const sitePrepData = isDemoMode && storedSitePrepData.length === 0 ? demoSitePrepChecklist : storedSitePrepData;
+  const trainingData = isDemoMode && storedTrainingData.length === 0 ? demoTrainingMatrix : storedTrainingData;
+  const journalEntries = isDemoMode && storedJournalEntries.length === 0 ? demoMindsetJournalEntries : storedJournalEntries;
+  const onboardingData = isDemoMode && storedOnboardingData.length === 0 ? demoStaffOnboarding : storedOnboardingData;
+  const logEntries = isDemoMode && storedLogEntries.length === 0 ? demoComplianceLogs : storedLogEntries;
 
   // Calculate metrics
   const metrics = useMemo(() => {
