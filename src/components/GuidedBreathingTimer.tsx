@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Play, Pause, RotateCcw, Volume2, VolumeX, Brain, Wind, CheckCircle2, Mic } from "lucide-react";
 import { cn } from "@/lib/utils";
+import confetti from "canvas-confetti";
 
 interface GuidedBreathingTimerProps {
   className?: string;
@@ -134,6 +135,29 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
               speakPhase("complete");
               playTone(523, 500);
               setIsRunning(false);
+              // Celebration confetti
+              confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#22c55e', '#3b82f6', '#a855f7', '#f59e0b']
+              });
+              setTimeout(() => {
+                confetti({
+                  particleCount: 50,
+                  angle: 60,
+                  spread: 55,
+                  origin: { x: 0 },
+                  colors: ['#22c55e', '#3b82f6', '#a855f7']
+                });
+                confetti({
+                  particleCount: 50,
+                  angle: 120,
+                  spread: 55,
+                  origin: { x: 1 },
+                  colors: ['#22c55e', '#3b82f6', '#a855f7']
+                });
+              }, 250);
             } else {
               setCurrentPhase("inhale");
               playTone(349, 200);
