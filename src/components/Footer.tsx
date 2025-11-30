@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import { Shield } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-card mt-auto">
       <div className="container px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
@@ -19,7 +20,7 @@ export function Footer() {
               Helping Ohio DODD agencies stay audit-ready without the guesswork.
             </p>
             <p className="text-xs text-accent font-medium">
-              We <span className="font-bold">SERVE</span> — Stewardship • Excellence • Respect • Vision • Empowerment
+              We <span className="font-bold">SERVE™</span> — Stewardship • Excellence • Respect • Vision • Empowerment
             </p>
           </div>
 
@@ -86,7 +87,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-accent transition-colors"
                 >
-                  SCALE Effect Blueprint
+                  SCALE Effect™ Blueprint
                 </a>
               </li>
               <li>
@@ -111,15 +112,71 @@ export function Footer() {
               </li>
             </ul>
           </div>
+
+          {/* Proprietary Technology */}
+          <div>
+            <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+              <Shield className="h-4 w-4 text-primary" />
+              Proprietary Technology
+            </h4>
+            <ul className="space-y-2 text-xs text-muted-foreground">
+              <li className="flex items-center gap-1">
+                <span className="text-primary">•</span> I CAN'T™ Barrier Assessment
+              </li>
+              <li className="flex items-center gap-1">
+                <span className="text-primary">•</span> I WILL™ Action Framework
+              </li>
+              <li className="flex items-center gap-1">
+                <span className="text-primary">•</span> Bridge to Action™ Methodology
+              </li>
+              <li className="flex items-center gap-1">
+                <span className="text-primary">•</span> SCALE Effect™ Blueprint
+              </li>
+              <li className="flex items-center gap-1">
+                <span className="text-primary">•</span> SERVE™ Values Framework
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="border-t border-border mt-8 pt-8 text-center">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Compliance Compass App. All rights reserved.
-          </p>
-          <p className="text-xs text-muted-foreground mt-2">
-            Created by Focused Driven Compliance Advisors, LLC
-          </p>
+        {/* Legal Section */}
+        <div className="border-t border-border mt-8 pt-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-4">
+            <div className="text-center md:text-left">
+              <p className="text-sm text-foreground font-medium">
+                Compliance Compass App™
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Created by Focused Driven Compliance Advisors, LLC
+              </p>
+            </div>
+            <div className="flex items-center gap-4 text-xs text-muted-foreground">
+              <Link to="/terms" className="hover:text-accent transition-colors">
+                Terms of Use
+              </Link>
+              <span>•</span>
+              <Link to="/privacy" className="hover:text-accent transition-colors">
+                Privacy Policy
+              </Link>
+              <span>•</span>
+              <Link to="/disclaimer" className="hover:text-accent transition-colors">
+                Disclaimer
+              </Link>
+            </div>
+          </div>
+          
+          {/* Copyright & Trademark Notice */}
+          <div className="text-center space-y-2">
+            <p className="text-sm text-muted-foreground">
+              © {new Date().getFullYear()} Focused Driven Compliance Advisors, LLC. All rights reserved.
+            </p>
+            <p className="text-[10px] text-muted-foreground/70 max-w-3xl mx-auto leading-relaxed">
+              Compliance Compass App™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks 
+              of Focused Driven Compliance Advisors, LLC. This application contains proprietary methodologies and 
+              intellectual property protected under applicable laws. Unauthorized reproduction, distribution, or use 
+              is strictly prohibited.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

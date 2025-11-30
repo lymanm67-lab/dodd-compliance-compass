@@ -36,6 +36,9 @@ import AdminPage from "./pages/AdminPage";
 import AdminAuth from "./pages/AdminAuth";
 import ResetPassword from "./pages/ResetPassword";
 
+// Legal pages
+import { TermsPage, PrivacyPage, DisclaimerPage } from "./pages/LegalPages";
+
 // Legacy/Other pages
 import HomePage from "./pages/HomePage";
 import SnapshotPage from "./pages/SnapshotPage";
@@ -169,6 +172,11 @@ const App = () => (
               <Route path="/case-study/:id" element={<CaseStudyPage />} />
               <Route path="/user-guide" element={<UserGuidePage />} />
               <Route path="/consultation" element={<ConsultationPage />} />
+              
+              {/* Legal pages */}
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/disclaimer" element={<DisclaimerPage />} />
               
               {/* Legacy redirects for backwards compatibility */}
               <Route path="/dashboard" element={<Navigate to="/" replace />} />

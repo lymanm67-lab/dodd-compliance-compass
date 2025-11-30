@@ -169,7 +169,7 @@ const leadershipAffirmations = [
 
 // I CAN'T Framework - Identifying Barriers to Action
 const icantFramework = {
-  title: "I CAN'T Barrier Assessment",
+  title: "I CAN'T™ Barrier Assessment",
   description: "Identify the hidden barriers that hold you back from taking action. These are the negative forces to overcome.",
   steps: [
     {
@@ -212,7 +212,7 @@ const icantFramework = {
 
 // I WILL Framework - Action-Oriented Leadership
 const iwillFramework = {
-  title: "I WILL Action Framework",
+  title: "I WILL™ Action Framework",
   description: "Turn intentions into committed actions for leadership excellence",
   steps: [
     {
