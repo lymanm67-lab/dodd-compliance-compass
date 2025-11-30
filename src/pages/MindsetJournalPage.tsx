@@ -7,12 +7,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Switch } from "@/components/ui/switch";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { toast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoMindsetJournalEntries } from "@/lib/demoDataSeeder";
+import { JournalGuidedTour, useJournalTour } from "@/components/JournalGuidedTour";
 import {
   BookOpen,
   Plus,
@@ -29,6 +31,9 @@ import {
   Mic,
   Save,
   Sparkles,
+  FlaskConical,
+  HelpCircle,
+  Play,
 } from "lucide-react";
 
 interface JournalEntry {
@@ -66,7 +71,8 @@ export default function MindsetJournalPage() {
   const [showForm, setShowForm] = useState(false);
   const [activeField, setActiveField] = useState<string | null>(null);
   const [showDemoGlow, setShowDemoGlow] = useState(false);
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
+  const { showTour, setShowTour, startTour, hasCompletedTour } = useJournalTour();
   
   const [formData, setFormData] = useState({
     icantReflection: "",
@@ -82,7 +88,6 @@ export default function MindsetJournalPage() {
   useEffect(() => {
     if (isDemoMode) {
       // Check if demo data needs to be loaded
-      const hasEntries = entries.length > 0;
       const hasDemoEntries = entries.some(e => e.id.startsWith("mj-"));
       
       if (!hasDemoEntries) {
@@ -98,6 +103,25 @@ export default function MindsetJournalPage() {
       }
     }
   }, [isDemoMode]);
+
+  // Show tour for first-time users
+  useEffect(() => {
+    if (!hasCompletedTour() && entries.length === 0 && !isDemoMode) {
+      // Delay a bit to let page render
+      const timer = setTimeout(() => setShowTour(true), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const handleDemoToggle = (enabled: boolean) => {
+    if (enabled) {
+      enableDemoMode();
+    } else {
+      // Clear demo entries when disabling
+      setEntries(prev => prev.filter(e => !e.id.startsWith("mj-")));
+      disableDemoMode();
+    }
+  };
 
   const handleVoiceTranscript = (text: string) => {
     if (activeField) {
@@ -193,20 +217,59 @@ export default function MindsetJournalPage() {
 
   return (
     <Layout>
+      {/* Guided Tour */}
+      <JournalGuidedTour 
+        open={showTour} 
+        onOpenChange={setShowTour}
+        onComplete={() => setShowForm(true)}
+      />
+
       <div className={`container mx-auto px-4 py-8 max-w-4xl transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
-        {/* Demo Mode Indicator */}
-        {isDemoMode && (
-          <div className={`mb-4 p-3 rounded-lg border flex items-center gap-2 transition-all duration-500 ${
-            showDemoGlow 
-              ? 'bg-gold/20 border-gold shadow-[0_0_30px_rgba(var(--gold-rgb),0.4)] animate-pulse' 
+        {/* Demo Mode Indicator with Controls */}
+        <div className={`mb-4 p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 ${
+          isDemoMode 
+            ? showDemoGlow 
+              ? 'bg-gold/20 border-gold shadow-[0_0_30px_hsl(var(--gold-400)/0.4)] animate-pulse' 
               : 'bg-gold/10 border-gold/30'
-          }`}>
-            <Sparkles className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
-            <span className="text-sm font-medium text-gold">
-              {showDemoGlow ? 'Loading demo data...' : 'Demo Mode Active - Sample journal entries loaded'}
-            </span>
+            : 'bg-muted/30 border-border'
+        }`}>
+          <div className="flex items-center gap-2">
+            {isDemoMode ? (
+              <>
+                <Sparkles className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
+                <span className="text-sm font-medium text-gold">
+                  {showDemoGlow ? 'Loading demo data...' : 'Demo Mode Active - Sample entries loaded'}
+                </span>
+              </>
+            ) : (
+              <>
+                <FlaskConical className="h-5 w-5 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">
+                  Enable demo mode to see sample journal entries
+                </span>
+              </>
+            )}
           </div>
-        )}
+          <div className="flex items-center gap-3">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={startTour}
+              className="gap-1 text-xs"
+            >
+              <Play className="h-3 w-3" />
+              How It Works
+            </Button>
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground">Demo</span>
+              <Switch 
+                checked={isDemoMode} 
+                onCheckedChange={handleDemoToggle}
+                className="data-[state=checked]:bg-gold"
+              />
+            </div>
+          </div>
+        </div>
 
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">

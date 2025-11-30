@@ -80,6 +80,7 @@ export default function DashboardPage() {
   const [results, setResults] = useState<ResultsMap | null>(null);
   const [snapshotDate, setSnapshotDate] = useState<string | null>(null);
   const [isShowingDemoData, setIsShowingDemoData] = useState(false);
+  const [showDemoGlow, setShowDemoGlow] = useState(false);
   const { showTour, startTour, endTour } = useFeatureTour();
   const { isDemoMode } = useDemo();
   const { settings } = useDemoSettings();
@@ -94,6 +95,10 @@ export default function DashboardPage() {
     } else if (isDemoMode && settings.showSnapshot) {
       setResults(demoSnapshotResults as ResultsMap);
       setIsShowingDemoData(true);
+      // Show glow effect
+      setShowDemoGlow(true);
+      const timer = setTimeout(() => setShowDemoGlow(false), 3000);
+      return () => clearTimeout(timer);
     }
     if (savedDate) {
       setSnapshotDate(savedDate);
@@ -294,6 +299,7 @@ export default function DashboardPage() {
               show={true} 
               label="Viewing sample snapshot results" 
               className="mb-6"
+              showGlow={showDemoGlow}
             />
           )}
           
