@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { ScrollAnimation, StaggerContainer, HoverScale } from "@/components/ScrollAnimation";
+import { BillableServicesSection } from "@/components/BillableServicesSection";
 import { 
   Shield, 
   Bell, 
@@ -240,18 +241,12 @@ export function ComparisonSection() {
                 ))}
               </div>
               
-              <div className="mt-6 p-4 rounded-lg bg-accent/5 border border-accent/20">
-                <p className="text-sm text-muted-foreground text-center">
-                  <strong className="text-foreground">Not sure what you can bill for?</strong> Our compliance advisors 
-                  can help you identify billable services you may be missing.{" "}
-                  <a href="#contact" className="text-accent hover:underline font-medium">
-                    Schedule a consultation →
-                  </a>
-                </p>
-              </div>
             </CardContent>
           </Card>
         </ScrollAnimation>
+
+        {/* DODD Billable Services Guide */}
+        <BillableServicesSection />
       </div>
     </section>
   );
