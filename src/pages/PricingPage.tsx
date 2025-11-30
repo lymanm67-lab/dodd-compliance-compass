@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { PricingSection } from "@/components/PricingSection";
 import { PricingCalculator } from "@/components/PricingCalculator";
 import { ContactSection } from "@/components/ContactSection";
+import { ComparisonSection } from "@/components/ComparisonSection";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
 
@@ -21,6 +22,7 @@ export default function PricingPage() {
       <FAQSchema faqs={pricingFAQs} />
       
       <main className="flex-grow">
+        <ComparisonSection />
         <PricingSection />
         
         {/* Pricing Calculator Section */}
