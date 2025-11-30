@@ -25,9 +25,15 @@ import {
   ChevronUp,
   ExternalLink,
   Play,
-  Video
+  Video,
+  Sparkles,
+  Zap,
+  MapPin
 } from "lucide-react";
 import { toast } from "sonner";
+import { DemoQuickTour, StartQuickTourButton } from "@/components/DemoQuickTour";
+import { StartFeatureTourButton } from "@/components/DemoFeatureTour";
+import { useDemo } from "@/contexts/DemoContext";
 
 // Import mockup images
 import dashboardMockup from "@/assets/guide/dashboard-mockup.png";
@@ -220,6 +226,8 @@ const additionalFeatures = [
 
 export default function UserGuidePage() {
   const [expandedSections, setExpandedSections] = useState<string[]>(guideSections.map(s => s.id));
+  const [showQuickTour, setShowQuickTour] = useState(false);
+  const { isDemoMode, enableDemoMode } = useDemo();
 
   const toggleSection = (id: string) => {
     setExpandedSections(prev => 
@@ -231,6 +239,13 @@ export default function UserGuidePage() {
 
   const expandAll = () => setExpandedSections(guideSections.map(s => s.id));
   const collapseAll = () => setExpandedSections([]);
+
+  const handleStartDemoTour = () => {
+    if (!isDemoMode) {
+      enableDemoMode();
+    }
+    setShowQuickTour(true);
+  };
 
   const generatePDFContent = () => {
     return `
@@ -584,6 +599,55 @@ export default function UserGuidePage() {
           </p>
         </div>
 
+        {/* Prominent Demo Tour CTA */}
+        <Card className="mb-8 border-2 border-primary/30 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 overflow-hidden relative">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent/5 rounded-full translate-y-1/2 -translate-x-1/2" />
+          <CardContent className="py-8 relative">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex items-start gap-4 flex-1">
+                <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-primary text-primary-foreground shrink-0">
+                  <Sparkles className="h-8 w-8" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <h3 className="font-bold text-xl">New Here? Take the Interactive Demo Tour!</h3>
+                    <Badge className="bg-accent text-accent-foreground">Recommended</Badge>
+                  </div>
+                  <p className="text-muted-foreground mb-3">
+                    Explore all features with sample data in just 5 minutes. See how the Compliance Hub can transform your workflow.
+                  </p>
+                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      <Zap className="h-4 w-4 text-primary" />
+                      12 features highlighted
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <MapPin className="h-4 w-4 text-primary" />
+                      Step-by-step navigation
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Play className="h-4 w-4 text-primary" />
+                      ~5 min to complete
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                <Button 
+                  size="lg" 
+                  onClick={handleStartDemoTour}
+                  className="gap-2 text-base px-6"
+                >
+                  <Play className="h-5 w-5" />
+                  Start Quick Tour
+                </Button>
+                <StartFeatureTourButton className="h-11" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Export Actions */}
         <Card className="mb-8">
           <CardContent className="pt-6">
@@ -814,6 +878,14 @@ export default function UserGuidePage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Demo Quick Tour */}
+      {showQuickTour && (
+        <DemoQuickTour 
+          onComplete={() => setShowQuickTour(false)}
+          onClose={() => setShowQuickTour(false)}
+        />
+      )}
     </Layout>
   );
 }
