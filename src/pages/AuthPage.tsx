@@ -15,6 +15,8 @@ import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
+import { PasswordStrengthMeter } from "@/components/PasswordStrengthMeter";
+import confetti from "canvas-confetti";
 export default function AuthPage() {
   const navigate = useNavigate();
   const { user, signIn, signUp, resetPassword, loading } = useAuth();
@@ -189,13 +191,39 @@ export default function AuthPage() {
         // Don't fail signup if notification fails
       }
 
+      // Trigger celebration confetti
+      const duration = 3000;
+      const end = Date.now() + duration;
+      
+      const runConfetti = () => {
+        confetti({
+          particleCount: 3,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0, y: 0.7 },
+          colors: ['#C5A028', '#3B82F6', '#22C55E']
+        });
+        confetti({
+          particleCount: 3,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1, y: 0.7 },
+          colors: ['#C5A028', '#3B82F6', '#22C55E']
+        });
+        
+        if (Date.now() < end) {
+          requestAnimationFrame(runConfetti);
+        }
+      };
+      runConfetti();
+
       // Show verification pending state
       setPendingEmail(signupEmail);
       setVerificationPending(true);
       
       toast({
-        title: "Check Your Email",
-        description: "We've sent a verification link to your email address.",
+        title: "🎉 Welcome to the Family!",
+        description: "Check your email for a verification link.",
       });
     } catch (error: any) {
       console.error("Signup error:", error);
@@ -752,6 +780,7 @@ export default function AuthPage() {
                             )}
                           </Button>
                         </div>
+                        <PasswordStrengthMeter password={signupPassword} />
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="signup-confirm">Confirm Password *</Label>
