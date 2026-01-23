@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, ReactNode, useCallback 
 import { seedDemoData, clearDemoData, isDemoDataSeeded } from "@/lib/demoDataSeeder";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { DemoLoadingSkeleton } from "@/components/DemoLoadingSkeleton";
 
 interface DemoData {
   commitments: {
@@ -797,6 +798,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 
   return (
     <DemoContext.Provider value={{ isDemoMode, demoLoading, toggleDemoMode, enableDemoMode, disableDemoMode, demoData, refreshDemoData }}>
+      {demoLoading && <DemoLoadingSkeleton />}
       {children}
     </DemoContext.Provider>
   );

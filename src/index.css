@@ -93,9 +93,9 @@
     --gold-400: 43 90% 50%;
     --gold-500: 43 92% 42%;
 
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(225 73% 45%) 0%, hsl(225 78% 32%) 100%);
-    --gradient-dark: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(220 18% 15%) 100%);
+    /* Gradients - Dark Navy Hero */
+    --gradient-hero: linear-gradient(135deg, hsl(220 50% 8%) 0%, hsl(220 40% 12%) 50%, hsl(225 60% 18%) 100%);
+    --gradient-dark: linear-gradient(135deg, hsl(220 50% 6%) 0%, hsl(220 40% 10%) 100%);
     --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 14% 98%) 100%);
 
     /* Shadows */
