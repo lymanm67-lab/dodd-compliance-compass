@@ -16,6 +16,9 @@ export function Footer() {
                 className="h-14 w-auto object-contain"
               />
             </div>
+            <p className="text-sm font-semibold text-foreground mb-1">
+              Focused Driven Compliance Compass App™
+            </p>
             <p className="text-sm text-muted-foreground leading-relaxed mb-3">
               Helping Ohio DODD agencies stay audit-ready without the guesswork.
             </p>
