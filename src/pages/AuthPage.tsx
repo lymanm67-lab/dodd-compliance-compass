@@ -363,40 +363,40 @@ export default function AuthPage() {
       </div>
 
       {/* Header */}
-      <header className="relative z-10 p-4 md:p-6 flex items-center justify-between">
+      <header className="relative z-10 p-3 sm:p-4 md:p-6 flex items-center justify-between">
         <Link 
           to="/" 
-          className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors group"
+          className="inline-flex items-center gap-1.5 sm:gap-2 text-white/60 hover:text-white transition-colors group"
         >
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          <span className="hidden sm:inline">Back to Home</span>
+          <span className="hidden sm:inline text-sm">Back to Home</span>
         </Link>
-        <div className="flex items-center gap-2">
-          <Link to="/">
-            <Button variant="ghost" size="sm" className="text-white/60 hover:text-white hover:bg-white/10">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Link to="/" className="hidden sm:block">
+            <Button variant="ghost" size="sm" className="text-white/60 hover:text-white hover:bg-white/10 text-xs sm:text-sm">
               Home
             </Button>
           </Link>
-          <Link to="/snapshot">
-            <Button variant="ghost" size="sm" className="text-white/60 hover:text-white hover:bg-white/10">
+          <Link to="/snapshot" className="hidden xs:block">
+            <Button variant="ghost" size="sm" className="text-white/60 hover:text-white hover:bg-white/10 text-xs sm:text-sm">
               Free Snapshot
             </Button>
           </Link>
           <Link to="/pricing">
-            <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-              View Pricing
+            <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground text-xs sm:text-sm px-3 sm:px-4">
+              Pricing
             </Button>
           </Link>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="relative z-10 flex-1 flex items-center justify-center p-4 md:p-8">
-        <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-6 md:p-8">
+        <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           
-          {/* Left side - Branding & Benefits */}
+          {/* Left side - Branding & Benefits (visible on tablet and desktop) */}
           <motion.div 
-            className="hidden lg:block"
+            className="hidden md:block"
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
@@ -410,59 +410,59 @@ export default function AuthPage() {
               <img 
                 src={fdcLogo} 
                 alt="Focused Driven Compliance" 
-                className="h-16 w-auto object-contain mb-10"
+                className="h-12 lg:h-16 w-auto object-contain mb-6 lg:mb-10"
               />
             </motion.div>
             
             {/* Main headline */}
-            <h1 className="text-4xl xl:text-5xl font-display font-bold text-white mb-6 leading-tight">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-display font-bold text-white mb-4 lg:mb-6 leading-tight">
               Transform Your
-              <span className="block bg-gradient-to-r from-accent via-yellow-400 to-accent bg-clip-text text-transparent mt-2">
+              <span className="block bg-gradient-to-r from-accent via-yellow-400 to-accent bg-clip-text text-transparent mt-1 lg:mt-2">
                 Compliance Game
               </span>
             </h1>
             
-            <p className="text-white/60 text-lg mb-10 leading-relaxed max-w-md">
+            <p className="text-white/60 text-sm lg:text-lg mb-6 lg:mb-10 leading-relaxed max-w-md">
               Join 500+ Ohio DODD agencies who've eliminated audit stress and saved 10+ hours every week.
             </p>
             
             {/* Benefits grid */}
-            <div className="grid grid-cols-2 gap-4 mb-10">
+            <div className="grid grid-cols-2 gap-3 lg:gap-4 mb-6 lg:mb-10">
               {benefits.map((benefit, idx) => (
                 <motion.div 
                   key={idx}
-                  className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors"
+                  className="p-3 lg:p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 + idx * 0.1 }}
                 >
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center mb-3">
-                    <benefit.icon className="w-5 h-5 text-accent" />
+                  <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-lg bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center mb-2 lg:mb-3">
+                    <benefit.icon className="w-4 h-4 lg:w-5 lg:h-5 text-accent" />
                   </div>
-                  <h3 className="text-white font-semibold text-sm mb-1">{benefit.text}</h3>
-                  <p className="text-white/50 text-xs">{benefit.description}</p>
+                  <h3 className="text-white font-semibold text-xs lg:text-sm mb-0.5 lg:mb-1">{benefit.text}</h3>
+                  <p className="text-white/50 text-[10px] lg:text-xs">{benefit.description}</p>
                 </motion.div>
               ))}
             </div>
 
             {/* Stats row */}
             <motion.div 
-              className="flex items-center gap-8"
+              className="flex items-center gap-4 lg:gap-8"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
             >
               {stats.map((stat, idx) => (
                 <div key={idx} className="text-center">
-                  <div className="text-2xl font-bold text-white">{stat.value}</div>
-                  <div className="text-xs text-white/50">{stat.label}</div>
+                  <div className="text-lg lg:text-2xl font-bold text-white">{stat.value}</div>
+                  <div className="text-[10px] lg:text-xs text-white/50">{stat.label}</div>
                 </div>
               ))}
             </motion.div>
 
-            {/* Trust badge */}
+            {/* Trust badge - hide on tablet, show on desktop */}
             <motion.div 
-              className="mt-10 flex items-center gap-3"
+              className="mt-6 lg:mt-10 hidden lg:flex items-center gap-3"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
@@ -490,17 +490,27 @@ export default function AuthPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            {/* Mobile logo */}
-            <div className="lg:hidden text-center mb-8">
+            {/* Mobile-only branding section */}
+            <div className="md:hidden text-center mb-6">
               <img 
                 src={fdcLogo} 
                 alt="Focused Driven Compliance" 
-                className="h-14 w-auto mx-auto object-contain mb-4"
+                className="h-12 w-auto mx-auto object-contain mb-3"
               />
-              <h2 className="text-2xl font-display font-bold text-white">
+              <h2 className="text-xl font-display font-bold text-white">
                 Welcome Back
               </h2>
               <p className="text-white/60 text-sm mt-1">Sign in to continue your compliance journey</p>
+              
+              {/* Mobile stats row */}
+              <div className="flex justify-center items-center gap-6 mt-4 mb-2">
+                {stats.map((stat, idx) => (
+                  <div key={idx} className="text-center">
+                    <div className="text-lg font-bold text-white">{stat.value}</div>
+                    <div className="text-[10px] text-white/50">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <Card className="border-white/10 bg-[#0f1f35]/90 backdrop-blur-xl shadow-2xl shadow-black/20">
