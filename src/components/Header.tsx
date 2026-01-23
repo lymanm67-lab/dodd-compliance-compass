@@ -70,12 +70,16 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="container flex h-16 items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link to="/" className="flex items-center gap-3 group">
           <img 
             src={fdcLogo} 
             alt="Focused Driven Compliance" 
             className="h-12 w-auto object-contain"
           />
+          <div className="hidden sm:flex flex-col">
+            <span className="text-sm font-semibold text-foreground leading-tight">Focused Driven</span>
+            <span className="text-xs font-medium text-primary leading-tight">Compliance Compass App™</span>
+          </div>
         </Link>
 
         {/* Desktop Navigation */}
