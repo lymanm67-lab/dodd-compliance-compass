@@ -76,6 +76,7 @@ import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import DODDChangesPage from "./pages/DODDChangesPage";
 import AgencyStartupPage from "./pages/AgencyStartupPage";
 import BillableServicesPage from "./pages/BillableServicesPage";
+import HowItWorksPage from "./pages/HowItWorksPage";
 
 const queryClient = new QueryClient();
 
@@ -186,6 +187,7 @@ const App = () => (
               <Route path="/case-study/:id" element={<CaseStudyPage />} />
               <Route path="/user-guide" element={<UserGuidePage />} />
               <Route path="/consultation" element={<ConsultationPage />} />
+              <Route path="/how-it-works" element={<HowItWorksPage />} />
               
               {/* Legal pages */}
               <Route path="/terms" element={<TermsPage />} />
