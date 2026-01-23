@@ -142,6 +142,13 @@ export default function Index() {
                 </Badge>
               </motion.div>
               
+              {/* App Name */}
+              <motion.div variants={itemVariants} className="mb-4">
+                <h2 className="text-lg md:text-xl font-semibold text-accent tracking-wide">
+                  Focused Driven Compliance Compass App™
+                </h2>
+              </motion.div>
+              
               {/* Main Headline */}
               <motion.h1 
                 variants={itemVariants}
