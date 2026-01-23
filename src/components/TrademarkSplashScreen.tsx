@@ -9,9 +9,16 @@ interface TrademarkSplashScreenProps {
   duration?: number;
 }
 
-export function TrademarkSplashScreen({ onComplete, duration = 3000 }: TrademarkSplashScreenProps) {
+export function TrademarkSplashScreen({ onComplete, duration = 1500 }: TrademarkSplashScreenProps) {
   const [isVisible, setIsVisible] = useState(true);
   const [hasShown, setHasShown] = useState(false);
+
+  const dismissSplash = () => {
+    setIsVisible(false);
+    sessionStorage.setItem("splashShown", "true");
+    setHasShown(true);
+    onComplete?.();
+  };
 
   useEffect(() => {
     // Check if splash has been shown this session
@@ -23,13 +30,7 @@ export function TrademarkSplashScreen({ onComplete, duration = 3000 }: Trademark
       return;
     }
 
-    const timer = setTimeout(() => {
-      setIsVisible(false);
-      sessionStorage.setItem("splashShown", "true");
-      setHasShown(true);
-      onComplete?.();
-    }, duration);
-
+    const timer = setTimeout(dismissSplash, duration);
     return () => clearTimeout(timer);
   }, [duration, onComplete]);
 
@@ -41,8 +42,9 @@ export function TrademarkSplashScreen({ onComplete, duration = 3000 }: Trademark
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-br from-primary via-primary/95 to-primary/90"
+          transition={{ duration: 0.3 }}
+          onClick={dismissSplash}
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-br from-primary via-primary/95 to-primary/90 cursor-pointer"
         >
           <div className="text-center p-8 max-w-2xl">
             {/* Logo Animation */}
@@ -60,7 +62,7 @@ export function TrademarkSplashScreen({ onComplete, duration = 3000 }: Trademark
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 0.3 }}
-                  className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center"
+                  className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-accent flex items-center justify-center"
                 >
                   <Award className="w-5 h-5 text-white" />
                 </motion.div>
@@ -81,10 +83,10 @@ export function TrademarkSplashScreen({ onComplete, duration = 3000 }: Trademark
             <motion.div
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="mb-8"
+              transition={{ delay: 0.2 }}
+              className="mb-6"
             >
-              <span className="text-xl text-amber-300 font-semibold">
+              <span className="text-xl text-accent font-semibold">
                 {PDF_BRANDING.appName}
               </span>
             </motion.div>
@@ -96,8 +98,8 @@ export function TrademarkSplashScreen({ onComplete, duration = 3000 }: Trademark
               transition={{ delay: 0.4 }}
               className="flex items-center justify-center gap-2 mb-6"
             >
-              <Shield className="w-5 h-5 text-amber-400" />
-              <span className="text-sm text-white/80">Protected Intellectual Property</span>
+              <Shield className="w-5 h-5 text-accent" />
+              <span className="text-sm text-primary-foreground/80">Protected Intellectual Property</span>
             </motion.div>
 
             {/* Trademark List */}
@@ -112,8 +114,8 @@ export function TrademarkSplashScreen({ onComplete, duration = 3000 }: Trademark
                   key={framework}
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  transition={{ delay: 0.6 + index * 0.1 }}
-                  className="px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-xs text-white/90"
+                  transition={{ delay: 0.4 + index * 0.05 }}
+                  className="px-3 py-2 rounded-lg bg-primary-foreground/10 border border-primary-foreground/20 text-xs text-primary-foreground/90"
                 >
                   {framework.replace(" Framework", "").replace(" Methodology", "").replace(" Blueprint", "")}
                 </motion.div>
@@ -124,8 +126,8 @@ export function TrademarkSplashScreen({ onComplete, duration = 3000 }: Trademark
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
-              className="text-xs text-white/60 max-w-md mx-auto leading-relaxed"
+              transition={{ delay: 0.6 }}
+              className="text-xs text-primary-foreground/60 max-w-md mx-auto leading-relaxed"
             >
               {PDF_BRANDING.trademarkNotice}
             </motion.p>
@@ -134,18 +136,28 @@ export function TrademarkSplashScreen({ onComplete, duration = 3000 }: Trademark
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.9 }}
-              className="text-xs text-white/40 mt-4"
+              transition={{ delay: 0.7 }}
+              className="text-xs text-primary-foreground/40 mt-4"
             >
               {PDF_BRANDING.copyrightNotice}
+            </motion.p>
+
+            {/* Click to skip hint */}
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="text-xs text-primary-foreground/50 mt-6"
+            >
+              Click anywhere to continue
             </motion.p>
 
             {/* Loading indicator */}
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: "100%" }}
-              transition={{ duration: duration / 1000 - 0.5, ease: "linear" }}
-              className="h-1 bg-amber-400/50 rounded-full mt-8 max-w-xs mx-auto"
+              transition={{ duration: duration / 1000 - 0.3, ease: "linear" }}
+              className="h-1 bg-accent/50 rounded-full mt-4 max-w-xs mx-auto"
             />
           </div>
         </motion.div>
