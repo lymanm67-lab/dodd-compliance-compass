@@ -445,6 +445,11 @@ export default function AuthPage() {
               />
             </motion.div>
             
+            {/* App Name */}
+            <p className="text-sm lg:text-base font-semibold text-accent tracking-wide mb-3">
+              Focused Driven Compliance Compass App™
+            </p>
+            
             {/* Main headline */}
             <h1 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-display font-bold text-white mb-4 lg:mb-6 leading-tight">
               Transform Your

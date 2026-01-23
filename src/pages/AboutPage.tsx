@@ -41,6 +41,9 @@ export default function AboutPage() {
         {/* Hero */}
         <section className="bg-gradient-hero text-primary-foreground py-16 px-4">
           <div className="container mx-auto max-w-4xl text-center">
+            <p className="text-lg md:text-xl font-semibold text-accent tracking-wide mb-4">
+              Focused Driven Compliance Compass App™
+            </p>
             <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
               About Focused Driven Compliance
             </h1>
