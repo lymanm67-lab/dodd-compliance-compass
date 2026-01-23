@@ -22,6 +22,7 @@ import {
   Rocket,
   Building2,
   Bell,
+  Home,
   type LucideIcon,
 } from "lucide-react";
 
@@ -40,15 +41,16 @@ export interface NavCategory {
 
 export const navCategories: NavCategory[] = [
   {
-    // Entry point - Get Started first for new users
+    // Home/Landing page - first for easy navigation
+    label: "Home",
+    href: "/",
+    icon: Home,
+  },
+  {
+    // Entry point - Get Started for new users
     label: "Get Started",
     href: "/snapshot",
     icon: Rocket,
-  },
-  {
-    label: "Home",
-    href: "/",
-    icon: LayoutDashboard,
   },
   {
     // Step 1-3: Assessment → Preparation → Execution
