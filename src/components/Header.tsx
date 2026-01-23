@@ -21,6 +21,7 @@ import { useDemo } from "@/contexts/DemoContext";
 import { useSubscription, SUBSCRIPTION_TIERS, SubscriptionTier } from "@/hooks/useSubscription";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
+import { UpgradeButton } from "@/components/UpgradeHoverCard";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -180,42 +181,8 @@ export function Header() {
                 {tier.charAt(0).toUpperCase() + tier.slice(1)}
               </Badge>
               
-              {/* Dynamic Upgrade Button */}
-              {isMaxTier ? (
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Link to="/pricing">
-                        <Button 
-                          size="sm"
-                          variant="outline"
-                          className="gap-1.5 border-accent text-accent hover:bg-accent/10"
-                        >
-                          <Crown className="h-4 w-4" />
-                          <span className="hidden sm:inline">Enterprise</span>
-                        </Button>
-                      </Link>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p className="flex items-center gap-1">
-                        <CheckCircle2 className="h-3 w-3 text-traffic-green" />
-                        You have full access to all features
-                      </p>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-              ) : (
-                <Link to="/pricing">
-                  <Button 
-                    size="sm"
-                    className="bg-gradient-to-r from-accent to-primary text-accent-foreground hover:opacity-90 gap-1.5"
-                  >
-                    <Sparkles className="h-4 w-4" />
-                    <span className="hidden sm:inline">{upgradeText}</span>
-                    <span className="sm:hidden">Upgrade</span>
-                  </Button>
-                </Link>
-              )}
+              {/* Dynamic Upgrade Button with Feature Preview */}
+              <UpgradeButton />
               
               <Button
                 variant="ghost"
