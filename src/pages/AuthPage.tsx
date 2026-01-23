@@ -323,7 +323,7 @@ export default function AuthPage() {
       </div>
 
       {/* Header */}
-      <header className="relative z-10 p-4 md:p-6">
+      <header className="relative z-10 p-4 md:p-6 flex items-center justify-between">
         <Link 
           to="/" 
           className="inline-flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground transition-colors group"
@@ -331,6 +331,23 @@ export default function AuthPage() {
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           Back to Home
         </Link>
+        <div className="flex items-center gap-3">
+          <Link to="/">
+            <Button variant="ghost" size="sm" className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10">
+              Home
+            </Button>
+          </Link>
+          <Link to="/snapshot">
+            <Button variant="ghost" size="sm" className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10">
+              Free Snapshot
+            </Button>
+          </Link>
+          <Link to="/pricing">
+            <Button variant="ghost" size="sm" className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10">
+              Pricing
+            </Button>
+          </Link>
+        </div>
       </header>
 
       {/* Main Content */}
