@@ -808,6 +808,26 @@ export default function AuthPage() {
                             )}
                           </Button>
                         </div>
+                        {/* Password match indicator */}
+                        {signupConfirmPassword && (
+                          <div className={`flex items-center gap-1.5 text-xs ${
+                            signupPassword === signupConfirmPassword 
+                              ? 'text-green-400' 
+                              : 'text-red-400'
+                          }`}>
+                            {signupPassword === signupConfirmPassword ? (
+                              <>
+                                <CheckCircle className="w-3 h-3" />
+                                <span>Passwords match</span>
+                              </>
+                            ) : (
+                              <>
+                                <AlertTriangle className="w-3 h-3" />
+                                <span>Passwords do not match</span>
+                              </>
+                            )}
+                          </div>
+                        )}
                       </div>
                       {breachWarning && (
                         <div className="flex items-start gap-2 p-3 bg-destructive/10 border border-destructive/20 rounded-md">
