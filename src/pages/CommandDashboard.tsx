@@ -13,6 +13,7 @@ import { ReviewCountdown } from "@/components/ReviewCountdown";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SuccessJourney } from "@/components/SuccessJourney";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { SubscriptionStatusCard } from "@/components/SubscriptionStatusCard";
 import { useDemo, demoSnapshotResults, demoSitePrepProgress, demoTrainingStatuses } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import {
@@ -275,9 +276,14 @@ export default function CommandDashboard() {
           </CardContent>
           </Card>
 
-          {/* Success Journey */}
-          <div className="mb-6">
-            <SuccessJourney variant="full" />
+          {/* Subscription Status & Success Journey */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <div className="lg:col-span-2">
+              <SuccessJourney variant="full" />
+            </div>
+            <div>
+              <SubscriptionStatusCard />
+            </div>
           </div>
 
           {/* Snapshot Results Section */}

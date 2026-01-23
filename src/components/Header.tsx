@@ -10,12 +10,15 @@ import {
   LogIn,
   LogOut,
   FlaskConical,
-  Sparkles
+  Sparkles,
+  Crown,
+  CheckCircle2
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
+import { useSubscription, SUBSCRIPTION_TIERS, SubscriptionTier } from "@/hooks/useSubscription";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
 import {
@@ -31,12 +34,32 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
+const tierOrder: SubscriptionTier[] = ["free", "starter", "growth", "professional", "agency", "enterprise"];
+
+function getNextTier(currentTier: SubscriptionTier): SubscriptionTier | null {
+  const currentIndex = tierOrder.indexOf(currentTier);
+  if (currentIndex === -1 || currentIndex >= tierOrder.length - 1) return null;
+  return tierOrder[currentIndex + 1];
+}
+
+function getUpgradeButtonText(tier: SubscriptionTier): string {
+  const nextTier = getNextTier(tier);
+  if (!nextTier) return "Manage Plan";
+  const nextTierDetails = SUBSCRIPTION_TIERS[nextTier];
+  return nextTierDetails ? `Upgrade to ${nextTierDetails.name}` : "Upgrade";
+}
+
 export function Header() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const { user, signOut } = useAuth();
   const { isDemoMode, toggleDemoMode } = useDemo();
+  const { tier, subscribed } = useSubscription();
+  
+  const nextTier = getNextTier(tier);
+  const isMaxTier = tier === "enterprise";
+  const upgradeText = getUpgradeButtonText(tier);
 
   const isActiveCategory = (items?: { href: string }[]) => {
     if (!items) return false;
@@ -140,15 +163,60 @@ export function Header() {
           <ThemeToggle />
           {user ? (
             <div className="flex items-center gap-2">
-              <Link to="/pricing">
-                <Button 
-                  size="sm"
-                  className="bg-gradient-to-r from-accent to-primary text-accent-foreground hover:opacity-90 gap-1.5"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  Upgrade
-                </Button>
-              </Link>
+              {/* Current Tier Badge */}
+              <Badge 
+                variant="outline" 
+                className={cn(
+                  "hidden xl:flex items-center gap-1 text-xs",
+                  tier === "enterprise" && "border-accent text-accent",
+                  tier === "agency" && "border-purple-500 text-purple-600",
+                  tier === "professional" && "border-primary text-primary",
+                  tier === "growth" && "border-green-500 text-green-600",
+                  tier === "starter" && "border-blue-500 text-blue-600",
+                  tier === "free" && "border-muted text-muted-foreground"
+                )}
+              >
+                {tier === "enterprise" ? <Crown className="h-3 w-3" /> : null}
+                {tier.charAt(0).toUpperCase() + tier.slice(1)}
+              </Badge>
+              
+              {/* Dynamic Upgrade Button */}
+              {isMaxTier ? (
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Link to="/pricing">
+                        <Button 
+                          size="sm"
+                          variant="outline"
+                          className="gap-1.5 border-accent text-accent hover:bg-accent/10"
+                        >
+                          <Crown className="h-4 w-4" />
+                          <span className="hidden sm:inline">Enterprise</span>
+                        </Button>
+                      </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p className="flex items-center gap-1">
+                        <CheckCircle2 className="h-3 w-3 text-traffic-green" />
+                        You have full access to all features
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              ) : (
+                <Link to="/pricing">
+                  <Button 
+                    size="sm"
+                    className="bg-gradient-to-r from-accent to-primary text-accent-foreground hover:opacity-90 gap-1.5"
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    <span className="hidden sm:inline">{upgradeText}</span>
+                    <span className="sm:hidden">Upgrade</span>
+                  </Button>
+                </Link>
+              )}
+              
               <Button
                 variant="ghost"
                 size="sm"
@@ -292,14 +360,37 @@ export function Header() {
             {/* Upgrade & Logout for mobile */}
             {user && (
               <div className="mt-4 pt-4 border-t border-white/20 space-y-2">
-                <Link to="/pricing" onClick={() => setMobileMenuOpen(false)}>
-                  <Button
-                    className="w-full justify-start bg-gradient-to-r from-accent to-primary text-accent-foreground hover:opacity-90"
+                {/* Current Tier Display */}
+                <div className="flex items-center gap-2 px-2 mb-2">
+                  <span className="text-sm text-white/60">Current Plan:</span>
+                  <Badge 
+                    variant="outline" 
+                    className={cn(
+                      "text-xs",
+                      tier === "enterprise" && "border-accent text-accent",
+                      tier !== "enterprise" && "border-white/30 text-white"
+                    )}
                   >
-                    <Sparkles className="h-4 w-4 mr-2" />
-                    Upgrade Plan
-                  </Button>
-                </Link>
+                    {tier === "enterprise" && <Crown className="h-3 w-3 mr-1" />}
+                    {tier.charAt(0).toUpperCase() + tier.slice(1)}
+                  </Badge>
+                </div>
+                
+                {!isMaxTier ? (
+                  <Link to="/pricing" onClick={() => setMobileMenuOpen(false)}>
+                    <Button
+                      className="w-full justify-start bg-gradient-to-r from-accent to-primary text-accent-foreground hover:opacity-90"
+                    >
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      {upgradeText}
+                    </Button>
+                  </Link>
+                ) : (
+                  <div className="flex items-center gap-2 px-2 py-2 text-sm text-traffic-green">
+                    <CheckCircle2 className="h-4 w-4" />
+                    Full access to all features
+                  </div>
+                )}
                 <Button
                   variant="ghost"
                   className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10"
