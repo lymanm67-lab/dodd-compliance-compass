@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react";
 import { seedDemoData, clearDemoData, isDemoDataSeeded } from "@/lib/demoDataSeeder";
+import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 interface DemoData {
@@ -54,6 +55,7 @@ interface DemoData {
 
 interface DemoContextType {
   isDemoMode: boolean;
+  demoLoading: boolean;
   toggleDemoMode: () => void;
   enableDemoMode: () => void;
   disableDemoMode: () => void;
@@ -724,12 +726,30 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [isDemoMode, setIsDemoMode] = useState(() => {
     return localStorage.getItem("demo-mode") === "true";
   });
+  const [demoLoading, setDemoLoading] = useState(false);
 
+  // Persist demo mode state
   useEffect(() => {
     localStorage.setItem("demo-mode", isDemoMode.toString());
   }, [isDemoMode]);
 
-  const toggleDemoMode = () => {
+  // Auto-disable demo mode when user authenticates
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_IN" && session?.user && isDemoMode) {
+        // User just signed in - disable demo mode and switch to live data
+        clearDemoData();
+        setIsDemoMode(false);
+        toast.success("Welcome! Switched to your live data.", {
+          description: "Your demo data has been cleared."
+        });
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [isDemoMode]);
+
+  const toggleDemoMode = async () => {
     if (isDemoMode) {
       clearDemoData();
       setIsDemoMode(false);
@@ -737,8 +757,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         description: "Refresh the page to clear demo data from views"
       });
     } else {
+      setDemoLoading(true);
+      // Small delay to show loading state
+      await new Promise(resolve => setTimeout(resolve, 300));
       seedDemoData();
       setIsDemoMode(true);
+      setDemoLoading(false);
       toast.success("Demo mode enabled!", {
         description: "Pages now show sample data. Refresh to see changes."
       });
@@ -772,7 +796,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <DemoContext.Provider value={{ isDemoMode, toggleDemoMode, enableDemoMode, disableDemoMode, demoData, refreshDemoData }}>
+    <DemoContext.Provider value={{ isDemoMode, demoLoading, toggleDemoMode, enableDemoMode, disableDemoMode, demoData, refreshDemoData }}>
       {children}
     </DemoContext.Provider>
   );
