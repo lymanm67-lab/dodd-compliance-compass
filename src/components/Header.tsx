@@ -9,7 +9,8 @@ import {
   ChevronDown,
   LogIn,
   LogOut,
-  FlaskConical
+  FlaskConical,
+  Sparkles
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useState } from "react";
@@ -138,15 +139,26 @@ export function Header() {
           
           <ThemeToggle />
           {user ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => signOut()}
-              className="text-muted-foreground hover:text-foreground"
-            >
-              <LogOut className="h-4 w-4 mr-1.5" />
-              Logout
-            </Button>
+            <div className="flex items-center gap-2">
+              <Link to="/pricing">
+                <Button 
+                  size="sm"
+                  className="bg-gradient-to-r from-accent to-primary text-accent-foreground hover:opacity-90 gap-1.5"
+                >
+                  <Sparkles className="h-4 w-4" />
+                  Upgrade
+                </Button>
+              </Link>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => signOut()}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <LogOut className="h-4 w-4 mr-1.5" />
+                Logout
+              </Button>
+            </div>
           ) : (
             <div className="flex items-center gap-2">
               <Link to="/auth">
@@ -277,9 +289,17 @@ export function Header() {
               );
             })}
 
-            {/* Logout for mobile */}
+            {/* Upgrade & Logout for mobile */}
             {user && (
-              <div className="mt-4 pt-4 border-t border-white/20">
+              <div className="mt-4 pt-4 border-t border-white/20 space-y-2">
+                <Link to="/pricing" onClick={() => setMobileMenuOpen(false)}>
+                  <Button
+                    className="w-full justify-start bg-gradient-to-r from-accent to-primary text-accent-foreground hover:opacity-90"
+                  >
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Upgrade Plan
+                  </Button>
+                </Link>
                 <Button
                   variant="ghost"
                   className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10"
