@@ -9,11 +9,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2, ArrowLeft, Mail, CheckCircle, RefreshCw, Eye, EyeOff, AlertTriangle } from "lucide-react";
+import { Loader2, ArrowLeft, Mail, CheckCircle, RefreshCw, Eye, EyeOff, AlertTriangle, Shield, Star, Zap } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
-
+import { motion } from "framer-motion";
+import { Badge } from "@/components/ui/badge";
 export default function AuthPage() {
   const navigate = useNavigate();
   const { user, signIn, signUp, resetPassword, loading } = useAuth();
@@ -277,40 +278,143 @@ export default function AuthPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="h-8 w-8 animate-spin text-gold" />
+      <div className="min-h-screen flex items-center justify-center bg-gradient-hero">
+        <Loader2 className="h-8 w-8 animate-spin text-accent" />
       </div>
     );
   }
 
+  const benefits = [
+    { icon: Shield, text: "Audit-ready compliance" },
+    { icon: Zap, text: "5-minute assessments" },
+    { icon: Star, text: "Expert guidance" },
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black flex flex-col">
+    <div className="min-h-screen bg-gradient-hero flex flex-col relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div 
+          className="absolute -top-40 -right-40 w-96 h-96 bg-accent/20 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.2, 0.4, 0.2] 
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div 
+          className="absolute -bottom-40 -left-40 w-96 h-96 bg-primary-foreground/10 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1.2, 1, 1.2],
+            opacity: [0.15, 0.3, 0.15] 
+          }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div 
+          className="absolute top-1/3 right-1/4 w-2 h-2 bg-accent rounded-full"
+          animate={{ y: [0, -15, 0], opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 4, repeat: Infinity }}
+        />
+        <motion.div 
+          className="absolute bottom-1/3 left-1/4 w-3 h-3 bg-primary-foreground/40 rounded-full"
+          animate={{ y: [0, -10, 0], opacity: [0.3, 0.7, 0.3] }}
+          transition={{ duration: 5, repeat: Infinity, delay: 1 }}
+        />
+      </div>
+
       {/* Header */}
-      <header className="p-4">
-        <Link to="/" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
-          <ArrowLeft className="h-4 w-4" />
+      <header className="relative z-10 p-4 md:p-6">
+        <Link 
+          to="/" 
+          className="inline-flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground transition-colors group"
+        >
+          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           Back to Home
         </Link>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex items-center justify-center p-4">
-        <div className="w-full max-w-md">
-          {/* Logo */}
-          <div className="text-center mb-8">
+      <main className="relative z-10 flex-1 flex items-center justify-center p-4 md:p-8">
+        <div className="w-full max-w-5xl grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          
+          {/* Left side - Branding & Benefits (hidden on mobile, shown on lg+) */}
+          <motion.div 
+            className="hidden lg:block text-primary-foreground"
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
             <img 
               src={fdcLogo} 
               alt="Focused Driven Compliance" 
-              className="h-24 w-auto mx-auto object-contain"
+              className="h-20 w-auto object-contain mb-8"
             />
-          </div>
+            <h1 className="text-3xl xl:text-4xl font-display font-bold mb-4 leading-tight">
+              Your Compliance Journey
+              <span className="block text-gradient-gold mt-1">Starts Here</span>
+            </h1>
+            <p className="text-primary-foreground/70 text-lg mb-8 leading-relaxed">
+              Join 500+ Ohio DODD agencies using our platform to stay audit-ready and stress-free.
+            </p>
+            
+            {/* Benefits list */}
+            <div className="space-y-4">
+              {benefits.map((benefit, idx) => (
+                <motion.div 
+                  key={idx}
+                  className="flex items-center gap-3"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 + idx * 0.1 }}
+                >
+                  <div className="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center">
+                    <benefit.icon className="w-5 h-5 text-accent" />
+                  </div>
+                  <span className="text-primary-foreground/90 font-medium">{benefit.text}</span>
+                </motion.div>
+              ))}
+            </div>
 
-          <Card className="border-white/10 bg-card/95 backdrop-blur">
-            {verificationPending ? (
-              <>
-                <CardHeader className="text-center">
-                  <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle className="h-8 w-8 text-green-500" />
+            {/* Trust badge */}
+            <motion.div 
+              className="mt-10 inline-flex items-center gap-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7 }}
+            >
+              <Badge variant="secondary" className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground px-3 py-1.5">
+                <div className="flex items-center gap-1 mr-2">
+                  {[1,2,3,4,5].map((i) => (
+                    <Star key={i} className="w-3 h-3 fill-accent text-accent" />
+                  ))}
+                </div>
+                <span className="text-xs">98% Satisfaction Rate</span>
+              </Badge>
+            </motion.div>
+          </motion.div>
+
+          {/* Right side - Auth Card */}
+          <motion.div 
+            className="w-full max-w-md mx-auto lg:mx-0"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {/* Mobile logo */}
+            <div className="lg:hidden text-center mb-6">
+              <img 
+                src={fdcLogo} 
+                alt="Focused Driven Compliance" 
+                className="h-16 w-auto mx-auto object-contain"
+              />
+            </div>
+
+            <Card className="border-primary-foreground/10 bg-card/95 backdrop-blur-xl shadow-2xl">
+              {verificationPending ? (
+                <>
+                  <CardHeader className="text-center">
+                    <div className="w-16 h-16 rounded-full bg-traffic-green/10 flex items-center justify-center mx-auto mb-4">
+                      <CheckCircle className="h-8 w-8 text-traffic-green" />
                   </div>
                   <CardTitle>Check Your Email</CardTitle>
                   <CardDescription>
@@ -593,14 +697,15 @@ export default function AuthPage() {
                   </TabsContent>
                 </CardContent>
               </Tabs>
-            )}
-          </Card>
+              )}
+            </Card>
+          </motion.div>
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="p-4 text-center">
-        <p className="text-xs text-gray-500">
+      <footer className="relative z-10 p-4 text-center">
+        <p className="text-xs text-primary-foreground/50">
           © {new Date().getFullYear()} Compliance Compass App • Part of the CoachLyman Family
         </p>
       </footer>
