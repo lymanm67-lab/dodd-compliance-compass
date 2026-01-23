@@ -217,14 +217,17 @@ export default function AuthPage() {
       };
       runConfetti();
 
-      // Show verification pending state
-      setPendingEmail(signupEmail);
-      setVerificationPending(true);
-      
+      // Since auto-confirm is enabled, user is immediately verified
+      // Navigate to dashboard after a brief celebration moment
       toast({
         title: "🎉 Welcome to the Family!",
-        description: "Check your email for a verification link.",
+        description: "Your account is ready. Redirecting to your dashboard...",
       });
+      
+      // Short delay to show confetti, then redirect
+      setTimeout(() => {
+        navigate("/");
+      }, 2000);
     } catch (error: any) {
       console.error("Signup error:", error);
       let message = "Failed to create account. Please try again.";
