@@ -15,6 +15,8 @@ import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
+import { useSubscription } from "@/hooks/useSubscription";
 import { 
   domains, 
   questions, 
@@ -945,10 +947,12 @@ export default function SnapshotPage() {
     }
   };
   
+  const { tier } = useSubscription();
+  const isFreeTier = !tier || tier === "free";
+  
   return (
     <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
       <PageSEOConfig page="snapshot" />
-      <Header />
       
       {/* Demo Mode Toggle Banner */}
       <div className={`border-b transition-all duration-500 ${
@@ -1298,6 +1302,18 @@ export default function SnapshotPage() {
                 </div>
               </CardContent>
             </Card>
+          )}
+
+          {/* Upgrade CTA for unlimited snapshots */}
+          {isFreeTier && (
+            <div className="mt-6">
+              <InPageUpgradeCTA
+                requiredTier="growth"
+                featureName="Unlimited Snapshots & PDF Export"
+                featureDescription="Get unlimited snapshot history, PDF exports, and comparison tools to track your progress over time"
+                variant="card"
+              />
+            </div>
           )}
         </div>
       </main>

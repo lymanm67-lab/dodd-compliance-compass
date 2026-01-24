@@ -28,6 +28,8 @@ import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { toast } from "@/hooks/use-toast";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
+import { useSubscription } from "@/hooks/useSubscription";
 import {
   FileText,
   FolderOpen,
@@ -206,6 +208,15 @@ const getExpirationStatus = (date?: string) => {
               Upload Document
             </Button>
           </div>
+
+          {/* Upgrade CTA for cloud storage */}
+          <InPageUpgradeCTA
+            requiredTier="growth"
+            featureName="Cloud Document Storage"
+            featureDescription="Store documents securely in the cloud with unlimited storage and automatic backups"
+            variant="banner"
+            className="mb-6"
+          />
 
           {/* Risk Framing Note */}
           <Card className="mb-6 bg-navy/5 border-navy/20">
