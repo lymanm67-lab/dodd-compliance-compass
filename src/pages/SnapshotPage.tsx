@@ -281,10 +281,12 @@ export default function SnapshotPage() {
 
     const calculatedResults = calculateResults();
     
-    // Save to localStorage for dashboard reference
+    // Save to localStorage for dashboard reference AND for qualifying page
     localStorage.setItem("complianceResults", JSON.stringify(calculatedResults));
     localStorage.setItem("complianceAnswers", JSON.stringify(answers));
     localStorage.setItem("snapshotDate", new Date().toISOString());
+    // Persist results for qualifying page to use
+    localStorage.setItem("snapshot-pending-results", JSON.stringify(calculatedResults));
     
     // Set state synchronously
     setResults(calculatedResults);
@@ -311,19 +313,43 @@ export default function SnapshotPage() {
       return;
     }
     
+    // Restore results from localStorage if state was lost
+    let finalResults = results;
+    if (Object.keys(results).length === 0) {
+      const savedResults = localStorage.getItem("snapshot-pending-results");
+      if (savedResults) {
+        finalResults = JSON.parse(savedResults);
+        setResults(finalResults);
+      } else {
+        // Fallback: recalculate from answers
+        const savedAnswers = localStorage.getItem("complianceAnswers");
+        if (savedAnswers) {
+          const parsedAnswers = JSON.parse(savedAnswers);
+          setAnswers(parsedAnswers);
+          finalResults = calculateResults();
+          setResults(finalResults);
+        }
+      }
+    }
+    
     // Save qualifying answers
     localStorage.setItem("qualifyingAnswers", JSON.stringify(qualifyingAnswers));
     
     // Get current user if logged in
     const { data: { user } } = await supabase.auth.getUser();
     
+    // Get saved answers if current state is empty
+    const finalAnswers = Object.keys(answers).length > 0 
+      ? answers 
+      : JSON.parse(localStorage.getItem("complianceAnswers") || "{}");
+    
     // Save to database
     try {
       const { error: dbError } = await supabase.from("snapshot_results").insert({
         user_id: user?.id || null,
         email: qualifyingAnswers.email || user?.email || null,
-        results: results,
-        answers: answers,
+        results: finalResults,
+        answers: finalAnswers,
         qualifying_answers: {
           workedWithConsultant: qualifyingAnswers.workedWithConsultant,
           budgetTier: qualifyingAnswers.budgetTier
@@ -345,7 +371,7 @@ export default function SnapshotPage() {
         await supabase.functions.invoke("snapshot-results-email", {
           body: {
             email: qualifyingAnswers.email,
-            results,
+            results: finalResults,
             snapshotDate: new Date().toISOString(),
             qualifyingAnswers: {
               workedWithConsultant: qualifyingAnswers.workedWithConsultant,
@@ -364,6 +390,7 @@ export default function SnapshotPage() {
     
     // Clear localStorage progress since assessment is complete
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem("snapshot-pending-results");
     
     setShowQualifyingQuestions(false);
     setShowResults(true);

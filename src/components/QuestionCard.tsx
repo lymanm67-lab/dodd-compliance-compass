@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { ComplianceQuestion } from "@/complianceContent";
 import { cn } from "@/lib/utils";
-import { Check, X, HelpCircle, ExternalLink, Volume2, VolumeX } from "lucide-react";
+import { Check, X, HelpCircle, ExternalLink, Volume2, VolumeX, CheckCircle2 } from "lucide-react";
 
 type Answer = "yes" | "no" | "unsure" | null;
 
@@ -14,6 +14,7 @@ interface QuestionCardProps {
   onAnswer: (answer: Answer) => void;
   questionNumber: number;
   totalQuestions: number;
+  autoRead?: boolean;
 }
 
 export function QuestionCard({
@@ -22,11 +23,13 @@ export function QuestionCard({
   onAnswer,
   questionNumber,
   totalQuestions,
+  autoRead = true,
 }: QuestionCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const hasAutoReadRef = useRef(false);
 
-  // Speak the question and instructions on first view (only question 1)
+  // Speak the question and instructions
   const speakInstructions = useCallback(() => {
     if (!window.speechSynthesis) return;
     
@@ -52,6 +55,30 @@ export function QuestionCard({
     window.speechSynthesis.cancel();
     setIsPlaying(false);
   }, []);
+
+  // Auto-read question when it changes
+  useEffect(() => {
+    if (autoRead && !hasAutoReadRef.current) {
+      // Small delay to let voices load on first render
+      const timer = setTimeout(() => {
+        speakInstructions();
+      }, 300);
+      hasAutoReadRef.current = true;
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  // Reset auto-read flag and speak when question changes
+  useEffect(() => {
+    if (autoRead) {
+      hasAutoReadRef.current = false;
+      const timer = setTimeout(() => {
+        speakInstructions();
+        hasAutoReadRef.current = true;
+      }, 300);
+      return () => clearTimeout(timer);
+    }
+  }, [question.id, autoRead, speakInstructions]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -122,10 +149,10 @@ export function QuestionCard({
             onClick={() => onAnswer("yes")}
             className={cn(
               "flex-1 sm:flex-initial min-w-[140px] gap-2 transition-all",
-              answer === "yes" && "scale-105"
+              answer === "yes" && "scale-105 ring-2 ring-accent ring-offset-2"
             )}
           >
-            <Check className="w-5 h-5" />
+            {answer === "yes" ? <CheckCircle2 className="w-5 h-5" /> : <Check className="w-5 h-5" />}
             Yes
           </Button>
           
@@ -135,10 +162,10 @@ export function QuestionCard({
             onClick={() => onAnswer("unsure")}
             className={cn(
               "flex-1 sm:flex-initial min-w-[140px] gap-2 transition-all",
-              answer === "unsure" && "scale-105"
+              answer === "unsure" && "scale-105 ring-2 ring-accent ring-offset-2"
             )}
           >
-            <HelpCircle className="w-5 h-5" />
+            {answer === "unsure" ? <CheckCircle2 className="w-5 h-5" /> : <HelpCircle className="w-5 h-5" />}
             Unsure
           </Button>
           
@@ -148,10 +175,10 @@ export function QuestionCard({
             onClick={() => onAnswer("no")}
             className={cn(
               "flex-1 sm:flex-initial min-w-[140px] gap-2 transition-all",
-              answer === "no" && "scale-105"
+              answer === "no" && "scale-105 ring-2 ring-accent ring-offset-2"
             )}
           >
-            <X className="w-5 h-5" />
+            {answer === "no" ? <CheckCircle2 className="w-5 h-5" /> : <X className="w-5 h-5" />}
             No
           </Button>
         </div>
