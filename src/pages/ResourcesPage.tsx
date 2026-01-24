@@ -425,6 +425,32 @@ export default function ResourcesPage() {
                 ))}
               </div>
 
+              {/* Training Matrix CTA */}
+              <Card className="mt-6 border-primary/30 bg-primary/5">
+                <CardContent className="py-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
+                      <Shield className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-foreground mb-2">
+                        Training Requirements Matrix
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        View position-based training requirements, identify compliance gaps, 
+                        and generate training reports for surveyors.
+                      </p>
+                      <Button asChild>
+                        <Link to="/training-matrix">
+                          Open Training Matrix
+                          <ArrowRight className="h-4 w-4 ml-2" />
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
               <Card className="mt-6 border-accent/30 bg-accent/5">
                 <CardContent className="py-6">
                   <div className="flex items-start gap-4">
