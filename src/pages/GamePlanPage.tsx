@@ -15,6 +15,7 @@ import SmartRecommendations from "@/components/SmartRecommendations";
 import PeerReviewScoringSheet from "@/components/PeerReviewScoringSheet";
 import FlashCardPractice from "@/components/FlashCardPractice";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { TextToSpeech } from "@/components/TextToSpeech";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoGamePlanProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
 import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule } from "@/data/gamePlanContent";
@@ -57,6 +58,8 @@ import {
   Trophy,
   HeartHandshake,
   Pill,
+  BookOpen,
+  FileCode,
 } from "lucide-react";
 
 const phaseIcons: Record<string, React.ElementType> = {
@@ -229,7 +232,14 @@ export default function GamePlanPage() {
                   Your step-by-step guide to being mentally and procedurally ready
                 </p>
               </div>
-              {isDemoMode && <DemoDataBadge />}
+              <div className="flex items-center gap-2">
+                <TextToSpeech 
+                  text="Welcome to your 30-Day Game Plan. This is your step-by-step guide to being mentally and procedurally ready for your site visit. The plan is divided into 6 phases: Phase 1 covers Final Documentation during days 30 to 21. Phase 2 is Mock Audit from days 20 to 14. Phase 3 focuses on Q&A Training from days 13 to 7. Phase 4 is Final Week Prep from days 6 to 1. Phase 5 is Visit Day. And Phase 6 covers Post-Visit activities. Each section includes tasks with examples and OAC administrative code references so you can verify compliance requirements. Click the speaker icon on any module to hear its tasks read aloud."
+                  variant="button"
+                  label="Listen"
+                />
+                {isDemoMode && <DemoDataBadge />}
+              </div>
             </div>
           </div>
 
@@ -511,6 +521,10 @@ export default function GamePlanPage() {
                                   <p className="text-xs text-muted-foreground">{module.description}</p>
                                 </div>
                                 <div className="flex items-center gap-2 mr-2">
+                                  <TextToSpeech 
+                                    text={`${module.title}. ${module.description}. This section has ${module.tasks.length} tasks. ${module.tasks.map(t => `${t.title}: ${t.description}${t.oacReference ? `. Reference: ${t.oacReference}` : ''}${t.example ? `. Example: ${t.example}` : ''}`).join('. ')}`}
+                                    className="h-7 w-7"
+                                  />
                                   <span className="text-sm text-muted-foreground">
                                     {completedCount}/{module.tasks.length}
                                   </span>
@@ -554,6 +568,25 @@ export default function GamePlanPage() {
                                       <p className="text-sm text-muted-foreground mt-1">
                                         {task.description}
                                       </p>
+                                      {task.oacReference && (
+                                        <div className="mt-2 flex items-center gap-2">
+                                          <Badge variant="outline" className="text-xs font-mono bg-primary/5 border-primary/20">
+                                            <FileCode className="h-3 w-3 mr-1" />
+                                            {task.oacReference}
+                                          </Badge>
+                                        </div>
+                                      )}
+                                      {task.example && (
+                                        <div className="mt-2 p-2 bg-accent/50 rounded border border-accent">
+                                          <div className="flex items-center gap-1 text-xs font-medium text-accent-foreground mb-1">
+                                            <BookOpen className="h-3 w-3" />
+                                            Example
+                                          </div>
+                                          <p className="text-xs text-muted-foreground italic">
+                                            "{task.example}"
+                                          </p>
+                                        </div>
+                                      )}
                                       {task.tips && task.tips.length > 0 && (
                                         <div className="mt-2 p-2 bg-primary/5 rounded border border-primary/10">
                                           <div className="flex items-center gap-1 text-xs font-medium text-primary mb-1">
