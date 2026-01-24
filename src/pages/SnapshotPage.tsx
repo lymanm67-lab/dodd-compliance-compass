@@ -51,6 +51,7 @@ import { toast } from "sonner";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SnapshotComparison } from "@/components/SnapshotComparison";
 import { SnapshotTTSInstructions } from "@/components/SnapshotTTSInstructions";
+import { QualifyingTTSInstructions } from "@/components/QualifyingTTSInstructions";
 import { Link } from "react-router-dom";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -345,10 +346,14 @@ export default function SnapshotPage() {
           body: {
             email: qualifyingAnswers.email,
             results,
-            snapshotDate: new Date().toISOString()
+            snapshotDate: new Date().toISOString(),
+            qualifyingAnswers: {
+              workedWithConsultant: qualifyingAnswers.workedWithConsultant,
+              budgetTier: qualifyingAnswers.budgetTier
+            }
           }
         });
-        toast.success("Results saved and sent to your email!");
+        toast.success("Results saved and sent to your email with PDF report link!");
       } catch (error) {
         console.error("Failed to send email:", error);
         toast.success("Results saved! (Email sending failed)");
@@ -405,6 +410,9 @@ export default function SnapshotPage() {
         
         <main className="flex-grow py-8 px-4">
           <div className="container mx-auto max-w-2xl">
+            {/* TTS Instructions */}
+            <QualifyingTTSInstructions />
+            
             <div className="text-center mb-8">
               <h1 className="text-3xl font-display font-bold text-foreground mb-2">
                 Almost There!
@@ -516,10 +524,10 @@ export default function SnapshotPage() {
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Mail className="h-5 w-5 text-primary" />
-                  Get Your Results via Email
+                  Get Your Results & PDF Report via Email
                 </CardTitle>
                 <CardDescription>
-                  Enter your email to receive a copy of your snapshot results (optional)
+                  Enter your email to receive a copy of your snapshot results and downloadable PDF report (recommended)
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -537,7 +545,7 @@ export default function SnapshotPage() {
                   />
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">
-                  We'll send your results summary along with next steps.
+                  📧 We'll send your results summary, personalized recommendations, and a PDF report for your records.
                 </p>
               </CardContent>
             </Card>

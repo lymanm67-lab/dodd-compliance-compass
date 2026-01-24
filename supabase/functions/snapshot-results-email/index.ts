@@ -30,11 +30,17 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+interface QualifyingAnswers {
+  workedWithConsultant: "yes" | "no";
+  budgetTier: string;
+}
+
 interface SnapshotEmailRequest {
   email: string;
   name?: string;
   results: Record<string, "green" | "yellow" | "red">;
   snapshotDate: string;
+  qualifyingAnswers?: QualifyingAnswers;
 }
 
 const statusLabels: Record<string, string> = {
@@ -49,24 +55,30 @@ const statusEmojis: Record<string, string> = {
   red: "🔴"
 };
 
-const domainDetails: Record<string, { title: string; scaleKey: string }> = {
-  structure: { title: "Structure", scaleKey: "S" },
-  compliance: { title: "Compliance", scaleKey: "C" },
-  accountability: { title: "Accountability", scaleKey: "A" },
-  leadership: { title: "Leadership", scaleKey: "L" },
-  excellence: { title: "Excellence", scaleKey: "E" }
+const domainDetails: Record<string, { title: string; scaleKey: string; description: string }> = {
+  structure: { title: "Structure", scaleKey: "S", description: "Policies, procedures, and documentation" },
+  compliance: { title: "Compliance", scaleKey: "C", description: "Regulatory adherence and certifications" },
+  accountability: { title: "Accountability", scaleKey: "A", description: "Staff training and performance tracking" },
+  leadership: { title: "Leadership", scaleKey: "L", description: "Succession planning and organizational vision" },
+  excellence: { title: "Excellence", scaleKey: "E", description: "Quality of care and continuous improvement" }
+};
+
+const budgetTierDetails: Record<string, { range: string; title: string }> = {
+  "tier-1": { range: "$500 - $1,000", title: "Compliance Quick Start" },
+  "tier-2": { range: "$1,000 - $2,500", title: "Guided Improvement Plan" },
+  "tier-3": { range: "$2,500 - $5,000", title: "Compliance Overhaul" },
+  "tier-4": { range: "$5,000+", title: "Full-Service Implementation" }
 };
 
 const handler = async (req: Request): Promise<Response> => {
   console.log("Snapshot results email function called");
 
-  // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const { email, name, results, snapshotDate }: SnapshotEmailRequest = await req.json();
+    const { email, name, results, snapshotDate, qualifyingAnswers }: SnapshotEmailRequest = await req.json();
 
     console.log("Processing email for:", email);
 
@@ -76,10 +88,15 @@ const handler = async (req: Request): Promise<Response> => {
       counts[status]++;
     });
 
+    // Get budget tier info
+    const budgetInfo = qualifyingAnswers?.budgetTier 
+      ? budgetTierDetails[qualifyingAnswers.budgetTier] 
+      : null;
+
     // Generate results table HTML
     const resultsTableRows = Object.entries(results)
       .map(([domainId, status]) => {
-        const domain = domainDetails[domainId] || { title: domainId, scaleKey: "?" };
+        const domain = domainDetails[domainId] || { title: domainId, scaleKey: "?", description: "" };
         const emoji = statusEmojis[status];
         const label = statusLabels[status];
         const bgColor = status === "green" ? "#dcfce7" : status === "yellow" ? "#fef3c7" : "#fee2e2";
@@ -89,6 +106,7 @@ const handler = async (req: Request): Promise<Response> => {
           <tr>
             <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
               <strong style="color: #1f2937;">${domain.scaleKey}</strong> - ${domain.title}
+              <br><span style="font-size: 11px; color: #6b7280;">${domain.description}</span>
             </td>
             <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">
               <span style="display: inline-block; padding: 4px 12px; border-radius: 9999px; background-color: ${bgColor}; color: ${textColor}; font-weight: 500;">
@@ -109,6 +127,37 @@ const handler = async (req: Request): Promise<Response> => {
 
     const greeting = name ? `Hi ${name},` : "Hello,";
 
+    // Qualifying answers section
+    const qualifyingSection = qualifyingAnswers ? `
+      <!-- Qualifying Answers -->
+      <div style="margin-top: 24px; padding: 16px; background-color: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+        <h3 style="margin: 0 0 12px; font-size: 14px; color: #1f2937; font-weight: 600;">📋 Your Assessment Profile</h3>
+        <table width="100%" cellpadding="0" cellspacing="0" style="font-size: 14px;">
+          <tr>
+            <td style="padding: 8px 0; color: #6b7280;">Previous Consulting Experience:</td>
+            <td style="padding: 8px 0; color: #1f2937; font-weight: 500; text-align: right;">
+              ${qualifyingAnswers.workedWithConsultant === "yes" ? "Yes, I have experience" : "No, this would be my first time"}
+            </td>
+          </tr>
+          ${budgetInfo ? `
+            <tr>
+              <td style="padding: 8px 0; color: #6b7280;">Investment Range:</td>
+              <td style="padding: 8px 0; color: #1f2937; font-weight: 500; text-align: right;">
+                ${budgetInfo.range} (${budgetInfo.title})
+              </td>
+            </tr>
+          ` : ""}
+        </table>
+      </div>
+    ` : "";
+
+    // Personalized recommendation based on results and budget
+    const personalizedRec = counts.red >= 2 
+      ? "Based on your assessment, we recommend scheduling a comprehensive compliance review to address critical areas before your next survey."
+      : counts.red === 1 || counts.yellow >= 2
+        ? "Your assessment shows some areas that need attention. A targeted improvement plan could help strengthen your compliance posture."
+        : "Great work! Your compliance foundation is solid. Consider periodic reviews to maintain your strong position.";
+
     const html = `
       <!DOCTYPE html>
       <html>
@@ -121,9 +170,9 @@ const handler = async (req: Request): Promise<Response> => {
           <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
             <!-- Header -->
             <tr>
-              <td style="padding: 32px; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); text-align: center;">
+              <td style="padding: 32px; background: linear-gradient(135deg, #0a1628 0%, #1a365d 100%); text-align: center;">
                 <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 700;">
-                  SCALE Compliance Snapshot
+                  🎯 SCALE Compliance Snapshot
                 </h1>
                 <p style="margin: 8px 0 0; color: #bfdbfe; font-size: 14px;">
                   Your Assessment Results - ${formattedDate}
@@ -138,7 +187,7 @@ const handler = async (req: Request): Promise<Response> => {
                   ${greeting}
                 </p>
                 <p style="margin: 0 0 24px; color: #374151; font-size: 16px; line-height: 1.6;">
-                  Thank you for completing your SCALE Compliance Snapshot! Here's a summary of your results:
+                  Thank you for completing your SCALE Compliance Snapshot! Here's your complete assessment summary:
                 </p>
 
                 <!-- Summary Cards -->
@@ -178,6 +227,18 @@ const handler = async (req: Request): Promise<Response> => {
                   </tbody>
                 </table>
 
+                ${qualifyingSection}
+
+                <!-- Personalized Recommendation -->
+                <div style="margin-top: 24px; padding: 16px; background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-left: 4px solid #3b82f6; border-radius: 4px;">
+                  <p style="margin: 0; color: #1e40af; font-weight: 600;">
+                    💡 Personalized Recommendation
+                  </p>
+                  <p style="margin: 8px 0 0; color: #1f2937; font-size: 14px;">
+                    ${personalizedRec}
+                  </p>
+                </div>
+
                 ${counts.red > 0 ? `
                   <!-- Critical Alert -->
                   <div style="margin-top: 24px; padding: 16px; background-color: #fef2f2; border-left: 4px solid #ef4444; border-radius: 4px;">
@@ -185,23 +246,25 @@ const handler = async (req: Request): Promise<Response> => {
                       🔴 ${counts.red} Critical Area${counts.red > 1 ? 's' : ''} Detected
                     </p>
                     <p style="margin: 8px 0 0; color: #7f1d1d; font-size: 14px;">
-                      We recommend scheduling a consultation to address these areas before your next review.
+                      These areas require immediate attention. Schedule a consultation to address them before your next review.
                     </p>
                   </div>
                 ` : ""}
 
-                <!-- CTA Button -->
+                <!-- CTA Buttons -->
                 <div style="margin-top: 32px; text-align: center;">
-                  <a href="https://wsnrbiavnlmjxadarsbd.lovableproject.com/scale-effect-blueprint" 
-                     style="display: inline-block; padding: 14px 32px; background-color: #1e3a8a; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
-                    View Your SCALE Blueprint
+                  <a href="https://dodd-compliance-compass.lovable.app/snapshot" 
+                     style="display: inline-block; padding: 14px 32px; background-color: #0a1628; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; margin-right: 12px;">
+                    📄 View Full Report
+                  </a>
+                  <a href="https://dodd-compliance-compass.lovable.app/consultation" 
+                     style="display: inline-block; padding: 14px 32px; background-color: #d69e2e; color: #1a365d; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
+                    📞 Schedule Consultation
                   </a>
                 </div>
 
-                <p style="margin: 32px 0 0; color: #6b7280; font-size: 14px; line-height: 1.6;">
-                  Need help improving your compliance posture? 
-                  <a href="https://wsnrbiavnlmjxadarsbd.lovableproject.com/consultation" style="color: #1e3a8a;">Schedule a free consultation</a> 
-                  with our compliance experts.
+                <p style="margin: 32px 0 0; color: #6b7280; font-size: 14px; line-height: 1.6; text-align: center;">
+                  To download your PDF report, visit your results page and click "Export as PDF".
                 </p>
               </td>
             </tr>
@@ -224,7 +287,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     console.log("Sending email via Resend");
 
-    const emailSubject = `Your SCALE Compliance Snapshot Results - ${counts.green} Strong, ${counts.yellow} Attention, ${counts.red} Critical`;
+    const emailSubject = `Your SCALE Compliance Snapshot: ${counts.green} Strong, ${counts.yellow} Attention, ${counts.red} Critical`;
     const emailResponse = await sendEmail(email, emailSubject, html);
 
     console.log("Email sent successfully:", emailResponse);
