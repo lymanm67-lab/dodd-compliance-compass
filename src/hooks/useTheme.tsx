@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useLayoutEffect, useState, ReactNode } from "react";
 
 type Theme = "dark" | "light" | "system";
 
@@ -13,12 +13,15 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
     const stored = localStorage.getItem("theme");
-    return (stored as Theme) || "system";
+    // Default to dark to keep the app's brand theme consistent across devices.
+    // ("system" may resolve to light on some mobile browsers, causing the light-blue flash.)
+    return (stored as Theme) || "dark";
   });
 
-  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">("light");
+  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">("dark");
 
-  useEffect(() => {
+  // Use layout effect so the theme class is applied before paint (prevents flicker).
+  useLayoutEffect(() => {
     const root = window.document.documentElement;
 
     const applyTheme = (newTheme: "dark" | "light") => {
@@ -28,17 +31,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     };
 
     if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-      applyTheme(systemTheme);
-
-      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      const handler = (e: MediaQueryListEvent) => {
-        applyTheme(e.matches ? "dark" : "light");
-      };
-      mediaQuery.addEventListener("change", handler);
-      return () => mediaQuery.removeEventListener("change", handler);
+      // For this app we intentionally keep "system" mapped to dark to avoid
+      // brand/theme switching (and background flashes) on mobile.
+      applyTheme("dark");
+      return;
     } else {
       applyTheme(theme);
     }
