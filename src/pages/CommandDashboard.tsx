@@ -20,6 +20,8 @@ import { AIDenialAnalysis } from "@/components/billable/AIDenialAnalysis";
 import { RealTimeClaimTracker } from "@/components/billable/RealTimeClaimTracker";
 import { ScheduledBillingDigests } from "@/components/billable/ScheduledBillingDigests";
 import { ClaimAppealsWorkflow } from "@/components/billable/ClaimAppealsWorkflow";
+import { BillingPushNotifications } from "@/components/billable/BillingPushNotifications";
+import { EVVReconciliationTool } from "@/components/billable/EVVReconciliationTool";
 import { useDemo, demoSnapshotResults, demoSitePrepProgress, demoTrainingStatuses } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import {
@@ -60,6 +62,8 @@ import {
   Mail,
   LayoutDashboard,
   Gavel,
+  BellRing,
+  FileCheck,
 } from "lucide-react";
 import { format, differenceInDays, isPast, parseISO } from "date-fns";
 
@@ -237,7 +241,7 @@ export default function CommandDashboard() {
 
           {/* Billing Features Tabs */}
           <Tabs defaultValue="overview" className="mb-8">
-            <TabsList className="grid w-full grid-cols-5 mb-4">
+            <TabsList className="grid w-full grid-cols-7 mb-4">
               <TabsTrigger value="overview" className="gap-1">
                 <LayoutDashboard className="w-4 h-4" />
                 <span className="hidden sm:inline">Overview</span>
@@ -245,6 +249,10 @@ export default function CommandDashboard() {
               <TabsTrigger value="claims" className="gap-1">
                 <Activity className="w-4 h-4" />
                 <span className="hidden sm:inline">Live Claims</span>
+              </TabsTrigger>
+              <TabsTrigger value="evv" className="gap-1">
+                <FileCheck className="w-4 h-4" />
+                <span className="hidden sm:inline">EVV</span>
               </TabsTrigger>
               <TabsTrigger value="appeals" className="gap-1">
                 <Gavel className="w-4 h-4" />
@@ -257,6 +265,10 @@ export default function CommandDashboard() {
               <TabsTrigger value="digests" className="gap-1">
                 <Mail className="w-4 h-4" />
                 <span className="hidden sm:inline">Digests</span>
+              </TabsTrigger>
+              <TabsTrigger value="alerts" className="gap-1">
+                <BellRing className="w-4 h-4" />
+                <span className="hidden sm:inline">Alerts</span>
               </TabsTrigger>
             </TabsList>
             
@@ -600,6 +612,10 @@ export default function CommandDashboard() {
               <RealTimeClaimTracker />
             </TabsContent>
             
+            <TabsContent value="evv">
+              <EVVReconciliationTool />
+            </TabsContent>
+            
             <TabsContent value="appeals">
               <ClaimAppealsWorkflow />
             </TabsContent>
@@ -610,6 +626,10 @@ export default function CommandDashboard() {
             
             <TabsContent value="digests">
               <ScheduledBillingDigests />
+            </TabsContent>
+            
+            <TabsContent value="alerts">
+              <BillingPushNotifications />
             </TabsContent>
           </Tabs>
         </div>
