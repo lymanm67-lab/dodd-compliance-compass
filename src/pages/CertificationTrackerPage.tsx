@@ -19,6 +19,8 @@ import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { StatsGridSkeleton, ListSkeleton, TabsSkeleton } from "@/components/LoadingSkeletons";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
+import { useSubscription } from "@/hooks/useSubscription";
 import { 
   Loader2, 
   Shield, 
@@ -498,6 +500,16 @@ export default function CertificationTrackerPage() {
 
             <TabsContent value="dashboard">
               <CertificationDashboard stats={dashboardStats} expiringItems={expiringItems} />
+              
+              {/* Upgrade CTA for premium features */}
+              <div className="mt-6">
+                <InPageUpgradeCTA
+                  requiredTier="professional"
+                  featureName="Auto Email Reminders"
+                  featureDescription="Automatically send email reminders to staff when certifications are expiring soon"
+                  variant="banner"
+                />
+              </div>
             </TabsContent>
 
             <TabsContent value="staff">

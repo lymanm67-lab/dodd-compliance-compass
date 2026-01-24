@@ -12,6 +12,7 @@ import { ContentSyncWidget } from "@/components/ContentSyncWidget";
 import { DashboardOnboardingChecklist } from "@/components/DashboardOnboardingChecklist";
 import { DashboardTourPrompt } from "@/components/DashboardTourPrompt";
 import { FreeFeaturesTour } from "@/components/FreeFeaturesTour";
+import { DODDTrainingCalendar } from "@/components/DODDTrainingCalendar";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
@@ -40,7 +41,8 @@ import {
   FileText,
   Sparkles,
   Play,
-  Printer
+  Printer,
+  BookOpen
 } from "lucide-react";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 
@@ -266,6 +268,15 @@ export default function DashboardPage() {
                   </Card>
                 </Link>
               </div>
+            </div>
+
+            {/* DODD Training Calendar */}
+            <div className="mb-8">
+              <div className="flex items-center gap-2 mb-4">
+                <BookOpen className="h-5 w-5 text-primary" />
+                <h2 className="font-display text-xl font-bold text-foreground">Upcoming DODD Training</h2>
+              </div>
+              <DODDTrainingCalendar />
             </div>
 
             {/* Content Sync Widget */}
