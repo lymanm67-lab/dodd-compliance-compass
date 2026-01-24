@@ -24,6 +24,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   finance: "Finance & Billing",
   "agency-setup": "Agency Setup",
   audits: "Audits & Reviews",
+  "background-checks": "Background Checks",
 };
 
 function VideoCard({ video, onPlay }: { video: TrainingVideo; onPlay: (video: TrainingVideo) => void }) {

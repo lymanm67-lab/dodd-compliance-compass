@@ -20,8 +20,10 @@ import {
   Bell,
   Shield,
   PlayCircle,
-  Volume2
+  Volume2,
+  QrCode
 } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { motion, AnimatePresence } from "framer-motion";
 import { InstallWalkthrough } from "@/components/InstallWalkthrough";
@@ -85,6 +87,7 @@ export default function InstallPage() {
     { icon: Shield, title: "Secure & Private", description: "Your data stays on your device" },
   ];
 
+  const appUrl = "https://dodd-compliance-compass.lovable.app/install";
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary via-primary/95 to-primary/90">
       {/* Header */}
@@ -372,6 +375,45 @@ export default function InstallPage() {
                   <p className="text-sm">App opens in its own window</p>
                 </div>
               </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* QR Code Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+          className="mt-6"
+        >
+          <Card className="bg-gradient-to-br from-accent/5 to-accent/10 border-accent/20">
+            <CardHeader className="text-center">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <QrCode className="h-5 w-5 text-accent" />
+                <CardTitle className="text-lg">Scan to Install</CardTitle>
+              </div>
+              <CardDescription>
+                Scan this QR code with your phone camera to open the install page
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col items-center">
+              <div className="bg-white p-4 rounded-xl shadow-lg">
+                <QRCodeSVG 
+                  value={appUrl}
+                  size={180}
+                  level="H"
+                  includeMargin={false}
+                  imageSettings={{
+                    src: fdcLogo,
+                    height: 40,
+                    width: 40,
+                    excavate: true,
+                  }}
+                />
+              </div>
+              <p className="text-sm text-muted-foreground mt-4 text-center max-w-xs">
+                Point your phone&apos;s camera at this QR code to quickly access the app on your mobile device
+              </p>
             </CardContent>
           </Card>
         </motion.div>
