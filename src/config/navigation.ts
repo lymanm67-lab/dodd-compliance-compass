@@ -93,6 +93,7 @@ export const navCategories: NavCategory[] = [
     label: "Track",
     icon: BarChart3,
     items: [
+      { href: "/dodd-forms", label: "DODD Forms & Checklists", icon: FileCheck }, // Free
       { href: "/dodd-changes", label: "DODD Changes", icon: Bell }, // Free (basic)
       { href: "/mui-reporting", label: "MUI Reporting Guide", icon: AlertTriangle }, // Free
       { href: "/calendar", label: "Compliance Calendar", icon: FileCheck, tier: "growth" },
