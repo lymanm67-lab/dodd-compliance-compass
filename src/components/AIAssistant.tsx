@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,7 +18,7 @@ import {
   User,
   X,
   Sparkles,
-  Volume2,
+  Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
@@ -36,6 +37,11 @@ interface Recommendation {
   opportunity: string;
 }
 
+interface ContextualPrompt {
+  label: string;
+  prompt: string;
+}
+
 interface AIAssistantProps {
   context?: {
     sitePrepProgress?: number;
@@ -45,7 +51,65 @@ interface AIAssistantProps {
   onReportGenerated?: (report: string) => void;
 }
 
+// Context-aware prompts based on current page
+const PAGE_PROMPTS: Record<string, ContextualPrompt[]> = {
+  "/billable-services": [
+    { label: "Rate Guide", prompt: "What are the current Ohio DODD billing rates for HPC services?" },
+    { label: "EVV Help", prompt: "How do I ensure my EVV records match my billing claims?" },
+    { label: "Denial Tips", prompt: "What are the most common claim denial reasons and how to avoid them?" },
+    { label: "MITS Guide", prompt: "Walk me through submitting a claim in the MITS portal." },
+  ],
+  "/site-prep": [
+    { label: "Checklist", prompt: "What are the essential items to prepare before a DODD site visit?" },
+    { label: "Documentation", prompt: "What documentation should I have ready for surveyors?" },
+    { label: "Common Issues", prompt: "What are the most common citations during site visits?" },
+    { label: "Timeline", prompt: "How far in advance should I start preparing for a site visit?" },
+  ],
+  "/training-matrix": [
+    { label: "Requirements", prompt: "What are the mandatory training requirements for DSP staff?" },
+    { label: "Renewals", prompt: "Which trainings need annual renewal and how do I track them?" },
+    { label: "Empathy Training", prompt: "Tell me about the DODD Empathy Training requirements." },
+    { label: "CPR/First Aid", prompt: "What are the CPR and First Aid certification requirements?" },
+  ],
+  "/snapshot": [
+    { label: "Improve Score", prompt: "How can I improve my compliance snapshot score?" },
+    { label: "Red Flags", prompt: "What red flags should I address immediately in my snapshot?" },
+    { label: "Best Practices", prompt: "What are best practices for maintaining green status across all domains?" },
+  ],
+  "/compliance-calendar": [
+    { label: "Deadlines", prompt: "What are the key compliance deadlines I should track this month?" },
+    { label: "Recurring", prompt: "What recurring compliance events should I add to my calendar?" },
+    { label: "Reminders", prompt: "How far in advance should I set reminders for important deadlines?" },
+  ],
+  "/poc-helper": [
+    { label: "POC Writing", prompt: "How do I write an effective Plan of Correction?" },
+    { label: "Root Cause", prompt: "Help me identify root causes for common citations." },
+    { label: "Verification", prompt: "What verification methods are acceptable for POC compliance?" },
+  ],
+  "/dodd-changes": [
+    { label: "Recent Changes", prompt: "What are the most recent Ohio DODD rule changes I should know about?" },
+    { label: "Impact", prompt: "How do recent DODD changes affect my agency operations?" },
+    { label: "Compliance", prompt: "What steps should I take to comply with new DODD regulations?" },
+  ],
+  "/certification-tracker": [
+    { label: "Expiring Soon", prompt: "How do I manage staff certifications that are expiring soon?" },
+    { label: "Requirements", prompt: "What certifications are required for different staff positions?" },
+    { label: "Tracking Tips", prompt: "What's the best way to track staff certification renewals?" },
+  ],
+  "/video-library": [
+    { label: "Training Videos", prompt: "What training videos are recommended for new DSP staff?" },
+    { label: "Compliance", prompt: "Which videos cover DODD compliance requirements?" },
+    { label: "Best Topics", prompt: "What are the most important training topics for my team?" },
+  ],
+  default: [
+    { label: "Getting Started", prompt: "What should a new Ohio DODD provider focus on first?" },
+    { label: "Compliance Tips", prompt: "What are the top 5 compliance tips for DODD providers?" },
+    { label: "Common Mistakes", prompt: "What are common compliance mistakes to avoid?" },
+  ],
+};
+
 export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("chat");
   const [messages, setMessages] = useState<Message[]>([
@@ -61,8 +125,18 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
   const [generatedReport, setGeneratedReport] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // Get contextual prompts based on current page
+  const contextualPrompts = useMemo(() => {
+    const path = location.pathname;
+    return PAGE_PROMPTS[path] || PAGE_PROMPTS.default;
+  }, [location.pathname]);
+
   const handleVoiceTranscript = (text: string) => {
     setInput(prev => prev + (prev ? " " : "") + text);
+  };
+
+  const handlePromptClick = (prompt: string) => {
+    setInput(prompt);
   };
 
   // Listen for custom event to open assistant
@@ -280,7 +354,22 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
               )}
             </div>
           </ScrollArea>
-          <div className="p-4 border-t flex-shrink-0">
+          <div className="p-4 border-t flex-shrink-0 space-y-3">
+            {/* Contextual Quick Prompts */}
+            <div className="flex flex-wrap gap-1.5">
+              {contextualPrompts.map((prompt, i) => (
+                <Button
+                  key={i}
+                  variant="outline"
+                  size="sm"
+                  className="h-7 text-xs gap-1 bg-gold/5 border-gold/30 hover:bg-gold/10 text-foreground"
+                  onClick={() => handlePromptClick(prompt.prompt)}
+                >
+                  <Zap className="w-3 h-3 text-gold" />
+                  {prompt.label}
+                </Button>
+              ))}
+            </div>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
