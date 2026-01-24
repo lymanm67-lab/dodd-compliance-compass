@@ -1,9 +1,10 @@
+import { useState, useCallback, useRef, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { ComplianceQuestion } from "@/complianceContent";
 import { cn } from "@/lib/utils";
-import { Check, X, HelpCircle, ExternalLink } from "lucide-react";
+import { Check, X, HelpCircle, ExternalLink, Volume2, VolumeX } from "lucide-react";
 
 type Answer = "yes" | "no" | "unsure" | null;
 
@@ -22,6 +23,43 @@ export function QuestionCard({
   questionNumber,
   totalQuestions,
 }: QuestionCardProps) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+
+  // Speak the question and instructions on first view (only question 1)
+  const speakInstructions = useCallback(() => {
+    if (!window.speechSynthesis) return;
+    
+    window.speechSynthesis.cancel();
+    
+    const text = `Question ${questionNumber} of ${totalQuestions}. ${question.text}. ${question.hint || ""} Click Yes, Unsure, or No to answer.`;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utteranceRef.current = utterance;
+    
+    const voices = window.speechSynthesis.getVoices();
+    const preferredVoice = voices.find(v => v.lang.startsWith("en")) || voices[0];
+    if (preferredVoice) utterance.voice = preferredVoice;
+    
+    utterance.rate = 0.95;
+    utterance.onstart = () => setIsPlaying(true);
+    utterance.onend = () => setIsPlaying(false);
+    utterance.onerror = () => setIsPlaying(false);
+    
+    window.speechSynthesis.speak(utterance);
+  }, [questionNumber, totalQuestions, question.text, question.hint]);
+
+  const stopSpeaking = useCallback(() => {
+    window.speechSynthesis.cancel();
+    setIsPlaying(false);
+  }, []);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis.cancel();
+    };
+  }, []);
+
   return (
     <Card className="w-full max-w-2xl mx-auto overflow-hidden animate-scale-in">
       <div className="h-1 bg-muted">
@@ -49,6 +87,19 @@ export function QuestionCard({
               </Badge>
             </a>
           )}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7"
+            onClick={isPlaying ? stopSpeaking : speakInstructions}
+            title={isPlaying ? "Stop reading" : "Read question aloud"}
+          >
+            {isPlaying ? (
+              <VolumeX className="h-4 w-4 text-muted-foreground" />
+            ) : (
+              <Volume2 className="h-4 w-4 text-muted-foreground" />
+            )}
+          </Button>
         </div>
         <CardTitle className="text-xl md:text-2xl font-display leading-relaxed">
           {question.text}
@@ -58,6 +109,9 @@ export function QuestionCard({
             💡 {question.hint}
           </CardDescription>
         )}
+        <p className="text-xs text-muted-foreground mt-2">
+          👆 Click the button below that best describes your situation
+        </p>
       </CardHeader>
       
       <CardContent>
