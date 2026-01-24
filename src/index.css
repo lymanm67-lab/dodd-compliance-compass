@@ -4,6 +4,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Force dark background immediately to prevent light flash */
+html, body, #root {
+  background-color: #0a1628 !important;
+  min-height: 100vh;
+}
+
 /* Improved Focus States for Accessibility */
 @layer base {
   *:focus-visible {
