@@ -10,6 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SurveyResultsSection } from "@/components/SurveyResultsSection";
+import { DODDTrainingCalendar } from "@/components/DODDTrainingCalendar";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { 
@@ -27,7 +28,8 @@ import {
   RefreshCw,
   Clock,
   CheckCircle2,
-  Loader2
+  Loader2,
+  Heart
 } from "lucide-react";
 
 interface DODDContent {
@@ -366,6 +368,36 @@ export default function ResourcesPage() {
 
             {/* Training Tab */}
             <TabsContent value="training" className="mt-6">
+              {/* DODD Training Calendar */}
+              <div className="mb-6">
+                <DODDTrainingCalendar />
+              </div>
+
+              {/* Empathy Training Highlight */}
+              <Card className="mb-6 border-accent/30 bg-accent/5">
+                <CardHeader className="pb-2">
+                  <CardTitle className="flex items-center gap-2 text-accent-foreground">
+                    <Heart className="h-5 w-5 text-accent" />
+                    DODD Empathy Initiative
+                  </CardTitle>
+                  <CardDescription>
+                    The Ohio DODD Empathy Initiative promotes trauma-informed, person-centered care through specialized training programs.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Empathy training helps staff understand the experiences of individuals with developmental disabilities, 
+                    improving care quality and reducing incidents. Look for training events marked with the 💗 Empathy badge above.
+                  </p>
+                  <Button asChild variant="outline" size="sm">
+                    <a href="https://dodd.ohio.gov/training/empathy-initiative" target="_blank" rel="noopener noreferrer">
+                      Learn About Empathy Initiative
+                      <ExternalLink className="h-3 w-3 ml-2" />
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+
               <div className="grid md:grid-cols-2 gap-4">
                 {trainingResources.map((resource, idx) => (
                   <Card key={idx} className="hover:border-primary/30 transition-colors">

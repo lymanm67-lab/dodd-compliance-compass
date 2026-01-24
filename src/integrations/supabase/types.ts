@@ -573,6 +573,51 @@ export type Database = {
         }
         Relationships: []
       }
+      dodd_training_events: {
+        Row: {
+          created_at: string
+          description: string | null
+          event_date: string | null
+          event_time: string | null
+          event_type: string
+          id: string
+          is_empathy_training: boolean | null
+          location: string | null
+          registration_url: string | null
+          source_url: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          event_date?: string | null
+          event_time?: string | null
+          event_type?: string
+          id?: string
+          is_empathy_training?: boolean | null
+          location?: string | null
+          registration_url?: string | null
+          source_url: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          event_date?: string | null
+          event_time?: string | null
+          event_type?: string
+          id?: string
+          is_empathy_training?: boolean | null
+          location?: string | null
+          registration_url?: string | null
+          source_url?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       evaluated_ideas: {
         Row: {
           created_at: string
@@ -1200,6 +1245,41 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      training_event_reminders: {
+        Row: {
+          created_at: string
+          id: string
+          reminder_days_before: number | null
+          reminder_sent: boolean | null
+          training_event_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          reminder_days_before?: number | null
+          reminder_sent?: boolean | null
+          training_event_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          reminder_days_before?: number | null
+          reminder_sent?: boolean | null
+          training_event_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "training_event_reminders_training_event_id_fkey"
+            columns: ["training_event_id"]
+            isOneToOne: false
+            referencedRelation: "dodd_training_events"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
