@@ -1,8 +1,20 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import fdcLogo from "@/assets/fdc-logo.png";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
-import { Shield, Award } from "lucide-react";
+import { Shield, Award, Sparkles } from "lucide-react";
+
+// Generate random particles for shimmer effect
+const generateParticles = (count: number) => {
+  return Array.from({ length: count }, (_, i) => ({
+    id: i,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    size: Math.random() * 4 + 1,
+    duration: Math.random() * 3 + 2,
+    delay: Math.random() * 2,
+  }));
+};
 
 interface TrademarkSplashScreenProps {
   onComplete?: () => void;
@@ -12,6 +24,7 @@ interface TrademarkSplashScreenProps {
 export function TrademarkSplashScreen({ onComplete, duration = 1500 }: TrademarkSplashScreenProps) {
   const [isVisible, setIsVisible] = useState(true);
   const [hasShown, setHasShown] = useState(false);
+  const particles = useMemo(() => generateParticles(20), []);
 
   const dismissSplash = () => {
     setIsVisible(false);
@@ -44,9 +57,74 @@ export function TrademarkSplashScreen({ onComplete, duration = 1500 }: Trademark
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
           onClick={dismissSplash}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-hero cursor-pointer"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-hero cursor-pointer overflow-hidden"
         >
-          <div className="text-center p-8 max-w-2xl">
+          {/* Shimmer particles background */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            {particles.map((particle) => (
+              <motion.div
+                key={particle.id}
+                className="absolute rounded-full bg-accent/30"
+                style={{
+                  left: `${particle.x}%`,
+                  top: `${particle.y}%`,
+                  width: particle.size,
+                  height: particle.size,
+                }}
+                animate={{
+                  opacity: [0, 0.8, 0],
+                  scale: [0.5, 1.2, 0.5],
+                  y: [0, -30, 0],
+                }}
+                transition={{
+                  duration: particle.duration,
+                  delay: particle.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+            ))}
+            
+            {/* Floating sparkle icons */}
+            {[...Array(5)].map((_, i) => (
+              <motion.div
+                key={`sparkle-${i}`}
+                className="absolute text-accent/20"
+                style={{
+                  left: `${15 + i * 18}%`,
+                  top: `${20 + (i % 3) * 25}%`,
+                }}
+                animate={{
+                  opacity: [0.1, 0.4, 0.1],
+                  rotate: [0, 180, 360],
+                  scale: [0.8, 1.2, 0.8],
+                }}
+                transition={{
+                  duration: 4 + i,
+                  delay: i * 0.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <Sparkles className="w-4 h-4" />
+              </motion.div>
+            ))}
+            
+            {/* Gradient shimmer overlay */}
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
+              animate={{
+                x: ["-100%", "100%"],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+            />
+          </div>
+          
+          <div className="text-center p-8 max-w-2xl relative z-10">
             {/* Logo Animation */}
             <motion.div
               initial={{ scale: 0, rotate: -180 }}
