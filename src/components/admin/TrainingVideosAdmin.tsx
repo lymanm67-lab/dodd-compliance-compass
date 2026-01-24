@@ -62,6 +62,8 @@ const CATEGORIES = [
   { value: "medication", label: "Medication Administration" },
   { value: "behavioral", label: "Behavioral Support" },
   { value: "communication", label: "Communication Skills" },
+  { value: "human-resources", label: "Human Resources" },
+  { value: "finance", label: "Finance" },
 ];
 
 interface VideoFormData {
