@@ -33,6 +33,9 @@ import { ClaimsDashboard } from "./billable/ClaimsDashboard";
 import { BillingReminderNotifications } from "./BillingReminderNotifications";
 import { MITSClaimSubmission } from "./billable/MITSClaimSubmission";
 import { DenialPatternAnalyzer } from "./billable/DenialPatternAnalyzer";
+import { EVVClaimMatcher } from "./billable/EVVClaimMatcher";
+import { ClaimResubmission } from "./billable/ClaimResubmission";
+import { BillingHealthExport } from "./billable/BillingHealthExport";
 
 // Billing categories with resources
 const billingCategories = [
@@ -418,13 +421,18 @@ export function BillingResourcesSection() {
         </TabsContent>
 
         {/* EVV Tab */}
-        <TabsContent value="evv">
+        <TabsContent value="evv" className="space-y-4">
+          <EVVClaimMatcher />
           <EVVComplianceTracker />
         </TabsContent>
 
         {/* Claims Dashboard Tab */}
-        <TabsContent value="claims">
+        <TabsContent value="claims" className="space-y-4">
           <ClaimsDashboard />
+          <div className="grid md:grid-cols-2 gap-4">
+            <ClaimResubmission />
+            <BillingHealthExport />
+          </div>
         </TabsContent>
 
         {/* MITS Submission Tab */}
