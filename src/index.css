@@ -122,41 +122,50 @@ html, body, #root {
   }
 
   .dark {
-    --background: 220 18% 6%;
-    --foreground: 220 14% 96%;
+    /* Deep navy background - #0a1628 = hsl(218, 56%, 10%) */
+    --background: 218 56% 10%;
+    --foreground: 210 40% 96%;
 
-    --card: 220 18% 10%;
-    --card-foreground: 220 14% 96%;
+    /* Card slightly lighter navy - #0f1d32 */
+    --card: 218 50% 13%;
+    --card-foreground: 210 40% 96%;
 
-    --popover: 220 18% 10%;
-    --popover-foreground: 220 14% 96%;
+    /* Popover same as card */
+    --popover: 218 50% 13%;
+    --popover-foreground: 210 40% 96%;
 
+    /* Primary stays blue for CTAs */
     --primary: 225 73% 55%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 15%;
-    --secondary-foreground: 220 14% 96%;
+    /* Secondary darker navy */
+    --secondary: 218 50% 15%;
+    --secondary-foreground: 210 40% 96%;
 
-    --muted: 220 14% 15%;
-    --muted-foreground: 220 9% 60%;
+    /* Muted darker navy */
+    --muted: 218 50% 15%;
+    --muted-foreground: 210 30% 55%;
 
+    /* Accent blue */
     --accent: 225 73% 55%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62% 50%;
-    --destructive-foreground: 220 14% 96%;
+    --destructive-foreground: 210 40% 96%;
 
-    --border: 220 14% 18%;
-    --input: 220 14% 18%;
+    /* Borders darker navy - #1a365d */
+    --border: 218 55% 23%;
+    --input: 218 55% 23%;
     --ring: 225 73% 55%;
 
-    --sidebar-background: 220 18% 4%;
-    --sidebar-foreground: 220 14% 96%;
+    /* Sidebar deepest navy */
+    --sidebar-background: 218 60% 7%;
+    --sidebar-foreground: 210 40% 96%;
     --sidebar-primary: 225 73% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 14% 12%;
-    --sidebar-accent-foreground: 220 14% 96%;
-    --sidebar-border: 220 14% 15%;
+    --sidebar-accent: 218 50% 15%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 218 50% 18%;
     --sidebar-ring: 225 73% 55%;
   }
 }
