@@ -200,7 +200,7 @@ serve(async (req) => {
               "Authorization": `Bearer ${resendApiKey}`,
             },
             body: JSON.stringify({
-              from: "DODD Updates <onboarding@resend.dev>",
+              from: "DODD Updates <notifications@focuseddrivencompliance.com>",
               to: [user.email],
               subject: `DODD ${periodLabel} Digest: ${matchingChanges.length} Update${matchingChanges.length !== 1 ? 's' : ''} (${dateRange})`,
               html: emailHtml,

@@ -179,7 +179,7 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Compliance Compass <noreply@focusdrivencompliance.com>",
+        from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
         to: [email],
         subject,
         html: generateEmailContent(events, digestType),

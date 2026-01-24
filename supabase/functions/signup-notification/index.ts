@@ -40,7 +40,7 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${resendApiKey}`,
       },
       body: JSON.stringify({
-        from: "Compliance Compass App <onboarding@resend.dev>",
+        from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
         to: ["info@focuseddriven.com"],
         subject: `New Signup: ${firstName} ${lastName} from ${agencyName}`,
         html: `

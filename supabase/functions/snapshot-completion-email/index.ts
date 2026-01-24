@@ -193,7 +193,7 @@ const handler = async (req: Request): Promise<Response> => {
     `;
 
     const emailResponse = await resend.emails.send({
-      from: "Focused Driven Compliance <onboarding@resend.dev>",
+      from: "Focused Driven Compliance <notifications@focuseddrivencompliance.com>",
       to: [email],
       subject: `Your Compliance Snapshot Results - ${greenCount} Strong, ${yellowCount} Needs Attention, ${redCount} Critical`,
       html: emailHtml,

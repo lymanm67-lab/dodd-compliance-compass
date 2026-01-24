@@ -336,7 +336,7 @@ serve(async (req) => {
               "Authorization": `Bearer ${resendApiKey}`,
             },
             body: JSON.stringify({
-              from: "Compliance Compass <digest@resend.dev>",
+              from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
               to: [userEmail],
               subject: `📊 Weekly Compliance Digest: ${certs.length} Expiring Certs, ${complianceEvents?.length || 0} Deadlines`,
               html: emailHtml,

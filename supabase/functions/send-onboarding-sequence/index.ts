@@ -175,7 +175,7 @@ const handler = async (req: Request): Promise<Response> => {
 
       try {
         await resend.emails.send({
-          from: "Compliance Compass <onboarding@resend.dev>",
+          from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
           to: [email],
           subject: emailContent.subject,
           html: emailContent.html,
