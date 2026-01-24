@@ -19,6 +19,11 @@ const CATEGORY_LABELS: Record<string, string> = {
   medication: "Medication Administration",
   behavioral: "Behavioral Support",
   communication: "Communication Skills",
+  "staff-training": "Staff Training Requirements",
+  "human-resources": "Human Resources",
+  finance: "Finance & Billing",
+  "agency-setup": "Agency Setup",
+  audits: "Audits & Reviews",
 };
 
 function VideoCard({ video, onPlay }: { video: TrainingVideo; onPlay: (video: TrainingVideo) => void }) {
