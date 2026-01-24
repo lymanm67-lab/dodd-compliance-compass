@@ -26,9 +26,10 @@ import {
   Copy,
   Mail,
   MessageSquare,
-  Link as LinkIcon
+  FileDown
 } from "lucide-react";
 import { format, differenceInDays, isPast } from "date-fns";
+import { VerificationReportPDF } from "@/components/VerificationReportPDF";
 
 interface StaffMember {
   id: string;
@@ -433,6 +434,12 @@ export default function StaffVerificationPage() {
                       Share Verification
                     </p>
                     <div className="flex flex-wrap gap-2">
+                      <VerificationReportPDF
+                        staff={result.staff}
+                        certifications={result.certifications}
+                        overallStatus={result.overallStatus}
+                        complianceRate={result.complianceRate}
+                      />
                       <Button
                         variant="outline"
                         size="sm"

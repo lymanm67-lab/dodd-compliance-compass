@@ -17,6 +17,7 @@ import { TrainingExpirationAlerts } from "@/components/certifications/TrainingEx
 import { CertificationReportPDF } from "@/components/certifications/CertificationReportPDF";
 import { StaffIDBadge } from "@/components/certifications/StaffIDBadge";
 import { WeeklyReportScheduler } from "@/components/certifications/WeeklyReportScheduler";
+import { ExpirationNotificationToggle } from "@/components/ExpirationNotificationToggle";
 import { useAgencyAuth } from "@/hooks/useAgencyAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -695,38 +696,42 @@ export default function CertificationTrackerPage() {
                   }}
                 />
                 
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg">Alert Settings</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="p-4 rounded-lg bg-muted/50">
-                      <h4 className="font-medium text-foreground mb-2">Email Notifications</h4>
-                      <p className="text-sm text-muted-foreground mb-3">
-                        Automated email alerts are sent daily at 8 AM for:
-                      </p>
-                      <ul className="text-sm text-muted-foreground space-y-1">
-                        <li>• Certifications expiring within 30 days</li>
-                        <li>• Training completions expiring within 30 days</li>
-                        <li>• Items expired within the last 7 days</li>
-                      </ul>
-                    </div>
-                    
-                    <div className="p-4 rounded-lg bg-muted/50">
-                      <h4 className="font-medium text-foreground mb-2">Weekly Digest</h4>
-                      <p className="text-sm text-muted-foreground">
-                        A compliance summary email is sent every Monday with all upcoming expirations and training opportunities.
-                      </p>
-                    </div>
-                    
-                    <InPageUpgradeCTA
-                      requiredTier="professional"
-                      featureName="Custom Alert Rules"
-                      featureDescription="Create custom notification rules with different timing and recipients"
-                      variant="inline"
-                    />
-                  </CardContent>
-                </Card>
+                <div className="space-y-6">
+                  <ExpirationNotificationToggle />
+                  
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Alert Settings</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="p-4 rounded-lg bg-muted/50">
+                        <h4 className="font-medium text-foreground mb-2">Email Notifications</h4>
+                        <p className="text-sm text-muted-foreground mb-3">
+                          Automated email alerts are sent daily at 8 AM for:
+                        </p>
+                        <ul className="text-sm text-muted-foreground space-y-1">
+                          <li>• Certifications expiring within 30 days</li>
+                          <li>• Training completions expiring within 30 days</li>
+                          <li>• Items expired within the last 7 days</li>
+                        </ul>
+                      </div>
+                      
+                      <div className="p-4 rounded-lg bg-muted/50">
+                        <h4 className="font-medium text-foreground mb-2">Weekly Digest</h4>
+                        <p className="text-sm text-muted-foreground">
+                          A compliance summary email is sent every Monday with all upcoming expirations and training opportunities.
+                        </p>
+                      </div>
+                      
+                      <InPageUpgradeCTA
+                        requiredTier="professional"
+                        featureName="Custom Alert Rules"
+                        featureDescription="Create custom notification rules with different timing and recipients"
+                        variant="inline"
+                      />
+                    </CardContent>
+                  </Card>
+                </div>
               </div>
             </TabsContent>
           </Tabs>
