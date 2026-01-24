@@ -6,6 +6,8 @@ export interface GamePlanTask {
   description: string;
   tips?: string[];
   isRequired?: boolean;
+  oacReference?: string;
+  example?: string;
 }
 
 export interface GamePlanModule {
@@ -47,13 +49,13 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Verify all required documents are current and accessible",
         icon: "ClipboardCheck",
         tasks: [
-          { id: "doc-1", title: "ISPs are current (within 365 days)", description: "Check all Individual Service Plans have been updated within the past year", isRequired: true },
-          { id: "doc-2", title: "MARs are complete and accurate", description: "Medication Administration Records have no gaps or errors", isRequired: true },
-          { id: "doc-3", title: "Training records are up-to-date", description: "All staff training documentation is current", isRequired: true },
-          { id: "doc-4", title: "Incident reports are filed correctly", description: "All incidents documented within required timeframes", isRequired: true },
-          { id: "doc-5", title: "Fire drill logs are current", description: "Monthly fire drills documented with all required information" },
-          { id: "doc-6", title: "Vehicle inspection logs complete", description: "If applicable, all vehicle maintenance and inspection records" },
-          { id: "doc-7", title: "Rights restriction documentation", description: "Any rights restrictions have proper documentation and approval" },
+          { id: "doc-1", title: "ISPs are current (within 365 days)", description: "Check all Individual Service Plans have been updated within the past year", isRequired: true, oacReference: "OAC 5123-4-02(B)(1)", example: "John's ISP was last updated on 3/15/2024 - within the required annual timeframe" },
+          { id: "doc-2", title: "MARs are complete and accurate", description: "Medication Administration Records have no gaps or errors", isRequired: true, oacReference: "OAC 5123-4-03(D)", example: "All medication administrations initialed, with PRN effectiveness documented within 1 hour" },
+          { id: "doc-3", title: "Training records are up-to-date", description: "All staff training documentation is current", isRequired: true, oacReference: "OAC 5123-2-08(C)", example: "CPR/First Aid certificates show completion dates and expiration dates for all DSPs" },
+          { id: "doc-4", title: "Incident reports are filed correctly", description: "All incidents documented within required timeframes", isRequired: true, oacReference: "OAC 5123-17-02(D)", example: "MUI filed within 3 hours of discovery; UIR documented same day with follow-up completed" },
+          { id: "doc-5", title: "Fire drill logs are current", description: "Monthly fire drills documented with all required information", oacReference: "OAC 5123-3-03(H)", example: "Fire drill log shows date, time, evacuation time, participants, and any issues noted" },
+          { id: "doc-6", title: "Vehicle inspection logs complete", description: "If applicable, all vehicle maintenance and inspection records", oacReference: "OAC 5123-3-03(J)", example: "Pre-trip inspection completed before each use, including fluid levels, lights, and safety equipment" },
+          { id: "doc-7", title: "Rights restriction documentation", description: "Any rights restrictions have proper documentation and approval", oacReference: "OAC 5123-2-06(F)", example: "Rights restriction for locked medication cabinet includes team review, individual consent, and 90-day renewal" },
         ]
       },
       {
@@ -62,11 +64,11 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "How to handle gaps in documentation",
         icon: "FileSearch",
         tasks: [
-          { id: "miss-1", title: "Identify documentation gaps", description: "Create a list of all missing or incomplete documents" },
-          { id: "miss-2", title: "Late entry protocol", description: "For missing entries, use 'late entry' notation with current date and explanation", tips: ["Never backdate documents", "Use 'Late entry for [date]' format", "Include reason for late entry"] },
-          { id: "miss-3", title: "Verbal order documentation", description: "Document any verbal orders properly within 24 hours" },
-          { id: "miss-4", title: "Signature collection plan", description: "Schedule time to collect any missing signatures from staff or guardians" },
-          { id: "miss-5", title: "Addendum procedures", description: "Learn proper addendum format for corrections" },
+          { id: "miss-1", title: "Identify documentation gaps", description: "Create a list of all missing or incomplete documents", oacReference: "OAC 5123-4-02", example: "Audit revealed 2 ISPs needing signatures and 3 training certificates expiring this month" },
+          { id: "miss-2", title: "Late entry protocol", description: "For missing entries, use 'late entry' notation with current date and explanation", tips: ["Never backdate documents", "Use 'Late entry for [date]' format", "Include reason for late entry"], oacReference: "OAC 5123-4-03(G)", example: "Late entry 1/15/25 for 1/10/25: Medication administered but not initialed due to emergency - staff Jane Doe" },
+          { id: "miss-3", title: "Verbal order documentation", description: "Document any verbal orders properly within 24 hours", oacReference: "OAC 5123-4-03(C)", example: "Verbal order from Dr. Smith on 1/10/25 at 2pm to increase Lisinopril to 20mg - countersigned 1/11/25" },
+          { id: "miss-4", title: "Signature collection plan", description: "Schedule time to collect any missing signatures from staff or guardians", oacReference: "OAC 5123-4-02(B)(2)", example: "Guardian signature needed on ISP by Friday; scheduled phone call for 3pm tomorrow" },
+          { id: "miss-5", title: "Addendum procedures", description: "Learn proper addendum format for corrections", oacReference: "OAC 5123-4-03(G)", example: "Addendum: 'Entry dated 1/5/25 corrected - Blood pressure was 130/85, not 130/95 - Staff JD 1/15/25'" },
         ]
       },
       {
@@ -75,10 +77,10 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Set up an efficient filing system for the visit",
         icon: "FolderOpen",
         tasks: [
-          { id: "org-1", title: "Tab and label all binders", description: "Use consistent labeling system across all documentation" },
-          { id: "org-2", title: "Create quick-reference sheets", description: "Prepare summary sheets for common information requests" },
-          { id: "org-3", title: "Set up survey station", description: "Designate a work area for the surveyor with needed supplies" },
-          { id: "org-4", title: "Prepare individual files", description: "Ensure each individual's file is complete and organized" },
+          { id: "org-1", title: "Tab and label all binders", description: "Use consistent labeling system across all documentation", example: "Tabs: ISP, MARs, Health Records, Training, Incidents, Financial - color-coded by individual" },
+          { id: "org-2", title: "Create quick-reference sheets", description: "Prepare summary sheets for common information requests", example: "One-page staff training matrix showing all certifications and expiration dates" },
+          { id: "org-3", title: "Set up survey station", description: "Designate a work area for the surveyor with needed supplies", example: "Quiet table near files with chair, pens, paper, water, and power outlet for laptop" },
+          { id: "org-4", title: "Prepare individual files", description: "Ensure each individual's file is complete and organized", example: "Each file has current ISP on top, followed by health info, MARs, and incident reports" },
         ]
       }
     ]
@@ -100,12 +102,12 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Walk through your site like a surveyor would",
         icon: "Footprints",
         tasks: [
-          { id: "self-1", title: "Entrance & common areas", description: "Check postings, cleanliness, safety hazards", tips: ["Rights poster visible?", "Emergency numbers posted?", "Fire extinguisher accessible?"] },
-          { id: "self-2", title: "Medication storage area", description: "Verify proper storage, organization, and documentation", tips: ["Locked cabinet?", "No expired medications?", "Count sheets current?"] },
-          { id: "self-3", title: "Kitchen & food storage", description: "Check food safety, temperatures, cleanliness", tips: ["Refrigerator temp log?", "No expired food?", "Sanitization supplies?"] },
-          { id: "self-4", title: "Bedrooms & bathrooms", description: "Privacy, safety, personalization", tips: ["Personal items visible?", "Grab bars secure?", "No tripping hazards?"] },
-          { id: "self-5", title: "File room/office", description: "Organization, confidentiality, accessibility" },
-          { id: "self-6", title: "Outdoor areas", description: "Safety, accessibility, maintenance" },
+          { id: "self-1", title: "Entrance & common areas", description: "Check postings, cleanliness, safety hazards", tips: ["Rights poster visible?", "Emergency numbers posted?", "Fire extinguisher accessible?"], oacReference: "OAC 5123-3-03(B)", example: "Rights poster at eye level by entrance, emergency numbers by phone, fire extinguisher in kitchen (checked monthly)" },
+          { id: "self-2", title: "Medication storage area", description: "Verify proper storage, organization, and documentation", tips: ["Locked cabinet?", "No expired medications?", "Count sheets current?"], oacReference: "OAC 5123-4-03(B)", example: "Locked medication cabinet in staff office, organized alphabetically by individual, count sheets match inventory" },
+          { id: "self-3", title: "Kitchen & food storage", description: "Check food safety, temperatures, cleanliness", tips: ["Refrigerator temp log?", "No expired food?", "Sanitization supplies?"], oacReference: "OAC 5123-3-03(G)", example: "Refrigerator at 38°F (logged daily), all food labeled with open dates, sanitizer at proper dilution" },
+          { id: "self-4", title: "Bedrooms & bathrooms", description: "Privacy, safety, personalization", tips: ["Personal items visible?", "Grab bars secure?", "No tripping hazards?"], oacReference: "OAC 5123-3-03(D)", example: "Each bedroom has personal photos, secure grab bars in bathroom, clear pathways throughout" },
+          { id: "self-5", title: "File room/office", description: "Organization, confidentiality, accessibility", oacReference: "OAC 5123-2-02(K)", example: "Locked file cabinets for confidential records, clean workspace, computer password-protected" },
+          { id: "self-6", title: "Outdoor areas", description: "Safety, accessibility, maintenance", oacReference: "OAC 5123-3-03(E)", example: "Wheelchair-accessible ramp, fenced yard with secure gate, no debris or hazards on walkways" },
         ]
       },
       {
@@ -114,10 +116,10 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Have a colleague audit your site",
         icon: "Users",
         tasks: [
-          { id: "peer-1", title: "Schedule peer review", description: "Invite a trusted colleague to do a mock survey" },
-          { id: "peer-2", title: "Provide scoring sheet", description: "Give them a checklist to document findings" },
-          { id: "peer-3", title: "Debrief and document", description: "Review findings together and create action plan" },
-          { id: "peer-4", title: "Address critical items", description: "Fix any immediate concerns identified" },
+          { id: "peer-1", title: "Schedule peer review", description: "Invite a trusted colleague to do a mock survey", example: "Asked Quality Coordinator from partner agency to visit Friday at 10am for 2-hour review" },
+          { id: "peer-2", title: "Provide scoring sheet", description: "Give them a checklist to document findings", example: "Used the Peer Review Scoring Sheet from this app to guide their assessment" },
+          { id: "peer-3", title: "Debrief and document", description: "Review findings together and create action plan", example: "Created action items: fix bathroom grab bar, update 2 ISPs, retrain staff on PRN documentation" },
+          { id: "peer-4", title: "Address critical items", description: "Fix any immediate concerns identified", example: "Grab bar repaired same day; ISP updates scheduled for tomorrow; PRN training Friday" },
         ]
       },
       {
@@ -126,16 +128,16 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "The most common citations to watch for",
         icon: "AlertTriangle",
         tasks: [
-          { id: "cite-1", title: "ISP implementation", description: "Services being delivered as written in the ISP", isRequired: true },
-          { id: "cite-2", title: "Medication errors", description: "Documentation of administration, storage issues", isRequired: true },
-          { id: "cite-3", title: "Incident reporting timeliness", description: "Reports filed within required timeframes" },
-          { id: "cite-4", title: "Staff training gaps", description: "Required trainings completed and documented" },
-          { id: "cite-5", title: "Rights restrictions without approval", description: "Any restrictions have proper due process" },
-          { id: "cite-6", title: "Health & safety hazards", description: "Physical environment issues" },
-          { id: "cite-7", title: "Missing signatures", description: "Documentation lacking required signatures" },
-          { id: "cite-8", title: "Background check compliance", description: "All staff properly screened" },
-          { id: "cite-9", title: "Fire safety compliance", description: "Drills, equipment, egress" },
-          { id: "cite-10", title: "Financial documentation", description: "Personal funds properly managed and documented" },
+          { id: "cite-1", title: "ISP implementation", description: "Services being delivered as written in the ISP", isRequired: true, oacReference: "OAC 5123-4-02(D)", example: "ISP says 'community outings 2x weekly' - documentation shows outings on Tues and Sat each week" },
+          { id: "cite-2", title: "Medication errors", description: "Documentation of administration, storage issues", isRequired: true, oacReference: "OAC 5123-4-03(E)", example: "All MARs initialed at administration time, PRN effectiveness noted within 1 hour, no missed doses" },
+          { id: "cite-3", title: "Incident reporting timeliness", description: "Reports filed within required timeframes", oacReference: "OAC 5123-17-02(D)", example: "MUI report filed to county board within 3 hours of discovery; investigation started immediately" },
+          { id: "cite-4", title: "Staff training gaps", description: "Required trainings completed and documented", oacReference: "OAC 5123-2-08(C)(2)", example: "All DSPs have current CPR/First Aid, Med Admin certification, and annual Rights training documented" },
+          { id: "cite-5", title: "Rights restrictions without approval", description: "Any restrictions have proper due process", oacReference: "OAC 5123-2-06(F)", example: "Locked refrigerator has team approval, individual consent, less restrictive alternatives considered, 90-day review" },
+          { id: "cite-6", title: "Health & safety hazards", description: "Physical environment issues", oacReference: "OAC 5123-3-03(C)", example: "No frayed cords, cleaning supplies locked, water heater at safe temperature, smoke detectors working" },
+          { id: "cite-7", title: "Missing signatures", description: "Documentation lacking required signatures", oacReference: "OAC 5123-4-02(B)(2)", example: "ISPs signed by individual/guardian, SSA, and all team members within 30 days of meeting" },
+          { id: "cite-8", title: "Background check compliance", description: "All staff properly screened", oacReference: "OAC 5123-2-02(C)", example: "BCI/FBI checks completed before hire, ABCRS checks current for all staff, results documented in personnel files" },
+          { id: "cite-9", title: "Fire safety compliance", description: "Drills, equipment, egress", oacReference: "OAC 5123-3-03(H)", example: "Monthly fire drills documented with times under 3 minutes, extinguishers inspected annually, exits unobstructed" },
+          { id: "cite-10", title: "Financial documentation", description: "Personal funds properly managed and documented", oacReference: "OAC 5123-2-16(D)", example: "Individual funds tracked with receipts, monthly reconciliation signed, no commingling of funds" },
         ]
       }
     ]
@@ -157,13 +159,13 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Practice answering these frequently asked questions",
         icon: "HelpCircle",
         tasks: [
-          { id: "qa-1", title: "\"Walk me through a typical day here\"", description: "Be ready to describe daily routines, activities, and how individual choice is supported", tips: ["Focus on person-centered language", "Highlight individual preferences", "Mention community integration"] },
-          { id: "qa-2", title: "\"How do you handle behavior incidents?\"", description: "Explain your behavior support process and documentation", tips: ["Reference behavior support plans", "Describe de-escalation techniques", "Mention debriefing process"] },
-          { id: "qa-3", title: "\"What happens if someone refuses medication?\"", description: "Know your refusal protocol and documentation requirements", tips: ["Never force medication", "Document the refusal", "Contact nursing/physician as required"] },
-          { id: "qa-4", title: "\"How do individuals make choices here?\"", description: "Provide specific examples of choice-making opportunities" },
-          { id: "qa-5", title: "\"What training have you completed?\"", description: "Be ready to list your trainings and when they were completed" },
-          { id: "qa-6", title: "\"How do you report incidents?\"", description: "Know your incident reporting chain and timelines" },
-          { id: "qa-7", title: "\"Show me where [X document] is\"", description: "Know your filing system and be able to locate documents quickly" },
+          { id: "qa-1", title: "\"Walk me through a typical day here\"", description: "Be ready to describe daily routines, activities, and how individual choice is supported", tips: ["Focus on person-centered language", "Highlight individual preferences", "Mention community integration"], oacReference: "OAC 5123-2-14(A)", example: "John wakes around 8am, chooses his breakfast, takes medications at 9. He attends day program at 10, returns at 3 for activities he selects - today was art." },
+          { id: "qa-2", title: "\"How do you handle behavior incidents?\"", description: "Explain your behavior support process and documentation", tips: ["Reference behavior support plans", "Describe de-escalation techniques", "Mention debriefing process"], oacReference: "OAC 5123-2-06(E)", example: "We follow John's behavior support plan - redirect calmly, offer choices, document in the log. If escalation occurs, we use approved techniques only." },
+          { id: "qa-3", title: "\"What happens if someone refuses medication?\"", description: "Know your refusal protocol and documentation requirements", tips: ["Never force medication", "Document the refusal", "Contact nursing/physician as required"], oacReference: "OAC 5123-4-03(F)", example: "I document the refusal on the MAR with reason if known, notify nursing within 1 hour, and follow up per physician orders if applicable." },
+          { id: "qa-4", title: "\"How do individuals make choices here?\"", description: "Provide specific examples of choice-making opportunities", oacReference: "OAC 5123-2-06(B)", example: "Mary chooses what to eat, what to wear, when to go to bed. We offer options and respect her decisions, even if we'd choose differently." },
+          { id: "qa-5", title: "\"What training have you completed?\"", description: "Be ready to list your trainings and when they were completed", oacReference: "OAC 5123-2-08(C)", example: "I'm current on CPR/First Aid (expires June 2025), Med Admin, Rights training (completed January 2025), and abuse prevention." },
+          { id: "qa-6", title: "\"How do you report incidents?\"", description: "Know your incident reporting chain and timelines", oacReference: "OAC 5123-17-02(D)", example: "I immediately notify my supervisor, complete the UIR same day. For MUIs, we report to the county board within 3 hours of discovery." },
+          { id: "qa-7", title: "\"Show me where [X document] is\"", description: "Know your filing system and be able to locate documents quickly", example: "ISPs are in individual binders in alphabetical order, MARs in the medication room, training records in the staff file cabinet." },
         ]
       },
       {
@@ -266,16 +268,16 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Prepare for live medication observation during the survey",
         icon: "Pill",
         tasks: [
-          { id: "med-1", title: "Review the 6 Rights", description: "Right person, medication, dose, time, route, documentation - know these cold", isRequired: true },
-          { id: "med-2", title: "Check all MARs for completeness", description: "No blanks, all initials present, PRN follow-ups documented", isRequired: true },
-          { id: "med-3", title: "Verify medication counts", description: "Controlled substance counts match documentation exactly" },
-          { id: "med-4", title: "Check for expired medications", description: "Remove any expired meds and document disposal properly" },
-          { id: "med-5", title: "Practice narrating your process", description: "Quietly explain what you're doing: 'Verifying identity... checking MAR... confirming dose...'", tips: ["Stay calm and methodical", "Follow your normal routine", "Don't rush because you're being watched"] },
-          { id: "med-6", title: "Know your refusal protocol", description: "What to do if someone refuses during observation: document, notify, don't force" },
-          { id: "med-7", title: "Prepare for questions during pass", description: "Surveyor may ask about specific medications, interactions, or individual preferences" },
-          { id: "med-8", title: "Review PRN documentation", description: "PRN meds need: reason given, time given, effectiveness follow-up", tips: ["Follow-up typically within 1 hour", "Document effectiveness or lack thereof", "Know your agency's specific timeframes"] },
-          { id: "med-9", title: "Check medication storage temps", description: "Refrigerated meds in range, room temp appropriate, logs current" },
-          { id: "med-10", title: "Review recent medication errors", description: "Know about any recent errors and what corrective action was taken" },
+          { id: "med-1", title: "Review the 6 Rights", description: "Right person, medication, dose, time, route, documentation - know these cold", isRequired: true, oacReference: "OAC 5123-4-03(D)", example: "Before administering: verify John's identity, check Metformin 500mg matches MAR, confirm 8am time, oral route, then initial after" },
+          { id: "med-2", title: "Check all MARs for completeness", description: "No blanks, all initials present, PRN follow-ups documented", isRequired: true, oacReference: "OAC 5123-4-03(D)", example: "Every box initialed or has refusal code, PRN entries show reason given and effectiveness checked at 30-60 minutes" },
+          { id: "med-3", title: "Verify medication counts", description: "Controlled substance counts match documentation exactly", oacReference: "OAC 5123-4-03(B)(5)", example: "Oxycodone count log shows 28 tablets - physical count matches, both shifts initial each count" },
+          { id: "med-4", title: "Check for expired medications", description: "Remove any expired meds and document disposal properly", oacReference: "OAC 5123-4-03(B)(4)", example: "Found expired Tylenol (exp 12/2024) - removed, documented on destruction log, two staff witnessed and signed" },
+          { id: "med-5", title: "Practice narrating your process", description: "Quietly explain what you're doing: 'Verifying identity... checking MAR... confirming dose...'", tips: ["Stay calm and methodical", "Follow your normal routine", "Don't rush because you're being watched"], oacReference: "OAC 5123-4-03(D)", example: "I verbalize: 'This is John Doe, I'm giving Metformin 500mg per the 8am order, oral tablet, I'll initial after'" },
+          { id: "med-6", title: "Know your refusal protocol", description: "What to do if someone refuses during observation: document, notify, don't force", oacReference: "OAC 5123-4-03(F)", example: "If John refuses: document 'R' on MAR with note 'refused, offered again in 30 min, still refused - notified RN'" },
+          { id: "med-7", title: "Prepare for questions during pass", description: "Surveyor may ask about specific medications, interactions, or individual preferences", oacReference: "OAC 5123-4-03(E)", example: "Know each med's purpose: 'Metformin is for diabetes, Lisinopril for blood pressure, PRN Tylenol for headaches'" },
+          { id: "med-8", title: "Review PRN documentation", description: "PRN meds need: reason given, time given, effectiveness follow-up", tips: ["Follow-up typically within 1 hour", "Document effectiveness or lack thereof", "Know your agency's specific timeframes"], oacReference: "OAC 5123-4-03(D)(3)", example: "PRN Tylenol given at 2pm for headache - follow-up at 2:45pm: 'John reports headache resolved, pain 0/10'" },
+          { id: "med-9", title: "Check medication storage temps", description: "Refrigerated meds in range, room temp appropriate, logs current", oacReference: "OAC 5123-4-03(B)(2)", example: "Medication refrigerator at 38°F (36-46°F acceptable), temp log current, insulin stored properly" },
+          { id: "med-10", title: "Review recent medication errors", description: "Know about any recent errors and what corrective action was taken", oacReference: "OAC 5123-4-03(H)", example: "Dose missed on 1/5 due to staff error - reported same day, retraining completed, supervision increased for 2 weeks" },
         ]
       }
     ]
