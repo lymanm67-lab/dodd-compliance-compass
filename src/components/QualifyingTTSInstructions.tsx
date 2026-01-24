@@ -97,9 +97,16 @@ export function QualifyingTTSInstructions() {
     setIsPaused(false);
   }, []);
 
-  // Cleanup on unmount
+  // Auto-play instructions on mount
   useEffect(() => {
+    const timer = setTimeout(() => {
+      if (window.speechSynthesis) {
+        speak();
+      }
+    }, 500);
+    
     return () => {
+      clearTimeout(timer);
       window.speechSynthesis.cancel();
     };
   }, []);
