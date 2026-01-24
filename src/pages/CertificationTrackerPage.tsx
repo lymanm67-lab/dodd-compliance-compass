@@ -11,6 +11,9 @@ import { AddStaffDialog, StaffFormData } from "@/components/certifications/AddSt
 import { CertificationCard } from "@/components/certifications/CertificationCard";
 import { AddCertificationDialog, CertificationFormData } from "@/components/certifications/AddCertificationDialog";
 import { CertificationDashboard } from "@/components/certifications/CertificationDashboard";
+import { BulkStaffImport } from "@/components/certifications/BulkStaffImport";
+import { BulkCertificationImport } from "@/components/certifications/BulkCertificationImport";
+import { TrainingExpirationAlerts } from "@/components/certifications/TrainingExpirationAlerts";
 import { useAgencyAuth } from "@/hooks/useAgencyAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -31,6 +34,7 @@ import {
   ArrowLeft,
   FlaskConical,
   Sparkles,
+  Bell,
 } from "lucide-react";
 import { format, differenceInDays, isPast } from "date-fns";
 
@@ -483,7 +487,7 @@ export default function CertificationTrackerPage() {
           </div>
 
           <Tabs defaultValue="dashboard" className="space-y-6">
-            <TabsList className="grid w-full max-w-md grid-cols-3">
+            <TabsList className="grid w-full max-w-lg grid-cols-4">
               <TabsTrigger value="dashboard" className="flex items-center gap-2">
                 <LayoutDashboard className="h-4 w-4" />
                 Dashboard
@@ -494,15 +498,36 @@ export default function CertificationTrackerPage() {
               </TabsTrigger>
               <TabsTrigger value="certifications" className="flex items-center gap-2">
                 <Award className="h-4 w-4" />
-                Certifications
+                Certs
+              </TabsTrigger>
+              <TabsTrigger value="alerts" className="flex items-center gap-2">
+                <Bell className="h-4 w-4" />
+                Alerts
               </TabsTrigger>
             </TabsList>
 
             <TabsContent value="dashboard">
-              <CertificationDashboard stats={dashboardStats} expiringItems={expiringItems} />
-              
-              {/* Upgrade CTA for premium features */}
-              <div className="mt-6">
+              <div className="space-y-6">
+                <CertificationDashboard stats={dashboardStats} expiringItems={expiringItems} />
+                
+                {/* Bulk Import Actions */}
+                <Card>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-lg">Quick Actions</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-3">
+                      <BulkStaffImport onImportComplete={fetchData} />
+                      <BulkCertificationImport 
+                        staffMembers={staff.map(s => ({ id: s.id, first_name: s.first_name, last_name: s.last_name }))}
+                        certificationTypes={certificationTypes.map(ct => ({ id: ct.id, name: ct.name }))}
+                        onImportComplete={fetchData}
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                {/* Upgrade CTA for premium features */}
                 <InPageUpgradeCTA
                   requiredTier="professional"
                   featureName="Auto Email Reminders"
@@ -633,6 +658,60 @@ export default function CertificationTrackerPage() {
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            <TabsContent value="alerts">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <TrainingExpirationAlerts
+                  staffMembers={staff.map(s => ({ id: s.id, first_name: s.first_name, last_name: s.last_name }))}
+                  certifications={certifications.map(c => {
+                    const certType = certificationTypes.find(ct => ct.id === c.certification_type_id);
+                    return {
+                      ...c,
+                      certification_type: certType ? { name: certType.name } : undefined,
+                    };
+                  })}
+                  onNavigateToStaff={(staffId) => {
+                    const staffMember = staff.find(s => s.id === staffId);
+                    if (staffMember) {
+                      setSelectedStaff(staffMember);
+                    }
+                  }}
+                />
+                
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Alert Settings</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="p-4 rounded-lg bg-muted/50">
+                      <h4 className="font-medium text-foreground mb-2">Email Notifications</h4>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Automated email alerts are sent daily at 8 AM for:
+                      </p>
+                      <ul className="text-sm text-muted-foreground space-y-1">
+                        <li>• Certifications expiring within 30 days</li>
+                        <li>• Training completions expiring within 30 days</li>
+                        <li>• Items expired within the last 7 days</li>
+                      </ul>
+                    </div>
+                    
+                    <div className="p-4 rounded-lg bg-muted/50">
+                      <h4 className="font-medium text-foreground mb-2">Weekly Digest</h4>
+                      <p className="text-sm text-muted-foreground">
+                        A compliance summary email is sent every Monday with all upcoming expirations and training opportunities.
+                      </p>
+                    </div>
+                    
+                    <InPageUpgradeCTA
+                      requiredTier="professional"
+                      featureName="Custom Alert Rules"
+                      featureDescription="Create custom notification rules with different timing and recipients"
+                      variant="inline"
+                    />
+                  </CardContent>
+                </Card>
+              </div>
             </TabsContent>
           </Tabs>
         </div>
