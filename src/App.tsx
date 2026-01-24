@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import { AgencyAuthProvider } from "@/hooks/useAgencyAuth";
@@ -10,6 +10,7 @@ import { SubscriptionProvider } from "@/hooks/useSubscription";
 import { ProtectedAdminRoute } from "@/components/ProtectedAdminRoute";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { AnalyticsProvider } from "@/hooks/useAnalytics";
+import { AnimatePresence, motion } from "framer-motion";
 import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
@@ -101,6 +102,118 @@ function SmartHome() {
   return <CommandDashboard />;
 }
 
+// Animated routes wrapper component
+function AnimatedRoutes() {
+  const location = useLocation();
+  
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -12 }}
+        transition={{
+          type: "spring",
+          stiffness: 300,
+          damping: 30,
+        }}
+      >
+        <Routes location={location}>
+          {/* Smart home route - shows landing for guests, dashboard for users */}
+          <Route path="/" element={<SmartHome />} />
+          
+          {/* Main compliance features */}
+          <Route path="/site-prep" element={<SitePrepPage />} />
+          <Route path="/game-plan" element={<GamePlanPage />} />
+          <Route path="/training" element={<TrainingPage />} />
+          <Route path="/logs" element={<LogsPage />} />
+          <Route path="/decisions" element={<DecisionsPage />} />
+          <Route path="/documents" element={<DocumentVaultPage />} />
+          <Route path="/poc-helper" element={<POCHelperPage />} />
+          <Route path="/onboarding" element={<StaffOnboardingPage />} />
+          <Route path="/videos" element={<TrainingVideoLibraryPage />} />
+          <Route path="/mindset" element={<MindsetFrameworkPage />} />
+          <Route path="/mindset/journal" element={<MindsetJournalPage />} />
+          <Route path="/journal" element={<MindsetJournalPage />} />
+          <Route path="/mindset/worksheet" element={<MindsetWorksheetPage />} />
+          <Route path="/leader-clarity" element={<LeaderClarityPage />} />
+          <Route path="/report" element={<ComplianceReportPage />} />
+          <Route path="/analytics" element={<ProgressAnalyticsPage />} />
+          <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/teams" element={<TeamsPage />} />
+          <Route path="/calendar" element={<ComplianceCalendarPage />} />
+          <Route path="/demo-training" element={<DemoTrainingPage />} />
+          <Route path="/dodd-changes" element={<DODDChangesPage />} />
+          <Route path="/start-agency" element={<AgencyStartupPage />} />
+          <Route path="/billable-services" element={<BillableServicesPage />} />
+          
+          {/* Auth */}
+          <Route path="/auth" element={<AuthPage />} />
+          
+          {/* Certification Tracker (database-backed) */}
+          <Route path="/agency-auth" element={<AgencyAuthPage />} />
+          <Route path="/certifications" element={<CertificationTrackerPage />} />
+          
+          {/* Admin routes */}
+          <Route path="/admin/auth" element={<AdminAuth />} />
+          <Route path="/admin/reset-password" element={<ResetPassword />} />
+          <Route 
+            path="/admin" 
+            element={
+              <ProtectedAdminRoute>
+                <AdminPage />
+              </ProtectedAdminRoute>
+            } 
+          />
+          <Route 
+            path="/admin/analytics" 
+            element={
+              <ProtectedAdminRoute>
+                <AdminAnalyticsPage />
+              </ProtectedAdminRoute>
+            } 
+          />
+          
+          {/* Public pages */}
+          <Route path="/welcome" element={<Index />} />
+          <Route path="/snapshot" element={<SnapshotPage />} />
+          <Route path="/scale-effect-blueprint" element={<ScaleEffectBlueprintPage />} />
+          <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
+          <Route path="/saved-ideas" element={<SavedIdeasPage />} />
+          <Route path="/get-started" element={<OnboardingPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/subscription-success" element={<SubscriptionSuccessPage />} />
+          <Route path="/case-study/:id" element={<CaseStudyPage />} />
+          <Route path="/user-guide" element={<UserGuidePage />} />
+          <Route path="/consultation" element={<ConsultationPage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
+          
+          {/* Legal pages */}
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/disclaimer" element={<DisclaimerPage />} />
+          <Route path="/ip-documentation" element={<IPDocumentationPage />} />
+          <Route path="/trademark-tracking" element={<TrademarkTrackingPage />} />
+          
+          {/* Legacy redirects for backwards compatibility */}
+          <Route path="/dashboard" element={<Navigate to="/" replace />} />
+          <Route path="/compliance-report" element={<Navigate to="/report" replace />} />
+          <Route path="/install" element={<InstallPage />} />
+          <Route path="/scale" element={<Navigate to="/welcome" replace />} />
+          <Route path="/legacy" element={<HomePage />} />
+          <Route path="/assessment" element={<Assessment />} />
+          <Route path="/results" element={<Results />} />
+          
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
 const App = () => (
   <ErrorBoundary>
     <HelmetProvider>
@@ -112,112 +225,24 @@ const App = () => (
           <BrowserRouter>
             <AnalyticsProvider>
               <AuthProvider>
-              <SubscriptionProvider>
-                <AgencyAuthProvider>
-                  <DemoProvider>
-                  <DemoUrlHandler />
-                  <DemoAutoEnablePrompt />
-                  <KeyboardShortcutsDialog />
-                  <Routes>
-                    {/* Smart home route - shows landing for guests, dashboard for users */}
-                    <Route path="/" element={<SmartHome />} />
-              
-              {/* Main compliance features */}
-              <Route path="/site-prep" element={<SitePrepPage />} />
-              <Route path="/game-plan" element={<GamePlanPage />} />
-              <Route path="/training" element={<TrainingPage />} />
-              <Route path="/logs" element={<LogsPage />} />
-              <Route path="/decisions" element={<DecisionsPage />} />
-              <Route path="/documents" element={<DocumentVaultPage />} />
-              <Route path="/poc-helper" element={<POCHelperPage />} />
-              <Route path="/onboarding" element={<StaffOnboardingPage />} />
-              <Route path="/videos" element={<TrainingVideoLibraryPage />} />
-              <Route path="/mindset" element={<MindsetFrameworkPage />} />
-              <Route path="/mindset/journal" element={<MindsetJournalPage />} />
-              <Route path="/journal" element={<MindsetJournalPage />} />
-              <Route path="/mindset/worksheet" element={<MindsetWorksheetPage />} />
-              <Route path="/leader-clarity" element={<LeaderClarityPage />} />
-              <Route path="/report" element={<ComplianceReportPage />} />
-              <Route path="/analytics" element={<ProgressAnalyticsPage />} />
-              <Route path="/resources" element={<ResourcesPage />} />
-              <Route path="/teams" element={<TeamsPage />} />
-              <Route path="/calendar" element={<ComplianceCalendarPage />} />
-              <Route path="/demo-training" element={<DemoTrainingPage />} />
-              <Route path="/dodd-changes" element={<DODDChangesPage />} />
-              <Route path="/start-agency" element={<AgencyStartupPage />} />
-              <Route path="/billable-services" element={<BillableServicesPage />} />
-              
-              {/* Auth */}
-              <Route path="/auth" element={<AuthPage />} />
-              
-              {/* Certification Tracker (database-backed) */}
-              <Route path="/agency-auth" element={<AgencyAuthPage />} />
-              <Route path="/certifications" element={<CertificationTrackerPage />} />
-              
-              {/* Admin routes */}
-              <Route path="/admin/auth" element={<AdminAuth />} />
-              <Route path="/admin/reset-password" element={<ResetPassword />} />
-              <Route 
-                path="/admin" 
-                element={
-                  <ProtectedAdminRoute>
-                    <AdminPage />
-                  </ProtectedAdminRoute>
-                } 
-              />
-              <Route 
-                path="/admin/analytics" 
-                element={
-                  <ProtectedAdminRoute>
-                    <AdminAnalyticsPage />
-                  </ProtectedAdminRoute>
-                } 
-              />
-              
-              {/* Public pages */}
-              <Route path="/welcome" element={<Index />} />
-              <Route path="/snapshot" element={<SnapshotPage />} />
-              <Route path="/scale-effect-blueprint" element={<ScaleEffectBlueprintPage />} />
-              <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
-              <Route path="/saved-ideas" element={<SavedIdeasPage />} />
-              <Route path="/get-started" element={<OnboardingPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/pricing" element={<PricingPage />} />
-              <Route path="/subscription-success" element={<SubscriptionSuccessPage />} />
-              <Route path="/case-study/:id" element={<CaseStudyPage />} />
-              <Route path="/user-guide" element={<UserGuidePage />} />
-              <Route path="/consultation" element={<ConsultationPage />} />
-              <Route path="/how-it-works" element={<HowItWorksPage />} />
-              
-              {/* Legal pages */}
-              <Route path="/terms" element={<TermsPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/disclaimer" element={<DisclaimerPage />} />
-              <Route path="/ip-documentation" element={<IPDocumentationPage />} />
-              <Route path="/trademark-tracking" element={<TrademarkTrackingPage />} />
-              
-              {/* Legacy redirects for backwards compatibility */}
-              <Route path="/dashboard" element={<Navigate to="/" replace />} />
-              <Route path="/compliance-report" element={<Navigate to="/report" replace />} />
-              <Route path="/install" element={<InstallPage />} />
-              <Route path="/scale" element={<Navigate to="/welcome" replace />} />
-              <Route path="/legacy" element={<HomePage />} />
-              <Route path="/assessment" element={<Assessment />} />
-              <Route path="/results" element={<Results />} />
-              
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-            </DemoProvider>
-          </AgencyAuthProvider>
-          </SubscriptionProvider>
-        </AuthProvider>
-        </AnalyticsProvider>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-  </HelmetProvider>
+                <SubscriptionProvider>
+                  <AgencyAuthProvider>
+                    <DemoProvider>
+                      <DemoUrlHandler />
+                      <DemoAutoEnablePrompt />
+                      <KeyboardShortcutsDialog />
+                      <AnimatedRoutes />
+                    </DemoProvider>
+                  </AgencyAuthProvider>
+                </SubscriptionProvider>
+              </AuthProvider>
+            </AnalyticsProvider>
+          </BrowserRouter>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </HelmetProvider>
   </ErrorBoundary>
 );
 
 export default App;
+
