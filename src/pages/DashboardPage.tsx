@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +9,9 @@ import { FeatureTour, useFeatureTour } from "@/components/FeatureTour";
 import { FeaturedToolsSection } from "@/components/FeaturedToolsSection";
 import { PlanComparisonWidget } from "@/components/PlanComparisonWidget";
 import { ContentSyncWidget } from "@/components/ContentSyncWidget";
+import { DashboardOnboardingChecklist } from "@/components/DashboardOnboardingChecklist";
+import { DashboardTourPrompt } from "@/components/DashboardTourPrompt";
+import { FreeFeaturesTour } from "@/components/FreeFeaturesTour";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
@@ -79,10 +82,12 @@ const statusConfig = {
 type ResultsMap = Record<string, TrafficLight>;
 
 export default function DashboardPage() {
+  const navigate = useNavigate();
   const [results, setResults] = useState<ResultsMap | null>(null);
   const [snapshotDate, setSnapshotDate] = useState<string | null>(null);
   const [isShowingDemoData, setIsShowingDemoData] = useState(false);
   const [showDemoGlow, setShowDemoGlow] = useState(false);
+  const [showFreeFeaturesTour, setShowFreeFeaturesTour] = useState(false);
   const { showTour, startTour, endTour } = useFeatureTour();
   const { isDemoMode } = useDemo();
   const { settings } = useDemoSettings();
@@ -109,14 +114,35 @@ export default function DashboardPage() {
     }
   }, [isDemoMode, settings.showSnapshot]);
 
+  const handleStartFreeFeaturesTour = () => {
+    setShowFreeFeaturesTour(true);
+  };
+
+  const handleEndFreeFeaturesTour = () => {
+    setShowFreeFeaturesTour(false);
+    localStorage.setItem("free-features-tour-complete", "true");
+  };
+
   if (!results) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
         <PageSEOConfig page="dashboard" />
         <Header />
         {showTour && <FeatureTour onComplete={endTour} onSkip={endTour} />}
+        {showFreeFeaturesTour && (
+          <FreeFeaturesTour 
+            onComplete={handleEndFreeFeaturesTour} 
+            onClose={handleEndFreeFeaturesTour} 
+          />
+        )}
+        <DashboardTourPrompt onStartTour={handleStartFreeFeaturesTour} />
         <main className="flex-grow py-12 px-4">
           <div className="container mx-auto max-w-4xl">
+            {/* Onboarding Checklist */}
+            <div className="mb-8">
+              <DashboardOnboardingChecklist />
+            </div>
+
             {/* Welcome Section */}
             <div className="text-center mb-10">
               <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">

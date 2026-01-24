@@ -176,18 +176,31 @@ export default function AuthPage() {
         throw error;
       }
 
-      // Send notification email to admin
+      // Send notification email to admin and schedule onboarding sequence
       try {
-        await supabase.functions.invoke("signup-notification", {
-          body: {
-            email: signupEmail,
-            firstName,
-            lastName,
-            agencyName,
-          },
-        });
+        await Promise.all([
+          supabase.functions.invoke("signup-notification", {
+            body: {
+              email: signupEmail,
+              firstName,
+              lastName,
+              agencyName,
+            },
+          }),
+          supabase.functions.invoke("send-welcome-email", {
+            body: {
+              email: signupEmail,
+              firstName,
+              agencyName,
+              type: "welcome",
+            },
+          }),
+        ]);
+        
+        // Schedule Day 2 and Day 3 onboarding emails after user is created
+        // This will be picked up by the cron job
       } catch (notifyError) {
-        console.error("Failed to send notification:", notifyError);
+        console.error("Failed to send notifications:", notifyError);
         // Don't fail signup if notification fails
       }
 
