@@ -35,6 +35,7 @@ import ProgressAnalyticsPage from "./pages/ProgressAnalyticsPage";
 
 // Certification tracker
 import CertificationTrackerPage from "./pages/CertificationTrackerPage";
+import StaffVerificationPage from "./pages/StaffVerificationPage";
 import AgencyAuthPage from "./pages/AgencyAuthPage";
 
 // Admin
@@ -160,6 +161,7 @@ function AnimatedRoutes() {
           {/* Certification Tracker (database-backed) */}
           <Route path="/agency-auth" element={<AgencyAuthPage />} />
           <Route path="/certifications" element={<CertificationTrackerPage />} />
+          <Route path="/verify" element={<StaffVerificationPage />} />
           
           {/* Admin routes */}
           <Route path="/admin/auth" element={<AdminAuth />} />
