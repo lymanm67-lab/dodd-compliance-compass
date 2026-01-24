@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -7,7 +7,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Printer, Eye, X } from "lucide-react";
+import { Printer, Eye, Loader2 } from "lucide-react";
 import { 
   domains, 
   getRecommendation, 
@@ -18,6 +18,22 @@ import { toast } from "sonner";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
 import fdcLogo from "@/assets/fdc-logo.png";
+
+// Convert image URL to base64 for print compatibility
+const getBase64Logo = async (url: string): Promise<string> => {
+  try {
+    const response = await fetch(url);
+    const blob = await response.blob();
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch {
+    return url; // Fallback to original URL
+  }
+};
 
 interface SnapshotPDFExportProps {
   results: Record<string, TrafficLight>;
@@ -70,8 +86,14 @@ const domainProblems: Record<string, { problem: string; importance: string }> = 
 export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportProps) {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [previewContent, setPreviewContent] = useState("");
+  const [base64Logo, setBase64Logo] = useState<string>(fdcLogo);
+  const [isPrinting, setIsPrinting] = useState(false);
 
-  const generateHTMLContent = () => {
+  // Convert logo to base64 on mount for print compatibility
+  useEffect(() => {
+    getBase64Logo(fdcLogo).then(setBase64Logo);
+  }, []);
+  const generateHTMLContent = (logoSrc: string = base64Logo) => {
     const formattedDate = snapshotDate 
       ? new Date(snapshotDate).toLocaleDateString("en-US", {
           year: "numeric",
@@ -518,7 +540,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
       <body>
         <div class="pdf-header">
           <div class="header-left">
-            <img src="${fdcLogo}" class="logo" alt="FDC Logo" />
+            <img src="${logoSrc}" class="logo" alt="FDC Logo" />
             <div class="company-info">
               <h1>${PDF_BRANDING.companyName}</h1>
               <p>${PDF_BRANDING.appName}</p>
@@ -590,15 +612,24 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
     `;
   };
 
-  const handleView = () => {
-    const htmlContent = generateHTMLContent();
+  const handleView = async () => {
+    // Ensure logo is loaded as base64
+    const logo = base64Logo.startsWith('data:') ? base64Logo : await getBase64Logo(fdcLogo);
+    const htmlContent = generateHTMLContent(logo);
     setPreviewContent(htmlContent);
     setIsPreviewOpen(true);
   };
 
-  const handlePrint = () => {
+  const handlePrint = async () => {
+    setIsPrinting(true);
     try {
-      const htmlContent = generateHTMLContent();
+      // Ensure logo is loaded as base64 for print window
+      const logo = base64Logo.startsWith('data:') ? base64Logo : await getBase64Logo(fdcLogo);
+      const htmlContent = generateHTMLContent(logo);
+      
+      // Small delay to ensure content is ready
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
       openPrintableContent(htmlContent, {
         title: "Compliance Snapshot Report",
         onError: (error) => {
@@ -609,6 +640,8 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
     } catch (error) {
       console.error("Print generation error:", error);
       toast.error("Error generating report. Please try again.");
+    } finally {
+      setIsPrinting(false);
     }
   };
 
@@ -652,9 +685,13 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             </div>
           </DialogContent>
         </Dialog>
-        <Button onClick={handlePrint} variant="default" className="gap-2">
-          <Printer className="h-4 w-4" />
-          Print Report
+        <Button onClick={handlePrint} variant="default" className="gap-2" disabled={isPrinting}>
+          {isPrinting ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Printer className="h-4 w-4" />
+          )}
+          {isPrinting ? "Generating..." : "Print Report"}
         </Button>
       </div>
     </>
