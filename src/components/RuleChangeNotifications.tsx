@@ -1,15 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { Bell, BellRing, Check, Mail } from "lucide-react";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Bell, BellRing, Check, Mail, Calendar, Zap, Clock } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDODDSubscription } from "@/hooks/useDODDSubscription";
 
 const ruleCategories = [
   { id: "provider_cert", label: "Provider Certification (5123-2)", description: "Certification requirements and renewals" },
@@ -17,6 +19,7 @@ const ruleCategories = [
   { id: "mui_ui", label: "MUI/UI Reporting (5123-17)", description: "Incident reporting and investigations" },
   { id: "individual_rights", label: "Individual Rights (5123-6)", description: "Rights protections and restrictions" },
   { id: "staffing", label: "Staffing Requirements (5123-2-08)", description: "Training and supervision" },
+  { id: "billing", label: "Billing & Reimbursement (5123-9-33)", description: "Service billing and claims" },
 ];
 
 const impactLevels = [
@@ -25,16 +28,37 @@ const impactLevels = [
   { id: "low", label: "Low Impact", description: "Minor clarifications or updates" },
 ];
 
+const frequencyOptions = [
+  { id: "instant", label: "Instant", description: "Get notified immediately when changes occur", icon: Zap },
+  { id: "daily", label: "Daily Digest", description: "Receive a daily summary of all changes", icon: Clock },
+  { id: "weekly", label: "Weekly Digest", description: "Get a weekly roundup every Monday", icon: Calendar },
+];
+
 export function RuleChangeNotifications() {
   const { user } = useAuth();
+  const { subscription, isLoading: subscriptionLoading } = useDODDSubscription();
   const [preferences, setPreferences] = useLocalStorage("rule-notification-prefs", {
     enabled: false,
     emailEnabled: false,
     categories: ["provider_cert", "mui_ui"] as string[],
     impactLevels: ["high", "medium"] as string[],
-    frequency: "immediate" as "immediate" | "weekly" | "monthly",
+    frequency: "weekly" as "instant" | "daily" | "weekly" | "none",
   });
   const [saving, setSaving] = useState(false);
+
+  // Sync with database subscription when loaded
+  useEffect(() => {
+    if (subscription && !subscriptionLoading) {
+      setPreferences(prev => ({
+        ...prev,
+        enabled: subscription.email_notifications || false,
+        emailEnabled: subscription.email_notifications || false,
+        categories: subscription.affected_areas || prev.categories,
+        impactLevels: subscription.impact_levels || prev.impactLevels,
+        frequency: (subscription.notification_frequency as "instant" | "daily" | "weekly" | "none") || "weekly",
+      }));
+    }
+  }, [subscription, subscriptionLoading]);
 
   const toggleCategory = (categoryId: string) => {
     setPreferences((prev) => ({
@@ -143,6 +167,54 @@ export function RuleChangeNotifications() {
                 onCheckedChange={(checked) => setPreferences((prev) => ({ ...prev, emailEnabled: checked }))}
               />
             </div>
+
+            {/* Notification Frequency */}
+            {preferences.emailEnabled && (
+              <div className="space-y-3">
+                <Label className="text-sm font-medium">Notification Frequency</Label>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Choose how often you want to receive email updates
+                </p>
+                <RadioGroup
+                  value={preferences.frequency}
+                  onValueChange={(value) => setPreferences((prev) => ({ 
+                    ...prev, 
+                    frequency: value as "instant" | "daily" | "weekly" | "none" 
+                  }))}
+                  className="space-y-2"
+                >
+                  {frequencyOptions.map((option) => {
+                    const Icon = option.icon;
+                    return (
+                      <div
+                        key={option.id}
+                        className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
+                          preferences.frequency === option.id
+                            ? "bg-primary/5 border-primary/30"
+                            : "hover:bg-muted/50"
+                        }`}
+                        onClick={() => setPreferences((prev) => ({ 
+                          ...prev, 
+                          frequency: option.id as "instant" | "daily" | "weekly" | "none" 
+                        }))}
+                      >
+                        <RadioGroupItem value={option.id} id={`freq-${option.id}`} />
+                        <Icon className="w-4 h-4 text-muted-foreground" />
+                        <div className="flex-1">
+                          <Label htmlFor={`freq-${option.id}`} className="font-medium cursor-pointer">
+                            {option.label}
+                          </Label>
+                          <p className="text-xs text-muted-foreground">{option.description}</p>
+                        </div>
+                        {option.id === "weekly" && (
+                          <Badge variant="secondary" className="text-xs">Recommended</Badge>
+                        )}
+                      </div>
+                    );
+                  })}
+                </RadioGroup>
+              </div>
+            )}
 
             {/* Rule Categories */}
             <div className="space-y-3">
