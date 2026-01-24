@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,10 @@ import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SuccessJourney } from "@/components/SuccessJourney";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { SubscriptionStatusCard } from "@/components/SubscriptionStatusCard";
+import { ColorfulMetricsDashboard } from "@/components/dashboard/ColorfulMetricsDashboard";
+import { AIDenialAnalysis } from "@/components/billable/AIDenialAnalysis";
+import { RealTimeClaimTracker } from "@/components/billable/RealTimeClaimTracker";
+import { ScheduledBillingDigests } from "@/components/billable/ScheduledBillingDigests";
 import { useDemo, demoSnapshotResults, demoSitePrepProgress, demoTrainingStatuses } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import {
@@ -49,6 +54,10 @@ import {
   Printer,
   RotateCcw,
   FlaskConical,
+  Brain,
+  Activity,
+  Mail,
+  LayoutDashboard
 } from "lucide-react";
 import { format, differenceInDays, isPast, parseISO } from "date-fns";
 
@@ -221,14 +230,39 @@ export default function CommandDashboard() {
             <ConsultationForm />
           </div>
 
-          {/* Demo Data Indicator */}
-          {showDemoData && (sitePrepStates.length === 0 || trainingStatuses.length === 0) && (
-            <DemoDataIndicator 
-              show={true} 
-              label="Showing demo metrics - your real data will appear once you start using the app"
-              className="mb-6"
-            />
-          )}
+          {/* Colorful Billing Metrics Dashboard */}
+          <ColorfulMetricsDashboard />
+
+          {/* Billing Features Tabs */}
+          <Tabs defaultValue="overview" className="mb-8">
+            <TabsList className="grid w-full grid-cols-4 mb-4">
+              <TabsTrigger value="overview" className="gap-1">
+                <LayoutDashboard className="w-4 h-4" />
+                <span className="hidden sm:inline">Overview</span>
+              </TabsTrigger>
+              <TabsTrigger value="claims" className="gap-1">
+                <Activity className="w-4 h-4" />
+                <span className="hidden sm:inline">Live Claims</span>
+              </TabsTrigger>
+              <TabsTrigger value="analysis" className="gap-1">
+                <Brain className="w-4 h-4" />
+                <span className="hidden sm:inline">AI Analysis</span>
+              </TabsTrigger>
+              <TabsTrigger value="digests" className="gap-1">
+                <Mail className="w-4 h-4" />
+                <span className="hidden sm:inline">Digests</span>
+              </TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="overview">
+              {/* Demo Data Indicator */}
+              {showDemoData && (sitePrepStates.length === 0 || trainingStatuses.length === 0) && (
+                <DemoDataIndicator 
+                  show={true} 
+                  label="Showing demo metrics - your real data will appear once you start using the app"
+                  className="mb-6"
+                />
+              )}
 
           {/* Risk/Opportunity Snapshot */}
           <Card className={cn(
@@ -554,6 +588,20 @@ export default function CommandDashboard() {
               )}
             </CardContent>
           </Card>
+            </TabsContent>
+            
+            <TabsContent value="claims">
+              <RealTimeClaimTracker />
+            </TabsContent>
+            
+            <TabsContent value="analysis">
+              <AIDenialAnalysis />
+            </TabsContent>
+            
+            <TabsContent value="digests">
+              <ScheduledBillingDigests />
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
 
