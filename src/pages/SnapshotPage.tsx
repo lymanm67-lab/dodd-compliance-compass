@@ -479,7 +479,11 @@ export default function SnapshotPage() {
                       htmlFor="consultant-yes"
                       className="flex flex-col items-center justify-center rounded-lg border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer"
                     >
-                      <CheckCircle2 className="mb-2 h-6 w-6" />
+                      {qualifyingAnswers.workedWithConsultant === "yes" ? (
+                        <CheckCircle2 className="mb-2 h-6 w-6 text-primary" />
+                      ) : (
+                        <Circle className="mb-2 h-6 w-6" />
+                      )}
                       <span className="font-medium">Yes</span>
                       <span className="text-xs text-muted-foreground">I have experience</span>
                     </Label>
@@ -494,7 +498,11 @@ export default function SnapshotPage() {
                       htmlFor="consultant-no"
                       className="flex flex-col items-center justify-center rounded-lg border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer"
                     >
-                      <Circle className="mb-2 h-6 w-6" />
+                      {qualifyingAnswers.workedWithConsultant === "no" ? (
+                        <CheckCircle2 className="mb-2 h-6 w-6 text-primary" />
+                      ) : (
+                        <Circle className="mb-2 h-6 w-6" />
+                      )}
                       <span className="font-medium">No</span>
                       <span className="text-xs text-muted-foreground">This would be my first time</span>
                     </Label>
