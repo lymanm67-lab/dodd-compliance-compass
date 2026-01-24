@@ -1,8 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { Resend } from "npm:resend@2.0.0";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -195,18 +192,36 @@ serve(async (req) => {
       `;
 
       try {
-        await resend.emails.send({
-          from: "Compliance Compass <reminders@resend.dev>",
-          to: [email],
-          subject: `📅 ${events.length} DODD Training Event${events.length > 1 ? 's' : ''} Coming Up`,
-          html: emailHtml,
+        const resendApiKey = Deno.env.get("RESEND_API_KEY");
+        if (!resendApiKey) {
+          console.log(`RESEND_API_KEY not set, skipping email to ${email}`);
+          continue;
+        }
+
+        const emailResponse = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${resendApiKey}`,
+          },
+          body: JSON.stringify({
+            from: "Compliance Compass <reminders@resend.dev>",
+            to: [email],
+            subject: `📅 ${events.length} DODD Training Event${events.length > 1 ? 's' : ''} Coming Up`,
+            html: emailHtml,
+          }),
         });
 
-        sentCount++;
-        sentReminderIds.push(...events.map((e: any) => e.reminderId));
-        console.log(`Sent reminder to ${email} for ${events.length} events`);
+        if (emailResponse.ok) {
+          sentCount++;
+          sentReminderIds.push(...events.map((e: any) => e.reminderId));
+          console.log(`Sent reminder to ${email} for ${events.length} events`);
+        } else {
+          const errorText = await emailResponse.text();
+          console.error(`Failed to send email to ${email}:`, errorText);
+        }
       } catch (emailError) {
-        console.error(`Failed to send email to ${email}:`, emailError);
+        console.error(`Error sending email to ${email}:`, emailError);
       }
     }
 

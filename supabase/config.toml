@@ -104,3 +104,6 @@ verify_jwt = false
 
 [functions.send-training-event-reminders]
 verify_jwt = false
+
+[functions.weekly-compliance-digest]
+verify_jwt = false

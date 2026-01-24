@@ -1134,6 +1134,63 @@ export type Database = {
         }
         Relationships: []
       }
+      staff_training_completions: {
+        Row: {
+          certificate_url: string | null
+          completion_date: string
+          created_at: string
+          expiration_date: string | null
+          id: string
+          notes: string | null
+          staff_id: string
+          training_event_id: string | null
+          training_name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          certificate_url?: string | null
+          completion_date: string
+          created_at?: string
+          expiration_date?: string | null
+          id?: string
+          notes?: string | null
+          staff_id: string
+          training_event_id?: string | null
+          training_name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          certificate_url?: string | null
+          completion_date?: string
+          created_at?: string
+          expiration_date?: string | null
+          id?: string
+          notes?: string | null
+          staff_id?: string
+          training_event_id?: string | null
+          training_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_training_completions_staff_id_fkey"
+            columns: ["staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "staff_training_completions_training_event_id_fkey"
+            columns: ["training_event_id"]
+            isOneToOne: false
+            referencedRelation: "dodd_training_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       team_invitations: {
         Row: {
           created_at: string
