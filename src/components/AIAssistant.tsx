@@ -65,6 +65,13 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
     setInput(prev => prev + (prev ? " " : "") + text);
   };
 
+  // Listen for custom event to open assistant
+  useEffect(() => {
+    const handleOpenAssistant = () => setIsOpen(true);
+    window.addEventListener('open-ai-assistant', handleOpenAssistant);
+    return () => window.removeEventListener('open-ai-assistant', handleOpenAssistant);
+  }, []);
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -181,6 +188,7 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
         onClick={() => setIsOpen(true)}
         className="fixed bottom-6 right-6 h-14 w-14 rounded-full bg-gold text-navy shadow-lg hover:bg-gold/90 z-50"
         size="icon"
+        data-ai-assistant-trigger
       >
         <Sparkles className="h-6 w-6" />
       </Button>
