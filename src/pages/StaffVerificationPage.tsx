@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { supabase } from "@/integrations/supabase/client";
+import { Html5QrcodeScanner, Html5QrcodeScanType } from "html5-qrcode";
 import { 
   QrCode, 
   Search, 
@@ -60,8 +61,8 @@ export default function StaffVerificationPage() {
   const [result, setResult] = useState<VerificationResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const scannerRef = useRef<Html5QrcodeScanner | null>(null);
+  const scannerContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const id = searchParams.get("id");
@@ -150,30 +151,64 @@ export default function StaffVerificationPage() {
     }
   };
 
-  const startScanning = async () => {
+  const startScanning = () => {
     setScanning(true);
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: "environment" } 
-      });
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play();
-      }
-    } catch (err) {
-      console.error("Camera access error:", err);
-      setError("Unable to access camera. Please enter the ID manually.");
-      setScanning(false);
-    }
   };
 
-  const stopScanning = () => {
-    setScanning(false);
-    if (videoRef.current?.srcObject) {
-      const stream = videoRef.current.srcObject as MediaStream;
-      stream.getTracks().forEach(track => track.stop());
-      videoRef.current.srcObject = null;
+  useEffect(() => {
+    if (scanning && scannerContainerRef.current) {
+      // Create scanner instance
+      scannerRef.current = new Html5QrcodeScanner(
+        "qr-reader",
+        { 
+          fps: 10, 
+          qrbox: { width: 250, height: 250 },
+          supportedScanTypes: [Html5QrcodeScanType.SCAN_TYPE_CAMERA],
+          rememberLastUsedCamera: true,
+        },
+        false
+      );
+
+      scannerRef.current.render(
+        (decodedText) => {
+          // Success callback
+          try {
+            // Try parsing as JSON first (our QR format)
+            const data = JSON.parse(decodedText);
+            if (data.staffId) {
+              setStaffId(data.staffId);
+              verifyStaff(data.staffId);
+              stopScanning();
+            }
+          } catch {
+            // If not JSON, treat as plain staff ID
+            if (decodedText.length > 8) {
+              setStaffId(decodedText);
+              verifyStaff(decodedText);
+              stopScanning();
+            }
+          }
+        },
+        (errorMessage) => {
+          // Ignore scanning errors (continuous scanning)
+          console.debug("QR scan error:", errorMessage);
+        }
+      );
     }
+
+    return () => {
+      if (scannerRef.current) {
+        scannerRef.current.clear().catch(console.error);
+      }
+    };
+  }, [scanning]);
+
+  const stopScanning = () => {
+    if (scannerRef.current) {
+      scannerRef.current.clear().catch(console.error);
+      scannerRef.current = null;
+    }
+    setScanning(false);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -296,21 +331,14 @@ export default function StaffVerificationPage() {
               
               {/* Camera Preview */}
               {scanning && (
-                <div className="mt-4 relative rounded-lg overflow-hidden bg-black aspect-video">
-                  <video 
-                    ref={videoRef} 
-                    className="w-full h-full object-cover"
-                    playsInline
-                    muted
+                <div className="mt-4">
+                  <div 
+                    id="qr-reader" 
+                    ref={scannerContainerRef}
+                    className="rounded-lg overflow-hidden"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-48 h-48 border-2 border-white/50 rounded-lg">
-                      <ScanLine className="w-full h-full text-white/30 animate-pulse" />
-                    </div>
-                  </div>
-                  <canvas ref={canvasRef} className="hidden" />
-                  <p className="absolute bottom-2 left-0 right-0 text-center text-white/70 text-xs">
-                    Position QR code within the frame
+                  <p className="text-center text-xs text-muted-foreground mt-2">
+                    Position the QR code within the frame
                   </p>
                 </div>
               )}
