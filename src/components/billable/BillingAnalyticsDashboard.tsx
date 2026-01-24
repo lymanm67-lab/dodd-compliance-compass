@@ -29,9 +29,8 @@ import {
   PieChart as RechartsPieChart,
   Pie,
   Cell,
-  LineChart,
-  Line,
 } from "recharts";
+import { BillingAnalyticsPDFExport } from "./BillingAnalyticsPDFExport";
 
 interface Claim {
   id: string;
@@ -177,16 +176,24 @@ export function BillingAnalyticsDashboard() {
       {/* Header */}
       <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-primary/10">
         <CardContent className="pt-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="p-2 rounded-lg bg-primary/10 text-primary">
-              <BarChart3 className="w-6 h-6" />
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                <BarChart3 className="w-6 h-6" />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold">Billing Analytics Dashboard</h2>
+                <p className="text-sm text-muted-foreground">
+                  Comprehensive view of your billing performance
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-xl font-bold">Billing Analytics Dashboard</h2>
-              <p className="text-sm text-muted-foreground">
-                Comprehensive view of your billing performance
-              </p>
-            </div>
+            <BillingAnalyticsPDFExport 
+              kpis={kpis}
+              monthlyData={monthlyData}
+              serviceBreakdown={serviceBreakdown}
+              statusDistribution={statusDistribution}
+            />
           </div>
         </CardContent>
       </Card>

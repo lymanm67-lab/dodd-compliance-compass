@@ -21,11 +21,14 @@ import {
   CheckCircle,
   Settings,
   Save,
-  AlertTriangle
+  AlertTriangle,
+  Send,
+  Loader2
 } from "lucide-react";
 import { toast } from "sonner";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 
 interface AlertSettings {
   enabled: boolean;
@@ -77,13 +80,23 @@ const eventTypeLabels = {
   reminder: { label: "General Reminders", icon: Bell, color: "text-amber-600" },
 };
 
+interface BillingEvent {
+  id: string;
+  title: string;
+  date: string;
+  type: "deadline" | "submission" | "review" | "audit" | "reminder";
+  description?: string;
+}
+
 export function CalendarEmailAlerts() {
   const { user } = useAuth();
   const [settings, setSettings] = useLocalStorage<AlertSettings>(
     "billing-calendar-alerts",
     defaultSettings
   );
+  const [events] = useLocalStorage<BillingEvent[]>("billing-calendar-events", []);
   const [isSaving, setIsSaving] = useState(false);
+  const [isSendingTest, setIsSendingTest] = useState(false);
 
   // Pre-fill email if user is logged in
   useEffect(() => {
@@ -91,6 +104,23 @@ export function CalendarEmailAlerts() {
       setSettings(prev => ({ ...prev, email: user.email! }));
     }
   }, [user]);
+
+  // Get upcoming events that match the user's preferences
+  const getUpcomingEvents = (): BillingEvent[] => {
+    const now = new Date();
+    const maxDays = Math.max(...settings.reminderDays);
+    
+    return events.filter(event => {
+      const eventDate = new Date(event.date);
+      const daysUntil = Math.ceil((eventDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+      
+      // Check if event type is enabled
+      if (!settings.eventTypes[event.type]) return false;
+      
+      // Check if within reminder window
+      return daysUntil > 0 && daysUntil <= maxDays;
+    });
+  };
 
   const handleSave = async () => {
     if (settings.enabled && !settings.email) {
@@ -100,11 +130,54 @@ export function CalendarEmailAlerts() {
 
     setIsSaving(true);
     
-    // Simulate saving to backend
+    // Save to localStorage (already done via useLocalStorage)
+    // In future, could sync to Supabase dodd_subscriptions table
     await new Promise(resolve => setTimeout(resolve, 500));
     
     toast.success("Alert settings saved successfully!");
     setIsSaving(false);
+  };
+
+  const sendTestEmail = async () => {
+    if (!settings.email) {
+      toast.error("Please enter an email address");
+      return;
+    }
+
+    const upcomingEvents = getUpcomingEvents();
+    if (upcomingEvents.length === 0) {
+      // Create a test event if no events exist
+      const testEvent: BillingEvent = {
+        id: "test-1",
+        title: "Test Billing Deadline",
+        date: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        type: "deadline",
+        description: "This is a test alert to verify your email notifications are working.",
+      };
+      upcomingEvents.push(testEvent);
+    }
+
+    setIsSendingTest(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke("billing-calendar-alerts", {
+        body: {
+          email: settings.email,
+          events: upcomingEvents.slice(0, 5),
+          digestType: settings.digestFrequency,
+          userId: user?.id,
+        },
+      });
+
+      if (error) throw error;
+
+      toast.success("Test email sent! Check your inbox.");
+    } catch (error: any) {
+      console.error("Error sending test email:", error);
+      toast.error(error.message || "Failed to send test email");
+    } finally {
+      setIsSendingTest(false);
+    }
   };
 
   const toggleReminderDay = (day: number) => {
@@ -308,24 +381,47 @@ export function CalendarEmailAlerts() {
           </>
         )}
 
-        {/* Save Button */}
-        <Button 
-          onClick={handleSave} 
-          className="w-full gap-2"
-          disabled={isSaving}
-        >
-          {isSaving ? (
-            <>
-              <Clock className="w-4 h-4 animate-spin" />
-              Saving...
-            </>
-          ) : (
-            <>
-              <Save className="w-4 h-4" />
-              Save Alert Settings
-            </>
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Button 
+            onClick={handleSave} 
+            className="flex-1 gap-2"
+            disabled={isSaving}
+          >
+            {isSaving ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                Saving...
+              </>
+            ) : (
+              <>
+                <Save className="w-4 h-4" />
+                Save Alert Settings
+              </>
+            )}
+          </Button>
+          
+          {settings.enabled && (
+            <Button 
+              variant="outline"
+              onClick={sendTestEmail} 
+              className="flex-1 gap-2"
+              disabled={isSendingTest || !settings.email}
+            >
+              {isSendingTest ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send className="w-4 h-4" />
+                  Send Test Email
+                </>
+              )}
+            </Button>
           )}
-        </Button>
+        </div>
       </CardContent>
     </Card>
   );
