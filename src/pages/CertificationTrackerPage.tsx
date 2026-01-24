@@ -14,6 +14,7 @@ import { CertificationDashboard } from "@/components/certifications/Certificatio
 import { BulkStaffImport } from "@/components/certifications/BulkStaffImport";
 import { BulkCertificationImport } from "@/components/certifications/BulkCertificationImport";
 import { TrainingExpirationAlerts } from "@/components/certifications/TrainingExpirationAlerts";
+import { CertificationReportPDF } from "@/components/certifications/CertificationReportPDF";
 import { useAgencyAuth } from "@/hooks/useAgencyAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -522,6 +523,12 @@ export default function CertificationTrackerPage() {
                         staffMembers={staff.map(s => ({ id: s.id, first_name: s.first_name, last_name: s.last_name }))}
                         certificationTypes={certificationTypes.map(ct => ({ id: ct.id, name: ct.name }))}
                         onImportComplete={fetchData}
+                      />
+                      <CertificationReportPDF
+                        staffMembers={staff}
+                        certifications={certifications}
+                        certificationTypes={certificationTypes}
+                        agencyName={user?.email?.split('@')[1]?.split('.')[0] || "Your Agency"}
                       />
                     </div>
                   </CardContent>
