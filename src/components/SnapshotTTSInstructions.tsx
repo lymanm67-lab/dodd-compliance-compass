@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 
 const INSTRUCTIONS_TEXT = `
-Welcome to the Compliance Snapshot Assessment. This streamlined 18-question survey takes just 5 to 7 minutes to complete.
+Welcome to the Compliance Snapshot Assessment. This streamlined 20-question survey takes just 5 to 7 minutes to complete.
 
 You'll evaluate your agency across five SCALE domains: Structure, Compliance, Accountability, Leadership, and Excellence. Each domain has 4 focused questions.
 
@@ -122,7 +122,7 @@ export function SnapshotTTSInstructions() {
               <HelpCircle className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <p className="font-medium text-foreground text-sm">18 Questions • 5-7 Minutes</p>
+              <p className="font-medium text-foreground text-sm">20 Questions • 5-7 Minutes</p>
               <p className="text-xs text-muted-foreground">
                 Listen to audio instructions or read how to complete the survey
               </p>
@@ -209,7 +209,7 @@ export function SnapshotTTSInstructions() {
                 </div>
                 <div className="text-sm text-muted-foreground space-y-3">
                   <p>
-                    This streamlined <strong className="text-foreground">18-question</strong> assessment (4 per domain) evaluates your compliance across five SCALE domains: 
+                    This streamlined <strong className="text-foreground">20-question</strong> assessment (4 per domain) evaluates your compliance across five SCALE domains:
                     <strong className="text-foreground"> Structure, Compliance, Accountability, Leadership, and Excellence</strong>.
                   </p>
                   <div className="space-y-2">
