@@ -321,13 +321,13 @@ serve(async (req) => {
     // Send both emails
     await Promise.all([
       resend.emails.send({
-        from: "Compliance Compass App <onboarding@resend.dev>",
+        from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
         to: ["info@focuseddriven.com"],
         subject: `🆕 Consultation Request: ${safeName} - ${safePrimaryNeed || 'General Inquiry'}`,
         html: adminEmailHtml,
       }),
       resend.emails.send({
-        from: "Compliance Compass App <onboarding@resend.dev>",
+        from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
         to: [email],
         subject: "We received your consultation request",
         html: userEmailHtml,
