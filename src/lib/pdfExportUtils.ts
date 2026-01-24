@@ -15,38 +15,54 @@ export interface PrintOptions {
 export function openPrintableContent(htmlContent: string, options: PrintOptions = {}): void {
   const { title = "Document", onError } = options;
   
-  // Check if we're on iOS
+  // Check if we're on iOS or Safari
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
   const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
   
-  if (isIOS || isSafari) {
-    // For iOS/Safari: Use blob URL approach
+  // For mobile browsers or Safari, always use blob URL approach for reliability
+  if (isIOS || isSafari || isMobile) {
     openWithBlobUrl(htmlContent, title, onError);
-  } else {
-    // For other browsers: Try traditional approach first, fallback to blob
-    const printWindow = window.open("", "_blank");
+    return;
+  }
+  
+  // For desktop browsers: Try traditional approach first
+  try {
+    const printWindow = window.open("", "_blank", "width=800,height=600");
     
     if (!printWindow) {
-      // Popup blocked or failed, use blob approach
+      // Popup blocked, fallback to blob approach
+      console.log("Popup blocked, using blob URL approach");
       openWithBlobUrl(htmlContent, title, onError);
       return;
     }
     
-    try {
-      printWindow.document.write(htmlContent);
-      printWindow.document.close();
-      
-      // Wait for content to load then print
-      printWindow.onload = () => {
-        setTimeout(() => {
-          printWindow.print();
-        }, 100);
-      };
-    } catch (error) {
-      // If writing fails, fallback to blob approach
-      printWindow.close();
-      openWithBlobUrl(htmlContent, title, onError);
+    printWindow.document.write(htmlContent);
+    printWindow.document.close();
+    
+    // Wait for content to load then focus and print
+    const triggerPrint = () => {
+      try {
+        printWindow.focus();
+        printWindow.print();
+      } catch (e) {
+        console.error("Print focus error:", e);
+      }
+    };
+    
+    // Use multiple strategies to ensure print triggers
+    if (printWindow.document.readyState === "complete") {
+      setTimeout(triggerPrint, 300);
+    } else {
+      printWindow.onload = () => setTimeout(triggerPrint, 300);
     }
+    
+    // Fallback if onload never fires
+    setTimeout(triggerPrint, 1500);
+    
+  } catch (error) {
+    console.error("Traditional print approach failed:", error);
+    openWithBlobUrl(htmlContent, title, onError);
   }
 }
 

@@ -50,6 +50,7 @@ import {
 import { toast } from "sonner";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SnapshotComparison } from "@/components/SnapshotComparison";
+import { SnapshotTTSInstructions } from "@/components/SnapshotTTSInstructions";
 import { Link } from "react-router-dom";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -1045,6 +1046,9 @@ export default function SnapshotPage() {
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-4xl">
+          {/* TTS Instructions Banner */}
+          <SnapshotTTSInstructions />
+          
           {/* Progress Header - kept for detailed view */}
           <div className="mb-8">
             <div className="flex items-center justify-between mb-2">

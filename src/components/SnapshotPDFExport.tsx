@@ -597,14 +597,19 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
   };
 
   const handlePrint = () => {
-    const htmlContent = generateHTMLContent();
-    openPrintableContent(htmlContent, {
-      title: "Compliance Snapshot Report",
-      onError: (error) => {
-        toast.error(error);
-      }
-    });
-    toast.success("Print dialog opened!");
+    try {
+      const htmlContent = generateHTMLContent();
+      openPrintableContent(htmlContent, {
+        title: "Compliance Snapshot Report",
+        onError: (error) => {
+          console.error("Print error:", error);
+          toast.error("Failed to open print dialog. Please try the Preview option instead.");
+        }
+      });
+    } catch (error) {
+      console.error("Print generation error:", error);
+      toast.error("Error generating report. Please try again.");
+    }
   };
 
   const handlePrintFromPreview = () => {
