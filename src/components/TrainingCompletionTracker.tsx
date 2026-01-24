@@ -39,9 +39,11 @@ import {
   FileText,
   User,
   Loader2,
+  Award,
 } from "lucide-react";
 import { useEffect, useState as useReactState } from "react";
 import { BulkTrainingImport } from "@/components/BulkTrainingImport";
+import { TrainingCertificateGenerator } from "@/components/TrainingCertificateGenerator";
 
 interface StaffMember {
   id: string;
@@ -366,14 +368,21 @@ export function TrainingCompletionTracker() {
                             </p>
                           )}
                         </div>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-destructive hover:text-destructive"
-                          onClick={() => deleteCompletion(completion.id)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <div className="flex items-center gap-2">
+                          <TrainingCertificateGenerator
+                            staffName={`${completion.staff_member?.first_name || ""} ${completion.staff_member?.last_name || ""}`}
+                            trainingName={completion.training_name}
+                            completionDate={completion.completion_date}
+                            expirationDate={completion.expiration_date}
+                          />
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => deleteCompletion(completion.id)}
+                          >
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   ))}
