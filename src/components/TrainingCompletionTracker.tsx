@@ -3,7 +3,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Dialog,
@@ -26,7 +25,7 @@ import { useTrainingCompletions, NewTrainingCompletion } from "@/hooks/useTraini
 import { useDODDTrainingEvents } from "@/hooks/useDODDTrainingEvents";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { format, differenceInDays } from "date-fns";
+import { format } from "date-fns";
 import {
   Plus,
   GraduationCap,
@@ -39,11 +38,11 @@ import {
   FileText,
   User,
   Loader2,
-  Award,
 } from "lucide-react";
 import { useEffect, useState as useReactState } from "react";
 import { BulkTrainingImport } from "@/components/BulkTrainingImport";
 import { TrainingCertificateGenerator } from "@/components/TrainingCertificateGenerator";
+import { ExpirationCountdown } from "@/components/certifications/ExpirationCountdown";
 
 interface StaffMember {
   id: string;
@@ -134,20 +133,19 @@ export function TrainingCompletionTracker() {
 
   const getStatusBadge = (completion: any) => {
     if (!completion.expiration_date) {
-      return <Badge variant="outline" className="bg-gray-50">No Expiration</Badge>;
+      return (
+        <span className="text-xs text-muted-foreground px-2 py-1 rounded bg-muted">
+          No Expiration
+        </span>
+      );
     }
 
-    const daysUntil = differenceInDays(new Date(completion.expiration_date), new Date());
-    
-    if (daysUntil < 0) {
-      return <Badge variant="destructive">Expired</Badge>;
-    } else if (daysUntil <= 7) {
-      return <Badge className="bg-red-100 text-red-800 hover:bg-red-100">Expires in {daysUntil}d</Badge>;
-    } else if (daysUntil <= 30) {
-      return <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100">Expires in {daysUntil}d</Badge>;
-    } else {
-      return <Badge className="bg-green-100 text-green-800 hover:bg-green-100">Valid</Badge>;
-    }
+    return (
+      <ExpirationCountdown 
+        expirationDate={completion.expiration_date}
+        size="sm"
+      />
+    );
   };
 
   if (loading) {

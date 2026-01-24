@@ -3,9 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { IdCard, Download, Printer, CheckCircle2, AlertTriangle, XCircle } from "lucide-react";
+import { IdCard, Printer, CheckCircle2, AlertTriangle, XCircle } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { format, differenceInDays, isPast } from "date-fns";
+import { ExpirationCountdown } from "./ExpirationCountdown";
 
 interface StaffMember {
   id: string;
@@ -278,18 +279,19 @@ export function StaffIDBadge({
                     </Badge>
                   </div>
                   
-                  <div className="mt-3 space-y-1">
+                  <div className="mt-3 space-y-1.5">
                     {staffCerts.slice(0, 3).map(cert => {
                       const certType = certificationTypes.find(ct => ct.id === cert.certification_type_id);
-                      const { color } = getCertStatus(cert);
                       return (
-                        <div key={cert.id} className="flex justify-between text-xs">
-                          <span className="text-muted-foreground truncate max-w-[120px]">
+                        <div key={cert.id} className="flex justify-between items-center text-xs gap-2">
+                          <span className="text-muted-foreground truncate max-w-[100px]">
                             {certType?.name}
                           </span>
-                          <span style={{ color }}>
-                            {format(new Date(cert.expiration_date), "MMM yyyy")}
-                          </span>
+                          <ExpirationCountdown 
+                            expirationDate={cert.expiration_date}
+                            size="sm"
+                            showIcon={false}
+                          />
                         </div>
                       );
                     })}
