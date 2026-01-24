@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { FeatureTour, useFeatureTour } from "@/components/FeatureTour";
 import { FeaturedToolsSection } from "@/components/FeaturedToolsSection";
 import { PlanComparisonWidget } from "@/components/PlanComparisonWidget";
+import { ContentSyncWidget } from "@/components/ContentSyncWidget";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
@@ -239,6 +240,11 @@ export default function DashboardPage() {
                   </Card>
                 </Link>
               </div>
+            </div>
+
+            {/* Content Sync Widget */}
+            <div className="mb-8">
+              <ContentSyncWidget />
             </div>
 
             {/* Plan Comparison Widget */}
