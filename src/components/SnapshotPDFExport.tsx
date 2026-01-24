@@ -536,6 +536,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
               color: #1a365d !important;
             }
           }
+         </style>
       </head>
       <body>
         <div class="pdf-header">
