@@ -1,15 +1,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { 
   AlertTriangle, 
   CheckCircle2, 
   XCircle,
   Users,
-  Award,
   Clock,
   TrendingUp
 } from "lucide-react";
+import { ExpirationCountdown } from "./ExpirationCountdown";
 
 interface DashboardStats {
   totalStaff: number;
@@ -137,16 +136,10 @@ export function CertificationDashboard({ stats, expiringItems }: CertificationDa
                     <p className="font-medium text-foreground">{item.staffName}</p>
                     <p className="text-sm text-muted-foreground">{item.certificationName}</p>
                   </div>
-                  <Badge 
-                    variant="outline"
-                    className={
-                      item.daysRemaining <= 30 
-                        ? "border-orange-500 text-orange-500 bg-orange-500/10"
-                        : "border-[hsl(var(--traffic-yellow))] text-[hsl(var(--traffic-yellow))] bg-[hsl(var(--traffic-yellow))]/10"
-                    }
-                  >
-                    {item.daysRemaining} days
-                  </Badge>
+                  <ExpirationCountdown 
+                    expirationDate={item.expirationDate}
+                    size="md"
+                  />
                 </div>
               ))}
               {expiringItems.length > 5 && (
