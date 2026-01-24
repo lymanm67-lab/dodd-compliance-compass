@@ -265,6 +265,11 @@ export function AdminRulesSection() {
         </TabsList>
 
         <TabsContent value="changes" className="space-y-6">
+          {/* PDF Export Button */}
+          <div className="flex justify-end">
+            <RuleChangesPDFExport changes={allRuleChanges} year="2025-2026" />
+          </div>
+
           <Card>
             <CardHeader>
               <div className="flex items-center gap-3">
