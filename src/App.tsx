@@ -227,11 +227,11 @@ const App = () => (
   <ErrorBoundary>
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <TrademarkSplashScreen />
-          <BrowserRouter>
+        <Toaster />
+        <Sonner />
+        <TrademarkSplashScreen />
+        <BrowserRouter>
+          <TooltipProvider>
             <AnalyticsProvider>
               <AuthProvider>
                 <SubscriptionProvider>
@@ -248,8 +248,8 @@ const App = () => (
                 </SubscriptionProvider>
               </AuthProvider>
             </AnalyticsProvider>
-          </BrowserRouter>
-        </TooltipProvider>
+          </TooltipProvider>
+        </BrowserRouter>
       </QueryClientProvider>
     </HelmetProvider>
   </ErrorBoundary>
