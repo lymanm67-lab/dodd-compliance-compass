@@ -64,7 +64,7 @@ export const domains: ComplianceDomain[] = [
 ];
 
 export const questions: ComplianceQuestion[] = [
-  // Structure questions (6)
+  // Structure questions (4) - Focus on foundational documentation
   {
     id: "s1",
     domainId: "structure",
@@ -89,26 +89,12 @@ export const questions: ComplianceQuestion[] = [
   {
     id: "s4",
     domainId: "structure",
-    text: "Is there a documented process for policy review and updates at least annually?",
-    hint: "How do you ensure policies stay current with regulation changes?",
-    oacReference: "OAC 5123-2-02(D)",
-  },
-  {
-    id: "s5",
-    domainId: "structure",
     text: "Do you have documented emergency procedures and evacuation plans?",
     hint: "Consider fire drills, natural disasters, medical emergencies.",
     oacReference: "OAC 5123-17-02(I)",
   },
-  {
-    id: "s6",
-    domainId: "structure",
-    text: "Is there a formal process for staff to acknowledge receipt of policy updates?",
-    hint: "How do you verify staff have read and understood policy changes?",
-    oacReference: "OAC 5123-2-02",
-  },
 
-  // Compliance questions (6)
+  // Compliance questions (4) - Focus on critical regulatory requirements
   {
     id: "c1",
     domainId: "compliance",
@@ -119,40 +105,26 @@ export const questions: ComplianceQuestion[] = [
   {
     id: "c2",
     domainId: "compliance",
-    text: "Do you have a system to track certification expiration dates and send advance renewal notices?",
-    hint: "How do you know when renewals are due?",
-    oacReference: "OAC 5123-2-08(C)",
-  },
-  {
-    id: "c3",
-    domainId: "compliance",
     text: "Are Major Unusual Incidents (MUIs) reported within required timeframes?",
     hint: "Consider your MUI reporting process and response times.",
     oacReference: "OAC 5123-17-02",
   },
   {
-    id: "c4",
+    id: "c3",
     domainId: "compliance",
     text: "Are background checks completed and documented for all staff before working with individuals?",
     hint: "BCI/FBI checks, ABUSER registry checks, etc.",
     oacReference: "OAC 5123-2-02(C)",
   },
   {
-    id: "c5",
+    id: "c4",
     domainId: "compliance",
     text: "Do you maintain compliant documentation for all billable services?",
     hint: "Service notes, ISP documentation, billing records.",
     oacReference: "OAC 5123-9-33",
   },
-  {
-    id: "c6",
-    domainId: "compliance",
-    text: "Are rights restrictions properly documented with Human Rights Committee approval?",
-    hint: "Consider behavior support plans and any individual rights limitations.",
-    oacReference: "OAC 5123-2-06",
-  },
 
-  // Accountability questions (6)
+  // Accountability questions (4) - Focus on staff oversight
   {
     id: "a1",
     domainId: "accountability",
@@ -177,26 +149,12 @@ export const questions: ComplianceQuestion[] = [
   {
     id: "a4",
     domainId: "accountability",
-    text: "Is there a documented corrective action process for performance issues?",
-    hint: "Consider verbal warnings, written warnings, PIPs.",
-    oacReference: "OAC 5123-2-02",
-  },
-  {
-    id: "a5",
-    domainId: "accountability",
-    text: "Do you track and follow up on staff attendance and scheduling compliance?",
-    hint: "No-call no-shows, late arrivals, shift coverage gaps.",
-    oacReference: "OAC 5123-2-02",
-  },
-  {
-    id: "a6",
-    domainId: "accountability",
     text: "Are medication administration records reviewed regularly for errors or patterns?",
     hint: "MAR audits, error tracking, follow-up actions.",
     oacReference: "OAC 5123-2-08(G)",
   },
 
-  // Leadership questions (6)
+  // Leadership questions (4) - Focus on organizational health
   {
     id: "l1",
     domainId: "leadership",
@@ -207,37 +165,25 @@ export const questions: ComplianceQuestion[] = [
   {
     id: "l2",
     domainId: "leadership",
-    text: "Are leadership development opportunities provided to emerging leaders?",
-    hint: "Think mentoring, training, growth paths.",
-  },
-  {
-    id: "l3",
-    domainId: "leadership",
     text: "Is there a clear mission and vision statement that staff can articulate?",
     hint: "Ask three staff members - would they give similar answers?",
     oacReference: "OAC 5123-2-02(A)(1)",
   },
   {
-    id: "l4",
-    domainId: "leadership",
-    text: "Do you conduct regular strategic planning sessions with documented goals?",
-    hint: "Annual planning, quarterly reviews, goal tracking.",
-  },
-  {
-    id: "l5",
+    id: "l3",
     domainId: "leadership",
     text: "Is there a documented communication structure for disseminating information to all levels?",
     hint: "Staff meetings, newsletters, policy updates, etc.",
     oacReference: "OAC 5123-2-02",
   },
   {
-    id: "l6",
+    id: "l4",
     domainId: "leadership",
     text: "Do leaders model compliance behavior and hold themselves accountable?",
     hint: "Consider whether leadership completes required trainings, follows policies.",
   },
 
-  // Excellence questions (6)
+  // Excellence questions (4) - Focus on individual outcomes
   {
     id: "e1",
     domainId: "excellence",
@@ -255,30 +201,16 @@ export const questions: ComplianceQuestion[] = [
   {
     id: "e3",
     domainId: "excellence",
-    text: "Do you gather and act on feedback from individuals served and their families?",
-    hint: "Surveys, meetings, satisfaction measures, etc.",
-    oacReference: "OAC 5123-2-03",
-  },
-  {
-    id: "e4",
-    domainId: "excellence",
     text: "Are ISPs reviewed and updated timely with individual and team input?",
     hint: "Consider the annual ISP process and interim reviews.",
     oacReference: "OAC 5123-2-03(C)",
   },
   {
-    id: "e5",
+    id: "e4",
     domainId: "excellence",
     text: "Do you track and trend incident data to identify patterns and prevent recurrence?",
     hint: "UI trending, root cause analysis, preventive actions.",
     oacReference: "OAC 5123-17-02(K)",
-  },
-  {
-    id: "e6",
-    domainId: "excellence",
-    text: "Is person-centered thinking evident in documentation and daily practices?",
-    hint: "Choice, dignity, respect in all interactions and records.",
-    oacReference: "OAC 5123-2-03(A)",
   },
 ];
 
