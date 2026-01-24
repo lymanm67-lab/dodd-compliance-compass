@@ -160,12 +160,12 @@ export default function Index() {
                 <span className="block mt-2 text-gradient-gold">Without the Guesswork</span>
               </motion.h1>
               
-              {/* Subheadline */}
+              {/* Tagline */}
               <motion.p 
                 variants={itemVariants}
                 className="text-lg md:text-xl lg:text-2xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto leading-relaxed"
               >
-                The <span className="text-accent font-semibold">#1 compliance platform</span> for Ohio DODD agencies. 
+                <span className="text-accent font-semibold">The Compliance Operating System</span> for Ohio DODD Providers. 
                 Get your free Compliance Snapshot in just 5 minutes.
               </motion.p>
               
