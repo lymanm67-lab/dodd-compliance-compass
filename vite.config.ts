@@ -15,13 +15,17 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     VitePWA({
       registerType: "autoUpdate",
+      // Ensure the SW is injected/registered automatically in production builds.
+      // (Prevents stale SW behavior across domains and preview.)
+      injectRegister: "auto",
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
       manifest: {
         name: "Compliance Compass App",
         short_name: "Compass",
         description: "Stay audit-ready with the #1 compliance management platform for Ohio DODD agencies",
-        theme_color: "#1a365d",
-        background_color: "#FAF9F7",
+        // Match our enforced deep navy theme to avoid light/blue flashes.
+        theme_color: "#0a1628",
+        background_color: "#0a1628",
         display: "standalone",
         orientation: "portrait",
         scope: "/",
@@ -52,6 +56,10 @@ export default defineConfig(({ mode }) => ({
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024, // 4 MiB
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [/^\/api/, /^\/supabase/],
+        // Force new versions to take control immediately.
+        // This prevents users from being stuck on old cached HTML/CSS.
+        clientsClaim: true,
+        skipWaiting: true,
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
