@@ -64,6 +64,7 @@ const CATEGORIES = [
   { value: "communication", label: "Communication Skills" },
   { value: "human-resources", label: "Human Resources" },
   { value: "finance", label: "Finance" },
+  { value: "agency-setup", label: "Agency Set Up" },
 ];
 
 interface VideoFormData {
