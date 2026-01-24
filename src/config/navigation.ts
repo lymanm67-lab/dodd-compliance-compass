@@ -79,7 +79,7 @@ export const navCategories: NavCategory[] = [
       { href: "/demo-training", label: "App Demo/Training", icon: Download }, // Free
       { href: "/onboarding", label: "Staff Onboarding", icon: UserPlus }, // Free
       { href: "/training-matrix", label: "Training Matrix", icon: GraduationCap }, // Free
-      { href: "/videos", label: "Video Library", icon: PlayCircle }, // Free
+      { href: "/videos", label: "Video Library", icon: PlayCircle, tier: "growth" }, // Hybrid: 3 free, full library Growth+
       { href: "/billable-services", label: "Billable Services Guide", icon: FileCheck }, // Free
       { href: "/waiver-comparison", label: "Waiver Comparison", icon: FileText }, // Free
       { href: "/lifecourse", label: "LifeCourse Framework", icon: Flower2 }, // Free

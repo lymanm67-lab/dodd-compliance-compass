@@ -28,6 +28,7 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   idea_evaluator_limited: "growth",
   saved_ideas: "growth",
   compliance_calendar: "growth",
+  training_videos_full: "growth",
   
   // Professional features
   snapshot_unlimited: "professional",
