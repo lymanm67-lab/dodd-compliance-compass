@@ -10,7 +10,8 @@ import {
   Edit,
   Trash2
 } from "lucide-react";
-import { format, differenceInDays, isPast, addDays } from "date-fns";
+import { format, differenceInDays, isPast } from "date-fns";
+import { ExpirationCountdown } from "./ExpirationCountdown";
 
 interface CertificationType {
   id: string;
@@ -162,9 +163,10 @@ export function CertificationCard({
                 <Calendar className="h-4 w-4" />
                 <span>Expires: {format(new Date(certification.expiration_date), "MMM d, yyyy")}</span>
               </div>
-              <span className={`text-sm font-medium ${config.color}`}>
-                {getDaysText()}
-              </span>
+              <ExpirationCountdown 
+                expirationDate={certification.expiration_date}
+                size="sm"
+              />
             </div>
             
             {certification.certificate_number && (

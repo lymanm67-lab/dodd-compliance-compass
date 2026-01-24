@@ -6,14 +6,12 @@ import {
   UserPlus, 
   User, 
   Mail, 
-  Phone, 
-  Calendar,
   ChevronRight,
   AlertTriangle,
   CheckCircle2,
   XCircle
 } from "lucide-react";
-import { format } from "date-fns";
+import { ExpirationCountdown } from "./ExpirationCountdown";
 
 interface StaffMember {
   id: string;
@@ -27,6 +25,7 @@ interface StaffMember {
   certificationStatus?: "good" | "warning" | "expired" | "none";
   expiringCount?: number;
   expiredCount?: number;
+  nextExpiration?: string | null;
 }
 
 interface StaffListProps {
@@ -58,11 +57,13 @@ export function StaffList({ staff, onSelectStaff, onAddStaff, selectedStaffId }:
         </Badge>
       );
     }
-    if (member.expiringCount && member.expiringCount > 0) {
+    if (member.expiringCount && member.expiringCount > 0 && member.nextExpiration) {
       return (
-        <Badge variant="outline" className="text-xs border-[hsl(var(--traffic-yellow))] text-[hsl(var(--traffic-yellow))]">
-          {member.expiringCount} expiring soon
-        </Badge>
+        <ExpirationCountdown 
+          expirationDate={member.nextExpiration} 
+          size="sm"
+          showIcon={true}
+        />
       );
     }
     return null;

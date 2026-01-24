@@ -178,12 +178,19 @@ export default function CertificationTrackerPage() {
       const memberCerts = certifications.filter(c => c.staff_id === member.id);
       let expiredCount = 0;
       let expiringCount = 0;
+      let nextExpiration: string | null = null;
       
       memberCerts.forEach(cert => {
         const expDate = new Date(cert.expiration_date);
         const daysUntil = differenceInDays(expDate, new Date());
         if (isPast(expDate)) expiredCount++;
-        else if (daysUntil <= 60) expiringCount++;
+        else if (daysUntil <= 60) {
+          expiringCount++;
+          // Track the earliest expiring certification
+          if (!nextExpiration || cert.expiration_date < nextExpiration) {
+            nextExpiration = cert.expiration_date;
+          }
+        }
       });
 
       let certificationStatus: "good" | "warning" | "expired" | "none" = "none";
@@ -193,7 +200,7 @@ export default function CertificationTrackerPage() {
         else certificationStatus = "good";
       }
 
-      return { ...member, certificationStatus, expiredCount, expiringCount };
+      return { ...member, certificationStatus, expiredCount, expiringCount, nextExpiration };
     });
   }, [staff, certifications]);
 
