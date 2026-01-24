@@ -33,6 +33,7 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { DODDChecklistPDFExport } from "@/components/DODDChecklistPDFExport";
 import { AdminRulesSection } from "@/components/AdminRulesSection";
 import { BillingResourcesSection } from "@/components/BillingResourcesSection";
+import { FAQSectionWithToggle } from "@/components/FAQSectionWithToggle";
 
 // Official DODD Forms organized by category
 const doddForms = {
@@ -751,21 +752,7 @@ export default function DODDFormsPage() {
         </Tabs>
 
         {/* FAQ Section */}
-        <Card className="mt-8">
-          <CardHeader>
-            <CardTitle>Frequently Asked Questions</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Accordion type="single" collapsible className="w-full">
-              {formsFaqs.map((faq, index) => (
-                <AccordionItem key={index} value={`faq-${index}`}>
-                  <AccordionTrigger>{faq.question}</AccordionTrigger>
-                  <AccordionContent>{faq.answer}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </CardContent>
-        </Card>
+        <FAQSectionWithToggle faqs={formsFaqs} />
       </div>
     </Layout>
   );
