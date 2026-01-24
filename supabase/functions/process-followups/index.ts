@@ -178,7 +178,7 @@ serve(async (req) => {
         });
 
         await resend.emails.send({
-          from: "Focused Driven Compliance <onboarding@resend.dev>",
+          from: "Focused Driven Compliance <notifications@focuseddrivencompliance.com>",
           to: [followup.email],
           subject: emailContent.subject,
           html: emailContent.html,

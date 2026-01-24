@@ -141,7 +141,7 @@ serve(async (req) => {
               "Authorization": `Bearer ${resendApiKey}`,
             },
             body: JSON.stringify({
-              from: "DODD Updates <onboarding@resend.dev>",
+              from: "DODD Updates <notifications@focuseddrivencompliance.com>",
               to: [user.email],
               subject: `[${impactLabel} Impact] ${change.title}`,
               html: `

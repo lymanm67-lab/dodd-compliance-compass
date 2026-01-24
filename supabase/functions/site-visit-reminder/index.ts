@@ -72,7 +72,7 @@ serve(async (req) => {
 
       try {
         const emailResponse = await resend.emails.send({
-          from: "Compliance Compass <onboarding@resend.dev>",
+          from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
           to: [userEmail],
           subject: `⏰ Site Visit Reminder: ${daysUntil} day${daysUntil !== 1 ? 's' : ''} away!`,
           html: `

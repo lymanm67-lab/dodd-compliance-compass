@@ -10,7 +10,7 @@ async function sendEmail(to: string, subject: string, html: string) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "Focused Driven Compliance <onboarding@resend.dev>",
+      from: "Focused Driven Compliance <notifications@focuseddrivencompliance.com>",
       to: [to],
       subject,
       html,
