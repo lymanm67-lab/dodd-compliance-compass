@@ -6,23 +6,25 @@ import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 
 const INSTRUCTIONS_TEXT = `
-Welcome to the Compliance Snapshot Assessment. This tool will help you evaluate your agency's compliance across five key areas using the SCALE framework: Structure, Compliance, Accountability, Leadership, and Excellence.
+Welcome to the Compliance Snapshot Assessment. This streamlined 18-question survey takes just 5 to 7 minutes to complete.
 
-Here's how to complete the survey:
+You'll evaluate your agency across five SCALE domains: Structure, Compliance, Accountability, Leadership, and Excellence. Each domain has 4 focused questions.
 
-For each question, you will see three response options displayed as buttons. Click on the response that best describes your current situation:
+Here's how to answer:
 
-Green, labeled "In place and documented", means this area is fully implemented and you have documentation to prove it.
+For each question, click on the response that best describes your current situation:
 
-Yellow, labeled "In progress or inconsistent", means you're working on it but it's not complete or consistent yet.
+Yes means this area is fully in place and documented.
 
-Red, labeled "Not in place or unsure", means this area needs attention or you're not sure about the status.
+Unsure means you're working on it or it's inconsistent.
 
-Simply click on the response button to record your answer. You can change your answer at any time by clicking a different option. Your progress is automatically saved, so you can leave and come back later.
+No means this area needs attention or isn't implemented.
 
-Answer all questions honestly. This assessment is for your benefit to identify areas for improvement. When you've completed all sections, click "Calculate My Snapshot" to see your results.
+Simply click the button to record your answer. You can change your response anytime by clicking a different option. Your progress saves automatically.
 
-Good luck with your assessment!
+Answer honestly. This assessment identifies areas for improvement. When finished, click Calculate My Snapshot to see your results.
+
+Let's get started!
 `;
 
 export function SnapshotTTSInstructions() {
@@ -120,7 +122,7 @@ export function SnapshotTTSInstructions() {
               <HelpCircle className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <p className="font-medium text-foreground text-sm">Need help getting started?</p>
+              <p className="font-medium text-foreground text-sm">18 Questions • 5-7 Minutes</p>
               <p className="text-xs text-muted-foreground">
                 Listen to audio instructions or read how to complete the survey
               </p>
@@ -207,7 +209,7 @@ export function SnapshotTTSInstructions() {
                 </div>
                 <div className="text-sm text-muted-foreground space-y-3">
                   <p>
-                    This assessment evaluates your compliance across five SCALE domains: 
+                    This streamlined <strong className="text-foreground">18-question</strong> assessment (4 per domain) evaluates your compliance across five SCALE domains: 
                     <strong className="text-foreground"> Structure, Compliance, Accountability, Leadership, and Excellence</strong>.
                   </p>
                   <div className="space-y-2">
@@ -215,20 +217,20 @@ export function SnapshotTTSInstructions() {
                     <ul className="space-y-1 ml-4">
                       <li className="flex items-center gap-2">
                         <span className="w-3 h-3 rounded-full bg-[hsl(var(--traffic-green))]"></span>
-                        <strong>In place and documented</strong> — Fully implemented with proof
+                        <strong>Yes</strong> — Fully in place and documented
                       </li>
                       <li className="flex items-center gap-2">
                         <span className="w-3 h-3 rounded-full bg-[hsl(var(--traffic-yellow))]"></span>
-                        <strong>In progress or inconsistent</strong> — Working on it but not complete
+                        <strong>Unsure</strong> — In progress or inconsistent
                       </li>
                       <li className="flex items-center gap-2">
                         <span className="w-3 h-3 rounded-full bg-[hsl(var(--traffic-red))]"></span>
-                        <strong>Not in place or unsure</strong> — Needs attention
+                        <strong>No</strong> — Needs attention
                       </li>
                     </ul>
                   </div>
                   <p>
-                    Your progress saves automatically. Complete all sections, then click 
+                    <strong className="text-foreground">Estimated time: 5-7 minutes.</strong> Your progress saves automatically. Complete all sections, then click 
                     <strong className="text-accent"> "Calculate My Snapshot"</strong> to see your results.
                   </p>
                 </div>
