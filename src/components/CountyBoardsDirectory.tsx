@@ -20,11 +20,15 @@ import {
   GitCompare,
   Star,
   Heart,
-  Trash2
+  Trash2,
+  Lock,
+  Sparkles
 } from "lucide-react";
 import { useFavoriteCountyBoards } from "@/hooks/useFavoriteCountyBoards";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { useSubscription } from "@/hooks/useSubscription";
+import { Link } from "react-router-dom";
 import {
   Select,
   SelectContent,
@@ -153,8 +157,22 @@ export default function CountyBoardsDirectory() {
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
   const [selectedBoard, setSelectedBoard] = useState<CountyBoard | null>(null);
   const { favorites, toggleFavorite, isFavorite, clearFavorites, favoritesCount } = useFavoriteCountyBoards();
+  const { hasFeatureAccess } = useSubscription();
+  
+  // Feature access checks
+  const canUseFavorites = hasFeatureAccess("county_favorites");
+  const canUseContactForms = hasFeatureAccess("county_contact_forms");
+  const canUseComparison = hasFeatureAccess("county_comparison");
 
   const handleContactClick = (board: CountyBoard) => {
+    if (!canUseContactForms) {
+      toast({
+        title: "Upgrade Required",
+        description: "Contact forms require a Growth plan or higher.",
+        variant: "destructive",
+      });
+      return;
+    }
     setSelectedBoard(board);
     setContactDialogOpen(true);
   };
@@ -181,6 +199,14 @@ export default function CountyBoardsDirectory() {
 
   const handleToggleFavorite = (county: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
+    if (!canUseFavorites) {
+      toast({
+        title: "Upgrade Required",
+        description: "Save favorites with a Growth plan or higher.",
+        variant: "destructive",
+      });
+      return;
+    }
     toggleFavorite(county);
     const isNowFavorite = !isFavorite(county);
     toast({
@@ -319,17 +345,10 @@ export default function CountyBoardsDirectory() {
       </div>
 
       {/* Results */}
-      <Tabs defaultValue="favorites" className="w-full">
+      <Tabs defaultValue="grid" className="w-full">
         <TabsList className="mb-4 flex-wrap h-auto gap-1">
-          <TabsTrigger value="favorites" className="gap-2">
-            <Star className="h-4 w-4" />
-            Favorites
-            {favoritesCount > 0 && (
-              <Badge variant="secondary" className="ml-1 h-5 w-5 p-0 flex items-center justify-center text-xs">
-                {favoritesCount}
-              </Badge>
-            )}
-          </TabsTrigger>
+          <TabsTrigger value="grid">Grid View</TabsTrigger>
+          <TabsTrigger value="list">List View</TabsTrigger>
           <TabsTrigger value="provider-search" className="gap-2">
             <Map className="h-4 w-4" />
             Provider Search
@@ -338,18 +357,44 @@ export default function CountyBoardsDirectory() {
             <MapPin className="h-4 w-4" />
             County Map
           </TabsTrigger>
-          <TabsTrigger value="grid">Grid View</TabsTrigger>
-          <TabsTrigger value="list">List View</TabsTrigger>
+          <TabsTrigger value="map">By Region</TabsTrigger>
+          <TabsTrigger value="favorites" className="gap-2">
+            <Star className="h-4 w-4" />
+            Favorites
+            {!canUseFavorites && <Lock className="h-3 w-3 ml-1" />}
+            {canUseFavorites && favoritesCount > 0 && (
+              <Badge variant="secondary" className="ml-1 h-5 w-5 p-0 flex items-center justify-center text-xs">
+                {favoritesCount}
+              </Badge>
+            )}
+          </TabsTrigger>
           <TabsTrigger value="compare" className="gap-2">
             <GitCompare className="h-4 w-4" />
             Compare
+            {!canUseComparison && <Lock className="h-3 w-3 ml-1" />}
           </TabsTrigger>
-          <TabsTrigger value="map">By Region</TabsTrigger>
         </TabsList>
 
-        {/* Favorites Tab */}
+        {/* Favorites Tab - Requires Growth */}
         <TabsContent value="favorites">
-          {favoriteBoards.length === 0 ? (
+          {!canUseFavorites ? (
+            <Card className="p-8 text-center border-dashed border-2">
+              <div className="mx-auto mb-4 p-3 rounded-full bg-primary/10 w-fit">
+                <Lock className="h-8 w-8 text-primary" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Upgrade to Save Favorites</h3>
+              <p className="text-muted-foreground mb-4 max-w-md mx-auto">
+                Save your preferred county boards for quick access. Growth plan includes favorites, 
+                contact forms, and more personalization features.
+              </p>
+              <Link to="/pricing">
+                <Button className="gap-2">
+                  <Sparkles className="h-4 w-4" />
+                  Upgrade to Growth - $59/mo
+                </Button>
+              </Link>
+            </Card>
+          ) : favoriteBoards.length === 0 ? (
             <Card className="p-8 text-center">
               <Star className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
               <h3 className="text-lg font-medium mb-2">No Favorite County Boards Yet</h3>
@@ -392,7 +437,7 @@ export default function CountyBoardsDirectory() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 text-yellow-500 hover:text-yellow-600"
+                            className="h-8 w-8 text-amber-500 hover:text-amber-600"
                             onClick={(e) => handleToggleFavorite(board.county, e)}
                           >
                             <Star className="h-5 w-5 fill-current" />
@@ -455,12 +500,12 @@ export default function CountyBoardsDirectory() {
           )}
         </TabsContent>
 
-        {/* Provider Search Tab */}
+        {/* Provider Search Tab - FREE */}
         <TabsContent value="provider-search">
           <DODDProviderSearch />
         </TabsContent>
 
-        {/* Interactive County Map Tab */}
+        {/* Interactive County Map Tab - FREE */}
         <TabsContent value="interactive-map">
           <OhioCountyMap 
             countyBoards={ohioCountyBoards} 
@@ -468,18 +513,37 @@ export default function CountyBoardsDirectory() {
           />
         </TabsContent>
 
-        {/* Comparison Tab */}
+        {/* Comparison Tab - Requires Professional */}
         <TabsContent value="compare">
-          <CountyBoardComparison 
-            countyBoards={ohioCountyBoards}
-            onContactClick={handleContactClick}
-          />
+          {!canUseComparison ? (
+            <Card className="p-8 text-center border-dashed border-2">
+              <div className="mx-auto mb-4 p-3 rounded-full bg-primary/10 w-fit">
+                <Lock className="h-8 w-8 text-primary" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Upgrade to Compare County Boards</h3>
+              <p className="text-muted-foreground mb-4 max-w-md mx-auto">
+                Compare up to 4 county boards side-by-side. See services, contact info, and regions 
+                at a glance to make informed decisions.
+              </p>
+              <Link to="/pricing">
+                <Button className="gap-2">
+                  <Sparkles className="h-4 w-4" />
+                  Upgrade to Professional - $79/mo
+                </Button>
+              </Link>
+            </Card>
+          ) : (
+            <CountyBoardComparison 
+              countyBoards={ohioCountyBoards}
+              onContactClick={handleContactClick}
+            />
+          )}
         </TabsContent>
 
         <TabsContent value="grid">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredBoards.map((board, index) => (
-              <Card key={index} className={`hover:shadow-lg transition-shadow ${isFavorite(board.county) ? 'border-primary/30 bg-primary/5' : ''}`}>
+              <Card key={index} className={`hover:shadow-lg transition-shadow ${canUseFavorites && isFavorite(board.county) ? 'border-primary/30 bg-primary/5' : ''}`}>
                 <CardHeader className="pb-2">
                   <div className="flex items-start justify-between">
                     <CardTitle className="text-lg">{board.county} County</CardTitle>
@@ -487,10 +551,17 @@ export default function CountyBoardsDirectory() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className={`h-8 w-8 ${isFavorite(board.county) ? 'text-yellow-500 hover:text-yellow-600' : 'text-muted-foreground hover:text-yellow-500'}`}
+                        className={`h-8 w-8 ${canUseFavorites && isFavorite(board.county) ? 'text-amber-500 hover:text-amber-600' : 'text-muted-foreground hover:text-amber-500'}`}
                         onClick={(e) => handleToggleFavorite(board.county, e)}
+                        title={canUseFavorites ? "Toggle favorite" : "Upgrade to Growth to save favorites"}
                       >
-                        <Star className={`h-5 w-5 ${isFavorite(board.county) ? 'fill-current' : ''}`} />
+                        {canUseFavorites && isFavorite(board.county) ? (
+                          <Star className="h-5 w-5 fill-current" />
+                        ) : !canUseFavorites ? (
+                          <Lock className="h-4 w-4" />
+                        ) : (
+                          <Star className="h-5 w-5" />
+                        )}
                       </Button>
                       <Badge variant="secondary">{board.region}</Badge>
                     </div>
@@ -539,8 +610,17 @@ export default function CountyBoardsDirectory() {
                     className="w-full mt-2 gap-2"
                     onClick={() => handleContactClick(board)}
                   >
-                    <Mail className="h-4 w-4" />
-                    Contact
+                    {canUseContactForms ? (
+                      <>
+                        <Mail className="h-4 w-4" />
+                        Contact
+                      </>
+                    ) : (
+                      <>
+                        <Lock className="h-4 w-4" />
+                        Contact (Growth)
+                      </>
+                    )}
                   </Button>
                 </CardContent>
               </Card>
@@ -553,16 +633,23 @@ export default function CountyBoardsDirectory() {
             <ScrollArea className="h-[600px]">
               <div className="divide-y">
                 {filteredBoards.map((board, index) => (
-                  <div key={index} className={`p-4 hover:bg-muted/50 transition-colors ${isFavorite(board.county) ? 'bg-primary/5' : ''}`}>
+                  <div key={index} className={`p-4 hover:bg-muted/50 transition-colors ${canUseFavorites && isFavorite(board.county) ? 'bg-primary/5' : ''}`}>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <Button
                           variant="ghost"
                           size="icon"
-                          className={`h-8 w-8 ${isFavorite(board.county) ? 'text-yellow-500 hover:text-yellow-600' : 'text-muted-foreground hover:text-yellow-500'}`}
+                          className={`h-8 w-8 ${canUseFavorites && isFavorite(board.county) ? 'text-amber-500 hover:text-amber-600' : 'text-muted-foreground hover:text-amber-500'}`}
                           onClick={(e) => handleToggleFavorite(board.county, e)}
+                          title={canUseFavorites ? "Toggle favorite" : "Upgrade to Growth to save favorites"}
                         >
-                          <Star className={`h-5 w-5 ${isFavorite(board.county) ? 'fill-current' : ''}`} />
+                          {canUseFavorites && isFavorite(board.county) ? (
+                            <Star className="h-5 w-5 fill-current" />
+                          ) : !canUseFavorites ? (
+                            <Lock className="h-4 w-4" />
+                          ) : (
+                            <Star className="h-5 w-5" />
+                          )}
                         </Button>
                         <div>
                           <div className="font-medium">{board.name}</div>
@@ -586,8 +673,17 @@ export default function CountyBoardsDirectory() {
                           size="sm"
                           onClick={() => handleContactClick(board)}
                         >
-                          <Mail className="h-4 w-4 mr-1" />
-                          Contact
+                          {canUseContactForms ? (
+                            <>
+                              <Mail className="h-4 w-4 mr-1" />
+                              Contact
+                            </>
+                          ) : (
+                            <>
+                              <Lock className="h-4 w-4 mr-1" />
+                              Contact
+                            </>
+                          )}
                         </Button>
                         {board.website && (
                           <Button variant="outline" size="sm" asChild>

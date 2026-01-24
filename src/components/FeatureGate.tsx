@@ -23,12 +23,17 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   mui_reporting_basic: "free",
   waiver_comparison: "free",
   lifecourse_framework: "free",
+  county_boards_directory: "free",
+  provider_search: "free",
+  county_map: "free",
   
   // Growth features
   idea_evaluator_limited: "growth",
   saved_ideas: "growth",
   compliance_calendar: "growth",
   training_videos_full: "growth",
+  county_favorites: "growth",
+  county_contact_forms: "growth",
   
   // Professional features
   snapshot_unlimited: "professional",
@@ -38,6 +43,7 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   site_prep: "professional",
   live_dodd_sync: "professional",
   mui_reporting_full: "professional",
+  county_comparison: "professional",
   
   // Agency features
   document_vault: "agency",
