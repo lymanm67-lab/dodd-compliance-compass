@@ -25,7 +25,9 @@ import {
   Bell,
   ChevronDown,
   Send,
-  FileSearch
+  FileSearch,
+  Upload,
+  CalendarDays
 } from "lucide-react";
 import { BillingRateCalculator } from "./BillingRateCalculator";
 import { EVVComplianceTracker } from "./EVVComplianceTracker";
@@ -36,6 +38,8 @@ import { DenialPatternAnalyzer } from "./billable/DenialPatternAnalyzer";
 import { EVVClaimMatcher } from "./billable/EVVClaimMatcher";
 import { ClaimResubmission } from "./billable/ClaimResubmission";
 import { BillingHealthExport } from "./billable/BillingHealthExport";
+import { EVVVendorImport } from "./billable/EVVVendorImport";
+import { BillingCalendar } from "./billable/BillingCalendar";
 
 // Billing categories with resources
 const billingCategories = [
@@ -380,7 +384,7 @@ export function BillingResourcesSection() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-4 md:grid-cols-8">
+        <TabsList className="grid w-full grid-cols-5 md:grid-cols-10">
           <TabsTrigger value="categories" className="gap-1">
             <FileText className="w-4 h-4" />
             <span className="hidden md:inline">Resources</span>
@@ -393,6 +397,10 @@ export function BillingResourcesSection() {
             <Shield className="w-4 h-4" />
             <span className="hidden md:inline">EVV</span>
           </TabsTrigger>
+          <TabsTrigger value="import" className="gap-1">
+            <Upload className="w-4 h-4" />
+            <span className="hidden md:inline">Import</span>
+          </TabsTrigger>
           <TabsTrigger value="claims" className="gap-1">
             <BarChart3 className="w-4 h-4" />
             <span className="hidden md:inline">Claims</span>
@@ -404,6 +412,10 @@ export function BillingResourcesSection() {
           <TabsTrigger value="denials" className="gap-1">
             <FileSearch className="w-4 h-4" />
             <span className="hidden md:inline">Denials</span>
+          </TabsTrigger>
+          <TabsTrigger value="calendar" className="gap-1">
+            <CalendarDays className="w-4 h-4" />
+            <span className="hidden md:inline">Calendar</span>
           </TabsTrigger>
           <TabsTrigger value="reminders" className="gap-1">
             <Bell className="w-4 h-4" />
@@ -426,6 +438,11 @@ export function BillingResourcesSection() {
           <EVVComplianceTracker />
         </TabsContent>
 
+        {/* EVV Import Tab */}
+        <TabsContent value="import">
+          <EVVVendorImport />
+        </TabsContent>
+
         {/* Claims Dashboard Tab */}
         <TabsContent value="claims" className="space-y-4">
           <ClaimsDashboard />
@@ -443,6 +460,11 @@ export function BillingResourcesSection() {
         {/* Denial Pattern Analyzer Tab */}
         <TabsContent value="denials">
           <DenialPatternAnalyzer />
+        </TabsContent>
+
+        {/* Billing Calendar Tab */}
+        <TabsContent value="calendar">
+          <BillingCalendar />
         </TabsContent>
 
         {/* Billing Reminders Tab */}
