@@ -83,7 +83,7 @@ export const navCategories: NavCategory[] = [
       { href: "/billable-services", label: "Billable Services Guide", icon: FileCheck }, // Free
       { href: "/waiver-comparison", label: "Waiver Comparison", icon: FileText }, // Free
       { href: "/lifecourse", label: "LifeCourse Framework", icon: Flower2 }, // Free
-      { href: "/resources", label: "Resources", icon: BookOpen }, // Free
+      { href: "/resources", label: "County Boards Directory", icon: BookOpen }, // Free - High SEO value
       { href: "/mindset", label: "Mindset Framework", icon: Brain }, // Free
       { href: "/leader-clarity", label: "Leader Self-Care", icon: Heart }, // Free
     ],

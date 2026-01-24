@@ -19,11 +19,14 @@ export function Footer() {
             <p className="text-sm font-semibold text-foreground mb-1">
               Focused Driven Compliance Compass App™
             </p>
+            <p className="text-sm text-accent font-medium mb-2">
+              The Compliance Operating System for Ohio DODD Providers
+            </p>
             <p className="text-sm text-muted-foreground leading-relaxed mb-3">
               Helping Ohio DODD agencies stay audit-ready without the guesswork.
             </p>
-            <p className="text-xs text-accent font-medium">
-              We <span className="font-bold">SERVE™</span> — Stewardship • Excellence • Respect • Vision • Empowerment
+            <p className="text-xs text-muted-foreground font-medium">
+              We <span className="font-bold text-accent">SERVE™</span> — Stewardship • Excellence • Respect • Vision • Empowerment
             </p>
           </div>
 

@@ -472,7 +472,7 @@ export default function AuthPage() {
             </h1>
             
             <p className="text-white/60 text-sm lg:text-lg mb-6 lg:mb-10 leading-relaxed max-w-md">
-              Join 500+ Ohio DODD agencies who've eliminated audit stress and saved 10+ hours every week.
+              <span className="text-accent font-medium">The Compliance Operating System</span> for Ohio DODD Providers. Join 500+ agencies who've eliminated audit stress.
             </p>
             
             {/* Benefits grid */}
