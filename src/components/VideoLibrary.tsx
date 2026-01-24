@@ -3,13 +3,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Play, Clock, Star, Search, Filter, ExternalLink, Grid, List } from "lucide-react";
+import { Play, Clock, Star, Search, Filter, ExternalLink, Grid, List, Lock, Sparkles } from "lucide-react";
 import { useTrainingVideos, TrainingVideo } from "@/hooks/useTrainingVideos";
 import { Skeleton } from "@/components/ui/skeleton";
-
+import { useSubscription } from "@/hooks/useSubscription";
+import { Link } from "react-router-dom";
 const CATEGORY_LABELS: Record<string, string> = {
   general: "General Training",
   compliance: "Compliance & Regulations",
@@ -101,18 +101,26 @@ function VideoPlayer({ video, open, onOpenChange }: { video: TrainingVideo | nul
 
 export function VideoLibrary() {
   const { videos, loading, categories, featuredVideos } = useTrainingVideos();
+  const { hasFeatureAccess } = useSubscription();
+  const hasFullAccess = hasFeatureAccess("training_videos_full");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedVideo, setSelectedVideo] = useState<TrainingVideo | null>(null);
   const [playerOpen, setPlayerOpen] = useState(false);
+  
+  // Free users only see featured videos (up to 3)
+  const freeVideos = featuredVideos.slice(0, 3);
+  const accessibleVideos = hasFullAccess ? videos : freeVideos;
 
-  const filteredVideos = videos.filter((video) => {
+  const filteredVideos = accessibleVideos.filter((video) => {
     const matchesSearch = video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       video.description?.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategory === "all" || video.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
+  
+  const lockedVideoCount = videos.length - freeVideos.length;
 
   const handlePlayVideo = (video: TrainingVideo) => {
     setSelectedVideo(video);
@@ -157,8 +165,72 @@ export function VideoLibrary() {
 
   return (
     <div className="space-y-6">
-      {/* Featured Videos */}
-      {featuredVideos.length > 0 && (
+      {/* Free Preview Banner for non-subscribers */}
+      {!hasFullAccess && (
+        <Card className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border-primary/20">
+          <CardContent className="flex flex-col sm:flex-row items-center justify-between gap-4 py-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-full bg-primary/10">
+                <Star className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <p className="font-medium">Free Preview: {freeVideos.length} Featured Videos</p>
+                <p className="text-sm text-muted-foreground">
+                  Upgrade to Growth to unlock all {videos.length} training videos
+                </p>
+              </div>
+            </div>
+            <Link to="/pricing">
+              <Button size="sm" className="gap-2">
+                <Sparkles className="h-4 w-4" />
+                Unlock Full Library
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Featured Videos - Always visible */}
+      {freeVideos.length > 0 && !hasFullAccess && (
+        <div className="space-y-4">
+          <h2 className="text-xl font-semibold flex items-center gap-2">
+            <Star className="h-5 w-5 text-amber-500" />
+            Free Training Videos
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {freeVideos.map((video) => (
+              <VideoCard key={video.id} video={video} onPlay={handlePlayVideo} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Locked Videos Preview for free users */}
+      {!hasFullAccess && lockedVideoCount > 0 && (
+        <Card className="border-dashed border-2 border-muted-foreground/25">
+          <CardHeader className="text-center">
+            <div className="mx-auto mb-4 p-3 rounded-full bg-muted">
+              <Lock className="h-6 w-6 text-muted-foreground" />
+            </div>
+            <CardTitle className="text-lg">+{lockedVideoCount} More Training Videos</CardTitle>
+            <CardDescription>
+              Upgrade to Growth to access the complete video library including MUI/UI reporting, 
+              ISP development, rights restrictions, and staff training courses.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="text-center">
+            <Link to="/pricing">
+              <Button className="gap-2">
+                <Sparkles className="h-4 w-4" />
+                View Plans
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Full Library for subscribers */}
+      {hasFullAccess && featuredVideos.length > 0 && (
         <div className="space-y-4">
           <h2 className="text-xl font-semibold flex items-center gap-2">
             <Star className="h-5 w-5 text-amber-500" />
