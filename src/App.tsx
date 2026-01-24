@@ -82,6 +82,7 @@ import HowItWorksPage from "./pages/HowItWorksPage";
 import MUIReportingPage from "./pages/MUIReportingPage";
 import WaiverComparisonPage from "./pages/WaiverComparisonPage";
 import LifeCoursePage from "./pages/LifeCoursePage";
+import TrainingMatrixPage from "./pages/TrainingMatrixPage";
 
 const queryClient = new QueryClient();
 
@@ -131,6 +132,7 @@ function AnimatedRoutes() {
           <Route path="/site-prep" element={<SitePrepPage />} />
           <Route path="/game-plan" element={<GamePlanPage />} />
           <Route path="/training" element={<TrainingPage />} />
+          <Route path="/training-matrix" element={<TrainingMatrixPage />} />
           <Route path="/logs" element={<LogsPage />} />
           <Route path="/decisions" element={<DecisionsPage />} />
           <Route path="/documents" element={<DocumentVaultPage />} />
