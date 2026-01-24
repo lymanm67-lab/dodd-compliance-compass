@@ -1,8 +1,8 @@
-// Shared PDF branding for Focused Driven Compliance Advisors, LLC
+// Shared PDF branding for Focused Driven Compliance, LLC
 import fdcLogo from "@/assets/fdc-logo.png";
 
 export const PDF_BRANDING = {
-  companyName: "Focused Driven Compliance Advisors, LLC",
+  companyName: "Focused Driven Compliance, LLC",
   appName: "Compliance Compass App™",
   appNameShort: "Compliance Compass™",
   website: "www.focusdrivencompliance.com",
@@ -21,13 +21,13 @@ export const PDF_BRANDING = {
     serve: "SERVE™ Values Framework",
   },
   // Legal notices
-  trademarkNotice: "Compliance Compass App™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks of Focused Driven Compliance Advisors, LLC.",
-  copyrightNotice: `© ${new Date().getFullYear()} Focused Driven Compliance Advisors, LLC. All rights reserved.`,
+  trademarkNotice: "Compliance Compass App™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks of Focused Driven Compliance, LLC.",
+  copyrightNotice: `© ${new Date().getFullYear()} Focused Driven Compliance, LLC. All rights reserved.`,
   proprietaryNotice: "This application contains proprietary methodologies and intellectual property protected under applicable laws. Unauthorized reproduction, distribution, or use is strictly prohibited.",
   // Watermark settings
   watermark: {
     text: "PROPRIETARY & CONFIDENTIAL",
-    subtext: "© Focused Driven Compliance Advisors, LLC",
+    subtext: "© Focused Driven Compliance, LLC",
     opacity: 0.08,
     rotation: -30,
     fontSize: "48px",
