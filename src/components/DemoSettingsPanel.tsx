@@ -17,21 +17,13 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "sonner";
 import { clearDemoData, seedDemoData } from "@/lib/demoDataSeeder";
 import { cn } from "@/lib/utils";
-import { StartDemoWalkthroughButton } from "./DemoWalkthrough";
 import { DemoDataExport } from "./DemoDataExport";
 import { DemoScenarios, DemoScenario } from "./DemoScenarios";
 import { DemoShareDialog } from "./DemoShareDialog";
-import { StartInteractiveDemoButton } from "./InteractiveDemoOnboarding";
 import { DemoScenarioComparison } from "./DemoScenarioComparison";
 import { DemoAutoEnableSettings } from "./DemoAutoEnable";
 import { DemoAnalyticsDashboard } from "./DemoAnalyticsDashboard";
 import { DemoPresets } from "./DemoPresets";
-import { DemoHighlightsReel } from "./DemoHighlightsReel";
-import { DemoLeaderboard } from "./DemoLeaderboard";
-import { DemoCompletionCertificate } from "./DemoCompletionCertificate";
-import { DemoKeyboardShortcuts } from "./DemoKeyboardShortcuts";
-import { DemoAchievements } from "./DemoAchievements";
-import { StartFeatureTourButton } from "./DemoFeatureTour";
 import { DemoProgressTracker } from "./DemoProgressTracker";
 import { StartQuickTourButton } from "./DemoQuickTour";
 import { StartDemoTourButton } from "./DemoTourGuide";
@@ -177,38 +169,14 @@ export function DemoSettingsPanel() {
               {/* Quick Tour - Primary action */}
               <StartQuickTourButton className="w-full" />
 
-              {/* Interactive Demo Tour */}
-              <StartInteractiveDemoButton className="w-full" />
-
-              {/* Guided Feature Tour */}
-              <StartFeatureTourButton className="w-full" />
-
               {/* Enhanced Demo Tour with Voice */}
               <StartDemoTourButton className="w-full" />
-
-              {/* Demo Walkthrough Button */}
-              <StartDemoWalkthroughButton className="w-full" />
-
-              {/* Feature Highlights Reel */}
-              <DemoHighlightsReel className="w-full" />
-
-              {/* Demo Completion Certificate */}
-              <DemoCompletionCertificate className="w-full" />
-
-              {/* Demo Achievements */}
-              <DemoAchievements className="w-full" />
-
-              {/* Demo Leaderboard */}
-              <DemoLeaderboard className="w-full" />
 
               {/* Share Demo Link */}
               <DemoShareDialog className="w-full" />
 
               {/* Compare Scenarios */}
               <DemoScenarioComparison className="w-full" />
-
-              {/* Keyboard Shortcuts */}
-              <DemoKeyboardShortcuts className="w-full" />
 
               {/* Demo Analytics */}
               <DemoAnalyticsDashboard className="w-full" />

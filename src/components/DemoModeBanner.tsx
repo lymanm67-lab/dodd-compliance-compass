@@ -6,7 +6,6 @@ import { DemoSettingsPanel } from "./DemoSettingsPanel";
 import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 import { DemoProgressBadge } from "./DemoProgressBadge";
 import { DemoProgressTracker } from "./DemoProgressTracker";
-import { DemoAchievements } from "./DemoAchievements";
 import { DemoQuickTour } from "./DemoQuickTour";
 import { toast } from "sonner";
 import { Badge } from "./ui/badge";
@@ -62,7 +61,6 @@ export function DemoModeBanner() {
           </Button>
           <DemoProgressTracker className="h-6 px-2 bg-amber-600/20 border-amber-700/30 hover:bg-amber-600/40 text-amber-950" />
           <DemoProgressBadge className="bg-amber-600/20 border-amber-700/30" />
-          <DemoAchievements triggerVariant="compact" className="bg-amber-600/20 border-amber-700/30 hover:bg-amber-600/40" />
           <DemoSettingsPanel />
           <Button
             variant="ghost"

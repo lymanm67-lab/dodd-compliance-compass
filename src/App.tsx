@@ -18,7 +18,7 @@ import ErrorPage from "@/pages/ErrorPage";
 import CommandDashboard from "./pages/CommandDashboard";
 import SitePrepPage from "./pages/SitePrepPage";
 import GamePlanPage from "./pages/GamePlanPage";
-import TrainingPage from "./pages/TrainingPage";
+import TrainingMatrixPage from "./pages/TrainingMatrixPage";
 import LogsPage from "./pages/LogsPage";
 import DecisionsPage from "./pages/DecisionsPage";
 import DocumentVaultPage from "./pages/DocumentVaultPage";
@@ -49,14 +49,11 @@ import TrademarkTrackingPage from "./pages/TrademarkTrackingPage";
 import { TrademarkSplashScreen } from "./components/TrademarkSplashScreen";
 
 // Legacy/Other pages
-import HomePage from "./pages/HomePage";
 import SnapshotPage from "./pages/SnapshotPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import IdeaEvaluatorPage from "./pages/IdeaEvaluatorPage";
 import SavedIdeasPage from "./pages/SavedIdeasPage";
 import Index from "./pages/Index";
-import Assessment from "./pages/Assessment";
-import Results from "./pages/Results";
 import NotFound from "./pages/NotFound";
 import TeamsPage from "./pages/TeamsPage";
 import OnboardingPage from "./pages/OnboardingPage";
@@ -82,7 +79,6 @@ import HowItWorksPage from "./pages/HowItWorksPage";
 import MUIReportingPage from "./pages/MUIReportingPage";
 import WaiverComparisonPage from "./pages/WaiverComparisonPage";
 import LifeCoursePage from "./pages/LifeCoursePage";
-import TrainingMatrixPage from "./pages/TrainingMatrixPage";
 
 const queryClient = new QueryClient();
 
@@ -131,7 +127,7 @@ function AnimatedRoutes() {
           {/* Main compliance features */}
           <Route path="/site-prep" element={<SitePrepPage />} />
           <Route path="/game-plan" element={<GamePlanPage />} />
-          <Route path="/training" element={<TrainingPage />} />
+          <Route path="/training" element={<Navigate to="/training-matrix" replace />} />
           <Route path="/training-matrix" element={<TrainingMatrixPage />} />
           <Route path="/logs" element={<LogsPage />} />
           <Route path="/decisions" element={<DecisionsPage />} />
@@ -211,9 +207,9 @@ function AnimatedRoutes() {
           <Route path="/compliance-report" element={<Navigate to="/report" replace />} />
           <Route path="/install" element={<InstallPage />} />
           <Route path="/scale" element={<Navigate to="/welcome" replace />} />
-          <Route path="/legacy" element={<HomePage />} />
-          <Route path="/assessment" element={<Assessment />} />
-          <Route path="/results" element={<Results />} />
+          <Route path="/legacy" element={<Navigate to="/" replace />} />
+          <Route path="/assessment" element={<Navigate to="/snapshot" replace />} />
+          <Route path="/results" element={<Navigate to="/snapshot" replace />} />
           
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
