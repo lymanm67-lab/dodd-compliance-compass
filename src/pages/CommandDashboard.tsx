@@ -64,6 +64,8 @@ import {
   Gavel,
   BellRing,
   FileCheck,
+  PlayCircle,
+  Scale,
 } from "lucide-react";
 import { format, differenceInDays, isPast, parseISO } from "date-fns";
 
@@ -207,8 +209,10 @@ export default function CommandDashboard() {
     { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, color: "bg-blue-500" },
     { href: "/training", label: "Training Matrix", icon: GraduationCap, color: "bg-green-500" },
     { href: "/logs", label: "Add Log Entry", icon: FileText, color: "bg-purple-500" },
+    { href: "/training-videos", label: "Training Video Library", icon: PlayCircle, color: "bg-pink-500" },
     { href: "/evaluate", label: "AI Idea Evaluator", icon: Lightbulb, color: "bg-gold" },
-    { href: "/onboarding", label: "Staff Onboarding", icon: Users, color: "bg-orange-500" },
+    { href: "/dodd-changes", label: "DODD Rule Changes", icon: Scale, color: "bg-orange-500" },
+    { href: "/onboarding", label: "Staff Onboarding", icon: Users, color: "bg-teal-500" },
     { href: "/calendar", label: "Compliance Calendar", icon: Calendar, color: "bg-indigo-500" },
   ];
 
@@ -442,38 +446,6 @@ export default function CommandDashboard() {
             ))}
           </div>
 
-          {/* Feature Cards Row */}
-          <div className="grid grid-cols-2 gap-4 mb-8">
-            <Link to="/training-videos">
-              <Card className="hover:shadow-md transition-all cursor-pointer h-full hover:border-primary/30">
-                <CardContent className="p-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
-                    <GraduationCap className="h-5 w-5 text-white" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-medium text-sm text-foreground truncate">Training Video Library</h3>
-                    <p className="text-xs text-muted-foreground">Watch compliance training</p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/dodd-changes">
-              <Card className="hover:shadow-md transition-all cursor-pointer h-full hover:border-primary/30">
-                <CardContent className="p-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center flex-shrink-0">
-                    <FileText className="h-5 w-5 text-white" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-medium text-sm text-foreground truncate">DODD Rule Changes</h3>
-                    <p className="text-xs text-muted-foreground">2025–2026 updates</p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-                </CardContent>
-              </Card>
-            </Link>
-          </div>
 
           {/* Stats Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
