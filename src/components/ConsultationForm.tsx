@@ -192,6 +192,7 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
           primaryNeed: primaryNeeds.find(n => n.value === data.primaryNeed)?.label || data.primaryNeed,
           timeline: timelineOptions.find(t => t.value === data.timeline)?.label || data.timeline,
           budgetRange: budgetRanges.find(b => b.value === data.budgetRange)?.label || data.budgetRange,
+          description: data.message, // Save message as description in leads
         },
       });
 

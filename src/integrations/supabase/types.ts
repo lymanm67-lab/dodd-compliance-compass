@@ -712,6 +712,7 @@ export type Database = {
         Row: {
           agency_name: string
           created_at: string
+          description: string | null
           email: string
           first_name: string
           id: string
@@ -722,6 +723,7 @@ export type Database = {
         Insert: {
           agency_name: string
           created_at?: string
+          description?: string | null
           email: string
           first_name: string
           id?: string
@@ -732,6 +734,7 @@ export type Database = {
         Update: {
           agency_name?: string
           created_at?: string
+          description?: string | null
           email?: string
           first_name?: string
           id?: string
