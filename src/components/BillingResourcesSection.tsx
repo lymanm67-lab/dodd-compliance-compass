@@ -20,10 +20,15 @@ import {
   Users,
   Building2,
   Calculator,
-  Shield
+  Shield,
+  BarChart3,
+  Bell,
+  ChevronDown
 } from "lucide-react";
 import { BillingRateCalculator } from "./BillingRateCalculator";
 import { EVVComplianceTracker } from "./EVVComplianceTracker";
+import { ClaimsDashboard } from "./billable/ClaimsDashboard";
+import { BillingReminderNotifications } from "./BillingReminderNotifications";
 
 // Billing categories with resources
 const billingCategories = [
@@ -310,6 +315,7 @@ const billingFaqs: BillingFaq[] = [
 export function BillingResourcesSection() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState("categories");
+  const [showAllFaqs, setShowAllFaqs] = useState(false);
 
   const filteredCategories = billingCategories.map(category => ({
     ...category,
@@ -367,7 +373,7 @@ export function BillingResourcesSection() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-6">
           <TabsTrigger value="categories" className="gap-2">
             <FileText className="w-4 h-4" />
             <span className="hidden sm:inline">Resources</span>
@@ -379,6 +385,14 @@ export function BillingResourcesSection() {
           <TabsTrigger value="evv" className="gap-2">
             <Shield className="w-4 h-4" />
             <span className="hidden sm:inline">EVV</span>
+          </TabsTrigger>
+          <TabsTrigger value="claims" className="gap-2">
+            <BarChart3 className="w-4 h-4" />
+            <span className="hidden sm:inline">Claims</span>
+          </TabsTrigger>
+          <TabsTrigger value="reminders" className="gap-2">
+            <Bell className="w-4 h-4" />
+            <span className="hidden sm:inline">Reminders</span>
           </TabsTrigger>
           <TabsTrigger value="faq" className="gap-2">
             <HelpCircle className="w-4 h-4" />
@@ -394,6 +408,16 @@ export function BillingResourcesSection() {
         {/* EVV Tab */}
         <TabsContent value="evv">
           <EVVComplianceTracker />
+        </TabsContent>
+
+        {/* Claims Dashboard Tab */}
+        <TabsContent value="claims">
+          <ClaimsDashboard />
+        </TabsContent>
+
+        {/* Billing Reminders Tab */}
+        <TabsContent value="reminders">
+          <BillingReminderNotifications />
         </TabsContent>
 
         {/* Categories Tab */}
@@ -523,7 +547,7 @@ export function BillingResourcesSection() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <HelpCircle className="w-5 h-5 text-primary" />
-                    Top 10 Billing Questions
+                    Top Billing Questions
                   </CardTitle>
                   <CardDescription>
                     Answers to the most common billing questions from Ohio DODD providers
@@ -531,7 +555,7 @@ export function BillingResourcesSection() {
                 </CardHeader>
                 <CardContent>
                   <Accordion type="single" collapsible className="space-y-2">
-                    {filteredFaqs.map((faq, index) => (
+                    {(showAllFaqs ? filteredFaqs : filteredFaqs.slice(0, 5)).map((faq, index) => (
                       <AccordionItem 
                         key={index} 
                         value={`faq-${index}`}
@@ -573,6 +597,20 @@ export function BillingResourcesSection() {
                       </AccordionItem>
                     ))}
                   </Accordion>
+                  
+                  {/* See More / See Less Button */}
+                  {filteredFaqs.length > 5 && (
+                    <div className="flex justify-center mt-4">
+                      <Button
+                        variant="outline"
+                        onClick={() => setShowAllFaqs(!showAllFaqs)}
+                        className="gap-2"
+                      >
+                        <ChevronDown className={`w-4 h-4 transition-transform ${showAllFaqs ? 'rotate-180' : ''}`} />
+                        {showAllFaqs ? "Show Less" : `See ${filteredFaqs.length - 5} More Questions`}
+                      </Button>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
 
