@@ -367,6 +367,34 @@ const formsFaqs = [
   {
     question: "What background checks are required before hiring staff?",
     answer: "Before working with individuals, staff must have completed BCI/FBI criminal background checks and DODD Abuser Registry checks. Documentation must be on file before the staff member has any contact with individuals served."
+  },
+  {
+    question: "What are the MUI reporting timeframes?",
+    answer: "Immediate notification for Major Unusual Incidents must be made within 4 hours of discovery (2 hours for Category A incidents per 2025 updates). The 24-hour report must be submitted within 24 hours of the immediate notification."
+  },
+  {
+    question: "How often must ISPs be reviewed?",
+    answer: "Individual Service Plans must be reviewed and updated at least annually (within 365 days). However, ISPs should be updated sooner when there are significant changes in the individual's needs, preferences, or circumstances."
+  },
+  {
+    question: "What training is required for medication administration?",
+    answer: "Staff administering medications must complete DODD-approved medication administration training before providing this service. Competency must be demonstrated and documented, with ongoing supervision of medication practices."
+  },
+  {
+    question: "How do I document rights restrictions properly?",
+    answer: "Rights restrictions require Human Rights Committee (HRC) review and approval. Documentation must include the specific right being restricted, justification, less restrictive alternatives attempted, and a plan to restore the right. Per 2026 updates, quarterly reviews are now required."
+  },
+  {
+    question: "What are the fire drill requirements?",
+    answer: "Fire drills must be conducted and documented quarterly at minimum. Documentation should include the date, time, participants, evacuation time, and any issues identified. Staff should be trained on emergency evacuation procedures."
+  },
+  {
+    question: "How should I prepare for a certification site visit?",
+    answer: "Use the categorized checklists on this page to ensure all documentation is current and accessible. Review the Compliance Review Tool (Form 004), verify all staff training is current, and ensure policies have been reviewed within the past year."
+  },
+  {
+    question: "What are the 2026 rule changes I should prepare for?",
+    answer: "Key 2026 changes include: quarterly quality metrics reporting, mandatory EVV for real-time service documentation, annual MUI investigation training for investigators, standardized DSP competency assessments, and quarterly rights restriction reviews. Review the Administrative Rules tab for full details."
   }
 ];
 
