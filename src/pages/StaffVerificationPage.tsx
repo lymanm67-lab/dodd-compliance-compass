@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { supabase } from "@/integrations/supabase/client";
 import { Html5QrcodeScanner, Html5QrcodeScanType } from "html5-qrcode";
+import { toast } from "@/hooks/use-toast";
 import { 
   QrCode, 
   Search, 
@@ -21,7 +22,11 @@ import {
   Award,
   Loader2,
   Camera,
-  ScanLine
+  Share2,
+  Copy,
+  Mail,
+  MessageSquare,
+  Link as LinkIcon
 } from "lucide-react";
 import { format, differenceInDays, isPast } from "date-fns";
 
@@ -418,6 +423,53 @@ export default function StaffVerificationPage() {
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <Award className="h-4 w-4" />
                       <span>{result.certifications.length} certifications</span>
+                    </div>
+                  </div>
+
+                  {/* Shareable Links Section */}
+                  <div className="mt-4 pt-4 border-t border-border">
+                    <p className="text-sm font-medium text-foreground mb-2 flex items-center gap-2">
+                      <Share2 className="h-4 w-4" />
+                      Share Verification
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          const url = `${window.location.origin}/verify?id=${result.staff.id}`;
+                          navigator.clipboard.writeText(url);
+                          toast({ title: "Link copied!", description: "Verification link copied to clipboard" });
+                        }}
+                      >
+                        <Copy className="h-3.5 w-3.5 mr-1.5" />
+                        Copy Link
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          const url = `${window.location.origin}/verify?id=${result.staff.id}`;
+                          const subject = `Staff Verification: ${result.staff.first_name} ${result.staff.last_name}`;
+                          const body = `Verify staff compliance status:\n\n${result.staff.first_name} ${result.staff.last_name}\nStatus: ${getStatusConfig(result.overallStatus).label}\nCompliance Rate: ${result.complianceRate.toFixed(0)}%\n\nVerification Link: ${url}`;
+                          window.open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+                        }}
+                      >
+                        <Mail className="h-3.5 w-3.5 mr-1.5" />
+                        Email
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          const url = `${window.location.origin}/verify?id=${result.staff.id}`;
+                          const text = `Staff Verification: ${result.staff.first_name} ${result.staff.last_name} - ${getStatusConfig(result.overallStatus).label} (${result.complianceRate.toFixed(0)}% compliant)\n${url}`;
+                          window.open(`sms:?body=${encodeURIComponent(text)}`);
+                        }}
+                      >
+                        <MessageSquare className="h-3.5 w-3.5 mr-1.5" />
+                        Text
+                      </Button>
                     </div>
                   </div>
                 </CardContent>
