@@ -15,6 +15,7 @@ interface ScrapedContent {
 }
 
 const DODD_URLS = [
+  // Core DODD resources
   {
     url: "https://dodd.ohio.gov/about-us/resources/rules-in-effect",
     category: "rules",
@@ -35,6 +36,7 @@ const DODD_URLS = [
     category: "training",
     name: "Training & Development"
   },
+  // OAC Chapters
   {
     url: "https://codes.ohio.gov/ohio-administrative-code/chapter-5123-2",
     category: "orc",
@@ -49,6 +51,54 @@ const DODD_URLS = [
     url: "https://codes.ohio.gov/ohio-administrative-code/chapter-5123-9",
     category: "orc",
     name: "OAC Chapter 5123-9 Services"
+  },
+  // Charting the LifeCourse resources
+  {
+    url: "https://www.lifecoursetools.com/lifecourse-library/",
+    category: "lifecourse",
+    name: "LifeCourse Tools Library"
+  },
+  {
+    url: "https://www.lifecoursetools.com/lifecourse-library/exploring-the-life-domains/",
+    category: "lifecourse",
+    name: "LifeCourse - Life Domains"
+  },
+  {
+    url: "https://www.lifecoursetools.com/lifecourse-library/charting-the-lifecourse/",
+    category: "lifecourse",
+    name: "Charting the LifeCourse Framework"
+  },
+  {
+    url: "https://dodd.ohio.gov/about-us/resources/charting-the-lifecourse",
+    category: "lifecourse",
+    name: "Ohio DODD LifeCourse Resources"
+  },
+  // Waiver information
+  {
+    url: "https://dodd.ohio.gov/individuals-and-families/getting-services/waivers",
+    category: "waivers",
+    name: "DODD Waivers Overview"
+  },
+  {
+    url: "https://dodd.ohio.gov/individuals-and-families/getting-services/waivers/individual-options",
+    category: "waivers",
+    name: "Individual Options Waiver"
+  },
+  {
+    url: "https://dodd.ohio.gov/individuals-and-families/getting-services/waivers/level-one",
+    category: "waivers",
+    name: "Level One Waiver"
+  },
+  {
+    url: "https://dodd.ohio.gov/individuals-and-families/getting-services/waivers/self-empowered-life-funding",
+    category: "waivers",
+    name: "Self-Empowered Life Funding"
+  },
+  // MUI Resources
+  {
+    url: "https://dodd.ohio.gov/about-us/resources/mui-registry",
+    category: "mui",
+    name: "MUI Registry"
   }
 ];
 

@@ -24,19 +24,28 @@ interface SubscriptionContextType extends SubscriptionState {
 
 // Feature access by tier
 const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
-  free: ["snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic"],
-  starter: ["snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic"],
+  free: [
+    "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
+    "mui_reporting_basic", "waiver_comparison", "lifecourse_framework"
+  ],
+  starter: [
+    "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
+    "mui_reporting_basic", "waiver_comparison", "lifecourse_framework"
+  ],
   growth: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
+    "mui_reporting_basic", "waiver_comparison", "lifecourse_framework",
     "idea_evaluator_limited", "saved_ideas", "compliance_calendar"
   ],
   professional: [
     "snapshot_unlimited", "static_resources", "basic_training", "dodd_changes_basic",
+    "mui_reporting_full", "waiver_comparison", "lifecourse_framework",
     "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync"
   ],
   agency: [
     "snapshot_unlimited", "static_resources", "basic_training",
+    "mui_reporting_full", "waiver_comparison", "lifecourse_framework",
     "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
     "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant",
@@ -44,6 +53,7 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
   ],
   enterprise: [
     "snapshot_unlimited", "static_resources", "basic_training",
+    "mui_reporting_full", "waiver_comparison", "lifecourse_framework",
     "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
     "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant",

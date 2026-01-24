@@ -15,11 +15,14 @@ interface FeatureGateProps {
 
 // Map features to minimum required tier
 const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
-  // Free/Starter features
+  // Free/Starter features (available to all)
   snapshot_limited: "starter",
   static_resources: "free",
   basic_training: "free",
   dodd_changes_basic: "free",
+  mui_reporting_basic: "free",
+  waiver_comparison: "free",
+  lifecourse_framework: "free",
   
   // Growth features
   idea_evaluator_limited: "growth",
@@ -33,6 +36,7 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   certification_tracker: "professional",
   site_prep: "professional",
   live_dodd_sync: "professional",
+  mui_reporting_full: "professional",
   
   // Agency features
   document_vault: "agency",
