@@ -19,6 +19,7 @@ import { ColorfulMetricsDashboard } from "@/components/dashboard/ColorfulMetrics
 import { AIDenialAnalysis } from "@/components/billable/AIDenialAnalysis";
 import { RealTimeClaimTracker } from "@/components/billable/RealTimeClaimTracker";
 import { ScheduledBillingDigests } from "@/components/billable/ScheduledBillingDigests";
+import { ClaimAppealsWorkflow } from "@/components/billable/ClaimAppealsWorkflow";
 import { useDemo, demoSnapshotResults, demoSitePrepProgress, demoTrainingStatuses } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import {
@@ -57,7 +58,8 @@ import {
   Brain,
   Activity,
   Mail,
-  LayoutDashboard
+  LayoutDashboard,
+  Gavel,
 } from "lucide-react";
 import { format, differenceInDays, isPast, parseISO } from "date-fns";
 
@@ -235,7 +237,7 @@ export default function CommandDashboard() {
 
           {/* Billing Features Tabs */}
           <Tabs defaultValue="overview" className="mb-8">
-            <TabsList className="grid w-full grid-cols-4 mb-4">
+            <TabsList className="grid w-full grid-cols-5 mb-4">
               <TabsTrigger value="overview" className="gap-1">
                 <LayoutDashboard className="w-4 h-4" />
                 <span className="hidden sm:inline">Overview</span>
@@ -243,6 +245,10 @@ export default function CommandDashboard() {
               <TabsTrigger value="claims" className="gap-1">
                 <Activity className="w-4 h-4" />
                 <span className="hidden sm:inline">Live Claims</span>
+              </TabsTrigger>
+              <TabsTrigger value="appeals" className="gap-1">
+                <Gavel className="w-4 h-4" />
+                <span className="hidden sm:inline">Appeals</span>
               </TabsTrigger>
               <TabsTrigger value="analysis" className="gap-1">
                 <Brain className="w-4 h-4" />
@@ -592,6 +598,10 @@ export default function CommandDashboard() {
             
             <TabsContent value="claims">
               <RealTimeClaimTracker />
+            </TabsContent>
+            
+            <TabsContent value="appeals">
+              <ClaimAppealsWorkflow />
             </TabsContent>
             
             <TabsContent value="analysis">
