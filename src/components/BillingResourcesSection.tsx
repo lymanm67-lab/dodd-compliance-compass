@@ -27,7 +27,9 @@ import {
   Send,
   FileSearch,
   Upload,
-  CalendarDays
+  CalendarDays,
+  TrendingUp,
+  Download
 } from "lucide-react";
 import { BillingRateCalculator } from "./BillingRateCalculator";
 import { EVVComplianceTracker } from "./EVVComplianceTracker";
@@ -40,6 +42,10 @@ import { ClaimResubmission } from "./billable/ClaimResubmission";
 import { BillingHealthExport } from "./billable/BillingHealthExport";
 import { EVVVendorImport } from "./billable/EVVVendorImport";
 import { BillingCalendar } from "./billable/BillingCalendar";
+import { BulkClaimExport } from "./billable/BulkClaimExport";
+import { BillingAnalyticsDashboard } from "./billable/BillingAnalyticsDashboard";
+import { CalendarEmailAlerts } from "./billable/CalendarEmailAlerts";
+import { BillingDemoData } from "./billable/BillingDemoData";
 
 // Billing categories with resources
 const billingCategories = [
@@ -356,18 +362,21 @@ export function BillingResourcesSection() {
                 Comprehensive billing guidance, claim submission help, and answers to common billing questions
               </p>
             </div>
-            <Button asChild variant="outline">
-              <a 
-                href="https://dodd.ohio.gov/search/?search_query=billing" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="gap-2"
-              >
-                <Search className="w-4 h-4" />
-                Search DODD Billing
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            </Button>
+            <div className="flex items-center gap-2 flex-wrap">
+              <BillingDemoData />
+              <Button asChild variant="outline">
+                <a 
+                  href="https://dodd.ohio.gov/search/?search_query=billing" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="gap-2"
+                >
+                  <Search className="w-4 h-4" />
+                  Search DODD Billing
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -384,7 +393,7 @@ export function BillingResourcesSection() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-5 md:grid-cols-10">
+        <TabsList className="grid w-full grid-cols-6 md:grid-cols-12 gap-1">
           <TabsTrigger value="categories" className="gap-1">
             <FileText className="w-4 h-4" />
             <span className="hidden md:inline">Resources</span>
@@ -404,6 +413,14 @@ export function BillingResourcesSection() {
           <TabsTrigger value="claims" className="gap-1">
             <BarChart3 className="w-4 h-4" />
             <span className="hidden md:inline">Claims</span>
+          </TabsTrigger>
+          <TabsTrigger value="analytics" className="gap-1">
+            <TrendingUp className="w-4 h-4" />
+            <span className="hidden md:inline">Analytics</span>
+          </TabsTrigger>
+          <TabsTrigger value="export" className="gap-1">
+            <Download className="w-4 h-4" />
+            <span className="hidden md:inline">Export</span>
           </TabsTrigger>
           <TabsTrigger value="submit" className="gap-1">
             <Send className="w-4 h-4" />
@@ -452,6 +469,16 @@ export function BillingResourcesSection() {
           </div>
         </TabsContent>
 
+        {/* Analytics Dashboard Tab */}
+        <TabsContent value="analytics">
+          <BillingAnalyticsDashboard />
+        </TabsContent>
+
+        {/* Bulk Export Tab */}
+        <TabsContent value="export">
+          <BulkClaimExport />
+        </TabsContent>
+
         {/* MITS Submission Tab */}
         <TabsContent value="submit">
           <MITSClaimSubmission />
@@ -463,8 +490,9 @@ export function BillingResourcesSection() {
         </TabsContent>
 
         {/* Billing Calendar Tab */}
-        <TabsContent value="calendar">
+        <TabsContent value="calendar" className="space-y-6">
           <BillingCalendar />
+          <CalendarEmailAlerts />
         </TabsContent>
 
         {/* Billing Reminders Tab */}
