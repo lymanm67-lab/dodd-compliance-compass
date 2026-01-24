@@ -42,7 +42,11 @@ import {
   Sparkles,
   Play,
   Printer,
-  BookOpen
+  BookOpen,
+  DollarSign,
+  Gavel,
+  Bell,
+  TrendingUp,
 } from "lucide-react";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 
@@ -270,6 +274,73 @@ export default function DashboardPage() {
               </div>
             </div>
 
+            {/* Additional Feature Cards - Row 1 */}
+            <div className="grid md:grid-cols-2 gap-4 mb-8">
+              <Link to="/billable-services" className="group">
+                <Card className="h-full transition-all hover:shadow-lg hover:border-primary/50 bg-gradient-to-br from-green-500/5 to-emerald-500/10">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-14 h-14 rounded-xl bg-green-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <DollarSign className="h-7 w-7 text-green-600" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2">
+                          Billing Command Center
+                          <Badge className="bg-green-500/20 text-green-700 text-xs">Pro</Badge>
+                        </h3>
+                        <p className="text-sm text-muted-foreground mb-2">
+                          Track claims, analyze denials with AI, and maximize your revenue
+                        </p>
+                        <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                          <span className="flex items-center gap-1">
+                            <TrendingUp className="h-3 w-3" />
+                            Revenue tracking
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Gavel className="h-3 w-3" />
+                            Appeals workflow
+                          </span>
+                        </div>
+                      </div>
+                      <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link to="/dodd-changes" className="group">
+                <Card className="h-full transition-all hover:shadow-lg hover:border-primary/50 bg-gradient-to-br from-amber-500/5 to-orange-500/10">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-14 h-14 rounded-xl bg-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Bell className="h-7 w-7 text-amber-600" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2">
+                          DODD Rule Changes
+                          <Badge className="bg-amber-500/20 text-amber-700 text-xs">Live</Badge>
+                        </h3>
+                        <p className="text-sm text-muted-foreground mb-2">
+                          Stay updated on the latest regulatory changes and requirements
+                        </p>
+                        <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                          <span className="flex items-center gap-1">
+                            <AlertTriangle className="h-3 w-3" />
+                            Impact alerts
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Calendar className="h-3 w-3" />
+                            Effective dates
+                          </span>
+                        </div>
+                      </div>
+                      <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+            </div>
+
             {/* DODD Training Calendar */}
             <div className="mb-8">
               <div className="flex items-center gap-2 mb-4">
@@ -277,6 +348,67 @@ export default function DashboardPage() {
                 <h2 className="font-display text-xl font-bold text-foreground">Upcoming DODD Training</h2>
               </div>
               <DODDTrainingCalendar />
+            </div>
+
+            {/* Additional Feature Cards - Row 2 */}
+            <div className="grid md:grid-cols-2 gap-4 mb-8">
+              <Link to="/training-matrix" className="group">
+                <Card className="h-full transition-all hover:shadow-lg hover:border-primary/50 bg-gradient-to-br from-purple-500/5 to-violet-500/10">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <GraduationCap className="h-7 w-7 text-purple-600" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-foreground mb-1">Training Requirements Matrix</h3>
+                        <p className="text-sm text-muted-foreground mb-2">
+                          Track staff training requirements and certifications in one place
+                        </p>
+                        <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                          <span className="flex items-center gap-1">
+                            <Users className="h-3 w-3" />
+                            Staff tracking
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Calendar className="h-3 w-3" />
+                            Expiration alerts
+                          </span>
+                        </div>
+                      </div>
+                      <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link to="/site-prep" className="group">
+                <Card className="h-full transition-all hover:shadow-lg hover:border-primary/50 bg-gradient-to-br from-blue-500/5 to-cyan-500/10">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-14 h-14 rounded-xl bg-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <ClipboardCheck className="h-7 w-7 text-blue-600" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-foreground mb-1">Site Visit Preparation</h3>
+                        <p className="text-sm text-muted-foreground mb-2">
+                          Get ready for your next DODD site visit with guided checklists
+                        </p>
+                        <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                          <span className="flex items-center gap-1">
+                            <FileText className="h-3 w-3" />
+                            Checklists
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Target className="h-3 w-3" />
+                            Progress tracking
+                          </span>
+                        </div>
+                      </div>
+                      <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             </div>
 
             {/* Content Sync Widget */}
