@@ -24,10 +24,13 @@ import {
   UserCheck,
   Heart,
   BookOpen,
-  Printer
+  Printer,
+  Scale
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { DODDChecklistPDFExport } from "@/components/DODDChecklistPDFExport";
+import { AdminRulesSection } from "@/components/AdminRulesSection";
 
 // Official DODD Forms organized by category
 const doddForms = {
@@ -483,13 +486,17 @@ export default function DODDFormsPage() {
               <div className="flex items-center gap-4">
                 <Progress value={totalProgress.percentage} className="w-48" />
                 <span className="font-bold text-xl text-primary">{totalProgress.percentage}%</span>
+                <DODDChecklistPDFExport 
+                  categories={categorizedChecklists}
+                  checkedItems={checkedItems}
+                />
               </div>
             </div>
           </CardContent>
         </Card>
 
         <Tabs defaultValue="forms" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="forms" className="gap-2">
               <Download className="w-4 h-4" />
               Official Forms
@@ -497,6 +504,10 @@ export default function DODDFormsPage() {
             <TabsTrigger value="checklists" className="gap-2">
               <ClipboardCheck className="w-4 h-4" />
               Categorized Checklists
+            </TabsTrigger>
+            <TabsTrigger value="rules" className="gap-2">
+              <Scale className="w-4 h-4" />
+              Administrative Rules
             </TabsTrigger>
           </TabsList>
 
@@ -692,6 +703,11 @@ export default function DODDFormsPage() {
                 })}
               </div>
             </div>
+          </TabsContent>
+
+          {/* Administrative Rules Tab */}
+          <TabsContent value="rules">
+            <AdminRulesSection />
           </TabsContent>
         </Tabs>
 
