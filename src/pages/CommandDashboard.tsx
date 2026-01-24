@@ -443,61 +443,33 @@ export default function CommandDashboard() {
           </div>
 
           {/* Feature Cards Row */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            {/* Training Video Library Card */}
+          <div className="grid grid-cols-2 gap-4 mb-8">
             <Link to="/training-videos">
-              <Card className="hover:shadow-lg transition-all cursor-pointer h-full border-2 hover:border-primary/30 bg-gradient-to-br from-purple-500/5 to-pink-500/5">
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
-                      <GraduationCap className="h-7 w-7 text-white" />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="font-display font-semibold text-foreground mb-1">
-                        Training Video Library
-                      </h3>
-                      <p className="text-sm text-muted-foreground mb-3">
-                        Access curated compliance training videos for your entire team
-                      </p>
-                      <div className="flex items-center gap-2">
-                        <Badge variant="secondary" className="text-xs">
-                          New Videos
-                        </Badge>
-                        <span className="text-xs text-primary font-medium flex items-center gap-1">
-                          Watch Now <ArrowRight className="h-3 w-3" />
-                        </span>
-                      </div>
-                    </div>
+              <Card className="hover:shadow-md transition-all cursor-pointer h-full hover:border-primary/30">
+                <CardContent className="p-4 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+                    <GraduationCap className="h-5 w-5 text-white" />
                   </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-medium text-sm text-foreground truncate">Training Video Library</h3>
+                    <p className="text-xs text-muted-foreground">Watch compliance training</p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                 </CardContent>
               </Card>
             </Link>
 
-            {/* DODD Rule Changes Card */}
             <Link to="/dodd-changes">
-              <Card className="hover:shadow-lg transition-all cursor-pointer h-full border-2 hover:border-primary/30 bg-gradient-to-br from-orange-500/5 to-amber-500/5">
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center flex-shrink-0">
-                      <FileText className="h-7 w-7 text-white" />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="font-display font-semibold text-foreground mb-1">
-                        DODD Rule Changes
-                      </h3>
-                      <p className="text-sm text-muted-foreground mb-3">
-                        Stay updated on 2025–2026 regulatory changes and compliance updates
-                      </p>
-                      <div className="flex items-center gap-2">
-                        <Badge variant="outline" className="text-xs border-orange-500/30 text-orange-600">
-                          2025 Updates
-                        </Badge>
-                        <span className="text-xs text-primary font-medium flex items-center gap-1">
-                          View Changes <ArrowRight className="h-3 w-3" />
-                        </span>
-                      </div>
-                    </div>
+              <Card className="hover:shadow-md transition-all cursor-pointer h-full hover:border-primary/30">
+                <CardContent className="p-4 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center flex-shrink-0">
+                    <FileText className="h-5 w-5 text-white" />
                   </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-medium text-sm text-foreground truncate">DODD Rule Changes</h3>
+                    <p className="text-xs text-muted-foreground">2025–2026 updates</p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                 </CardContent>
               </Card>
             </Link>
