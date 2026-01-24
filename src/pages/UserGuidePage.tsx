@@ -35,7 +35,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { DemoQuickTour, StartQuickTourButton } from "@/components/DemoQuickTour";
-import { StartFeatureTourButton } from "@/components/DemoFeatureTour";
+import { StartDemoTourButton } from "@/components/DemoTourGuide";
 import { useDemo } from "@/contexts/DemoContext";
 
 // Import mockup images
@@ -648,7 +648,7 @@ export default function UserGuidePage() {
                   <Play className="h-5 w-5" />
                   Start Quick Tour
                 </Button>
-                <StartFeatureTourButton className="h-11" />
+                <StartDemoTourButton className="h-11" />
               </div>
             </div>
           </CardContent>
