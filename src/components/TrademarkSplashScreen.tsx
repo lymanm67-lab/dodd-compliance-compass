@@ -44,7 +44,7 @@ export function TrademarkSplashScreen({ onComplete, duration = 1500 }: Trademark
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
           onClick={dismissSplash}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-br from-primary via-primary/95 to-primary/90 cursor-pointer"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-hero cursor-pointer"
         >
           <div className="text-center p-8 max-w-2xl">
             {/* Logo Animation */}
