@@ -17,8 +17,12 @@ import {
   Users,
   Filter,
   Map,
-  GitCompare
+  GitCompare,
+  Star,
+  Heart,
+  Trash2
 } from "lucide-react";
+import { useFavoriteCountyBoards } from "@/hooks/useFavoriteCountyBoards";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -148,6 +152,7 @@ export default function CountyBoardsDirectory() {
   const [scrapedData, setScrapedData] = useState<any>(null);
   const [contactDialogOpen, setContactDialogOpen] = useState(false);
   const [selectedBoard, setSelectedBoard] = useState<CountyBoard | null>(null);
+  const { favorites, toggleFavorite, isFavorite, clearFavorites, favoritesCount } = useFavoriteCountyBoards();
 
   const handleContactClick = (board: CountyBoard) => {
     setSelectedBoard(board);
@@ -169,6 +174,20 @@ export default function CountyBoardsDirectory() {
       return matchesSearch && matchesRegion && matchesService;
     });
   }, [searchTerm, selectedRegion, selectedService]);
+
+  const favoriteBoards = useMemo(() => {
+    return ohioCountyBoards.filter(board => favorites.includes(board.county));
+  }, [favorites]);
+
+  const handleToggleFavorite = (county: string, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    toggleFavorite(county);
+    const isNowFavorite = !isFavorite(county);
+    toast({
+      title: isNowFavorite ? "Added to Favorites" : "Removed from Favorites",
+      description: `${county} County has been ${isNowFavorite ? "added to" : "removed from"} your favorites.`,
+    });
+  };
 
   const handleSync = async () => {
     setSyncing(true);
@@ -300,8 +319,17 @@ export default function CountyBoardsDirectory() {
       </div>
 
       {/* Results */}
-      <Tabs defaultValue="provider-search" className="w-full">
+      <Tabs defaultValue="favorites" className="w-full">
         <TabsList className="mb-4 flex-wrap h-auto gap-1">
+          <TabsTrigger value="favorites" className="gap-2">
+            <Star className="h-4 w-4" />
+            Favorites
+            {favoritesCount > 0 && (
+              <Badge variant="secondary" className="ml-1 h-5 w-5 p-0 flex items-center justify-center text-xs">
+                {favoritesCount}
+              </Badge>
+            )}
+          </TabsTrigger>
           <TabsTrigger value="provider-search" className="gap-2">
             <Map className="h-4 w-4" />
             Provider Search
@@ -318,6 +346,114 @@ export default function CountyBoardsDirectory() {
           </TabsTrigger>
           <TabsTrigger value="map">By Region</TabsTrigger>
         </TabsList>
+
+        {/* Favorites Tab */}
+        <TabsContent value="favorites">
+          {favoriteBoards.length === 0 ? (
+            <Card className="p-8 text-center">
+              <Star className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+              <h3 className="text-lg font-medium mb-2">No Favorite County Boards Yet</h3>
+              <p className="text-muted-foreground mb-4">
+                Click the star icon on any county board to add it to your favorites for quick access.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Browse the Grid View or List View to find and save your preferred county boards.
+              </p>
+            </Card>
+          ) : (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <p className="text-sm text-muted-foreground">
+                  {favoritesCount} favorite county board{favoritesCount !== 1 ? 's' : ''} saved
+                </p>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => {
+                    clearFavorites();
+                    toast({
+                      title: "Favorites Cleared",
+                      description: "All favorite county boards have been removed.",
+                    });
+                  }}
+                  className="gap-2 text-destructive hover:text-destructive"
+                >
+                  <Trash2 className="h-4 w-4" />
+                  Clear All
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {favoriteBoards.map((board, index) => (
+                  <Card key={index} className="hover:shadow-lg transition-shadow border-primary/20">
+                    <CardHeader className="pb-2">
+                      <div className="flex items-start justify-between">
+                        <CardTitle className="text-lg">{board.county} County</CardTitle>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-yellow-500 hover:text-yellow-600"
+                            onClick={(e) => handleToggleFavorite(board.county, e)}
+                          >
+                            <Star className="h-5 w-5 fill-current" />
+                          </Button>
+                          <Badge variant="secondary">{board.region}</Badge>
+                        </div>
+                      </div>
+                      <CardDescription>{board.name}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {board.phone && (
+                        <a 
+                          href={`tel:${board.phone}`}
+                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
+                        >
+                          <Phone className="h-4 w-4" />
+                          {board.phone}
+                        </a>
+                      )}
+                      {board.website && (
+                        <a 
+                          href={board.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-sm text-primary hover:underline"
+                        >
+                          <Globe className="h-4 w-4" />
+                          Visit Website
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                      {board.services && (
+                        <div className="flex flex-wrap gap-1 pt-2">
+                          {board.services.slice(0, 3).map((service, i) => (
+                            <Badge key={i} variant="outline" className="text-xs">
+                              {service}
+                            </Badge>
+                          ))}
+                          {board.services.length > 3 && (
+                            <Badge variant="outline" className="text-xs">
+                            +{board.services.length - 3} more
+                            </Badge>
+                          )}
+                        </div>
+                      )}
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="w-full mt-2 gap-2"
+                        onClick={() => handleContactClick(board)}
+                      >
+                        <Mail className="h-4 w-4" />
+                        Contact
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+        </TabsContent>
 
         {/* Provider Search Tab */}
         <TabsContent value="provider-search">
@@ -343,11 +479,21 @@ export default function CountyBoardsDirectory() {
         <TabsContent value="grid">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredBoards.map((board, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow">
+              <Card key={index} className={`hover:shadow-lg transition-shadow ${isFavorite(board.county) ? 'border-primary/30 bg-primary/5' : ''}`}>
                 <CardHeader className="pb-2">
                   <div className="flex items-start justify-between">
                     <CardTitle className="text-lg">{board.county} County</CardTitle>
-                    <Badge variant="secondary">{board.region}</Badge>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className={`h-8 w-8 ${isFavorite(board.county) ? 'text-yellow-500 hover:text-yellow-600' : 'text-muted-foreground hover:text-yellow-500'}`}
+                        onClick={(e) => handleToggleFavorite(board.county, e)}
+                      >
+                        <Star className={`h-5 w-5 ${isFavorite(board.county) ? 'fill-current' : ''}`} />
+                      </Button>
+                      <Badge variant="secondary">{board.region}</Badge>
+                    </div>
                   </div>
                   <CardDescription>{board.name}</CardDescription>
                 </CardHeader>
@@ -407,21 +553,31 @@ export default function CountyBoardsDirectory() {
             <ScrollArea className="h-[600px]">
               <div className="divide-y">
                 {filteredBoards.map((board, index) => (
-                  <div key={index} className="p-4 hover:bg-muted/50 transition-colors">
+                  <div key={index} className={`p-4 hover:bg-muted/50 transition-colors ${isFavorite(board.county) ? 'bg-primary/5' : ''}`}>
                     <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-medium">{board.name}</div>
-                        <div className="text-sm text-muted-foreground flex items-center gap-4 mt-1">
-                          <span className="flex items-center gap-1">
-                            <MapPin className="h-3 w-3" />
-                            {board.region} Region
-                          </span>
-                          {board.phone && (
-                            <a href={`tel:${board.phone}`} className="flex items-center gap-1 hover:text-primary">
-                              <Phone className="h-3 w-3" />
-                              {board.phone}
-                            </a>
-                          )}
+                      <div className="flex items-center gap-3">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className={`h-8 w-8 ${isFavorite(board.county) ? 'text-yellow-500 hover:text-yellow-600' : 'text-muted-foreground hover:text-yellow-500'}`}
+                          onClick={(e) => handleToggleFavorite(board.county, e)}
+                        >
+                          <Star className={`h-5 w-5 ${isFavorite(board.county) ? 'fill-current' : ''}`} />
+                        </Button>
+                        <div>
+                          <div className="font-medium">{board.name}</div>
+                          <div className="text-sm text-muted-foreground flex items-center gap-4 mt-1">
+                            <span className="flex items-center gap-1">
+                              <MapPin className="h-3 w-3" />
+                              {board.region} Region
+                            </span>
+                            {board.phone && (
+                              <a href={`tel:${board.phone}`} className="flex items-center gap-1 hover:text-primary">
+                                <Phone className="h-3 w-3" />
+                                {board.phone}
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
