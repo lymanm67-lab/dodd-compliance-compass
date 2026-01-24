@@ -72,6 +72,7 @@ import CaseStudyPage from "./pages/CaseStudyPage";
 import UserGuidePage from "./pages/UserGuidePage";
 import ConsultationPage from "./pages/ConsultationPage";
 import AdminAnalyticsPage from "./pages/AdminAnalyticsPage";
+import AdminLeadsPage from "./pages/AdminLeadsPage";
 import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import DODDChangesPage from "./pages/DODDChangesPage";
@@ -181,6 +182,14 @@ function AnimatedRoutes() {
             element={
               <ProtectedAdminRoute>
                 <AdminAnalyticsPage />
+              </ProtectedAdminRoute>
+            } 
+          />
+          <Route 
+            path="/admin/leads" 
+            element={
+              <ProtectedAdminRoute>
+                <AdminLeadsPage />
               </ProtectedAdminRoute>
             } 
           />

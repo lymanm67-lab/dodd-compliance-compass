@@ -60,6 +60,7 @@ interface ConsultationRequest {
   timeline?: string;
   budgetRange?: string;
   message?: string;
+  description?: string;
 }
 
 serve(async (req) => {
@@ -96,7 +97,8 @@ serve(async (req) => {
       workedWithConsultant,
       timeline,
       budgetRange,
-      message 
+      message,
+      description
     }: ConsultationRequest = await req.json();
 
     // Validate required fields
@@ -137,9 +139,35 @@ serve(async (req) => {
     const safeTimeline = escapeHtml(timeline || "");
     const safeBudgetRange = escapeHtml(budgetRange || "");
     const safeMessage = escapeHtml(message || "");
+    const safeDescription = escapeHtml(description || message || "");
 
     console.log(`Processing consultation request from: ${email}`);
     console.log(`Primary Need: ${primaryNeed}, Budget: ${budgetRange}, Timeline: ${timeline}`);
+
+    // Parse name into first/last for leads table
+    const nameParts = name.trim().split(" ");
+    const firstName = nameParts[0] || name;
+    const lastName = nameParts.slice(1).join(" ") || "";
+
+    // Save to leads table
+    const { error: leadsError } = await supabase
+      .from('leads')
+      .insert({
+        first_name: firstName,
+        last_name: lastName || firstName,
+        email: email,
+        phone: phone || null,
+        agency_name: agencyName || "Not provided",
+        job_title: title || null,
+        description: description || message || null,
+      });
+
+    if (leadsError) {
+      console.error("Error saving lead:", leadsError);
+      // Don't fail the request if lead saving fails
+    } else {
+      console.log(`Lead saved for: ${email}`);
+    }
 
     // Send notification to admin
     const adminEmailHtml = `
@@ -216,6 +244,12 @@ serve(async (req) => {
               <tr>
                 <td style="padding: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb;">Budget Range:</td>
                 <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; color: #22c55e; font-weight: 600;">${safeBudgetRange}</td>
+              </tr>
+              ` : ''}
+              ${safeDescription ? `
+              <tr>
+                <td style="padding: 12px; font-weight: bold; border-bottom: 1px solid #e5e7eb;">What They Need:</td>
+                <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; background: #fef3c7;">${safeDescription.replace(/\n/g, '<br>')}</td>
               </tr>
               ` : ''}
             </table>
