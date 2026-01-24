@@ -18,8 +18,12 @@ import {
   FileCheck,
   Clock,
   Users,
-  Building2
+  Building2,
+  Calculator,
+  Shield
 } from "lucide-react";
+import { BillingRateCalculator } from "./BillingRateCalculator";
+import { EVVComplianceTracker } from "./EVVComplianceTracker";
 
 // Billing categories with resources
 const billingCategories = [
@@ -211,47 +215,95 @@ const billingCategories = [
   },
 ];
 
-// Top 10 billing FAQs
-const billingFaqs = [
+// Top 10 billing FAQs with links
+interface BillingFaq {
+  question: string;
+  answer: string;
+  links?: { text: string; url: string; internal?: boolean }[];
+}
+
+const billingFaqs: BillingFaq[] = [
   {
     question: "What is the deadline for submitting Medicaid waiver claims?",
-    answer: "Ohio Medicaid requires claims to be submitted within 365 days from the date of service. However, it's best practice to submit claims within 30 days to ensure timely reimbursement and identify any issues early. Late submissions may be denied, and appeals have strict timelines."
+    answer: "Ohio Medicaid requires claims to be submitted within 365 days from the date of service. However, it's best practice to submit claims within 30 days to ensure timely reimbursement and identify any issues early. Late submissions may be denied, and appeals have strict timelines.",
+    links: [
+      { text: "Timely Filing Requirements", url: "https://dodd.ohio.gov/search/?search_query=timely+filing" },
+      { text: "MITS Provider Portal", url: "https://ohiomits.com/" },
+    ],
   },
   {
     question: "Why was my claim denied for 'no prior authorization'?",
-    answer: "Some waiver services require prior authorization before they can be billed. Check the Prior Authorization Requirements on the DODD website for your specific service type. If authorization was obtained, ensure the authorization number is correctly entered on the claim and the dates of service fall within the authorized period."
+    answer: "Some waiver services require prior authorization before they can be billed. Check the Prior Authorization Requirements on the DODD website for your specific service type. If authorization was obtained, ensure the authorization number is correctly entered on the claim and the dates of service fall within the authorized period.",
+    links: [
+      { text: "Prior Authorization Requirements", url: "https://dodd.ohio.gov/search/?search_query=prior+authorization" },
+      { text: "Common Denial Codes", url: "https://dodd.ohio.gov/search/?search_query=claim+denial" },
+    ],
   },
   {
     question: "How do I correct a billing error after submission?",
-    answer: "You can submit a claim adjustment through MITS (Ohio Medicaid Information Technology System). For minor errors, void the original claim and resubmit a corrected claim. For complex issues, contact the MITS Provider Helpdesk at 1-800-686-1516 for guidance."
+    answer: "You can submit a claim adjustment through MITS (Ohio Medicaid Information Technology System). For minor errors, void the original claim and resubmit a corrected claim. For complex issues, contact the MITS Provider Helpdesk at 1-800-686-1516 for guidance.",
+    links: [
+      { text: "MITS Provider Portal", url: "https://ohiomits.com/" },
+      { text: "Claims Adjustment Guide", url: "https://dodd.ohio.gov/search/?search_query=claim+adjustment" },
+    ],
   },
   {
     question: "What documentation is required for billable services?",
-    answer: "Per OAC 5123-9-33, service documentation must include: the date of service, start and end times, description of services provided, location, name of the individual served, signature of staff providing service, and how the service relates to ISP goals. Documentation must be completed contemporaneously or within 24 hours."
+    answer: "Per OAC 5123-9-33, service documentation must include: the date of service, start and end times, description of services provided, location, name of the individual served, signature of staff providing service, and how the service relates to ISP goals. Documentation must be completed contemporaneously or within 24 hours.",
+    links: [
+      { text: "OAC 5123-9-33 (Service Documentation)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-9-33" },
+      { text: "2026 Documentation Changes", url: "/dodd-forms", internal: true },
+    ],
   },
   {
     question: "How does EVV affect my billing?",
-    answer: "Electronic Visit Verification (EVV) is required for in-home waiver services. EVV data must match your billing claims - discrepancies in times, dates, or locations can result in claim denials. Ensure your EVV vendor is approved by Ohio DODD and that staff are properly trained on check-in/check-out procedures."
+    answer: "Electronic Visit Verification (EVV) is required for in-home waiver services. EVV data must match your billing claims - discrepancies in times, dates, or locations can result in claim denials. Ensure your EVV vendor is approved by Ohio DODD and that staff are properly trained on check-in/check-out procedures.",
+    links: [
+      { text: "EVV Requirements Overview", url: "https://dodd.ohio.gov/search/?search_query=EVV" },
+      { text: "2026 EVV Rule Changes", url: "/dodd-forms", internal: true },
+      { text: "Approved EVV Vendors", url: "https://dodd.ohio.gov/search/?search_query=EVV+vendor" },
+    ],
   },
   {
     question: "Can I bill for services provided by family members?",
-    answer: "Ohio Medicaid has specific rules about billing for services provided by family members or legal guardians. Generally, spouses cannot be paid providers, and parents can only provide certain services for adult children under specific waivers (like SELF). Contact your county board SSA for guidance on your specific situation."
+    answer: "Ohio Medicaid has specific rules about billing for services provided by family members or legal guardians. Generally, spouses cannot be paid providers, and parents can only provide certain services for adult children under specific waivers (like SELF). Contact your county board SSA for guidance on your specific situation.",
+    links: [
+      { text: "Self-Directed Services (SELF Waiver)", url: "https://dodd.ohio.gov/search/?search_query=SELF+waiver" },
+      { text: "County Board Directory", url: "https://dodd.ohio.gov/county-boards" },
+    ],
   },
   {
     question: "What are the current billing rates for HPC services?",
-    answer: "HPC (Homemaker Personal Care) rates vary by waiver type and service level. Current rates are published in the DODD rate tables. As of 2024, typical HPC rates range from $5-8 per unit (15 minutes). Always verify current rates on the DODD Waiver Reimbursement page as rates may change annually."
+    answer: "HPC (Homemaker Personal Care) rates vary by waiver type and service level. Current rates are published in the DODD rate tables. As of 2024, typical HPC rates range from $5-8 per unit (15 minutes). Always verify current rates on the DODD Waiver Reimbursement page as rates may change annually.",
+    links: [
+      { text: "Rate Tables & Fee Schedules", url: "https://dodd.ohio.gov/search/?search_query=billing+rates" },
+      { text: "Waiver Reimbursement Overview", url: "https://dodd.ohio.gov/providers/waiver-reimbursement" },
+      { text: "Use Our Rate Calculator", url: "#calculator", internal: true },
+    ],
   },
   {
     question: "How do I bill for transportation services?",
-    answer: "Non-medical transportation can be billed per trip or per mile depending on the waiver and authorization. Documentation must include the purpose of the trip (must relate to ISP goals), origin, destination, mileage, and date. Some waivers require trips to be authorized in the ISP."
+    answer: "Non-medical transportation can be billed per trip or per mile depending on the waiver and authorization. Documentation must include the purpose of the trip (must relate to ISP goals), origin, destination, mileage, and date. Some waivers require trips to be authorized in the ISP.",
+    links: [
+      { text: "Transportation Billing Guide", url: "https://dodd.ohio.gov/search/?search_query=transportation+billing" },
+      { text: "OAC 5123-9-33 Requirements", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-9-33" },
+    ],
   },
   {
     question: "What happens if I miss the timely filing deadline?",
-    answer: "Claims submitted after 365 days are automatically denied and generally cannot be appealed. In rare cases involving documented system errors or other exceptional circumstances, you may submit a request for exception consideration to Ohio Medicaid. Prevention through regular billing cycles is the best approach."
+    answer: "Claims submitted after 365 days are automatically denied and generally cannot be appealed. In rare cases involving documented system errors or other exceptional circumstances, you may submit a request for exception consideration to Ohio Medicaid. Prevention through regular billing cycles is the best approach.",
+    links: [
+      { text: "Exception Request Process", url: "https://dodd.ohio.gov/search/?search_query=filing+exception" },
+      { text: "MITS Provider Helpdesk", url: "https://ohiomits.com/" },
+    ],
   },
   {
     question: "How do I check the status of a submitted claim?",
-    answer: "Log into the MITS Provider Portal (ohiomits.com) to check claim status. Claims typically process within 30 days. Status options include: Paid, Denied, Pending, or Suspended. For denied or suspended claims, review the Explanation of Benefits (EOB) for specific denial codes and required actions."
+    answer: "Log into the MITS Provider Portal (ohiomits.com) to check claim status. Claims typically process within 30 days. Status options include: Paid, Denied, Pending, or Suspended. For denied or suspended claims, review the Explanation of Benefits (EOB) for specific denial codes and required actions.",
+    links: [
+      { text: "MITS Provider Portal", url: "https://ohiomits.com/" },
+      { text: "EOB Denial Code Reference", url: "https://dodd.ohio.gov/search/?search_query=denial+code" },
+    ],
   },
 ];
 
@@ -315,16 +367,34 @@ export function BillingResourcesSection() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-2">
+        <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="categories" className="gap-2">
             <FileText className="w-4 h-4" />
-            Billing Categories
+            <span className="hidden sm:inline">Resources</span>
+          </TabsTrigger>
+          <TabsTrigger value="calculator" className="gap-2">
+            <Calculator className="w-4 h-4" />
+            <span className="hidden sm:inline">Rate Calc</span>
+          </TabsTrigger>
+          <TabsTrigger value="evv" className="gap-2">
+            <Shield className="w-4 h-4" />
+            <span className="hidden sm:inline">EVV</span>
           </TabsTrigger>
           <TabsTrigger value="faq" className="gap-2">
             <HelpCircle className="w-4 h-4" />
-            Top 10 Billing FAQs
+            <span className="hidden sm:inline">FAQs</span>
           </TabsTrigger>
         </TabsList>
+
+        {/* Calculator Tab */}
+        <TabsContent value="calculator">
+          <BillingRateCalculator />
+        </TabsContent>
+
+        {/* EVV Tab */}
+        <TabsContent value="evv">
+          <EVVComplianceTracker />
+        </TabsContent>
 
         {/* Categories Tab */}
         <TabsContent value="categories" className="space-y-4">
@@ -476,8 +546,28 @@ export function BillingResourcesSection() {
                           </div>
                         </AccordionTrigger>
                         <AccordionContent className="pb-4 pt-2">
-                          <div className="pl-10 text-muted-foreground leading-relaxed">
-                            {faq.answer}
+                          <div className="pl-10 space-y-3">
+                            <p className="text-muted-foreground leading-relaxed">
+                              {faq.answer}
+                            </p>
+                            {faq.links && faq.links.length > 0 && (
+                              <div className="flex flex-wrap gap-2 pt-2 border-t">
+                                {faq.links.map((link, linkIdx) => (
+                                  link.internal ? (
+                                    <Button key={linkIdx} variant="link" size="sm" className="h-auto p-0 text-xs" asChild>
+                                      <a href={link.url}>{link.text}</a>
+                                    </Button>
+                                  ) : (
+                                    <Button key={linkIdx} variant="link" size="sm" className="h-auto p-0 text-xs gap-1" asChild>
+                                      <a href={link.url} target="_blank" rel="noopener noreferrer">
+                                        {link.text}
+                                        <ExternalLink className="w-3 h-3" />
+                                      </a>
+                                    </Button>
+                                  )
+                                ))}
+                              </div>
+                            )}
                           </div>
                         </AccordionContent>
                       </AccordionItem>
