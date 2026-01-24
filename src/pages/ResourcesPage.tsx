@@ -12,6 +12,7 @@ import { Footer } from "@/components/Footer";
 import { SurveyResultsSection } from "@/components/SurveyResultsSection";
 import { DODDTrainingCalendar } from "@/components/DODDTrainingCalendar";
 import { TrainingCompletionTracker } from "@/components/TrainingCompletionTracker";
+import CountyBoardsDirectory from "@/components/CountyBoardsDirectory";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { 
@@ -30,7 +31,8 @@ import {
   Clock,
   CheckCircle2,
   Loader2,
-  Heart
+  Heart,
+  Building2
 } from "lucide-react";
 
 interface DODDContent {
@@ -303,8 +305,12 @@ export default function ResourcesPage() {
           </Card>
 
           {/* Main Content Tabs */}
-          <Tabs defaultValue="rules" className="mb-10">
-            <TabsList className="grid w-full grid-cols-4">
+          <Tabs defaultValue="county-boards" className="mb-10">
+            <TabsList className="grid w-full grid-cols-5">
+              <TabsTrigger value="county-boards" className="gap-2">
+                <Building2 className="h-4 w-4" />
+                <span className="hidden sm:inline">County Boards</span>
+              </TabsTrigger>
               <TabsTrigger value="rules" className="gap-2">
                 <Scale className="h-4 w-4" />
                 <span className="hidden sm:inline">OAC Rules</span>
@@ -322,6 +328,11 @@ export default function ResourcesPage() {
                 <span className="hidden sm:inline">Live Data</span>
               </TabsTrigger>
             </TabsList>
+
+            {/* County Boards Directory Tab */}
+            <TabsContent value="county-boards" className="mt-6">
+              <CountyBoardsDirectory />
+            </TabsContent>
 
             {/* OAC Rules Tab */}
             <TabsContent value="rules" className="mt-6">
