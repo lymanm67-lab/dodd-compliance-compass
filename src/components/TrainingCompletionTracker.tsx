@@ -41,6 +41,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { useEffect, useState as useReactState } from "react";
+import { BulkTrainingImport } from "@/components/BulkTrainingImport";
 
 interface StaffMember {
   id: string;
@@ -170,13 +171,18 @@ export function TrainingCompletionTracker() {
               Track staff training completions and certifications
             </CardDescription>
           </div>
-          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-            <DialogTrigger asChild>
-              <Button>
-                <Plus className="h-4 w-4 mr-2" />
-                Record Training
-              </Button>
-            </DialogTrigger>
+          <div className="flex items-center gap-2">
+            <BulkTrainingImport 
+              staffMembers={staffMembers} 
+              onImportComplete={() => window.location.reload()} 
+            />
+            <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+              <DialogTrigger asChild>
+                <Button>
+                  <Plus className="h-4 w-4 mr-2" />
+                  Record Training
+                </Button>
+              </DialogTrigger>
             <DialogContent className="max-w-md">
               <DialogHeader>
                 <DialogTitle>Record Training Completion</DialogTitle>
@@ -273,6 +279,7 @@ export function TrainingCompletionTracker() {
               </div>
             </DialogContent>
           </Dialog>
+          </div>
         </div>
       </CardHeader>
 
