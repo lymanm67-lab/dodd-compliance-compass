@@ -15,7 +15,6 @@ import {
   CheckCircle,
   ChevronDown,
   ChevronUp,
-  Volume2,
   Bot
 } from "lucide-react";
 
@@ -162,14 +161,28 @@ export default function BillableServicesPage() {
                   <div>
                     <p className="font-medium text-sm">Need help finding the right services?</p>
                     <p className="text-xs text-muted-foreground">
-                      Use the AI Assistant (bottom right) to ask questions about billing, waivers, or service eligibility.
+                      Use the AI Assistant to ask questions about billing, waivers, or service eligibility.
                     </p>
                   </div>
                 </div>
-                <Badge variant="outline" className="flex-shrink-0">
-                  <Volume2 className="w-3 h-3 mr-1" />
-                  TTS Enabled
-                </Badge>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  className="flex-shrink-0 gap-2"
+                  onClick={() => {
+                    // Find and click the AI Assistant button in the Layout
+                    const aiButton = document.querySelector('[data-ai-assistant-trigger]') as HTMLButtonElement;
+                    if (aiButton) {
+                      aiButton.click();
+                    } else {
+                      // Dispatch custom event as fallback
+                      window.dispatchEvent(new CustomEvent('open-ai-assistant'));
+                    }
+                  }}
+                >
+                  <Bot className="w-4 h-4" />
+                  Assistant Help
+                </Button>
               </div>
             </CardContent>
           )}
