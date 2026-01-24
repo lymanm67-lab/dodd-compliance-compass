@@ -23,6 +23,8 @@ import {
   Building2,
   Bell,
   Home,
+  AlertTriangle,
+  Flower2,
   type LucideIcon,
 } from "lucide-react";
 
@@ -76,6 +78,8 @@ export const navCategories: NavCategory[] = [
       { href: "/training", label: "Training Matrix", icon: GraduationCap },
       { href: "/videos", label: "Video Library", icon: PlayCircle },
       { href: "/billable-services", label: "Billable Services Guide", icon: FileCheck },
+      { href: "/waiver-comparison", label: "Waiver Comparison", icon: FileText },
+      { href: "/lifecourse", label: "LifeCourse Framework", icon: Flower2 },
       { href: "/resources", label: "Resources", icon: BookOpen },
       { href: "/mindset", label: "Mindset Framework", icon: Brain },
       { href: "/leader-clarity", label: "Leader Self-Care", icon: Heart },
@@ -87,6 +91,7 @@ export const navCategories: NavCategory[] = [
     icon: BarChart3,
     items: [
       { href: "/dodd-changes", label: "DODD Changes", icon: Bell },
+      { href: "/mui-reporting", label: "MUI Reporting Guide", icon: AlertTriangle },
       { href: "/calendar", label: "Compliance Calendar", icon: FileCheck },
       { href: "/certifications", label: "Certifications", icon: Award },
       { href: "/analytics", label: "Progress Analytics", icon: BarChart3 },
