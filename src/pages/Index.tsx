@@ -9,6 +9,7 @@ import { FAQSection } from "@/components/FAQSection";
 import { ContactSection } from "@/components/ContactSection";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { FreeToolsSection } from "@/components/FreeToolsSection";
+import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ProductSchema } from "@/components/seo/StructuredData";
 import { 
@@ -235,6 +236,9 @@ export default function Index() {
             </svg>
           </div>
         </section>
+
+        {/* Getting Started Roadmap */}
+        <GettingStartedRoadmap />
 
         {/* What You'll Get Section - Enhanced Cards */}
         <section className="py-16 md:py-24 bg-background">
