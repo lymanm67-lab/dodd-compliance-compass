@@ -160,6 +160,8 @@ serve(async (req) => {
         agency_name: agencyName || "Not provided",
         job_title: title || null,
         description: description || message || null,
+        concern: primaryNeed || null,
+        budget: budgetRange || null,
       });
 
     if (leadsError) {
