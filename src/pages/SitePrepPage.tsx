@@ -12,6 +12,7 @@ import { Layout } from "@/components/Layout";
 import { SitePrepPDFExport } from "@/components/SitePrepPDFExport";
 import { SitePrepItemDialog } from "@/components/SitePrepItemDialog";
 import { PostVisitResults } from "@/components/PostVisitResults";
+import { TextToSpeech } from "@/components/TextToSpeech";
 import { SuccessJourney } from "@/components/SuccessJourney";
 import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
@@ -377,28 +378,35 @@ export default function SitePrepPage() {
             <CardContent className="py-4">
               <div className="flex items-start gap-3">
                 <MousePointerClick className="h-5 w-5 text-gold flex-shrink-0 mt-0.5" />
-                <div className="space-y-4">
-                  <div>
-                    <p className="font-semibold text-foreground mb-2">How to Use This Checklist</p>
-                    <p className="text-sm text-muted-foreground mb-3">
-                      <strong>Click the circle icon</strong> on any item to cycle through statuses:
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2 text-sm">
-                      <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-muted/50 border border-border">
-                        <Circle className="h-4 w-4 text-muted-foreground" />
-                        <span>Not Started</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                      <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-yellow/10 border border-traffic-yellow/30">
-                        <Clock className="h-4 w-4 text-traffic-yellow" />
-                        <span>In Progress</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                      <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-green/10 border border-traffic-green/30">
-                        <CheckCircle2 className="h-4 w-4 text-traffic-green" />
-                        <span>Done</span>
-                      </span>
+                <div className="space-y-4 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="font-semibold text-foreground mb-2">How to Use This Checklist</p>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        <strong>Click the circle icon</strong> on any item to cycle through statuses:
+                      </p>
                     </div>
+                    <TextToSpeech 
+                      text="How to Use This Checklist. Click the circle icon on any item to cycle through statuses: Not Started, In Progress, and Done. For example, the first click on an item like Policy manual is current turns it yellow, meaning In Progress. The second click on the same item turns it green, meaning Done. The third click resets it back to gray, meaning Not Started. You can also click the gear icon on any item to add due dates, assign staff members, or add notes. Set your site visit date above to see a countdown and get email reminders as your date approaches."
+                      variant="button"
+                      label="Listen to Guide"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
+                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-muted/50 border border-border">
+                      <Circle className="h-4 w-4 text-muted-foreground" />
+                      <span>Not Started</span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-yellow/10 border border-traffic-yellow/30">
+                      <Clock className="h-4 w-4 text-traffic-yellow" />
+                      <span>In Progress</span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-green/10 border border-traffic-green/30">
+                      <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                      <span>Done</span>
+                    </span>
                   </div>
                   
                   {/* Example walkthrough */}
