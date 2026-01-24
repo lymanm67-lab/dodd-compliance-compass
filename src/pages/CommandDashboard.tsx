@@ -427,7 +427,7 @@ export default function CommandDashboard() {
           )}
 
           {/* Quick Actions */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             {quickActions.map((action) => (
               <Link key={action.href} to={action.href}>
                 <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
@@ -440,6 +440,67 @@ export default function CommandDashboard() {
                 </Card>
               </Link>
             ))}
+          </div>
+
+          {/* Feature Cards Row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            {/* Training Video Library Card */}
+            <Link to="/training-videos">
+              <Card className="hover:shadow-lg transition-all cursor-pointer h-full border-2 hover:border-primary/30 bg-gradient-to-br from-purple-500/5 to-pink-500/5">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+                      <GraduationCap className="h-7 w-7 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-display font-semibold text-foreground mb-1">
+                        Training Video Library
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Access curated compliance training videos for your entire team
+                      </p>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="secondary" className="text-xs">
+                          New Videos
+                        </Badge>
+                        <span className="text-xs text-primary font-medium flex items-center gap-1">
+                          Watch Now <ArrowRight className="h-3 w-3" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* DODD Rule Changes Card */}
+            <Link to="/dodd-changes">
+              <Card className="hover:shadow-lg transition-all cursor-pointer h-full border-2 hover:border-primary/30 bg-gradient-to-br from-orange-500/5 to-amber-500/5">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center flex-shrink-0">
+                      <FileText className="h-7 w-7 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-display font-semibold text-foreground mb-1">
+                        DODD Rule Changes
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Stay updated on 2025–2026 regulatory changes and compliance updates
+                      </p>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="outline" className="text-xs border-orange-500/30 text-orange-600">
+                          2025 Updates
+                        </Badge>
+                        <span className="text-xs text-primary font-medium flex items-center gap-1">
+                          View Changes <ArrowRight className="h-3 w-3" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
 
           {/* Stats Grid */}
