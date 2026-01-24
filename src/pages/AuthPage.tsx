@@ -343,34 +343,34 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen bg-[#0a1628] flex flex-col relative overflow-hidden">
-      {/* Deep space animated background */}
+      {/* Deep navy animated background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0a1628] via-[#0f2847] to-[#0a1628]" />
+        {/* Gradient overlay - consistent deep navy */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0a1628] via-[#0d1a2d] to-[#0a1628]" />
         
-        {/* Glowing orbs */}
+        {/* Subtle glowing orbs - using muted navy tones */}
         <motion.div 
-          className="absolute top-20 right-1/4 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[120px]"
+          className="absolute top-20 right-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"
           animate={{ 
             scale: [1, 1.3, 1],
-            opacity: [0.15, 0.25, 0.15],
+            opacity: [0.1, 0.15, 0.1],
             x: [0, 30, 0],
           }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div 
-          className="absolute -bottom-20 -left-20 w-[400px] h-[400px] bg-accent/15 rounded-full blur-[100px]"
+          className="absolute -bottom-20 -left-20 w-[400px] h-[400px] bg-muted/10 rounded-full blur-[100px]"
           animate={{ 
             scale: [1.2, 1, 1.2],
-            opacity: [0.1, 0.2, 0.1] 
+            opacity: [0.08, 0.12, 0.08] 
           }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div 
-          className="absolute top-1/2 left-1/2 w-[300px] h-[300px] bg-purple-600/10 rounded-full blur-[80px]"
+          className="absolute top-1/2 left-1/2 w-[300px] h-[300px] bg-primary/5 rounded-full blur-[80px]"
           animate={{ 
             scale: [1, 1.2, 1],
-            opacity: [0.1, 0.15, 0.1] 
+            opacity: [0.05, 0.1, 0.05] 
           }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -466,7 +466,7 @@ export default function AuthPage() {
             {/* Main headline */}
             <h1 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-display font-bold text-white mb-4 lg:mb-6 leading-tight">
               Transform Your
-              <span className="block bg-gradient-to-r from-accent via-yellow-400 to-accent bg-clip-text text-transparent mt-1 lg:mt-2">
+              <span className="block bg-gradient-to-r from-accent via-gold-400 to-accent bg-clip-text text-transparent mt-1 lg:mt-2">
                 Compliance Game
               </span>
             </h1>
@@ -518,7 +518,7 @@ export default function AuthPage() {
             >
               <div className="flex -space-x-2">
                 {[1,2,3,4].map((i) => (
-                  <div key={i} className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 border-2 border-[#0a1628] flex items-center justify-center">
+                  <div key={i} className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary/80 border-2 border-[#0a1628] flex items-center justify-center">
                     <span className="text-xs text-white font-medium">{['JD', 'MK', 'AL', 'SR'][i-1]}</span>
                   </div>
                 ))}
