@@ -25,12 +25,14 @@ import {
   Heart,
   BookOpen,
   Printer,
-  Scale
+  Scale,
+  DollarSign
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { DODDChecklistPDFExport } from "@/components/DODDChecklistPDFExport";
 import { AdminRulesSection } from "@/components/AdminRulesSection";
+import { BillingResourcesSection } from "@/components/BillingResourcesSection";
 
 // Official DODD Forms organized by category
 const doddForms = {
@@ -524,18 +526,22 @@ export default function DODDFormsPage() {
         </Card>
 
         <Tabs defaultValue="forms" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="forms" className="gap-2">
               <Download className="w-4 h-4" />
-              Official Forms
+              <span className="hidden sm:inline">Official</span> Forms
             </TabsTrigger>
             <TabsTrigger value="checklists" className="gap-2">
               <ClipboardCheck className="w-4 h-4" />
-              Categorized Checklists
+              <span className="hidden sm:inline">Categorized</span> Checklists
+            </TabsTrigger>
+            <TabsTrigger value="billing" className="gap-2">
+              <DollarSign className="w-4 h-4" />
+              Billing
             </TabsTrigger>
             <TabsTrigger value="rules" className="gap-2">
               <Scale className="w-4 h-4" />
-              Administrative Rules
+              <span className="hidden sm:inline">Admin</span> Rules
             </TabsTrigger>
           </TabsList>
 
@@ -731,6 +737,11 @@ export default function DODDFormsPage() {
                 })}
               </div>
             </div>
+          </TabsContent>
+
+          {/* Billing Tab */}
+          <TabsContent value="billing">
+            <BillingResourcesSection />
           </TabsContent>
 
           {/* Administrative Rules Tab */}
