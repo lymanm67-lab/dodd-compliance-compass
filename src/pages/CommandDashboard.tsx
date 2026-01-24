@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { cn } from "@/lib/utils";
@@ -66,6 +67,8 @@ import {
   FileCheck,
   PlayCircle,
   Scale,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { format, differenceInDays, isPast, parseISO } from "date-fns";
 
@@ -104,6 +107,7 @@ const statusConfig = {
 type ResultsMap = Record<string, TrafficLight>;
 
 export default function CommandDashboard() {
+  const [quickActionsOpen, setQuickActionsOpen] = useState(true);
   const [sitePrepStates] = useLocalStorage<SitePrepItemState[]>("sitePrepStates", []);
   const [trainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
   const [logs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
@@ -430,23 +434,43 @@ export default function CommandDashboard() {
             </Card>
           )}
 
-          {/* Quick Actions */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            {quickActions.map((action) => (
-              <Link key={action.href} to={action.href}>
-                <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
-                  <CardContent className="p-4 flex flex-col items-center text-center">
-                    <div className={`w-12 h-12 rounded-full ${action.color} flex items-center justify-center mb-3`}>
-                      <action.icon className="h-6 w-6 text-white" />
-                    </div>
-                    <span className="text-sm font-medium text-foreground">{action.label}</span>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-
-
+          {/* Quick Actions - Collapsible */}
+          <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} className="mb-6">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-lg font-semibold text-foreground">Quick Actions</h2>
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
+                  {quickActionsOpen ? (
+                    <>
+                      <ChevronUp className="h-4 w-4" />
+                      <span className="text-sm">Minimize</span>
+                    </>
+                  ) : (
+                    <>
+                      <ChevronDown className="h-4 w-4" />
+                      <span className="text-sm">Expand</span>
+                    </>
+                  )}
+                </Button>
+              </CollapsibleTrigger>
+            </div>
+            <CollapsibleContent>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {quickActions.map((action) => (
+                  <Link key={action.href} to={action.href}>
+                    <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
+                      <CardContent className="p-4 flex flex-col items-center text-center">
+                        <div className={`w-12 h-12 rounded-full ${action.color} flex items-center justify-center mb-3`}>
+                          <action.icon className="h-6 w-6 text-white" />
+                        </div>
+                        <span className="text-sm font-medium text-foreground">{action.label}</span>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                ))}
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
           {/* Stats Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {/* Review Countdown */}
