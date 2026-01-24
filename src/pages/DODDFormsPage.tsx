@@ -26,7 +26,8 @@ import {
   BookOpen,
   Printer,
   Scale,
-  DollarSign
+  DollarSign,
+  Globe
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
@@ -34,6 +35,7 @@ import { DODDChecklistPDFExport } from "@/components/DODDChecklistPDFExport";
 import { AdminRulesSection } from "@/components/AdminRulesSection";
 import { BillingResourcesSection } from "@/components/BillingResourcesSection";
 import { FAQSectionWithToggle } from "@/components/FAQSectionWithToggle";
+import { ScrapedDODDForms } from "@/components/ScrapedDODDForms";
 
 // Official DODD Forms organized by category
 const doddForms = {
@@ -526,11 +528,15 @@ export default function DODDFormsPage() {
           </CardContent>
         </Card>
 
-        <Tabs defaultValue="forms" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4">
+        <Tabs defaultValue="live-forms" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-5">
+            <TabsTrigger value="live-forms" className="gap-2">
+              <Globe className="w-4 h-4" />
+              <span className="hidden sm:inline">Live</span> Forms
+            </TabsTrigger>
             <TabsTrigger value="forms" className="gap-2">
               <Download className="w-4 h-4" />
-              <span className="hidden sm:inline">Official</span> Forms
+              <span className="hidden sm:inline">Quick</span> Links
             </TabsTrigger>
             <TabsTrigger value="checklists" className="gap-2">
               <ClipboardCheck className="w-4 h-4" />
@@ -545,6 +551,11 @@ export default function DODDFormsPage() {
               <span className="hidden sm:inline">Admin</span> Rules
             </TabsTrigger>
           </TabsList>
+
+          {/* Live Scraped Forms Tab */}
+          <TabsContent value="live-forms">
+            <ScrapedDODDForms />
+          </TabsContent>
 
           {/* Official Forms Tab */}
           <TabsContent value="forms" className="space-y-6">
