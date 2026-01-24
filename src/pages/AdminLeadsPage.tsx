@@ -58,6 +58,8 @@ interface Lead {
   agency_name: string;
   job_title: string | null;
   description: string | null;
+  concern: string | null;
+  budget: string | null;
   created_at: string;
 }
 
@@ -160,6 +162,8 @@ export default function AdminLeadsPage() {
       "Phone",
       "Agency",
       "Title",
+      "Concern",
+      "Budget",
       "Description",
       "Submitted",
     ];
@@ -171,6 +175,8 @@ export default function AdminLeadsPage() {
       lead.phone || "",
       lead.agency_name,
       lead.job_title || "",
+      lead.concern || "",
+      lead.budget || "",
       lead.description || "",
       format(new Date(lead.created_at), "yyyy-MM-dd HH:mm"),
     ]);
@@ -380,7 +386,8 @@ export default function AdminLeadsPage() {
                       <TableHead>Name</TableHead>
                       <TableHead>Contact</TableHead>
                       <TableHead>Agency</TableHead>
-                      <TableHead>Description</TableHead>
+                      <TableHead>Concern</TableHead>
+                      <TableHead>Budget</TableHead>
                       <TableHead>Submitted</TableHead>
                       <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
@@ -428,14 +435,21 @@ export default function AdminLeadsPage() {
                           </div>
                         </TableCell>
                         <TableCell>
-                          {lead.description ? (
-                            <p className="max-w-[200px] truncate text-sm text-muted-foreground">
-                              {lead.description}
-                            </p>
+                          {lead.concern ? (
+                            <Badge variant="secondary" className="max-w-[150px] truncate">
+                              {lead.concern}
+                            </Badge>
                           ) : (
-                            <span className="text-sm text-muted-foreground italic">
-                              No description
-                            </span>
+                            <span className="text-sm text-muted-foreground italic">—</span>
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          {lead.budget ? (
+                            <Badge variant="outline" className="text-primary font-medium">
+                              {lead.budget}
+                            </Badge>
+                          ) : (
+                            <span className="text-sm text-muted-foreground italic">—</span>
                           )}
                         </TableCell>
                         <TableCell>
@@ -536,9 +550,24 @@ export default function AdminLeadsPage() {
                     <p>{selectedLead.agency_name}</p>
                   </div>
 
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground">
+                        Area of Concern
+                      </p>
+                      <p>{selectedLead.concern || "—"}</p>
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground">
+                        Investment Range
+                      </p>
+                      <p className="text-primary font-medium">{selectedLead.budget || "—"}</p>
+                    </div>
+                  </div>
+
                   <div>
                     <p className="text-sm font-medium text-muted-foreground">
-                      What They Need
+                      Additional Information
                     </p>
                     <p className="bg-muted p-3 rounded-md text-sm">
                       {selectedLead.description || "No description provided"}

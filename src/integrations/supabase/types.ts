@@ -711,6 +711,8 @@ export type Database = {
       leads: {
         Row: {
           agency_name: string
+          budget: string | null
+          concern: string | null
           created_at: string
           description: string | null
           email: string
@@ -722,6 +724,8 @@ export type Database = {
         }
         Insert: {
           agency_name: string
+          budget?: string | null
+          concern?: string | null
           created_at?: string
           description?: string | null
           email: string
@@ -733,6 +737,8 @@ export type Database = {
         }
         Update: {
           agency_name?: string
+          budget?: string | null
+          concern?: string | null
           created_at?: string
           description?: string | null
           email?: string
