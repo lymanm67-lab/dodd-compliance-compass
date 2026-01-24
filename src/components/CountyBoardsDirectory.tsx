@@ -15,7 +15,9 @@ import {
   ExternalLink,
   Mail,
   Users,
-  Filter
+  Filter,
+  Map,
+  GitCompare
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -26,6 +28,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { CountyBoardContactForm } from "./CountyBoardContactForm";
+import { OhioCountyMap } from "./OhioCountyMap";
+import { CountyBoardComparison } from "./CountyBoardComparison";
+import { DODDProviderSearch } from "./DODDProviderSearch";
 
 interface CountyBoard {
   name: string;
@@ -140,6 +146,13 @@ export default function CountyBoardsDirectory() {
   const [selectedService, setSelectedService] = useState("All Services");
   const [syncing, setSyncing] = useState(false);
   const [scrapedData, setScrapedData] = useState<any>(null);
+  const [contactDialogOpen, setContactDialogOpen] = useState(false);
+  const [selectedBoard, setSelectedBoard] = useState<CountyBoard | null>(null);
+
+  const handleContactClick = (board: CountyBoard) => {
+    setSelectedBoard(board);
+    setContactDialogOpen(true);
+  };
 
   const filteredBoards = useMemo(() => {
     return ohioCountyBoards.filter(board => {
@@ -287,12 +300,45 @@ export default function CountyBoardsDirectory() {
       </div>
 
       {/* Results */}
-      <Tabs defaultValue="grid" className="w-full">
-        <TabsList className="mb-4">
+      <Tabs defaultValue="provider-search" className="w-full">
+        <TabsList className="mb-4 flex-wrap h-auto gap-1">
+          <TabsTrigger value="provider-search" className="gap-2">
+            <Map className="h-4 w-4" />
+            Provider Search
+          </TabsTrigger>
+          <TabsTrigger value="interactive-map" className="gap-2">
+            <MapPin className="h-4 w-4" />
+            County Map
+          </TabsTrigger>
           <TabsTrigger value="grid">Grid View</TabsTrigger>
           <TabsTrigger value="list">List View</TabsTrigger>
+          <TabsTrigger value="compare" className="gap-2">
+            <GitCompare className="h-4 w-4" />
+            Compare
+          </TabsTrigger>
           <TabsTrigger value="map">By Region</TabsTrigger>
         </TabsList>
+
+        {/* Provider Search Tab */}
+        <TabsContent value="provider-search">
+          <DODDProviderSearch />
+        </TabsContent>
+
+        {/* Interactive County Map Tab */}
+        <TabsContent value="interactive-map">
+          <OhioCountyMap 
+            countyBoards={ohioCountyBoards} 
+            onContactClick={handleContactClick}
+          />
+        </TabsContent>
+
+        {/* Comparison Tab */}
+        <TabsContent value="compare">
+          <CountyBoardComparison 
+            countyBoards={ohioCountyBoards}
+            onContactClick={handleContactClick}
+          />
+        </TabsContent>
 
         <TabsContent value="grid">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -336,11 +382,20 @@ export default function CountyBoardsDirectory() {
                       ))}
                       {board.services.length > 3 && (
                         <Badge variant="outline" className="text-xs">
-                          +{board.services.length - 3} more
+                        +{board.services.length - 3} more
                         </Badge>
                       )}
                     </div>
                   )}
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="w-full mt-2 gap-2"
+                    onClick={() => handleContactClick(board)}
+                  >
+                    <Mail className="h-4 w-4" />
+                    Contact
+                  </Button>
                 </CardContent>
               </Card>
             ))}
@@ -370,6 +425,14 @@ export default function CountyBoardsDirectory() {
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleContactClick(board)}
+                        >
+                          <Mail className="h-4 w-4 mr-1" />
+                          Contact
+                        </Button>
                         {board.website && (
                           <Button variant="outline" size="sm" asChild>
                             <a href={board.website} target="_blank" rel="noopener noreferrer">
@@ -463,6 +526,12 @@ export default function CountyBoardsDirectory() {
           </div>
         </CardContent>
       </Card>
+      {/* Contact Form Dialog */}
+      <CountyBoardContactForm
+        open={contactDialogOpen}
+        onOpenChange={setContactDialogOpen}
+        countyBoard={selectedBoard}
+      />
     </div>
   );
 }
