@@ -8,6 +8,7 @@ import { CombinedSocialProof } from "@/components/CombinedSocialProof";
 import { FAQSection } from "@/components/FAQSection";
 import { ContactSection } from "@/components/ContactSection";
 import { StickyCTABar } from "@/components/StickyCTABar";
+import { FreeToolsSection } from "@/components/FreeToolsSection";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ProductSchema } from "@/components/seo/StructuredData";
 import { 
@@ -308,6 +309,9 @@ export default function Index() {
             </motion.div>
           </div>
         </section>
+
+        {/* Free Tools Section */}
+        <FreeToolsSection />
 
         {/* Combined Social Proof + Benefits Section */}
         <CombinedSocialProof />

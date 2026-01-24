@@ -28,10 +28,13 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+export type FeatureTier = "free" | "growth" | "professional" | "agency";
+
 export interface NavItem {
   href: string;
   label: string;
   icon: LucideIcon;
+  tier?: FeatureTier; // undefined means free
 }
 
 export interface NavCategory {
@@ -59,12 +62,12 @@ export const navCategories: NavCategory[] = [
     label: "Prepare",
     icon: Target,
     items: [
-      { href: "/snapshot", label: "1. Compliance Snapshot", icon: Camera },
-      { href: "/site-prep", label: "2. Site Prep Checklist", icon: ClipboardCheck },
-      { href: "/game-plan", label: "3. 30-Day Game Plan", icon: Calendar },
-      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle },
-      { href: "/evaluate", label: "Idea Evaluator", icon: Lightbulb },
-      { href: "/saved-ideas", label: "Saved Ideas", icon: Lightbulb },
+      { href: "/snapshot", label: "1. Compliance Snapshot", icon: Camera }, // Free (2/year)
+      { href: "/site-prep", label: "2. Site Prep Checklist", icon: ClipboardCheck, tier: "professional" },
+      { href: "/game-plan", label: "3. 30-Day Game Plan", icon: Calendar, tier: "growth" },
+      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, tier: "agency" },
+      { href: "/evaluate", label: "Idea Evaluator", icon: Lightbulb, tier: "growth" },
+      { href: "/saved-ideas", label: "Saved Ideas", icon: Lightbulb, tier: "growth" },
     ],
   },
   {
@@ -72,17 +75,17 @@ export const navCategories: NavCategory[] = [
     label: "Learn",
     icon: GraduationCap,
     items: [
-      { href: "/user-guide", label: "User Guide", icon: FileText },
-      { href: "/demo-training", label: "App Demo/Training", icon: Download },
-      { href: "/onboarding", label: "Staff Onboarding", icon: UserPlus },
-      { href: "/training", label: "Training Matrix", icon: GraduationCap },
-      { href: "/videos", label: "Video Library", icon: PlayCircle },
-      { href: "/billable-services", label: "Billable Services Guide", icon: FileCheck },
-      { href: "/waiver-comparison", label: "Waiver Comparison", icon: FileText },
-      { href: "/lifecourse", label: "LifeCourse Framework", icon: Flower2 },
-      { href: "/resources", label: "Resources", icon: BookOpen },
-      { href: "/mindset", label: "Mindset Framework", icon: Brain },
-      { href: "/leader-clarity", label: "Leader Self-Care", icon: Heart },
+      { href: "/user-guide", label: "User Guide", icon: FileText }, // Free
+      { href: "/demo-training", label: "App Demo/Training", icon: Download }, // Free
+      { href: "/onboarding", label: "Staff Onboarding", icon: UserPlus }, // Free
+      { href: "/training", label: "Training Matrix", icon: GraduationCap }, // Free
+      { href: "/videos", label: "Video Library", icon: PlayCircle }, // Free
+      { href: "/billable-services", label: "Billable Services Guide", icon: FileCheck }, // Free
+      { href: "/waiver-comparison", label: "Waiver Comparison", icon: FileText }, // Free
+      { href: "/lifecourse", label: "LifeCourse Framework", icon: Flower2 }, // Free
+      { href: "/resources", label: "Resources", icon: BookOpen }, // Free
+      { href: "/mindset", label: "Mindset Framework", icon: Brain }, // Free
+      { href: "/leader-clarity", label: "Leader Self-Care", icon: Heart }, // Free
     ],
   },
   {
@@ -90,12 +93,12 @@ export const navCategories: NavCategory[] = [
     label: "Track",
     icon: BarChart3,
     items: [
-      { href: "/dodd-changes", label: "DODD Changes", icon: Bell },
-      { href: "/mui-reporting", label: "MUI Reporting Guide", icon: AlertTriangle },
-      { href: "/calendar", label: "Compliance Calendar", icon: FileCheck },
-      { href: "/certifications", label: "Certifications", icon: Award },
-      { href: "/analytics", label: "Progress Analytics", icon: BarChart3 },
-      { href: "/logs", label: "Activity Logs", icon: FileText },
+      { href: "/dodd-changes", label: "DODD Changes", icon: Bell }, // Free (basic)
+      { href: "/mui-reporting", label: "MUI Reporting Guide", icon: AlertTriangle }, // Free
+      { href: "/calendar", label: "Compliance Calendar", icon: FileCheck, tier: "growth" },
+      { href: "/certifications", label: "Certifications", icon: Award, tier: "professional" },
+      { href: "/analytics", label: "Progress Analytics", icon: BarChart3, tier: "professional" },
+      { href: "/logs", label: "Activity Logs", icon: FileText, tier: "professional" },
     ],
   },
   {
@@ -103,10 +106,10 @@ export const navCategories: NavCategory[] = [
     label: "Manage",
     icon: FolderOpen,
     items: [
-      { href: "/documents", label: "Document Vault", icon: FolderOpen },
-      { href: "/teams", label: "Teams", icon: Users },
-      { href: "/report", label: "Compliance Report", icon: FileCheck },
-      { href: "/decisions", label: "Decision Log", icon: Lightbulb },
+      { href: "/documents", label: "Document Vault", icon: FolderOpen, tier: "agency" },
+      { href: "/teams", label: "Teams", icon: Users, tier: "professional" },
+      { href: "/report", label: "Compliance Report", icon: FileCheck, tier: "professional" },
+      { href: "/decisions", label: "Decision Log", icon: Lightbulb, tier: "agency" },
     ],
   },
   {
@@ -114,7 +117,35 @@ export const navCategories: NavCategory[] = [
     label: "Start Agency",
     icon: Building2,
     items: [
-      { href: "/start-agency", label: "Agency Startup Guide", icon: Rocket },
+      { href: "/start-agency", label: "Agency Startup Guide", icon: Rocket }, // Free
     ],
   },
 ];
+
+// Helper to get tier badge color
+export function getTierBadgeColor(tier: FeatureTier): string {
+  switch (tier) {
+    case "growth":
+      return "text-green-500";
+    case "professional":
+      return "text-primary";
+    case "agency":
+      return "text-purple-500";
+    default:
+      return "text-muted-foreground";
+  }
+}
+
+// Helper to get tier label
+export function getTierLabel(tier: FeatureTier): string {
+  switch (tier) {
+    case "growth":
+      return "Growth";
+    case "professional":
+      return "Pro";
+    case "agency":
+      return "Agency";
+    default:
+      return "Free";
+  }
+}

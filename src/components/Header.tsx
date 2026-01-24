@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { navCategories } from "@/config/navigation";
+import { navCategories, getTierBadgeColor, getTierLabel, type FeatureTier } from "@/config/navigation";
 import { 
   Menu, 
   X, 
@@ -12,7 +12,8 @@ import {
   FlaskConical,
   Sparkles,
   Crown,
-  CheckCircle2
+  CheckCircle2,
+  Lock
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useState } from "react";
@@ -34,6 +35,13 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+
+// Check if user has access to a tier
+function hasAccessToTier(userTier: SubscriptionTier, requiredTier?: FeatureTier): boolean {
+  if (!requiredTier) return true; // Free feature
+  const tierOrder: string[] = ["free", "starter", "growth", "professional", "agency", "enterprise"];
+  return tierOrder.indexOf(userTier) >= tierOrder.indexOf(requiredTier);
+}
 
 const tierOrder: SubscriptionTier[] = ["free", "starter", "growth", "professional", "agency", "enterprise"];
 
@@ -115,21 +123,38 @@ export function Header() {
                     <ChevronDown className="h-3 w-3 ml-1" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-48">
-                  {category.items?.map((item) => (
-                    <DropdownMenuItem key={item.href} asChild>
-                      <Link
-                        to={item.href}
-                        className={cn(
-                          "flex items-center gap-2 cursor-pointer",
-                          location.pathname === item.href && "text-primary font-medium"
-                        )}
-                      >
-                        <item.icon className="h-4 w-4" />
-                        {item.label}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
+                <DropdownMenuContent align="start" className="w-56">
+                  {category.items?.map((item) => {
+                    const hasAccess = hasAccessToTier(tier, item.tier);
+                    return (
+                      <DropdownMenuItem key={item.href} asChild>
+                        <Link
+                          to={item.href}
+                          className={cn(
+                            "flex items-center gap-2 cursor-pointer w-full",
+                            location.pathname === item.href && "text-primary font-medium",
+                            !hasAccess && "opacity-70"
+                          )}
+                        >
+                          <item.icon className="h-4 w-4 shrink-0" />
+                          <span className="flex-1">{item.label}</span>
+                          {item.tier && !hasAccess && (
+                            <Lock className={cn("h-3 w-3 shrink-0", getTierBadgeColor(item.tier))} />
+                          )}
+                          {item.tier && hasAccess && (
+                            <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0 h-4", getTierBadgeColor(item.tier))}>
+                              {getTierLabel(item.tier)}
+                            </Badge>
+                          )}
+                          {!item.tier && (
+                            <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
+                              Free
+                            </Badge>
+                          )}
+                        </Link>
+                      </DropdownMenuItem>
+                    );
+                  })}
                 </DropdownMenuContent>
               </DropdownMenu>
             );
@@ -299,25 +324,37 @@ export function Header() {
                   </Button>
                   {isOpen && (
                     <div className="ml-6 mt-1 space-y-1 border-l border-white/20 pl-3">
-                      {category.items?.map((item) => (
-                        <Link
-                          key={item.href}
-                          to={item.href}
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className={cn(
-                              "w-full justify-start text-white/70 hover:text-white hover:bg-white/10",
-                              location.pathname === item.href && "text-white bg-white/20"
-                            )}
+                      {category.items?.map((item) => {
+                        const hasAccess = hasAccessToTier(tier, item.tier);
+                        return (
+                          <Link
+                            key={item.href}
+                            to={item.href}
+                            onClick={() => setMobileMenuOpen(false)}
                           >
-                            <item.icon className="h-4 w-4 mr-2" />
-                            {item.label}
-                          </Button>
-                        </Link>
-                      ))}
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className={cn(
+                                "w-full justify-between text-white/70 hover:text-white hover:bg-white/10",
+                                location.pathname === item.href && "text-white bg-white/20",
+                                !hasAccess && "opacity-70"
+                              )}
+                            >
+                              <span className="flex items-center">
+                                <item.icon className="h-4 w-4 mr-2" />
+                                {item.label}
+                              </span>
+                              {item.tier && !hasAccess && (
+                                <Lock className="h-3 w-3 text-white/50" />
+                              )}
+                              {!item.tier && (
+                                <span className="text-[10px] text-traffic-green">FREE</span>
+                              )}
+                            </Button>
+                          </Link>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
