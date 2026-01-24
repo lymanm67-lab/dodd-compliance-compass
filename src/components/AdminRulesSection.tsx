@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { 
@@ -18,6 +19,8 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { RuleComparisonTool } from "./RuleComparisonTool";
+import { RuleChangeNotifications } from "./RuleChangeNotifications";
 
 interface AdminRule {
   rule_number: string;
@@ -28,46 +31,90 @@ interface AdminRule {
   url: string;
 }
 
-// 2026 Rule Changes - manually curated based on DODD announcements
-const ruleChanges2026: AdminRule[] = [
+// 2025 Rule Changes
+const ruleChanges2025: AdminRule[] = [
   {
     rule_number: "5123-2-02",
-    title: "Provider Certification Requirements Update",
-    effective_date: "2026-01-01",
+    title: "Provider Certification - Documentation Requirements",
+    effective_date: "2025-07-01",
     category: "Provider Certification",
-    description: "Updated requirements for initial certification and renewal processes, including enhanced training documentation.",
+    description: "Added requirement for electronic audit trails on all documentation.",
     url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02",
   },
   {
+    rule_number: "5123-2-08",
+    title: "Staff Training - Cultural Competency",
+    effective_date: "2025-01-01",
+    category: "Provider Certification",
+    description: "Added 2-hour annual cultural competency training requirement for all staff.",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08",
+  },
+  {
     rule_number: "5123-9-33",
-    title: "Service Documentation Standards",
-    effective_date: "2026-01-15",
+    title: "Service Documentation - Electronic Signatures",
+    effective_date: "2025-03-01",
     category: "Waiver Services",
-    description: "Revised documentation requirements for waiver services to ensure compliance with CMS guidelines.",
+    description: "Clarified acceptance of electronic signatures with authentication measures.",
     url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-9-33",
   },
   {
     rule_number: "5123-17-02",
-    title: "MUI Reporting Timeframes",
+    title: "MUI - Immediate Notification Timeframe",
+    effective_date: "2025-04-01",
+    category: "MUI/UI",
+    description: "Reduced notification timeframe to 2 hours for Category A MUIs.",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02",
+  },
+  {
+    rule_number: "5123-6-02",
+    title: "Individual Rights - Technology Use",
+    effective_date: "2025-06-01",
+    category: "Individual Rights",
+    description: "New provision protecting individual technology access rights.",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-6-02",
+  },
+];
+
+// 2026 Rule Changes
+const ruleChanges2026: AdminRule[] = [
+  {
+    rule_number: "5123-2-02",
+    title: "Provider Certification - Quality Metrics",
+    effective_date: "2026-01-01",
+    category: "Provider Certification",
+    description: "Required quarterly reporting of specific quality metrics including incident rates and satisfaction scores.",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02",
+  },
+  {
+    rule_number: "5123-9-33",
+    title: "Service Documentation - Real-Time Entry",
+    effective_date: "2026-01-15",
+    category: "Waiver Services",
+    description: "Mandated EVV for real-time service documentation for all applicable services.",
+    url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-9-33",
+  },
+  {
+    rule_number: "5123-17-02",
+    title: "MUI Reporting - Investigation Training",
     effective_date: "2026-02-01",
     category: "MUI/UI",
-    description: "Clarified reporting timeframes and investigation requirements for Major Unusual Incidents.",
+    description: "Annual MUI investigation training now required for all investigators.",
     url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02",
   },
   {
     rule_number: "5123-2-08",
-    title: "Staff Training Requirements",
+    title: "Staff Training - Competency Assessment",
     effective_date: "2026-03-01",
     category: "Provider Certification",
-    description: "Enhanced training requirements including new competency assessments for direct support professionals.",
+    description: "Standardized competency assessments required for DSPs in CPR, First Aid, and medication administration.",
     url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08",
   },
   {
     rule_number: "5123-6-02",
-    title: "Rights Restriction Documentation",
+    title: "Rights Restriction - Review Frequency",
     effective_date: "2026-01-01",
     category: "Individual Rights",
-    description: "Updated requirements for documenting and reviewing individual rights restrictions.",
+    description: "Quarterly rights restriction reviews now required with annual HRC review.",
     url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-6-02",
   },
 ];
@@ -108,7 +155,6 @@ export function AdminRulesSection() {
 
       if (data && !error) {
         setLastSynced(data.last_scraped);
-        // Parse rules from stored content (this is simplified - real parsing happens in edge function)
       }
     } catch (error) {
       console.error("Error fetching cached rules:", error);
@@ -152,185 +198,224 @@ export function AdminRulesSection() {
     return acc;
   }, {} as Record<string, AdminRule[]>);
 
+  const RuleCard = ({ rule, yearPrefix }: { rule: AdminRule; yearPrefix: string }) => (
+    <a
+      key={`${yearPrefix}-${rule.rule_number}`}
+      href={rule.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-start gap-4 p-4 rounded-lg border bg-card hover:bg-muted/50 transition-colors group"
+    >
+      <div className={`p-2 rounded-lg ${yearPrefix === "2025" ? "bg-warning/10 text-warning" : "bg-destructive/10 text-destructive"}`}>
+        <AlertTriangle className="w-4 h-4" />
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-1 flex-wrap">
+          <span className="font-mono text-sm font-medium text-primary">
+            {rule.rule_number}
+          </span>
+          <Badge className={categoryColors[rule.category] || categoryColors["General"]}>
+            {rule.category}
+          </Badge>
+          <Badge variant="outline" className="text-xs">
+            Effective: {new Date(rule.effective_date).toLocaleDateString()}
+          </Badge>
+        </div>
+        <h4 className="font-medium text-foreground">{rule.title}</h4>
+        <p className="text-sm text-muted-foreground mt-1">{rule.description}</p>
+      </div>
+      <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-2" />
+    </a>
+  );
+
   return (
     <div className="space-y-6">
-      {/* 2026 Rule Changes Alert */}
       <Alert className="border-primary/50 bg-primary/5">
         <Sparkles className="h-4 w-4 text-primary" />
-        <AlertTitle className="text-primary">2026 Rule Changes</AlertTitle>
+        <AlertTitle className="text-primary">2025 & 2026 Rule Changes</AlertTitle>
         <AlertDescription>
-          {ruleChanges2026.length} administrative rule updates are scheduled for 2026. 
+          {ruleChanges2025.length + ruleChanges2026.length} administrative rule updates are scheduled. 
           Review these changes to ensure continued compliance.
         </AlertDescription>
       </Alert>
 
-      {/* 2026 Rule Changes Section */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-primary/10 text-primary">
-              <Calendar className="w-5 h-5" />
-            </div>
-            <div>
-              <CardTitle>2026 Rule Changes</CardTitle>
-              <CardDescription>
-                Upcoming and recently effective administrative rule updates
-              </CardDescription>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {ruleChanges2026.map((rule) => (
-              <a
-                key={rule.rule_number}
-                href={rule.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-4 p-4 rounded-lg border bg-card hover:bg-muted/50 transition-colors group"
-              >
-                <div className="p-2 rounded-lg bg-destructive/10 text-destructive">
-                  <AlertTriangle className="w-4 h-4" />
+      <Tabs defaultValue="changes" className="space-y-4">
+        <TabsList className="grid w-full grid-cols-4">
+          <TabsTrigger value="changes">Rule Changes</TabsTrigger>
+          <TabsTrigger value="comparison">Comparison</TabsTrigger>
+          <TabsTrigger value="all-rules">All Rules</TabsTrigger>
+          <TabsTrigger value="notifications">Notifications</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="changes" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-warning/10 text-warning">
+                  <Calendar className="w-5 h-5" />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <span className="font-mono text-sm font-medium text-primary">
-                      {rule.rule_number}
-                    </span>
-                    <Badge className={categoryColors[rule.category] || categoryColors["General"]}>
-                      {rule.category}
-                    </Badge>
-                    <Badge variant="outline" className="text-xs">
-                      Effective: {new Date(rule.effective_date).toLocaleDateString()}
-                    </Badge>
+                <div>
+                  <CardTitle>2025 Rule Changes</CardTitle>
+                  <CardDescription>Rules effective in 2025 - some already in effect</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {ruleChanges2025.map((rule) => (
+                  <RuleCard key={`2025-${rule.rule_number}`} rule={rule} yearPrefix="2025" />
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                  <Calendar className="w-5 h-5" />
+                </div>
+                <div>
+                  <CardTitle>2026 Rule Changes</CardTitle>
+                  <CardDescription>Upcoming rule changes effective in 2026</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {ruleChanges2026.map((rule) => (
+                  <RuleCard key={`2026-${rule.rule_number}`} rule={rule} yearPrefix="2026" />
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="comparison">
+          <RuleComparisonTool />
+        </TabsContent>
+
+        <TabsContent value="all-rules">
+          <Card>
+            <CardHeader>
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-accent/10 text-accent">
+                    <Gavel className="w-5 h-5" />
                   </div>
-                  <h4 className="font-medium text-foreground">{rule.title}</h4>
-                  <p className="text-sm text-muted-foreground mt-1">{rule.description}</p>
+                  <div>
+                    <CardTitle>Administrative Rules (OAC 5123)</CardTitle>
+                    <CardDescription>
+                      {lastSynced 
+                        ? `Last synced: ${new Date(lastSynced).toLocaleDateString()}`
+                        : "Sync to load current administrative rules from DODD"
+                      }
+                    </CardDescription>
+                  </div>
                 </div>
-                <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-2" />
-              </a>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Administrative Rules Sync Section */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-start justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-accent/10 text-accent">
-                <Gavel className="w-5 h-5" />
-              </div>
-              <div>
-                <CardTitle>Administrative Rules (OAC 5123)</CardTitle>
-                <CardDescription>
-                  {lastSynced 
-                    ? `Last synced: ${new Date(lastSynced).toLocaleDateString()}`
-                    : "Sync to load current administrative rules from DODD"
-                  }
-                </CardDescription>
-              </div>
-            </div>
-            <Button 
-              onClick={handleSync} 
-              disabled={syncing}
-              variant="outline"
-              className="gap-2"
-            >
-              <RefreshCw className={`w-4 h-4 ${syncing ? "animate-spin" : ""}`} />
-              {syncing ? "Syncing..." : "Sync Rules"}
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent>
-          {/* Search */}
-          <div className="relative mb-4">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
-              placeholder="Search rules by number, title, or category..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
-            />
-          </div>
-
-          {loading ? (
-            <div className="space-y-3">
-              {[1, 2, 3].map((i) => (
-                <Skeleton key={i} className="h-20 w-full" />
-              ))}
-            </div>
-          ) : rules.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
-              <Scale className="w-12 h-12 mx-auto mb-3 opacity-50" />
-              <p className="font-medium">No rules loaded</p>
-              <p className="text-sm">Click "Sync Rules" to fetch the latest administrative rules from DODD</p>
-            </div>
-          ) : (
-            <Accordion type="multiple" className="w-full">
-              {Object.entries(groupedRules).map(([category, categoryRules]) => (
-                <AccordionItem key={category} value={category}>
-                  <AccordionTrigger className="hover:no-underline">
-                    <div className="flex items-center gap-3">
-                      <Badge className={categoryColors[category] || categoryColors["General"]}>
-                        {category}
-                      </Badge>
-                      <span className="text-muted-foreground text-sm">
-                        {categoryRules.length} rules
-                      </span>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-2 pt-2">
-                      {categoryRules.map((rule) => (
-                        <a
-                          key={rule.rule_number}
-                          href={rule.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-between p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors group"
-                        >
-                          <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm font-medium text-primary">
-                              {rule.rule_number}
-                            </span>
-                            <span className="text-sm">{rule.title}</span>
-                          </div>
-                          <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
-                        </a>
-                      ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          )}
-
-          {/* Quick Link to Official Source */}
-          <div className="mt-6 p-4 rounded-lg bg-muted/50 border">
-            <div className="flex items-center gap-3">
-              <Scale className="w-5 h-5 text-muted-foreground" />
-              <div className="flex-1">
-                <p className="font-medium text-sm">View All Rules on Ohio Codes</p>
-                <p className="text-xs text-muted-foreground">
-                  Access the complete Ohio Administrative Code Chapter 5123
-                </p>
-              </div>
-              <Button variant="outline" size="sm" asChild>
-                <a
-                  href="https://codes.ohio.gov/ohio-administrative-code/chapter-5123"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Button 
+                  onClick={handleSync} 
+                  disabled={syncing}
+                  variant="outline"
+                  className="gap-2"
                 >
-                  View OAC 5123
-                  <ExternalLink className="w-3 h-3 ml-2" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+                  <RefreshCw className={`w-4 h-4 ${syncing ? "animate-spin" : ""}`} />
+                  {syncing ? "Syncing..." : "Sync Rules"}
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="relative mb-4">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search rules by number, title, or category..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+
+              {loading ? (
+                <div className="space-y-3">
+                  {[1, 2, 3].map((i) => (
+                    <Skeleton key={i} className="h-20 w-full" />
+                  ))}
+                </div>
+              ) : rules.length === 0 ? (
+                <div className="text-center py-8 text-muted-foreground">
+                  <Scale className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                  <p className="font-medium">No rules loaded</p>
+                  <p className="text-sm">Click "Sync Rules" to fetch the latest administrative rules from DODD</p>
+                </div>
+              ) : (
+                <Accordion type="multiple" className="w-full">
+                  {Object.entries(groupedRules).map(([category, categoryRules]) => (
+                    <AccordionItem key={category} value={category}>
+                      <AccordionTrigger className="hover:no-underline">
+                        <div className="flex items-center gap-3">
+                          <Badge className={categoryColors[category] || categoryColors["General"]}>
+                            {category}
+                          </Badge>
+                          <span className="text-muted-foreground text-sm">
+                            {categoryRules.length} rules
+                          </span>
+                        </div>
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <div className="space-y-2 pt-2">
+                          {categoryRules.map((rule) => (
+                            <a
+                              key={rule.rule_number}
+                              href={rule.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center justify-between p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors group"
+                            >
+                              <div className="flex items-center gap-3">
+                                <span className="font-mono text-sm font-medium text-primary">
+                                  {rule.rule_number}
+                                </span>
+                                <span className="text-sm">{rule.title}</span>
+                              </div>
+                              <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
+                            </a>
+                          ))}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              )}
+
+              <div className="mt-6 p-4 rounded-lg bg-muted/50 border">
+                <div className="flex items-center gap-3">
+                  <Scale className="w-5 h-5 text-muted-foreground" />
+                  <div className="flex-1">
+                    <p className="font-medium text-sm">View All Rules on Ohio Codes</p>
+                    <p className="text-xs text-muted-foreground">
+                      Access the complete Ohio Administrative Code Chapter 5123
+                    </p>
+                  </div>
+                  <Button variant="outline" size="sm" asChild>
+                    <a
+                      href="https://codes.ohio.gov/ohio-administrative-code/chapter-5123"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View OAC 5123
+                      <ExternalLink className="w-3 h-3 ml-2" />
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="notifications">
+          <RuleChangeNotifications />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
