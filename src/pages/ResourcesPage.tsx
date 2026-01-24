@@ -11,6 +11,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SurveyResultsSection } from "@/components/SurveyResultsSection";
 import { DODDTrainingCalendar } from "@/components/DODDTrainingCalendar";
+import { TrainingCompletionTracker } from "@/components/TrainingCompletionTracker";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { 
@@ -366,8 +367,12 @@ export default function ResourcesPage() {
               </div>
             </TabsContent>
 
-            {/* Training Tab */}
             <TabsContent value="training" className="mt-6">
+              {/* Training Completion Tracker */}
+              <div className="mb-6">
+                <TrainingCompletionTracker />
+              </div>
+
               {/* DODD Training Calendar */}
               <div className="mb-6">
                 <DODDTrainingCalendar />
