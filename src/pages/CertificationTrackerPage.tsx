@@ -15,6 +15,8 @@ import { BulkStaffImport } from "@/components/certifications/BulkStaffImport";
 import { BulkCertificationImport } from "@/components/certifications/BulkCertificationImport";
 import { TrainingExpirationAlerts } from "@/components/certifications/TrainingExpirationAlerts";
 import { CertificationReportPDF } from "@/components/certifications/CertificationReportPDF";
+import { StaffIDBadge } from "@/components/certifications/StaffIDBadge";
+import { WeeklyReportScheduler } from "@/components/certifications/WeeklyReportScheduler";
 import { useAgencyAuth } from "@/hooks/useAgencyAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -530,6 +532,7 @@ export default function CertificationTrackerPage() {
                         certificationTypes={certificationTypes}
                         agencyName={user?.email?.split('@')[1]?.split('.')[0] || "Your Agency"}
                       />
+                      <WeeklyReportScheduler />
                     </div>
                   </CardContent>
                 </Card>
@@ -568,6 +571,12 @@ export default function CertificationTrackerPage() {
                           </p>
                         </div>
                         <div className="flex gap-2">
+                          <StaffIDBadge
+                            staffMember={selectedStaff}
+                            certifications={certifications}
+                            certificationTypes={certificationTypes}
+                            agencyName={user?.email?.split('@')[1]?.split('.')[0] || "DODD Provider Agency"}
+                          />
                           <Button
                             variant="outline"
                             size="sm"
