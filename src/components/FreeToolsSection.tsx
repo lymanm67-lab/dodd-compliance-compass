@@ -12,9 +12,11 @@ import {
   Bell,
   ArrowRight,
   CheckCircle2,
-  Sparkles
+  Sparkles,
+  Map
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { StartFreeFeaturesTourButton } from "@/components/FreeFeaturesTour";
 
 const freeTools = [
   {
@@ -175,6 +177,7 @@ export function FreeToolsSection() {
                 Start Free Snapshot
               </Button>
             </Link>
+            <StartFreeFeaturesTourButton className="gap-2" variant="outline" />
             <Link to="/pricing">
               <Button variant="outline" size="lg" className="gap-2">
                 <Sparkles className="w-4 h-4" />

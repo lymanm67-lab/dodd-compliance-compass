@@ -23,6 +23,7 @@ import { useSubscription, SUBSCRIPTION_TIERS, SubscriptionTier } from "@/hooks/u
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
 import { UpgradeButton } from "@/components/UpgradeHoverCard";
+import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -65,10 +66,17 @@ export function Header() {
   const { user, signOut } = useAuth();
   const { isDemoMode, toggleDemoMode } = useDemo();
   const { tier, subscribed } = useSubscription();
+  const { showUpgradePrompt } = useUpgradePrompt();
   
   const nextTier = getNextTier(tier);
   const isMaxTier = tier === "enterprise";
   const upgradeText = getUpgradeButtonText(tier);
+
+  const handleLockedFeatureClick = (e: React.MouseEvent, featureName: string, requiredTier: FeatureTier) => {
+    e.preventDefault();
+    e.stopPropagation();
+    showUpgradePrompt(featureName, requiredTier);
+  };
 
   const isActiveCategory = (items?: { href: string }[]) => {
     if (!items) return false;
@@ -126,21 +134,32 @@ export function Header() {
                 <DropdownMenuContent align="start" className="w-56">
                   {category.items?.map((item) => {
                     const hasAccess = hasAccessToTier(tier, item.tier);
+                    
+                    if (!hasAccess && item.tier) {
+                      return (
+                        <DropdownMenuItem 
+                          key={item.href}
+                          onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
+                          className="flex items-center gap-2 cursor-pointer w-full opacity-70"
+                        >
+                          <item.icon className="h-4 w-4 shrink-0" />
+                          <span className="flex-1">{item.label}</span>
+                          <Lock className={cn("h-3 w-3 shrink-0", getTierBadgeColor(item.tier))} />
+                        </DropdownMenuItem>
+                      );
+                    }
+                    
                     return (
                       <DropdownMenuItem key={item.href} asChild>
                         <Link
                           to={item.href}
                           className={cn(
                             "flex items-center gap-2 cursor-pointer w-full",
-                            location.pathname === item.href && "text-primary font-medium",
-                            !hasAccess && "opacity-70"
+                            location.pathname === item.href && "text-primary font-medium"
                           )}
                         >
                           <item.icon className="h-4 w-4 shrink-0" />
                           <span className="flex-1">{item.label}</span>
-                          {item.tier && !hasAccess && (
-                            <Lock className={cn("h-3 w-3 shrink-0", getTierBadgeColor(item.tier))} />
-                          )}
                           {item.tier && hasAccess && (
                             <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0 h-4", getTierBadgeColor(item.tier))}>
                               {getTierLabel(item.tier)}
@@ -326,6 +345,28 @@ export function Header() {
                     <div className="ml-6 mt-1 space-y-1 border-l border-white/20 pl-3">
                       {category.items?.map((item) => {
                         const hasAccess = hasAccessToTier(tier, item.tier);
+                        
+                        if (!hasAccess && item.tier) {
+                          return (
+                            <Button
+                              key={item.href}
+                              variant="ghost"
+                              size="sm"
+                              onClick={(e) => {
+                                handleLockedFeatureClick(e, item.label, item.tier!);
+                                setMobileMenuOpen(false);
+                              }}
+                              className="w-full justify-between text-white/70 hover:text-white hover:bg-white/10 opacity-70"
+                            >
+                              <span className="flex items-center">
+                                <item.icon className="h-4 w-4 mr-2" />
+                                {item.label}
+                              </span>
+                              <Lock className="h-3 w-3 text-white/50" />
+                            </Button>
+                          );
+                        }
+                        
                         return (
                           <Link
                             key={item.href}
@@ -337,17 +378,13 @@ export function Header() {
                               size="sm"
                               className={cn(
                                 "w-full justify-between text-white/70 hover:text-white hover:bg-white/10",
-                                location.pathname === item.href && "text-white bg-white/20",
-                                !hasAccess && "opacity-70"
+                                location.pathname === item.href && "text-white bg-white/20"
                               )}
                             >
                               <span className="flex items-center">
                                 <item.icon className="h-4 w-4 mr-2" />
                                 {item.label}
                               </span>
-                              {item.tier && !hasAccess && (
-                                <Lock className="h-3 w-3 text-white/50" />
-                              )}
                               {!item.tier && (
                                 <span className="text-[10px] text-traffic-green">FREE</span>
                               )}

@@ -11,6 +11,7 @@ import { ProtectedAdminRoute } from "@/components/ProtectedAdminRoute";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { AnalyticsProvider } from "@/hooks/useAnalytics";
 import { AnimatePresence, motion } from "framer-motion";
+import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
@@ -232,14 +233,16 @@ const App = () => (
             <AnalyticsProvider>
               <AuthProvider>
                 <SubscriptionProvider>
-                  <AgencyAuthProvider>
-                    <DemoProvider>
-                      <DemoUrlHandler />
-                      <DemoAutoEnablePrompt />
-                      <KeyboardShortcutsDialog />
-                      <AnimatedRoutes />
-                    </DemoProvider>
-                  </AgencyAuthProvider>
+                  <UpgradePromptProvider>
+                    <AgencyAuthProvider>
+                      <DemoProvider>
+                        <DemoUrlHandler />
+                        <DemoAutoEnablePrompt />
+                        <KeyboardShortcutsDialog />
+                        <AnimatedRoutes />
+                      </DemoProvider>
+                    </AgencyAuthProvider>
+                  </UpgradePromptProvider>
                 </SubscriptionProvider>
               </AuthProvider>
             </AnalyticsProvider>
