@@ -55,16 +55,36 @@ export function TrademarkSplashScreen({ onComplete, duration = 1500 }: Trademark
               className="mb-8"
             >
               <div className="relative inline-block">
-                <div className="w-32 h-32 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/20 shadow-2xl">
-                  <img src={fdcLogo} alt="FDC Logo" className="w-20 h-20 object-contain" />
+                {/* Animated glow ring */}
+                <motion.div
+                  animate={{ 
+                    scale: [1, 1.1, 1],
+                    opacity: [0.3, 0.6, 0.3]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute inset-0 w-32 h-32 rounded-2xl bg-accent/20 blur-xl"
+                />
+                <div className="relative w-32 h-32 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/20 shadow-2xl">
+                  <motion.img 
+                    src={fdcLogo} 
+                    alt="FDC Logo" 
+                    className="w-20 h-20 object-contain"
+                    animate={{ scale: [1, 1.05, 1] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  />
                 </div>
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  transition={{ delay: 0.3 }}
-                  className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-accent flex items-center justify-center"
+                  transition={{ delay: 0.3, type: "spring", stiffness: 300 }}
+                  className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-accent flex items-center justify-center shadow-lg"
                 >
-                  <Award className="w-5 h-5 text-white" />
+                  <motion.div
+                    animate={{ rotate: [0, 10, -10, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
+                  >
+                    <Award className="w-5 h-5 text-white" />
+                  </motion.div>
                 </motion.div>
               </div>
             </motion.div>
