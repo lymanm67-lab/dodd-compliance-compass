@@ -23,12 +23,16 @@ import {
   Shield,
   BarChart3,
   Bell,
-  ChevronDown
+  ChevronDown,
+  Send,
+  FileSearch
 } from "lucide-react";
 import { BillingRateCalculator } from "./BillingRateCalculator";
 import { EVVComplianceTracker } from "./EVVComplianceTracker";
 import { ClaimsDashboard } from "./billable/ClaimsDashboard";
 import { BillingReminderNotifications } from "./BillingReminderNotifications";
+import { MITSClaimSubmission } from "./billable/MITSClaimSubmission";
+import { DenialPatternAnalyzer } from "./billable/DenialPatternAnalyzer";
 
 // Billing categories with resources
 const billingCategories = [
@@ -373,30 +377,38 @@ export function BillingResourcesSection() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-6">
-          <TabsTrigger value="categories" className="gap-2">
+        <TabsList className="grid w-full grid-cols-4 md:grid-cols-8">
+          <TabsTrigger value="categories" className="gap-1">
             <FileText className="w-4 h-4" />
-            <span className="hidden sm:inline">Resources</span>
+            <span className="hidden md:inline">Resources</span>
           </TabsTrigger>
-          <TabsTrigger value="calculator" className="gap-2">
+          <TabsTrigger value="calculator" className="gap-1">
             <Calculator className="w-4 h-4" />
-            <span className="hidden sm:inline">Rate Calc</span>
+            <span className="hidden md:inline">Rates</span>
           </TabsTrigger>
-          <TabsTrigger value="evv" className="gap-2">
+          <TabsTrigger value="evv" className="gap-1">
             <Shield className="w-4 h-4" />
-            <span className="hidden sm:inline">EVV</span>
+            <span className="hidden md:inline">EVV</span>
           </TabsTrigger>
-          <TabsTrigger value="claims" className="gap-2">
+          <TabsTrigger value="claims" className="gap-1">
             <BarChart3 className="w-4 h-4" />
-            <span className="hidden sm:inline">Claims</span>
+            <span className="hidden md:inline">Claims</span>
           </TabsTrigger>
-          <TabsTrigger value="reminders" className="gap-2">
+          <TabsTrigger value="submit" className="gap-1">
+            <Send className="w-4 h-4" />
+            <span className="hidden md:inline">MITS</span>
+          </TabsTrigger>
+          <TabsTrigger value="denials" className="gap-1">
+            <FileSearch className="w-4 h-4" />
+            <span className="hidden md:inline">Denials</span>
+          </TabsTrigger>
+          <TabsTrigger value="reminders" className="gap-1">
             <Bell className="w-4 h-4" />
-            <span className="hidden sm:inline">Reminders</span>
+            <span className="hidden md:inline">Alerts</span>
           </TabsTrigger>
-          <TabsTrigger value="faq" className="gap-2">
+          <TabsTrigger value="faq" className="gap-1">
             <HelpCircle className="w-4 h-4" />
-            <span className="hidden sm:inline">FAQs</span>
+            <span className="hidden md:inline">FAQ</span>
           </TabsTrigger>
         </TabsList>
 
@@ -413,6 +425,16 @@ export function BillingResourcesSection() {
         {/* Claims Dashboard Tab */}
         <TabsContent value="claims">
           <ClaimsDashboard />
+        </TabsContent>
+
+        {/* MITS Submission Tab */}
+        <TabsContent value="submit">
+          <MITSClaimSubmission />
+        </TabsContent>
+
+        {/* Denial Pattern Analyzer Tab */}
+        <TabsContent value="denials">
+          <DenialPatternAnalyzer />
         </TabsContent>
 
         {/* Billing Reminders Tab */}
