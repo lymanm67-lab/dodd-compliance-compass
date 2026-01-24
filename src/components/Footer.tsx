@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Shield } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
+import { AppVersion } from "@/components/AppVersion";
 
 export function Footer() {
   return (
@@ -181,15 +182,24 @@ export function Footer() {
           
           {/* Copyright & Trademark Notice */}
           <div className="text-center space-y-2">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Focused Driven Compliance Advisors, LLC. All rights reserved.
-            </p>
+            <div className="flex items-center justify-center gap-2">
+              <p className="text-sm text-muted-foreground">
+                © {new Date().getFullYear()} Focused Driven Compliance Advisors, LLC. All rights reserved.
+              </p>
+              <AppVersion variant="badge" />
+            </div>
             <p className="text-[10px] text-muted-foreground/70 max-w-3xl mx-auto leading-relaxed">
               Compliance Compass App™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks 
               of Focused Driven Compliance Advisors, LLC. This application contains proprietary methodologies and 
               intellectual property protected under applicable laws. Unauthorized reproduction, distribution, or use 
               is strictly prohibited.
             </p>
+            <Link 
+              to="/changelog" 
+              className="text-xs text-muted-foreground hover:text-accent transition-colors inline-block"
+            >
+              View Changelog & Updates
+            </Link>
           </div>
         </div>
       </div>

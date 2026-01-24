@@ -12,6 +12,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { AnalyticsProvider } from "@/hooks/useAnalytics";
 import { AnimatePresence, motion } from "framer-motion";
 import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
+import { UpdatePrompt } from "@/components/UpdatePrompt";
 import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
@@ -81,6 +82,7 @@ import MUIReportingPage from "./pages/MUIReportingPage";
 import WaiverComparisonPage from "./pages/WaiverComparisonPage";
 import LifeCoursePage from "./pages/LifeCoursePage";
 import DODDFormsPage from "./pages/DODDFormsPage";
+import ChangelogPage from "./pages/ChangelogPage";
 
 const queryClient = new QueryClient();
 
@@ -198,6 +200,7 @@ function AnimatedRoutes() {
           <Route path="/consultation" element={<ConsultationPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/dodd-forms" element={<DODDFormsPage />} />
+          <Route path="/changelog" element={<ChangelogPage />} />
           
           {/* Legal pages */}
           <Route path="/terms" element={<TermsPage />} />
@@ -241,6 +244,7 @@ const App = () => (
                         <DemoUrlHandler />
                         <DemoAutoEnablePrompt />
                         <KeyboardShortcutsDialog />
+                        <UpdatePrompt />
                         <AnimatedRoutes />
                       </DemoProvider>
                     </AgencyAuthProvider>
