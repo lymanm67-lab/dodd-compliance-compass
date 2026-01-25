@@ -36,6 +36,22 @@ const DODD_URLS = [
     category: "training",
     name: "Training & Development"
   },
+  // Programs and Initiatives
+  {
+    url: "https://dodd.ohio.gov/about-us/our-programs/programs-and-initiatives",
+    category: "programs",
+    name: "Programs and Initiatives"
+  },
+  {
+    url: "https://dodd.ohio.gov/about-us/our-programs/technology-first",
+    category: "programs",
+    name: "Technology First Initiative"
+  },
+  {
+    url: "https://dodd.ohio.gov/about-us/our-programs/employment-first",
+    category: "programs",
+    name: "Employment First Initiative"
+  },
   // OAC Chapters
   {
     url: "https://codes.ohio.gov/ohio-administrative-code/chapter-5123-2",

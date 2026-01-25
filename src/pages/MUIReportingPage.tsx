@@ -43,6 +43,11 @@ const MUI_CATEGORIES = [
       "Notify DODD within 4 hours",
       "Preserve evidence and scene",
       "Contact law enforcement if applicable"
+    ],
+    examples: [
+      "Individual passes away unexpectedly during personal care services - staff immediately calls 911 and notifies supervisor within 30 minutes",
+      "Individual with complex medical needs dies at home; provider documents all medications, last vitals, and care provided in preceding 24 hours",
+      "Death occurs during a community outing; staff preserves scene for law enforcement and contacts guardian within 1 hour"
     ]
   },
   {
@@ -58,6 +63,11 @@ const MUI_CATEGORIES = [
       "Secure financial records",
       "Report to Adult Protective Services",
       "Notify law enforcement if theft involved"
+    ],
+    examples: [
+      "Staff member discovers another employee has been using individual's debit card for personal purchases totaling $500 over 3 months",
+      "Family member reports individual's Social Security check is being redirected to an unknown account",
+      "Individual complains that 'someone is taking my birthday money' - investigation reveals caregiver has been collecting cash gifts"
     ]
   },
   {
@@ -73,6 +83,11 @@ const MUI_CATEGORIES = [
       "Interview witnesses",
       "Review access logs",
       "Report to law enforcement"
+    ],
+    examples: [
+      "Individual's new tablet goes missing after a specific staff member's shift; tablet is later found at a pawn shop",
+      "$200 in cash withdrawn from individual's account with no receipt or documentation of purchase",
+      "Individual's jewelry collection, kept in a locked drawer, is missing multiple items after staff cleaned the room"
     ]
   },
   {
@@ -88,6 +103,11 @@ const MUI_CATEGORIES = [
       "Ensure individual's immediate safety",
       "Review care plans and staffing",
       "Interview staff on duty"
+    ],
+    examples: [
+      "Individual with diabetes is found unresponsive due to missed insulin administration for 2 consecutive days",
+      "Individual who requires 2-person assist for transfers is found on floor with bruising after being left alone in wheelchair",
+      "Stage 3 pressure ulcer develops because required repositioning every 2 hours was not being documented or performed"
     ]
   },
   {
@@ -103,6 +123,11 @@ const MUI_CATEGORIES = [
       "Document visible injuries",
       "Seek medical evaluation",
       "Remove alleged perpetrator from direct contact"
+    ],
+    examples: [
+      "Staff member grabs individual forcefully by the arm during a behavioral episode, leaving visible bruising",
+      "Individual reports being slapped by caregiver; red mark visible on cheek consistent with account",
+      "Video footage shows staff pushing individual down into chair aggressively after verbal altercation"
     ]
   },
   {
@@ -118,6 +143,11 @@ const MUI_CATEGORIES = [
       "Do not have individual shower/bathe",
       "Contact law enforcement immediately",
       "Seek medical evaluation"
+    ],
+    examples: [
+      "Individual discloses that night shift staff 'touches me when I'm in bed' - immediate law enforcement notification",
+      "Staff member witnesses inappropriate touching between staff and individual during personal care",
+      "Individual's behavior changes dramatically (fearfulness, regression) around specific staff member; investigation reveals allegations of sexual contact"
     ]
   },
   {
@@ -133,6 +163,11 @@ const MUI_CATEGORIES = [
       "Interview witnesses",
       "Remove alleged perpetrator from direct contact",
       "Provide support to individual"
+    ],
+    examples: [
+      "Staff member yells at individual 'You're so stupid, I'm sick of cleaning up after you!' during meal time",
+      "Individual reports staff threatened: 'If you don't stop that, I'll make sure you don't go on the field trip'",
+      "Another staff member overhears colleague calling individual derogatory names and making fun of their disability"
     ]
   },
   {
@@ -148,6 +183,11 @@ const MUI_CATEGORIES = [
       "Obtain medical records",
       "Review for possible abuse/neglect",
       "Implement preventive measures"
+    ],
+    examples: [
+      "Individual falls from wheelchair and fractures hip, requiring surgery and hospitalization",
+      "Individual sustains head injury during behavioral episode, requires CT scan and overnight observation",
+      "Severe allergic reaction to food requires epinephrine administration and ER visit"
     ]
   },
   {
@@ -163,6 +203,11 @@ const MUI_CATEGORIES = [
       "Obtain police report",
       "Coordinate with legal counsel",
       "Review behavioral supports"
+    ],
+    examples: [
+      "Individual arrested for shoplifting at local store; police take individual into custody",
+      "Individual involved in altercation at community event; witness files police report",
+      "Law enforcement called to group home due to individual's aggressive behavior toward neighbors"
     ]
   },
   {
@@ -178,6 +223,11 @@ const MUI_CATEGORIES = [
       "Contact law enforcement immediately",
       "Notify guardians/family",
       "Document last known location and time"
+    ],
+    examples: [
+      "Individual with dementia and DD walks away from day program; staff realizes 30 minutes later that individual is not in building",
+      "Individual does not return from community outing at expected time; phone goes straight to voicemail",
+      "Night staff discovers individual's bed empty at 2am; exterior door found unlocked"
     ]
   },
   {
@@ -193,6 +243,11 @@ const MUI_CATEGORIES = [
       "Review policies and procedures",
       "Interview all parties",
       "Develop remediation plan"
+    ],
+    examples: [
+      "Individual's mail is being opened and read by staff without authorization or documented restriction",
+      "Individual is prohibited from having visitors despite no behavior support plan or HRC-approved restriction",
+      "Individual's phone is confiscated as punishment for behavior, with no approved behavior support plan authorizing this"
     ]
   },
   {
@@ -208,6 +263,11 @@ const MUI_CATEGORIES = [
       "Review approved behavior support plan",
       "Assess for injury or harm",
       "Retrain staff on approved methods"
+    ],
+    examples: [
+      "Staff holds individual's arms down during tantrum; individual has no approved physical intervention in BSP",
+      "Individual is sent to room and door is blocked for 20 minutes; seclusion is not approved in their plan",
+      "Staff restricts individual's access to preferred items as consequence; restriction not documented in approved plan"
     ]
   }
 ];
@@ -219,35 +279,60 @@ const UI_CATEGORIES = [
     name: "Medication Error",
     description: "Wrong medication, dose, time, or route that does not result in emergency care",
     reportingDeadline: "Within 5 business days",
-    icon: AlertCircle
+    icon: AlertCircle,
+    examples: [
+      "Individual given morning medication at lunchtime due to staff oversight; no adverse effects",
+      "Wrong dosage (100mg instead of 50mg) of non-critical vitamin administered; physician notified",
+      "Medication given to wrong individual; immediately discovered, both individuals monitored, no adverse effects"
+    ]
   },
   {
     id: "minor-injury",
     name: "Minor Injury",
     description: "Injury requiring first aid only",
     reportingDeadline: "Within 5 business days",
-    icon: Heart
+    icon: Heart,
+    examples: [
+      "Individual scrapes knee during outdoor activity; cleaned, bandaged, and documented",
+      "Small cut on finger while cooking; first aid applied, no stitches needed",
+      "Bruise appears on shin of unknown origin; documented and monitored"
+    ]
   },
   {
     id: "behavioral-incident",
     name: "Behavioral Incident",
     description: "Significant behavior that doesn't meet MUI criteria",
     reportingDeadline: "Within 5 business days",
-    icon: Users
+    icon: Users,
+    examples: [
+      "Individual has verbal outburst and throws food tray; no injury to self or others",
+      "Individual attempts to leave day program without permission; redirected by staff successfully",
+      "Aggressive verbal threats made by individual during transition; de-escalation successful"
+    ]
   },
   {
     id: "property-damage",
     name: "Property Damage",
     description: "Significant damage to property",
     reportingDeadline: "Within 5 business days",
-    icon: Building2
+    icon: Building2,
+    examples: [
+      "Individual punches hole in bedroom wall during behavioral episode",
+      "Television broken when individual throws remote control at screen",
+      "Window cracked when individual slams door repeatedly during escalation"
+    ]
   },
   {
     id: "peer-to-peer",
     name: "Peer-to-Peer Altercation",
     description: "Physical altercation between individuals that doesn't result in significant injury",
     reportingDeadline: "Within 5 business days",
-    icon: Users
+    icon: Users,
+    examples: [
+      "Two individuals push each other during argument over TV channel; separated by staff, no injuries",
+      "Individual grabs another's arm during disagreement; minor redness, no bruising or medical care needed",
+      "Brief hair-pulling incident between roommates; both individuals calmed and counseled"
+    ]
   }
 ];
 
@@ -446,16 +531,34 @@ export default function MUIReportingPage() {
                       </div>
                       
                       {selectedCategory === category.id && (
-                        <div className="mt-4 pt-4 border-t space-y-2">
-                          <h4 className="font-semibold text-sm">Required Actions:</h4>
-                          <ul className="space-y-1">
-                            {category.requirements.map((req, idx) => (
-                              <li key={idx} className="flex items-start gap-2 text-sm">
-                                <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
-                                {req}
-                              </li>
-                            ))}
-                          </ul>
+                        <div className="mt-4 pt-4 border-t space-y-4">
+                          <div>
+                            <h4 className="font-semibold text-sm">Required Actions:</h4>
+                            <ul className="space-y-1 mt-2">
+                              {category.requirements.map((req, idx) => (
+                                <li key={idx} className="flex items-start gap-2 text-sm">
+                                  <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                                  {req}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          
+                          {category.examples && category.examples.length > 0 && (
+                            <div className="bg-muted/50 rounded-lg p-3">
+                              <h4 className="font-semibold text-sm flex items-center gap-2 mb-2">
+                                <BookOpen className="h-4 w-4 text-primary" />
+                                Real-World Examples:
+                              </h4>
+                              <ul className="space-y-2">
+                                {category.examples.map((example, idx) => (
+                                  <li key={idx} className="text-xs text-muted-foreground pl-4 border-l-2 border-primary/30">
+                                    {example}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
                         </div>
                       )}
                     </CardContent>
@@ -494,8 +597,30 @@ export default function MUIReportingPage() {
                         </div>
                       </div>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="space-y-3">
                       <p className="text-sm text-muted-foreground">{category.description}</p>
+                      
+                      {category.examples && category.examples.length > 0 && (
+                        <Accordion type="single" collapsible className="w-full">
+                          <AccordionItem value="examples" className="border-none">
+                            <AccordionTrigger className="py-2 text-xs text-primary hover:no-underline">
+                              <span className="flex items-center gap-1">
+                                <BookOpen className="h-3 w-3" />
+                                View Examples
+                              </span>
+                            </AccordionTrigger>
+                            <AccordionContent>
+                              <ul className="space-y-2 pt-2">
+                                {category.examples.map((example, idx) => (
+                                  <li key={idx} className="text-xs text-muted-foreground pl-3 border-l-2 border-muted-foreground/30">
+                                    {example}
+                                  </li>
+                                ))}
+                              </ul>
+                            </AccordionContent>
+                          </AccordionItem>
+                        </Accordion>
+                      )}
                     </CardContent>
                   </Card>
                 );
