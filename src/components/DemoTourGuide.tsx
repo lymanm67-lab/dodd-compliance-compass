@@ -271,7 +271,11 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
 
   const handleGoToFeature = () => {
     navigate(step.route);
-    handleNext();
+    // Auto-minimize so user can see and interact with the page
+    setIsMinimized(true);
+    toast.success(`Now viewing: ${step.title}`, {
+      description: "Explore the page! Click the tour badge to continue.",
+    });
   };
 
   const handleSkip = () => {
@@ -554,13 +558,23 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
                 </Button>
 
                 {step.action && currentStep < tourSteps.length - 1 ? (
-                  <Button
-                    onClick={handleGoToFeature}
-                    className="flex-1 gap-2"
-                  >
-                    <Play className="h-4 w-4" />
-                    {step.action}
-                  </Button>
+                  <>
+                    <Button
+                      onClick={handleGoToFeature}
+                      variant="outline"
+                      className="flex-1 gap-2"
+                    >
+                      <Play className="h-4 w-4" />
+                      Go to Page
+                    </Button>
+                    <Button
+                      onClick={handleNext}
+                      className="flex-1"
+                    >
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-1" />
+                    </Button>
+                  </>
                 ) : (
                   <Button
                     onClick={handleNext}
