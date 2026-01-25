@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 import { useDemo } from "@/contexts/DemoContext";
 import {
   GraduationCap,
@@ -17,35 +15,29 @@ import {
   CheckCircle2,
   Clock,
   AlertTriangle,
-  Play,
   ChevronRight,
   Lightbulb,
   FileText,
-  Heart,
-  Home,
   ArrowLeft,
-  Loader2,
   Map,
   Sparkles,
-  Eye,
+  FlaskConical,
+  Heart,
 } from "lucide-react";
 import { format, parseISO, differenceInDays } from "date-fns";
 import { cn } from "@/lib/utils";
-import { useNavigate, Link } from "react-router-dom";
-import { useTourProgress, StartTourButton } from "@/components/TourProgressBar";
+import { useNavigate } from "react-router-dom";
+import { useTourProgress } from "@/components/TourProgressBar";
 import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 
 export default function DemoTrainingPage() {
-  const { isDemoMode, toggleDemoMode, demoData, demoLoading } = useDemo();
+  const { isDemoMode, toggleDemoMode, demoData } = useDemo();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("overview");
-  const [isToggling, setIsToggling] = useState(false);
-  const { isActive: isTourActive, startTour, progress: tourProgress, completedSteps } = useTourProgress();
+  const { isActive: isTourActive, startTour, completedSteps } = useTourProgress();
   
   const handleToggleDemo = async () => {
-    setIsToggling(true);
     await toggleDemoMode();
-    // The toggleDemoMode function handles reload - state will reset after
   };
 
   // Demo page highlight targets
@@ -153,7 +145,7 @@ export default function DemoTrainingPage() {
               </div>
             </div>
             
-            {/* Actions Row */}
+            {/* Actions Row - Simplified */}
             <div className="flex flex-wrap items-center gap-3">
               {/* Interactive Highlight Button */}
               <InteractiveHighlight 
@@ -161,7 +153,7 @@ export default function DemoTrainingPage() {
                 featureName="Demo Training"
               />
               
-              {/* Start Tour Button */}
+              {/* Start Tour Button - Only show if not in tour */}
               {!isTourActive && (
                 <Button
                   onClick={() => {
@@ -187,82 +179,24 @@ export default function DemoTrainingPage() {
                 </Badge>
               )}
               
-              {/* Demo Toggle - Enhanced visual feedback */}
-              <div 
-                data-demo="demo-toggle" 
+              {/* Simple Demo Status */}
+              <Badge 
                 className={cn(
-                  "flex items-center gap-3 p-3 rounded-lg backdrop-blur-sm border transition-all duration-300",
+                  "px-3 py-1.5",
                   isDemoMode 
-                    ? "bg-emerald-500/30 border-emerald-400/50 ring-2 ring-emerald-400/30 shadow-lg shadow-emerald-500/20" 
-                    : "bg-white/10 border-white/20"
+                    ? "bg-emerald-500/30 border-emerald-400/50 text-white" 
+                    : "bg-white/10 border-white/20 text-white/80"
                 )}
               >
-                {(isToggling || demoLoading) ? (
-                  <div className="flex items-center gap-2 text-white">
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span className="text-sm font-medium">
-                      {isDemoMode ? "Disabling..." : "Loading demo data..."}
-                    </span>
-                  </div>
-                ) : (
-                  <>
-                    <Switch
-                      id="demo-mode"
-                      checked={isDemoMode}
-                      onCheckedChange={handleToggleDemo}
-                      disabled={isToggling || demoLoading}
-                      className={cn(
-                        isDemoMode && "data-[state=checked]:bg-emerald-500"
-                      )}
-                    />
-                    <Label htmlFor="demo-mode" className="cursor-pointer text-white">
-                      <span className="font-medium flex items-center gap-1.5">
-                        {isDemoMode && <Sparkles className="h-3.5 w-3.5 text-emerald-300 animate-pulse" />}
-                        Demo Mode {isDemoMode ? "ON" : "OFF"}
-                      </span>
-                      <span className={cn(
-                        "block text-xs",
-                        isDemoMode ? "text-emerald-200" : "text-white/70"
-                      )}>
-                        {isDemoMode ? "✓ Showing sample data" : "Using your real data"}
-                      </span>
-                    </Label>
-                    {isDemoMode && (
-                      <Badge className="bg-emerald-500 text-white border-0 animate-pulse ml-2">
-                        ACTIVE
-                      </Badge>
-                    )}
-                  </>
-                )}
-              </div>
+                <FlaskConical className="h-3.5 w-3.5 mr-1.5" />
+                Demo {isDemoMode ? "Active" : "Off"}
+              </Badge>
             </div>
           </div>
         </div>
       </div>
 
       <div className="container py-6 space-y-6">
-        {/* Demo Mode Banner */}
-        {isDemoMode && (
-          <Card className="border-emerald-500/50 bg-gradient-to-r from-emerald-500/10 to-cyan-500/5">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-full bg-emerald-500/20">
-                  <Play className="h-5 w-5 text-emerald-400" />
-                </div>
-                <div className="flex-1">
-                  <p className="font-medium text-foreground">Demo Mode Active</p>
-                  <p className="text-sm text-muted-foreground">
-                    You're viewing sample data to learn how the app works. Toggle off to see your real data.
-                  </p>
-                </div>
-                <Badge variant="outline" className="border-emerald-500/50 text-emerald-400">
-                  <Eye className="h-3 w-3 mr-1" />
-                  Sample Data
-                </Badge>
-              </div>
-            </CardContent>
-          </Card>
-        )}
 
         <Tabs data-demo="demo-tabs" defaultValue="overview" value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="bg-muted/50 p-1 border border-border/50">

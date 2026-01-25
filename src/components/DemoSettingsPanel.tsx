@@ -127,7 +127,7 @@ export function DemoSettingsPanel() {
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FlaskConical className="h-5 w-5 text-amber-500" />
+            <FlaskConical className="h-5 w-5 text-emerald-500" />
             Demo Mode Settings
           </DialogTitle>
           <DialogDescription>
@@ -137,7 +137,7 @@ export function DemoSettingsPanel() {
 
         <div className="space-y-4 py-4">
           {/* Demo Mode Toggle */}
-          <Card className={isDemoMode ? "border-amber-500 bg-amber-500/5" : ""}>
+          <Card className={isDemoMode ? "border-emerald-500 bg-emerald-500/5" : ""}>
             <CardContent className="py-4">
               <div className="flex items-center justify-between">
                 <div>
