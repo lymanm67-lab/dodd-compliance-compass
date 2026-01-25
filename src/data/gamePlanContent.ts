@@ -228,12 +228,12 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Final preparations the day before the visit",
         icon: "CheckSquare",
         tasks: [
-          { id: "before-1", title: "Confirm staff schedule", description: "Ensure your best staff are scheduled during likely visit times", isRequired: true },
-          { id: "before-2", title: "Review file organization", description: "Do one final check of all documentation" },
-          { id: "before-3", title: "Clean and organize", description: "Ensure the environment is clean and hazard-free" },
-          { id: "before-4", title: "Charge devices", description: "Ensure any tablets, phones for documentation are charged" },
-          { id: "before-5", title: "Prepare surveyor workspace", description: "Set up a comfortable area with supplies" },
-          { id: "before-6", title: "Get good rest", description: "Don't stay up late preparing - rest is important!" },
+          { id: "before-1", title: "Confirm staff schedule", description: "Ensure your best staff are scheduled during likely visit times", isRequired: true, oacReference: "OAC 5123-2-02(H)", example: "Schedule your most experienced DSPs during 9am-3pm when surveyors typically arrive" },
+          { id: "before-2", title: "Review file organization", description: "Do one final check of all documentation", oacReference: "OAC 5123-4-02(A)", example: "Walk through each individual's binder - ISP on top, then health records, MARs, incident reports" },
+          { id: "before-3", title: "Clean and organize", description: "Ensure the environment is clean and hazard-free", oacReference: "OAC 5123-3-03(C)", example: "Check for clutter in hallways, secure cleaning supplies, ensure bathrooms are stocked" },
+          { id: "before-4", title: "Charge devices", description: "Ensure any tablets, phones for documentation are charged", example: "Plug in all devices overnight; have backup chargers available" },
+          { id: "before-5", title: "Prepare surveyor workspace", description: "Set up a comfortable area with supplies", example: "Quiet table with chair, notepad, pens, water, WiFi password card, power outlet access" },
+          { id: "before-6", title: "Get good rest", description: "Don't stay up late preparing - rest is important!", example: "Set alarm for normal wake time; avoid last-minute cramming that increases anxiety" },
         ]
       },
       {
@@ -242,11 +242,11 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "What to tell your team before the visit",
         icon: "Users",
         tasks: [
-          { id: "brief-1", title: "Explain the process", description: "Brief all staff on what to expect during the survey" },
-          { id: "brief-2", title: "Review who answers what", description: "Clarify roles - who handles document requests, questions, etc." },
-          { id: "brief-3", title: "Remind about honesty", description: "Emphasize: always be truthful, never guess, it's OK to say 'I don't know'" },
-          { id: "brief-4", title: "What NOT to say", description: "Review things to avoid: volunteering extra info, making excuses, complaining" },
-          { id: "brief-5", title: "Calm reassurance", description: "Help staff understand this is normal and they're prepared" },
+          { id: "brief-1", title: "Explain the process", description: "Brief all staff on what to expect during the survey", oacReference: "OAC 5123-2-02(I)", example: "Hold 15-minute stand-up meeting: 'Surveyor will observe routines, review files, interview staff and individuals'" },
+          { id: "brief-2", title: "Review who answers what", description: "Clarify roles - who handles document requests, questions, etc.", example: "Manager handles document requests; direct care staff answer about daily routines; nursing handles med questions" },
+          { id: "brief-3", title: "Remind about honesty", description: "Emphasize: always be truthful, never guess, it's OK to say 'I don't know'", example: "Practice saying: 'I'm not sure about that, but I can find out for you' or 'Let me get my supervisor'" },
+          { id: "brief-4", title: "What NOT to say", description: "Review things to avoid: volunteering extra info, making excuses, complaining", example: "Don't say 'We've been short-staffed' or 'That's how the last manager did it' - focus on current practices" },
+          { id: "brief-5", title: "Calm reassurance", description: "Help staff understand this is normal and they're prepared", example: "Remind team: 'You do this work every day. Just show them what we do - you've got this!'" },
         ]
       },
       {
@@ -255,11 +255,11 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Physical space readiness",
         icon: "Home",
         tasks: [
-          { id: "env-1", title: "Safety walkthrough", description: "Check for hazards, proper storage, clear pathways" },
-          { id: "env-2", title: "Emergency equipment check", description: "Fire extinguishers, first aid kits, AED if applicable" },
-          { id: "env-3", title: "Medication storage verification", description: "Locked, organized, no expired medications" },
-          { id: "env-4", title: "Posted items current", description: "Menus, schedules, rights info, emergency numbers" },
-          { id: "env-5", title: "Temperature logs current", description: "Refrigerator, freezer, and any other required logs" },
+          { id: "env-1", title: "Safety walkthrough", description: "Check for hazards, proper storage, clear pathways", oacReference: "OAC 5123-3-03(C)", example: "Walk every room: no frayed cords, rugs secured, furniture stable, lighting adequate" },
+          { id: "env-2", title: "Emergency equipment check", description: "Fire extinguishers, first aid kits, AED if applicable", oacReference: "OAC 5123-3-03(H)", example: "Fire extinguisher gauge in green zone, tag shows current inspection, first aid kit fully stocked" },
+          { id: "env-3", title: "Medication storage verification", description: "Locked, organized, no expired medications", oacReference: "OAC 5123-4-03(B)", example: "Med cabinet locked, organized by individual, no expired meds, count sheets current" },
+          { id: "env-4", title: "Posted items current", description: "Menus, schedules, rights info, emergency numbers", oacReference: "OAC 5123-3-03(B)", example: "Rights poster visible at entrance, emergency numbers by phone, current week's menu posted" },
+          { id: "env-5", title: "Temperature logs current", description: "Refrigerator, freezer, and any other required logs", oacReference: "OAC 5123-3-03(G)", example: "Food fridge at 38°F, freezer at 0°F, logs initialed daily with no gaps" },
         ]
       },
       {
@@ -299,11 +299,11 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Start the day right",
         icon: "Sun",
         tasks: [
-          { id: "am-1", title: "Arrive early", description: "Be there before your normal start time" },
-          { id: "am-2", title: "Quick environment scan", description: "One final walkthrough for anything out of place" },
-          { id: "am-3", title: "Brief on-duty staff", description: "Remind everyone of the plan" },
-          { id: "am-4", title: "Have documents ready", description: "Keep commonly requested items accessible" },
-          { id: "am-5", title: "Take a breath", description: "Center yourself - you're prepared for this" },
+          { id: "am-1", title: "Arrive early", description: "Be there before your normal start time", example: "Arrive 30-45 minutes before shift; do a quick walkthrough before staff handoff" },
+          { id: "am-2", title: "Quick environment scan", description: "One final walkthrough for anything out of place", oacReference: "OAC 5123-3-03(C)", example: "Check: dishes done, beds made, clutter cleared, posted items visible, meds locked" },
+          { id: "am-3", title: "Brief on-duty staff", description: "Remind everyone of the plan", example: "Quick huddle: 'Surveyor may come today. Do your normal routine. I'll handle questions.'" },
+          { id: "am-4", title: "Have documents ready", description: "Keep commonly requested items accessible", oacReference: "OAC 5123-4-02(A)", example: "ISP binders on table, training records folder ready, personnel files organized alphabetically" },
+          { id: "am-5", title: "Take a breath", description: "Center yourself - you're prepared for this", example: "5 deep breaths. Remember: you know this work. Show them what you do every day." },
         ]
       },
       {
@@ -312,13 +312,13 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Critical things to avoid during the survey",
         icon: "XCircle",
         tasks: [
-          { id: "dont-1", title: "DON'T volunteer extra information", description: "Answer questions directly without elaborating unnecessarily", isRequired: true },
-          { id: "dont-2", title: "DON'T leave surveyor alone with individuals", description: "Always have staff present during interviews", isRequired: true },
-          { id: "dont-3", title: "DON'T argue or become defensive", description: "Stay professional even if you disagree" },
-          { id: "dont-4", title: "DON'T make excuses", description: "Acknowledge issues and focus on corrective action" },
-          { id: "dont-5", title: "DON'T guess or make things up", description: "If you don't know, say so and offer to find out" },
-          { id: "dont-6", title: "DON'T badmouth others", description: "Never blame former staff, other agencies, or individuals" },
-          { id: "dont-7", title: "DON'T panic", description: "Stay calm - surveys are survivable!" },
+          { id: "dont-1", title: "DON'T volunteer extra information", description: "Answer questions directly without elaborating unnecessarily", isRequired: true, example: "Q: 'How often do you do fire drills?' A: 'Monthly.' (Don't add: 'We missed one in March because...')" },
+          { id: "dont-2", title: "DON'T leave surveyor alone with individuals", description: "Always have staff present during interviews", isRequired: true, oacReference: "OAC 5123-2-06(D)", example: "Staff stays in room during interview for support; positioned nearby but not hovering" },
+          { id: "dont-3", title: "DON'T argue or become defensive", description: "Stay professional even if you disagree", example: "Instead of 'That's not fair!' try: 'I understand. May I show you documentation that might provide context?'" },
+          { id: "dont-4", title: "DON'T make excuses", description: "Acknowledge issues and focus on corrective action", example: "Instead of 'We've been short-staffed' try: 'We identified this gap and here's our correction plan'" },
+          { id: "dont-5", title: "DON'T guess or make things up", description: "If you don't know, say so and offer to find out", example: "'I'm not certain about that specific date. May I check the file and get back to you?'" },
+          { id: "dont-6", title: "DON'T badmouth others", description: "Never blame former staff, other agencies, or individuals", example: "Avoid: 'The last manager didn't train us.' Try: 'We've implemented new training protocols since then.'" },
+          { id: "dont-7", title: "DON'T panic", description: "Stay calm - surveys are survivable!", example: "If you feel overwhelmed, excuse yourself briefly: 'I'd like to gather that information. May I have a moment?'" },
         ]
       },
       {
@@ -327,11 +327,11 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "In-the-moment guidance",
         icon: "Lightbulb",
         tasks: [
-          { id: "rt-1", title: "Take notes", description: "Document questions asked and your responses" },
-          { id: "rt-2", title: "Ask for clarification", description: "If unsure what's being asked, ask them to rephrase" },
-          { id: "rt-3", title: "Request breaks as needed", description: "It's OK to ask for a moment to gather information" },
-          { id: "rt-4", title: "Keep individuals comfortable", description: "Ensure the people you serve aren't stressed" },
-          { id: "rt-5", title: "Stay hydrated and fed", description: "Don't skip meals - you need energy" },
+          { id: "rt-1", title: "Take notes", description: "Document questions asked and your responses", example: "Keep notepad handy; jot down key questions and any concerns raised for follow-up" },
+          { id: "rt-2", title: "Ask for clarification", description: "If unsure what's being asked, ask them to rephrase", example: "'Could you help me understand what specific timeframe you're asking about?'" },
+          { id: "rt-3", title: "Request breaks as needed", description: "It's OK to ask for a moment to gather information", example: "'I'd like to pull that file to give you accurate information. May I have 5 minutes?'" },
+          { id: "rt-4", title: "Keep individuals comfortable", description: "Ensure the people you serve aren't stressed", oacReference: "OAC 5123-2-06(B)", example: "Check in with individuals periodically; offer reassurance; maintain normal routines" },
+          { id: "rt-5", title: "Stay hydrated and fed", description: "Don't skip meals - you need energy", example: "Keep water at your station; take a quick lunch break; low blood sugar affects performance" },
         ]
       }
     ]
@@ -353,12 +353,12 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "What to do in the first 24-48 hours after receiving citations",
         icon: "AlertCircle",
         tasks: [
-          { id: "cited-1", title: "Don't panic", description: "Citations are common and correctable - this isn't the end" },
-          { id: "cited-2", title: "Read citations carefully", description: "Understand exactly what was cited and why" },
-          { id: "cited-3", title: "Document your perspective", description: "Write down any context or disagreements while fresh" },
-          { id: "cited-4", title: "Notify appropriate parties", description: "Inform your supervisor, county board, or others as required" },
-          { id: "cited-5", title: "Begin POC immediately", description: "Start drafting your Plan of Correction right away" },
-          { id: "cited-6", title: "Gather evidence", description: "Collect any documentation that supports your position" },
+          { id: "cited-1", title: "Don't panic", description: "Citations are common and correctable - this isn't the end", example: "Most agencies receive some citations. Focus on correction, not self-blame." },
+          { id: "cited-2", title: "Read citations carefully", description: "Understand exactly what was cited and why", oacReference: "OAC 5123-17-01", example: "Highlight the specific regulation cited, the finding, and what evidence was used" },
+          { id: "cited-3", title: "Document your perspective", description: "Write down any context or disagreements while fresh", example: "Note: 'Training certificate was in file but in wrong section' or 'Staff was on approved leave that day'" },
+          { id: "cited-4", title: "Notify appropriate parties", description: "Inform your supervisor, county board, or others as required", oacReference: "OAC 5123-17-02(F)", example: "Email supervisor with citation summary within 24 hours; follow agency notification protocol" },
+          { id: "cited-5", title: "Begin POC immediately", description: "Start drafting your Plan of Correction right away", oacReference: "OAC 5123-17-02(G)", example: "POC typically due within 10-14 days; start drafting within 48 hours to allow review time" },
+          { id: "cited-6", title: "Gather evidence", description: "Collect any documentation that supports your position", example: "Collect: training certificates, dated logs, photos, staff statements, system records" },
         ]
       },
       {
@@ -367,11 +367,11 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Get your Plan of Correction started",
         icon: "FileEdit",
         tasks: [
-          { id: "poc-1", title: "Use the POC Helper", description: "Navigate to the POC Helper tool for guided assistance" },
-          { id: "poc-2", title: "Address root cause", description: "Identify WHY the issue occurred, not just what happened" },
-          { id: "poc-3", title: "Create specific corrective actions", description: "Be detailed about what will change" },
-          { id: "poc-4", title: "Assign responsibility", description: "Who will ensure the correction happens?" },
-          { id: "poc-5", title: "Set realistic timelines", description: "Be honest about how long corrections will take" },
+          { id: "poc-1", title: "Use the POC Helper", description: "Navigate to the POC Helper tool for guided assistance", example: "The POC Helper walks you through each citation with prompts and templates" },
+          { id: "poc-2", title: "Address root cause", description: "Identify WHY the issue occurred, not just what happened", oacReference: "OAC 5123-17-02(G)(1)", example: "Root cause: 'Staff turnover led to training gaps' not just 'Training was missing'" },
+          { id: "poc-3", title: "Create specific corrective actions", description: "Be detailed about what will change", oacReference: "OAC 5123-17-02(G)(2)", example: "'Implement monthly training audit checklist reviewed by supervisor on 1st of each month'" },
+          { id: "poc-4", title: "Assign responsibility", description: "Who will ensure the correction happens?", oacReference: "OAC 5123-17-02(G)(3)", example: "'Training Coordinator Jane Smith will verify compliance and report to Administrator weekly'" },
+          { id: "poc-5", title: "Set realistic timelines", description: "Be honest about how long corrections will take", oacReference: "OAC 5123-17-02(G)(4)", example: "'Policy update by 2/15; staff training complete by 2/28; full implementation by 3/15'" },
         ]
       },
       {
@@ -380,11 +380,11 @@ export const gamePlanPhases: GamePlanPhase[] = [
         description: "Either way, acknowledge the work",
         icon: "Trophy",
         tasks: [
-          { id: "cel-1", title: "If no citations: Celebrate!", description: "Acknowledge the team's hard work and preparation" },
-          { id: "cel-2", title: "Document lessons learned", description: "What went well? What could improve for next time?" },
-          { id: "cel-3", title: "Thank your team", description: "Everyone who contributed deserves recognition" },
-          { id: "cel-4", title: "Reset for ongoing compliance", description: "Don't let things slip - maintain your systems" },
-          { id: "cel-5", title: "Share your success", description: "Use the transformation sharing feature to celebrate!" },
+          { id: "cel-1", title: "If no citations: Celebrate!", description: "Acknowledge the team's hard work and preparation", example: "Team lunch, recognition in staff meeting, certificate of appreciation for key contributors" },
+          { id: "cel-2", title: "Document lessons learned", description: "What went well? What could improve for next time?", example: "Debrief meeting within 1 week: 'File organization worked well; need better Q&A prep next time'" },
+          { id: "cel-3", title: "Thank your team", description: "Everyone who contributed deserves recognition", example: "Personal thank-you notes, public recognition, small tokens of appreciation" },
+          { id: "cel-4", title: "Reset for ongoing compliance", description: "Don't let things slip - maintain your systems", oacReference: "OAC 5123-4-02", example: "Schedule monthly self-audits, quarterly file reviews, annual mock surveys" },
+          { id: "cel-5", title: "Share your success", description: "Use the transformation sharing feature to celebrate!", example: "Post to provider community; share tips that worked; inspire other agencies" },
         ]
       }
     ]
