@@ -674,7 +674,7 @@ export default function UserGuidePage() {
           </CardHeader>
           {showQuickNav && (
             <CardContent className="pt-0 pb-3">
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex items-center gap-1 overflow-x-auto pb-1">
                 {guideSections.map((section, index) => {
                   const colorTheme = sectionColors[index % sectionColors.length];
                   return (
@@ -683,13 +683,12 @@ export default function UserGuidePage() {
                       variant="outline"
                       size="sm"
                       onClick={() => scrollToSection(section.id)}
-                      className={`gap-1 text-xs h-7 px-2 hover:scale-105 transition-transform ${colorTheme.border}`}
+                      className={`gap-1 text-[11px] h-6 px-1.5 shrink-0 hover:scale-105 transition-transform ${colorTheme.border}`}
                     >
-                      <span className={`w-4 h-4 rounded flex items-center justify-center ${colorTheme.icon} text-white text-[9px]`}>
+                      <span className={`w-3.5 h-3.5 rounded flex items-center justify-center ${colorTheme.icon} text-white text-[8px]`}>
                         {index + 1}
                       </span>
-                      <span className="hidden sm:inline">{section.title}</span>
-                      <span className="sm:hidden">{section.title.split(' ')[0]}</span>
+                      {section.title.replace(' Assessment', '').replace(' Checklist', '').replace(' Tracker', '')}
                     </Button>
                   );
                 })}
