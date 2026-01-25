@@ -29,6 +29,7 @@ import { cn } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 import { useTourProgress } from "@/components/TourProgressBar";
 import { InteractiveHighlight } from "@/components/InteractiveHighlight";
+import { getTourConfigForRoute } from "@/config/pageTourTargets";
 
 export default function DemoTrainingPage() {
   const { isDemoMode, toggleDemoMode, demoData } = useDemo();
@@ -40,24 +41,8 @@ export default function DemoTrainingPage() {
     await toggleDemoMode();
   };
 
-  // Demo page highlight targets with actionable instructions
-  const demoPageHighlights = [
-    { 
-      selector: "[data-demo='feature-cards']", 
-      title: "Step 1: Explore Features", 
-      description: "👆 Click any feature card to open it with sample data pre-loaded. Try the 'I WILL Commitment Tracker' first!" 
-    },
-    { 
-      selector: "[data-demo='demo-tabs']", 
-      title: "Step 2: Browse Demo Data", 
-      description: "👆 Click these tabs to preview sample Commitments, Calendar events, and Certifications without leaving this page." 
-    },
-    { 
-      selector: "[data-demo='feature-cards'] .cursor-pointer:first-child button", 
-      title: "Step 3: Try It!", 
-      description: "👆 Click 'Explore' on any card to see the feature in action. All sample data is ready for you to test." 
-    },
-  ];
+  // Get page-specific tour config
+  const tourConfig = getTourConfigForRoute("/demo-training");
 
   // Feature colors for visual appeal - balanced palette
   const featureColors = [
@@ -159,11 +144,13 @@ export default function DemoTrainingPage() {
             
             {/* Actions Row - Simplified */}
             <div className="flex flex-wrap items-center gap-3">
-              {/* Interactive Highlight Button */}
-              <InteractiveHighlight 
-                targets={demoPageHighlights}
-                featureName="Demo Training"
-              />
+              {/* Interactive Highlight Button - only show if tour config exists */}
+              {tourConfig && (
+                <InteractiveHighlight 
+                  targets={tourConfig.targets}
+                  featureName={tourConfig.featureName}
+                />
+              )}
               
               {/* Start Tour Button - Only show if not in tour */}
               {!isTourActive && (
