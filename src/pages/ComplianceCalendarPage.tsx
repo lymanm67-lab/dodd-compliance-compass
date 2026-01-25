@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { TextToSpeech } from "@/components/TextToSpeech";
 import {
   Dialog,
   DialogContent,
@@ -50,6 +51,8 @@ import {
 import { format, parseISO, differenceInDays, isToday, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
+
+const calendarGuideText = `Compliance Calendar. Track deadlines, certifications, reviews, and I WILL commitments. This calendar helps you stay on top of important compliance dates. You can add events like site reviews, certification renewals, deadlines, and safety drills. Events are color-coded by urgency: red for overdue or within 3 days, yellow for within 7 days, and green for events further out. You'll also see your active I WILL commitments with target dates displayed here.`;
 
 const EVENT_TYPES = [
   { value: "review", label: "Site Review", icon: FileText, color: "text-blue-500" },
@@ -248,14 +251,20 @@ export default function ComplianceCalendarPage() {
               Track deadlines, certifications, reviews, and I WILL commitments
             </p>
           </div>
-          {isAuthenticated ? (
-            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-              <DialogTrigger asChild>
-                <Button className="gap-2">
-                  <Plus className="h-4 w-4" />
-                  Add Event
-                </Button>
-              </DialogTrigger>
+          <div className="flex items-center gap-2">
+            <TextToSpeech 
+              text={calendarGuideText}
+              variant="button"
+              label="Listen"
+            />
+            {isAuthenticated ? (
+              <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button className="gap-2">
+                    <Plus className="h-4 w-4" />
+                    Add Event
+                  </Button>
+                </DialogTrigger>
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Add Compliance Event</DialogTitle>
@@ -351,14 +360,15 @@ export default function ComplianceCalendarPage() {
               </DialogFooter>
             </DialogContent>
             </Dialog>
-          ) : (
-            <Button asChild className="gap-2">
-              <Link to="/auth">
-                <Plus className="h-4 w-4" />
-                Sign in to Add Events
-              </Link>
-            </Button>
-          )}
+            ) : (
+              <Button asChild className="gap-2">
+                <Link to="/auth">
+                  <Plus className="h-4 w-4" />
+                  Sign in to Add Events
+                </Link>
+              </Button>
+            )}
+          </div>
         </div>
 
         {/* Demo Mode Banner */}

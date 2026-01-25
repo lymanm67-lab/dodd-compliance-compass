@@ -571,73 +571,93 @@ export default function GamePlanPage() {
                             </AccordionTrigger>
                             <AccordionContent className="pb-4">
                               <div className="space-y-3 pt-2">
-                                {module.tasks.map((task) => (
-                                  <div
-                                    key={task.id}
-                                    className={cn(
-                                      "flex items-start gap-3 p-3 rounded-lg border transition-all",
-                                      isTaskCompleted(task.id) 
-                                        ? "bg-traffic-green/10 border-traffic-green/30" 
-                                        : "bg-muted/30 border-border hover:border-primary/30"
-                                    )}
-                                  >
-                                    <Checkbox
-                                      id={task.id}
-                                      checked={isTaskCompleted(task.id)}
-                                      onCheckedChange={() => toggleTask(task.id)}
-                                      className="mt-0.5"
-                                    />
-                                    <div className="flex-1 min-w-0">
-                                      <label
-                                        htmlFor={task.id}
-                                        className={cn(
-                                          "font-medium cursor-pointer block",
-                                          isTaskCompleted(task.id) && "line-through text-muted-foreground"
-                                        )}
-                                      >
-                                        {task.title}
-                                        {task.isRequired && (
-                                          <Badge variant="destructive" className="ml-2 text-xs">Required</Badge>
-                                        )}
-                                      </label>
-                                      <p className="text-sm text-muted-foreground mt-1">
-                                        {task.description}
-                                      </p>
-                                      {task.oacReference && (
-                                        <div className="mt-2 flex items-center gap-2">
-                                          <Badge variant="outline" className="text-xs font-mono bg-primary/5 border-primary/20">
-                                            <FileCode className="h-3 w-3 mr-1" />
-                                            {task.oacReference}
-                                          </Badge>
-                                        </div>
+                                {module.tasks.map((task) => {
+                                  const taskDetail = getTaskDetail(task.id);
+                                  return (
+                                    <div
+                                      key={task.id}
+                                      className={cn(
+                                        "flex items-start gap-3 p-3 rounded-lg border transition-all cursor-pointer group",
+                                        isTaskCompleted(task.id) 
+                                          ? "bg-traffic-green/10 border-traffic-green/30" 
+                                          : "bg-muted/30 border-border hover:border-primary/30 hover:bg-muted/50"
                                       )}
-                                      {task.example && (
-                                        <div className="mt-2 p-2 bg-accent/50 rounded border border-accent">
-                                          <div className="flex items-center gap-1 text-xs font-medium text-accent-foreground mb-1">
-                                            <BookOpen className="h-3 w-3" />
-                                            Example
+                                      onClick={() => {
+                                        setSelectedTask(task);
+                                        setTaskDialogOpen(true);
+                                      }}
+                                    >
+                                      <Checkbox
+                                        id={task.id}
+                                        checked={isTaskCompleted(task.id)}
+                                        onCheckedChange={() => toggleTask(task.id)}
+                                        className="mt-0.5"
+                                        onClick={(e) => e.stopPropagation()}
+                                      />
+                                      <div className="flex-1 min-w-0">
+                                        <div className="flex items-start justify-between gap-2">
+                                          <label
+                                            className={cn(
+                                              "font-medium cursor-pointer block",
+                                              isTaskCompleted(task.id) && "line-through text-muted-foreground"
+                                            )}
+                                          >
+                                            {task.title}
+                                            {task.isRequired && (
+                                              <Badge variant="destructive" className="ml-2 text-xs">Required</Badge>
+                                            )}
+                                          </label>
+                                          {/* Assigned To Badge */}
+                                          {taskDetail?.assignedTo && (
+                                            <Badge variant="outline" className="text-xs flex items-center gap-1 shrink-0">
+                                              <User className="h-3 w-3" />
+                                              {taskDetail.assignedTo}
+                                            </Badge>
+                                          )}
+                                        </div>
+                                        <p className="text-sm text-muted-foreground mt-1">
+                                          {task.description}
+                                        </p>
+                                        {task.oacReference && (
+                                          <div className="mt-2 flex items-center gap-2">
+                                            <Badge variant="outline" className="text-xs font-mono bg-primary/5 border-primary/20">
+                                              <FileCode className="h-3 w-3 mr-1" />
+                                              {task.oacReference}
+                                            </Badge>
                                           </div>
-                                          <p className="text-xs text-muted-foreground italic">
-                                            "{task.example}"
-                                          </p>
-                                        </div>
-                                      )}
-                                      {task.tips && task.tips.length > 0 && (
-                                        <div className="mt-2 p-2 bg-primary/5 rounded border border-primary/10">
-                                          <div className="flex items-center gap-1 text-xs font-medium text-primary mb-1">
-                                            <Lightbulb className="h-3 w-3" />
-                                            Tips
+                                        )}
+                                        {task.example && (
+                                          <div className="mt-2 p-2 bg-accent/50 rounded border border-accent">
+                                            <div className="flex items-center gap-1 text-xs font-medium text-accent-foreground mb-1">
+                                              <BookOpen className="h-3 w-3" />
+                                              Example
+                                            </div>
+                                            <p className="text-xs text-muted-foreground italic">
+                                              "{task.example}"
+                                            </p>
                                           </div>
-                                          <ul className="text-xs text-muted-foreground space-y-0.5">
-                                            {task.tips.map((tip, i) => (
-                                              <li key={i}>• {tip}</li>
-                                            ))}
-                                          </ul>
-                                        </div>
-                                      )}
+                                        )}
+                                        {task.tips && task.tips.length > 0 && (
+                                          <div className="mt-2 p-2 bg-primary/5 rounded border border-primary/10">
+                                            <div className="flex items-center gap-1 text-xs font-medium text-primary mb-1">
+                                              <Lightbulb className="h-3 w-3" />
+                                              Tips
+                                            </div>
+                                            <ul className="text-xs text-muted-foreground space-y-0.5">
+                                              {task.tips.map((tip, i) => (
+                                                <li key={i}>• {tip}</li>
+                                              ))}
+                                            </ul>
+                                          </div>
+                                        )}
+                                        {/* Click hint */}
+                                        <p className="text-xs text-muted-foreground mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                          Click to assign staff, set dates, and add notes
+                                        </p>
+                                      </div>
                                     </div>
-                                  </div>
-                                ))}
+                                  );
+                                })}
                               </div>
                             </AccordionContent>
                           </AccordionItem>
@@ -684,6 +704,24 @@ export default function GamePlanPage() {
           </div>
         </div>
       </div>
+
+      {/* Task Assignment Dialog */}
+      <GamePlanTaskDialog
+        task={selectedTask}
+        detail={selectedTask ? getTaskDetail(selectedTask.id) : undefined}
+        isCompleted={selectedTask ? isTaskCompleted(selectedTask.id) : false}
+        open={taskDialogOpen}
+        onOpenChange={setTaskDialogOpen}
+        onUpdate={updateTaskDetail}
+        onToggleComplete={(taskId) => {
+          toggleTask(taskId);
+          if (!isTaskCompleted(taskId)) {
+            markTaskCompleted(taskId);
+          } else {
+            unmarkTaskCompleted(taskId);
+          }
+        }}
+      />
     </Layout>
   );
 }
