@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { Resend } from "https://esm.sh/resend@2.0.0";
+import { getNewDODDContentEmail } from "../_shared/email-templates.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -12,6 +14,12 @@ interface ScrapedContent {
   content: string;
   lastUpdated: string;
   category: string;
+}
+
+interface NewContentItem {
+  title: string;
+  category: string;
+  url: string;
 }
 
 const DODD_URLS = [
@@ -199,10 +207,22 @@ serve(async (req) => {
       await new Promise(resolve => setTimeout(resolve, 1000));
     }
 
+    // Track new content for notifications
+    const newContent: NewContentItem[] = [];
+
     // Store results in database
     if (results.length > 0) {
-      // First, check if dodd_content table exists and upsert data
       for (const content of results) {
+        // Check if this URL already exists
+        const { data: existing } = await supabase
+          .from("dodd_content")
+          .select("id, content")
+          .eq("url", content.url)
+          .single();
+
+        const isNew = !existing;
+        const hasChanged = existing && existing.content !== content.content;
+
         const { error } = await supabase
           .from("dodd_content")
           .upsert(
@@ -219,6 +239,54 @@ serve(async (req) => {
         if (error) {
           console.error(`Error storing content for ${content.url}:`, error);
           errors.push(`Storage error: ${content.title}`);
+        } else if (isNew || hasChanged) {
+          // Track this as new/updated content
+          newContent.push({
+            title: content.title,
+            category: content.category,
+            url: content.url,
+          });
+        }
+      }
+    }
+
+    // Send email notifications if there's new content
+    let emailsSent = 0;
+    if (newContent.length > 0) {
+      const resendApiKey = Deno.env.get("RESEND_API_KEY");
+      if (resendApiKey) {
+        const resend = new Resend(resendApiKey);
+
+        // Get users subscribed to DODD updates (notify_all = true)
+        const { data: subscribers } = await supabase
+          .from("dodd_subscriptions")
+          .select("user_id, email_notifications")
+          .eq("notify_all", true)
+          .eq("email_notifications", true);
+
+        if (subscribers && subscribers.length > 0) {
+          // Get user emails from auth
+          for (const subscriber of subscribers) {
+            try {
+              const { data: userData } = await supabase.auth.admin.getUserById(subscriber.user_id);
+              if (userData?.user?.email) {
+                const emailContent = getNewDODDContentEmail(
+                  userData.user.email.split("@")[0],
+                  newContent
+                );
+
+                await resend.emails.send({
+                  from: "DODD Updates <notifications@focuseddrivencompliance.com>",
+                  to: [userData.user.email],
+                  subject: emailContent.subject,
+                  html: emailContent.html,
+                });
+                emailsSent++;
+              }
+            } catch (emailError) {
+              console.error("Error sending notification email:", emailError);
+            }
+          }
         }
       }
     }
@@ -227,8 +295,10 @@ serve(async (req) => {
       JSON.stringify({
         success: true,
         scraped: results.length,
+        newContent: newContent.length,
+        emailsSent,
         errors: errors,
-        message: `Successfully scraped ${results.length} pages. ${errors.length} errors.`,
+        message: `Successfully scraped ${results.length} pages. ${newContent.length} new/updated items. ${emailsSent} notifications sent. ${errors.length} errors.`,
       }),
       {
         status: 200,

@@ -10,6 +10,7 @@ import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { CalendarExportTools } from "@/components/CalendarExportTools";
 import {
   Dialog,
   DialogContent,
@@ -106,6 +107,7 @@ export default function ComplianceCalendarPage() {
   const [showDemoGlow, setShowDemoGlow] = useState(false);
   const [urgentExpanded, setUrgentExpanded] = useState(true);
   const [upcomingExpanded, setUpcomingExpanded] = useState(true);
+  const [focusMode, setFocusMode] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -215,7 +217,17 @@ export default function ComplianceCalendarPage() {
     return "text-traffic-green bg-traffic-green/10 border-traffic-green";
   };
 
-  const allUpcomingEvents = [...displayEvents, ...displayIWillEvents].sort(
+  // Filter events based on focus mode (only show urgent when in focus mode)
+  const allUpcomingEvents = [...displayEvents, ...displayIWillEvents]
+    .filter((event) => {
+      if (!focusMode) return true;
+      const days = differenceInDays(parseISO(event.event_date), new Date());
+      return days <= 7;
+    })
+    .sort((a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime());
+
+  // Events for export (all upcoming, not filtered by focus mode)
+  const exportEvents = [...displayEvents, ...displayIWillEvents].sort(
     (a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime()
   );
 
@@ -282,7 +294,12 @@ export default function ComplianceCalendarPage() {
               Track deadlines, certifications, reviews, and I WILL commitments
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <CalendarExportTools 
+              events={exportEvents}
+              focusMode={focusMode}
+              onFocusModeChange={setFocusMode}
+            />
             <TextToSpeech 
               text={calendarGuideText}
               variant="button"
