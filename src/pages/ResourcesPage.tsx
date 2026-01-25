@@ -14,6 +14,7 @@ import { DODDTrainingCalendar } from "@/components/DODDTrainingCalendar";
 import { TrainingCompletionTracker } from "@/components/TrainingCompletionTracker";
 import CountyBoardsDirectory from "@/components/CountyBoardsDirectory";
 import { IframeLinkViewer } from "@/components/IframeLinkViewer";
+import { DSPToolkitResources } from "@/components/DSPToolkitResources";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { 
@@ -770,6 +771,10 @@ export default function ResourcesPage() {
                   </div>
                 </CardContent>
               </Card>
+              {/* DSP Toolkit Resources */}
+              <div className="mt-6">
+                <DSPToolkitResources />
+              </div>
             </TabsContent>
 
             {/* Checklists Tab */}

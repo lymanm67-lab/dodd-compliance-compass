@@ -23,7 +23,9 @@ import {
   LayoutDashboard,
   Scale,
   Bell,
-  ClipboardList
+  ClipboardList,
+  MapPin,
+  UserPlus
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { YouthProviderScenarios } from "./YouthProviderScenarios";
@@ -39,6 +41,8 @@ import { ProviderContractGenerator } from "./ProviderContractGenerator";
 import { LandlordPartnershipFinder } from "./LandlordPartnershipFinder";
 import { YouthSuccessStories } from "./YouthSuccessStories";
 import { YouthEligibilityChecker } from "./YouthEligibilityChecker";
+import { YouthHousingCountyMap } from "./YouthHousingCountyMap";
+import { YouthReferralTracker } from "./YouthReferralTracker";
 
 const YOUTH_PROGRAMS = [
   {
@@ -301,6 +305,8 @@ export function YouthHousingProviders() {
       <Tabs defaultValue="dashboard" className="space-y-6">
         <TabsList className="flex flex-wrap gap-1 h-auto p-1">
           <TabsTrigger value="dashboard" className="gap-1"><LayoutDashboard className="h-3 w-3" />Dashboard</TabsTrigger>
+          <TabsTrigger value="map" className="gap-1"><MapPin className="h-3 w-3" />Map</TabsTrigger>
+          <TabsTrigger value="referrals" className="gap-1"><UserPlus className="h-3 w-3" />Referrals</TabsTrigger>
           <TabsTrigger value="eligibility" className="gap-1"><Target className="h-3 w-3" />Eligibility</TabsTrigger>
           <TabsTrigger value="programs">Programs</TabsTrigger>
           <TabsTrigger value="comparison" className="gap-1"><Scale className="h-3 w-3" />Compare</TabsTrigger>
@@ -316,6 +322,16 @@ export function YouthHousingProviders() {
         {/* Dashboard Tab */}
         <TabsContent value="dashboard" className="space-y-6">
           <YouthProviderDashboard />
+        </TabsContent>
+
+        {/* Map Tab */}
+        <TabsContent value="map" className="space-y-6">
+          <YouthHousingCountyMap />
+        </TabsContent>
+
+        {/* Referrals Tab */}
+        <TabsContent value="referrals" className="space-y-6">
+          <YouthReferralTracker />
         </TabsContent>
 
         {/* Eligibility Checker Tab */}
