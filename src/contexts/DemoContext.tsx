@@ -734,17 +734,22 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("demo-mode", isDemoMode.toString());
   }, [isDemoMode]);
 
-  // Auto-disable demo mode when user authenticates
+  // Auto-disable demo mode when user SIGNS IN (not when already signed in)
+  // Only trigger on the actual SIGNED_IN event, not on initial page load
   useEffect(() => {
+    let initialLoad = true;
+    
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session?.user && isDemoMode) {
-        // User just signed in - disable demo mode and switch to live data
+      // Only disable demo mode if user explicitly signs in while demo mode is active
+      // Skip on initial page load to allow authenticated users to use demo mode
+      if (event === "SIGNED_IN" && session?.user && isDemoMode && !initialLoad) {
         clearDemoData();
         setIsDemoMode(false);
         toast.success("Welcome! Switched to your live data.", {
           description: "Your demo data has been cleared."
         });
       }
+      initialLoad = false;
     });
 
     return () => subscription.unsubscribe();
