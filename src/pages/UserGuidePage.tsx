@@ -39,16 +39,13 @@ import { DemoQuickTour, StartQuickTourButton } from "@/components/DemoQuickTour"
 import { StartDemoTourButton } from "@/components/DemoTourGuide";
 import { useDemo } from "@/contexts/DemoContext";
 
-// Import mockup images
+// Import hero images
 import commandDashboardHero from "@/assets/guide/command-dashboard-hero.png";
-import snapshotMockup from "@/assets/guide/snapshot-mockup.png";
-import siteprepMockup from "@/assets/guide/siteprep-mockup.png";
-import trainingMockup from "@/assets/guide/training-mockup.png";
-import certificationMockup from "@/assets/guide/certification-mockup.png";
-import calendarMockup from "@/assets/guide/calendar-mockup.png";
-
-// Import actual screenshots
 import snapshotScreenshot from "@/assets/guide/snapshot-screenshot.png";
+import siteprepHero from "@/assets/guide/siteprep-hero.png";
+import trainingHero from "@/assets/guide/training-hero.png";
+import certificationHero from "@/assets/guide/certification-hero.png";
+import calendarHero from "@/assets/guide/calendar-hero.png";
 
 // Animation variants
 const containerVariants = {
@@ -148,7 +145,7 @@ const guideSections: GuideSection[] = [
     title: "Site Prep Checklist",
     description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
     icon: <CheckSquare className="h-6 w-6" />,
-    image: siteprepMockup,
+    image: siteprepHero,
     link: "/site-prep",
     videoId: "L8UzD6vmgpY",
     videoTitle: "The Surprising Truth About Recordkeeping",
@@ -170,7 +167,7 @@ const guideSections: GuideSection[] = [
     title: "Training Video Library",
     description: "Watch required and recommended training videos for DODD compliance.",
     icon: <GraduationCap className="h-6 w-6" />,
-    image: trainingMockup,
+    image: trainingHero,
     link: "/videos",
     videoId: "EMdua1YGqxw",
     videoTitle: "Unlock the Secrets of DODD Service Planning",
@@ -192,7 +189,7 @@ const guideSections: GuideSection[] = [
     title: "Certification Tracker",
     description: "Manage staff certifications, track expiration dates, and ensure continuous compliance.",
     icon: <Award className="h-6 w-6" />,
-    image: certificationMockup,
+    image: certificationHero,
     link: "/certifications",
     videoId: "L9rRrv-Whog",
     videoTitle: "Breaking Down DODD Personnel & Policy Rules",
@@ -214,7 +211,7 @@ const guideSections: GuideSection[] = [
     title: "Compliance Calendar",
     description: "Track deadlines, certifications, reviews, and I WILL commitments all in one place.",
     icon: <Calendar className="h-6 w-6" />,
-    image: calendarMockup,
+    image: calendarHero,
     link: "/calendar",
     videoId: "Aem61nyWcJc",
     videoTitle: "Discover the Hidden Loopholes in DODD Personal Funds",
@@ -629,13 +626,24 @@ export default function UserGuidePage() {
     { question: "How does the Site Prep Checklist work?", answer: "The Site Prep Checklist guides you through preparing for regulatory inspections. Click items to mark them complete and track your overall progress." },
   ];
 
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Also expand the section
+      if (!expandedSections.includes(sectionId)) {
+        setExpandedSections(prev => [...prev, sectionId]);
+      }
+    }
+  };
+
   return (
     <Layout>
       <PageSEOConfig page="userGuide" />
       <FAQSchema faqs={userGuideFAQs} />
       <div className="container max-w-6xl mx-auto py-8 px-4">
         {/* Simplified Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6">
           <h1 className="text-3xl md:text-4xl font-bold mb-3">
             User Guide
           </h1>
@@ -643,6 +651,37 @@ export default function UserGuidePage() {
             Step-by-step guidance for all features. Click any section to learn more.
           </p>
         </div>
+
+        {/* Table of Contents Navigation */}
+        <Card className="mb-6 border-2 border-dashed border-muted-foreground/20">
+          <CardHeader className="py-3 pb-2">
+            <div className="flex items-center gap-2">
+              <BookOpen className="h-4 w-4 text-primary" />
+              <CardTitle className="text-sm font-medium">Quick Navigation</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent className="pt-0 pb-3">
+            <div className="flex flex-wrap gap-2">
+              {guideSections.map((section, index) => {
+                const colorTheme = sectionColors[index % sectionColors.length];
+                return (
+                  <Button
+                    key={section.id}
+                    variant="outline"
+                    size="sm"
+                    onClick={() => scrollToSection(section.id)}
+                    className={`gap-1.5 text-xs hover:scale-105 transition-transform ${colorTheme.border}`}
+                  >
+                    <span className={`w-5 h-5 rounded flex items-center justify-center ${colorTheme.icon} text-white text-[10px]`}>
+                      {index + 1}
+                    </span>
+                    {section.title}
+                  </Button>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Compact Demo Tour CTA */}
         <Card className="mb-6 border border-primary/30 bg-primary/5">
@@ -721,9 +760,9 @@ export default function UserGuidePage() {
           {guideSections.map((section, index) => {
             const colorTheme = sectionColors[index % sectionColors.length];
             return (
-              <motion.div key={section.id} variants={itemVariants}>
+              <motion.div key={section.id} id={section.id} variants={itemVariants}>
                 <Card 
-                  className={`overflow-hidden border ${colorTheme.border} transition-all duration-200 hover:shadow-md`}
+                  className={`overflow-hidden border ${colorTheme.border} transition-all duration-200 hover:shadow-md scroll-mt-24`}
                 >
                 <CardHeader 
                   className="cursor-pointer hover:bg-muted/30 transition-colors py-4"
