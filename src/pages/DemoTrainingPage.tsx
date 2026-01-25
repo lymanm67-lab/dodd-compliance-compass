@@ -88,12 +88,14 @@ export default function DemoTrainingPage() {
       description: "Score new programs against DODD compliance",
       icon: Lightbulb,
       route: "/evaluate",
+      demoCount: demoData.ideaEvaluations.length,
     },
     {
       title: "Document Vault",
       description: "Store and organize compliance documents",
       icon: FileText,
       route: "/documents",
+      demoCount: demoData.documents.length,
     },
   ];
 
