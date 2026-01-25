@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Download, FileText, Target, Wrench, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
@@ -9,11 +8,7 @@ interface POCTemplatePDFProps {
 }
 
 export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
-  const printRef = useRef<HTMLDivElement>(null);
-
   const handlePrint = () => {
-    const printContent = printRef.current;
-    if (!printContent) return;
 
     const htmlContent = `
       <!DOCTYPE html>
