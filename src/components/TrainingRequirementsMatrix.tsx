@@ -47,9 +47,10 @@ import { cn } from "@/lib/utils";
 
 interface Props {
   onGenerateReport?: () => void;
+  refreshKey?: number;
 }
 
-export function TrainingRequirementsMatrix({ onGenerateReport }: Props) {
+export function TrainingRequirementsMatrix({ onGenerateReport, refreshKey }: Props) {
   const { loading, matrixData, trainingTypes, positionRequirements, getHighRiskGaps, refreshData } = useTrainingRequirements();
   const [selectedPosition, setSelectedPosition] = useState<string>("all");
   const [viewMode, setViewMode] = useState<"matrix" | "gaps" | "requirements">("matrix");
