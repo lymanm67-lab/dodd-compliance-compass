@@ -20,6 +20,7 @@ import { TextToSpeech } from "@/components/TextToSpeech";
 import { GamePlanTaskDialog } from "@/components/GamePlanTaskDialog";
 import { GamePlanPDFExport } from "@/components/GamePlanPDFExport";
 import { GamePlanProgressReport } from "@/components/GamePlanProgressReport";
+import { AuditBinderChecklist } from "@/components/AuditBinderChecklist";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoGamePlanProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
 import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule, GamePlanTask } from "@/data/gamePlanContent";
@@ -396,6 +397,11 @@ export default function GamePlanPage() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Audit Binder Checklist */}
+          <div className="mb-6">
+            <AuditBinderChecklist />
+          </div>
 
           {/* View Toggle */}
           <div className="flex items-center justify-between mb-4">

@@ -1,0 +1,562 @@
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Progress } from "@/components/ui/progress";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TextToSpeech } from "@/components/TextToSpeech";
+import { 
+  FolderOpen, 
+  FileText, 
+  Building2, 
+  BookOpen, 
+  Users, 
+  ClipboardList, 
+  AlertTriangle, 
+  Scale, 
+  UserCheck, 
+  GraduationCap, 
+  DollarSign, 
+  Shield, 
+  History, 
+  MessageSquare,
+  CheckCircle2,
+  Lightbulb,
+  AlertCircle,
+  RotateCcw,
+  Download
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface BinderTab {
+  id: string;
+  number: number;
+  title: string;
+  description: string;
+  icon: React.ElementType;
+  items: string[];
+  tip?: string;
+  warning?: string;
+}
+
+const binderTabs: BinderTab[] = [
+  {
+    id: "audit-notice",
+    number: 1,
+    title: "Audit Notice and Scope",
+    description: "Documents typically received from DODD or the County Board before the audit",
+    icon: FileText,
+    items: [
+      "Audit notification letter or email",
+      "Scope of review document",
+      "Review schedule and timelines",
+      "List of rules being reviewed",
+      "Auditor contact information"
+    ],
+    tip: "Highlight review dates and deadlines"
+  },
+  {
+    id: "agency-profile",
+    number: 2,
+    title: "Agency Profile and Licensing",
+    description: "Documents reviewers expect immediately",
+    icon: Building2,
+    items: [
+      "Current DODD Provider Certification",
+      "Provider Agreement (fully executed)",
+      "Agency organizational chart",
+      "Agency contact list",
+      "Service locations list",
+      "Current service offerings"
+    ],
+    tip: "Make sure names, addresses, and services match what is on file with DODD"
+  },
+  {
+    id: "policies",
+    number: 3,
+    title: "Policies and Procedures",
+    description: "Only include policies relevant to the audit scope",
+    icon: BookOpen,
+    items: [
+      "Policy index or table of contents",
+      "Policies aligned to reviewed rules",
+      "Policy approval dates",
+      "Evidence of annual review",
+      "Policy acknowledgement forms"
+    ],
+    warning: "Common citations come from outdated or unsigned policies"
+  },
+  {
+    id: "individual-files",
+    number: 4,
+    title: "Individual Files (Sampled Individuals)",
+    description: "Use the exact individuals listed in the audit sample",
+    icon: Users,
+    items: [
+      "Demographics sheet",
+      "Current ISP",
+      "ISP signatures and dates",
+      "Service documentation aligned to ISP",
+      "Rights forms",
+      "Incident history if applicable"
+    ],
+    tip: "Use dividers for each individual"
+  },
+  {
+    id: "isp-development",
+    number: 5,
+    title: "ISP Development and Implementation",
+    description: "Often reviewed separately from the individual file",
+    icon: ClipboardList,
+    items: [
+      "ISP development process description",
+      "Evidence of participation",
+      "Documentation showing services match ISP goals",
+      "Staff awareness of ISP requirements"
+    ],
+    tip: "Reviewers look for consistency, not perfection"
+  },
+  {
+    id: "incidents",
+    number: 6,
+    title: "Incident, MUI, and UI Documentation",
+    description: "One of the most cited areas",
+    icon: AlertTriangle,
+    items: [
+      "Incident log",
+      "MUI and UI reports",
+      "Timelines showing when incidents were reported",
+      "Follow up documentation",
+      "Corrective actions"
+    ],
+    tip: "Ensure narratives are objective and consistent"
+  },
+  {
+    id: "rights",
+    number: 7,
+    title: "Rights and Due Process",
+    description: "High risk area",
+    icon: Scale,
+    items: [
+      "Rights restriction assessments",
+      "Approved restrictions",
+      "Due process documentation",
+      "Monitoring records",
+      "Review dates"
+    ],
+    warning: "If a restriction exists, documentation must fully support it"
+  },
+  {
+    id: "staffing",
+    number: 8,
+    title: "Staffing and Human Resources",
+    description: "Usually sampled by role or employee list",
+    icon: UserCheck,
+    items: [
+      "Staff roster",
+      "Background check documentation",
+      "Training records",
+      "Credentials and certifications",
+      "Orientation documentation"
+    ],
+    tip: "Organize by employee name, not by document type"
+  },
+  {
+    id: "training",
+    number: 9,
+    title: "Training and Competency",
+    description: "Training must be documented, not assumed",
+    icon: GraduationCap,
+    items: [
+      "Training matrix",
+      "Required training completion records",
+      "Sign in sheets or certificates",
+      "Ongoing training documentation",
+      "Competency evaluations"
+    ],
+    warning: "Missing dates and signatures are common findings"
+  },
+  {
+    id: "billing",
+    number: 10,
+    title: "Billing and Service Delivery",
+    description: "Not all audits include billing, but be ready",
+    icon: DollarSign,
+    items: [
+      "Billing policies",
+      "Service logs",
+      "Alignment between billing and documentation",
+      "Internal checks or audits",
+      "Corrective actions if errors were found"
+    ],
+    tip: "Revenue protection depends on documentation alignment"
+  },
+  {
+    id: "quality",
+    number: 11,
+    title: "Quality Assurance and Oversight",
+    description: "Shows leadership involvement",
+    icon: Shield,
+    items: [
+      "Internal monitoring tools",
+      "Quality assurance reviews",
+      "Corrective action plans",
+      "Follow up documentation",
+      "Continuous improvement efforts"
+    ],
+    tip: "This tab demonstrates control and awareness"
+  },
+  {
+    id: "previous-findings",
+    number: 12,
+    title: "Previous Findings and Corrections",
+    description: "Reviewers will look for patterns",
+    icon: History,
+    items: [
+      "Prior audit reports",
+      "Plans of correction",
+      "Evidence of implementation",
+      "Monitoring of corrective actions"
+    ],
+    tip: "Show lessons learned, not defensiveness"
+  },
+  {
+    id: "attestations",
+    number: 13,
+    title: "Attestations and Explanations",
+    description: "Use this section to prevent assumptions",
+    icon: MessageSquare,
+    items: [
+      "Written explanations for missing documents",
+      "Attestation statements if applicable",
+      "Supporting evidence",
+      "Leadership sign off"
+    ],
+    warning: "Silence creates risk. Explanation creates context."
+  }
+];
+
+const finalChecks = [
+  "All documents are current",
+  "All samples match audit request",
+  "No conflicting dates",
+  "No blank sections without explanation",
+  "Binder mirrors the audit tool order"
+];
+
+const howToUseItems = [
+  "One master binder (or digital folder) per audit",
+  "Clearly labeled tabs",
+  "Documents in the order listed",
+  "No loose papers",
+  "Everything dated, signed, and current",
+  "If a document does not exist, include a written explanation instead of leaving the section empty"
+];
+
+export function AuditBinderChecklist() {
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+  const [activeTab, setActiveTab] = useState("overview");
+
+  // Load saved progress
+  useEffect(() => {
+    const saved = localStorage.getItem("auditBinderProgress");
+    if (saved) {
+      setCheckedItems(JSON.parse(saved));
+    }
+  }, []);
+
+  // Save progress
+  useEffect(() => {
+    localStorage.setItem("auditBinderProgress", JSON.stringify(checkedItems));
+  }, [checkedItems]);
+
+  const toggleItem = (tabId: string, itemIndex: number) => {
+    const key = `${tabId}-${itemIndex}`;
+    setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleFinalCheck = (index: number) => {
+    const key = `final-${index}`;
+    setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const getTabProgress = (tabId: string, itemCount: number) => {
+    let completed = 0;
+    for (let i = 0; i < itemCount; i++) {
+      if (checkedItems[`${tabId}-${i}`]) completed++;
+    }
+    return Math.round((completed / itemCount) * 100);
+  };
+
+  const getTotalProgress = () => {
+    const totalItems = binderTabs.reduce((sum, tab) => sum + tab.items.length, 0) + finalChecks.length;
+    const completedItems = Object.values(checkedItems).filter(Boolean).length;
+    return Math.round((completedItems / totalItems) * 100);
+  };
+
+  const resetProgress = () => {
+    setCheckedItems({});
+    localStorage.removeItem("auditBinderProgress");
+  };
+
+  const getTTSContent = () => {
+    let content = "DODD Audit Binder Setup Checklist. 90 Day Review Preparation Guide. ";
+    content += "How to use this binder: One master binder or digital folder per audit. Clearly labeled tabs. Documents in the order listed. No loose papers. Everything dated, signed, and current. If a document does not exist, include a written explanation instead of leaving the section empty. ";
+    
+    binderTabs.forEach(tab => {
+      content += `Tab ${tab.number}: ${tab.title}. ${tab.description}. Items needed: ${tab.items.join(". ")}. `;
+      if (tab.tip) content += `Tip: ${tab.tip}. `;
+      if (tab.warning) content += `Warning: ${tab.warning}. `;
+    });
+
+    content += "Final Pre-Audit Check: " + finalChecks.join(". ") + ". ";
+    content += "Key Reminder: Audits are not about perfection. They are about evidence, consistency, and oversight.";
+    
+    return content;
+  };
+
+  return (
+    <Card className="border-primary/20">
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-primary/10">
+              <FolderOpen className="h-6 w-6 text-primary" />
+            </div>
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                DODD Audit Binder Setup Checklist
+                <Badge variant="secondary">90-Day Prep</Badge>
+              </CardTitle>
+              <CardDescription>Complete guide to organizing your audit documentation</CardDescription>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <TextToSpeech text={getTTSContent()} variant="icon" />
+            <Button variant="ghost" size="sm" onClick={resetProgress} className="gap-1 text-muted-foreground">
+              <RotateCcw className="h-4 w-4" />
+              Reset
+            </Button>
+          </div>
+        </div>
+        
+        {/* Overall Progress */}
+        <div className="mt-4 p-4 bg-muted/50 rounded-lg">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-sm font-medium">Overall Binder Completion</span>
+            <span className="text-2xl font-bold text-primary">{getTotalProgress()}%</span>
+          </div>
+          <Progress value={getTotalProgress()} className="h-3" />
+        </div>
+      </CardHeader>
+
+      <CardContent>
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList className="w-full flex-wrap h-auto gap-1 p-1 mb-4">
+            <TabsTrigger value="overview" className="flex-1 min-w-[100px]">Overview</TabsTrigger>
+            <TabsTrigger value="tabs" className="flex-1 min-w-[100px]">13 Tabs</TabsTrigger>
+            <TabsTrigger value="final" className="flex-1 min-w-[100px]">Final Check</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="overview" className="space-y-4">
+            {/* How to Use */}
+            <Card className="bg-primary/5 border-primary/20">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Lightbulb className="h-5 w-5 text-primary" />
+                  How to Use This Binder
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2">
+                  {howToUseItems.map((item, index) => (
+                    <li key={index} className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+
+            {/* Tab Overview Grid */}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {binderTabs.map((tab) => {
+                const Icon = tab.icon;
+                const progress = getTabProgress(tab.id, tab.items.length);
+                return (
+                  <div
+                    key={tab.id}
+                    onClick={() => setActiveTab("tabs")}
+                    className={cn(
+                      "p-3 rounded-lg border cursor-pointer transition-all hover:border-primary/50",
+                      progress === 100 ? "bg-green-500/5 border-green-500/30" : "bg-background"
+                    )}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={cn(
+                        "p-2 rounded-lg",
+                        progress === 100 ? "bg-green-500/10" : "bg-muted"
+                      )}>
+                        <Icon className={cn(
+                          "h-4 w-4",
+                          progress === 100 ? "text-green-600" : "text-muted-foreground"
+                        )} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="text-xs shrink-0">Tab {tab.number}</Badge>
+                          <span className="text-sm font-medium truncate">{tab.title}</span>
+                        </div>
+                        <div className="flex items-center gap-2 mt-1">
+                          <Progress value={progress} className="h-1.5 flex-1" />
+                          <span className="text-xs text-muted-foreground">{progress}%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Key Reminder */}
+            <Card className="bg-accent/50 border-accent">
+              <CardContent className="py-4">
+                <p className="text-sm font-medium text-center">
+                  <strong>Key Reminder:</strong> Audits are not about perfection. They are about <em>evidence</em>, <em>consistency</em>, and <em>oversight</em>.
+                </p>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="tabs">
+            <Accordion type="single" collapsible className="w-full space-y-2">
+              {binderTabs.map((tab) => {
+                const Icon = tab.icon;
+                const progress = getTabProgress(tab.id, tab.items.length);
+                return (
+                  <AccordionItem 
+                    key={tab.id} 
+                    value={tab.id}
+                    className={cn(
+                      "border rounded-lg px-4",
+                      progress === 100 ? "bg-green-500/5 border-green-500/30" : ""
+                    )}
+                  >
+                    <AccordionTrigger className="hover:no-underline">
+                      <div className="flex items-center gap-3 flex-1">
+                        <Badge variant={progress === 100 ? "default" : "outline"} className={cn(
+                          "shrink-0",
+                          progress === 100 && "bg-green-600"
+                        )}>
+                          Tab {tab.number}
+                        </Badge>
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span className="font-medium text-left">{tab.title}</span>
+                        <span className="ml-auto text-sm text-muted-foreground mr-2">
+                          {progress}%
+                        </span>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="pt-2 pb-4">
+                      <p className="text-sm text-muted-foreground mb-4">{tab.description}</p>
+                      
+                      <div className="space-y-2">
+                        {tab.items.map((item, index) => {
+                          const isChecked = checkedItems[`${tab.id}-${index}`] || false;
+                          return (
+                            <div
+                              key={index}
+                              onClick={() => toggleItem(tab.id, index)}
+                              className={cn(
+                                "flex items-center gap-3 p-2 rounded-lg border cursor-pointer transition-all",
+                                isChecked ? "bg-green-500/5 border-green-500/30" : "bg-background hover:bg-muted/50"
+                              )}
+                            >
+                              <Checkbox checked={isChecked} onCheckedChange={() => toggleItem(tab.id, index)} />
+                              <span className={cn("text-sm", isChecked && "line-through text-muted-foreground")}>
+                                {item}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {tab.tip && (
+                        <div className="mt-4 p-3 bg-primary/5 rounded-lg border border-primary/20">
+                          <div className="flex items-center gap-2">
+                            <Lightbulb className="h-4 w-4 text-primary shrink-0" />
+                            <p className="text-sm"><strong>Tip:</strong> {tab.tip}</p>
+                          </div>
+                        </div>
+                      )}
+
+                      {tab.warning && (
+                        <div className="mt-4 p-3 bg-destructive/5 rounded-lg border border-destructive/20">
+                          <div className="flex items-center gap-2">
+                            <AlertCircle className="h-4 w-4 text-destructive shrink-0" />
+                            <p className="text-sm text-destructive"><strong>Warning:</strong> {tab.warning}</p>
+                          </div>
+                        </div>
+                      )}
+                    </AccordionContent>
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
+          </TabsContent>
+
+          <TabsContent value="final" className="space-y-4">
+            <Card className="border-amber-500/30 bg-amber-500/5">
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-amber-600" />
+                  Final Pre-Audit Check
+                </CardTitle>
+                <CardDescription>Before submitting or presenting the binder</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {finalChecks.map((check, index) => {
+                  const isChecked = checkedItems[`final-${index}`] || false;
+                  return (
+                    <div
+                      key={index}
+                      onClick={() => toggleFinalCheck(index)}
+                      className={cn(
+                        "flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all",
+                        isChecked ? "bg-green-500/10 border-green-500/30" : "bg-background hover:bg-muted/50"
+                      )}
+                    >
+                      <Checkbox checked={isChecked} onCheckedChange={() => toggleFinalCheck(index)} />
+                      <span className={cn("text-sm font-medium", isChecked && "line-through text-muted-foreground")}>
+                        {check}
+                      </span>
+                    </div>
+                  );
+                })}
+              </CardContent>
+            </Card>
+
+            {/* Key Reminder */}
+            <Card className="bg-primary/5 border-primary/20">
+              <CardContent className="py-6 text-center">
+                <p className="text-lg font-medium mb-2">Key Reminder for Providers</p>
+                <p className="text-muted-foreground">
+                  Audits are not about perfection. They are about <strong>evidence</strong>, <strong>consistency</strong>, and <strong>oversight</strong>.
+                </p>
+                <p className="text-sm text-muted-foreground mt-4">
+                  For more details, contact Focused Driven Compliance at{" "}
+                  <a href="https://www.focuseddrivencompliance.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    www.focuseddrivencompliance.com
+                  </a>
+                </p>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </CardContent>
+    </Card>
+  );
+}
