@@ -24,10 +24,17 @@ import {
   Info,
   ExternalLink,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  UserCircle,
+  Target,
+  Lightbulb,
+  RefreshCw
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { toast } from "sonner";
 
 interface WaiverService {
   name: string;
@@ -38,7 +45,98 @@ interface WaiverService {
   description?: string;
 }
 
-// Comprehensive waiver comparison data
+// Demo individual scenarios for waiver comparison
+interface DemoIndividual {
+  id: string;
+  name: string;
+  age: number;
+  situation: string;
+  supportNeeds: "high" | "moderate" | "low";
+  livingArrangement: string;
+  primaryGoals: string[];
+  recommendedWaiver: string;
+  reasoning: string;
+  monthlyBudgetNeeded: string;
+  keyServices: string[];
+}
+
+const DEMO_INDIVIDUALS: DemoIndividual[] = [
+  {
+    id: "demo-1",
+    name: "Marcus T.",
+    age: 28,
+    situation: "Lives in a group home with 24-hour support needs. Requires assistance with all ADLs and has behavioral support needs.",
+    supportNeeds: "high",
+    livingArrangement: "24-hour residential",
+    primaryGoals: ["Maintain community integration", "Develop vocational skills", "Behavioral support"],
+    recommendedWaiver: "io",
+    reasoning: "Marcus needs 24-hour residential services which are only available under IO. His significant support needs and behavioral requirements make the unlimited budget essential.",
+    monthlyBudgetNeeded: "$8,500+",
+    keyServices: ["Residential Services (24hr)", "Behavior Support", "Vocational Habilitation", "Community Integration"],
+  },
+  {
+    id: "demo-2",
+    name: "Jennifer L.",
+    age: 34,
+    situation: "Lives with her mother and attends day program 3 days/week. Needs help with medication management and transportation.",
+    supportNeeds: "moderate",
+    livingArrangement: "Family home",
+    primaryGoals: ["Maintain day program", "Respite for mother", "Community activities"],
+    recommendedWaiver: "levelOne",
+    reasoning: "Jennifer's needs fit well within the $10,000 annual cap. She doesn't need 24-hour support, and Level One provides all the services she uses while offering simpler administration.",
+    monthlyBudgetNeeded: "$600-800",
+    keyServices: ["Adult Day Support", "Homemaker/Personal Care", "Non-Medical Transportation", "Residential Respite"],
+  },
+  {
+    id: "demo-3",
+    name: "David R.",
+    age: 42,
+    situation: "Lives independently in his own apartment. Works part-time and manages most of his daily life. Wants to hire his own support staff.",
+    supportNeeds: "moderate",
+    livingArrangement: "Independent apartment",
+    primaryGoals: ["Self-direction", "Employment support", "Choose own staff"],
+    recommendedWaiver: "self",
+    reasoning: "David values autonomy and wants to hire and manage his own staff. SELF Waiver gives him maximum control over his budget and service delivery while providing the support he needs.",
+    monthlyBudgetNeeded: "$1,200-1,500",
+    keyServices: ["Participant-Directed Services", "Integrated Employment", "Remote Support", "Career Planning"],
+  },
+  {
+    id: "demo-4",
+    name: "Sarah M.",
+    age: 25,
+    situation: "Recently graduated from transition program. Lives with roommates and works at a local store. Needs help with budgeting and occasional support.",
+    supportNeeds: "low",
+    livingArrangement: "Shared apartment with roommates",
+    primaryGoals: ["Financial independence", "Job advancement", "Build life skills"],
+    recommendedWaiver: "selfEmpowered",
+    reasoning: "Sarah has lower support needs and doesn't require ICF level of care. Self-Empowered Life Funding's $5,000 cap covers her needs, and she benefits from the money management service.",
+    monthlyBudgetNeeded: "$300-400",
+    keyServices: ["Money Management", "Career Planning", "Community Integration", "Remote Support"],
+  },
+  {
+    id: "demo-5",
+    name: "Michael & Family",
+    age: 19,
+    situation: "Recent high school graduate with autism. Parents are exploring options for day services and future planning. Currently living at home with minimal outside support.",
+    supportNeeds: "moderate",
+    livingArrangement: "Family home (transitioning)",
+    primaryGoals: ["Transition planning", "Employment exploration", "Build independence"],
+    recommendedWaiver: "levelOne",
+    reasoning: "Starting with Level One allows the family to access needed services while Michael develops skills. If needs increase, they can transition to IO later. The $10K cap is sufficient for current goals.",
+    monthlyBudgetNeeded: "$500-700",
+    keyServices: ["Career Planning", "Vocational Habilitation", "Community Integration", "Adaptive Equipment"],
+  },
+];
+
+// Scenario categories for filtering
+const DEMO_SCENARIO_CATEGORIES = [
+  { id: "all", label: "All Scenarios", icon: Users },
+  { id: "high", label: "High Support", icon: Home },
+  { id: "moderate", label: "Moderate Support", icon: Heart },
+  { id: "low", label: "Lower Support", icon: Target },
+];
+
+
 const WAIVER_SERVICES: WaiverService[] = [
   { name: "Homemaker/Personal Care", io: true, levelOne: true, self: true, selfEmpowered: true },
   { name: "Adult Day Support", io: true, levelOne: true, self: true, selfEmpowered: false },
@@ -185,8 +283,11 @@ const SERVICE_CATEGORIES = [
 ];
 
 export default function WaiverComparisonPage() {
+  const { isDemoMode } = useDemo();
   const [selectedWaivers, setSelectedWaivers] = useState<string[]>(["io", "levelOne"]);
   const [showOnlyDifferences, setShowOnlyDifferences] = useState(false);
+  const [scenarioFilter, setScenarioFilter] = useState<string>("all");
+  const [selectedScenario, setSelectedScenario] = useState<DemoIndividual | null>(null);
 
   const toggleWaiver = (waiverId: string) => {
     if (selectedWaivers.includes(waiverId)) {
@@ -200,7 +301,7 @@ export default function WaiverComparisonPage() {
 
   const renderAvailability = (value: boolean | "limited") => {
     if (value === true) {
-      return <CheckCircle2 className="h-5 w-5 text-green-500" />;
+      return <CheckCircle2 className="h-5 w-5 text-[hsl(var(--traffic-green))]" />;
     } else if (value === "limited") {
       return <Badge variant="outline" className="text-xs">Limited</Badge>;
     } else {
@@ -220,6 +321,36 @@ export default function WaiverComparisonPage() {
       })
     : WAIVER_SERVICES;
 
+  const filteredScenarios = scenarioFilter === "all" 
+    ? DEMO_INDIVIDUALS 
+    : DEMO_INDIVIDUALS.filter(ind => ind.supportNeeds === scenarioFilter);
+
+  const getWaiverDetails = (waiverId: string) => {
+    return WAIVER_DETAILS.find(w => w.id === waiverId);
+  };
+
+  const getSupportNeedsBadge = (level: "high" | "moderate" | "low") => {
+    switch (level) {
+      case "high":
+        return <Badge className="bg-[hsl(var(--traffic-red))] text-white">High Support</Badge>;
+      case "moderate":
+        return <Badge className="bg-[hsl(var(--traffic-yellow))] text-white">Moderate Support</Badge>;
+      case "low":
+        return <Badge className="bg-[hsl(var(--traffic-green))] text-white">Lower Support</Badge>;
+    }
+  };
+
+  const handleSelectScenario = (individual: DemoIndividual) => {
+    setSelectedScenario(individual);
+    // Also select the recommended waiver to highlight it
+    if (!selectedWaivers.includes(individual.recommendedWaiver)) {
+      setSelectedWaivers([individual.recommendedWaiver, ...selectedWaivers.filter(w => w !== individual.recommendedWaiver)]);
+    }
+    toast.success(`Viewing scenario: ${individual.name}`, {
+      description: `Recommended waiver: ${getWaiverDetails(individual.recommendedWaiver)?.name}`,
+    });
+  };
+
   return (
     <Layout>
       <SEOHead
@@ -230,14 +361,17 @@ export default function WaiverComparisonPage() {
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="p-3 rounded-xl bg-primary/10">
-              <FileText className="h-8 w-8 text-primary" />
+          <div className="flex items-center justify-between flex-wrap gap-4 mb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-xl bg-primary/10">
+                <FileText className="h-8 w-8 text-primary" />
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold">Waiver Comparison Tool</h1>
+                <p className="text-muted-foreground">Compare Ohio DD Waivers side-by-side</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-3xl font-bold">Waiver Comparison Tool</h1>
-              <p className="text-muted-foreground">Compare Ohio DD Waivers side-by-side</p>
-            </div>
+            {isDemoMode && <DemoDataBadge />}
           </div>
           
           <Alert>
@@ -247,16 +381,233 @@ export default function WaiverComparisonPage() {
               Ohio offers four main Home and Community-Based Services (HCBS) waivers for individuals 
               with developmental disabilities. Each waiver has different eligibility requirements, 
               services, and budget limits.
+              {isDemoMode && (
+                <span className="block mt-2 text-primary font-medium">
+                  💡 Demo Mode: Explore real-world scenarios to see which waiver fits different situations.
+                </span>
+              )}
             </AlertDescription>
           </Alert>
         </div>
 
-        <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3 lg:w-auto lg:inline-grid">
+        <Tabs defaultValue={isDemoMode ? "scenarios" : "overview"} className="space-y-6">
+          <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
+            {isDemoMode && (
+              <TabsTrigger value="scenarios" className="gap-1">
+                <Lightbulb className="h-4 w-4" />
+                Scenarios
+              </TabsTrigger>
+            )}
             <TabsTrigger value="overview">Waiver Overview</TabsTrigger>
             <TabsTrigger value="services">Service Comparison</TabsTrigger>
             <TabsTrigger value="eligibility">Eligibility Guide</TabsTrigger>
           </TabsList>
+
+          {/* Demo Scenarios Tab */}
+          {isDemoMode && (
+            <TabsContent value="scenarios" className="space-y-6">
+              <Card className="border-primary/30 bg-primary/5">
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center gap-2">
+                    <UserCircle className="h-5 w-5 text-primary" />
+                    Demo Individual Scenarios
+                  </CardTitle>
+                  <CardDescription>
+                    Explore real-world examples to understand which waiver best fits different situations. 
+                    Click on a scenario to see the recommended waiver and reasoning.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {DEMO_SCENARIO_CATEGORIES.map((cat) => (
+                      <Button
+                        key={cat.id}
+                        variant={scenarioFilter === cat.id ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setScenarioFilter(cat.id)}
+                        className="gap-1"
+                      >
+                        <cat.icon className="h-4 w-4" />
+                        {cat.label}
+                      </Button>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {filteredScenarios.map((individual) => {
+                  const waiver = getWaiverDetails(individual.recommendedWaiver);
+                  const isSelected = selectedScenario?.id === individual.id;
+                  
+                  return (
+                    <Card 
+                      key={individual.id}
+                      className={cn(
+                        "cursor-pointer transition-all hover:shadow-md",
+                        isSelected && "ring-2 ring-primary bg-primary/5"
+                      )}
+                      onClick={() => handleSelectScenario(individual)}
+                    >
+                      <CardHeader className="pb-3">
+                        <div className="flex items-start justify-between">
+                          <div className="flex items-center gap-2">
+                            <UserCircle className="h-8 w-8 text-muted-foreground" />
+                            <div>
+                              <CardTitle className="text-base">{individual.name}</CardTitle>
+                              <p className="text-xs text-muted-foreground">Age {individual.age}</p>
+                            </div>
+                          </div>
+                          {getSupportNeedsBadge(individual.supportNeeds)}
+                        </div>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <p className="text-sm text-muted-foreground line-clamp-2">
+                          {individual.situation}
+                        </p>
+                        
+                        <div className="flex items-center gap-2 text-sm">
+                          <Home className="h-4 w-4 text-muted-foreground" />
+                          <span>{individual.livingArrangement}</span>
+                        </div>
+
+                        <div className={cn(
+                          "p-3 rounded-lg border",
+                          waiver?.borderColor,
+                          waiver?.bgLight
+                        )}>
+                          <div className="flex items-center justify-between">
+                            <Badge className={cn(waiver?.color, "text-white text-xs")}>
+                              {waiver?.name}
+                            </Badge>
+                            <span className="text-sm font-semibold">{individual.monthlyBudgetNeeded}/mo</span>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap gap-1">
+                          {individual.primaryGoals.slice(0, 2).map((goal, idx) => (
+                            <Badge key={idx} variant="secondary" className="text-xs">
+                              {goal}
+                            </Badge>
+                          ))}
+                          {individual.primaryGoals.length > 2 && (
+                            <Badge variant="secondary" className="text-xs">
+                              +{individual.primaryGoals.length - 2}
+                            </Badge>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
+
+              {/* Selected Scenario Detail */}
+              {selectedScenario && (
+                <Card className="border-primary/50">
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 rounded-full bg-primary/10">
+                          <UserCircle className="h-6 w-6 text-primary" />
+                        </div>
+                        <div>
+                          <CardTitle>{selectedScenario.name} - Detailed Analysis</CardTitle>
+                          <CardDescription>{selectedScenario.situation}</CardDescription>
+                        </div>
+                      </div>
+                      <Button 
+                        variant="ghost" 
+                        size="sm"
+                        onClick={() => setSelectedScenario(null)}
+                      >
+                        <XCircle className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div>
+                          <h4 className="font-semibold text-sm mb-2 flex items-center gap-1">
+                            <Target className="h-4 w-4 text-primary" /> Primary Goals
+                          </h4>
+                          <ul className="space-y-1">
+                            {selectedScenario.primaryGoals.map((goal, idx) => (
+                              <li key={idx} className="flex items-center gap-2 text-sm">
+                                <CheckCircle2 className="h-4 w-4 text-primary" />
+                                {goal}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        
+                        <div>
+                          <h4 className="font-semibold text-sm mb-2 flex items-center gap-1">
+                            <Briefcase className="h-4 w-4 text-primary" /> Key Services Needed
+                          </h4>
+                          <div className="flex flex-wrap gap-1">
+                            {selectedScenario.keyServices.map((service, idx) => (
+                              <Badge key={idx} variant="outline" className="text-xs">
+                                {service}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        {(() => {
+                          const waiver = getWaiverDetails(selectedScenario.recommendedWaiver);
+                          return (
+                            <div className={cn(
+                              "p-4 rounded-lg border-2",
+                              waiver?.borderColor,
+                              waiver?.bgLight
+                            )}>
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className={cn(waiver?.color, "text-white")}>
+                                  Recommended: {waiver?.name}
+                                </Badge>
+                              </div>
+                              <p className="text-sm mb-3">{selectedScenario.reasoning}</p>
+                              <div className="flex items-center gap-2 text-sm font-semibold">
+                                <DollarSign className="h-4 w-4" />
+                                Estimated Monthly Budget: {selectedScenario.monthlyBudgetNeeded}
+                              </div>
+                            </div>
+                          );
+                        })()}
+
+                        <div className="flex gap-2">
+                          <Button size="sm" asChild>
+                            <Link to="/billable-services">
+                              View Billing Rates
+                              <ArrowRight className="ml-1 h-4 w-4" />
+                            </Link>
+                          </Button>
+                          <Button size="sm" variant="outline" asChild>
+                            <Link to="/consultation">
+                              Get Expert Help
+                            </Link>
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
+              <Alert>
+                <Lightbulb className="h-4 w-4" />
+                <AlertTitle>Try It Yourself</AlertTitle>
+                <AlertDescription>
+                  These are example scenarios for demonstration. Every individual's situation is unique. 
+                  Contact your County Board SSA for personalized waiver guidance.
+                </AlertDescription>
+              </Alert>
+            </TabsContent>
+          )}
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
@@ -293,13 +644,13 @@ export default function WaiverComparisonPage() {
                     </div>
 
                     <div>
-                      <h4 className="font-semibold text-sm mb-2 text-green-600 flex items-center gap-1">
+                      <h4 className="font-semibold text-sm mb-2 text-[hsl(var(--traffic-green))] flex items-center gap-1">
                         <Sparkles className="h-4 w-4" /> Highlights
                       </h4>
                       <ul className="space-y-1">
                         {waiver.highlights.map((item, idx) => (
                           <li key={idx} className="flex items-start gap-2 text-sm">
-                            <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 flex-shrink-0" />
                             {item}
                           </li>
                         ))}
