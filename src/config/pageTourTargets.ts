@@ -153,6 +153,46 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
       },
     ],
   },
+  "/evaluate": {
+    featureName: "Idea Evaluator",
+    targets: [
+      {
+        selector: "[data-tour='idea-category']",
+        title: "Select Your Idea Type",
+        description: "👆 Choose what kind of change you're considering for your agency.",
+      },
+      {
+        selector: "[data-tour='idea-description']",
+        title: "Describe Your Idea",
+        description: "👆 Explain what you want to do and why. Be specific for better results.",
+      },
+      {
+        selector: "[data-tour='idea-submit']",
+        title: "Get Your Evaluation",
+        description: "👆 Submit to receive an AI-powered compliance risk assessment.",
+      },
+    ],
+  },
+  "/documents": {
+    featureName: "Document Vault",
+    targets: [
+      {
+        selector: "[data-tour='doc-upload']",
+        title: "Upload Documents",
+        description: "👆 Click here to upload compliance documents like policies and certificates.",
+      },
+      {
+        selector: "[data-tour='doc-categories']",
+        title: "Browse Categories",
+        description: "👆 Filter documents by type to quickly find what you need.",
+      },
+      {
+        selector: "[data-tour='doc-search']",
+        title: "Search Documents",
+        description: "👆 Use search to find specific documents by title or description.",
+      },
+    ],
+  },
 };
 
 // Helper to get tour config for current route

@@ -46,6 +46,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { PageTourHeader } from "@/components/PageTourHeader";
 import { AudioTranscription } from "@/components/AudioTranscription";
 import { cn } from "@/lib/utils";
 import { format, parseISO, isPast, differenceInDays } from "date-fns";
@@ -186,6 +187,9 @@ const getExpirationStatus = (date?: string) => {
       <PageSEOConfig page="documents" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
+          {/* Back Button and Show Me How */}
+          <PageTourHeader routePath="/documents" />
+          
           {/* Demo Data Indicator */}
           <DemoDataIndicator 
             show={isDemoMode && settings.showDocuments && storedDocuments.length === 0} 
@@ -203,7 +207,7 @@ const getExpirationStatus = (date?: string) => {
                 Store and manage your compliance documents
               </p>
             </div>
-            <Button onClick={() => setShowUpload(true)} className="bg-gold text-navy hover:bg-gold/90">
+            <Button data-tour="doc-upload" onClick={() => setShowUpload(true)} className="bg-gold text-navy hover:bg-gold/90">
               <Upload className="h-4 w-4 mr-2" />
               Upload Document
             </Button>
@@ -249,7 +253,7 @@ const getExpirationStatus = (date?: string) => {
           </div>
 
           {/* Category Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+          <div data-tour="doc-categories" className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
             {Object.entries(categoryConfig).map(([key, config]) => {
               const Icon = config.icon;
               return (
@@ -276,7 +280,7 @@ const getExpirationStatus = (date?: string) => {
           </div>
 
           {/* Search */}
-          <div className="flex gap-3 mb-6">
+          <div data-tour="doc-search" className="flex gap-3 mb-6">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
