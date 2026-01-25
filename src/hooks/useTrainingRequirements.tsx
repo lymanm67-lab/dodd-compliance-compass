@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
+import { demoTrainingStaff, demoTrainingCompletions } from "@/lib/demoDataSeeder";
 import { toast } from "sonner";
 import { differenceInDays, parseISO, addMonths } from "date-fns";
 
@@ -83,6 +85,7 @@ export interface TrainingMatrixData {
 
 export function useTrainingRequirements() {
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
   const [staffMembers, setStaffMembers] = useState<Array<{ id: string; first_name: string; last_name: string; position: string | null }>>([]);
   const [completions, setCompletions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -91,6 +94,14 @@ export function useTrainingRequirements() {
 
   // Fetch staff and completions
   const fetchData = useCallback(async () => {
+    // If in demo mode, use demo data
+    if (isDemoMode) {
+      setStaffMembers(demoTrainingStaff);
+      setCompletions(demoTrainingCompletions);
+      setLoading(false);
+      return;
+    }
+
     if (!user) {
       setLoading(false);
       return;
@@ -122,7 +133,7 @@ export function useTrainingRequirements() {
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, [user, isDemoMode]);
 
   useEffect(() => {
     fetchData();
