@@ -17,6 +17,7 @@ import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useSubscription } from "@/hooks/useSubscription";
+import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import { 
   domains, 
   questions, 
@@ -997,6 +998,7 @@ export default function SnapshotPage() {
   return (
     <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
       <PageSEOConfig page="snapshot" />
+      <PageTooltipOverlay pageId="snapshot" />
       
       {/* Demo Mode Toggle Banner */}
       <div className={`border-b transition-all duration-500 ${

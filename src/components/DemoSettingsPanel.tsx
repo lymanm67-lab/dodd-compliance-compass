@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Settings, FlaskConical, RefreshCw, RotateCcw, Sparkles } from "lucide-react";
+import { Settings, FlaskConical, RefreshCw, RotateCcw, Sparkles, Lightbulb } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "sonner";
 import { clearDemoData, seedDemoData } from "@/lib/demoDataSeeder";
@@ -29,6 +29,7 @@ import { StartQuickTourButton } from "./DemoQuickTour";
 import { StartDemoTourButton } from "./DemoTourGuide";
 import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 import { resetWelcomeModal } from "./WelcomeModal";
+import { resetAllPageTooltips } from "@/hooks/usePageTooltips";
 
 export interface DemoSettings {
   showCommitments: boolean;
@@ -232,6 +233,24 @@ export function DemoSettingsPanel() {
               </Button>
               <p className="text-xs text-muted-foreground text-center">
                 Show the new user welcome modal again on next page load
+              </p>
+
+              {/* Reset Page Tooltips */}
+              <Button
+                onClick={() => {
+                  resetAllPageTooltips();
+                  toast.success("Page tooltips reset!", {
+                    description: "Visit any page to see the tooltips again"
+                  });
+                }}
+                variant="outline"
+                className="w-full gap-2"
+              >
+                <Lightbulb className="h-4 w-4" />
+                Reset Page Tooltips
+              </Button>
+              <p className="text-xs text-muted-foreground text-center">
+                Show page-specific tips again when visiting pages
               </p>
 
               <div className="flex items-center justify-between pt-2">

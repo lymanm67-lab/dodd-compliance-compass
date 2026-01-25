@@ -17,6 +17,7 @@ import { SuccessJourney } from "@/components/SuccessJourney";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { SubscriptionStatusCard } from "@/components/SubscriptionStatusCard";
 import { ColorfulMetricsDashboard } from "@/components/dashboard/ColorfulMetricsDashboard";
+import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import { AIDenialAnalysis } from "@/components/billable/AIDenialAnalysis";
 import { RealTimeClaimTracker } from "@/components/billable/RealTimeClaimTracker";
 import { ScheduledBillingDigests } from "@/components/billable/ScheduledBillingDigests";
@@ -229,14 +230,18 @@ export default function CommandDashboard() {
 
   return (
     <Layout>
+      <PageTooltipOverlay pageId="dashboard" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <h1 className="text-3xl font-display font-bold text-foreground">
-                Compliance Command Center
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-3xl font-display font-bold text-foreground">
+                  Compliance Command Center
+                </h1>
+                <RestartTooltipsButton pageId="dashboard" />
+              </div>
               <p className="text-muted-foreground mt-1">
                 {format(new Date(), "EEEE, MMMM d, yyyy")}
               </p>
