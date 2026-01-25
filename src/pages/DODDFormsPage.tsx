@@ -698,7 +698,7 @@ export default function DODDFormsPage() {
                           <span className="text-sm font-medium">{progress.percentage}%</span>
                         </div>
                       </CardHeader>
-                      <CardContent className="space-y-2">
+                      <CardContent className="space-y-4">
                         {category.items.map((item) => (
                           <div
                             key={item.id}
@@ -743,6 +743,22 @@ export default function DODDFormsPage() {
                             </Badge>
                           </div>
                         ))}
+                        
+                        {/* Example Section for this category */}
+                        <div className="mt-6 pt-4 border-t">
+                          <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
+                            <BookOpen className="w-4 h-4 text-accent" />
+                            Real-World Examples
+                          </h4>
+                          <div className="bg-accent/5 rounded-lg p-4 text-sm text-muted-foreground">
+                            <p className="mb-2">
+                              <strong>Tip:</strong> Visit the <span className="text-primary font-medium">Live Forms</span> tab to see completed form examples with realistic scenarios and pro tips for each category.
+                            </p>
+                            <p>
+                              These examples show how to properly complete documentation for audit readiness.
+                            </p>
+                          </div>
+                        </div>
                       </CardContent>
                     </Card>
                   );
