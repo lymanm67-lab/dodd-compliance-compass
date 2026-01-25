@@ -568,18 +568,20 @@ export default function ProviderTypesPage() {
             </a>
           ))}
           {/* Youth Housing Quick Nav */}
-          <a 
-            href="#youth-housing-section"
-            className="flex flex-col items-center p-4 rounded-xl border border-heart/30 bg-heart/10 hover:shadow-lg transition-all group"
-            onClick={(e) => {
-              e.preventDefault();
-              const tabTrigger = document.querySelector('[value="youth-housing"]') as HTMLButtonElement;
-              if (tabTrigger) tabTrigger.click();
+          <button 
+            type="button"
+            className="flex flex-col items-center p-4 rounded-xl border border-heart/30 bg-heart/10 hover:shadow-lg transition-all group cursor-pointer"
+            onClick={() => {
+              const tabTrigger = document.querySelector('[data-state][value="youth-housing"]') as HTMLButtonElement;
+              if (tabTrigger) {
+                tabTrigger.click();
+                tabTrigger.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
             }}
           >
             <Heart className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform text-heart" />
             <span className="text-sm font-medium text-center">Youth Housing</span>
-          </a>
+          </button>
         </div>
 
         {/* Provider Type Quiz */}
