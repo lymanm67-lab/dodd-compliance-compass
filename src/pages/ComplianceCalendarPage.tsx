@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
   Dialog,
   DialogContent,
@@ -49,12 +50,32 @@ import {
   CalendarDays,
   FlaskConical,
   Sparkles,
+  ChevronDown,
+  ChevronUp,
+  Volume2,
 } from "lucide-react";
 import { format, parseISO, differenceInDays, isToday, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
 
-const calendarGuideText = `Compliance Calendar. Track deadlines, certifications, reviews, and I WILL commitments. This calendar helps you stay on top of important compliance dates. You can add events like site reviews, certification renewals, deadlines, and safety drills. Events are color-coded by urgency: red for overdue or within 3 days, yellow for within 7 days, and green for events further out. You'll also see your active I WILL commitments with target dates displayed here.`;
+// Main calendar guide text
+const calendarGuideText = `Welcome to the Compliance Calendar. This is your central hub for tracking all regulatory deadlines, certifications, reviews, and I WILL commitments.
+
+Here's how it works:
+
+The calendar displays events sorted by urgency. You'll see color-coded indicators: Red means overdue or due within 3 days and requires immediate action. Yellow means due within 7 days and needs your attention soon. Green means you have more time, but don't forget about it.
+
+At the top, you'll see four summary cards showing: Urgent items due within 7 days, All upcoming events, Your active I WILL commitment targets, and Completed items.
+
+The Urgent Deadlines section highlights anything that needs immediate attention. In demo mode, you can collapse this section to focus on other areas.
+
+The Upcoming Events section shows all your deadlines, reviews, certifications, and I WILL targets in chronological order. Each event shows its type with an icon, the title, date, and how many days until it's due.
+
+To add a new event, click the Add Event button. You can set the event type, date, and how many days before you want to be reminded.
+
+I WILL commitments with target dates automatically appear here with a purple indicator, showing your progress percentage.
+
+Pro tip: Review this calendar at the start of each week to stay ahead of compliance deadlines.`;
 
 const EVENT_TYPES = [
   { value: "review", label: "Site Review", icon: FileText, color: "text-blue-500" },
@@ -83,6 +104,8 @@ export default function ComplianceCalendarPage() {
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [showDemoGlow, setShowDemoGlow] = useState(false);
+  const [urgentExpanded, setUrgentExpanded] = useState(true);
+  const [upcomingExpanded, setUpcomingExpanded] = useState(true);
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -435,119 +458,171 @@ export default function ComplianceCalendarPage() {
 
         {/* Urgent Events Alert */}
         {displayUrgentEvents.length > 0 && (
-          <Card className="border-traffic-red/50 bg-traffic-red/5">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-lg flex items-center gap-2 text-traffic-red">
-                <AlertTriangle className="h-5 w-5" />
-                Urgent Deadlines
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2">
-                {displayUrgentEvents.map((event) => (
-                  <div
-                    key={event.id}
-                    className="flex items-center justify-between p-2 rounded bg-background"
-                  >
-                    <span className="font-medium">{event.title}</span>
-                    <Badge variant="destructive">{getDaysUntil(event.event_date)}</Badge>
+          <Collapsible open={urgentExpanded} onOpenChange={setUrgentExpanded}>
+            <Card className="border-traffic-red/50 bg-traffic-red/5">
+              <CardHeader className="pb-2">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg flex items-center gap-2 text-traffic-red">
+                    <AlertTriangle className="h-5 w-5" />
+                    Urgent Deadlines
+                    <Badge variant="destructive" className="ml-2">{displayUrgentEvents.length}</Badge>
+                  </CardTitle>
+                  {isDemoMode && (
+                    <CollapsibleTrigger asChild>
+                      <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground">
+                        {urgentExpanded ? (
+                          <>
+                            <ChevronUp className="h-4 w-4" />
+                            <span className="text-xs">Collapse</span>
+                          </>
+                        ) : (
+                          <>
+                            <ChevronDown className="h-4 w-4" />
+                            <span className="text-xs">Expand</span>
+                          </>
+                        )}
+                      </Button>
+                    </CollapsibleTrigger>
+                  )}
+                </div>
+              </CardHeader>
+              <CollapsibleContent>
+                <CardContent>
+                  <div className="space-y-2">
+                    {displayUrgentEvents.map((event) => (
+                      <div
+                        key={event.id}
+                        className="flex items-center justify-between p-2 rounded bg-background"
+                      >
+                        <span className="font-medium">{event.title}</span>
+                        <Badge variant="destructive">{getDaysUntil(event.event_date)}</Badge>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+                </CardContent>
+              </CollapsibleContent>
+            </Card>
+          </Collapsible>
         )}
 
         {/* Main Calendar List */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Upcoming Events</CardTitle>
-            <CardDescription>
-              All deadlines, reviews, and commitments sorted by date
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {loading ? (
-              <div className="flex justify-center py-8">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-              </div>
-            ) : allUpcomingEvents.length === 0 ? (
-              <div className="text-center py-12">
-                <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                <p className="text-muted-foreground">
-                  No upcoming events. Add deadlines and set I WILL target dates to see them here.
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {allUpcomingEvents.map((event: any) => {
-                  const typeInfo = getEventTypeInfo(event.event_type);
-                  const IconComponent = typeInfo.icon;
-                  const isIWill = event.isIWill;
-
-                  return (
-                    <div
-                      key={event.id}
-                      data-demo={allUpcomingEvents.indexOf(event) === 0 ? "calendar-event" : undefined}
-                      className={cn(
-                        "flex items-center justify-between p-4 rounded-lg border",
-                        isIWill && "bg-purple-500/5 border-purple-500/30"
+        <Collapsible open={upcomingExpanded} onOpenChange={setUpcomingExpanded}>
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    Upcoming Events
+                    <Badge variant="secondary" className="ml-1">{allUpcomingEvents.length}</Badge>
+                  </CardTitle>
+                  <CardDescription>
+                    All deadlines, reviews, and commitments sorted by date
+                  </CardDescription>
+                </div>
+                {isDemoMode && (
+                  <CollapsibleTrigger asChild>
+                    <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground">
+                      {upcomingExpanded ? (
+                        <>
+                          <ChevronUp className="h-4 w-4" />
+                          <span className="text-xs">Collapse</span>
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="h-4 w-4" />
+                          <span className="text-xs">Expand</span>
+                        </>
                       )}
-                    >
-                      <div className="flex items-center gap-4">
+                    </Button>
+                  </CollapsibleTrigger>
+                )}
+              </div>
+            </CardHeader>
+            <CollapsibleContent>
+              <CardContent>
+                {loading ? (
+                  <div className="flex justify-center py-8">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                  </div>
+                ) : allUpcomingEvents.length === 0 ? (
+                  <div className="text-center py-12">
+                    <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                    <p className="text-muted-foreground">
+                      No upcoming events. Add deadlines and set I WILL target dates to see them here.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {allUpcomingEvents.map((event: any) => {
+                      const typeInfo = getEventTypeInfo(event.event_type);
+                      const IconComponent = typeInfo.icon;
+                      const isIWill = event.isIWill;
+
+                      return (
                         <div
+                          key={event.id}
+                          data-demo={allUpcomingEvents.indexOf(event) === 0 ? "calendar-event" : undefined}
                           className={cn(
-                            "h-10 w-10 rounded-full flex items-center justify-center",
-                            isIWill ? "bg-purple-500/10" : "bg-muted"
+                            "flex items-center justify-between p-4 rounded-lg border",
+                            isIWill && "bg-purple-500/5 border-purple-500/30"
                           )}
                         >
-                          <IconComponent className={cn("h-5 w-5", typeInfo.color)} />
-                        </div>
-                        <div>
-                          <p className="font-medium line-clamp-1">{event.title}</p>
-                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <span>{format(parseISO(event.event_date), "MMM d, yyyy")}</span>
-                            {event.description && (
+                          <div className="flex items-center gap-4">
+                            <div
+                              className={cn(
+                                "h-10 w-10 rounded-full flex items-center justify-center",
+                                isIWill ? "bg-purple-500/10" : "bg-muted"
+                              )}
+                            >
+                              <IconComponent className={cn("h-5 w-5", typeInfo.color)} />
+                            </div>
+                            <div>
+                              <p className="font-medium line-clamp-1">{event.title}</p>
+                              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                <span>{format(parseISO(event.event_date), "MMM d, yyyy")}</span>
+                                {event.description && (
+                                  <>
+                                    <span>•</span>
+                                    <span className="line-clamp-1">{event.description}</span>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge variant="outline" className={getUrgencyColor(event.event_date)}>
+                              {getDaysUntil(event.event_date)}
+                            </Badge>
+                            {!isIWill && isAuthenticated && (
                               <>
-                                <span>•</span>
-                                <span className="line-clamp-1">{event.description}</span>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => markComplete(event.id)}
+                                  className="text-muted-foreground hover:text-traffic-green"
+                                >
+                                  <CheckCircle2 className="h-4 w-4" />
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => deleteEvent(event.id)}
+                                  className="text-muted-foreground hover:text-destructive"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
                               </>
                             )}
                           </div>
                         </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Badge variant="outline" className={getUrgencyColor(event.event_date)}>
-                          {getDaysUntil(event.event_date)}
-                        </Badge>
-                        {!isIWill && isAuthenticated && (
-                          <>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              onClick={() => markComplete(event.id)}
-                              className="text-muted-foreground hover:text-traffic-green"
-                            >
-                              <CheckCircle2 className="h-4 w-4" />
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              onClick={() => deleteEvent(event.id)}
-                              className="text-muted-foreground hover:text-destructive"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                      );
+                    })}
+                  </div>
+                )}
+              </CardContent>
+            </CollapsibleContent>
+          </Card>
+        </Collapsible>
 
         {/* Completed Events */}
         {displayCompletedEvents.length > 0 && (
