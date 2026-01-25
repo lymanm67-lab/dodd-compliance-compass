@@ -597,7 +597,7 @@ export default function SitePrepPage() {
           </div>
 
           {/* Status Filter Dropdown for Mobile */}
-          <div className="flex flex-col sm:flex-row gap-3 mb-4">
+          <div className="flex flex-col sm:flex-row gap-3 mb-4" data-demo="filter-domain">
             <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v as StatusFilter)}>
               <SelectTrigger className="w-full sm:w-48">
                 <SelectValue placeholder="Filter by status" />
@@ -663,6 +663,7 @@ export default function SitePrepPage() {
                         return (
                           <div
                             key={item.id}
+                            data-demo={filteredItems.indexOf(item) === 0 ? "checklist-item" : undefined}
                             className={cn(
                               "flex items-start gap-3 p-3 rounded-lg transition-all group",
                               status === "done" ? "bg-traffic-green/10" :

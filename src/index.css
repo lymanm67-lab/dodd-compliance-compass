@@ -410,36 +410,49 @@ html, body, #root {
   .demo-highlight-pulse {
     animation: demo-pulse 1.5s ease-in-out infinite;
     position: relative;
-    z-index: 100;
+    z-index: 50;
+    outline: 3px solid hsl(var(--primary));
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+  
+  .demo-highlight-pulse::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    background: hsl(var(--primary) / 0.08);
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: -1;
   }
   
   .demo-highlight-pulse::after {
     content: '';
     position: absolute;
-    inset: -4px;
-    border: 3px solid hsl(var(--primary));
-    border-radius: 8px;
-    animation: demo-border-pulse 1.5s ease-in-out infinite;
+    inset: -8px;
+    border: 2px dashed hsl(var(--primary) / 0.5);
+    border-radius: 12px;
+    animation: demo-border-rotate 8s linear infinite;
     pointer-events: none;
   }
   
   @keyframes demo-pulse {
     0%, 100% {
-      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4),
+                  0 0 30px 0 hsl(var(--primary) / 0.1);
     }
     50% {
-      box-shadow: 0 0 20px 10px hsl(var(--primary) / 0.2);
+      box-shadow: 0 0 20px 10px hsl(var(--primary) / 0.2),
+                  0 0 60px 20px hsl(var(--primary) / 0.05);
     }
   }
   
-  @keyframes demo-border-pulse {
-    0%, 100% {
-      opacity: 1;
-      transform: scale(1);
+  @keyframes demo-border-rotate {
+    0% {
+      transform: rotate(0deg);
     }
-    50% {
-      opacity: 0.6;
-      transform: scale(1.02);
+    100% {
+      transform: rotate(360deg);
     }
   }
 }

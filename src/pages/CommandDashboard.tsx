@@ -348,7 +348,7 @@ export default function CommandDashboard() {
 
           {/* Snapshot Results Section */}
           {snapshotResults && (
-            <Card className="mb-6 border-2 border-accent/30">
+            <Card className="mb-6 border-2 border-accent/30" data-demo="snapshot-card">
               <CardHeader className="pb-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
@@ -435,7 +435,7 @@ export default function CommandDashboard() {
           )}
 
           {/* Quick Actions - Collapsible */}
-          <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} className="mb-6">
+          <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} className="mb-6" data-demo="quick-actions-section">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-lg font-semibold text-foreground">Quick Actions</h2>
               <CollapsibleTrigger asChild>
@@ -456,8 +456,8 @@ export default function CommandDashboard() {
             </div>
             <CollapsibleContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {quickActions.map((action) => (
-                  <Link key={action.href} to={action.href}>
+                {quickActions.map((action, idx) => (
+                  <Link key={action.href} to={action.href} data-demo={idx === 0 ? "quick-action" : undefined}>
                     <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
                       <CardContent className="p-4 flex flex-col items-center text-center">
                         <div className={`w-12 h-12 rounded-full ${action.color} flex items-center justify-center mb-3`}>
@@ -477,7 +477,7 @@ export default function CommandDashboard() {
             <ReviewCountdown />
             
             {/* Site Prep Progress */}
-            <Card>
+            <Card data-demo="site-prep-card">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <ClipboardCheck className="h-5 w-5 text-blue-500" />

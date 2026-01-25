@@ -1032,6 +1032,7 @@ export default function SnapshotPage() {
                   size="sm" 
                   onClick={() => setShowDemoResults(true)}
                   className="border-gold/50 hover:bg-gold/10 text-gold"
+                  data-demo="start-snapshot"
                 >
                   View Demo Results
                 </Button>
@@ -1106,7 +1107,7 @@ export default function SnapshotPage() {
           </div>
 
           {/* Domain Navigation Pills */}
-          <div className="flex flex-wrap gap-2 mb-8">
+          <div className="flex flex-wrap gap-2 mb-8" data-demo="domain-tab">
             {domains.map((domain, index) => {
               const isComplete = isDomainComplete(domain.id);
               const isCurrent = index === currentDomainIndex;
@@ -1203,6 +1204,7 @@ export default function SnapshotPage() {
                       value={currentAnswer || ""}
                       onValueChange={(value) => handleAnswer(question.id, value as TrafficLight)}
                       className="flex flex-col sm:flex-row gap-3"
+                      data-demo="traffic-light"
                     >
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem 
