@@ -74,12 +74,14 @@ import {
   Target,
   Layers,
   ArrowRight,
+  ArrowUp,
   Calendar,
   Zap,
   Flag,
   User,
   FileCode,
 } from "lucide-react";
+import { toast } from "sonner";
 
 const phaseIcons: Record<string, React.ElementType> = {
   FileText,
@@ -162,6 +164,8 @@ export default function GamePlanPage() {
   
   // Ref for scrolling to phase tabs
   const phaseTabsRef = useRef<HTMLDivElement>(null);
+  // Ref for scrolling back to timeline overview
+  const timelineRef = useRef<HTMLDivElement>(null);
   
   // Track previous completed tasks count for celebration detection
   const prevCompletedCountRef = useRef<number>(0);
@@ -407,12 +411,15 @@ export default function GamePlanPage() {
           )}
 
           {/* Visual Timeline Chart - Always visible for better UX */}
-          <div className="mb-8">
+          <div className="mb-8" ref={timelineRef}>
             <GamePlanVisualTimeline
               siteVisitDate={siteVisitDate}
               completedTasks={completedTasks}
               onPhaseClick={(phaseId) => {
                 setActivePhase(phaseId);
+                toast.success(`Navigated to ${phaseId === 'all' ? 'All Phases' : gamePlanPhases.find(p => p.id === phaseId)?.title || phaseId}`, {
+                  duration: 2000,
+                });
                 // Scroll to phase tabs section with a slight delay for state update
                 setTimeout(() => {
                   phaseTabsRef.current?.scrollIntoView({ 
@@ -517,6 +524,27 @@ export default function GamePlanPage() {
                 <h2 className="text-lg font-semibold">Phase Tasks</h2>
               </div>
               <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setActivePhase("all");
+                    toast.success("Back to Overview", {
+                      description: "Showing all phases",
+                      duration: 2000,
+                    });
+                    setTimeout(() => {
+                      timelineRef.current?.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                      });
+                    }, 100);
+                  }}
+                  className="gap-2 bg-gradient-to-r from-primary/10 to-purple-500/10 border-primary/30 hover:border-primary/50"
+                >
+                  <ArrowUp className="h-4 w-4" />
+                  <span className="hidden sm:inline">Back to Overview</span>
+                </Button>
                 <Button
                   variant="outline"
                   size="sm"
