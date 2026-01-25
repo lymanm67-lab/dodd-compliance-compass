@@ -41,7 +41,7 @@ import { useDemo } from "@/contexts/DemoContext";
 
 // Import hero images
 import commandDashboardHero from "@/assets/guide/command-dashboard-hero.png";
-import snapshotScreenshot from "@/assets/guide/snapshot-screenshot.png";
+import snapshotHero from "@/assets/guide/snapshot-hero.png";
 import siteprepHero from "@/assets/guide/siteprep-hero.png";
 import trainingHero from "@/assets/guide/training-hero.png";
 import certificationHero from "@/assets/guide/certification-hero.png";
@@ -122,7 +122,7 @@ const guideSections: GuideSection[] = [
     title: "Compliance Snapshot Assessment",
     description: "A comprehensive self-assessment tool that evaluates your facility across 5 key compliance domains using our SCALE methodology.",
     icon: <ClipboardCheck className="h-6 w-6" />,
-    image: snapshotScreenshot,
+    image: snapshotHero,
     link: "/snapshot",
     videoId: "MTep43ZIr4A",
     videoTitle: "Avoid 5 Costly Errors - Compliance Assessment Guide",
