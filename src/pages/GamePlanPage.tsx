@@ -21,6 +21,8 @@ import { GamePlanTaskDialog } from "@/components/GamePlanTaskDialog";
 import { GamePlanPDFExport } from "@/components/GamePlanPDFExport";
 import { GamePlanProgressReport } from "@/components/GamePlanProgressReport";
 import { AuditBinderChecklist } from "@/components/AuditBinderChecklist";
+import { CountdownCalendarPDF } from "@/components/CountdownCalendarPDF";
+import { PhaseTransitionNotifications } from "@/components/PhaseTransitionNotifications";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoGamePlanProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
 import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule, GamePlanTask } from "@/data/gamePlanContent";
@@ -275,6 +277,8 @@ export default function GamePlanPage() {
                   taskDetails={taskDetails}
                   siteVisitDate={siteVisitDate}
                 />
+                <CountdownCalendarPDF />
+                <PhaseTransitionNotifications />
                 <Button
                   variant={showReport ? "default" : "outline"}
                   size="sm"
