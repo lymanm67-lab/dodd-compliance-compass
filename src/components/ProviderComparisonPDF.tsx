@@ -39,7 +39,6 @@ export function ProviderComparisonPDF({ providerComparison, fundingTypesData }: 
           <style>
             body { font-family: Arial, sans-serif; padding: 20px; }
             ${getPDFHeaderStyles()}
-          <style>
             .comparison-table {
               width: 100%;
               border-collapse: collapse;

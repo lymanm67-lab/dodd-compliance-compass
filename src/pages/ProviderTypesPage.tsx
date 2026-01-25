@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import { MCOEnrollmentTracker } from "@/components/MCOEnrollmentTracker";
 import { ProviderTypeQuiz } from "@/components/ProviderTypeQuiz";
 import { ProviderComparisonPDF } from "@/components/ProviderComparisonPDF";
+import { FundingAuditPDF } from "@/components/FundingAuditPDF";
 import {
   Home,
   Building2,
@@ -690,6 +691,11 @@ export default function ProviderTypesPage() {
           {/* Funding Details Tab - NEW */}
           <TabsContent value="funding-details" className="mt-8">
             <div className="space-y-8">
+              {/* Export Button */}
+              <div className="flex justify-end mb-4">
+                <FundingAuditPDF fundingTypesData={fundingTypesData} auditRiskData={auditRiskData} />
+              </div>
+
               {/* Funding Types Table */}
               <Card>
                 <CardHeader>
@@ -1132,8 +1138,18 @@ export default function ProviderTypesPage() {
             </Card>
           </TabsContent>
 
+          {/* MCO Tracker Tab */}
+          <TabsContent value="mco-tracker" className="mt-8">
+            <MCOEnrollmentTracker />
+          </TabsContent>
+
           {/* Comparison Tab */}
           <TabsContent value="comparison" className="mt-8">
+            {/* Export Button */}
+            <div className="flex justify-end mb-4">
+              <ProviderComparisonPDF providerComparison={providerComparison} fundingTypesData={fundingTypesData} />
+            </div>
+
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
