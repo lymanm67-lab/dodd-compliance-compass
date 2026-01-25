@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
 import { useGamePlanProgress } from "@/hooks/useGamePlanProgress";
 import { useGamePlanTaskDetails } from "@/hooks/useGamePlanTaskDetails";
 import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
+import { useCelebration } from "@/hooks/useCelebration";
 import { SuccessJourney } from "@/components/SuccessJourney";
 import SmartRecommendations from "@/components/SmartRecommendations";
 import PeerReviewScoringSheet from "@/components/PeerReviewScoringSheet";
@@ -145,10 +146,12 @@ const phaseTextColors: Record<string, string> = {
 
 export default function GamePlanPage() {
   const { siteVisitDate: realSiteVisitDate } = useSiteVisitDate();
-  const { completedTasks: realCompletedTasks, toggleTask, isTaskCompleted: realIsTaskCompleted, getModuleProgress: realGetModuleProgress, resetProgress, resetPhase } = useGamePlanProgress();
+  const { completedTasks: realCompletedTasks, toggleTask: baseToggleTask, isTaskCompleted: realIsTaskCompleted, getModuleProgress: realGetModuleProgress, resetProgress, resetPhase } = useGamePlanProgress();
   const { taskDetails, getTaskDetail, updateTaskDetail, markTaskCompleted, unmarkTaskCompleted } = useGamePlanTaskDetails();
   const { itemStates } = useSitePrepProgress();
   const { isDemoMode } = useDemo();
+  const { celebrate, checkMilestone, checkPhaseComplete, checkModuleComplete, resetCelebrations } = useCelebration();
+  
   const [showAllPhases, setShowAllPhases] = useState(true);
   const [activePhase, setActivePhase] = useState<string>("all");
   const [snapshotCompleted, setSnapshotCompleted] = useState(false);
@@ -156,6 +159,9 @@ export default function GamePlanPage() {
   const [selectedTask, setSelectedTask] = useState<GamePlanTask | null>(null);
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
   const [showReport, setShowReport] = useState(false);
+  
+  // Track previous completed tasks count for celebration detection
+  const prevCompletedCountRef = useRef<number>(0);
 
   // Use demo data when in demo mode
   const siteVisitDate = isDemoMode ? parseISO(demoSiteVisitDate) : realSiteVisitDate;
@@ -208,17 +214,71 @@ export default function GamePlanPage() {
     return getPhaseForDaysRemaining(daysRemaining);
   }, [daysRemaining]);
 
-  const overallProgress = useMemo(() => {
-    const totalTasks = gamePlanPhases.reduce((sum, phase) => 
+  const totalTasks = useMemo(() => {
+    return gamePlanPhases.reduce((sum, phase) => 
       sum + phase.modules.reduce((mSum, mod) => mSum + mod.tasks.length, 0), 0);
+  }, []);
+
+  const overallProgress = useMemo(() => {
     if (totalTasks === 0) return 0;
     return Math.round((completedTasks.length / totalTasks) * 100);
-  }, [completedTasks]);
+  }, [completedTasks, totalTasks]);
 
-  const getPhaseProgress = (phase: GamePlanPhase) => {
+  const getPhaseProgress = useCallback((phase: GamePlanPhase) => {
     const taskIds = phase.modules.flatMap(m => m.tasks.map(t => t.id));
     return getModuleProgress(taskIds);
-  };
+  }, [getModuleProgress]);
+
+  // Enhanced toggleTask with celebration logic
+  const toggleTask = useCallback((taskId: string) => {
+    const wasCompleted = realIsTaskCompleted(taskId);
+    baseToggleTask(taskId);
+    
+    // Only celebrate when completing (not uncompleting)
+    if (!wasCompleted && !isDemoMode) {
+      // Use setTimeout to allow state to update first
+      setTimeout(() => {
+        // Check for milestone achievements
+        const newCompletedCount = realCompletedTasks.length + 1;
+        const milestone = checkMilestone(newCompletedCount, totalTasks);
+        if (milestone) {
+          celebrate(milestone);
+          return; // Don't double-celebrate
+        }
+        
+        // Check for phase completion
+        for (const phase of gamePlanPhases) {
+          const phaseTaskIds = phase.modules.flatMap(m => m.tasks.map(t => t.id));
+          const phaseCompleted = phaseTaskIds.filter(id => 
+            id === taskId || realCompletedTasks.includes(id)
+          ).length;
+          const phaseTotal = phaseTaskIds.length;
+          const phaseProgress = Math.round((phaseCompleted / phaseTotal) * 100);
+          
+          if (checkPhaseComplete(phase.id, phaseProgress)) {
+            celebrate("phase_complete", `Phase ${phase.phase}: ${phase.title} is complete!`);
+            return;
+          }
+        }
+        
+        // Check for module completion
+        for (const phase of gamePlanPhases) {
+          for (const module of phase.modules) {
+            const moduleTaskIds = module.tasks.map(t => t.id);
+            const moduleCompleted = moduleTaskIds.filter(id => 
+              id === taskId || realCompletedTasks.includes(id)
+            ).length;
+            const moduleProgress = Math.round((moduleCompleted / moduleTaskIds.length) * 100);
+            
+            if (checkModuleComplete(module.id, moduleProgress)) {
+              celebrate("module_complete", `"${module.title}" module complete!`);
+              return;
+            }
+          }
+        }
+      }, 100);
+    }
+  }, [baseToggleTask, realIsTaskCompleted, realCompletedTasks, isDemoMode, totalTasks, checkMilestone, checkPhaseComplete, checkModuleComplete, celebrate]);
 
   const isPhaseUnlocked = (phase: GamePlanPhase): boolean => {
     if (showAllPhases) return true;
