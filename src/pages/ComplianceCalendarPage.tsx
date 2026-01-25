@@ -102,39 +102,30 @@ export default function ComplianceCalendarPage() {
     }
   };
 
-  // Use demo data when not logged in and demo settings enabled
+  // Use demo data when demo mode is enabled (regardless of auth status)
   const isAuthenticated = !!user;
-  const showDemoEvents = !isAuthenticated && isDemoMode && settings.showCalendarEvents;
+  const showDemoEvents = isDemoMode && settings.showCalendarEvents;
   
   // Merge default demo events with scenario-specific events
   const allDemoEvents = showDemoEvents 
     ? [...demoData.events, ...scenarioEvents]
     : [];
   
-  const displayEvents = isAuthenticated 
-    ? upcomingEvents 
-    : (showDemoEvents ? allDemoEvents.filter(e => e.status === "upcoming") : []);
-  const displayCompletedEvents = isAuthenticated 
-    ? completedEvents 
-    : (showDemoEvents ? allDemoEvents.filter(e => e.status === "completed") : []);
-  const displayUrgentEvents = isAuthenticated 
-    ? urgentEvents 
-    : (showDemoEvents ? allDemoEvents.filter(e => {
+  // When in demo mode, show demo data; otherwise show real data for authenticated users
+  const displayEvents = showDemoEvents 
+    ? allDemoEvents.filter(e => e.status === "upcoming")
+    : (isAuthenticated ? upcomingEvents : []);
+  const displayCompletedEvents = showDemoEvents 
+    ? allDemoEvents.filter(e => e.status === "completed")
+    : (isAuthenticated ? completedEvents : []);
+  const displayUrgentEvents = showDemoEvents 
+    ? allDemoEvents.filter(e => {
         const days = differenceInDays(parseISO(e.event_date), new Date());
         return days <= 7 && days >= 0 && e.status === "upcoming";
-      }) : []);
-  const displayIWillEvents = isAuthenticated 
-    ? activeCommitments.filter((c) => c.target_date).map((c) => ({
-        id: `iwill-${c.id}`,
-        title: c.intent,
-        description: `Progress: ${c.progress}%`,
-        event_type: "iwill",
-        event_date: c.target_date!,
-        status: "upcoming",
-        isIWill: true,
-        progress: c.progress,
-      }))
-    : (showDemoEvents ? demoData.commitments.filter(c => c.status === "active" && c.target_date).map((c) => ({
+      })
+    : (isAuthenticated ? urgentEvents : []);
+  const displayIWillEvents = showDemoEvents 
+    ? demoData.commitments.filter(c => c.status === "active" && c.target_date).map((c) => ({
         id: `iwill-${c.id}`,
         title: c.intent,
         description: `Progress: ${c.progress}%`,
@@ -143,7 +134,19 @@ export default function ComplianceCalendarPage() {
         status: "upcoming",
         isIWill: true,
         progress: c.progress,
-      })) : []);
+      }))
+    : (isAuthenticated 
+        ? activeCommitments.filter((c) => c.target_date).map((c) => ({
+            id: `iwill-${c.id}`,
+            title: c.intent,
+            description: `Progress: ${c.progress}%`,
+            event_type: "iwill",
+            event_date: c.target_date!,
+            status: "upcoming",
+            isIWill: true,
+            progress: c.progress,
+          }))
+        : []);
 
   const handleSubmit = async () => {
     if (!formData.title || !formData.event_date) return;
