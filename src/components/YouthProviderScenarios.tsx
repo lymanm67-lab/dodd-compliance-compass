@@ -19,9 +19,11 @@ import {
   Award,
   Clock,
   Heart,
-  Briefcase
+  Briefcase,
+  FileDown
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { YouthScenarioPDFExport } from "./YouthScenarioPDFExport";
 
 interface Scenario {
   id: string;
@@ -332,15 +334,18 @@ export function YouthProviderScenarios() {
       {/* Selected Scenario Details */}
       <Card className="border-primary/20">
         <CardHeader className="bg-primary/5">
-          <div className="flex items-start justify-between">
+          <div className="flex items-start justify-between flex-wrap gap-4">
             <div>
               <Badge className="mb-2">{currentScenario.program}</Badge>
               <CardTitle className="text-xl">{currentScenario.name}</CardTitle>
               <CardDescription className="mt-2">{currentScenario.description}</CardDescription>
             </div>
-            <div className="text-right">
-              <div className="text-sm text-muted-foreground">Monthly Revenue</div>
-              <div className="text-2xl font-bold text-[hsl(var(--traffic-green))]">{currentScenario.monthlyRevenue}</div>
+            <div className="flex flex-col items-end gap-2">
+              <div className="text-right">
+                <div className="text-sm text-muted-foreground">Monthly Revenue</div>
+                <div className="text-2xl font-bold text-[hsl(var(--traffic-green))]">{currentScenario.monthlyRevenue}</div>
+              </div>
+              <YouthScenarioPDFExport scenario={currentScenario} />
             </div>
           </div>
         </CardHeader>
