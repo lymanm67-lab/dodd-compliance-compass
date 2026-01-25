@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
@@ -59,6 +59,8 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { format } from "date-fns";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 
 interface ClarityEntry {
   id: string;
@@ -358,6 +360,7 @@ const barrierToBridge = [
 export default function LeaderClarityPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { isDemoMode } = useDemo();
   const [entries, setEntries] = useLocalStorage<ClarityEntry[]>("leaderClarityEntries", []);
   const [profile, setProfile] = useLocalStorage<LeaderProfile>("leaderProfile", {
     role: "",
@@ -589,6 +592,55 @@ export default function LeaderClarityPage() {
     setBridgeResponses({});
     toast({ title: "Bridge Data Cleared", description: "All bridge responses have been removed." });
   };
+
+  // Load ALL demo data at once
+  const loadAllDemoData = () => {
+    setJournalEntries(demoJournalEntries);
+    setEntries(demoSelfCareEntries);
+    setIcantResponses(demoIcantResponses);
+    setBridgeResponses(demoBridgeResponses);
+    toast({ 
+      title: "All Demo Data Loaded", 
+      description: "Sample data has been added across all tabs: Journal, Self-Care, I CAN'T, and Bridge." 
+    });
+  };
+
+  // Clear ALL data at once
+  const clearAllData = () => {
+    setJournalEntries([]);
+    setEntries([]);
+    setIcantResponses({
+      Inaction: "",
+      Cost: "",
+      Authority: "",
+      Need: "",
+      Trust: "",
+    });
+    setBridgeResponses({});
+    toast({ 
+      title: "All Data Cleared", 
+      description: "All leader clarity and self-care data has been removed." 
+    });
+  };
+
+  // Auto-load demo data when demo mode is enabled
+  useEffect(() => {
+    if (isDemoMode) {
+      // Check if data is already loaded to avoid re-loading
+      const hasJournalData = journalEntries.length > 0;
+      const hasSelfCareData = entries.length > 0;
+      const hasIcantData = Object.values(icantResponses).some(v => v && v.trim().length > 0);
+      const hasBridgeData = Object.keys(bridgeResponses).length > 0;
+      
+      // If no data exists, load demo data
+      if (!hasJournalData && !hasSelfCareData && !hasIcantData && !hasBridgeData) {
+        setJournalEntries(demoJournalEntries);
+        setEntries(demoSelfCareEntries);
+        setIcantResponses(demoIcantResponses);
+        setBridgeResponses(demoBridgeResponses);
+      }
+    }
+  }, [isDemoMode]);
 
   const updateBridgeResponse = (key: string, field: "barrier" | "action", value: string) => {
     setBridgeResponses(prev => ({
@@ -1028,14 +1080,44 @@ export default function LeaderClarityPage() {
                 </div>
               </div>
               
-              {/* Show Me How Button */}
-              {getTourConfigForRoute("/leader-clarity") && (
-                <InteractiveHighlight 
-                  targets={getTourConfigForRoute("/leader-clarity")!.targets}
-                  featureName={getTourConfigForRoute("/leader-clarity")!.featureName}
-                />
-              )}
+              <div className="flex items-center gap-2">
+                {/* Demo Data Buttons */}
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={loadAllDemoData}
+                  className="gap-1.5"
+                >
+                  <Sparkles className="h-4 w-4" />
+                  Load Demo Data
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={clearAllData}
+                  className="text-muted-foreground"
+                >
+                  Clear All
+                </Button>
+                
+                {/* Show Me How Button */}
+                {getTourConfigForRoute("/leader-clarity") && (
+                  <InteractiveHighlight 
+                    targets={getTourConfigForRoute("/leader-clarity")!.targets}
+                    featureName={getTourConfigForRoute("/leader-clarity")!.featureName}
+                  />
+                )}
+              </div>
             </div>
+            
+            {/* Demo Mode Indicator */}
+            {isDemoMode && (
+              <div className="mt-4">
+                <DemoDataIndicator 
+                  label="Viewing sample leader clarity & self-care data" 
+                />
+              </div>
+            )}
           </div>
 
           {/* Daily Affirmation Banner */}
