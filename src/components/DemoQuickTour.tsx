@@ -12,7 +12,9 @@ import {
   Database,
   Zap,
   MousePointer2,
-  Eye
+  Eye,
+  Video,
+  Map
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useDemo } from "@/contexts/DemoContext";
@@ -21,6 +23,8 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { DemoShowMeIndicator } from "./DemoShowMeIndicator";
+import { VideoTutorialPopup, tutorialVideos } from "./VideoTutorialPopup";
+import { DemoScenarioSelector } from "./DemoScenarioSelector";
 
 interface DemoAction {
   selector: string;
@@ -353,17 +357,22 @@ export function DemoQuickTour({ onComplete, onClose }: DemoQuickTourProps) {
             <div className="bg-gradient-to-r from-accent/20 to-primary/20 p-3 border-b border-border/50">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Zap className="h-5 w-5 text-accent" />
-                  <span className="font-semibold text-sm">Quick Demo Tour</span>
-                  {scenario && (
-                    <Badge variant="outline" className="text-[10px] bg-primary/10">
-                      {getScenarioName()}
-                    </Badge>
-                  )}
+                  <Map className="h-5 w-5 text-accent" />
+                  <span className="font-semibold text-sm">Guided Tour</span>
                 </div>
-                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={handleSkip}>
-                  <X className="h-4 w-4" />
-                </Button>
+                <div className="flex items-center gap-1">
+                  <DemoScenarioSelector 
+                    currentScenario={scenario} 
+                    onSelectScenario={(s) => {
+                      localStorage.setItem("demo-scenario", s || "");
+                    }}
+                    compact
+                    className="h-7 text-xs"
+                  />
+                  <Button variant="ghost" size="icon" className="h-6 w-6" onClick={handleSkip}>
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
               <div className="flex items-center gap-2 mt-2">
                 <Progress value={progress} className="h-1.5 flex-1" />
@@ -385,21 +394,26 @@ export function DemoQuickTour({ onComplete, onClose }: DemoQuickTourProps) {
                 </Badge>
               </div>
 
-              {/* Show Me How Button */}
-              {hasDemoActions && !isShowingDemo && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleShowMeHow}
-                  className="w-full mb-3 gap-2 border-primary/50 hover:bg-primary/10"
-                >
-                  <MousePointer2 className="h-4 w-4" />
-                  Show Me How
-                  <Badge variant="secondary" className="text-[10px] ml-auto">
-                    {currentStep.demoActions?.length} elements
-                  </Badge>
-                </Button>
-              )}
+              {/* Action Buttons Row */}
+              <div className="flex gap-2 mb-3">
+                {/* Show Me How Button */}
+                {hasDemoActions && !isShowingDemo && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleShowMeHow}
+                    className="flex-1 gap-2 border-primary/50 hover:bg-primary/10"
+                  >
+                    <MousePointer2 className="h-4 w-4" />
+                    Show Me How
+                  </Button>
+                )}
+
+                {/* Watch Tutorial Button */}
+                {tutorialVideos[currentStep.id] && (
+                  <WatchTutorialInline videoId={currentStep.id} />
+                )}
+              </div>
 
               {/* Active Demo indicator */}
               {isShowingDemo && (
@@ -516,7 +530,31 @@ export function useDemoQuickTour() {
   return { isActive, startTour, endTour, hasCompletedTour, resetTour };
 }
 
-// Button to start quick tour
+// Inline watch tutorial button for the tour
+function WatchTutorialInline({ videoId }: { videoId: string }) {
+  const [showVideo, setShowVideo] = useState(false);
+  
+  return (
+    <>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => setShowVideo(true)}
+        className="gap-1.5 border-accent/50 hover:bg-accent/10"
+      >
+        <Video className="h-4 w-4 text-accent" />
+        Tutorial
+      </Button>
+      <VideoTutorialPopup 
+        videoId={videoId} 
+        open={showVideo} 
+        onOpenChange={setShowVideo} 
+      />
+    </>
+  );
+}
+
+// Button to start guided tour
 export function StartQuickTourButton({ className }: { className?: string }) {
   const [showTour, setShowTour] = useState(false);
 
@@ -528,8 +566,8 @@ export function StartQuickTourButton({ className }: { className?: string }) {
         size="sm" 
         className={cn("gap-2", className)}
       >
-        <Play className="h-4 w-4" />
-        Quick Tour
+        <Map className="h-4 w-4" />
+        Guided Tour
       </Button>
       {showTour && (
         <DemoQuickTour 

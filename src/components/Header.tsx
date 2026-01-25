@@ -199,8 +199,13 @@ export function Header() {
                   {isDemoMode ? "Demo ON" : "Demo"}
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>
-                <p>{isDemoMode ? "Click to disable demo data" : "Enable demo data for screenshots"}</p>
+              <TooltipContent className="max-w-[240px]">
+                <p className="font-medium">{isDemoMode ? "Demo Mode Active" : "Enable Demo Mode"}</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {isDemoMode 
+                    ? "Click to disable sample data. Use the Guided Tour (? button) to learn features." 
+                    : "Fills the app with sample data for exploration. Use Guided Tour to learn how features work."}
+                </p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>

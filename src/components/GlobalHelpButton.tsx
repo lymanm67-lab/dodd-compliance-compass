@@ -13,7 +13,7 @@ import { DemoQuickTour } from "@/components/DemoQuickTour";
 import {
   HelpCircle,
   BookOpen,
-  Play,
+  Map,
   MessageCircle,
   Sparkles,
   Camera,
@@ -69,12 +69,12 @@ export function GlobalHelpButton() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56" side="top">
           <DropdownMenuItem onClick={handleStartTour} className="gap-2 cursor-pointer">
-            <Play className="h-4 w-4 text-primary" />
+            <Map className="h-4 w-4 text-primary" />
             <div className="flex-1">
-              <p className="font-medium">Quick Tour</p>
-              <p className="text-xs text-muted-foreground">5-min guided walkthrough</p>
+              <p className="font-medium">Guided Tour</p>
+              <p className="text-xs text-muted-foreground">Step-by-step feature walkthrough</p>
             </div>
-            <Sparkles className="h-3 w-3 text-amber-500" />
+            <Sparkles className="h-3 w-3 text-accent" />
           </DropdownMenuItem>
           
           <DropdownMenuItem onClick={handleGoToGuide} className="gap-2 cursor-pointer">
