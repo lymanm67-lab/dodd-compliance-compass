@@ -677,6 +677,115 @@ export function clearDemoData(): void {
   
   console.log("🗑️ Demo data cleared!");
 }
+// Demo Training Matrix data with variety of statuses
+export interface DemoTrainingCompletion {
+  id: string;
+  staff_id: string;
+  training_name: string;
+  completion_date: string;
+  expiration_date: string | null;
+}
+
+export interface DemoTrainingStaff {
+  id: string;
+  first_name: string;
+  last_name: string;
+  position: string;
+}
+
+// Sample staff for training matrix - 8 staff members with variety of positions
+export const demoTrainingStaff: DemoTrainingStaff[] = [
+  { id: "demo-staff-1", first_name: "Sarah", last_name: "Johnson", position: "DSP" },
+  { id: "demo-staff-2", first_name: "Marcus", last_name: "Williams", position: "DSP" },
+  { id: "demo-staff-3", first_name: "Emily", last_name: "Chen", position: "Supervisor" },
+  { id: "demo-staff-4", first_name: "James", last_name: "Rodriguez", position: "DSP" },
+  { id: "demo-staff-5", first_name: "Aisha", last_name: "Thompson", position: "Administrator" },
+  { id: "demo-staff-6", first_name: "Michael", last_name: "Davis", position: "Driver" },
+  { id: "demo-staff-7", first_name: "Jennifer", last_name: "Martinez", position: "Nurse" },
+  { id: "demo-staff-8", first_name: "Robert", last_name: "Taylor", position: "DSP" },
+];
+
+// Helper to generate dates relative to today
+const daysFromNow = (days: number) => {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toISOString().split("T")[0];
+};
+
+const daysAgo = (days: number) => daysFromNow(-days);
+
+// Demo training completions with variety of statuses:
+// - Current (expires > 30 days)
+// - Expiring (expires <= 30 days)
+// - Expired (past expiration)
+// - Missing (no completion record)
+export const demoTrainingCompletions: DemoTrainingCompletion[] = [
+  // Sarah Johnson (DSP) - Fully compliant
+  { id: "tc-1", staff_id: "demo-staff-1", training_name: "CPR/First Aid", completion_date: daysAgo(60), expiration_date: daysFromNow(670) },
+  { id: "tc-2", staff_id: "demo-staff-1", training_name: "Medication Administration", completion_date: daysAgo(90), expiration_date: daysFromNow(275) },
+  { id: "tc-3", staff_id: "demo-staff-1", training_name: "DODD Core Training", completion_date: daysAgo(45), expiration_date: daysFromNow(320) },
+  { id: "tc-4", staff_id: "demo-staff-1", training_name: "Rights & Dignity", completion_date: daysAgo(100), expiration_date: daysFromNow(265) },
+  { id: "tc-5", staff_id: "demo-staff-1", training_name: "Positive Behavior Support", completion_date: daysAgo(30), expiration_date: daysFromNow(335) },
+  { id: "tc-6", staff_id: "demo-staff-1", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(180), expiration_date: daysFromNow(1645) },
+  { id: "tc-7", staff_id: "demo-staff-1", training_name: "Abuse & Neglect Prevention", completion_date: daysAgo(50), expiration_date: daysFromNow(315) },
+  { id: "tc-8", staff_id: "demo-staff-1", training_name: "HIPAA Privacy", completion_date: daysAgo(75), expiration_date: daysFromNow(290) },
+
+  // Marcus Williams (DSP) - Has expired trainings (Critical)
+  { id: "tc-9", staff_id: "demo-staff-2", training_name: "CPR/First Aid", completion_date: daysAgo(750), expiration_date: daysAgo(20) }, // EXPIRED
+  { id: "tc-10", staff_id: "demo-staff-2", training_name: "Medication Administration", completion_date: daysAgo(400), expiration_date: daysAgo(35) }, // EXPIRED
+  { id: "tc-11", staff_id: "demo-staff-2", training_name: "DODD Core Training", completion_date: daysAgo(200), expiration_date: daysFromNow(165) },
+  { id: "tc-12", staff_id: "demo-staff-2", training_name: "Rights & Dignity", completion_date: daysAgo(300), expiration_date: daysFromNow(65) },
+  { id: "tc-13", staff_id: "demo-staff-2", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(400), expiration_date: daysFromNow(1425) },
+  // Missing: Positive Behavior Support, Abuse & Neglect, HIPAA
+
+  // Emily Chen (Supervisor) - Expiring soon (Needs Attention)
+  { id: "tc-14", staff_id: "demo-staff-3", training_name: "CPR/First Aid", completion_date: daysAgo(700), expiration_date: daysFromNow(30) }, // EXPIRING
+  { id: "tc-15", staff_id: "demo-staff-3", training_name: "Medication Administration", completion_date: daysAgo(340), expiration_date: daysFromNow(25) }, // EXPIRING
+  { id: "tc-16", staff_id: "demo-staff-3", training_name: "DODD Core Training", completion_date: daysAgo(100), expiration_date: daysFromNow(265) },
+  { id: "tc-17", staff_id: "demo-staff-3", training_name: "Rights & Dignity", completion_date: daysAgo(120), expiration_date: daysFromNow(245) },
+  { id: "tc-18", staff_id: "demo-staff-3", training_name: "Positive Behavior Support", completion_date: daysAgo(80), expiration_date: daysFromNow(285) },
+  { id: "tc-19", staff_id: "demo-staff-3", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(200), expiration_date: daysFromNow(1625) },
+  { id: "tc-20", staff_id: "demo-staff-3", training_name: "Abuse & Neglect Prevention", completion_date: daysAgo(150), expiration_date: daysFromNow(215) },
+  { id: "tc-21", staff_id: "demo-staff-3", training_name: "HIPAA Privacy", completion_date: daysAgo(90), expiration_date: daysFromNow(275) },
+  { id: "tc-22", staff_id: "demo-staff-3", training_name: "Empathy Initiative", completion_date: daysAgo(60), expiration_date: daysFromNow(305) },
+
+  // James Rodriguez (DSP) - Fully compliant
+  { id: "tc-23", staff_id: "demo-staff-4", training_name: "CPR/First Aid", completion_date: daysAgo(120), expiration_date: daysFromNow(610) },
+  { id: "tc-24", staff_id: "demo-staff-4", training_name: "Medication Administration", completion_date: daysAgo(60), expiration_date: daysFromNow(305) },
+  { id: "tc-25", staff_id: "demo-staff-4", training_name: "DODD Core Training", completion_date: daysAgo(30), expiration_date: daysFromNow(335) },
+  { id: "tc-26", staff_id: "demo-staff-4", training_name: "Rights & Dignity", completion_date: daysAgo(45), expiration_date: daysFromNow(320) },
+  { id: "tc-27", staff_id: "demo-staff-4", training_name: "Positive Behavior Support", completion_date: daysAgo(90), expiration_date: daysFromNow(275) },
+  { id: "tc-28", staff_id: "demo-staff-4", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(100), expiration_date: daysFromNow(1725) },
+  { id: "tc-29", staff_id: "demo-staff-4", training_name: "Abuse & Neglect Prevention", completion_date: daysAgo(75), expiration_date: daysFromNow(290) },
+  { id: "tc-30", staff_id: "demo-staff-4", training_name: "HIPAA Privacy", completion_date: daysAgo(50), expiration_date: daysFromNow(315) },
+
+  // Aisha Thompson (Administrator) - Has some missing (Needs Attention)
+  { id: "tc-31", staff_id: "demo-staff-5", training_name: "DODD Core Training", completion_date: daysAgo(200), expiration_date: daysFromNow(165) },
+  { id: "tc-32", staff_id: "demo-staff-5", training_name: "Rights & Dignity", completion_date: daysAgo(250), expiration_date: daysFromNow(115) },
+  { id: "tc-33", staff_id: "demo-staff-5", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(300), expiration_date: daysFromNow(1525) },
+  { id: "tc-34", staff_id: "demo-staff-5", training_name: "Empathy Initiative", completion_date: daysAgo(50), expiration_date: daysFromNow(315) },
+  // Missing: Abuse & Neglect, HIPAA
+
+  // Michael Davis (Driver) - Has expired (Critical)
+  { id: "tc-35", staff_id: "demo-staff-6", training_name: "CPR/First Aid", completion_date: daysAgo(800), expiration_date: daysAgo(70) }, // EXPIRED
+  { id: "tc-36", staff_id: "demo-staff-6", training_name: "Driver Safety", completion_date: daysAgo(100), expiration_date: daysFromNow(630) },
+  { id: "tc-37", staff_id: "demo-staff-6", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(150), expiration_date: daysFromNow(1675) },
+  { id: "tc-38", staff_id: "demo-staff-6", training_name: "Abuse & Neglect Prevention", completion_date: daysAgo(380), expiration_date: daysAgo(15) }, // EXPIRED
+  { id: "tc-39", staff_id: "demo-staff-6", training_name: "HIPAA Privacy", completion_date: daysAgo(60), expiration_date: daysFromNow(305) },
+
+  // Jennifer Martinez (Nurse) - Expiring soon (Needs Attention)
+  { id: "tc-40", staff_id: "demo-staff-7", training_name: "CPR/First Aid", completion_date: daysAgo(710), expiration_date: daysFromNow(20) }, // EXPIRING
+  { id: "tc-41", staff_id: "demo-staff-7", training_name: "Medication Administration", completion_date: daysAgo(100), expiration_date: daysFromNow(265) },
+  { id: "tc-42", staff_id: "demo-staff-7", training_name: "Rights & Dignity", completion_date: daysAgo(80), expiration_date: daysFromNow(285) },
+  { id: "tc-43", staff_id: "demo-staff-7", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(120), expiration_date: daysFromNow(1705) },
+  { id: "tc-44", staff_id: "demo-staff-7", training_name: "Abuse & Neglect Prevention", completion_date: daysAgo(350), expiration_date: daysFromNow(15) }, // EXPIRING
+  { id: "tc-45", staff_id: "demo-staff-7", training_name: "HIPAA Privacy", completion_date: daysAgo(90), expiration_date: daysFromNow(275) },
+
+  // Robert Taylor (DSP) - Missing several trainings (Critical)
+  { id: "tc-46", staff_id: "demo-staff-8", training_name: "CPR/First Aid", completion_date: daysAgo(30), expiration_date: daysFromNow(700) },
+  { id: "tc-47", staff_id: "demo-staff-8", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(60), expiration_date: daysFromNow(1765) },
+  // Missing: Medication Admin, DODD Core, Rights & Dignity, Positive Behavior, Abuse & Neglect, HIPAA
+];
 
 // Check if demo data is already seeded
 export function isDemoDataSeeded(): boolean {

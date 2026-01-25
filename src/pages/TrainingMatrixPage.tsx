@@ -7,11 +7,15 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Shield, ArrowRight, Users, FileText } from "lucide-react";
+import { Shield, ArrowRight, Users, FileText, Sparkles } from "lucide-react";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const pageGuideText = `Training Requirements Matrix. This tool helps you track position-based training requirements, compliance tracking, and reporting. Surveyor's Perspective: Training compliance is one of the first things surveyors check. Each gap represents a potential citation and liability risk. This matrix helps you proactively identify and address training deficiencies before your next site visit. You can manage your staff members and their positions through Staff Management. You can also record individual training completions through the Training Tracker.`;
 
 export default function TrainingMatrixPage() {
+  const { isDemoMode } = useDemo();
+  
   return (
     <Layout>
       <PageSEOConfig page="training" />
@@ -19,14 +23,17 @@ export default function TrainingMatrixPage() {
         <div className="container mx-auto max-w-7xl">
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-3">
-                <Shield className="h-8 w-8 text-primary" />
-                Training Requirements Matrix
-              </h1>
-              <p className="text-muted-foreground mt-1">
-                Position-based training requirements, compliance tracking, and reporting
-              </p>
+            <div className="flex items-center gap-3">
+              <div>
+                <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-3">
+                  <Shield className="h-8 w-8 text-primary" />
+                  Training Requirements Matrix
+                </h1>
+                <p className="text-muted-foreground mt-1">
+                  Position-based training requirements, compliance tracking, and reporting
+                </p>
+              </div>
+              {isDemoMode && <DemoDataBadge />}
             </div>
             <div className="flex gap-2">
               <TextToSpeech 
@@ -37,6 +44,21 @@ export default function TrainingMatrixPage() {
               <TrainingReportPDF />
             </div>
           </div>
+
+          {/* Demo Mode Notice */}
+          {isDemoMode && (
+            <Card className="mb-6 bg-gradient-to-r from-purple-500/10 to-blue-500/10 border-purple-500/20">
+              <CardContent className="py-4">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-purple-500" />
+                  <p className="text-sm text-muted-foreground">
+                    <strong className="text-foreground">Demo Mode Active:</strong> Viewing sample staff training data with 
+                    8 staff members across various positions showing current, expiring, expired, and missing trainings.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Risk Framing Note */}
           <Card className="mb-6 bg-gradient-to-r from-navy/5 to-gold/5 border-navy/20">
