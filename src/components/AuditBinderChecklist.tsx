@@ -8,6 +8,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { AuditBinderPDFExport } from "@/components/AuditBinderPDFExport";
+import { BinderChecklistPDFExport } from "@/components/BinderChecklistPDFExport";
+import { BinderCompletionReminders } from "@/components/BinderCompletionReminders";
+import { BinderShareableReport } from "@/components/BinderShareableReport";
 import { 
   FolderOpen, 
   FileText, 
@@ -28,7 +31,9 @@ import {
   AlertCircle,
   RotateCcw,
   TrendingUp,
-  Target
+  Target,
+  XCircle,
+  Eye
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -257,6 +262,55 @@ const howToUseItems = [
   "If a document does not exist, include a written explanation instead of leaving the section empty"
 ];
 
+// What NOT to include in the binder
+const whatToExclude = [
+  "Documents NOT requested by the auditor",
+  "Draft or incomplete documents",
+  "Personal staff information unrelated to compliance",
+  "Internal communications about the audit",
+  "Documents from other agencies or unrelated sites",
+  "Outdated policies that have been superseded",
+  "Duplicate copies of the same document",
+  "Financial records unless specifically requested",
+  "Marketing materials or promotional content",
+  "Personal notes or opinions about individuals"
+];
+
+// Auditor's perspective TTS content
+const auditorPerspectiveTTS = `Why a Binder is Essential: From the Auditor's Point of View.
+
+When an auditor walks into your agency, they have limited time and a specific scope to review. The binder is not just organization - it's your first impression.
+
+Here's what auditors notice immediately:
+
+First: Preparation signals competence. When an auditor sees a well-organized binder, they immediately perceive an agency that takes compliance seriously. This sets a positive tone for the entire review.
+
+Second: Time is limited. Auditors typically have 4 to 8 hours on-site. Every minute spent searching for documents is a minute not spent understanding your actual practices. A disorganized file makes auditors dig deeper because they wonder what else might be missing.
+
+Third: Context prevents citations. When you proactively explain gaps or unusual situations in Tab 13, you prevent the auditor from making assumptions. Auditors cite what they see or don't see. Your explanations become part of the record.
+
+Fourth: Patterns matter. Auditors look for systemic issues. If your binder shows consistent organization and attention to detail, minor documentation gaps may be viewed as isolated incidents rather than systemic failures.
+
+Fifth: The binder speaks when you can't. During file review, you won't be there to explain every document. The binder's organization tells your story for you.
+
+What auditors look for in a good binder:
+- Logical organization that matches review tools
+- Current documents with proper signatures and dates  
+- Explanations for anything missing or unusual
+- Evidence of ongoing quality assurance
+- Clear accountability and ownership
+
+What raises red flags:
+- Loose papers or documents out of order
+- Missing signatures or dates
+- Gaps without explanation
+- Outdated or expired documents
+- Evidence of last-minute preparation
+
+Remember: The binder is not about perfection. It's about demonstrating that your agency has systems in place, takes compliance seriously, and can be trusted to serve individuals safely.
+
+An organized binder tells the auditor: We are prepared. We take this seriously. We have nothing to hide.`;
+
 export function AuditBinderChecklist() {
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [activeTab, setActiveTab] = useState("overview");
@@ -299,8 +353,10 @@ export function AuditBinderChecklist() {
   };
 
   const resetProgress = () => {
-    setCheckedItems({});
-    localStorage.removeItem("auditBinderProgress");
+    if (confirm("Are you sure you want to reset all binder progress? This cannot be undone.")) {
+      setCheckedItems({});
+      localStorage.removeItem("auditBinderProgress");
+    }
   };
 
   const getTTSContent = () => {
@@ -319,25 +375,37 @@ export function AuditBinderChecklist() {
     return content;
   };
 
+  // Get binder data for sharing/exporting
+  const getBinderData = () => {
+    return {
+      binderTabs,
+      checkedItems,
+      totalProgress: getTotalProgress(),
+      getTabProgress
+    };
+  };
+
   return (
     <Card className="border-primary/20">
       <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-primary/10">
               <FolderOpen className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <CardTitle className="flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2 flex-wrap">
                 DODD Audit Binder Setup Checklist
                 <Badge variant="secondary">90-Day Prep</Badge>
               </CardTitle>
               <CardDescription>Complete guide to organizing your audit documentation</CardDescription>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <TextToSpeech text={getTTSContent()} variant="icon" />
             <AuditBinderPDFExport />
+            <BinderChecklistPDFExport binderTabs={binderTabs} checkedItems={checkedItems} />
+            <BinderShareableReport binderData={getBinderData()} />
             <Button variant="ghost" size="sm" onClick={resetProgress} className="gap-1 text-muted-foreground">
               <RotateCcw className="h-4 w-4" />
               Reset
@@ -358,10 +426,19 @@ export function AuditBinderChecklist() {
       <CardContent>
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="w-full flex-wrap h-auto gap-1 p-1 mb-4">
-            <TabsTrigger value="overview" className="flex-1 min-w-[80px]">Overview</TabsTrigger>
-            <TabsTrigger value="tabs" className="flex-1 min-w-[80px]">13 Tabs</TabsTrigger>
-            <TabsTrigger value="tracker" className="flex-1 min-w-[80px]">Tracker</TabsTrigger>
-            <TabsTrigger value="final" className="flex-1 min-w-[80px]">Final Check</TabsTrigger>
+            <TabsTrigger value="overview" className="flex-1 min-w-[70px]">Overview</TabsTrigger>
+            <TabsTrigger value="auditor-view" className="flex-1 min-w-[70px]">
+              <Eye className="h-3 w-3 mr-1" />
+              Why Binders
+            </TabsTrigger>
+            <TabsTrigger value="tabs" className="flex-1 min-w-[70px]">13 Tabs</TabsTrigger>
+            <TabsTrigger value="exclude" className="flex-1 min-w-[70px]">
+              <XCircle className="h-3 w-3 mr-1" />
+              What to Exclude
+            </TabsTrigger>
+            <TabsTrigger value="tracker" className="flex-1 min-w-[70px]">Tracker</TabsTrigger>
+            <TabsTrigger value="reminders" className="flex-1 min-w-[70px]">Reminders</TabsTrigger>
+            <TabsTrigger value="final" className="flex-1 min-w-[70px]">Final Check</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-4">
@@ -431,6 +508,121 @@ export function AuditBinderChecklist() {
                 <p className="text-sm font-medium text-center">
                   <strong>Key Reminder:</strong> Audits are not about perfection. They are about <em>evidence</em>, <em>consistency</em>, and <em>oversight</em>.
                 </p>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Auditor's Perspective Tab */}
+          <TabsContent value="auditor-view" className="space-y-4">
+            <Card className="border-primary/20">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Eye className="h-5 w-5 text-primary" />
+                    Why a Binder is Essential: From the Auditor's Point of View
+                  </CardTitle>
+                  <TextToSpeech text={auditorPerspectiveTTS} variant="icon" />
+                </div>
+                <CardDescription>Understanding what auditors look for helps you prepare effectively</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <Card className="bg-green-500/5 border-green-500/20">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-base flex items-center gap-2 text-green-700 dark:text-green-400">
+                        <CheckCircle2 className="h-5 w-5" />
+                        What Auditors Look For
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2 text-sm">
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                          Logical organization matching review tools
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                          Current documents with proper signatures
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                          Explanations for missing items
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                          Evidence of ongoing quality assurance
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                          Clear accountability and ownership
+                        </li>
+                      </ul>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-destructive/5 border-destructive/20">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-base flex items-center gap-2 text-destructive">
+                        <AlertCircle className="h-5 w-5" />
+                        Red Flags for Auditors
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2 text-sm">
+                        <li className="flex items-start gap-2">
+                          <XCircle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+                          Loose papers or documents out of order
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <XCircle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+                          Missing signatures or dates
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <XCircle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+                          Gaps without explanation
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <XCircle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+                          Outdated or expired documents
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <XCircle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+                          Evidence of last-minute preparation
+                        </li>
+                      </ul>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <Card className="bg-primary/5 border-primary/20">
+                  <CardContent className="py-4">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-primary">Key Insights from the Auditor's Perspective:</h4>
+                      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {[
+                          { title: "Preparation = Competence", desc: "A well-organized binder signals you take compliance seriously." },
+                          { title: "Time is Limited", desc: "Auditors have 4-8 hours. Don't waste time searching for documents." },
+                          { title: "Context Prevents Citations", desc: "Proactive explanations prevent assumptions." },
+                          { title: "Patterns Matter", desc: "Consistent organization makes minor gaps look isolated, not systemic." },
+                          { title: "The Binder Speaks For You", desc: "During file review, your organization tells your story." },
+                        ].map((insight, i) => (
+                          <div key={i} className="p-3 bg-background rounded-lg border">
+                            <h5 className="font-medium text-sm text-primary">{insight.title}</h5>
+                            <p className="text-xs text-muted-foreground mt-1">{insight.desc}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-accent border-accent">
+                  <CardContent className="py-4 text-center">
+                    <p className="text-sm font-medium">
+                      <strong>The Bottom Line:</strong> An organized binder tells the auditor: <em>"We are prepared. We take this seriously. We have nothing to hide."</em>
+                    </p>
+                  </CardContent>
+                </Card>
               </CardContent>
             </Card>
           </TabsContent>
@@ -510,6 +702,44 @@ export function AuditBinderChecklist() {
                 );
               })}
             </Accordion>
+          </TabsContent>
+
+          {/* What to Exclude Tab */}
+          <TabsContent value="exclude" className="space-y-4">
+            <Card className="border-destructive/30 bg-destructive/5">
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center gap-2 text-destructive">
+                  <XCircle className="h-5 w-5" />
+                  What to Keep OUT of the Binder
+                </CardTitle>
+                <CardDescription>Only include what the auditor specifically requested</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {whatToExclude.map((item, index) => (
+                    <div key={index} className="flex items-start gap-3 p-3 bg-background rounded-lg border border-destructive/20">
+                      <XCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
+                      <span className="text-sm">{item}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <Card className="mt-6 bg-amber-500/10 border-amber-500/30">
+                  <CardContent className="py-4">
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+                      <div>
+                        <h4 className="font-semibold text-amber-700 dark:text-amber-400">Golden Rule</h4>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          If the auditor didn't ask for it, don't include it. Extra documents can create confusion, 
+                          raise questions you weren't prepared to answer, or reveal issues you weren't asked about.
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </CardContent>
+            </Card>
           </TabsContent>
 
           {/* Completion Tracker Tab */}
@@ -645,6 +875,15 @@ export function AuditBinderChecklist() {
             </Card>
           </TabsContent>
 
+          {/* Reminders Tab */}
+          <TabsContent value="reminders">
+            <BinderCompletionReminders 
+              totalProgress={getTotalProgress()} 
+              binderTabs={binderTabs}
+              getTabProgress={getTabProgress}
+            />
+          </TabsContent>
+
           <TabsContent value="final" className="space-y-4">
             <Card className="border-amber-500/30 bg-amber-500/5">
               <CardHeader>
@@ -697,3 +936,5 @@ export function AuditBinderChecklist() {
     </Card>
   );
 }
+
+export { binderTabs };

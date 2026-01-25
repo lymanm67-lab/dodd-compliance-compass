@@ -1,4 +1,4 @@
-// 30-Day Game Plan Content
+// 90-Day Game Plan Content
 
 export interface GamePlanTask {
   id: string;
@@ -33,13 +33,74 @@ export interface GamePlanPhase {
 
 export const gamePlanPhases: GamePlanPhase[] = [
   {
-    id: "documentation",
+    id: "foundation",
     phase: 1,
-    title: "Final Documentation",
-    subtitle: "Get your paperwork in order",
-    daysRange: "Days 30-21",
-    daysStart: 30,
-    daysEnd: 21,
+    title: "Foundation Setup",
+    subtitle: "Build your compliance infrastructure",
+    daysRange: "Days 90-61",
+    daysStart: 90,
+    daysEnd: 61,
+    color: "slate",
+    icon: "Building",
+    modules: [
+      {
+        id: "binder-setup",
+        title: "Audit Binder Creation",
+        description: "Set up your master audit binder with all 13 tabs",
+        icon: "FolderOpen",
+        tasks: [
+          { id: "binder-1", title: "Create master binder structure", description: "Set up a physical binder or digital folder with 13 clearly labeled tabs", isRequired: true, example: "3-inch binder with tab dividers, or organized digital folder structure in SharePoint/Google Drive" },
+          { id: "binder-2", title: "Print and insert tab dividers", description: "Use the printable tab divider templates from this tool", example: "Print all 13 divider pages, laminate if desired, insert into binder with corresponding documents" },
+          { id: "binder-3", title: "Gather Tab 1: Audit Notice documents", description: "Collect audit notification letter, scope documents, schedules, and auditor contact info", oacReference: "OAC 5123-17-02", example: "Create placeholder if audit notice not yet received with 'To be added upon receipt'" },
+          { id: "binder-4", title: "Gather Tab 2: Agency Profile documents", description: "Current DODD certification, provider agreement, org chart, contact list, service locations", oacReference: "OAC 5123-2-01", isRequired: true },
+          { id: "binder-5", title: "Gather Tab 3: Policies and Procedures", description: "Policy index, relevant policies, approval dates, annual review evidence", oacReference: "OAC 5123-4-02(B)" },
+          { id: "binder-6", title: "Set up Tab 4: Individual Files section", description: "Prepare dividers for sampled individuals with demographics, ISP, signatures, rights forms", oacReference: "OAC 5123-4-02" },
+          { id: "binder-7", title: "Prepare Tab 5: ISP Development section", description: "ISP development process description, participation evidence, goal alignment docs", oacReference: "OAC 5123-4-02(D)" },
+          { id: "binder-8", title: "Prepare Tab 6: Incident documentation", description: "Incident log, MUI/UI reports, timelines, follow-ups, corrective actions", oacReference: "OAC 5123-17-02(D)" },
+          { id: "binder-9", title: "Set up Tab 7: Rights section", description: "Rights restriction assessments, approvals, due process, monitoring records", oacReference: "OAC 5123-2-06(F)" },
+          { id: "binder-10", title: "Gather Tab 8: HR documents", description: "Staff roster, background checks, credentials, orientation docs", oacReference: "OAC 5123-2-02(C)" },
+          { id: "binder-11", title: "Prepare Tab 9: Training section", description: "Training matrix, completion records, certificates, competency evaluations", oacReference: "OAC 5123-2-08(C)" },
+          { id: "binder-12", title: "Set up Tab 10: Billing section", description: "Billing policies, service logs, alignment documentation, internal audits", oacReference: "OAC 5123-2-16(D)" },
+          { id: "binder-13", title: "Prepare Tab 11: Quality Assurance", description: "Internal monitoring tools, QA reviews, corrective action plans", oacReference: "OAC 5123-2-02" },
+          { id: "binder-14", title: "Gather Tab 12: Previous Findings", description: "Prior audit reports, plans of correction, implementation evidence", oacReference: "OAC 5123-17-02(G)" },
+          { id: "binder-15", title: "Set up Tab 13: Attestations", description: "Written explanations for any missing documents, attestation statements", example: "Prepare blank attestation template for documenting explanations during audit prep" },
+        ]
+      },
+      {
+        id: "policy-review",
+        title: "Policy Deep Dive",
+        description: "Conduct comprehensive policy review",
+        icon: "BookOpen",
+        tasks: [
+          { id: "pol-1", title: "Create policy inventory", description: "List all policies with last review date and next review due", isRequired: true, oacReference: "OAC 5123-4-02(B)" },
+          { id: "pol-2", title: "Identify expired policies", description: "Flag any policies past their annual review date", oacReference: "OAC 5123-4-02(B)", example: "Highlight policies not reviewed in past 12 months in red on inventory list" },
+          { id: "pol-3", title: "Schedule policy review meetings", description: "Set dates for reviewing and updating all flagged policies", example: "Week 1: Personnel policies, Week 2: Clinical policies, Week 3: Operations" },
+          { id: "pol-4", title: "Gather policy acknowledgment forms", description: "Ensure all staff have signed current policy acknowledgments", oacReference: "OAC 5123-2-02(I)" },
+        ]
+      },
+      {
+        id: "staff-audit",
+        title: "Personnel File Audit",
+        description: "Review all staff personnel files",
+        icon: "UserCheck",
+        tasks: [
+          { id: "staff-1", title: "Create staff roster with hire dates", description: "Complete list of all current employees with key dates", isRequired: true, oacReference: "OAC 5123-2-02" },
+          { id: "staff-2", title: "Verify background check status", description: "BCI/FBI checks current, ABCRS status verified for all staff", isRequired: true, oacReference: "OAC 5123-2-02(C)" },
+          { id: "staff-3", title: "Check credential expirations", description: "Driver's licenses, professional licenses, certifications", oacReference: "OAC 5123-2-02(D)" },
+          { id: "staff-4", title: "Verify health screenings current", description: "TB tests and health requirements up to date", oacReference: "OAC 5123-2-02(E)" },
+          { id: "staff-5", title: "Review orientation documentation", description: "All required orientation materials completed and signed", oacReference: "OAC 5123-2-08(B)" },
+        ]
+      }
+    ]
+  },
+  {
+    id: "documentation",
+    phase: 2,
+    title: "Documentation Review",
+    subtitle: "Verify and organize all records",
+    daysRange: "Days 60-31",
+    daysStart: 60,
+    daysEnd: 31,
     color: "blue",
     icon: "FileText",
     modules: [
@@ -59,40 +120,41 @@ export const gamePlanPhases: GamePlanPhase[] = [
         ]
       },
       {
-        id: "missing-docs",
-        title: "Missing Doc Recovery Guide",
-        description: "How to handle gaps in documentation",
-        icon: "FileSearch",
+        id: "training-matrix",
+        title: "Training Matrix Creation",
+        description: "Build comprehensive training tracking",
+        icon: "GraduationCap",
         tasks: [
-          { id: "miss-1", title: "Identify documentation gaps", description: "Create a list of all missing or incomplete documents", oacReference: "OAC 5123-4-02", example: "Audit revealed 2 ISPs needing signatures and 3 training certificates expiring this month" },
-          { id: "miss-2", title: "Late entry protocol", description: "For missing entries, use 'late entry' notation with current date and explanation", tips: ["Never backdate documents", "Use 'Late entry for [date]' format", "Include reason for late entry"], oacReference: "OAC 5123-4-03(G)", example: "Late entry 1/15/25 for 1/10/25: Medication administered but not initialed due to emergency - staff Jane Doe" },
-          { id: "miss-3", title: "Verbal order documentation", description: "Document any verbal orders properly within 24 hours", oacReference: "OAC 5123-4-03(C)", example: "Verbal order from Dr. Smith on 1/10/25 at 2pm to increase Lisinopril to 20mg - countersigned 1/11/25" },
-          { id: "miss-4", title: "Signature collection plan", description: "Schedule time to collect any missing signatures from staff or guardians", oacReference: "OAC 5123-4-02(B)(2)", example: "Guardian signature needed on ISP by Friday; scheduled phone call for 3pm tomorrow" },
-          { id: "miss-5", title: "Addendum procedures", description: "Learn proper addendum format for corrections", oacReference: "OAC 5123-4-03(G)", example: "Addendum: 'Entry dated 1/5/25 corrected - Blood pressure was 130/85, not 130/95 - Staff JD 1/15/25'" },
+          { id: "train-1", title: "Create training requirement list", description: "Document all required trainings by position type", isRequired: true, oacReference: "OAC 5123-2-08" },
+          { id: "train-2", title: "Build staff training matrix", description: "Spreadsheet showing all staff and their training status", example: "Columns: Name, Position, CPR exp, First Aid exp, Med Admin exp, Annual trainings" },
+          { id: "train-3", title: "Identify training gaps", description: "Highlight any overdue or expiring trainings", oacReference: "OAC 5123-2-08(C)(2)" },
+          { id: "train-4", title: "Schedule remediation training", description: "Book training sessions for any gaps identified" },
+          { id: "train-5", title: "Collect missing certificates", description: "Gather copies of certificates not in personnel files" },
         ]
       },
       {
-        id: "organization",
-        title: "Organization System",
-        description: "Set up an efficient filing system for the visit",
-        icon: "FolderOpen",
+        id: "individual-files",
+        title: "Individual File Review",
+        description: "Audit files for individuals served",
+        icon: "Users",
         tasks: [
-          { id: "org-1", title: "Tab and label all binders", description: "Use consistent labeling system across all documentation", example: "Tabs: ISP, MARs, Health Records, Training, Incidents, Financial - color-coded by individual" },
-          { id: "org-2", title: "Create quick-reference sheets", description: "Prepare summary sheets for common information requests", example: "One-page staff training matrix showing all certifications and expiration dates" },
-          { id: "org-3", title: "Set up survey station", description: "Designate a work area for the surveyor with needed supplies", example: "Quiet table near files with chair, pens, paper, water, and power outlet for laptop" },
-          { id: "org-4", title: "Prepare individual files", description: "Ensure each individual's file is complete and organized", example: "Each file has current ISP on top, followed by health info, MARs, and incident reports" },
+          { id: "ind-1", title: "Review each individual's ISP", description: "Verify ISPs are current, signed, and implemented", isRequired: true, oacReference: "OAC 5123-4-02(B)(1)" },
+          { id: "ind-2", title: "Check service documentation alignment", description: "Services documented match ISP goals and frequency", oacReference: "OAC 5123-4-02(D)" },
+          { id: "ind-3", title: "Verify rights forms current", description: "Annual rights acknowledgment and any restriction documentation", oacReference: "OAC 5123-2-06" },
+          { id: "ind-4", title: "Review incident history", description: "All incidents properly documented with follow-up", oacReference: "OAC 5123-17-02(D)" },
+          { id: "ind-5", title: "Check health records", description: "Physicals, medications, health care plans current", oacReference: "OAC 5123-4-03" },
         ]
       }
     ]
   },
   {
     id: "mock-audit",
-    phase: 2,
+    phase: 3,
     title: "Mock Audit",
     subtitle: "Practice makes prepared",
-    daysRange: "Days 20-14",
-    daysStart: 20,
-    daysEnd: 14,
+    daysRange: "Days 30-15",
+    daysStart: 30,
+    daysEnd: 15,
     color: "purple",
     icon: "Search",
     modules: [
@@ -144,12 +206,12 @@ export const gamePlanPhases: GamePlanPhase[] = [
   },
   {
     id: "qa-training",
-    phase: 3,
+    phase: 4,
     title: "Q&A Training",
     subtitle: "Know what to say and how to say it",
-    daysRange: "Days 13-7",
-    daysStart: 13,
-    daysEnd: 7,
+    daysRange: "Days 14-8",
+    daysStart: 14,
+    daysEnd: 8,
     color: "amber",
     icon: "MessageCircle",
     modules: [
@@ -182,18 +244,6 @@ export const gamePlanPhases: GamePlanPhase[] = [
         ]
       },
       {
-        id: "doc-defense",
-        title: "Documentation Defense",
-        description: "How to explain gaps professionally",
-        icon: "FileWarning",
-        tasks: [
-          { id: "def-1", title: "Explaining staff turnover", description: "\"We've had transitions, and here's how we've addressed continuity...\"" },
-          { id: "def-2", title: "Explaining late entries", description: "\"This was entered late due to [reason], as noted in the entry...\"" },
-          { id: "def-3", title: "Explaining gaps in service", description: "\"During this period, [individual] was hospitalized/chose not to participate...\"" },
-          { id: "def-4", title: "Explaining missing signatures", description: "Be honest, show corrective action taken" },
-        ]
-      },
-      {
         id: "individual-interview",
         title: "Individual Interview Prep",
         description: "How to prepare individuals and staff for surveyor interviews",
@@ -204,36 +254,32 @@ export const gamePlanPhases: GamePlanPhase[] = [
           { id: "int-3", title: "What surveyors look for in responses", description: "They assess happiness, safety, choice-making, and whether the person knows their rights" },
           { id: "int-4", title: "Staff should NOT coach individuals", description: "Coaching is obvious and can result in citations - natural responses are best", isRequired: true },
           { id: "int-5", title: "How to support anxious individuals", description: "Some individuals may be nervous - prepare calming strategies", tips: ["Have comfort items available", "Allow breaks if needed", "Staff can request to pause if individual is distressed"] },
-          { id: "int-6", title: "Handling difficult questions", description: "If an individual shares something concerning, don't interrupt - let them speak, then address with surveyor after" },
-          { id: "int-7", title: "Staff presence during interviews", description: "Staff should be present but not hovering - available for support without influencing answers", tips: ["Stay visible but not intrusive", "Don't answer for the individual", "Offer water or comfort items"] },
-          { id: "int-8", title: "After the interview", description: "Thank the individual, debrief privately with staff, document any follow-up needed" },
         ]
       }
     ]
   },
   {
     id: "final-week",
-    phase: 4,
+    phase: 5,
     title: "Final Week Prep",
     subtitle: "The home stretch",
-    daysRange: "Days 6-1",
-    daysStart: 6,
-    daysEnd: 1,
+    daysRange: "Days 7-2",
+    daysStart: 7,
+    daysEnd: 2,
     color: "orange",
     icon: "Calendar",
     modules: [
       {
-        id: "day-before",
-        title: "Day-Before Checklist",
-        description: "Final preparations the day before the visit",
-        icon: "CheckSquare",
+        id: "environment",
+        title: "Environment Prep",
+        description: "Physical space readiness",
+        icon: "Home",
         tasks: [
-          { id: "before-1", title: "Confirm staff schedule", description: "Ensure your best staff are scheduled during likely visit times", isRequired: true, oacReference: "OAC 5123-2-02(H)", example: "Schedule your most experienced DSPs during 9am-3pm when surveyors typically arrive" },
-          { id: "before-2", title: "Review file organization", description: "Do one final check of all documentation", oacReference: "OAC 5123-4-02(A)", example: "Walk through each individual's binder - ISP on top, then health records, MARs, incident reports" },
-          { id: "before-3", title: "Clean and organize", description: "Ensure the environment is clean and hazard-free", oacReference: "OAC 5123-3-03(C)", example: "Check for clutter in hallways, secure cleaning supplies, ensure bathrooms are stocked" },
-          { id: "before-4", title: "Charge devices", description: "Ensure any tablets, phones for documentation are charged", example: "Plug in all devices overnight; have backup chargers available" },
-          { id: "before-5", title: "Prepare surveyor workspace", description: "Set up a comfortable area with supplies", example: "Quiet table with chair, notepad, pens, water, WiFi password card, power outlet access" },
-          { id: "before-6", title: "Get good rest", description: "Don't stay up late preparing - rest is important!", example: "Set alarm for normal wake time; avoid last-minute cramming that increases anxiety" },
+          { id: "env-1", title: "Safety walkthrough", description: "Check for hazards, proper storage, clear pathways", oacReference: "OAC 5123-3-03(C)", example: "Walk every room: no frayed cords, rugs secured, furniture stable, lighting adequate" },
+          { id: "env-2", title: "Emergency equipment check", description: "Fire extinguishers, first aid kits, AED if applicable", oacReference: "OAC 5123-3-03(H)", example: "Fire extinguisher gauge in green zone, tag shows current inspection, first aid kit fully stocked" },
+          { id: "env-3", title: "Medication storage verification", description: "Locked, organized, no expired medications", oacReference: "OAC 5123-4-03(B)", example: "Med cabinet locked, organized by individual, no expired meds, count sheets current" },
+          { id: "env-4", title: "Posted items current", description: "Menus, schedules, rights info, emergency numbers", oacReference: "OAC 5123-3-03(B)", example: "Rights poster visible at entrance, emergency numbers by phone, current week's menu posted" },
+          { id: "env-5", title: "Temperature logs current", description: "Refrigerator, freezer, and any other required logs", oacReference: "OAC 5123-3-03(G)", example: "Food fridge at 38°F, freezer at 0°F, logs initialed daily with no gaps" },
         ]
       },
       {
@@ -250,19 +296,6 @@ export const gamePlanPhases: GamePlanPhase[] = [
         ]
       },
       {
-        id: "environment",
-        title: "Environment Prep",
-        description: "Physical space readiness",
-        icon: "Home",
-        tasks: [
-          { id: "env-1", title: "Safety walkthrough", description: "Check for hazards, proper storage, clear pathways", oacReference: "OAC 5123-3-03(C)", example: "Walk every room: no frayed cords, rugs secured, furniture stable, lighting adequate" },
-          { id: "env-2", title: "Emergency equipment check", description: "Fire extinguishers, first aid kits, AED if applicable", oacReference: "OAC 5123-3-03(H)", example: "Fire extinguisher gauge in green zone, tag shows current inspection, first aid kit fully stocked" },
-          { id: "env-3", title: "Medication storage verification", description: "Locked, organized, no expired medications", oacReference: "OAC 5123-4-03(B)", example: "Med cabinet locked, organized by individual, no expired meds, count sheets current" },
-          { id: "env-4", title: "Posted items current", description: "Menus, schedules, rights info, emergency numbers", oacReference: "OAC 5123-3-03(B)", example: "Rights poster visible at entrance, emergency numbers by phone, current week's menu posted" },
-          { id: "env-5", title: "Temperature logs current", description: "Refrigerator, freezer, and any other required logs", oacReference: "OAC 5123-3-03(G)", example: "Food fridge at 38°F, freezer at 0°F, logs initialed daily with no gaps" },
-        ]
-      },
-      {
         id: "med-pass-prep",
         title: "Medication Pass Prep",
         description: "Prepare for live medication observation during the survey",
@@ -272,19 +305,55 @@ export const gamePlanPhases: GamePlanPhase[] = [
           { id: "med-2", title: "Check all MARs for completeness", description: "No blanks, all initials present, PRN follow-ups documented", isRequired: true, oacReference: "OAC 5123-4-03(D)", example: "Every box initialed or has refusal code, PRN entries show reason given and effectiveness checked at 30-60 minutes" },
           { id: "med-3", title: "Verify medication counts", description: "Controlled substance counts match documentation exactly", oacReference: "OAC 5123-4-03(B)(5)", example: "Oxycodone count log shows 28 tablets - physical count matches, both shifts initial each count" },
           { id: "med-4", title: "Check for expired medications", description: "Remove any expired meds and document disposal properly", oacReference: "OAC 5123-4-03(B)(4)", example: "Found expired Tylenol (exp 12/2024) - removed, documented on destruction log, two staff witnessed and signed" },
-          { id: "med-5", title: "Practice narrating your process", description: "Quietly explain what you're doing: 'Verifying identity... checking MAR... confirming dose...'", tips: ["Stay calm and methodical", "Follow your normal routine", "Don't rush because you're being watched"], oacReference: "OAC 5123-4-03(D)", example: "I verbalize: 'This is John Doe, I'm giving Metformin 500mg per the 8am order, oral tablet, I'll initial after'" },
-          { id: "med-6", title: "Know your refusal protocol", description: "What to do if someone refuses during observation: document, notify, don't force", oacReference: "OAC 5123-4-03(F)", example: "If John refuses: document 'R' on MAR with note 'refused, offered again in 30 min, still refused - notified RN'" },
-          { id: "med-7", title: "Prepare for questions during pass", description: "Surveyor may ask about specific medications, interactions, or individual preferences", oacReference: "OAC 5123-4-03(E)", example: "Know each med's purpose: 'Metformin is for diabetes, Lisinopril for blood pressure, PRN Tylenol for headaches'" },
-          { id: "med-8", title: "Review PRN documentation", description: "PRN meds need: reason given, time given, effectiveness follow-up", tips: ["Follow-up typically within 1 hour", "Document effectiveness or lack thereof", "Know your agency's specific timeframes"], oacReference: "OAC 5123-4-03(D)(3)", example: "PRN Tylenol given at 2pm for headache - follow-up at 2:45pm: 'John reports headache resolved, pain 0/10'" },
-          { id: "med-9", title: "Check medication storage temps", description: "Refrigerated meds in range, room temp appropriate, logs current", oacReference: "OAC 5123-4-03(B)(2)", example: "Medication refrigerator at 38°F (36-46°F acceptable), temp log current, insulin stored properly" },
-          { id: "med-10", title: "Review recent medication errors", description: "Know about any recent errors and what corrective action was taken", oacReference: "OAC 5123-4-03(H)", example: "Dose missed on 1/5 due to staff error - reported same day, retraining completed, supervision increased for 2 weeks" },
+          { id: "med-5", title: "Know your refusal protocol", description: "What to do if someone refuses during observation: document, notify, don't force", oacReference: "OAC 5123-4-03(F)", example: "If John refuses: document 'R' on MAR with note 'refused, offered again in 30 min, still refused - notified RN'" },
+        ]
+      }
+    ]
+  },
+  {
+    id: "day-before",
+    phase: 6,
+    title: "Day Before",
+    subtitle: "Final preparations",
+    daysRange: "Day 1",
+    daysStart: 1,
+    daysEnd: 1,
+    color: "rose",
+    icon: "Clock",
+    modules: [
+      {
+        id: "day-before-checklist",
+        title: "Day-Before Checklist",
+        description: "Final preparations the day before the visit",
+        icon: "CheckSquare",
+        tasks: [
+          { id: "before-1", title: "Confirm staff schedule", description: "Ensure your best staff are scheduled during likely visit times", isRequired: true, oacReference: "OAC 5123-2-02(H)", example: "Schedule your most experienced DSPs during 9am-3pm when surveyors typically arrive" },
+          { id: "before-2", title: "Review file organization", description: "Do one final check of all documentation", oacReference: "OAC 5123-4-02(A)", example: "Walk through each individual's binder - ISP on top, then health records, MARs, incident reports" },
+          { id: "before-3", title: "Clean and organize", description: "Ensure the environment is clean and hazard-free", oacReference: "OAC 5123-3-03(C)", example: "Check for clutter in hallways, secure cleaning supplies, ensure bathrooms are stocked" },
+          { id: "before-4", title: "Charge devices", description: "Ensure any tablets, phones for documentation are charged", example: "Plug in all devices overnight; have backup chargers available" },
+          { id: "before-5", title: "Prepare surveyor workspace", description: "Set up a comfortable area with supplies", example: "Quiet table with chair, notepad, pens, water, WiFi password card, power outlet access" },
+          { id: "before-6", title: "Review your audit binder", description: "Ensure all 13 tabs are complete and organized", example: "Flip through each tab - confirm documents are present, in order, and current" },
+          { id: "before-7", title: "Get good rest", description: "Don't stay up late preparing - rest is important!", example: "Set alarm for normal wake time; avoid last-minute cramming that increases anxiety" },
+        ]
+      },
+      {
+        id: "final-review",
+        title: "Final Binder Review",
+        description: "Last check of your audit binder",
+        icon: "FolderOpen",
+        tasks: [
+          { id: "final-1", title: "All documents are current", description: "No expired certifications, outdated ISPs, or missing signatures", isRequired: true },
+          { id: "final-2", title: "All samples match audit request", description: "If you received sample requests, verify those exact files are ready" },
+          { id: "final-3", title: "No conflicting dates", description: "Cross-check dates between related documents" },
+          { id: "final-4", title: "No blank sections", description: "Every tab has content or a written explanation", example: "If Tab 10 (Billing) not applicable, include note: 'N/A - billing not part of this review scope'" },
+          { id: "final-5", title: "Binder mirrors audit tool order", description: "Tabs align with how surveyors typically review" },
         ]
       }
     ]
   },
   {
     id: "visit-day",
-    phase: 5,
+    phase: 7,
     title: "Visit Day",
     subtitle: "You've got this!",
     daysRange: "Day 0",
@@ -293,24 +362,6 @@ export const gamePlanPhases: GamePlanPhase[] = [
     color: "red",
     icon: "Zap",
     modules: [
-      {
-        id: "audit-binder",
-        title: "Audit Binder Setup",
-        description: "Organize your documentation for easy access during the survey",
-        icon: "FolderOpen",
-        tasks: [
-          { id: "binder-1", title: "Tab 1: Agency Overview", description: "Provider agreement, certificate of accreditation, organizational chart, mission statement", oacReference: "OAC 5123-2-01", example: "Include: provider number, accreditation dates, administrator contact info, service areas" },
-          { id: "binder-2", title: "Tab 2: Policies & Procedures", description: "Current policy manual table of contents with last review dates", oacReference: "OAC 5123-4-02(B)", example: "Highlight recent updates; include policy review log showing annual review dates" },
-          { id: "binder-3", title: "Tab 3: Individual Files Index", description: "List of all individuals served with file locations", oacReference: "OAC 5123-17-02", example: "Alphabetical list: Name, DOB, SSA contact, file cabinet/folder location, ISP date" },
-          { id: "binder-4", title: "Tab 4: Staff Training Summary", description: "Matrix showing all staff and their training completion status", oacReference: "OAC 5123-2-08", example: "Spreadsheet: Staff name, hire date, First Aid exp., CPR exp., Med Admin exp., annual training dates" },
-          { id: "binder-5", title: "Tab 5: Personnel Files Index", description: "List of all current staff with file locations and key dates", oacReference: "OAC 5123-2-02", example: "Include: hire date, background check date, health screening date, driver's license exp." },
-          { id: "binder-6", title: "Tab 6: Fire & Safety", description: "Fire drill logs, extinguisher inspection, emergency plans", oacReference: "OAC 5123-3-03(E)", example: "Last 12 months of fire drills, floor plans with exits marked, emergency contact list" },
-          { id: "binder-7", title: "Tab 7: Vehicle Documentation", description: "Insurance, registrations, inspection records, mileage logs", oacReference: "OAC 5123-3-04", example: "Current insurance cards, registration copies, monthly vehicle inspection checklists" },
-          { id: "binder-8", title: "Tab 8: Incident Reports", description: "MUI/UI log summary, recent reports, follow-up documentation", oacReference: "OAC 5123-17-02(D)", example: "Last 12 months summary: date, type, individual, status. Have full reports accessible." },
-          { id: "binder-9", title: "Tab 9: Blank Forms", description: "Extra copies of commonly needed forms", example: "Include: incident report forms, training sign-in sheets, fire drill forms, vehicle logs" },
-          { id: "binder-10", title: "Tab 10: Quick Reference", description: "Important phone numbers, OAC cheat sheet, surveyor FAQ", example: "SSA contacts, DODD hotline, poison control, key OAC rule summaries" }
-        ]
-      },
       {
         id: "morning",
         title: "Morning Checklist",
@@ -335,10 +386,7 @@ export const gamePlanPhases: GamePlanPhase[] = [
           { id: "miss-2", title: "Document what's missing", description: "Write down exactly what's needed: person, date range, document type", example: "Note: 'John Smith - March 2024 MAR - not in binder, checking backup files'" },
           { id: "miss-3", title: "Offer a timeline", description: "Tell the surveyor when you can provide the documentation", example: "'I can have this to you by end of day today' or 'within 24 hours'" },
           { id: "miss-4", title: "Assign someone to locate immediately", description: "Have a team member start searching right away", example: "Text backup staff: 'Need John Smith March MAR - check office filing cabinet'" },
-          { id: "miss-5", title: "For missing ISPs/MARs", description: "Contact SSA for copies; show supporting documentation", oacReference: "OAC 5123-17-02", example: "Call SSA for ISP copy; show progress notes, communication logs as interim proof" },
-          { id: "miss-6", title: "For missing training records", description: "Contact training provider for duplicate certificates", oacReference: "OAC 5123-2-08", example: "Email DODD training portal support; check online account for completion records" },
-          { id: "miss-7", title: "For missing background checks", description: "Contact BCII immediately - this is critical", oacReference: "OAC 5123-2-02", example: "Call WebCheck provider for verification letter; document request with timestamps", isRequired: true },
-          { id: "miss-8", title: "Be honest if it doesn't exist", description: "If documentation truly doesn't exist, acknowledge it and state your prevention plan", example: "'We don't have that record. We've now implemented a monthly audit to prevent this.'" }
+          { id: "miss-5", title: "Be honest if it doesn't exist", description: "If documentation truly doesn't exist, acknowledge it and state your prevention plan", example: "'We don't have that record. We've now implemented a monthly audit to prevent this.'" }
         ]
       },
       {
@@ -352,8 +400,7 @@ export const gamePlanPhases: GamePlanPhase[] = [
           { id: "dont-3", title: "DON'T argue or become defensive", description: "Stay professional even if you disagree", example: "Instead of 'That's not fair!' try: 'I understand. May I show you documentation that might provide context?'" },
           { id: "dont-4", title: "DON'T make excuses", description: "Acknowledge issues and focus on corrective action", example: "Instead of 'We've been short-staffed' try: 'We identified this gap and here's our correction plan'" },
           { id: "dont-5", title: "DON'T guess or make things up", description: "If you don't know, say so and offer to find out", example: "'I'm not certain about that specific date. May I check the file and get back to you?'" },
-          { id: "dont-6", title: "DON'T badmouth others", description: "Never blame former staff, other agencies, or individuals", example: "Avoid: 'The last manager didn't train us.' Try: 'We've implemented new training protocols since then.'" },
-          { id: "dont-7", title: "DON'T panic", description: "Stay calm - surveys are survivable!", example: "If you feel overwhelmed, excuse yourself briefly: 'I'd like to gather that information. May I have a moment?'" },
+          { id: "dont-6", title: "DON'T panic", description: "Stay calm - surveys are survivable!", example: "If you feel overwhelmed, excuse yourself briefly: 'I'd like to gather that information. May I have a moment?'" },
         ]
       },
       {
@@ -373,7 +420,7 @@ export const gamePlanPhases: GamePlanPhase[] = [
   },
   {
     id: "post-visit",
-    phase: 6,
+    phase: 8,
     title: "Post-Visit",
     subtitle: "Next steps after the survey",
     daysRange: "After Visit",
@@ -393,7 +440,6 @@ export const gamePlanPhases: GamePlanPhase[] = [
           { id: "cited-3", title: "Document your perspective", description: "Write down any context or disagreements while fresh", example: "Note: 'Training certificate was in file but in wrong section' or 'Staff was on approved leave that day'" },
           { id: "cited-4", title: "Notify appropriate parties", description: "Inform your supervisor, county board, or others as required", oacReference: "OAC 5123-17-02(F)", example: "Email supervisor with citation summary within 24 hours; follow agency notification protocol" },
           { id: "cited-5", title: "Begin POC immediately", description: "Start drafting your Plan of Correction right away", oacReference: "OAC 5123-17-02(G)", example: "POC typically due within 10-14 days; start drafting within 48 hours to allow review time" },
-          { id: "cited-6", title: "Gather evidence", description: "Collect any documentation that supports your position", example: "Collect: training certificates, dated logs, photos, staff statements, system records" },
         ]
       },
       {
@@ -437,8 +483,8 @@ export const getPhaseForDaysRemaining = (daysRemaining: number): GamePlanPhase |
     }
   }
   
-  // If more than 30 days, return phase 1
-  if (daysRemaining > 30) {
+  // If more than 90 days, return phase 1
+  if (daysRemaining > 90) {
     return gamePlanPhases[0];
   }
   
