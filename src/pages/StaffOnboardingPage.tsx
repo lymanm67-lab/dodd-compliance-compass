@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -23,11 +23,15 @@ import {
   Paperclip,
   FileText,
   X,
-  Eye
+  Eye,
+  Sparkles
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { supabase } from "@/integrations/supabase/client";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
+import { useDemo } from "@/contexts/DemoContext";
+import { demoStaffOnboarding, DemoNewHire } from "@/lib/demoDataSeeder";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface TaskAttachment {
   id: string;
@@ -89,7 +93,8 @@ const defaultTasks: Omit<OnboardingTask, "id" | "completed" | "completedDate" | 
 ];
 
 export default function StaffOnboardingPage() {
-  const [newHires, setNewHires] = useLocalStorage<NewHire[]>("onboarding-new-hires", []);
+  const { isDemoMode } = useDemo();
+  const [savedNewHires, setSavedNewHires] = useLocalStorage<NewHire[]>("onboarding-new-hires", []);
   const [showAddForm, setShowAddForm] = useState(false);
   const [uploadingTaskId, setUploadingTaskId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -100,6 +105,12 @@ export default function StaffOnboardingPage() {
     position: "",
     startDate: ""
   });
+
+  // Use demo data when in demo mode, otherwise use saved data
+  const newHires: NewHire[] = isDemoMode ? (demoStaffOnboarding as NewHire[]) : savedNewHires;
+  const setNewHires = isDemoMode 
+    ? () => toast({ title: "Demo Mode", description: "Changes are not saved in demo mode." })
+    : setSavedNewHires;
 
   const addNewHire = () => {
     if (!newHireForm.firstName || !newHireForm.lastName || !newHireForm.startDate) {
@@ -318,16 +329,36 @@ export default function StaffOnboardingPage() {
 
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-display font-bold text-foreground">Staff Onboarding Workflow</h1>
+            <div className="flex items-center gap-3">
+              <h1 className="text-3xl font-display font-bold text-foreground">Staff Onboarding Workflow</h1>
+              {isDemoMode && <DemoDataBadge />}
+            </div>
             <p className="text-muted-foreground mt-1">
               Track new hire documentation, training, and compliance requirements
             </p>
           </div>
-          <Button onClick={() => setShowAddForm(true)} className="gap-2">
+          <Button onClick={() => setShowAddForm(true)} className="gap-2" disabled={isDemoMode}>
             <Plus className="h-4 w-4" />
             Add New Hire
           </Button>
         </div>
+
+        {/* Demo Mode Info */}
+        {isDemoMode && (
+          <Card className="mb-6 border-accent/50 bg-accent/5">
+            <CardContent className="py-4">
+              <div className="flex items-center gap-3">
+                <Sparkles className="h-5 w-5 text-accent" />
+                <div>
+                  <p className="font-medium text-foreground">Demo Mode Active</p>
+                  <p className="text-sm text-muted-foreground">
+                    Viewing sample staff onboarding data. {newHires.length} staff members shown with varied completion progress.
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Add New Hire Form */}
         {showAddForm && (
