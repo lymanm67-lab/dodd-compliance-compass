@@ -439,3 +439,55 @@ export function getTrainingReminderEmail(
     html: getEmailWrapper(content),
   };
 }
+
+// New DODD Content Alert Email
+export function getNewDODDContentEmail(
+  firstName: string,
+  newContent: { title: string; category: string; url: string }[]
+): { subject: string; html: string } {
+  const contentList = newContent.map(item => `
+    <li style="${emailStyles.listItem}">
+      <strong>${item.title}</strong><br>
+      <span style="color: #64748b; font-size: 13px;">Category: ${item.category}</span><br>
+      <a href="${item.url}" style="${emailStyles.footerLink}">View on DODD website →</a>
+    </li>
+  `).join("");
+
+  const content = `
+    <h1 style="${emailStyles.title}">🆕 New DODD Updates Detected</h1>
+    <p style="${emailStyles.subtitle}">Stay informed about the latest programs and initiatives</p>
+    
+    <div style="${emailStyles.content}">
+      <p>Hello ${firstName},</p>
+      
+      <div style="${emailStyles.alertSuccess}">
+        <strong>We've detected ${newContent.length} new update${newContent.length !== 1 ? 's' : ''}</strong> from the Ohio Department of Developmental Disabilities website.
+      </div>
+      
+      <h3 style="color: #1a365d;">New Content:</h3>
+      <ul style="${emailStyles.list}">
+        ${contentList}
+      </ul>
+      
+      <h3 style="color: #1a365d;">Why This Matters:</h3>
+      <ul style="${emailStyles.list}">
+        <li style="${emailStyles.listItem}">New programs may offer additional funding opportunities</li>
+        <li style="${emailStyles.listItem}">Rule changes may affect your compliance requirements</li>
+        <li style="${emailStyles.listItem}">Updated initiatives can improve service delivery</li>
+      </ul>
+      
+      <div style="text-align: center;">
+        <a href="${baseUrl}/resources" style="${emailStyles.button}">
+          View All Resources
+        </a>
+      </div>
+      
+      <p>Stay ahead of regulatory changes with Compliance Compass App!</p>
+    </div>
+  `;
+  
+  return {
+    subject: `🆕 ${newContent.length} New DODD Update${newContent.length !== 1 ? 's' : ''} Detected`,
+    html: getEmailWrapper(content),
+  };
+}

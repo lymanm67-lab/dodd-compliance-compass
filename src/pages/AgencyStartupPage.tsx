@@ -11,6 +11,7 @@ import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { AgencyFundingScenarios } from "@/components/AgencyFundingScenarios";
 import { 
   BookOpen, 
   Building2, 
@@ -472,6 +473,9 @@ export default function AgencyStartupPage() {
             </CardContent>
           </Card>
         )}
+
+        {/* Agency Funding Scenarios */}
+        <AgencyFundingScenarios />
 
         <div className="grid lg:grid-cols-4 gap-8">
           {/* Module Navigation */}

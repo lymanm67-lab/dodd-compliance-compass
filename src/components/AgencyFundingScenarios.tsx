@@ -1,0 +1,458 @@
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Progress } from "@/components/ui/progress";
+import {
+  Building2,
+  Home,
+  Users,
+  Heart,
+  DollarSign,
+  Clock,
+  AlertTriangle,
+  CheckCircle2,
+  TrendingUp,
+  Briefcase,
+} from "lucide-react";
+
+interface FundingScenario {
+  id: string;
+  type: string;
+  name: string;
+  icon: React.ComponentType<{ className?: string }>;
+  description: string;
+  startupCosts: {
+    category: string;
+    amount: string;
+    note?: string;
+  }[];
+  totalStartup: string;
+  monthlyOperating: string;
+  revenueTimeline: string;
+  breakEvenMonths: number;
+  scenario: {
+    title: string;
+    description: string;
+    individuals: number;
+    monthlyRevenue: string;
+    yearOneProjection: string;
+  };
+  pros: string[];
+  cons: string[];
+  requirements: string[];
+}
+
+const FUNDING_SCENARIOS: FundingScenario[] = [
+  {
+    id: "icf",
+    type: "ICF/IID",
+    name: "Intermediate Care Facility",
+    icon: Building2,
+    description: "Highest level of residential care with 24/7 nursing. Significant capital investment but stable Medicaid reimbursement.",
+    startupCosts: [
+      { category: "Facility Purchase/Lease", amount: "$300,000 - $800,000", note: "Or $5,000-$15,000/mo lease" },
+      { category: "Renovations & Accessibility", amount: "$50,000 - $150,000" },
+      { category: "Medical Equipment", amount: "$25,000 - $75,000" },
+      { category: "Furnishings (8-16 beds)", amount: "$40,000 - $80,000" },
+      { category: "Licensing & Certification", amount: "$15,000 - $30,000" },
+      { category: "Initial Staffing (90 days)", amount: "$150,000 - $300,000" },
+      { category: "Insurance (annual)", amount: "$30,000 - $60,000" },
+      { category: "Working Capital (6 months)", amount: "$200,000 - $400,000" },
+    ],
+    totalStartup: "$810,000 - $1,895,000",
+    monthlyOperating: "$80,000 - $180,000",
+    revenueTimeline: "4-8 months to first payment",
+    breakEvenMonths: 18,
+    scenario: {
+      title: "8-Bed ICF in Suburban Columbus",
+      description: "Maria purchased a former nursing home for $450,000 and invested $100,000 in renovations. With 8 beds at an average daily rate of $285/day, she reached full census in 6 months.",
+      individuals: 8,
+      monthlyRevenue: "$68,400",
+      yearOneProjection: "$820,800 revenue, -$180,000 net (investment phase)",
+    },
+    pros: [
+      "Stable Medicaid per diem rates",
+      "Higher reimbursement for complex needs",
+      "24/7 staffing creates jobs",
+      "Long-term residents = predictable census",
+    ],
+    cons: [
+      "Highest capital requirements",
+      "Complex regulatory compliance",
+      "24/7 nursing requirements",
+      "Longer time to profitability",
+    ],
+    requirements: [
+      "DODD ICF/IID certification",
+      "CMS certification",
+      "RN on staff 24/7",
+      "Life Safety Code compliance",
+      "Ohio Department of Health license",
+    ],
+  },
+  {
+    id: "group-home",
+    type: "Group Home",
+    name: "DODD Waiver Group Home",
+    icon: Home,
+    description: "Residential services for 4-8 individuals using IO/SELF waiver funding. Community-integrated model with more flexibility than ICF.",
+    startupCosts: [
+      { category: "Home Purchase/Down Payment", amount: "$50,000 - $100,000", note: "Or $2,000-$4,000/mo lease" },
+      { category: "Home Modifications", amount: "$15,000 - $40,000" },
+      { category: "Furnishings & Equipment", amount: "$20,000 - $40,000" },
+      { category: "Vehicle (accessible)", amount: "$35,000 - $55,000" },
+      { category: "DODD Certification", amount: "$5,000 - $10,000" },
+      { category: "Initial Staffing (90 days)", amount: "$60,000 - $120,000" },
+      { category: "Insurance (annual)", amount: "$12,000 - $25,000" },
+      { category: "Working Capital (6 months)", amount: "$75,000 - $150,000" },
+    ],
+    totalStartup: "$272,000 - $540,000",
+    monthlyOperating: "$35,000 - $70,000",
+    revenueTimeline: "3-5 months to first payment",
+    breakEvenMonths: 12,
+    scenario: {
+      title: "6-Person Group Home in Akron",
+      description: "James leased a large home for $3,200/month and renovated for $25,000. With IO waiver billing averaging $180/day per individual, he reached profitability in month 10 with 5 residents.",
+      individuals: 6,
+      monthlyRevenue: "$32,400",
+      yearOneProjection: "$388,800 revenue, +$45,000 net",
+    },
+    pros: [
+      "Lower startup costs than ICF",
+      "Community-integrated setting",
+      "Flexible staffing models",
+      "Strong demand in most counties",
+    ],
+    cons: [
+      "Waiver authorization required per individual",
+      "Variable reimbursement based on ISP",
+      "Home maintenance responsibilities",
+      "Staff turnover challenges",
+    ],
+    requirements: [
+      "DODD provider certification",
+      "Residential services endorsement",
+      "Background checks all staff",
+      "Fire inspection approval",
+      "Zoning compliance",
+    ],
+  },
+  {
+    id: "independent",
+    type: "Independent Provider",
+    name: "Independent/Solo Provider",
+    icon: Users,
+    description: "Self-employed direct support professional providing Homemaker Personal Care (HPC) or other waiver services. Lowest barrier to entry.",
+    startupCosts: [
+      { category: "DODD Provider Application", amount: "$200 - $500" },
+      { category: "Background Checks (BCI/FBI)", amount: "$50 - $100" },
+      { category: "Training & Certifications", amount: "$500 - $1,500" },
+      { category: "Business Registration (LLC)", amount: "$99 - $250" },
+      { category: "Insurance (liability)", amount: "$500 - $1,500/year" },
+      { category: "Transportation (vehicle)", amount: "$0 - $5,000", note: "Existing or used vehicle" },
+      { category: "Equipment & Supplies", amount: "$200 - $500" },
+      { category: "Working Capital (3 months)", amount: "$3,000 - $8,000" },
+    ],
+    totalStartup: "$4,549 - $17,350",
+    monthlyOperating: "$500 - $1,500",
+    revenueTimeline: "1-2 months to first payment",
+    breakEvenMonths: 2,
+    scenario: {
+      title: "HPC Provider in Cleveland",
+      description: "Tamika started as an independent HPC provider after working as a DSP for 3 years. With 3 regular clients totaling 35 hours/week at $18.50/hour (waiver rate), she nets approximately $2,400/month after expenses.",
+      individuals: 3,
+      monthlyRevenue: "$2,590",
+      yearOneProjection: "$31,080 revenue, +$24,000 net",
+    },
+    pros: [
+      "Minimal startup capital needed",
+      "Fast time to revenue",
+      "Flexible schedule",
+      "Work directly with individuals you choose",
+    ],
+    cons: [
+      "Limited income potential",
+      "No benefits unless self-provided",
+      "Must manage own billing/admin",
+      "Dependent on individual authorizations",
+    ],
+    requirements: [
+      "DODD independent provider certification",
+      "First Aid/CPR certification",
+      "Medication administration (if applicable)",
+      "Background check cleared",
+      "Own transportation",
+    ],
+  },
+  {
+    id: "agency-nonmed",
+    type: "Agency (Non-Medical)",
+    name: "Home Care Agency (Non-Medical)",
+    icon: Heart,
+    description: "Agency model providing HPC, Community Integration, and day services without residential component. Scalable with moderate investment.",
+    startupCosts: [
+      { category: "Office Space (lease deposit)", amount: "$3,000 - $8,000" },
+      { category: "Office Equipment & Furnishings", amount: "$5,000 - $15,000" },
+      { category: "DODD Certification", amount: "$3,000 - $8,000" },
+      { category: "Billing/Scheduling Software", amount: "$2,000 - $5,000/year" },
+      { category: "Initial Staff Recruitment", amount: "$5,000 - $15,000" },
+      { category: "Insurance (annual)", amount: "$8,000 - $20,000" },
+      { category: "Marketing & Branding", amount: "$2,000 - $8,000" },
+      { category: "Working Capital (6 months)", amount: "$50,000 - $100,000" },
+    ],
+    totalStartup: "$78,000 - $179,000",
+    monthlyOperating: "$15,000 - $40,000",
+    revenueTimeline: "2-4 months to first payment",
+    breakEvenMonths: 8,
+    scenario: {
+      title: "Community Services Agency in Dayton",
+      description: "Robert launched an agency providing HPC and Adult Day services. Starting with 5 staff serving 12 individuals, he grew to 15 staff and 40 individuals by year two. Average billing of $22/hour with 800 hours/month service delivery.",
+      individuals: 40,
+      monthlyRevenue: "$17,600",
+      yearOneProjection: "$211,200 revenue, +$35,000 net",
+    },
+    pros: [
+      "Scalable business model",
+      "No facility requirements",
+      "Multiple service line options",
+      "Lower regulatory burden than residential",
+    ],
+    cons: [
+      "Staff recruitment and retention",
+      "EVV compliance requirements",
+      "Competition for DSP workforce",
+      "County board relationships essential",
+    ],
+    requirements: [
+      "DODD agency certification",
+      "NPI number",
+      "Medicaid enrollment",
+      "EVV-compliant system",
+      "Workers compensation insurance",
+    ],
+  },
+  {
+    id: "afl",
+    type: "AFL",
+    name: "Adult Family Living (AFL)",
+    icon: Home,
+    description: "Individual or couple provides 24/7 care in their own home for 1-2 individuals. Personal caregiving model with stipend-based payment.",
+    startupCosts: [
+      { category: "Home Modifications", amount: "$2,000 - $10,000" },
+      { category: "AFL Certification Training", amount: "$500 - $1,000" },
+      { category: "Background Checks", amount: "$100 - $200" },
+      { category: "Fire Safety Equipment", amount: "$500 - $1,500" },
+      { category: "Furnishings for Individual", amount: "$2,000 - $5,000" },
+      { category: "Insurance (umbrella policy)", amount: "$500 - $1,500/year" },
+      { category: "Emergency Fund", amount: "$2,000 - $5,000" },
+    ],
+    totalStartup: "$7,600 - $24,200",
+    monthlyOperating: "$500 - $1,200",
+    revenueTimeline: "1-2 months to first stipend",
+    breakEvenMonths: 1,
+    scenario: {
+      title: "AFL Provider Family in Toledo",
+      description: "The Garcia family welcomed Marcus, a 28-year-old with Down syndrome, into their home. They receive a monthly stipend of $3,200 plus room & board payment of $850. Marcus has become part of their family over 4 years.",
+      individuals: 1,
+      monthlyRevenue: "$4,050",
+      yearOneProjection: "$48,600 revenue, +$38,000 net",
+    },
+    pros: [
+      "Very low startup costs",
+      "Immediate income potential",
+      "Meaningful family integration",
+      "Tax benefits (room & board)",
+    ],
+    cons: [
+      "24/7 responsibility",
+      "Limited to 1-2 individuals",
+      "Personal/professional boundaries",
+      "Respite coverage essential",
+    ],
+    requirements: [
+      "AFL certification through county board",
+      "Home inspection approval",
+      "All household members background checked",
+      "Completed AFL training curriculum",
+      "CPR/First Aid certification",
+    ],
+  },
+];
+
+export function AgencyFundingScenarios() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <DollarSign className="h-5 w-5 text-green-600" />
+          Required Funding by Agency Type
+        </CardTitle>
+        <CardDescription>
+          Real-world startup costs and scenarios for different Ohio DD provider models
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Tabs defaultValue="icf">
+          <TabsList className="grid w-full grid-cols-5 h-auto">
+            {FUNDING_SCENARIOS.map((scenario) => {
+              const IconComponent = scenario.icon;
+              return (
+                <TabsTrigger key={scenario.id} value={scenario.id} className="flex flex-col gap-1 py-2 text-xs">
+                  <IconComponent className="h-4 w-4" />
+                  <span className="hidden sm:inline">{scenario.type}</span>
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
+
+          {FUNDING_SCENARIOS.map((scenario) => {
+            const IconComponent = scenario.icon;
+            return (
+              <TabsContent key={scenario.id} value={scenario.id} className="space-y-4 mt-4">
+                {/* Header */}
+                <div className="flex items-start gap-3">
+                  <div className="p-3 rounded-lg bg-primary/10">
+                    <IconComponent className="h-6 w-6 text-primary" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-lg">{scenario.name}</h3>
+                    <p className="text-sm text-muted-foreground">{scenario.description}</p>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-4">
+                  {/* Startup Costs */}
+                  <Card>
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-sm flex items-center gap-2">
+                        <DollarSign className="h-4 w-4 text-green-600" />
+                        Startup Costs Breakdown
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-2">
+                        {scenario.startupCosts.map((cost, idx) => (
+                          <div key={idx} className="flex justify-between items-start text-sm py-1 border-b last:border-0">
+                            <div>
+                              <span>{cost.category}</span>
+                              {cost.note && (
+                                <p className="text-xs text-muted-foreground">{cost.note}</p>
+                              )}
+                            </div>
+                            <span className="font-mono text-xs whitespace-nowrap">{cost.amount}</span>
+                          </div>
+                        ))}
+                        <div className="flex justify-between pt-2 font-semibold border-t-2">
+                          <span>Total Startup</span>
+                          <span className="text-green-600">{scenario.totalStartup}</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Scenario Example */}
+                  <Card className="border-primary/30 bg-primary/5">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-sm flex items-center gap-2">
+                        <Briefcase className="h-4 w-4 text-primary" />
+                        Real Example Scenario
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <h4 className="font-semibold text-sm mb-2">{scenario.scenario.title}</h4>
+                      <p className="text-sm text-muted-foreground mb-3">{scenario.scenario.description}</p>
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div className="p-2 bg-background rounded">
+                          <span className="text-muted-foreground block text-xs">Individuals Served</span>
+                          <span className="font-semibold">{scenario.scenario.individuals}</span>
+                        </div>
+                        <div className="p-2 bg-background rounded">
+                          <span className="text-muted-foreground block text-xs">Monthly Revenue</span>
+                          <span className="font-semibold text-green-600">{scenario.scenario.monthlyRevenue}</span>
+                        </div>
+                      </div>
+                      <div className="mt-2 p-2 bg-background rounded text-sm">
+                        <span className="text-muted-foreground block text-xs">Year One Projection</span>
+                        <span className="font-semibold">{scenario.scenario.yearOneProjection}</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Key Metrics */}
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="text-center p-3 bg-muted/50 rounded-lg">
+                    <DollarSign className="h-5 w-5 mx-auto mb-1 text-muted-foreground" />
+                    <p className="text-xs text-muted-foreground">Monthly Operating</p>
+                    <p className="font-semibold text-sm">{scenario.monthlyOperating}</p>
+                  </div>
+                  <div className="text-center p-3 bg-muted/50 rounded-lg">
+                    <Clock className="h-5 w-5 mx-auto mb-1 text-muted-foreground" />
+                    <p className="text-xs text-muted-foreground">Time to First Payment</p>
+                    <p className="font-semibold text-sm">{scenario.revenueTimeline}</p>
+                  </div>
+                  <div className="text-center p-3 bg-muted/50 rounded-lg">
+                    <TrendingUp className="h-5 w-5 mx-auto mb-1 text-muted-foreground" />
+                    <p className="text-xs text-muted-foreground">Break-Even</p>
+                    <p className="font-semibold text-sm">{scenario.breakEvenMonths} months</p>
+                  </div>
+                </div>
+
+                {/* Pros, Cons, Requirements */}
+                <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem value="pros-cons">
+                    <AccordionTrigger>Pros & Cons</AccordionTrigger>
+                    <AccordionContent>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <h4 className="font-semibold text-sm text-green-600 mb-2 flex items-center gap-1">
+                            <CheckCircle2 className="h-4 w-4" /> Advantages
+                          </h4>
+                          <ul className="space-y-1">
+                            {scenario.pros.map((pro, idx) => (
+                              <li key={idx} className="text-sm flex items-start gap-2">
+                                <CheckCircle2 className="h-3 w-3 text-green-500 mt-1 shrink-0" />
+                                {pro}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-sm text-orange-600 mb-2 flex items-center gap-1">
+                            <AlertTriangle className="h-4 w-4" /> Challenges
+                          </h4>
+                          <ul className="space-y-1">
+                            {scenario.cons.map((con, idx) => (
+                              <li key={idx} className="text-sm flex items-start gap-2">
+                                <AlertTriangle className="h-3 w-3 text-orange-500 mt-1 shrink-0" />
+                                {con}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="requirements">
+                    <AccordionTrigger>Key Requirements</AccordionTrigger>
+                    <AccordionContent>
+                      <ul className="space-y-1">
+                        {scenario.requirements.map((req, idx) => (
+                          <li key={idx} className="text-sm flex items-center gap-2">
+                            <Badge variant="outline" className="text-xs">{idx + 1}</Badge>
+                            {req}
+                          </li>
+                        ))}
+                      </ul>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              </TabsContent>
+            );
+          })}
+        </Tabs>
+      </CardContent>
+    </Card>
+  );
+}

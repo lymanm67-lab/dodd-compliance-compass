@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Progress } from "@/components/ui/progress";
+import { MUIPocketCard } from "@/components/MUIPocketCard";
 import { 
   AlertTriangle, 
   Clock, 
@@ -466,6 +467,7 @@ export default function MUIReportingPage() {
               <h1 className="text-3xl font-bold">MUI/UI Reporting Guide</h1>
               <p className="text-muted-foreground">OAC 5123-17 Compliance Requirements</p>
             </div>
+            <MUIPocketCard />
           </div>
           
           <Alert className="bg-destructive/5 border-destructive/30">
