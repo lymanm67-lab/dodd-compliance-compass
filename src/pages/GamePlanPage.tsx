@@ -397,6 +397,196 @@ export default function GamePlanPage() {
             </CardContent>
           </Card>
 
+          {/* Missing Documentation Recovery Guide */}
+          <Card className="mb-6 border-destructive/30 bg-destructive/5">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-full bg-destructive/10">
+                    <FileWarning className="h-6 w-6 text-destructive" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-lg">Missing Documentation Recovery</CardTitle>
+                    <CardDescription>What to do if you discover gaps during your audit</CardDescription>
+                  </div>
+                </div>
+                <TextToSpeech 
+                  text="Missing Documentation Recovery Guide. If you discover missing or incomplete documentation during your audit, here's what to do. Step 1: Stay Calm and Acknowledge. Don't panic or make excuses. Simply acknowledge the gap to the surveyor. Say something like: I see we don't have that document readily available. Let me note that and locate it. Step 2: Document What's Missing. Write down exactly what's missing, including the person's name, date range, and document type. This shows organization and intent to correct. Step 3: Offer a Timeline. Tell the surveyor: I can have this to you by end of day today, or within 24 hours. This demonstrates proactive problem-solving. Step 4: Create or Locate Immediately. Assign someone to find or recreate the documentation right away. If it truly doesn't exist, be honest but show your plan to prevent future gaps. Step 5: For ISPs and MARs, if Individual Service Plans or Medication Administration Records are missing, explain your backup tracking process. Show any supporting documentation like logs, communication records, or progress notes. Step 6: For Training Records, if training documentation is missing, contact the training provider for duplicate certificates. Document the request and expected delivery. Step 7: For Background Checks, missing background check documentation is serious. Contact BCII immediately for verification letters. Document your request with timestamps. Step 8: Post-Audit Recovery. After the audit, include all missing documentation issues in your Plan of Correction. Create systems to prevent recurrence. Consider a monthly documentation audit. Remember, surveyors understand that no agency is perfect. They evaluate your response to problems as much as the problems themselves. A calm, organized, proactive approach demonstrates strong leadership."
+                  variant="icon"
+                />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="immediate-steps">
+                  <AccordionTrigger className="text-sm font-medium">
+                    <div className="flex items-center gap-2">
+                      <AlertCircle className="h-4 w-4 text-destructive" />
+                      Immediate Steps During the Audit
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="space-y-3 text-sm">
+                    <div className="p-3 bg-background rounded-lg border">
+                      <div className="flex items-start gap-2">
+                        <Badge className="bg-destructive/10 text-destructive border-0 shrink-0">Step 1</Badge>
+                        <div>
+                          <p className="font-medium">Stay Calm and Acknowledge</p>
+                          <p className="text-muted-foreground mt-1">Don't panic or make excuses. Simply acknowledge the gap to the surveyor.</p>
+                          <div className="mt-2 p-2 bg-accent/50 rounded border border-accent italic text-xs">
+                            "I see we don't have that document readily available. Let me note that and locate it."
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-background rounded-lg border">
+                      <div className="flex items-start gap-2">
+                        <Badge className="bg-destructive/10 text-destructive border-0 shrink-0">Step 2</Badge>
+                        <div>
+                          <p className="font-medium">Document What's Missing</p>
+                          <p className="text-muted-foreground mt-1">Write down exactly what's missing: person's name, date range, and document type. This shows organization.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-background rounded-lg border">
+                      <div className="flex items-start gap-2">
+                        <Badge className="bg-destructive/10 text-destructive border-0 shrink-0">Step 3</Badge>
+                        <div>
+                          <p className="font-medium">Offer a Timeline</p>
+                          <p className="text-muted-foreground mt-1">Tell the surveyor when you can provide the documentation.</p>
+                          <div className="mt-2 p-2 bg-accent/50 rounded border border-accent italic text-xs">
+                            "I can have this to you by end of day today" or "within 24 hours."
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-background rounded-lg border">
+                      <div className="flex items-start gap-2">
+                        <Badge className="bg-destructive/10 text-destructive border-0 shrink-0">Step 4</Badge>
+                        <div>
+                          <p className="font-medium">Create or Locate Immediately</p>
+                          <p className="text-muted-foreground mt-1">Assign someone to find or recreate the documentation right away. If it truly doesn't exist, be honest but show your plan to prevent future gaps.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="specific-documents">
+                  <AccordionTrigger className="text-sm font-medium">
+                    <div className="flex items-center gap-2">
+                      <FileSearch className="h-4 w-4 text-amber-600" />
+                      Specific Document Types
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="space-y-3 text-sm">
+                    <div className="p-3 bg-background rounded-lg border border-amber-500/30">
+                      <div className="flex items-center gap-2 mb-2">
+                        <ClipboardCheck className="h-4 w-4 text-amber-600" />
+                        <p className="font-medium">ISPs & MARs</p>
+                        <Badge variant="outline" className="text-xs font-mono">OAC 5123-17-02</Badge>
+                      </div>
+                      <ul className="text-muted-foreground space-y-1 ml-6">
+                        <li>• Explain your backup tracking process</li>
+                        <li>• Show supporting documentation (logs, communication records, progress notes)</li>
+                        <li>• Contact the SSA for copies of the ISP if needed</li>
+                      </ul>
+                    </div>
+                    <div className="p-3 bg-background rounded-lg border border-blue-500/30">
+                      <div className="flex items-center gap-2 mb-2">
+                        <BookOpen className="h-4 w-4 text-blue-600" />
+                        <p className="font-medium">Training Records</p>
+                        <Badge variant="outline" className="text-xs font-mono">OAC 5123-2-08</Badge>
+                      </div>
+                      <ul className="text-muted-foreground space-y-1 ml-6">
+                        <li>• Contact training provider for duplicate certificates</li>
+                        <li>• Check online training portals for completion records</li>
+                        <li>• Document your request with timestamps</li>
+                      </ul>
+                    </div>
+                    <div className="p-3 bg-background rounded-lg border border-red-500/30">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Shield className="h-4 w-4 text-red-600" />
+                        <p className="font-medium">Background Checks</p>
+                        <Badge variant="outline" className="text-xs font-mono">OAC 5123-2-02</Badge>
+                      </div>
+                      <ul className="text-muted-foreground space-y-1 ml-6">
+                        <li>• Contact BCII immediately for verification letters</li>
+                        <li>• Check your Webcheck account for records</li>
+                        <li>• Document your request with timestamps</li>
+                        <li className="text-red-600 font-medium">• This is a critical compliance area - act immediately</li>
+                      </ul>
+                    </div>
+                    <div className="p-3 bg-background rounded-lg border border-purple-500/30">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Pill className="h-4 w-4 text-purple-600" />
+                        <p className="font-medium">Medication Logs & Physician Orders</p>
+                        <Badge variant="outline" className="text-xs font-mono">OAC 5123-17-04</Badge>
+                      </div>
+                      <ul className="text-muted-foreground space-y-1 ml-6">
+                        <li>• Contact pharmacy for medication history</li>
+                        <li>• Request copies from physician's office</li>
+                        <li>• Check electronic health records if applicable</li>
+                      </ul>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="post-audit">
+                  <AccordionTrigger className="text-sm font-medium">
+                    <div className="flex items-center gap-2">
+                      <FileEdit className="h-4 w-4 text-green-600" />
+                      Post-Audit Recovery Actions
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="space-y-3 text-sm">
+                    <div className="p-3 bg-green-500/5 rounded-lg border border-green-500/30">
+                      <p className="font-medium text-green-700 dark:text-green-400 mb-2">Include in Your Plan of Correction:</p>
+                      <ul className="text-muted-foreground space-y-2">
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                          <span>List each missing document with specific dates and individuals</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                          <span>Explain root cause (e.g., staff turnover, filing error, system gap)</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                          <span>Document corrective action taken and completion dates</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                          <span>Create systems to prevent recurrence (monthly audits, checklists)</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="p-3 bg-primary/5 rounded-lg border border-primary/20">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Lightbulb className="h-4 w-4 text-primary" />
+                        <p className="font-medium text-primary">Pro Tip</p>
+                      </div>
+                      <p className="text-muted-foreground">
+                        Surveyors evaluate your <strong>response</strong> to problems as much as the problems themselves. 
+                        A calm, organized, proactive approach demonstrates strong leadership and commitment to quality care.
+                      </p>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+              
+              {/* Quick Link to POC Helper */}
+              <div className="mt-4 pt-4 border-t flex items-center justify-between">
+                <p className="text-sm text-muted-foreground">Need help creating a Plan of Correction?</p>
+                <Button variant="outline" size="sm" asChild>
+                  <Link to="/poc-helper" className="gap-2">
+                    POC Helper
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* View Toggle */}
           <div className="flex items-center justify-between mb-4">
             <Button
