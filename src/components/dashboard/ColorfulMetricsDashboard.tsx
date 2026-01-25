@@ -52,16 +52,23 @@ export function ColorfulMetricsDashboard() {
   const [storedClaims] = useLocalStorage<Claim[]>("billing-claims", []);
   const [storedEvents] = useLocalStorage<BillingEvent[]>("billing-calendar-events", []);
   const { isDemoMode } = useDemo();
+
+  // Always filter out demo data when demo mode is off, even if it exists in storage
+  // This provides defense against stale demo data that wasn't properly cleared
+  const claims = useMemo(() => {
+    if (isDemoMode) {
+      return storedClaims;
+    }
+    // When demo mode is off, strictly filter out any records with isDemo flag
+    return storedClaims.filter(c => !c.isDemo);
+  }, [storedClaims, isDemoMode]);
   
-  // Filter claims based on demo mode:
-  // - When demo mode is ON: show all claims (both demo and user)
-  // - When demo mode is OFF: show only user-entered claims (isDemo !== true)
-  const claims = isDemoMode 
-    ? storedClaims 
-    : storedClaims.filter(c => !c.isDemo);
-  const events = isDemoMode 
-    ? storedEvents 
-    : storedEvents.filter(e => !(e as any).isDemo);
+  const events = useMemo(() => {
+    if (isDemoMode) {
+      return storedEvents;
+    }
+    return storedEvents.filter(e => !(e as any).isDemo);
+  }, [storedEvents, isDemoMode]);
 
   const metrics = useMemo(() => {
     const now = new Date();
