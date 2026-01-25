@@ -9,6 +9,7 @@ import {
   LogIn,
   ChevronDown,
   FlaskConical,
+  ChevronUp,
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -29,6 +30,11 @@ import { BetaFeedbackWidget } from "@/components/BetaFeedbackWidget";
 import { TourProgressBar } from "@/components/TourProgressBar";
 import { DemoProgressTracker } from "@/components/DemoProgressTracker";
 import { DemoDataSummaryDashboard } from "@/components/DemoDataSummaryDashboard";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -56,6 +62,44 @@ const DEMO_PAGES: Record<string, string> = {
 
 interface LayoutProps {
   children: ReactNode;
+}
+
+// Collapsible demo panel component
+function CollapsibleDemoPanel({ isDemoMode }: { isDemoMode: boolean }) {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  if (!isDemoMode) return null;
+
+  return (
+    <div className="border-b border-primary/20 bg-primary/5 py-2">
+      <div className="container px-4 space-y-2">
+        <DemoProgressTracker variant="inline" />
+        <Collapsible open={isExpanded} onOpenChange={setIsExpanded}>
+          <div className="flex items-center justify-between">
+            <DemoDataSummaryDashboard variant="compact" />
+            <CollapsibleTrigger asChild>
+              <Button variant="ghost" size="sm" className="ml-2 h-6 px-2 text-xs text-muted-foreground hover:text-foreground">
+                {isExpanded ? (
+                  <>
+                    <ChevronUp className="h-3 w-3 mr-1" />
+                    Collapse
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="h-3 w-3 mr-1" />
+                    Expand Details
+                  </>
+                )}
+              </Button>
+            </CollapsibleTrigger>
+          </div>
+          <CollapsibleContent className="mt-3">
+            <DemoDataSummaryDashboard variant="full" />
+          </CollapsibleContent>
+        </Collapsible>
+      </div>
+    </div>
+  );
 }
 
 export function Layout({ children }: LayoutProps) {
@@ -364,15 +408,8 @@ export function Layout({ children }: LayoutProps) {
       {/* Guided Tour Progress Bar */}
       <TourProgressBar />
 
-      {/* Demo Progress Tracker - Below tour progress, inline */}
-      {isDemoMode && (
-        <div className="border-b border-primary/20 bg-primary/5 py-2">
-          <div className="container px-4 space-y-2">
-            <DemoProgressTracker variant="inline" />
-            <DemoDataSummaryDashboard variant="compact" />
-          </div>
-        </div>
-      )}
+      {/* Demo Progress Tracker - Below tour progress, inline with collapsible full dashboard */}
+      <CollapsibleDemoPanel isDemoMode={isDemoMode} />
 
       {/* Breadcrumbs */}
       <Breadcrumbs />

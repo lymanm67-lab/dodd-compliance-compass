@@ -485,6 +485,48 @@ const demoData: DemoData = {
     },
   ],
   events: [
+    // OVERDUE events (critical - past due date with upcoming status)
+    {
+      id: "event-overdue-1",
+      title: "OVERDUE: Incident Report Submission",
+      description: "MUI incident report from last week still pending submission to DODD portal",
+      event_type: "deadline",
+      event_date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "upcoming",
+    },
+    {
+      id: "event-overdue-2",
+      title: "OVERDUE: Fire Extinguisher Inspection",
+      description: "Monthly fire extinguisher check was due - safety compliance issue",
+      event_type: "drill",
+      event_date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "upcoming",
+    },
+    {
+      id: "event-overdue-3",
+      title: "OVERDUE: Background Check - New Hire",
+      description: "Jennifer Martinez started 2 weeks ago - BCI/FBI still pending",
+      event_type: "certification",
+      event_date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "upcoming",
+    },
+    // URGENT events (due within 3 days)
+    {
+      id: "event-urgent-1",
+      title: "URGENT: EVV Corrections Due",
+      description: "Missing EVV entries from last pay period must be corrected before billing deadline",
+      event_type: "deadline",
+      event_date: new Date(Date.now() + 1 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "upcoming",
+    },
+    {
+      id: "event-urgent-2",
+      title: "URGENT: ISP Signature Needed",
+      description: "Individual B's ISP update requires guardian signature before implementation",
+      event_type: "deadline",
+      event_date: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      status: "upcoming",
+    },
     // Upcoming events
     {
       id: "event-1",
