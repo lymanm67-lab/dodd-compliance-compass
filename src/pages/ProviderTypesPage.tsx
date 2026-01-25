@@ -556,7 +556,7 @@ export default function ProviderTypesPage() {
         </div>
 
         {/* Quick Navigation */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-12">
           {providerTypes.map((type) => (
             <a 
               key={type.id}
@@ -567,6 +567,19 @@ export default function ProviderTypesPage() {
               <span className="text-sm font-medium text-center">{type.name}</span>
             </a>
           ))}
+          {/* Youth Housing Quick Nav */}
+          <a 
+            href="#youth-housing-section"
+            className="flex flex-col items-center p-4 rounded-xl border border-heart/30 bg-heart/10 hover:shadow-lg transition-all group"
+            onClick={(e) => {
+              e.preventDefault();
+              const tabTrigger = document.querySelector('[value="youth-housing"]') as HTMLButtonElement;
+              if (tabTrigger) tabTrigger.click();
+            }}
+          >
+            <Heart className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform text-heart" />
+            <span className="text-sm font-medium text-center">Youth Housing</span>
+          </a>
         </div>
 
         {/* Provider Type Quiz */}

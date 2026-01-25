@@ -9,11 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertTriangle, Calendar, CheckCircle, Clock, FileText, Filter, Search, ExternalLink, Lock } from "lucide-react";
+import { AlertTriangle, Calendar, CheckCircle, Clock, FileText, Filter, Search, ExternalLink, Lock, Settings } from "lucide-react";
 import { format } from "date-fns";
 import { useTierAccess } from "@/components/FeatureGate";
 import { Link } from "react-router-dom";
 import { DODDSubscriptionDialog } from "@/components/DODDSubscriptionDialog";
+import { DODDAlertPreferences } from "@/components/DODDAlertPreferences";
 
 interface DODDChange {
   id: string;
@@ -222,6 +223,10 @@ export default function DODDChangesPage() {
             <TabsTrigger value="all">All Changes</TabsTrigger>
             <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
             <TabsTrigger value="effective">Effective</TabsTrigger>
+            <TabsTrigger value="preferences" className="gap-2">
+              <Settings className="h-4 w-4" />
+              Alert Preferences
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="all" className="space-y-4">
@@ -293,6 +298,11 @@ export default function DODDChangesPage() {
                 ))}
               </div>
             )}
+          </TabsContent>
+
+          {/* Alert Preferences Tab */}
+          <TabsContent value="preferences" className="space-y-4">
+            <DODDAlertPreferences />
           </TabsContent>
         </Tabs>
 
