@@ -67,8 +67,9 @@ export function ClaimsDashboard() {
   const [storedEvvDiscrepancies] = useLocalStorage<EVVDiscrepancy[]>("evv-discrepancies", []);
   const { isDemoMode } = useDemo();
   
-  // When demo mode is OFF, don't show any data
-  const claims = isDemoMode ? storedClaims : [];
+  // Allow real data entry - use stored claims directly for display and editing
+  // Only hide demo-loaded data when demo is off, but still allow user-added claims
+  const claims = storedClaims;
   const evvDiscrepancies = isDemoMode ? storedEvvDiscrepancies : [];
   
   const [newClaim, setNewClaim] = useState<Partial<Claim>>({

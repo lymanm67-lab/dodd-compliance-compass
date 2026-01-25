@@ -44,10 +44,10 @@ export function ColorfulMetricsDashboard() {
   const [storedEvents] = useLocalStorage<BillingEvent[]>("billing-calendar-events", []);
   const { isDemoMode } = useDemo();
   
-  // When demo mode is OFF, don't show any data (user must add their own)
-  // When demo mode is ON, show whatever is in localStorage (demo data gets seeded there)
-  const claims = isDemoMode ? storedClaims : [];
-  const events = isDemoMode ? storedEvents : [];
+  // Use stored claims - they come from localStorage whether demo or real
+  // When demo is off and no stored claims, we show empty state
+  const claims = storedClaims;
+  const events = storedEvents;
 
   const metrics = useMemo(() => {
     const now = new Date();
@@ -184,6 +184,39 @@ export function ColorfulMetricsDashboard() {
     },
   ];
 
+  // Show empty state when demo mode is off and no data
+  if (!isDemoMode && storedClaims.length === 0) {
+    return (
+      <div className="mb-8">
+        <div className="flex items-center gap-2 mb-4">
+          <Zap className="h-5 w-5 text-primary" />
+          <h2 className="text-lg font-semibold">Real-Time Billing Overview</h2>
+          <Badge variant="outline" className="text-xs">
+            Live
+          </Badge>
+        </div>
+        
+        <Card className="border-dashed border-2 border-muted-foreground/25">
+          <CardContent className="py-12 text-center">
+            <div className="w-16 h-16 rounded-full bg-muted mx-auto mb-4 flex items-center justify-center">
+              <DollarSign className="h-8 w-8 text-muted-foreground" />
+            </div>
+            <h3 className="text-lg font-semibold text-foreground mb-2">No Billing Data Yet</h3>
+            <p className="text-muted-foreground max-w-md mx-auto mb-6">
+              Add claims and billing events to see your real-time revenue metrics, or enable Demo Mode to explore with sample data.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <a href="#live-claims" className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+                <FileCheck className="h-4 w-4" />
+                Add Your First Claim
+              </a>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="mb-8">
       <div className="flex items-center gap-2 mb-4">
@@ -226,13 +259,13 @@ export function ColorfulMetricsDashboard() {
               {metric.change !== undefined && metric.change !== 0 && (
                 <div className="flex items-center gap-1 mt-1">
                   {metric.change > 0 ? (
-                    <TrendingUp className="h-3 w-3 text-emerald-600" />
+                    <TrendingUp className="h-3 w-3 text-[hsl(var(--traffic-green))]" />
                   ) : (
-                    <TrendingDown className="h-3 w-3 text-rose-600" />
+                    <TrendingDown className="h-3 w-3 text-destructive" />
                   )}
                   <span className={cn(
                     "text-xs font-medium",
-                    metric.change > 0 ? "text-emerald-600" : "text-rose-600"
+                    metric.change > 0 ? "text-[hsl(var(--traffic-green))]" : "text-destructive"
                   )}>
                     {Math.abs(metric.change)}% vs last week
                   </span>
@@ -250,9 +283,9 @@ export function ColorfulMetricsDashboard() {
                   variant="secondary" 
                   className={cn(
                     "mt-2 text-xs",
-                    metric.status === "good" && "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
-                    metric.status === "warning" && "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-                    metric.status === "bad" && "bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400"
+                    metric.status === "good" && "bg-accent/50 text-accent-foreground",
+                    metric.status === "warning" && "bg-warning/20 text-warning",
+                    metric.status === "bad" && "bg-destructive/20 text-destructive"
                   )}
                 >
                   {metric.status === "good" ? "Healthy" : metric.status === "warning" ? "Monitor" : "Action Needed"}
