@@ -716,7 +716,7 @@ export default function CountyBoardsDirectory() {
                   </CardHeader>
                   <CardContent>
                     <ScrollArea className="h-[200px]">
-                      <div className="space-y-2">
+                      <div className="space-y-2 pr-4">
                         {regionBoards.map((board, i) => (
                           <div key={i} className="flex items-center justify-between text-sm">
                             <span>{board.county}</span>
@@ -725,7 +725,7 @@ export default function CountyBoardsDirectory() {
                                 href={board.website} 
                                 target="_blank" 
                                 rel="noopener noreferrer"
-                                className="text-primary hover:underline"
+                                className="text-primary hover:underline p-1"
                               >
                                 <ExternalLink className="h-3 w-3" />
                               </a>
