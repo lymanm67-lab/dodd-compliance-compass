@@ -1,5 +1,6 @@
 import { useMemo, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { PageTourHeader } from "@/components/PageTourHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -233,6 +234,8 @@ export default function CommandDashboard() {
       <PageTooltipOverlay pageId="dashboard" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
+          {/* Navigation & Tour Header */}
+          <PageTourHeader routePath="/dashboard" />
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>

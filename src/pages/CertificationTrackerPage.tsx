@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { PageTourHeader } from "@/components/PageTourHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -433,6 +434,8 @@ export default function CertificationTrackerPage() {
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-7xl">
+          {/* Navigation & Tour Header */}
+          <PageTourHeader routePath="/certifications" />
           {/* Demo Mode Toggle */}
           <div className={`mb-6 p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 ${
             isDemoMode 

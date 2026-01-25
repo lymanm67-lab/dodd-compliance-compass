@@ -53,7 +53,8 @@ import {
   FlaskConical,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { PageTourHeader } from "@/components/PageTourHeader";
 import { format, isPast, isToday, differenceInDays, differenceInHours } from "date-fns";
 
 const domainIcons: Record<string, React.ElementType> = {
@@ -237,6 +238,8 @@ export default function SitePrepPage() {
       <PageTooltipOverlay pageId="site-prep" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
+          {/* Navigation & Tour Header */}
+          <PageTourHeader routePath="/site-prep" />
           {/* Demo Mode Indicator */}
           {shouldUseDemoData && (
             <DemoDataIndicator 

@@ -33,7 +33,8 @@ import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { ListSkeleton, CardSkeleton } from "@/components/LoadingSkeletons";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { PageTourHeader } from "@/components/PageTourHeader";
 import {
   Calendar,
   Plus,
@@ -197,6 +198,8 @@ export default function ComplianceCalendarPage() {
       <PageSEOConfig page="calendar" />
       <PageTooltipOverlay pageId="calendar" />
       <div className={`container py-6 space-y-6 transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
+        {/* Navigation & Tour Header */}
+        <PageTourHeader routePath="/calendar" />
         {/* Demo Mode Toggle */}
         <div className={`p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 ${
           isDemoMode 

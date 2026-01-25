@@ -53,8 +53,8 @@ import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SnapshotComparison } from "@/components/SnapshotComparison";
 import { SnapshotTTSInstructions } from "@/components/SnapshotTTSInstructions";
 import { QualifyingTTSInstructions } from "@/components/QualifyingTTSInstructions";
-import { Link } from "react-router-dom";
-
+import { Link, useNavigate } from "react-router-dom";
+import { PageTourHeader } from "@/components/PageTourHeader";
 const iconMap: Record<string, React.ElementType> = {
   Structure: Building2,
   Compliance: Shield,
@@ -999,7 +999,12 @@ export default function SnapshotPage() {
     <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
       <PageSEOConfig page="snapshot" />
       <PageTooltipOverlay pageId="snapshot" />
+      <Header />
       
+      {/* Navigation & Tour Header */}
+      <div className="container mx-auto max-w-4xl px-4 pt-4">
+        <PageTourHeader routePath="/snapshot" />
+      </div>
       {/* Demo Mode Toggle Banner */}
       <div className={`border-b transition-all duration-500 ${
         isDemoMode 
