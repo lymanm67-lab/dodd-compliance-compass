@@ -46,6 +46,19 @@ import trainingMockup from "@/assets/guide/training-mockup.png";
 import certificationMockup from "@/assets/guide/certification-mockup.png";
 import calendarMockup from "@/assets/guide/calendar-mockup.png";
 
+// Import actual screenshots
+import snapshotScreenshot from "@/assets/guide/snapshot-screenshot.png";
+
+// Color themes for sections
+const sectionColors = [
+  { bg: "from-blue-500/20 to-blue-600/10", border: "border-blue-500/30", icon: "bg-blue-500", badge: "bg-blue-500/20 text-blue-400" },
+  { bg: "from-emerald-500/20 to-emerald-600/10", border: "border-emerald-500/30", icon: "bg-emerald-500", badge: "bg-emerald-500/20 text-emerald-400" },
+  { bg: "from-purple-500/20 to-purple-600/10", border: "border-purple-500/30", icon: "bg-purple-500", badge: "bg-purple-500/20 text-purple-400" },
+  { bg: "from-amber-500/20 to-amber-600/10", border: "border-amber-500/30", icon: "bg-amber-500", badge: "bg-amber-500/20 text-amber-400" },
+  { bg: "from-rose-500/20 to-rose-600/10", border: "border-rose-500/30", icon: "bg-rose-500", badge: "bg-rose-500/20 text-rose-400" },
+  { bg: "from-cyan-500/20 to-cyan-600/10", border: "border-cyan-500/30", icon: "bg-cyan-500", badge: "bg-cyan-500/20 text-cyan-400" },
+];
+
 interface GuideSection {
   id: string;
   title: string;
@@ -85,23 +98,24 @@ const guideSections: GuideSection[] = [
   {
     id: "snapshot",
     title: "Compliance Snapshot Assessment",
-    description: "A comprehensive self-assessment tool that evaluates your facility across 5 key compliance domains.",
+    description: "A comprehensive self-assessment tool that evaluates your facility across 5 key compliance domains using our SCALE methodology.",
     icon: <ClipboardCheck className="h-6 w-6" />,
-    image: snapshotMockup,
+    image: snapshotScreenshot,
     link: "/snapshot",
     videoId: "MTep43ZIr4A",
     videoTitle: "Avoid 5 Costly Errors - Compliance Assessment Guide",
     steps: [
-      "Click 'Take Assessment' to begin",
-      "Answer questions for each compliance domain",
-      "Use the progress bar to track completion",
-      "Navigate between questions using Previous/Next buttons",
-      "Submit your assessment to receive your compliance report"
+      "Click 'Start Free Snapshot' to begin your assessment",
+      "Answer questions for each SCALE domain (Structure, Compliance, Accountability, Leadership, Excellence)",
+      "Use the progress bar to track completion across all 20 questions",
+      "Navigate between sections using the domain tabs",
+      "Submit to receive your personalized compliance report with recommendations"
     ],
     tips: [
-      "Answer honestly for accurate results",
-      "Complete all 5 domains for a comprehensive report",
-      "Retake periodically to track improvement"
+      "Answer honestly for the most accurate compliance score",
+      "Complete all 5 domains for a comprehensive SCALE report",
+      "Retake periodically to track improvement over time",
+      "Use the 'Listen to Instructions' feature for audio guidance"
     ]
   },
   {
@@ -594,15 +608,30 @@ export default function UserGuidePage() {
       <PageSEOConfig page="userGuide" />
       <FAQSchema faqs={userGuideFAQs} />
       <div className="container max-w-6xl mx-auto py-8 px-4">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <Badge variant="outline" className="mb-4">Documentation</Badge>
-          <h1 className="text-4xl font-bold text-foreground mb-4">
+        {/* Header with gradient */}
+        <div className="text-center mb-10 relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-emerald-500/10 rounded-3xl blur-3xl -z-10" />
+          <Badge className="mb-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white border-0">
+            📚 Complete Documentation
+          </Badge>
+          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent mb-4">
             User Guide
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Complete guide to using FDC Compliance Hub. Learn how to maximize your compliance management efficiency.
+            Master every feature of the FDC Compliance Hub. From assessments to certifications, 
+            we've got you covered with step-by-step guidance.
           </p>
+          <div className="flex justify-center gap-4 mt-6">
+            <Badge variant="outline" className="gap-1 px-3 py-1">
+              <span className="text-blue-400">●</span> 6 Core Features
+            </Badge>
+            <Badge variant="outline" className="gap-1 px-3 py-1">
+              <span className="text-emerald-400">●</span> Video Tutorials
+            </Badge>
+            <Badge variant="outline" className="gap-1 px-3 py-1">
+              <span className="text-purple-400">●</span> Pro Tips
+            </Badge>
+          </div>
         </div>
 
         {/* Prominent Demo Tour CTA */}
@@ -694,36 +723,45 @@ export default function UserGuidePage() {
 
         {/* Guide Sections */}
         <div className="space-y-6">
-          {guideSections.map((section, index) => (
-            <Card key={section.id} className="overflow-hidden">
-              <CardHeader 
-                className="cursor-pointer hover:bg-muted/50 transition-colors"
-                onClick={() => toggleSection(section.id)}
+          {guideSections.map((section, index) => {
+            const colorTheme = sectionColors[index % sectionColors.length];
+            return (
+              <Card 
+                key={section.id} 
+                className={`overflow-hidden border-2 ${colorTheme.border} bg-gradient-to-br ${colorTheme.bg}`}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-primary text-primary-foreground">
-                      {section.icon}
+                <CardHeader 
+                  className="cursor-pointer hover:bg-background/50 transition-colors"
+                  onClick={() => toggleSection(section.id)}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className={`flex items-center justify-center w-14 h-14 rounded-xl ${colorTheme.icon} text-white shadow-lg`}>
+                        {section.icon}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-3 mb-1">
+                          <Badge className={colorTheme.badge}>
+                            Step {index + 1}
+                          </Badge>
+                          <CardTitle className="text-xl">
+                            {section.title}
+                          </CardTitle>
+                        </div>
+                        <CardDescription className="mt-1 text-base">
+                          {section.description}
+                        </CardDescription>
+                      </div>
                     </div>
-                    <div>
-                      <CardTitle className="flex items-center gap-2">
-                        <span className="text-muted-foreground text-sm font-normal">
-                          {index + 1}.
-                        </span>
-                        {section.title}
-                      </CardTitle>
-                      <CardDescription className="mt-1">
-                        {section.description}
-                      </CardDescription>
+                    <div className={`p-2 rounded-full ${colorTheme.badge}`}>
+                      {expandedSections.includes(section.id) ? (
+                        <ChevronUp className="h-5 w-5" />
+                      ) : (
+                        <ChevronDown className="h-5 w-5" />
+                      )}
                     </div>
                   </div>
-                  {expandedSections.includes(section.id) ? (
-                    <ChevronUp className="h-5 w-5 text-muted-foreground" />
-                  ) : (
-                    <ChevronDown className="h-5 w-5 text-muted-foreground" />
-                  )}
-                </div>
-              </CardHeader>
+                </CardHeader>
               
               {expandedSections.includes(section.id) && (
                 <CardContent className="pt-0">
@@ -831,50 +869,66 @@ export default function UserGuidePage() {
                 </CardContent>
               )}
             </Card>
-          ))}
+            );
+          })}
         </div>
 
         {/* Additional Features */}
-        <Card className="mt-8">
+        <Card className="mt-8 border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
           <CardHeader>
-            <CardTitle>Additional Features</CardTitle>
-            <CardDescription>
-              Explore more tools to enhance your compliance management
-            </CardDescription>
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500">
+                <Sparkles className="h-5 w-5 text-white" />
+              </div>
+              <div>
+                <CardTitle className="text-xl">Additional Features</CardTitle>
+                <CardDescription>
+                  Explore more tools to enhance your compliance management
+                </CardDescription>
+              </div>
+            </div>
           </CardHeader>
           <CardContent>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {additionalFeatures.map((feature, index) => (
-                <Link 
-                  key={index}
-                  to={feature.link}
-                  className="p-4 rounded-lg border bg-card hover:bg-muted/50 hover:border-primary/50 transition-colors group block"
-                >
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 rounded-md bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                      {feature.icon}
+              {additionalFeatures.map((feature, index) => {
+                const colors = ["from-blue-500/10 to-blue-600/5 hover:border-blue-500/50", "from-emerald-500/10 to-emerald-600/5 hover:border-emerald-500/50", "from-purple-500/10 to-purple-600/5 hover:border-purple-500/50", "from-amber-500/10 to-amber-600/5 hover:border-amber-500/50", "from-rose-500/10 to-rose-600/5 hover:border-rose-500/50"];
+                const iconColors = ["bg-blue-500", "bg-emerald-500", "bg-purple-500", "bg-amber-500", "bg-rose-500"];
+                return (
+                  <Link 
+                    key={index}
+                    to={feature.link}
+                    className={`p-4 rounded-xl border-2 bg-gradient-to-br ${colors[index % colors.length]} transition-all group block hover:scale-[1.02] hover:shadow-lg`}
+                  >
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className={`p-2 rounded-lg ${iconColors[index % iconColors.length]} text-white shadow-md`}>
+                        {feature.icon}
+                      </div>
+                      <h4 className="font-semibold group-hover:text-primary transition-colors">{feature.title}</h4>
+                      <ExternalLink className="h-4 w-4 ml-auto text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
-                    <h4 className="font-medium group-hover:text-primary transition-colors">{feature.title}</h4>
-                    <ExternalLink className="h-4 w-4 ml-auto text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    {feature.description}
-                  </p>
-                </Link>
-              ))}
+                    <p className="text-sm text-muted-foreground">
+                      {feature.description}
+                    </p>
+                  </Link>
+                );
+              })}
             </div>
           </CardContent>
         </Card>
 
         {/* Help CTA */}
-        <Card className="mt-8 bg-gradient-to-r from-primary to-primary/80 text-primary-foreground">
-          <CardContent className="pt-6">
-            <div className="text-center py-6">
-              <h3 className="text-2xl font-bold mb-2">Need Personalized Help?</h3>
-              <p className="opacity-90 mb-6 max-w-md mx-auto">
+        <Card className="mt-8 border-0 bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 text-white overflow-hidden relative">
+          <div className="absolute inset-0 bg-white/5" />
+          <CardContent className="pt-6 relative">
+            <div className="text-center py-8">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/20 mb-4">
+                <Sparkles className="h-8 w-8" />
+              </div>
+              <h3 className="text-3xl font-bold mb-3">Need Personalized Help?</h3>
+              <p className="opacity-90 mb-6 max-w-md mx-auto text-lg">
                 Our compliance experts are ready to help you navigate complex requirements and optimize your processes.
               </p>
-              <Button variant="secondary" size="lg" asChild>
+              <Button size="lg" className="bg-white text-purple-600 hover:bg-white/90 shadow-xl" asChild>
                 <a href="/dashboard">
                   Schedule Free Consultation
                   <ArrowRight className="h-4 w-4 ml-2" />
