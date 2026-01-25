@@ -36,6 +36,7 @@ export function InteractiveHighlight({
   const [highlightStyle, setHighlightStyle] = useState<React.CSSProperties>({});
   const [elementFound, setElementFound] = useState(true);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const lastAutoScrollIndexRef = useRef<number | null>(null);
 
   const currentTarget = targets[currentIndex];
 
@@ -65,15 +66,13 @@ export function InteractiveHighlight({
         const padding = 8;
         
         setHighlightStyle({
-          top: rect.top - padding + window.scrollY,
+          // Overlay is fixed; use viewport-relative rect values
+          top: rect.top - padding,
           left: rect.left - padding,
           width: rect.width + padding * 2,
           height: rect.height + padding * 2,
         });
         setElementFound(true);
-
-        // Scroll element into view if needed
-        element.scrollIntoView({ behavior: "smooth", block: "center" });
       } else {
         // Element not found - show fallback position
         setElementFound(false);
@@ -89,15 +88,29 @@ export function InteractiveHighlight({
     // Small delay to let DOM render
     const timer = setTimeout(updatePosition, 100);
     
-    // Update on resize/scroll
+    // Update on resize (do NOT bind to scroll; it can create a scroll-lock loop)
     window.addEventListener("resize", updatePosition);
-    window.addEventListener("scroll", updatePosition);
     
     return () => {
       clearTimeout(timer);
       window.removeEventListener("resize", updatePosition);
-      window.removeEventListener("scroll", updatePosition);
     };
+  }, [isActive, currentTarget, currentIndex]);
+
+  // Auto-scroll to the current target ONCE per step (avoids trapping the user's scroll)
+  useEffect(() => {
+    if (!isActive || !currentTarget) return;
+    if (lastAutoScrollIndexRef.current === currentIndex) return;
+
+    const timer = setTimeout(() => {
+      const element = document.querySelector(currentTarget.selector);
+      if (element) {
+        lastAutoScrollIndexRef.current = currentIndex;
+        element.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 120);
+
+    return () => clearTimeout(timer);
   }, [isActive, currentTarget, currentIndex]);
 
   const handleClose = useCallback(() => {
@@ -146,7 +159,7 @@ export function InteractiveHighlight({
       <Button
         size="sm"
         onClick={handleStart}
-        className="gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md"
+        className="gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md pulse"
       >
         <Eye className="h-4 w-4" />
         Show Me How
