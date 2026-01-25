@@ -267,7 +267,8 @@ const additionalFeatures = [
 ];
 
 export default function UserGuidePage() {
-  const [expandedSections, setExpandedSections] = useState<string[]>(guideSections.map(s => s.id));
+  const [expandedSections, setExpandedSections] = useState<string[]>([]);
+  const [showExportOptions, setShowExportOptions] = useState(false);
   const [showQuickTour, setShowQuickTour] = useState(false);
   const { isDemoMode, enableDemoMode } = useDemo();
 
@@ -633,118 +634,82 @@ export default function UserGuidePage() {
       <PageSEOConfig page="userGuide" />
       <FAQSchema faqs={userGuideFAQs} />
       <div className="container max-w-6xl mx-auto py-8 px-4">
-        {/* Header with gradient */}
-        <div className="text-center mb-10 relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-emerald-500/10 rounded-3xl blur-3xl -z-10" />
-          <Badge className="mb-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white border-0">
-            📚 Complete Documentation
-          </Badge>
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent mb-4">
+        {/* Simplified Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold mb-3">
             User Guide
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Master every feature of the FDC Compliance Hub. From assessments to certifications, 
-            we've got you covered with step-by-step guidance.
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            Step-by-step guidance for all features. Click any section to learn more.
           </p>
-          <div className="flex justify-center gap-4 mt-6">
-            <Badge variant="outline" className="gap-1 px-3 py-1">
-              <span className="text-blue-400">●</span> 6 Core Features
-            </Badge>
-            <Badge variant="outline" className="gap-1 px-3 py-1">
-              <span className="text-emerald-400">●</span> Video Tutorials
-            </Badge>
-            <Badge variant="outline" className="gap-1 px-3 py-1">
-              <span className="text-purple-400">●</span> Pro Tips
-            </Badge>
-          </div>
         </div>
 
-        {/* Prominent Demo Tour CTA */}
-        <Card className="mb-8 border-2 border-primary/30 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 overflow-hidden relative">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent/5 rounded-full translate-y-1/2 -translate-x-1/2" />
-          <CardContent className="py-8 relative">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex items-start gap-4 flex-1">
-                <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-primary text-primary-foreground shrink-0">
-                  <Sparkles className="h-8 w-8" />
+        {/* Compact Demo Tour CTA */}
+        <Card className="mb-6 border border-primary/30 bg-primary/5">
+          <CardContent className="py-4">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-primary-foreground shrink-0">
+                  <Sparkles className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <h3 className="font-bold text-xl">New Here? Take the Interactive Demo Tour!</h3>
-                    <Badge className="bg-accent text-accent-foreground">Recommended</Badge>
-                  </div>
-                  <p className="text-muted-foreground mb-3">
-                    Explore all features with sample data in just 5 minutes. See how the Compliance Hub can transform your workflow.
-                  </p>
-                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <Zap className="h-4 w-4 text-primary" />
-                      12 features highlighted
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="h-4 w-4 text-primary" />
-                      Step-by-step navigation
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Play className="h-4 w-4 text-primary" />
-                      ~5 min to complete
-                    </span>
-                  </div>
+                  <h3 className="font-semibold">New Here? Try the Interactive Demo</h3>
+                  <p className="text-sm text-muted-foreground">Explore features with sample data in ~5 minutes</p>
                 </div>
               </div>
-              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-                <Button 
-                  size="lg" 
-                  onClick={handleStartDemoTour}
-                  className="gap-2 text-base px-6"
-                >
-                  <Play className="h-5 w-5" />
-                  Start Quick Tour
+              <div className="flex gap-2">
+                <Button onClick={handleStartDemoTour} size="sm" className="gap-1">
+                  <Play className="h-4 w-4" />
+                  Quick Tour
                 </Button>
-                <StartDemoTourButton className="h-11" />
+                <StartDemoTourButton className="h-8" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Export Actions */}
-        <Card className="mb-8">
-          <CardContent className="pt-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h3 className="font-semibold text-lg">Export Options</h3>
-                <p className="text-sm text-muted-foreground">
-                  Download as PDF or print for PowerPoint conversion
-                </p>
-              </div>
-              <div className="flex gap-3">
-                <Button onClick={handleViewPDF} variant="outline">
-                  <Eye className="h-4 w-4 mr-2" />
-                  View PDF
-                </Button>
-                <Button onClick={handlePrintPDF} variant="outline">
-                  <Printer className="h-4 w-4 mr-2" />
-                  Print PDF
-                </Button>
-                <Button onClick={handlePrintPDF}>
-                  <Download className="h-4 w-4 mr-2" />
-                  Save as PDF
-                </Button>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Quick Actions */}
-        <div className="flex justify-end gap-2 mb-4">
-          <Button variant="ghost" size="sm" onClick={expandAll}>
-            Expand All
-          </Button>
-          <Button variant="ghost" size="sm" onClick={collapseAll}>
-            Collapse All
+        {/* Collapsible Export & Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="flex gap-2">
+            <Button variant="ghost" size="sm" onClick={expandAll}>
+              Expand All
+            </Button>
+            <Button variant="ghost" size="sm" onClick={collapseAll}>
+              Collapse All
+            </Button>
+          </div>
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={() => setShowExportOptions(!showExportOptions)}
+            className="gap-1"
+          >
+            <Download className="h-4 w-4" />
+            Export Options
+            <ChevronDown className={`h-4 w-4 transition-transform ${showExportOptions ? 'rotate-180' : ''}`} />
           </Button>
         </div>
+        
+        {showExportOptions && (
+          <Card className="mb-4 animate-fade-in">
+            <CardContent className="py-3">
+              <div className="flex flex-wrap gap-2 justify-end">
+                <Button onClick={handleViewPDF} variant="outline" size="sm">
+                  <Eye className="h-4 w-4 mr-1" />
+                  View PDF
+                </Button>
+                <Button onClick={handlePrintPDF} variant="outline" size="sm">
+                  <Printer className="h-4 w-4 mr-1" />
+                  Print
+                </Button>
+                <Button onClick={handlePrintPDF} size="sm">
+                  <Download className="h-4 w-4 mr-1" />
+                  Save PDF
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Guide Sections */}
         <motion.div 
@@ -758,70 +723,61 @@ export default function UserGuidePage() {
             return (
               <motion.div key={section.id} variants={itemVariants}>
                 <Card 
-                  className={`overflow-hidden border-2 ${colorTheme.border} bg-gradient-to-br ${colorTheme.bg} transition-all duration-300 hover:shadow-lg hover:scale-[1.01]`}
+                  className={`overflow-hidden border ${colorTheme.border} transition-all duration-200 hover:shadow-md`}
                 >
                 <CardHeader 
-                  className="cursor-pointer hover:bg-background/50 transition-colors"
+                  className="cursor-pointer hover:bg-muted/30 transition-colors py-4"
                   onClick={() => toggleSection(section.id)}
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className={`flex items-center justify-center w-14 h-14 rounded-xl ${colorTheme.icon} text-white shadow-lg`}>
+                    <div className="flex items-center gap-3">
+                      <div className={`flex items-center justify-center w-10 h-10 rounded-lg ${colorTheme.icon} text-white`}>
                         {section.icon}
                       </div>
                       <div>
-                        <div className="flex items-center gap-3 mb-1">
-                          <Badge className={colorTheme.badge}>
-                            Step {index + 1}
-                          </Badge>
-                          <CardTitle className="text-xl">
+                        <div className="flex items-center gap-2">
+                          <CardTitle className="text-lg">
                             {section.title}
                           </CardTitle>
+                          <Badge variant="secondary" className="text-xs">
+                            {index + 1}
+                          </Badge>
                         </div>
-                        <CardDescription className="mt-1 text-base">
+                        <CardDescription className="text-sm line-clamp-1">
                           {section.description}
                         </CardDescription>
                       </div>
                     </div>
-                    <div className={`p-2 rounded-full ${colorTheme.badge}`}>
-                      {expandedSections.includes(section.id) ? (
-                        <ChevronUp className="h-5 w-5" />
-                      ) : (
-                        <ChevronDown className="h-5 w-5" />
-                      )}
-                    </div>
+                    <ChevronDown className={`h-5 w-5 text-muted-foreground transition-transform ${expandedSections.includes(section.id) ? 'rotate-180' : ''}`} />
                   </div>
                 </CardHeader>
               
               {expandedSections.includes(section.id) && (
-                <CardContent className="pt-0">
-                  <Separator className="mb-6" />
+                <CardContent className="pt-0 animate-fade-in">
+                  <Separator className="mb-4" />
                   
-                  {/* Screenshot with Try It button */}
-                  <div className="mb-6 relative group">
-                    <img 
-                      src={section.image} 
-                      alt={`${section.title} interface`}
-                      className="w-full rounded-lg border shadow-sm"
-                    />
-                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
-                      <Button asChild size="lg" className="shadow-lg">
-                        <Link to={section.link}>
-                          <ExternalLink className="h-4 w-4 mr-2" />
-                          Try It Now
-                        </Link>
-                      </Button>
+                  {/* Compact layout: Image + Actions side by side on larger screens */}
+                  <div className="grid md:grid-cols-2 gap-4 mb-4">
+                    {/* Screenshot */}
+                    <div className="relative group">
+                      <img 
+                        src={section.image} 
+                        alt={`${section.title} interface`}
+                        className="w-full rounded-lg border shadow-sm"
+                      />
+                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                        <Button asChild size="sm">
+                          <Link to={section.link}>
+                            <ExternalLink className="h-4 w-4 mr-1" />
+                            Try It
+                          </Link>
+                        </Button>
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Video Demo */}
-                  {section.videoId && (
-                    <div className="mb-6">
-                      <h4 className="font-semibold mb-3 flex items-center gap-2">
-                        <Video className="h-4 w-4 text-primary" />
-                        Video Demo
-                      </h4>
-                      <div className="aspect-video rounded-lg overflow-hidden border shadow-sm bg-muted">
+                    {/* Video Demo - compact */}
+                    {section.videoId && (
+                      <div className="aspect-video rounded-lg overflow-hidden border bg-muted">
                         <iframe
                           src={`https://www.youtube.com/embed/${section.videoId}?rel=0`}
                           title={section.videoTitle || `${section.title} Demo`}
@@ -830,68 +786,57 @@ export default function UserGuidePage() {
                           className="w-full h-full"
                         />
                       </div>
-                      <p className="text-sm text-muted-foreground mt-2 text-center">
-                        {section.videoTitle}
-                      </p>
-                    </div>
-                  )}
+                    )}
+                  </div>
 
-                  {/* Try It Button (always visible) */}
-                  <div className="mb-6 flex justify-center gap-3">
-                    <Button asChild variant="outline" size="lg">
+                  {/* Action buttons */}
+                  <div className="flex flex-wrap justify-center gap-2 mb-4">
+                    <Button asChild variant="outline" size="sm">
                       <Link to={section.link}>
-                        <ExternalLink className="h-4 w-4 mr-2" />
+                        <ExternalLink className="h-4 w-4 mr-1" />
                         Open {section.title}
                       </Link>
                     </Button>
                     {section.videoId && (
                       <Button 
-                        variant="secondary" 
-                        size="lg"
+                        variant="ghost" 
+                        size="sm"
                         onClick={() => window.open(`https://www.youtube.com/watch?v=${section.videoId}`, '_blank')}
                       >
-                        <Play className="h-4 w-4 mr-2" />
-                        Watch Full Video
+                        <Play className="h-4 w-4 mr-1" />
+                        Full Video
                       </Button>
                     )}
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {/* Steps */}
-                    <div>
-                      <h4 className="font-semibold mb-3 flex items-center gap-2">
-                        <ArrowRight className="h-4 w-4 text-primary" />
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {/* Steps - Compact */}
+                    <div className="p-3 bg-muted/30 rounded-lg">
+                      <h4 className="font-medium text-sm mb-2 flex items-center gap-1">
+                        <ArrowRight className="h-3 w-3 text-primary" />
                         How to Use
                       </h4>
-                      <ol className="space-y-2">
-                        {section.steps.map((step, stepIndex) => (
-                          <li 
-                            key={stepIndex}
-                            className="flex items-start gap-3 text-sm"
-                          >
-                            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center font-medium">
-                              {stepIndex + 1}
-                            </span>
-                            <span className="pt-0.5">{step}</span>
+                      <ol className="space-y-1 text-sm text-muted-foreground">
+                        {section.steps.slice(0, 4).map((step, stepIndex) => (
+                          <li key={stepIndex} className="flex items-start gap-2">
+                            <span className="text-primary font-medium">{stepIndex + 1}.</span>
+                            <span className="line-clamp-1">{step}</span>
                           </li>
                         ))}
+                        {section.steps.length > 4 && (
+                          <li className="text-xs text-muted-foreground">+{section.steps.length - 4} more steps</li>
+                        )}
                       </ol>
                     </div>
 
-                    {/* Tips */}
-                    <div>
-                      <h4 className="font-semibold mb-3 flex items-center gap-2">
-                        <span className="text-yellow-500">💡</span>
-                        Pro Tips
+                    {/* Tips - Compact */}
+                    <div className="p-3 bg-amber-50/50 dark:bg-amber-950/20 rounded-lg">
+                      <h4 className="font-medium text-sm mb-2 flex items-center gap-1">
+                        💡 Pro Tips
                       </h4>
-                      <ul className="space-y-2">
-                        {section.tips.map((tip, tipIndex) => (
-                          <li 
-                            key={tipIndex}
-                            className="text-sm p-3 bg-yellow-50 dark:bg-yellow-950/20 rounded-lg border-l-4 border-yellow-400"
-                          >
-                            {tip}
-                          </li>
+                      <ul className="space-y-1 text-sm text-muted-foreground">
+                        {section.tips.slice(0, 3).map((tip, tipIndex) => (
+                          <li key={tipIndex} className="line-clamp-1">• {tip}</li>
                         ))}
                       </ul>
                     </div>
@@ -904,65 +849,48 @@ export default function UserGuidePage() {
           })}
         </motion.div>
 
-        {/* Additional Features */}
-        <Card className="mt-8 border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500">
-                <Sparkles className="h-5 w-5 text-white" />
-              </div>
-              <div>
-                <CardTitle className="text-xl">Additional Features</CardTitle>
-                <CardDescription>
-                  Explore more tools to enhance your compliance management
-                </CardDescription>
-              </div>
+        {/* Compact Additional Features */}
+        <Card className="mt-6">
+          <CardHeader className="py-4">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-lg">More Features</CardTitle>
+              <Badge variant="secondary">{additionalFeatures.length} tools</Badge>
             </div>
           </CardHeader>
-          <CardContent>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {additionalFeatures.map((feature, index) => {
-                const colors = ["from-blue-500/10 to-blue-600/5 hover:border-blue-500/50", "from-emerald-500/10 to-emerald-600/5 hover:border-emerald-500/50", "from-purple-500/10 to-purple-600/5 hover:border-purple-500/50", "from-amber-500/10 to-amber-600/5 hover:border-amber-500/50", "from-rose-500/10 to-rose-600/5 hover:border-rose-500/50"];
-                const iconColors = ["bg-blue-500", "bg-emerald-500", "bg-purple-500", "bg-amber-500", "bg-rose-500"];
-                return (
-                  <Link 
-                    key={index}
-                    to={feature.link}
-                    className={`p-4 rounded-xl border-2 bg-gradient-to-br ${colors[index % colors.length]} transition-all group block hover:scale-[1.02] hover:shadow-lg`}
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className={`p-2 rounded-lg ${iconColors[index % iconColors.length]} text-white shadow-md`}>
-                        {feature.icon}
-                      </div>
-                      <h4 className="font-semibold group-hover:text-primary transition-colors">{feature.title}</h4>
-                      <ExternalLink className="h-4 w-4 ml-auto text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      {feature.description}
-                    </p>
-                  </Link>
-                );
-              })}
+          <CardContent className="pt-0">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {additionalFeatures.map((feature, index) => (
+                <Link 
+                  key={index}
+                  to={feature.link}
+                  className="flex items-center gap-3 p-3 rounded-lg border hover:bg-muted/50 transition-colors group"
+                >
+                  <div className="p-2 rounded-md bg-primary/10 text-primary">
+                    {feature.icon}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-medium text-sm group-hover:text-primary transition-colors">{feature.title}</h4>
+                    <p className="text-xs text-muted-foreground truncate">{feature.description}</p>
+                  </div>
+                  <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                </Link>
+              ))}
             </div>
           </CardContent>
         </Card>
 
-        {/* Help CTA */}
-        <Card className="mt-8 border-0 bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 text-white overflow-hidden relative">
-          <div className="absolute inset-0 bg-white/5" />
-          <CardContent className="pt-6 relative">
-            <div className="text-center py-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/20 mb-4">
-                <Sparkles className="h-8 w-8" />
+        {/* Compact Help CTA */}
+        <Card className="mt-6 bg-primary text-primary-foreground">
+          <CardContent className="py-4">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+              <div>
+                <h3 className="font-semibold text-lg">Need Personalized Help?</h3>
+                <p className="text-sm opacity-90">Our compliance experts are ready to assist.</p>
               </div>
-              <h3 className="text-3xl font-bold mb-3">Need Personalized Help?</h3>
-              <p className="opacity-90 mb-6 max-w-md mx-auto text-lg">
-                Our compliance experts are ready to help you navigate complex requirements and optimize your processes.
-              </p>
-              <Button size="lg" className="bg-white text-purple-600 hover:bg-white/90 shadow-xl" asChild>
+              <Button variant="secondary" size="sm" asChild>
                 <a href="/dashboard">
-                  Schedule Free Consultation
-                  <ArrowRight className="h-4 w-4 ml-2" />
+                  Schedule Consultation
+                  <ArrowRight className="h-4 w-4 ml-1" />
                 </a>
               </Button>
             </div>
