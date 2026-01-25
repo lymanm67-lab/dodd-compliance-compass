@@ -193,12 +193,12 @@ export function TrainingRequirementsMatrix({ onGenerateReport }: Props) {
         </div>
 
         <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as any)}>
-          <TabsList className="w-full justify-start mb-4">
+          <TabsList className="w-full justify-start mb-4" data-demo="training-grid">
             <TabsTrigger value="matrix">
               <FileText className="h-4 w-4 mr-1" />
               Training Matrix
             </TabsTrigger>
-            <TabsTrigger value="gaps">
+            <TabsTrigger value="gaps" data-demo="add-training">
               <AlertTriangle className="h-4 w-4 mr-1" />
               Compliance Gaps ({matrixData.criticalGaps + matrixData.needsAttention})
             </TabsTrigger>
