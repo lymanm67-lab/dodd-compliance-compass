@@ -236,8 +236,8 @@ export default function CommandDashboard() {
       <PageTooltipOverlay pageId="dashboard" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
-          {/* Navigation & Tour Header - with aligned Show Me How + Consultation */}
-          <PageTourHeader routePath="/dashboard" showConsultation={true} />
+          {/* Navigation & Tour Header - no back button on Command Center, with aligned Show Me How + Consultation */}
+          <PageTourHeader routePath="/dashboard" showConsultation={true} hideBackButton={true} />
           
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">

@@ -48,6 +48,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { DocumentVaultTTSInstructions } from "@/components/DocumentVaultTTSInstructions";
 import { PageTourHeader } from "@/components/PageTourHeader";
 import { AudioTranscription } from "@/components/AudioTranscription";
 import { cn } from "@/lib/utils";
@@ -193,6 +194,9 @@ const getExpirationStatus = (date?: string) => {
         <div className="container mx-auto max-w-6xl">
           {/* Back Button and Show Me How */}
           <PageTourHeader routePath="/documents" />
+          
+          {/* TTS Instructions for Demo Mode */}
+          <DocumentVaultTTSInstructions />
           
           {/* Demo Mode Notice */}
           {isDemoMode && settings.showDocuments && (

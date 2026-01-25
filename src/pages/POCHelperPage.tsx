@@ -29,6 +29,8 @@ import { FeatureGate } from "@/components/FeatureGate";
 import { GenericPOCTemplate } from "@/components/GenericPOCTemplate";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { POCHelperTTSInstructions } from "@/components/POCHelperTTSInstructions";
+import { PageTourHeader } from "@/components/PageTourHeader";
 import { useDemo, demoPOCTemplates } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
@@ -338,6 +340,12 @@ ${poc.verificationMethod}
       />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
+          {/* Navigation Header */}
+          <PageTourHeader routePath="/poc" />
+          
+          {/* TTS Instructions for Demo Mode */}
+          <POCHelperTTSInstructions />
+          
           {/* Demo Data Indicator */}
           <DemoDataIndicator 
             show={isDemoMode && settings.showPOCs && storedPocs.length === 0} 

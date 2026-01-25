@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { clearDemoData, seedDemoData } from "@/lib/demoDataSeeder";
 import { cn } from "@/lib/utils";
 import { DemoDataExport } from "./DemoDataExport";
+import { ClearDataButton } from "./ClearDataButton";
 import { DemoScenarios, DemoScenario } from "./DemoScenarios";
 import { DemoShareDialog } from "./DemoShareDialog";
 import { DemoScenarioComparison } from "./DemoScenarioComparison";
@@ -250,6 +251,12 @@ export function DemoSettingsPanel() {
               </Button>
               <p className="text-xs text-muted-foreground text-center">
                 Show page-specific tips again when visiting pages
+              </p>
+
+              {/* Clear All Data Button */}
+              <ClearDataButton className="w-full" />
+              <p className="text-xs text-muted-foreground text-center">
+                Remove all saved progress and start fresh
               </p>
 
               <div className="flex items-center justify-between pt-2">
