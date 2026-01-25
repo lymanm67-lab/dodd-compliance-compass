@@ -17,9 +17,12 @@ import {
   Clock,
   Target,
   Building,
-  Lightbulb
+  Lightbulb,
+  Briefcase
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { YouthProviderScenarios } from "./YouthProviderScenarios";
+import { YouthFundingScraper } from "./YouthFundingScraper";
 
 const YOUTH_PROGRAMS = [
   {
@@ -280,9 +283,10 @@ export function YouthHousingProviders() {
       </div>
 
       <Tabs defaultValue="programs" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="programs">Programs</TabsTrigger>
           <TabsTrigger value="become-provider">Become a Provider</TabsTrigger>
+          <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
           <TabsTrigger value="costs">Startup Costs</TabsTrigger>
           <TabsTrigger value="resources">Resources</TabsTrigger>
         </TabsList>
@@ -423,10 +427,10 @@ export function YouthHousingProviders() {
           </Card>
 
           {/* Tips Card */}
-          <Card className="bg-amber-500/5 border-amber-500/30">
+          <Card className="bg-accent/5 border-accent/30">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-amber-700">
-                <Lightbulb className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-2 text-accent-foreground">
+                <Lightbulb className="h-5 w-5 text-accent" />
                 Pro Tips for Success
               </CardTitle>
             </CardHeader>
@@ -441,7 +445,7 @@ export function YouthHousingProviders() {
                   "Connect youth to education and employment resources early"
                 ].map((tip, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm">
-                    <span className="text-amber-700 font-bold">•</span>
+                    <span className="text-accent font-bold">•</span>
                     <span className="text-muted-foreground">{tip}</span>
                   </li>
                 ))}
@@ -450,7 +454,10 @@ export function YouthHousingProviders() {
           </Card>
         </TabsContent>
 
-        {/* Costs Tab */}
+        {/* Scenarios Tab - NEW */}
+        <TabsContent value="scenarios" className="space-y-6">
+          <YouthProviderScenarios />
+        </TabsContent>
         <TabsContent value="costs" className="space-y-6">
           <div className="grid md:grid-cols-3 gap-6">
             {Object.entries(STARTUP_COSTS).map(([key, data]) => (
@@ -481,7 +488,7 @@ export function YouthHousingProviders() {
           <Card className="bg-muted/50">
             <CardContent className="pt-6">
               <div className="flex items-start gap-4">
-                <AlertCircle className="h-6 w-6 text-amber-500 shrink-0" />
+                <AlertCircle className="h-6 w-6 text-accent shrink-0" />
                 <div>
                   <h4 className="font-semibold mb-1">Funding Note</h4>
                   <p className="text-sm text-muted-foreground">
@@ -497,6 +504,9 @@ export function YouthHousingProviders() {
 
         {/* Resources Tab */}
         <TabsContent value="resources" className="space-y-6">
+          {/* Funding Scraper */}
+          <YouthFundingScraper />
+
           <div className="grid md:grid-cols-2 gap-6">
             <Card>
               <CardHeader>
