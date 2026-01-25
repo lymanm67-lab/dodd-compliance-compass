@@ -87,7 +87,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
               <Shield className="w-8 h-8 text-primary" />
             </div>
           </div>
-          <CardTitle className="text-2xl font-display">Welcome to Focused Driven</CardTitle>
+          <CardTitle className="text-2xl font-display">Welcome to Compliance Compass App</CardTitle>
           <CardDescription>Let's set up your compliance command center</CardDescription>
         </CardHeader>
 
