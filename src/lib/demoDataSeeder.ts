@@ -473,43 +473,96 @@ export const demoMindsetJournalEntries = [
   }
 ];
 
-// Demo staff onboarding data
-export const demoStaffOnboarding = [
+// Demo staff onboarding data - matches NewHire interface from StaffOnboardingPage
+export interface DemoOnboardingTask {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  required: boolean;
+  dueInDays: number;
+  completed: boolean;
+  completedDate?: string;
+  attachments: Array<{ id: string; fileName: string; fileUrl: string; uploadedAt: string }>;
+}
+
+export interface DemoNewHire {
+  id: string;
+  firstName: string;
+  lastName: string;
+  position: string;
+  startDate: string;
+  tasks: DemoOnboardingTask[];
+}
+
+// Helper to create tasks with varied completion status
+const createOnboardingTasks = (completionPattern: Record<string, boolean>): DemoOnboardingTask[] => [
+  // Pre-Hire Documentation
+  { id: "t1", category: "documentation", title: "Background Check (BCI/FBI)", description: "Complete criminal background check through WebCheck", required: true, dueInDays: -7, completed: completionPattern["t1"] ?? false, completedDate: completionPattern["t1"] ? new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString() : undefined, attachments: [] },
+  { id: "t2", category: "documentation", title: "Abuser Registry Check", description: "Verify against Ohio Abuser Registry", required: true, dueInDays: -7, completed: completionPattern["t2"] ?? false, completedDate: completionPattern["t2"] ? new Date(Date.now() - 19 * 24 * 60 * 60 * 1000).toISOString() : undefined, attachments: [] },
+  { id: "t3", category: "documentation", title: "Driver's License Verification", description: "Copy of valid driver's license on file", required: true, dueInDays: 0, completed: completionPattern["t3"] ?? false, completedDate: completionPattern["t3"] ? new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString() : undefined, attachments: [] },
+  { id: "t4", category: "documentation", title: "Auto Insurance Verification", description: "Proof of current auto insurance", required: true, dueInDays: 0, completed: completionPattern["t4"] ?? false, attachments: [] },
+  { id: "t5", category: "documentation", title: "Physical/TB Test", description: "Health clearance documentation", required: true, dueInDays: 0, completed: completionPattern["t5"] ?? false, attachments: [] },
+  { id: "t6", category: "documentation", title: "I-9 Employment Eligibility", description: "Complete I-9 form with proper documentation", required: true, dueInDays: 3, completed: completionPattern["t6"] ?? false, attachments: [] },
+  { id: "t7", category: "documentation", title: "W-4 Tax Withholding", description: "Federal tax withholding form", required: true, dueInDays: 3, completed: completionPattern["t7"] ?? false, attachments: [] },
+  // Training
+  { id: "t8", category: "training", title: "First Aid/CPR Certification", description: "Valid First Aid and CPR certification", required: true, dueInDays: 30, completed: completionPattern["t8"] ?? false, attachments: [] },
+  { id: "t9", category: "training", title: "Medication Administration", description: "Complete medication administration training", required: true, dueInDays: 30, completed: completionPattern["t9"] ?? false, attachments: [] },
+  { id: "t10", category: "training", title: "Individual Rights Training", description: "Training on individual rights and dignity", required: true, dueInDays: 14, completed: completionPattern["t10"] ?? false, attachments: [] },
+  { id: "t11", category: "training", title: "Abuse/Neglect Prevention", description: "MUI/UI prevention and reporting training", required: true, dueInDays: 14, completed: completionPattern["t11"] ?? false, attachments: [] },
+  { id: "t12", category: "training", title: "HIPAA Training", description: "Privacy and confidentiality training", required: true, dueInDays: 7, completed: completionPattern["t12"] ?? false, attachments: [] },
+  { id: "t13", category: "training", title: "Person-Centered Planning", description: "Understanding ISPs and person-centered approaches", required: true, dueInDays: 30, completed: completionPattern["t13"] ?? false, attachments: [] },
+  // Compliance
+  { id: "t14", category: "compliance", title: "Policy Manual Review", description: "Review and sign acknowledgment of agency policies", required: true, dueInDays: 7, completed: completionPattern["t14"] ?? false, attachments: [] },
+  { id: "t15", category: "compliance", title: "Emergency Procedures", description: "Review emergency protocols and evacuation procedures", required: true, dueInDays: 7, completed: completionPattern["t15"] ?? false, attachments: [] },
+  { id: "t16", category: "compliance", title: "Incident Reporting Training", description: "Understanding MUI/UI reporting requirements", required: true, dueInDays: 14, completed: completionPattern["t16"] ?? false, attachments: [] },
+  { id: "t17", category: "compliance", title: "Documentation Standards", description: "Training on proper documentation requirements", required: true, dueInDays: 14, completed: completionPattern["t17"] ?? false, attachments: [] },
+  // Orientation
+  { id: "t18", category: "orientation", title: "Agency Overview", description: "Mission, vision, and organizational structure", required: true, dueInDays: 1, completed: completionPattern["t18"] ?? false, attachments: [] },
+  { id: "t19", category: "orientation", title: "Meet Supervisor", description: "Initial meeting with direct supervisor", required: true, dueInDays: 1, completed: completionPattern["t19"] ?? false, attachments: [] },
+  { id: "t20", category: "orientation", title: "Workplace Safety Tour", description: "Review of safety equipment and protocols", required: true, dueInDays: 1, completed: completionPattern["t20"] ?? false, attachments: [] },
+  { id: "t21", category: "orientation", title: "Individual Introductions", description: "Meet individuals they will be supporting", required: true, dueInDays: 7, completed: completionPattern["t21"] ?? false, attachments: [] },
+];
+
+export const demoStaffOnboarding: DemoNewHire[] = [
   { 
-    id: "so-1", 
-    staffName: "Alex Thompson", 
-    startDate: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
-    tasks: [
-      { id: "t1", name: "Background Check Submitted", completed: true },
-      { id: "t2", name: "Orientation Complete", completed: true },
-      { id: "t3", name: "DSP Core Training Started", completed: true },
-      { id: "t4", name: "First Aid/CPR Scheduled", completed: false },
-      { id: "t5", name: "Shadow Shifts Complete", completed: false },
-    ]
+    id: "demo-hire-1", 
+    firstName: "Alex",
+    lastName: "Thompson",
+    position: "Direct Support Professional",
+    startDate: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    tasks: createOnboardingTasks({
+      t1: true, t2: true, t3: true, t4: true, t5: true, t6: true, t7: true,
+      t8: false, t9: false, t10: true, t11: true, t12: true, t13: false,
+      t14: true, t15: true, t16: false, t17: false,
+      t18: true, t19: true, t20: true, t21: true,
+    })
   },
   { 
-    id: "so-2", 
-    staffName: "Jordan Rivera", 
-    startDate: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString(),
-    tasks: [
-      { id: "t1", name: "Background Check Submitted", completed: true },
-      { id: "t2", name: "Orientation Complete", completed: true },
-      { id: "t3", name: "DSP Core Training Started", completed: true },
-      { id: "t4", name: "First Aid/CPR Scheduled", completed: true },
-      { id: "t5", name: "Shadow Shifts Complete", completed: true },
-    ]
+    id: "demo-hire-2", 
+    firstName: "Jordan",
+    lastName: "Rivera",
+    position: "QIDP",
+    startDate: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    tasks: createOnboardingTasks({
+      t1: true, t2: true, t3: true, t4: true, t5: true, t6: true, t7: true,
+      t8: true, t9: true, t10: true, t11: true, t12: true, t13: true,
+      t14: true, t15: true, t16: true, t17: true,
+      t18: true, t19: true, t20: true, t21: true,
+    })
   },
   { 
-    id: "so-3", 
-    staffName: "Casey Martinez", 
-    startDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-    tasks: [
-      { id: "t1", name: "Background Check Submitted", completed: true },
-      { id: "t2", name: "Orientation Complete", completed: false },
-      { id: "t3", name: "DSP Core Training Started", completed: false },
-      { id: "t4", name: "First Aid/CPR Scheduled", completed: false },
-      { id: "t5", name: "Shadow Shifts Complete", completed: false },
-    ]
+    id: "demo-hire-3", 
+    firstName: "Casey",
+    lastName: "Martinez",
+    position: "Direct Support Professional",
+    startDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    tasks: createOnboardingTasks({
+      t1: true, t2: true, t3: false, t4: false, t5: false, t6: false, t7: false,
+      t8: false, t9: false, t10: false, t11: false, t12: false, t13: false,
+      t14: false, t15: false, t16: false, t17: false,
+      t18: true, t19: true, t20: false, t21: false,
+    })
   },
 ];
 
