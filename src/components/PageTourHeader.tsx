@@ -1,43 +1,67 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { InteractiveHighlight } from "@/components/InteractiveHighlight";
+import { ConsultationForm } from "@/components/ConsultationForm";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
+import { useDemo } from "@/contexts/DemoContext";
 
 interface PageTourHeaderProps {
   /** The route path to get tour config for (e.g., "/calendar") */
   routePath: string;
   /** Optional className for the container */
   className?: string;
+  /** Whether to show the consultation button */
+  showConsultation?: boolean;
 }
 
 /**
  * A reusable header component that provides:
  * - A back button for navigation
  * - The "Show Me How" interactive tour button (if tour config exists for the route)
+ * - Optional "Request Consultation" button (aligned with Show Me How)
  */
-export function PageTourHeader({ routePath, className = "" }: PageTourHeaderProps) {
+export function PageTourHeader({ routePath, className = "", showConsultation = false }: PageTourHeaderProps) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { isDemoMode } = useDemo();
   const tourConfig = getTourConfigForRoute(routePath);
+
+  // In demo mode at root dashboard, use navigate to home instead of back
+  const handleBack = () => {
+    // Check if we're at a top-level dashboard route in demo mode
+    if (isDemoMode && (location.pathname === "/dashboard" || location.pathname === "/command-center")) {
+      navigate("/");
+    } else if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      // Fallback to home if no history
+      navigate("/");
+    }
+  };
 
   return (
     <div className={`flex items-center justify-between gap-3 mb-4 ${className}`}>
       <Button 
         variant="outline" 
         size="sm" 
-        onClick={() => navigate(-1)}
+        onClick={handleBack}
         className="gap-1.5"
       >
         <ArrowLeft className="h-4 w-4" />
         Back
       </Button>
       
-      {tourConfig && (
-        <InteractiveHighlight 
-          targets={tourConfig.targets}
-          featureName={tourConfig.featureName}
-        />
-      )}
+      {/* Right side: Tour button and optional Consultation button aligned */}
+      <div className="flex items-center gap-2">
+        {tourConfig && (
+          <InteractiveHighlight 
+            targets={tourConfig.targets}
+            featureName={tourConfig.featureName}
+          />
+        )}
+        {showConsultation && <ConsultationForm />}
+      </div>
     </div>
   );
 }

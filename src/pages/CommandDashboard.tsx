@@ -26,6 +26,7 @@ import { ScheduledBillingDigests } from "@/components/billable/ScheduledBillingD
 import { ClaimAppealsWorkflow } from "@/components/billable/ClaimAppealsWorkflow";
 import { BillingPushNotifications } from "@/components/billable/BillingPushNotifications";
 import { EVVReconciliationTool } from "@/components/billable/EVVReconciliationTool";
+import { DashboardTTSInstructions } from "@/components/DashboardTTSInstructions";
 import { useDemo, demoSnapshotResults, demoSitePrepProgress, demoTrainingStatuses } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import {
@@ -235,8 +236,9 @@ export default function CommandDashboard() {
       <PageTooltipOverlay pageId="dashboard" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
-          {/* Navigation & Tour Header */}
-          <PageTourHeader routePath="/dashboard" />
+          {/* Navigation & Tour Header - with aligned Show Me How + Consultation */}
+          <PageTourHeader routePath="/dashboard" showConsultation={true} />
+          
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
@@ -250,8 +252,10 @@ export default function CommandDashboard() {
                 {format(new Date(), "EEEE, MMMM d, yyyy")}
               </p>
             </div>
-            <ConsultationForm />
           </div>
+
+          {/* Dashboard TTS Instructions for Demo Mode */}
+          <DashboardTTSInstructions />
 
           {/* Demo Data Summary Dashboard */}
           <DemoDataSummaryDashboard variant="full" className="mb-6" />
