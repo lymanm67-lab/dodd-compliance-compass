@@ -9,6 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Checkbox } from "@/components/ui/checkbox";
 import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
 import { useGamePlanProgress } from "@/hooks/useGamePlanProgress";
+import { useGamePlanTaskDetails } from "@/hooks/useGamePlanTaskDetails";
 import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import { SuccessJourney } from "@/components/SuccessJourney";
 import SmartRecommendations from "@/components/SmartRecommendations";
@@ -16,9 +17,12 @@ import PeerReviewScoringSheet from "@/components/PeerReviewScoringSheet";
 import FlashCardPractice from "@/components/FlashCardPractice";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { GamePlanTaskDialog } from "@/components/GamePlanTaskDialog";
+import { GamePlanPDFExport } from "@/components/GamePlanPDFExport";
+import { GamePlanProgressReport } from "@/components/GamePlanProgressReport";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoGamePlanProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
-import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule } from "@/data/gamePlanContent";
+import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule, GamePlanTask } from "@/data/gamePlanContent";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -60,6 +64,9 @@ import {
   Pill,
   BookOpen,
   FileCode,
+  Settings,
+  BarChart3,
+  User,
 } from "lucide-react";
 
 const phaseIcons: Record<string, React.ElementType> = {
@@ -114,12 +121,16 @@ const phaseTextColors: Record<string, string> = {
 export default function GamePlanPage() {
   const { siteVisitDate: realSiteVisitDate } = useSiteVisitDate();
   const { completedTasks: realCompletedTasks, toggleTask, isTaskCompleted: realIsTaskCompleted, getModuleProgress: realGetModuleProgress, resetProgress, resetPhase } = useGamePlanProgress();
+  const { taskDetails, getTaskDetail, updateTaskDetail, markTaskCompleted, unmarkTaskCompleted } = useGamePlanTaskDetails();
   const { itemStates } = useSitePrepProgress();
   const { isDemoMode } = useDemo();
   const [showAllPhases, setShowAllPhases] = useState(true);
   const [activePhase, setActivePhase] = useState<string>("all");
   const [snapshotCompleted, setSnapshotCompleted] = useState(false);
   const [certificationsDue, setCertificationsDue] = useState(0);
+  const [selectedTask, setSelectedTask] = useState<GamePlanTask | null>(null);
+  const [taskDialogOpen, setTaskDialogOpen] = useState(false);
+  const [showReport, setShowReport] = useState(false);
 
   // Use demo data when in demo mode
   const siteVisitDate = isDemoMode ? parseISO(demoSiteVisitDate) : realSiteVisitDate;
@@ -238,6 +249,20 @@ export default function GamePlanPage() {
                   variant="button"
                   label="Listen"
                 />
+                <GamePlanPDFExport 
+                  completedTasks={completedTasks}
+                  taskDetails={taskDetails}
+                  siteVisitDate={siteVisitDate}
+                />
+                <Button
+                  variant={showReport ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setShowReport(!showReport)}
+                  className="gap-2"
+                >
+                  <BarChart3 className="h-4 w-4" />
+                  {showReport ? "Hide Report" : "View Report"}
+                </Button>
                 {isDemoMode && <DemoDataBadge />}
               </div>
             </div>
@@ -247,6 +272,16 @@ export default function GamePlanPage() {
           <div className="mb-6">
             <SuccessJourney variant="compact" currentStep="game-plan" />
           </div>
+
+          {/* Progress Report */}
+          {showReport && (
+            <div className="mb-6">
+              <GamePlanProgressReport 
+                taskDetails={taskDetails}
+                completedTasks={completedTasks}
+              />
+            </div>
+          )}
 
           {/* Visit Date & Current Phase */}
           <Card className="mb-6">
