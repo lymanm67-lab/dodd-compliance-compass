@@ -41,7 +41,9 @@ import {
   Edit,
   Trash2,
   BarChart3,
-  Target
+  Target,
+  Download,
+  Bell
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -49,6 +51,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { YouthOutcomesPDFExport } from "@/components/YouthOutcomesPDFExport";
+import { YouthRiskAlerts } from "@/components/YouthRiskAlerts";
 
 interface YouthOutcome {
   id: string;
@@ -443,13 +447,15 @@ export function YouthOutcomesTracker() {
           </div>
           {isDemoMode && <DemoDataBadge />}
         </div>
-        <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-          <DialogTrigger asChild>
-            <Button className="gap-2">
-              <Plus className="h-4 w-4" />
-              Add Youth
-            </Button>
-          </DialogTrigger>
+        <div className="flex items-center gap-2">
+          <YouthOutcomesPDFExport outcomes={outcomes} stats={stats} />
+          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="gap-2">
+                <Plus className="h-4 w-4" />
+                Add Youth
+              </Button>
+            </DialogTrigger>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Add Youth Outcome Record</DialogTitle>
@@ -670,7 +676,11 @@ export function YouthOutcomesTracker() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
+
+      {/* Risk Alerts Section */}
+      <YouthRiskAlerts outcomes={outcomes} />
 
       {/* Stats Overview */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">

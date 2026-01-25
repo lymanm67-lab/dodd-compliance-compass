@@ -616,10 +616,10 @@ export default function ProviderTypesPage() {
               </a>
             );
           })}
-          {/* Youth Housing Quick Nav */}
+          {/* Youth Housing Quick Nav - Teal/Cyan color for distinction */}
           <button 
             type="button"
-            className="flex flex-col items-center p-4 rounded-xl border-2 border-[hsl(340,82%,52%)]/40 bg-[hsl(340,82%,52%)]/10 hover:bg-[hsl(340,82%,52%)]/20 hover:shadow-lg hover:scale-105 transition-all group cursor-pointer"
+            className="flex flex-col items-center p-4 rounded-xl border-2 border-[hsl(174,72%,40%)]/40 bg-[hsl(174,72%,40%)]/10 hover:bg-[hsl(174,72%,40%)]/20 hover:shadow-lg hover:scale-105 transition-all group cursor-pointer"
             onClick={() => {
               const tabTrigger = document.querySelector('[data-state][value="youth-housing"]') as HTMLButtonElement;
               if (tabTrigger) {
@@ -628,7 +628,7 @@ export default function ProviderTypesPage() {
               }
             }}
           >
-            <Heart className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" style={{ color: "hsl(340,82%,52%)" }} />
+            <Heart className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" style={{ color: "hsl(174,72%,40%)" }} />
             <span className="text-sm font-medium text-center">Youth Housing</span>
           </button>
         </div>
