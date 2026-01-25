@@ -104,7 +104,7 @@ export default function TrainingMatrixPage() {
               <AlertDescription className="flex items-center justify-between">
                 <span>Record individual training completions</span>
                 <Button variant="outline" size="sm" asChild>
-                  <Link to="/resources">
+                  <Link to="/certifications">
                     Training Tracker
                     <ArrowRight className="h-4 w-4 ml-1" />
                   </Link>

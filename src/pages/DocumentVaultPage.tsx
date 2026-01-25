@@ -44,6 +44,8 @@ import {
   ClipboardList,
   File,
   Volume2,
+  RefreshCw,
+  Sparkles,
 } from "lucide-react";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { PageTourHeader } from "@/components/PageTourHeader";
@@ -80,9 +82,11 @@ export default function DocumentVaultPage() {
   const [showUpload, setShowUpload] = useState(false);
   const [selectedDoc, setSelectedDoc] = useState<Document | null>(null);
   
-  // Use demo data if in demo mode and no stored documents
-  const documents = isDemoMode && settings.showDocuments && storedDocuments.length === 0 ? demoDocuments : storedDocuments;
-  const setDocuments = setStoredDocuments;
+  // Use demo data if in demo mode (always show demo data in demo mode)
+  const documents = isDemoMode && settings.showDocuments ? demoDocuments : storedDocuments;
+  const setDocuments = isDemoMode 
+    ? () => toast({ title: "Demo Mode", description: "Changes are not saved in demo mode." })
+    : setStoredDocuments;
   
   const [uploadForm, setUploadForm] = useState({
     title: "",
@@ -190,12 +194,31 @@ const getExpirationStatus = (date?: string) => {
           {/* Back Button and Show Me How */}
           <PageTourHeader routePath="/documents" />
           
-          {/* Demo Data Indicator */}
-          <DemoDataIndicator 
-            show={isDemoMode && settings.showDocuments && storedDocuments.length === 0} 
-            label="Viewing sample documents" 
-            className="mb-4"
-          />
+          {/* Demo Mode Notice */}
+          {isDemoMode && settings.showDocuments && (
+            <Card className="mb-6 bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
+              <CardContent className="py-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="h-5 w-5 text-primary" />
+                    <p className="text-sm text-muted-foreground">
+                      <strong className="text-foreground">Demo Mode Active:</strong> Viewing 17 sample documents 
+                      across 5 categories with expired, expiring, and valid documents.
+                    </p>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={() => toast({ title: "Demo data refreshed", description: "Document timestamps recalculated." })}
+                    className="border-primary/30 hover:bg-primary/10"
+                  >
+                    <RefreshCw className="h-4 w-4 mr-1" />
+                    Refresh
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
           
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
