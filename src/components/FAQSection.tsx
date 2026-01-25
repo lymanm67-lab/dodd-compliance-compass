@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { HelpCircle, ChevronDown, ChevronUp, Search, X, Send, MessageSquarePlus, Loader2, CheckCircle } from "lucide-react";
+import { HelpCircle, ChevronDown, ChevronUp, Search, X, Send, MessageSquarePlus, Loader2, CheckCircle, Flame, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -23,6 +23,8 @@ interface FAQ {
   question: string;
   answer: string;
   category: FAQCategory;
+  isPopular?: boolean;
+  isNew?: boolean;
 }
 
 const categories: { value: FAQCategory; label: string }[] = [
@@ -38,17 +40,20 @@ const faqs: FAQ[] = [
   {
     question: "How often should I complete the Compliance Snapshot?",
     answer: "We recommend completing a snapshot quarterly, or whenever you have a significant change in operations, staffing, or after receiving any citations. This keeps your readiness score current and helps you track improvement over time.",
-    category: "assessments"
+    category: "assessments",
+    isPopular: true
   },
   {
     question: "What happens if I get a citation during a DODD survey?",
     answer: "Don't panic. Our POC Helper tool walks you through creating a solid Plan of Correction step-by-step. You'll identify root causes, corrective actions, responsible parties, and verification methods—all formatted correctly for submission.",
-    category: "citations"
+    category: "citations",
+    isPopular: true
   },
   {
     question: "How do I keep track of staff training and certifications?",
     answer: "Our Certification Tracker lets you add all staff members, assign required certifications (like CPR, First Aid, Delegated Nursing), and set expiration dates. You'll get automatic reminders before certifications expire, so you're never caught off-guard.",
-    category: "training"
+    category: "training",
+    isNew: true
   },
   {
     question: "Is my agency too small to need compliance tools?",
@@ -63,7 +68,8 @@ const faqs: FAQ[] = [
   {
     question: "How do I handle staff turnover without losing compliance progress?",
     answer: "Our Staff Onboarding Workflow ensures every new hire completes all required steps—background checks, orientation, training modules—before they start. You can export printable checklists and track completion in real-time.",
-    category: "training"
+    category: "training",
+    isNew: true
   },
   {
     question: "Can I share my compliance status with my leadership team?",
@@ -73,7 +79,8 @@ const faqs: FAQ[] = [
   {
     question: "What if I'm not sure about a question in the snapshot?",
     answer: "Each question includes guidance tips, and many have audio explanations. If you're truly unsure, mark it as 'yellow' (partially in place) and add a note. It's better to be honest than to guess—that's how you improve.",
-    category: "assessments"
+    category: "assessments",
+    isPopular: true
   }
 ];
 
@@ -275,8 +282,22 @@ export function FAQSection() {
                       className="bg-card border border-border rounded-lg px-6 data-[state=open]:shadow-md transition-shadow"
                     >
                       <AccordionTrigger className="text-left font-semibold text-foreground hover:no-underline py-5">
-                        <div className="flex items-start gap-3 pr-4">
-                          <span>{faq.question}</span>
+                        <div className="flex items-start gap-3 pr-4 flex-1">
+                          <span className="flex-1">{faq.question}</span>
+                          <div className="flex items-center gap-2 shrink-0">
+                            {faq.isPopular && (
+                              <Badge variant="popular" className="text-xs gap-1 px-2 py-0.5">
+                                <Flame className="h-3 w-3" />
+                                Popular
+                              </Badge>
+                            )}
+                            {faq.isNew && (
+                              <Badge variant="new" className="text-xs gap-1 px-2 py-0.5">
+                                <Sparkles className="h-3 w-3" />
+                                New
+                              </Badge>
+                            )}
+                          </div>
                         </div>
                       </AccordionTrigger>
                       <AccordionContent className="text-muted-foreground pb-5">
