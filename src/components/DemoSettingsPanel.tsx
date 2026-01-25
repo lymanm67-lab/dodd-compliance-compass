@@ -26,7 +26,6 @@ import { DemoAnalyticsDashboard } from "./DemoAnalyticsDashboard";
 import { DemoPresets } from "./DemoPresets";
 import { DemoProgressTracker } from "./DemoProgressTracker";
 import { StartQuickTourButton } from "./DemoQuickTour";
-import { StartDemoTourButton } from "./DemoTourGuide";
 import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 import { resetWelcomeModal } from "./WelcomeModal";
 import { resetAllPageTooltips } from "@/hooks/usePageTooltips";
@@ -167,11 +166,8 @@ export function DemoSettingsPanel() {
               {/* Demo Progress Tracker */}
               <DemoProgressTracker variant="card" className="w-full" />
 
-              {/* Quick Tour - Primary action */}
+              {/* Guided Tour - Single entry point */}
               <StartQuickTourButton className="w-full" />
-
-              {/* Enhanced Demo Tour with Voice */}
-              <StartDemoTourButton className="w-full" />
 
               {/* Share Demo Link */}
               <DemoShareDialog className="w-full" />

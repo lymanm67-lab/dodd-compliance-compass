@@ -50,15 +50,6 @@ export function DemoModeBanner() {
               </Badge>
             )}
           </span>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setShowQuickTour(true)}
-            className="h-6 px-2 text-amber-950 hover:bg-amber-600 hover:text-white gap-1"
-          >
-            <Play className="h-3 w-3" />
-            Quick Tour
-          </Button>
           <DemoProgressTracker className="h-6 px-2 bg-amber-600/20 border-amber-700/30 hover:bg-amber-600/40 text-amber-950" />
           <DemoProgressBadge className="bg-amber-600/20 border-amber-700/30" />
           <DemoSettingsPanel />
