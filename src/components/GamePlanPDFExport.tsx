@@ -383,7 +383,12 @@ export function GamePlanPDFExport({ completedTasks, taskDetails, siteVisitDate }
   };
 
   return (
-    <Button variant="outline" onClick={generatePDF} className="gap-2">
+    <Button 
+      variant="outline" 
+      size="sm"
+      onClick={generatePDF} 
+      className="gap-2 bg-gradient-to-r from-emerald-500/10 to-emerald-600/10 border-emerald-500/30 hover:from-emerald-500/20 hover:to-emerald-600/20 text-emerald-600 dark:text-emerald-400"
+    >
       <Download className="w-4 h-4" />
       Export Report
     </Button>
