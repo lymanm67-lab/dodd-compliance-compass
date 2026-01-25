@@ -7,6 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Skeleton } from "@/components/ui/skeleton";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   FileText, 
   ExternalLink, 
@@ -28,12 +29,17 @@ import {
   Lightbulb,
   FileDown,
   X,
-  Maximize2
+  Maximize2,
+  Bookmark,
+  BookmarkCheck,
+  Download
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { FormExamplesPDFExport } from "@/components/FormExamplesPDFExport";
+import { useFormBookmarks } from "@/hooks/useFormBookmarks";
+import { FormBookmarksPanel } from "@/components/FormBookmarksPanel";
 
 interface ScrapedForm {
   id: string;
@@ -486,10 +492,39 @@ export function ScrapedDODDForms() {
   const [showCriticalOnly, setShowCriticalOnly] = useState(false);
   const [selectedForm, setSelectedForm] = useState<ScrapedForm | null>(null);
   const [iframeDialogOpen, setIframeDialogOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("library");
+  
+  const { bookmarks, isBookmarked, toggleBookmark, removeBookmark } = useFormBookmarks();
 
   const handleViewForm = (form: ScrapedForm) => {
     setSelectedForm(form);
     setIframeDialogOpen(true);
+  };
+
+  const handleDownload = (form: ScrapedForm) => {
+    const link = document.createElement("a");
+    link.href = form.url;
+    link.download = form.name.replace(/[^a-zA-Z0-9]/g, "_") + ".pdf";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    toast.success("Download started", { description: form.name });
+  };
+
+  const handleBookmarkToggle = (form: ScrapedForm) => {
+    toggleBookmark({
+      id: form.id,
+      name: form.name,
+      url: form.url,
+      category: form.category,
+    });
+    if (isBookmarked(form.id)) {
+      toast.info("Bookmark removed");
+    } else {
+      toast.success("Form bookmarked", { description: "Access it quickly from the Bookmarks tab" });
+    }
   };
 
   // Fetch scraped forms from database, fall back to curated forms
@@ -644,59 +679,80 @@ export function ScrapedDODDForms() {
         </CardContent>
       </Card>
 
-      {/* Search and Filters */}
-      <div className="flex flex-col md:flex-row gap-4">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            placeholder="Search forms by name, number, or description..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10"
-          />
-        </div>
-        <div className="flex gap-2 flex-wrap">
-          <Button
-            variant={showCriticalOnly ? "default" : "outline"}
-            size="sm"
-            onClick={() => setShowCriticalOnly(!showCriticalOnly)}
-            className="gap-2"
-          >
-            <AlertTriangle className="w-4 h-4" />
-            Critical Only
-          </Button>
-          <Button
-            variant={selectedCategory === null ? "default" : "outline"}
-            size="sm"
-            onClick={() => setSelectedCategory(null)}
-          >
-            <Filter className="w-4 h-4 mr-2" />
-            All Categories
-          </Button>
-        </div>
-      </div>
+      {/* Tabs for Library vs Bookmarks */}
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="library" className="gap-2">
+            <FileText className="w-4 h-4" />
+            Forms Library
+          </TabsTrigger>
+          <TabsTrigger value="bookmarks" className="gap-2">
+            <Bookmark className="w-4 h-4" />
+            My Bookmarks
+            {bookmarks.length > 0 && (
+              <Badge variant="secondary" className="ml-1">{bookmarks.length}</Badge>
+            )}
+          </TabsTrigger>
+        </TabsList>
 
-      {/* Category Filter Pills */}
-      {categories.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {categories.map((cat) => {
-            const Icon = categoryIcons[cat] || FileText;
-            const count = forms.filter(f => f.category === cat).length;
-            return (
+        <TabsContent value="bookmarks" className="mt-6">
+          <FormBookmarksPanel bookmarks={bookmarks} onRemove={removeBookmark} />
+        </TabsContent>
+
+        <TabsContent value="library" className="mt-6 space-y-6">
+          {/* Search and Filters */}
+          <div className="flex flex-col md:flex-row gap-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Input
+                placeholder="Search forms by name, number, or description..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+            <div className="flex gap-2 flex-wrap">
               <Button
-                key={cat}
-                variant={selectedCategory === cat ? "default" : "outline"}
+                variant={showCriticalOnly ? "default" : "outline"}
                 size="sm"
-                onClick={() => setSelectedCategory(selectedCategory === cat ? null : cat)}
+                onClick={() => setShowCriticalOnly(!showCriticalOnly)}
                 className="gap-2"
               >
-                <Icon className="w-4 h-4" />
-                {cat} ({count})
+                <AlertTriangle className="w-4 h-4" />
+                Critical Only
               </Button>
-            );
-          })}
-        </div>
-      )}
+              <Button
+                variant={selectedCategory === null ? "default" : "outline"}
+                size="sm"
+                onClick={() => setSelectedCategory(null)}
+              >
+                <Filter className="w-4 h-4 mr-2" />
+                All Categories
+              </Button>
+            </div>
+          </div>
+
+          {/* Category Filter Pills */}
+          {categories.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => {
+                const Icon = categoryIcons[cat] || FileText;
+                const count = forms.filter(f => f.category === cat).length;
+                return (
+                  <Button
+                    key={cat}
+                    variant={selectedCategory === cat ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setSelectedCategory(selectedCategory === cat ? null : cat)}
+                    className="gap-2"
+                  >
+                    <Icon className="w-4 h-4" />
+                    {cat} ({count})
+                  </Button>
+                );
+              })}
+            </div>
+          )}
 
       {/* Forms Grid by Category */}
       {Object.keys(groupedForms).length === 0 ? (
@@ -778,7 +834,29 @@ export function ScrapedDODDForms() {
                               {form.description}
                             </p>
                           </div>
-                          <div className="flex items-center gap-2 flex-shrink-0">
+                          <div className="flex items-center gap-1 flex-shrink-0">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                              onClick={() => handleBookmarkToggle(form)}
+                              title={isBookmarked(form.id) ? "Remove bookmark" : "Add bookmark"}
+                            >
+                              {isBookmarked(form.id) ? (
+                                <BookmarkCheck className="w-4 h-4 text-primary fill-primary" />
+                              ) : (
+                                <Bookmark className="w-4 h-4" />
+                              )}
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                              onClick={() => handleDownload(form)}
+                              title="Download form"
+                            >
+                              <Download className="w-4 h-4" />
+                            </Button>
                             <Button
                               variant="ghost"
                               size="sm"
@@ -792,7 +870,7 @@ export function ScrapedDODDForms() {
                               href={form.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-muted-foreground hover:text-primary transition-colors"
+                              className="inline-flex items-center justify-center h-8 w-8 rounded-md hover:bg-accent text-muted-foreground hover:text-primary transition-colors"
                               title="Open in new tab"
                             >
                               <ExternalLink className="w-4 h-4" />
@@ -850,6 +928,8 @@ export function ScrapedDODDForms() {
           </div>
         </CardContent>
       </Card>
+        </TabsContent>
+      </Tabs>
 
       {/* Form Viewer Dialog */}
       <Dialog open={iframeDialogOpen} onOpenChange={setIframeDialogOpen}>
@@ -869,6 +949,31 @@ export function ScrapedDODDForms() {
                 </DialogDescription>
               </div>
               <div className="flex items-center gap-2 ml-4">
+                {selectedForm && (
+                  <>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleDownload(selectedForm)}
+                      className="gap-1.5"
+                    >
+                      <Download className="w-4 h-4" />
+                      Download
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleBookmarkToggle(selectedForm)}
+                      className="gap-1.5"
+                    >
+                      {isBookmarked(selectedForm.id) ? (
+                        <BookmarkCheck className="w-4 h-4 fill-primary" />
+                      ) : (
+                        <Bookmark className="w-4 h-4" />
+                      )}
+                    </Button>
+                  </>
+                )}
                 <Button
                   variant="outline"
                   size="sm"
@@ -893,7 +998,7 @@ export function ScrapedDODDForms() {
                 src={selectedForm.url}
                 className="w-full h-full border-0"
                 title={selectedForm.name}
-                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
               />
             )}
           </div>
