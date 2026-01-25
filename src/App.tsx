@@ -199,6 +199,8 @@ function AnimatedRoutes() {
           <Route path="/snapshot" element={<SnapshotPage />} />
           <Route path="/scale-effect-blueprint" element={<ScaleEffectBlueprintPage />} />
           <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
+           {/* Backwards-compatible alias */}
+           <Route path="/idea-evaluator" element={<Navigate to="/evaluate" replace />} />
           <Route path="/saved-ideas" element={<SavedIdeasPage />} />
           <Route path="/get-started" element={<OnboardingPage />} />
           <Route path="/about" element={<AboutPage />} />
