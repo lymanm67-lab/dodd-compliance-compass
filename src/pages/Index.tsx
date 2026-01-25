@@ -12,6 +12,7 @@ import { FreeToolsSection } from "@/components/FreeToolsSection";
 import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ProductSchema } from "@/components/seo/StructuredData";
+import { HomeTTSInstructions } from "@/components/HomeTTSInstructions";
 import { 
   Shield, 
   CheckCircle2, 
@@ -87,6 +88,9 @@ export default function Index() {
       />
       <FAQSchema faqs={homeFaqs} />
       <Header />
+      
+      {/* Demo Mode TTS Instructions */}
+      <HomeTTSInstructions />
       
       <main className="flex-1">
         {/* Hero Section - Enhanced with animations */}
