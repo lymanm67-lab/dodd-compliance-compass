@@ -162,6 +162,11 @@ export const pagesSEO = {
     description: "View and track all compliance activities, changes, and audit history for your Ohio DODD agency.",
     keywords: "activity logs, audit trail, compliance history, agency logs, tracking",
   },
+  providerTypes: {
+    title: "Ohio DD Provider Types & Funding Sources",
+    description: "Complete guide to Ohio developmental disabilities provider types including Group Homes, ICFs, Independent Providers, AFLs, and MCO funding sources.",
+    keywords: "Ohio DD providers, group homes, ICF, independent provider, AFL, Buckeye, Molina, CareSource, MCO funding, DODD provider",
+  },
 };
 
 // Helper component for common page SEO patterns

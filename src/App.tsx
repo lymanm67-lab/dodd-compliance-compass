@@ -84,6 +84,7 @@ import WaiverComparisonPage from "./pages/WaiverComparisonPage";
 import LifeCoursePage from "./pages/LifeCoursePage";
 import DODDFormsPage from "./pages/DODDFormsPage";
 import ChangelogPage from "./pages/ChangelogPage";
+import ProviderTypesPage from "./pages/ProviderTypesPage";
 
 const queryClient = new QueryClient();
 
@@ -212,6 +213,7 @@ function AnimatedRoutes() {
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/dodd-forms" element={<DODDFormsPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
+          <Route path="/provider-types" element={<ProviderTypesPage />} />
           
           {/* Legal pages */}
           <Route path="/terms" element={<TermsPage />} />
