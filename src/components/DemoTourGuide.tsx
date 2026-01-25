@@ -315,6 +315,11 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
       const nextStep = currentStep + 1;
       setCurrentStep(nextStep);
       setVisitedSteps(prev => new Set([...prev, tourSteps[nextStep].id]));
+      // Auto-navigate to the next step's route
+      const nextRoute = tourSteps[nextStep].route;
+      if (location.pathname !== nextRoute) {
+        navigate(nextRoute);
+      }
     } else {
       handleComplete();
     }
@@ -323,7 +328,13 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
   const handlePrev = () => {
     stopSpeech();
     if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
+      const prevStep = currentStep - 1;
+      setCurrentStep(prevStep);
+      // Auto-navigate to the previous step's route
+      const prevRoute = tourSteps[prevStep].route;
+      if (location.pathname !== prevRoute) {
+        navigate(prevRoute);
+      }
     }
   };
 
@@ -694,6 +705,10 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
                       stopSpeech();
                       setCurrentStep(idx);
                       setVisitedSteps(prev => new Set([...prev, s.id]));
+                      // Navigate to the step's route
+                      if (location.pathname !== s.route) {
+                        navigate(s.route);
+                      }
                     }}
                     className={cn(
                       "w-2 h-2 rounded-full transition-all",
@@ -717,7 +732,7 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
                   className={cn(
                     "w-16 h-16 rounded-2xl mx-auto flex items-center justify-center",
                     currentStep === tourSteps.length - 1
-                      ? "bg-green-500/10 text-green-600"
+                      ? "bg-[hsl(var(--traffic-green))]/10 text-[hsl(var(--traffic-green))]"
                       : "bg-primary/10 text-primary"
                   )}
                 >
@@ -745,9 +760,9 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
               </p>
 
               {/* Highlight box */}
-              <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 flex items-start gap-2">
-                <Target className="h-4 w-4 text-amber-600 mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-amber-800 dark:text-amber-200">
+              <div className="bg-gold/10 border border-gold/20 rounded-lg p-3 flex items-start gap-2">
+                <Target className="h-4 w-4 text-gold mt-0.5 flex-shrink-0" />
+                <p className="text-sm text-foreground">
                   {step.highlight}
                 </p>
               </div>

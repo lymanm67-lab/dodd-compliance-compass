@@ -211,7 +211,7 @@ export default function CommandDashboard() {
   }, [logs]);
 
   const quickActions = [
-    { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, color: "bg-blue-500" },
+    { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, color: "bg-primary" },
     { href: "/training", label: "Training Matrix", icon: GraduationCap, color: "bg-green-500" },
     { href: "/logs", label: "Add Log Entry", icon: FileText, color: "bg-purple-500" },
     { href: "/training-videos", label: "Training Video Library", icon: PlayCircle, color: "bg-pink-500" },
@@ -484,8 +484,8 @@ export default function CommandDashboard() {
             {/* Site Prep Progress */}
             <Card data-demo="site-prep-card">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <ClipboardCheck className="h-5 w-5 text-blue-500" />
+              <CardTitle className="text-lg flex items-center gap-2">
+                  <ClipboardCheck className="h-5 w-5 text-primary" />
                   Site Prep Readiness
                 </CardTitle>
               </CardHeader>
