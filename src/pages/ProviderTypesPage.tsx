@@ -536,7 +536,19 @@ const auditRiskData = [
   }
 ];
 
+import { useState } from "react";
+
 export default function ProviderTypesPage() {
+  const [expandedProviders, setExpandedProviders] = useState<string[]>([]);
+
+  const toggleAllProviders = () => {
+    if (expandedProviders.length === providerTypes.length) {
+      setExpandedProviders([]);
+    } else {
+      setExpandedProviders(providerTypes.map((p) => p.id));
+    }
+  };
+
   return (
     <Layout>
       <PageSEOConfig page="providerTypes" />
@@ -611,7 +623,12 @@ export default function ProviderTypesPage() {
 
           {/* Provider Types Tab */}
           <TabsContent value="provider-types" className="mt-8">
-            <Accordion type="multiple" className="space-y-4">
+            <div className="flex justify-end mb-4">
+              <Button variant="outline" size="sm" onClick={toggleAllProviders}>
+                {expandedProviders.length === providerTypes.length ? "Collapse All" : "Expand All"}
+              </Button>
+            </div>
+            <Accordion type="multiple" value={expandedProviders} onValueChange={setExpandedProviders} className="space-y-4">
               {providerTypes.map((type) => (
                 <AccordionItem key={type.id} value={type.id} id={type.id} className={`border rounded-xl ${type.borderColor} scroll-mt-24 overflow-hidden`}>
                   <AccordionTrigger className={`px-6 py-4 hover:no-underline ${type.bgColor}`}>
@@ -1009,7 +1026,7 @@ export default function ProviderTypesPage() {
             </div>
           </TabsContent>
 
-          {/* Funding Sources Tab (MCOs) */}
+          {/* Funding Sources Tab (MCOs) - Made Collapsible */}
           <TabsContent value="funding" className="mt-8">
             <div className="mb-8">
               <Card className="bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
@@ -1019,8 +1036,7 @@ export default function ProviderTypesPage() {
                     Ohio Medicaid Managed Care Organizations (MCOs)
                   </CardTitle>
                   <CardDescription>
-                    Understanding how to work with Ohio's MCOs is essential for provider success. 
-                    These organizations manage Medicaid benefits and process claims for DD services.
+                    Understanding how to work with Ohio's MCOs is essential for provider success.
                     <strong className="block mt-2 text-amber-600">
                       Note: MCOs like Buckeye do NOT fund DODD waiver services—see "Funding Details" tab for clarification.
                     </strong>
@@ -1029,99 +1045,89 @@ export default function ProviderTypesPage() {
               </Card>
             </div>
 
-            <div className="grid gap-6">
+            <Accordion type="multiple" className="space-y-4">
               {fundingSources.map((source) => (
-                <Card key={source.id} className="hover:shadow-lg transition-shadow">
-                  <CardHeader>
-                    <div className="flex items-start gap-4">
-                      <div className={`w-14 h-14 rounded-xl ${source.color} flex items-center justify-center text-2xl text-white`}>
+                <AccordionItem key={source.id} value={source.id} className="border rounded-xl overflow-hidden">
+                  <AccordionTrigger className="px-6 py-4 hover:no-underline bg-muted/30">
+                    <div className="flex items-center gap-4 w-full">
+                      <div className={`w-12 h-12 rounded-xl ${source.color} flex items-center justify-center text-xl text-white shrink-0`}>
                         {source.logo}
                       </div>
-                      <div className="flex-1">
-                        <CardTitle className="text-xl">{source.name}</CardTitle>
-                        <CardDescription className="text-sm">Parent: {source.parent}</CardDescription>
+                      <div className="flex-1 text-left">
+                        <h3 className="font-semibold text-lg">{source.name}</h3>
+                        <p className="text-sm text-muted-foreground">Parent: {source.parent}</p>
                       </div>
-                      <div className="flex gap-2">
-                        <Button variant="outline" size="sm" asChild>
-                          <a href={source.website} target="_blank" rel="noopener noreferrer">
-                            <Globe className="h-4 w-4 mr-1" />
-                            Website
-                          </a>
-                        </Button>
-                        <Button variant="outline" size="sm" asChild>
-                          <a href={`tel:${source.phone}`}>
-                            <Phone className="h-4 w-4 mr-1" />
-                            Call
-                          </a>
-                        </Button>
+                      <div className="hidden md:flex gap-2 mr-4">
+                        <Badge variant="outline">{source.phone}</Badge>
                       </div>
                     </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground mb-4">{source.description}</p>
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-muted-foreground mb-4 pt-4">{source.description}</p>
                     
-                    <Accordion type="single" collapsible>
-                      <AccordionItem value="features">
-                        <AccordionTrigger className="text-sm font-medium">
-                          Key Features & Programs
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <ul className="grid md:grid-cols-2 gap-2">
-                            {source.keyFeatures.map((feature, i) => (
-                              <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))]" />
-                                {feature}
-                              </li>
-                            ))}
-                          </ul>
-                        </AccordionContent>
-                      </AccordionItem>
-                      
-                      <AccordionItem value="billing">
-                        <AccordionTrigger className="text-sm font-medium">
-                          Billing & Claims Info
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="space-y-3">
-                            <div>
-                              <span className="font-medium text-sm">Average Rates:</span>
-                              <span className="text-sm text-muted-foreground ml-2">{source.averageRates}</span>
-                            </div>
-                            <div>
-                              <span className="font-medium text-sm">Claim Submission:</span>
-                              <span className="text-sm text-muted-foreground ml-2">{source.claimSubmission}</span>
-                            </div>
-                            <div>
-                              <span className="font-medium text-sm">Provider Portal:</span>
-                              <a href={source.providerPortal} target="_blank" rel="noopener noreferrer" 
-                                 className="text-sm text-primary hover:underline ml-2">
-                                {source.providerPortal}
-                              </a>
-                            </div>
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                      
-                      <AccordionItem value="tips">
-                        <AccordionTrigger className="text-sm font-medium">
+                    <div className="flex gap-2 mb-4">
+                      <Button variant="outline" size="sm" asChild>
+                        <a href={source.website} target="_blank" rel="noopener noreferrer">
+                          <Globe className="h-4 w-4 mr-1" />
+                          Website
+                        </a>
+                      </Button>
+                      <Button variant="outline" size="sm" asChild>
+                        <a href={`tel:${source.phone}`}>
+                          <Phone className="h-4 w-4 mr-1" />
+                          Call
+                        </a>
+                      </Button>
+                      <Button variant="outline" size="sm" asChild>
+                        <a href={source.providerPortal} target="_blank" rel="noopener noreferrer">
+                          Provider Portal
+                        </a>
+                      </Button>
+                    </div>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="font-semibold mb-2 flex items-center gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-primary" />
+                          Key Features
+                        </h4>
+                        <ul className="space-y-1">
+                          {source.keyFeatures.map((feature, i) => (
+                            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                              <span className="text-[hsl(var(--traffic-green))]">✓</span> {feature}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2 flex items-center gap-2">
+                          <Star className="h-4 w-4 text-amber-500" />
                           Provider Tips
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <ul className="space-y-2">
-                            {source.tips.map((tip, i) => (
-                              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                                <Star className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
-                                {tip}
-                              </li>
-                            ))}
-                          </ul>
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Accordion>
-                  </CardContent>
-                </Card>
+                        </h4>
+                        <ul className="space-y-1">
+                          {source.tips.map((tip, i) => (
+                            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                              <span className="text-amber-500">•</span> {tip}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-4 p-3 rounded-lg bg-muted/50 grid md:grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <span className="font-medium">Average Rates:</span>
+                        <span className="text-muted-foreground ml-2">{source.averageRates}</span>
+                      </div>
+                      <div>
+                        <span className="font-medium">Claim Submission:</span>
+                        <span className="text-muted-foreground ml-2">{source.claimSubmission}</span>
+                      </div>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </div>
+            </Accordion>
 
             {/* Additional Funding Info */}
             <Card className="mt-8 bg-muted/50">

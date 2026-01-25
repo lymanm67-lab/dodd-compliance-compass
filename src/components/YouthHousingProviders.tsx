@@ -18,11 +18,15 @@ import {
   Target,
   Building,
   Lightbulb,
-  Briefcase
+  Briefcase,
+  Wallet
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { YouthProviderScenarios } from "./YouthProviderScenarios";
 import { YouthFundingScraper } from "./YouthFundingScraper";
+import { YouthFundingEmailSignup } from "./YouthFundingEmailSignup";
+import { YouthRevenueCalculator } from "./YouthRevenueCalculator";
+import { FinancialServicesProvider } from "./FinancialServicesProvider";
 
 const YOUTH_PROGRAMS = [
   {
@@ -283,10 +287,12 @@ export function YouthHousingProviders() {
       </div>
 
       <Tabs defaultValue="programs" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-5">
+        <TabsList className="grid w-full grid-cols-7">
           <TabsTrigger value="programs">Programs</TabsTrigger>
           <TabsTrigger value="become-provider">Become a Provider</TabsTrigger>
           <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
+          <TabsTrigger value="calculator">Calculator</TabsTrigger>
+          <TabsTrigger value="financial">Financial Services</TabsTrigger>
           <TabsTrigger value="costs">Startup Costs</TabsTrigger>
           <TabsTrigger value="resources">Resources</TabsTrigger>
         </TabsList>
@@ -454,10 +460,22 @@ export function YouthHousingProviders() {
           </Card>
         </TabsContent>
 
-        {/* Scenarios Tab - NEW */}
+        {/* Scenarios Tab */}
         <TabsContent value="scenarios" className="space-y-6">
           <YouthProviderScenarios />
         </TabsContent>
+
+        {/* Calculator Tab */}
+        <TabsContent value="calculator" className="space-y-6">
+          <YouthRevenueCalculator />
+        </TabsContent>
+
+        {/* Financial Services Tab */}
+        <TabsContent value="financial" className="space-y-6">
+          <FinancialServicesProvider />
+        </TabsContent>
+
+        {/* Costs Tab */}
         <TabsContent value="costs" className="space-y-6">
           <div className="grid md:grid-cols-3 gap-6">
             {Object.entries(STARTUP_COSTS).map(([key, data]) => (
@@ -504,6 +522,9 @@ export function YouthHousingProviders() {
 
         {/* Resources Tab */}
         <TabsContent value="resources" className="space-y-6">
+          {/* Email Signup */}
+          <YouthFundingEmailSignup />
+
           {/* Funding Scraper */}
           <YouthFundingScraper />
 
