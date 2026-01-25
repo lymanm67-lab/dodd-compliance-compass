@@ -711,7 +711,7 @@ export default function CountyBoardsDirectory() {
               {regions.filter(r => r !== "All Regions").map(region => {
                 const regionBoards = ohioCountyBoards.filter(b => b.region === region);
                 return (
-                  <Collapsible key={region} defaultOpen>
+                  <Collapsible key={region}>
                     <Card>
                       <CollapsibleTrigger asChild>
                         <CardHeader className="cursor-pointer hover:bg-muted/50 transition-colors">
