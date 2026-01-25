@@ -881,8 +881,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     if (isDemoMode) {
       clearDemoData();
       setIsDemoMode(false);
-      toast.info("Demo mode disabled - clearing data...", {
-        description: "All demo data has been removed"
+      toast.info("Demo mode disabled", {
+        description: "Demo data cleared. Your personal entries have been preserved."
       });
       // Auto-refresh to clear data from views
       setTimeout(() => {

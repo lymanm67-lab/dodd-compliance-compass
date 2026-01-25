@@ -25,6 +25,7 @@ interface Claim {
   status: "pending" | "paid" | "denied" | "suspended";
   denialReason?: string;
   evvMatched: boolean;
+  isDemo?: boolean;
 }
 
 interface ParsedClaim {
@@ -143,6 +144,7 @@ export function ClaimsCSVImport({
       units: c.units,
       status: c.status as Claim["status"],
       evvMatched: true,
+      isDemo: false, // User-imported data is NOT demo data
     }));
 
     setClaims([...newClaims, ...claims]);

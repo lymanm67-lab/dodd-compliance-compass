@@ -18,6 +18,7 @@ interface Claim {
   status: "pending" | "paid" | "denied" | "suspended";
   denialReason?: string;
   evvMatched: boolean;
+  isDemo?: boolean;
 }
 
 const SERVICE_TYPES = [
@@ -68,6 +69,7 @@ export function QuickAddClaimForm({ onClaimAdded }: QuickAddClaimFormProps) {
         units: Number(formData.units) || 1,
         status: "pending",
         evvMatched: true,
+        isDemo: false, // User-entered data is NOT demo data
       };
 
       setClaims([newClaim, ...claims]);
