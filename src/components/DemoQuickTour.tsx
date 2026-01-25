@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { DemoShowMeIndicator } from "./DemoShowMeIndicator";
 import { VideoTutorialPopup, tutorialVideos } from "./VideoTutorialPopup";
 import { DemoScenarioSelector } from "./DemoScenarioSelector";
+import { TourCompletionCelebration } from "./TourCompletionCelebration";
 
 interface DemoAction {
   selector: string;
@@ -155,6 +156,7 @@ export function DemoQuickTour({ onComplete, onClose }: DemoQuickTourProps) {
     total: number;
   } | null>(null);
   const [highlightedElement, setHighlightedElement] = useState<string | null>(null);
+  const [showCelebration, setShowCelebration] = useState(false);
   
   const navigate = useNavigate();
   const location = useLocation();
@@ -216,12 +218,15 @@ export function DemoQuickTour({ onComplete, onClose }: DemoQuickTourProps) {
       setCurrentStepIndex(nextIndex);
       navigate(quickTourSteps[nextIndex].route);
     } else {
+      // Tour complete - show celebration!
       localStorage.setItem("demo-quick-tour-complete", "true");
-      toast.success("Quick Tour Complete!", {
-        description: "You've seen all demo features. Explore at your own pace!"
-      });
-      onComplete?.();
+      setShowCelebration(true);
     }
+  };
+
+  const handleCloseCelebration = () => {
+    setShowCelebration(false);
+    onComplete?.();
   };
 
   const handlePrev = () => {
@@ -507,6 +512,14 @@ export function DemoQuickTour({ onComplete, onClose }: DemoQuickTourProps) {
         currentAction={currentDemoAction}
         onSkip={handleSkipAction}
         onSkipAll={stopDemo}
+      />
+
+      {/* Tour Completion Celebration */}
+      <TourCompletionCelebration
+        isOpen={showCelebration}
+        onClose={handleCloseCelebration}
+        completedSteps={visitedSteps.size}
+        totalSteps={quickTourSteps.length}
       />
     </>
   );
