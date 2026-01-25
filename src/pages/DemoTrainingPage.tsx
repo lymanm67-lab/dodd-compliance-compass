@@ -187,8 +187,16 @@ export default function DemoTrainingPage() {
                 </Badge>
               )}
               
-              {/* Demo Toggle */}
-              <div data-demo="demo-toggle" className="flex items-center gap-3 p-3 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20">
+              {/* Demo Toggle - Enhanced visual feedback */}
+              <div 
+                data-demo="demo-toggle" 
+                className={cn(
+                  "flex items-center gap-3 p-3 rounded-lg backdrop-blur-sm border transition-all duration-300",
+                  isDemoMode 
+                    ? "bg-gold/30 border-gold/50 ring-2 ring-gold/30 shadow-lg shadow-gold/20" 
+                    : "bg-white/10 border-white/20"
+                )}
+              >
                 {(isToggling || demoLoading) ? (
                   <div className="flex items-center gap-2 text-white">
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -203,13 +211,27 @@ export default function DemoTrainingPage() {
                       checked={isDemoMode}
                       onCheckedChange={handleToggleDemo}
                       disabled={isToggling || demoLoading}
+                      className={cn(
+                        isDemoMode && "data-[state=checked]:bg-gold"
+                      )}
                     />
                     <Label htmlFor="demo-mode" className="cursor-pointer text-white">
-                      <span className="font-medium">Demo Mode</span>
-                      <span className="block text-xs text-white/70">
-                        {isDemoMode ? "Showing sample data" : "Using your real data"}
+                      <span className="font-medium flex items-center gap-1.5">
+                        {isDemoMode && <Sparkles className="h-3.5 w-3.5 text-gold animate-pulse" />}
+                        Demo Mode {isDemoMode ? "ON" : "OFF"}
+                      </span>
+                      <span className={cn(
+                        "block text-xs",
+                        isDemoMode ? "text-gold/90" : "text-white/70"
+                      )}>
+                        {isDemoMode ? "✓ Showing sample data" : "Using your real data"}
                       </span>
                     </Label>
+                    {isDemoMode && (
+                      <Badge className="bg-gold text-primary-foreground border-0 animate-pulse ml-2">
+                        ACTIVE
+                      </Badge>
+                    )}
                   </>
                 )}
               </div>
