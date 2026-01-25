@@ -160,6 +160,9 @@ export default function GamePlanPage() {
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
   const [showReport, setShowReport] = useState(false);
   
+  // Ref for scrolling to phase tabs
+  const phaseTabsRef = useRef<HTMLDivElement>(null);
+  
   // Track previous completed tasks count for celebration detection
   const prevCompletedCountRef = useRef<number>(0);
 
@@ -408,7 +411,16 @@ export default function GamePlanPage() {
             <GamePlanVisualTimeline
               siteVisitDate={siteVisitDate}
               completedTasks={completedTasks}
-              onPhaseClick={(phaseId) => setActivePhase(phaseId)}
+              onPhaseClick={(phaseId) => {
+                setActivePhase(phaseId);
+                // Scroll to phase tabs section with a slight delay for state update
+                setTimeout(() => {
+                  phaseTabsRef.current?.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                  });
+                }, 100);
+              }}
               activePhase={activePhase}
             />
           </div>
@@ -498,7 +510,7 @@ export default function GamePlanPage() {
           )}
 
           {/* Phase Navigation Section */}
-          <div className="mb-6">
+          <div className="mb-6" ref={phaseTabsRef}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Layers className="h-5 w-5 text-primary" />
