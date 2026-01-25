@@ -8,8 +8,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { HelpCircle, ChevronDown, ChevronUp, Search, X } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { HelpCircle, ChevronDown, ChevronUp, Search, X, Send, MessageSquarePlus, Loader2, CheckCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
+import { z } from "zod";
 
 type FAQCategory = "all" | "assessments" | "citations" | "training" | "documentation" | "general";
 
@@ -73,10 +78,30 @@ const faqs: FAQ[] = [
 
 const INITIAL_VISIBLE_COUNT = 3;
 
+// Validation schema for FAQ submission
+const faqSubmissionSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
+  email: z.string().trim().email("Please enter a valid email").max(255, "Email must be less than 255 characters"),
+  question: z.string().trim().min(10, "Question must be at least 10 characters").max(1000, "Question must be less than 1000 characters"),
+  category: z.enum(["assessments", "citations", "training", "documentation", "general"])
+});
+
 export function FAQSection() {
   const [showAll, setShowAll] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<FAQCategory>("all");
+  
+  // FAQ Submission form state
+  const [showSubmitForm, setShowSubmitForm] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    question: "",
+    category: "general" as Exclude<FAQCategory, "all">
+  });
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
   const filteredFaqs = useMemo(() => {
     return faqs.filter((faq) => {
@@ -98,6 +123,55 @@ export function FAQSection() {
     setSearchQuery("");
     setSelectedCategory("all");
   };
+
+  const handleFormChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+    // Clear error when user starts typing
+    if (formErrors[field]) {
+      setFormErrors(prev => ({ ...prev, [field]: "" }));
+    }
+  };
+
+  const handleSubmitQuestion = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormErrors({});
+
+    // Validate form data
+    const result = faqSubmissionSchema.safeParse(formData);
+    if (!result.success) {
+      const errors: Record<string, string> = {};
+      result.error.errors.forEach((err) => {
+        if (err.path[0]) {
+          errors[err.path[0] as string] = err.message;
+        }
+      });
+      setFormErrors(errors);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    // Simulate submission (in production, this would call an API)
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      setSubmitSuccess(true);
+      toast.success("Question submitted! We'll review it and may add it to our FAQ.");
+      
+      // Reset form after delay
+      setTimeout(() => {
+        setFormData({ name: "", email: "", question: "", category: "general" });
+        setShowSubmitForm(false);
+        setSubmitSuccess(false);
+      }, 2000);
+    } catch {
+      toast.error("Failed to submit question. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const submissionCategories = categories.filter(c => c.value !== "all");
 
   return (
     <section className="py-16 md:py-24 bg-secondary">
@@ -255,6 +329,180 @@ export function FAQSection() {
               </Button>
             </motion.div>
           )}
+
+          {/* Submit a Question Section */}
+          <motion.div 
+            className="mt-12 pt-8 border-t border-border"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+          >
+            <AnimatePresence mode="wait">
+              {!showSubmitForm ? (
+                <motion.div
+                  key="cta"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="text-center"
+                >
+                  <p className="text-muted-foreground mb-4">
+                    Can't find what you're looking for?
+                  </p>
+                  <Button
+                    onClick={() => setShowSubmitForm(true)}
+                    className="gap-2"
+                  >
+                    <MessageSquarePlus className="h-4 w-4" />
+                    Submit a Question
+                  </Button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="form"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                >
+                  <Card className="bg-card/50 backdrop-blur-sm">
+                    <CardHeader>
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <CardTitle className="text-xl flex items-center gap-2">
+                            <MessageSquarePlus className="h-5 w-5 text-primary" />
+                            Submit a Question
+                          </CardTitle>
+                          <CardDescription>
+                            Ask a compliance question and we may add it to our FAQ
+                          </CardDescription>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => setShowSubmitForm(false)}
+                          className="h-8 w-8"
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      {submitSuccess ? (
+                        <motion.div
+                          initial={{ scale: 0.9, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          className="text-center py-8"
+                        >
+                          <CheckCircle className="h-16 w-16 text-traffic-green mx-auto mb-4" />
+                          <p className="text-lg font-medium text-foreground">Question Submitted!</p>
+                          <p className="text-muted-foreground mt-1">
+                            We'll review your question and may add it to our FAQ.
+                          </p>
+                        </motion.div>
+                      ) : (
+                        <form onSubmit={handleSubmitQuestion} className="space-y-4">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <Label htmlFor="faq-name">Your Name</Label>
+                              <Input
+                                id="faq-name"
+                                placeholder="John Doe"
+                                value={formData.name}
+                                onChange={(e) => handleFormChange("name", e.target.value)}
+                                className={formErrors.name ? "border-destructive" : ""}
+                              />
+                              {formErrors.name && (
+                                <p className="text-xs text-destructive">{formErrors.name}</p>
+                              )}
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="faq-email">Email Address</Label>
+                              <Input
+                                id="faq-email"
+                                type="email"
+                                placeholder="john@agency.com"
+                                value={formData.email}
+                                onChange={(e) => handleFormChange("email", e.target.value)}
+                                className={formErrors.email ? "border-destructive" : ""}
+                              />
+                              {formErrors.email && (
+                                <p className="text-xs text-destructive">{formErrors.email}</p>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Label htmlFor="faq-category">Category</Label>
+                            <div className="flex flex-wrap gap-2">
+                              {submissionCategories.map((cat) => (
+                                <Badge
+                                  key={cat.value}
+                                  variant={formData.category === cat.value ? "default" : "outline"}
+                                  className={`cursor-pointer transition-all px-3 py-1.5 text-sm ${
+                                    formData.category === cat.value
+                                      ? "bg-primary text-primary-foreground"
+                                      : "hover:bg-primary/10"
+                                  }`}
+                                  onClick={() => handleFormChange("category", cat.value)}
+                                >
+                                  {cat.label}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Label htmlFor="faq-question">Your Question</Label>
+                            <Textarea
+                              id="faq-question"
+                              placeholder="What compliance topic would you like us to address?"
+                              value={formData.question}
+                              onChange={(e) => handleFormChange("question", e.target.value)}
+                              className={`min-h-[120px] ${formErrors.question ? "border-destructive" : ""}`}
+                            />
+                            {formErrors.question && (
+                              <p className="text-xs text-destructive">{formErrors.question}</p>
+                            )}
+                            <p className="text-xs text-muted-foreground text-right">
+                              {formData.question.length}/1000
+                            </p>
+                          </div>
+
+                          <div className="flex gap-3 pt-2">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              onClick={() => setShowSubmitForm(false)}
+                              className="flex-1"
+                            >
+                              Cancel
+                            </Button>
+                            <Button
+                              type="submit"
+                              disabled={isSubmitting}
+                              className="flex-1 gap-2"
+                            >
+                              {isSubmitting ? (
+                                <>
+                                  <Loader2 className="h-4 w-4 animate-spin" />
+                                  Submitting...
+                                </>
+                              ) : (
+                                <>
+                                  <Send className="h-4 w-4" />
+                                  Submit Question
+                                </>
+                              )}
+                            </Button>
+                          </div>
+                        </form>
+                      )}
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
         </div>
       </div>
     </section>

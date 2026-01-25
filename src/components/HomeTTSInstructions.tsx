@@ -1,23 +1,11 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Volume2, VolumeX, Pause, Play, Loader2, Compass, X, Trash2 } from "lucide-react";
+import { Volume2, VolumeX, Pause, Play, Loader2, Compass, X } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 import { useDemo } from "@/contexts/DemoContext";
-import { clearDemoData } from "@/lib/demoDataSeeder";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
 
 const INSTRUCTIONS_TEXT = `
 Welcome to the Compliance Compass Demo! This app helps Ohio DODD provider agencies stay audit-ready.
@@ -110,29 +98,6 @@ export function HomeTTSInstructions({ autoPlay = false }: HomeTTSInstructionsPro
     setIsPaused(false);
   }, []);
 
-  const handleClearAllData = useCallback(() => {
-    // Clear demo data
-    clearDemoData();
-    
-    // Clear additional localStorage items
-    const additionalKeys = [
-      "auditBinderProgress",
-      "roadmapProgress",
-      "demo_tts_autoplay_done",
-    ];
-    additionalKeys.forEach(key => localStorage.removeItem(key));
-    
-    // Clear sessionStorage
-    sessionStorage.clear();
-    
-    toast.success("All saved data has been cleared");
-    
-    // Reload to reset all state
-    setTimeout(() => {
-      window.location.reload();
-    }, 500);
-  }, []);
-
   // Cleanup speech synthesis on unmount
   useEffect(() => {
     return () => {
@@ -155,65 +120,9 @@ export function HomeTTSInstructions({ autoPlay = false }: HomeTTSInstructionsPro
     }
   }, [autoPlay, isDemoMode, speak]);
 
-  // Render clear data card when NOT in demo mode
+  // Only render when in demo mode
   if (!isDemoMode) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, delay: 0.2 }}
-        className="container px-4 mt-6"
-      >
-        <Card className="bg-muted/30 border-border">
-          <CardContent className="py-4">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center flex-shrink-0">
-                  <Trash2 className="h-5 w-5 text-muted-foreground" />
-                </div>
-                <div>
-                  <p className="font-medium text-foreground text-sm">Data Management</p>
-                  <p className="text-xs text-muted-foreground">
-                    Clear all saved progress and cached data to start fresh
-                  </p>
-                </div>
-              </div>
-              
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button variant="outline" size="sm" className="gap-2">
-                    <Trash2 className="h-4 w-4" />
-                    Clear All Data
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Clear All Saved Data?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      This will remove all your saved progress including:
-                      <ul className="list-disc ml-4 mt-2 space-y-1">
-                        <li>Compliance Snapshot results</li>
-                        <li>Site Prep checklist progress</li>
-                        <li>Game Plan progress</li>
-                        <li>Training status</li>
-                        <li>All cached preferences</li>
-                      </ul>
-                      <p className="mt-2 font-medium">This action cannot be undone.</p>
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={handleClearAllData} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-                      Clear All Data
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
-    );
+    return null;
   }
 
   // Render TTS instructions when in demo mode
