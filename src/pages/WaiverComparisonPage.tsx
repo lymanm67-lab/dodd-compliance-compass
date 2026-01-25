@@ -172,6 +172,7 @@ const WAIVER_DETAILS = [
     borderColor: "border-blue-500/30",
     bgLight: "bg-blue-500/10",
     annualCap: "No annual cap - based on assessed needs",
+    averageMonthlyRate: "$4,500 - $12,000+",
     eligibility: [
       "ICF/IID level of care required",
       "Developmental disability diagnosis",
@@ -199,6 +200,7 @@ const WAIVER_DETAILS = [
     borderColor: "border-green-500/30",
     bgLight: "bg-green-500/10",
     annualCap: "$10,000/year for most services",
+    averageMonthlyRate: "$400 - $833",
     eligibility: [
       "ICF/IID level of care required",
       "Developmental disability diagnosis",
@@ -226,6 +228,7 @@ const WAIVER_DETAILS = [
     borderColor: "border-purple-500/30",
     bgLight: "bg-purple-500/10",
     annualCap: "Individual budget based on assessment",
+    averageMonthlyRate: "$1,500 - $5,000",
     eligibility: [
       "ICF/IID level of care required",
       "18 years or older",
@@ -253,6 +256,7 @@ const WAIVER_DETAILS = [
     borderColor: "border-amber-500/30",
     bgLight: "bg-amber-500/10",
     annualCap: "Up to $5,000/year",
+    averageMonthlyRate: "$200 - $416",
     eligibility: [
       "DD diagnosis (not requiring ICF level)",
       "18 years or older",
