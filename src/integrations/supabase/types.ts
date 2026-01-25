@@ -1413,6 +1413,137 @@ export type Database = {
         }
         Relationships: []
       }
+      youth_referral_notification_settings: {
+        Row: {
+          created_at: string
+          email_on_new_referral: boolean | null
+          email_on_placement: boolean | null
+          email_on_status_change: boolean | null
+          id: string
+          push_notifications_enabled: boolean | null
+          push_subscription: Json | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email_on_new_referral?: boolean | null
+          email_on_placement?: boolean | null
+          email_on_status_change?: boolean | null
+          id?: string
+          push_notifications_enabled?: boolean | null
+          push_subscription?: Json | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email_on_new_referral?: boolean | null
+          email_on_placement?: boolean | null
+          email_on_status_change?: boolean | null
+          id?: string
+          push_notifications_enabled?: boolean | null
+          push_subscription?: Json | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      youth_referral_status_history: {
+        Row: {
+          changed_by: string | null
+          created_at: string
+          id: string
+          new_status: string
+          notes: string | null
+          old_status: string | null
+          referral_id: string
+        }
+        Insert: {
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          new_status: string
+          notes?: string | null
+          old_status?: string | null
+          referral_id: string
+        }
+        Update: {
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          new_status?: string
+          notes?: string | null
+          old_status?: string | null
+          referral_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "youth_referral_status_history_referral_id_fkey"
+            columns: ["referral_id"]
+            isOneToOne: false
+            referencedRelation: "youth_referrals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      youth_referrals: {
+        Row: {
+          contact_email: string | null
+          contact_name: string | null
+          contact_phone: string | null
+          county: string
+          created_at: string
+          id: string
+          notes: string | null
+          priority: string
+          programs: string[] | null
+          referral_source: string
+          referral_source_name: string | null
+          status: string
+          updated_at: string
+          user_id: string
+          youth_age: number | null
+          youth_name: string
+        }
+        Insert: {
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          county: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          priority?: string
+          programs?: string[] | null
+          referral_source: string
+          referral_source_name?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+          youth_age?: number | null
+          youth_name: string
+        }
+        Update: {
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          county?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          priority?: string
+          programs?: string[] | null
+          referral_source?: string
+          referral_source_name?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+          youth_age?: number | null
+          youth_name?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
