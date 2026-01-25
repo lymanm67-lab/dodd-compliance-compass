@@ -25,34 +25,53 @@ import {
 } from "lucide-react";
 
 const WELCOME_MODAL_KEY = "welcome-modal-shown";
+const AUTO_TOUR_KEY = "auto-tour-started";
 
 export function WelcomeModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState(0);
+  const [autoStarting, setAutoStarting] = useState(false);
   const navigate = useNavigate();
   const { isDemoMode, enableDemoMode } = useDemo();
 
   useEffect(() => {
     const hasSeenWelcome = localStorage.getItem(WELCOME_MODAL_KEY);
+    const hasAutoStarted = localStorage.getItem(AUTO_TOUR_KEY);
+    
     if (!hasSeenWelcome) {
-      // Small delay to let the page load first
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, 500);
-      return () => clearTimeout(timer);
+      // For brand new users, auto-start the guided tour after a brief welcome
+      if (!hasAutoStarted) {
+        const timer = setTimeout(() => {
+          setIsOpen(true);
+          // Auto-advance to step 1 after showing welcome briefly
+          setTimeout(() => {
+            setStep(1);
+          }, 2000);
+        }, 500);
+        return () => clearTimeout(timer);
+      } else {
+        // User dismissed auto-start, show modal normally
+        const timer = setTimeout(() => {
+          setIsOpen(true);
+        }, 500);
+        return () => clearTimeout(timer);
+      }
     }
   }, []);
 
   const handleClose = () => {
     localStorage.setItem(WELCOME_MODAL_KEY, "true");
+    localStorage.setItem(AUTO_TOUR_KEY, "true");
     setIsOpen(false);
   };
 
   const handleStartTour = () => {
+    setAutoStarting(true);
     handleClose();
     if (!isDemoMode) {
       enableDemoMode();
     }
+    // Navigate to user guide which has the guided tour
     navigate("/user-guide");
   };
 
@@ -192,9 +211,21 @@ export function WelcomeModal() {
               </Button>
             </>
           ) : (
-            <Button variant="ghost" onClick={handleClose} className="w-full">
-              I'll explore on my own
-            </Button>
+            <div className="flex flex-col gap-2 w-full">
+              <Button onClick={handleStartTour} className="gap-2 w-full" disabled={autoStarting}>
+                {autoStarting ? (
+                  <>Loading Tour...</>
+                ) : (
+                  <>
+                    <Map className="h-4 w-4" />
+                    Start Guided Tour (Recommended)
+                  </>
+                )}
+              </Button>
+              <Button variant="ghost" onClick={handleClose} className="w-full text-muted-foreground">
+                I'll explore on my own
+              </Button>
+            </div>
           )}
         </DialogFooter>
       </DialogContent>
@@ -204,4 +235,5 @@ export function WelcomeModal() {
 
 export function resetWelcomeModal() {
   localStorage.removeItem(WELCOME_MODAL_KEY);
+  localStorage.removeItem(AUTO_TOUR_KEY);
 }
