@@ -27,6 +27,7 @@ import { DemoNavigationButton } from "@/components/DemoNavigationButton";
 import { SkipLink } from "@/components/SkipLink";
 import { BetaFeedbackWidget } from "@/components/BetaFeedbackWidget";
 import { TourProgressBar } from "@/components/TourProgressBar";
+import { DemoProgressTracker } from "@/components/DemoProgressTracker";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -404,6 +405,13 @@ export function Layout({ children }: LayoutProps) {
 
       {/* Floating Demo Navigation Button */}
       <DemoNavigationButton />
+
+      {/* Demo Progress Tracker - Floating */}
+      {isDemoMode && (
+        <div className="fixed bottom-20 right-4 z-50">
+          <DemoProgressTracker variant="button" />
+        </div>
+      )}
 
       {/* Beta Feedback Widget */}
       <BetaFeedbackWidget />
