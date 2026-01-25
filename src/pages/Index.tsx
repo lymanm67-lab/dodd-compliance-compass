@@ -89,8 +89,8 @@ export default function Index() {
       <FAQSchema faqs={homeFaqs} />
       <Header />
       
-      {/* Demo Mode TTS Instructions */}
-      <HomeTTSInstructions />
+      {/* Demo Mode TTS Instructions with autoplay */}
+      <HomeTTSInstructions autoPlay={true} />
       
       <main className="flex-1">
         {/* Hero Section - Enhanced with animations */}

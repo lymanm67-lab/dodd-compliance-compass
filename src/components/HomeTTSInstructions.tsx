@@ -25,7 +25,14 @@ Look for the green Demo Mode banner at the top of the screen. You can use the To
 Click "Start Free Snapshot" below to begin your compliance assessment!
 `;
 
-export function HomeTTSInstructions() {
+// Session storage key to track if autoplay has occurred this session
+const AUTOPLAY_KEY = "demo_tts_autoplay_done";
+
+interface HomeTTSInstructionsProps {
+  autoPlay?: boolean;
+}
+
+export function HomeTTSInstructions({ autoPlay = false }: HomeTTSInstructionsProps) {
   const { isDemoMode } = useDemo();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
@@ -77,11 +84,13 @@ export function HomeTTSInstructions() {
       setIsLoading(false);
       setIsPlaying(false);
       setIsPaused(false);
-      toast.error("Failed to play instructions. Please try again.");
+      if (!autoPlay) {
+        toast.error("Failed to play instructions. Please try again.");
+      }
     };
 
     window.speechSynthesis.speak(utterance);
-  }, [isPlaying, isPaused]);
+  }, [isPlaying, isPaused, autoPlay]);
 
   const stop = useCallback(() => {
     window.speechSynthesis.cancel();
@@ -95,6 +104,21 @@ export function HomeTTSInstructions() {
       window.speechSynthesis.cancel();
     };
   }, []);
+
+  // Auto-play on mount if enabled and in demo mode (once per session)
+  useEffect(() => {
+    if (autoPlay && isDemoMode) {
+      const hasAutoPlayed = sessionStorage.getItem(AUTOPLAY_KEY);
+      if (!hasAutoPlayed) {
+        sessionStorage.setItem(AUTOPLAY_KEY, "true");
+        // Small delay to let page render first
+        const timer = setTimeout(() => {
+          speak();
+        }, 800);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [autoPlay, isDemoMode, speak]);
 
   // Only render in demo mode - after all hooks
   if (!isDemoMode) return null;
