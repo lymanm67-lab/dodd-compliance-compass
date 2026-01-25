@@ -142,13 +142,10 @@ export function UpgradeHoverCard({ children, side = "bottom", align = "center" }
 // Compact version for header
 export function UpgradeButton() {
   const { tier } = useSubscription();
-  const nextTier = getNextTier(tier);
-  const nextTierDetails = nextTier ? SUBSCRIPTION_TIERS[nextTier] : null;
   const isMaxTier = tier === "enterprise";
   
-  const upgradeText = nextTierDetails 
-    ? `Upgrade to ${nextTierDetails.name}` 
-    : "Manage Plan";
+  // Always promote Agency plan for all non-enterprise users
+  const upgradeText = "Upgrade to Agency";
 
   return (
     <UpgradeHoverCard side="bottom" align="end">
