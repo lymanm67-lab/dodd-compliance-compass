@@ -1083,16 +1083,18 @@ export default function LeaderClarityPage() {
             </div>
           )}
 
-          <Tabs data-tour="clarity-tabs" value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-7">
-              <TabsTrigger value="checkin">Check-In</TabsTrigger>
-              <TabsTrigger value="icant">I CAN'T</TabsTrigger>
-              <TabsTrigger value="bridge">Bridge</TabsTrigger>
-              <TabsTrigger data-tour="iwill-tab" value="iwill">I WILL</TabsTrigger>
-              <TabsTrigger value="journal">Journal</TabsTrigger>
-              <TabsTrigger data-tour="selfcare-tab" value="selfcare">Self-Care</TabsTrigger>
-              <TabsTrigger value="history">History</TabsTrigger>
-            </TabsList>
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+            <div data-tour="clarity-tabs">
+              <TabsList className="grid w-full grid-cols-7">
+                <TabsTrigger value="checkin">Check-In</TabsTrigger>
+                <TabsTrigger value="icant">I CAN'T</TabsTrigger>
+                <TabsTrigger value="bridge">Bridge</TabsTrigger>
+                <TabsTrigger value="iwill"><span data-tour="iwill-tab">I WILL</span></TabsTrigger>
+                <TabsTrigger value="journal">Journal</TabsTrigger>
+                <TabsTrigger value="selfcare"><span data-tour="selfcare-tab">Self-Care</span></TabsTrigger>
+                <TabsTrigger value="history">History</TabsTrigger>
+              </TabsList>
+            </div>
 
             {/* Daily Check-In Tab */}
             <TabsContent value="checkin" className="space-y-6">
