@@ -363,6 +363,15 @@ export function Layout({ children }: LayoutProps) {
       {/* Guided Tour Progress Bar */}
       <TourProgressBar />
 
+      {/* Demo Progress Tracker - Below tour progress, inline */}
+      {isDemoMode && (
+        <div className="border-b border-primary/20 bg-primary/5 py-2">
+          <div className="container px-4">
+            <DemoProgressTracker variant="inline" />
+          </div>
+        </div>
+      )}
+
       {/* Breadcrumbs */}
       <Breadcrumbs />
 
@@ -405,13 +414,6 @@ export function Layout({ children }: LayoutProps) {
 
       {/* Floating Demo Navigation Button */}
       <DemoNavigationButton />
-
-      {/* Demo Progress Tracker - Floating above other buttons */}
-      {isDemoMode && (
-        <div className="fixed bottom-36 right-4 z-40">
-          <DemoProgressTracker variant="button" />
-        </div>
-      )}
 
       {/* Beta Feedback Widget */}
       <BetaFeedbackWidget />
