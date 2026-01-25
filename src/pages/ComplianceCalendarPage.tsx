@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
-import { TextToSpeech } from "@/components/TextToSpeech";
+import { CalendarTTSInstructions } from "@/components/CalendarTTSInstructions";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { CalendarExportTools } from "@/components/CalendarExportTools";
@@ -53,30 +53,10 @@ import {
   Sparkles,
   ChevronDown,
   ChevronUp,
-  Volume2,
 } from "lucide-react";
 import { format, parseISO, differenceInDays, isToday, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
-
-// Main calendar guide text
-const calendarGuideText = `Welcome to the Compliance Calendar. This is your central hub for tracking all regulatory deadlines, certifications, reviews, and I WILL commitments.
-
-Here's how it works:
-
-The calendar displays events sorted by urgency. You'll see color-coded indicators: Red means overdue or due within 3 days and requires immediate action. Yellow means due within 7 days and needs your attention soon. Green means you have more time, but don't forget about it.
-
-At the top, you'll see four summary cards showing: Urgent items due within 7 days, All upcoming events, Your active I WILL commitment targets, and Completed items.
-
-The Urgent Deadlines section highlights anything that needs immediate attention. In demo mode, you can collapse this section to focus on other areas.
-
-The Upcoming Events section shows all your deadlines, reviews, certifications, and I WILL targets in chronological order. Each event shows its type with an icon, the title, date, and how many days until it's due.
-
-To add a new event, click the Add Event button. You can set the event type, date, and how many days before you want to be reminded.
-
-I WILL commitments with target dates automatically appear here with a purple indicator, showing your progress percentage.
-
-Pro tip: Review this calendar at the start of each week to stay ahead of compliance deadlines.`;
 
 const EVENT_TYPES = [
   { value: "review", label: "Site Review", icon: FileText, color: "text-blue-500" },
@@ -238,6 +218,10 @@ export default function ComplianceCalendarPage() {
       <div className={`container py-6 space-y-6 transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
         {/* Navigation & Tour Header */}
         <PageTourHeader routePath="/calendar" />
+        
+        {/* Demo Mode TTS Instructions */}
+        <CalendarTTSInstructions autoPlay={false} />
+        
         {/* Demo Mode Toggle */}
         <div className={`p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 ${
           isDemoMode 
@@ -299,11 +283,6 @@ export default function ComplianceCalendarPage() {
               events={exportEvents}
               focusMode={focusMode}
               onFocusModeChange={setFocusMode}
-            />
-            <TextToSpeech 
-              text={calendarGuideText}
-              variant="button"
-              label="Listen"
             />
             {isAuthenticated ? (
               <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>

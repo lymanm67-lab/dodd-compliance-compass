@@ -3,7 +3,7 @@ import { Layout } from "@/components/Layout";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { TrainingRequirementsMatrix } from "@/components/TrainingRequirementsMatrix";
 import { TrainingReportPDF } from "@/components/TrainingReportPDF";
-import { TextToSpeech } from "@/components/TextToSpeech";
+import { TrainingMatrixTTSInstructions } from "@/components/TrainingMatrixTTSInstructions";
 import { Card, CardContent } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Link } from "react-router-dom";
@@ -12,8 +12,6 @@ import { Shield, ArrowRight, Users, FileText, Sparkles, RefreshCw } from "lucide
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { toast } from "sonner";
-
-const pageGuideText = `Training Requirements Matrix. This tool helps you track position-based training requirements, compliance tracking, and reporting. Surveyor's Perspective: Training compliance is one of the first things surveyors check. Each gap represents a potential citation and liability risk. This matrix helps you proactively identify and address training deficiencies before your next site visit. You can manage your staff members and their positions through Staff Management. You can also record individual training completions through the Training Tracker.`;
 
 export default function TrainingMatrixPage() {
   const { isDemoMode } = useDemo();
@@ -50,14 +48,12 @@ export default function TrainingMatrixPage() {
                   Refresh Demo
                 </Button>
               )}
-              <TextToSpeech 
-                text={pageGuideText}
-                variant="button"
-                label="Listen"
-              />
               <TrainingReportPDF />
             </div>
           </div>
+
+          {/* Demo Mode TTS Instructions */}
+          <TrainingMatrixTTSInstructions autoPlay={false} />
 
           {/* Demo Mode Notice */}
           {isDemoMode && (

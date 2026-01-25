@@ -13,6 +13,7 @@ import { SitePrepPDFExport } from "@/components/SitePrepPDFExport";
 import { SitePrepItemDialog } from "@/components/SitePrepItemDialog";
 import { PostVisitResults } from "@/components/PostVisitResults";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { SitePrepTTSInstructions } from "@/components/SitePrepTTSInstructions";
 import { SuccessJourney } from "@/components/SuccessJourney";
 import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
@@ -240,6 +241,10 @@ export default function SitePrepPage() {
         <div className="container mx-auto max-w-4xl">
           {/* Navigation & Tour Header */}
           <PageTourHeader routePath="/site-prep" />
+          
+          {/* Demo Mode TTS Instructions */}
+          <SitePrepTTSInstructions autoPlay={false} />
+          
           {/* Demo Mode Indicator */}
           {shouldUseDemoData && (
             <DemoDataIndicator 
