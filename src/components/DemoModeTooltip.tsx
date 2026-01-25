@@ -16,12 +16,11 @@ export function DemoModeTooltip() {
     <HoverCard openDelay={200}>
       <HoverCardTrigger asChild>
         <Button
-          variant="ghost"
           size="sm"
-          className="gap-1.5 text-muted-foreground hover:text-foreground"
+          className="gap-1.5 h-6 px-2 bg-white/20 text-white border border-white/30 hover:bg-white/30"
         >
-          <HelpCircle className="h-4 w-4" />
-          What am I seeing?
+          <HelpCircle className="h-3 w-3" />
+          What's this?
         </Button>
       </HoverCardTrigger>
       <HoverCardContent className="w-80" side="bottom" align="start">

@@ -212,9 +212,12 @@ export function DemoDataCustomizer() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
-          <Pencil className="h-4 w-4" />
-          Customize Data
+        <Button 
+          size="sm" 
+          className="gap-1.5 h-6 px-2 bg-white/20 text-white border border-white/30 hover:bg-white/30"
+        >
+          <Pencil className="h-3 w-3" />
+          Customize
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">

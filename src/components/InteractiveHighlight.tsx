@@ -204,14 +204,17 @@ export function InteractiveHighlight({
           />
         )}
 
-        {/* Tooltip - always accessible */}
+        {/* Tooltip - positioned to not cover highlighted element */}
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="absolute pointer-events-auto"
+          className="fixed pointer-events-auto z-[60]"
           style={{
+            // Position tooltip below element if there's room, otherwise above
             top: elementFound 
-              ? (highlightStyle.top as number || 0) + (highlightStyle.height as number || 0) + 16
+              ? ((highlightStyle.top as number || 0) + (highlightStyle.height as number || 0) + 16 > window.innerHeight - 200)
+                ? Math.max(16, (highlightStyle.top as number || 0) - 180) // Above the element
+                : (highlightStyle.top as number || 0) + (highlightStyle.height as number || 0) + 16 // Below the element
               : "50%",
             left: elementFound 
               ? Math.max(16, Math.min((highlightStyle.left as number || 16), window.innerWidth - 340))
