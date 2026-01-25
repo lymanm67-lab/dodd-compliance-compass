@@ -294,6 +294,24 @@ export const gamePlanPhases: GamePlanPhase[] = [
     icon: "Zap",
     modules: [
       {
+        id: "audit-binder",
+        title: "Audit Binder Setup",
+        description: "Organize your documentation for easy access during the survey",
+        icon: "FolderOpen",
+        tasks: [
+          { id: "binder-1", title: "Tab 1: Agency Overview", description: "Provider agreement, certificate of accreditation, organizational chart, mission statement", oacReference: "OAC 5123-2-01", example: "Include: provider number, accreditation dates, administrator contact info, service areas" },
+          { id: "binder-2", title: "Tab 2: Policies & Procedures", description: "Current policy manual table of contents with last review dates", oacReference: "OAC 5123-4-02(B)", example: "Highlight recent updates; include policy review log showing annual review dates" },
+          { id: "binder-3", title: "Tab 3: Individual Files Index", description: "List of all individuals served with file locations", oacReference: "OAC 5123-17-02", example: "Alphabetical list: Name, DOB, SSA contact, file cabinet/folder location, ISP date" },
+          { id: "binder-4", title: "Tab 4: Staff Training Summary", description: "Matrix showing all staff and their training completion status", oacReference: "OAC 5123-2-08", example: "Spreadsheet: Staff name, hire date, First Aid exp., CPR exp., Med Admin exp., annual training dates" },
+          { id: "binder-5", title: "Tab 5: Personnel Files Index", description: "List of all current staff with file locations and key dates", oacReference: "OAC 5123-2-02", example: "Include: hire date, background check date, health screening date, driver's license exp." },
+          { id: "binder-6", title: "Tab 6: Fire & Safety", description: "Fire drill logs, extinguisher inspection, emergency plans", oacReference: "OAC 5123-3-03(E)", example: "Last 12 months of fire drills, floor plans with exits marked, emergency contact list" },
+          { id: "binder-7", title: "Tab 7: Vehicle Documentation", description: "Insurance, registrations, inspection records, mileage logs", oacReference: "OAC 5123-3-04", example: "Current insurance cards, registration copies, monthly vehicle inspection checklists" },
+          { id: "binder-8", title: "Tab 8: Incident Reports", description: "MUI/UI log summary, recent reports, follow-up documentation", oacReference: "OAC 5123-17-02(D)", example: "Last 12 months summary: date, type, individual, status. Have full reports accessible." },
+          { id: "binder-9", title: "Tab 9: Blank Forms", description: "Extra copies of commonly needed forms", example: "Include: incident report forms, training sign-in sheets, fire drill forms, vehicle logs" },
+          { id: "binder-10", title: "Tab 10: Quick Reference", description: "Important phone numbers, OAC cheat sheet, surveyor FAQ", example: "SSA contacts, DODD hotline, poison control, key OAC rule summaries" }
+        ]
+      },
+      {
         id: "morning",
         title: "Morning Checklist",
         description: "Start the day right",
@@ -303,7 +321,24 @@ export const gamePlanPhases: GamePlanPhase[] = [
           { id: "am-2", title: "Quick environment scan", description: "One final walkthrough for anything out of place", oacReference: "OAC 5123-3-03(C)", example: "Check: dishes done, beds made, clutter cleared, posted items visible, meds locked" },
           { id: "am-3", title: "Brief on-duty staff", description: "Remind everyone of the plan", example: "Quick huddle: 'Surveyor may come today. Do your normal routine. I'll handle questions.'" },
           { id: "am-4", title: "Have documents ready", description: "Keep commonly requested items accessible", oacReference: "OAC 5123-4-02(A)", example: "ISP binders on table, training records folder ready, personnel files organized alphabetically" },
-          { id: "am-5", title: "Take a breath", description: "Center yourself - you're prepared for this", example: "5 deep breaths. Remember: you know this work. Show them what you do every day." },
+          { id: "am-5", title: "Position audit binder prominently", description: "Keep your organized binder at your workstation", example: "Binder on desk or table where you'll meet surveyor; tabs visible for easy navigation" },
+          { id: "am-6", title: "Take a breath", description: "Center yourself - you're prepared for this", example: "5 deep breaths. Remember: you know this work. Show them what you do every day." },
+        ]
+      },
+      {
+        id: "missing-docs",
+        title: "Missing Documentation Recovery",
+        description: "What to do if you discover gaps during the audit",
+        icon: "FileWarning",
+        tasks: [
+          { id: "miss-1", title: "Stay calm and acknowledge", description: "Don't panic or make excuses - simply acknowledge the gap", example: "'I see we don't have that document readily available. Let me note that and locate it.'" },
+          { id: "miss-2", title: "Document what's missing", description: "Write down exactly what's needed: person, date range, document type", example: "Note: 'John Smith - March 2024 MAR - not in binder, checking backup files'" },
+          { id: "miss-3", title: "Offer a timeline", description: "Tell the surveyor when you can provide the documentation", example: "'I can have this to you by end of day today' or 'within 24 hours'" },
+          { id: "miss-4", title: "Assign someone to locate immediately", description: "Have a team member start searching right away", example: "Text backup staff: 'Need John Smith March MAR - check office filing cabinet'" },
+          { id: "miss-5", title: "For missing ISPs/MARs", description: "Contact SSA for copies; show supporting documentation", oacReference: "OAC 5123-17-02", example: "Call SSA for ISP copy; show progress notes, communication logs as interim proof" },
+          { id: "miss-6", title: "For missing training records", description: "Contact training provider for duplicate certificates", oacReference: "OAC 5123-2-08", example: "Email DODD training portal support; check online account for completion records" },
+          { id: "miss-7", title: "For missing background checks", description: "Contact BCII immediately - this is critical", oacReference: "OAC 5123-2-02", example: "Call WebCheck provider for verification letter; document request with timestamps", isRequired: true },
+          { id: "miss-8", title: "Be honest if it doesn't exist", description: "If documentation truly doesn't exist, acknowledge it and state your prevention plan", example: "'We don't have that record. We've now implemented a monthly audit to prevent this.'" }
         ]
       },
       {
