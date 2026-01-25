@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useSiteVisitDate } from "@/hooks/useSiteVisitDate";
@@ -23,11 +23,11 @@ import { GamePlanProgressReport } from "@/components/GamePlanProgressReport";
 import { AuditBinderChecklist } from "@/components/AuditBinderChecklist";
 import { CountdownCalendarPDF } from "@/components/CountdownCalendarPDF";
 import { PhaseTransitionNotifications } from "@/components/PhaseTransitionNotifications";
-import { GamePlanTimeline } from "@/components/GamePlanTimeline";
+import { GamePlanVisualTimeline } from "@/components/GamePlanVisualTimeline";
 import { DailyMotivation } from "@/components/DailyMotivation";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoGamePlanProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
-import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule, GamePlanTask } from "@/data/gamePlanContent";
+import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanTask } from "@/data/gamePlanContent";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -36,13 +36,8 @@ import {
   FileText,
   Search,
   MessageCircle,
-  Calendar,
-  Zap,
-  Flag,
   CalendarDays,
-  ArrowRight,
   Lock,
-  Unlock,
   CheckCircle2,
   RotateCcw,
   ChevronRight,
@@ -68,16 +63,21 @@ import {
   HeartHandshake,
   Pill,
   BookOpen,
-  FileCode,
-  Settings,
   BarChart3,
-  User,
   Building,
   Clock,
   Sunrise,
   Coffee,
   GraduationCap,
   UserCheck,
+  Target,
+  Layers,
+  ArrowRight,
+  Calendar,
+  Zap,
+  Flag,
+  User,
+  FileCode,
 } from "lucide-react";
 
 const phaseIcons: Record<string, React.ElementType> = {
@@ -156,7 +156,6 @@ export default function GamePlanPage() {
   const [selectedTask, setSelectedTask] = useState<GamePlanTask | null>(null);
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
   const [showReport, setShowReport] = useState(false);
-  const [showTimeline, setShowTimeline] = useState(false);
 
   // Use demo data when in demo mode
   const siteVisitDate = isDemoMode ? parseISO(demoSiteVisitDate) : realSiteVisitDate;
@@ -239,12 +238,12 @@ export default function GamePlanPage() {
   return (
     <Layout>
       <PageSEOConfig page="gamePlan" />
-      <div className="py-6 px-4">
-        <div className="container mx-auto max-w-4xl">
+      <div className="py-8 px-4 md:px-6">
+        <div className="container mx-auto max-w-6xl">
           {/* Header with Navigation */}
-          <div className="mb-6">
+          <div className="mb-8">
             {/* Quick Navigation */}
-            <div className="flex items-center gap-2 text-sm mb-3">
+            <div className="flex items-center gap-2 text-sm mb-4">
               <Link to="/" className="flex items-center gap-1 text-muted-foreground hover:text-primary transition-colors">
                 <Home className="h-4 w-4" />
                 Home
@@ -260,16 +259,26 @@ export default function GamePlanPage() {
               <ChevronRight className="h-4 w-4 text-muted-foreground" />
               <span className="font-medium text-foreground">90-Day Game Plan</span>
             </div>
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h1 className="text-3xl font-display font-bold text-foreground">
-                  90-Day Game Plan
-                </h1>
-                <p className="text-muted-foreground mt-1">
-                  Your comprehensive guide to audit preparation and success
-                </p>
+            
+            {/* Title and Actions */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="p-3 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/20">
+                    <Target className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground">
+                      90-Day Game Plan
+                    </h1>
+                    <p className="text-muted-foreground mt-1 text-sm md:text-base">
+                      Your comprehensive 8-phase guide to audit preparation and success
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
+              
+              <div className="flex flex-wrap items-center gap-2">
                 <TextToSpeech 
                   text="Welcome to your 90-Day Game Plan. This is your comprehensive guide to being mentally and procedurally ready for your site visit. The plan is divided into 8 phases: Phase 1 is Foundation Setup during days 90 to 61, where you build your audit binder and review policies. Phase 2 is Documentation Review from days 60 to 31. Phase 3 is Mock Audit from days 30 to 15. Phase 4 focuses on Q&A Training from days 14 to 8. Phase 5 is Final Week Prep from days 7 to 2. Phase 6 is Day Before preparation. Phase 7 is Visit Day. And Phase 8 covers Post-Visit activities. Each section includes tasks with examples and OAC administrative code references so you can verify compliance requirements."
                   variant="button"
@@ -282,15 +291,6 @@ export default function GamePlanPage() {
                 />
                 <CountdownCalendarPDF />
                 <PhaseTransitionNotifications />
-                <Button
-                  variant={showTimeline ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setShowTimeline(!showTimeline)}
-                  className="gap-2"
-                >
-                  <Clock className="h-4 w-4" />
-                  {showTimeline ? "Hide Timeline" : "Timeline"}
-                </Button>
                 <Button
                   variant={showReport ? "default" : "outline"}
                   size="sm"
@@ -306,12 +306,12 @@ export default function GamePlanPage() {
           </div>
 
           {/* Daily Motivation */}
-          <div className="mb-6">
+          <div className="mb-8">
             <DailyMotivation daysRemaining={daysRemaining} />
           </div>
 
           {/* Journey Context */}
-          <div className="mb-6">
+          <div className="mb-8">
             <SuccessJourney variant="compact" currentStep="game-plan" />
           </div>
 
@@ -325,90 +325,45 @@ export default function GamePlanPage() {
             </div>
           )}
 
-          {/* 90-Day Timeline View */}
-          {showTimeline && (
-            <div className="mb-6">
-              <GamePlanTimeline
-                siteVisitDate={siteVisitDate}
-                completedTasks={completedTasks}
-                onPhaseClick={(phaseId) => setActivePhase(phaseId)}
-              />
-            </div>
+          {/* Visual Timeline Chart - Always visible for better UX */}
+          <div className="mb-8">
+            <GamePlanVisualTimeline
+              siteVisitDate={siteVisitDate}
+              completedTasks={completedTasks}
+              onPhaseClick={(phaseId) => setActivePhase(phaseId)}
+              activePhase={activePhase}
+            />
+          </div>
+
+          {/* Site Visit Date Card - Only show if no date set */}
+          {!siteVisitDate && (
+            <Card className="mb-8 border-amber-500/30 bg-gradient-to-r from-amber-500/10 to-amber-600/5">
+              <CardContent className="py-5">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 rounded-full bg-amber-100 dark:bg-amber-900/50">
+                      <CalendarDays className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">Set Your Site Visit Date</p>
+                      <p className="text-sm text-muted-foreground">
+                        Configure your visit date to enable phase-based recommendations
+                      </p>
+                    </div>
+                  </div>
+                  <Button asChild variant="outline" className="border-amber-500/50 hover:bg-amber-500/10">
+                    <Link to="/site-prep">
+                      Set Date
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           )}
 
-          {/* Visit Date & Current Phase */}
-          <Card className="mb-6">
-            <CardContent className="py-4">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div className={cn(
-                    "p-3 rounded-full",
-                    currentPhase ? `bg-gradient-to-br ${phaseColors[currentPhase.color]}` : "bg-muted"
-                  )}>
-                    <CalendarDays className={cn(
-                      "h-6 w-6",
-                      currentPhase ? phaseTextColors[currentPhase.color] : "text-muted-foreground"
-                    )} />
-                  </div>
-                  <div>
-                    {siteVisitDate ? (
-                      <>
-                        <p className="text-sm text-muted-foreground">Site Visit Date</p>
-                        <p className="font-semibold text-foreground">
-                          {format(siteVisitDate, "MMMM d, yyyy")}
-                        </p>
-                        {daysRemaining !== null && (
-                          <p className={cn(
-                            "text-sm font-medium",
-                            daysRemaining < 0 ? "text-traffic-green" :
-                            daysRemaining === 0 ? "text-traffic-red" :
-                            daysRemaining <= 7 ? "text-traffic-yellow" : "text-primary"
-                          )}>
-                            {daysRemaining < 0 ? "Visit completed!" :
-                             daysRemaining === 0 ? "Today is the day!" :
-                             `${daysRemaining} days remaining`}
-                          </p>
-                        )}
-                      </>
-                    ) : (
-                      <>
-                        <p className="font-medium text-foreground">No visit date set</p>
-                        <p className="text-sm text-muted-foreground">
-                          <Link to="/site-prep" className="text-primary hover:underline">
-                            Set your date on the Site Prep page
-                          </Link>
-                        </p>
-                      </>
-                    )}
-                  </div>
-                </div>
-                {currentPhase && (
-                  <div className="flex items-center gap-2">
-                    <Badge variant="outline" className={cn("px-3 py-1", phaseTextColors[currentPhase.color])}>
-                      Current: Phase {currentPhase.phase} - {currentPhase.title}
-                    </Badge>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Overall Progress */}
-          <Card className="mb-6">
-            <CardContent className="py-4">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium">Overall Progress</span>
-                <span className="text-sm text-muted-foreground">{completedTasks.length} tasks completed</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <Progress value={overallProgress} className="flex-1 h-3" />
-                <span className="text-2xl font-bold text-foreground">{overallProgress}%</span>
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Smart Recommendations */}
-          <div className="mb-6">
+          <div className="mb-8">
             <SmartRecommendations
               siteVisitDate={siteVisitDate}
               sitePrepProgress={sitePrepProgress}
@@ -418,108 +373,123 @@ export default function GamePlanPage() {
             />
           </div>
 
-          {/* Peer Review Scoring Sheet Quick Access */}
-          <Card className="mb-6 border-primary/30 bg-primary/5">
-            <CardContent className="py-4">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <Users className="h-6 w-6 text-primary" />
-                  <div>
-                    <p className="font-medium">Ready for a Mock Survey?</p>
-                    <p className="text-sm text-muted-foreground">Use our scoring sheet during peer reviews</p>
+          {/* Quick Access Tools */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            {/* Peer Review Scoring Sheet */}
+            <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10">
+              <CardContent className="py-5">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-lg bg-primary/10">
+                      <Users className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold">Mock Survey Ready?</p>
+                      <p className="text-sm text-muted-foreground">Use our peer review scoring sheet</p>
+                    </div>
                   </div>
+                  <PeerReviewScoringSheet />
                 </div>
-                <PeerReviewScoringSheet />
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
 
-          {/* Flash Card Practice Quick Access */}
-          <Card className="mb-6 border-amber-500/30 bg-amber-500/5">
-            <CardContent className="py-4">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <MessageCircle className="h-6 w-6 text-amber-600" />
-                  <div>
-                    <p className="font-medium">Practice Surveyor Questions</p>
-                    <p className="text-sm text-muted-foreground">Drill Q&A with interactive flash cards</p>
+            {/* Flash Card Practice */}
+            <Card className="border-amber-500/30 bg-gradient-to-br from-amber-500/5 to-amber-500/10">
+              <CardContent className="py-5">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-lg bg-amber-500/10">
+                      <MessageCircle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+                    </div>
+                    <div>
+                      <p className="font-semibold">Practice Q&A</p>
+                      <p className="text-sm text-muted-foreground">Drill surveyor questions</p>
+                    </div>
                   </div>
+                  <FlashCardPractice />
                 </div>
-                <FlashCardPractice />
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </div>
 
           {/* Audit Binder Checklist - Shows with Phase 1 or All */}
           {(activePhase === "all" || activePhase === "documentation") && (
-            <div className="mb-6">
+            <div className="mb-8">
               <AuditBinderChecklist />
             </div>
           )}
 
-          {/* View Toggle */}
-          <div className="flex items-center justify-between mb-4">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowAllPhases(!showAllPhases)}
-              className="gap-2"
-            >
-              {showAllPhases ? (
-                <>
-                  <EyeOff className="h-4 w-4" />
-                  Hide Future Phases
-                </>
-              ) : (
-                <>
-                  <Eye className="h-4 w-4" />
-                  Show All Phases
-                </>
-              )}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={resetProgress}
-              className="gap-2 text-muted-foreground hover:text-destructive"
-            >
-              <RotateCcw className="h-4 w-4" />
-              Reset All
-            </Button>
+          {/* Phase Navigation Section */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <Layers className="h-5 w-5 text-primary" />
+                <h2 className="text-lg font-semibold">Phase Tasks</h2>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowAllPhases(!showAllPhases)}
+                  className="gap-2"
+                >
+                  {showAllPhases ? (
+                    <>
+                      <EyeOff className="h-4 w-4" />
+                      <span className="hidden sm:inline">Hide Future</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="h-4 w-4" />
+                      <span className="hidden sm:inline">Show All</span>
+                    </>
+                  )}
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={resetProgress}
+                  className="gap-2 text-muted-foreground hover:text-destructive"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  <span className="hidden sm:inline">Reset</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Phase Tabs */}
+            <Tabs value={activePhase} onValueChange={setActivePhase}>
+              <TabsList className="w-full flex-wrap h-auto gap-1.5 p-1.5 bg-muted/50">
+                <TabsTrigger value="all" className="flex-1 min-w-[70px] px-3 py-2">
+                  <span className="text-sm font-medium">All</span>
+                </TabsTrigger>
+                {gamePlanPhases.map((phase) => {
+                  const Icon = PhaseIcon(phase.icon);
+                  const isUnlocked = isPhaseUnlocked(phase);
+                  const progress = getPhaseProgress(phase);
+                  return (
+                    <TabsTrigger
+                      key={phase.id}
+                      value={phase.id}
+                      disabled={!isUnlocked}
+                      className={cn(
+                        "flex-1 min-w-[60px] gap-1.5 relative px-2 py-2",
+                        !isUnlocked && "opacity-50"
+                      )}
+                    >
+                      {!isUnlocked && <Lock className="h-3 w-3 absolute top-0.5 right-0.5" />}
+                      <Icon className="h-4 w-4 hidden md:block" />
+                      <span className="text-sm font-medium">{phase.phase}</span>
+                      {progress === 100 && <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />}
+                    </TabsTrigger>
+                  );
+                })}
+              </TabsList>
+            </Tabs>
           </div>
 
-          {/* Phase Tabs */}
-          <Tabs value={activePhase} onValueChange={setActivePhase} className="mb-6">
-            <TabsList className="w-full flex-wrap h-auto gap-1 p-1">
-              <TabsTrigger value="all" className="flex-1 min-w-[80px]">
-                All
-              </TabsTrigger>
-              {gamePlanPhases.map((phase) => {
-                const Icon = PhaseIcon(phase.icon);
-                const isUnlocked = isPhaseUnlocked(phase);
-                const progress = getPhaseProgress(phase);
-                return (
-                  <TabsTrigger
-                    key={phase.id}
-                    value={phase.id}
-                    disabled={!isUnlocked}
-                    className={cn(
-                      "flex-1 min-w-[80px] gap-1 relative",
-                      !isUnlocked && "opacity-50"
-                    )}
-                  >
-                    {!isUnlocked && <Lock className="h-3 w-3 absolute top-1 right-1" />}
-                    <Icon className="h-4 w-4 hidden sm:block" />
-                    <span className="text-xs sm:text-sm">{phase.phase}</span>
-                    {progress === 100 && <CheckCircle2 className="h-3 w-3 text-traffic-green" />}
-                  </TabsTrigger>
-                );
-              })}
-            </TabsList>
-          </Tabs>
-
           {/* Phases Content */}
-          <div className="space-y-6">
+          <div className="space-y-8">
             {filteredPhases.map((phase) => {
               const Icon = PhaseIcon(phase.icon);
               const isUnlocked = isPhaseUnlocked(phase);
