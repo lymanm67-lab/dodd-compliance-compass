@@ -6,6 +6,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Link } from "react-router-dom";
+import { MCOEnrollmentTracker } from "@/components/MCOEnrollmentTracker";
+import { ProviderTypeQuiz } from "@/components/ProviderTypeQuiz";
+import { ProviderComparisonPDF } from "@/components/ProviderComparisonPDF";
 import {
   Home,
   Building2,
@@ -563,11 +566,17 @@ export default function ProviderTypesPage() {
           ))}
         </div>
 
+        {/* Provider Type Quiz */}
+        <div className="mb-8">
+          <ProviderTypeQuiz />
+        </div>
+
         <Tabs defaultValue="provider-types" className="mb-12">
-          <TabsList className="grid w-full grid-cols-4 max-w-2xl mx-auto">
+          <TabsList className="grid w-full grid-cols-5 max-w-3xl mx-auto">
             <TabsTrigger value="provider-types">Provider Types</TabsTrigger>
             <TabsTrigger value="funding-details">Funding Details</TabsTrigger>
             <TabsTrigger value="funding">MCO Sources</TabsTrigger>
+            <TabsTrigger value="mco-tracker">MCO Tracker</TabsTrigger>
             <TabsTrigger value="comparison">Comparison</TabsTrigger>
           </TabsList>
 
