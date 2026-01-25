@@ -36,6 +36,8 @@ import { YouthComparisonTool } from "./YouthComparisonTool";
 import { YouthFundingNotifications } from "./YouthFundingNotifications";
 import { ProviderOnboardingChecklist } from "./ProviderOnboardingChecklist";
 import { ProviderContractGenerator } from "./ProviderContractGenerator";
+import { LandlordPartnershipFinder } from "./LandlordPartnershipFinder";
+import { YouthSuccessStories } from "./YouthSuccessStories";
 
 const YOUTH_PROGRAMS = [
   {
@@ -564,6 +566,12 @@ export function YouthHousingProviders() {
 
           {/* Funding Scraper */}
           <YouthFundingScraper />
+
+          {/* Landlord Finder */}
+          <LandlordPartnershipFinder />
+
+          {/* Success Stories */}
+          <YouthSuccessStories />
 
           <div className="grid md:grid-cols-2 gap-6">
             <Card>
