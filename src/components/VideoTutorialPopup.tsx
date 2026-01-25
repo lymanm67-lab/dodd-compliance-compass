@@ -21,12 +21,68 @@ export interface TutorialVideo {
 }
 
 // Feature-specific tutorial videos
+// VIDEO CONTENT OUTLINES (suggested content for each tutorial):
+//
+// 1. SNAPSHOT (2-3 min)
+//    - Intro: What is the Compliance Snapshot & why it matters
+//    - Demo: Click through each domain tab (Rights, Health & Safety, etc.)
+//    - Demo: Show traffic light rating system (Green/Yellow/Red)
+//    - Demo: Complete a sample assessment
+//    - Show: Results page with scores and recommendations
+//    - Call-to-action: Start your own snapshot
+//
+// 2. DASHBOARD (2 min)
+//    - Intro: Your compliance command center
+//    - Tour: Key metrics cards (Snapshot score, Site Prep progress)
+//    - Tour: Quick actions panel
+//    - Tour: Upcoming deadlines widget
+//    - Tip: Customize your dashboard view
+//
+// 3. CALENDAR (2 min)
+//    - Intro: Never miss a compliance deadline
+//    - Demo: Add a new event (training, review, certification expiry)
+//    - Demo: Set reminders and recurring events
+//    - Demo: Filter by event type
+//    - Tip: Sync with your phone calendar
+//
+// 4. SITE PREP (3 min)
+//    - Intro: Preparing for your DODD survey visit
+//    - Demo: Walk through checklist categories
+//    - Demo: Mark items complete with notes
+//    - Demo: Assign tasks to team members
+//    - Demo: Export PDF checklist for printing
+//    - Tip: Start prep 60 days before your visit
+//
+// 5. TRAINING (2-3 min)
+//    - Intro: Track all staff training in one place
+//    - Demo: View training matrix grid
+//    - Demo: Log completed training with dates
+//    - Demo: Set expiration alerts
+//    - Demo: Generate training reports
+//    - Tip: Bulk import from spreadsheet
+//
+// 6. CERTIFICATIONS (2 min)
+//    - Intro: Manage staff certifications & renewals
+//    - Demo: Add staff member and certifications
+//    - Demo: Expiration countdown feature
+//    - Demo: Set up renewal alerts
+//    - Demo: Generate staff ID badges
+//
+// 7. I WILL GOALS (1-2 min)
+//    - Intro: The I WILL framework for leadership commitments
+//    - Demo: Create a new "I WILL" goal
+//    - Demo: Add accountability partners
+//    - Demo: Track progress and updates
+//    - Tip: Share goals with your team
+
+// TODO: Replace these placeholder YouTube IDs with your actual training video IDs
+// Format: The ID is the part after "v=" in YouTube URLs (e.g., https://youtube.com/watch?v=YOUR_VIDEO_ID)
 export const tutorialVideos: Record<string, TutorialVideo> = {
   snapshot: {
     id: "snapshot",
     title: "How to Use Compliance Snapshot",
     description: "Learn how to complete a quick 5-minute self-assessment of your agency's compliance status.",
-    youtubeId: "a40MmwhHtXs",
+    youtubeId: "REPLACE_WITH_SNAPSHOT_VIDEO_ID", // Replace with actual video ID
     duration: "2:30",
     feature: "Compliance Snapshot"
   },
@@ -34,7 +90,7 @@ export const tutorialVideos: Record<string, TutorialVideo> = {
     id: "dashboard",
     title: "Navigating Your Dashboard",
     description: "See how to use your Command Dashboard to monitor compliance at a glance.",
-    youtubeId: "a40MmwhHtXs",
+    youtubeId: "REPLACE_WITH_DASHBOARD_VIDEO_ID", // Replace with actual video ID
     duration: "1:45",
     feature: "Dashboard"
   },
@@ -42,7 +98,7 @@ export const tutorialVideos: Record<string, TutorialVideo> = {
     id: "calendar",
     title: "Using the Compliance Calendar",
     description: "Never miss a deadline with automated reminders and event tracking.",
-    youtubeId: "a40MmwhHtXs",
+    youtubeId: "REPLACE_WITH_CALENDAR_VIDEO_ID", // Replace with actual video ID
     duration: "2:00",
     feature: "Calendar"
   },
@@ -50,7 +106,7 @@ export const tutorialVideos: Record<string, TutorialVideo> = {
     id: "site-prep",
     title: "Site Visit Preparation",
     description: "Get ready for your DODD survey with our comprehensive checklist.",
-    youtubeId: "a40MmwhHtXs",
+    youtubeId: "REPLACE_WITH_SITEPREP_VIDEO_ID", // Replace with actual video ID
     duration: "3:15",
     feature: "Site Prep"
   },
@@ -58,7 +114,7 @@ export const tutorialVideos: Record<string, TutorialVideo> = {
     id: "training",
     title: "Training Matrix Overview",
     description: "Track staff training requirements and completion status.",
-    youtubeId: "a40MmwhHtXs",
+    youtubeId: "REPLACE_WITH_TRAINING_VIDEO_ID", // Replace with actual video ID
     duration: "2:45",
     feature: "Training"
   },
@@ -66,7 +122,7 @@ export const tutorialVideos: Record<string, TutorialVideo> = {
     id: "certifications",
     title: "Managing Certifications",
     description: "Keep track of staff certifications and get expiration alerts.",
-    youtubeId: "a40MmwhHtXs",
+    youtubeId: "REPLACE_WITH_CERTIFICATIONS_VIDEO_ID", // Replace with actual video ID
     duration: "2:15",
     feature: "Certifications"
   },
@@ -74,7 +130,7 @@ export const tutorialVideos: Record<string, TutorialVideo> = {
     id: "iwill",
     title: "I WILL Goals System",
     description: "Set and track leadership commitments with accountability partners.",
-    youtubeId: "a40MmwhHtXs",
+    youtubeId: "REPLACE_WITH_IWILL_VIDEO_ID", // Replace with actual video ID
     duration: "1:30",
     feature: "I WILL Goals"
   }
