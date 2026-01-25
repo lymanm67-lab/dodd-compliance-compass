@@ -158,7 +158,15 @@ export function PhaseTransitionNotifications() {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
+        <Button 
+          variant="outline" 
+          size="sm" 
+          className={`gap-2 ${
+            settings.enabled 
+              ? "bg-gradient-to-r from-pink-500/10 to-rose-500/10 border-pink-500/30 hover:from-pink-500/20 hover:to-rose-500/20 text-pink-600 dark:text-pink-400"
+              : "bg-muted/50 text-muted-foreground"
+          }`}
+        >
           {settings.enabled ? (
             <Bell className="h-4 w-4" />
           ) : (

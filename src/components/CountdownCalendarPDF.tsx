@@ -225,7 +225,11 @@ export function CountdownCalendarPDF() {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="gap-2">
+        <Button 
+          variant="outline" 
+          size="sm"
+          className="gap-2 bg-gradient-to-r from-amber-500/10 to-orange-500/10 border-amber-500/30 hover:from-amber-500/20 hover:to-orange-500/20 text-amber-600 dark:text-amber-400"
+        >
           <Calendar className="h-4 w-4" />
           90-Day Calendar
         </Button>

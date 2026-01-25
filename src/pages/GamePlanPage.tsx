@@ -240,10 +240,10 @@ export default function GamePlanPage() {
       <PageSEOConfig page="gamePlan" />
       <div className="py-8 px-4 md:px-6">
         <div className="container mx-auto max-w-6xl">
-          {/* Header with Navigation */}
+          {/* Colorful Header Section */}
           <div className="mb-8">
             {/* Quick Navigation */}
-            <div className="flex items-center gap-2 text-sm mb-4">
+            <div className="flex items-center gap-2 text-sm mb-6">
               <Link to="/" className="flex items-center gap-1 text-muted-foreground hover:text-primary transition-colors">
                 <Home className="h-4 w-4" />
                 Home
@@ -257,51 +257,69 @@ export default function GamePlanPage() {
                 Site Prep
               </Link>
               <ChevronRight className="h-4 w-4 text-muted-foreground" />
-              <span className="font-medium text-foreground">90-Day Game Plan</span>
+              <span className="font-medium text-primary">90-Day Game Plan</span>
             </div>
             
-            {/* Title and Actions */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="space-y-2">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/20">
-                    <Target className="h-6 w-6 text-primary" />
+            {/* Hero Header with Gradient Background */}
+            <Card className="border-0 bg-gradient-to-r from-primary/10 via-purple-500/10 to-cyan-500/10 overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-amber-500/5" />
+              <CardContent className="py-8 px-6 relative">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="p-4 rounded-2xl bg-gradient-to-br from-primary via-purple-500 to-cyan-500 shadow-lg shadow-primary/25">
+                      <Target className="h-8 w-8 text-white" />
+                    </div>
+                    <div>
+                      <h1 className="text-3xl md:text-4xl font-display font-bold bg-gradient-to-r from-primary via-purple-500 to-cyan-500 bg-clip-text text-transparent">
+                        90-Day Game Plan
+                      </h1>
+                      <p className="text-muted-foreground mt-1 text-sm md:text-base">
+                        Your comprehensive 8-phase guide to audit preparation and success
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-                      90-Day Game Plan
-                    </h1>
-                    <p className="text-muted-foreground mt-1 text-sm md:text-base">
-                      Your comprehensive 8-phase guide to audit preparation and success
-                    </p>
+
+                  {/* Overall Progress Badge */}
+                  <div className="flex items-center gap-3">
+                    <div className="text-center px-4 py-2 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/10 border border-green-500/30">
+                      <p className="text-3xl font-bold text-green-500">{overallProgress}%</p>
+                      <p className="text-xs text-muted-foreground">Complete</p>
+                    </div>
+                    {isDemoMode && <DemoDataBadge />}
                   </div>
                 </div>
-              </div>
-              
-              <div className="flex flex-wrap items-center gap-2">
-                <TextToSpeech 
-                  text="Welcome to your 90-Day Game Plan. This is your comprehensive guide to being mentally and procedurally ready for your site visit. The plan is divided into 8 phases: Phase 1 is Foundation Setup during days 90 to 61, where you build your audit binder and review policies. Phase 2 is Documentation Review from days 60 to 31. Phase 3 is Mock Audit from days 30 to 15. Phase 4 focuses on Q&A Training from days 14 to 8. Phase 5 is Final Week Prep from days 7 to 2. Phase 6 is Day Before preparation. Phase 7 is Visit Day. And Phase 8 covers Post-Visit activities. Each section includes tasks with examples and OAC administrative code references so you can verify compliance requirements."
-                  variant="button"
-                  label="Listen"
-                />
-                <GamePlanPDFExport 
-                  completedTasks={completedTasks}
-                  taskDetails={taskDetails}
-                  siteVisitDate={siteVisitDate}
-                />
-                <CountdownCalendarPDF />
-                <PhaseTransitionNotifications />
-                <Button
-                  variant={showReport ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setShowReport(!showReport)}
-                  className="gap-2"
-                >
-                  <BarChart3 className="h-4 w-4" />
-                  {showReport ? "Hide Report" : "View Report"}
-                </Button>
-                {isDemoMode && <DemoDataBadge />}
-              </div>
+              </CardContent>
+            </Card>
+
+            {/* Action Toolbar - Aligned & Colorful */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 p-3 rounded-xl bg-gradient-to-r from-muted/50 via-muted/30 to-muted/50 border border-border/50">
+              <TextToSpeech 
+                text="Welcome to your 90-Day Game Plan. This is your comprehensive guide to being mentally and procedurally ready for your site visit. The plan is divided into 8 phases: Phase 1 is Foundation Setup during days 90 to 61, where you build your audit binder and review policies. Phase 2 is Documentation Review from days 60 to 31. Phase 3 is Mock Audit from days 30 to 15. Phase 4 focuses on Q&A Training from days 14 to 8. Phase 5 is Final Week Prep from days 7 to 2. Phase 6 is Day Before preparation. Phase 7 is Visit Day. And Phase 8 covers Post-Visit activities. Each section includes tasks with examples and OAC administrative code references so you can verify compliance requirements."
+                variant="button"
+                label="Listen"
+                className="bg-gradient-to-r from-blue-500/10 to-blue-600/10 border-blue-500/30 hover:from-blue-500/20 hover:to-blue-600/20 text-blue-600 dark:text-blue-400"
+              />
+              <GamePlanPDFExport 
+                completedTasks={completedTasks}
+                taskDetails={taskDetails}
+                siteVisitDate={siteVisitDate}
+              />
+              <CountdownCalendarPDF />
+              <PhaseTransitionNotifications />
+              <Button
+                variant={showReport ? "default" : "outline"}
+                size="sm"
+                onClick={() => setShowReport(!showReport)}
+                className={cn(
+                  "gap-2",
+                  showReport 
+                    ? "bg-gradient-to-r from-purple-500 to-purple-600 text-white hover:from-purple-600 hover:to-purple-700"
+                    : "bg-gradient-to-r from-purple-500/10 to-purple-600/10 border-purple-500/30 hover:from-purple-500/20 hover:to-purple-600/20 text-purple-600 dark:text-purple-400"
+                )}
+              >
+                <BarChart3 className="h-4 w-4" />
+                {showReport ? "Hide Report" : "View Report"}
+              </Button>
             </div>
           </div>
 
