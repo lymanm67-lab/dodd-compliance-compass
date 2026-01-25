@@ -32,21 +32,18 @@ import {
   Video,
   Sparkles,
   Zap,
-  MapPin,
-  Shield,
-  Globe
+  MapPin
 } from "lucide-react";
 import { toast } from "sonner";
 import { DemoQuickTour, StartQuickTourButton } from "@/components/DemoQuickTour";
 import { StartDemoTourButton } from "@/components/DemoTourGuide";
 import { useDemo } from "@/contexts/DemoContext";
 
-// Import real screenshots
-import dashboardScreenshot from "@/assets/guide/dashboard-screenshot.png";
+// Import hero images
+import commandDashboardHero from "@/assets/guide/command-dashboard-hero.png";
 import snapshotScreenshot from "@/assets/guide/snapshot-screenshot.png";
-import siteprepScreenshot from "@/assets/guide/siteprep-screenshot.png";
-import trainingScreenshot from "@/assets/guide/training-screenshot.png";
-// Keep AI-generated images for auth-protected pages
+import siteprepHero from "@/assets/guide/siteprep-hero.png";
+import trainingHero from "@/assets/guide/training-hero.png";
 import certificationHero from "@/assets/guide/certification-hero.png";
 import calendarHero from "@/assets/guide/calendar-hero.png";
 
@@ -103,7 +100,7 @@ const guideSections: GuideSection[] = [
     title: "Command Dashboard",
     description: "Your central hub for monitoring compliance status, upcoming deadlines, and quick access to all tools.",
     icon: <LayoutDashboard className="h-6 w-6" />,
-    image: dashboardScreenshot,
+    image: commandDashboardHero,
     link: "/dashboard",
     videoId: "LZ4v_iL-MT8",
     videoTitle: "DODD Compliance Made Easy - Platform Overview",
@@ -148,7 +145,7 @@ const guideSections: GuideSection[] = [
     title: "Site Prep Checklist",
     description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
     icon: <CheckSquare className="h-6 w-6" />,
-    image: siteprepScreenshot,
+    image: siteprepHero,
     link: "/site-prep",
     videoId: "L8UzD6vmgpY",
     videoTitle: "The Surprising Truth About Recordkeeping",
@@ -170,7 +167,7 @@ const guideSections: GuideSection[] = [
     title: "Training Video Library",
     description: "Watch required and recommended training videos for DODD compliance.",
     icon: <GraduationCap className="h-6 w-6" />,
-    image: trainingScreenshot,
+    image: trainingHero,
     link: "/videos",
     videoId: "EMdua1YGqxw",
     videoTitle: "Unlock the Secrets of DODD Service Planning",
@@ -798,61 +795,36 @@ export default function UserGuidePage() {
                 <CardContent className="pt-0 animate-fade-in">
                   <Separator className="mb-4" />
                   
-                  {/* Compact Screenshot + Video layout */}
+                  {/* Compact layout: Image + Actions side by side on larger screens */}
                   <div className="grid md:grid-cols-2 gap-4 mb-4">
-                    {/* Screenshot - compact with simple frame */}
+                    {/* Screenshot */}
                     <div className="relative group">
-                      <div className="rounded-lg overflow-hidden border border-border/50 shadow-md bg-muted/30">
-                        {/* Mini browser header */}
-                        <div className="flex items-center gap-1.5 px-2 py-1.5 bg-muted/60 border-b border-border/30">
-                          <div className="flex gap-1">
-                            <div className="w-2 h-2 rounded-full bg-muted-foreground/30" />
-                            <div className="w-2 h-2 rounded-full bg-muted-foreground/30" />
-                            <div className="w-2 h-2 rounded-full bg-muted-foreground/30" />
-                          </div>
-                          <span className="text-[10px] text-muted-foreground/60 ml-2 truncate">{section.title}</span>
-                        </div>
-                        {/* Screenshot - constrained height */}
-                        <div className="relative max-h-48 overflow-hidden">
-                          <img 
-                            src={section.image} 
-                            alt={`${section.title} interface`}
-                            className="w-full object-cover object-top"
-                          />
-                          <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-muted/80 to-transparent" />
-                        </div>
-                      </div>
-                      {/* Hover overlay */}
-                      <div className="absolute inset-0 bg-primary/20 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-200 rounded-lg flex items-center justify-center">
-                        <Button asChild size="sm" variant="secondary">
+                      <img 
+                        src={section.image} 
+                        alt={`${section.title} interface`}
+                        className="w-full rounded-lg border shadow-sm"
+                      />
+                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                        <Button asChild size="sm">
                           <Link to={section.link}>
-                            <ExternalLink className="h-3 w-3 mr-1" />
+                            <ExternalLink className="h-4 w-4 mr-1" />
                             Try It
                           </Link>
                         </Button>
                       </div>
                     </div>
 
-                    {/* Video Demo - equal size */}
-                    {section.videoId ? (
-                      <div className="rounded-lg overflow-hidden border border-border/50 shadow-md bg-muted/30">
-                        <div className="flex items-center gap-1.5 px-2 py-1.5 bg-muted/60 border-b border-border/30">
-                          <Play className="h-3 w-3 text-primary/70" />
-                          <span className="text-[10px] text-muted-foreground/60">Video Tutorial</span>
-                        </div>
-                        <div className="aspect-video max-h-48">
-                          <iframe
-                            src={`https://www.youtube.com/embed/${section.videoId}?rel=0&modestbranding=1`}
-                            title={section.videoTitle || `${section.title} Demo`}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                            loading="lazy"
-                            className="w-full h-full border-0"
-                          />
-                        </div>
+                    {/* Video Demo - compact */}
+                    {section.videoId && (
+                      <div className="aspect-video rounded-lg overflow-hidden border bg-muted">
+                        <iframe
+                          src={`https://www.youtube.com/embed/${section.videoId}?rel=0`}
+                          title={section.videoTitle || `${section.title} Demo`}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="w-full h-full"
+                        />
                       </div>
-                    ) : (
-                      <div className="hidden md:block" />
                     )}
                   </div>
 
