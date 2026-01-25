@@ -28,6 +28,7 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
+  Map,
   Play,
   Video,
   Sparkles,
@@ -710,7 +711,7 @@ export default function UserGuidePage() {
                 </div>
               </div>
               <Button onClick={handleStartDemoTour} size="sm" className="gap-1">
-                <Play className="h-4 w-4" />
+                <Map className="h-4 w-4" />
                 Start Guided Tour
               </Button>
             </div>

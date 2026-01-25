@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Play, X, Sparkles } from "lucide-react";
+import { Map, X, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -73,8 +73,8 @@ export function DashboardTourPrompt({ onStartTour }: DashboardTourPromptProps) {
                   className="gap-2 mt-2"
                   onClick={handleStartTour}
                 >
-                  <Play className="h-3 w-3" />
-                  Start Tour
+                  <Map className="h-3 w-3" />
+                  Guided Tour
                 </Button>
               </div>
             </div>
@@ -107,9 +107,9 @@ export function TourFloatingButton({ onStartTour }: { onStartTour: () => void })
       <Button
         onClick={onStartTour}
         className="rounded-full h-14 w-14 shadow-lg gap-0 p-0"
-        title="Take a tour of free features"
+        title="Take the Guided Tour"
       >
-        <Play className="h-6 w-6" />
+        <Map className="h-6 w-6" />
       </Button>
     </motion.div>
   );

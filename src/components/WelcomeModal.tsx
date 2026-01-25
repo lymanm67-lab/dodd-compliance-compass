@@ -14,7 +14,7 @@ import { useNavigate } from "react-router-dom";
 import { useDemo } from "@/contexts/DemoContext";
 import {
   Sparkles,
-  Play,
+  Map,
   BookOpen,
   Camera,
   ArrowRight,
@@ -113,15 +113,15 @@ export function WelcomeModal() {
           >
             <CardContent className="p-4 flex items-start gap-4">
               <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                <Play className="h-5 w-5 text-primary" />
+                <Map className="h-5 w-5 text-primary" />
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h4 className="font-semibold">Take the Quick Tour</h4>
+                  <h4 className="font-semibold">Take the Guided Tour</h4>
                   <Badge className="bg-accent text-accent-foreground text-xs">Recommended</Badge>
                 </div>
                 <p className="text-sm text-muted-foreground mt-1">
-                  5-minute guided tour with demo data to see all features
+                  Step-by-step walkthrough with demo data to see all features
                 </p>
               </div>
               <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
