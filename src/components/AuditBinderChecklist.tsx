@@ -7,6 +7,7 @@ import { Progress } from "@/components/ui/progress";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { AuditBinderPDFExport } from "@/components/AuditBinderPDFExport";
 import { 
   FolderOpen, 
   FileText, 
@@ -26,7 +27,8 @@ import {
   Lightbulb,
   AlertCircle,
   RotateCcw,
-  Download
+  TrendingUp,
+  Target
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -335,6 +337,7 @@ export function AuditBinderChecklist() {
           </div>
           <div className="flex items-center gap-2">
             <TextToSpeech text={getTTSContent()} variant="icon" />
+            <AuditBinderPDFExport />
             <Button variant="ghost" size="sm" onClick={resetProgress} className="gap-1 text-muted-foreground">
               <RotateCcw className="h-4 w-4" />
               Reset
@@ -355,9 +358,10 @@ export function AuditBinderChecklist() {
       <CardContent>
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="w-full flex-wrap h-auto gap-1 p-1 mb-4">
-            <TabsTrigger value="overview" className="flex-1 min-w-[100px]">Overview</TabsTrigger>
-            <TabsTrigger value="tabs" className="flex-1 min-w-[100px]">13 Tabs</TabsTrigger>
-            <TabsTrigger value="final" className="flex-1 min-w-[100px]">Final Check</TabsTrigger>
+            <TabsTrigger value="overview" className="flex-1 min-w-[80px]">Overview</TabsTrigger>
+            <TabsTrigger value="tabs" className="flex-1 min-w-[80px]">13 Tabs</TabsTrigger>
+            <TabsTrigger value="tracker" className="flex-1 min-w-[80px]">Tracker</TabsTrigger>
+            <TabsTrigger value="final" className="flex-1 min-w-[80px]">Final Check</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-4">
@@ -506,6 +510,139 @@ export function AuditBinderChecklist() {
                 );
               })}
             </Accordion>
+          </TabsContent>
+
+          {/* Completion Tracker Tab */}
+          <TabsContent value="tracker" className="space-y-4">
+            <Card className="border-primary/20">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5 text-primary" />
+                  Binder Completion Tracker
+                </CardTitle>
+                <CardDescription>Track your progress across all 13 tabs</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {/* Summary Stats */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="p-3 bg-muted/50 rounded-lg text-center">
+                    <div className="text-2xl font-bold text-primary">{getTotalProgress()}%</div>
+                    <div className="text-xs text-muted-foreground">Overall</div>
+                  </div>
+                  <div className="p-3 bg-muted/50 rounded-lg text-center">
+                    <div className="text-2xl font-bold text-green-600">
+                      {binderTabs.filter(tab => getTabProgress(tab.id, tab.items.length) === 100).length}
+                    </div>
+                    <div className="text-xs text-muted-foreground">Complete</div>
+                  </div>
+                  <div className="p-3 bg-muted/50 rounded-lg text-center">
+                    <div className="text-2xl font-bold text-amber-600">
+                      {binderTabs.filter(tab => {
+                        const p = getTabProgress(tab.id, tab.items.length);
+                        return p > 0 && p < 100;
+                      }).length}
+                    </div>
+                    <div className="text-xs text-muted-foreground">In Progress</div>
+                  </div>
+                  <div className="p-3 bg-muted/50 rounded-lg text-center">
+                    <div className="text-2xl font-bold text-muted-foreground">
+                      {binderTabs.filter(tab => getTabProgress(tab.id, tab.items.length) === 0).length}
+                    </div>
+                    <div className="text-xs text-muted-foreground">Not Started</div>
+                  </div>
+                </div>
+
+                {/* Tab Progress Bars */}
+                <div className="space-y-3">
+                  {binderTabs.map((tab) => {
+                    const Icon = tab.icon;
+                    const progress = getTabProgress(tab.id, tab.items.length);
+                    const completedCount = tab.items.filter((_, i) => checkedItems[`${tab.id}-${i}`]).length;
+                    return (
+                      <div
+                        key={tab.id}
+                        className={cn(
+                          "p-3 rounded-lg border transition-all",
+                          progress === 100 ? "bg-green-500/5 border-green-500/30" :
+                          progress > 0 ? "bg-amber-500/5 border-amber-500/30" : "bg-background"
+                        )}
+                      >
+                        <div className="flex items-center gap-3 mb-2">
+                          <div className={cn(
+                            "p-1.5 rounded",
+                            progress === 100 ? "bg-green-500/10" :
+                            progress > 0 ? "bg-amber-500/10" : "bg-muted"
+                          )}>
+                            <Icon className={cn(
+                              "h-4 w-4",
+                              progress === 100 ? "text-green-600" :
+                              progress > 0 ? "text-amber-600" : "text-muted-foreground"
+                            )} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm font-medium truncate">
+                                Tab {tab.number}: {tab.title}
+                              </span>
+                              <span className="text-xs text-muted-foreground shrink-0 ml-2">
+                                {completedCount}/{tab.items.length}
+                              </span>
+                            </div>
+                          </div>
+                          {progress === 100 && (
+                            <CheckCircle2 className="h-5 w-5 text-green-600 shrink-0" />
+                          )}
+                        </div>
+                        <Progress 
+                          value={progress} 
+                          className={cn(
+                            "h-2",
+                            progress === 100 ? "[&>div]:bg-green-600" :
+                            progress > 0 ? "[&>div]:bg-amber-500" : ""
+                          )} 
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Milestones */}
+                <div className="mt-4 p-4 bg-muted/30 rounded-lg">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Target className="h-5 w-5 text-primary" />
+                    <span className="font-medium">Milestones</span>
+                  </div>
+                  <div className="space-y-2">
+                    {[
+                      { threshold: 25, label: "Getting Started", icon: "🚀" },
+                      { threshold: 50, label: "Halfway There", icon: "⭐" },
+                      { threshold: 75, label: "Almost Done", icon: "🔥" },
+                      { threshold: 100, label: "Binder Complete!", icon: "🏆" },
+                    ].map((milestone) => {
+                      const achieved = getTotalProgress() >= milestone.threshold;
+                      return (
+                        <div
+                          key={milestone.threshold}
+                          className={cn(
+                            "flex items-center gap-3 p-2 rounded",
+                            achieved ? "bg-green-500/10" : "bg-background"
+                          )}
+                        >
+                          <span className="text-lg">{achieved ? milestone.icon : "⬜"}</span>
+                          <span className={cn(
+                            "text-sm",
+                            achieved ? "font-medium" : "text-muted-foreground"
+                          )}>
+                            {milestone.threshold}% - {milestone.label}
+                          </span>
+                          {achieved && <CheckCircle2 className="h-4 w-4 text-green-600 ml-auto" />}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
 
           <TabsContent value="final" className="space-y-4">
