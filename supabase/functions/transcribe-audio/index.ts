@@ -58,8 +58,14 @@ serve(async (req) => {
     // Process audio in chunks
     const binaryAudio = processBase64Chunks(audio);
     
-    // Convert audio to base64 for Gemini
-    const base64Audio = btoa(String.fromCharCode(...binaryAudio));
+    // Convert audio to base64 for Gemini without spread operator (prevents stack overflow)
+    let base64Audio = '';
+    const chunkSize = 8192;
+    for (let i = 0; i < binaryAudio.length; i += chunkSize) {
+      const chunk = binaryAudio.subarray(i, i + chunkSize);
+      base64Audio += String.fromCharCode.apply(null, Array.from(chunk));
+    }
+    base64Audio = btoa(base64Audio);
 
     // Use Gemini for transcription
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
