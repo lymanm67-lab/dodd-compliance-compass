@@ -92,7 +92,7 @@ export function GenericPOCTemplate() {
                     <Search className="h-5 w-5 text-red-500" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">R - ROOT CAUSE</h3>
+                    <h3 className="font-bold text-lg whitespace-nowrap">R - ROOT CAUSE</h3>
                     <p className="text-xs text-muted-foreground">Analyze the Why</p>
                   </div>
                 </div>
