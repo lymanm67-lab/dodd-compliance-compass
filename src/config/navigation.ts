@@ -119,6 +119,7 @@ export const navCategories: NavCategory[] = [
     icon: Building2,
     items: [
       { href: "/start-agency", label: "Agency Startup Guide", icon: Rocket }, // Free
+      { href: "/provider-types", label: "Provider Types & Funding", icon: Building2 }, // Free
     ],
   },
 ];

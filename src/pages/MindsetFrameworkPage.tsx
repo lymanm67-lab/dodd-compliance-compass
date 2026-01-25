@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { IWillTracker } from "@/components/IWillTracker";
 import { TransformationMilestoneShare, useTransformationMilestones, MilestoneType } from "@/components/TransformationMilestoneShare";
+import { MindsetScenarios } from "@/components/MindsetScenarios";
 import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
 import { 
@@ -261,6 +262,11 @@ export default function MindsetFrameworkPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Transformation Scenarios */}
+        <div className="mb-12">
+          <MindsetScenarios />
+        </div>
 
         {/* Self-Assessment */}
         <Card className="mb-12 bg-gradient-to-br from-primary/5 to-accent/5 border-accent/30">

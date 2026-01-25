@@ -1,0 +1,863 @@
+import { Layout } from "@/components/Layout";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { Link } from "react-router-dom";
+import {
+  Home,
+  Building2,
+  User,
+  Users,
+  Heart,
+  DollarSign,
+  CheckCircle2,
+  AlertCircle,
+  ArrowRight,
+  FileText,
+  Phone,
+  Globe,
+  Shield,
+  Clock,
+  Star,
+  Briefcase,
+  MapPin,
+  HelpCircle,
+  Wallet,
+  CreditCard,
+  Building,
+  UserCheck,
+  Scale
+} from "lucide-react";
+
+// Provider Types Data
+const providerTypes = [
+  {
+    id: "group-home",
+    name: "Group Homes",
+    icon: Home,
+    shortDescription: "Licensed residential settings for 4-8 individuals with 24/7 staff support",
+    color: "hsl(var(--primary))",
+    bgColor: "bg-primary/10",
+    borderColor: "border-primary/30",
+    overview: "Group homes are licensed residential facilities where 4-8 individuals with developmental disabilities live together with round-the-clock staff support. They provide a structured environment while promoting independence and community integration.",
+    requirements: [
+      "DODD certification as Residential Services provider",
+      "Licensed home meeting fire, safety, and accessibility codes",
+      "24/7 staffing with proper DSP ratios (typically 1:4 or 1:6)",
+      "Administrator with required DODD training",
+      "Medication administration certified staff",
+      "Background checks (BCI/FBI) for all employees"
+    ],
+    services: [
+      "Homemaker/Personal Care",
+      "Supported Living",
+      "Residential Services",
+      "Community Integration",
+      "Transportation"
+    ],
+    pros: [
+      "Predictable monthly revenue",
+      "Economies of scale for staffing",
+      "Strong demand in most Ohio counties",
+      "Can specialize (behavioral, medical, etc.)"
+    ],
+    cons: [
+      "High startup costs ($150K-$500K+)",
+      "Complex licensing requirements",
+      "24/7 staffing challenges",
+      "Property maintenance costs"
+    ],
+    averageRevenue: "$8,000 - $15,000 per individual/month",
+    startupCost: "$150,000 - $500,000+",
+    waivers: ["Individual Options (IO)", "Level One"]
+  },
+  {
+    id: "icf",
+    name: "Intermediate Care Facilities (ICF)",
+    icon: Building2,
+    shortDescription: "Medicaid-certified facilities for individuals requiring intensive care and supervision",
+    color: "hsl(var(--accent))",
+    bgColor: "bg-accent/10",
+    borderColor: "border-accent/30",
+    overview: "ICF/IID (Intermediate Care Facilities for Individuals with Intellectual Disabilities) are Medicaid-certified facilities that provide comprehensive health and habilitation services. They serve individuals who require more intensive supervision and medical care than typical community settings.",
+    requirements: [
+      "Federal ICF/IID certification",
+      "Ohio Department of Health licensure",
+      "Qualified Intellectual Disabilities Professional (QIDP) on staff",
+      "Active Treatment program documentation",
+      "Stringent health and safety standards",
+      "Higher staffing ratios than group homes"
+    ],
+    services: [
+      "24-hour nursing care",
+      "Active Treatment programs",
+      "Behavioral supports",
+      "Medical management",
+      "Habilitation services",
+      "Therapy services"
+    ],
+    pros: [
+      "Higher reimbursement rates",
+      "Stable Medicaid funding",
+      "Serves high-need individuals",
+      "Can include medical/nursing care"
+    ],
+    cons: [
+      "Extensive federal regulations",
+      "Higher staffing requirements",
+      "Annual federal surveys",
+      "Moving away from ICF model nationally"
+    ],
+    averageRevenue: "$12,000 - $25,000 per individual/month",
+    startupCost: "$500,000 - $2,000,000+",
+    waivers: ["ICF Medicaid funding (not waiver-based)"]
+  },
+  {
+    id: "afl",
+    name: "Adult Foster Living (AFL)",
+    icon: Heart,
+    shortDescription: "Family-style living where individuals live in a caregiver's home",
+    color: "hsl(var(--traffic-green))",
+    bgColor: "bg-[hsl(var(--traffic-green))]/10",
+    borderColor: "border-[hsl(var(--traffic-green))]/30",
+    overview: "Adult Foster Living (AFL), also called Adult Family Living, places individuals with developmental disabilities in the home of a trained caregiver. The caregiver provides a family-like environment with personal care, supervision, and support services.",
+    requirements: [
+      "AFL provider certification from DODD",
+      "Home study and background checks",
+      "40-hour pre-service training",
+      "Annual training requirements",
+      "Safe, accessible living space",
+      "No more than 2 AFL individuals per home (typically)"
+    ],
+    services: [
+      "Personal care assistance",
+      "Meal preparation",
+      "Medication management",
+      "Transportation",
+      "Community integration",
+      "24/7 supervision"
+    ],
+    pros: [
+      "Low startup costs",
+      "Work from home",
+      "Personal, family-like environment",
+      "Less regulatory burden than group homes"
+    ],
+    cons: [
+      "Lower overall revenue",
+      "Limited to 1-2 individuals",
+      "Personal home becomes workplace",
+      "Limited time off without respite"
+    ],
+    averageRevenue: "$3,000 - $5,000 per individual/month",
+    startupCost: "$5,000 - $20,000",
+    waivers: ["Individual Options (IO)", "Level One", "SELF"]
+  },
+  {
+    id: "independent-provider",
+    name: "Independent Providers",
+    icon: User,
+    shortDescription: "Self-employed individuals providing direct services to people with DD",
+    color: "hsl(var(--chart-4))",
+    bgColor: "bg-[hsl(var(--chart-4))]/10",
+    borderColor: "border-[hsl(var(--chart-4))]/30",
+    overview: "Independent Providers are self-employed individuals who contract directly with individuals/families or through DODD to provide services. They work one-on-one with people with developmental disabilities, often in the person's home or community.",
+    requirements: [
+      "DODD Independent Provider certification",
+      "Background checks (BCI/FBI)",
+      "First Aid/CPR certification",
+      "Service-specific training requirements",
+      "Business registration (sole proprietor/LLC)",
+      "Professional liability insurance recommended"
+    ],
+    services: [
+      "Homemaker/Personal Care (HPC)",
+      "Community Integration",
+      "Transportation",
+      "Remote Support",
+      "Career Planning",
+      "Non-Medical Transportation"
+    ],
+    pros: [
+      "Minimal startup costs",
+      "Flexible schedule",
+      "Direct relationships with individuals",
+      "Can work for multiple families"
+    ],
+    cons: [
+      "Income varies month to month",
+      "No employee benefits",
+      "Self-employment taxes",
+      "Must find own clients"
+    ],
+    averageRevenue: "$2,000 - $6,000/month (varies by hours)",
+    startupCost: "$500 - $2,000",
+    waivers: ["All Ohio DD waivers", "SELF-directed services"]
+  },
+  {
+    id: "agency-provider",
+    name: "Agency Providers",
+    icon: Building,
+    shortDescription: "Organizations employing staff to deliver DD services across multiple programs",
+    color: "hsl(var(--chart-5))",
+    bgColor: "bg-[hsl(var(--chart-5))]/10",
+    borderColor: "border-[hsl(var(--chart-5))]/30",
+    overview: "Agency Providers are organizations that employ Direct Support Professionals (DSPs) and other staff to deliver a range of developmental disabilities services. They can offer multiple service types and serve many individuals across various settings.",
+    requirements: [
+      "DODD agency certification",
+      "Business entity (LLC, nonprofit, etc.)",
+      "Administrative infrastructure",
+      "HR/payroll systems",
+      "Quality management program",
+      "Multiple certified staff"
+    ],
+    services: [
+      "Adult Day Services",
+      "Vocational Habilitation",
+      "Non-Medical Transportation",
+      "Homemaker/Personal Care",
+      "Community Integration",
+      "Supported Employment"
+    ],
+    pros: [
+      "Scalable business model",
+      "Diverse revenue streams",
+      "Can serve many individuals",
+      "Professional infrastructure"
+    ],
+    cons: [
+      "Higher overhead costs",
+      "Complex HR/payroll requirements",
+      "More regulatory oversight",
+      "Staffing recruitment challenges"
+    ],
+    averageRevenue: "$100,000 - $5,000,000+ annually",
+    startupCost: "$25,000 - $100,000+",
+    waivers: ["Individual Options (IO)", "Level One", "SELF"]
+  }
+];
+
+// Funding Sources (MCOs)
+const fundingSources = [
+  {
+    id: "buckeye",
+    name: "Buckeye Health Plan",
+    logo: "🦌",
+    parent: "Centene Corporation",
+    phone: "1-866-246-4358",
+    website: "https://www.buckeyehealthplan.com",
+    providerPortal: "https://www.buckeyehealthplan.com/providers.html",
+    color: "bg-orange-500",
+    description: "One of Ohio's largest Medicaid Managed Care Organizations serving individuals with developmental disabilities.",
+    keyFeatures: [
+      "OhioRISE program participation",
+      "Behavioral health integration",
+      "Care management support",
+      "Provider incentive programs"
+    ],
+    averageRates: "Competitive with state fee schedule",
+    claimSubmission: "Electronic via Availity or direct portal",
+    tips: [
+      "Register in provider portal early—enrollment takes 30-60 days",
+      "Maintain updated NPI and taxonomy codes",
+      "Use electronic billing for faster payment (typically 14-21 days)",
+      "Contact provider relations for rate negotiations on high-volume services"
+    ]
+  },
+  {
+    id: "molina",
+    name: "Molina Healthcare of Ohio",
+    logo: "💙",
+    parent: "Molina Healthcare, Inc.",
+    phone: "1-800-642-4168",
+    website: "https://www.molinahealthcare.com/members/oh",
+    providerPortal: "https://provider.molinahealthcare.com",
+    color: "bg-blue-600",
+    description: "National MCO with strong presence in Ohio, known for wraparound care coordination and community partnerships.",
+    keyFeatures: [
+      "Integrated behavioral health",
+      "Social determinants of health programs",
+      "Community health workers",
+      "Quality bonus programs"
+    ],
+    averageRates: "Typically matches or exceeds Medicaid fee schedule",
+    claimSubmission: "Availity, Change Healthcare, or direct portal",
+    tips: [
+      "Participate in quality improvement programs for bonus payments",
+      "Utilize care coordinators for complex cases",
+      "Submit prior authorizations at least 5 business days before service",
+      "Check eligibility daily—member plans change frequently"
+    ]
+  },
+  {
+    id: "caresource",
+    name: "CareSource",
+    logo: "💚",
+    parent: "CareSource (nonprofit)",
+    phone: "1-800-488-0134",
+    website: "https://www.caresource.com",
+    providerPortal: "https://www.caresource.com/providers",
+    color: "bg-green-600",
+    description: "Ohio-based nonprofit MCO with deep roots in the state, emphasizing whole-person care and community investment.",
+    keyFeatures: [
+      "Life Services programs",
+      "Extensive provider network",
+      "Community reinvestment focus",
+      "OhioRISE wraparound support"
+    ],
+    averageRates: "Competitive rates, especially for in-network providers",
+    claimSubmission: "CareSource provider portal or Availity",
+    tips: [
+      "Apply for Life Services provider status for additional referrals",
+      "Use the provider portal mobile app for real-time eligibility",
+      "Attend quarterly provider webinars for updates",
+      "Build relationships with local care coordinators"
+    ]
+  },
+  {
+    id: "amerihealth",
+    name: "AmeriHealth Caritas Ohio",
+    logo: "❤️",
+    parent: "AmeriHealth Caritas",
+    phone: "1-833-230-2091",
+    website: "https://www.amerihealthcaritasoh.com",
+    providerPortal: "https://navinet.navimedix.com",
+    color: "bg-red-600",
+    description: "Mission-driven MCO focused on underserved populations with specialized programs for DD population.",
+    keyFeatures: [
+      "Specialized DD care management",
+      "Community-based care teams",
+      "Health equity initiatives",
+      "Provider education programs"
+    ],
+    averageRates: "Competitive with state benchmarks",
+    claimSubmission: "NaviNet portal, Availity, or Change Healthcare",
+    tips: [
+      "Engage with assigned care managers early in member relationship",
+      "Document all care coordination activities for quality measures",
+      "Submit complete documentation to avoid claim denials",
+      "Request provider advocate support for complex billing issues"
+    ]
+  },
+  {
+    id: "anthem",
+    name: "Anthem Blue Cross Blue Shield",
+    logo: "🔵",
+    parent: "Elevance Health (formerly Anthem Inc.)",
+    phone: "1-855-364-0974",
+    website: "https://www.anthem.com/medicaid/ohio",
+    providerPortal: "https://www.availity.com",
+    color: "bg-blue-800",
+    description: "National insurer with Medicaid managed care presence in Ohio, offering robust technology and provider resources.",
+    keyFeatures: [
+      "Advanced provider portal",
+      "Real-time claim status",
+      "Integrated prior auth system",
+      "Quality incentive programs"
+    ],
+    averageRates: "Generally aligns with state fee schedule",
+    claimSubmission: "Availity (preferred) or direct EDI",
+    tips: [
+      "Use Availity for fastest claim processing",
+      "Enroll in electronic remittance advice (ERA) for payment tracking",
+      "Check prior auth requirements—some services auto-approve",
+      "Leverage provider education webinars for billing updates"
+    ]
+  },
+  {
+    id: "unitedhealthcare",
+    name: "UnitedHealthcare Community Plan",
+    logo: "🧡",
+    parent: "UnitedHealth Group",
+    phone: "1-800-895-2017",
+    website: "https://www.uhccommunityplan.com/oh",
+    providerPortal: "https://www.uhcprovider.com",
+    color: "bg-orange-600",
+    description: "One of the nation's largest health insurers with comprehensive Medicaid managed care offerings in Ohio.",
+    keyFeatures: [
+      "My Care My Way self-direction",
+      "Optum behavioral health integration",
+      "Comprehensive provider portal",
+      "Value-based care programs"
+    ],
+    averageRates: "Competitive; value-based bonuses available",
+    claimSubmission: "UHC Provider Portal or Availity",
+    tips: [
+      "Participate in value-based programs for enhanced reimbursement",
+      "Use Link platform for streamlined prior authorizations",
+      "Track quality metrics in provider portal dashboard",
+      "Request dedicated provider rep for multi-location agencies"
+    ]
+  }
+];
+
+// Comparison data for provider types
+const providerComparison = [
+  { feature: "Startup Cost", groupHome: "$150K-$500K+", icf: "$500K-$2M+", afl: "$5K-$20K", independent: "$500-$2K", agency: "$25K-$100K+" },
+  { feature: "Avg Revenue/Individual", groupHome: "$8K-$15K/mo", icf: "$12K-$25K/mo", afl: "$3K-$5K/mo", independent: "$15-$30/hr", agency: "Varies by service" },
+  { feature: "Licensing Complexity", groupHome: "High", icf: "Very High", afl: "Moderate", independent: "Low", agency: "Moderate-High" },
+  { feature: "Staffing Required", groupHome: "24/7 team", icf: "24/7 + nursing", afl: "1 caregiver", independent: "Self only", agency: "Multiple DSPs" },
+  { feature: "Regulatory Oversight", groupHome: "DODD", icf: "ODH + Federal", afl: "DODD", independent: "DODD", agency: "DODD" },
+  { feature: "Time to Start", groupHome: "6-12 months", icf: "12-24 months", afl: "2-4 months", independent: "1-2 months", agency: "3-6 months" },
+  { feature: "Scalability", groupHome: "Moderate", icf: "Limited", afl: "Limited", independent: "Limited", agency: "High" },
+];
+
+export default function ProviderTypesPage() {
+  return (
+    <Layout>
+      <PageSEOConfig page="providerTypes" />
+      
+      <div className="container mx-auto px-4 py-8 max-w-7xl">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <Badge className="mb-4 bg-primary/10 text-primary border-primary/30">Provider Guide</Badge>
+          <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+            Ohio DD Provider Types & Funding
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            Comprehensive guide to becoming a developmental disabilities provider in Ohio—from 
+            Group Homes and ICFs to Independent Providers—plus essential information on MCO 
+            funding sources like Buckeye, Molina, and CareSource.
+          </p>
+        </div>
+
+        {/* Quick Navigation */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
+          {providerTypes.map((type) => (
+            <a 
+              key={type.id}
+              href={`#${type.id}`}
+              className={`flex flex-col items-center p-4 rounded-xl border ${type.borderColor} ${type.bgColor} hover:shadow-lg transition-all group`}
+            >
+              <type.icon className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" style={{ color: type.color }} />
+              <span className="text-sm font-medium text-center">{type.name}</span>
+            </a>
+          ))}
+        </div>
+
+        <Tabs defaultValue="provider-types" className="mb-12">
+          <TabsList className="grid w-full grid-cols-3 max-w-lg mx-auto">
+            <TabsTrigger value="provider-types">Provider Types</TabsTrigger>
+            <TabsTrigger value="funding">Funding Sources</TabsTrigger>
+            <TabsTrigger value="comparison">Comparison</TabsTrigger>
+          </TabsList>
+
+          {/* Provider Types Tab */}
+          <TabsContent value="provider-types" className="mt-8">
+            <div className="space-y-12">
+              {providerTypes.map((type) => (
+                <Card key={type.id} id={type.id} className={`${type.borderColor} scroll-mt-24`}>
+                  <CardHeader className={type.bgColor}>
+                    <div className="flex items-start gap-4">
+                      <div className={`w-16 h-16 rounded-2xl ${type.bgColor} flex items-center justify-center border ${type.borderColor}`}>
+                        <type.icon className="h-8 w-8" style={{ color: type.color }} />
+                      </div>
+                      <div className="flex-1">
+                        <CardTitle className="text-2xl mb-2">{type.name}</CardTitle>
+                        <CardDescription className="text-base">{type.shortDescription}</CardDescription>
+                      </div>
+                      <div className="text-right hidden md:block">
+                        <div className="text-sm text-muted-foreground">Avg Revenue</div>
+                        <div className="font-bold text-[hsl(var(--traffic-green))]">{type.averageRevenue}</div>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-6">
+                    <p className="text-muted-foreground mb-6">{type.overview}</p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6 mb-6">
+                      {/* Requirements */}
+                      <div>
+                        <h4 className="font-semibold flex items-center gap-2 mb-3">
+                          <FileText className="h-4 w-4 text-primary" />
+                          Requirements
+                        </h4>
+                        <ul className="space-y-2">
+                          {type.requirements.map((req, i) => (
+                            <li key={i} className="flex items-start gap-2 text-sm">
+                              <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                              <span className="text-muted-foreground">{req}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      
+                      {/* Services */}
+                      <div>
+                        <h4 className="font-semibold flex items-center gap-2 mb-3">
+                          <Briefcase className="h-4 w-4 text-primary" />
+                          Available Services
+                        </h4>
+                        <div className="flex flex-wrap gap-2">
+                          {type.services.map((service, i) => (
+                            <Badge key={i} variant="secondary" className="text-xs">
+                              {service}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Pros & Cons */}
+                    <div className="grid md:grid-cols-2 gap-6 mb-6">
+                      <div className="bg-[hsl(var(--traffic-green))]/5 rounded-lg p-4 border border-[hsl(var(--traffic-green))]/20">
+                        <h4 className="font-semibold text-[hsl(var(--traffic-green))] mb-3 flex items-center gap-2">
+                          <Star className="h-4 w-4" /> Advantages
+                        </h4>
+                        <ul className="space-y-2">
+                          {type.pros.map((pro, i) => (
+                            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                              <span className="text-[hsl(var(--traffic-green))]">+</span> {pro}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="bg-amber-500/5 rounded-lg p-4 border border-amber-500/20">
+                        <h4 className="font-semibold text-amber-600 mb-3 flex items-center gap-2">
+                          <AlertCircle className="h-4 w-4" /> Considerations
+                        </h4>
+                        <ul className="space-y-2">
+                          {type.cons.map((con, i) => (
+                            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                              <span className="text-amber-500">•</span> {con}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Financial Summary */}
+                    <div className="flex flex-wrap gap-4 p-4 bg-muted/50 rounded-lg">
+                      <div className="flex items-center gap-2">
+                        <DollarSign className="h-5 w-5 text-[hsl(var(--traffic-green))]" />
+                        <div>
+                          <div className="text-xs text-muted-foreground">Startup Cost</div>
+                          <div className="font-semibold">{type.startupCost}</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Wallet className="h-5 w-5 text-primary" />
+                        <div>
+                          <div className="text-xs text-muted-foreground">Waivers</div>
+                          <div className="font-semibold">{type.waivers.join(", ")}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+
+          {/* Funding Sources Tab */}
+          <TabsContent value="funding" className="mt-8">
+            <div className="mb-8">
+              <Card className="bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <CreditCard className="h-5 w-5 text-primary" />
+                    Ohio Medicaid Managed Care Organizations (MCOs)
+                  </CardTitle>
+                  <CardDescription>
+                    Understanding how to work with Ohio's MCOs is essential for provider success. 
+                    These organizations manage Medicaid benefits and process claims for DD services.
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </div>
+
+            <div className="grid gap-6">
+              {fundingSources.map((source) => (
+                <Card key={source.id} className="hover:shadow-lg transition-shadow">
+                  <CardHeader>
+                    <div className="flex items-start gap-4">
+                      <div className={`w-14 h-14 rounded-xl ${source.color} flex items-center justify-center text-2xl text-white`}>
+                        {source.logo}
+                      </div>
+                      <div className="flex-1">
+                        <CardTitle className="text-xl">{source.name}</CardTitle>
+                        <CardDescription className="text-sm">Parent: {source.parent}</CardDescription>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="sm" asChild>
+                          <a href={source.website} target="_blank" rel="noopener noreferrer">
+                            <Globe className="h-4 w-4 mr-1" />
+                            Website
+                          </a>
+                        </Button>
+                        <Button variant="outline" size="sm" asChild>
+                          <a href={`tel:${source.phone}`}>
+                            <Phone className="h-4 w-4 mr-1" />
+                            Call
+                          </a>
+                        </Button>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground mb-4">{source.description}</p>
+                    
+                    <Accordion type="single" collapsible>
+                      <AccordionItem value="features">
+                        <AccordionTrigger className="text-sm font-medium">
+                          Key Features & Programs
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          <ul className="grid md:grid-cols-2 gap-2">
+                            {source.keyFeatures.map((feature, i) => (
+                              <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
+                                <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))]" />
+                                {feature}
+                              </li>
+                            ))}
+                          </ul>
+                        </AccordionContent>
+                      </AccordionItem>
+                      
+                      <AccordionItem value="billing">
+                        <AccordionTrigger className="text-sm font-medium">
+                          Billing & Claims Info
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          <div className="space-y-3">
+                            <div>
+                              <span className="font-medium text-sm">Average Rates:</span>
+                              <span className="text-sm text-muted-foreground ml-2">{source.averageRates}</span>
+                            </div>
+                            <div>
+                              <span className="font-medium text-sm">Claim Submission:</span>
+                              <span className="text-sm text-muted-foreground ml-2">{source.claimSubmission}</span>
+                            </div>
+                            <div>
+                              <span className="font-medium text-sm">Provider Portal:</span>
+                              <a href={source.providerPortal} target="_blank" rel="noopener noreferrer" 
+                                 className="text-sm text-primary hover:underline ml-2">
+                                {source.providerPortal}
+                              </a>
+                            </div>
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                      
+                      <AccordionItem value="tips">
+                        <AccordionTrigger className="text-sm font-medium">
+                          Provider Tips
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          <ul className="space-y-2">
+                            {source.tips.map((tip, i) => (
+                              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                <Star className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
+                                {tip}
+                              </li>
+                            ))}
+                          </ul>
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Additional Funding Info */}
+            <Card className="mt-8 bg-muted/50">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <HelpCircle className="h-5 w-5 text-primary" />
+                  Additional Funding Considerations
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold mb-2">Fee-for-Service (FFS)</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Some DD waiver services are still paid directly by Ohio Medicaid rather than 
+                      through MCOs. Check current DODD guidance for FFS vs. MCO billing requirements.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">County Board Contracts</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Some services may be contracted directly with your local County Board of DD. 
+                      Build relationships with your SSA for additional revenue opportunities.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Private Pay</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Families may pay privately for services not covered by waivers or for 
+                      individuals who don't qualify for Medicaid. Set clear private pay rates.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">OhioRISE</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Ohio's behavioral health program for youth may provide additional billing 
+                      opportunities for providers serving transition-age individuals.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Comparison Tab */}
+          <TabsContent value="comparison" className="mt-8">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Scale className="h-5 w-5 text-primary" />
+                  Provider Type Comparison
+                </CardTitle>
+                <CardDescription>
+                  Side-by-side comparison to help you choose the right provider model for your situation
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b">
+                        <th className="text-left py-3 px-2 font-semibold">Feature</th>
+                        <th className="text-center py-3 px-2 font-semibold">Group Home</th>
+                        <th className="text-center py-3 px-2 font-semibold">ICF</th>
+                        <th className="text-center py-3 px-2 font-semibold">AFL</th>
+                        <th className="text-center py-3 px-2 font-semibold">Independent</th>
+                        <th className="text-center py-3 px-2 font-semibold">Agency</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {providerComparison.map((row, i) => (
+                        <tr key={i} className="border-b last:border-0">
+                          <td className="py-3 px-2 font-medium">{row.feature}</td>
+                          <td className="py-3 px-2 text-center text-muted-foreground">{row.groupHome}</td>
+                          <td className="py-3 px-2 text-center text-muted-foreground">{row.icf}</td>
+                          <td className="py-3 px-2 text-center text-muted-foreground">{row.afl}</td>
+                          <td className="py-3 px-2 text-center text-muted-foreground">{row.independent}</td>
+                          <td className="py-3 px-2 text-center text-muted-foreground">{row.agency}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Decision Helper */}
+            <Card className="mt-8 bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
+              <CardHeader>
+                <CardTitle>Which Provider Type is Right for You?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-[hsl(var(--traffic-green))]/20 flex items-center justify-center shrink-0">
+                        <UserCheck className="h-4 w-4 text-[hsl(var(--traffic-green))]" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold">Start as Independent Provider if:</h4>
+                        <p className="text-sm text-muted-foreground">
+                          You want to test the DD field with minimal investment, prefer flexibility, 
+                          and want to build skills before expanding.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                        <Heart className="h-4 w-4 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold">Choose AFL if:</h4>
+                        <p className="text-sm text-muted-foreground">
+                          You want to provide care in your own home, prefer a family-like setting, 
+                          and don't need high revenue volume.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
+                        <Building className="h-4 w-4 text-accent" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold">Build an Agency if:</h4>
+                        <p className="text-sm text-muted-foreground">
+                          You want to scale, employ others, offer multiple services, and build 
+                          a sustainable business over time.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0">
+                        <Home className="h-4 w-4 text-amber-600" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold">Open a Group Home if:</h4>
+                        <p className="text-sm text-muted-foreground">
+                          You have capital to invest, want residential care, and are ready for 
+                          24/7 operations and staffing management.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+
+        {/* CTAs */}
+        <div className="grid md:grid-cols-2 gap-6 mt-12">
+          <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
+            <CardContent className="pt-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                  <MapPin className="h-6 w-6 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-lg mb-2">Ready to Start Your Agency?</h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Use our comprehensive Agency Startup Guide for step-by-step guidance on becoming a certified provider.
+                  </p>
+                  <Button asChild>
+                    <Link to="/start-agency">
+                      View Startup Guide <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-[hsl(var(--traffic-green))]/5 to-[hsl(var(--traffic-green))]/10 border-[hsl(var(--traffic-green))]/20">
+            <CardContent className="pt-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-[hsl(var(--traffic-green))]/20 flex items-center justify-center">
+                  <Shield className="h-6 w-6 text-[hsl(var(--traffic-green))]" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-lg mb-2">Check Your Compliance Readiness</h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Take our free Compliance Snapshot to assess your current standing and identify improvement areas.
+                  </p>
+                  <Button variant="secondary" asChild>
+                    <Link to="/snapshot">
+                      Take Snapshot <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </Layout>
+  );
+}
