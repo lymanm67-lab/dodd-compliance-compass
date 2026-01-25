@@ -16,6 +16,7 @@ import {
   Filter
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDemo } from "@/contexts/DemoContext";
 import { format, formatDistanceToNow } from "date-fns";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,7 @@ interface Claim {
   denialReason?: string;
   evvMatched: boolean;
   lastUpdated?: string;
+  isDemo?: boolean;
 }
 
 interface StatusChange {
@@ -75,12 +77,18 @@ const statusConfig = {
 };
 
 export function RealTimeClaimTracker() {
-  const [claims, setClaims] = useLocalStorage<Claim[]>("billing-claims", []);
+  const [storedClaims, setClaims] = useLocalStorage<Claim[]>("billing-claims", []);
   const [statusChanges, setStatusChanges] = useLocalStorage<StatusChange[]>("claim-status-changes", []);
+  const { isDemoMode } = useDemo();
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [lastRefresh, setLastRefresh] = useState(new Date());
+  
+  // Filter claims based on demo mode
+  const claims = isDemoMode 
+    ? storedClaims 
+    : storedClaims.filter(c => !c.isDemo);
 
   // Simulate real-time updates with polling
   useEffect(() => {
@@ -276,11 +284,21 @@ export function RealTimeClaimTracker() {
                                 <StatusIcon className={cn("w-5 h-5", config.color)} />
                               </div>
                               <div>
-                                <div className="flex items-center gap-2 mb-1">
+                                <div className="flex items-center gap-2 mb-1 flex-wrap">
                                   <span className="font-medium">{claim.clientName}</span>
                                   <Badge variant="outline" className="text-xs">
                                     {claim.id.slice(0, 8)}
                                   </Badge>
+                                  {claim.isDemo && (
+                                    <Badge variant="outline" className="text-[10px] bg-emerald-500/10 text-emerald-600 border-emerald-500/30">
+                                      Demo
+                                    </Badge>
+                                  )}
+                                  {claim.isDemo === false && (
+                                    <Badge variant="outline" className="text-[10px] bg-primary/10 text-primary border-primary/30">
+                                      Your Data
+                                    </Badge>
+                                  )}
                                 </div>
                                 <p className="text-sm text-muted-foreground">
                                   {claim.serviceType}

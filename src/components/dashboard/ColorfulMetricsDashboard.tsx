@@ -37,6 +37,7 @@ interface Claim {
   status: "pending" | "paid" | "denied" | "suspended";
   denialReason?: string;
   evvMatched: boolean;
+  isDemo?: boolean;
 }
 
 interface BillingEvent {
@@ -52,10 +53,15 @@ export function ColorfulMetricsDashboard() {
   const [storedEvents] = useLocalStorage<BillingEvent[]>("billing-calendar-events", []);
   const { isDemoMode } = useDemo();
   
-  // Use stored claims - they come from localStorage whether demo or real
-  // When demo is off and no stored claims, we show empty state
-  const claims = storedClaims;
-  const events = storedEvents;
+  // Filter claims based on demo mode:
+  // - When demo mode is ON: show all claims (both demo and user)
+  // - When demo mode is OFF: show only user-entered claims (isDemo !== true)
+  const claims = isDemoMode 
+    ? storedClaims 
+    : storedClaims.filter(c => !c.isDemo);
+  const events = isDemoMode 
+    ? storedEvents 
+    : storedEvents.filter(e => !(e as any).isDemo);
 
   const metrics = useMemo(() => {
     const now = new Date();

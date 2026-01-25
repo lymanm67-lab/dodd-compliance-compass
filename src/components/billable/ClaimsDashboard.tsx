@@ -37,6 +37,7 @@ interface Claim {
   status: "pending" | "paid" | "denied" | "suspended";
   denialReason?: string;
   evvMatched: boolean;
+  isDemo?: boolean;
 }
 
 interface EVVDiscrepancy {
@@ -67,9 +68,12 @@ export function ClaimsDashboard() {
   const [storedEvvDiscrepancies] = useLocalStorage<EVVDiscrepancy[]>("evv-discrepancies", []);
   const { isDemoMode } = useDemo();
   
-  // Allow real data entry - use stored claims directly for display and editing
-  // Only hide demo-loaded data when demo is off, but still allow user-added claims
-  const claims = storedClaims;
+  // Filter claims based on demo mode:
+  // - When demo mode is ON: show all claims (both demo and user)
+  // - When demo mode is OFF: show only user-entered claims (isDemo !== true)
+  const claims = isDemoMode 
+    ? storedClaims 
+    : storedClaims.filter(c => !c.isDemo);
   const evvDiscrepancies = isDemoMode ? storedEvvDiscrepancies : [];
   
   const [newClaim, setNewClaim] = useState<Partial<Claim>>({
@@ -362,6 +366,16 @@ export function ClaimsDashboard() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-0.5">
                         <span className="text-sm font-medium">{claim.clientName}</span>
+                        {claim.isDemo && (
+                          <Badge variant="outline" className="text-[10px] bg-emerald-500/10 text-emerald-600 border-emerald-500/30">
+                            Demo
+                          </Badge>
+                        )}
+                        {claim.isDemo === false && (
+                          <Badge variant="outline" className="text-[10px] bg-primary/10 text-primary border-primary/30">
+                            Your Data
+                          </Badge>
+                        )}
                         {!claim.evvMatched && (
                           <Badge variant="outline" className="text-xs text-amber-600 border-amber-600">
                             EVV Mismatch

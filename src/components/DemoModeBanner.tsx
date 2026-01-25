@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDemo } from "@/contexts/DemoContext";
-import { FlaskConical, X, Share2, Check, RefreshCw, Map } from "lucide-react";
+import { FlaskConical, X, Share2, Check, RefreshCw, Map, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DemoSettingsPanel } from "./DemoSettingsPanel";
 import { DemoDataCustomizer } from "./DemoDataCustomizer";
@@ -12,6 +12,16 @@ import { toast } from "sonner";
 import { Badge } from "./ui/badge";
 import { useTourProgress } from "./TourProgressBar";
 import { useNavigate } from "react-router-dom";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export function DemoModeBanner() {
   const { isDemoMode, toggleDemoMode, refreshDemoData } = useDemo();
@@ -19,6 +29,7 @@ export function DemoModeBanner() {
   const [copied, setCopied] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [showQuickTour, setShowQuickTour] = useState(false);
+  const [showExitConfirm, setShowExitConfirm] = useState(false);
   const { startTour, isActive: isTourActive } = useTourProgress();
   const navigate = useNavigate();
 
@@ -53,6 +64,15 @@ export function DemoModeBanner() {
   const handleStartTour = () => {
     startTour();
     navigate("/snapshot");
+  };
+
+  const handleExitClick = () => {
+    setShowExitConfirm(true);
+  };
+
+  const handleConfirmExit = () => {
+    setShowExitConfirm(false);
+    toggleDemoMode();
   };
 
   return (
@@ -113,7 +133,7 @@ export function DemoModeBanner() {
           <Button
             variant="ghost"
             size="sm"
-            onClick={toggleDemoMode}
+            onClick={handleExitClick}
             className="h-6 px-2 text-white hover:bg-emerald-700"
           >
             <X className="h-3 w-3 mr-1" />
@@ -121,12 +141,42 @@ export function DemoModeBanner() {
           </Button>
         </div>
       </div>
+      
       {showQuickTour && (
         <DemoQuickTour 
           onComplete={() => setShowQuickTour(false)}
           onClose={() => setShowQuickTour(false)}
         />
       )}
+
+      {/* Exit Demo Confirmation Dialog */}
+      <AlertDialog open={showExitConfirm} onOpenChange={setShowExitConfirm}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <AlertTriangle className="h-5 w-5 text-amber-500" />
+              Exit Demo Mode?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="space-y-2">
+              <p>
+                Exiting demo mode will remove all sample data from the application.
+              </p>
+              <p className="font-medium text-foreground">
+                ✓ Your personally entered data will be preserved.
+              </p>
+              <p className="text-muted-foreground text-sm">
+                You can re-enable demo mode anytime from the header toggle.
+              </p>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Stay in Demo</AlertDialogCancel>
+            <AlertDialogAction onClick={handleConfirmExit}>
+              Exit Demo Mode
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }
