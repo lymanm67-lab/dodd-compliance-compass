@@ -30,10 +30,18 @@ import {
   Maximize2,
   Settings2,
   SkipForward,
+  MousePointer2,
+  Eye,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useDemoAnalytics } from "@/hooks/useDemoAnalytics";
 import { DemoFeedbackForm } from "./DemoFeedbackForm";
+
+interface DemoAction {
+  selector: string;
+  label: string;
+  description: string;
+}
 
 interface TourStep {
   id: string;
@@ -45,6 +53,7 @@ interface TourStep {
   action?: string;
   tip?: string;
   isKeyPage?: boolean;
+  demoActions?: DemoAction[];
 }
 
 const tourSteps: TourStep[] = [
@@ -68,6 +77,11 @@ const tourSteps: TourStep[] = [
     action: "View Dashboard",
     tip: "Click on any card to dive deeper into that area.",
     isKeyPage: true,
+    demoActions: [
+      { selector: "[data-demo='site-prep-card']", label: "Site Prep Card", description: "Click to view your site preparation progress" },
+      { selector: "[data-demo='snapshot-card']", label: "Snapshot Card", description: "Click to see your compliance snapshot results" },
+      { selector: "[data-demo='quick-action']", label: "Quick Actions", description: "Use these buttons to navigate to common tasks" },
+    ],
   },
   {
     id: "snapshot",
@@ -79,6 +93,11 @@ const tourSteps: TourStep[] = [
     action: "Check Snapshot",
     tip: "Take the snapshot regularly to track your improvement over time.",
     isKeyPage: true,
+    demoActions: [
+      { selector: "[data-demo='start-snapshot']", label: "Start Assessment", description: "Click to begin your compliance assessment" },
+      { selector: "[data-demo='domain-tab']", label: "Domain Tabs", description: "Switch between the 5 SCALE domains" },
+      { selector: "[data-demo='traffic-light']", label: "Traffic Lights", description: "See your status at a glance" },
+    ],
   },
   {
     id: "site-prep",
@@ -90,6 +109,11 @@ const tourSteps: TourStep[] = [
     action: "View Site Prep",
     tip: "The checklist is organized by the 5 domains DODD evaluates.",
     isKeyPage: true,
+    demoActions: [
+      { selector: "[data-demo='checklist-item']", label: "Checklist Items", description: "Click to toggle item status: Not Started → In Progress → Done" },
+      { selector: "[data-demo='filter-domain']", label: "Filter by Domain", description: "Filter items by compliance domain" },
+      { selector: "[data-demo='export-pdf']", label: "Export PDF", description: "Download your progress report" },
+    ],
   },
   {
     id: "calendar",
@@ -101,6 +125,11 @@ const tourSteps: TourStep[] = [
     action: "Open Calendar",
     tip: "Set up automated reminders for important dates.",
     isKeyPage: true,
+    demoActions: [
+      { selector: "[data-demo='calendar-event']", label: "Calendar Events", description: "Click an event to see details" },
+      { selector: "[data-demo='add-event']", label: "Add Event", description: "Create custom compliance events" },
+      { selector: "[data-demo='filter-type']", label: "Filter by Type", description: "Show only specific event types" },
+    ],
   },
   {
     id: "training",
@@ -112,6 +141,11 @@ const tourSteps: TourStep[] = [
     action: "View Training",
     tip: "Use the video library for on-demand training resources.",
     isKeyPage: true,
+    demoActions: [
+      { selector: "[data-demo='training-row']", label: "Training Records", description: "View individual training completion details" },
+      { selector: "[data-demo='add-training']", label: "Add Training", description: "Record a new training completion" },
+      { selector: "[data-demo='video-library']", label: "Video Library", description: "Access DODD training videos" },
+    ],
   },
   {
     id: "certifications",
@@ -123,6 +157,11 @@ const tourSteps: TourStep[] = [
     action: "Manage Certifications",
     tip: "Set custom reminder periods for each certification type.",
     isKeyPage: true,
+    demoActions: [
+      { selector: "[data-demo='cert-card']", label: "Certification Cards", description: "View certification details and expiration dates" },
+      { selector: "[data-demo='add-staff']", label: "Add Staff", description: "Add a new staff member to track" },
+      { selector: "[data-demo='expiring-filter']", label: "Expiring Soon", description: "Filter to see certifications expiring within 30 days" },
+    ],
   },
   {
     id: "poc-helper",
@@ -134,6 +173,11 @@ const tourSteps: TourStep[] = [
     action: "Try POC Helper",
     tip: "The AI assistant can help generate root cause analysis.",
     isKeyPage: true,
+    demoActions: [
+      { selector: "[data-demo='poc-template']", label: "POC Templates", description: "Choose from pre-built correction templates" },
+      { selector: "[data-demo='create-poc']", label: "Create New POC", description: "Start a new Plan of Correction" },
+      { selector: "[data-demo='export-poc']", label: "Export POC", description: "Download your POC for submission" },
+    ],
   },
   {
     id: "complete",
@@ -158,6 +202,8 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
   const [visitedSteps, setVisitedSteps] = useState<Set<string>>(new Set(["welcome"]));
   const [showFeedback, setShowFeedback] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [showDemoActions, setShowDemoActions] = useState(false);
+  const [highlightedElement, setHighlightedElement] = useState<string | null>(null);
   
   // Voice preferences
   const [voiceEnabled, setVoiceEnabled] = useState(() => {
@@ -169,6 +215,7 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
   
   const speechSynthRef = useRef<SpeechSynthesisUtterance | null>(null);
   const autoTourTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const highlightTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   
   const navigate = useNavigate();
   const location = useLocation();
@@ -315,6 +362,81 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
     }
     setVoiceEnabled(!voiceEnabled);
   };
+
+  // Handle "Show me how" - highlights elements on the page
+  const handleShowMeHow = () => {
+    // First navigate to the page if not already there
+    if (location.pathname !== step.route) {
+      navigate(step.route);
+    }
+    setIsMinimized(true);
+    setShowDemoActions(true);
+    
+    // Cycle through demo actions with highlights
+    if (step.demoActions && step.demoActions.length > 0) {
+      let actionIndex = 0;
+      
+      const highlightNext = () => {
+        if (actionIndex >= step.demoActions!.length) {
+          // Done with all highlights
+          setHighlightedElement(null);
+          setShowDemoActions(false);
+          toast.success("Demo complete!", {
+            description: "Click the tour badge to continue.",
+          });
+          return;
+        }
+        
+        const action = step.demoActions![actionIndex];
+        const element = document.querySelector(action.selector);
+        
+        if (element) {
+          // Scroll element into view
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          
+          // Add highlight effect
+          element.classList.add('demo-highlight-pulse');
+          setHighlightedElement(action.selector);
+          
+          toast.info(action.label, {
+            description: action.description,
+            duration: 3000,
+          });
+          
+          // Remove highlight after delay and move to next
+          highlightTimeoutRef.current = setTimeout(() => {
+            element.classList.remove('demo-highlight-pulse');
+            actionIndex++;
+            highlightNext();
+          }, 3500);
+        } else {
+          // Element not found, skip to next
+          toast.info(action.label, {
+            description: `${action.description} (Element not visible on this view)`,
+            duration: 2000,
+          });
+          actionIndex++;
+          highlightTimeoutRef.current = setTimeout(highlightNext, 2500);
+        }
+      };
+      
+      // Start after a brief delay to let page load
+      setTimeout(highlightNext, 500);
+    } else {
+      toast.info("Explore this page!", {
+        description: "Look around and try the features.",
+      });
+    }
+  };
+
+  // Cleanup highlight timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (highlightTimeoutRef.current) {
+        clearTimeout(highlightTimeoutRef.current);
+      }
+    };
+  }, []);
 
   if (!isVisible && !showFeedback) return null;
 
@@ -546,53 +668,71 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
               )}
 
               {/* Navigation */}
-              <div className="flex items-center gap-3 pt-2">
-                <Button
-                  variant="outline"
-                  onClick={handlePrev}
-                  disabled={currentStep === 0}
-                  className="flex-1"
-                >
-                  <ChevronLeft className="h-4 w-4 mr-1" />
-                  Back
-                </Button>
+              <div className="flex flex-col gap-2 pt-2">
+                {/* Show me how button - only for pages with demo actions */}
+                {step.demoActions && step.demoActions.length > 0 && (
+                  <Button
+                    onClick={handleShowMeHow}
+                    variant="secondary"
+                    className="w-full gap-2"
+                  >
+                    <MousePointer2 className="h-4 w-4" />
+                    Show Me How
+                  </Button>
+                )}
+                
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={handlePrev}
+                    disabled={currentStep === 0}
+                    className="flex-1"
+                    size="sm"
+                  >
+                    <ChevronLeft className="h-4 w-4 mr-1" />
+                    Back
+                  </Button>
 
-                {step.action && currentStep < tourSteps.length - 1 ? (
-                  <>
-                    <Button
-                      onClick={handleGoToFeature}
-                      variant="outline"
-                      className="flex-1 gap-2"
-                    >
-                      <Play className="h-4 w-4" />
-                      Go to Page
-                    </Button>
+                  {step.action && currentStep < tourSteps.length - 1 ? (
+                    <>
+                      <Button
+                        onClick={handleGoToFeature}
+                        variant="outline"
+                        className="flex-1 gap-1"
+                        size="sm"
+                      >
+                        <Eye className="h-4 w-4" />
+                        View
+                      </Button>
+                      <Button
+                        onClick={handleNext}
+                        className="flex-1"
+                        size="sm"
+                      >
+                        Next
+                        <ChevronRight className="h-4 w-4 ml-1" />
+                      </Button>
+                    </>
+                  ) : (
                     <Button
                       onClick={handleNext}
                       className="flex-1"
+                      size="sm"
                     >
-                      Next
-                      <ChevronRight className="h-4 w-4 ml-1" />
+                      {currentStep === tourSteps.length - 1 ? (
+                        <>
+                          <CheckCircle2 className="h-4 w-4 mr-1" />
+                          Finish Tour
+                        </>
+                      ) : (
+                        <>
+                          Next
+                          <ChevronRight className="h-4 w-4 ml-1" />
+                        </>
+                      )}
                     </Button>
-                  </>
-                ) : (
-                  <Button
-                    onClick={handleNext}
-                    className="flex-1"
-                  >
-                    {currentStep === tourSteps.length - 1 ? (
-                      <>
-                        <CheckCircle2 className="h-4 w-4 mr-1" />
-                        Finish Tour
-                      </>
-                    ) : (
-                      <>
-                        Next
-                        <ChevronRight className="h-4 w-4 ml-1" />
-                      </>
-                    )}
-                  </Button>
-                )}
+                  )}
+                </div>
               </div>
 
               {/* Skip link */}
