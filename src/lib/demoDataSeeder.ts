@@ -675,6 +675,23 @@ export function clearDemoData(): void {
   localStorage.removeItem("gamePlanProgress");
   localStorage.removeItem("agencyStartupProgress");
   
+  // Clear billing-related data
+  localStorage.removeItem("billing-claims");
+  localStorage.removeItem("billing-calendar-events");
+  localStorage.removeItem("evv-discrepancies");
+  localStorage.removeItem("evv-records");
+  localStorage.removeItem("mits-submissions");
+  
+  // Clear onboarding and document vault
+  localStorage.removeItem("onboarding-new-hires");
+  localStorage.removeItem("documentVault");
+  localStorage.removeItem("pocTemplates");
+  
+  // Clear demo settings
+  localStorage.removeItem("demo-settings");
+  localStorage.removeItem("demo-scenario");
+  localStorage.removeItem("demo_tts_autoplay_done");
+  
   console.log("🗑️ Demo data cleared!");
 }
 // Demo Training Matrix data with variety of statuses
