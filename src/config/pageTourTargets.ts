@@ -114,22 +114,22 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
     ],
   },
   "/leader-clarity": {
-    featureName: "I WILL Commitments",
+    featureName: "Leader Clarity",
     targets: [
       {
-        selector: "[data-tour='commitment-form']",
-        title: "Create Commitment",
-        description: "👆 Use the I WILL framework to create actionable leadership commitments.",
+        selector: "[data-tour='clarity-tabs']",
+        title: "Navigation Tabs",
+        description: "👆 Use these tabs to access Check-In, I CAN'T/I WILL frameworks, Journal, and Self-Care tools.",
       },
       {
-        selector: "[data-tour='commitment-list']",
-        title: "Your Commitments",
-        description: "👆 View and track progress on all your active commitments.",
+        selector: "[data-tour='iwill-tab']",
+        title: "I WILL Framework",
+        description: "👆 Click the 'I WILL' tab to create actionable leadership commitments using the framework.",
       },
       {
-        selector: "[data-tour='add-partner']",
-        title: "Accountability Partners",
-        description: "👆 Add colleagues to hold you accountable and support your goals.",
+        selector: "[data-tour='selfcare-tab']",
+        title: "Self-Care Tools",
+        description: "👆 Access breathing exercises, guided meditation, and wellness tracking in the Self-Care tab.",
       },
     ],
   },

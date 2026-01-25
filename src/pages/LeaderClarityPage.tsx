@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
@@ -20,6 +21,8 @@ import { AccountabilityPartners } from "@/components/AccountabilityPartners";
 import { GuidedBreathingTimer } from "@/components/GuidedBreathingTimer";
 import { GuidedMeditation } from "@/components/GuidedMeditation";
 import { WellnessStreakTracker } from "@/components/WellnessStreakTracker";
+import { InteractiveHighlight } from "@/components/InteractiveHighlight";
+import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
 import fdcLogo from "@/assets/fdc-logo.png";
 import {
@@ -38,6 +41,7 @@ import {
   Users,
   Calendar,
   ArrowRight,
+  ArrowLeft,
   Save,
   Mic,
   ChevronDown,
@@ -353,6 +357,7 @@ const barrierToBridge = [
 
 export default function LeaderClarityPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [entries, setEntries] = useLocalStorage<ClarityEntry[]>("leaderClarityEntries", []);
   const [profile, setProfile] = useLocalStorage<LeaderProfile>("leaderProfile", {
     role: "",
@@ -997,20 +1002,39 @@ export default function LeaderClarityPage() {
       <FAQSchema faqs={leaderClarityFAQs} />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
-          {/* Header */}
+          {/* Header with Back Button and Tour */}
           <div className="mb-8">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
-                <Heart className="h-6 w-6 text-white" />
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+              <div className="flex items-center gap-3">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => navigate(-1)}
+                  className="shrink-0"
+                >
+                  <ArrowLeft className="h-4 w-4 mr-1" />
+                  Back
+                </Button>
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                  <Heart className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-3xl font-display font-bold text-foreground">
+                    Leader Clarity & Self-Care
+                  </h1>
+                  <p className="text-muted-foreground">
+                    For DOOs, CEOs, and Leadership Teams
+                  </p>
+                </div>
               </div>
-              <div>
-                <h1 className="text-3xl font-display font-bold text-foreground">
-                  Leader Clarity & Self-Care
-                </h1>
-                <p className="text-muted-foreground">
-                  For DOOs, CEOs, and Leadership Teams
-                </p>
-              </div>
+              
+              {/* Show Me How Button */}
+              {getTourConfigForRoute("/leader-clarity") && (
+                <InteractiveHighlight 
+                  targets={getTourConfigForRoute("/leader-clarity")!.targets}
+                  featureName={getTourConfigForRoute("/leader-clarity")!.featureName}
+                />
+              )}
             </div>
           </div>
 
@@ -1059,14 +1083,14 @@ export default function LeaderClarityPage() {
             </div>
           )}
 
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+          <Tabs data-tour="clarity-tabs" value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <TabsList className="grid w-full grid-cols-7">
               <TabsTrigger value="checkin">Check-In</TabsTrigger>
               <TabsTrigger value="icant">I CAN'T</TabsTrigger>
               <TabsTrigger value="bridge">Bridge</TabsTrigger>
-              <TabsTrigger value="iwill">I WILL</TabsTrigger>
+              <TabsTrigger data-tour="iwill-tab" value="iwill">I WILL</TabsTrigger>
               <TabsTrigger value="journal">Journal</TabsTrigger>
-              <TabsTrigger value="selfcare">Self-Care</TabsTrigger>
+              <TabsTrigger data-tour="selfcare-tab" value="selfcare">Self-Care</TabsTrigger>
               <TabsTrigger value="history">History</TabsTrigger>
             </TabsList>
 
