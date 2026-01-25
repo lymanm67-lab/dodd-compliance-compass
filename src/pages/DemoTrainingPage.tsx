@@ -24,15 +24,23 @@ import {
   Heart,
   Home,
   ArrowLeft,
+  Loader2,
 } from "lucide-react";
 import { format, parseISO, differenceInDays } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useNavigate, Link } from "react-router-dom";
 
 export default function DemoTrainingPage() {
-  const { isDemoMode, toggleDemoMode, demoData } = useDemo();
+  const { isDemoMode, toggleDemoMode, demoData, demoLoading } = useDemo();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("overview");
+  const [isToggling, setIsToggling] = useState(false);
+  
+  const handleToggleDemo = async () => {
+    setIsToggling(true);
+    await toggleDemoMode();
+    // The toggleDemoMode function handles reload - state will reset after
+  };
 
   const features = [
     {
@@ -140,17 +148,29 @@ export default function DemoTrainingPage() {
             </div>
           </div>
           <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border">
-            <Switch
-              id="demo-mode"
-              checked={isDemoMode}
-              onCheckedChange={toggleDemoMode}
-            />
-            <Label htmlFor="demo-mode" className="cursor-pointer">
-              <span className="font-medium">Demo Mode</span>
-              <span className="block text-xs text-muted-foreground">
-                {isDemoMode ? "Showing sample data" : "Using your real data"}
-              </span>
-            </Label>
+            {(isToggling || demoLoading) ? (
+              <div className="flex items-center gap-2 text-primary">
+                <Loader2 className="h-4 w-4 animate-spin" />
+                <span className="text-sm font-medium">
+                  {isDemoMode ? "Disabling..." : "Loading demo data..."}
+                </span>
+              </div>
+            ) : (
+              <>
+                <Switch
+                  id="demo-mode"
+                  checked={isDemoMode}
+                  onCheckedChange={handleToggleDemo}
+                  disabled={isToggling || demoLoading}
+                />
+                <Label htmlFor="demo-mode" className="cursor-pointer">
+                  <span className="font-medium">Demo Mode</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {isDemoMode ? "Showing sample data" : "Using your real data"}
+                  </span>
+                </Label>
+              </>
+            )}
           </div>
         </div>
 
