@@ -505,11 +505,11 @@ export default function CertificationTrackerPage() {
           <Button 
             variant="ghost" 
             size="sm" 
-            onClick={() => navigate(-1)}
+            onClick={() => navigate("/training-matrix")}
             className="mb-4 text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4 mr-1" />
-            Back
+            Back to Training Matrix
           </Button>
 
           {/* Page Header */}
