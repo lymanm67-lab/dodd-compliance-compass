@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -49,25 +49,76 @@ interface BillingEvent {
 }
 
 export function ColorfulMetricsDashboard() {
-  const [storedClaims] = useLocalStorage<Claim[]>("billing-claims", []);
-  const [storedEvents] = useLocalStorage<BillingEvent[]>("billing-calendar-events", []);
+  const [storedClaims, setStoredClaims] = useLocalStorage<Claim[]>("billing-claims", []);
+  const [storedEvents, setStoredEvents] = useLocalStorage<BillingEvent[]>("billing-calendar-events", []);
   const { isDemoMode } = useDemo();
+
+  // Clean up stale demo data from localStorage when demo mode is off
+  useEffect(() => {
+    if (!isDemoMode && storedClaims.length > 0) {
+      const nonDemoClaims = storedClaims.filter(c => {
+        const hasIsDemo = c.isDemo === true;
+        const hasDemoId = c.id && c.id.toString().startsWith('demo-');
+        return !hasIsDemo && !hasDemoId;
+      });
+      
+      if (nonDemoClaims.length !== storedClaims.length) {
+        console.log('[ColorfulMetricsDashboard] Cleaning up stale demo claims from localStorage');
+        setStoredClaims(nonDemoClaims);
+      }
+    }
+    
+    if (!isDemoMode && storedEvents.length > 0) {
+      const nonDemoEvents = storedEvents.filter(e => {
+        const hasIsDemo = (e as any).isDemo === true;
+        const hasDemoId = e.id && e.id.toString().startsWith('demo-');
+        return !hasIsDemo && !hasDemoId;
+      });
+      
+      if (nonDemoEvents.length !== storedEvents.length) {
+        console.log('[ColorfulMetricsDashboard] Cleaning up stale demo events from localStorage');
+        setStoredEvents(nonDemoEvents);
+      }
+    }
+  }, [isDemoMode, storedClaims, storedEvents, setStoredClaims, setStoredEvents]);
 
   // Always filter out demo data when demo mode is off, even if it exists in storage
   // This provides defense against stale demo data that wasn't properly cleared
   const claims = useMemo(() => {
+    console.log('[ColorfulMetricsDashboard] isDemoMode:', isDemoMode, 'storedClaims count:', storedClaims.length);
+    
     if (isDemoMode) {
       return storedClaims;
     }
+    
     // When demo mode is off, strictly filter out any records with isDemo flag
-    return storedClaims.filter(c => !c.isDemo);
+    // Also filter out any claims with demo-like IDs (starting with 'demo-')
+    const filteredClaims = storedClaims.filter(c => {
+      const hasIsDemo = c.isDemo === true;
+      const hasDemoId = c.id && c.id.toString().startsWith('demo-');
+      const isDemo = hasIsDemo || hasDemoId;
+      
+      if (isDemo) {
+        console.log('[ColorfulMetricsDashboard] Filtering out demo claim:', c.id);
+      }
+      
+      return !isDemo;
+    });
+    
+    console.log('[ColorfulMetricsDashboard] Filtered claims count:', filteredClaims.length);
+    return filteredClaims;
   }, [storedClaims, isDemoMode]);
   
   const events = useMemo(() => {
     if (isDemoMode) {
       return storedEvents;
     }
-    return storedEvents.filter(e => !(e as any).isDemo);
+    // Filter out events with isDemo flag or demo-like IDs
+    return storedEvents.filter(e => {
+      const hasIsDemo = (e as any).isDemo === true;
+      const hasDemoId = e.id && e.id.toString().startsWith('demo-');
+      return !hasIsDemo && !hasDemoId;
+    });
   }, [storedEvents, isDemoMode]);
 
   const metrics = useMemo(() => {
