@@ -13,6 +13,7 @@ import { SurveyResultsSection } from "@/components/SurveyResultsSection";
 import { DODDTrainingCalendar } from "@/components/DODDTrainingCalendar";
 import { TrainingCompletionTracker } from "@/components/TrainingCompletionTracker";
 import CountyBoardsDirectory from "@/components/CountyBoardsDirectory";
+import { IframeLinkViewer } from "@/components/IframeLinkViewer";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { 
@@ -32,7 +33,9 @@ import {
   CheckCircle2,
   Loader2,
   Heart,
-  Building2
+  Building2,
+  HandHeart,
+  Home
 } from "lucide-react";
 
 interface DODDContent {
@@ -160,6 +163,34 @@ const quickLinks = [
   { title: "Training & Development", url: "https://dodd.ohio.gov/providers-and-agencies/training-development", icon: GraduationCap },
   { title: "Ohio Administrative Code 5123", url: "https://codes.ohio.gov/ohio-administrative-code/chapter-5123", icon: BookOpen },
   { title: "MUI/UI Information", url: "https://dodd.ohio.gov/providers-and-agencies/major-unusual-incidents", icon: AlertCircle },
+];
+
+// Parents As Caregivers Resources
+const parentsAsCaregiverResources = [
+  {
+    title: "Parents as Caregivers Overview",
+    description: "Learn how parents can become paid caregivers for their adult children with developmental disabilities.",
+    url: "https://dodd.ohio.gov/individuals-families/parents-caregivers",
+    icon: HandHeart,
+  },
+  {
+    title: "Self-Empowered Life Funding (SELF) Waiver",
+    description: "Information about the SELF waiver which allows more flexibility for family caregivers.",
+    url: "https://dodd.ohio.gov/individuals-families/for-individuals/waivers/self-waiver",
+    icon: Home,
+  },
+  {
+    title: "Individual Options (IO) Waiver",
+    description: "Details on the IO waiver and how parents can provide paid support services.",
+    url: "https://dodd.ohio.gov/individuals-families/for-individuals/waivers/individual-options-waiver",
+    icon: Users,
+  },
+  {
+    title: "Family Caregiver Training Requirements",
+    description: "Required training and certifications for family members providing paid services.",
+    url: "https://dodd.ohio.gov/providers-and-agencies/training-development",
+    icon: GraduationCap,
+  },
 ];
 
 export default function ResourcesPage() {
@@ -307,32 +338,78 @@ export default function ResourcesPage() {
           {/* Main Content Tabs */}
           <Tabs defaultValue="county-boards" className="mb-10">
             <TabsList className="grid w-full grid-cols-5">
-              <TabsTrigger value="county-boards" className="gap-2">
-                <Building2 className="h-4 w-4" />
-                <span className="hidden sm:inline">County Boards</span>
-              </TabsTrigger>
-              <TabsTrigger value="rules" className="gap-2">
-                <Scale className="h-4 w-4" />
-                <span className="hidden sm:inline">OAC Rules</span>
-              </TabsTrigger>
-              <TabsTrigger value="training" className="gap-2">
-                <GraduationCap className="h-4 w-4" />
-                <span className="hidden sm:inline">Training</span>
-              </TabsTrigger>
-              <TabsTrigger value="checklists" className="gap-2">
-                <ClipboardList className="h-4 w-4" />
-                <span className="hidden sm:inline">Checklists</span>
-              </TabsTrigger>
-              <TabsTrigger value="synced" className="gap-2">
-                <RefreshCw className="h-4 w-4" />
-                <span className="hidden sm:inline">Live Data</span>
-              </TabsTrigger>
-            </TabsList>
+            <TabsTrigger value="county-boards" className="gap-2">
+              <Building2 className="h-4 w-4" />
+              <span className="hidden sm:inline">County Boards</span>
+            </TabsTrigger>
+            <TabsTrigger value="parents" className="gap-2">
+              <HandHeart className="h-4 w-4" />
+              <span className="hidden sm:inline">Parents As Caregivers</span>
+            </TabsTrigger>
+            <TabsTrigger value="rules" className="gap-2">
+              <Scale className="h-4 w-4" />
+              <span className="hidden sm:inline">OAC Rules</span>
+            </TabsTrigger>
+            <TabsTrigger value="training" className="gap-2">
+              <GraduationCap className="h-4 w-4" />
+              <span className="hidden sm:inline">Training</span>
+            </TabsTrigger>
+            <TabsTrigger value="checklists" className="gap-2">
+              <ClipboardList className="h-4 w-4" />
+              <span className="hidden sm:inline">Checklists</span>
+            </TabsTrigger>
+          </TabsList>
 
-            {/* County Boards Directory Tab */}
-            <TabsContent value="county-boards" className="mt-6">
-              <CountyBoardsDirectory />
-            </TabsContent>
+          {/* County Boards Directory Tab */}
+          <TabsContent value="county-boards" className="mt-6">
+            <CountyBoardsDirectory />
+          </TabsContent>
+
+          {/* Parents As Caregivers Tab */}
+          <TabsContent value="parents" className="mt-6">
+            <Card className="mb-6 border-accent/30 bg-accent/5">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <HandHeart className="h-5 w-5 text-accent" />
+                  Parents As Caregivers Resources
+                </CardTitle>
+                <CardDescription>
+                  Information and resources for parents who provide paid care services for their adult children with developmental disabilities.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            
+            <div className="grid md:grid-cols-2 gap-4">
+              {parentsAsCaregiverResources.map((resource, idx) => {
+                const Icon = resource.icon;
+                return (
+                  <Card key={idx} className="hover:border-primary/30 transition-colors">
+                    <CardHeader className="pb-2">
+                      <div className="flex items-start gap-3">
+                        <div className="p-2 rounded-lg bg-primary/10">
+                          <Icon className="h-5 w-5 text-primary" />
+                        </div>
+                        <div className="flex-1">
+                          <CardTitle className="text-lg">{resource.title}</CardTitle>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground mb-4">{resource.description}</p>
+                      <IframeLinkViewer
+                        url={resource.url}
+                        title={resource.title}
+                        description={resource.description}
+                        buttonVariant="outline"
+                        buttonSize="sm"
+                        triggerLabel="View Resource"
+                      />
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </TabsContent>
 
             {/* OAC Rules Tab */}
             <TabsContent value="rules" className="mt-6">
