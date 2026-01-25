@@ -35,8 +35,7 @@ import {
   MapPin
 } from "lucide-react";
 import { toast } from "sonner";
-import { DemoQuickTour, StartQuickTourButton } from "@/components/DemoQuickTour";
-import { StartDemoTourButton } from "@/components/DemoTourGuide";
+import { DemoQuickTour } from "@/components/DemoQuickTour";
 import { useDemo } from "@/contexts/DemoContext";
 
 // Import hero images
@@ -710,13 +709,10 @@ export default function UserGuidePage() {
                   <p className="text-sm text-muted-foreground">Explore features with sample data in ~5 minutes</p>
                 </div>
               </div>
-              <div className="flex gap-2">
-                <Button onClick={handleStartDemoTour} size="sm" className="gap-1">
-                  <Play className="h-4 w-4" />
-                  Quick Tour
-                </Button>
-                <StartDemoTourButton className="h-8" />
-              </div>
+              <Button onClick={handleStartDemoTour} size="sm" className="gap-1">
+                <Play className="h-4 w-4" />
+                Start Guided Tour
+              </Button>
             </div>
           </CardContent>
         </Card>
