@@ -144,12 +144,11 @@ export function InteractiveHighlight({
   if (!isActive) {
     return (
       <Button
-        variant="outline"
         size="sm"
         onClick={handleStart}
-        className="gap-1.5 border-primary/50 text-primary hover:bg-primary/10"
+        className="gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md"
       >
-        <Eye className="h-3.5 w-3.5" />
+        <Eye className="h-4 w-4" />
         Show Me How
       </Button>
     );
