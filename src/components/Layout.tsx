@@ -28,6 +28,7 @@ import { SkipLink } from "@/components/SkipLink";
 import { BetaFeedbackWidget } from "@/components/BetaFeedbackWidget";
 import { TourProgressBar } from "@/components/TourProgressBar";
 import { DemoProgressTracker } from "@/components/DemoProgressTracker";
+import { DemoDataSummaryDashboard } from "@/components/DemoDataSummaryDashboard";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -366,8 +367,9 @@ export function Layout({ children }: LayoutProps) {
       {/* Demo Progress Tracker - Below tour progress, inline */}
       {isDemoMode && (
         <div className="border-b border-primary/20 bg-primary/5 py-2">
-          <div className="container px-4">
+          <div className="container px-4 space-y-2">
             <DemoProgressTracker variant="inline" />
+            <DemoDataSummaryDashboard variant="compact" />
           </div>
         </div>
       )}
