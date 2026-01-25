@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { Layout } from "@/components/Layout";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
@@ -39,7 +40,7 @@ import { StartDemoTourButton } from "@/components/DemoTourGuide";
 import { useDemo } from "@/contexts/DemoContext";
 
 // Import mockup images
-import dashboardMockup from "@/assets/guide/dashboard-mockup.png";
+import commandDashboardHero from "@/assets/guide/command-dashboard-hero.png";
 import snapshotMockup from "@/assets/guide/snapshot-mockup.png";
 import siteprepMockup from "@/assets/guide/siteprep-mockup.png";
 import trainingMockup from "@/assets/guide/training-mockup.png";
@@ -48,6 +49,30 @@ import calendarMockup from "@/assets/guide/calendar-mockup.png";
 
 // Import actual screenshots
 import snapshotScreenshot from "@/assets/guide/snapshot-screenshot.png";
+
+// Animation variants
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      type: "spring" as const,
+      stiffness: 100,
+      damping: 15
+    }
+  }
+};
 
 // Color themes for sections
 const sectionColors = [
@@ -78,7 +103,7 @@ const guideSections: GuideSection[] = [
     title: "Command Dashboard",
     description: "Your central hub for monitoring compliance status, upcoming deadlines, and quick access to all tools.",
     icon: <LayoutDashboard className="h-6 w-6" />,
-    image: dashboardMockup,
+    image: commandDashboardHero,
     link: "/dashboard",
     videoId: "LZ4v_iL-MT8",
     videoTitle: "DODD Compliance Made Easy - Platform Overview",
@@ -722,14 +747,19 @@ export default function UserGuidePage() {
         </div>
 
         {/* Guide Sections */}
-        <div className="space-y-6">
+        <motion.div 
+          className="space-y-6"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
           {guideSections.map((section, index) => {
             const colorTheme = sectionColors[index % sectionColors.length];
             return (
-              <Card 
-                key={section.id} 
-                className={`overflow-hidden border-2 ${colorTheme.border} bg-gradient-to-br ${colorTheme.bg}`}
-              >
+              <motion.div key={section.id} variants={itemVariants}>
+                <Card 
+                  className={`overflow-hidden border-2 ${colorTheme.border} bg-gradient-to-br ${colorTheme.bg} transition-all duration-300 hover:shadow-lg hover:scale-[1.01]`}
+                >
                 <CardHeader 
                   className="cursor-pointer hover:bg-background/50 transition-colors"
                   onClick={() => toggleSection(section.id)}
@@ -869,9 +899,10 @@ export default function UserGuidePage() {
                 </CardContent>
               )}
             </Card>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
 
         {/* Additional Features */}
         <Card className="mt-8 border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
