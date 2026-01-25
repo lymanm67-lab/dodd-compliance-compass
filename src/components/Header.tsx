@@ -182,7 +182,7 @@ export function Header() {
 
         {/* Right Side Actions */}
         <div className="hidden lg:flex items-center gap-2">
-          {/* Demo Mode Toggle */}
+          {/* Demo Mode Toggle - Simplified */}
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -192,7 +192,7 @@ export function Header() {
                   onClick={toggleDemoMode}
                   className={cn(
                     "gap-1.5",
-                    isDemoMode && "bg-amber-500 hover:bg-amber-600 text-white"
+                    isDemoMode && "bg-emerald-600 hover:bg-emerald-700 text-white"
                   )}
                 >
                   <FlaskConical className="h-4 w-4" />
@@ -203,8 +203,8 @@ export function Header() {
                 <p className="font-medium">{isDemoMode ? "Demo Mode Active" : "Enable Demo Mode"}</p>
                 <p className="text-xs text-muted-foreground mt-1">
                   {isDemoMode 
-                    ? "Click to disable sample data. Use the Guided Tour (? button) to learn features." 
-                    : "Fills the app with sample data for exploration. Use Guided Tour to learn how features work."}
+                    ? "Sample data loaded. Use the banner controls above for tour & refresh." 
+                    : "Load sample data to explore features without affecting your real data."}
                 </p>
               </TooltipContent>
             </Tooltip>
@@ -268,7 +268,7 @@ export function Header() {
             size="icon"
             onClick={toggleDemoMode}
             className={cn(
-              isDemoMode && "bg-amber-500 hover:bg-amber-600 text-white"
+              isDemoMode && "bg-emerald-600 hover:bg-emerald-700 text-white"
             )}
           >
             <FlaskConical className="h-4 w-4" />

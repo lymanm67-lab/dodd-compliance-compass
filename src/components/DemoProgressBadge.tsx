@@ -64,8 +64,8 @@ export function DemoProgressBadge({ className, variant = "compact" }: DemoProgre
 
   if (variant === "detailed") {
     return (
-      <div className={cn("flex items-center gap-3 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/20", className)}>
-        <FlaskConical className="h-4 w-4 text-amber-600" />
+      <div className={cn("flex items-center gap-3 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20", className)}>
+        <FlaskConical className="h-4 w-4 text-emerald-600" />
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between text-xs mb-1">
             <span className="font-medium">Demo Progress</span>
@@ -94,17 +94,17 @@ export function DemoProgressBadge({ className, variant = "compact" }: DemoProgre
           <Badge
             variant="outline"
             className={cn(
-              "gap-1.5 cursor-default transition-all border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+              "gap-1.5 cursor-default transition-all border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
               animate && "scale-110",
               className
             )}
           >
             <FlaskConical className="h-3 w-3" />
             <span className="font-medium">{featuresVisited}</span>
-            <span className="text-amber-600/70 dark:text-amber-500/70">/</span>
-            <span className="text-amber-600/70 dark:text-amber-500/70">{totalFeatures}</span>
+            <span className="text-emerald-600/70 dark:text-emerald-400/70">/</span>
+            <span className="text-emerald-600/70 dark:text-emerald-400/70">{totalFeatures}</span>
             {progressPercent === 100 && (
-              <Sparkles className="h-3 w-3 ml-0.5 text-amber-500" />
+              <Sparkles className="h-3 w-3 ml-0.5 text-emerald-500" />
             )}
           </Badge>
         </TooltipTrigger>
