@@ -38,10 +38,16 @@ import {
   Building2,
   ArrowRight,
   Edit,
-  MessageSquare
+  MessageSquare,
+  Bell,
+  Settings
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
+import { YouthReferralNotificationSettings } from "./YouthReferralNotificationSettings";
+import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface Referral {
   id: string;
@@ -197,6 +203,9 @@ const OHIO_COUNTIES = [
 ];
 
 export function YouthReferralTracker() {
+  const { user } = useAuth();
+  const { isDemoMode } = useDemo();
+  const [activeTab, setActiveTab] = useState("referrals");
   const [referrals, setReferrals] = useState<Referral[]>(DEMO_REFERRALS);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState<string>("all");
@@ -296,16 +305,29 @@ export function YouthReferralTracker() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h3 className="text-xl font-semibold flex items-center gap-2">
-            <Users className="h-5 w-5 text-primary" />
-            Youth Referral Tracker
-          </h3>
-          <p className="text-sm text-muted-foreground">
-            Manage referrals from County Boards, PCSAs, and community partners
-          </p>
+        <div className="flex items-center gap-3">
+          <div>
+            <h3 className="text-xl font-semibold flex items-center gap-2">
+              <Users className="h-5 w-5 text-primary" />
+              Youth Referral Tracker
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              Manage referrals from County Boards, PCSAs, and community partners
+            </p>
+          </div>
+          {isDemoMode && <DemoDataBadge />}
         </div>
-        <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+        <div className="flex items-center gap-2">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={() => setActiveTab("settings")}
+            className="gap-1"
+          >
+            <Bell className="h-4 w-4" />
+            Notifications
+          </Button>
+          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="h-4 w-4" />
@@ -473,6 +495,7 @@ export function YouthReferralTracker() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       {/* Stats */}

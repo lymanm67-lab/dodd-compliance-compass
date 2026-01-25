@@ -107,3 +107,6 @@ verify_jwt = false
 
 [functions.weekly-compliance-digest]
 verify_jwt = false
+
+[functions.youth-referral-notification]
+verify_jwt = false
