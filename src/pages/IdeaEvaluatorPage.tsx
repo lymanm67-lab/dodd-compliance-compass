@@ -597,10 +597,15 @@ export default function IdeaEvaluatorPage() {
         };
       }
       
-      toast.success("PDF ready for printing");
+      toast.success("📥 PDF ready for download!", {
+        description: "Use your browser's print dialog to save as PDF or print directly.",
+        duration: 5000,
+      });
     } catch (error) {
       console.error("Error generating PDF:", error);
-      toast.error("Failed to generate PDF");
+      toast.error("Failed to generate PDF", {
+        description: "Please try again or contact support if the issue persists.",
+      });
     } finally {
       setGeneratingPDF(false);
     }
@@ -666,6 +671,57 @@ export default function IdeaEvaluatorPage() {
                   For DODD agency owners, DOOs, HR leads, and QIDPs
                 </p>
               </div>
+
+              {/* TTS Instructions Card */}
+              <Card className="mb-8 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="p-2 rounded-full bg-primary/10">
+                        <Brain className="h-5 w-5 text-primary" />
+                      </div>
+                      <CardTitle className="text-lg">How It Works</CardTitle>
+                    </div>
+                    <TextToSpeech 
+                      text="Welcome to the Compliance Compass Idea Checker. This tool helps you evaluate new agency initiatives before you commit resources. Here's how it works: Step 1, select what type of change you're considering, whether it's a new service, expanding to a new county, changing your staffing model, or responding to a citation. Step 2, answer guided questions about your situation including staff count, individuals affected, citation history, and policy readiness. Step 3, receive your AI-powered evaluation with scores across five dimensions: Compliance Risk, Operational Capacity, Financial Reality, Documentation Load, and Leadership Impact. You'll get a traffic light rating of green, yellow, or red, plus specific action items. For example, if you're thinking about adding Adult Day Services, you might describe it like this: We want to start offering Adult Day Services in Franklin County. We've had requests from 3 families and think there's demand. We have 2 staff members with relevant experience but no current Adult Day license. This gives our AI the context needed to provide accurate guidance."
+                      variant="button"
+                      label="Listen to Instructions"
+                    />
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">1</div>
+                      <div>
+                        <p className="font-medium text-sm">Select Your Change</p>
+                        <p className="text-xs text-muted-foreground">New service, expansion, staffing, or citation response</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">2</div>
+                      <div>
+                        <p className="font-medium text-sm">Answer Questions</p>
+                        <p className="text-xs text-muted-foreground">Staff, individuals, citations, policies, timeline</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">3</div>
+                      <div>
+                        <p className="font-medium text-sm">Get AI Evaluation</p>
+                        <p className="text-xs text-muted-foreground">5 dimension scores + action items</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-4 rounded-lg bg-muted/50 border border-border/50">
+                    <p className="text-sm font-medium text-foreground mb-2">💡 Example Description:</p>
+                    <p className="text-sm text-muted-foreground italic">
+                      "We want to start offering Adult Day Services in Franklin County. We've had requests from 3 families and think there's demand. We have 2 staff members with relevant experience but no current Adult Day license."
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
 
               {/* Progress */}
               <div className="mb-8">
