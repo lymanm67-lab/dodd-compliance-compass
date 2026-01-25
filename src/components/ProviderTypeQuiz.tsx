@@ -265,11 +265,27 @@ export function ProviderTypeQuiz() {
               <RotateCcw className="h-4 w-4" />
               Retake Quiz
             </Button>
-            <Button asChild className="flex-1 gap-2">
-              <a href="#provider-types">
-                Learn More
-                <ArrowRight className="h-4 w-4" />
-              </a>
+            <Button 
+              onClick={() => {
+                const providerId = results[0].provider === "groupHome" ? "group-home" : 
+                                   results[0].provider === "afl" ? "afl" :
+                                   results[0].provider === "icf" ? "icf" :
+                                   results[0].provider === "independent" ? "independent-provider" :
+                                   results[0].provider === "agency" ? "agency-provider" : "group-home";
+                const element = document.getElementById(providerId);
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  // Trigger accordion expansion by clicking on it
+                  const trigger = element.querySelector('[data-state]');
+                  if (trigger && (trigger as HTMLElement).getAttribute('data-state') === 'closed') {
+                    (trigger as HTMLElement).click();
+                  }
+                }
+              }}
+              className="flex-1 gap-2"
+            >
+              Learn More
+              <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
         </CardContent>

@@ -19,7 +19,11 @@ import {
   Building,
   Lightbulb,
   Briefcase,
-  Wallet
+  Wallet,
+  LayoutDashboard,
+  Scale,
+  Bell,
+  ClipboardList
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { YouthProviderScenarios } from "./YouthProviderScenarios";
@@ -27,6 +31,11 @@ import { YouthFundingScraper } from "./YouthFundingScraper";
 import { YouthFundingEmailSignup } from "./YouthFundingEmailSignup";
 import { YouthRevenueCalculator } from "./YouthRevenueCalculator";
 import { FinancialServicesProvider } from "./FinancialServicesProvider";
+import { YouthProviderDashboard } from "./YouthProviderDashboard";
+import { YouthComparisonTool } from "./YouthComparisonTool";
+import { YouthFundingNotifications } from "./YouthFundingNotifications";
+import { ProviderOnboardingChecklist } from "./ProviderOnboardingChecklist";
+import { ProviderContractGenerator } from "./ProviderContractGenerator";
 
 const YOUTH_PROGRAMS = [
   {
@@ -286,16 +295,44 @@ export function YouthHousingProviders() {
         ))}
       </div>
 
-      <Tabs defaultValue="programs" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-7">
+      <Tabs defaultValue="dashboard" className="space-y-6">
+        <TabsList className="flex flex-wrap gap-1 h-auto p-1">
+          <TabsTrigger value="dashboard" className="gap-1"><LayoutDashboard className="h-3 w-3" />Dashboard</TabsTrigger>
           <TabsTrigger value="programs">Programs</TabsTrigger>
-          <TabsTrigger value="become-provider">Become a Provider</TabsTrigger>
+          <TabsTrigger value="comparison" className="gap-1"><Scale className="h-3 w-3" />Compare</TabsTrigger>
+          <TabsTrigger value="checklist" className="gap-1"><ClipboardList className="h-3 w-3" />Checklist</TabsTrigger>
+          <TabsTrigger value="contracts">Contracts</TabsTrigger>
           <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
           <TabsTrigger value="calculator">Calculator</TabsTrigger>
-          <TabsTrigger value="financial">Financial Services</TabsTrigger>
-          <TabsTrigger value="costs">Startup Costs</TabsTrigger>
+          <TabsTrigger value="financial">Financial</TabsTrigger>
+          <TabsTrigger value="alerts" className="gap-1"><Bell className="h-3 w-3" />Alerts</TabsTrigger>
           <TabsTrigger value="resources">Resources</TabsTrigger>
         </TabsList>
+
+        {/* Dashboard Tab */}
+        <TabsContent value="dashboard" className="space-y-6">
+          <YouthProviderDashboard />
+        </TabsContent>
+
+        {/* Comparison Tab */}
+        <TabsContent value="comparison" className="space-y-6">
+          <YouthComparisonTool />
+        </TabsContent>
+
+        {/* Checklist Tab */}
+        <TabsContent value="checklist" className="space-y-6">
+          <ProviderOnboardingChecklist />
+        </TabsContent>
+
+        {/* Contracts Tab */}
+        <TabsContent value="contracts" className="space-y-6">
+          <ProviderContractGenerator />
+        </TabsContent>
+
+        {/* Alerts Tab */}
+        <TabsContent value="alerts" className="space-y-6">
+          <YouthFundingNotifications />
+        </TabsContent>
 
         {/* Programs Tab */}
         <TabsContent value="programs" className="space-y-6">
