@@ -501,6 +501,17 @@ export default function CertificationTrackerPage() {
             className="mb-6"
           />
           
+          {/* Back Button */}
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={() => navigate(-1)}
+            className="mb-4 text-muted-foreground hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4 mr-1" />
+            Back
+          </Button>
+
           {/* Page Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between mb-8">
             <div>
