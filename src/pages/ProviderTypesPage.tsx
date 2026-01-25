@@ -29,7 +29,12 @@ import {
   CreditCard,
   Building,
   UserCheck,
-  Scale
+  Scale,
+  AlertTriangle,
+  BookOpen,
+  Target,
+  Info,
+  Table
 } from "lucide-react";
 
 // Provider Types Data
@@ -405,6 +410,126 @@ const providerComparison = [
   { feature: "Scalability", groupHome: "Moderate", icf: "Limited", afl: "Limited", independent: "Limited", agency: "High" },
 ];
 
+// Detailed Funding Types Data
+const fundingTypesData = [
+  {
+    fundingType: "HCBS Waivers (IO, Level One, SELF)",
+    whoPays: "Medicaid",
+    whatItCovers: "Residential habilitation, supported living, personal care, transportation",
+    whoAdministers: "Ohio Department of Developmental Disabilities via County Boards",
+    commonUse: "Primary funding for group homes",
+    color: "bg-primary/10 border-primary/30"
+  },
+  {
+    fundingType: "County Board Levy Funds",
+    whoPays: "Local tax levies",
+    whatItCovers: "Gap services, bridge funding, crisis support",
+    whoAdministers: "County Board of DD",
+    commonUse: "Supplemental support",
+    color: "bg-amber-500/10 border-amber-500/30"
+  },
+  {
+    fundingType: "Medicaid State Plan Services",
+    whoPays: "Medicaid",
+    whatItCovers: "Nursing, therapies, behavioral health",
+    whoAdministers: "Ohio Medicaid",
+    commonUse: "Add-on clinical services",
+    color: "bg-blue-500/10 border-blue-500/30"
+  },
+  {
+    fundingType: "SSI or SSDI (Room and Board)",
+    whoPays: "Individual",
+    whatItCovers: "Housing, food, utilities",
+    whoAdministers: "Social Security Administration",
+    commonUse: "Required for residential settings",
+    color: "bg-purple-500/10 border-purple-500/30"
+  },
+  {
+    fundingType: "Private Pay",
+    whoPays: "Individual or family",
+    whatItCovers: "Services not waiver funded",
+    whoAdministers: "Provider",
+    commonUse: "Limited or transitional use",
+    color: "bg-slate-500/10 border-slate-500/30"
+  },
+  {
+    fundingType: "ICF IID Funding",
+    whoPays: "Medicaid",
+    whatItCovers: "Facility-based residential care",
+    whoAdministers: "Ohio Medicaid",
+    commonUse: "Institutional model",
+    color: "bg-orange-500/10 border-orange-500/30"
+  },
+  {
+    fundingType: "Grants or Donations",
+    whoPays: "Foundations or donors",
+    whatItCovers: "Training, upgrades, special projects",
+    whoAdministers: "Grantor",
+    commonUse: "Supplemental only",
+    color: "bg-green-500/10 border-green-500/30"
+  },
+  {
+    fundingType: "Managed Care (Buckeye, etc.)",
+    whoPays: "Medicaid",
+    whatItCovers: "Behavioral health or medical services",
+    whoAdministers: "Managed Care Organization",
+    commonUse: "Non-waiver services only",
+    color: "bg-red-500/10 border-red-500/30"
+  }
+];
+
+// Audit Risk Data
+const auditRiskData = [
+  {
+    fundingType: "HCBS Waivers",
+    highRiskAreas: "Service delivery vs ISP alignment, billing accuracy",
+    commonFindings: "Billing without documentation, services not in ISP",
+    riskLevel: "high"
+  },
+  {
+    fundingType: "County Board Levy Funds",
+    highRiskAreas: "Justification and authorization",
+    commonFindings: "Using levy funds without clear purpose",
+    riskLevel: "medium"
+  },
+  {
+    fundingType: "Medicaid State Plan",
+    highRiskAreas: "Credentialing and scope",
+    commonFindings: "Billing outside provider scope",
+    riskLevel: "high"
+  },
+  {
+    fundingType: "SSI or SSDI",
+    highRiskAreas: "Room and board separation",
+    commonFindings: "Mixing service costs with housing costs",
+    riskLevel: "medium"
+  },
+  {
+    fundingType: "Private Pay",
+    highRiskAreas: "Duplication of services",
+    commonFindings: "Charging privately for waiver services",
+    riskLevel: "high"
+  },
+  {
+    fundingType: "ICF IID",
+    highRiskAreas: "Medical oversight",
+    commonFindings: "Missing required clinical documentation",
+    riskLevel: "high"
+  },
+  {
+    fundingType: "Grants",
+    highRiskAreas: "Restricted use",
+    commonFindings: "Using funds outside grant purpose",
+    riskLevel: "medium"
+  },
+  {
+    fundingType: "Managed Care",
+    highRiskAreas: "Authorization and coordination",
+    commonFindings: "Billing without prior authorization",
+    riskLevel: "high"
+  }
+];
+
 export default function ProviderTypesPage() {
   return (
     <Layout>
@@ -439,9 +564,10 @@ export default function ProviderTypesPage() {
         </div>
 
         <Tabs defaultValue="provider-types" className="mb-12">
-          <TabsList className="grid w-full grid-cols-3 max-w-lg mx-auto">
+          <TabsList className="grid w-full grid-cols-4 max-w-2xl mx-auto">
             <TabsTrigger value="provider-types">Provider Types</TabsTrigger>
-            <TabsTrigger value="funding">Funding Sources</TabsTrigger>
+            <TabsTrigger value="funding-details">Funding Details</TabsTrigger>
+            <TabsTrigger value="funding">MCO Sources</TabsTrigger>
             <TabsTrigger value="comparison">Comparison</TabsTrigger>
           </TabsList>
 
@@ -552,7 +678,295 @@ export default function ProviderTypesPage() {
             </div>
           </TabsContent>
 
-          {/* Funding Sources Tab */}
+          {/* Funding Details Tab - NEW */}
+          <TabsContent value="funding-details" className="mt-8">
+            <div className="space-y-8">
+              {/* Funding Types Table */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Table className="h-5 w-5 text-primary" />
+                    Ohio DD Funding Types Overview
+                  </CardTitle>
+                  <CardDescription>
+                    Understanding the different funding streams is essential for proper billing and compliance
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b bg-muted/50">
+                          <th className="text-left py-3 px-3 font-semibold">Funding Type</th>
+                          <th className="text-left py-3 px-3 font-semibold">Who Pays</th>
+                          <th className="text-left py-3 px-3 font-semibold">What It Covers</th>
+                          <th className="text-left py-3 px-3 font-semibold">Who Administers</th>
+                          <th className="text-left py-3 px-3 font-semibold">Common Provider Use</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {fundingTypesData.map((row, i) => (
+                          <tr key={i} className={`border-b last:border-0 ${row.color}`}>
+                            <td className="py-3 px-3 font-medium">{row.fundingType}</td>
+                            <td className="py-3 px-3 text-muted-foreground">{row.whoPays}</td>
+                            <td className="py-3 px-3 text-muted-foreground">{row.whatItCovers}</td>
+                            <td className="py-3 px-3 text-muted-foreground">{row.whoAdministers}</td>
+                            <td className="py-3 px-3 text-muted-foreground">{row.commonUse}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* How Rates Are Calculated */}
+              <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BookOpen className="h-5 w-5 text-primary" />
+                    How Ohio DODD Rates Are Calculated (Plain Language)
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    {/* HCBS Waiver Rates */}
+                    <div className="space-y-4">
+                      <div className="p-4 rounded-lg bg-background border">
+                        <h4 className="font-semibold flex items-center gap-2 mb-3">
+                          <Badge className="bg-primary/10 text-primary">HCBS Waiver Rates</Badge>
+                        </h4>
+                        <p className="text-sm text-muted-foreground mb-3">
+                          <strong>Rates are not negotiated by providers.</strong> They are set by:
+                        </p>
+                        <ul className="space-y-1 text-sm text-muted-foreground">
+                          <li className="flex items-start gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                            Service type (residential habilitation, supported living, etc.)
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                            Individual acuity or assessed need
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                            Staffing ratios required
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
+                            Approved rate methodology from DODD
+                          </li>
+                        </ul>
+                        <div className="mt-4 p-3 bg-amber-500/10 rounded-lg border border-amber-500/20">
+                          <p className="text-sm font-medium text-amber-700">
+                            County Boards authorize services, approve units, and pay based on approved rates. 
+                            Providers bill only what is authorized—no more, no less.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="p-4 rounded-lg bg-background border">
+                        <h4 className="font-semibold flex items-center gap-2 mb-3">
+                          <Badge className="bg-amber-500/10 text-amber-700">County Board Levy Rates</Badge>
+                        </h4>
+                        <ul className="space-y-2 text-sm text-muted-foreground">
+                          <li>• Vary by county</li>
+                          <li>• Often flat or negotiated</li>
+                          <li>• Time-limited or purpose-specific</li>
+                        </ul>
+                        <p className="mt-3 text-sm text-muted-foreground italic">
+                          Documentation must clearly show why levy funds were used instead of waiver funds.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="p-4 rounded-lg bg-background border">
+                        <h4 className="font-semibold flex items-center gap-2 mb-3">
+                          <Badge className="bg-blue-500/10 text-blue-700">Medicaid State Plan Rates</Badge>
+                        </h4>
+                        <p className="text-sm text-muted-foreground mb-2">Rates are set by:</p>
+                        <ul className="space-y-1 text-sm text-muted-foreground">
+                          <li>• Ohio Medicaid</li>
+                          <li>• Procedure codes</li>
+                          <li>• Credentialed provider type</li>
+                        </ul>
+                        <p className="mt-3 text-sm text-muted-foreground italic">
+                          These services are separate from DODD waivers and require separate enrollment.
+                        </p>
+                      </div>
+
+                      <div className="p-4 rounded-lg bg-background border">
+                        <h4 className="font-semibold flex items-center gap-2 mb-3">
+                          <Badge className="bg-purple-500/10 text-purple-700">Room and Board (SSI/SSDI)</Badge>
+                        </h4>
+                        <p className="text-sm text-muted-foreground mb-2">
+                          <strong>This is not a service rate.</strong> Key rules:
+                        </p>
+                        <ul className="space-y-1 text-sm text-muted-foreground">
+                          <li>• Medicaid does not pay room and board</li>
+                          <li>• Providers must separate housing costs from service billing</li>
+                          <li>• Charges must be consistent and documented</li>
+                        </ul>
+                      </div>
+
+                      <div className="p-4 rounded-lg bg-background border">
+                        <h4 className="font-semibold flex items-center gap-2 mb-3">
+                          <Badge className="bg-slate-500/10 text-slate-700">Private Pay Rates</Badge>
+                        </h4>
+                        <p className="text-sm text-muted-foreground mb-2">Providers set these rates, but:</p>
+                        <ul className="space-y-1 text-sm text-muted-foreground">
+                          <li>• They must be reasonable</li>
+                          <li>• They must match the service delivered</li>
+                          <li>• They must not duplicate waiver-funded services</li>
+                        </ul>
+                      </div>
+
+                      <div className="p-4 rounded-lg bg-background border">
+                        <h4 className="font-semibold flex items-center gap-2 mb-3">
+                          <Badge className="bg-orange-500/10 text-orange-700">ICF IID Rates</Badge>
+                        </h4>
+                        <p className="text-sm text-muted-foreground">
+                          Higher rates, more regulated, tied to facility costs and medical oversight. 
+                          Most Ohio providers operate under HCBS instead.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Audit Risk Areas */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <AlertTriangle className="h-5 w-5 text-amber-500" />
+                    Mapping Funding Types to Audit Risk Areas
+                  </CardTitle>
+                  <CardDescription>
+                    Know where auditors focus based on your funding sources
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b bg-muted/50">
+                          <th className="text-left py-3 px-3 font-semibold">Funding Type</th>
+                          <th className="text-left py-3 px-3 font-semibold">High Risk Audit Areas</th>
+                          <th className="text-left py-3 px-3 font-semibold">Common Findings</th>
+                          <th className="text-center py-3 px-3 font-semibold">Risk Level</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {auditRiskData.map((row, i) => (
+                          <tr key={i} className="border-b last:border-0">
+                            <td className="py-3 px-3 font-medium">{row.fundingType}</td>
+                            <td className="py-3 px-3 text-muted-foreground">{row.highRiskAreas}</td>
+                            <td className="py-3 px-3 text-muted-foreground">{row.commonFindings}</td>
+                            <td className="py-3 px-3 text-center">
+                              <Badge className={
+                                row.riskLevel === "high" 
+                                  ? "bg-[hsl(var(--traffic-red))]/10 text-[hsl(var(--traffic-red))] border-[hsl(var(--traffic-red))]/30"
+                                  : "bg-amber-500/10 text-amber-600 border-amber-500/30"
+                              }>
+                                {row.riskLevel === "high" ? "High" : "Medium"}
+                              </Badge>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  
+                  <div className="mt-6 p-4 bg-[hsl(var(--traffic-red))]/5 rounded-lg border border-[hsl(var(--traffic-red))]/20">
+                    <p className="text-sm font-semibold text-[hsl(var(--traffic-red))] flex items-center gap-2">
+                      <AlertTriangle className="h-4 w-4" />
+                      Key Provider Reminder
+                    </p>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Audits do not fail because of funding complexity. 
+                      <strong> They fail because funding, documentation, and service delivery do not align.</strong>
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Buckeye Clarification */}
+              <Card className="border-red-500/30 bg-red-500/5">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Info className="h-5 w-5 text-red-600" />
+                    What About Buckeye Funding?
+                  </CardTitle>
+                  <CardDescription className="text-red-700 font-medium">
+                    Important clarification for providers
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="bg-white/50 rounded-lg p-4 mb-6 border">
+                    <p className="text-lg font-semibold text-center text-red-700">
+                      Buckeye Community Health Plan does NOT fund DODD waiver services.
+                    </p>
+                    <p className="text-center text-muted-foreground mt-2">
+                      Buckeye is a Managed Care Organization (MCO).
+                    </p>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="p-4 rounded-lg bg-[hsl(var(--traffic-green))]/5 border border-[hsl(var(--traffic-green))]/20">
+                      <h4 className="font-semibold text-[hsl(var(--traffic-green))] mb-3 flex items-center gap-2">
+                        <CheckCircle2 className="h-4 w-4" />
+                        Buckeye MAY Fund
+                      </h4>
+                      <ul className="space-y-2 text-sm text-muted-foreground">
+                        <li>• Behavioral health services</li>
+                        <li>• Physical health services</li>
+                        <li>• Nursing or therapy services</li>
+                        <li>• Services billed under Ohio Medicaid State Plan</li>
+                      </ul>
+                    </div>
+
+                    <div className="p-4 rounded-lg bg-[hsl(var(--traffic-red))]/5 border border-[hsl(var(--traffic-red))]/20">
+                      <h4 className="font-semibold text-[hsl(var(--traffic-red))] mb-3 flex items-center gap-2">
+                        <AlertCircle className="h-4 w-4" />
+                        Buckeye Does NOT Fund
+                      </h4>
+                      <ul className="space-y-2 text-sm text-muted-foreground">
+                        <li>• Residential habilitation</li>
+                        <li>• Supported living</li>
+                        <li>• DODD waiver services</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 p-4 bg-amber-500/10 rounded-lg border border-amber-500/20">
+                    <h4 className="font-semibold text-amber-700 mb-2 flex items-center gap-2">
+                      <AlertTriangle className="h-4 w-4" />
+                      Audit Risk With Buckeye
+                    </h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Risk happens when:
+                    </p>
+                    <ul className="space-y-1 text-sm text-muted-foreground mb-4">
+                      <li>• Providers confuse waiver billing with MCO billing</li>
+                      <li>• Services are billed to Buckeye without proper authorization</li>
+                      <li>• Services overlap with DODD-funded supports</li>
+                    </ul>
+                    <div className="p-3 bg-[hsl(var(--traffic-green))]/10 rounded border border-[hsl(var(--traffic-green))]/20">
+                      <p className="text-sm font-medium text-[hsl(var(--traffic-green))]">
+                        <Target className="h-4 w-4 inline mr-2" />
+                        Best Practice: Treat Buckeye services as separate clinical services. 
+                        Maintain separate documentation and billing streams.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          {/* Funding Sources Tab (MCOs) */}
           <TabsContent value="funding" className="mt-8">
             <div className="mb-8">
               <Card className="bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
@@ -564,6 +978,9 @@ export default function ProviderTypesPage() {
                   <CardDescription>
                     Understanding how to work with Ohio's MCOs is essential for provider success. 
                     These organizations manage Medicaid benefits and process claims for DD services.
+                    <strong className="block mt-2 text-amber-600">
+                      Note: MCOs like Buckeye do NOT fund DODD waiver services—see "Funding Details" tab for clarification.
+                    </strong>
                   </CardDescription>
                 </CardHeader>
               </Card>
