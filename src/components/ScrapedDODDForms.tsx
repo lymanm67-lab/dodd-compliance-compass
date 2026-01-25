@@ -24,11 +24,13 @@ import {
   Eye,
   ChevronDown,
   CheckCircle2,
-  Lightbulb
+  Lightbulb,
+  FileDown
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { FormExamplesPDFExport } from "@/components/FormExamplesPDFExport";
 
 interface ScrapedForm {
   id: string;
@@ -617,6 +619,7 @@ export function ScrapedDODDForms() {
               <Badge variant="secondary" className="bg-destructive/10 text-destructive">
                 {criticalCount} Critical
               </Badge>
+              <FormExamplesPDFExport examples={categoryExamples} />
               <Button 
                 onClick={handleSync} 
                 disabled={syncing}
@@ -705,7 +708,7 @@ export function ScrapedDODDForms() {
           </CardContent>
         </Card>
       ) : (
-        <Accordion type="multiple" defaultValue={Object.keys(groupedForms)} className="space-y-4">
+        <Accordion type="multiple" defaultValue={[]} className="space-y-4">
           {Object.entries(groupedForms).map(([category, categoryForms]) => {
             const Icon = categoryIcons[category] || FileText;
             const colorClass = categoryColors[category] || categoryColors.General;

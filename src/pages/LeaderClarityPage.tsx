@@ -25,6 +25,8 @@ import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { LeadershipAnalyticsCharts } from "@/components/LeadershipAnalyticsCharts";
 import { JournalPDFExportLeader } from "@/components/JournalPDFExportLeader";
+import { SelfCareStreakCalendar } from "@/components/SelfCareStreakCalendar";
+import { MonthlyGoalTracker, MonthlyGoal } from "@/components/MonthlyGoalTracker";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
 import fdcLogo from "@/assets/fdc-logo.png";
 import {
