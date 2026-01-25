@@ -40,7 +40,7 @@ const eventHighlights = [
   { icon: Users, value: "100%", label: "Attendee Satisfaction" },
   { icon: Star, value: "4.8/5", label: "Average Rating" },
   { icon: ThumbsUp, value: "98%", label: "Would Return" },
-  { icon: TrendingUp, value: "10+", label: "Survey Responses" },
+  { icon: TrendingUp, value: "100+", label: "Survey Responses" },
 ];
 
 const containerVariants = {
@@ -80,10 +80,10 @@ export function SurveyResultsSection() {
             EVENT FEEDBACK
           </div>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-            JumpStart Your Day Event Results
+            2024-2025 Survey Results
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Real feedback from our March 2024 "JumpStart Your Day" Breakfast Meet & Greet event
+            Real feedback from 100+ survey responses across our compliance events
           </p>
         </motion.div>
 
@@ -98,7 +98,7 @@ export function SurveyResultsSection() {
           <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-accent/10 border border-accent/20">
             <Calendar className="h-5 w-5 text-accent" />
             <span className="text-sm font-medium text-foreground">
-              March 14, 2024 • Breakfast Meet & Greet
+              2024-2025 Results • 100+ Survey Responses
             </span>
           </div>
         </motion.div>
