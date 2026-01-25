@@ -15,6 +15,7 @@ import { HelpCircle, ChevronDown, ChevronUp, Search, X, Send, MessageSquarePlus,
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { z } from "zod";
+import { supabase } from "@/integrations/supabase/client";
 
 type FAQCategory = "all" | "assessments" | "citations" | "training" | "documentation" | "general";
 
@@ -151,9 +152,17 @@ export function FAQSection() {
 
     setIsSubmitting(true);
 
-    // Simulate submission (in production, this would call an API)
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      const { error } = await supabase
+        .from('faq_submissions')
+        .insert({
+          name: result.data.name,
+          email: result.data.email,
+          category: result.data.category,
+          question: result.data.question,
+        });
+
+      if (error) throw error;
       
       setSubmitSuccess(true);
       toast.success("Question submitted! We'll review it and may add it to our FAQ.");
@@ -164,7 +173,8 @@ export function FAQSection() {
         setShowSubmitForm(false);
         setSubmitSuccess(false);
       }, 2000);
-    } catch {
+    } catch (error) {
+      console.error('FAQ submission error:', error);
       toast.error("Failed to submit question. Please try again.");
     } finally {
       setIsSubmitting(false);

@@ -13,6 +13,7 @@ import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ProductSchema } from "@/components/seo/StructuredData";
 import { HomeTTSInstructions } from "@/components/HomeTTSInstructions";
+import { WelcomeModal } from "@/components/WelcomeModal";
 import { 
   Shield, 
   CheckCircle2, 
@@ -88,6 +89,9 @@ export default function Index() {
       />
       <FAQSchema faqs={homeFaqs} />
       <Header />
+      
+      {/* Welcome Modal for new users */}
+      <WelcomeModal />
       
       {/* Demo Mode TTS Instructions with autoplay */}
       <HomeTTSInstructions autoPlay={true} />
