@@ -1,10 +1,13 @@
+import { useState } from "react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { HelpCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const faqs = [
   {
@@ -41,7 +44,14 @@ const faqs = [
   }
 ];
 
+const INITIAL_VISIBLE_COUNT = 3;
+
 export function FAQSection() {
+  const [showAll, setShowAll] = useState(false);
+  
+  const visibleFaqs = showAll ? faqs : faqs.slice(0, INITIAL_VISIBLE_COUNT);
+  const hiddenCount = faqs.length - INITIAL_VISIBLE_COUNT;
+
   return (
     <section className="py-16 md:py-24 bg-secondary">
       <div className="container px-4">
@@ -60,21 +70,58 @@ export function FAQSection() {
 
         <div className="max-w-3xl mx-auto">
           <Accordion type="single" collapsible className="space-y-4">
-            {faqs.map((faq, index) => (
-              <AccordionItem 
-                key={index} 
-                value={`item-${index}`}
-                className="bg-card border border-border rounded-lg px-6 data-[state=open]:shadow-md transition-shadow"
-              >
-                <AccordionTrigger className="text-left font-semibold text-foreground hover:no-underline py-5">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-5">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
+            <AnimatePresence mode="sync">
+              {visibleFaqs.map((faq, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2, delay: index >= INITIAL_VISIBLE_COUNT ? (index - INITIAL_VISIBLE_COUNT) * 0.05 : 0 }}
+                >
+                  <AccordionItem 
+                    value={`item-${index}`}
+                    className="bg-card border border-border rounded-lg px-6 data-[state=open]:shadow-md transition-shadow"
+                  >
+                    <AccordionTrigger className="text-left font-semibold text-foreground hover:no-underline py-5">
+                      {faq.question}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground pb-5">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </Accordion>
+
+          {/* See More / See Less Button */}
+          {hiddenCount > 0 && (
+            <motion.div 
+              className="flex justify-center mt-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+            >
+              <Button
+                variant="outline"
+                onClick={() => setShowAll(!showAll)}
+                className="gap-2 border-border/50 hover:bg-primary hover:text-primary-foreground transition-colors"
+              >
+                {showAll ? (
+                  <>
+                    <ChevronUp className="w-4 h-4" />
+                    See Less
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-4 h-4" />
+                    See More ({hiddenCount} more questions)
+                  </>
+                )}
+              </Button>
+            </motion.div>
+          )}
         </div>
       </div>
     </section>
