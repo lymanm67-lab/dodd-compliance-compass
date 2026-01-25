@@ -52,6 +52,20 @@ interface DemoData {
     status: string;
     target_date: string;
   }[];
+  documents: {
+    id: string;
+    title: string;
+    category: string;
+    file_name: string;
+    created_at: string;
+  }[];
+  ideaEvaluations: {
+    id: string;
+    idea_name: string;
+    idea_category: string;
+    status: string;
+    created_at: string;
+  }[];
 }
 
 interface DemoContextType {
@@ -718,6 +732,20 @@ const demoData: DemoData = {
     { id: "poc-1", title: "Documentation Gap - ISP Goals", citation_type: "documentation", status: "in_progress", target_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
     { id: "poc-2", title: "Training Record Missing", citation_type: "training", status: "completed", target_date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
     { id: "poc-3", title: "Medication Count Discrepancy", citation_type: "health_safety", status: "pending", target_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  ],
+  documents: [
+    { id: "doc-1", title: "Employee Handbook 2024", category: "policies", file_name: "employee-handbook-2024.pdf", created_at: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString() },
+    { id: "doc-2", title: "ISP Documentation Guide", category: "training", file_name: "isp-documentation-guide.pdf", created_at: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString() },
+    { id: "doc-3", title: "Medication Administration Policy", category: "policies", file_name: "med-admin-policy.pdf", created_at: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString() },
+    { id: "doc-4", title: "Emergency Procedures Manual", category: "safety", file_name: "emergency-procedures.pdf", created_at: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString() },
+    { id: "doc-5", title: "Rights Training Materials", category: "training", file_name: "rights-training.pdf", created_at: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString() },
+    { id: "doc-6", title: "Incident Reporting Form Template", category: "forms", file_name: "incident-report-template.docx", created_at: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString() },
+  ],
+  ideaEvaluations: [
+    { id: "idea-1", idea_name: "Community Employment Program", idea_category: "employment", status: "green", created_at: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString() },
+    { id: "idea-2", idea_name: "Transportation Service Expansion", idea_category: "non-medical-transportation", status: "yellow", created_at: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString() },
+    { id: "idea-3", idea_name: "Respite Care Weekend Program", idea_category: "respite", status: "green", created_at: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString() },
+    { id: "idea-4", idea_name: "Technology Skills Training", idea_category: "vocational-habilitation", status: "yellow", created_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString() },
   ],
 };
 
