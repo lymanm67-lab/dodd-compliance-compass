@@ -75,14 +75,18 @@ serve(async (req) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: "google/gemini-3-flash-preview",
         messages: [
+          {
+            role: "system",
+            content: "You are an expert speech-to-text transcriber specializing in healthcare, disability services, DODD compliance, and business terminology. Listen extremely carefully and transcribe with maximum accuracy."
+          },
           {
             role: "user",
             content: [
               {
                 type: "text",
-                text: "You are an expert speech-to-text transcriber. Listen carefully to this audio recording and transcribe it with 100% accuracy. Focus on getting every word exactly right. If you're unsure about a word, make your best guess based on context. Return ONLY the transcribed text with no additional commentary, formatting, or punctuation beyond what's spoken."
+                text: "Transcribe this audio recording exactly as spoken. Focus on accuracy - every word matters. The speaker may be discussing: business ideas, healthcare services, disability support, compliance topics, or general descriptions. Return ONLY the spoken words with no added commentary."
               },
               {
                 type: "input_audio",
