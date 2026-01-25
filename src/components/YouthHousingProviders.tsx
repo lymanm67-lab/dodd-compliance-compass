@@ -43,6 +43,7 @@ import { YouthSuccessStories } from "./YouthSuccessStories";
 import { YouthEligibilityChecker } from "./YouthEligibilityChecker";
 import { YouthHousingCountyMap } from "./YouthHousingCountyMap";
 import { YouthReferralTracker } from "./YouthReferralTracker";
+import { YouthOutcomesTracker } from "./YouthOutcomesTracker";
 
 const YOUTH_PROGRAMS = [
   {
@@ -307,6 +308,7 @@ export function YouthHousingProviders() {
           <TabsTrigger value="dashboard" className="gap-1"><LayoutDashboard className="h-3 w-3" />Dashboard</TabsTrigger>
           <TabsTrigger value="map" className="gap-1"><MapPin className="h-3 w-3" />Map</TabsTrigger>
           <TabsTrigger value="referrals" className="gap-1"><UserPlus className="h-3 w-3" />Referrals</TabsTrigger>
+          <TabsTrigger value="outcomes" className="gap-1"><Target className="h-3 w-3" />Outcomes</TabsTrigger>
           <TabsTrigger value="eligibility" className="gap-1"><Target className="h-3 w-3" />Eligibility</TabsTrigger>
           <TabsTrigger value="programs">Programs</TabsTrigger>
           <TabsTrigger value="comparison" className="gap-1"><Scale className="h-3 w-3" />Compare</TabsTrigger>
@@ -332,6 +334,11 @@ export function YouthHousingProviders() {
         {/* Referrals Tab */}
         <TabsContent value="referrals" className="space-y-6">
           <YouthReferralTracker />
+        </TabsContent>
+
+        {/* Outcomes Tab */}
+        <TabsContent value="outcomes" className="space-y-6">
+          <YouthOutcomesTracker />
         </TabsContent>
 
         {/* Eligibility Checker Tab */}

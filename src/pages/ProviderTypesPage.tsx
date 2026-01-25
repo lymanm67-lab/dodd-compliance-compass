@@ -585,22 +585,41 @@ export default function ProviderTypesPage() {
           </div>
         </div>
 
-        {/* Quick Navigation */}
+        {/* Quick Navigation - Provider Type Cards with Colors */}
         <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-12">
-          {providerTypes.map((type) => (
-            <a 
-              key={type.id}
-              href={`#${type.id}`}
-              className={`flex flex-col items-center p-4 rounded-xl border ${type.borderColor} ${type.bgColor} hover:shadow-lg transition-all group`}
-            >
-              <type.icon className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" style={{ color: type.color }} />
-              <span className="text-sm font-medium text-center">{type.name}</span>
-            </a>
-          ))}
+          {providerTypes.map((type, index) => {
+            const colorClasses = [
+              "border-[hsl(221,83%,53%)]/40 bg-[hsl(221,83%,53%)]/10 hover:bg-[hsl(221,83%,53%)]/20",
+              "border-[hsl(142,71%,45%)]/40 bg-[hsl(142,71%,45%)]/10 hover:bg-[hsl(142,71%,45%)]/20",
+              "border-[hsl(24,95%,53%)]/40 bg-[hsl(24,95%,53%)]/10 hover:bg-[hsl(24,95%,53%)]/20",
+              "border-[hsl(280,65%,60%)]/40 bg-[hsl(280,65%,60%)]/10 hover:bg-[hsl(280,65%,60%)]/20",
+              "border-[hsl(340,75%,55%)]/40 bg-[hsl(340,75%,55%)]/10 hover:bg-[hsl(340,75%,55%)]/20"
+            ];
+            const iconColors = [
+              "hsl(221,83%,53%)",
+              "hsl(142,71%,45%)",
+              "hsl(24,95%,53%)",
+              "hsl(280,65%,60%)",
+              "hsl(340,75%,55%)"
+            ];
+            return (
+              <a 
+                key={type.id}
+                href={`#${type.id}`}
+                className={`flex flex-col items-center p-4 rounded-xl border-2 ${colorClasses[index % 5]} hover:shadow-lg hover:scale-105 transition-all group`}
+              >
+                <type.icon 
+                  className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" 
+                  style={{ color: iconColors[index % 5] }} 
+                />
+                <span className="text-sm font-medium text-center">{type.name}</span>
+              </a>
+            );
+          })}
           {/* Youth Housing Quick Nav */}
           <button 
             type="button"
-            className="flex flex-col items-center p-4 rounded-xl border border-heart/30 bg-heart/10 hover:shadow-lg transition-all group cursor-pointer"
+            className="flex flex-col items-center p-4 rounded-xl border-2 border-[hsl(340,82%,52%)]/40 bg-[hsl(340,82%,52%)]/10 hover:bg-[hsl(340,82%,52%)]/20 hover:shadow-lg hover:scale-105 transition-all group cursor-pointer"
             onClick={() => {
               const tabTrigger = document.querySelector('[data-state][value="youth-housing"]') as HTMLButtonElement;
               if (tabTrigger) {
@@ -609,7 +628,7 @@ export default function ProviderTypesPage() {
               }
             }}
           >
-            <Heart className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform text-heart" />
+            <Heart className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" style={{ color: "hsl(340,82%,52%)" }} />
             <span className="text-sm font-medium text-center">Youth Housing</span>
           </button>
         </div>

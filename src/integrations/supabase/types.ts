@@ -1413,6 +1413,125 @@ export type Database = {
         }
         Relationships: []
       }
+      youth_outcomes: {
+        Row: {
+          case_notes: string | null
+          county: string
+          created_at: string
+          education_notes: string | null
+          education_status: string | null
+          employer_name: string | null
+          employment_notes: string | null
+          employment_start_date: string | null
+          employment_status: string | null
+          expected_completion: string | null
+          has_bank_account: boolean | null
+          has_health_insurance: boolean | null
+          has_id_documents: boolean | null
+          has_mentor: boolean | null
+          has_primary_care: boolean | null
+          hourly_wage: number | null
+          hours_per_week: number | null
+          housing_notes: string | null
+          housing_status: string | null
+          housing_type: string | null
+          id: string
+          life_skills_notes: string | null
+          mentor_contact: string | null
+          months_stable: number | null
+          next_review_date: string | null
+          overall_progress: string | null
+          placement_date: string | null
+          program: string
+          referral_id: string | null
+          school_name: string | null
+          support_network_rating: number | null
+          updated_at: string
+          user_id: string
+          youth_name: string
+        }
+        Insert: {
+          case_notes?: string | null
+          county: string
+          created_at?: string
+          education_notes?: string | null
+          education_status?: string | null
+          employer_name?: string | null
+          employment_notes?: string | null
+          employment_start_date?: string | null
+          employment_status?: string | null
+          expected_completion?: string | null
+          has_bank_account?: boolean | null
+          has_health_insurance?: boolean | null
+          has_id_documents?: boolean | null
+          has_mentor?: boolean | null
+          has_primary_care?: boolean | null
+          hourly_wage?: number | null
+          hours_per_week?: number | null
+          housing_notes?: string | null
+          housing_status?: string | null
+          housing_type?: string | null
+          id?: string
+          life_skills_notes?: string | null
+          mentor_contact?: string | null
+          months_stable?: number | null
+          next_review_date?: string | null
+          overall_progress?: string | null
+          placement_date?: string | null
+          program: string
+          referral_id?: string | null
+          school_name?: string | null
+          support_network_rating?: number | null
+          updated_at?: string
+          user_id: string
+          youth_name: string
+        }
+        Update: {
+          case_notes?: string | null
+          county?: string
+          created_at?: string
+          education_notes?: string | null
+          education_status?: string | null
+          employer_name?: string | null
+          employment_notes?: string | null
+          employment_start_date?: string | null
+          employment_status?: string | null
+          expected_completion?: string | null
+          has_bank_account?: boolean | null
+          has_health_insurance?: boolean | null
+          has_id_documents?: boolean | null
+          has_mentor?: boolean | null
+          has_primary_care?: boolean | null
+          hourly_wage?: number | null
+          hours_per_week?: number | null
+          housing_notes?: string | null
+          housing_status?: string | null
+          housing_type?: string | null
+          id?: string
+          life_skills_notes?: string | null
+          mentor_contact?: string | null
+          months_stable?: number | null
+          next_review_date?: string | null
+          overall_progress?: string | null
+          placement_date?: string | null
+          program?: string
+          referral_id?: string | null
+          school_name?: string | null
+          support_network_rating?: number | null
+          updated_at?: string
+          user_id?: string
+          youth_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "youth_outcomes_referral_id_fkey"
+            columns: ["referral_id"]
+            isOneToOne: false
+            referencedRelation: "youth_referrals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       youth_referral_notification_settings: {
         Row: {
           created_at: string
