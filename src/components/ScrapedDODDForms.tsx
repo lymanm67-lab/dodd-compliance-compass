@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { 
   FileText, 
   ExternalLink, 
@@ -19,7 +20,11 @@ import {
   Truck,
   Award,
   Building2,
-  Filter
+  Filter,
+  Eye,
+  ChevronDown,
+  CheckCircle2,
+  Lightbulb
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -40,6 +45,314 @@ interface ScrapedData {
   rawMarkdown?: string;
   links?: string[];
 }
+
+interface FormExample {
+  title: string;
+  scenario: string;
+  keyFields: { field: string; value: string }[];
+  tips: string[];
+}
+
+// Example completed forms for each category
+const categoryExamples: Record<string, FormExample[]> = {
+  "Provider Certification": [
+    {
+      title: "Form 004 - Agency Compliance Review",
+      scenario: "Annual certification review for Sunshine Care Services, a residential provider serving 12 individuals.",
+      keyFields: [
+        { field: "Agency Name", value: "Sunshine Care Services, LLC" },
+        { field: "Provider Number", value: "88-12345" },
+        { field: "Review Date", value: "03/15/2024" },
+        { field: "Services Certified", value: "Homemaker Personal Care, Adult Day Support" },
+        { field: "Individuals Served", value: "12" },
+        { field: "Total Staff", value: "8 DSPs, 2 Supervisors" },
+      ],
+      tips: [
+        "Ensure all policies are reviewed and signed within 12 months",
+        "Have organizational chart ready showing all positions",
+        "Prepare personnel files with current background checks",
+      ],
+    },
+    {
+      title: "New Provider Application",
+      scenario: "Maria Rodriguez applying as an Independent Provider for Homemaker Personal Care.",
+      keyFields: [
+        { field: "Applicant Name", value: "Maria Rodriguez" },
+        { field: "Provider Type", value: "Independent Provider" },
+        { field: "Service Requested", value: "Homemaker Personal Care" },
+        { field: "County", value: "Franklin" },
+        { field: "NPI Number", value: "1234567890" },
+        { field: "Start Date Requested", value: "04/01/2024" },
+      ],
+      tips: [
+        "Complete BCI/FBI background check before submitting",
+        "Attach proof of liability insurance ($1M minimum)",
+        "Include CPR/First Aid certification copies",
+      ],
+    },
+  ],
+  "Incident Reporting": [
+    {
+      title: "MUI Immediate Notification - Fall with Injury",
+      scenario: "John Smith, age 45, fell while transferring from wheelchair, resulting in a laceration requiring stitches.",
+      keyFields: [
+        { field: "Individual Name", value: "John Smith" },
+        { field: "Date/Time of Incident", value: "02/20/2024 at 3:45 PM" },
+        { field: "MUI Category", value: "Significant Injury" },
+        { field: "Location", value: "Residential home - bathroom" },
+        { field: "Immediate Actions", value: "First aid applied, 911 called, transported to ER" },
+        { field: "Notification Time", value: "4:15 PM (within 30 minutes)" },
+      ],
+      tips: [
+        "Notify within 4 hours for most MUIs, immediately for deaths",
+        "Preserve the scene for investigation if needed",
+        "Document exact words of individual if able to communicate",
+      ],
+    },
+    {
+      title: "UI Documentation - Medication Refusal",
+      scenario: "Sarah Johnson refused morning medications for 3 consecutive days, requiring documentation and follow-up.",
+      keyFields: [
+        { field: "Individual Name", value: "Sarah Johnson" },
+        { field: "Incident Type", value: "Unusual Incident - Medication Refusal" },
+        { field: "Dates of Refusal", value: "02/18, 02/19, 02/20/2024" },
+        { field: "Medications Refused", value: "Metformin 500mg, Lisinopril 10mg" },
+        { field: "Follow-up Action", value: "Physician notified, ISP team meeting scheduled" },
+        { field: "Individual's Reason", value: "States medications make her feel nauseous" },
+      ],
+      tips: [
+        "Document individual's stated reason for refusal",
+        "Notify healthcare provider after pattern emerges",
+        "Consider ISP amendment for medication administration approach",
+      ],
+    },
+  ],
+  "Staff Compliance": [
+    {
+      title: "New Hire Background Check Submission",
+      scenario: "Processing background check for new DSP hire before start date.",
+      keyFields: [
+        { field: "Employee Name", value: "David Thompson" },
+        { field: "Position", value: "Direct Support Professional" },
+        { field: "SSN (Last 4)", value: "XXXX-XX-5678" },
+        { field: "BCI Request Date", value: "02/01/2024" },
+        { field: "FBI Request Date", value: "02/01/2024" },
+        { field: "Results Received", value: "02/08/2024 - No disqualifying offenses" },
+      ],
+      tips: [
+        "Submit BCI/FBI requests at least 2 weeks before start date",
+        "Staff cannot work with individuals until results received",
+        "Document in personnel file immediately upon receipt",
+      ],
+    },
+    {
+      title: "Staff Training Log - Annual Requirements",
+      scenario: "Tracking annual training completions for DSP to maintain compliance.",
+      keyFields: [
+        { field: "Staff Name", value: "Jennifer Williams" },
+        { field: "CPR Certification", value: "Completed 01/15/2024 - Expires 01/15/2026" },
+        { field: "First Aid", value: "Completed 01/15/2024 - Expires 01/15/2026" },
+        { field: "Medication Admin", value: "Completed 12/10/2023 - Annual" },
+        { field: "Rights & Dignity", value: "Completed 02/05/2024 - Annual" },
+        { field: "MUI Reporting", value: "Completed 02/05/2024 - Annual" },
+      ],
+      tips: [
+        "Track expiration dates 60 days in advance",
+        "CPR/First Aid must be from approved providers",
+        "Individual-specific training required for each person served",
+      ],
+    },
+  ],
+  "ISP Documentation": [
+    {
+      title: "ISP Goal - Community Integration",
+      scenario: "Developing a measurable goal for Robert Chen to increase community participation.",
+      keyFields: [
+        { field: "Individual", value: "Robert Chen" },
+        { field: "Life Area", value: "Community Integration" },
+        { field: "Goal Statement", value: "Robert will participate in 2 community activities of his choice per week" },
+        { field: "Baseline", value: "Currently participates in 1 activity every 2 weeks" },
+        { field: "Target Date", value: "6 months from ISP date" },
+        { field: "Measurement", value: "Activity log documenting date, activity, and Robert's satisfaction" },
+      ],
+      tips: [
+        "Goals must be person-centered with individual input",
+        "Include specific, measurable outcomes",
+        "Document progress notes at least monthly",
+      ],
+    },
+    {
+      title: "ISP Team Meeting Documentation",
+      scenario: "Annual ISP meeting for Emily Davis with all team members present.",
+      keyFields: [
+        { field: "Individual", value: "Emily Davis" },
+        { field: "Meeting Date", value: "02/28/2024" },
+        { field: "Attendees", value: "Emily, mother Carol, SSA Jane, DSP Mark, Provider Rep Sarah" },
+        { field: "Topics Discussed", value: "Goal progress, new employment interest, medication change" },
+        { field: "Decisions Made", value: "Add vocational goal, update health care plan" },
+        { field: "Next Review", value: "08/28/2024 (6-month check-in)" },
+      ],
+      tips: [
+        "Individual must be present and actively involved",
+        "Document all attendees with signatures",
+        "Send meeting summary to all team members within 7 days",
+      ],
+    },
+  ],
+  "Rights Protection": [
+    {
+      title: "HRC Request - Diet Restriction",
+      scenario: "Requesting HRC approval for modified diet due to choking risk.",
+      keyFields: [
+        { field: "Individual", value: "Michael Brown" },
+        { field: "Right Being Modified", value: "Freedom to choose foods" },
+        { field: "Restriction Requested", value: "Mechanical soft diet with thickened liquids" },
+        { field: "Medical Justification", value: "Speech pathology swallow study dated 01/15/2024" },
+        { field: "Least Restrictive Alternatives Tried", value: "Verbal cues, eating slowly - choking episodes continued" },
+        { field: "Review Date", value: "Every 6 months per HRC" },
+      ],
+      tips: [
+        "Always include medical documentation",
+        "Document alternatives tried before restriction",
+        "Set automatic review dates - restrictions are not permanent",
+      ],
+    },
+    {
+      title: "Rights Acknowledgment Form",
+      scenario: "Annual review of rights with individual and documentation of understanding.",
+      keyFields: [
+        { field: "Individual", value: "Lisa Anderson" },
+        { field: "Review Date", value: "02/15/2024" },
+        { field: "Rights Reviewed", value: "Privacy, dignity, choice, freedom from abuse, participation in ISP" },
+        { field: "Format Used", value: "Plain language document with pictures" },
+        { field: "Individual's Questions", value: "Asked about overnight visitors - explained policy" },
+        { field: "Signature", value: "Lisa signed; guardian co-signed" },
+      ],
+      tips: [
+        "Use accessible formats based on individual needs",
+        "Answer all questions before obtaining signature",
+        "Complete annually and when significant changes occur",
+      ],
+    },
+  ],
+  "Billing & Reimbursement": [
+    {
+      title: "Service Documentation - Homemaker Personal Care",
+      scenario: "Daily documentation for 4 hours of HPC services provided.",
+      keyFields: [
+        { field: "Individual", value: "Patricia Moore" },
+        { field: "Service Date", value: "02/20/2024" },
+        { field: "Service Code", value: "T2021 - Homemaker Personal Care" },
+        { field: "Units", value: "16 (4 hours x 4 units/hour)" },
+        { field: "Activities", value: "Meal prep, bathing assistance, medication reminders" },
+        { field: "ISP Goal Addressed", value: "Maintain independence in daily living activities" },
+      ],
+      tips: [
+        "Document services on same day they're provided",
+        "Link activities to specific ISP goals",
+        "EVV check-in/out times must match documented hours",
+      ],
+    },
+    {
+      title: "EVV Documentation Example",
+      scenario: "Proper EVV entry for a community-based service visit.",
+      keyFields: [
+        { field: "Individual", value: "James Wilson" },
+        { field: "Service", value: "Adult Day Support" },
+        { field: "EVV Clock In", value: "9:02 AM - GPS verified at community center" },
+        { field: "EVV Clock Out", value: "3:05 PM - GPS verified" },
+        { field: "Total Time", value: "6 hours 3 minutes (billed for 6 hours)" },
+        { field: "Exception Note", value: "3 minutes late due to traffic - no adjustment needed" },
+      ],
+      tips: [
+        "Use mobile EVV app at actual service location",
+        "Document reason for any manual time entries",
+        "Check GPS is enabled on device before visits",
+      ],
+    },
+  ],
+  "Health & Safety": [
+    {
+      title: "Medication Administration Record (MAR)",
+      scenario: "Weekly MAR for individual with multiple daily medications.",
+      keyFields: [
+        { field: "Individual", value: "Dorothy Taylor" },
+        { field: "Week of", value: "February 19-25, 2024" },
+        { field: "Morning Meds", value: "Metformin 500mg, Lisinopril 10mg, Aspirin 81mg - 8:00 AM" },
+        { field: "Evening Meds", value: "Metformin 500mg, Atorvastatin 20mg - 6:00 PM" },
+        { field: "PRN Given", value: "Tylenol 650mg on 02/21 for headache - effective" },
+        { field: "Staff Initials", value: "JW (morning), MT (evening)" },
+      ],
+      tips: [
+        "Initial each medication at time of administration",
+        "Document PRN medications with reason and outcome",
+        "Report patterns of PRN use to healthcare provider",
+      ],
+    },
+    {
+      title: "Fire Drill Log",
+      scenario: "Quarterly fire drill documentation for residential setting.",
+      keyFields: [
+        { field: "Location", value: "123 Main Street Group Home" },
+        { field: "Drill Date/Time", value: "02/15/2024 at 2:30 PM" },
+        { field: "Individuals Present", value: "4 of 4 residents" },
+        { field: "Evacuation Time", value: "2 minutes 45 seconds" },
+        { field: "Issues Identified", value: "Bedroom door stuck briefly - maintenance notified" },
+        { field: "Staff Conducting", value: "Supervisor Jane Smith" },
+      ],
+      tips: [
+        "Conduct drills at varying times (day, evening, overnight)",
+        "Document actual evacuation time for each drill",
+        "Address any issues immediately and document resolution",
+      ],
+    },
+  ],
+  "Quality Improvement": [
+    {
+      title: "QI Plan - Reducing Medication Errors",
+      scenario: "Quarterly QI initiative targeting medication administration accuracy.",
+      keyFields: [
+        { field: "Focus Area", value: "Medication Administration" },
+        { field: "Baseline", value: "3 medication errors per month (Q4 2023)" },
+        { field: "Goal", value: "Reduce to 1 or fewer errors per month" },
+        { field: "Interventions", value: "Enhanced training, double-check system, MAR audits" },
+        { field: "Responsible Party", value: "Nursing Supervisor" },
+        { field: "Review Date", value: "Quarterly - next review 03/31/2024" },
+      ],
+      tips: [
+        "Use data to identify patterns and root causes",
+        "Assign specific person responsible for each action",
+        "Review progress at regular intervals",
+      ],
+    },
+  ],
+};
+
+const categoryIcons: Record<string, typeof FileText> = {
+  "Provider Certification": Building2,
+  "Incident Reporting": AlertTriangle,
+  "Staff Compliance": Users,
+  "ISP Documentation": ClipboardCheck,
+  "Rights Protection": Heart,
+  "Billing & Reimbursement": DollarSign,
+  "Health & Safety": Shield,
+  "Transportation": Truck,
+  "Quality Improvement": Award,
+  "General": FileText,
+};
+
+const categoryColors: Record<string, string> = {
+  "Provider Certification": "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30",
+  "Incident Reporting": "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/30",
+  "Staff Compliance": "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/30",
+  "ISP Documentation": "bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/30",
+  "Rights Protection": "bg-pink-500/10 text-pink-700 dark:text-pink-400 border-pink-500/30",
+  "Billing & Reimbursement": "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30",
+  "Health & Safety": "bg-teal-500/10 text-teal-700 dark:text-teal-400 border-teal-500/30",
+  "Transportation": "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/30",
+  "Quality Improvement": "bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border-cyan-500/30",
+  "General": "bg-gray-500/10 text-gray-700 dark:text-gray-400 border-gray-500/30",
+};
 
 // Curated list of official DODD forms for providers - always available as baseline
 const curatedForms: ScrapedForm[] = [
@@ -96,31 +409,67 @@ const curatedForms: ScrapedForm[] = [
   { id: "f-072", name: "Rule Waiver Request Form", description: "Form for requesting waivers from specific DODD rules", url: "https://dodd.ohio.gov/compliance/Office+of+Compliance/compliance-resources/all-compliance-resources/Rule-Waiver-Request-Form", category: "Quality Improvement", form_number: null, critical: false },
 ];
 
-const categoryIcons: Record<string, typeof FileText> = {
-  "Provider Certification": Building2,
-  "Incident Reporting": AlertTriangle,
-  "Staff Compliance": Users,
-  "ISP Documentation": ClipboardCheck,
-  "Rights Protection": Heart,
-  "Billing & Reimbursement": DollarSign,
-  "Health & Safety": Shield,
-  "Transportation": Truck,
-  "Quality Improvement": Award,
-  "General": FileText,
-};
-
-const categoryColors: Record<string, string> = {
-  "Provider Certification": "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30",
-  "Incident Reporting": "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/30",
-  "Staff Compliance": "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/30",
-  "ISP Documentation": "bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/30",
-  "Rights Protection": "bg-pink-500/10 text-pink-700 dark:text-pink-400 border-pink-500/30",
-  "Billing & Reimbursement": "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30",
-  "Health & Safety": "bg-teal-500/10 text-teal-700 dark:text-teal-400 border-teal-500/30",
-  "Transportation": "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/30",
-  "Quality Improvement": "bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border-cyan-500/30",
-  "General": "bg-gray-500/10 text-gray-700 dark:text-gray-400 border-gray-500/30",
-};
+// Form Example Card Component
+function FormExampleCard({ example }: { example: FormExample }) {
+  const [isOpen, setIsOpen] = useState(false);
+  
+  return (
+    <Collapsible open={isOpen} onOpenChange={setIsOpen} className="border rounded-lg bg-accent/5 border-accent/20">
+      <CollapsibleTrigger className="flex items-center justify-between w-full p-4 text-left hover:bg-accent/10 transition-colors">
+        <div className="flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-accent/20 text-accent">
+            <Eye className="w-4 h-4" />
+          </div>
+          <div>
+            <h5 className="font-medium text-sm">{example.title}</h5>
+            <p className="text-xs text-muted-foreground line-clamp-1">{example.scenario}</p>
+          </div>
+        </div>
+        <ChevronDown className={cn("w-4 h-4 text-muted-foreground transition-transform", isOpen && "rotate-180")} />
+      </CollapsibleTrigger>
+      <CollapsibleContent className="px-4 pb-4">
+        <div className="space-y-4 pt-2 border-t">
+          {/* Scenario */}
+          <div className="mt-3">
+            <p className="text-sm text-muted-foreground italic">{example.scenario}</p>
+          </div>
+          
+          {/* Key Fields */}
+          <div>
+            <h6 className="text-xs font-semibold uppercase text-muted-foreground mb-2 flex items-center gap-1">
+              <CheckCircle2 className="w-3 h-3" />
+              Sample Field Entries
+            </h6>
+            <div className="grid gap-1.5">
+              {example.keyFields.map((field, idx) => (
+                <div key={idx} className="flex items-start gap-2 text-sm">
+                  <span className="font-medium text-muted-foreground min-w-[140px]">{field.field}:</span>
+                  <span className="text-foreground">{field.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          
+          {/* Tips */}
+          <div className="bg-primary/5 rounded-lg p-3 border border-primary/10">
+            <h6 className="text-xs font-semibold uppercase text-primary mb-2 flex items-center gap-1">
+              <Lightbulb className="w-3 h-3" />
+              Pro Tips
+            </h6>
+            <ul className="space-y-1">
+              {example.tips.map((tip, idx) => (
+                <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  {tip}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
 
 export function ScrapedDODDForms() {
   const [forms, setForms] = useState<ScrapedForm[]>([]);
@@ -387,39 +736,63 @@ export function ScrapedDODDForms() {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="px-6 pb-4">
-                  <div className="grid gap-3 mt-2">
-                    {categoryForms.map((form) => (
-                      <a
-                        key={form.id}
-                        href={form.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-start gap-4 p-4 rounded-lg border bg-card hover:bg-muted/50 transition-colors group"
-                      >
-                        <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                          <FileText className="w-5 h-5" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1 flex-wrap">
-                            <h4 className="font-medium text-foreground">{form.name}</h4>
-                            {form.form_number && (
-                              <Badge variant="outline" className="text-xs">
-                                {form.form_number}
-                              </Badge>
-                            )}
-                            {form.critical && (
-                              <Badge variant="destructive" className="text-xs">
-                                Critical
-                              </Badge>
-                            )}
+                  <div className="space-y-6 mt-2">
+                    {/* Forms List */}
+                    <div className="grid gap-3">
+                      {categoryForms.map((form) => (
+                        <a
+                          key={form.id}
+                          href={form.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-start gap-4 p-4 rounded-lg border bg-card hover:bg-muted/50 transition-colors group"
+                        >
+                          <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                            <FileText className="w-5 h-5" />
                           </div>
-                          <p className="text-sm text-muted-foreground line-clamp-2">
-                            {form.description}
-                          </p>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1 flex-wrap">
+                              <h4 className="font-medium text-foreground">{form.name}</h4>
+                              {form.form_number && (
+                                <Badge variant="outline" className="text-xs">
+                                  {form.form_number}
+                                </Badge>
+                              )}
+                              {form.critical && (
+                                <Badge variant="destructive" className="text-xs">
+                                  Critical
+                                </Badge>
+                              )}
+                            </div>
+                            <p className="text-sm text-muted-foreground line-clamp-2">
+                              {form.description}
+                            </p>
+                          </div>
+                          <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-1" />
+                        </a>
+                      ))}
+                    </div>
+
+                    {/* Examples Section */}
+                    {categoryExamples[category] && categoryExamples[category].length > 0 && (
+                      <div className="border-t pt-4">
+                        <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
+                          <Eye className="w-4 h-4 text-accent" />
+                          Completed Form Examples
+                          <Badge variant="secondary" className="text-xs">
+                            {categoryExamples[category].length} Example{categoryExamples[category].length > 1 ? 's' : ''}
+                          </Badge>
+                        </h4>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          See how these forms should be completed with realistic scenarios and pro tips.
+                        </p>
+                        <div className="grid gap-3 md:grid-cols-2">
+                          {categoryExamples[category].map((example, idx) => (
+                            <FormExampleCard key={idx} example={example} />
+                          ))}
                         </div>
-                        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-1" />
-                      </a>
-                    ))}
+                      </div>
+                    )}
                   </div>
                 </AccordionContent>
               </AccordionItem>
