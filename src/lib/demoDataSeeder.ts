@@ -81,16 +81,16 @@ export const demoSitePrepProgress = [
 // Site visit date (30 days from now)
 export const demoSiteVisitDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
 
-// Demo compliance logs
-export const demoComplianceLogs: LogEntry[] = [
-  { id: "log-1", type: "Home visit", location: "John Smith's Residence", date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Monthly home visit completed. All documentation current. Reviewed ISP goals with individual." },
-  { id: "log-2", type: "File audit", location: "Main Office - Active Files", date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Audited 10 active files. 2 missing signatures identified and corrected same day." },
-  { id: "log-3", type: "Medication check", location: "North Site", date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "All medication counts accurate. MAR documentation complete." },
-  { id: "log-4", type: "Internal monitoring", location: "All Locations", date: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Quarterly internal monitoring review. No citations. 3 minor recommendations documented." },
-  { id: "log-5", type: "Home visit", location: "Mary Johnson's Residence", date: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Unannounced visit. Staff providing quality support. Individual engaged in community activities." },
-  { id: "log-6", type: "File audit", location: "Terminated Files - Archive", date: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Reviewed 5 terminated files for retention compliance. All properly stored." },
-  { id: "log-7", type: "Medication check", location: "South Community Home", date: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Weekly med check. One PRN discrepancy found - staff retrained." },
-  { id: "log-8", type: "Home visit", location: "Robert Davis's Residence", date: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Monthly visit with SSA present. Discussed upcoming ISP meeting." },
+// Demo compliance logs - with isDemo flag for selective clearing
+export const demoComplianceLogs: (LogEntry & { isDemo: boolean })[] = [
+  { id: "log-1", type: "Home visit", location: "John Smith's Residence", date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Monthly home visit completed. All documentation current. Reviewed ISP goals with individual.", isDemo: true },
+  { id: "log-2", type: "File audit", location: "Main Office - Active Files", date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Audited 10 active files. 2 missing signatures identified and corrected same day.", isDemo: true },
+  { id: "log-3", type: "Medication check", location: "North Site", date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "All medication counts accurate. MAR documentation complete.", isDemo: true },
+  { id: "log-4", type: "Internal monitoring", location: "All Locations", date: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Quarterly internal monitoring review. No citations. 3 minor recommendations documented.", isDemo: true },
+  { id: "log-5", type: "Home visit", location: "Mary Johnson's Residence", date: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Unannounced visit. Staff providing quality support. Individual engaged in community activities.", isDemo: true },
+  { id: "log-6", type: "File audit", location: "Terminated Files - Archive", date: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Reviewed 5 terminated files for retention compliance. All properly stored.", isDemo: true },
+  { id: "log-7", type: "Medication check", location: "South Community Home", date: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Weekly med check. One PRN discrepancy found - staff retrained.", isDemo: true },
+  { id: "log-8", type: "Home visit", location: "Robert Davis's Residence", date: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Monthly visit with SSA present. Discussed upcoming ISP meeting.", isDemo: true },
 ];
 
 // Demo idea evaluations (for Decisions page)
@@ -653,46 +653,76 @@ export function seedDemoData(): void {
   console.log("✅ Demo data seeded successfully!");
 }
 
-// Function to clear all demo data
+// Function to clear all demo data while preserving user-entered data
 export function clearDemoData(): void {
-  localStorage.removeItem("complianceResults");
-  localStorage.removeItem("complianceAnswers");
-  localStorage.removeItem("snapshotDate");
-  localStorage.removeItem("qualifyingAnswers");
-  localStorage.removeItem("fdc-site-prep");
-  localStorage.removeItem("fdc-site-visit-date");
-  localStorage.removeItem("fdc-training-status");
+  // Import utilities for selective clearing
+  const DEMO_ONLY_KEYS = [
+    "complianceResults",
+    "complianceAnswers", 
+    "snapshotDate",
+    "qualifyingAnswers",
+    "fdc-site-prep",
+    "fdc-site-visit-date",
+    "fdc-training-status",
+    "ideaEvaluations",
+    "demoIdeaEvaluatorData",
+    "demoIdeaFormData",
+    "sitePrep-checklist",
+    "training-matrix",
+    "mindset-journal-entries",
+    "staff-onboarding",
+    "gamePlanProgress",
+    "agencyStartupProgress",
+    "demo-settings",
+    "demo-scenario",
+    "demo_tts_autoplay_done",
+    "mits-submissions",
+  ];
+
+  // Keys that contain mixed user/demo data - filter instead of remove
+  const MIXED_DATA_KEYS = [
+    "billing-claims",
+    "billing-calendar-events",
+    "evv-records",
+    "evv-discrepancies",
+    "onboarding-new-hires",
+    "documentVault",
+    "pocTemplates",
+    "complianceLogs",
+    "compliance-logs",
+  ];
+
+  // Clear demo-only keys completely
+  DEMO_ONLY_KEYS.forEach(key => localStorage.removeItem(key));
+  
+  // For mixed data keys, filter out only demo records and preserve user data
+  MIXED_DATA_KEYS.forEach(key => {
+    try {
+      const stored = localStorage.getItem(key);
+      if (!stored) return;
+      
+      const records = JSON.parse(stored);
+      if (!Array.isArray(records)) return;
+      
+      // Filter out records with isDemo flag
+      const userRecords = records.filter((record: { isDemo?: boolean }) => !record.isDemo);
+      
+      if (userRecords.length > 0) {
+        localStorage.setItem(key, JSON.stringify(userRecords));
+        console.log(`📦 Preserved ${userRecords.length} user records in ${key}`);
+      } else {
+        localStorage.removeItem(key);
+      }
+    } catch (error) {
+      console.error(`Error filtering ${key}:`, error);
+      // Don't remove on error - preserve user data
+    }
+  });
+
+  // Clear demo mode flag
   localStorage.removeItem("demo-mode");
-  localStorage.removeItem("complianceLogs");
-  localStorage.removeItem("ideaEvaluations");
-  localStorage.removeItem("demoIdeaEvaluatorData");
-  localStorage.removeItem("demoIdeaFormData");
-  localStorage.removeItem("sitePrep-checklist");
-  localStorage.removeItem("training-matrix");
-  localStorage.removeItem("mindset-journal-entries");
-  localStorage.removeItem("staff-onboarding");
-  localStorage.removeItem("compliance-logs");
-  localStorage.removeItem("gamePlanProgress");
-  localStorage.removeItem("agencyStartupProgress");
   
-  // Clear billing-related data
-  localStorage.removeItem("billing-claims");
-  localStorage.removeItem("billing-calendar-events");
-  localStorage.removeItem("evv-discrepancies");
-  localStorage.removeItem("evv-records");
-  localStorage.removeItem("mits-submissions");
-  
-  // Clear onboarding and document vault
-  localStorage.removeItem("onboarding-new-hires");
-  localStorage.removeItem("documentVault");
-  localStorage.removeItem("pocTemplates");
-  
-  // Clear demo settings
-  localStorage.removeItem("demo-settings");
-  localStorage.removeItem("demo-scenario");
-  localStorage.removeItem("demo_tts_autoplay_done");
-  
-  console.log("🗑️ Demo data cleared!");
+  console.log("🗑️ Demo data cleared! User data preserved.");
 }
 // Demo Training Matrix data with variety of statuses
 export interface DemoTrainingCompletion {

@@ -33,6 +33,7 @@ interface Claim {
   status: "pending" | "paid" | "denied" | "suspended";
   denialReason?: string;
   evvMatched: boolean;
+  isDemo?: boolean;
 }
 
 interface BillingEvent {
@@ -44,6 +45,7 @@ interface BillingEvent {
   isRecurring?: boolean;
   completed?: boolean;
   createdAt: string;
+  isDemo?: boolean;
 }
 
 const sampleClients = [
@@ -119,6 +121,7 @@ export function BillingDemoData() {
           ? denialReasons[Math.floor(Math.random() * denialReasons.length)] 
           : undefined,
         evvMatched: Math.random() > 0.1, // 90% EVV match rate
+        isDemo: true, // Mark as demo data for selective clearing
       };
 
       demoClaims.push(claim);
@@ -153,6 +156,7 @@ export function BillingDemoData() {
         isRecurring: event.type === "review",
         completed: false,
         createdAt: now.toISOString(),
+        isDemo: true, // Mark as demo data for selective clearing
       });
     });
 
@@ -168,8 +172,13 @@ export function BillingDemoData() {
     const demoClaims = generateDemoClaims();
     const demoEvents = generateDemoEvents();
 
-    setClaims(demoClaims);
-    setEvents(demoEvents);
+    // Filter out existing demo data and merge with new demo data
+    // This preserves any user-entered data
+    const existingUserClaims = claims.filter(c => !c.isDemo);
+    const existingUserEvents = events.filter(e => !e.isDemo);
+    
+    setClaims([...demoClaims, ...existingUserClaims]);
+    setEvents([...demoEvents, ...existingUserEvents]);
 
     setIsLoading(false);
     setDialogOpen(false);
@@ -177,20 +186,32 @@ export function BillingDemoData() {
     toast.success(
       `Loaded ${demoClaims.length} demo claims and ${demoEvents.length} calendar events!`,
       {
-        description: "Explore the billing features with realistic sample data",
+        description: existingUserClaims.length > 0 
+          ? `Your ${existingUserClaims.length} personal claims have been preserved.`
+          : "Explore the billing features with realistic sample data",
       }
     );
   };
 
   const handleClearDemoData = () => {
-    setClaims([]);
-    setEvents([]);
-    toast.success("Demo data cleared");
+    // Only clear demo data, preserve user-entered data
+    const userClaims = claims.filter(c => !c.isDemo);
+    const userEvents = events.filter(e => !e.isDemo);
+    
+    setClaims(userClaims);
+    setEvents(userEvents);
+    
+    const preservedCount = userClaims.length + userEvents.length;
+    toast.success(
+      preservedCount > 0 
+        ? `Demo data cleared. ${preservedCount} personal records preserved.`
+        : "Demo data cleared"
+    );
     setDialogOpen(false);
   };
 
-  const hasDemoData = claims.some(c => c.id.startsWith("demo-")) || 
-                      events.some(e => e.id.startsWith("demo-"));
+  const hasDemoData = claims.some(c => c.isDemo) || events.some(e => e.isDemo);
+  const hasUserData = claims.some(c => !c.isDemo) || events.some(e => !e.isDemo);
 
   return (
     <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
