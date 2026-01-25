@@ -38,6 +38,7 @@ import { ProviderOnboardingChecklist } from "./ProviderOnboardingChecklist";
 import { ProviderContractGenerator } from "./ProviderContractGenerator";
 import { LandlordPartnershipFinder } from "./LandlordPartnershipFinder";
 import { YouthSuccessStories } from "./YouthSuccessStories";
+import { YouthEligibilityChecker } from "./YouthEligibilityChecker";
 
 const YOUTH_PROGRAMS = [
   {
@@ -300,6 +301,7 @@ export function YouthHousingProviders() {
       <Tabs defaultValue="dashboard" className="space-y-6">
         <TabsList className="flex flex-wrap gap-1 h-auto p-1">
           <TabsTrigger value="dashboard" className="gap-1"><LayoutDashboard className="h-3 w-3" />Dashboard</TabsTrigger>
+          <TabsTrigger value="eligibility" className="gap-1"><Target className="h-3 w-3" />Eligibility</TabsTrigger>
           <TabsTrigger value="programs">Programs</TabsTrigger>
           <TabsTrigger value="comparison" className="gap-1"><Scale className="h-3 w-3" />Compare</TabsTrigger>
           <TabsTrigger value="checklist" className="gap-1"><ClipboardList className="h-3 w-3" />Checklist</TabsTrigger>
@@ -314,6 +316,11 @@ export function YouthHousingProviders() {
         {/* Dashboard Tab */}
         <TabsContent value="dashboard" className="space-y-6">
           <YouthProviderDashboard />
+        </TabsContent>
+
+        {/* Eligibility Checker Tab */}
+        <TabsContent value="eligibility" className="space-y-6">
+          <YouthEligibilityChecker />
         </TabsContent>
 
         {/* Comparison Tab */}

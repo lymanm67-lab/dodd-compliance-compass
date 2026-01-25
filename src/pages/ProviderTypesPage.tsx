@@ -47,16 +47,17 @@ import {
   Volume2
 } from "lucide-react";
 
-// Provider Types Data
+// Provider Types Data with distinct colors
 const providerTypes = [
   {
     id: "group-home",
     name: "Group Homes",
     icon: Home,
     shortDescription: "Licensed residential settings for 4-8 individuals with 24/7 staff support",
-    color: "hsl(var(--primary))",
-    bgColor: "bg-primary/10",
-    borderColor: "border-primary/30",
+    color: "hsl(var(--chart-1))",
+    bgColor: "bg-[hsl(var(--chart-1))]/10",
+    borderColor: "border-[hsl(var(--chart-1))]/40",
+    headerBg: "bg-[hsl(var(--chart-1))]",
     overview: "Group homes are licensed residential facilities where 4-8 individuals with developmental disabilities live together with round-the-clock staff support. They provide a structured environment while promoting independence and community integration.",
     requirements: [
       "DODD certification as Residential Services provider",
@@ -94,9 +95,10 @@ const providerTypes = [
     name: "Intermediate Care Facilities (ICF)",
     icon: Building2,
     shortDescription: "Medicaid-certified facilities for individuals requiring intensive care and supervision",
-    color: "hsl(var(--accent))",
-    bgColor: "bg-accent/10",
-    borderColor: "border-accent/30",
+    color: "hsl(var(--chart-2))",
+    bgColor: "bg-[hsl(var(--chart-2))]/10",
+    borderColor: "border-[hsl(var(--chart-2))]/40",
+    headerBg: "bg-[hsl(var(--chart-2))]",
     overview: "ICF/IID (Intermediate Care Facilities for Individuals with Intellectual Disabilities) are Medicaid-certified facilities that provide comprehensive health and habilitation services. They serve individuals who require more intensive supervision and medical care than typical community settings.",
     requirements: [
       "Federal ICF/IID certification",
@@ -135,9 +137,10 @@ const providerTypes = [
     name: "Adult Foster Living (AFL)",
     icon: Heart,
     shortDescription: "Family-style living where individuals live in a caregiver's home",
-    color: "hsl(var(--traffic-green))",
-    bgColor: "bg-[hsl(var(--traffic-green))]/10",
-    borderColor: "border-[hsl(var(--traffic-green))]/30",
+    color: "hsl(var(--chart-3))",
+    bgColor: "bg-[hsl(var(--chart-3))]/10",
+    borderColor: "border-[hsl(var(--chart-3))]/40",
+    headerBg: "bg-[hsl(var(--chart-3))]",
     overview: "Adult Foster Living (AFL), also called Adult Family Living, places individuals with developmental disabilities in the home of a trained caregiver. The caregiver provides a family-like environment with personal care, supervision, and support services.",
     requirements: [
       "AFL provider certification from DODD",
@@ -178,7 +181,8 @@ const providerTypes = [
     shortDescription: "Self-employed individuals providing direct services to people with DD",
     color: "hsl(var(--chart-4))",
     bgColor: "bg-[hsl(var(--chart-4))]/10",
-    borderColor: "border-[hsl(var(--chart-4))]/30",
+    borderColor: "border-[hsl(var(--chart-4))]/40",
+    headerBg: "bg-[hsl(var(--chart-4))]",
     overview: "Independent Providers are self-employed individuals who contract directly with individuals/families or through DODD to provide services. They work one-on-one with people with developmental disabilities, often in the person's home or community.",
     requirements: [
       "DODD Independent Provider certification",
@@ -219,7 +223,8 @@ const providerTypes = [
     shortDescription: "Organizations employing staff to deliver DD services across multiple programs",
     color: "hsl(var(--chart-5))",
     bgColor: "bg-[hsl(var(--chart-5))]/10",
-    borderColor: "border-[hsl(var(--chart-5))]/30",
+    borderColor: "border-[hsl(var(--chart-5))]/40",
+    headerBg: "bg-[hsl(var(--chart-5))]",
     overview: "Agency Providers are organizations that employ Direct Support Professionals (DSPs) and other staff to deliver a range of developmental disabilities services. They can offer multiple service types and serve many individuals across various settings.",
     requirements: [
       "DODD agency certification",
@@ -254,6 +259,8 @@ const providerTypes = [
     waivers: ["Individual Options (IO)", "Level One", "SELF"]
   }
 ];
+
+// Funding Sources (MCOs)
 
 // Funding Sources (MCOs)
 const fundingSources = [
