@@ -40,6 +40,7 @@ import {
   FlaskConical,
   Sparkles,
   Bell,
+  RefreshCw,
 } from "lucide-react";
 import { format, differenceInDays, isPast } from "date-fns";
 
@@ -103,9 +104,18 @@ export default function CertificationTrackerPage() {
     }
   };
 
+  // Force refresh demo data by regenerating timestamps
+  const [demoDataKey, setDemoDataKey] = useState(0);
+  
+  const refreshDemoData = () => {
+    setDemoDataKey(prev => prev + 1);
+    toast.success("Demo data refreshed with new timestamps");
+  };
+
   // Use demo data when in demo mode and showCertifications is enabled
+  // Always prefer demo data in demo mode, regardless of real data
   const staff = useMemo(() => {
-    if (isDemoMode && settings.showCertifications && realStaff.length === 0) {
+    if (isDemoMode && settings.showCertifications) {
       return demoStaffMembers.map(s => ({
         id: s.id,
         user_id: "demo-user",
@@ -120,21 +130,21 @@ export default function CertificationTrackerPage() {
       })) as StaffMember[];
     }
     return realStaff;
-  }, [isDemoMode, settings.showCertifications, realStaff]);
+  }, [isDemoMode, settings.showCertifications, realStaff, demoDataKey]);
 
   const certificationTypes = useMemo(() => {
-    if (isDemoMode && settings.showCertifications && realCertificationTypes.length === 0) {
+    if (isDemoMode && settings.showCertifications) {
       return demoCertificationTypes as CertificationType[];
     }
     return realCertificationTypes;
-  }, [isDemoMode, settings.showCertifications, realCertificationTypes]);
+  }, [isDemoMode, settings.showCertifications, realCertificationTypes, demoDataKey]);
 
   const certifications = useMemo(() => {
-    if (isDemoMode && settings.showCertifications && realCertifications.length === 0) {
+    if (isDemoMode && settings.showCertifications) {
       return demoStaffCertifications as Certification[];
     }
     return realCertifications;
-  }, [isDemoMode, settings.showCertifications, realCertifications]);
+  }, [isDemoMode, settings.showCertifications, realCertifications, demoDataKey]);
 
   useEffect(() => {
     if (!authLoading && !user && !isDemoMode) {
@@ -461,20 +471,33 @@ export default function CertificationTrackerPage() {
                 </>
               )}
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-muted-foreground">Demo</span>
-              <Switch 
-                checked={isDemoMode} 
-                onCheckedChange={handleDemoToggle}
-                className="data-[state=checked]:bg-gold"
-              />
+            <div className="flex items-center gap-3">
+              {isDemoMode && (
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={refreshDemoData}
+                  className="border-gold/30 text-gold hover:bg-gold/10"
+                >
+                  <RefreshCw className="h-4 w-4 mr-1" />
+                  Refresh
+                </Button>
+              )}
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-muted-foreground">Demo</span>
+                <Switch 
+                  checked={isDemoMode} 
+                  onCheckedChange={handleDemoToggle}
+                  className="data-[state=checked]:bg-gold"
+                />
+              </div>
             </div>
           </div>
 
           {/* Demo Data Indicator */}
           <DemoDataIndicator 
-            show={isDemoMode && settings.showCertifications && realCertifications.length === 0} 
-            label="Viewing sample staff certifications" 
+            show={isDemoMode && settings.showCertifications} 
+            label="Viewing sample staff certifications (7 staff, 24 certifications with expired, expiring, and current statuses)" 
             className="mb-6"
           />
           
