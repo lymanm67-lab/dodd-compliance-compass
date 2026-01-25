@@ -2,9 +2,12 @@ import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { SEOHead } from "@/components/seo/PageSEO";
 import { BillableServicesSection } from "@/components/BillableServicesSection";
+import { BillingHowToGuide } from "@/components/billable/BillingHowToGuide";
+import { ClientAcquisitionGuide } from "@/components/ClientAcquisitionGuide";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { 
   BookOpen, 
@@ -15,7 +18,9 @@ import {
   CheckCircle,
   ChevronDown,
   ChevronUp,
-  Bot
+  Bot,
+  FileText,
+  Users
 } from "lucide-react";
 
 const howToUseContent = `
@@ -59,6 +64,7 @@ const steps = [
 
 export default function BillableServicesPage() {
   const [showHowToUse, setShowHowToUse] = useState(true);
+  const [activeTab, setActiveTab] = useState("services");
 
   return (
     <Layout>
@@ -188,7 +194,35 @@ export default function BillableServicesPage() {
           )}
         </Card>
 
-        <BillableServicesSection />
+        {/* Main Tabs */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">
+          <TabsList className="grid w-full grid-cols-3 max-w-md">
+            <TabsTrigger value="services" className="gap-2">
+              <Calculator className="h-4 w-4" />
+              Services Guide
+            </TabsTrigger>
+            <TabsTrigger value="how-to-bill" className="gap-2">
+              <FileText className="h-4 w-4" />
+              How to Bill
+            </TabsTrigger>
+            <TabsTrigger value="clients" className="gap-2">
+              <Users className="h-4 w-4" />
+              Find Clients
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="services" className="mt-6">
+            <BillableServicesSection />
+          </TabsContent>
+
+          <TabsContent value="how-to-bill" className="mt-6">
+            <BillingHowToGuide />
+          </TabsContent>
+
+          <TabsContent value="clients" className="mt-6">
+            <ClientAcquisitionGuide />
+          </TabsContent>
+        </Tabs>
       </div>
     </Layout>
   );
