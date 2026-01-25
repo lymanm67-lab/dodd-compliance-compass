@@ -32,6 +32,8 @@ import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoStaffOnboarding, DemoNewHire } from "@/lib/demoDataSeeder";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { StaffOnboardingTTSInstructions } from "@/components/StaffOnboardingTTSInstructions";
+import { PageTourHeader } from "@/components/PageTourHeader";
 
 interface TaskAttachment {
   id: string;
@@ -318,6 +320,12 @@ export default function StaffOnboardingPage() {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-8 max-w-6xl">
+        {/* Navigation Header */}
+        <PageTourHeader routePath="/onboarding" />
+        
+        {/* TTS Instructions for Demo Mode */}
+        <StaffOnboardingTTSInstructions />
+        
         {/* Hidden file input */}
         <input
           type="file"

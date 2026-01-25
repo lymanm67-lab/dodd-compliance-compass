@@ -13,15 +13,17 @@ interface PageTourHeaderProps {
   className?: string;
   /** Whether to show the consultation button */
   showConsultation?: boolean;
+  /** Whether to hide the back button (useful for top-level pages like Command Center) */
+  hideBackButton?: boolean;
 }
 
 /**
  * A reusable header component that provides:
- * - A back button for navigation
+ * - A back button for navigation (can be hidden with hideBackButton)
  * - The "Show Me How" interactive tour button (if tour config exists for the route)
  * - Optional "Request Consultation" button (aligned with Show Me How)
  */
-export function PageTourHeader({ routePath, className = "", showConsultation = false }: PageTourHeaderProps) {
+export function PageTourHeader({ routePath, className = "", showConsultation = false, hideBackButton = false }: PageTourHeaderProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const { isDemoMode } = useDemo();
@@ -40,17 +42,27 @@ export function PageTourHeader({ routePath, className = "", showConsultation = f
     }
   };
 
+  // If no back button and no tour config/consultation, don't render anything
+  const hasTourContent = tourConfig || showConsultation;
+  if (hideBackButton && !hasTourContent) {
+    return null;
+  }
+
   return (
     <div className={`flex items-center justify-between gap-3 mb-4 ${className}`}>
-      <Button 
-        variant="outline" 
-        size="sm" 
-        onClick={handleBack}
-        className="gap-1.5"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Back
-      </Button>
+      {!hideBackButton ? (
+        <Button 
+          variant="outline" 
+          size="sm" 
+          onClick={handleBack}
+          className="gap-1.5"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back
+        </Button>
+      ) : (
+        <div /> 
+      )}
       
       {/* Right side: Tour button and optional Consultation button aligned */}
       <div className="flex items-center gap-2">

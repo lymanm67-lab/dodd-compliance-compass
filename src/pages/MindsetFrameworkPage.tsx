@@ -8,6 +8,9 @@ import { TransformationMilestoneShare, useTransformationMilestones, MilestoneTyp
 import { MindsetScenarios } from "@/components/MindsetScenarios";
 import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
+import { IWillTTSInstructions } from "@/components/IWillTTSInstructions";
+import { PageTourHeader } from "@/components/PageTourHeader";
 import { 
   CircleOff, 
   Target, 
@@ -149,10 +152,17 @@ export default function MindsetFrameworkPage() {
   };
 
   const shareableMilestone = getShareableMilestone();
+  const { isDemoMode } = useDemo();
   
   return (
     <Layout>
       <div className="container mx-auto px-4 py-8 max-w-6xl">
+        {/* Navigation Header */}
+        <PageTourHeader routePath="/mindset" />
+        
+        {/* TTS Instructions for Demo Mode */}
+        <IWillTTSInstructions />
+        
         {/* Header */}
         <div className="text-center mb-12">
           <Badge className="mb-4 bg-accent text-accent-foreground">Leadership Framework</Badge>
