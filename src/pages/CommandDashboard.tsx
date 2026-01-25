@@ -131,13 +131,13 @@ export default function CommandDashboard() {
     const savedDate = localStorage.getItem("snapshotDate");
     if (savedResults) {
       setSnapshotResults(JSON.parse(savedResults));
-    } else if (showDemoData) {
-      setSnapshotResults(demoSnapshotResults as ResultsMap);
-    }
-    if (savedDate) {
-      setSnapshotDate(savedDate);
-    } else if (showDemoData) {
-      setSnapshotDate(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString());
+      if (savedDate) {
+        setSnapshotDate(savedDate);
+      }
+    } else {
+      // Clear demo data when demo mode is off
+      setSnapshotResults(showDemoData ? demoSnapshotResults as ResultsMap : null);
+      setSnapshotDate(showDemoData ? new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString() : null);
     }
   }, [showDemoData]);
   
