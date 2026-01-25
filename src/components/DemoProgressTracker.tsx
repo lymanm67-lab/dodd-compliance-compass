@@ -38,6 +38,7 @@ import {
   Trophy,
   Star,
   UserPlus,
+  RotateCcw,
 } from "lucide-react";
 
 interface DemoFeature {
@@ -180,6 +181,12 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
   const [celebrationShown, setCelebrationShown] = useLocalStorage<boolean>("demo-celebration-shown", false);
   const [open, setOpen] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
+
+  const handleReset = () => {
+    setVisitedFeatures([]);
+    setCelebrationShown(false);
+    setOpen(false);
+  };
 
   // Track current page visit
   useEffect(() => {
@@ -443,6 +450,19 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
               </div>
             </div>
           )}
+
+          {/* Reset Button */}
+          <div className="flex justify-center pt-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleReset}
+              className="text-muted-foreground hover:text-destructive gap-2"
+            >
+              <RotateCcw className="h-4 w-4" />
+              Reset Progress
+            </Button>
+          </div>
         </div>
       </DialogContent>
 
