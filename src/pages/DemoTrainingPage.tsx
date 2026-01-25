@@ -40,11 +40,23 @@ export default function DemoTrainingPage() {
     await toggleDemoMode();
   };
 
-  // Demo page highlight targets
+  // Demo page highlight targets with actionable instructions
   const demoPageHighlights = [
-    { selector: "[data-demo='feature-cards']", title: "Feature Cards", description: "Click any card to explore that feature with sample data loaded." },
-    { selector: "[data-demo='demo-toggle']", title: "Demo Mode Toggle", description: "Turn demo mode on/off to switch between sample and real data." },
-    { selector: "[data-demo='demo-tabs']", title: "Demo Tabs", description: "Explore different demo categories: Commitments, Calendar, and Certifications." },
+    { 
+      selector: "[data-demo='feature-cards']", 
+      title: "Step 1: Explore Features", 
+      description: "👆 Click any feature card to open it with sample data pre-loaded. Try the 'I WILL Commitment Tracker' first!" 
+    },
+    { 
+      selector: "[data-demo='demo-tabs']", 
+      title: "Step 2: Browse Demo Data", 
+      description: "👆 Click these tabs to preview sample Commitments, Calendar events, and Certifications without leaving this page." 
+    },
+    { 
+      selector: "[data-demo='feature-cards'] .cursor-pointer:first-child button", 
+      title: "Step 3: Try It!", 
+      description: "👆 Click 'Explore' on any card to see the feature in action. All sample data is ready for you to test." 
+    },
   ];
 
   // Feature colors for visual appeal - balanced palette
