@@ -90,10 +90,10 @@ export default function TrainingMatrixPage() {
             <Alert>
               <Users className="h-4 w-4" />
               <AlertDescription className="flex items-center justify-between">
-                <span>Manage your staff members and their positions</span>
+                <span>Manage your staff members and their certifications</span>
                 <Button variant="outline" size="sm" asChild>
                   <Link to="/certifications">
-                    Staff Management
+                    Staff Certifications
                     <ArrowRight className="h-4 w-4 ml-1" />
                   </Link>
                 </Button>
