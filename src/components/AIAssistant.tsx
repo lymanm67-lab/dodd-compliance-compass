@@ -101,6 +101,12 @@ const PAGE_PROMPTS: Record<string, ContextualPrompt[]> = {
     { label: "Compliance", prompt: "Which videos cover DODD compliance requirements?" },
     { label: "Best Topics", prompt: "What are the most important training topics for my team?" },
   ],
+  "/evaluate": [
+    { label: "New Service Ideas", prompt: "What should I consider before launching a new DODD service like Adult Day or Remote Support?" },
+    { label: "Expansion Risks", prompt: "What are the compliance risks when expanding to a new county in Ohio?" },
+    { label: "Staffing Changes", prompt: "What compliance considerations apply when restructuring my staffing model?" },
+    { label: "Citation Response", prompt: "How should I approach implementing a major change after receiving a citation?" },
+  ],
   default: [
     { label: "Getting Started", prompt: "What should a new Ohio DODD provider focus on first?" },
     { label: "Compliance Tips", prompt: "What are the top 5 compliance tips for DODD providers?" },
