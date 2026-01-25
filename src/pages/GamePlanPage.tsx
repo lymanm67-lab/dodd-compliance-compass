@@ -398,10 +398,12 @@ export default function GamePlanPage() {
             </CardContent>
           </Card>
 
-          {/* Audit Binder Checklist */}
-          <div className="mb-6">
-            <AuditBinderChecklist />
-          </div>
+          {/* Audit Binder Checklist - Shows with Phase 1 or All */}
+          {(activePhase === "all" || activePhase === "documentation") && (
+            <div className="mb-6">
+              <AuditBinderChecklist />
+            </div>
+          )}
 
           {/* View Toggle */}
           <div className="flex items-center justify-between mb-4">
