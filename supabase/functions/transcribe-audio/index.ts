@@ -82,7 +82,7 @@ serve(async (req) => {
             content: [
               {
                 type: "text",
-                text: "Please transcribe this audio recording accurately. Return only the transcribed text, nothing else."
+                text: "You are an expert speech-to-text transcriber. Listen carefully to this audio recording and transcribe it with 100% accuracy. Focus on getting every word exactly right. If you're unsure about a word, make your best guess based on context. Return ONLY the transcribed text with no additional commentary, formatting, or punctuation beyond what's spoken."
               },
               {
                 type: "input_audio",
