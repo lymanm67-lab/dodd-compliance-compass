@@ -611,26 +611,26 @@ export default function ProviderTypesPage() {
 
           {/* Provider Types Tab */}
           <TabsContent value="provider-types" className="mt-8">
-            <div className="space-y-12">
+            <Accordion type="multiple" className="space-y-4">
               {providerTypes.map((type) => (
-                <Card key={type.id} id={type.id} className={`${type.borderColor} scroll-mt-24`}>
-                  <CardHeader className={type.bgColor}>
-                    <div className="flex items-start gap-4">
-                      <div className={`w-16 h-16 rounded-2xl ${type.bgColor} flex items-center justify-center border ${type.borderColor}`}>
-                        <type.icon className="h-8 w-8" style={{ color: type.color }} />
+                <AccordionItem key={type.id} value={type.id} id={type.id} className={`border rounded-xl ${type.borderColor} scroll-mt-24 overflow-hidden`}>
+                  <AccordionTrigger className={`px-6 py-4 hover:no-underline ${type.bgColor}`}>
+                    <div className="flex items-center gap-4 w-full">
+                      <div className={`w-12 h-12 rounded-xl ${type.bgColor} flex items-center justify-center border ${type.borderColor} shrink-0`}>
+                        <type.icon className="h-6 w-6" style={{ color: type.color }} />
                       </div>
-                      <div className="flex-1">
-                        <CardTitle className="text-2xl mb-2">{type.name}</CardTitle>
-                        <CardDescription className="text-base">{type.shortDescription}</CardDescription>
+                      <div className="flex-1 text-left">
+                        <h3 className="font-semibold text-lg">{type.name}</h3>
+                        <p className="text-sm text-muted-foreground">{type.shortDescription}</p>
                       </div>
-                      <div className="text-right hidden md:block">
-                        <div className="text-sm text-muted-foreground">Avg Revenue</div>
-                        <div className="font-bold text-[hsl(var(--traffic-green))]">{type.averageRevenue}</div>
+                      <div className="text-right hidden md:block mr-4">
+                        <div className="text-xs text-muted-foreground">Avg Revenue</div>
+                        <div className="font-bold text-sm text-[hsl(var(--traffic-green))]">{type.averageRevenue}</div>
                       </div>
                     </div>
-                  </CardHeader>
-                  <CardContent className="pt-6">
-                    <p className="text-muted-foreground mb-6">{type.overview}</p>
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-6">
+                    <p className="text-muted-foreground mb-6 pt-4">{type.overview}</p>
                     
                     <div className="grid md:grid-cols-2 gap-6 mb-6">
                       {/* Requirements */}
@@ -710,10 +710,10 @@ export default function ProviderTypesPage() {
                         </div>
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </div>
+            </Accordion>
           </TabsContent>
 
           {/* Funding Details Tab - NEW */}
