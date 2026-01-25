@@ -193,6 +193,82 @@ const parentsAsCaregiverResources = [
   },
 ];
 
+// Programs and Initiatives
+const programsAndInitiatives = [
+  {
+    title: "Technology First Initiative",
+    description: "Promoting technology solutions to increase independence for individuals with developmental disabilities.",
+    url: "https://dodd.ohio.gov/about-us/our-programs/technology-first",
+    icon: Shield,
+    examples: [
+      "Smart home devices for independent living",
+      "GPS tracking for safety and independence",
+      "Medication reminder systems",
+      "Video monitoring for remote support"
+    ]
+  },
+  {
+    title: "Employment First Initiative",
+    description: "Promoting competitive integrated employment as the preferred outcome for individuals with DD.",
+    url: "https://dodd.ohio.gov/about-us/our-programs/employment-first",
+    icon: Users,
+    examples: [
+      "Job coaching and placement services",
+      "Employer partnerships and incentives",
+      "Career exploration and skill building",
+      "Customized employment solutions"
+    ]
+  },
+  {
+    title: "Community Integration",
+    description: "Supporting individuals to live, work, and participate in their communities.",
+    url: "https://dodd.ohio.gov/about-us/our-programs/programs-and-initiatives",
+    icon: Building2,
+    examples: [
+      "Community-based day services",
+      "Integrated recreation programs",
+      "Volunteer and civic engagement",
+      "Social skills development groups"
+    ]
+  },
+  {
+    title: "Person-Centered Planning",
+    description: "Ensuring services are tailored to individual needs, preferences, and goals.",
+    url: "https://dodd.ohio.gov/about-us/our-programs/programs-and-initiatives",
+    icon: Heart,
+    examples: [
+      "Individual-led ISP meetings",
+      "Discovery process for goal setting",
+      "One-page profile development",
+      "Person-centered thinking training"
+    ]
+  },
+  {
+    title: "Direct Support Professional Recognition",
+    description: "Initiatives to recruit, retain, and recognize the DSP workforce.",
+    url: "https://dodd.ohio.gov/about-us/our-programs/programs-and-initiatives",
+    icon: GraduationCap,
+    examples: [
+      "DSP Week celebrations",
+      "Career ladder programs",
+      "Credentialing and certification pathways",
+      "Retention bonus programs"
+    ]
+  },
+  {
+    title: "Quality Improvement Initiatives",
+    description: "Programs focused on enhancing service quality and outcomes.",
+    url: "https://dodd.ohio.gov/about-us/our-programs/programs-and-initiatives",
+    icon: BarChart3,
+    examples: [
+      "National Core Indicators surveys",
+      "Provider scorecards and benchmarking",
+      "Best practice sharing networks",
+      "Continuous quality improvement training"
+    ]
+  },
+];
+
 export default function ResourcesPage() {
   const [scrapedContent, setScrapedContent] = useState<DODDContent[]>([]);
   const [loading, setLoading] = useState(false);
@@ -337,14 +413,18 @@ export default function ResourcesPage() {
 
           {/* Main Content Tabs */}
           <Tabs defaultValue="county-boards" className="mb-10">
-            <TabsList className="grid w-full grid-cols-5">
+            <TabsList className="grid w-full grid-cols-6">
             <TabsTrigger value="county-boards" className="gap-2">
               <Building2 className="h-4 w-4" />
               <span className="hidden sm:inline">County Boards</span>
             </TabsTrigger>
             <TabsTrigger value="parents" className="gap-2">
               <HandHeart className="h-4 w-4" />
-              <span className="hidden sm:inline">Parents As Caregivers</span>
+              <span className="hidden sm:inline">Parents</span>
+            </TabsTrigger>
+            <TabsTrigger value="programs" className="gap-2">
+              <BarChart3 className="h-4 w-4" />
+              <span className="hidden sm:inline">Programs</span>
             </TabsTrigger>
             <TabsTrigger value="rules" className="gap-2">
               <Scale className="h-4 w-4" />
@@ -409,6 +489,94 @@ export default function ResourcesPage() {
                 );
               })}
             </div>
+          </TabsContent>
+
+          {/* Programs and Initiatives Tab */}
+          <TabsContent value="programs" className="mt-6">
+            <Card className="mb-6 border-primary/30 bg-primary/5">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-primary" />
+                  DODD Programs & Initiatives
+                </CardTitle>
+                <CardDescription>
+                  Ohio DODD promotes innovative programs to enhance quality of life, employment, 
+                  independence, and community integration for individuals with developmental disabilities.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            
+            <div className="grid md:grid-cols-2 gap-4">
+              {programsAndInitiatives.map((program, idx) => {
+                const Icon = program.icon;
+                return (
+                  <Card key={idx} className="hover:border-primary/30 transition-colors">
+                    <CardHeader className="pb-2">
+                      <div className="flex items-start gap-3">
+                        <div className="p-2 rounded-lg bg-primary/10">
+                          <Icon className="h-5 w-5 text-primary" />
+                        </div>
+                        <div className="flex-1">
+                          <CardTitle className="text-lg">{program.title}</CardTitle>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground mb-4">{program.description}</p>
+                      
+                      {program.examples && program.examples.length > 0 && (
+                        <div className="mb-4">
+                          <h4 className="text-sm font-medium mb-2 flex items-center gap-1">
+                            <CheckCircle2 className="h-3 w-3 text-primary" />
+                            Examples & Scenarios:
+                          </h4>
+                          <ul className="space-y-1">
+                            {program.examples.map((example, exIdx) => (
+                              <li key={exIdx} className="text-xs text-muted-foreground flex items-start gap-2">
+                                <span className="text-primary">•</span>
+                                {example}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      
+                      <IframeLinkViewer
+                        url={program.url}
+                        title={program.title}
+                        description={program.description}
+                        buttonVariant="outline"
+                        buttonSize="sm"
+                        triggerLabel="View Program Details"
+                      />
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+            
+            {/* CTA to main programs page */}
+            <Card className="mt-6 border-accent/30 bg-accent/5">
+              <CardContent className="py-6">
+                <div className="flex items-center justify-between flex-wrap gap-4">
+                  <div>
+                    <h3 className="font-semibold text-foreground mb-1">
+                      Explore All DODD Programs
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      Visit the official DODD Programs & Initiatives page for the complete list
+                    </p>
+                  </div>
+                  <IframeLinkViewer
+                    url="https://dodd.ohio.gov/about-us/our-programs/programs-and-initiatives"
+                    title="DODD Programs and Initiatives"
+                    description="Complete list of Ohio DODD programs and initiatives"
+                    buttonVariant="default"
+                    triggerLabel="View All Programs"
+                  />
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
 
             {/* OAC Rules Tab */}
