@@ -39,11 +39,12 @@ import { DemoQuickTour, StartQuickTourButton } from "@/components/DemoQuickTour"
 import { StartDemoTourButton } from "@/components/DemoTourGuide";
 import { useDemo } from "@/contexts/DemoContext";
 
-// Import hero images
-import commandDashboardHero from "@/assets/guide/command-dashboard-hero.png";
+// Import real screenshots
+import dashboardScreenshot from "@/assets/guide/dashboard-screenshot.png";
 import snapshotScreenshot from "@/assets/guide/snapshot-screenshot.png";
-import siteprepHero from "@/assets/guide/siteprep-hero.png";
-import trainingHero from "@/assets/guide/training-hero.png";
+import siteprepScreenshot from "@/assets/guide/siteprep-screenshot.png";
+import trainingScreenshot from "@/assets/guide/training-screenshot.png";
+// Keep AI-generated images for auth-protected pages
 import certificationHero from "@/assets/guide/certification-hero.png";
 import calendarHero from "@/assets/guide/calendar-hero.png";
 
@@ -100,7 +101,7 @@ const guideSections: GuideSection[] = [
     title: "Command Dashboard",
     description: "Your central hub for monitoring compliance status, upcoming deadlines, and quick access to all tools.",
     icon: <LayoutDashboard className="h-6 w-6" />,
-    image: commandDashboardHero,
+    image: dashboardScreenshot,
     link: "/dashboard",
     videoId: "LZ4v_iL-MT8",
     videoTitle: "DODD Compliance Made Easy - Platform Overview",
@@ -145,7 +146,7 @@ const guideSections: GuideSection[] = [
     title: "Site Prep Checklist",
     description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
     icon: <CheckSquare className="h-6 w-6" />,
-    image: siteprepHero,
+    image: siteprepScreenshot,
     link: "/site-prep",
     videoId: "L8UzD6vmgpY",
     videoTitle: "The Surprising Truth About Recordkeeping",
@@ -167,7 +168,7 @@ const guideSections: GuideSection[] = [
     title: "Training Video Library",
     description: "Watch required and recommended training videos for DODD compliance.",
     icon: <GraduationCap className="h-6 w-6" />,
-    image: trainingHero,
+    image: trainingScreenshot,
     link: "/videos",
     videoId: "EMdua1YGqxw",
     videoTitle: "Unlock the Secrets of DODD Service Planning",
