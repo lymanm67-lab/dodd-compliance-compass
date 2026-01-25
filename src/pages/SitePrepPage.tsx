@@ -103,8 +103,8 @@ export default function SitePrepPage() {
     syncing: visitDateSyncing 
   } = useSiteVisitDate();
 
-  // Check if we should use demo data
-  const shouldUseDemoData = isDemoMode && settings.showSitePrep && realItemStates.length === 0;
+  // Check if we should use demo data - always show demo data when demo mode is on
+  const shouldUseDemoData = isDemoMode && settings.showSitePrep;
 
   // Show glow effect when demo data loads
   useEffect(() => {

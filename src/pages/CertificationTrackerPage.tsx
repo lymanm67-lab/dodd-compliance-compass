@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { PageTourHeader } from "@/components/PageTourHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -505,11 +505,13 @@ export default function CertificationTrackerPage() {
           <Button 
             variant="ghost" 
             size="sm" 
-            onClick={() => navigate("/training-matrix")}
+            asChild
             className="mb-4 text-muted-foreground hover:text-foreground"
           >
-            <ArrowLeft className="h-4 w-4 mr-1" />
-            Back to Training Matrix
+            <Link to="/training-matrix">
+              <ArrowLeft className="h-4 w-4 mr-1" />
+              Back to Training Matrix
+            </Link>
           </Button>
 
           {/* Page Header */}

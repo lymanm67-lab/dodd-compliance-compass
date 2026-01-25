@@ -30,6 +30,8 @@ import { BetaFeedbackWidget } from "@/components/BetaFeedbackWidget";
 import { TourProgressBar } from "@/components/TourProgressBar";
 import { DemoProgressTracker } from "@/components/DemoProgressTracker";
 import { DemoDataSummaryDashboard } from "@/components/DemoDataSummaryDashboard";
+import { DemoScenarioSelector } from "@/components/DemoScenarioSelector";
+import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 import {
   Collapsible,
   CollapsibleContent,
@@ -67,6 +69,7 @@ interface LayoutProps {
 // Collapsible demo panel component
 function CollapsibleDemoPanel({ isDemoMode }: { isDemoMode: boolean }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const { scenario, updateScenario } = useDemoScenarioState();
 
   if (!isDemoMode) return null;
 
@@ -75,23 +78,30 @@ function CollapsibleDemoPanel({ isDemoMode }: { isDemoMode: boolean }) {
       <div className="container px-4 space-y-2">
         <DemoProgressTracker variant="inline" />
         <Collapsible open={isExpanded} onOpenChange={setIsExpanded}>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
             <DemoDataSummaryDashboard variant="compact" />
-            <CollapsibleTrigger asChild>
-              <Button variant="ghost" size="sm" className="ml-2 h-6 px-2 text-xs text-muted-foreground hover:text-foreground">
-                {isExpanded ? (
-                  <>
-                    <ChevronUp className="h-3 w-3 mr-1" />
-                    Collapse
-                  </>
-                ) : (
-                  <>
-                    <ChevronDown className="h-3 w-3 mr-1" />
-                    Expand Details
-                  </>
-                )}
-              </Button>
-            </CollapsibleTrigger>
+            <div className="flex items-center gap-2">
+              <DemoScenarioSelector 
+                currentScenario={scenario} 
+                onSelectScenario={updateScenario}
+                compact
+              />
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm" className="h-6 px-2 text-xs text-muted-foreground hover:text-foreground">
+                  {isExpanded ? (
+                    <>
+                      <ChevronUp className="h-3 w-3 mr-1" />
+                      Collapse
+                    </>
+                  ) : (
+                    <>
+                      <ChevronDown className="h-3 w-3 mr-1" />
+                      Expand
+                    </>
+                  )}
+                </Button>
+              </CollapsibleTrigger>
+            </div>
           </div>
           <CollapsibleContent className="mt-3">
             <DemoDataSummaryDashboard variant="full" />

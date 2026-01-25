@@ -138,23 +138,29 @@ export const demoPOCTemplates = [
   },
 ];
 
-// Demo Site Prep progress data
+// Demo Site Prep progress data - matches sitePrepItems IDs (sp1-sp16)
 export const demoSitePrepProgress = [
-  { itemId: "structure-1", status: "done" as const, notes: "Policy manual updated and reviewed", assignedTo: "Sarah Johnson", dueDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
-  { itemId: "structure-2", status: "done" as const, notes: "All job descriptions current", assignedTo: "Sarah Johnson" },
-  { itemId: "structure-3", status: "done" as const, notes: "Org chart updated with new hires" },
-  { itemId: "compliance-1", status: "done" as const, notes: "All ISPs reviewed and current" },
-  { itemId: "compliance-2", status: "in_progress" as const, notes: "3 files still need documentation updates", assignedTo: "Mike Williams", dueDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
-  { itemId: "compliance-3", status: "done" as const },
-  { itemId: "accountability-1", status: "done" as const, notes: "Attendance records organized by date" },
-  { itemId: "accountability-2", status: "in_progress" as const, notes: "Preparing staff performance files", assignedTo: "Maria Garcia", dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
-  { itemId: "accountability-3", status: "not_started" as const },
-  { itemId: "leadership-1", status: "done" as const, notes: "Strategic plan presented to board" },
-  { itemId: "leadership-2", status: "in_progress" as const, notes: "QI committee meeting scheduled", dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
-  { itemId: "leadership-3", status: "not_started" as const },
-  { itemId: "excellence-1", status: "done" as const, notes: "Client satisfaction surveys collected" },
-  { itemId: "excellence-2", status: "in_progress" as const, notes: "Compiling outcome data", assignedTo: "Robert Taylor" },
-  { itemId: "excellence-3", status: "not_started" as const },
+  // Structure domain (sp1-sp4)
+  { itemId: "sp1", status: "done" as const, notes: "Policy manual updated and reviewed on 11/15", assignedTo: "Sarah Johnson", dueDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { itemId: "sp2", status: "done" as const, notes: "Org chart updated with new hires - verified against roster", assignedTo: "Sarah Johnson" },
+  { itemId: "sp3", status: "in_progress" as const, notes: "Main office done, need to post at satellite location", assignedTo: "Mike Williams", dueDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { itemId: "sp4", status: "done" as const, notes: "All 12 job descriptions on file and current" },
+  // Compliance domain (sp5-sp8)
+  { itemId: "sp5", status: "in_progress" as const, notes: "3 staff need renewal - scheduled for next week", assignedTo: "Maria Garcia", dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { itemId: "sp6", status: "done" as const, notes: "All 15 staff background checks current and filed" },
+  { itemId: "sp7", status: "done" as const, notes: "No MUIs in past 90 days - reporting system verified" },
+  { itemId: "sp8", status: "in_progress" as const, notes: "1 restriction needs updated documentation", assignedTo: "Robert Taylor", dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  // Accountability domain (sp9-sp11)
+  { itemId: "sp9", status: "done" as const, notes: "All annual reviews completed in October" },
+  { itemId: "sp10", status: "in_progress" as const, notes: "November logs pending supervisor signatures", assignedTo: "James Wilson", dueDate: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().split("T")[0] },
+  { itemId: "sp11", status: "done" as const, notes: "Therap training tracker fully updated" },
+  // Leadership domain (sp12-sp13)
+  { itemId: "sp12", status: "not_started" as const, notes: "Board requested update - need to draft by next quarter" },
+  { itemId: "sp13", status: "done" as const, notes: "Program Director completed DODD leadership academy" },
+  // Excellence domain (sp14-sp16)
+  { itemId: "sp14", status: "done" as const, notes: "All 8 individuals have quarterly outcome tracking" },
+  { itemId: "sp15", status: "in_progress" as const, notes: "QI committee met 11/10 - action items being documented", assignedTo: "Sarah Johnson" },
+  { itemId: "sp16", status: "not_started" as const, notes: "Annual surveys scheduled for January" },
 ];
 
 // Demo Site Visit Date
