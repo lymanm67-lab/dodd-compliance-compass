@@ -166,7 +166,7 @@ export function GettingStartedRoadmap() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
             {roadmapSteps.map((step, index) => {
               const completed = isComplete(step.id);
               const isNext = nextStep?.id === step.id;
@@ -177,75 +177,94 @@ export function GettingStartedRoadmap() {
                   variants={itemVariants}
                   className="relative"
                 >
-                  {/* Connector line for desktop */}
+                  {/* Connector line for desktop - now between step indicators */}
                   {index < roadmapSteps.length - 1 && (
-                    <div className={`hidden lg:block absolute top-12 left-full w-6 h-0.5 z-10 ${
-                      completed ? "bg-traffic-green" : "bg-gradient-to-r from-border to-transparent"
+                    <div className={`hidden lg:block absolute top-7 left-[calc(50%+28px)] w-[calc(100%-56px+1.5rem)] h-0.5 z-0 ${
+                      completed ? "bg-traffic-green" : "bg-border/50"
                     }`} />
                   )}
                   
-                  <Card className={`h-full group hover:shadow-lg transition-all duration-300 overflow-hidden ${
+                  <Card className={`h-full group hover:shadow-lg transition-all duration-300 border-0 bg-card/50 backdrop-blur-sm ${
                     completed 
-                      ? "border-traffic-green/50 bg-traffic-green/5" 
+                      ? "ring-1 ring-traffic-green/40" 
                       : isNext 
-                        ? "border-primary/50 ring-2 ring-primary/20" 
-                        : "border-border/50"
+                        ? "ring-2 ring-primary/30 shadow-md" 
+                        : "ring-1 ring-border/30"
                   }`}>
-                    {/* Step number badge */}
-                    <div className={`absolute -top-1 -left-1 w-10 h-10 rounded-br-2xl flex items-center justify-center shadow-md ${
-                      completed 
-                        ? "bg-traffic-green" 
-                        : `bg-gradient-to-br ${step.color}`
-                    }`}>
-                      {completed ? (
-                        <Check className="w-5 h-5 text-white" />
-                      ) : (
-                        <span className="text-white font-bold text-sm">{step.step}</span>
-                      )}
-                    </div>
-                    
-                    <CardContent className="pt-10 pb-6 px-5">
-                      {/* Icon */}
-                      <motion.div 
-                        className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 shadow-sm ${
+                    <CardContent className="pt-5 pb-5 px-5">
+                      {/* Step indicator row - number + line + icon */}
+                      <div className="flex items-center gap-3 mb-4">
+                        {/* Step number circle */}
+                        <div className={`relative z-10 w-14 h-14 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
                           completed 
-                            ? "bg-traffic-green" 
-                            : `bg-gradient-to-br ${step.color}`
-                        }`}
-                        whileHover={{ scale: 1.05 }}
-                        transition={{ type: "spring", stiffness: 400 }}
-                      >
-                        <step.icon className="w-6 h-6 text-white" />
-                      </motion.div>
+                            ? "bg-traffic-green shadow-lg shadow-traffic-green/20" 
+                            : isNext
+                              ? "bg-primary shadow-lg shadow-primary/20"
+                              : "bg-muted border-2 border-border"
+                        }`}>
+                          {completed ? (
+                            <Check className="w-6 h-6 text-white" />
+                          ) : (
+                            <span className={`font-display font-bold text-xl ${
+                              isNext ? "text-primary-foreground" : "text-muted-foreground"
+                            }`}>{step.step}</span>
+                          )}
+                        </div>
+                        
+                        {/* Icon with subtle background */}
+                        <motion.div 
+                          className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+                            completed 
+                              ? "bg-traffic-green/10" 
+                              : isNext
+                                ? "bg-primary/10"
+                                : "bg-muted"
+                          }`}
+                          whileHover={{ scale: 1.05 }}
+                          transition={{ type: "spring", stiffness: 400 }}
+                        >
+                          <step.icon className={`w-5 h-5 ${
+                            completed 
+                              ? "text-traffic-green" 
+                              : isNext
+                                ? "text-primary"
+                                : "text-muted-foreground"
+                          }`} />
+                        </motion.div>
+                      </div>
                       
                       {/* Highlight badge */}
-                      <Badge variant={completed ? "default" : "secondary"} className={`mb-3 text-xs ${
-                        completed ? "bg-traffic-green/20 text-traffic-green border-traffic-green/30" : ""
+                      <Badge variant="secondary" className={`mb-2 text-xs font-medium ${
+                        completed 
+                          ? "bg-traffic-green/15 text-traffic-green border-0" 
+                          : isNext
+                            ? "bg-primary/15 text-primary border-0"
+                            : "bg-muted text-muted-foreground border-0"
                       }`}>
                         {completed ? "Completed" : step.highlight}
                       </Badge>
                       
                       {/* Title */}
-                      <h3 className="text-lg font-display font-semibold text-foreground mb-2">
+                      <h3 className="text-base font-display font-semibold text-foreground mb-2 leading-tight">
                         {step.title}
                       </h3>
                       
                       {/* Description */}
-                      <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                      <p className="text-sm text-muted-foreground mb-4 leading-relaxed line-clamp-2">
                         {step.description}
                       </p>
                       
                       {/* CTA Button */}
                       <Link to={step.link}>
                         <Button 
-                          variant={completed ? "outline" : isNext ? "default" : "outline"}
+                          variant={completed ? "ghost" : isNext ? "default" : "outline"}
                           size="sm" 
-                          className={`w-full group/btn transition-colors ${
+                          className={`w-full group/btn transition-all ${
                             completed 
-                              ? "border-traffic-green/50 text-traffic-green hover:bg-traffic-green/10" 
+                              ? "text-traffic-green hover:bg-traffic-green/10" 
                               : isNext 
-                                ? "" 
-                                : "hover:bg-primary hover:text-primary-foreground"
+                                ? "shadow-sm" 
+                                : "hover:bg-primary hover:text-primary-foreground border-border/50"
                           }`}
                         >
                           {completed ? step.completedCta : step.cta}
