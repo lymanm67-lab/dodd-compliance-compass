@@ -348,29 +348,32 @@ export default function AuthPage() {
         {/* Gradient overlay - consistent deep navy */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#0a1628] via-[#0d1a2d] to-[#0a1628]" />
         
-        {/* Subtle glowing orbs - using muted navy tones */}
+        {/* Subtle glowing orbs - using darker navy tones only */}
         <motion.div 
-          className="absolute top-20 right-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"
+          className="absolute top-20 right-1/4 w-[500px] h-[500px] rounded-full blur-[120px]"
+          style={{ backgroundColor: 'rgba(15, 29, 50, 0.3)' }}
           animate={{ 
             scale: [1, 1.3, 1],
-            opacity: [0.1, 0.15, 0.1],
+            opacity: [0.3, 0.5, 0.3],
             x: [0, 30, 0],
           }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div 
-          className="absolute -bottom-20 -left-20 w-[400px] h-[400px] bg-muted/10 rounded-full blur-[100px]"
+          className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full blur-[100px]"
+          style={{ backgroundColor: 'rgba(13, 26, 45, 0.25)' }}
           animate={{ 
             scale: [1.2, 1, 1.2],
-            opacity: [0.08, 0.12, 0.08] 
+            opacity: [0.25, 0.4, 0.25] 
           }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div 
-          className="absolute top-1/2 left-1/2 w-[300px] h-[300px] bg-primary/5 rounded-full blur-[80px]"
+          className="absolute top-1/2 left-1/2 w-[300px] h-[300px] rounded-full blur-[80px]"
+          style={{ backgroundColor: 'rgba(15, 31, 53, 0.2)' }}
           animate={{ 
             scale: [1, 1.2, 1],
-            opacity: [0.05, 0.1, 0.05] 
+            opacity: [0.2, 0.35, 0.2] 
           }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
