@@ -260,7 +260,7 @@ export default function ComplianceCalendarPage() {
             {isAuthenticated ? (
               <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button className="gap-2">
+                  <Button className="gap-2" data-demo="add-event">
                     <Plus className="h-4 w-4" />
                     Add Event
                   </Button>
@@ -394,7 +394,7 @@ export default function ComplianceCalendarPage() {
         )}
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4" data-demo="filter-type">
           <Card>
             <CardContent className="p-4 text-center">
               <AlertTriangle className="h-6 w-6 text-traffic-red mx-auto mb-2" />
@@ -480,6 +480,7 @@ export default function ComplianceCalendarPage() {
                   return (
                     <div
                       key={event.id}
+                      data-demo={allUpcomingEvents.indexOf(event) === 0 ? "calendar-event" : undefined}
                       className={cn(
                         "flex items-center justify-between p-4 rounded-lg border",
                         isIWill && "bg-purple-500/5 border-purple-500/30"

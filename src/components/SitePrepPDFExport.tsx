@@ -280,7 +280,7 @@ export function SitePrepPDFExport({ states }: SitePrepPDFExportProps) {
   };
 
   return (
-    <Button variant="outline" onClick={generatePDF} className="gap-2">
+    <Button variant="outline" onClick={generatePDF} className="gap-2" data-demo="export-pdf">
       <Download className="w-4 h-4" />
       Export PDF
     </Button>

@@ -36,6 +36,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useDemoAnalytics } from "@/hooks/useDemoAnalytics";
 import { DemoFeedbackForm } from "./DemoFeedbackForm";
+import { DemoShowMeIndicator } from "./DemoShowMeIndicator";
 
 interface DemoAction {
   selector: string;
@@ -204,6 +205,13 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
   const [showSettings, setShowSettings] = useState(false);
   const [showDemoActions, setShowDemoActions] = useState(false);
   const [highlightedElement, setHighlightedElement] = useState<string | null>(null);
+  const [currentDemoAction, setCurrentDemoAction] = useState<{
+    label: string;
+    description: string;
+    index: number;
+    total: number;
+  } | null>(null);
+  const actionIndexRef = useRef(0);
   
   // Voice preferences
   const [voiceEnabled, setVoiceEnabled] = useState(() => {
@@ -282,7 +290,10 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
   useEffect(() => {
     if (autoTour && !isMinimized && currentStep < tourSteps.length - 1) {
       autoTourTimerRef.current = setTimeout(() => {
-        handleNext();
+        stopSpeech();
+        const nextStep = currentStep + 1;
+        setCurrentStep(nextStep);
+        setVisitedSteps(prev => new Set([...prev, tourSteps[nextStep].id]));
       }, 8000); // 8 seconds per step
     }
     return () => {
@@ -371,23 +382,32 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
     }
     setIsMinimized(true);
     setShowDemoActions(true);
+    actionIndexRef.current = 0;
     
     // Cycle through demo actions with highlights
     if (step.demoActions && step.demoActions.length > 0) {
-      let actionIndex = 0;
-      
       const highlightNext = () => {
-        if (actionIndex >= step.demoActions!.length) {
+        if (actionIndexRef.current >= step.demoActions!.length) {
           // Done with all highlights
           setHighlightedElement(null);
           setShowDemoActions(false);
+          setCurrentDemoAction(null);
           toast.success("Demo complete!", {
             description: "Click the tour badge to continue.",
           });
           return;
         }
         
-        const action = step.demoActions![actionIndex];
+        const action = step.demoActions![actionIndexRef.current];
+        
+        // Update floating indicator
+        setCurrentDemoAction({
+          label: action.label,
+          description: action.description,
+          index: actionIndexRef.current,
+          total: step.demoActions!.length,
+        });
+        
         const element = document.querySelector(action.selector);
         
         if (element) {
@@ -398,25 +418,18 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
           element.classList.add('demo-highlight-pulse');
           setHighlightedElement(action.selector);
           
-          toast.info(action.label, {
-            description: action.description,
-            duration: 3000,
-          });
-          
           // Remove highlight after delay and move to next
           highlightTimeoutRef.current = setTimeout(() => {
             element.classList.remove('demo-highlight-pulse');
-            actionIndex++;
+            actionIndexRef.current++;
             highlightNext();
-          }, 3500);
+          }, 4000);
         } else {
-          // Element not found, skip to next
-          toast.info(action.label, {
-            description: `${action.description} (Element not visible on this view)`,
-            duration: 2000,
-          });
-          actionIndex++;
-          highlightTimeoutRef.current = setTimeout(highlightNext, 2500);
+          // Element not found, skip to next after a brief pause
+          highlightTimeoutRef.current = setTimeout(() => {
+            actionIndexRef.current++;
+            highlightNext();
+          }, 2000);
         }
       };
       
@@ -427,6 +440,75 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
         description: "Look around and try the features.",
       });
     }
+  };
+
+  // Skip current demo action
+  const handleSkipDemoAction = () => {
+    if (highlightTimeoutRef.current) {
+      clearTimeout(highlightTimeoutRef.current);
+    }
+    // Remove highlight from current element
+    if (highlightedElement) {
+      const element = document.querySelector(highlightedElement);
+      if (element) {
+        element.classList.remove('demo-highlight-pulse');
+      }
+    }
+    actionIndexRef.current++;
+    
+    if (step.demoActions && actionIndexRef.current < step.demoActions.length) {
+      const action = step.demoActions[actionIndexRef.current];
+      setCurrentDemoAction({
+        label: action.label,
+        description: action.description,
+        index: actionIndexRef.current,
+        total: step.demoActions.length,
+      });
+      
+      const element = document.querySelector(action.selector);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        element.classList.add('demo-highlight-pulse');
+        setHighlightedElement(action.selector);
+        
+        highlightTimeoutRef.current = setTimeout(() => {
+          element.classList.remove('demo-highlight-pulse');
+          actionIndexRef.current++;
+          handleSkipDemoAction();
+        }, 4000);
+      } else {
+        highlightTimeoutRef.current = setTimeout(() => {
+          actionIndexRef.current++;
+          handleSkipDemoAction();
+        }, 500);
+      }
+    } else {
+      setHighlightedElement(null);
+      setShowDemoActions(false);
+      setCurrentDemoAction(null);
+      toast.success("Demo complete!", {
+        description: "Click the tour badge to continue.",
+      });
+    }
+  };
+
+  // End demo completely
+  const handleEndDemo = () => {
+    if (highlightTimeoutRef.current) {
+      clearTimeout(highlightTimeoutRef.current);
+    }
+    if (highlightedElement) {
+      const element = document.querySelector(highlightedElement);
+      if (element) {
+        element.classList.remove('demo-highlight-pulse');
+      }
+    }
+    setHighlightedElement(null);
+    setShowDemoActions(false);
+    setCurrentDemoAction(null);
+    toast.info("Demo ended", {
+      description: "Click the tour badge to continue exploring.",
+    });
   };
 
   // Cleanup highlight timeout on unmount
@@ -453,20 +535,30 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
   // Minimized state - small floating badge
   if (isMinimized) {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="fixed bottom-20 left-6 z-50"
-      >
-        <Button
-          onClick={toggleMinimize}
-          className="rounded-full h-12 px-4 shadow-lg gap-2"
+      <>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="fixed bottom-20 left-6 z-50"
         >
-          <Sparkles className="h-4 w-4" />
-          <span className="text-sm">Tour: Step {currentStep + 1}/{tourSteps.length}</span>
-          <Maximize2 className="h-4 w-4" />
-        </Button>
-      </motion.div>
+          <Button
+            onClick={toggleMinimize}
+            className="rounded-full h-12 px-4 shadow-lg gap-2"
+          >
+            <Sparkles className="h-4 w-4" />
+            <span className="text-sm">Tour: Step {currentStep + 1}/{tourSteps.length}</span>
+            <Maximize2 className="h-4 w-4" />
+          </Button>
+        </motion.div>
+        
+        {/* Show Me How floating indicator */}
+        <DemoShowMeIndicator
+          visible={showDemoActions}
+          currentAction={currentDemoAction}
+          onSkip={handleSkipDemoAction}
+          onSkipAll={handleEndDemo}
+        />
+      </>
     );
   }
 
