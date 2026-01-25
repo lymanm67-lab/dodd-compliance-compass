@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { 
   Search, 
   MapPin, 
@@ -22,7 +24,8 @@ import {
   Heart,
   Trash2,
   Lock,
-  Sparkles
+  Sparkles,
+  ChevronDown
 } from "lucide-react";
 import { useFavoriteCountyBoards } from "@/hooks/useFavoriteCountyBoards";
 import { useToast } from "@/hooks/use-toast";
@@ -703,42 +706,60 @@ export default function CountyBoardsDirectory() {
         </TabsContent>
 
         <TabsContent value="map">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {regions.filter(r => r !== "All Regions").map(region => {
-              const regionBoards = ohioCountyBoards.filter(b => b.region === region);
-              return (
-                <Card key={region}>
-                  <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
-                      <span>{region} Region</span>
-                      <Badge>{regionBoards.length} counties</Badge>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ScrollArea className="h-[200px]">
-                      <div className="space-y-2 pr-4">
-                        {regionBoards.map((board, i) => (
-                          <div key={i} className="flex items-center justify-between text-sm">
-                            <span>{board.county}</span>
-                            {board.website && (
-                              <a 
-                                href={board.website} 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="text-primary hover:underline p-1"
-                              >
-                                <ExternalLink className="h-3 w-3" />
-                              </a>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </ScrollArea>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
+          <TooltipProvider>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {regions.filter(r => r !== "All Regions").map(region => {
+                const regionBoards = ohioCountyBoards.filter(b => b.region === region);
+                return (
+                  <Collapsible key={region} defaultOpen>
+                    <Card>
+                      <CollapsibleTrigger asChild>
+                        <CardHeader className="cursor-pointer hover:bg-muted/50 transition-colors">
+                          <CardTitle className="flex items-center justify-between">
+                            <span className="flex items-center gap-2">
+                              <ChevronDown className="h-4 w-4 transition-transform duration-200 [[data-state=closed]_&]:-rotate-90" />
+                              {region} Region
+                            </span>
+                            <Badge>{regionBoards.length} counties</Badge>
+                          </CardTitle>
+                        </CardHeader>
+                      </CollapsibleTrigger>
+                      <CollapsibleContent>
+                        <CardContent className="pt-0">
+                          <ScrollArea className="h-[200px]">
+                            <div className="space-y-2 pr-4">
+                              {regionBoards.map((board, i) => (
+                                <div key={i} className="flex items-center justify-between text-sm">
+                                  <span>{board.county}</span>
+                                  {board.website && (
+                                    <Tooltip>
+                                      <TooltipTrigger asChild>
+                                        <a 
+                                          href={board.website} 
+                                          target="_blank" 
+                                          rel="noopener noreferrer"
+                                          className="text-primary hover:underline p-1"
+                                        >
+                                          <ExternalLink className="h-3 w-3" />
+                                        </a>
+                                      </TooltipTrigger>
+                                      <TooltipContent side="left" className="max-w-xs">
+                                        <p className="text-xs break-all">{board.website}</p>
+                                      </TooltipContent>
+                                    </Tooltip>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </ScrollArea>
+                        </CardContent>
+                      </CollapsibleContent>
+                    </Card>
+                  </Collapsible>
+                );
+              })}
+            </div>
+          </TooltipProvider>
         </TabsContent>
       </Tabs>
 
