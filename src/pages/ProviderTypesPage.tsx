@@ -10,6 +10,8 @@ import { MCOEnrollmentTracker } from "@/components/MCOEnrollmentTracker";
 import { ProviderTypeQuiz } from "@/components/ProviderTypeQuiz";
 import { ProviderComparisonPDF } from "@/components/ProviderComparisonPDF";
 import { FundingAuditPDF } from "@/components/FundingAuditPDF";
+import { StartupCostCalculator } from "@/components/StartupCostCalculator";
+import { YouthHousingProviders } from "@/components/YouthHousingProviders";
 import {
   Home,
   Building2,
@@ -572,14 +574,25 @@ export default function ProviderTypesPage() {
           <ProviderTypeQuiz />
         </div>
 
+        {/* Startup Cost Calculator */}
+        <div className="mb-8">
+          <StartupCostCalculator />
+        </div>
+
         <Tabs defaultValue="provider-types" className="mb-12">
-          <TabsList className="grid w-full grid-cols-5 max-w-3xl mx-auto">
+          <TabsList className="grid w-full grid-cols-6 max-w-4xl mx-auto">
             <TabsTrigger value="provider-types">Provider Types</TabsTrigger>
+            <TabsTrigger value="youth-housing">Youth Housing</TabsTrigger>
             <TabsTrigger value="funding-details">Funding Details</TabsTrigger>
             <TabsTrigger value="funding">MCO Sources</TabsTrigger>
             <TabsTrigger value="mco-tracker">MCO Tracker</TabsTrigger>
             <TabsTrigger value="comparison">Comparison</TabsTrigger>
           </TabsList>
+
+          {/* Youth Housing Tab */}
+          <TabsContent value="youth-housing" className="mt-8">
+            <YouthHousingProviders />
+          </TabsContent>
 
           {/* Provider Types Tab */}
           <TabsContent value="provider-types" className="mt-8">
