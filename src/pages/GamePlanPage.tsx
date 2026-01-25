@@ -68,6 +68,12 @@ import {
   Settings,
   BarChart3,
   User,
+  Building,
+  Clock,
+  Sunrise,
+  Coffee,
+  GraduationCap,
+  UserCheck,
 } from "lucide-react";
 
 const phaseIcons: Record<string, React.ElementType> = {
@@ -77,6 +83,11 @@ const phaseIcons: Record<string, React.ElementType> = {
   Calendar,
   Zap,
   Flag,
+  Building,
+  Clock,
+  Sunrise,
+  Coffee,
+  ClipboardCheck,
 };
 
 const moduleIcons: Record<string, React.ElementType> = {
@@ -99,24 +110,33 @@ const moduleIcons: Record<string, React.ElementType> = {
   FileEdit,
   Trophy,
   Pill,
+  BookOpen,
+  UserCheck,
+  GraduationCap,
 };
 
 const phaseColors: Record<string, string> = {
+  slate: "from-slate-500/20 to-slate-600/10 border-slate-500/30",
   blue: "from-blue-500/20 to-blue-600/10 border-blue-500/30",
   purple: "from-purple-500/20 to-purple-600/10 border-purple-500/30",
   amber: "from-amber-500/20 to-amber-600/10 border-amber-500/30",
   orange: "from-orange-500/20 to-orange-600/10 border-orange-500/30",
   red: "from-red-500/20 to-red-600/10 border-red-500/30",
   green: "from-green-500/20 to-green-600/10 border-green-500/30",
+  cyan: "from-cyan-500/20 to-cyan-600/10 border-cyan-500/30",
+  indigo: "from-indigo-500/20 to-indigo-600/10 border-indigo-500/30",
 };
 
 const phaseTextColors: Record<string, string> = {
+  slate: "text-slate-600 dark:text-slate-400",
   blue: "text-blue-600 dark:text-blue-400",
   purple: "text-purple-600 dark:text-purple-400",
   amber: "text-amber-600 dark:text-amber-400",
   orange: "text-orange-600 dark:text-orange-400",
   red: "text-red-600 dark:text-red-400",
   green: "text-green-600 dark:text-green-400",
+  cyan: "text-cyan-600 dark:text-cyan-400",
+  indigo: "text-indigo-600 dark:text-indigo-400",
 };
 
 export default function GamePlanPage() {
@@ -233,20 +253,20 @@ export default function GamePlanPage() {
                 Site Prep
               </Link>
               <ChevronRight className="h-4 w-4 text-muted-foreground" />
-              <span className="font-medium text-foreground">30-Day Game Plan</span>
+              <span className="font-medium text-foreground">90-Day Game Plan</span>
             </div>
             <div className="flex items-center justify-between gap-4">
               <div>
                 <h1 className="text-3xl font-display font-bold text-foreground">
-                  30-Day Game Plan
+                  90-Day Game Plan
                 </h1>
                 <p className="text-muted-foreground mt-1">
-                  Your step-by-step guide to being mentally and procedurally ready
+                  Your comprehensive guide to audit preparation and success
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 <TextToSpeech 
-                  text="Welcome to your 30-Day Game Plan. This is your step-by-step guide to being mentally and procedurally ready for your site visit. The plan is divided into 6 phases: Phase 1 covers Final Documentation during days 30 to 21. Phase 2 is Mock Audit from days 20 to 14. Phase 3 focuses on Q&A Training from days 13 to 7. Phase 4 is Final Week Prep from days 6 to 1. Phase 5 is Visit Day. And Phase 6 covers Post-Visit activities. Each section includes tasks with examples and OAC administrative code references so you can verify compliance requirements. Click the speaker icon on any module to hear its tasks read aloud."
+                  text="Welcome to your 90-Day Game Plan. This is your comprehensive guide to being mentally and procedurally ready for your site visit. The plan is divided into 8 phases: Phase 1 is Foundation Setup during days 90 to 61, where you build your audit binder and review policies. Phase 2 is Documentation Review from days 60 to 31. Phase 3 is Mock Audit from days 30 to 15. Phase 4 focuses on Q&A Training from days 14 to 8. Phase 5 is Final Week Prep from days 7 to 2. Phase 6 is Day Before preparation. Phase 7 is Visit Day. And Phase 8 covers Post-Visit activities. Each section includes tasks with examples and OAC administrative code references so you can verify compliance requirements."
                   variant="button"
                   label="Listen"
                 />
