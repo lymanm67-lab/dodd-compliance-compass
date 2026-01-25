@@ -200,8 +200,8 @@ export function ColorfulMetricsDashboard() {
 
   const [showQuickAdd, setShowQuickAdd] = useState(false);
 
-  // Show empty state when demo mode is off and no data
-  if (!isDemoMode && storedClaims.length === 0) {
+  // Show empty state when demo mode is off and no user claims
+  if (!isDemoMode && claims.length === 0) {
     return (
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-4">
