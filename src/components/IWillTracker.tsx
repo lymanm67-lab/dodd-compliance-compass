@@ -235,6 +235,7 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
         <Button
           onClick={() => setShowNewCommitment(true)}
           className="w-full bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600"
+          data-demo="add-commitment"
         >
           <Plus className="h-4 w-4 mr-2" />
           New I WILL Commitment
@@ -412,11 +413,14 @@ function CommitmentCard({ commitment, onUpdateProgress, onDelete, getTimeStatus,
   const [showDetails, setShowDetails] = useState(false);
 
   return (
-    <Card className={cn(
-      "transition-all",
-      commitment.status === "completed" && "opacity-80",
-      timeStatus?.urgent && commitment.status !== "completed" && "animate-blink-urgent"
-    )}>
+    <Card 
+      className={cn(
+        "transition-all",
+        commitment.status === "completed" && "opacity-80",
+        timeStatus?.urgent && commitment.status !== "completed" && "animate-blink-urgent"
+      )}
+      data-demo="commitment-card"
+    >
       <CardContent className="p-4">
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1 min-w-0">

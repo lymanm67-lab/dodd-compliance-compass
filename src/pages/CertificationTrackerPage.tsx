@@ -498,12 +498,12 @@ export default function CertificationTrackerPage() {
           </div>
 
           <Tabs defaultValue="dashboard" className="space-y-6">
-            <TabsList className="grid w-full max-w-lg grid-cols-4">
+            <TabsList className="grid w-full max-w-lg grid-cols-4" data-demo="staff-list">
               <TabsTrigger value="dashboard" className="flex items-center gap-2">
                 <LayoutDashboard className="h-4 w-4" />
                 Dashboard
               </TabsTrigger>
-              <TabsTrigger value="staff" className="flex items-center gap-2">
+              <TabsTrigger value="staff" className="flex items-center gap-2" data-demo="add-staff">
                 <Users className="h-4 w-4" />
                 Staff
               </TabsTrigger>
@@ -511,7 +511,7 @@ export default function CertificationTrackerPage() {
                 <Award className="h-4 w-4" />
                 Certs
               </TabsTrigger>
-              <TabsTrigger value="alerts" className="flex items-center gap-2">
+              <TabsTrigger value="alerts" className="flex items-center gap-2" data-demo="cert-alerts">
                 <Bell className="h-4 w-4" />
                 Alerts
               </TabsTrigger>
