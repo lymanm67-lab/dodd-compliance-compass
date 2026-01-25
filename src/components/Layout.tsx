@@ -406,9 +406,9 @@ export function Layout({ children }: LayoutProps) {
       {/* Floating Demo Navigation Button */}
       <DemoNavigationButton />
 
-      {/* Demo Progress Tracker - Floating */}
+      {/* Demo Progress Tracker - Floating above other buttons */}
       {isDemoMode && (
-        <div className="fixed bottom-20 right-4 z-50">
+        <div className="fixed bottom-36 right-4 z-40">
           <DemoProgressTracker variant="button" />
         </div>
       )}
