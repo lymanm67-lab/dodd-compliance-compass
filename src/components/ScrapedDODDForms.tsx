@@ -724,14 +724,14 @@ export function ScrapedDODDForms() {
                     </div>
                     <div className="flex-1 text-left">
                       <h3 className="font-semibold">{category}</h3>
-                      <p className="text-sm text-muted-foreground">
-                        {categoryForms.length} forms
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <span>{categoryForms.length} forms</span>
                         {criticalInCategory > 0 && (
-                          <Badge variant="destructive" className="ml-2 text-xs">
+                          <Badge variant="destructive" className="text-xs">
                             {criticalInCategory} Critical
                           </Badge>
                         )}
-                      </p>
+                      </div>
                     </div>
                   </div>
                 </AccordionTrigger>

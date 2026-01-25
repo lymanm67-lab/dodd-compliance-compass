@@ -23,6 +23,8 @@ import { GuidedMeditation } from "@/components/GuidedMeditation";
 import { WellnessStreakTracker } from "@/components/WellnessStreakTracker";
 import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
+import { LeadershipAnalyticsCharts } from "@/components/LeadershipAnalyticsCharts";
+import { JournalPDFExportLeader } from "@/components/JournalPDFExportLeader";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
 import fdcLogo from "@/assets/fdc-logo.png";
 import {
@@ -55,6 +57,7 @@ import {
   Mail,
   Flag,
   Trophy,
+  Send,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -1167,13 +1170,14 @@ export default function LeaderClarityPage() {
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <div data-tour="clarity-tabs">
-              <TabsList className="grid w-full grid-cols-7">
+              <TabsList className="grid w-full grid-cols-8">
                 <TabsTrigger value="checkin">Check-In</TabsTrigger>
                 <TabsTrigger value="icant">I CAN'T</TabsTrigger>
                 <TabsTrigger value="bridge">Bridge</TabsTrigger>
                 <TabsTrigger value="iwill"><span data-tour="iwill-tab">I WILL</span></TabsTrigger>
                 <TabsTrigger value="journal">Journal</TabsTrigger>
                 <TabsTrigger value="selfcare"><span data-tour="selfcare-tab">Self-Care</span></TabsTrigger>
+                <TabsTrigger value="analytics"><span data-tour="analytics-tab">Analytics</span></TabsTrigger>
                 <TabsTrigger value="history">History</TabsTrigger>
               </TabsList>
             </div>
@@ -2338,6 +2342,37 @@ export default function LeaderClarityPage() {
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            {/* Analytics Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <Card className="bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 border-blue-500/20">
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+                        <BarChart3 className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <span className="text-xl">Transformation Analytics</span>
+                        <p className="text-sm font-normal text-muted-foreground mt-1">
+                          Track your I CAN'T → I WILL journey patterns
+                        </p>
+                      </div>
+                    </CardTitle>
+                    <JournalPDFExportLeader 
+                      journalEntries={journalEntries} 
+                      selfCareEntries={entries}
+                      icantResponses={icantResponses}
+                    />
+                  </div>
+                </CardHeader>
+              </Card>
+
+              <LeadershipAnalyticsCharts 
+                journalEntries={journalEntries}
+                icantResponses={icantResponses}
+              />
             </TabsContent>
 
             {/* History Tab */}
