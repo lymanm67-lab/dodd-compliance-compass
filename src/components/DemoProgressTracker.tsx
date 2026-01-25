@@ -123,7 +123,7 @@ const DEMO_FEATURES: DemoFeature[] = [
     id: "idea-evaluator",
     name: "Idea Evaluator",
     description: "Evaluate new service ideas",
-    path: "/idea-evaluator",
+    path: "/evaluate",
     icon: <Lightbulb className="h-4 w-4" />,
     category: "planning",
     demoHighlight: "View sample evaluated ideas with AI analysis",
