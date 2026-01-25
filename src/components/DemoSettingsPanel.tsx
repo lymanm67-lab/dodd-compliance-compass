@@ -119,9 +119,12 @@ export function DemoSettingsPanel() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
-          <Settings className="h-4 w-4" />
-          Demo Settings
+        <Button 
+          size="sm" 
+          className="gap-1.5 h-6 px-2 bg-white/20 text-white border border-white/30 hover:bg-white/30"
+        >
+          <Settings className="h-3 w-3" />
+          Settings
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
