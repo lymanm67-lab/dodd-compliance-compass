@@ -16,12 +16,13 @@ import {
   Shield, 
   Check,
   ChevronDown,
-  RefreshCw
+  RefreshCw,
+  Flame
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-export type DemoScenario = "new-agency" | "established-agency" | "struggling-agency" | "pre-survey" | null;
+export type DemoScenario = "new-agency" | "established-agency" | "struggling-agency" | "pre-survey" | "renewal" | "crisis" | null;
 
 interface ScenarioOption {
   id: DemoScenario;
@@ -64,6 +65,22 @@ const scenarios: ScenarioOption[] = [
     description: "Survey in 2 weeks",
     icon: <Shield className="h-4 w-4" />,
     colorClass: "text-amber-600"
+  },
+  {
+    id: "renewal",
+    name: "Renewal Period",
+    shortName: "Renewal",
+    description: "Annual certification renewal",
+    icon: <RefreshCw className="h-4 w-4" />,
+    colorClass: "text-cyan-600"
+  },
+  {
+    id: "crisis",
+    name: "Crisis Response",
+    shortName: "Crisis",
+    description: "Active compliance crisis",
+    icon: <Flame className="h-4 w-4" />,
+    colorClass: "text-rose-600"
   }
 ];
 

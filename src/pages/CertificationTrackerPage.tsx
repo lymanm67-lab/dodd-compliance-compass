@@ -501,17 +501,15 @@ export default function CertificationTrackerPage() {
             className="mb-6"
           />
           
-          {/* Back Button */}
+          {/* Back Button - uses browser history for reliable navigation */}
           <Button 
             variant="ghost" 
             size="sm" 
-            asChild
+            onClick={() => window.history.back()}
             className="mb-4 text-muted-foreground hover:text-foreground"
           >
-            <Link to="/training-matrix">
-              <ArrowLeft className="h-4 w-4 mr-1" />
-              Back to Training Matrix
-            </Link>
+            <ArrowLeft className="h-4 w-4 mr-1" />
+            Back
           </Button>
 
           {/* Page Header */}

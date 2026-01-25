@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Building2, Rocket, Shield, Check, AlertTriangle, TrendingUp } from "lucide-react";
+import { Building2, Rocket, Shield, Check, AlertTriangle, TrendingUp, RefreshCw, Flame } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type DemoScenario = "new-agency" | "established-agency" | "struggling-agency" | "pre-survey" | null;
+export type DemoScenario = "new-agency" | "established-agency" | "struggling-agency" | "pre-survey" | "renewal" | "crisis" | null;
 
 interface DemoScenarioOption {
   id: DemoScenario;
@@ -74,6 +74,34 @@ const scenarios: DemoScenarioOption[] = [
     ],
     color: "text-amber-600 bg-amber-50 border-amber-200",
     situation: "Survey in 2 weeks - crunch time for preparation"
+  },
+  {
+    id: "renewal",
+    name: "Renewal Period",
+    description: "Annual certification renewal cycle",
+    icon: <RefreshCw className="h-5 w-5" />,
+    features: [
+      "Policy updates required",
+      "Annual training renewals",
+      "Certification renewals",
+      "Documentation refresh"
+    ],
+    color: "text-cyan-600 bg-cyan-50 border-cyan-200",
+    situation: "Annual renewal cycle - updating all documents"
+  },
+  {
+    id: "crisis",
+    name: "Crisis Response",
+    description: "Managing an active compliance crisis",
+    icon: <Flame className="h-5 w-5" />,
+    features: [
+      "Immediate citations",
+      "Corrective action plan",
+      "Daily progress tracking",
+      "Intensive oversight"
+    ],
+    color: "text-rose-600 bg-rose-50 border-rose-200",
+    situation: "Active citation requiring immediate corrective action"
   }
 ];
 
@@ -100,6 +128,8 @@ export const scenarioConfigs = {
     complianceRate: 35,
     urgentItems: 8,
     warningItems: 12,
+    monthlyBudgetEstimate: "$15,000 - $25,000",
+    averageRevenuePerClient: "$2,500",
   },
   "established-agency": {
     siteVisitDays: 180, // 6 months away
@@ -122,6 +152,8 @@ export const scenarioConfigs = {
     complianceRate: 92,
     urgentItems: 0,
     warningItems: 2,
+    monthlyBudgetEstimate: "$75,000 - $150,000",
+    averageRevenuePerClient: "$4,200",
   },
   "struggling-agency": {
     siteVisitDays: 45, // 45 days away
@@ -144,6 +176,8 @@ export const scenarioConfigs = {
     complianceRate: 48,
     urgentItems: 15,
     warningItems: 8,
+    monthlyBudgetEstimate: "$35,000 - $60,000",
+    averageRevenuePerClient: "$2,800",
   },
   "pre-survey": {
     siteVisitDays: 14, // 2 weeks away
@@ -166,7 +200,57 @@ export const scenarioConfigs = {
     complianceRate: 75,
     urgentItems: 5,
     warningItems: 7,
-  }
+    monthlyBudgetEstimate: "$50,000 - $85,000",
+    averageRevenuePerClient: "$3,500",
+  },
+  "renewal": {
+    siteVisitDays: 60, // 2 months to renewal deadline
+    sitePrepCompletionRate: 0.55, // 55% complete
+    trainingCompletionRate: 0.60, // 60% complete
+    agencyStartupProgress: 1.0, // Complete
+    snapshotResults: {
+      "org-structure": "green",
+      "compliance-docs": "yellow",
+      "staff-accountability": "yellow",
+      "leadership-practices": "green",
+      "quality-excellence": "yellow",
+    },
+    reportScores: {
+      sitePrepScore: 58,
+      trainingScore: 62,
+      documentationScore: 55,
+      staffingScore: 70,
+    },
+    complianceRate: 62,
+    urgentItems: 3,
+    warningItems: 10,
+    monthlyBudgetEstimate: "$45,000 - $75,000",
+    averageRevenuePerClient: "$3,200",
+  },
+  "crisis": {
+    siteVisitDays: 7, // 1 week to respond
+    sitePrepCompletionRate: 0.20, // 20% complete
+    trainingCompletionRate: 0.35, // 35% complete
+    agencyStartupProgress: 1.0, // Complete
+    snapshotResults: {
+      "org-structure": "red",
+      "compliance-docs": "red",
+      "staff-accountability": "red",
+      "leadership-practices": "yellow",
+      "quality-excellence": "red",
+    },
+    reportScores: {
+      sitePrepScore: 25,
+      trainingScore: 35,
+      documentationScore: 20,
+      staffingScore: 40,
+    },
+    complianceRate: 30,
+    urgentItems: 22,
+    warningItems: 5,
+    monthlyBudgetEstimate: "$25,000 - $40,000",
+    averageRevenuePerClient: "$2,200",
+  },
 };
 
 interface DemoScenariosProps {
