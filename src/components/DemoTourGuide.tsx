@@ -51,7 +51,7 @@ const tourSteps: TourStep[] = [
   {
     id: "welcome",
     title: "Welcome to Demo Mode!",
-    description: "This interactive tour will show you the key features of Focused Driven Consulting's compliance platform. You'll see realistic sample data throughout.",
+    description: "This interactive tour will show you the key features of the Focused Driven Compliance Compass App platform. You'll see realistic sample data throughout.",
     icon: <Rocket className="h-6 w-6" />,
     route: "/",
     highlight: "We've pre-loaded sample data so you can explore without entering anything.",
