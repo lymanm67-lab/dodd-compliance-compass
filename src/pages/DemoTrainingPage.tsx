@@ -25,22 +25,45 @@ import {
   Home,
   ArrowLeft,
   Loader2,
+  Map,
+  Sparkles,
+  Eye,
 } from "lucide-react";
 import { format, parseISO, differenceInDays } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useNavigate, Link } from "react-router-dom";
+import { useTourProgress, StartTourButton } from "@/components/TourProgressBar";
+import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 
 export default function DemoTrainingPage() {
   const { isDemoMode, toggleDemoMode, demoData, demoLoading } = useDemo();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("overview");
   const [isToggling, setIsToggling] = useState(false);
+  const { isActive: isTourActive, startTour, progress: tourProgress, completedSteps } = useTourProgress();
   
   const handleToggleDemo = async () => {
     setIsToggling(true);
     await toggleDemoMode();
     // The toggleDemoMode function handles reload - state will reset after
   };
+
+  // Demo page highlight targets
+  const demoPageHighlights = [
+    { selector: "[data-demo='feature-cards']", title: "Feature Cards", description: "Click any card to explore that feature with sample data loaded." },
+    { selector: "[data-demo='demo-toggle']", title: "Demo Mode Toggle", description: "Turn demo mode on/off to switch between sample and real data." },
+    { selector: "[data-demo='demo-tabs']", title: "Demo Tabs", description: "Explore different demo categories: Commitments, Calendar, and Certifications." },
+  ];
+
+  // Feature colors for visual appeal
+  const featureColors = [
+    "from-primary/20 to-accent/10 border-primary/30 hover:border-primary/60",
+    "from-gold/20 to-primary/10 border-gold/30 hover:border-gold/60",
+    "from-accent/20 to-gold/10 border-accent/30 hover:border-accent/60",
+    "from-traffic-green/20 to-primary/10 border-traffic-green/30 hover:border-traffic-green/60",
+    "from-traffic-yellow/20 to-gold/10 border-traffic-yellow/30 hover:border-traffic-yellow/60",
+    "from-primary/20 to-traffic-green/10 border-primary/30 hover:border-primary/60",
+  ];
 
   const features = [
     {
@@ -100,124 +123,166 @@ export default function DemoTrainingPage() {
 
   return (
     <Layout>
-      {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="bg-muted/30 border-b border-border">
-        <div className="container px-4 py-2">
-          <ol className="flex items-center flex-wrap gap-1 text-sm">
-            <li className="flex items-center">
-              <Link
-                to="/"
-                className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md hover:bg-muted"
+      {/* Hero Section with Gradient */}
+      <div className="relative bg-gradient-to-br from-primary via-primary/90 to-accent overflow-hidden">
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyek0zNiAyNHYySDI0di0yaDEyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-30" />
+        <div className="container py-8 px-4 relative">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => navigate(-1)}
+                className="shrink-0 bg-white/10 border-white/20 text-white hover:bg-white/20"
               >
-                <Home className="h-3.5 w-3.5" />
-                <span>Home</span>
-              </Link>
-            </li>
-            <ChevronRight className="h-4 w-4 text-muted-foreground mx-1 flex-shrink-0" />
-            <li className="flex items-center">
-              <span className="flex items-center gap-1.5 font-medium text-foreground px-2 py-1 rounded-md bg-primary/10">
-                <GraduationCap className="h-3.5 w-3.5 text-primary" />
-                <span>App Training Demo</span>
-              </span>
-            </li>
-          </ol>
-        </div>
-      </nav>
-
-      <div className="container py-6 space-y-6">
-        {/* Header with Back Button */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Button 
-              variant="outline" 
-              size="sm"
-              onClick={() => navigate(-1)}
-              className="shrink-0"
-            >
-              <ArrowLeft className="h-4 w-4 mr-1" />
-              Back
-            </Button>
-            <div>
-              <h1 className="text-3xl font-bold flex items-center gap-2">
-                <GraduationCap className="h-8 w-8 text-primary" />
-                App Training Demo
-              </h1>
-              <p className="text-muted-foreground">
-                Learn how to use the FDC Compliance Toolkit with sample data
-              </p>
+                <ArrowLeft className="h-4 w-4 mr-1" />
+                Back
+              </Button>
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="p-2 rounded-xl bg-gold/20 backdrop-blur-sm">
+                    <GraduationCap className="h-8 w-8 text-gold" />
+                  </div>
+                  <h1 className="text-3xl font-bold text-white">
+                    App Training Demo
+                  </h1>
+                </div>
+                <p className="text-primary-foreground/80">
+                  Learn how to use the FDC Compliance Toolkit with sample data
+                </p>
+              </div>
+            </div>
+            
+            {/* Actions Row */}
+            <div className="flex flex-wrap items-center gap-3">
+              {/* Interactive Highlight Button */}
+              <InteractiveHighlight 
+                targets={demoPageHighlights}
+                featureName="Demo Training"
+              />
+              
+              {/* Start Tour Button */}
+              {!isTourActive && (
+                <Button
+                  onClick={() => {
+                    if (!isDemoMode) {
+                      handleToggleDemo();
+                    }
+                    startTour();
+                    navigate("/snapshot");
+                  }}
+                  size="sm"
+                  className="gap-1.5 bg-gold text-navy hover:bg-gold/90"
+                >
+                  <Map className="h-4 w-4" />
+                  Start Guided Tour
+                </Button>
+              )}
+              
+              {/* Tour Progress Indicator */}
+              {isTourActive && (
+                <Badge className="bg-gold/20 text-gold border-gold/30">
+                  <Sparkles className="h-3 w-3 mr-1" />
+                  Tour: {completedSteps.length}/6 pages
+                </Badge>
+              )}
+              
+              {/* Demo Toggle */}
+              <div data-demo="demo-toggle" className="flex items-center gap-3 p-3 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20">
+                {(isToggling || demoLoading) ? (
+                  <div className="flex items-center gap-2 text-white">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span className="text-sm font-medium">
+                      {isDemoMode ? "Disabling..." : "Loading demo data..."}
+                    </span>
+                  </div>
+                ) : (
+                  <>
+                    <Switch
+                      id="demo-mode"
+                      checked={isDemoMode}
+                      onCheckedChange={handleToggleDemo}
+                      disabled={isToggling || demoLoading}
+                    />
+                    <Label htmlFor="demo-mode" className="cursor-pointer text-white">
+                      <span className="font-medium">Demo Mode</span>
+                      <span className="block text-xs text-white/70">
+                        {isDemoMode ? "Showing sample data" : "Using your real data"}
+                      </span>
+                    </Label>
+                  </>
+                )}
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border">
-            {(isToggling || demoLoading) ? (
-              <div className="flex items-center gap-2 text-primary">
-                <Loader2 className="h-4 w-4 animate-spin" />
-                <span className="text-sm font-medium">
-                  {isDemoMode ? "Disabling..." : "Loading demo data..."}
-                </span>
-              </div>
-            ) : (
-              <>
-                <Switch
-                  id="demo-mode"
-                  checked={isDemoMode}
-                  onCheckedChange={handleToggleDemo}
-                  disabled={isToggling || demoLoading}
-                />
-                <Label htmlFor="demo-mode" className="cursor-pointer">
-                  <span className="font-medium">Demo Mode</span>
-                  <span className="block text-xs text-muted-foreground">
-                    {isDemoMode ? "Showing sample data" : "Using your real data"}
-                  </span>
-                </Label>
-              </>
-            )}
-          </div>
         </div>
+      </div>
 
+      <div className="container py-6 space-y-6">
         {/* Demo Mode Banner */}
         {isDemoMode && (
-          <Card className="border-primary/50 bg-primary/5">
+          <Card className="border-gold/50 bg-gradient-to-r from-gold/10 to-primary/5">
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
-                <Play className="h-6 w-6 text-primary" />
-                <div>
-                  <p className="font-medium">Demo Mode Active</p>
+                <div className="p-2 rounded-full bg-gold/20">
+                  <Play className="h-5 w-5 text-gold" />
+                </div>
+                <div className="flex-1">
+                  <p className="font-medium text-foreground">Demo Mode Active</p>
                   <p className="text-sm text-muted-foreground">
                     You're viewing sample data to learn how the app works. Toggle off to see your real data.
                   </p>
                 </div>
+                <Badge variant="outline" className="border-gold/50 text-gold">
+                  <Eye className="h-3 w-3 mr-1" />
+                  Sample Data
+                </Badge>
               </div>
             </CardContent>
           </Card>
         )}
 
-        <Tabs defaultValue="overview" value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="commitments">I WILL Demo</TabsTrigger>
-            <TabsTrigger value="calendar">Calendar Demo</TabsTrigger>
-            <TabsTrigger value="certifications">Certifications Demo</TabsTrigger>
+        <Tabs data-demo="demo-tabs" defaultValue="overview" value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+          <TabsList className="bg-muted/50 p-1">
+            <TabsTrigger value="overview" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+              Overview
+            </TabsTrigger>
+            <TabsTrigger value="commitments" className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground">
+              I WILL Demo
+            </TabsTrigger>
+            <TabsTrigger value="calendar" className="data-[state=active]:bg-gold data-[state=active]:text-navy">
+              Calendar Demo
+            </TabsTrigger>
+            <TabsTrigger value="certifications" className="data-[state=active]:bg-traffic-green data-[state=active]:text-white">
+              Certifications Demo
+            </TabsTrigger>
           </TabsList>
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {features.map((feature) => {
+            <div data-demo="feature-cards" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {features.map((feature, index) => {
                 const IconComponent = feature.icon;
+                const colorClass = featureColors[index % featureColors.length];
                 return (
                   <Card
                     key={feature.title}
-                    className="cursor-pointer hover:border-primary/50 transition-colors"
+                    className={cn(
+                      "cursor-pointer transition-all duration-300 bg-gradient-to-br border-2 hover:shadow-lg hover:scale-[1.02]",
+                      colorClass
+                    )}
                     onClick={() => navigate(feature.route)}
                   >
                     <CardHeader className="pb-2">
                       <CardTitle className="flex items-center justify-between text-lg">
                         <span className="flex items-center gap-2">
-                          <IconComponent className="h-5 w-5 text-primary" />
-                          {feature.title}
+                          <div className="p-2 rounded-lg bg-background/50 backdrop-blur-sm">
+                            <IconComponent className="h-5 w-5 text-foreground" />
+                          </div>
+                          <span className="text-foreground">{feature.title}</span>
                         </span>
                         {feature.demoCount && isDemoMode && (
-                          <Badge variant="secondary">{feature.demoCount} demo</Badge>
+                          <Badge className="bg-gold text-navy">{feature.demoCount} demo</Badge>
                         )}
                       </CardTitle>
                     </CardHeader>
@@ -225,7 +290,7 @@ export default function DemoTrainingPage() {
                       <p className="text-sm text-muted-foreground mb-3">
                         {feature.description}
                       </p>
-                      <Button variant="ghost" size="sm" className="gap-1 p-0">
+                      <Button variant="secondary" size="sm" className="gap-1">
                         Explore <ChevronRight className="h-4 w-4" />
                       </Button>
                     </CardContent>
@@ -236,22 +301,25 @@ export default function DemoTrainingPage() {
 
             {/* Quick Stats */}
             {isDemoMode && (
-              <Card>
+            <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
                 <CardHeader>
-                  <CardTitle>Demo Statistics</CardTitle>
+                  <CardTitle className="flex items-center gap-2">
+                    <Sparkles className="h-5 w-5 text-gold" />
+                    Demo Statistics
+                  </CardTitle>
                   <CardDescription>
                     Sample data overview showing what a typical agency might track
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="text-center p-4 rounded-lg bg-muted/50">
+                    <div className="text-center p-4 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30">
                       <p className="text-3xl font-bold text-primary">
                         {demoData.commitments.filter((c) => c.status === "active").length}
                       </p>
                       <p className="text-sm text-muted-foreground">Active Commitments</p>
                     </div>
-                    <div className="text-center p-4 rounded-lg bg-muted/50">
+                    <div className="text-center p-4 rounded-xl bg-gradient-to-br from-traffic-yellow/20 to-traffic-yellow/5 border border-traffic-yellow/30">
                       <p className="text-3xl font-bold text-traffic-yellow">
                         {demoData.events.filter((e) => {
                           const days = differenceInDays(parseISO(e.event_date), new Date());
@@ -260,13 +328,13 @@ export default function DemoTrainingPage() {
                       </p>
                       <p className="text-sm text-muted-foreground">Events This Week</p>
                     </div>
-                    <div className="text-center p-4 rounded-lg bg-muted/50">
+                    <div className="text-center p-4 rounded-xl bg-gradient-to-br from-traffic-green/20 to-traffic-green/5 border border-traffic-green/30">
                       <p className="text-3xl font-bold text-traffic-green">
                         {demoData.partners.length}
                       </p>
                       <p className="text-sm text-muted-foreground">Partners</p>
                     </div>
-                    <div className="text-center p-4 rounded-lg bg-muted/50">
+                    <div className="text-center p-4 rounded-xl bg-gradient-to-br from-traffic-red/20 to-traffic-red/5 border border-traffic-red/30">
                       <p className="text-3xl font-bold text-traffic-red">
                         {demoData.certifications.filter((c) => c.status === "urgent").length}
                       </p>
