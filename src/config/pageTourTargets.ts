@@ -1,0 +1,172 @@
+// Page-specific tour targets for the "Show Me How" interactive highlight feature
+// Each page can define its own guided tour steps
+
+export interface TourTarget {
+  selector: string;
+  title: string;
+  description: string;
+}
+
+export interface PageTourConfig {
+  featureName: string;
+  targets: TourTarget[];
+}
+
+export const pageTourConfigs: Record<string, PageTourConfig> = {
+  "/demo-training": {
+    featureName: "Demo Training",
+    targets: [
+      {
+        selector: "[data-demo='feature-cards']",
+        title: "Step 1: Explore Features",
+        description: "👆 Click any feature card to open it with sample data pre-loaded. Try the 'I WILL Commitment Tracker' first!",
+      },
+      {
+        selector: "[data-demo='demo-tabs']",
+        title: "Step 2: Browse Demo Data",
+        description: "👆 Click these tabs to preview sample Commitments, Calendar events, and Certifications.",
+      },
+      {
+        selector: "[data-demo='feature-cards'] .cursor-pointer:first-child button",
+        title: "Step 3: Try It!",
+        description: "👆 Click 'Explore' on any card to see the feature in action with sample data.",
+      },
+    ],
+  },
+  "/snapshot": {
+    featureName: "Compliance Snapshot",
+    targets: [
+      {
+        selector: "[data-tour='snapshot-intro']",
+        title: "Welcome to Snapshot",
+        description: "👆 This tool helps you assess your agency's compliance readiness in minutes.",
+      },
+      {
+        selector: "[data-tour='snapshot-questions']",
+        title: "Answer Questions",
+        description: "👆 Work through each compliance domain by answering simple yes/no questions.",
+      },
+      {
+        selector: "[data-tour='snapshot-results']",
+        title: "View Your Score",
+        description: "👆 After completing the assessment, you'll see a visual breakdown of your compliance status.",
+      },
+    ],
+  },
+  "/calendar": {
+    featureName: "Compliance Calendar",
+    targets: [
+      {
+        selector: "[data-tour='calendar-view']",
+        title: "Calendar Overview",
+        description: "👆 View all your compliance deadlines, training events, and certification renewals in one place.",
+      },
+      {
+        selector: "[data-tour='add-event']",
+        title: "Add Events",
+        description: "👆 Click here to add new compliance events, reminders, or deadlines.",
+      },
+      {
+        selector: "[data-tour='event-filters']",
+        title: "Filter Events",
+        description: "👆 Use filters to show only specific event types like trainings or certifications.",
+      },
+    ],
+  },
+  "/certifications": {
+    featureName: "Certification Tracker",
+    targets: [
+      {
+        selector: "[data-tour='cert-overview']",
+        title: "Staff Certifications",
+        description: "👆 Track all staff certifications, expiration dates, and renewal requirements here.",
+      },
+      {
+        selector: "[data-tour='add-staff']",
+        title: "Add Staff",
+        description: "👆 Add new staff members and their certification records.",
+      },
+      {
+        selector: "[data-tour='expiring-soon']",
+        title: "Expiration Alerts",
+        description: "👆 See which certifications are expiring soon and need immediate attention.",
+      },
+    ],
+  },
+  "/site-prep": {
+    featureName: "Site Prep Checklist",
+    targets: [
+      {
+        selector: "[data-tour='prep-checklist']",
+        title: "Preparation Checklist",
+        description: "👆 Work through this checklist to ensure your site is ready for a compliance review.",
+      },
+      {
+        selector: "[data-tour='prep-progress']",
+        title: "Track Progress",
+        description: "👆 See your overall preparation progress and identify areas needing attention.",
+      },
+      {
+        selector: "[data-tour='prep-export']",
+        title: "Export Report",
+        description: "👆 Generate a PDF report of your site preparation status.",
+      },
+    ],
+  },
+  "/leader-clarity": {
+    featureName: "I WILL Commitments",
+    targets: [
+      {
+        selector: "[data-tour='commitment-form']",
+        title: "Create Commitment",
+        description: "👆 Use the I WILL framework to create actionable leadership commitments.",
+      },
+      {
+        selector: "[data-tour='commitment-list']",
+        title: "Your Commitments",
+        description: "👆 View and track progress on all your active commitments.",
+      },
+      {
+        selector: "[data-tour='add-partner']",
+        title: "Accountability Partners",
+        description: "👆 Add colleagues to hold you accountable and support your goals.",
+      },
+    ],
+  },
+  "/dashboard": {
+    featureName: "Command Dashboard",
+    targets: [
+      {
+        selector: "[data-tour='dashboard-metrics']",
+        title: "Key Metrics",
+        description: "👆 See your compliance health at a glance with these key performance indicators.",
+      },
+      {
+        selector: "[data-tour='dashboard-alerts']",
+        title: "Priority Alerts",
+        description: "👆 Important deadlines and action items that need your attention.",
+      },
+      {
+        selector: "[data-tour='dashboard-quick-actions']",
+        title: "Quick Actions",
+        description: "👆 Jump to common tasks directly from your dashboard.",
+      },
+    ],
+  },
+};
+
+// Helper to get tour config for current route
+export function getTourConfigForRoute(pathname: string): PageTourConfig | null {
+  // Exact match first
+  if (pageTourConfigs[pathname]) {
+    return pageTourConfigs[pathname];
+  }
+  
+  // Try without trailing slash
+  const normalizedPath = pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  if (pageTourConfigs[normalizedPath]) {
+    return pageTourConfigs[normalizedPath];
+  }
+  
+  return null;
+}

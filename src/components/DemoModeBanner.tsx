@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useDemo } from "@/contexts/DemoContext";
-import { FlaskConical, X, Share2, Check, RefreshCw, Map, Pencil } from "lucide-react";
+import { FlaskConical, X, Share2, Check, RefreshCw, Map } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DemoSettingsPanel } from "./DemoSettingsPanel";
 import { DemoDataCustomizer } from "./DemoDataCustomizer";
 import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 import { DemoProgressBadge } from "./DemoProgressBadge";
 import { DemoQuickTour } from "./DemoQuickTour";
+import { DemoModeTooltip } from "./DemoModeTooltip";
 import { toast } from "sonner";
 import { Badge } from "./ui/badge";
 import { useTourProgress } from "./TourProgressBar";
@@ -93,6 +94,9 @@ export function DemoModeBanner() {
               Tour
             </Button>
           )}
+          
+          {/* What am I seeing? tooltip */}
+          <DemoModeTooltip />
 
           <DemoDataCustomizer />
           <DemoSettingsPanel />
