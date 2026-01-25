@@ -266,6 +266,7 @@ const additionalFeatures = [
 export default function UserGuidePage() {
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
   const [showExportOptions, setShowExportOptions] = useState(false);
+  const [showQuickNav, setShowQuickNav] = useState(true);
   const [showQuickTour, setShowQuickTour] = useState(false);
   const { isDemoMode, enableDemoMode } = useDemo();
 
@@ -652,35 +653,49 @@ export default function UserGuidePage() {
           </p>
         </div>
 
-        {/* Table of Contents Navigation */}
-        <Card className="mb-6 border-2 border-dashed border-muted-foreground/20">
+        {/* Collapsible Quick Navigation */}
+        <Card className="mb-6 border-primary/20 bg-primary/5">
           <CardHeader className="py-3 pb-2">
-            <div className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-primary" />
-              <CardTitle className="text-sm font-medium">Quick Navigation</CardTitle>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <BookOpen className="h-4 w-4 text-primary" />
+                <CardTitle className="text-sm font-medium">Quick Navigation</CardTitle>
+              </div>
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={() => setShowQuickNav(!showQuickNav)}
+                className="gap-1 h-7 px-2"
+              >
+                {showQuickNav ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                {showQuickNav ? "Hide" : "Show"}
+              </Button>
             </div>
           </CardHeader>
-          <CardContent className="pt-0 pb-3">
-            <div className="flex flex-wrap gap-2">
-              {guideSections.map((section, index) => {
-                const colorTheme = sectionColors[index % sectionColors.length];
-                return (
-                  <Button
-                    key={section.id}
-                    variant="outline"
-                    size="sm"
-                    onClick={() => scrollToSection(section.id)}
-                    className={`gap-1.5 text-xs hover:scale-105 transition-transform ${colorTheme.border}`}
-                  >
-                    <span className={`w-5 h-5 rounded flex items-center justify-center ${colorTheme.icon} text-white text-[10px]`}>
-                      {index + 1}
-                    </span>
-                    {section.title}
-                  </Button>
-                );
-              })}
-            </div>
-          </CardContent>
+          {showQuickNav && (
+            <CardContent className="pt-0 pb-3">
+              <div className="flex flex-wrap gap-1.5">
+                {guideSections.map((section, index) => {
+                  const colorTheme = sectionColors[index % sectionColors.length];
+                  return (
+                    <Button
+                      key={section.id}
+                      variant="outline"
+                      size="sm"
+                      onClick={() => scrollToSection(section.id)}
+                      className={`gap-1 text-xs h-7 px-2 hover:scale-105 transition-transform ${colorTheme.border}`}
+                    >
+                      <span className={`w-4 h-4 rounded flex items-center justify-center ${colorTheme.icon} text-white text-[9px]`}>
+                        {index + 1}
+                      </span>
+                      <span className="hidden sm:inline">{section.title}</span>
+                      <span className="sm:hidden">{section.title.split(' ')[0]}</span>
+                    </Button>
+                  );
+                })}
+              </div>
+            </CardContent>
+          )}
         </Card>
 
         {/* Compact Demo Tour CTA */}
