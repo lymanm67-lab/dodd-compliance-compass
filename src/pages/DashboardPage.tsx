@@ -208,8 +208,8 @@ export default function DashboardPage() {
                 <Link to="/calendar" className="group">
                   <Card className="h-full transition-all hover:shadow-md hover:border-primary/50">
                     <CardContent className="p-5 text-center">
-                      <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                        <CalendarDays className="h-6 w-6 text-blue-500" />
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                        <CalendarDays className="h-6 w-6 text-primary" />
                       </div>
                       <h3 className="font-semibold text-foreground mb-1">Compliance Calendar</h3>
                       <p className="text-xs text-muted-foreground">Track deadlines & events</p>
@@ -382,11 +382,11 @@ export default function DashboardPage() {
               </Link>
 
               <Link to="/site-prep" className="group">
-                <Card className="h-full transition-all hover:shadow-lg hover:border-primary/50 bg-gradient-to-br from-blue-500/5 to-cyan-500/10">
+                <Card className="h-full transition-all hover:shadow-lg hover:border-primary/50 bg-gradient-to-br from-primary/5 to-accent/10">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="w-14 h-14 rounded-xl bg-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <ClipboardCheck className="h-7 w-7 text-blue-600" />
+                      <div className="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <ClipboardCheck className="h-7 w-7 text-primary" />
                       </div>
                       <div className="flex-1">
                         <h3 className="font-semibold text-foreground mb-1">Site Visit Preparation</h3>
