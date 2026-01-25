@@ -12,6 +12,9 @@ import { ProviderComparisonPDF } from "@/components/ProviderComparisonPDF";
 import { FundingAuditPDF } from "@/components/FundingAuditPDF";
 import { StartupCostCalculator } from "@/components/StartupCostCalculator";
 import { YouthHousingProviders } from "@/components/YouthHousingProviders";
+import { TextToSpeech } from "@/components/TextToSpeech";
+import { RapbackARCSGuide } from "@/components/RapbackARCSGuide";
+import { MoneyManagerServices } from "@/components/MoneyManagerServices";
 import {
   Home,
   Building2,
@@ -40,7 +43,8 @@ import {
   BookOpen,
   Target,
   Info,
-  Table
+  Table,
+  Volume2
 } from "lucide-react";
 
 // Provider Types Data
@@ -565,6 +569,13 @@ export default function ProviderTypesPage() {
             Group Homes and ICFs to Independent Providers—plus essential information on MCO 
             funding sources like Buckeye, Molina, and CareSource.
           </p>
+          <div className="flex justify-center mt-4">
+            <TextToSpeech 
+              text="Ohio DD Provider Types and Funding Guide. This comprehensive guide covers becoming a developmental disabilities provider in Ohio, including Group Homes, ICFs, Adult Foster Living, Independent Providers, and Agency Providers. Learn about startup costs, requirements, funding sources, and MCO enrollment."
+              variant="button"
+              label="Listen to Overview"
+            />
+          </div>
         </div>
 
         {/* Quick Navigation */}
