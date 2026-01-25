@@ -55,14 +55,14 @@ export default function DemoTrainingPage() {
     { selector: "[data-demo='demo-tabs']", title: "Demo Tabs", description: "Explore different demo categories: Commitments, Calendar, and Certifications." },
   ];
 
-  // Feature colors for visual appeal - now with purple!
+  // Feature colors for visual appeal - balanced palette
   const featureColors = [
     "from-primary/20 to-purple-500/10 border-primary/30 hover:border-primary/60",
-    "from-gold/20 to-primary/10 border-gold/30 hover:border-gold/60",
     "from-purple-500/20 to-accent/10 border-purple-500/30 hover:border-purple-500/60",
-    "from-traffic-green/20 to-purple-500/10 border-traffic-green/30 hover:border-traffic-green/60",
-    "from-accent/20 to-gold/10 border-accent/30 hover:border-accent/60",
-    "from-purple-400/20 to-traffic-green/10 border-purple-400/30 hover:border-purple-400/60",
+    "from-cyan-500/20 to-primary/10 border-cyan-500/30 hover:border-cyan-500/60",
+    "from-traffic-green/20 to-emerald-500/10 border-traffic-green/30 hover:border-traffic-green/60",
+    "from-accent/20 to-purple-400/10 border-accent/30 hover:border-accent/60",
+    "from-indigo-500/20 to-cyan-500/10 border-indigo-500/30 hover:border-indigo-500/60",
   ];
 
   const features = [
@@ -140,8 +140,8 @@ export default function DemoTrainingPage() {
               </Button>
               <div>
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2 rounded-xl bg-gold/20 backdrop-blur-sm">
-                    <GraduationCap className="h-8 w-8 text-gold" />
+                  <div className="p-2 rounded-xl bg-white/20 backdrop-blur-sm">
+                    <GraduationCap className="h-8 w-8 text-white" />
                   </div>
                   <h1 className="text-3xl font-bold text-white">
                     App Training Demo
@@ -172,7 +172,7 @@ export default function DemoTrainingPage() {
                     navigate("/snapshot");
                   }}
                   size="sm"
-                  className="gap-1.5 bg-gold text-navy hover:bg-gold/90"
+                  className="gap-1.5 bg-white text-primary hover:bg-white/90"
                 >
                   <Map className="h-4 w-4" />
                   Start Guided Tour
@@ -181,7 +181,7 @@ export default function DemoTrainingPage() {
               
               {/* Tour Progress Indicator */}
               {isTourActive && (
-                <Badge className="bg-gold/20 text-gold border-gold/30">
+                <Badge className="bg-white/20 text-white border-white/30">
                   <Sparkles className="h-3 w-3 mr-1" />
                   Tour: {completedSteps.length}/6 pages
                 </Badge>
@@ -193,7 +193,7 @@ export default function DemoTrainingPage() {
                 className={cn(
                   "flex items-center gap-3 p-3 rounded-lg backdrop-blur-sm border transition-all duration-300",
                   isDemoMode 
-                    ? "bg-gold/30 border-gold/50 ring-2 ring-gold/30 shadow-lg shadow-gold/20" 
+                    ? "bg-emerald-500/30 border-emerald-400/50 ring-2 ring-emerald-400/30 shadow-lg shadow-emerald-500/20" 
                     : "bg-white/10 border-white/20"
                 )}
               >
@@ -212,23 +212,23 @@ export default function DemoTrainingPage() {
                       onCheckedChange={handleToggleDemo}
                       disabled={isToggling || demoLoading}
                       className={cn(
-                        isDemoMode && "data-[state=checked]:bg-gold"
+                        isDemoMode && "data-[state=checked]:bg-emerald-500"
                       )}
                     />
                     <Label htmlFor="demo-mode" className="cursor-pointer text-white">
                       <span className="font-medium flex items-center gap-1.5">
-                        {isDemoMode && <Sparkles className="h-3.5 w-3.5 text-gold animate-pulse" />}
+                        {isDemoMode && <Sparkles className="h-3.5 w-3.5 text-emerald-300 animate-pulse" />}
                         Demo Mode {isDemoMode ? "ON" : "OFF"}
                       </span>
                       <span className={cn(
                         "block text-xs",
-                        isDemoMode ? "text-gold/90" : "text-white/70"
+                        isDemoMode ? "text-emerald-200" : "text-white/70"
                       )}>
                         {isDemoMode ? "✓ Showing sample data" : "Using your real data"}
                       </span>
                     </Label>
                     {isDemoMode && (
-                      <Badge className="bg-gold text-primary-foreground border-0 animate-pulse ml-2">
+                      <Badge className="bg-emerald-500 text-white border-0 animate-pulse ml-2">
                         ACTIVE
                       </Badge>
                     )}
@@ -243,11 +243,11 @@ export default function DemoTrainingPage() {
       <div className="container py-6 space-y-6">
         {/* Demo Mode Banner */}
         {isDemoMode && (
-          <Card className="border-gold/50 bg-gradient-to-r from-gold/10 to-primary/5">
+          <Card className="border-emerald-500/50 bg-gradient-to-r from-emerald-500/10 to-cyan-500/5">
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-full bg-gold/20">
-                  <Play className="h-5 w-5 text-gold" />
+                <div className="p-2 rounded-full bg-emerald-500/20">
+                  <Play className="h-5 w-5 text-emerald-400" />
                 </div>
                 <div className="flex-1">
                   <p className="font-medium text-foreground">Demo Mode Active</p>
@@ -255,7 +255,7 @@ export default function DemoTrainingPage() {
                     You're viewing sample data to learn how the app works. Toggle off to see your real data.
                   </p>
                 </div>
-                <Badge variant="outline" className="border-gold/50 text-gold">
+                <Badge variant="outline" className="border-emerald-500/50 text-emerald-400">
                   <Eye className="h-3 w-3 mr-1" />
                   Sample Data
                 </Badge>
@@ -272,7 +272,7 @@ export default function DemoTrainingPage() {
             <TabsTrigger value="commitments" className="data-[state=active]:bg-purple-500 data-[state=active]:text-white">
               I WILL Demo
             </TabsTrigger>
-            <TabsTrigger value="calendar" className="data-[state=active]:bg-gold data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="calendar" className="data-[state=active]:bg-cyan-500 data-[state=active]:text-white">
               Calendar Demo
             </TabsTrigger>
             <TabsTrigger value="certifications" className="data-[state=active]:bg-traffic-green data-[state=active]:text-white">
@@ -304,7 +304,7 @@ export default function DemoTrainingPage() {
                           <span className="text-foreground">{feature.title}</span>
                         </span>
                         {feature.demoCount && isDemoMode && (
-                          <Badge className="bg-gold text-navy">{feature.demoCount} demo</Badge>
+                          <Badge className="bg-purple-500 text-white">{feature.demoCount} demo</Badge>
                         )}
                       </CardTitle>
                     </CardHeader>
@@ -326,7 +326,7 @@ export default function DemoTrainingPage() {
             <Card className="border-2 border-purple-500/20 bg-gradient-to-br from-primary/5 via-purple-500/5 to-accent/5">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-gold" />
+                    <Sparkles className="h-5 w-5 text-purple-400" />
                     Demo Statistics
                   </CardTitle>
                   <CardDescription>
@@ -341,8 +341,8 @@ export default function DemoTrainingPage() {
                       </p>
                       <p className="text-sm text-muted-foreground">Active Commitments</p>
                     </div>
-                    <div className="text-center p-4 rounded-xl bg-gradient-to-br from-gold/20 to-traffic-yellow/10 border border-gold/30 hover:scale-105 transition-transform">
-                      <p className="text-3xl font-bold text-gold">
+                    <div className="text-center p-4 rounded-xl bg-gradient-to-br from-cyan-500/20 to-primary/10 border border-cyan-500/30 hover:scale-105 transition-transform">
+                      <p className="text-3xl font-bold text-cyan-400">
                         {demoData.events.filter((e) => {
                           const days = differenceInDays(parseISO(e.event_date), new Date());
                           return days <= 7 && days >= 0;
