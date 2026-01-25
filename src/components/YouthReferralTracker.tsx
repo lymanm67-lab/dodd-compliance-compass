@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -40,7 +40,8 @@ import {
   Edit,
   MessageSquare,
   Bell,
-  Settings
+  Settings,
+  RefreshCw
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -48,6 +49,7 @@ import { YouthReferralNotificationSettings } from "./YouthReferralNotificationSe
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { supabase } from "@/integrations/supabase/client";
 
 interface Referral {
   id: string;
@@ -206,7 +208,8 @@ export function YouthReferralTracker() {
   const { user } = useAuth();
   const { isDemoMode } = useDemo();
   const [activeTab, setActiveTab] = useState("referrals");
-  const [referrals, setReferrals] = useState<Referral[]>(DEMO_REFERRALS);
+  const [referrals, setReferrals] = useState<Referral[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [filterSource, setFilterSource] = useState<string>("all");
@@ -227,6 +230,57 @@ export function YouthReferralTracker() {
     county: ""
   });
 
+  // Fetch referrals from database
+  const fetchReferrals = useCallback(async () => {
+    if (!user) {
+      setReferrals(isDemoMode ? DEMO_REFERRALS : []);
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const { data, error } = await supabase
+        .from("youth_referrals")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+      
+      // Map database fields to component interface
+      const mappedReferrals: Referral[] = (data || []).map(r => ({
+        id: r.id,
+        youthName: r.youth_name,
+        youthAge: r.youth_age || 18,
+        referralSource: r.referral_source as Referral["referralSource"],
+        referralSourceName: r.referral_source_name || "",
+        contactName: r.contact_name || "",
+        contactPhone: r.contact_phone || "",
+        contactEmail: r.contact_email || "",
+        programs: r.programs || [],
+        status: r.status as Referral["status"],
+        priority: r.priority as Referral["priority"],
+        notes: r.notes || "",
+        createdAt: new Date(r.created_at),
+        updatedAt: new Date(r.updated_at),
+        county: r.county
+      }));
+      
+      setReferrals(mappedReferrals);
+    } catch (err) {
+      console.error("Error fetching referrals:", err);
+      if (isDemoMode) {
+        setReferrals(DEMO_REFERRALS);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [user, isDemoMode]);
+
+  useEffect(() => {
+    fetchReferrals();
+  }, [fetchReferrals]);
+
   const filteredReferrals = referrals.filter(r => {
     const matchesSearch = r.youthName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       r.referralSourceName.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -243,31 +297,100 @@ export function YouthReferralTracker() {
     highPriority: referrals.filter(r => r.priority === "high" && r.status !== "placed").length
   };
 
-  const handleAddReferral = () => {
+  const handleAddReferral = async () => {
     if (!newReferral.youthName || !newReferral.referralSource || !newReferral.county) {
       toast.error("Please fill in required fields");
       return;
     }
 
-    const referral: Referral = {
-      id: Date.now().toString(),
-      youthName: newReferral.youthName,
-      youthAge: parseInt(newReferral.youthAge) || 18,
-      referralSource: newReferral.referralSource as Referral["referralSource"],
-      referralSourceName: newReferral.referralSourceName,
-      contactName: newReferral.contactName,
-      contactPhone: newReferral.contactPhone,
-      contactEmail: newReferral.contactEmail,
-      programs: newReferral.programs,
-      status: "pending",
-      priority: newReferral.priority as Referral["priority"],
-      notes: newReferral.notes,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-      county: newReferral.county
-    };
+    if (!user) {
+      // Demo mode - add locally
+      const referral: Referral = {
+        id: Date.now().toString(),
+        youthName: newReferral.youthName,
+        youthAge: parseInt(newReferral.youthAge) || 18,
+        referralSource: newReferral.referralSource as Referral["referralSource"],
+        referralSourceName: newReferral.referralSourceName,
+        contactName: newReferral.contactName,
+        contactPhone: newReferral.contactPhone,
+        contactEmail: newReferral.contactEmail,
+        programs: newReferral.programs,
+        status: "pending",
+        priority: newReferral.priority as Referral["priority"],
+        notes: newReferral.notes,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        county: newReferral.county
+      };
+      setReferrals(prev => [referral, ...prev]);
+      toast.success("Referral added (demo mode)");
+    } else {
+      // Save to database
+      try {
+        const { data, error } = await supabase
+          .from("youth_referrals")
+          .insert({
+            user_id: user.id,
+            youth_name: newReferral.youthName,
+            youth_age: parseInt(newReferral.youthAge) || null,
+            referral_source: newReferral.referralSource,
+            referral_source_name: newReferral.referralSourceName || null,
+            contact_name: newReferral.contactName || null,
+            contact_phone: newReferral.contactPhone || null,
+            contact_email: newReferral.contactEmail || null,
+            programs: newReferral.programs,
+            status: "pending",
+            priority: newReferral.priority,
+            notes: newReferral.notes || null,
+            county: newReferral.county
+          })
+          .select()
+          .single();
 
-    setReferrals(prev => [referral, ...prev]);
+        if (error) throw error;
+
+        const newRef: Referral = {
+          id: data.id,
+          youthName: data.youth_name,
+          youthAge: data.youth_age || 18,
+          referralSource: data.referral_source as Referral["referralSource"],
+          referralSourceName: data.referral_source_name || "",
+          contactName: data.contact_name || "",
+          contactPhone: data.contact_phone || "",
+          contactEmail: data.contact_email || "",
+          programs: data.programs || [],
+          status: data.status as Referral["status"],
+          priority: data.priority as Referral["priority"],
+          notes: data.notes || "",
+          createdAt: new Date(data.created_at),
+          updatedAt: new Date(data.updated_at),
+          county: data.county
+        };
+
+        setReferrals(prev => [newRef, ...prev]);
+        toast.success("Referral added successfully");
+
+        // Send notification
+        try {
+          await supabase.functions.invoke("youth-referral-notification", {
+            body: {
+              referralId: data.id,
+              notificationType: "new_referral",
+              newStatus: "pending",
+              youthName: data.youth_name,
+              county: data.county
+            }
+          });
+        } catch (notifError) {
+          console.error("Notification error:", notifError);
+        }
+      } catch (err) {
+        console.error("Error adding referral:", err);
+        toast.error("Failed to add referral");
+        return;
+      }
+    }
+
     setIsAddDialogOpen(false);
     setNewReferral({
       youthName: "",
@@ -282,14 +405,56 @@ export function YouthReferralTracker() {
       notes: "",
       county: ""
     });
-    toast.success("Referral added successfully");
   };
 
-  const updateReferralStatus = (id: string, status: Referral["status"]) => {
-    setReferrals(prev => prev.map(r => 
-      r.id === id ? { ...r, status, updatedAt: new Date() } : r
-    ));
-    toast.success(`Status updated to ${STATUS_CONFIG[status].label}`);
+  const updateReferralStatus = async (id: string, status: Referral["status"]) => {
+    const currentReferral = referrals.find(r => r.id === id);
+    if (!currentReferral) return;
+
+    const oldStatus = currentReferral.status;
+
+    if (!user) {
+      // Demo mode
+      setReferrals(prev => prev.map(r => 
+        r.id === id ? { ...r, status, updatedAt: new Date() } : r
+      ));
+      toast.success(`Status updated to ${STATUS_CONFIG[status].label}`);
+      return;
+    }
+
+    try {
+      const { error } = await supabase
+        .from("youth_referrals")
+        .update({ status })
+        .eq("id", id);
+
+      if (error) throw error;
+
+      setReferrals(prev => prev.map(r => 
+        r.id === id ? { ...r, status, updatedAt: new Date() } : r
+      ));
+      toast.success(`Status updated to ${STATUS_CONFIG[status].label}`);
+
+      // Send notification
+      try {
+        const notificationType = status === "placed" ? "placement" : "status_change";
+        await supabase.functions.invoke("youth-referral-notification", {
+          body: {
+            referralId: id,
+            notificationType,
+            oldStatus,
+            newStatus: status,
+            youthName: currentReferral.youthName,
+            county: currentReferral.county
+          }
+        });
+      } catch (notifError) {
+        console.error("Notification error:", notifError);
+      }
+    } catch (err) {
+      console.error("Error updating status:", err);
+      toast.error("Failed to update status");
+    }
   };
 
   const toggleProgram = (program: string) => {
@@ -318,6 +483,15 @@ export function YouthReferralTracker() {
           {isDemoMode && <DemoDataBadge />}
         </div>
         <div className="flex items-center gap-2">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={() => fetchReferrals()}
+            className="gap-1"
+          >
+            <RefreshCw className="h-4 w-4" />
+            Refresh
+          </Button>
           <Button 
             variant="outline" 
             size="sm" 
