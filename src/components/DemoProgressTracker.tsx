@@ -11,11 +11,14 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogFooter,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useDemo } from "@/contexts/DemoContext";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
+import confetti from "canvas-confetti";
 import {
   CheckCircle2,
   Circle,
@@ -32,8 +35,9 @@ import {
   BookOpen,
   Building2,
   BarChart3,
-  Settings,
   Trophy,
+  Star,
+  UserPlus,
 } from "lucide-react";
 
 interface DemoFeature {
@@ -169,10 +173,13 @@ interface DemoProgressTrackerProps {
 
 export function DemoProgressTracker({ className, variant = "button" }: DemoProgressTrackerProps) {
   const { isDemoMode } = useDemo();
+  const { user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [visitedFeatures, setVisitedFeatures] = useLocalStorage<string[]>("demo-visited-features", []);
+  const [celebrationShown, setCelebrationShown] = useLocalStorage<boolean>("demo-celebration-shown", false);
   const [open, setOpen] = useState(false);
+  const [showCelebration, setShowCelebration] = useState(false);
 
   // Track current page visit
   useEffect(() => {
@@ -184,10 +191,49 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
     }
   }, [location.pathname, isDemoMode, visitedFeatures, setVisitedFeatures]);
 
-  if (!isDemoMode) return null;
-
   const progress = Math.round((visitedFeatures.length / DEMO_FEATURES.length) * 100);
   const isComplete = visitedFeatures.length === DEMO_FEATURES.length;
+
+  // Trigger celebration when complete
+  useEffect(() => {
+    if (isComplete && isDemoMode && !celebrationShown) {
+      setShowCelebration(true);
+      setCelebrationShown(true);
+      triggerConfetti();
+    }
+  }, [isComplete, isDemoMode, celebrationShown, setCelebrationShown]);
+
+  const triggerConfetti = () => {
+    const duration = 4000;
+    const animationEnd = Date.now() + duration;
+    const defaults = { startVelocity: 30, spread: 360, ticks: 80, zIndex: 9999 };
+
+    function randomInRange(min: number, max: number) {
+      return Math.random() * (max - min) + min;
+    }
+
+    const interval = setInterval(() => {
+      const timeLeft = animationEnd - Date.now();
+      if (timeLeft <= 0) return clearInterval(interval);
+
+      const particleCount = 60 * (timeLeft / duration);
+      
+      confetti({
+        ...defaults,
+        particleCount,
+        origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+        colors: ['#FFD700', '#FFA500', '#FF6347', '#8B5CF6', '#10B981']
+      });
+      confetti({
+        ...defaults,
+        particleCount,
+        origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+        colors: ['#FFD700', '#FFA500', '#FF6347', '#8B5CF6', '#10B981']
+      });
+    }, 200);
+  };
+
+  if (!isDemoMode) return null;
 
   // Get next suggested feature
   const getNextSuggestion = (): DemoFeature | null => {
@@ -399,6 +445,116 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
           )}
         </div>
       </DialogContent>
+
+      {/* Celebration Dialog */}
+      <Dialog open={showCelebration} onOpenChange={setShowCelebration}>
+        <DialogContent className="sm:max-w-md text-center">
+          <DialogHeader className="text-center">
+            <div className="flex justify-center mb-4">
+              <div className="relative">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center animate-bounce shadow-xl shadow-amber-500/30">
+                  <Trophy className="h-12 w-12 text-white" />
+                </div>
+                <div className="absolute -top-2 -right-2">
+                  <Sparkles className="h-8 w-8 text-amber-500 animate-pulse" />
+                </div>
+                <div className="absolute -bottom-2 -left-2">
+                  <Star className="h-6 w-6 text-amber-500 animate-pulse" />
+                </div>
+              </div>
+            </div>
+            <DialogTitle className="text-2xl bg-gradient-to-r from-amber-500 to-primary bg-clip-text text-transparent">
+              🎉 Tour Complete! 🎉
+            </DialogTitle>
+            <DialogDescription className="text-base">
+              You've explored all {DEMO_FEATURES.length} features of Compliance Compass!
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="py-4 space-y-4">
+            <div className="bg-gradient-to-br from-primary/5 to-amber-500/5 rounded-lg p-4 border border-primary/20">
+              <div className="flex items-center justify-center gap-2 mb-3">
+                <CheckCircle2 className="h-5 w-5 text-primary" />
+                <span className="font-semibold">All Features Explored</span>
+              </div>
+              <div className="flex flex-wrap gap-1 justify-center">
+                {DEMO_FEATURES.slice(0, 6).map((feature) => (
+                  <Badge key={feature.id} variant="secondary" className="text-xs">
+                    {feature.name}
+                  </Badge>
+                ))}
+                {DEMO_FEATURES.length > 6 && (
+                  <Badge variant="outline" className="text-xs">
+                    +{DEMO_FEATURES.length - 6} more
+                  </Badge>
+                )}
+              </div>
+            </div>
+
+            <div className="text-sm text-muted-foreground px-4">
+              <p className="font-medium text-foreground mb-1">Ready to get started?</p>
+              <p>Create a free account to save your progress and access all features!</p>
+            </div>
+          </div>
+
+          <DialogFooter className="flex-col gap-2 sm:flex-col">
+            {!user ? (
+              <>
+                <Button 
+                  onClick={() => {
+                    setShowCelebration(false);
+                    navigate("/auth");
+                  }} 
+                  className="w-full gap-2 bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90"
+                >
+                  <UserPlus className="h-4 w-4" />
+                  Sign Up Free
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <div className="flex gap-2 w-full">
+                  <Button 
+                    onClick={() => {
+                      setShowCelebration(false);
+                      navigate("/pricing");
+                    }} 
+                    variant="outline" 
+                    className="flex-1"
+                  >
+                    View Plans
+                  </Button>
+                  <Button 
+                    onClick={() => setShowCelebration(false)} 
+                    variant="ghost" 
+                    className="flex-1"
+                  >
+                    Keep Exploring
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <Button 
+                  onClick={() => {
+                    setShowCelebration(false);
+                    navigate("/dashboard");
+                  }} 
+                  className="w-full gap-2"
+                >
+                  Go to Dashboard
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button 
+                  onClick={() => setShowCelebration(false)} 
+                  variant="ghost" 
+                  className="w-full"
+                >
+                  Keep Exploring Demo
+                </Button>
+              </>
+            )}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Dialog>
   );
 }
