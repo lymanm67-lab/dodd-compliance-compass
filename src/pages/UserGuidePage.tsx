@@ -798,70 +798,61 @@ export default function UserGuidePage() {
                 <CardContent className="pt-0 animate-fade-in">
                   <Separator className="mb-4" />
                   
-                  {/* Screenshot + Video layout - screenshot takes more space */}
-                  <div className="grid md:grid-cols-5 gap-6 mb-6">
-                    {/* Screenshot - larger (3/5 width) with premium frame */}
-                    <div className="relative group md:col-span-3">
-                      {/* Browser-style frame */}
-                      <div className="rounded-xl overflow-hidden shadow-2xl border border-border/50 bg-gradient-to-b from-muted/80 to-muted/40">
-                        {/* Browser header */}
-                        <div className="flex items-center gap-2 px-4 py-2.5 bg-muted/80 border-b border-border/50">
-                          <div className="flex gap-1.5">
-                            <div className="w-3 h-3 rounded-full bg-destructive/60" />
-                            <div className="w-3 h-3 rounded-full bg-accent/60" />
-                            <div className="w-3 h-3 rounded-full bg-primary/60" />
+                  {/* Compact Screenshot + Video layout */}
+                  <div className="grid md:grid-cols-2 gap-4 mb-4">
+                    {/* Screenshot - compact with simple frame */}
+                    <div className="relative group">
+                      <div className="rounded-lg overflow-hidden border border-border/50 shadow-md bg-muted/30">
+                        {/* Mini browser header */}
+                        <div className="flex items-center gap-1.5 px-2 py-1.5 bg-muted/60 border-b border-border/30">
+                          <div className="flex gap-1">
+                            <div className="w-2 h-2 rounded-full bg-muted-foreground/30" />
+                            <div className="w-2 h-2 rounded-full bg-muted-foreground/30" />
+                            <div className="w-2 h-2 rounded-full bg-muted-foreground/30" />
                           </div>
-                          <div className="flex-1 mx-3">
-                            <div className="bg-background/60 rounded-md px-3 py-1 text-xs text-muted-foreground flex items-center gap-2 max-w-xs mx-auto">
-                              <Shield className="h-3 w-3" />
-                              <span className="truncate">compliancecompass.app/{section.id}</span>
-                            </div>
-                          </div>
+                          <span className="text-[10px] text-muted-foreground/60 ml-2 truncate">{section.title}</span>
                         </div>
-                        {/* Screenshot content */}
-                        <div className="relative">
+                        {/* Screenshot - constrained height */}
+                        <div className="relative max-h-48 overflow-hidden">
                           <img 
                             src={section.image} 
                             alt={`${section.title} interface`}
                             className="w-full object-cover object-top"
                           />
-                          {/* Subtle gradient overlay for depth */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none" />
+                          <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-muted/80 to-transparent" />
                         </div>
                       </div>
                       {/* Hover overlay */}
-                      <div className="absolute inset-0 bg-primary/20 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-xl flex items-center justify-center">
-                        <Button asChild size="sm" className="shadow-lg">
+                      <div className="absolute inset-0 bg-primary/20 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-200 rounded-lg flex items-center justify-center">
+                        <Button asChild size="sm" variant="secondary">
                           <Link to={section.link}>
-                            <ExternalLink className="h-4 w-4 mr-1" />
-                            Try It Now
+                            <ExternalLink className="h-3 w-3 mr-1" />
+                            Try It
                           </Link>
                         </Button>
                       </div>
                     </div>
 
-                    {/* Video Demo - smaller (2/5 width) with matching frame */}
-                    {section.videoId && (
-                      <div className="md:col-span-2">
-                        <div className="rounded-xl overflow-hidden shadow-xl border border-border/50 bg-gradient-to-b from-muted/80 to-muted/40 h-full">
-                          {/* Video header */}
-                          <div className="flex items-center gap-2 px-3 py-2 bg-muted/80 border-b border-border/50">
-                            <Play className="h-3.5 w-3.5 text-primary" />
-                            <span className="text-xs font-medium text-muted-foreground">Video Tutorial</span>
-                          </div>
-                          <div className="aspect-video">
-                            <iframe
-                              src={`https://www.youtube.com/embed/${section.videoId}?rel=0&modestbranding=1`}
-                              title={section.videoTitle || `${section.title} Demo`}
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                              allowFullScreen
-                              loading="lazy"
-                              className="w-full h-full border-0"
-                              style={{ border: 'none' }}
-                            />
-                          </div>
+                    {/* Video Demo - equal size */}
+                    {section.videoId ? (
+                      <div className="rounded-lg overflow-hidden border border-border/50 shadow-md bg-muted/30">
+                        <div className="flex items-center gap-1.5 px-2 py-1.5 bg-muted/60 border-b border-border/30">
+                          <Play className="h-3 w-3 text-primary/70" />
+                          <span className="text-[10px] text-muted-foreground/60">Video Tutorial</span>
+                        </div>
+                        <div className="aspect-video max-h-48">
+                          <iframe
+                            src={`https://www.youtube.com/embed/${section.videoId}?rel=0&modestbranding=1`}
+                            title={section.videoTitle || `${section.title} Demo`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            loading="lazy"
+                            className="w-full h-full border-0"
+                          />
                         </div>
                       </div>
+                    ) : (
+                      <div className="hidden md:block" />
                     )}
                   </div>
 
