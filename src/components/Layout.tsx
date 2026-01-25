@@ -26,6 +26,7 @@ import { DemoCompletionCelebration, useDemoCompletion } from "@/components/DemoC
 import { DemoNavigationButton } from "@/components/DemoNavigationButton";
 import { SkipLink } from "@/components/SkipLink";
 import { BetaFeedbackWidget } from "@/components/BetaFeedbackWidget";
+import { TourProgressBar } from "@/components/TourProgressBar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -357,6 +358,9 @@ export function Layout({ children }: LayoutProps) {
 
       {/* Demo Mode Banner */}
       <DemoModeBanner />
+
+      {/* Guided Tour Progress Bar */}
+      <TourProgressBar />
 
       {/* Breadcrumbs */}
       <Breadcrumbs />
