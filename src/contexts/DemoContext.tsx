@@ -881,9 +881,13 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     if (isDemoMode) {
       clearDemoData();
       setIsDemoMode(false);
-      toast.info("Demo mode disabled", {
-        description: "Refresh the page to clear demo data from views"
+      toast.info("Demo mode disabled - clearing data...", {
+        description: "All demo data has been removed"
       });
+      // Auto-refresh to clear data from views
+      setTimeout(() => {
+        window.location.reload();
+      }, 800);
     } else {
       setDemoLoading(true);
       // Small delay to show loading state
@@ -892,12 +896,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       setIsDemoMode(true);
       setDemoLoading(false);
       toast.success("Demo mode enabled!", {
-        description: "Pages now show sample data. Refresh to see changes."
+        description: "Pages now show sample data."
       });
       // Auto-refresh after a short delay
       setTimeout(() => {
         window.location.reload();
-      }, 1500);
+      }, 800);
     }
   };
 
