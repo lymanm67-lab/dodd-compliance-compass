@@ -628,7 +628,7 @@ export default function ProviderTypesPage() {
               }
             }}
           >
-            <Heart className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" style={{ color: "hsl(174,72%,40%)" }} />
+            <Users className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" style={{ color: "hsl(174,72%,40%)" }} />
             <span className="text-sm font-medium text-center">Youth Housing</span>
           </button>
         </div>
