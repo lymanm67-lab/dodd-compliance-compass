@@ -39,6 +39,7 @@ import {
   Star,
   UserPlus,
   RotateCcw,
+  ChevronRight,
 } from "lucide-react";
 
 interface DemoFeature {
@@ -265,23 +266,209 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
 
   if (variant === "inline") {
     return (
-      <div className={cn("flex items-center gap-3", className)}>
-        <Progress value={progress} className="h-2 flex-1 max-w-24" />
-        <span className="text-xs text-muted-foreground">
-          {visitedFeatures.length}/{DEMO_FEATURES.length}
-        </span>
-        {nextSuggestion && (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-7 text-xs gap-1"
-            onClick={() => handleNavigate(nextSuggestion.path)}
-          >
-            Try {nextSuggestion.name}
-            <ArrowRight className="h-3 w-3" />
-          </Button>
-        )}
-      </div>
+      <>
+        <div className={cn("flex items-center gap-4 justify-between flex-wrap", className)}>
+          <div className="flex items-center gap-3">
+            <Map className="h-4 w-4 text-primary" />
+            <span className="text-sm font-medium text-foreground">Demo Progress</span>
+            <Progress value={progress} className="h-2.5 w-32" />
+            <Badge variant="secondary" className="text-xs">
+              {visitedFeatures.length}/{DEMO_FEATURES.length}
+            </Badge>
+          </div>
+          <div className="flex items-center gap-2">
+            {nextSuggestion && !isComplete && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs gap-1.5 border-primary/30 hover:bg-primary/10"
+                onClick={() => handleNavigate(nextSuggestion.path)}
+              >
+                Try {nextSuggestion.name}
+                <ArrowRight className="h-3 w-3" />
+              </Button>
+            )}
+            {isComplete && (
+              <Badge className="bg-primary/20 text-primary border-primary/30 gap-1">
+                <Trophy className="h-3 w-3" />
+                Complete!
+              </Badge>
+            )}
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="h-7 text-xs gap-1"
+              onClick={() => setOpen(true)}
+            >
+              View All
+              <ChevronRight className="h-3 w-3" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleReset}
+              className="h-7 text-xs text-muted-foreground hover:text-destructive gap-1"
+            >
+              <RotateCcw className="h-3 w-3" />
+              Reset
+            </Button>
+          </div>
+        </div>
+        
+        {/* Dialog for inline variant */}
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent className="max-w-lg">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <Map className="h-5 w-5 text-primary" />
+                Demo Progress Tracker
+              </DialogTitle>
+              <DialogDescription>
+                Explore all features to see the full power of Compliance Compass
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-4">
+              <div className="p-4 rounded-lg bg-muted/50">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-medium">Overall Progress</span>
+                  <span className="text-sm text-primary font-bold">{progress}%</span>
+                </div>
+                <Progress value={progress} className="h-2.5" />
+                <p className="text-xs text-muted-foreground mt-2">
+                  {visitedFeatures.length} of {DEMO_FEATURES.length} features explored
+                </p>
+              </div>
+
+              <ScrollArea className="h-[280px] pr-4">
+                <div className="space-y-2">
+                  {DEMO_FEATURES.map((feature) => {
+                    const isVisited = visitedFeatures.includes(feature.id);
+                    const isCurrent = location.pathname === feature.path;
+
+                    return (
+                      <div
+                        key={feature.id}
+                        className={cn(
+                          "flex items-center gap-3 p-3 rounded-lg border transition-all cursor-pointer",
+                          isCurrent && "bg-primary/5 border-primary/30",
+                          isVisited && !isCurrent && "bg-muted/30 border-border",
+                          !isVisited && !isCurrent && "hover:bg-muted/50 border-border/50"
+                        )}
+                        onClick={() => handleNavigate(feature.path)}
+                      >
+                        <div className={cn(
+                          "p-2 rounded-lg",
+                          isVisited ? "bg-primary/10" : "bg-muted"
+                        )}>
+                          {feature.icon}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className={cn(
+                            "font-medium text-sm",
+                            isVisited ? "text-foreground" : "text-muted-foreground"
+                          )}>
+                            {feature.name}
+                          </p>
+                        </div>
+                        {isVisited ? (
+                          <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0" />
+                        ) : (
+                          <Circle className="h-5 w-5 text-muted-foreground/30 flex-shrink-0" />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </ScrollArea>
+
+              <div className="flex justify-center pt-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleReset}
+                  className="text-muted-foreground hover:text-destructive gap-2"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  Reset Progress
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Celebration Dialog */}
+        <Dialog open={showCelebration} onOpenChange={setShowCelebration}>
+          <DialogContent className="sm:max-w-md text-center">
+            <DialogHeader className="text-center">
+              <div className="flex justify-center mb-4">
+                <div className="relative">
+                  <div className="w-24 h-24 rounded-full bg-gradient-to-br from-primary via-primary to-accent flex items-center justify-center animate-bounce shadow-xl shadow-primary/30">
+                    <Trophy className="h-12 w-12 text-primary-foreground" />
+                  </div>
+                  <div className="absolute -top-2 -right-2">
+                    <Sparkles className="h-8 w-8 text-primary animate-pulse" />
+                  </div>
+                  <div className="absolute -bottom-2 -left-2">
+                    <Star className="h-6 w-6 text-primary animate-pulse" />
+                  </div>
+                </div>
+              </div>
+              <DialogTitle className="text-2xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                🎉 Tour Complete! 🎉
+              </DialogTitle>
+              <DialogDescription className="text-base">
+                You've explored all {DEMO_FEATURES.length} features of Compliance Compass!
+              </DialogDescription>
+            </DialogHeader>
+            
+            <DialogFooter className="flex-col gap-2 sm:flex-col">
+              {!user ? (
+                <>
+                  <Button 
+                    onClick={() => {
+                      setShowCelebration(false);
+                      navigate("/auth");
+                    }} 
+                    className="w-full gap-2"
+                  >
+                    <UserPlus className="h-4 w-4" />
+                    Sign Up Free
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                  <Button 
+                    onClick={() => setShowCelebration(false)} 
+                    variant="ghost" 
+                    className="w-full"
+                  >
+                    Keep Exploring
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button 
+                    onClick={() => {
+                      setShowCelebration(false);
+                      navigate("/dashboard");
+                    }} 
+                    className="w-full gap-2"
+                  >
+                    Go to Dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                  <Button 
+                    onClick={() => setShowCelebration(false)} 
+                    variant="ghost" 
+                    className="w-full"
+                  >
+                    Keep Exploring Demo
+                  </Button>
+                </>
+              )}
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </>
     );
   }
 
