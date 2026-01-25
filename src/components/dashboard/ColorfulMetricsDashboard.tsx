@@ -1,6 +1,7 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { 
   DollarSign, 
   TrendingUp, 
@@ -11,12 +12,19 @@ import {
   CheckCircle2,
   Activity,
   Zap,
-  Target
+  Target,
+  Upload,
+  Sparkles,
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { format, subDays, isWithinInterval, startOfDay, endOfDay } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useDemo } from "@/contexts/DemoContext";
+import { QuickAddClaimForm } from "./QuickAddClaimForm";
+import { ClaimsCSVImport } from "./ClaimsCSVImport";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 interface Claim {
   id: string;
@@ -184,6 +192,8 @@ export function ColorfulMetricsDashboard() {
     },
   ];
 
+  const [showQuickAdd, setShowQuickAdd] = useState(false);
+
   // Show empty state when demo mode is off and no data
   if (!isDemoMode && storedClaims.length === 0) {
     return (
@@ -197,19 +207,58 @@ export function ColorfulMetricsDashboard() {
         </div>
         
         <Card className="border-dashed border-2 border-muted-foreground/25">
-          <CardContent className="py-12 text-center">
-            <div className="w-16 h-16 rounded-full bg-muted mx-auto mb-4 flex items-center justify-center">
-              <DollarSign className="h-8 w-8 text-muted-foreground" />
+          <CardContent className="py-8">
+            <div className="text-center mb-6">
+              <div className="w-14 h-14 rounded-full bg-primary/10 mx-auto mb-4 flex items-center justify-center">
+                <DollarSign className="h-7 w-7 text-primary" />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">Get Started with Billing</h3>
+              <p className="text-sm text-muted-foreground max-w-md mx-auto">
+                Add your first claim to start tracking revenue, or import claims from a CSV file.
+              </p>
             </div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">No Billing Data Yet</h3>
-            <p className="text-muted-foreground max-w-md mx-auto mb-6">
-              Add claims and billing events to see your real-time revenue metrics, or enable Demo Mode to explore with sample data.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a href="#live-claims" className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-                <FileCheck className="h-4 w-4" />
-                Add Your First Claim
-              </a>
+
+            {/* Quick Add Form */}
+            <Collapsible open={showQuickAdd} onOpenChange={setShowQuickAdd}>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center mb-4">
+                <CollapsibleTrigger asChild>
+                  <Button variant="default" className="gap-2">
+                    {showQuickAdd ? (
+                      <ChevronUp className="h-4 w-4" />
+                    ) : (
+                      <FileCheck className="h-4 w-4" />
+                    )}
+                    {showQuickAdd ? "Hide Form" : "Add First Claim"}
+                  </Button>
+                </CollapsibleTrigger>
+                <ClaimsCSVImport variant="outline" />
+              </div>
+
+              <CollapsibleContent>
+                <div className="mt-4 p-4 bg-muted/30 rounded-lg border max-w-xl mx-auto">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Sparkles className="h-4 w-4 text-primary" />
+                    <span className="text-sm font-medium">Quick Add Claim</span>
+                  </div>
+                  <QuickAddClaimForm onClaimAdded={() => setShowQuickAdd(false)} />
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
+
+            {/* Demo Mode Option */}
+            <div className="text-center mt-4 pt-4 border-t border-dashed">
+              <p className="text-xs text-muted-foreground">
+                Want to explore with sample data?{" "}
+                <button 
+                  className="text-primary hover:underline font-medium"
+                  onClick={() => {
+                    const event = new CustomEvent("toggle-demo-mode");
+                    window.dispatchEvent(event);
+                  }}
+                >
+                  Enable Demo Mode
+                </button>
+              </p>
             </div>
           </CardContent>
         </Card>
