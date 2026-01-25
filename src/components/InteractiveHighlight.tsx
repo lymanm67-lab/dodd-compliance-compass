@@ -156,23 +156,21 @@ export function InteractiveHighlight({
 
   return (
     <AnimatePresence>
-      {/* Clickable backdrop to close */}
+      {/* Semi-transparent backdrop - allows scroll */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 cursor-pointer"
-        style={{ backgroundColor: "rgba(0, 0, 0, 0.6)" }}
-        onClick={handleClose}
+        className="fixed inset-0 z-40 bg-black/50 pointer-events-none"
       />
       
-      {/* Overlay content - separate from backdrop */}
+      {/* Overlay content */}
       <motion.div
         ref={overlayRef}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 pointer-events-none"
+        className="fixed inset-0 z-50 pointer-events-none overflow-visible"
       >
         {/* Highlight cutout - only show if element found */}
         {elementFound && (
