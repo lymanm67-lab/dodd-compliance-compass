@@ -130,15 +130,11 @@ export default function CommandDashboard() {
     const savedResults = localStorage.getItem("complianceResults");
     const savedDate = localStorage.getItem("snapshotDate");
     
-    // If demo mode is off, only show real user data
+    // If demo mode is off, only show real user data (never show demo data)
     if (!isDemoMode) {
-      if (savedResults) {
-        setSnapshotResults(JSON.parse(savedResults));
-        setSnapshotDate(savedDate || null);
-      } else {
-        setSnapshotResults(null);
-        setSnapshotDate(null);
-      }
+      // Always clear snapshot when demo mode is off - user should take the assessment themselves
+      setSnapshotResults(null);
+      setSnapshotDate(null);
       return;
     }
     
