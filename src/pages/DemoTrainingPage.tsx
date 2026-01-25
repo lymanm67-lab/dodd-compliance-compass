@@ -179,18 +179,6 @@ export default function DemoTrainingPage() {
                 </Badge>
               )}
               
-              {/* Simple Demo Status */}
-              <Badge 
-                className={cn(
-                  "px-3 py-1.5",
-                  isDemoMode 
-                    ? "bg-emerald-500/30 border-emerald-400/50 text-white" 
-                    : "bg-white/10 border-white/20 text-white/80"
-                )}
-              >
-                <FlaskConical className="h-3.5 w-3.5 mr-1.5" />
-                Demo {isDemoMode ? "Active" : "Off"}
-              </Badge>
             </div>
           </div>
         </div>
