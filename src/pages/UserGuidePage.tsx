@@ -796,37 +796,40 @@ export default function UserGuidePage() {
                 <CardContent className="pt-0 animate-fade-in">
                   <Separator className="mb-4" />
                   
-                  {/* Full-width Screenshot */}
-                  <div className="relative group mb-4">
-                    <img 
-                      src={section.image} 
-                      alt={`${section.title} interface`}
-                      className="w-full rounded-lg border shadow-sm object-cover"
-                    />
-                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
-                      <Button asChild size="sm">
-                        <Link to={section.link}>
-                          <ExternalLink className="h-4 w-4 mr-1" />
-                          Try It Now
-                        </Link>
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Video Demo - full width */}
-                  {section.videoId && (
-                    <div className="aspect-video rounded-lg overflow-hidden border bg-muted mb-4">
-                      <iframe
-                        src={`https://www.youtube.com/embed/${section.videoId}?rel=0&modestbranding=1`}
-                        title={section.videoTitle || `${section.title} Demo`}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        loading="lazy"
-                        className="w-full h-full border-0"
-                        style={{ border: 'none' }}
+                  {/* Screenshot + Video layout - screenshot takes more space */}
+                  <div className="grid md:grid-cols-5 gap-4 mb-4">
+                    {/* Screenshot - larger (3/5 width) */}
+                    <div className="relative group md:col-span-3">
+                      <img 
+                        src={section.image} 
+                        alt={`${section.title} interface`}
+                        className="w-full h-full rounded-lg border shadow-sm object-cover object-top"
                       />
+                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                        <Button asChild size="sm">
+                          <Link to={section.link}>
+                            <ExternalLink className="h-4 w-4 mr-1" />
+                            Try It
+                          </Link>
+                        </Button>
+                      </div>
                     </div>
-                  )}
+
+                    {/* Video Demo - smaller (2/5 width) */}
+                    {section.videoId && (
+                      <div className="md:col-span-2 aspect-video rounded-lg overflow-hidden border bg-muted">
+                        <iframe
+                          src={`https://www.youtube.com/embed/${section.videoId}?rel=0&modestbranding=1`}
+                          title={section.videoTitle || `${section.title} Demo`}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          loading="lazy"
+                          className="w-full h-full border-0"
+                          style={{ border: 'none' }}
+                        />
+                      </div>
+                    )}
+                  </div>
 
                   {/* Action buttons */}
                   <div className="flex flex-wrap justify-center gap-2 mb-4">
@@ -843,7 +846,7 @@ export default function UserGuidePage() {
                         onClick={() => window.open(`https://www.youtube.com/watch?v=${section.videoId}`, '_blank')}
                       >
                         <Play className="h-4 w-4 mr-1" />
-                        Watch on YouTube
+                        Full Video
                       </Button>
                     )}
                   </div>
