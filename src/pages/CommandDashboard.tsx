@@ -129,17 +129,31 @@ export default function CommandDashboard() {
   useEffect(() => {
     const savedResults = localStorage.getItem("complianceResults");
     const savedDate = localStorage.getItem("snapshotDate");
+    
+    // If demo mode is off, only show real user data
+    if (!isDemoMode) {
+      if (savedResults) {
+        setSnapshotResults(JSON.parse(savedResults));
+        setSnapshotDate(savedDate || null);
+      } else {
+        setSnapshotResults(null);
+        setSnapshotDate(null);
+      }
+      return;
+    }
+    
+    // Demo mode is on - show real data if available, otherwise show demo data
     if (savedResults) {
       setSnapshotResults(JSON.parse(savedResults));
-      if (savedDate) {
-        setSnapshotDate(savedDate);
-      }
+      setSnapshotDate(savedDate || null);
+    } else if (showDemoData) {
+      setSnapshotResults(demoSnapshotResults as ResultsMap);
+      setSnapshotDate(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString());
     } else {
-      // Clear demo data when demo mode is off
-      setSnapshotResults(showDemoData ? demoSnapshotResults as ResultsMap : null);
-      setSnapshotDate(showDemoData ? new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString() : null);
+      setSnapshotResults(null);
+      setSnapshotDate(null);
     }
-  }, [showDemoData]);
+  }, [isDemoMode, showDemoData]);
   
   const clearSnapshot = () => {
     localStorage.removeItem("complianceResults");
