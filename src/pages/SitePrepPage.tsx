@@ -21,6 +21,7 @@ import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { toast } from "sonner";
+import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import {
   SitePrepItemState,
   SitePrepStatus,
@@ -233,6 +234,7 @@ export default function SitePrepPage() {
   return (
     <Layout>
       <PageSEOConfig page="sitePrep" />
+      <PageTooltipOverlay pageId="site-prep" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
           {/* Demo Mode Indicator */}
