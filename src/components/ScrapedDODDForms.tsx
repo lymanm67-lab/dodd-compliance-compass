@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { 
   FileText, 
   ExternalLink, 
@@ -25,7 +26,9 @@ import {
   ChevronDown,
   CheckCircle2,
   Lightbulb,
-  FileDown
+  FileDown,
+  X,
+  Maximize2
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -481,6 +484,13 @@ export function ScrapedDODDForms() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [showCriticalOnly, setShowCriticalOnly] = useState(false);
+  const [selectedForm, setSelectedForm] = useState<ScrapedForm | null>(null);
+  const [iframeDialogOpen, setIframeDialogOpen] = useState(false);
+
+  const handleViewForm = (form: ScrapedForm) => {
+    setSelectedForm(form);
+    setIframeDialogOpen(true);
+  };
 
   // Fetch scraped forms from database, fall back to curated forms
   const fetchForms = async () => {
@@ -743,11 +753,8 @@ export function ScrapedDODDForms() {
                     {/* Forms List */}
                     <div className="grid gap-3">
                       {categoryForms.map((form) => (
-                        <a
+                        <div
                           key={form.id}
-                          href={form.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
                           className="flex items-start gap-4 p-4 rounded-lg border bg-card hover:bg-muted/50 transition-colors group"
                         >
                           <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
@@ -771,8 +778,27 @@ export function ScrapedDODDForms() {
                               {form.description}
                             </p>
                           </div>
-                          <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-1" />
-                        </a>
+                          <div className="flex items-center gap-2 flex-shrink-0">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleViewForm(form)}
+                              className="gap-1.5"
+                            >
+                              <Eye className="w-4 h-4" />
+                              View
+                            </Button>
+                            <a
+                              href={form.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-muted-foreground hover:text-primary transition-colors"
+                              title="Open in new tab"
+                            >
+                              <ExternalLink className="w-4 h-4" />
+                            </a>
+                          </div>
+                        </div>
                       ))}
                     </div>
 
@@ -824,6 +850,55 @@ export function ScrapedDODDForms() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Form Viewer Dialog */}
+      <Dialog open={iframeDialogOpen} onOpenChange={setIframeDialogOpen}>
+        <DialogContent className="max-w-6xl w-[95vw] h-[90vh] p-0 gap-0">
+          <DialogHeader className="p-4 pb-2 border-b">
+            <div className="flex items-center justify-between">
+              <div className="flex-1 min-w-0">
+                <DialogTitle className="text-lg font-semibold flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-primary" />
+                  <span className="truncate">{selectedForm?.name}</span>
+                  {selectedForm?.critical && (
+                    <Badge variant="destructive" className="text-xs ml-2">Critical</Badge>
+                  )}
+                </DialogTitle>
+                <DialogDescription className="text-sm text-muted-foreground mt-1">
+                  {selectedForm?.description}
+                </DialogDescription>
+              </div>
+              <div className="flex items-center gap-2 ml-4">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  asChild
+                  className="gap-1.5"
+                >
+                  <a
+                    href={selectedForm?.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Maximize2 className="w-4 h-4" />
+                    Open Full Page
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </DialogHeader>
+          <div className="flex-1 overflow-hidden bg-muted/30">
+            {selectedForm && (
+              <iframe
+                src={selectedForm.url}
+                className="w-full h-full border-0"
+                title={selectedForm.name}
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              />
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
