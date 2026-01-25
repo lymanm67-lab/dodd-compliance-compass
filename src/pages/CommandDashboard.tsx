@@ -16,6 +16,7 @@ import { ReviewCountdown } from "@/components/ReviewCountdown";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SuccessJourney } from "@/components/SuccessJourney";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { DemoDataSummaryDashboard } from "@/components/DemoDataSummaryDashboard";
 import { SubscriptionStatusCard } from "@/components/SubscriptionStatusCard";
 import { ColorfulMetricsDashboard } from "@/components/dashboard/ColorfulMetricsDashboard";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
@@ -251,6 +252,9 @@ export default function CommandDashboard() {
             </div>
             <ConsultationForm />
           </div>
+
+          {/* Demo Data Summary Dashboard */}
+          <DemoDataSummaryDashboard variant="full" className="mb-6" />
 
           {/* Colorful Billing Metrics Dashboard */}
           <ColorfulMetricsDashboard />
