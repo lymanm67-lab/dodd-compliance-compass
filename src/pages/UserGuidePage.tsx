@@ -32,7 +32,9 @@ import {
   Video,
   Sparkles,
   Zap,
-  MapPin
+  MapPin,
+  Shield,
+  Globe
 } from "lucide-react";
 import { toast } from "sonner";
 import { DemoQuickTour, StartQuickTourButton } from "@/components/DemoQuickTour";
@@ -797,36 +799,68 @@ export default function UserGuidePage() {
                   <Separator className="mb-4" />
                   
                   {/* Screenshot + Video layout - screenshot takes more space */}
-                  <div className="grid md:grid-cols-5 gap-4 mb-4">
-                    {/* Screenshot - larger (3/5 width) */}
+                  <div className="grid md:grid-cols-5 gap-6 mb-6">
+                    {/* Screenshot - larger (3/5 width) with premium frame */}
                     <div className="relative group md:col-span-3">
-                      <img 
-                        src={section.image} 
-                        alt={`${section.title} interface`}
-                        className="w-full h-full rounded-lg border shadow-sm object-cover object-top"
-                      />
-                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
-                        <Button asChild size="sm">
+                      {/* Browser-style frame */}
+                      <div className="rounded-xl overflow-hidden shadow-2xl border border-border/50 bg-gradient-to-b from-muted/80 to-muted/40">
+                        {/* Browser header */}
+                        <div className="flex items-center gap-2 px-4 py-2.5 bg-muted/80 border-b border-border/50">
+                          <div className="flex gap-1.5">
+                            <div className="w-3 h-3 rounded-full bg-destructive/60" />
+                            <div className="w-3 h-3 rounded-full bg-accent/60" />
+                            <div className="w-3 h-3 rounded-full bg-primary/60" />
+                          </div>
+                          <div className="flex-1 mx-3">
+                            <div className="bg-background/60 rounded-md px-3 py-1 text-xs text-muted-foreground flex items-center gap-2 max-w-xs mx-auto">
+                              <Shield className="h-3 w-3" />
+                              <span className="truncate">compliancecompass.app/{section.id}</span>
+                            </div>
+                          </div>
+                        </div>
+                        {/* Screenshot content */}
+                        <div className="relative">
+                          <img 
+                            src={section.image} 
+                            alt={`${section.title} interface`}
+                            className="w-full object-cover object-top"
+                          />
+                          {/* Subtle gradient overlay for depth */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none" />
+                        </div>
+                      </div>
+                      {/* Hover overlay */}
+                      <div className="absolute inset-0 bg-primary/20 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-xl flex items-center justify-center">
+                        <Button asChild size="sm" className="shadow-lg">
                           <Link to={section.link}>
                             <ExternalLink className="h-4 w-4 mr-1" />
-                            Try It
+                            Try It Now
                           </Link>
                         </Button>
                       </div>
                     </div>
 
-                    {/* Video Demo - smaller (2/5 width) */}
+                    {/* Video Demo - smaller (2/5 width) with matching frame */}
                     {section.videoId && (
-                      <div className="md:col-span-2 aspect-video rounded-lg overflow-hidden border bg-muted">
-                        <iframe
-                          src={`https://www.youtube.com/embed/${section.videoId}?rel=0&modestbranding=1`}
-                          title={section.videoTitle || `${section.title} Demo`}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                          loading="lazy"
-                          className="w-full h-full border-0"
-                          style={{ border: 'none' }}
-                        />
+                      <div className="md:col-span-2">
+                        <div className="rounded-xl overflow-hidden shadow-xl border border-border/50 bg-gradient-to-b from-muted/80 to-muted/40 h-full">
+                          {/* Video header */}
+                          <div className="flex items-center gap-2 px-3 py-2 bg-muted/80 border-b border-border/50">
+                            <Play className="h-3.5 w-3.5 text-primary" />
+                            <span className="text-xs font-medium text-muted-foreground">Video Tutorial</span>
+                          </div>
+                          <div className="aspect-video">
+                            <iframe
+                              src={`https://www.youtube.com/embed/${section.videoId}?rel=0&modestbranding=1`}
+                              title={section.videoTitle || `${section.title} Demo`}
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                              loading="lazy"
+                              className="w-full h-full border-0"
+                              style={{ border: 'none' }}
+                            />
+                          </div>
+                        </div>
                       </div>
                     )}
                   </div>
