@@ -1,8 +1,9 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import { Volume2, VolumeX, Pause, Play, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 
 interface TextToSpeechProps {
   text: string;
@@ -15,7 +16,13 @@ export function TextToSpeech({ text, className, variant = "icon", label = "Liste
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [voicesLoaded, setVoicesLoaded] = useState(false);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+
+  // Pre-load voices for faster first playback
+  useEffect(() => {
+    waitForVoices().then(() => setVoicesLoaded(true));
+  }, []);
 
   const speak = useCallback(() => {
     if (!text.trim()) {
@@ -55,23 +62,9 @@ export function TextToSpeech({ text, className, variant = "icon", label = "Liste
     // Cancel any ongoing speech
     window.speechSynthesis.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(text);
+    // Create natural-sounding utterance using the utility
+    const utterance = createNaturalUtterance(text);
     utteranceRef.current = utterance;
-
-    // Get available voices
-    const voices = window.speechSynthesis.getVoices();
-    // Prefer a natural-sounding English voice
-    const preferredVoice = voices.find(
-      (voice) => voice.lang.startsWith("en") && voice.name.includes("Google")
-    ) || voices.find((voice) => voice.lang.startsWith("en")) || voices[0];
-
-    if (preferredVoice) {
-      utterance.voice = preferredVoice;
-    }
-
-    utterance.rate = 0.95;
-    utterance.pitch = 1;
-    utterance.volume = 1;
 
     utterance.onstart = () => {
       setIsLoading(false);

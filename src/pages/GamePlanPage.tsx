@@ -23,6 +23,8 @@ import { GamePlanProgressReport } from "@/components/GamePlanProgressReport";
 import { AuditBinderChecklist } from "@/components/AuditBinderChecklist";
 import { CountdownCalendarPDF } from "@/components/CountdownCalendarPDF";
 import { PhaseTransitionNotifications } from "@/components/PhaseTransitionNotifications";
+import { GamePlanTimeline } from "@/components/GamePlanTimeline";
+import { DailyMotivation } from "@/components/DailyMotivation";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoGamePlanProgress, demoSiteVisitDate } from "@/contexts/DemoContext";
 import { gamePlanPhases, getPhaseForDaysRemaining, GamePlanPhase, GamePlanModule, GamePlanTask } from "@/data/gamePlanContent";
@@ -154,6 +156,7 @@ export default function GamePlanPage() {
   const [selectedTask, setSelectedTask] = useState<GamePlanTask | null>(null);
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
   const [showReport, setShowReport] = useState(false);
+  const [showTimeline, setShowTimeline] = useState(false);
 
   // Use demo data when in demo mode
   const siteVisitDate = isDemoMode ? parseISO(demoSiteVisitDate) : realSiteVisitDate;
@@ -280,6 +283,15 @@ export default function GamePlanPage() {
                 <CountdownCalendarPDF />
                 <PhaseTransitionNotifications />
                 <Button
+                  variant={showTimeline ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setShowTimeline(!showTimeline)}
+                  className="gap-2"
+                >
+                  <Clock className="h-4 w-4" />
+                  {showTimeline ? "Hide Timeline" : "Timeline"}
+                </Button>
+                <Button
                   variant={showReport ? "default" : "outline"}
                   size="sm"
                   onClick={() => setShowReport(!showReport)}
@@ -293,6 +305,11 @@ export default function GamePlanPage() {
             </div>
           </div>
 
+          {/* Daily Motivation */}
+          <div className="mb-6">
+            <DailyMotivation daysRemaining={daysRemaining} />
+          </div>
+
           {/* Journey Context */}
           <div className="mb-6">
             <SuccessJourney variant="compact" currentStep="game-plan" />
@@ -304,6 +321,17 @@ export default function GamePlanPage() {
               <GamePlanProgressReport 
                 taskDetails={taskDetails}
                 completedTasks={completedTasks}
+              />
+            </div>
+          )}
+
+          {/* 90-Day Timeline View */}
+          {showTimeline && (
+            <div className="mb-6">
+              <GamePlanTimeline
+                siteVisitDate={siteVisitDate}
+                completedTasks={completedTasks}
+                onPhaseClick={(phaseId) => setActivePhase(phaseId)}
               />
             </div>
           )}

@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Volume2, VolumeX, Pause, Play, Loader2, HelpCircle, X } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 
 const INSTRUCTIONS_TEXT = `
 You're almost done! This page has two quick questions to help us personalize your recommendations.
@@ -24,7 +25,7 @@ export function QualifyingTTSInstructions() {
   const [isExpanded, setIsExpanded] = useState(false);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
-  const speak = useCallback(() => {
+  const speak = useCallback(async () => {
     if (!window.speechSynthesis) {
       toast.error("Text-to-speech is not supported in your browser");
       return;
@@ -45,29 +46,12 @@ export function QualifyingTTSInstructions() {
     setIsLoading(true);
     window.speechSynthesis.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(INSTRUCTIONS_TEXT.trim());
+    // Wait for voices to load
+    await waitForVoices();
+
+    // Create natural-sounding utterance
+    const utterance = createNaturalUtterance(INSTRUCTIONS_TEXT.trim());
     utteranceRef.current = utterance;
-
-    const setVoice = () => {
-      const voices = window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find(
-        (voice) => voice.lang.startsWith("en") && voice.name.includes("Google")
-      ) || voices.find((voice) => voice.lang.startsWith("en")) || voices[0];
-
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
-      }
-    };
-
-    if (window.speechSynthesis.getVoices().length > 0) {
-      setVoice();
-    } else {
-      window.speechSynthesis.onvoiceschanged = setVoice;
-    }
-
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
-    utterance.volume = 1;
 
     utterance.onstart = () => {
       setIsLoading(false);
