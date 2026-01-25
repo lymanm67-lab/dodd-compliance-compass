@@ -29,24 +29,24 @@ export function GenericPOCTemplate() {
     <div className="space-y-6">
       {/* DRIVEN Framework Introduction */}
       <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-primary" />
-                The DRIVEN Framework™ for Plans of Correction
-              </CardTitle>
-              <CardDescription className="mt-1">
+        <CardHeader className="pb-4">
+          <div className="flex flex-col gap-3">
+            <CardTitle className="flex items-center gap-2 text-lg sm:text-xl md:text-2xl whitespace-nowrap">
+              <FileText className="h-5 w-5 sm:h-6 sm:w-6 text-primary shrink-0" />
+              <span>The DRIVEN Framework™ for Plans of Correction</span>
+            </CardTitle>
+            <div className="flex flex-wrap items-center gap-2">
+              <CardDescription className="flex-1 min-w-0">
                 A comprehensive approach to audit preparation and citation response
               </CardDescription>
-            </div>
-            <div className="flex items-center gap-2">
-              <TextToSpeech 
-                text={drivenFrameworkContent} 
-                variant="button" 
-                label="Listen"
-              />
-              <Badge variant="secondary">Free Resource</Badge>
+              <div className="flex items-center gap-2 shrink-0">
+                <TextToSpeech 
+                  text={drivenFrameworkContent} 
+                  variant="button" 
+                  label="Listen"
+                />
+                <Badge variant="secondary">Free Resource</Badge>
+              </div>
             </div>
           </div>
         </CardHeader>
