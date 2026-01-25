@@ -16,6 +16,7 @@ import {
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { format, subDays, isWithinInterval, startOfDay, endOfDay } from "date-fns";
 import { cn } from "@/lib/utils";
+import { useDemo } from "@/contexts/DemoContext";
 
 interface Claim {
   id: string;
@@ -39,8 +40,14 @@ interface BillingEvent {
 }
 
 export function ColorfulMetricsDashboard() {
-  const [claims] = useLocalStorage<Claim[]>("billing-claims", []);
-  const [events] = useLocalStorage<BillingEvent[]>("billing-calendar-events", []);
+  const [storedClaims] = useLocalStorage<Claim[]>("billing-claims", []);
+  const [storedEvents] = useLocalStorage<BillingEvent[]>("billing-calendar-events", []);
+  const { isDemoMode } = useDemo();
+  
+  // When demo mode is OFF, don't show any data (user must add their own)
+  // When demo mode is ON, show whatever is in localStorage (demo data gets seeded there)
+  const claims = isDemoMode ? storedClaims : [];
+  const events = isDemoMode ? storedEvents : [];
 
   const metrics = useMemo(() => {
     const now = new Date();

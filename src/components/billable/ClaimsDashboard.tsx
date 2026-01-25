@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDemo } from "@/contexts/DemoContext";
 
 interface Claim {
   id: string;
@@ -62,8 +63,14 @@ const serviceTypes = [
 ];
 
 export function ClaimsDashboard() {
-  const [claims, setClaims] = useLocalStorage<Claim[]>("billing-claims", []);
-  const [evvDiscrepancies] = useLocalStorage<EVVDiscrepancy[]>("evv-discrepancies", []);
+  const [storedClaims, setClaims] = useLocalStorage<Claim[]>("billing-claims", []);
+  const [storedEvvDiscrepancies] = useLocalStorage<EVVDiscrepancy[]>("evv-discrepancies", []);
+  const { isDemoMode } = useDemo();
+  
+  // When demo mode is OFF, don't show any data
+  const claims = isDemoMode ? storedClaims : [];
+  const evvDiscrepancies = isDemoMode ? storedEvvDiscrepancies : [];
+  
   const [newClaim, setNewClaim] = useState<Partial<Claim>>({
     serviceType: serviceTypes[0],
     status: "pending",
