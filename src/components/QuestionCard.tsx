@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import type { ComplianceQuestion } from "@/complianceContent";
 import { cn } from "@/lib/utils";
 import { Check, X, HelpCircle, ExternalLink, Volume2, VolumeX, CheckCircle2 } from "lucide-react";
+import { createNaturalUtterance } from "@/lib/speechUtils";
 
 type Answer = "yes" | "no" | "unsure" | null;
 
@@ -29,21 +30,16 @@ export function QuestionCard({
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const hasAutoReadRef = useRef(false);
 
-  // Speak the question and instructions
+  // Speak the question and instructions with natural voice
   const speakInstructions = useCallback(() => {
     if (!window.speechSynthesis) return;
     
     window.speechSynthesis.cancel();
     
     const text = `Question ${questionNumber} of ${totalQuestions}. ${question.text}. ${question.hint || ""} Click Yes, Unsure, or No to answer.`;
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = createNaturalUtterance(text);
     utteranceRef.current = utterance;
     
-    const voices = window.speechSynthesis.getVoices();
-    const preferredVoice = voices.find(v => v.lang.startsWith("en")) || voices[0];
-    if (preferredVoice) utterance.voice = preferredVoice;
-    
-    utterance.rate = 0.95;
     utterance.onstart = () => setIsPlaying(true);
     utterance.onend = () => setIsPlaying(false);
     utterance.onerror = () => setIsPlaying(false);

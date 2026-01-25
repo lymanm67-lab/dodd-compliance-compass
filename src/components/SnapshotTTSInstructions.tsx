@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Volume2, VolumeX, Pause, Play, Loader2, HelpCircle, X } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 
 const INSTRUCTIONS_TEXT = `
 Welcome to the Compliance Snapshot Assessment. This streamlined 20-question survey takes just 5 to 7 minutes to complete.
@@ -34,7 +35,7 @@ export function SnapshotTTSInstructions() {
   const [isExpanded, setIsExpanded] = useState(false);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
-  const speak = useCallback(() => {
+  const speak = useCallback(async () => {
     // Check if speech synthesis is supported
     if (!window.speechSynthesis) {
       toast.error("Text-to-speech is not supported in your browser");
@@ -59,31 +60,12 @@ export function SnapshotTTSInstructions() {
     // Cancel any ongoing speech
     window.speechSynthesis.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(INSTRUCTIONS_TEXT.trim());
-    utteranceRef.current = utterance;
-
     // Wait for voices to load
-    const setVoice = () => {
-      const voices = window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find(
-        (voice) => voice.lang.startsWith("en") && voice.name.includes("Google")
-      ) || voices.find((voice) => voice.lang.startsWith("en")) || voices[0];
+    await waitForVoices();
 
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
-      }
-    };
-
-    // Set voice immediately if available, otherwise wait
-    if (window.speechSynthesis.getVoices().length > 0) {
-      setVoice();
-    } else {
-      window.speechSynthesis.onvoiceschanged = setVoice;
-    }
-
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
-    utterance.volume = 1;
+    // Create natural-sounding utterance
+    const utterance = createNaturalUtterance(INSTRUCTIONS_TEXT.trim());
+    utteranceRef.current = utterance;
 
     utterance.onstart = () => {
       setIsLoading(false);
