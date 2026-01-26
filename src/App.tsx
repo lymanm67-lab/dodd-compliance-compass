@@ -159,8 +159,8 @@ function AnimatedRoutes() {
           <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
           <Route path="/lifecourse" element={<LifeCoursePage />} />
           
-          {/* Auth */}
-          <Route path="/auth" element={<AuthPage />} />
+          {/* Auth - redirect to root since AuthPage is now the main landing */}
+          <Route path="/auth" element={<Navigate to="/" replace />} />
           
           {/* Certification Tracker (database-backed) */}
           <Route path="/agency-auth" element={<AgencyAuthPage />} />
