@@ -88,6 +88,7 @@ import DODDFormsPage from "./pages/DODDFormsPage";
 import ChangelogPage from "./pages/ChangelogPage";
 import ProviderTypesPage from "./pages/ProviderTypesPage";
 import AdLandingPage from "./pages/AdLandingPage";
+import EmailPreferencesPage from "./pages/EmailPreferencesPage";
 
 const queryClient = new QueryClient();
 
@@ -234,6 +235,7 @@ function AnimatedRoutes() {
           <Route path="/changelog" element={<ChangelogPage />} />
           <Route path="/provider-types" element={<ProviderTypesPage />} />
           <Route path="/ad-lander" element={<AdLandingPage />} />
+          <Route path="/email-preferences" element={<EmailPreferencesPage />} />
           
           {/* Legal pages */}
           <Route path="/terms" element={<TermsPage />} />

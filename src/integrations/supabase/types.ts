@@ -666,6 +666,90 @@ export type Database = {
         }
         Relationships: []
       }
+      email_link_clicks: {
+        Row: {
+          campaign: string | null
+          clicked_at: string
+          email: string
+          id: string
+          ip_address: string | null
+          link_id: string
+          link_url: string
+          user_agent: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        Insert: {
+          campaign?: string | null
+          clicked_at?: string
+          email: string
+          id?: string
+          ip_address?: string | null
+          link_id: string
+          link_url: string
+          user_agent?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          campaign?: string | null
+          clicked_at?: string
+          email?: string
+          id?: string
+          ip_address?: string | null
+          link_id?: string
+          link_url?: string
+          user_agent?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: []
+      }
+      email_preferences: {
+        Row: {
+          compliance_alerts: boolean | null
+          created_at: string
+          email: string
+          id: string
+          marketing_emails: boolean | null
+          product_updates: boolean | null
+          unsubscribe_token: string | null
+          unsubscribed_all: boolean | null
+          updated_at: string
+          user_id: string | null
+          weekly_digest: boolean | null
+        }
+        Insert: {
+          compliance_alerts?: boolean | null
+          created_at?: string
+          email: string
+          id?: string
+          marketing_emails?: boolean | null
+          product_updates?: boolean | null
+          unsubscribe_token?: string | null
+          unsubscribed_all?: boolean | null
+          updated_at?: string
+          user_id?: string | null
+          weekly_digest?: boolean | null
+        }
+        Update: {
+          compliance_alerts?: boolean | null
+          created_at?: string
+          email?: string
+          id?: string
+          marketing_emails?: boolean | null
+          product_updates?: boolean | null
+          unsubscribe_token?: string | null
+          unsubscribed_all?: boolean | null
+          updated_at?: string
+          user_id?: string | null
+          weekly_digest?: boolean | null
+        }
+        Relationships: []
+      }
       evaluated_ideas: {
         Row: {
           created_at: string
