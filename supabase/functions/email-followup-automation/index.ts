@@ -73,8 +73,58 @@ const EMAIL_SEQUENCES = {
   ],
 };
 
-const getEmailTemplate = (template: string, lead: FollowUpLead) => {
+// Generate tracked link
+const generateTrackedLink = (url: string, email: string, linkId: string, campaign: string) => {
+  const baseUrl = Deno.env.get("SUPABASE_URL") || "https://wsnrbiavnlmjxadarsbd.supabase.co";
+  const params = new URLSearchParams({
+    email: encodeURIComponent(email),
+    lid: linkId,
+    url: encodeURIComponent(url),
+    campaign,
+    utm_source: "email",
+    utm_medium: "automation",
+    utm_campaign: campaign,
+  });
+  return `${baseUrl}/functions/v1/track-email-click?${params.toString()}`;
+};
+
+// Generate unsubscribe link
+const generateUnsubscribeLink = (email: string, token?: string) => {
+  const baseUrl = "https://dodd-compliance-compass.lovable.app/email-preferences";
+  const params = new URLSearchParams({ email });
+  if (token) params.set("token", token);
+  return `${baseUrl}?${params.toString()}`;
+};
+
+const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_token?: string }) => {
   const firstName = lead.name?.split(" ")[0] || "there";
+  const email = lead.email;
+  const campaign = `followup_${template}`;
+  
+  // Generate tracked links
+  const snapshotLink = generateTrackedLink(
+    "https://dodd-compliance-compass.lovable.app/snapshot",
+    email,
+    "snapshot_cta",
+    campaign
+  );
+  const authLink = generateTrackedLink(
+    "https://dodd-compliance-compass.lovable.app/auth",
+    email,
+    "signup_cta",
+    campaign
+  );
+  const unsubscribeLink = generateUnsubscribeLink(email, lead.unsubscribe_token);
+  
+  const footerHtml = `
+    <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; text-align: center;">
+      <p style="color: #999; font-size: 12px;">
+        © ${new Date().getFullYear()} Focused Driven Compliance Advisors, LLC<br>
+        <a href="${unsubscribeLink}" style="color: #999;">Manage email preferences</a> | 
+        <a href="${unsubscribeLink}" style="color: #999;">Unsubscribe</a>
+      </p>
+    </div>
+  `;
   
   const templates: Record<string, { html: string; text: string }> = {
     reminder_snapshot: {
@@ -89,16 +139,17 @@ const getEmailTemplate = (template: string, lead: FollowUpLead) => {
             <li>Actionable fixes you can implement today</li>
           </ul>
           <p style="margin: 30px 0;">
-            <a href="https://dodd-compliance-compass.lovable.app/snapshot" 
-               style="background: #E07A5F; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+            <a href="${snapshotLink}" 
+               style="background: linear-gradient(135deg, #E07A5F, #f59e0b); color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
               Take Your Free Snapshot →
             </a>
           </p>
           <p style="color: #666;">It takes just 5 minutes and requires no signup.</p>
           <p>Best,<br>The Compliance Compass Team</p>
+          ${footerHtml}
         </div>
       `,
-      text: `Hey ${firstName},\n\nYou signed up for our free compliance resources, but haven't taken your 5-minute Compliance Snapshot yet.\n\nThis quick assessment will show you your current compliance score, specific gaps, and actionable fixes.\n\nTake your free snapshot: https://dodd-compliance-compass.lovable.app/snapshot\n\nBest,\nThe Compliance Compass Team`,
+      text: `Hey ${firstName},\n\nYou signed up for our free compliance resources, but haven't taken your 5-minute Compliance Snapshot yet.\n\nThis quick assessment will show you your current compliance score, specific gaps, and actionable fixes.\n\nTake your free snapshot: ${snapshotLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     value_content: {
       html: `
@@ -113,15 +164,16 @@ const getEmailTemplate = (template: string, lead: FollowUpLead) => {
           </ol>
           <p>Want to know if these affect your agency?</p>
           <p style="margin: 30px 0;">
-            <a href="https://dodd-compliance-compass.lovable.app/snapshot" 
-               style="background: #E07A5F; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+            <a href="${snapshotLink}" 
+               style="background: linear-gradient(135deg, #E07A5F, #f59e0b); color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
               Check Your Compliance Score →
             </a>
           </p>
           <p>Best,<br>The Compliance Compass Team</p>
+          ${footerHtml}
         </div>
       `,
-      text: `3 Compliance Gaps Most Agencies Miss\n\nHey ${firstName},\n\nAfter working with hundreds of Ohio DODD agencies, we've identified the three most common compliance blind spots:\n\n1. Outdated Training Records\n2. Missing Documentation\n3. Policy Inconsistencies\n\nWant to know if these affect your agency?\n\nCheck your score: https://dodd-compliance-compass.lovable.app/snapshot\n\nBest,\nThe Compliance Compass Team`,
+      text: `3 Compliance Gaps Most Agencies Miss\n\nHey ${firstName},\n\nAfter working with hundreds of Ohio DODD agencies, we've identified the three most common compliance blind spots:\n\n1. Outdated Training Records\n2. Missing Documentation\n3. Policy Inconsistencies\n\nWant to know if these affect your agency?\n\nCheck your score: ${snapshotLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     final_reminder: {
       html: `
@@ -132,16 +184,17 @@ const getEmailTemplate = (template: string, lead: FollowUpLead) => {
           <p>I don't want to keep bugging you, but I also don't want you to miss out on a free tool that could save you hours of stress before your next survey.</p>
           <p><strong>500+ Ohio agencies</strong> have used this assessment to identify and fix compliance gaps before surveyors found them.</p>
           <p style="margin: 30px 0;">
-            <a href="https://dodd-compliance-compass.lovable.app/snapshot" 
-               style="background: #E07A5F; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+            <a href="${snapshotLink}" 
+               style="background: linear-gradient(135deg, #E07A5F, #f59e0b); color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
               Take the 5-Minute Assessment →
             </a>
           </p>
           <p style="color: #666;">No signup required. No credit card. Just actionable insights.</p>
           <p>All the best,<br>The Compliance Compass Team</p>
+          ${footerHtml}
         </div>
       `,
-      text: `Last Chance: Your Free Assessment\n\nHey ${firstName},\n\nThis is my last email about our free Compliance Snapshot.\n\n500+ Ohio agencies have used this assessment to identify and fix compliance gaps before surveyors found them.\n\nTake the assessment: https://dodd-compliance-compass.lovable.app/snapshot\n\nNo signup required. No credit card. Just actionable insights.\n\nAll the best,\nThe Compliance Compass Team`,
+      text: `Last Chance: Your Free Assessment\n\nHey ${firstName},\n\nThis is my last email about our free Compliance Snapshot.\n\n500+ Ohio agencies have used this assessment to identify and fix compliance gaps before surveyors found them.\n\nTake the assessment: ${snapshotLink}\n\nNo signup required. No credit card. Just actionable insights.\n\nAll the best,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     post_snapshot_value: {
       html: `
@@ -156,15 +209,16 @@ const getEmailTemplate = (template: string, lead: FollowUpLead) => {
             <li>Track progress with our compliance calendar</li>
           </ol>
           <p style="margin: 30px 0;">
-            <a href="https://dodd-compliance-compass.lovable.app/auth" 
-               style="background: #E07A5F; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+            <a href="${authLink}" 
+               style="background: linear-gradient(135deg, #E07A5F, #f59e0b); color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
               Create Your Free Account →
             </a>
           </p>
           <p>Best,<br>The Compliance Compass Team</p>
+          ${footerHtml}
         </div>
       `,
-      text: `Your Next Steps After the Snapshot\n\nHey ${firstName},\n\nThanks for completing your Compliance Snapshot! Now let's turn those insights into action.\n\nHere's what successful agencies do next:\n1. Create a free account to save your results\n2. Use our 90-Day Game Plan to prioritize fixes\n3. Track progress with our compliance calendar\n\nCreate your free account: https://dodd-compliance-compass.lovable.app/auth\n\nBest,\nThe Compliance Compass Team`,
+      text: `Your Next Steps After the Snapshot\n\nHey ${firstName},\n\nThanks for completing your Compliance Snapshot! Now let's turn those insights into action.\n\nHere's what successful agencies do next:\n1. Create a free account to save your results\n2. Use our 90-Day Game Plan to prioritize fixes\n3. Track progress with our compliance calendar\n\nCreate your free account: ${authLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     free_tools_intro: {
       html: `
@@ -179,15 +233,16 @@ const getEmailTemplate = (template: string, lead: FollowUpLead) => {
           </ul>
           <p>All of these are included in our free tier - no credit card required.</p>
           <p style="margin: 30px 0;">
-            <a href="https://dodd-compliance-compass.lovable.app/auth" 
-               style="background: #E07A5F; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+            <a href="${authLink}" 
+               style="background: linear-gradient(135deg, #E07A5F, #f59e0b); color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
               Access Free Tools →
             </a>
           </p>
           <p>Best,<br>The Compliance Compass Team</p>
+          ${footerHtml}
         </div>
       `,
-      text: `Free Tools to Fix Your Top Gaps\n\nHey ${firstName},\n\nBased on your Snapshot results, here are free tools that can help:\n\n- Training Matrix - Track all staff certifications\n- DODD Forms Library - Quick access to required forms\n- Compliance Calendar - Never miss a deadline\n\nAll included in our free tier.\n\nAccess free tools: https://dodd-compliance-compass.lovable.app/auth\n\nBest,\nThe Compliance Compass Team`,
+      text: `Free Tools to Fix Your Top Gaps\n\nHey ${firstName},\n\nBased on your Snapshot results, here are free tools that can help:\n\n- Training Matrix - Track all staff certifications\n- DODD Forms Library - Quick access to required forms\n- Compliance Calendar - Never miss a deadline\n\nAll included in our free tier.\n\nAccess free tools: ${authLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     social_proof: {
       html: `
@@ -201,15 +256,16 @@ const getEmailTemplate = (template: string, lead: FollowUpLead) => {
           </blockquote>
           <p>Ready to join them?</p>
           <p style="margin: 30px 0;">
-            <a href="https://dodd-compliance-compass.lovable.app/auth" 
-               style="background: #E07A5F; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+            <a href="${authLink}" 
+               style="background: linear-gradient(135deg, #E07A5F, #f59e0b); color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
               Start Your Free Account →
             </a>
           </p>
           <p>Best,<br>The Compliance Compass Team</p>
+          ${footerHtml}
         </div>
       `,
-      text: `Join 500+ Agencies Who Pass DODD Audits\n\nHey ${firstName},\n\nHere's what other agency directors are saying:\n\n"This platform saved us 10+ hours weekly on compliance tracking. Our last survey was citation-free!" — Sarah M., Agency Director\n\nReady to join them?\n\nStart your free account: https://dodd-compliance-compass.lovable.app/auth\n\nBest,\nThe Compliance Compass Team`,
+      text: `Join 500+ Agencies Who Pass DODD Audits\n\nHey ${firstName},\n\nHere's what other agency directors are saying:\n\n"This platform saved us 10+ hours weekly on compliance tracking. Our last survey was citation-free!" — Sarah M., Agency Director\n\nReady to join them?\n\nStart your free account: ${authLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
     },
   };
 

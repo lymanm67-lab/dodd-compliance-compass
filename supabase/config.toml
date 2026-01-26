@@ -110,3 +110,9 @@ verify_jwt = false
 
 [functions.youth-referral-notification]
 verify_jwt = false
+
+[functions.track-email-click]
+verify_jwt = false
+
+[functions.email-followup-automation]
+verify_jwt = false

@@ -94,16 +94,16 @@ export default function AdLandingPage() {
       <PageSEOConfig page="homePaid" />
       
       {/* Minimal Header */}
-      <header className="border-b border-border/50 bg-background/95 backdrop-blur-sm sticky top-0 z-50">
+      <header className="border-b border-border/50 bg-gradient-to-r from-primary/10 via-background to-accent/10 backdrop-blur-sm sticky top-0 z-50">
         <div className="container px-4 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center">
-              <ClipboardCheck className="w-5 h-5 text-primary-foreground" />
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent via-primary to-accent flex items-center justify-center shadow-lg shadow-accent/30">
+              <ClipboardCheck className="w-5 h-5 text-accent-foreground" />
             </div>
-            <span className="font-display font-semibold text-foreground">Compliance Compass</span>
+            <span className="font-display font-semibold text-foreground bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Compliance Compass</span>
           </Link>
           <Link to="/">
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="sm" className="hover:bg-accent/10 hover:text-accent transition-colors">
               Already have an account? Sign in
             </Button>
           </Link>
@@ -111,10 +111,30 @@ export default function AdLandingPage() {
       </header>
 
       <main>
-        {/* Hero Section */}
+        {/* Hero Section with vibrant gradients */}
         <section className="relative overflow-hidden py-16 md:py-24">
-          {/* Background gradient */}
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background" />
+          {/* Multi-color background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-accent/15" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-accent/30 to-transparent rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-primary/30 to-transparent rounded-full blur-3xl" />
+          
+          {/* Floating colored orbs */}
+          <motion.div 
+            className="absolute top-20 left-1/4 w-32 h-32 rounded-full bg-gradient-to-r from-emerald-500/20 to-teal-500/20 blur-2xl"
+            animate={{ 
+              scale: [1, 1.2, 1],
+              opacity: [0.5, 0.8, 0.5],
+            }}
+            transition={{ duration: 4, repeat: Infinity }}
+          />
+          <motion.div 
+            className="absolute bottom-32 right-1/4 w-40 h-40 rounded-full bg-gradient-to-r from-rose-500/20 to-orange-500/20 blur-2xl"
+            animate={{ 
+              scale: [1.2, 1, 1.2],
+              opacity: [0.6, 0.4, 0.6],
+            }}
+            transition={{ duration: 5, repeat: Infinity }}
+          />
           
           <div className="container relative z-10 px-4">
             <motion.div 
@@ -123,30 +143,30 @@ export default function AdLandingPage() {
               initial="hidden"
               animate="visible"
             >
-              {/* Trust Badge */}
+              {/* Trust Badge with gradient */}
               <motion.div variants={itemVariants} className="mb-6">
                 <Badge 
                   variant="outline" 
-                  className="px-4 py-2 text-sm border-accent/50 bg-accent/10"
+                  className="px-4 py-2 text-sm border-accent/50 bg-gradient-to-r from-accent/20 via-accent/10 to-primary/20 backdrop-blur-sm"
                 >
                   <div className="flex items-center gap-1">
                     {[1,2,3,4,5].map((i) => (
-                      <Star key={i} className="w-3 h-3 fill-accent text-accent" />
+                      <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
-                  <span className="ml-2 font-medium">Trusted by Ohio DODD Agencies</span>
+                  <span className="ml-2 font-medium bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">Trusted by Ohio DODD Agencies</span>
                 </Badge>
               </motion.div>
               
-              {/* Main Headline - A/B tested */}
+              {/* Main Headline with gradient */}
               <motion.h1 
                 variants={itemVariants}
-                className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground mb-6 leading-tight"
+                className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 leading-tight bg-gradient-to-r from-foreground via-accent to-foreground bg-clip-text text-transparent"
               >
                 {heroCopy.headline}
               </motion.h1>
               
-              {/* Subheadline - A/B tested */}
+              {/* Subheadline */}
               <motion.p 
                 variants={itemVariants}
                 className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto"
@@ -154,12 +174,12 @@ export default function AdLandingPage() {
                 {heroCopy.subheadline}
               </motion.p>
 
-              {/* Primary CTA */}
+              {/* Primary CTA with enhanced gradient */}
               <motion.div variants={itemVariants} className="mb-8">
                 <Link to="/snapshot" onClick={handleSnapshotClick}>
                   <Button 
                     size="lg" 
-                    className="gap-3 text-lg px-8 py-6 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold shadow-xl"
+                    className="gap-3 text-lg px-8 py-6 bg-gradient-to-r from-accent via-accent to-orange-500 hover:from-accent/90 hover:to-orange-500/90 text-accent-foreground font-semibold shadow-xl shadow-accent/40 transition-all hover:shadow-2xl hover:shadow-accent/50 hover:scale-105"
                   >
                     <ClipboardCheck className="w-5 h-5" />
                     Start Free Snapshot
@@ -168,33 +188,46 @@ export default function AdLandingPage() {
                 </Link>
               </motion.div>
 
-              {/* Benefits Row */}
+              {/* Benefits Row with colored icons */}
               <motion.div 
                 variants={itemVariants}
                 className="flex flex-wrap justify-center gap-6 mb-12"
               >
-                {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-center gap-2 text-muted-foreground">
-                    <benefit.icon className="w-5 h-5 text-accent" />
-                    <span className="font-medium">{benefit.text}</span>
-                  </div>
-                ))}
+                {benefits.map((benefit, index) => {
+                  const colors = ["text-emerald-400", "text-blue-400", "text-violet-400"];
+                  return (
+                    <div key={index} className="flex items-center gap-2 text-muted-foreground">
+                      <div className={`p-1.5 rounded-full bg-gradient-to-br ${index === 0 ? 'from-emerald-500/20 to-teal-500/20' : index === 1 ? 'from-blue-500/20 to-indigo-500/20' : 'from-violet-500/20 to-purple-500/20'}`}>
+                        <benefit.icon className={`w-4 h-4 ${colors[index]}`} />
+                      </div>
+                      <span className="font-medium">{benefit.text}</span>
+                    </div>
+                  );
+                })}
               </motion.div>
 
-              {/* Stats */}
+              {/* Stats with colored gradients */}
               <motion.div 
                 variants={itemVariants}
                 className="grid grid-cols-3 gap-4 max-w-md mx-auto"
               >
-                {stats.map((stat, idx) => (
-                  <div 
-                    key={idx}
-                    className="text-center p-4 rounded-lg bg-muted/50 border border-border/50"
-                  >
-                    <span className="text-2xl font-bold text-foreground">{stat.value}</span>
-                    <span className="block text-sm text-muted-foreground">{stat.label}</span>
-                  </div>
-                ))}
+                {stats.map((stat, idx) => {
+                  const gradients = [
+                    "from-emerald-500/10 to-teal-500/10 border-emerald-500/30",
+                    "from-blue-500/10 to-indigo-500/10 border-blue-500/30",
+                    "from-violet-500/10 to-purple-500/10 border-violet-500/30"
+                  ];
+                  const textColors = ["text-emerald-400", "text-blue-400", "text-violet-400"];
+                  return (
+                    <div 
+                      key={idx}
+                      className={`text-center p-4 rounded-xl bg-gradient-to-br ${gradients[idx]} border backdrop-blur-sm`}
+                    >
+                      <span className={`text-2xl font-bold ${textColors[idx]}`}>{stat.value}</span>
+                      <span className="block text-sm text-muted-foreground">{stat.label}</span>
+                    </div>
+                  );
+                })}
               </motion.div>
             </motion.div>
           </div>
@@ -214,9 +247,10 @@ export default function AdLandingPage() {
           </div>
         </section>
 
-        {/* Pain Points Section */}
-        <section className="py-16 bg-muted/30">
-          <div className="container px-4">
+        {/* Pain Points Section with gradient background */}
+        <section className="py-16 bg-gradient-to-b from-muted/30 via-rose-500/5 to-muted/30 relative">
+          <div className="absolute inset-0 bg-grid-pattern opacity-5" />
+          <div className="container px-4 relative">
             <div className="max-w-3xl mx-auto">
               <motion.div 
                 className="text-center mb-10"
@@ -230,22 +264,30 @@ export default function AdLandingPage() {
               </motion.div>
               
               <div className="grid md:grid-cols-3 gap-6">
-                {painPoints.map((point, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card className="border-destructive/20 bg-destructive/5">
-                      <CardContent className="p-6 text-center">
-                        <point.icon className="w-8 h-8 text-destructive mx-auto mb-3" />
-                        <p className="font-medium text-foreground">{point.text}</p>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                ))}
+                {painPoints.map((point, index) => {
+                  const gradients = [
+                    "from-rose-500/10 to-red-500/10 border-rose-500/30",
+                    "from-amber-500/10 to-orange-500/10 border-amber-500/30",
+                    "from-pink-500/10 to-rose-500/10 border-pink-500/30"
+                  ];
+                  const iconColors = ["text-rose-400", "text-amber-400", "text-pink-400"];
+                  return (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.1 }}
+                    >
+                      <Card className={`border bg-gradient-to-br ${gradients[index]} hover:scale-105 transition-transform`}>
+                        <CardContent className="p-6 text-center">
+                          <point.icon className={`w-8 h-8 ${iconColors[index]} mx-auto mb-3`} />
+                          <p className="font-medium text-foreground">{point.text}</p>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  );
+                })}
               </div>
               
               <motion.div 
@@ -255,10 +297,10 @@ export default function AdLandingPage() {
                 viewport={{ once: true }}
               >
                 <p className="text-lg text-muted-foreground mb-6">
-                  Our free Snapshot shows you exactly where you stand in <strong>5 minutes</strong>.
+                  Our free Snapshot shows you exactly where you stand in <strong className="text-emerald-400">5 minutes</strong>.
                 </p>
                 <Link to="/snapshot" onClick={handleSnapshotClick}>
-                  <Button size="lg" className="gap-2">
+                  <Button size="lg" className="gap-2 bg-gradient-to-r from-primary to-indigo-600 hover:from-primary/90 hover:to-indigo-600/90 shadow-lg shadow-primary/30">
                     Get Your Free Score
                     <ArrowRight className="w-4 h-4" />
                   </Button>
@@ -268,8 +310,8 @@ export default function AdLandingPage() {
           </div>
         </section>
 
-        {/* Social Proof */}
-        <section className="py-16 bg-background">
+        {/* Social Proof with enhanced styling */}
+        <section className="py-16 bg-gradient-to-b from-background via-accent/5 to-background">
           <div className="container px-4">
             <motion.div 
               className="max-w-2xl mx-auto"
@@ -277,16 +319,17 @@ export default function AdLandingPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <Card className="border-accent/30 bg-accent/5">
+              <Card className="border-accent/30 bg-gradient-to-br from-accent/10 via-background to-amber-500/10 overflow-hidden relative">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent via-amber-400 to-orange-400" />
                 <CardContent className="p-8 text-center">
                   <div className="flex justify-center gap-1 mb-4">
                     {[1,2,3,4,5].map((i) => (
-                      <Star key={i} className="w-5 h-5 fill-accent text-accent" />
+                      <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400 drop-shadow-lg" />
                     ))}
                   </div>
                   <blockquote className="text-xl italic text-foreground mb-4">
-                    "This platform saved us 10+ hours weekly on compliance tracking. 
-                    Our last survey was citation-free!"
+                    "This platform saved us <span className="text-emerald-400 font-semibold not-italic">10+ hours weekly</span> on compliance tracking. 
+                    Our last survey was <span className="text-accent font-semibold not-italic">citation-free!</span>"
                   </blockquote>
                   <p className="text-muted-foreground font-medium">
                     — Sarah M., Agency Director
@@ -297,9 +340,13 @@ export default function AdLandingPage() {
           </div>
         </section>
 
-        {/* Final CTA */}
-        <section className="py-16 bg-primary text-primary-foreground">
-          <div className="container px-4">
+        {/* Final CTA with gradient */}
+        <section className="py-16 bg-gradient-to-br from-primary via-primary to-indigo-700 text-primary-foreground relative overflow-hidden">
+          {/* Decorative elements */}
+          <div className="absolute top-0 left-0 w-64 h-64 bg-gradient-to-br from-accent/30 to-transparent rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-0 w-64 h-64 bg-gradient-to-tl from-emerald-500/20 to-transparent rounded-full blur-3xl" />
+          
+          <div className="container px-4 relative">
             <motion.div 
               className="max-w-2xl mx-auto text-center"
               initial={{ opacity: 0, y: 20 }}
@@ -310,39 +357,45 @@ export default function AdLandingPage() {
                 Ready to See Your Score?
               </h2>
               <p className="text-xl text-primary-foreground/80 mb-8">
-                Join 500+ Ohio agencies who've taken control of their compliance
+                Join <span className="text-accent font-semibold">500+ Ohio agencies</span> who've taken control of their compliance
               </p>
               <Link to="/snapshot" onClick={handleSnapshotClick}>
                 <Button 
                   size="lg" 
-                  variant="secondary"
-                  className="gap-3 text-lg px-8 py-6 font-semibold"
+                  className="gap-3 text-lg px-8 py-6 font-semibold bg-gradient-to-r from-accent to-amber-500 hover:from-accent/90 hover:to-amber-500/90 text-accent-foreground shadow-2xl shadow-accent/40 hover:scale-105 transition-all"
                 >
                   <ClipboardCheck className="w-5 h-5" />
                   Start Free Snapshot Now
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </Link>
-              <p className="text-sm text-primary-foreground/60 mt-4">
-                Free • No signup required • Results in 5 minutes
+              <p className="text-sm text-primary-foreground/60 mt-4 flex items-center justify-center gap-3">
+                <span className="flex items-center gap-1"><CheckCircle className="w-4 h-4 text-emerald-400" /> Free</span>
+                <span>•</span>
+                <span className="flex items-center gap-1"><CheckCircle className="w-4 h-4 text-emerald-400" /> No signup required</span>
+                <span>•</span>
+                <span className="flex items-center gap-1"><CheckCircle className="w-4 h-4 text-emerald-400" /> Results in 5 minutes</span>
               </p>
             </motion.div>
           </div>
         </section>
       </main>
 
-      {/* Minimal Footer */}
-      <footer className="py-8 border-t border-border/50 bg-background">
+      {/* Footer with gradient accent */}
+      <footer className="py-8 border-t border-border/50 bg-gradient-to-r from-background via-primary/5 to-background">
         <div className="container px-4 text-center">
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} Focused Driven Compliance Advisors, LLC. All rights reserved.
           </p>
           <div className="flex justify-center gap-4 mt-2">
-            <Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground">
+            <Link to="/privacy" className="text-sm text-muted-foreground hover:text-accent transition-colors">
               Privacy
             </Link>
-            <Link to="/terms" className="text-sm text-muted-foreground hover:text-foreground">
+            <Link to="/terms" className="text-sm text-muted-foreground hover:text-accent transition-colors">
               Terms
+            </Link>
+            <Link to="/email-preferences" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+              Email Preferences
             </Link>
           </div>
         </div>
