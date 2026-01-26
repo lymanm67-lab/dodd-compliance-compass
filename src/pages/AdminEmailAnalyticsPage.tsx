@@ -31,15 +31,21 @@ import {
   LayoutTemplate,
   Users,
   Megaphone,
-  Percent
+  Percent,
+  PenSquare,
+  Calculator,
+  BellRing
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
 import { format, subDays, startOfDay, endOfDay } from "date-fns";
 import EmailTemplatePreview from "@/components/admin/EmailTemplatePreview";
+import EmailTemplateEditor from "@/components/admin/EmailTemplateEditor";
 import BehavioralSegmentsDashboard from "@/components/admin/BehavioralSegmentsDashboard";
 import ConversionRatesDashboard from "@/components/admin/ConversionRatesDashboard";
+import ROICalculator from "@/components/admin/ROICalculator";
+import ConversionNotifications from "@/components/admin/ConversionNotifications";
 import AdCopyGenerator from "@/components/admin/AdCopyGenerator";
 
 interface EmailMetrics {
@@ -357,9 +363,21 @@ export default function AdminEmailAnalyticsPage() {
               <Percent className="w-3 h-3" />
               Conversions
             </TabsTrigger>
+            <TabsTrigger value="notifications" className="flex items-center gap-1">
+              <BellRing className="w-3 h-3" />
+              Alerts
+            </TabsTrigger>
+            <TabsTrigger value="roi" className="flex items-center gap-1">
+              <Calculator className="w-3 h-3" />
+              ROI
+            </TabsTrigger>
             <TabsTrigger value="templates" className="flex items-center gap-1">
               <LayoutTemplate className="w-3 h-3" />
               Templates
+            </TabsTrigger>
+            <TabsTrigger value="editor" className="flex items-center gap-1">
+              <PenSquare className="w-3 h-3" />
+              Editor
             </TabsTrigger>
             <TabsTrigger value="adcopy" className="flex items-center gap-1">
               <Megaphone className="w-3 h-3" />
@@ -596,9 +614,24 @@ export default function AdminEmailAnalyticsPage() {
             <ConversionRatesDashboard />
           </TabsContent>
 
-          {/* Email Templates */}
+          {/* Email Templates Preview */}
           <TabsContent value="templates">
             <EmailTemplatePreview />
+          </TabsContent>
+
+          {/* Email Template Editor */}
+          <TabsContent value="editor">
+            <EmailTemplateEditor />
+          </TabsContent>
+
+          {/* Conversion Notifications */}
+          <TabsContent value="notifications">
+            <ConversionNotifications />
+          </TabsContent>
+
+          {/* ROI Calculator */}
+          <TabsContent value="roi">
+            <ROICalculator />
           </TabsContent>
 
           {/* Ad Copy Generator */}
