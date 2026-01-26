@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2, ArrowLeft, Mail, CheckCircle, RefreshCw, Eye, EyeOff, AlertTriangle, Shield, Star, Zap, Users, Clock, Award, TrendingUp } from "lucide-react";
+import { Loader2, ArrowLeft, Mail, CheckCircle, RefreshCw, Eye, EyeOff, AlertTriangle, Shield, Star, Zap, Users, Clock, Award, TrendingUp, Play, ArrowRight, Sparkles } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
@@ -17,6 +17,13 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { PasswordStrengthMeter } from "@/components/PasswordStrengthMeter";
 import confetti from "canvas-confetti";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
+import { FreeToolsSection } from "@/components/FreeToolsSection";
+import { CombinedSocialProof } from "@/components/CombinedSocialProof";
+import { FAQSection } from "@/components/FAQSection";
+import { ContactSection } from "@/components/ContactSection";
 export default function AuthPage() {
   const navigate = useNavigate();
   const { user, signIn, signUp, resetPassword, loading } = useAuth();
@@ -341,90 +348,82 @@ export default function AuthPage() {
     { value: "98%", label: "Pass rate" },
   ];
 
+  // Features for "What You'll Get" section
+  const features = [
+    {
+      icon: Shield,
+      title: "Traffic Light Dashboard",
+      description: "Instantly see which areas are green, yellow, or red",
+      color: "from-traffic-green to-green-400"
+    },
+    {
+      icon: CheckCircle,
+      title: "Plain Language Recommendations",
+      description: "No jargon—just clear, actionable next steps",
+      color: "from-primary to-blue-400"
+    },
+    {
+      icon: Sparkles,
+      title: "SCALE Effect Alignment",
+      description: "Understand how your compliance connects to our proven framework",
+      color: "from-accent to-primary"
+    }
+  ];
+
   return (
-    <div className="min-h-screen bg-background flex flex-col relative overflow-hidden">
-      {/* Animated background elements - matching landing page aesthetic */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Animated gradient orbs */}
-        <motion.div 
-          className="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
-          animate={{ 
-            scale: [1, 1.2, 1],
-            opacity: [0.15, 0.25, 0.15] 
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute -bottom-40 -left-40 w-96 h-96 bg-muted/20 rounded-full blur-3xl"
-          animate={{ 
-            scale: [1.2, 1, 1.2],
-            opacity: [0.1, 0.2, 0.1] 
-          }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl"
-          animate={{ 
-            scale: [1, 1.1, 1],
-            opacity: [0.05, 0.1, 0.05] 
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
-        
-        {/* Floating particles */}
-        <motion.div 
-          className="absolute top-1/4 left-1/4 w-2 h-2 bg-accent rounded-full"
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 3, repeat: Infinity }}
-        />
-        <motion.div 
-          className="absolute top-1/3 right-1/3 w-3 h-3 bg-primary-foreground/40 rounded-full"
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-        />
-        <motion.div 
-          className="absolute bottom-1/4 right-1/4 w-2 h-2 bg-accent/60 rounded-full"
-          animate={{ y: [0, -12, 0] }}
-          transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
-        />
-        <motion.div 
-          className="absolute top-2/3 left-1/5 w-1.5 h-1.5 bg-primary-foreground/30 rounded-full"
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 2.5, repeat: Infinity, delay: 1.5 }}
-        />
-      </div>
-
-      {/* Header */}
-      <header className="relative z-10 p-3 sm:p-4 md:p-6 flex items-center justify-between">
-        <Link 
-          to="/" 
-          className="inline-flex items-center gap-1.5 sm:gap-2 text-primary-foreground/60 hover:text-primary-foreground transition-colors group"
-        >
-          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          <span className="hidden sm:inline text-sm">Back to Home</span>
-        </Link>
-        <div className="flex items-center gap-1 sm:gap-2">
-          <Link to="/" className="hidden sm:block">
-            <Button variant="ghost" size="sm" className="text-primary-foreground/60 hover:text-primary-foreground hover:bg-primary-foreground/10 text-xs sm:text-sm">
-              Home
-            </Button>
-          </Link>
-          <Link to="/snapshot" className="hidden xs:block">
-            <Button variant="ghost" size="sm" className="text-primary-foreground/60 hover:text-primary-foreground hover:bg-primary-foreground/10 text-xs sm:text-sm">
-              Free Snapshot
-            </Button>
-          </Link>
-          <Link to="/pricing">
-            <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground text-xs sm:text-sm px-3 sm:px-4">
-              Pricing
-            </Button>
-          </Link>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-6 md:p-8">
-        <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+    <div className="min-h-screen flex flex-col bg-background">
+      <Header />
+      
+      <main className="flex-1">
+        {/* Hero Section with Auth Form */}
+        <section className="relative overflow-hidden bg-background py-12 md:py-20 lg:py-28">
+          {/* Animated background elements */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <motion.div 
+              className="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
+              animate={{ 
+                scale: [1, 1.2, 1],
+                opacity: [0.15, 0.25, 0.15] 
+              }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div 
+              className="absolute -bottom-40 -left-40 w-96 h-96 bg-muted/20 rounded-full blur-3xl"
+              animate={{ 
+                scale: [1.2, 1, 1.2],
+                opacity: [0.1, 0.2, 0.1] 
+              }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div 
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl"
+              animate={{ 
+                scale: [1, 1.1, 1],
+                opacity: [0.05, 0.1, 0.05] 
+              }}
+              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+            />
+            
+            {/* Floating particles */}
+            <motion.div 
+              className="absolute top-1/4 left-1/4 w-2 h-2 bg-accent rounded-full"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            />
+            <motion.div 
+              className="absolute top-1/3 right-1/3 w-3 h-3 bg-primary-foreground/40 rounded-full"
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+            />
+            <motion.div 
+              className="absolute bottom-1/4 right-1/4 w-2 h-2 bg-accent/60 rounded-full"
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
+            />
+          </div>
+          
+          <div className="container relative z-10 px-4">
+            <div className="w-full max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           
           {/* Left side - Branding & Benefits (visible on tablet and desktop) */}
           <motion.div 
@@ -897,15 +896,100 @@ export default function AuthPage() {
               )}
             </Card>
           </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Getting Started Roadmap */}
+        <GettingStartedRoadmap />
+
+        {/* What You'll Get Section */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="container px-4">
+            <motion.div 
+              className="text-center mb-12"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <Badge variant="outline" className="mb-4 px-4 py-1">
+                <Sparkles className="w-3 h-3 mr-2" />
+                Free Assessment
+              </Badge>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+                What You'll Get
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+                A quick assessment with real results, not just another survey
+              </p>
+            </motion.div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {features.map((item, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                >
+                  <Card className="relative overflow-hidden group hover:shadow-xl transition-all duration-300 border-border/50 h-full">
+                    <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.color}`} />
+                    <CardContent className="pt-8 pb-6 px-6 text-center">
+                      <motion.div 
+                        className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-5 shadow-lg`}
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        transition={{ type: "spring", stiffness: 400 }}
+                      >
+                        <item.icon className="w-7 h-7 text-white" />
+                      </motion.div>
+                      <h3 className="text-xl font-display font-semibold text-foreground mb-3">
+                        {item.title}
+                      </h3>
+                      <p className="text-muted-foreground leading-relaxed">
+                        {item.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div 
+              className="text-center mt-12"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              <Link to="/snapshot">
+                <Button size="lg" className="gap-2 shadow-lg">
+                  <Play className="w-4 h-4" />
+                  Start Your Free Snapshot
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Free Tools Section */}
+        <FreeToolsSection />
+
+        {/* Why Agencies Trust Us */}
+        <CombinedSocialProof />
+
+        {/* FAQ Section */}
+        <FAQSection />
+
+        {/* Contact Section */}
+        <div data-section="contact">
+          <ContactSection />
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 p-4 text-center">
-        <p className="text-xs text-primary-foreground/40">
-          © {new Date().getFullYear()} Compliance Compass App • Part of the CoachLyman Family
-        </p>
-      </footer>
+      <Footer />
     </div>
   );
 }
