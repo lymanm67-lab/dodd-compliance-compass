@@ -55,7 +55,7 @@ import SnapshotPage from "./pages/SnapshotPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import IdeaEvaluatorPage from "./pages/IdeaEvaluatorPage";
 import SavedIdeasPage from "./pages/SavedIdeasPage";
-import Index from "./pages/Index";
+
 import NotFound from "./pages/NotFound";
 import TeamsPage from "./pages/TeamsPage";
 import OnboardingPage from "./pages/OnboardingPage";
