@@ -3,9 +3,15 @@ import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 // Pre-configured SEO for specific pages
 export const pagesSEO = {
   home: {
-    title: "Ohio DODD Compliance Snapshot Tool",
-    description: "Stay audit-ready without the guesswork. Take our quick Compliance Snapshot to see where your Ohio DODD agency stands across key compliance domains.",
-    keywords: "Ohio DODD, compliance snapshot, audit ready, DD agency compliance, developmental disabilities Ohio",
+    title: "Ohio DODD Compliance Management Platform | Stay Audit-Ready",
+    description: "Transform compliance from a burden into your competitive advantage. Join 500+ Ohio DODD agencies using our tools to pass surveys, track staff training & stay audit-ready.",
+    keywords: "Ohio DODD compliance, DD agency management, audit preparation, staff training tracker, DODD certification, compliance software Ohio",
+  },
+  // Paid traffic variant with conversion-focused copy
+  homePaid: {
+    title: "Ohio DODD Compliance Tools | Free Snapshot Assessment",
+    description: "Stop stressing about surveys. Get instant compliance insights with our free 5-minute Snapshot. Used by 500+ Ohio DD agencies. No credit card required.",
+    keywords: "Ohio DODD compliance tool, free compliance assessment, DD agency audit prep, survey preparation, compliance checklist free",
   },
   snapshot: {
     title: "Free Compliance Snapshot Assessment",
@@ -174,10 +180,16 @@ interface PageSEOProps {
   page: keyof typeof pagesSEO;
   additionalKeywords?: string;
   canonical?: string;
+  isPaidTraffic?: boolean;
 }
 
-export function PageSEOConfig({ page, additionalKeywords, canonical }: PageSEOProps) {
-  const seo = pagesSEO[page];
+export function PageSEOConfig({ page, additionalKeywords, canonical, isPaidTraffic }: PageSEOProps) {
+  // Use paid variant if available and traffic is from paid sources
+  const seoKey = isPaidTraffic && `${page}Paid` in pagesSEO 
+    ? `${page}Paid` as keyof typeof pagesSEO 
+    : page;
+  
+  const seo = pagesSEO[seoKey];
   const keywords = additionalKeywords 
     ? `${seo.keywords}, ${additionalKeywords}` 
     : seo.keywords;

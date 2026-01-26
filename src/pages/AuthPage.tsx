@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useUTMParams } from "@/hooks/useUTMParams";
 import { supabase } from "@/integrations/supabase/client";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -20,6 +21,7 @@ import { FAQSection } from "@/components/FAQSection";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ProductSchema } from "@/components/seo/StructuredData";
 import { WelcomeModal } from "@/components/WelcomeModal";
+import { SnapshotLeadCaptureCTA } from "@/components/SnapshotLeadCaptureCTA";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
 import { 
@@ -65,6 +67,7 @@ const itemVariants = {
 export default function AuthPage() {
   const navigate = useNavigate();
   const { user, signIn, signUp, signInWithGoogle, resetPassword, loading } = useAuth();
+  const { isPaidTraffic, trafficSource } = useUTMParams();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeTab, setActiveTab] = useState("login");
   const [showForgotPassword, setShowForgotPassword] = useState(false);
@@ -307,7 +310,7 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <PageSEOConfig page="home" />
+      <PageSEOConfig page="home" isPaidTraffic={isPaidTraffic} />
       <ProductSchema 
         name="Compliance Compass App" 
         description="Stay audit-ready without the guesswork. The complete compliance management platform for Ohio DODD provider agencies."
@@ -374,21 +377,34 @@ export default function AuthPage() {
                 </h2>
               </motion.div>
               
-              {/* Main Headline */}
+              {/* Main Headline - UTM-aware messaging */}
               <motion.h1 
                 variants={itemVariants}
                 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-foreground mb-6 leading-tight"
               >
-                Transform Your
-                <span className="block mt-2 text-gradient-gold">Compliance Game</span>
+                {isPaidTraffic ? (
+                  <>
+                    Stop Stressing About
+                    <span className="block mt-2 text-gradient-gold">Your Next Survey</span>
+                  </>
+                ) : (
+                  <>
+                    Transform Your
+                    <span className="block mt-2 text-gradient-gold">Compliance Game</span>
+                  </>
+                )}
               </motion.h1>
               
-              {/* Tagline */}
+              {/* Tagline - UTM-aware messaging */}
               <motion.p 
                 variants={itemVariants}
                 className="text-lg md:text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto leading-relaxed"
               >
-                Join hundreds of Ohio DODD providers who've simplified their compliance workflow.
+                {isPaidTraffic ? (
+                  "Get instant compliance insights in 5 minutes. See where your Ohio DODD agency stands — free, no signup required."
+                ) : (
+                  "Join hundreds of Ohio DODD providers who've simplified their compliance workflow."
+                )}
               </motion.p>
 
               {/* Auth Card - Centered */}
@@ -673,17 +689,6 @@ export default function AuthPage() {
                 </div>
               </motion.div>
 
-              {/* Secondary CTA */}
-              <motion.div variants={itemVariants} className="mb-8">
-                <Link to="/snapshot">
-                  <Button variant="heroOutline" size="lg" className="gap-2">
-                    <Play className="w-4 h-4" />
-                    Try Free Compliance Snapshot First
-                    <ArrowRight className="w-4 h-4" />
-                  </Button>
-                </Link>
-              </motion.div>
-
               {/* Quick Stats Bar */}
               <motion.div 
                 variants={itemVariants}
@@ -711,6 +716,15 @@ export default function AuthPage() {
                 className="fill-background"
               />
             </svg>
+          </div>
+        </section>
+
+        {/* Prominent Snapshot Lead Capture CTA */}
+        <section className="py-12 bg-muted/30">
+          <div className="container px-4">
+            <div className="max-w-3xl mx-auto">
+              <SnapshotLeadCaptureCTA variant="prominent" />
+            </div>
           </div>
         </section>
 
