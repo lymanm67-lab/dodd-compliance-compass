@@ -476,15 +476,15 @@ export default function AuthPage() {
               Focused Driven Compliance Compass App™
             </motion.p>
             
-            {/* Main headline - matching landing page style */}
+            {/* Main headline - distinct Auth page text */}
             <motion.h1 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
               className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-primary-foreground mb-6 leading-tight"
             >
-              Stay Audit-Ready
-              <span className="block mt-2 text-gradient-gold">Without the Guesswork</span>
+              Transform Your
+              <span className="block mt-2 text-gradient-gold">Compliance Game</span>
             </motion.h1>
             
             <motion.p 
@@ -494,7 +494,7 @@ export default function AuthPage() {
               className="text-lg lg:text-xl text-primary-foreground/80 mb-8 leading-relaxed max-w-md"
             >
               <span className="text-accent font-semibold">The Compliance Operating System</span> for Ohio DODD Providers. 
-              Get your free Compliance Snapshot in just 5 minutes.
+              Join 500+ agencies who've eliminated audit stress.
             </motion.p>
             
             {/* Quick Stats Bar - matching landing page */}
