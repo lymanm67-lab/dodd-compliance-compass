@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      ab_experiments: {
+        Row: {
+          anonymous_id: string | null
+          conversion_type: string | null
+          converted: boolean | null
+          converted_at: string | null
+          created_at: string
+          experiment_name: string
+          id: string
+          updated_at: string
+          user_id: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          variant: string
+        }
+        Insert: {
+          anonymous_id?: string | null
+          conversion_type?: string | null
+          converted?: boolean | null
+          converted_at?: string | null
+          created_at?: string
+          experiment_name: string
+          id?: string
+          updated_at?: string
+          user_id?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          variant: string
+        }
+        Update: {
+          anonymous_id?: string | null
+          conversion_type?: string | null
+          converted?: boolean | null
+          converted_at?: string | null
+          created_at?: string
+          experiment_name?: string
+          id?: string
+          updated_at?: string
+          user_id?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          variant?: string
+        }
+        Relationships: []
+      }
       accountability_partners: {
         Row: {
           commitment_id: string | null

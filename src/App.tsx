@@ -85,6 +85,7 @@ import LifeCoursePage from "./pages/LifeCoursePage";
 import DODDFormsPage from "./pages/DODDFormsPage";
 import ChangelogPage from "./pages/ChangelogPage";
 import ProviderTypesPage from "./pages/ProviderTypesPage";
+import AdLandingPage from "./pages/AdLandingPage";
 
 const queryClient = new QueryClient();
 
@@ -214,6 +215,7 @@ function AnimatedRoutes() {
           <Route path="/dodd-forms" element={<DODDFormsPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
           <Route path="/provider-types" element={<ProviderTypesPage />} />
+          <Route path="/ad-lander" element={<AdLandingPage />} />
           
           {/* Legal pages */}
           <Route path="/terms" element={<TermsPage />} />

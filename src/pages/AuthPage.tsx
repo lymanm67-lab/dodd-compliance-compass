@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useUTMParams } from "@/hooks/useUTMParams";
+import { useABTest, EXPERIMENTS } from "@/hooks/useABTest";
 import { supabase } from "@/integrations/supabase/client";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -64,10 +65,27 @@ const itemVariants = {
   }
 };
 
+// Hero copy variants for A/B testing
+const heroVariants = {
+  control: {
+    headline: { line1: "Transform Your", line2: "Compliance Game" },
+    subheadline: "Join hundreds of Ohio DODD providers who've simplified their compliance workflow.",
+  },
+  urgency: {
+    headline: { line1: "Your Next Survey", line2: "Could Be Tomorrow" },
+    subheadline: "Find compliance gaps before surveyors do. Get instant insights in 5 minutes.",
+  },
+  benefit: {
+    headline: { line1: "Join 500+ Agencies", line2: "Who Pass Surveys" },
+    subheadline: "Discover your compliance score and get actionable fixes — trusted by Ohio's best.",
+  },
+};
+
 export default function AuthPage() {
   const navigate = useNavigate();
   const { user, signIn, signUp, signInWithGoogle, resetPassword, loading } = useAuth();
   const { isPaidTraffic, trafficSource } = useUTMParams();
+  const { variant: heroVariant, trackConversion } = useABTest(EXPERIMENTS.HERO_COPY);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeTab, setActiveTab] = useState("login");
   const [showForgotPassword, setShowForgotPassword] = useState(false);
@@ -129,6 +147,9 @@ export default function AuthPage() {
       } else {
         localStorage.removeItem("rememberedEmail");
       }
+
+      // Track A/B test conversion for login
+      await trackConversion("login");
 
       toast({ title: "Welcome back!", description: "You have successfully logged in." });
       navigate("/");
@@ -198,6 +219,9 @@ export default function AuthPage() {
         if (Date.now() < end) requestAnimationFrame(runConfetti);
       };
       runConfetti();
+
+      // Track A/B test conversion
+      await trackConversion("signup");
 
       toast({ title: "🎉 Welcome to the Family!", description: "Your account is ready. Redirecting..." });
       setTimeout(() => navigate("/"), 2000);
@@ -377,34 +401,41 @@ export default function AuthPage() {
                 </h2>
               </motion.div>
               
-              {/* Main Headline - UTM-aware messaging */}
+              {/* Main Headline - A/B tested with UTM override for paid traffic */}
               <motion.h1 
                 variants={itemVariants}
                 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-foreground mb-6 leading-tight"
               >
-                {isPaidTraffic ? (
-                  <>
-                    Stop Stressing About
-                    <span className="block mt-2 text-gradient-gold">Your Next Survey</span>
-                  </>
-                ) : (
-                  <>
-                    Transform Your
-                    <span className="block mt-2 text-gradient-gold">Compliance Game</span>
-                  </>
-                )}
+                {(() => {
+                  // For paid traffic, use urgency variant regardless of A/B test
+                  if (isPaidTraffic) {
+                    return (
+                      <>
+                        Stop Stressing About
+                        <span className="block mt-2 text-gradient-gold">Your Next Survey</span>
+                      </>
+                    );
+                  }
+                  // Otherwise use A/B test variant
+                  const copy = heroVariants[heroVariant as keyof typeof heroVariants] || heroVariants.control;
+                  return (
+                    <>
+                      {copy.headline.line1}
+                      <span className="block mt-2 text-gradient-gold">{copy.headline.line2}</span>
+                    </>
+                  );
+                })()}
               </motion.h1>
               
-              {/* Tagline - UTM-aware messaging */}
+              {/* Tagline - A/B tested with UTM override for paid traffic */}
               <motion.p 
                 variants={itemVariants}
                 className="text-lg md:text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto leading-relaxed"
               >
-                {isPaidTraffic ? (
-                  "Get instant compliance insights in 5 minutes. See where your Ohio DODD agency stands — free, no signup required."
-                ) : (
-                  "Join hundreds of Ohio DODD providers who've simplified their compliance workflow."
-                )}
+                {isPaidTraffic 
+                  ? "Get instant compliance insights in 5 minutes. See where your Ohio DODD agency stands — free, no signup required."
+                  : (heroVariants[heroVariant as keyof typeof heroVariants] || heroVariants.control).subheadline
+                }
               </motion.p>
 
               {/* Auth Card - Centered */}
