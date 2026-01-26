@@ -20,23 +20,71 @@ interface FollowUpLead {
   scheduled_for: string;
 }
 
+// Subject line A/B test variants
+const SUBJECT_VARIANTS = {
+  reminder_snapshot: {
+    variants: [
+      { id: "control", subject: "Your free compliance check is waiting" },
+      { id: "urgency", subject: "⏰ Don't let compliance gaps catch you off guard" },
+      { id: "benefit", subject: "See your compliance score in 5 minutes (free)" },
+    ],
+  },
+  value_content: {
+    variants: [
+      { id: "control", subject: "3 compliance gaps most agencies miss" },
+      { id: "curiosity", subject: "The #1 thing surveyors look for (that agencies forget)" },
+      { id: "social", subject: "Why 500+ agencies avoid these common mistakes" },
+    ],
+  },
+  final_reminder: {
+    variants: [
+      { id: "control", subject: "Last chance: Free compliance assessment" },
+      { id: "fomo", subject: "We're closing this offer soon..." },
+      { id: "personal", subject: "Quick question about your agency" },
+    ],
+  },
+  post_snapshot_value: {
+    variants: [
+      { id: "control", subject: "Here's how to act on your compliance score" },
+      { id: "action", subject: "Your 3-step action plan is ready" },
+    ],
+  },
+  free_tools_intro: {
+    variants: [
+      { id: "control", subject: "Free tools to fix your top compliance gaps" },
+      { id: "value", subject: "10+ hours saved weekly — here's how" },
+    ],
+  },
+  social_proof: {
+    variants: [
+      { id: "control", subject: "Join 500+ agencies who passed their last audit" },
+      { id: "testimonial", subject: "\"Our last survey was citation-free\" — Sarah M." },
+    ],
+  },
+};
+
+// Get random subject variant for A/B testing
+const getSubjectVariant = (template: string) => {
+  const config = SUBJECT_VARIANTS[template as keyof typeof SUBJECT_VARIANTS];
+  if (!config) return { id: "control", subject: "Compliance Update" };
+  const randomIndex = Math.floor(Math.random() * config.variants.length);
+  return config.variants[randomIndex];
+};
+
 // Email sequence templates
 const EMAIL_SEQUENCES = {
   // Sequence for leads who captured email but didn't start snapshot
   email_to_snapshot: [
     {
       delay_hours: 24,
-      subject: "Your free compliance check is waiting",
       template: "reminder_snapshot",
     },
     {
       delay_hours: 72,
-      subject: "3 compliance gaps most agencies miss",
       template: "value_content",
     },
     {
       delay_hours: 168, // 7 days
-      subject: "Last chance: Free compliance assessment",
       template: "final_reminder",
     },
   ],
@@ -44,12 +92,10 @@ const EMAIL_SEQUENCES = {
   snapshot_to_complete: [
     {
       delay_hours: 2,
-      subject: "You're almost there! Complete your assessment",
       template: "incomplete_snapshot",
     },
     {
       delay_hours: 48,
-      subject: "Your compliance score is waiting",
       template: "score_waiting",
     },
   ],
@@ -57,17 +103,14 @@ const EMAIL_SEQUENCES = {
   snapshot_to_signup: [
     {
       delay_hours: 24,
-      subject: "Here's how to act on your compliance score",
       template: "post_snapshot_value",
     },
     {
       delay_hours: 72,
-      subject: "Free tools to fix your top compliance gaps",
       template: "free_tools_intro",
     },
     {
       delay_hours: 168,
-      subject: "Join 500+ agencies who passed their last audit",
       template: "social_proof",
     },
   ],
@@ -96,7 +139,19 @@ const generateUnsubscribeLink = (email: string, token?: string) => {
   return `${baseUrl}?${params.toString()}`;
 };
 
-const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_token?: string }) => {
+// Generate tracking pixel URL
+const generateTrackingPixel = (email: string, campaign: string, template: string, subjectVariant: string) => {
+  const baseUrl = Deno.env.get("SUPABASE_URL") || "https://wsnrbiavnlmjxadarsbd.supabase.co";
+  const params = new URLSearchParams({
+    e: encodeURIComponent(email),
+    c: campaign,
+    t: template,
+    sv: subjectVariant,
+  });
+  return `${baseUrl}/functions/v1/track-email-open?${params.toString()}`;
+};
+
+const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_token?: string }, subjectVariant: string) => {
   const firstName = lead.name?.split(" ")[0] || "there";
   const email = lead.email;
   const campaign = `followup_${template}`;
@@ -115,6 +170,7 @@ const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_t
     campaign
   );
   const unsubscribeLink = generateUnsubscribeLink(email, lead.unsubscribe_token);
+  const trackingPixelUrl = generateTrackingPixel(email, campaign, template, subjectVariant);
   
   const footerHtml = `
     <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; text-align: center;">
@@ -123,6 +179,7 @@ const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_t
         <a href="${unsubscribeLink}" style="color: #999;">Manage email preferences</a> | 
         <a href="${unsubscribeLink}" style="color: #999;">Unsubscribe</a>
       </p>
+      <img src="${trackingPixelUrl}" width="1" height="1" alt="" style="display:none;" />
     </div>
   `;
   
@@ -345,12 +402,15 @@ async function processFollowups(supabase: any) {
       }
 
       const stepConfig = sequence[currentStep];
-      const template = getEmailTemplate(stepConfig.template, lead);
+      
+      // Get A/B tested subject line
+      const subjectVariant = getSubjectVariant(stepConfig.template);
+      const template = getEmailTemplate(stepConfig.template, lead, subjectVariant.id);
 
-      // Send email
+      // Send email with A/B tested subject
       await sendEmail(
         lead.email,
-        stepConfig.subject,
+        subjectVariant.subject,
         template.html,
         template.text
       );

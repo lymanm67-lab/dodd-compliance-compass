@@ -75,6 +75,7 @@ import AdminAnalyticsPage from "./pages/AdminAnalyticsPage";
 import AdminLeadsPage from "./pages/AdminLeadsPage";
 import AdminABTestingPage from "./pages/AdminABTestingPage";
 import AdminFunnelDashboard from "./pages/AdminFunnelDashboard";
+import AdminEmailAnalyticsPage from "./pages/AdminEmailAnalyticsPage";
 import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import DODDChangesPage from "./pages/DODDChangesPage";
@@ -211,6 +212,14 @@ function AnimatedRoutes() {
             element={
               <ProtectedAdminRoute>
                 <AdminFunnelDashboard />
+              </ProtectedAdminRoute>
+            } 
+          />
+          <Route 
+            path="/admin/email-analytics" 
+            element={
+              <ProtectedAdminRoute>
+                <AdminEmailAnalyticsPage />
               </ProtectedAdminRoute>
             } 
           />
