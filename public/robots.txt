@@ -41,6 +41,9 @@ Disallow: /api/*
 Disallow: /reset-password
 Disallow: /agency-auth
 
+# Disallow ad landing pages from indexing (paid traffic only)
+Disallow: /ad-lander
+
 # Allow important pages
 Allow: /
 Allow: /snapshot
