@@ -14,6 +14,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PasswordStrengthMeter } from "@/components/PasswordStrengthMeter";
 import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
+import { FreeToolsSection } from "@/components/FreeToolsSection";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
 import { 
@@ -270,16 +271,6 @@ export default function AuthPage() {
     }
   ];
 
-  const freeFeatures = [
-    "Free Compliance Snapshot assessment",
-    "Traffic-light compliance dashboard",
-    "Basic DODD regulatory updates",
-    "Provider type guidance tools",
-    "Simple rate calculators",
-    "Community FAQ access",
-    "Email support",
-    "SCALE Effect framework overview"
-  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -601,60 +592,11 @@ export default function AuthPage() {
                 </motion.div>
               ))}
             </div>
-
-            {/* What's Included Free */}
-            <motion.div 
-              className="mt-16 max-w-3xl mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <Card className="border-traffic-green/30 bg-traffic-green/5">
-                <CardHeader className="text-center pb-4">
-                  <Badge className="w-fit mx-auto mb-3 bg-traffic-green/20 text-traffic-green border-traffic-green/30">
-                    <CheckCircle2 className="w-3 h-3 mr-1" />
-                    100% Free
-                  </Badge>
-                  <CardTitle className="text-2xl font-display">What's Included Free</CardTitle>
-                  <CardDescription>
-                    Get started with powerful compliance tools at no cost
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {freeFeatures.map((feature, idx) => (
-                      <motion.div 
-                        key={idx}
-                        className="flex items-center gap-3 p-3 rounded-lg bg-background/50"
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 * idx }}
-                      >
-                        <CheckCircle2 className="w-5 h-5 text-traffic-green shrink-0" />
-                        <span className="text-sm text-foreground">{feature}</span>
-                      </motion.div>
-                    ))}
-                  </div>
-                  <div className="mt-6 text-center">
-                    <Button 
-                      size="lg" 
-                      className="gap-2 shadow-lg"
-                      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    >
-                      <ArrowRight className="w-4 h-4" />
-                      Create Free Account
-                    </Button>
-                    <p className="text-xs text-muted-foreground mt-3">
-                      No credit card required • Upgrade anytime
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
           </div>
         </section>
+
+        {/* Free Tools Section - Same as Landing Page */}
+        <FreeToolsSection />
 
         {/* Getting Started Roadmap */}
         <GettingStartedRoadmap />
