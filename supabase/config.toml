@@ -122,3 +122,6 @@ verify_jwt = false
 
 [functions.behavioral-segmentation]
 verify_jwt = false
+
+[functions.track-signup-conversion]
+verify_jwt = false

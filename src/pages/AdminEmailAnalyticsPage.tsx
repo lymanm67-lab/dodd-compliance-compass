@@ -29,7 +29,9 @@ import {
   Calendar,
   Target,
   LayoutTemplate,
-  Users
+  Users,
+  Megaphone,
+  Percent
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -37,6 +39,8 @@ import { Link } from "react-router-dom";
 import { format, subDays, startOfDay, endOfDay } from "date-fns";
 import EmailTemplatePreview from "@/components/admin/EmailTemplatePreview";
 import BehavioralSegmentsDashboard from "@/components/admin/BehavioralSegmentsDashboard";
+import ConversionRatesDashboard from "@/components/admin/ConversionRatesDashboard";
+import AdCopyGenerator from "@/components/admin/AdCopyGenerator";
 
 interface EmailMetrics {
   totalSent: number;
@@ -349,9 +353,17 @@ export default function AdminEmailAnalyticsPage() {
               <Users className="w-3 h-3" />
               Segments
             </TabsTrigger>
+            <TabsTrigger value="conversions" className="flex items-center gap-1">
+              <Percent className="w-3 h-3" />
+              Conversions
+            </TabsTrigger>
             <TabsTrigger value="templates" className="flex items-center gap-1">
               <LayoutTemplate className="w-3 h-3" />
               Templates
+            </TabsTrigger>
+            <TabsTrigger value="adcopy" className="flex items-center gap-1">
+              <Megaphone className="w-3 h-3" />
+              Ad Copy
             </TabsTrigger>
           </TabsList>
 
@@ -579,9 +591,19 @@ export default function AdminEmailAnalyticsPage() {
             <BehavioralSegmentsDashboard />
           </TabsContent>
 
+          {/* Conversion Rates */}
+          <TabsContent value="conversions">
+            <ConversionRatesDashboard />
+          </TabsContent>
+
           {/* Email Templates */}
           <TabsContent value="templates">
             <EmailTemplatePreview />
+          </TabsContent>
+
+          {/* Ad Copy Generator */}
+          <TabsContent value="adcopy">
+            <AdCopyGenerator />
           </TabsContent>
         </Tabs>
       </div>
