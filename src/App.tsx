@@ -100,9 +100,9 @@ function SmartHome() {
     );
   }
   
-  // If user is not logged in, show landing page
+  // If user is not logged in, show Auth page (single entry point)
   if (!user) {
-    return <Index />;
+    return <AuthPage />;
   }
   
   // If user is logged in, show dashboard
@@ -196,7 +196,7 @@ function AnimatedRoutes() {
           />
           
           {/* Public pages */}
-          <Route path="/welcome" element={<Index />} />
+          <Route path="/welcome" element={<Navigate to="/auth" replace />} />
           <Route path="/snapshot" element={<SnapshotPage />} />
           <Route path="/scale-effect-blueprint" element={<ScaleEffectBlueprintPage />} />
           <Route path="/evaluate" element={<IdeaEvaluatorPage />} />

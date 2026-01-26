@@ -15,6 +15,14 @@ import { Footer } from "@/components/Footer";
 import { PasswordStrengthMeter } from "@/components/PasswordStrengthMeter";
 import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
 import { FreeToolsSection } from "@/components/FreeToolsSection";
+import { CombinedSocialProof } from "@/components/CombinedSocialProof";
+import { FAQSection } from "@/components/FAQSection";
+import { ContactSection } from "@/components/ContactSection";
+import { StickyCTABar } from "@/components/StickyCTABar";
+import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
+import { ProductSchema } from "@/components/seo/StructuredData";
+import { HomeTTSInstructions } from "@/components/HomeTTSInstructions";
+import { WelcomeModal } from "@/components/WelcomeModal";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
 import { 
@@ -270,11 +278,27 @@ export default function AuthPage() {
       color: "from-accent to-primary"
     }
   ];
-
+  const homeFaqs = [
+    { question: "What is the SCALE Effect framework?", answer: "SCALE stands for Structure, Compliance, Accountability, Leadership, and Excellence - five key domains for Ohio DODD agency compliance." },
+    { question: "How does the Compliance Snapshot work?", answer: "Our free assessment evaluates your agency across 5 compliance domains and provides a traffic-light status with actionable recommendations." },
+    { question: "Is my data secure?", answer: "Yes, all data is encrypted and stored securely. We follow industry best practices for data protection." },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <PageSEOConfig page="home" />
+      <ProductSchema 
+        name="Compliance Compass App" 
+        description="Stay audit-ready without the guesswork. The complete compliance management platform for Ohio DODD provider agencies."
+      />
+      <FAQSchema faqs={homeFaqs} />
       <Header />
+      
+      {/* Welcome Modal for new users */}
+      <WelcomeModal />
+      
+      {/* Demo Mode TTS Instructions with autoplay */}
+      <HomeTTSInstructions autoPlay={true} />
       
       <main className="flex-1">
         {/* Hero Section - Matching Landing Page */}
@@ -595,11 +619,22 @@ export default function AuthPage() {
           </div>
         </section>
 
-        {/* Free Tools Section - Same as Landing Page */}
+        {/* Free Tools Section */}
         <FreeToolsSection />
 
         {/* Getting Started Roadmap */}
         <GettingStartedRoadmap />
+
+        {/* Combined Social Proof + Benefits Section */}
+        <CombinedSocialProof />
+
+        {/* FAQ Section */}
+        <FAQSection />
+
+        {/* Contact Section */}
+        <div data-section="contact">
+          <ContactSection />
+        </div>
 
         {/* Bottom CTA Buttons */}
         <section className="py-12 bg-muted/30 border-t border-border">
@@ -651,6 +686,9 @@ export default function AuthPage() {
       </main>
 
       <Footer />
+      
+      {/* Sticky CTA Bar */}
+      <StickyCTABar />
     </div>
   );
 }
