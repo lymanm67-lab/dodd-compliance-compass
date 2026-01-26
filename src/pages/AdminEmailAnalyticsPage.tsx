@@ -27,12 +27,16 @@ import {
   ArrowLeft,
   RefreshCw,
   Calendar,
-  Target
+  Target,
+  LayoutTemplate,
+  Users
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
 import { format, subDays, startOfDay, endOfDay } from "date-fns";
+import EmailTemplatePreview from "@/components/admin/EmailTemplatePreview";
+import BehavioralSegmentsDashboard from "@/components/admin/BehavioralSegmentsDashboard";
 
 interface EmailMetrics {
   totalSent: number;
@@ -336,11 +340,19 @@ export default function AdminEmailAnalyticsPage() {
         </div>
 
         <Tabs defaultValue="trends" className="space-y-6">
-          <TabsList>
+          <TabsList className="flex-wrap h-auto gap-1">
             <TabsTrigger value="trends">Daily Trends</TabsTrigger>
             <TabsTrigger value="campaigns">Campaigns</TabsTrigger>
             <TabsTrigger value="abtest">A/B Testing</TabsTrigger>
             <TabsTrigger value="links">Top Links</TabsTrigger>
+            <TabsTrigger value="segments" className="flex items-center gap-1">
+              <Users className="w-3 h-3" />
+              Segments
+            </TabsTrigger>
+            <TabsTrigger value="templates" className="flex items-center gap-1">
+              <LayoutTemplate className="w-3 h-3" />
+              Templates
+            </TabsTrigger>
           </TabsList>
 
           {/* Daily Trends */}
@@ -560,6 +572,16 @@ export default function AdminEmailAnalyticsPage() {
                 )}
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Behavioral Segments */}
+          <TabsContent value="segments">
+            <BehavioralSegmentsDashboard />
+          </TabsContent>
+
+          {/* Email Templates */}
+          <TabsContent value="templates">
+            <EmailTemplatePreview />
           </TabsContent>
         </Tabs>
       </div>

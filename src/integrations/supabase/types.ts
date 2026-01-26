@@ -912,6 +912,63 @@ export type Database = {
         }
         Relationships: []
       }
+      lead_behavior_segments: {
+        Row: {
+          behavioral_followup_step: number | null
+          clicks_count: number | null
+          converted_at: string | null
+          created_at: string
+          email: string
+          emails_sent: number | null
+          first_click_at: string | null
+          first_open_at: string | null
+          id: string
+          last_email_sent_at: string | null
+          lead_source: string | null
+          next_followup_at: string | null
+          opens_count: number | null
+          segment: string
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          behavioral_followup_step?: number | null
+          clicks_count?: number | null
+          converted_at?: string | null
+          created_at?: string
+          email: string
+          emails_sent?: number | null
+          first_click_at?: string | null
+          first_open_at?: string | null
+          id?: string
+          last_email_sent_at?: string | null
+          lead_source?: string | null
+          next_followup_at?: string | null
+          opens_count?: number | null
+          segment: string
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          behavioral_followup_step?: number | null
+          clicks_count?: number | null
+          converted_at?: string | null
+          created_at?: string
+          email?: string
+          emails_sent?: number | null
+          first_click_at?: string | null
+          first_open_at?: string | null
+          id?: string
+          last_email_sent_at?: string | null
+          lead_source?: string | null
+          next_followup_at?: string | null
+          opens_count?: number | null
+          segment?: string
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           agency_name: string
