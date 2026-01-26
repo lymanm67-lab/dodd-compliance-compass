@@ -36,6 +36,10 @@ import {
   Users,
   Megaphone,
   Percent,
+  Shield,
+  DollarSign,
+  Zap,
+  RotateCcw,
   PenSquare,
   Calculator,
   BellRing
@@ -55,6 +59,10 @@ import { LeadScoringSystem } from "@/components/admin/LeadScoringSystem";
 import { ABTestAutoSelector } from "@/components/admin/ABTestAutoSelector";
 import { CampaignScheduler } from "@/components/admin/CampaignScheduler";
 import { MarketingPlanOverview } from "@/components/admin/MarketingPlanOverview";
+import { EmailDeliverabilityMonitor } from "@/components/admin/EmailDeliverabilityMonitor";
+import { RevenueForecastWidget } from "@/components/admin/RevenueForecastWidget";
+import { LeadScoreEmailTriggers } from "@/components/admin/LeadScoreEmailTriggers";
+import { AutoReminderSystem } from "@/components/admin/AutoReminderSystem";
 
 interface EmailMetrics {
   totalSent: number;
@@ -407,6 +415,22 @@ export default function AdminEmailAnalyticsPage() {
               <Megaphone className="w-3 h-3" />
               Ad Copy
             </TabsTrigger>
+            <TabsTrigger value="deliverability" className="flex items-center gap-1">
+              <Shield className="w-3 h-3" />
+              Deliverability
+            </TabsTrigger>
+            <TabsTrigger value="forecast" className="flex items-center gap-1">
+              <DollarSign className="w-3 h-3" />
+              Forecast
+            </TabsTrigger>
+            <TabsTrigger value="triggers" className="flex items-center gap-1">
+              <Zap className="w-3 h-3" />
+              Score Triggers
+            </TabsTrigger>
+            <TabsTrigger value="reminders" className="flex items-center gap-1">
+              <RotateCcw className="w-3 h-3" />
+              Auto-Remind
+            </TabsTrigger>
           </TabsList>
 
           {/* Marketing Plan Overview */}
@@ -681,6 +705,26 @@ export default function AdminEmailAnalyticsPage() {
           {/* Ad Copy Generator */}
           <TabsContent value="adcopy">
             <AdCopyGenerator />
+          </TabsContent>
+
+          {/* Email Deliverability Monitor */}
+          <TabsContent value="deliverability">
+            <EmailDeliverabilityMonitor />
+          </TabsContent>
+
+          {/* Revenue Forecast Widget */}
+          <TabsContent value="forecast">
+            <RevenueForecastWidget />
+          </TabsContent>
+
+          {/* Lead Score Email Triggers */}
+          <TabsContent value="triggers">
+            <LeadScoreEmailTriggers />
+          </TabsContent>
+
+          {/* Auto-Reminder System */}
+          <TabsContent value="reminders">
+            <AutoReminderSystem />
           </TabsContent>
         </Tabs>
       </div>

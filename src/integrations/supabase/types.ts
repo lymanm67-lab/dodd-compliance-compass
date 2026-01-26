@@ -714,6 +714,90 @@ export type Database = {
         }
         Relationships: []
       }
+      email_bounce_log: {
+        Row: {
+          bounce_type: string
+          campaign: string | null
+          created_at: string
+          email: string
+          id: string
+          occurred_at: string
+          reason: string | null
+        }
+        Insert: {
+          bounce_type: string
+          campaign?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          occurred_at?: string
+          reason?: string | null
+        }
+        Update: {
+          bounce_type?: string
+          campaign?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          occurred_at?: string
+          reason?: string | null
+        }
+        Relationships: []
+      }
+      email_deliverability_metrics: {
+        Row: {
+          bounce_rate: number | null
+          created_at: string
+          date: string
+          delivery_rate: number | null
+          emails_bounced: number | null
+          emails_delivered: number | null
+          emails_sent: number | null
+          hard_bounces: number | null
+          id: string
+          sender_score: number | null
+          soft_bounces: number | null
+          spam_complaints: number | null
+          spam_rate: number | null
+          unsubscribes: number | null
+          updated_at: string
+        }
+        Insert: {
+          bounce_rate?: number | null
+          created_at?: string
+          date?: string
+          delivery_rate?: number | null
+          emails_bounced?: number | null
+          emails_delivered?: number | null
+          emails_sent?: number | null
+          hard_bounces?: number | null
+          id?: string
+          sender_score?: number | null
+          soft_bounces?: number | null
+          spam_complaints?: number | null
+          spam_rate?: number | null
+          unsubscribes?: number | null
+          updated_at?: string
+        }
+        Update: {
+          bounce_rate?: number | null
+          created_at?: string
+          date?: string
+          delivery_rate?: number | null
+          emails_bounced?: number | null
+          emails_delivered?: number | null
+          emails_sent?: number | null
+          hard_bounces?: number | null
+          id?: string
+          sender_score?: number | null
+          soft_bounces?: number | null
+          spam_complaints?: number | null
+          spam_rate?: number | null
+          unsubscribes?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       email_link_clicks: {
         Row: {
           campaign: string | null
@@ -831,6 +915,45 @@ export type Database = {
           updated_at?: string
           user_id?: string | null
           weekly_digest?: boolean | null
+        }
+        Relationships: []
+      }
+      email_reminder_queue: {
+        Row: {
+          attempt_number: number | null
+          campaign: string | null
+          created_at: string
+          id: string
+          original_email_id: string | null
+          original_sent_at: string
+          recipient_email: string
+          reminder_scheduled_for: string
+          reminder_sent_at: string | null
+          status: string | null
+        }
+        Insert: {
+          attempt_number?: number | null
+          campaign?: string | null
+          created_at?: string
+          id?: string
+          original_email_id?: string | null
+          original_sent_at: string
+          recipient_email: string
+          reminder_scheduled_for: string
+          reminder_sent_at?: string | null
+          status?: string | null
+        }
+        Update: {
+          attempt_number?: number | null
+          campaign?: string | null
+          created_at?: string
+          id?: string
+          original_email_id?: string | null
+          original_sent_at?: string
+          recipient_email?: string
+          reminder_scheduled_for?: string
+          reminder_sent_at?: string | null
+          status?: string | null
         }
         Relationships: []
       }
@@ -1025,6 +1148,45 @@ export type Database = {
           page_visits?: number | null
           segment?: string
           status?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      lead_score_triggers: {
+        Row: {
+          created_at: string
+          delay_hours: number | null
+          email_template: string
+          id: string
+          is_active: boolean | null
+          max_score: number | null
+          min_score: number
+          name: string
+          subject: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          delay_hours?: number | null
+          email_template: string
+          id?: string
+          is_active?: boolean | null
+          max_score?: number | null
+          min_score: number
+          name: string
+          subject: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          delay_hours?: number | null
+          email_template?: string
+          id?: string
+          is_active?: boolean | null
+          max_score?: number | null
+          min_score?: number
+          name?: string
+          subject?: string
           updated_at?: string
         }
         Relationships: []
