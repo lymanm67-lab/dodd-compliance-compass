@@ -87,24 +87,27 @@ const iconMap: Record<string, React.ElementType> = {
 const statusConfig = {
   green: {
     label: "On Track",
-    bgClass: "bg-[hsl(var(--traffic-green))]/10",
-    textClass: "text-[hsl(var(--traffic-green))]",
-    borderClass: "border-[hsl(var(--traffic-green))]/30",
-    badgeClass: "bg-[hsl(var(--traffic-green))] text-white",
+    bgClass: "bg-gradient-to-br from-emerald-500/15 to-teal-500/10",
+    textClass: "text-emerald-400",
+    borderClass: "border-emerald-500/40",
+    badgeClass: "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/25",
+    iconBg: "bg-gradient-to-br from-emerald-500 to-teal-600",
   },
   yellow: {
     label: "Needs Attention",
-    bgClass: "bg-[hsl(var(--traffic-yellow))]/10",
-    textClass: "text-[hsl(var(--traffic-yellow))]",
-    borderClass: "border-[hsl(var(--traffic-yellow))]/30",
-    badgeClass: "bg-[hsl(var(--traffic-yellow))] text-foreground",
+    bgClass: "bg-gradient-to-br from-amber-500/15 to-orange-500/10",
+    textClass: "text-amber-400",
+    borderClass: "border-amber-500/40",
+    badgeClass: "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg shadow-amber-500/25",
+    iconBg: "bg-gradient-to-br from-amber-500 to-orange-600",
   },
   red: {
     label: "Action Required",
-    bgClass: "bg-[hsl(var(--traffic-red))]/10",
-    textClass: "text-[hsl(var(--traffic-red))]",
-    borderClass: "border-[hsl(var(--traffic-red))]/30",
-    badgeClass: "bg-[hsl(var(--traffic-red))] text-white",
+    bgClass: "bg-gradient-to-br from-rose-500/15 to-pink-500/10",
+    textClass: "text-rose-400",
+    borderClass: "border-rose-500/40",
+    badgeClass: "bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-500/25",
+    iconBg: "bg-gradient-to-br from-rose-500 to-pink-600",
   },
 };
 
@@ -224,14 +227,14 @@ export default function CommandDashboard() {
   }, [logs]);
 
   const quickActions = [
-    { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, color: "bg-primary" },
-    { href: "/training", label: "Training Matrix", icon: GraduationCap, color: "bg-green-500" },
-    { href: "/logs", label: "Add Log Entry", icon: FileText, color: "bg-purple-500" },
-    { href: "/training-videos", label: "Training Video Library", icon: PlayCircle, color: "bg-pink-500" },
-    { href: "/evaluate", label: "AI Idea Evaluator", icon: Lightbulb, color: "bg-gold" },
-    { href: "/dodd-changes", label: "DODD Rule Changes", icon: Scale, color: "bg-orange-500" },
-    { href: "/onboarding", label: "Staff Onboarding", icon: Users, color: "bg-teal-500" },
-    { href: "/calendar", label: "Compliance Calendar", icon: Calendar, color: "bg-indigo-500" },
+    { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, gradient: "from-blue-500 to-indigo-600", shadow: "shadow-blue-500/30" },
+    { href: "/training", label: "Training Matrix", icon: GraduationCap, gradient: "from-emerald-500 to-teal-600", shadow: "shadow-emerald-500/30" },
+    { href: "/logs", label: "Add Log Entry", icon: FileText, gradient: "from-purple-500 to-violet-600", shadow: "shadow-purple-500/30" },
+    { href: "/training-videos", label: "Training Video Library", icon: PlayCircle, gradient: "from-pink-500 to-rose-600", shadow: "shadow-pink-500/30" },
+    { href: "/evaluate", label: "AI Idea Evaluator", icon: Lightbulb, gradient: "from-amber-400 to-orange-500", shadow: "shadow-amber-500/30" },
+    { href: "/dodd-changes", label: "DODD Rule Changes", icon: Scale, gradient: "from-orange-500 to-red-600", shadow: "shadow-orange-500/30" },
+    { href: "/onboarding", label: "Staff Onboarding", icon: Users, gradient: "from-teal-500 to-cyan-600", shadow: "shadow-teal-500/30" },
+    { href: "/calendar", label: "Compliance Calendar", icon: Calendar, gradient: "from-indigo-500 to-purple-600", shadow: "shadow-indigo-500/30" },
   ];
 
   // Risk assessment summary
@@ -318,33 +321,39 @@ export default function CommandDashboard() {
 
           {/* Risk/Opportunity Snapshot */}
           <Card className={cn(
-            "mb-6 border-2",
-            riskLevel === "high" ? "bg-traffic-red/5 border-traffic-red/30" :
-            riskLevel === "medium" ? "bg-traffic-yellow/5 border-traffic-yellow/30" :
-            "bg-traffic-green/5 border-traffic-green/30"
+            "mb-6 border-0 shadow-lg overflow-hidden",
+            riskLevel === "high" ? "bg-gradient-to-br from-rose-500/10 to-pink-500/5" :
+            riskLevel === "medium" ? "bg-gradient-to-br from-amber-500/10 to-orange-500/5" :
+            "bg-gradient-to-br from-emerald-500/10 to-teal-500/5"
           )}>
+            <div className={cn(
+              "h-1",
+              riskLevel === "high" ? "bg-gradient-to-r from-rose-500 to-pink-500" :
+              riskLevel === "medium" ? "bg-gradient-to-r from-amber-500 to-orange-500" :
+              "bg-gradient-to-r from-emerald-500 to-teal-500"
+            )} />
             <CardContent className="py-4">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <div className={cn(
-                  "w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0",
-                  riskLevel === "high" ? "bg-traffic-red/20" :
-                  riskLevel === "medium" ? "bg-traffic-yellow/20" :
-                  "bg-traffic-green/20"
+                  "w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg",
+                  riskLevel === "high" ? "bg-gradient-to-br from-rose-500 to-pink-600" :
+                  riskLevel === "medium" ? "bg-gradient-to-br from-amber-500 to-orange-600" :
+                  "bg-gradient-to-br from-emerald-500 to-teal-600"
                 )}>
                   {riskLevel === "high" ? (
-                    <AlertTriangle className="h-6 w-6 text-traffic-red" />
+                    <AlertTriangle className="h-7 w-7 text-white" />
                   ) : riskLevel === "medium" ? (
-                    <Clock className="h-6 w-6 text-traffic-yellow" />
+                    <Clock className="h-7 w-7 text-white" />
                   ) : (
-                    <CheckCircle2 className="h-6 w-6 text-traffic-green" />
+                    <CheckCircle2 className="h-7 w-7 text-white" />
                   )}
                 </div>
                 <div className="flex-1">
                   <h3 className={cn(
-                    "font-semibold",
-                    riskLevel === "high" ? "text-traffic-red" :
-                    riskLevel === "medium" ? "text-traffic-yellow" :
-                    "text-traffic-green"
+                    "font-semibold text-lg",
+                    riskLevel === "high" ? "text-rose-400" :
+                    riskLevel === "medium" ? "text-amber-400" :
+                    "text-emerald-400"
                   )}>
                     {riskLevel === "high" ? "Action Required: Elevated Risk" :
                      riskLevel === "medium" ? "Attention Needed: Moderate Risk" :
@@ -410,14 +419,15 @@ export default function CommandDashboard() {
                       <div 
                         key={domain.id}
                         className={cn(
-                          "p-3 rounded-lg border",
-                          config.bgClass,
-                          config.borderClass
+                          "p-4 rounded-xl border-0 shadow-md transition-all hover:scale-105 hover:shadow-lg",
+                          config.bgClass
                         )}
                       >
-                        <div className="flex items-center gap-2 mb-2">
-                          <Icon className={cn("h-4 w-4", config.textClass)} />
-                          <span className="font-medium text-sm">{domain.scaleKey}</span>
+                        <div className="flex items-center gap-2 mb-3">
+                          <div className={cn("p-1.5 rounded-lg", config.iconBg)}>
+                            <Icon className="h-4 w-4 text-white" />
+                          </div>
+                          <span className="font-semibold text-sm text-foreground">{domain.scaleKey}</span>
                         </div>
                         <Badge className={config.badgeClass}>
                           {config.label}
@@ -484,9 +494,15 @@ export default function CommandDashboard() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {quickActions.map((action, idx) => (
                   <Link key={action.href} to={action.href} data-demo={idx === 0 ? "quick-action" : undefined}>
-                    <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
+                    <Card className={cn(
+                      "hover:scale-105 transition-all cursor-pointer h-full border-0 shadow-lg",
+                      action.shadow
+                    )}>
                       <CardContent className="p-4 flex flex-col items-center text-center">
-                        <div className={`w-12 h-12 rounded-full ${action.color} flex items-center justify-center mb-3`}>
+                        <div className={cn(
+                          "w-12 h-12 rounded-xl flex items-center justify-center mb-3 bg-gradient-to-br",
+                          action.gradient
+                        )}>
                           <action.icon className="h-6 w-6 text-white" />
                         </div>
                         <span className="text-sm font-medium text-foreground">{action.label}</span>
@@ -503,27 +519,44 @@ export default function CommandDashboard() {
             <ReviewCountdown />
             
             {/* Site Prep Progress */}
-            <Card data-demo="site-prep-card">
+            <Card data-demo="site-prep-card" className="overflow-hidden border-0 shadow-lg">
+              <div className="h-1 bg-gradient-to-r from-blue-500 to-indigo-500" />
               <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center gap-2">
-                  <ClipboardCheck className="h-5 w-5 text-primary" />
+                  <div className="p-1.5 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600">
+                    <ClipboardCheck className="h-4 w-4 text-white" />
+                  </div>
                   Site Prep Readiness
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex items-center gap-4 mb-3">
-                  <Progress value={sitePrepStats.percentage} className="flex-1 h-3" />
+                  <div className="flex-1 h-3 bg-muted rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500"
+                      style={{ width: `${sitePrepStats.percentage}%` }}
+                    />
+                  </div>
                   <span className="text-2xl font-bold text-foreground">
                     {sitePrepStats.percentage}%
                   </span>
                 </div>
                 <div className="flex justify-between text-sm text-muted-foreground">
-                  <span>{sitePrepStats.completed} completed</span>
-                  <span>{sitePrepStats.inProgress} in progress</span>
-                  <span>{sitePrepStats.total - sitePrepStats.completed - sitePrepStats.inProgress} remaining</span>
+                  <span className="flex items-center gap-1">
+                    <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                    {sitePrepStats.completed} done
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <div className="w-2 h-2 rounded-full bg-amber-500" />
+                    {sitePrepStats.inProgress} active
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <div className="w-2 h-2 rounded-full bg-muted-foreground" />
+                    {sitePrepStats.total - sitePrepStats.completed - sitePrepStats.inProgress} left
+                  </span>
                 </div>
                 <Link to="/site-prep">
-                  <Button variant="outline" size="sm" className="w-full mt-4">
+                  <Button variant="outline" size="sm" className="w-full mt-4 hover:bg-blue-500/10 hover:border-blue-500/50">
                     View Checklist
                     <ArrowRight className="h-4 w-4 ml-2" />
                   </Button>
@@ -532,10 +565,13 @@ export default function CommandDashboard() {
             </Card>
 
             {/* Training Status */}
-            <Card>
+            <Card className="overflow-hidden border-0 shadow-lg">
+              <div className="h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
-                  <GraduationCap className="h-5 w-5 text-green-500" />
+                  <div className="p-1.5 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600">
+                    <GraduationCap className="h-4 w-4 text-white" />
+                  </div>
                   Training Status
                 </CardTitle>
               </CardHeader>
@@ -579,10 +615,13 @@ export default function CommandDashboard() {
             </Card>
 
             {/* Activity Summary */}
-            <Card>
+            <Card className="overflow-hidden border-0 shadow-lg">
+              <div className="h-1 bg-gradient-to-r from-purple-500 to-violet-500" />
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-purple-500" />
+                  <div className="p-1.5 rounded-lg bg-gradient-to-br from-purple-500 to-violet-600">
+                    <TrendingUp className="h-4 w-4 text-white" />
+                  </div>
                   Activity Summary
                 </CardTitle>
               </CardHeader>
