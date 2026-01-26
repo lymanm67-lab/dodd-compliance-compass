@@ -23,6 +23,7 @@ interface RouteConfig {
 // Centralized route configuration - add new routes here and sitemap auto-updates
 export const routeConfigs: RouteConfig[] = [
   // Main pages (sitemap-main.xml)
+  // Note: '/' serves AuthPage as single entry point (marketing + auth combined)
   { path: '/', changefreq: 'weekly', priority: 1.0, category: 'main' },
   { path: '/snapshot', changefreq: 'monthly', priority: 0.9, category: 'main' },
   { path: '/about', changefreq: 'monthly', priority: 0.8, category: 'main' },
@@ -32,7 +33,6 @@ export const routeConfigs: RouteConfig[] = [
   { path: '/terms', changefreq: 'yearly', priority: 0.3, category: 'main' },
   { path: '/privacy', changefreq: 'yearly', priority: 0.3, category: 'main' },
   { path: '/disclaimer', changefreq: 'yearly', priority: 0.3, category: 'main' },
-  { path: '/auth', changefreq: 'monthly', priority: 0.4, category: 'main' },
   { path: '/install', changefreq: 'monthly', priority: 0.4, category: 'main' },
   { path: '/get-started', changefreq: 'monthly', priority: 0.5, category: 'main' },
   
