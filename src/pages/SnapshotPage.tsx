@@ -18,6 +18,9 @@ import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useSubscription } from "@/hooks/useSubscription";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
+import { useAuth } from "@/hooks/useAuth";
+import { SavedSnapshotResults } from "@/components/SavedSnapshotResults";
+import { Loader2 } from "lucide-react";
 import { 
   domains, 
   questions, 
@@ -55,6 +58,14 @@ import { SnapshotTTSInstructions } from "@/components/SnapshotTTSInstructions";
 import { QualifyingTTSInstructions } from "@/components/QualifyingTTSInstructions";
 import { Link, useNavigate } from "react-router-dom";
 import { PageTourHeader } from "@/components/PageTourHeader";
+
+interface SavedResult {
+  id: string;
+  created_at: string;
+  results: Record<string, TrafficLight>;
+  answers: Record<string, TrafficLight>;
+}
+
 const iconMap: Record<string, React.ElementType> = {
   Structure: Building2,
   Compliance: Shield,
@@ -101,10 +112,15 @@ const budgetTiers = [
 const STORAGE_KEY = "snapshot-progress";
 
 export default function SnapshotPage() {
+  const { user } = useAuth();
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
   const { settings } = useDemoSettings();
   
   const [showDemoGlow, setShowDemoGlow] = useState(false);
+  const [savedResults, setSavedResults] = useState<SavedResult[]>([]);
+  const [loadingSavedResults, setLoadingSavedResults] = useState(true);
+  const [showSavedDashboard, setShowSavedDashboard] = useState(false);
+  const [viewingResult, setViewingResult] = useState<SavedResult | null>(null);
 
   const handleDemoToggle = (enabled: boolean) => {
     if (enabled) {
@@ -115,6 +131,48 @@ export default function SnapshotPage() {
       disableDemoMode();
     }
   };
+
+  // Fetch saved results from database for logged-in users
+  useEffect(() => {
+    const fetchSavedResults = async () => {
+      if (!user) {
+        setLoadingSavedResults(false);
+        return;
+      }
+
+      try {
+        const { data, error } = await supabase
+          .from("snapshot_results")
+          .select("id, created_at, results, answers")
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          console.error("Failed to fetch saved results:", error);
+        } else if (data && data.length > 0) {
+          // Type-cast the results properly
+          const typedData = data.map(item => ({
+            id: item.id,
+            created_at: item.created_at,
+            results: item.results as Record<string, TrafficLight>,
+            answers: item.answers as Record<string, TrafficLight>
+          }));
+          setSavedResults(typedData);
+          // Show dashboard if user has saved results and no in-progress assessment
+          const hasInProgressAssessment = localStorage.getItem(STORAGE_KEY);
+          if (!hasInProgressAssessment) {
+            setShowSavedDashboard(true);
+          }
+        }
+      } catch (e) {
+        console.error("Error fetching saved results:", e);
+      } finally {
+        setLoadingSavedResults(false);
+      }
+    };
+
+    fetchSavedResults();
+  }, [user]);
   
   // Load saved progress from localStorage
   const loadSavedProgress = () => {
@@ -241,6 +299,35 @@ export default function SnapshotPage() {
     setDirection(0);
     localStorage.removeItem(STORAGE_KEY);
     toast.success("Snapshot reset. Start fresh!");
+  };
+
+  // Handle viewing a saved result
+  const handleViewSavedResult = (result: SavedResult) => {
+    setViewingResult(result);
+    setResults(result.results);
+    setAnswers(result.answers);
+    setShowSavedDashboard(false);
+    setShowResults(true);
+  };
+
+  // Handle starting a new assessment
+  const handleStartNewAssessment = () => {
+    setShowSavedDashboard(false);
+    setViewingResult(null);
+    setAnswers({});
+    setCurrentDomainIndex(0);
+    setResults({});
+    setShowResults(false);
+    localStorage.removeItem(STORAGE_KEY);
+  };
+
+  // Handle going back to saved dashboard
+  const handleBackToSavedDashboard = () => {
+    if (savedResults.length > 0) {
+      setShowSavedDashboard(true);
+      setShowResults(false);
+      setViewingResult(null);
+    }
   };
 
   const calculateResults = (): Record<string, TrafficLight> => {
@@ -427,6 +514,41 @@ export default function SnapshotPage() {
 
   const Icon = iconMap[currentDomain.scaleKey] || Building2;
   const snapshotDate = new Date().toISOString();
+
+  // Loading state while checking for saved results
+  if (loadingSavedResults && user) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        <main className="flex-grow flex items-center justify-center">
+          <div className="text-center">
+            <Loader2 className="h-8 w-8 animate-spin text-primary mx-auto mb-4" />
+            <p className="text-muted-foreground">Loading your assessments...</p>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  // Saved Dashboard View - show completed assessments
+  if (showSavedDashboard && savedResults.length > 0) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        <main className="flex-grow py-8 px-4">
+          <div className="container mx-auto max-w-4xl">
+            <SavedSnapshotResults
+              savedResults={savedResults}
+              onViewResult={handleViewSavedResult}
+              onStartNew={handleStartNewAssessment}
+            />
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   // Qualifying Questions View
   if (showQualifyingQuestions) {
@@ -746,13 +868,30 @@ export default function SnapshotPage() {
         
         <main className="flex-grow py-8 px-4">
           <div className="container mx-auto max-w-4xl">
+            {/* Back to Saved Dashboard button when viewing saved result */}
+            {viewingResult && savedResults.length > 0 && (
+              <div className="mb-6">
+                <Button 
+                  variant="ghost" 
+                  onClick={handleBackToSavedDashboard}
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                  Back to My Assessments
+                </Button>
+              </div>
+            )}
+
             {/* Results Header */}
             <div className="text-center mb-8">
               <h1 className="text-3xl font-display font-bold text-foreground mb-2">
                 Your Compliance Snapshot Results
               </h1>
               <p className="text-muted-foreground">
-                Based on your responses across all 5 SCALE domains
+                {viewingResult 
+                  ? `Assessment from ${new Date(viewingResult.created_at).toLocaleDateString()}`
+                  : "Based on your responses across all 5 SCALE domains"
+                }
               </p>
             </div>
 
