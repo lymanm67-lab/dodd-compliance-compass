@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { 
   ArrowRight, 
-  ClipboardCheck, 
   Clock, 
   Shield, 
   CheckCircle,
@@ -18,6 +17,7 @@ import { useUTMParams } from "@/hooks/useUTMParams";
 import { useABTest, EXPERIMENTS } from "@/hooks/useABTest";
 import { useAuth } from "@/hooks/useAuth";
 import { EmailLeadCapture } from "@/components/EmailLeadCapture";
+import fdcLogo from "@/assets/fdc-logo.png";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -93,14 +93,15 @@ export default function AdLandingPage() {
     <div className="min-h-screen bg-background">
       <PageSEOConfig page="homePaid" />
       
-      {/* Minimal Header */}
+      {/* Minimal Header with Logo */}
       <header className="border-b border-border/50 bg-gradient-to-r from-primary/10 via-background to-accent/10 backdrop-blur-sm sticky top-0 z-50">
         <div className="container px-4 py-4 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent via-primary to-accent flex items-center justify-center shadow-lg shadow-accent/30">
-              <ClipboardCheck className="w-5 h-5 text-accent-foreground" />
-            </div>
-            <span className="font-display font-semibold text-foreground bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Compliance Compass</span>
+          <Link to="/" className="flex items-center gap-2 group">
+            <img 
+              src={fdcLogo} 
+              alt="Focused Driven Compliance" 
+              className="h-12 w-auto object-contain"
+            />
           </Link>
           <Link to="/">
             <Button variant="ghost" size="sm" className="hover:bg-accent/10 hover:text-accent transition-colors">
@@ -181,7 +182,7 @@ export default function AdLandingPage() {
                     size="lg" 
                     className="gap-3 text-lg px-8 py-6 bg-gradient-to-r from-accent via-accent to-orange-500 hover:from-accent/90 hover:to-orange-500/90 text-accent-foreground font-semibold shadow-xl shadow-accent/40 transition-all hover:shadow-2xl hover:shadow-accent/50 hover:scale-105"
                   >
-                    <ClipboardCheck className="w-5 h-5" />
+                    <Shield className="w-5 h-5" />
                     Start Free Snapshot
                     <ArrowRight className="w-5 h-5" />
                   </Button>
@@ -364,7 +365,7 @@ export default function AdLandingPage() {
                   size="lg" 
                   className="gap-3 text-lg px-8 py-6 font-semibold bg-gradient-to-r from-accent to-amber-500 hover:from-accent/90 hover:to-amber-500/90 text-accent-foreground shadow-2xl shadow-accent/40 hover:scale-105 transition-all"
                 >
-                  <ClipboardCheck className="w-5 h-5" />
+                  <Shield className="w-5 h-5" />
                   Start Free Snapshot Now
                   <ArrowRight className="w-5 h-5" />
                 </Button>
