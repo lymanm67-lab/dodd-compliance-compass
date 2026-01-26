@@ -40,7 +40,9 @@ import {
   CheckCircle2,
   AlertCircle,
   Circle,
-  LogOut
+  LogOut,
+  BarChart3,
+  TrendingUp
 } from "lucide-react";
 
 interface Lead {
@@ -366,7 +368,55 @@ export default function AdminPage() {
             </Card>
           </div>
 
-          {/* Filters */}
+          {/* Quick Links */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <Link to="/admin/analytics">
+              <Card className="hover:border-primary/50 transition-colors cursor-pointer">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                      <TrendingUp className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold">Consultation Analytics</p>
+                      <p className="text-xs text-muted-foreground">View consultation data</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/admin/leads">
+              <Card className="hover:border-primary/50 transition-colors cursor-pointer">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                      <Users className="h-5 w-5 text-accent" />
+                    </div>
+                    <div>
+                      <p className="font-semibold">Lead Management</p>
+                      <p className="text-xs text-muted-foreground">Detailed lead view</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/admin/ab-testing">
+              <Card className="hover:border-primary/50 transition-colors cursor-pointer">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
+                      <BarChart3 className="h-5 w-5 text-secondary-foreground" />
+                    </div>
+                    <div>
+                      <p className="font-semibold">A/B Testing</p>
+                      <p className="text-xs text-muted-foreground">Experiment results & stats</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+
           <Card className="mb-6">
             <CardContent className="pt-6">
               <div className="flex flex-col md:flex-row gap-4">

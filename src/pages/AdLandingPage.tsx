@@ -11,14 +11,13 @@ import {
   CheckCircle,
   Star,
   AlertTriangle,
-  Zap,
-  Users
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { useUTMParams } from "@/hooks/useUTMParams";
 import { useABTest, EXPERIMENTS } from "@/hooks/useABTest";
 import { useAuth } from "@/hooks/useAuth";
+import { EmailLeadCapture } from "@/components/EmailLeadCapture";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -197,6 +196,20 @@ export default function AdLandingPage() {
                   </div>
                 ))}
               </motion.div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Email Lead Capture Section */}
+        <section className="py-12 bg-background">
+          <div className="container px-4">
+            <motion.div 
+              className="max-w-xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <EmailLeadCapture source="ad_lander_hero" />
             </motion.div>
           </div>
         </section>
