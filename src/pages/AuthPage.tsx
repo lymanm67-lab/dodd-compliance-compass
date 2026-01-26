@@ -206,6 +206,8 @@ export default function AuthPage() {
         await Promise.all([
           supabase.functions.invoke("signup-notification", { body: { email: signupEmail, firstName, lastName, agencyName } }),
           supabase.functions.invoke("send-welcome-email", { body: { email: signupEmail, firstName, agencyName, type: "welcome" } }),
+          // Track conversion from behavioral segments
+          supabase.functions.invoke("track-signup-conversion", { body: { email: signupEmail, conversionType: "signup" } }),
         ]);
       } catch (notifyError) {
         console.error("Failed to send notifications:", notifyError);
