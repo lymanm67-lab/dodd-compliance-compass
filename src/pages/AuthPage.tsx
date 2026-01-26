@@ -17,11 +17,8 @@ import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
 import { FreeToolsSection } from "@/components/FreeToolsSection";
 import { CombinedSocialProof } from "@/components/CombinedSocialProof";
 import { FAQSection } from "@/components/FAQSection";
-import { ContactSection } from "@/components/ContactSection";
-import { StickyCTABar } from "@/components/StickyCTABar";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ProductSchema } from "@/components/seo/StructuredData";
-import { HomeTTSInstructions } from "@/components/HomeTTSInstructions";
 import { WelcomeModal } from "@/components/WelcomeModal";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
@@ -297,9 +294,6 @@ export default function AuthPage() {
       {/* Welcome Modal for new users */}
       <WelcomeModal />
       
-      {/* Demo Mode TTS Instructions with autoplay */}
-      <HomeTTSInstructions autoPlay={true} />
-      
       <main className="flex-1">
         {/* Hero Section - Matching Landing Page */}
         <section className="relative overflow-hidden bg-background py-16 md:py-24 lg:py-32">
@@ -459,6 +453,32 @@ export default function AuthPage() {
                         </TabsContent>
 
                         <TabsContent value="signup" className="mt-0 space-y-3">
+                          {/* Progress Indicator */}
+                          {(() => {
+                            const steps = [
+                              { label: "Name", done: firstName.length > 0 && lastName.length > 0 },
+                              { label: "Agency", done: agencyName.length > 0 },
+                              { label: "Email", done: signupEmail.length > 0 && signupEmail.includes("@") },
+                              { label: "Password", done: signupPassword.length >= 6 && signupPassword === signupConfirmPassword },
+                            ];
+                            const completedCount = steps.filter(s => s.done).length;
+                            return (
+                              <div className="mb-4">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-xs text-muted-foreground">Progress</span>
+                                  <span className="text-xs font-medium text-foreground">{completedCount}/4 steps</span>
+                                </div>
+                                <div className="flex gap-1">
+                                  {steps.map((step, idx) => (
+                                    <div key={idx} className="flex-1 flex flex-col items-center gap-1">
+                                      <div className={`w-full h-1.5 rounded-full transition-colors ${step.done ? 'bg-traffic-green' : 'bg-muted'}`} />
+                                      <span className={`text-[10px] ${step.done ? 'text-traffic-green' : 'text-muted-foreground'}`}>{step.label}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            );
+                          })()}
                           <form onSubmit={handleSignup} className="space-y-3">
                             <div className="grid grid-cols-2 gap-3">
                               <div className="space-y-1.5">
@@ -631,10 +651,6 @@ export default function AuthPage() {
         {/* FAQ Section */}
         <FAQSection />
 
-        {/* Contact Section */}
-        <div data-section="contact">
-          <ContactSection />
-        </div>
 
         {/* Bottom CTA Buttons */}
         <section className="py-12 bg-muted/30 border-t border-border">
@@ -686,9 +702,6 @@ export default function AuthPage() {
       </main>
 
       <Footer />
-      
-      {/* Sticky CTA Bar */}
-      <StickyCTABar />
     </div>
   );
 }
