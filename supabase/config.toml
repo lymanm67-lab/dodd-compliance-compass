@@ -116,3 +116,6 @@ verify_jwt = false
 
 [functions.email-followup-automation]
 verify_jwt = false
+
+[functions.track-email-open]
+verify_jwt = false

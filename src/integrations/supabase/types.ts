@@ -675,6 +675,7 @@ export type Database = {
           ip_address: string | null
           link_id: string
           link_url: string
+          subject_variant: string | null
           user_agent: string | null
           utm_campaign: string | null
           utm_medium: string | null
@@ -688,6 +689,7 @@ export type Database = {
           ip_address?: string | null
           link_id: string
           link_url: string
+          subject_variant?: string | null
           user_agent?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
@@ -701,10 +703,44 @@ export type Database = {
           ip_address?: string | null
           link_id?: string
           link_url?: string
+          subject_variant?: string | null
           user_agent?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null
+        }
+        Relationships: []
+      }
+      email_opens: {
+        Row: {
+          campaign: string
+          email: string
+          id: string
+          ip_address: string | null
+          opened_at: string
+          subject_variant: string | null
+          template: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          campaign: string
+          email: string
+          id?: string
+          ip_address?: string | null
+          opened_at?: string
+          subject_variant?: string | null
+          template?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          campaign?: string
+          email?: string
+          id?: string
+          ip_address?: string | null
+          opened_at?: string
+          subject_variant?: string | null
+          template?: string | null
+          user_agent?: string | null
         }
         Relationships: []
       }
