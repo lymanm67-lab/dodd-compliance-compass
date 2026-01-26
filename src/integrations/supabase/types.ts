@@ -62,6 +62,54 @@ export type Database = {
         }
         Relationships: []
       }
+      ab_test_results: {
+        Row: {
+          auto_selected_at: string | null
+          confidence_level: number | null
+          created_at: string
+          experiment_name: string
+          id: string
+          updated_at: string
+          variant_a_clicks: number | null
+          variant_a_conversions: number | null
+          variant_a_opens: number | null
+          variant_b_clicks: number | null
+          variant_b_conversions: number | null
+          variant_b_opens: number | null
+          winner: string | null
+        }
+        Insert: {
+          auto_selected_at?: string | null
+          confidence_level?: number | null
+          created_at?: string
+          experiment_name: string
+          id?: string
+          updated_at?: string
+          variant_a_clicks?: number | null
+          variant_a_conversions?: number | null
+          variant_a_opens?: number | null
+          variant_b_clicks?: number | null
+          variant_b_conversions?: number | null
+          variant_b_opens?: number | null
+          winner?: string | null
+        }
+        Update: {
+          auto_selected_at?: string | null
+          confidence_level?: number | null
+          created_at?: string
+          experiment_name?: string
+          id?: string
+          updated_at?: string
+          variant_a_clicks?: number | null
+          variant_a_conversions?: number | null
+          variant_a_opens?: number | null
+          variant_b_clicks?: number | null
+          variant_b_conversions?: number | null
+          variant_b_opens?: number | null
+          winner?: string | null
+        }
+        Relationships: []
+      }
       accountability_partners: {
         Row: {
           commitment_id: string | null
@@ -923,10 +971,14 @@ export type Database = {
           first_click_at: string | null
           first_open_at: string | null
           id: string
+          last_activity_at: string | null
           last_email_sent_at: string | null
+          last_page_visited: string | null
+          lead_score: number | null
           lead_source: string | null
           next_followup_at: string | null
           opens_count: number | null
+          page_visits: number | null
           segment: string
           status: string | null
           updated_at: string
@@ -941,10 +993,14 @@ export type Database = {
           first_click_at?: string | null
           first_open_at?: string | null
           id?: string
+          last_activity_at?: string | null
           last_email_sent_at?: string | null
+          last_page_visited?: string | null
+          lead_score?: number | null
           lead_source?: string | null
           next_followup_at?: string | null
           opens_count?: number | null
+          page_visits?: number | null
           segment: string
           status?: string | null
           updated_at?: string
@@ -959,10 +1015,14 @@ export type Database = {
           first_click_at?: string | null
           first_open_at?: string | null
           id?: string
+          last_activity_at?: string | null
           last_email_sent_at?: string | null
+          last_page_visited?: string | null
+          lead_score?: number | null
           lead_source?: string | null
           next_followup_at?: string | null
           opens_count?: number | null
+          page_visits?: number | null
           segment?: string
           status?: string | null
           updated_at?: string
@@ -1164,6 +1224,51 @@ export type Database = {
           review_type?: string | null
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      scheduled_campaigns: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          scheduled_for: string
+          segment_filter: string[] | null
+          sent_count: number | null
+          status: string
+          subject: string
+          subject_variant: string | null
+          template_html: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          scheduled_for: string
+          segment_filter?: string[] | null
+          sent_count?: number | null
+          status?: string
+          subject: string
+          subject_variant?: string | null
+          template_html: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          scheduled_for?: string
+          segment_filter?: string[] | null
+          sent_count?: number | null
+          status?: string
+          subject?: string
+          subject_variant?: string | null
+          template_html?: string
+          updated_at?: string
         }
         Relationships: []
       }

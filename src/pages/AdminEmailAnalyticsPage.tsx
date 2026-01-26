@@ -29,6 +29,10 @@ import {
   Calendar,
   Target,
   LayoutTemplate,
+  Star,
+  Trophy,
+  Clock,
+  MapPin,
   Users,
   Megaphone,
   Percent,
@@ -47,6 +51,10 @@ import ConversionRatesDashboard from "@/components/admin/ConversionRatesDashboar
 import ROICalculator from "@/components/admin/ROICalculator";
 import ConversionNotifications from "@/components/admin/ConversionNotifications";
 import AdCopyGenerator from "@/components/admin/AdCopyGenerator";
+import { LeadScoringSystem } from "@/components/admin/LeadScoringSystem";
+import { ABTestAutoSelector } from "@/components/admin/ABTestAutoSelector";
+import { CampaignScheduler } from "@/components/admin/CampaignScheduler";
+import { MarketingPlanOverview } from "@/components/admin/MarketingPlanOverview";
 
 interface EmailMetrics {
   totalSent: number;
@@ -349,8 +357,24 @@ export default function AdminEmailAnalyticsPage() {
           ))}
         </div>
 
-        <Tabs defaultValue="trends" className="space-y-6">
+        <Tabs defaultValue="plan" className="space-y-6">
           <TabsList className="flex-wrap h-auto gap-1">
+            <TabsTrigger value="plan" className="flex items-center gap-1">
+              <MapPin className="w-3 h-3" />
+              Marketing Plan
+            </TabsTrigger>
+            <TabsTrigger value="scoring" className="flex items-center gap-1">
+              <Star className="w-3 h-3" />
+              Lead Scoring
+            </TabsTrigger>
+            <TabsTrigger value="autoab" className="flex items-center gap-1">
+              <Trophy className="w-3 h-3" />
+              A/B Auto-Select
+            </TabsTrigger>
+            <TabsTrigger value="scheduler" className="flex items-center gap-1">
+              <Clock className="w-3 h-3" />
+              Scheduler
+            </TabsTrigger>
             <TabsTrigger value="trends">Daily Trends</TabsTrigger>
             <TabsTrigger value="campaigns">Campaigns</TabsTrigger>
             <TabsTrigger value="abtest">A/B Testing</TabsTrigger>
@@ -384,6 +408,26 @@ export default function AdminEmailAnalyticsPage() {
               Ad Copy
             </TabsTrigger>
           </TabsList>
+
+          {/* Marketing Plan Overview */}
+          <TabsContent value="plan">
+            <MarketingPlanOverview />
+          </TabsContent>
+
+          {/* Lead Scoring System */}
+          <TabsContent value="scoring">
+            <LeadScoringSystem />
+          </TabsContent>
+
+          {/* A/B Test Auto-Selector */}
+          <TabsContent value="autoab">
+            <ABTestAutoSelector />
+          </TabsContent>
+
+          {/* Campaign Scheduler */}
+          <TabsContent value="scheduler">
+            <CampaignScheduler />
+          </TabsContent>
 
           {/* Daily Trends */}
           <TabsContent value="trends">
