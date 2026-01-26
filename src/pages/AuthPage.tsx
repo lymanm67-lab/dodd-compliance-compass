@@ -343,67 +343,16 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen bg-[#0a1628] flex flex-col relative overflow-hidden">
-      {/* Deep navy animated background */}
+      {/* Pure deep navy background - no gradients or glows */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Gradient overlay - consistent deep navy */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0a1628] via-[#0d1a2d] to-[#0a1628]" />
+        {/* Solid deep navy background */}
+        <div className="absolute inset-0 bg-[#0a1628]" />
         
-        {/* Subtle glowing orbs - using darker navy tones only */}
-        <motion.div 
-          className="absolute top-20 right-1/4 w-[500px] h-[500px] rounded-full blur-[120px]"
-          style={{ backgroundColor: 'rgba(15, 29, 50, 0.3)' }}
-          animate={{ 
-            scale: [1, 1.3, 1],
-            opacity: [0.3, 0.5, 0.3],
-            x: [0, 30, 0],
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full blur-[100px]"
-          style={{ backgroundColor: 'rgba(13, 26, 45, 0.25)' }}
-          animate={{ 
-            scale: [1.2, 1, 1.2],
-            opacity: [0.25, 0.4, 0.25] 
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute top-1/2 left-1/2 w-[300px] h-[300px] rounded-full blur-[80px]"
-          style={{ backgroundColor: 'rgba(15, 31, 53, 0.2)' }}
-          animate={{ 
-            scale: [1, 1.2, 1],
-            opacity: [0.2, 0.35, 0.2] 
-          }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        />
-        
-        {/* Floating particles */}
-        {[...Array(6)].map((_, i) => (
-          <motion.div 
-            key={i}
-            className="absolute w-1 h-1 bg-white/40 rounded-full"
-            style={{
-              top: `${20 + i * 15}%`,
-              left: `${10 + i * 15}%`,
-            }}
-            animate={{ 
-              y: [0, -20, 0],
-              opacity: [0.2, 0.6, 0.2],
-            }}
-            transition={{ 
-              duration: 3 + i * 0.5, 
-              repeat: Infinity,
-              delay: i * 0.3,
-            }}
-          />
-        ))}
-        
-        {/* Grid pattern overlay */}
+        {/* Very subtle grid pattern overlay */}
         <div 
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 opacity-[0.02]"
           style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)`,
             backgroundSize: '50px 50px'
           }}
         />
