@@ -34,11 +34,12 @@ Sitemap: https://focusdrivencompliance.com/sitemap-content.xml
 # Legacy sitemap (for backward compatibility)
 Sitemap: https://focusdrivencompliance.com/sitemap.xml
 
-# Disallow admin and auth pages from indexing
+# Disallow admin and private pages from indexing
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /api/*
 Disallow: /reset-password
+Disallow: /agency-auth
 
 # Allow important pages
 Allow: /
