@@ -6,16 +6,53 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2, Mail, CheckCircle, RefreshCw, Eye, EyeOff, AlertTriangle, Shield, Star, Zap, Users, TrendingUp, ArrowRight, Play, Sparkles, CheckCircle2 } from "lucide-react";
-import fdcLogo from "@/assets/fdc-app-logo.png";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { PasswordStrengthMeter } from "@/components/PasswordStrengthMeter";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
+import { 
+  Loader2, 
+  Mail, 
+  CheckCircle, 
+  RefreshCw, 
+  Eye, 
+  EyeOff, 
+  AlertTriangle, 
+  Shield, 
+  Star, 
+  Zap, 
+  Users, 
+  TrendingUp, 
+  ArrowRight, 
+  Play, 
+  Sparkles, 
+  CheckCircle2,
+  Clock
+} from "lucide-react";
 import { motion } from "framer-motion";
-import { PasswordStrengthMeter } from "@/components/PasswordStrengthMeter";
 import confetti from "canvas-confetti";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.5 }
+  }
+};
 
 export default function AuthPage() {
   const navigate = useNavigate();
@@ -204,390 +241,378 @@ export default function AuthPage() {
     );
   }
 
-  const benefits = [
-    { icon: Shield, text: "Stay audit-ready 24/7", subtext: "Never scramble for compliance" },
-    { icon: Zap, text: "5-minute assessments", subtext: "Get instant actionable insights" },
-    { icon: TrendingUp, text: "98% pass rate", subtext: "Proven compliance success" },
+  const quickStats = [
+    { icon: Zap, value: "5 min", label: "Quick setup" },
+    { icon: Users, value: "500+", label: "Agencies trust us" },
+    { icon: TrendingUp, value: "98%", label: "Satisfaction rate" },
+    { icon: Clock, value: "10+", label: "Hours saved weekly" }
   ];
 
-  const stats = [
-    { value: "500+", label: "Ohio Agencies" },
-    { value: "10+", label: "Hours Saved/Week" },
-    { value: "98%", label: "Pass Rate" },
+  const features = [
+    {
+      icon: Shield,
+      title: "Stay Audit-Ready",
+      description: "Real-time compliance monitoring keeps you prepared 24/7",
+      color: "from-traffic-green to-green-400"
+    },
+    {
+      icon: CheckCircle2,
+      title: "Clear Guidance",
+      description: "Plain language recommendations—no jargon, just action",
+      color: "from-primary to-blue-400"
+    },
+    {
+      icon: Sparkles,
+      title: "SCALE Framework",
+      description: "Our proven methodology for compliance excellence",
+      color: "from-accent to-primary"
+    }
   ];
 
   return (
-    <div className="min-h-screen flex bg-background">
-      {/* Left Side - Branding (hidden on mobile) */}
-      <div className="hidden lg:flex lg:w-1/2 xl:w-[55%] relative overflow-hidden">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/90 to-primary/80" />
-        
-        {/* Animated Orbs */}
-        <motion.div 
-          className="absolute top-20 right-20 w-72 h-72 bg-accent/20 rounded-full blur-3xl"
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute bottom-32 left-10 w-96 h-96 bg-white/10 rounded-full blur-3xl"
-          animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.4, 0.2] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute top-1/2 left-1/3 w-64 h-64 bg-accent/10 rounded-full blur-3xl"
-          animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        />
-        
-        {/* Floating Particles */}
-        {[...Array(6)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 bg-white/30 rounded-full"
-            style={{ top: `${20 + i * 12}%`, left: `${15 + i * 10}%` }}
-            animate={{ y: [0, -15, 0], opacity: [0.3, 0.7, 0.3] }}
-            transition={{ duration: 3 + i * 0.5, repeat: Infinity, delay: i * 0.3 }}
-          />
-        ))}
-        
-        {/* Content */}
-        <div className="relative z-10 flex flex-col justify-center px-12 xl:px-20 py-12 w-full">
-          {/* Logo */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <img src={fdcLogo} alt="Focused Driven Compliance" className="h-14 xl:h-16 w-auto mb-8" />
-          </motion.div>
-          
-          {/* Headline */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <h1 className="text-4xl xl:text-5xl 2xl:text-6xl font-display font-bold text-white leading-tight mb-4">
-              Transform Your
-              <span className="block text-accent">Compliance Game</span>
-            </h1>
-            <p className="text-lg xl:text-xl text-white/80 mb-8 max-w-lg">
-              The Compliance Operating System for Ohio DODD Providers. 
-              Join 500+ agencies who've eliminated audit stress.
-            </p>
-          </motion.div>
-          
-          {/* Benefits */}
-          <motion.div 
-            className="space-y-4 mb-10"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            {benefits.map((benefit, idx) => (
-              <motion.div 
-                key={idx}
-                className="flex items-center gap-4 p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 + idx * 0.1 }}
-                whileHover={{ x: 5, backgroundColor: "rgba(255,255,255,0.15)" }}
-              >
-                <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center shrink-0">
-                  <benefit.icon className="w-6 h-6 text-accent" />
-                </div>
-                <div>
-                  <p className="font-semibold text-white">{benefit.text}</p>
-                  <p className="text-sm text-white/60">{benefit.subtext}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-          
-          {/* Stats */}
-          <motion.div 
-            className="flex gap-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-          >
-            {stats.map((stat, idx) => (
-              <div key={idx} className="text-center">
-                <div className="text-3xl xl:text-4xl font-bold text-white">{stat.value}</div>
-                <div className="text-sm text-white/60">{stat.label}</div>
-              </div>
-            ))}
-          </motion.div>
-          
-          {/* Trust Badge */}
-          <motion.div 
-            className="mt-auto pt-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7 }}
-          >
-            <div className="flex items-center gap-2 text-white/70">
-              <div className="flex -space-x-1">
-                {[1,2,3,4,5].map((i) => (
-                  <Star key={i} className="w-4 h-4 fill-accent text-accent" />
-                ))}
-              </div>
-              <span className="text-sm">Rated 5/5 by Ohio DODD providers</span>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Right Side - Auth Form */}
-      <div className="w-full lg:w-1/2 xl:w-[45%] flex flex-col">
-        {/* Mobile Header */}
-        <div className="lg:hidden p-4 border-b border-border">
-          <div className="flex items-center justify-between">
-            <Link to="/">
-              <img src={fdcLogo} alt="FDC" className="h-8 w-auto" />
-            </Link>
-            <Link to="/">
-              <Button variant="ghost" size="sm">Home</Button>
-            </Link>
+    <div className="min-h-screen flex flex-col bg-background">
+      <Header />
+      
+      <main className="flex-1">
+        {/* Hero Section - Matching Landing Page */}
+        <section className="relative overflow-hidden bg-background py-16 md:py-24 lg:py-32">
+          {/* Animated background elements */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <motion.div 
+              className="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
+              animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div 
+              className="absolute -bottom-40 -left-40 w-96 h-96 bg-muted/20 rounded-full blur-3xl"
+              animate={{ scale: [1.2, 1, 1.2], opacity: [0.1, 0.2, 0.1] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div 
+              className="absolute top-1/4 left-1/4 w-2 h-2 bg-accent rounded-full"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            />
+            <motion.div 
+              className="absolute top-1/3 right-1/3 w-3 h-3 bg-primary-foreground/40 rounded-full"
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+            />
           </div>
-        </div>
-
-        {/* Desktop Header */}
-        <div className="hidden lg:flex items-center justify-between p-6 border-b border-border">
-          <Link to="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-            ← Back to Home
-          </Link>
-          <Link to="/snapshot">
-            <Button variant="outline" size="sm" className="gap-2">
-              <Play className="w-3.5 h-3.5" />
-              Try Free Snapshot
-            </Button>
-          </Link>
-        </div>
-
-        {/* Form Container */}
-        <div className="flex-1 flex items-center justify-center p-6 md:p-10">
-          <div className="w-full max-w-[400px]">
-            {/* Mobile Branding */}
-            <div className="lg:hidden text-center mb-8">
-              <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
-                Transform Your
-                <span className="text-gradient-gold"> Compliance Game</span>
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                Join 500+ Ohio agencies eliminating audit stress
-              </p>
-              
-              {/* Mobile Stats */}
-              <div className="flex justify-center gap-6 mt-4">
-                {stats.map((stat, idx) => (
-                  <div key={idx} className="text-center">
-                    <div className="text-xl font-bold text-foreground">{stat.value}</div>
-                    <div className="text-[10px] text-muted-foreground">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Auth Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
+          
+          <div className="container relative z-10 px-4">
+            <motion.div 
+              className="max-w-4xl mx-auto text-center"
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
             >
-              <Card className="border-border shadow-xl">
-                {verificationPending ? (
-                  <>
-                    <CardHeader className="text-center pb-3">
-                      <div className="w-14 h-14 rounded-full bg-traffic-green/10 flex items-center justify-center mx-auto mb-3">
-                        <CheckCircle className="h-7 w-7 text-traffic-green" />
-                      </div>
-                      <CardTitle>Check Your Email</CardTitle>
-                      <CardDescription>Verification sent to {pendingEmail}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-3 pt-0">
-                      <Button variant="outline" className="w-full" onClick={handleResendVerification} disabled={isSubmitting}>
-                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <RefreshCw className="h-4 w-4 mr-2" />}
-                        Resend Email
-                      </Button>
-                      <Button variant="ghost" className="w-full" onClick={() => { setVerificationPending(false); setActiveTab("login"); }}>
-                        Back to Login
-                      </Button>
-                    </CardContent>
-                  </>
-                ) : showForgotPassword ? (
-                  <>
-                    <CardHeader className="pb-3">
-                      <CardTitle>Reset Password</CardTitle>
-                      <CardDescription>We'll send you a reset link</CardDescription>
-                    </CardHeader>
-                    <CardContent className="pt-0">
-                      <form onSubmit={handleForgotPassword} className="space-y-4">
-                        <div className="space-y-2">
-                          <Label htmlFor="forgot-email">Email</Label>
-                          <Input id="forgot-email" type="email" placeholder="you@agency.com" value={forgotEmail} onChange={(e) => setForgotEmail(e.target.value)} disabled={isSubmitting} />
+              {/* Trust Badge */}
+              <motion.div variants={itemVariants}>
+                <Badge 
+                  variant="secondary" 
+                  className="inline-flex items-center gap-2 bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground px-4 py-2 text-sm mb-6"
+                >
+                  <div className="flex items-center gap-0.5">
+                    {[1,2,3,4,5].map((i) => (
+                      <Star key={i} className="w-3 h-3 fill-accent text-accent" />
+                    ))}
+                  </div>
+                  <span className="font-medium">Trusted by 500+ Ohio Agencies</span>
+                </Badge>
+              </motion.div>
+              
+              {/* App Name */}
+              <motion.div variants={itemVariants} className="mb-4">
+                <h2 className="text-lg md:text-xl font-semibold text-accent tracking-wide">
+                  Focused Driven Compliance Compass App™
+                </h2>
+              </motion.div>
+              
+              {/* Main Headline */}
+              <motion.h1 
+                variants={itemVariants}
+                className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-foreground mb-6 leading-tight"
+              >
+                Transform Your
+                <span className="block mt-2 text-gradient-gold">Compliance Game</span>
+              </motion.h1>
+              
+              {/* Tagline */}
+              <motion.p 
+                variants={itemVariants}
+                className="text-lg md:text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto leading-relaxed"
+              >
+                Join hundreds of Ohio DODD providers who've simplified their compliance workflow.
+              </motion.p>
+
+              {/* Auth Card - Centered */}
+              <motion.div variants={itemVariants} className="max-w-md mx-auto mb-10">
+                <Card className="border-border/50 bg-card/95 backdrop-blur-sm shadow-2xl">
+                  {verificationPending ? (
+                    <>
+                      <CardHeader className="text-center pb-3">
+                        <div className="w-14 h-14 rounded-full bg-traffic-green/10 flex items-center justify-center mx-auto mb-3">
+                          <CheckCircle className="h-7 w-7 text-traffic-green" />
                         </div>
-                        <Button type="submit" className="w-full" disabled={isSubmitting}>
-                          {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Mail className="h-4 w-4 mr-2" />}
-                          Send Reset Link
+                        <CardTitle>Check Your Email</CardTitle>
+                        <CardDescription>Verification sent to {pendingEmail}</CardDescription>
+                      </CardHeader>
+                      <CardContent className="space-y-3 pt-0">
+                        <Button variant="outline" className="w-full" onClick={handleResendVerification} disabled={isSubmitting}>
+                          {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <RefreshCw className="h-4 w-4 mr-2" />}
+                          Resend Email
                         </Button>
-                        <Button type="button" variant="ghost" className="w-full" onClick={() => setShowForgotPassword(false)}>
+                        <Button variant="ghost" className="w-full" onClick={() => { setVerificationPending(false); setActiveTab("login"); }}>
                           Back to Login
                         </Button>
-                      </form>
-                    </CardContent>
-                  </>
-                ) : (
-                  <Tabs value={activeTab} onValueChange={setActiveTab}>
-                    <CardHeader className="pb-4">
-                      <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="login">Login</TabsTrigger>
-                        <TabsTrigger value="signup">Sign Up</TabsTrigger>
-                      </TabsList>
-                    </CardHeader>
-                    
-                    <CardContent className="pt-0">
-                      <TabsContent value="login" className="mt-0 space-y-4">
-                        <form onSubmit={handleLogin} className="space-y-4">
+                      </CardContent>
+                    </>
+                  ) : showForgotPassword ? (
+                    <>
+                      <CardHeader className="pb-3">
+                        <CardTitle>Reset Password</CardTitle>
+                        <CardDescription>We'll send you a reset link</CardDescription>
+                      </CardHeader>
+                      <CardContent className="pt-0">
+                        <form onSubmit={handleForgotPassword} className="space-y-4">
                           <div className="space-y-2">
-                            <Label htmlFor="login-email">Email</Label>
-                            <Input id="login-email" type="email" placeholder="you@agency.com" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} disabled={isSubmitting} />
+                            <Label htmlFor="forgot-email">Email</Label>
+                            <Input id="forgot-email" type="email" placeholder="you@agency.com" value={forgotEmail} onChange={(e) => setForgotEmail(e.target.value)} disabled={isSubmitting} />
                           </div>
-                          <div className="space-y-2">
-                            <Label htmlFor="login-password">Password</Label>
-                            <div className="relative">
-                              <Input id="login-password" type={showLoginPassword ? "text" : "password"} placeholder="••••••••" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} disabled={isSubmitting} className="pr-10" />
-                              <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowLoginPassword(!showLoginPassword)}>
-                                {showLoginPassword ? <EyeOff className="h-4 w-4 text-muted-foreground" /> : <Eye className="h-4 w-4 text-muted-foreground" />}
-                              </Button>
-                            </div>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-2">
-                              <Checkbox id="remember" checked={rememberMe} onCheckedChange={(checked) => setRememberMe(checked as boolean)} />
-                              <Label htmlFor="remember" className="text-sm cursor-pointer">Remember me</Label>
-                            </div>
-                            <Button type="button" variant="link" className="text-sm text-primary p-0 h-auto" onClick={() => setShowForgotPassword(true)}>
-                              Forgot password?
-                            </Button>
-                          </div>
-                          <Button type="submit" className="w-full h-11" disabled={isSubmitting}>
-                            {isSubmitting && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
-                            Log In
+                          <Button type="submit" className="w-full" disabled={isSubmitting}>
+                            {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Mail className="h-4 w-4 mr-2" />}
+                            Send Reset Link
+                          </Button>
+                          <Button type="button" variant="ghost" className="w-full" onClick={() => setShowForgotPassword(false)}>
+                            Back to Login
                           </Button>
                         </form>
-                      </TabsContent>
+                      </CardContent>
+                    </>
+                  ) : (
+                    <Tabs value={activeTab} onValueChange={setActiveTab}>
+                      <CardHeader className="pb-4">
+                        <TabsList className="grid w-full grid-cols-2">
+                          <TabsTrigger value="login">Login</TabsTrigger>
+                          <TabsTrigger value="signup">Sign Up</TabsTrigger>
+                        </TabsList>
+                      </CardHeader>
+                      
+                      <CardContent className="pt-0">
+                        <TabsContent value="login" className="mt-0 space-y-4">
+                          <form onSubmit={handleLogin} className="space-y-4">
+                            <div className="space-y-2">
+                              <Label htmlFor="login-email">Email</Label>
+                              <Input id="login-email" type="email" placeholder="you@agency.com" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} disabled={isSubmitting} />
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="login-password">Password</Label>
+                              <div className="relative">
+                                <Input id="login-password" type={showLoginPassword ? "text" : "password"} placeholder="••••••••" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} disabled={isSubmitting} className="pr-10" />
+                                <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowLoginPassword(!showLoginPassword)}>
+                                  {showLoginPassword ? <EyeOff className="h-4 w-4 text-muted-foreground" /> : <Eye className="h-4 w-4 text-muted-foreground" />}
+                                </Button>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-2">
+                                <Checkbox id="remember" checked={rememberMe} onCheckedChange={(checked) => setRememberMe(checked as boolean)} />
+                                <Label htmlFor="remember" className="text-sm cursor-pointer">Remember me</Label>
+                              </div>
+                              <Button type="button" variant="link" className="text-sm text-primary p-0 h-auto" onClick={() => setShowForgotPassword(true)}>
+                                Forgot password?
+                              </Button>
+                            </div>
+                            <Button type="submit" className="w-full h-11" disabled={isSubmitting}>
+                              {isSubmitting && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+                              Log In
+                            </Button>
+                          </form>
+                        </TabsContent>
 
-                      <TabsContent value="signup" className="mt-0 space-y-3">
-                        <form onSubmit={handleSignup} className="space-y-3">
-                          <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
-                              <Label htmlFor="first-name" className="text-xs">First Name *</Label>
-                              <Input id="first-name" placeholder="John" value={firstName} onChange={(e) => setFirstName(e.target.value)} disabled={isSubmitting} />
+                        <TabsContent value="signup" className="mt-0 space-y-3">
+                          <form onSubmit={handleSignup} className="space-y-3">
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="space-y-1.5">
+                                <Label htmlFor="first-name" className="text-xs">First Name *</Label>
+                                <Input id="first-name" placeholder="John" value={firstName} onChange={(e) => setFirstName(e.target.value)} disabled={isSubmitting} />
+                              </div>
+                              <div className="space-y-1.5">
+                                <Label htmlFor="last-name" className="text-xs">Last Name *</Label>
+                                <Input id="last-name" placeholder="Smith" value={lastName} onChange={(e) => setLastName(e.target.value)} disabled={isSubmitting} />
+                              </div>
                             </div>
                             <div className="space-y-1.5">
-                              <Label htmlFor="last-name" className="text-xs">Last Name *</Label>
-                              <Input id="last-name" placeholder="Smith" value={lastName} onChange={(e) => setLastName(e.target.value)} disabled={isSubmitting} />
+                              <Label htmlFor="agency-name" className="text-xs">Agency Name *</Label>
+                              <Input id="agency-name" placeholder="Your Agency" value={agencyName} onChange={(e) => setAgencyName(e.target.value)} disabled={isSubmitting} />
                             </div>
-                          </div>
-                          <div className="space-y-1.5">
-                            <Label htmlFor="agency-name" className="text-xs">Agency Name *</Label>
-                            <Input id="agency-name" placeholder="Your Agency" value={agencyName} onChange={(e) => setAgencyName(e.target.value)} disabled={isSubmitting} />
-                          </div>
-                          <div className="space-y-1.5">
-                            <Label htmlFor="signup-email" className="text-xs">Email *</Label>
-                            <Input id="signup-email" type="email" placeholder="you@agency.com" value={signupEmail} onChange={(e) => setSignupEmail(e.target.value)} disabled={isSubmitting} />
-                          </div>
-                          <div className="space-y-1.5">
-                            <Label htmlFor="signup-password" className="text-xs">Password *</Label>
-                            <div className="relative">
-                              <Input id="signup-password" type={showSignupPassword ? "text" : "password"} placeholder="6+ characters" value={signupPassword} onChange={(e) => setSignupPassword(e.target.value)} disabled={isSubmitting} className="pr-10" />
-                              <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowSignupPassword(!showSignupPassword)}>
-                                {showSignupPassword ? <EyeOff className="h-4 w-4 text-muted-foreground" /> : <Eye className="h-4 w-4 text-muted-foreground" />}
-                              </Button>
+                            <div className="space-y-1.5">
+                              <Label htmlFor="signup-email" className="text-xs">Email *</Label>
+                              <Input id="signup-email" type="email" placeholder="you@agency.com" value={signupEmail} onChange={(e) => setSignupEmail(e.target.value)} disabled={isSubmitting} />
                             </div>
-                            <PasswordStrengthMeter password={signupPassword} />
-                          </div>
-                          <div className="space-y-1.5">
-                            <Label htmlFor="signup-confirm" className="text-xs">Confirm Password *</Label>
-                            <div className="relative">
-                              <Input id="signup-confirm" type={showConfirmPassword ? "text" : "password"} placeholder="Confirm password" value={signupConfirmPassword} onChange={(e) => setSignupConfirmPassword(e.target.value)} disabled={isSubmitting} className="pr-10" />
-                              <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
-                                {showConfirmPassword ? <EyeOff className="h-4 w-4 text-muted-foreground" /> : <Eye className="h-4 w-4 text-muted-foreground" />}
-                              </Button>
+                            <div className="space-y-1.5">
+                              <Label htmlFor="signup-password" className="text-xs">Password *</Label>
+                              <div className="relative">
+                                <Input id="signup-password" type={showSignupPassword ? "text" : "password"} placeholder="6+ characters" value={signupPassword} onChange={(e) => setSignupPassword(e.target.value)} disabled={isSubmitting} className="pr-10" />
+                                <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowSignupPassword(!showSignupPassword)}>
+                                  {showSignupPassword ? <EyeOff className="h-4 w-4 text-muted-foreground" /> : <Eye className="h-4 w-4 text-muted-foreground" />}
+                                </Button>
+                              </div>
+                              <PasswordStrengthMeter password={signupPassword} />
                             </div>
-                            {signupConfirmPassword && (
-                              <div className={`flex items-center gap-1 text-xs ${signupPassword === signupConfirmPassword ? 'text-traffic-green' : 'text-destructive'}`}>
-                                {signupPassword === signupConfirmPassword ? <><CheckCircle className="w-3 h-3" /><span>Passwords match</span></> : <><AlertTriangle className="w-3 h-3" /><span>Passwords don't match</span></>}
+                            <div className="space-y-1.5">
+                              <Label htmlFor="signup-confirm" className="text-xs">Confirm Password *</Label>
+                              <div className="relative">
+                                <Input id="signup-confirm" type={showConfirmPassword ? "text" : "password"} placeholder="Confirm password" value={signupConfirmPassword} onChange={(e) => setSignupConfirmPassword(e.target.value)} disabled={isSubmitting} className="pr-10" />
+                                <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
+                                  {showConfirmPassword ? <EyeOff className="h-4 w-4 text-muted-foreground" /> : <Eye className="h-4 w-4 text-muted-foreground" />}
+                                </Button>
+                              </div>
+                              {signupConfirmPassword && (
+                                <div className={`flex items-center gap-1 text-xs ${signupPassword === signupConfirmPassword ? 'text-traffic-green' : 'text-destructive'}`}>
+                                  {signupPassword === signupConfirmPassword ? <><CheckCircle className="w-3 h-3" /><span>Passwords match</span></> : <><AlertTriangle className="w-3 h-3" /><span>Passwords don't match</span></>}
+                                </div>
+                              )}
+                            </div>
+                            {breachWarning && (
+                              <div className="flex items-start gap-2 p-2 bg-destructive/10 border border-destructive/20 rounded-md">
+                                <AlertTriangle className="h-4 w-4 text-destructive shrink-0 mt-0.5" />
+                                <p className="text-xs text-destructive">{breachWarning}</p>
                               </div>
                             )}
-                          </div>
-                          {breachWarning && (
-                            <div className="flex items-start gap-2 p-2 bg-destructive/10 border border-destructive/20 rounded-md">
-                              <AlertTriangle className="h-4 w-4 text-destructive shrink-0 mt-0.5" />
-                              <p className="text-xs text-destructive">{breachWarning}</p>
-                            </div>
-                          )}
-                          <Button type="submit" className="w-full h-11" disabled={isSubmitting || checkingBreach}>
-                            {(isSubmitting || checkingBreach) && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
-                            {checkingBreach ? "Checking..." : "Create Free Account"}
-                          </Button>
-                          <p className="text-[10px] text-muted-foreground text-center">
-                            By signing up, you agree to our terms and privacy policy.
-                          </p>
-                        </form>
-                      </TabsContent>
-                    </CardContent>
-                  </Tabs>
-                )}
-              </Card>
-            </motion.div>
+                            <Button type="submit" className="w-full h-11" disabled={isSubmitting || checkingBreach}>
+                              {(isSubmitting || checkingBreach) && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+                              {checkingBreach ? "Checking..." : "Create Free Account"}
+                            </Button>
+                            <p className="text-[10px] text-muted-foreground text-center">
+                              By signing up, you agree to our terms and privacy policy.
+                            </p>
+                          </form>
+                        </TabsContent>
+                      </CardContent>
+                    </Tabs>
+                  )}
+                </Card>
+              </motion.div>
 
-            {/* Below Card */}
-            <motion.div 
-              className="mt-6 space-y-4"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-            >
-              {/* Free Snapshot CTA */}
-              <div className="text-center">
-                <p className="text-sm text-muted-foreground mb-2">Not ready to sign up?</p>
-                <Link to="/snapshot" className="lg:hidden">
-                  <Button variant="outline" className="gap-2">
+              {/* Secondary CTA */}
+              <motion.div variants={itemVariants} className="mb-8">
+                <Link to="/snapshot">
+                  <Button variant="heroOutline" size="lg" className="gap-2">
                     <Play className="w-4 h-4" />
-                    Try Free Compliance Snapshot
+                    Try Free Compliance Snapshot First
                     <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
-              </div>
-              
-              {/* Quick Benefits - Mobile Only */}
-              <div className="lg:hidden space-y-2 pt-4 border-t border-border">
-                {benefits.map((benefit, idx) => (
-                  <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-muted/30">
-                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                      <benefit.icon className="w-4 h-4 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-foreground">{benefit.text}</p>
-                      <p className="text-xs text-muted-foreground">{benefit.subtext}</p>
-                    </div>
+              </motion.div>
+
+              {/* Quick Stats Bar */}
+              <motion.div 
+                variants={itemVariants}
+                className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto"
+              >
+                {quickStats.map((stat, idx) => (
+                  <div 
+                    key={idx}
+                    className="flex flex-col items-center p-3 rounded-lg bg-primary-foreground/5 border border-primary-foreground/10"
+                  >
+                    <stat.icon className="w-5 h-5 text-accent mb-1" />
+                    <span className="text-xl font-bold text-primary-foreground">{stat.value}</span>
+                    <span className="text-xs text-primary-foreground/60">{stat.label}</span>
                   </div>
                 ))}
-              </div>
+              </motion.div>
             </motion.div>
           </div>
-        </div>
 
-        {/* Footer */}
-        <div className="p-4 border-t border-border text-center">
-          <p className="text-xs text-muted-foreground">
-            © 2026 Focused Driven Compliance. All rights reserved.
-          </p>
-        </div>
-      </div>
+          {/* Wave divider */}
+          <div className="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto">
+              <path 
+                d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" 
+                className="fill-background"
+              />
+            </svg>
+          </div>
+        </section>
+
+        {/* Feature Cards Section */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="container px-4">
+            <motion.div 
+              className="text-center mb-12"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <Badge variant="outline" className="mb-4 px-4 py-1">
+                <Sparkles className="w-3 h-3 mr-2" />
+                Why Join Us
+              </Badge>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+                What You'll Get
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+                Everything you need to stay compliant and stress-free
+              </p>
+            </motion.div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {features.map((item, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                >
+                  <Card className="relative overflow-hidden group hover:shadow-xl transition-all duration-300 border-border/50 h-full">
+                    <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.color}`} />
+                    <CardContent className="pt-8 pb-6 px-6 text-center">
+                      <motion.div 
+                        className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-5 shadow-lg`}
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        transition={{ type: "spring", stiffness: 400 }}
+                      >
+                        <item.icon className="w-7 h-7 text-white" />
+                      </motion.div>
+                      <h3 className="text-xl font-display font-semibold text-foreground mb-3">
+                        {item.title}
+                      </h3>
+                      <p className="text-muted-foreground leading-relaxed">
+                        {item.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Final CTA */}
+            <motion.div 
+              className="text-center mt-12"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              <p className="text-muted-foreground mb-4">Ready to transform your compliance workflow?</p>
+              <Button 
+                size="lg" 
+                className="gap-2 shadow-lg"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              >
+                <ArrowRight className="w-4 h-4" />
+                Get Started Now
+              </Button>
+            </motion.div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
     </div>
   );
 }
