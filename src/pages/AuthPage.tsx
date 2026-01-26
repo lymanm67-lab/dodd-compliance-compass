@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PasswordStrengthMeter } from "@/components/PasswordStrengthMeter";
+import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
 import { 
@@ -610,6 +611,9 @@ export default function AuthPage() {
             </motion.div>
           </div>
         </section>
+
+        {/* Getting Started Roadmap */}
+        <GettingStartedRoadmap />
       </main>
 
       <Footer />
