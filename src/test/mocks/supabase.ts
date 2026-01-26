@@ -21,6 +21,7 @@ export const createMockSupabaseClient = () => ({
     getSession: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
     getUser: vi.fn().mockResolvedValue({ data: { user: null }, error: null }),
     signInWithPassword: vi.fn().mockResolvedValue({ data: { session: mockSession, user: mockUser }, error: null }),
+    signInWithOAuth: vi.fn().mockResolvedValue({ data: { provider: 'google', url: 'https://mock-oauth-url.com' }, error: null }),
     signUp: vi.fn().mockResolvedValue({ data: { session: mockSession, user: mockUser }, error: null }),
     signOut: vi.fn().mockResolvedValue({ error: null }),
     resetPasswordForEmail: vi.fn().mockResolvedValue({ data: {}, error: null }),
