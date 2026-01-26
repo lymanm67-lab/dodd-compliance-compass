@@ -322,7 +322,7 @@ export default function AuthPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0a1628]">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-accent" />
       </div>
     );
@@ -342,19 +342,55 @@ export default function AuthPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a1628] flex flex-col relative overflow-hidden">
-      {/* Pure deep navy background - no gradients or glows */}
+    <div className="min-h-screen bg-background flex flex-col relative overflow-hidden">
+      {/* Animated background elements - matching landing page aesthetic */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Solid deep navy background */}
-        <div className="absolute inset-0 bg-[#0a1628]" />
-        
-        {/* Very subtle grid pattern overlay */}
-        <div 
-          className="absolute inset-0 opacity-[0.02]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
+        {/* Animated gradient orbs */}
+        <motion.div 
+          className="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.15, 0.25, 0.15] 
           }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div 
+          className="absolute -bottom-40 -left-40 w-96 h-96 bg-muted/20 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1.2, 1, 1.2],
+            opacity: [0.1, 0.2, 0.1] 
+          }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div 
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1, 1.1, 1],
+            opacity: [0.05, 0.1, 0.05] 
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        />
+        
+        {/* Floating particles */}
+        <motion.div 
+          className="absolute top-1/4 left-1/4 w-2 h-2 bg-accent rounded-full"
+          animate={{ y: [0, -10, 0] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        <motion.div 
+          className="absolute top-1/3 right-1/3 w-3 h-3 bg-primary-foreground/40 rounded-full"
+          animate={{ y: [0, -8, 0] }}
+          transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+        />
+        <motion.div 
+          className="absolute bottom-1/4 right-1/4 w-2 h-2 bg-accent/60 rounded-full"
+          animate={{ y: [0, -12, 0] }}
+          transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
+        />
+        <motion.div 
+          className="absolute top-2/3 left-1/5 w-1.5 h-1.5 bg-primary-foreground/30 rounded-full"
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 2.5, repeat: Infinity, delay: 1.5 }}
         />
       </div>
 
@@ -362,19 +398,19 @@ export default function AuthPage() {
       <header className="relative z-10 p-3 sm:p-4 md:p-6 flex items-center justify-between">
         <Link 
           to="/" 
-          className="inline-flex items-center gap-1.5 sm:gap-2 text-white/60 hover:text-white transition-colors group"
+          className="inline-flex items-center gap-1.5 sm:gap-2 text-primary-foreground/60 hover:text-primary-foreground transition-colors group"
         >
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           <span className="hidden sm:inline text-sm">Back to Home</span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
           <Link to="/" className="hidden sm:block">
-            <Button variant="ghost" size="sm" className="text-white/60 hover:text-white hover:bg-white/10 text-xs sm:text-sm">
+            <Button variant="ghost" size="sm" className="text-primary-foreground/60 hover:text-primary-foreground hover:bg-primary-foreground/10 text-xs sm:text-sm">
               Home
             </Button>
           </Link>
           <Link to="/snapshot" className="hidden xs:block">
-            <Button variant="ghost" size="sm" className="text-white/60 hover:text-white hover:bg-white/10 text-xs sm:text-sm">
+            <Button variant="ghost" size="sm" className="text-primary-foreground/60 hover:text-primary-foreground hover:bg-primary-foreground/10 text-xs sm:text-sm">
               Free Snapshot
             </Button>
           </Link>
@@ -397,6 +433,26 @@ export default function AuthPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
           >
+            {/* Trust Badge - matching landing page */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="mb-6"
+            >
+              <Badge 
+                variant="secondary" 
+                className="inline-flex items-center gap-2 bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground px-4 py-2 text-sm"
+              >
+                <div className="flex items-center gap-0.5">
+                  {[1,2,3,4,5].map((i) => (
+                    <Star key={i} className="w-3 h-3 fill-accent text-accent" />
+                  ))}
+                </div>
+                <span className="font-medium">Trusted by 500+ Ohio Agencies</span>
+              </Badge>
+            </motion.div>
+            
             {/* Logo */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
@@ -406,81 +462,82 @@ export default function AuthPage() {
               <img 
                 src={fdcLogo} 
                 alt="Focused Driven Compliance" 
-                className="h-12 lg:h-16 w-auto object-contain mb-6 lg:mb-10"
+                className="h-12 lg:h-16 w-auto object-contain mb-6 lg:mb-8"
               />
             </motion.div>
             
             {/* App Name */}
-            <p className="text-sm lg:text-base font-semibold text-accent tracking-wide mb-3">
+            <motion.p 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+              className="text-lg md:text-xl font-semibold text-accent tracking-wide mb-4"
+            >
               Focused Driven Compliance Compass App™
-            </p>
+            </motion.p>
             
-            {/* Main headline */}
-            <h1 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-display font-bold text-white mb-4 lg:mb-6 leading-tight">
-              Transform Your
-              <span className="block bg-gradient-to-r from-accent via-gold-400 to-accent bg-clip-text text-transparent mt-1 lg:mt-2">
-                Compliance Game
-              </span>
-            </h1>
+            {/* Main headline - matching landing page style */}
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-primary-foreground mb-6 leading-tight"
+            >
+              Stay Audit-Ready
+              <span className="block mt-2 text-gradient-gold">Without the Guesswork</span>
+            </motion.h1>
             
-            <p className="text-white/60 text-sm lg:text-lg mb-6 lg:mb-10 leading-relaxed max-w-md">
-              <span className="text-accent font-medium">The Compliance Operating System</span> for Ohio DODD Providers. Join 500+ agencies who've eliminated audit stress.
-            </p>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35 }}
+              className="text-lg lg:text-xl text-primary-foreground/80 mb-8 leading-relaxed max-w-md"
+            >
+              <span className="text-accent font-semibold">The Compliance Operating System</span> for Ohio DODD Providers. 
+              Get your free Compliance Snapshot in just 5 minutes.
+            </motion.p>
             
-            {/* Benefits grid */}
-            <div className="grid grid-cols-2 gap-3 lg:gap-4 mb-6 lg:mb-10">
-              {benefits.map((benefit, idx) => (
-                <motion.div 
-                  key={idx}
-                  className="p-3 lg:p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 + idx * 0.1 }}
-                >
-                  <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-lg bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center mb-2 lg:mb-3">
-                    <benefit.icon className="w-4 h-4 lg:w-5 lg:h-5 text-accent" />
-                  </div>
-                  <h3 className="text-white font-semibold text-xs lg:text-sm mb-0.5 lg:mb-1">{benefit.text}</h3>
-                  <p className="text-white/50 text-[10px] lg:text-xs">{benefit.description}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Stats row */}
+            {/* Quick Stats Bar - matching landing page */}
             <motion.div 
-              className="flex items-center gap-4 lg:gap-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="grid grid-cols-3 gap-4 mb-8"
             >
               {stats.map((stat, idx) => (
-                <div key={idx} className="text-center">
-                  <div className="text-lg lg:text-2xl font-bold text-white">{stat.value}</div>
-                  <div className="text-[10px] lg:text-xs text-white/50">{stat.label}</div>
+                <div 
+                  key={idx}
+                  className="flex flex-col items-center p-3 rounded-lg bg-primary-foreground/5 border border-primary-foreground/10"
+                >
+                  <span className="text-xl lg:text-2xl font-bold text-primary-foreground">{stat.value}</span>
+                  <span className="text-xs text-primary-foreground/60">{stat.label}</span>
                 </div>
               ))}
             </motion.div>
-
-            {/* Trust badge - hide on tablet, show on desktop */}
+            
+            {/* Benefits grid - enhanced styling */}
             <motion.div 
-              className="mt-6 lg:mt-10 hidden lg:flex items-center gap-3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="grid grid-cols-2 gap-3 lg:gap-4"
             >
-              <div className="flex -space-x-2">
-                {[1,2,3,4].map((i) => (
-                  <div key={i} className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary/80 border-2 border-[#0a1628] flex items-center justify-center">
-                    <span className="text-xs text-white font-medium">{['JD', 'MK', 'AL', 'SR'][i-1]}</span>
+              {benefits.map((benefit, idx) => (
+                <motion.div 
+                  key={idx}
+                  className="p-3 lg:p-4 rounded-xl bg-primary-foreground/5 border border-primary-foreground/10 backdrop-blur-sm hover:bg-primary-foreground/10 transition-all duration-300"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 + idx * 0.1 }}
+                  whileHover={{ scale: 1.02 }}
+                >
+                  <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center mb-3">
+                    <benefit.icon className="w-5 h-5 lg:w-6 lg:h-6 text-accent" />
                   </div>
-                ))}
-              </div>
-              <div className="flex items-center gap-1">
-                {[1,2,3,4,5].map((i) => (
-                  <Star key={i} className="w-4 h-4 fill-accent text-accent" />
-                ))}
-              </div>
-              <span className="text-white/60 text-sm">Loved by agency owners</span>
+                  <h3 className="text-primary-foreground font-semibold text-sm lg:text-base mb-1">{benefit.text}</h3>
+                  <p className="text-primary-foreground/50 text-xs lg:text-sm">{benefit.description}</p>
+                </motion.div>
+              ))}
             </motion.div>
           </motion.div>
 
@@ -493,28 +550,42 @@ export default function AuthPage() {
           >
             {/* Mobile-only branding section */}
             <div className="md:hidden text-center mb-6">
+              {/* Mobile Trust Badge */}
+              <Badge 
+                variant="secondary" 
+                className="inline-flex items-center gap-2 bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground px-3 py-1.5 text-xs mb-4"
+              >
+                <div className="flex items-center gap-0.5">
+                  {[1,2,3,4,5].map((i) => (
+                    <Star key={i} className="w-2.5 h-2.5 fill-accent text-accent" />
+                  ))}
+                </div>
+                <span className="font-medium">Trusted by 500+ Agencies</span>
+              </Badge>
+              
               <img 
                 src={fdcLogo} 
                 alt="Focused Driven Compliance" 
                 className="h-12 w-auto mx-auto object-contain mb-3"
               />
-              <h2 className="text-xl font-display font-bold text-white">
-                Welcome Back
+              <h2 className="text-2xl font-display font-bold text-primary-foreground">
+                Stay Audit-Ready
               </h2>
-              <p className="text-white/60 text-sm mt-1">Sign in to continue your compliance journey</p>
+              <p className="text-accent font-semibold text-sm mt-1">Without the Guesswork</p>
+              <p className="text-primary-foreground/60 text-sm mt-2">Sign in to continue your compliance journey</p>
               
               {/* Mobile stats row */}
               <div className="flex justify-center items-center gap-6 mt-4 mb-2">
                 {stats.map((stat, idx) => (
                   <div key={idx} className="text-center">
-                    <div className="text-lg font-bold text-white">{stat.value}</div>
-                    <div className="text-[10px] text-white/50">{stat.label}</div>
+                    <div className="text-lg font-bold text-primary-foreground">{stat.value}</div>
+                    <div className="text-[10px] text-primary-foreground/50">{stat.label}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <Card className="border-white/10 bg-[#0f1f35]/90 backdrop-blur-xl shadow-2xl shadow-black/20">
+            <Card className="border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl">
               {verificationPending ? (
                 <>
                   <CardHeader className="text-center">
@@ -831,7 +902,7 @@ export default function AuthPage() {
 
       {/* Footer */}
       <footer className="relative z-10 p-4 text-center">
-        <p className="text-xs text-white/30">
+        <p className="text-xs text-primary-foreground/40">
           © {new Date().getFullYear()} Compliance Compass App • Part of the CoachLyman Family
         </p>
       </footer>
