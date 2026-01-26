@@ -658,6 +658,54 @@ export default function AuthPage() {
 
         {/* Getting Started Roadmap */}
         <GettingStartedRoadmap />
+
+        {/* Bottom CTA Buttons */}
+        <section className="py-12 bg-muted/30 border-t border-border">
+          <div className="container px-4">
+            <motion.div 
+              className="text-center mb-8"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h3 className="text-2xl font-display font-bold text-foreground mb-2">
+                Explore Before You Sign Up
+              </h3>
+              <p className="text-muted-foreground">
+                Try our free tools or see what premium features can do for you
+              </p>
+            </motion.div>
+            
+            <motion.div 
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+            >
+              <Link to="/snapshot">
+                <Button size="lg" className="gap-2 min-w-[200px]">
+                  <Play className="w-4 h-4" />
+                  Start Free Snapshot
+                </Button>
+              </Link>
+              
+              <Link to="/user-guide">
+                <Button size="lg" variant="outline" className="gap-2 min-w-[200px]">
+                  <Sparkles className="w-4 h-4" />
+                  Free Features Tour
+                </Button>
+              </Link>
+              
+              <Link to="/pricing">
+                <Button size="lg" variant="secondary" className="gap-2 min-w-[200px]">
+                  <TrendingUp className="w-4 h-4" />
+                  See Pro Features
+                </Button>
+              </Link>
+            </motion.div>
+          </div>
+        </section>
       </main>
 
       <Footer />
