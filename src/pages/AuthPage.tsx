@@ -39,7 +39,8 @@ import {
   Play, 
   Sparkles, 
   CheckCircle2,
-  Clock
+  Clock,
+  Quote
 } from "lucide-react";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
@@ -650,6 +651,26 @@ export default function AuthPage() {
                     </Tabs>
                   )}
                 </Card>
+                
+                {/* Testimonial Quote */}
+                <div className="mt-6 p-4 rounded-lg bg-primary-foreground/5 border border-primary-foreground/10 backdrop-blur-sm">
+                  <div className="flex items-start gap-3">
+                    <Quote className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm text-primary-foreground/90 italic leading-relaxed">
+                        "This platform saved us 10+ hours weekly on compliance tracking. Our last survey was citation-free!"
+                      </p>
+                      <div className="mt-2 flex items-center gap-2">
+                        <div className="flex items-center gap-0.5">
+                          {[1,2,3,4,5].map((i) => (
+                            <Star key={i} className="w-3 h-3 fill-accent text-accent" />
+                          ))}
+                        </div>
+                        <span className="text-xs text-primary-foreground/60">— Sarah M., Agency Director</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </motion.div>
 
               {/* Secondary CTA */}
