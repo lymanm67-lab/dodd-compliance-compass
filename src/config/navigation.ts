@@ -58,63 +58,63 @@ export const navCategories: NavCategory[] = [
     icon: Rocket,
   },
   {
-    // Step 1-3: Assessment → Preparation → Execution
+    // Prepare section: Alphabetically organized (after numbered items)
     label: "Prepare",
     icon: Target,
     items: [
       { href: "/snapshot", label: "1. Compliance Snapshot", icon: Camera }, // Free (2/year)
       { href: "/site-prep", label: "2. Site Prep Checklist", icon: ClipboardCheck, tier: "professional" },
       { href: "/game-plan", label: "3. 90-Day Game Plan", icon: Calendar, tier: "growth" },
-      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, tier: "agency" },
       { href: "/evaluate", label: "Idea Evaluator", icon: Lightbulb, tier: "growth" },
+      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, tier: "agency" },
       { href: "/saved-ideas", label: "Saved Ideas", icon: Lightbulb, tier: "growth" },
     ],
   },
   {
-    // Learning flow: Guide → Onboard → Train → Develop
+    // Learning flow: Alphabetically organized
     label: "Learn",
     icon: GraduationCap,
     items: [
-      { href: "/user-guide", label: "User Guide", icon: FileText }, // Free
       { href: "/demo-training", label: "App Demo/Training", icon: Download }, // Free
+      { href: "/billable-services", label: "Billable Services Guide", icon: FileCheck }, // Free
+      { href: "/resources", label: "County Boards Directory", icon: BookOpen }, // Free - High SEO value
+      { href: "/leader-clarity", label: "Leader Self-Care", icon: Heart }, // Free
+      { href: "/lifecourse", label: "LifeCourse Framework", icon: Flower2 }, // Free
+      { href: "/mindset", label: "Mindset Framework", icon: Brain }, // Free
       { href: "/onboarding", label: "Staff Onboarding", icon: UserPlus }, // Free
       { href: "/training-matrix", label: "Training Matrix", icon: GraduationCap }, // Free
+      { href: "/user-guide", label: "User Guide", icon: FileText }, // Free
       { href: "/videos", label: "Video Library", icon: PlayCircle, tier: "growth" }, // Hybrid: 3 free, full library Growth+
-      { href: "/billable-services", label: "Billable Services Guide", icon: FileCheck }, // Free
       { href: "/waiver-comparison", label: "Waiver Comparison", icon: FileText }, // Free
-      { href: "/lifecourse", label: "LifeCourse Framework", icon: Flower2 }, // Free
-      { href: "/resources", label: "County Boards Directory", icon: BookOpen }, // Free - High SEO value
-      { href: "/mindset", label: "Mindset Framework", icon: Brain }, // Free
-      { href: "/leader-clarity", label: "Leader Self-Care", icon: Heart }, // Free
     ],
   },
   {
-    // Tracking flow: Schedule → Certify → Analyze → Log
+    // Track section: Alphabetically organized
     label: "Track",
     icon: BarChart3,
     items: [
-      { href: "/dodd-forms", label: "DODD Forms & Checklists", icon: FileCheck }, // Free
-      { href: "/dodd-changes", label: "DODD Changes", icon: Bell }, // Free (basic)
-      { href: "/mui-reporting", label: "MUI Reporting Guide", icon: AlertTriangle }, // Free
-      { href: "/calendar", label: "Compliance Calendar", icon: FileCheck, tier: "growth" },
-      { href: "/certifications", label: "Certifications", icon: Award, tier: "professional" },
-      { href: "/analytics", label: "Progress Analytics", icon: BarChart3, tier: "professional" },
       { href: "/logs", label: "Activity Logs", icon: FileText, tier: "professional" },
+      { href: "/certifications", label: "Certifications", icon: Award, tier: "professional" },
+      { href: "/calendar", label: "Compliance Calendar", icon: FileCheck, tier: "growth" },
+      { href: "/dodd-changes", label: "DODD Changes", icon: Bell }, // Free (basic)
+      { href: "/dodd-forms", label: "DODD Forms & Checklists", icon: FileCheck }, // Free
+      { href: "/mui-reporting", label: "MUI Reporting Guide", icon: AlertTriangle }, // Free
+      { href: "/analytics", label: "Progress Analytics", icon: BarChart3, tier: "professional" },
     ],
   },
   {
-    // Management flow: Documents → Team → Reports → Decisions
+    // Manage section: Alphabetically organized
     label: "Manage",
     icon: FolderOpen,
     items: [
-      { href: "/documents", label: "Document Vault", icon: FolderOpen, tier: "agency" },
-      { href: "/teams", label: "Teams", icon: Users, tier: "professional" },
       { href: "/report", label: "Compliance Report", icon: FileCheck, tier: "professional" },
       { href: "/decisions", label: "Decision Log", icon: Lightbulb, tier: "agency" },
+      { href: "/documents", label: "Document Vault", icon: FolderOpen, tier: "agency" },
+      { href: "/teams", label: "Teams", icon: Users, tier: "professional" },
     ],
   },
   {
-    // New category for starting an agency
+    // Start Agency section: Alphabetically organized
     label: "Start Agency",
     icon: Building2,
     items: [

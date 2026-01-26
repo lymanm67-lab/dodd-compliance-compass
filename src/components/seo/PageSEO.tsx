@@ -4,7 +4,7 @@ import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 export const pagesSEO = {
   home: {
     title: "Ohio DODD Compliance Management Platform | Stay Audit-Ready",
-    description: "Transform compliance from a burden into your competitive advantage. Join 500+ Ohio DODD agencies using our tools to pass surveys, track staff training & stay audit-ready.",
+    description: "Transform compliance from a burden into your competitive advantage. Join 500+ Ohio DODD agencies using our tools to pass DODD audits, track staff training & stay audit-ready.",
     keywords: "Ohio DODD compliance, DD agency management, audit preparation, staff training tracker, DODD certification, compliance software Ohio",
   },
   // Paid traffic variant with conversion-focused copy

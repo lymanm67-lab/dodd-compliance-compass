@@ -42,7 +42,8 @@ import {
   Circle,
   LogOut,
   BarChart3,
-  TrendingUp
+  TrendingUp,
+  Filter
 } from "lucide-react";
 
 interface Lead {
@@ -369,7 +370,7 @@ export default function AdminPage() {
           </div>
 
           {/* Quick Links */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
             <Link to="/admin/analytics">
               <Card className="hover:border-primary/50 transition-colors cursor-pointer">
                 <CardContent className="pt-6">
@@ -410,6 +411,21 @@ export default function AdminPage() {
                     <div>
                       <p className="font-semibold">A/B Testing</p>
                       <p className="text-xs text-muted-foreground">Experiment results & stats</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/admin/funnel">
+              <Card className="hover:border-primary/50 transition-colors cursor-pointer border-accent/50">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                      <Filter className="h-5 w-5 text-accent" />
+                    </div>
+                    <div>
+                      <p className="font-semibold">Conversion Funnel</p>
+                      <p className="text-xs text-muted-foreground">Track drop-off & optimize</p>
                     </div>
                   </div>
                 </CardContent>

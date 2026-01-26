@@ -76,7 +76,7 @@ const heroVariants = {
     subheadline: "Find compliance gaps before surveyors do. Get instant insights in 5 minutes.",
   },
   benefit: {
-    headline: { line1: "Join 500+ Agencies", line2: "Who Pass Surveys" },
+    headline: { line1: "Join 500+ Agencies", line2: "Who Pass DODD Audits" },
     subheadline: "Discover your compliance score and get actionable fixes — trusted by Ohio's best.",
   },
 };

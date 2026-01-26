@@ -47,7 +47,7 @@ const heroVariants = {
     subheadline: "Find compliance gaps before surveyors do — free 5-minute check",
   },
   benefit: {
-    headline: "Join 500+ Agencies Who Pass Surveys",
+    headline: "Join 500+ Agencies Who Pass DODD Audits",
     subheadline: "Discover your compliance score and get actionable fixes instantly",
   },
 };
