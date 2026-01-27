@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -83,6 +83,7 @@ const heroVariants = {
 
 export default function AuthPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { user, signIn, signUp, signInWithGoogle, resetPassword, loading } = useAuth();
   const { isPaidTraffic, trafficSource } = useUTMParams();
   const { variant: heroVariant, trackConversion } = useABTest(EXPERIMENTS.HERO_COPY);
@@ -124,11 +125,26 @@ export default function AuthPage() {
     }
   }, []);
 
+  // Build redirect URL from search params
+  const getRedirectUrl = () => {
+    const redirect = searchParams.get("redirect");
+    const tier = searchParams.get("tier");
+    const annual = searchParams.get("annual");
+    
+    if (redirect) {
+      const params = new URLSearchParams();
+      if (tier) params.set("tier", tier);
+      if (annual) params.set("annual", annual);
+      return params.toString() ? `${redirect}?${params.toString()}` : redirect;
+    }
+    return "/";
+  };
+
   useEffect(() => {
     if (user && !loading) {
-      navigate("/");
+      navigate(getRedirectUrl());
     }
-  }, [user, loading, navigate]);
+  }, [user, loading, navigate, searchParams]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -152,7 +168,7 @@ export default function AuthPage() {
       await trackConversion("login");
 
       toast({ title: "Welcome back!", description: "You have successfully logged in." });
-      navigate("/");
+      navigate(getRedirectUrl());
     } catch (error: any) {
       toast({ title: "Login Failed", description: error.message || "Invalid email or password.", variant: "destructive" });
     } finally {
@@ -226,7 +242,7 @@ export default function AuthPage() {
       await trackConversion("signup");
 
       toast({ title: "🎉 Welcome to the Family!", description: "Your account is ready. Redirecting..." });
-      setTimeout(() => navigate("/"), 2000);
+      setTimeout(() => navigate(getRedirectUrl()), 2000);
     } catch (error: any) {
       let message = "Failed to create account.";
       if (error.message?.includes("already registered")) message = "This email is already registered.";

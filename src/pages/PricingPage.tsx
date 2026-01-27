@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PricingSection } from "@/components/PricingSection";
@@ -9,7 +11,10 @@ import { CountyBoardsComparisonTable } from "@/components/CountyBoardsComparison
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
 import { Badge } from "@/components/ui/badge";
-import { Shield } from "lucide-react";
+import { Shield, Loader2 } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
+import { toast } from "sonner";
 
 const pricingFAQs = [
   { question: "Is there a free plan?", answer: "Yes! Our Free tier includes the Compliance Snapshot assessment, basic dashboard, MUI Reporting Guide, Waiver Comparison Tool, LifeCourse Framework, and Billable Services Guide." },
@@ -20,6 +25,56 @@ const pricingFAQs = [
 ];
 
 export default function PricingPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { user } = useAuth();
+  const { createCheckout } = useSubscription();
+  const [autoCheckoutProcessing, setAutoCheckoutProcessing] = useState(false);
+
+  // Handle auto-checkout when user logs in with tier parameter
+  useEffect(() => {
+    const tier = searchParams.get("tier");
+    const annual = searchParams.get("annual") === "true";
+    
+    if (tier && user && !autoCheckoutProcessing) {
+      const tierConfig = SUBSCRIPTION_TIERS[tier as keyof typeof SUBSCRIPTION_TIERS];
+      if (tierConfig) {
+        setAutoCheckoutProcessing(true);
+        toast.info(`Starting checkout for ${tierConfig.name} plan...`);
+        
+        // Clear the URL params
+        setSearchParams({});
+        
+        // Trigger checkout
+        createCheckout(tierConfig.priceId, annual)
+          .then((url) => {
+            if (url) {
+              window.location.href = url;
+            }
+          })
+          .catch((error) => {
+            console.error("Auto-checkout error:", error);
+            toast.error("Failed to start checkout. Please try again.");
+            setAutoCheckoutProcessing(false);
+          });
+      }
+    }
+  }, [user, searchParams, createCheckout, setSearchParams, autoCheckoutProcessing]);
+
+  if (autoCheckoutProcessing) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        <main className="flex-grow flex items-center justify-center">
+          <div className="text-center">
+            <Loader2 className="h-12 w-12 animate-spin text-primary mx-auto mb-4" />
+            <p className="text-lg text-muted-foreground">Preparing your checkout...</p>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
