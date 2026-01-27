@@ -42,7 +42,10 @@ import {
   RotateCcw,
   PenSquare,
   Calculator,
-  BellRing
+  BellRing,
+  Brain,
+  Activity,
+  Flame
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -63,6 +66,9 @@ import { EmailDeliverabilityMonitor } from "@/components/admin/EmailDeliverabili
 import { RevenueForecastWidget } from "@/components/admin/RevenueForecastWidget";
 import { LeadScoreEmailTriggers } from "@/components/admin/LeadScoreEmailTriggers";
 import { AutoReminderSystem } from "@/components/admin/AutoReminderSystem";
+import { PredictiveLeadScoring } from "@/components/admin/PredictiveLeadScoring";
+import { LeadActivityTimeline } from "@/components/admin/LeadActivityTimeline";
+import { DomainWarmupTracker } from "@/components/admin/DomainWarmupTracker";
 
 interface EmailMetrics {
   totalSent: number;
@@ -431,6 +437,18 @@ export default function AdminEmailAnalyticsPage() {
               <RotateCcw className="w-3 h-3" />
               Auto-Remind
             </TabsTrigger>
+            <TabsTrigger value="predictive" className="flex items-center gap-1">
+              <Brain className="w-3 h-3" />
+              Predictive
+            </TabsTrigger>
+            <TabsTrigger value="timeline" className="flex items-center gap-1">
+              <Activity className="w-3 h-3" />
+              Timeline
+            </TabsTrigger>
+            <TabsTrigger value="warmup" className="flex items-center gap-1">
+              <Flame className="w-3 h-3" />
+              Warmup
+            </TabsTrigger>
           </TabsList>
 
           {/* Marketing Plan Overview */}
@@ -725,6 +743,21 @@ export default function AdminEmailAnalyticsPage() {
           {/* Auto-Reminder System */}
           <TabsContent value="reminders">
             <AutoReminderSystem />
+          </TabsContent>
+
+          {/* Predictive Lead Scoring */}
+          <TabsContent value="predictive">
+            <PredictiveLeadScoring />
+          </TabsContent>
+
+          {/* Lead Activity Timeline */}
+          <TabsContent value="timeline">
+            <LeadActivityTimeline />
+          </TabsContent>
+
+          {/* Domain Warmup Tracker */}
+          <TabsContent value="warmup">
+            <DomainWarmupTracker />
           </TabsContent>
         </Tabs>
       </div>

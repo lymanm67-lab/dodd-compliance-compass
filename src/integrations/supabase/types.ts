@@ -714,6 +714,60 @@ export type Database = {
         }
         Relationships: []
       }
+      domain_warmup_schedule: {
+        Row: {
+          actual_volume: number | null
+          bounce_rate: number | null
+          completed_at: string | null
+          created_at: string
+          delivery_rate: number | null
+          domain: string
+          id: string
+          notes: string | null
+          reputation_score: number | null
+          scheduled_date: string
+          spam_rate: number | null
+          status: string | null
+          target_volume: number
+          updated_at: string
+          warmup_day: number
+        }
+        Insert: {
+          actual_volume?: number | null
+          bounce_rate?: number | null
+          completed_at?: string | null
+          created_at?: string
+          delivery_rate?: number | null
+          domain: string
+          id?: string
+          notes?: string | null
+          reputation_score?: number | null
+          scheduled_date: string
+          spam_rate?: number | null
+          status?: string | null
+          target_volume: number
+          updated_at?: string
+          warmup_day?: number
+        }
+        Update: {
+          actual_volume?: number | null
+          bounce_rate?: number | null
+          completed_at?: string | null
+          created_at?: string
+          delivery_rate?: number | null
+          domain?: string
+          id?: string
+          notes?: string | null
+          reputation_score?: number | null
+          scheduled_date?: string
+          spam_rate?: number | null
+          status?: string | null
+          target_volume?: number
+          updated_at?: string
+          warmup_day?: number
+        }
+        Relationships: []
+      }
       email_bounce_log: {
         Row: {
           bounce_type: string
@@ -1083,14 +1137,56 @@ export type Database = {
         }
         Relationships: []
       }
+      lead_activity_log: {
+        Row: {
+          activity_details: Json | null
+          activity_type: string
+          campaign: string | null
+          created_at: string
+          email: string
+          id: string
+          ip_address: string | null
+          occurred_at: string
+          page_url: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          activity_details?: Json | null
+          activity_type: string
+          campaign?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          ip_address?: string | null
+          occurred_at?: string
+          page_url?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          activity_details?: Json | null
+          activity_type?: string
+          campaign?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          ip_address?: string | null
+          occurred_at?: string
+          page_url?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       lead_behavior_segments: {
         Row: {
           behavioral_followup_step: number | null
           clicks_count: number | null
+          conversion_probability: number | null
           converted_at: string | null
           created_at: string
+          days_since_first_activity: number | null
           email: string
           emails_sent: number | null
+          engagement_velocity: number | null
           first_click_at: string | null
           first_open_at: string | null
           id: string
@@ -1102,6 +1198,8 @@ export type Database = {
           next_followup_at: string | null
           opens_count: number | null
           page_visits: number | null
+          predicted_convert_date: string | null
+          predictive_score: number | null
           segment: string
           status: string | null
           updated_at: string
@@ -1109,10 +1207,13 @@ export type Database = {
         Insert: {
           behavioral_followup_step?: number | null
           clicks_count?: number | null
+          conversion_probability?: number | null
           converted_at?: string | null
           created_at?: string
+          days_since_first_activity?: number | null
           email: string
           emails_sent?: number | null
+          engagement_velocity?: number | null
           first_click_at?: string | null
           first_open_at?: string | null
           id?: string
@@ -1124,6 +1225,8 @@ export type Database = {
           next_followup_at?: string | null
           opens_count?: number | null
           page_visits?: number | null
+          predicted_convert_date?: string | null
+          predictive_score?: number | null
           segment: string
           status?: string | null
           updated_at?: string
@@ -1131,10 +1234,13 @@ export type Database = {
         Update: {
           behavioral_followup_step?: number | null
           clicks_count?: number | null
+          conversion_probability?: number | null
           converted_at?: string | null
           created_at?: string
+          days_since_first_activity?: number | null
           email?: string
           emails_sent?: number | null
+          engagement_velocity?: number | null
           first_click_at?: string | null
           first_open_at?: string | null
           id?: string
@@ -1146,6 +1252,8 @@ export type Database = {
           next_followup_at?: string | null
           opens_count?: number | null
           page_visits?: number | null
+          predicted_convert_date?: string | null
+          predictive_score?: number | null
           segment?: string
           status?: string | null
           updated_at?: string
