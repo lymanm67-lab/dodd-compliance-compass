@@ -45,7 +45,8 @@ import {
   BellRing,
   Brain,
   Activity,
-  Flame
+  Flame,
+  Video
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -69,6 +70,9 @@ import { AutoReminderSystem } from "@/components/admin/AutoReminderSystem";
 import { PredictiveLeadScoring } from "@/components/admin/PredictiveLeadScoring";
 import { LeadActivityTimeline } from "@/components/admin/LeadActivityTimeline";
 import { DomainWarmupTracker } from "@/components/admin/DomainWarmupTracker";
+import { WebinarCampaignManager } from "@/components/admin/WebinarCampaignManager";
+import { WebinarRegistrationTracker } from "@/components/admin/WebinarRegistrationTracker";
+import { WebinarFollowUpAutomation } from "@/components/admin/WebinarFollowUpAutomation";
 
 interface EmailMetrics {
   totalSent: number;
@@ -449,6 +453,18 @@ export default function AdminEmailAnalyticsPage() {
               <Flame className="w-3 h-3" />
               Warmup
             </TabsTrigger>
+            <TabsTrigger value="webinar-manage" className="flex items-center gap-1">
+              <Video className="w-3 h-3" />
+              Webinars
+            </TabsTrigger>
+            <TabsTrigger value="webinar-regs" className="flex items-center gap-1">
+              <Users className="w-3 h-3" />
+              Registrations
+            </TabsTrigger>
+            <TabsTrigger value="webinar-followup" className="flex items-center gap-1">
+              <Zap className="w-3 h-3" />
+              Webinar Automation
+            </TabsTrigger>
           </TabsList>
 
           {/* Marketing Plan Overview */}
@@ -758,6 +774,21 @@ export default function AdminEmailAnalyticsPage() {
           {/* Domain Warmup Tracker */}
           <TabsContent value="warmup">
             <DomainWarmupTracker />
+          </TabsContent>
+
+          {/* Webinar Campaign Manager */}
+          <TabsContent value="webinar-manage">
+            <WebinarCampaignManager />
+          </TabsContent>
+
+          {/* Webinar Registrations */}
+          <TabsContent value="webinar-regs">
+            <WebinarRegistrationTracker />
+          </TabsContent>
+
+          {/* Webinar Follow-Up Automation */}
+          <TabsContent value="webinar-followup">
+            <WebinarFollowUpAutomation />
           </TabsContent>
         </Tabs>
       </div>

@@ -78,6 +78,7 @@ import AdminFunnelDashboard from "./pages/AdminFunnelDashboard";
 import AdminEmailAnalyticsPage from "./pages/AdminEmailAnalyticsPage";
 import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
+import WebinarPage from "./pages/WebinarPage";
 import DODDChangesPage from "./pages/DODDChangesPage";
 import AgencyStartupPage from "./pages/AgencyStartupPage";
 import BillableServicesPage from "./pages/BillableServicesPage";
@@ -244,6 +245,7 @@ function AnimatedRoutes() {
           <Route path="/changelog" element={<ChangelogPage />} />
           <Route path="/provider-types" element={<ProviderTypesPage />} />
           <Route path="/ad-lander" element={<AdLandingPage />} />
+          <Route path="/webinar" element={<WebinarPage />} />
           <Route path="/email-preferences" element={<EmailPreferencesPage />} />
           
           {/* Legal pages */}
