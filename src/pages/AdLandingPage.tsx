@@ -356,6 +356,45 @@ export default function AdLandingPage() {
           </div>
         </section>
 
+        {/* Agency Tier CTA Section */}
+        <section className="py-16 bg-gradient-to-b from-background via-purple-500/10 to-background">
+          <div className="container px-4">
+            <motion.div 
+              className="max-w-2xl mx-auto text-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <Badge className="mb-4 bg-gradient-to-r from-purple-500 to-violet-600 text-white border-0">
+                Most Popular
+              </Badge>
+              <h2 className="text-2xl md:text-3xl font-display font-bold mb-4">
+                Ready for Full Compliance Control?
+              </h2>
+              <p className="text-muted-foreground mb-6 max-w-lg mx-auto">
+                Get the complete compliance operating system with document vault, decision logging, POC helper, and unlimited snapshots.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link to="/pricing">
+                  <Button 
+                    size="lg" 
+                    className="gap-2 bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white shadow-lg shadow-purple-500/30"
+                  >
+                    <Star className="w-5 h-5" />
+                    Get Agency Plan — $149/mo
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </Link>
+                <Link to="/pricing">
+                  <Button variant="outline" size="lg" className="gap-2 border-purple-500/50 hover:bg-purple-500/10">
+                    Compare All Plans
+                  </Button>
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
         {/* Final CTA with gradient */}
         <section className="py-16 bg-gradient-to-br from-primary via-primary to-indigo-700 text-primary-foreground relative overflow-hidden">
           {/* Decorative elements */}
@@ -403,7 +442,10 @@ export default function AdLandingPage() {
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} Focused Driven Compliance Advisors, LLC. All rights reserved.
           </p>
-          <div className="flex justify-center gap-4 mt-2">
+          <div className="flex flex-wrap justify-center gap-4 mt-2">
+            <Link to="/pricing" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+              Pricing
+            </Link>
             <Link to="/privacy" className="text-sm text-muted-foreground hover:text-accent transition-colors">
               Privacy
             </Link>
