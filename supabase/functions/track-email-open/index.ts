@@ -32,6 +32,7 @@ serve(async (req) => {
       // Log the open
       const supabase = createClient(SUPABASE_URL!, SUPABASE_SERVICE_ROLE_KEY!);
       
+      // Log the open to email_opens
       await supabase
         .from("email_opens")
         .insert({
@@ -39,6 +40,18 @@ serve(async (req) => {
           campaign,
           template,
           subject_variant: subjectVariant,
+          ip_address: ipAddress,
+          user_agent: userAgent,
+        });
+
+      // Also log to activity timeline
+      await supabase
+        .from("lead_activity_log")
+        .insert({
+          email: decodeURIComponent(email),
+          activity_type: "email_open",
+          activity_details: { campaign, template, subject_variant: subjectVariant },
+          campaign,
           ip_address: ipAddress,
           user_agent: userAgent,
         });
