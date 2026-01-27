@@ -190,7 +190,8 @@ export function PricingSection() {
   const handleSubscribe = async (tierKey: string, priceId: string) => {
     if (!user) {
       toast.info("Please sign in to subscribe");
-      navigate("/auth?redirect=/pricing");
+      // Store selected tier in URL so we can auto-checkout after login
+      navigate(`/?redirect=/pricing&tier=${tierKey}&annual=${isAnnual}`);
       return;
     }
 
