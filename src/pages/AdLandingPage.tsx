@@ -17,6 +17,7 @@ import { useUTMParams } from "@/hooks/useUTMParams";
 import { useABTest, EXPERIMENTS } from "@/hooks/useABTest";
 import { useAuth } from "@/hooks/useAuth";
 import { EmailLeadCapture } from "@/components/EmailLeadCapture";
+import { WebinarPromoCard } from "@/components/webinar/WebinarPromoCard";
 import fdcLogo from "@/assets/fdc-logo.png";
 
 const containerVariants = {
@@ -244,6 +245,20 @@ export default function AdLandingPage() {
               viewport={{ once: true }}
             >
               <EmailLeadCapture source="ad_lander_hero" />
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Webinar Promo Section */}
+        <section className="py-12 bg-gradient-to-b from-background via-purple-500/5 to-background">
+          <div className="container px-4">
+            <motion.div 
+              className="max-w-xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <WebinarPromoCard source="ad-lander" variant="full" />
             </motion.div>
           </div>
         </section>

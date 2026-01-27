@@ -1,0 +1,322 @@
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Checkbox } from "@/components/ui/checkbox";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import { 
+  Users, 
+  Search, 
+  RefreshCw, 
+  CheckCircle, 
+  PlayCircle,
+  Mail,
+  Download
+} from "lucide-react";
+import { format, formatDistanceToNow } from "date-fns";
+
+interface WebinarRegistration {
+  id: string;
+  email: string;
+  name: string | null;
+  webinar_id: string;
+  webinar_name: string;
+  registered_at: string;
+  attended: boolean;
+  attended_at: string | null;
+  watched_replay: boolean;
+  replay_watched_at: string | null;
+  source: string | null;
+  utm_source: string | null;
+  follow_up_sent: boolean;
+}
+
+export function WebinarRegistrationTracker() {
+  const [registrations, setRegistrations] = useState<WebinarRegistration[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const { toast } = useToast();
+
+  const fetchRegistrations = async () => {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from("webinar_registrations")
+      .select("*")
+      .order("registered_at", { ascending: false })
+      .limit(200);
+
+    if (error) {
+      console.error("Error fetching registrations:", error);
+    } else {
+      setRegistrations(data || []);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchRegistrations();
+  }, []);
+
+  const markAsAttended = async (ids: string[]) => {
+    const { error } = await supabase
+      .from("webinar_registrations")
+      .update({ attended: true, attended_at: new Date().toISOString() })
+      .in("id", ids);
+
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Marked as attended", description: `${ids.length} registrations updated` });
+      fetchRegistrations();
+      setSelectedIds(new Set());
+    }
+  };
+
+  const markAsReplayWatched = async (ids: string[]) => {
+    const { error } = await supabase
+      .from("webinar_registrations")
+      .update({ watched_replay: true, replay_watched_at: new Date().toISOString() })
+      .in("id", ids);
+
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Marked as watched replay", description: `${ids.length} registrations updated` });
+      fetchRegistrations();
+      setSelectedIds(new Set());
+    }
+  };
+
+  const exportNoShows = () => {
+    const noShows = registrations.filter(r => !r.attended && !r.watched_replay);
+    const csv = [
+      "Email,Name,Webinar,Registered At,Source",
+      ...noShows.map(r => 
+        `${r.email},${r.name || ""},${r.webinar_name},${r.registered_at},${r.source || ""}`
+      )
+    ].join("\n");
+
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `webinar-no-shows-${format(new Date(), "yyyy-MM-dd")}.csv`;
+    a.click();
+  };
+
+  const toggleSelect = (id: string) => {
+    const newSelected = new Set(selectedIds);
+    if (newSelected.has(id)) {
+      newSelected.delete(id);
+    } else {
+      newSelected.add(id);
+    }
+    setSelectedIds(newSelected);
+  };
+
+  const selectAll = () => {
+    if (selectedIds.size === filteredRegistrations.length) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(filteredRegistrations.map(r => r.id)));
+    }
+  };
+
+  const filteredRegistrations = searchTerm
+    ? registrations.filter(r => 
+        r.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        r.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        r.webinar_name.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+    : registrations;
+
+  const stats = {
+    total: registrations.length,
+    attended: registrations.filter(r => r.attended).length,
+    replay: registrations.filter(r => r.watched_replay).length,
+    noShow: registrations.filter(r => !r.attended && !r.watched_replay).length,
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Stats Row */}
+      <div className="grid grid-cols-4 gap-4">
+        <Card>
+          <CardContent className="pt-6">
+            <div className="text-2xl font-bold text-purple-500">{stats.total}</div>
+            <div className="text-sm text-muted-foreground">Total Registrations</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-6">
+            <div className="text-2xl font-bold text-green-500">{stats.attended}</div>
+            <div className="text-sm text-muted-foreground">Attended Live</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-6">
+            <div className="text-2xl font-bold text-blue-500">{stats.replay}</div>
+            <div className="text-sm text-muted-foreground">Watched Replay</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-6">
+            <div className="text-2xl font-bold text-orange-500">{stats.noShow}</div>
+            <div className="text-sm text-muted-foreground">No-Shows</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <Users className="h-5 w-5 text-purple-500" />
+                Webinar Registrations
+              </CardTitle>
+              <CardDescription>
+                Track and manage all webinar registrants
+              </CardDescription>
+            </div>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={exportNoShows}>
+                <Download className="h-4 w-4 mr-2" />
+                Export No-Shows
+              </Button>
+              <Button variant="outline" size="sm" onClick={fetchRegistrations}>
+                <RefreshCw className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {/* Search and Actions */}
+          <div className="flex gap-4 mb-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search by email, name, or webinar..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+            {selectedIds.size > 0 && (
+              <div className="flex gap-2">
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => markAsAttended(Array.from(selectedIds))}
+                >
+                  <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
+                  Mark Attended ({selectedIds.size})
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => markAsReplayWatched(Array.from(selectedIds))}
+                >
+                  <PlayCircle className="h-4 w-4 mr-2 text-blue-500" />
+                  Mark Replay ({selectedIds.size})
+                </Button>
+              </div>
+            )}
+          </div>
+
+          {loading ? (
+            <div className="text-center py-8 text-muted-foreground">Loading registrations...</div>
+          ) : filteredRegistrations.length === 0 ? (
+            <div className="text-center py-12 text-muted-foreground">
+              <Users className="h-12 w-12 mx-auto mb-4 opacity-30" />
+              <p>No registrations found</p>
+            </div>
+          ) : (
+            <ScrollArea className="h-[500px]">
+              <table className="w-full">
+                <thead className="sticky top-0 bg-background border-b">
+                  <tr className="text-left text-xs text-muted-foreground">
+                    <th className="p-2">
+                      <Checkbox
+                        checked={selectedIds.size === filteredRegistrations.length}
+                        onCheckedChange={selectAll}
+                      />
+                    </th>
+                    <th className="p-2">Email</th>
+                    <th className="p-2">Webinar</th>
+                    <th className="p-2">Status</th>
+                    <th className="p-2">Source</th>
+                    <th className="p-2">Registered</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  {filteredRegistrations.map((reg) => (
+                    <tr key={reg.id} className="hover:bg-muted/50">
+                      <td className="p-2">
+                        <Checkbox
+                          checked={selectedIds.has(reg.id)}
+                          onCheckedChange={() => toggleSelect(reg.id)}
+                        />
+                      </td>
+                      <td className="p-2">
+                        <div className="font-medium text-sm">{reg.email}</div>
+                        {reg.name && (
+                          <div className="text-xs text-muted-foreground">{reg.name}</div>
+                        )}
+                      </td>
+                      <td className="p-2">
+                        <div className="text-sm truncate max-w-[200px]">{reg.webinar_name}</div>
+                      </td>
+                      <td className="p-2">
+                        <div className="flex gap-1">
+                          {reg.attended && (
+                            <Badge className="text-[10px] bg-green-500/10 text-green-500 border-green-500/20">
+                              <CheckCircle className="h-3 w-3 mr-1" />
+                              Attended
+                            </Badge>
+                          )}
+                          {reg.watched_replay && (
+                            <Badge className="text-[10px] bg-blue-500/10 text-blue-500 border-blue-500/20">
+                              <PlayCircle className="h-3 w-3 mr-1" />
+                              Replay
+                            </Badge>
+                          )}
+                          {!reg.attended && !reg.watched_replay && (
+                            <Badge variant="outline" className="text-[10px] text-orange-500">
+                              Pending
+                            </Badge>
+                          )}
+                          {reg.follow_up_sent && (
+                            <Badge variant="outline" className="text-[10px]">
+                              <Mail className="h-3 w-3 mr-1" />
+                              Follow-up Sent
+                            </Badge>
+                          )}
+                        </div>
+                      </td>
+                      <td className="p-2">
+                        <div className="text-xs text-muted-foreground">
+                          {reg.source || "direct"}
+                          {reg.utm_source && ` (${reg.utm_source})`}
+                        </div>
+                      </td>
+                      <td className="p-2">
+                        <div className="text-xs text-muted-foreground">
+                          {formatDistanceToNow(new Date(reg.registered_at), { addSuffix: true })}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </ScrollArea>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

@@ -1193,6 +1193,7 @@ export type Database = {
           last_activity_at: string | null
           last_email_sent_at: string | null
           last_page_visited: string | null
+          last_webinar_at: string | null
           lead_score: number | null
           lead_source: string | null
           next_followup_at: string | null
@@ -1203,6 +1204,8 @@ export type Database = {
           segment: string
           status: string | null
           updated_at: string
+          webinar_attendances: number | null
+          webinar_registrations: number | null
         }
         Insert: {
           behavioral_followup_step?: number | null
@@ -1220,6 +1223,7 @@ export type Database = {
           last_activity_at?: string | null
           last_email_sent_at?: string | null
           last_page_visited?: string | null
+          last_webinar_at?: string | null
           lead_score?: number | null
           lead_source?: string | null
           next_followup_at?: string | null
@@ -1230,6 +1234,8 @@ export type Database = {
           segment: string
           status?: string | null
           updated_at?: string
+          webinar_attendances?: number | null
+          webinar_registrations?: number | null
         }
         Update: {
           behavioral_followup_step?: number | null
@@ -1247,6 +1253,7 @@ export type Database = {
           last_activity_at?: string | null
           last_email_sent_at?: string | null
           last_page_visited?: string | null
+          last_webinar_at?: string | null
           lead_score?: number | null
           lead_source?: string | null
           next_followup_at?: string | null
@@ -1257,6 +1264,8 @@ export type Database = {
           segment?: string
           status?: string | null
           updated_at?: string
+          webinar_attendances?: number | null
+          webinar_registrations?: number | null
         }
         Relationships: []
       }
@@ -2046,6 +2055,111 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      webinar_campaigns: {
+        Row: {
+          attendance_points: number | null
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          registration_points: number | null
+          registration_url: string
+          replay_points: number | null
+          scheduled_date: string | null
+          updated_at: string
+          webinar_id: string
+        }
+        Insert: {
+          attendance_points?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          registration_points?: number | null
+          registration_url: string
+          replay_points?: number | null
+          scheduled_date?: string | null
+          updated_at?: string
+          webinar_id: string
+        }
+        Update: {
+          attendance_points?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          registration_points?: number | null
+          registration_url?: string
+          replay_points?: number | null
+          scheduled_date?: string | null
+          updated_at?: string
+          webinar_id?: string
+        }
+        Relationships: []
+      }
+      webinar_registrations: {
+        Row: {
+          attended: boolean | null
+          attended_at: string | null
+          created_at: string
+          email: string
+          follow_up_sent: boolean | null
+          id: string
+          name: string | null
+          registered_at: string
+          replay_watched_at: string | null
+          source: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          watched_replay: boolean | null
+          webinar_id: string
+          webinar_name: string
+          webinar_url: string
+        }
+        Insert: {
+          attended?: boolean | null
+          attended_at?: string | null
+          created_at?: string
+          email: string
+          follow_up_sent?: boolean | null
+          id?: string
+          name?: string | null
+          registered_at?: string
+          replay_watched_at?: string | null
+          source?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          watched_replay?: boolean | null
+          webinar_id: string
+          webinar_name: string
+          webinar_url: string
+        }
+        Update: {
+          attended?: boolean | null
+          attended_at?: string | null
+          created_at?: string
+          email?: string
+          follow_up_sent?: boolean | null
+          id?: string
+          name?: string | null
+          registered_at?: string
+          replay_watched_at?: string | null
+          source?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          watched_replay?: boolean | null
+          webinar_id?: string
+          webinar_name?: string
+          webinar_url?: string
         }
         Relationships: []
       }
