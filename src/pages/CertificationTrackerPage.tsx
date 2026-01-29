@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { AppLayout } from "@/components/AppLayout";
 import { StaffList } from "@/components/certifications/StaffList";
 import { AddStaffDialog, StaffFormData } from "@/components/certifications/AddStaffDialog";
 import { CertificationCard } from "@/components/certifications/CertificationCard";
@@ -25,14 +24,12 @@ import { toast } from "sonner";
 import { useDemo, demoCertificationTypes, demoStaffCertifications, demoStaffMembers } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
-import { StatsGridSkeleton, ListSkeleton, TabsSkeleton } from "@/components/LoadingSkeletons";
+import { StatsGridSkeleton, TabsSkeleton } from "@/components/LoadingSkeletons";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useSubscription } from "@/hooks/useSubscription";
 import { 
-  Loader2, 
   Shield, 
-  LogOut,
   LayoutDashboard,
   Users,
   Award,
@@ -413,10 +410,9 @@ export default function CertificationTrackerPage() {
 
   if (authLoading || loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
-        <main className="flex-grow py-8 px-4">
-          <div className="container mx-auto max-w-7xl space-y-6">
+      <AppLayout>
+        <div className="py-8 px-4">
+          <div className="max-w-7xl mx-auto space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between mb-8">
               <div>
                 <div className="h-8 w-64 bg-muted animate-pulse rounded mb-2" />
@@ -426,20 +422,17 @@ export default function CertificationTrackerPage() {
             <StatsGridSkeleton count={4} />
             <TabsSkeleton tabCount={3} />
           </div>
-        </main>
-        <Footer />
-      </div>
+        </div>
+      </AppLayout>
     );
   }
 
   if (!user && !isDemoMode) return null;
 
   return (
-    <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
-      <PageSEOConfig page="certifications" />
-      <Header />
-      
-      <main className="flex-grow py-6 px-3 sm:px-4 md:px-6 w-full">
+    <AppLayout>
+      <div className={`py-6 px-3 sm:px-4 md:px-6 w-full transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
+        <PageSEOConfig page="certifications" />
         <div className="w-full max-w-7xl mx-auto">
           {/* Navigation & Tour Header */}
           <PageTourHeader routePath="/certifications" />
@@ -482,13 +475,6 @@ export default function CertificationTrackerPage() {
                 Track and manage your team&apos;s certifications
               </p>
             </div>
-            {user && (
-              <Button variant="outline" size="sm" onClick={handleSignOut} className="flex-shrink-0 self-start sm:self-auto">
-                <LogOut className="h-4 w-4 mr-1.5" />
-                <span className="hidden sm:inline">Sign Out</span>
-                <span className="sm:hidden">Out</span>
-              </Button>
-            )}
           </div>
 
           <Tabs defaultValue="dashboard" className="space-y-6 w-full">
@@ -738,9 +724,7 @@ export default function CertificationTrackerPage() {
             </TabsContent>
           </Tabs>
         </div>
-      </main>
-
-      <Footer />
+      </div>
 
       {/* Dialogs */}
       <AddStaffDialog
@@ -788,6 +772,6 @@ export default function CertificationTrackerPage() {
           id: editingCert.id,
         } : undefined}
       />
-    </div>
+    </AppLayout>
   );
 }
