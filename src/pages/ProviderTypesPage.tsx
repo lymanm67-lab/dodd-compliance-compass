@@ -594,6 +594,7 @@ import { useState } from "react";
 
 export default function ProviderTypesPage() {
   const [expandedProviders, setExpandedProviders] = useState<string[]>([]);
+  const [activeTab, setActiveTab] = useState("provider-types");
 
   const toggleAllProviders = () => {
     if (expandedProviders.length === providerTypes.length) {
@@ -601,6 +602,24 @@ export default function ProviderTypesPage() {
     } else {
       setExpandedProviders(providerTypes.map((p) => p.id));
     }
+  };
+
+  const handleProviderCardClick = (providerId: string) => {
+    // Switch to provider-types tab
+    setActiveTab("provider-types");
+    
+    // Expand the selected provider accordion
+    setExpandedProviders(prev => 
+      prev.includes(providerId) ? prev : [...prev, providerId]
+    );
+    
+    // Wait for tab switch and accordion expansion, then scroll
+    setTimeout(() => {
+      const element = document.getElementById(providerId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 100);
   };
 
   return (
@@ -648,17 +667,18 @@ export default function ProviderTypesPage() {
               "hsl(174,72%,40%)"
             ];
             return (
-              <a 
+              <button 
                 key={type.id}
-                href={`#${type.id}`}
-                className={`flex flex-col items-center p-4 rounded-xl border-2 ${colorClasses[index % 6]} hover:shadow-lg hover:scale-105 transition-all group`}
+                type="button"
+                onClick={() => handleProviderCardClick(type.id)}
+                className={`flex flex-col items-center p-4 rounded-xl border-2 ${colorClasses[index % 6]} hover:shadow-lg hover:scale-105 transition-all group cursor-pointer`}
               >
                 <type.icon 
                   className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" 
                   style={{ color: iconColors[index % 6] }} 
                 />
                 <span className="text-sm font-medium text-center">{type.name}</span>
-              </a>
+              </button>
             );
           })}
         </div>
@@ -673,7 +693,7 @@ export default function ProviderTypesPage() {
           <StartupCostCalculator />
         </div>
 
-        <Tabs defaultValue="provider-types" className="mb-12">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-12">
           <TabsList className="grid w-full grid-cols-6 max-w-4xl mx-auto">
             <TabsTrigger value="provider-types">Provider Types</TabsTrigger>
             <TabsTrigger value="youth-housing">Youth Housing</TabsTrigger>
