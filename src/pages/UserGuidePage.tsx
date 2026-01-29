@@ -65,6 +65,7 @@ interface GuideItem {
   tier?: FeatureTier;
   description: string;
   ttsScript: string;
+  videoNarration?: string;
   steps: string[];
   tips: string[];
   screenshot?: string;
@@ -112,6 +113,7 @@ const guideCategories: GuideCategory[] = [
         href: "/command-center",
         description: "Your central command center for monitoring compliance status, viewing risk levels, and accessing quick actions.",
         ttsScript: "The Dashboard is your central command center. Here you can view your overall compliance risk level at a glance, check the review countdown timer, monitor site prep and training status, and access quick action buttons to navigate to specific tools. Check your dashboard daily to stay on top of important deadlines.",
+        videoNarration: "Welcome to the FDC Compliance Hub home page. This is your central dashboard where everything begins. At the top, you'll see the navigation bar with all major sections. The main area displays your compliance status at a glance. You can quickly access the Compliance Snapshot to assess your facility, view your preparation checklists, and track training progress. Notice the quick action buttons that take you directly to the most important tools. The sidebar shows real-time updates and upcoming deadlines. Use this page as your daily starting point to stay on top of all compliance requirements.",
         screenshot: dashboardImg,
         video: homePageVideo,
         steps: [
@@ -183,6 +185,7 @@ const guideCategories: GuideCategory[] = [
         tier: "professional",
         description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
         ttsScript: "The Site Prep Checklist ensures nothing falls through the cracks before an inspection. Work through each category: Prepare, Plan, Train, Certify, and Success. Click items to cycle through statuses. Start preparations at least two weeks before any scheduled review.",
+        videoNarration: "This is the Site Prep Checklist, your comprehensive guide to inspection readiness. The page is organized into five categories: Prepare, Plan, Train, Certify, and Success. Each category contains specific action items. Watch as we click on an item, notice how the status cycles through Not Started, In Progress, and Done. The progress bar at the top shows your overall completion percentage. You can add notes to any item by clicking the notes icon. When you're ready, export the entire checklist as a PDF for your inspection binder. This tool ensures nothing falls through the cracks before a site visit.",
         screenshot: siteprepImg,
         video: sitePrepVideo,
         steps: [
@@ -205,6 +208,7 @@ const guideCategories: GuideCategory[] = [
         tier: "agency",
         description: "Create and manage Plans of Correction for audit findings with templates and tracking.",
         ttsScript: "The POC Helper assists you in creating Plans of Correction after survey findings. Use templates for common citation types, track completion dates, and document corrective actions. This ensures you respond properly and prevent repeat findings.",
+        videoNarration: "The Plan of Correction Helper guides you through creating effective responses to survey findings. Start by selecting the citation type from the dropdown menu. The system provides templates for common citation categories. Next, document your root cause analysis, explaining why the issue occurred. Then define specific corrective actions with realistic deadlines. Assign a responsible party for each action item. The progress tracker shows which items are complete and which need attention. This structured approach helps you create thorough POCs that address root causes and prevent repeat findings.",
         video: pocHelperVideo,
         steps: [
           "Select the citation type from templates",
@@ -234,6 +238,7 @@ const guideCategories: GuideCategory[] = [
         href: "/training-courses",
         description: "Watch required and recommended training videos for DODD compliance education.",
         ttsScript: "The Training section contains video courses for you and your staff. Browse by category, search for specific topics, and track completion. Complete required training first, then explore recommended content for deeper knowledge.",
+        videoNarration: "Welcome to the Training section, your hub for compliance education. The page displays training videos organized by category. Use the category tabs at the top to filter content, or use the search bar to find specific topics. Each video card shows the title, duration, and a brief description. Click any video to start watching. Featured videos appear at the top, these are recommended for all staff. Track your progress with the completion indicators. Complete required training first, then explore additional content to deepen your compliance knowledge.",
         screenshot: trainingImg,
         video: trainingVideo,
         steps: [
@@ -255,6 +260,7 @@ const guideCategories: GuideCategory[] = [
         href: "/dd-services",
         description: "Reference guide for Developmental Disabilities services, waivers, and eligibility.",
         ttsScript: "The DD Services section explains the various waiver types, eligibility requirements, and service definitions. Use this as a quick reference when you need to understand what services are available and how they're structured.",
+        videoNarration: "This is the DD Services reference guide, your comprehensive resource for understanding developmental disabilities waivers and services in Ohio. The page organizes information by waiver type: Individual Options, Level One, SELF, and Transitions. Click on any waiver to see its service definitions, eligibility requirements, and key features. The comparison table helps you understand the differences between waivers. Use this section before ISP meetings to refresh your knowledge, or share it with new staff during orientation. Links to official DODD resources are included for detailed information.",
         video: ddServicesVideo,
         steps: [
           "Browse waiver type overviews",
@@ -343,6 +349,7 @@ const guideCategories: GuideCategory[] = [
         href: "/dodd-resources",
         description: "Stay updated on DODD rule changes, guidance documents, and regulatory updates.",
         ttsScript: "The DODD Resources section keeps you informed about regulatory changes. Browse recent rule updates, download official guidance documents, and subscribe to alerts for areas that affect your operation.",
+        videoNarration: "The DODD Resources page keeps you informed about regulatory changes and updates. Recent rule changes appear at the top with impact levels indicated by color coding: red for high impact, yellow for moderate, and blue for informational. Click any update to read the full details and action items. Use the filter options to focus on specific areas that affect your operation. You can download official guidance documents directly from this page. Subscribe to alerts to receive notifications when new updates are posted. Check this section weekly to stay ahead of compliance requirements.",
         video: doddResourcesVideo,
         steps: [
           "Browse recent rule changes",
@@ -363,6 +370,7 @@ const guideCategories: GuideCategory[] = [
         href: "/mui-reporting",
         description: "Reference guide for Major Unusual Incident reporting requirements and procedures.",
         ttsScript: "The MUI Guide explains Major Unusual Incident reporting requirements. Learn what qualifies as an MUI, understand reporting timelines, and follow proper documentation procedures. Timely and accurate reporting is critical for compliance.",
+        videoNarration: "This is the MUI Reporting Guide, an essential reference for Major Unusual Incident requirements. The page covers all MUI categories with clear definitions: abuse, neglect, exploitation, and other reportable incidents. Each category explains what qualifies and what doesn't. The timeline section is critical, remember the 4-hour notification rule for immediate reporting. Documentation requirements are listed step by step. You'll also find links to official reporting forms and guidance on investigation procedures. Train all staff on these categories and keep this guide accessible for quick reference during incidents.",
         video: muiGuideVideo,
         steps: [
           "Review MUI category definitions",
@@ -1256,24 +1264,59 @@ export default function UserGuidePage() {
                 {/* Video */}
                 {currentItem?.video && (
                   <Card className="mb-6 overflow-hidden">
-                    <div className="relative group">
-                      <video 
-                        src={currentItem.video} 
-                        controls
-                        className="w-full rounded-lg border"
-                        poster={currentItem.screenshot}
-                      >
-                        Your browser does not support the video tag.
-                      </video>
-                      <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button asChild variant="secondary" size="sm">
-                          <Link to={currentItem.href}>
-                            <ExternalLink className="h-4 w-4 mr-2" />
-                            Try It Now
-                          </Link>
-                        </Button>
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-base flex items-center gap-2">
+                          <Play className="h-4 w-4 text-primary" />
+                          Video Walkthrough
+                        </CardTitle>
+                        {currentItem.videoNarration && (
+                          <Button
+                            onClick={() => speakText(currentItem.videoNarration!, `video-${currentItem.id}`)}
+                            variant="outline"
+                            size="sm"
+                            className="gap-2"
+                          >
+                            {isSpeaking && currentSpeakingId === `video-${currentItem.id}` ? (
+                              <>
+                                <VolumeX className="h-4 w-4" />
+                                Stop Narration
+                              </>
+                            ) : (
+                              <>
+                                <Volume2 className="h-4 w-4" />
+                                Listen to Narration
+                              </>
+                            )}
+                          </Button>
+                        )}
                       </div>
-                    </div>
+                      {currentItem.videoNarration && (
+                        <p className="text-xs text-muted-foreground mt-1">
+                          Click "Listen to Narration" for an audio explanation of what's shown in the video
+                        </p>
+                      )}
+                    </CardHeader>
+                    <CardContent className="pt-0">
+                      <div className="relative group">
+                        <video 
+                          src={currentItem.video} 
+                          controls
+                          className="w-full rounded-lg border"
+                          poster={currentItem.screenshot}
+                        >
+                          Your browser does not support the video tag.
+                        </video>
+                        <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <Button asChild variant="secondary" size="sm">
+                            <Link to={currentItem.href}>
+                              <ExternalLink className="h-4 w-4 mr-2" />
+                              Try It Now
+                            </Link>
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
                   </Card>
                 )}
 
