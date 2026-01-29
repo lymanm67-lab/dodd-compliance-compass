@@ -6,25 +6,22 @@ import {
   FolderOpen,
   ClipboardCheck,
   Camera,
-  Lightbulb,
   AlertCircle,
   PlayCircle,
   BookOpen,
   UserPlus,
-  Brain,
   Award,
   FileText,
   Users,
   FileCheck,
-  Heart,
   Calendar,
   Rocket,
   Building2,
   Bell,
   Home,
   AlertTriangle,
-  Flower2,
   Compass,
+  Heart,
   type LucideIcon,
 } from "lucide-react";
 
@@ -44,6 +41,8 @@ export interface NavCategory {
   items?: NavItem[];
 }
 
+// Streamlined navigation - aggressive consolidation for clarity
+// Journey: Get Started → Learn → Prepare → Track → Manage
 export const navCategories: NavCategory[] = [
   {
     label: "Home",
@@ -56,13 +55,16 @@ export const navCategories: NavCategory[] = [
     icon: Compass,
   },
   {
+    label: "Get Started",
+    href: "/snapshot",
+    icon: Camera,
+  },
+  {
     label: "Prepare",
     icon: Target,
     items: [
-      { href: "/snapshot", label: "Snapshot", icon: Camera },
       { href: "/game-plan", label: "Game Plan", icon: Calendar, tier: "growth" },
       { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, tier: "professional" },
-      { href: "/evaluate", label: "Evaluator", icon: Lightbulb, tier: "growth" },
       { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, tier: "agency" },
     ],
   },
@@ -70,13 +72,9 @@ export const navCategories: NavCategory[] = [
     label: "Learn",
     icon: GraduationCap,
     items: [
-      { href: "/training-courses", label: "Courses", icon: GraduationCap },
-      { href: "/training-matrix", label: "Matrix", icon: FileCheck },
-      { href: "/videos", label: "Videos", icon: PlayCircle, tier: "growth" },
-      { href: "/waiver-comparison", label: "Waivers", icon: FileText },
-      { href: "/billable-services", label: "Billables", icon: FileCheck },
-      { href: "/lifecourse", label: "LifeCourse", icon: Flower2 },
-      { href: "/resources", label: "Counties", icon: BookOpen },
+      { href: "/training-courses", label: "Training", icon: GraduationCap },
+      { href: "/dd-services", label: "DD Services", icon: BookOpen },
+      { href: "/resources", label: "County Boards", icon: Building2 },
     ],
   },
   {
@@ -84,12 +82,10 @@ export const navCategories: NavCategory[] = [
     icon: BarChart3,
     items: [
       { href: "/achievements", label: "Achievements", icon: Award },
-      { href: "/certifications", label: "Certs", icon: Award, tier: "professional" },
       { href: "/calendar", label: "Calendar", icon: Calendar, tier: "growth" },
-      { href: "/dodd-changes", label: "Updates", icon: Bell },
-      { href: "/dodd-forms", label: "Forms", icon: FileCheck },
-      { href: "/mui-reporting", label: "MUI", icon: AlertTriangle },
-      { href: "/analytics", label: "Analytics", icon: BarChart3, tier: "professional" },
+      { href: "/dodd-resources", label: "DODD Resources", icon: Bell },
+      { href: "/mui-reporting", label: "MUI Guide", icon: AlertTriangle },
+      { href: "/certifications", label: "Certifications", icon: FileCheck, tier: "professional" },
     ],
   },
   {
@@ -99,18 +95,15 @@ export const navCategories: NavCategory[] = [
       { href: "/documents", label: "Documents", icon: FolderOpen, tier: "agency" },
       { href: "/teams", label: "Teams", icon: Users, tier: "professional" },
       { href: "/onboarding", label: "Onboarding", icon: UserPlus },
-      { href: "/decisions", label: "Decisions", icon: Lightbulb, tier: "agency" },
-      { href: "/logs", label: "Logs", icon: FileText, tier: "professional" },
+      { href: "/activity-log", label: "Activity Log", icon: FileText, tier: "professional" },
     ],
   },
   {
     label: "New Agency",
-    icon: Building2,
+    icon: Rocket,
     items: [
-      { href: "/start-agency", label: "Startup", icon: Rocket },
-      { href: "/provider-types", label: "Providers", icon: Building2 },
-      { href: "/mindset", label: "Mindset", icon: Brain },
-      { href: "/leader-clarity", label: "Self-Care", icon: Heart },
+      { href: "/start-agency", label: "Startup Guide", icon: Rocket },
+      { href: "/leadership", label: "Leadership", icon: Heart },
     ],
   },
   {
