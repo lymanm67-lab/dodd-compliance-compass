@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { 
   FileText, 
@@ -25,20 +26,19 @@ import {
   FileBarChart,
   Target,
   ArrowRight,
-  ChevronDown,
-  ChevronUp,
+  ArrowLeft,
   ExternalLink,
   Map,
   Play,
-  Video,
   Sparkles,
-  Zap,
-  MapPin,
-  Presentation
+  Presentation,
+  ChevronRight,
+  Check
 } from "lucide-react";
 import { toast } from "sonner";
 import { DemoQuickTour } from "@/components/DemoQuickTour";
 import { useDemo } from "@/contexts/DemoContext";
+import { cn } from "@/lib/utils";
 
 // Import color screenshots
 import dashboardColorImg from "@/assets/guide/dashboard-color.png";
@@ -52,42 +52,19 @@ import calendarColorImg from "@/assets/guide/calendar-color.png";
 import { downloadPresentation, openPresentation, type SlideContent } from "@/lib/pptxExportUtils";
 
 // Animation variants
-const containerVariants = {
-  hidden: { opacity: 0 },
+const contentVariants = {
+  hidden: { opacity: 0, x: 20 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
+    x: 0,
+    transition: { type: "spring" as const, stiffness: 100, damping: 15 }
   }
 };
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "spring" as const,
-      stiffness: 100,
-      damping: 15
-    }
-  }
-};
-
-// Color themes for sections
-const sectionColors = [
-  { bg: "from-blue-500/20 to-blue-600/10", border: "border-blue-500/30", icon: "bg-blue-500", badge: "bg-blue-500/20 text-blue-400" },
-  { bg: "from-emerald-500/20 to-emerald-600/10", border: "border-emerald-500/30", icon: "bg-emerald-500", badge: "bg-emerald-500/20 text-emerald-400" },
-  { bg: "from-purple-500/20 to-purple-600/10", border: "border-purple-500/30", icon: "bg-purple-500", badge: "bg-purple-500/20 text-purple-400" },
-  { bg: "from-amber-500/20 to-amber-600/10", border: "border-amber-500/30", icon: "bg-amber-500", badge: "bg-amber-500/20 text-amber-400" },
-  { bg: "from-rose-500/20 to-rose-600/10", border: "border-rose-500/30", icon: "bg-rose-500", badge: "bg-rose-500/20 text-rose-400" },
-  { bg: "from-cyan-500/20 to-cyan-600/10", border: "border-cyan-500/30", icon: "bg-cyan-500", badge: "bg-cyan-500/20 text-cyan-400" },
-];
 
 interface GuideSection {
   id: string;
   title: string;
+  shortTitle: string;
   description: string;
   icon: React.ReactNode;
   image: string;
@@ -96,18 +73,21 @@ interface GuideSection {
   videoTitle?: string;
   steps: string[];
   tips: string[];
+  workflow: string;
 }
 
 const guideSections: GuideSection[] = [
   {
     id: "dashboard",
     title: "Command Dashboard",
+    shortTitle: "Dashboard",
     description: "Your central hub for monitoring compliance status, upcoming deadlines, and quick access to all tools.",
-    icon: <LayoutDashboard className="h-6 w-6" />,
+    icon: <LayoutDashboard className="h-5 w-5" />,
     image: dashboardColorImg,
     link: "/dashboard",
     videoId: "LZ4v_iL-MT8",
     videoTitle: "DODD Compliance Made Easy - Platform Overview",
+    workflow: "Monitor & Review",
     steps: [
       "View your overall compliance risk level at a glance",
       "Check the Review Countdown timer for upcoming inspections",
@@ -124,12 +104,14 @@ const guideSections: GuideSection[] = [
   {
     id: "snapshot",
     title: "Compliance Snapshot Assessment",
+    shortTitle: "Snapshot",
     description: "A comprehensive self-assessment tool that evaluates your facility across 5 key compliance domains using our SCALE methodology.",
-    icon: <ClipboardCheck className="h-6 w-6" />,
+    icon: <ClipboardCheck className="h-5 w-5" />,
     image: snapshotColorImg,
     link: "/snapshot",
     videoId: "MTep43ZIr4A",
     videoTitle: "Avoid 5 Costly Errors - Compliance Assessment Guide",
+    workflow: "Assess & Plan",
     steps: [
       "Click 'Start Free Snapshot' to begin your assessment",
       "Answer questions for each SCALE domain (Structure, Compliance, Accountability, Leadership, Excellence)",
@@ -147,12 +129,14 @@ const guideSections: GuideSection[] = [
   {
     id: "siteprep",
     title: "Site Prep Checklist",
+    shortTitle: "Site Prep",
     description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
-    icon: <CheckSquare className="h-6 w-6" />,
+    icon: <CheckSquare className="h-5 w-5" />,
     image: siteprepColorImg,
     link: "/site-prep",
     videoId: "L8UzD6vmgpY",
     videoTitle: "The Surprising Truth About Recordkeeping",
+    workflow: "Prepare & Execute",
     steps: [
       "Review each category (Prepare, Plan, Train, Certify, Success)",
       "Click on items to cycle through statuses",
@@ -169,12 +153,14 @@ const guideSections: GuideSection[] = [
   {
     id: "training",
     title: "Training Video Library",
+    shortTitle: "Training",
     description: "Watch required and recommended training videos for DODD compliance.",
-    icon: <GraduationCap className="h-6 w-6" />,
+    icon: <GraduationCap className="h-5 w-5" />,
     image: trainingColorImg,
     link: "/videos",
     videoId: "EMdua1YGqxw",
     videoTitle: "Unlock the Secrets of DODD Service Planning",
+    workflow: "Learn & Develop",
     steps: [
       "Browse videos by category using filter tabs",
       "Search for specific training topics",
@@ -191,12 +177,14 @@ const guideSections: GuideSection[] = [
   {
     id: "certifications",
     title: "Certification Tracker",
+    shortTitle: "Certifications",
     description: "Manage staff certifications, track expiration dates, and ensure continuous compliance.",
-    icon: <Award className="h-6 w-6" />,
+    icon: <Award className="h-5 w-5" />,
     image: certificationColorImg,
     link: "/certifications",
     videoId: "L9rRrv-Whog",
     videoTitle: "Breaking Down DODD Personnel & Policy Rules",
+    workflow: "Track & Maintain",
     steps: [
       "Sign in to access your certification dashboard",
       "Add staff members to the system",
@@ -213,12 +201,14 @@ const guideSections: GuideSection[] = [
   {
     id: "calendar",
     title: "Compliance Calendar",
+    shortTitle: "Calendar",
     description: "Track deadlines, certifications, reviews, and I WILL commitments all in one place.",
-    icon: <Calendar className="h-6 w-6" />,
+    icon: <Calendar className="h-5 w-5" />,
     image: calendarColorImg,
     link: "/calendar",
     videoId: "Aem61nyWcJc",
     videoTitle: "Discover the Hidden Loopholes in DODD Personal Funds",
+    workflow: "Schedule & Track",
     steps: [
       "View urgent deadlines at the top",
       "Browse upcoming events sorted by date",
@@ -234,62 +224,43 @@ const guideSections: GuideSection[] = [
   }
 ];
 
-const additionalFeatures = [
-  {
-    title: "Document Vault",
-    icon: <FileText className="h-5 w-5" />,
-    description: "Securely store and organize compliance documents with expiration tracking.",
-    link: "/document-vault"
-  },
-  {
-    title: "POC Helper",
-    icon: <Target className="h-5 w-5" />,
-    description: "Create Plans of Correction with guided templates and best practices.",
-    link: "/poc-helper"
-  },
-  {
-    title: "Staff Management",
-    icon: <Users className="h-5 w-5" />,
-    description: "Manage staff records, roles, and compliance responsibilities.",
-    link: "/staff-onboarding"
-  },
-  {
-    title: "Progress Analytics",
-    icon: <FileBarChart className="h-5 w-5" />,
-    description: "Track compliance improvements over time with detailed reports.",
-    link: "/progress-analytics"
-  },
-  {
-    title: "Mindset Journal",
-    icon: <BookOpen className="h-5 w-5" />,
-    description: "Leadership development tool for continuous improvement mindset.",
-    link: "/mindset-journal"
-  }
-];
-
 export default function UserGuidePage() {
-  const [expandedSections, setExpandedSections] = useState<string[]>([]);
-  const [showExportOptions, setShowExportOptions] = useState(false);
-  const [showQuickNav, setShowQuickNav] = useState(true);
+  const [activeSection, setActiveSection] = useState(guideSections[0].id);
+  const [completedSections, setCompletedSections] = useState<string[]>([]);
   const [showQuickTour, setShowQuickTour] = useState(false);
   const { isDemoMode, enableDemoMode } = useDemo();
 
-  const toggleSection = (id: string) => {
-    setExpandedSections(prev => 
-      prev.includes(id) 
-        ? prev.filter(s => s !== id) 
-        : [...prev, id]
-    );
-  };
-
-  const expandAll = () => setExpandedSections(guideSections.map(s => s.id));
-  const collapseAll = () => setExpandedSections([]);
+  const currentSection = guideSections.find(s => s.id === activeSection) || guideSections[0];
+  const currentIndex = guideSections.findIndex(s => s.id === activeSection);
 
   const handleStartDemoTour = () => {
     if (!isDemoMode) {
       enableDemoMode();
     }
     setShowQuickTour(true);
+  };
+
+  const markComplete = () => {
+    if (!completedSections.includes(activeSection)) {
+      setCompletedSections(prev => [...prev, activeSection]);
+      toast.success(`${currentSection.shortTitle} marked complete!`);
+    }
+    // Auto-advance to next section
+    if (currentIndex < guideSections.length - 1) {
+      setActiveSection(guideSections[currentIndex + 1].id);
+    }
+  };
+
+  const goToPrevious = () => {
+    if (currentIndex > 0) {
+      setActiveSection(guideSections[currentIndex - 1].id);
+    }
+  };
+
+  const goToNext = () => {
+    if (currentIndex < guideSections.length - 1) {
+      setActiveSection(guideSections[currentIndex + 1].id);
+    }
   };
 
   const generatePDFContent = () => {
@@ -391,9 +362,6 @@ export default function UserGuidePage() {
             color: #1e3a5f;
             font-size: 18px;
             margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
           }
           .steps-list, .tips-list {
             list-style: none;
@@ -436,76 +404,8 @@ export default function UserGuidePage() {
             content: "💡 ";
           }
           
-          .additional-features {
-            padding: 40px 60px;
-            page-break-after: always;
-          }
-          .additional-features h2 {
-            color: #1e3a5f;
-            font-size: 28px;
-            margin-bottom: 30px;
-            border-bottom: 3px solid #1e3a5f;
-            padding-bottom: 10px;
-          }
-          .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-          }
-          .feature-card {
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 8px;
-            border: 1px solid #e9ecef;
-          }
-          .feature-card h4 {
-            color: #1e3a5f;
-            margin-bottom: 8px;
-          }
-          .feature-card p {
-            color: #666;
-            font-size: 14px;
-          }
-          
-          .contact-page {
-            padding: 60px;
-            text-align: center;
-          }
-          .contact-page h2 {
-            color: #1e3a5f;
-            font-size: 28px;
-            margin-bottom: 20px;
-          }
-          .contact-box {
-            max-width: 500px;
-            margin: 30px auto;
-            padding: 30px;
-            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
-            color: white;
-            border-radius: 12px;
-          }
-          .contact-box h3 { font-size: 22px; margin-bottom: 15px; }
-          .contact-box p { opacity: 0.9; margin-bottom: 20px; }
-          .contact-box a {
-            display: inline-block;
-            padding: 12px 30px;
-            background: white;
-            color: #1e3a5f;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
-          }
-          
-          .footer {
-            text-align: center;
-            padding: 20px;
-            color: #666;
-            font-size: 12px;
-            border-top: 1px solid #ddd;
-          }
-          
           @media print {
-            .section, .toc-page, .additional-features, .contact-page {
+            .section, .toc-page {
               page-break-after: always;
             }
             .cover-page {
@@ -516,14 +416,12 @@ export default function UserGuidePage() {
         </style>
       </head>
       <body>
-        <!-- Cover Page -->
         <div class="cover-page">
           <h1>📋 FDC Compliance Hub</h1>
           <h2>Complete User Guide</h2>
-          <p class="version">Version 1.0 | ${new Date().toLocaleDateString()}</p>
+          <p class="version">Version 2.0 | ${new Date().toLocaleDateString()}</p>
         </div>
         
-        <!-- Table of Contents -->
         <div class="toc-page">
           <h2>📑 Table of Contents</h2>
           ${guideSections.map((section, index) => `
@@ -532,17 +430,8 @@ export default function UserGuidePage() {
               <span>Page ${index + 3}</span>
             </div>
           `).join('')}
-          <div class="toc-item">
-            <span>${guideSections.length + 1}. Additional Features</span>
-            <span>Page ${guideSections.length + 3}</span>
-          </div>
-          <div class="toc-item">
-            <span>${guideSections.length + 2}. Get Support</span>
-            <span>Page ${guideSections.length + 4}</span>
-          </div>
         </div>
         
-        <!-- Feature Sections -->
         ${guideSections.map((section, index) => `
           <div class="section">
             <div class="section-header">
@@ -561,43 +450,13 @@ export default function UserGuidePage() {
             </div>
             
             <div class="tips-section">
-              <h3>Pro Tips</h3>
+              <h3>💡 Pro Tips</h3>
               <ul class="tips-list">
                 ${section.tips.map(tip => `<li>${tip}</li>`).join('')}
               </ul>
             </div>
           </div>
         `).join('')}
-        
-        <!-- Additional Features -->
-        <div class="additional-features">
-          <h2>🔧 Additional Features</h2>
-          <div class="feature-grid">
-            ${additionalFeatures.map(feature => `
-              <div class="feature-card">
-                <h4>${feature.title}</h4>
-                <p>${feature.description}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        
-        <!-- Contact Page -->
-        <div class="contact-page">
-          <h2>Need Help?</h2>
-          <p>Our compliance experts are here to help you succeed.</p>
-          
-          <div class="contact-box">
-            <h3>🎯 Free Consultation</h3>
-            <p>Get personalized guidance from our team of compliance specialists.</p>
-            <a href="mailto:support@fdccompliance.com">Schedule a Call</a>
-          </div>
-          
-          <div class="footer">
-            <p>© ${new Date().getFullYear()} FDC Compliance Hub. All rights reserved.</p>
-            <p>This guide is for reference purposes. Always consult with regulatory experts for specific compliance requirements.</p>
-          </div>
-        </div>
       </body>
       </html>
     `;
@@ -607,25 +466,11 @@ export default function UserGuidePage() {
     const content = generatePDFContent();
     openPrintableContent(content, {
       title: "FDC User Guide",
-      onError: (error) => {
-        toast.error(error);
-      }
+      onError: (error) => toast.error(error)
     });
     toast.success("User guide opened");
   };
 
-  const handlePrintPDF = () => {
-    const content = generatePDFContent();
-    openPrintableContent(content, {
-      title: "FDC User Guide",
-      onError: (error) => {
-        toast.error(error);
-      }
-    });
-    toast.success("Print dialog opened");
-  };
-
-  // PowerPoint/Presentation handlers
   const handleViewPresentation = async () => {
     const slides: SlideContent[] = guideSections.map(section => ({
       title: section.title,
@@ -668,365 +513,337 @@ export default function UserGuidePage() {
     { question: "How does the Site Prep Checklist work?", answer: "The Site Prep Checklist guides you through preparing for regulatory inspections. Click items to mark them complete and track your overall progress." },
   ];
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      // Also expand the section
-      if (!expandedSections.includes(sectionId)) {
-        setExpandedSections(prev => [...prev, sectionId]);
-      }
-    }
-  };
+  const progress = Math.round((completedSections.length / guideSections.length) * 100);
 
   return (
     <Layout>
       <PageSEOConfig page="userGuide" />
       <FAQSchema faqs={userGuideFAQs} />
-      <div className="container max-w-6xl mx-auto py-8 px-4">
-        {/* Simplified Header */}
-        <div className="text-center mb-6">
-          <h1 className="text-3xl md:text-4xl font-bold mb-3">
-            User Guide
-          </h1>
-          <p className="text-muted-foreground max-w-xl mx-auto">
-            Step-by-step guidance for all features. Click any section to learn more.
-          </p>
-        </div>
+      
+      {showQuickTour && (
+        <DemoQuickTour onClose={() => setShowQuickTour(false)} />
+      )}
 
-        {/* Collapsible Quick Navigation */}
-        <Card className="mb-6 border-primary/20 bg-primary/5">
-          <CardHeader className="py-3 pb-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-primary" />
-                <CardTitle className="text-sm font-medium">Quick Navigation</CardTitle>
-              </div>
-              <Button 
-                variant="ghost" 
-                size="sm"
-                onClick={() => setShowQuickNav(!showQuickNav)}
-                className="gap-1 h-7 px-2"
-              >
-                {showQuickNav ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                {showQuickNav ? "Hide" : "Show"}
-              </Button>
+      <div className="flex h-[calc(100vh-4rem)]">
+        {/* Sidebar Navigation */}
+        <aside className="w-64 border-r bg-muted/30 flex flex-col shrink-0 hidden md:flex">
+          {/* Header */}
+          <div className="p-4 border-b">
+            <div className="flex items-center gap-2 mb-3">
+              <BookOpen className="h-5 w-5 text-primary" />
+              <h2 className="font-semibold">User Guide</h2>
             </div>
-          </CardHeader>
-          {showQuickNav && (
-            <CardContent className="pt-0 pb-3">
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                {guideSections.map((section, index) => {
-                  const colorTheme = sectionColors[index % sectionColors.length];
-                  return (
-                    <Button
-                      key={section.id}
-                      variant="outline"
-                      size="sm"
-                      onClick={() => scrollToSection(section.id)}
-                      className={`gap-1.5 text-xs h-8 px-3 shrink-0 hover:scale-105 transition-transform ${colorTheme.border}`}
-                    >
-                      <span className={`w-5 h-5 rounded flex items-center justify-center ${colorTheme.icon} text-white text-[10px] font-medium`}>
-                        {index + 1}
-                      </span>
-                      {section.title.replace(' Assessment', '').replace(' Checklist', '').replace(' Tracker', '')}
-                    </Button>
-                  );
-                })}
+            
+            {/* Progress Bar */}
+            <div className="space-y-1">
+              <div className="flex justify-between text-xs text-muted-foreground">
+                <span>Progress</span>
+                <span>{progress}%</span>
               </div>
-            </CardContent>
-          )}
-        </Card>
-
-        {/* Compact Demo Tour CTA */}
-        <Card className="mb-6 border border-primary/30 bg-primary/5">
-          <CardContent className="py-4">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-primary-foreground shrink-0">
-                  <Sparkles className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-semibold">New Here? Try the Interactive Demo</h3>
-                  <p className="text-sm text-muted-foreground">Explore features with sample data in ~5 minutes</p>
-                </div>
+              <div className="h-2 bg-muted rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-primary transition-all duration-300"
+                  style={{ width: `${progress}%` }}
+                />
               </div>
-              <Button onClick={handleStartDemoTour} size="sm" className="gap-1">
-                <Map className="h-4 w-4" />
-                Start Guided Tour
-              </Button>
             </div>
-          </CardContent>
-        </Card>
-
-        {/* Collapsible Export & Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div className="flex gap-2">
-            <Button variant="ghost" size="sm" onClick={expandAll}>
-              Expand All
-            </Button>
-            <Button variant="ghost" size="sm" onClick={collapseAll}>
-              Collapse All
-            </Button>
           </div>
-          <Button 
-            variant="outline" 
-            size="sm" 
-            onClick={() => setShowExportOptions(!showExportOptions)}
-            className="gap-1"
-          >
-            <Download className="h-4 w-4" />
-            Export Options
-            <ChevronDown className={`h-4 w-4 transition-transform ${showExportOptions ? 'rotate-180' : ''}`} />
-          </Button>
-        </div>
-        
-        {showExportOptions && (
-          <Card className="mb-4 animate-fade-in">
-            <CardContent className="py-4">
-              <div className="grid sm:grid-cols-2 gap-4">
-                {/* PDF Export Options */}
-                <div className="space-y-2">
-                  <h4 className="text-sm font-medium flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-primary" />
-                    PDF Export
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    <Button onClick={handleViewPDF} variant="outline" size="sm">
-                      <Eye className="h-4 w-4 mr-1" />
-                      View
-                    </Button>
-                    <Button onClick={handlePrintPDF} variant="outline" size="sm">
-                      <Printer className="h-4 w-4 mr-1" />
-                      Print
-                    </Button>
-                    <Button onClick={handlePrintPDF} size="sm">
-                      <Download className="h-4 w-4 mr-1" />
-                      Save PDF
-                    </Button>
-                  </div>
-                </div>
+
+          {/* Navigation Items */}
+          <ScrollArea className="flex-1 p-2">
+            <nav className="space-y-1">
+              {guideSections.map((section, index) => {
+                const isActive = section.id === activeSection;
+                const isComplete = completedSections.includes(section.id);
                 
-                {/* Presentation Export Options */}
-                <div className="space-y-2">
-                  <h4 className="text-sm font-medium flex items-center gap-2">
-                    <Presentation className="h-4 w-4 text-primary" />
-                    Presentation (Slides)
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    <Button onClick={handleViewPresentation} variant="outline" size="sm">
-                      <Eye className="h-4 w-4 mr-1" />
-                      View
+                return (
+                  <button
+                    key={section.id}
+                    onClick={() => setActiveSection(section.id)}
+                    className={cn(
+                      "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all",
+                      isActive 
+                        ? "bg-primary text-primary-foreground shadow-sm" 
+                        : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    <div className={cn(
+                      "flex items-center justify-center w-7 h-7 rounded-md text-sm font-medium shrink-0",
+                      isActive 
+                        ? "bg-primary-foreground/20" 
+                        : isComplete 
+                          ? "bg-accent/20 text-accent-foreground" 
+                          : "bg-muted"
+                    )}>
+                      {isComplete ? <Check className="h-4 w-4" /> : index + 1}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className={cn(
+                        "text-sm font-medium truncate",
+                        isActive && "text-primary-foreground"
+                      )}>
+                        {section.shortTitle}
+                      </div>
+                      <div className={cn(
+                        "text-xs truncate",
+                        isActive ? "text-primary-foreground/70" : "text-muted-foreground"
+                      )}>
+                        {section.workflow}
+                      </div>
+                    </div>
+                    {isActive && <ChevronRight className="h-4 w-4 shrink-0" />}
+                  </button>
+                );
+              })}
+            </nav>
+          </ScrollArea>
+
+          {/* Quick Actions */}
+          <div className="p-3 border-t space-y-2">
+            <Button 
+              onClick={handleStartDemoTour} 
+              variant="outline" 
+              size="sm" 
+              className="w-full gap-2"
+            >
+              <Map className="h-4 w-4" />
+              Start Demo Tour
+            </Button>
+            <div className="flex gap-2">
+              <Button onClick={handleViewPDF} variant="ghost" size="sm" className="flex-1">
+                <FileText className="h-4 w-4" />
+              </Button>
+              <Button onClick={handleViewPresentation} variant="ghost" size="sm" className="flex-1">
+                <Presentation className="h-4 w-4" />
+              </Button>
+              <Button onClick={handleDownloadPresentation} variant="ghost" size="sm" className="flex-1">
+                <Download className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </aside>
+
+        {/* Main Content */}
+        <main className="flex-1 overflow-auto">
+          <motion.div 
+            key={activeSection}
+            variants={contentVariants}
+            initial="hidden"
+            animate="visible"
+            className="max-w-4xl mx-auto p-6"
+          >
+            {/* Mobile Navigation */}
+            <div className="md:hidden mb-4">
+              <div className="flex items-center gap-2 overflow-x-auto pb-2">
+                {guideSections.map((section, index) => (
+                  <Button
+                    key={section.id}
+                    variant={section.id === activeSection ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setActiveSection(section.id)}
+                    className="shrink-0"
+                  >
+                    {index + 1}. {section.shortTitle}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            {/* Section Header */}
+            <div className="mb-6">
+              <Badge variant="secondary" className="mb-2">
+                Step {currentIndex + 1} of {guideSections.length} • {currentSection.workflow}
+              </Badge>
+              <h1 className="text-2xl md:text-3xl font-bold mb-2">
+                {currentSection.title}
+              </h1>
+              <p className="text-muted-foreground text-lg">
+                {currentSection.description}
+              </p>
+            </div>
+
+            {/* Screenshot */}
+            <Card className="mb-6 overflow-hidden">
+              <div className="relative group">
+                <img 
+                  src={currentSection.image} 
+                  alt={`${currentSection.title} interface`}
+                  className="w-full"
+                />
+                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                  <Button asChild>
+                    <Link to={currentSection.link}>
+                      <ExternalLink className="h-4 w-4 mr-2" />
+                      Try It Now
+                    </Link>
+                  </Button>
+                  {currentSection.videoId && (
+                    <Button 
+                      variant="secondary"
+                      onClick={() => window.open(`https://www.youtube.com/watch?v=${currentSection.videoId}`, '_blank')}
+                    >
+                      <Play className="h-4 w-4 mr-2" />
+                      Watch Video
                     </Button>
-                    <Button onClick={handleDownloadPresentation} size="sm">
-                      <Download className="h-4 w-4 mr-1" />
-                      Download
-                    </Button>
-                  </div>
+                  )}
                 </div>
               </div>
-              
-              <p className="text-xs text-muted-foreground mt-3">
-                💡 Tip: Download the presentation and open in your browser, then use File → Print → Save as PDF for best results.
-              </p>
-            </CardContent>
-          </Card>
-        )}
+            </Card>
 
-        {/* Guide Sections */}
-        <motion.div 
-          className="space-y-6"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {guideSections.map((section, index) => {
-            const colorTheme = sectionColors[index % sectionColors.length];
-            return (
-              <motion.div key={section.id} id={section.id} variants={itemVariants}>
-                <Card 
-                  className={`overflow-hidden border ${colorTheme.border} transition-all duration-200 hover:shadow-md scroll-mt-24`}
-                >
-                <CardHeader 
-                  className="cursor-pointer hover:bg-muted/30 transition-colors py-4"
-                  onClick={() => toggleSection(section.id)}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className={`flex items-center justify-center w-10 h-10 rounded-lg ${colorTheme.icon} text-white`}>
-                        {section.icon}
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <CardTitle className="text-lg">
-                            {section.title}
-                          </CardTitle>
-                          <Badge variant="secondary" className="text-xs">
-                            {index + 1}
-                          </Badge>
-                        </div>
-                        <CardDescription className="text-sm line-clamp-1">
-                          {section.description}
-                        </CardDescription>
-                      </div>
-                    </div>
-                    <ChevronDown className={`h-5 w-5 text-muted-foreground transition-transform ${expandedSections.includes(section.id) ? 'rotate-180' : ''}`} />
-                  </div>
+            {/* Video Embed */}
+            {currentSection.videoId && (
+              <Card className="mb-6">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Play className="h-5 w-5 text-primary" />
+                    Video Tutorial
+                  </CardTitle>
                 </CardHeader>
-              
-              {expandedSections.includes(section.id) && (
-                <CardContent className="pt-0 animate-fade-in">
-                  <Separator className="mb-4" />
-                  
-                  {/* Compact layout: Image + Actions side by side on larger screens */}
-                  <div className="grid md:grid-cols-2 gap-4 mb-4">
-                    {/* Screenshot */}
-                    <div className="relative group">
-                      <img 
-                        src={section.image} 
-                        alt={`${section.title} interface`}
-                        className="w-full rounded-lg border shadow-sm"
-                      />
-                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
-                        <Button asChild size="sm">
-                          <Link to={section.link}>
-                            <ExternalLink className="h-4 w-4 mr-1" />
-                            Try It
-                          </Link>
-                        </Button>
-                      </div>
-                    </div>
-
-                    {/* Video Demo - compact */}
-                    {section.videoId && (
-                      <div className="aspect-video rounded-lg overflow-hidden border bg-muted">
-                        <iframe
-                          src={`https://www.youtube.com/embed/${section.videoId}?rel=0`}
-                          title={section.videoTitle || `${section.title} Demo`}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                          className="w-full h-full"
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Action buttons */}
-                  <div className="flex flex-wrap justify-center gap-2 mb-4">
-                    <Button asChild variant="outline" size="sm">
-                      <Link to={section.link}>
-                        <ExternalLink className="h-4 w-4 mr-1" />
-                        Open {section.title}
-                      </Link>
-                    </Button>
-                    {section.videoId && (
-                      <Button 
-                        variant="ghost" 
-                        size="sm"
-                        onClick={() => window.open(`https://www.youtube.com/watch?v=${section.videoId}`, '_blank')}
-                      >
-                        <Play className="h-4 w-4 mr-1" />
-                        Full Video
-                      </Button>
-                    )}
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-4">
-                    {/* Steps - Compact */}
-                    <div className="p-3 bg-muted/30 rounded-lg">
-                      <h4 className="font-medium text-sm mb-2 flex items-center gap-1">
-                        <ArrowRight className="h-3 w-3 text-primary" />
-                        How to Use
-                      </h4>
-                      <ol className="space-y-1 text-sm text-muted-foreground">
-                        {section.steps.slice(0, 4).map((step, stepIndex) => (
-                          <li key={stepIndex} className="flex items-start gap-2">
-                            <span className="text-primary font-medium">{stepIndex + 1}.</span>
-                            <span className="line-clamp-1">{step}</span>
-                          </li>
-                        ))}
-                        {section.steps.length > 4 && (
-                          <li className="text-xs text-muted-foreground">+{section.steps.length - 4} more steps</li>
-                        )}
-                      </ol>
-                    </div>
-
-                    {/* Tips - Compact */}
-                    <div className="p-3 bg-accent/30 rounded-lg">
-                      <h4 className="font-medium text-sm mb-2 flex items-center gap-1">
-                        💡 Pro Tips
-                      </h4>
-                      <ul className="space-y-1 text-sm text-muted-foreground">
-                        {section.tips.slice(0, 3).map((tip, tipIndex) => (
-                          <li key={tipIndex} className="line-clamp-1">• {tip}</li>
-                        ))}
-                      </ul>
-                    </div>
+                <CardContent className="pt-0">
+                  <div className="aspect-video rounded-lg overflow-hidden">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${currentSection.videoId}?rel=0`}
+                      title={currentSection.videoTitle || `${currentSection.title} Demo`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full"
+                    />
                   </div>
                 </CardContent>
-              )}
+              </Card>
+            )}
+
+            {/* Steps & Tips Grid */}
+            <div className="grid md:grid-cols-2 gap-6 mb-6">
+              {/* How to Use */}
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Target className="h-5 w-5 text-primary" />
+                    How to Use
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <ol className="space-y-3">
+                    {currentSection.steps.map((step, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary text-sm font-medium shrink-0">
+                          {i + 1}
+                        </span>
+                        <span className="text-sm text-muted-foreground">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </CardContent>
+              </Card>
+
+              {/* Pro Tips */}
+              <Card className="bg-accent/5 border-accent/20">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Sparkles className="h-5 w-5 text-accent" />
+                    Pro Tips
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <ul className="space-y-3">
+                    {currentSection.tips.map((tip, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="text-accent">💡</span>
+                        <span className="text-sm text-muted-foreground">{tip}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Action Bar */}
+            <Card className="bg-primary/5 border-primary/20">
+              <CardContent className="py-4">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={goToPrevious}
+                      disabled={currentIndex === 0}
+                      className="gap-1"
+                    >
+                      <ArrowLeft className="h-4 w-4" />
+                      Previous
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={goToNext}
+                      disabled={currentIndex === guideSections.length - 1}
+                      className="gap-1"
+                    >
+                      Next
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  
+                  <div className="flex items-center gap-3">
+                    <Button asChild variant="outline" size="sm">
+                      <Link to={currentSection.link}>
+                        <ExternalLink className="h-4 w-4 mr-1" />
+                        Open {currentSection.shortTitle}
+                      </Link>
+                    </Button>
+                    <Button 
+                      onClick={markComplete}
+                      disabled={completedSections.includes(activeSection)}
+                      size="sm"
+                      className="gap-1"
+                    >
+                      {completedSections.includes(activeSection) ? (
+                        <>
+                          <Check className="h-4 w-4" />
+                          Completed
+                        </>
+                      ) : (
+                        <>
+                          Mark Complete
+                          <ArrowRight className="h-4 w-4" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
             </Card>
+
+            {/* Celebration for completing all */}
+            {completedSections.length === guideSections.length && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="mt-6"
+              >
+                <Card className="bg-gradient-to-r from-accent/10 to-primary/10 border-accent/30">
+                  <CardContent className="py-6 text-center">
+                    <div className="text-4xl mb-2">🎉</div>
+                    <h3 className="text-xl font-bold text-accent-foreground mb-2">
+                      You've Completed the User Guide!
+                    </h3>
+                    <p className="text-muted-foreground mb-4">
+                      You're now ready to master compliance with FDC Compliance Hub
+                    </p>
+                    <Button asChild>
+                      <Link to="/dashboard">
+                        Go to Dashboard
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
               </motion.div>
-            );
-          })}
-        </motion.div>
-
-        {/* Compact Additional Features */}
-        <Card className="mt-6">
-          <CardHeader className="py-4">
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-lg">More Features</CardTitle>
-              <Badge variant="secondary">{additionalFeatures.length} tools</Badge>
-            </div>
-          </CardHeader>
-          <CardContent className="pt-0">
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {additionalFeatures.map((feature, index) => (
-                <Link 
-                  key={index}
-                  to={feature.link}
-                  className="flex items-center gap-3 p-3 rounded-lg border hover:bg-muted/50 transition-colors group"
-                >
-                  <div className="p-2 rounded-md bg-primary/10 text-primary">
-                    {feature.icon}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-medium text-sm group-hover:text-primary transition-colors">{feature.title}</h4>
-                    <p className="text-xs text-muted-foreground truncate">{feature.description}</p>
-                  </div>
-                  <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                </Link>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Compact Help CTA */}
-        <Card className="mt-6 bg-primary text-primary-foreground">
-          <CardContent className="py-4">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-              <div>
-                <h3 className="font-semibold text-lg">Need Personalized Help?</h3>
-                <p className="text-sm opacity-90">Our compliance experts are ready to assist.</p>
-              </div>
-              <Button variant="secondary" size="sm" asChild>
-                <a href="/dashboard">
-                  Schedule Consultation
-                  <ArrowRight className="h-4 w-4 ml-1" />
-                </a>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+            )}
+          </motion.div>
+        </main>
       </div>
-
-      {/* Demo Quick Tour */}
-      {showQuickTour && (
-        <DemoQuickTour 
-          onComplete={() => setShowQuickTour(false)}
-          onClose={() => setShowQuickTour(false)}
-        />
-      )}
     </Layout>
   );
 }
