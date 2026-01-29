@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   TrendingUp,
   Briefcase,
+  GraduationCap,
 } from "lucide-react";
 
 interface FundingScenario {
@@ -278,6 +279,53 @@ const FUNDING_SCENARIOS: FundingScenario[] = [
       "CPR/First Aid certification",
     ],
   },
+  {
+    id: "youth-housing",
+    type: "Youth Housing",
+    name: "Youth Housing Services",
+    icon: GraduationCap,
+    description: "Specialized housing and support services for youth aging out of foster care through Bridges, ILOH, and OHTF programs.",
+    startupCosts: [
+      { category: "Property Lease/Purchase", amount: "$30,000 - $80,000", note: "Or $1,500-$3,000/mo lease" },
+      { category: "Unit Furnishings (4-8 units)", amount: "$15,000 - $35,000" },
+      { category: "Safety & Security Systems", amount: "$3,000 - $8,000" },
+      { category: "DODD/PCSA Certification", amount: "$2,000 - $5,000" },
+      { category: "Staff Training (Trauma-Informed)", amount: "$3,000 - $8,000" },
+      { category: "Initial Staffing (90 days)", amount: "$40,000 - $80,000" },
+      { category: "Insurance (annual)", amount: "$8,000 - $18,000" },
+      { category: "Working Capital (6 months)", amount: "$40,000 - $80,000" },
+    ],
+    totalStartup: "$141,000 - $314,000",
+    monthlyOperating: "$20,000 - $45,000",
+    revenueTimeline: "2-4 months to first payment",
+    breakEvenMonths: 10,
+    scenario: {
+      title: "Bridges Housing in Franklin County",
+      description: "Sarah partnered with Franklin County PCSA to provide housing for 6 youth aging out of foster care. With Bridges funding averaging $2,800/month per youth plus ILOH supplements, she achieved stable occupancy in 4 months.",
+      individuals: 6,
+      monthlyRevenue: "$19,200",
+      yearOneProjection: "$230,400 revenue, +$28,000 net",
+    },
+    pros: [
+      "Growing demand with aging-out population",
+      "Multiple funding streams (Bridges, ILOH, OHTF)",
+      "Strong county partnerships available",
+      "Meaningful impact on young adults",
+    ],
+    cons: [
+      "Complex multi-agency coordination",
+      "Youth may have trauma histories",
+      "Higher turnover than adult programs",
+      "Intensive case management needed",
+    ],
+    requirements: [
+      "DODD youth services certification",
+      "PCSA/County Board agreements",
+      "Trauma-informed care training",
+      "Background checks all staff",
+      "Independent living skills curriculum",
+    ],
+  },
 ];
 
 export function AgencyFundingScenarios() {
@@ -294,7 +342,7 @@ export function AgencyFundingScenarios() {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="icf">
-          <TabsList className="grid w-full grid-cols-5 h-auto">
+          <TabsList className="grid w-full grid-cols-6 h-auto">
             {FUNDING_SCENARIOS.map((scenario) => {
               const IconComponent = scenario.icon;
               return (
