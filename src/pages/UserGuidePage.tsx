@@ -101,6 +101,7 @@ import startAgencyVideo from "@/assets/guide/start-agency.mp4";
 import getStartedVideo from "@/assets/guide/get-started.mp4";
 import gamePlanVideo from "@/assets/guide/game-plan.mp4";
 import complianceResourcesVideo from "@/assets/guide/compliance-resources.mp4";
+import trainingAchievementsVideo from "@/assets/guide/training-achievements.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -320,6 +321,7 @@ const guideCategories: GuideCategory[] = [
         description: "Track your compliance milestones and celebrate progress with badges.",
         ttsScript: "The Achievements section gamifies your compliance journey. Earn badges for completing training, maintaining documentation, and meeting goals. This helps motivate staff and provides visible recognition of progress.",
         videoNarration: "Welcome to the Achievements page, where your compliance progress is recognized and celebrated. The page displays badges you've earned for completing training, maintaining documentation, and meeting compliance goals. Each badge shows what you accomplished and when you earned it. The progress section shows achievements you're working toward with completion percentages. Team achievements appear in a separate section so you can celebrate group accomplishments. Share these wins during staff meetings to boost morale. The leaderboard adds friendly competition while tracking overall engagement. Check back regularly to see new achievements unlock as you complete more compliance milestones.",
+        video: trainingAchievementsVideo,
         steps: [
           "View earned achievement badges",
           "Check progress toward next achievements",
