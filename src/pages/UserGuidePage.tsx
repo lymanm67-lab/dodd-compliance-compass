@@ -696,9 +696,22 @@ export default function UserGuidePage() {
       setCurrentSpeakingId(id);
       // Auto-play video when narration starts
       if (isVideoNarration && videoRef.current) {
-        videoRef.current.currentTime = 0;
-        videoRef.current.muted = true; // Mute video so narration is heard
-        videoRef.current.play().catch(console.error);
+        const video = videoRef.current;
+        video.currentTime = 0;
+        video.muted = true; // Mute video so narration is heard
+        
+        // Ensure video is ready to play
+        const playVideo = () => {
+          video.play().catch((err) => {
+            console.error("Video play failed:", err);
+          });
+        };
+        
+        if (video.readyState >= 3) {
+          playVideo();
+        } else {
+          video.addEventListener('canplay', playVideo, { once: true });
+        }
       }
     };
     
@@ -1359,9 +1372,7 @@ export default function UserGuidePage() {
                           ref={videoRef}
                           src={currentItem.video} 
                           controls
-                          autoPlay
                           muted
-                          loop
                           playsInline
                           className="w-full rounded-lg border"
                           poster={currentItem.screenshot}
