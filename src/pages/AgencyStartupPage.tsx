@@ -25,7 +25,11 @@ import {
   Scale, 
   Shield, 
   Users,
-  Sparkles
+  Sparkles,
+  HelpCircle,
+  Calculator,
+  Home,
+  ArrowRight
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess } from "@/components/FeatureGate";
@@ -476,6 +480,88 @@ export default function AgencyStartupPage() {
 
         {/* Agency Funding Scenarios */}
         <AgencyFundingScenarios />
+
+        {/* Quick Tools Section */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-primary" />
+              Quick Tools
+            </CardTitle>
+            <CardDescription>
+              Essential resources to help you plan and launch your agency
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-3 gap-4">
+              {/* Provider Type Quiz */}
+              <Card className="border-2 border-dashed hover:border-primary/50 transition-colors">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 rounded-xl bg-purple-500/10">
+                      <HelpCircle className="h-6 w-6 text-purple-500" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold mb-1">Provider Type Quiz</h3>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Discover which provider model is right for your goals
+                      </p>
+                      <Button asChild size="sm" variant="outline">
+                        <Link to="/provider-types#quiz">
+                          Take Quiz <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Startup Cost Calculator */}
+              <Card className="border-2 border-dashed hover:border-primary/50 transition-colors">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 rounded-xl bg-emerald-500/10">
+                      <Calculator className="h-6 w-6 text-emerald-500" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold mb-1">Startup Cost Calculator</h3>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Estimate initial investment for different provider models
+                      </p>
+                      <Button asChild size="sm" variant="outline">
+                        <Link to="/provider-types#calculator">
+                          Calculate Costs <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Youth Housing */}
+              <Card className="border-2 border-dashed hover:border-primary/50 transition-colors">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 rounded-xl bg-cyan-500/10">
+                      <Home className="h-6 w-6 text-cyan-500" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold mb-1">Youth Housing Hub</h3>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Resources for serving aging-out youth programs
+                      </p>
+                      <Button asChild size="sm" variant="outline">
+                        <Link to="/provider-types#youth-housing">
+                          Explore <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </CardContent>
+        </Card>
 
         <div className="grid lg:grid-cols-4 gap-8">
           {/* Module Navigation */}
