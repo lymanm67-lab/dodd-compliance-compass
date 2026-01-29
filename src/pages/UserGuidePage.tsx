@@ -106,6 +106,7 @@ import complianceCalendarVideo from "@/assets/guide/compliance-calendar.mp4";
 import staffCertificationsVideo from "/videos/staff-certifications-guide.mp4";
 import documentVaultVideo from "/videos/document-vault-guide.mp4";
 import staffOnboardingVideo from "/videos/staff-onboarding-guide.mp4";
+import complianceLogVideo from "/videos/compliance-log-guide.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -508,23 +509,26 @@ const guideCategories: GuideCategory[] = [
       },
       {
         id: "activity-log",
-        title: "Activity Log",
+        title: "Compliance Log",
         href: "/activity-log",
         tier: "professional",
-        description: "Track all user activity and changes for accountability and auditing.",
-        ttsScript: "The Activity Log provides a complete audit trail. See who made changes, when they occurred, and what was modified. This supports accountability and helps during audits when you need to demonstrate who did what.",
-        videoNarration: "Welcome to the Activity Log, your complete audit trail for accountability and compliance documentation. The timeline displays all system activity in chronological order. Each entry shows who performed the action, what they did, and when it occurred. Use the filter options to narrow results by user, action type, or date range. The search bar finds specific events quickly. Click any entry to see detailed information about what was changed, including before and after values. Export logs as PDF or spreadsheet for your audit records. Review this log weekly to spot unusual patterns or unauthorized access attempts. During regulatory audits, this trail demonstrates your accountability practices and helps answer questions about who did what and when.",
+        description: "Track all user activity and changes for accountability, auditing, and compliance documentation.",
+        ttsScript: "The Compliance Log provides a complete audit trail of all system activity. See who made changes, when they occurred, and what was modified. This supports accountability and helps during audits when you need to demonstrate compliance practices.",
+        videoNarration: "Welcome to the Compliance Log, your complete audit trail for accountability and compliance documentation. This page displays all system activity in a clear timeline format. Each log entry shows who performed the action, what type of action it was, and exactly when it occurred. The entries are color-coded by action type for quick visual scanning. Use the filter dropdown to narrow results by specific action types like document uploads, status changes, or user logins. The date range selector lets you focus on specific time periods. The search bar finds specific events by keyword. Click any log entry to expand and see detailed information about what was changed, including the specific values before and after the modification. Use the export button to download logs as a PDF or spreadsheet for your permanent audit records. The summary statistics at the top show activity counts by category for the selected time period. Review this log regularly to spot unusual patterns or verify that required compliance activities are being completed. During regulatory audits, this trail demonstrates your accountability practices and helps answer questions about who did what and when.",
+        video: complianceLogVideo,
         steps: [
-          "View recent activity timeline",
-          "Filter by user or action type",
-          "Search for specific events",
-          "Export logs for records",
-          "Review suspicious activity"
+          "View the activity timeline with color-coded entries",
+          "Use filters to narrow by action type or date range",
+          "Search for specific events by keyword",
+          "Click entries to see detailed change information",
+          "Export logs as PDF or spreadsheet for records",
+          "Review summary statistics for activity patterns"
         ],
         tips: [
-          "Review weekly for unusual patterns",
-          "Export before major audits",
-          "Use for staff accountability"
+          "Review the log weekly to spot unusual patterns",
+          "Export comprehensive logs before major audits",
+          "Use date filters to isolate specific time periods",
+          "Check for gaps in expected routine activities"
         ]
       }
     ]
