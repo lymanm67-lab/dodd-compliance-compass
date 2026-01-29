@@ -102,6 +102,7 @@ import getStartedVideo from "@/assets/guide/get-started.mp4";
 import gamePlanVideo from "@/assets/guide/game-plan.mp4";
 import complianceResourcesVideo from "@/assets/guide/compliance-resources.mp4";
 import trainingAchievementsVideo from "@/assets/guide/training-achievements.mp4";
+import complianceCalendarVideo from "@/assets/guide/compliance-calendar.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -344,6 +345,7 @@ const guideCategories: GuideCategory[] = [
         ttsScript: "The Compliance Calendar keeps all your important dates organized. View urgent deadlines at the top, browse upcoming events, and set reminders. Sign in to sync across devices and add custom events for your specific needs.",
         videoNarration: "This is the Compliance Calendar, your central hub for tracking all important dates and deadlines. Urgent items appear at the top with countdown timers showing days remaining. The calendar view displays events by week or month, use the toggle to switch views. Events are color-coded by type: red for certification expirations, blue for scheduled reviews, green for training deadlines, and gold for I WILL commitments. Click any event to see details and add notes. The Add Event button lets you create custom entries for your specific needs. Set up reminder notifications so you never miss a deadline. Export your calendar to sync with external applications. Check this page weekly to stay ahead of all compliance requirements.",
         screenshot: calendarImg,
+        video: complianceCalendarVideo,
         steps: [
           "View urgent deadlines first",
           "Browse upcoming events by date",
