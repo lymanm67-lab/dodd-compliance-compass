@@ -421,7 +421,7 @@ export default function DemoTrainingPage() {
                 <div className="relative aspect-video rounded-lg overflow-hidden bg-black/5 border border-border/50 mb-4">
                   <video
                     ref={videoRef}
-                    src="/videos/app-training-demo.mp4"
+                    src="/videos/i-will-demo.mp4"
                     className="w-full h-full object-contain"
                     controls
                     playsInline
