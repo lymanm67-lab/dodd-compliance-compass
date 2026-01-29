@@ -1,0 +1,377 @@
+import { useState } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { 
+  CheckCircle2, 
+  ChevronLeft, 
+  ChevronRight, 
+  Star,
+  BookOpen,
+  FileQuestion,
+  Trophy,
+  AlertCircle
+} from "lucide-react";
+import { TrainingModule, CaseStudy } from "@/hooks/useTrainingCourses";
+import { motion, AnimatePresence } from "framer-motion";
+
+interface ModuleContentProps {
+  module: TrainingModule;
+  moduleIndex: number;
+  totalModules: number;
+  onComplete: (moduleId: string, points: number) => void;
+  onSubmitCaseStudy: (
+    caseStudyId: string,
+    answers: Record<string, string>,
+    correctAnswers: Record<string, string>,
+    maxPoints: number
+  ) => Promise<{ passed: boolean; score: number }>;
+  onNext: () => void;
+  onPrev: () => void;
+  onBack: () => void;
+}
+
+export function ModuleContent({
+  module,
+  moduleIndex,
+  totalModules,
+  onComplete,
+  onSubmitCaseStudy,
+  onNext,
+  onPrev,
+  onBack,
+}: ModuleContentProps) {
+  const [showCaseStudy, setShowCaseStudy] = useState(false);
+  const [caseStudyAnswers, setCaseStudyAnswers] = useState<Record<string, string>>({});
+  const [caseStudyResult, setCaseStudyResult] = useState<{ passed: boolean; score: number } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const caseStudy = module.case_studies?.[0];
+  const progress = ((moduleIndex + 1) / totalModules) * 100;
+
+  const handleCompleteModule = () => {
+    if (caseStudy && !caseStudyResult) {
+      setShowCaseStudy(true);
+    } else {
+      onComplete(module.id, module.points_value);
+      if (moduleIndex < totalModules - 1) {
+        onNext();
+      }
+    }
+  };
+
+  const handleSubmitCaseStudy = async () => {
+    if (!caseStudy) return;
+    
+    setIsSubmitting(true);
+    const result = await onSubmitCaseStudy(
+      caseStudy.id,
+      caseStudyAnswers,
+      caseStudy.correct_answers,
+      caseStudy.points_value
+    );
+    setCaseStudyResult(result);
+    setIsSubmitting(false);
+    
+    if (result.passed) {
+      setTimeout(() => {
+        onComplete(module.id, module.points_value);
+        if (moduleIndex < totalModules - 1) {
+          onNext();
+        }
+      }, 2000);
+    }
+  };
+
+  const handleRetry = () => {
+    setCaseStudyAnswers({});
+    setCaseStudyResult(null);
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto">
+      {/* Progress Header */}
+      <div className="mb-6">
+        <div className="flex items-center justify-between mb-2">
+          <Button variant="ghost" size="sm" onClick={onBack} className="gap-1">
+            <ChevronLeft className="w-4 h-4" />
+            Back to Course
+          </Button>
+          <Badge variant="outline" className="gap-1">
+            <Star className="w-3 h-3 fill-accent text-accent" />
+            {module.points_value} points
+          </Badge>
+        </div>
+        <Progress value={progress} className="h-2" />
+        <p className="text-xs text-muted-foreground mt-1 text-center">
+          Module {moduleIndex + 1} of {totalModules}
+        </p>
+      </div>
+
+      <AnimatePresence mode="wait">
+        {!showCaseStudy ? (
+          <motion.div
+            key="content"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+          >
+            <Card>
+              <CardHeader>
+                <div className="flex items-center gap-2 mb-2">
+                  <BookOpen className="w-5 h-5 text-primary" />
+                  <Badge variant="secondary">Module {moduleIndex + 1}</Badge>
+                  {module.completed && (
+                    <CheckCircle2 className="w-5 h-5 text-traffic-green" />
+                  )}
+                </div>
+                <CardTitle className="text-2xl">{module.title}</CardTitle>
+                <CardDescription>{module.description}</CardDescription>
+              </CardHeader>
+
+              <CardContent className="space-y-6">
+                {/* Module Content */}
+                <div className="prose prose-sm max-w-none dark:prose-invert">
+                  <p className="text-foreground leading-relaxed">{module.content}</p>
+                </div>
+
+                {/* Key Points */}
+                <div className="bg-muted/50 rounded-lg p-4 space-y-2">
+                  <h4 className="font-semibold flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-primary" />
+                    Key Takeaways
+                  </h4>
+                  <ul className="text-sm space-y-1 text-muted-foreground">
+                    <li>• Understanding this concept is critical for compliance</li>
+                    <li>• Apply these principles in your daily practice</li>
+                    <li>• Document your implementation of these guidelines</li>
+                  </ul>
+                </div>
+
+                {/* Case Study Preview */}
+                {caseStudy && !module.completed && (
+                  <div className="bg-accent/10 border border-accent/20 rounded-lg p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <FileQuestion className="w-5 h-5 text-accent" />
+                      <h4 className="font-semibold">Case Study Available</h4>
+                      <Badge variant="secondary" className="ml-auto gap-1">
+                        <Star className="w-3 h-3" />
+                        +{caseStudy.points_value} bonus points
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Complete the case study to test your knowledge and earn bonus points!
+                    </p>
+                  </div>
+                )}
+
+                {/* Navigation */}
+                <div className="flex items-center justify-between pt-4 border-t">
+                  <Button
+                    variant="outline"
+                    onClick={onPrev}
+                    disabled={moduleIndex === 0}
+                    className="gap-1"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    Previous
+                  </Button>
+
+                  <Button
+                    onClick={handleCompleteModule}
+                    className="gap-2"
+                    disabled={module.completed}
+                  >
+                    {module.completed ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4" />
+                        Completed
+                      </>
+                    ) : caseStudy ? (
+                      <>
+                        <FileQuestion className="w-4 h-4" />
+                        Take Case Study
+                      </>
+                    ) : (
+                      <>
+                        Complete & Continue
+                        <ChevronRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="casestudy"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+          >
+            <CaseStudyView
+              caseStudy={caseStudy!}
+              answers={caseStudyAnswers}
+              onAnswerChange={(qId, value) =>
+                setCaseStudyAnswers((prev) => ({ ...prev, [qId]: value }))
+              }
+              result={caseStudyResult}
+              isSubmitting={isSubmitting}
+              onSubmit={handleSubmitCaseStudy}
+              onRetry={handleRetry}
+              onBack={() => setShowCaseStudy(false)}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+interface CaseStudyViewProps {
+  caseStudy: CaseStudy;
+  answers: Record<string, string>;
+  onAnswerChange: (questionId: string, value: string) => void;
+  result: { passed: boolean; score: number } | null;
+  isSubmitting: boolean;
+  onSubmit: () => void;
+  onRetry: () => void;
+  onBack: () => void;
+}
+
+function CaseStudyView({
+  caseStudy,
+  answers,
+  onAnswerChange,
+  result,
+  isSubmitting,
+  onSubmit,
+  onRetry,
+  onBack,
+}: CaseStudyViewProps) {
+  const allAnswered = caseStudy.questions.every((q) => answers[q.id]);
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center gap-2 mb-2">
+          <FileQuestion className="w-5 h-5 text-accent" />
+          <Badge className="bg-accent text-accent-foreground">Case Study</Badge>
+          <Badge variant="outline" className="gap-1 ml-auto">
+            <Star className="w-3 h-3" />
+            {caseStudy.points_value} points
+          </Badge>
+        </div>
+        <CardTitle>{caseStudy.title}</CardTitle>
+      </CardHeader>
+
+      <CardContent className="space-y-6">
+        {/* Scenario */}
+        <div className="bg-muted/50 rounded-lg p-4">
+          <h4 className="font-semibold mb-2">📋 Scenario</h4>
+          <p className="text-sm leading-relaxed">{caseStudy.scenario}</p>
+        </div>
+
+        {/* Result Banner */}
+        {result && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className={`rounded-lg p-4 ${
+              result.passed
+                ? "bg-traffic-green/10 border border-traffic-green/30"
+                : "bg-traffic-red/10 border border-traffic-red/30"
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              {result.passed ? (
+                <Trophy className="w-8 h-8 text-traffic-green" />
+              ) : (
+                <AlertCircle className="w-8 h-8 text-traffic-red" />
+              )}
+              <div>
+                <h4 className={`font-bold ${result.passed ? "text-traffic-green" : "text-traffic-red"}`}>
+                  {result.passed ? "Excellent Work!" : "Keep Learning!"}
+                </h4>
+                <p className="text-sm text-muted-foreground">
+                  You scored {result.score}%. {result.passed ? "Moving to next module..." : "70% required to pass."}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Questions */}
+        <div className="space-y-6">
+          {caseStudy.questions.map((question, idx) => (
+            <div key={question.id} className="space-y-3">
+              <Label className="text-base font-medium">
+                {idx + 1}. {question.question}
+              </Label>
+              <RadioGroup
+                value={answers[question.id] || ""}
+                onValueChange={(value) => onAnswerChange(question.id, value)}
+                disabled={result !== null}
+              >
+                {question.options.map((option) => {
+                  const isCorrect = result && caseStudy.correct_answers[question.id] === option;
+                  const isWrong = result && answers[question.id] === option && !isCorrect;
+                  
+                  return (
+                    <div
+                      key={option}
+                      className={`flex items-center space-x-2 p-3 rounded-lg border transition-colors ${
+                        isCorrect
+                          ? "bg-traffic-green/10 border-traffic-green"
+                          : isWrong
+                          ? "bg-traffic-red/10 border-traffic-red"
+                          : "hover:bg-muted/50"
+                      }`}
+                    >
+                      <RadioGroupItem value={option} id={`${question.id}-${option}`} />
+                      <Label
+                        htmlFor={`${question.id}-${option}`}
+                        className="flex-1 cursor-pointer text-sm"
+                      >
+                        {option}
+                      </Label>
+                      {isCorrect && <CheckCircle2 className="w-4 h-4 text-traffic-green" />}
+                    </div>
+                  );
+                })}
+              </RadioGroup>
+            </div>
+          ))}
+        </div>
+
+        {/* Actions */}
+        <div className="flex items-center justify-between pt-4 border-t">
+          <Button variant="outline" onClick={onBack}>
+            <ChevronLeft className="w-4 h-4 mr-1" />
+            Back to Content
+          </Button>
+
+          {result ? (
+            !result.passed && (
+              <Button onClick={onRetry} variant="outline">
+                Try Again
+              </Button>
+            )
+          ) : (
+            <Button
+              onClick={onSubmit}
+              disabled={!allAnswered || isSubmitting}
+              className="gap-2"
+            >
+              {isSubmitting ? "Submitting..." : "Submit Answers"}
+            </Button>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
