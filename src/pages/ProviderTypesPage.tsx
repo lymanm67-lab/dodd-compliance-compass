@@ -257,6 +257,49 @@ const providerTypes = [
     averageRevenue: "$100,000 - $5,000,000+ annually",
     startupCost: "$25,000 - $100,000+",
     waivers: ["Individual Options (IO)", "Level One", "SELF"]
+  },
+  {
+    id: "youth-housing",
+    name: "Youth Housing Programs",
+    icon: Users,
+    shortDescription: "Transitional and independent living programs for youth aging out of foster care",
+    color: "hsl(174,72%,40%)",
+    bgColor: "bg-[hsl(174,72%,40%)]/10",
+    borderColor: "border-[hsl(174,72%,40%)]/40",
+    headerBg: "bg-[hsl(174,72%,40%)]",
+    overview: "Youth Housing Programs serve young adults (typically ages 18-24) who are aging out of the foster care system or have developmental disabilities. These programs provide transitional housing, independent living skills training, and support services through programs like Bridges, ILOH (Independent Living Ohio Housing), and OHTF (Ohio Housing Trust Fund).",
+    requirements: [
+      "ODJFS or DODD certification depending on program",
+      "Safe, accessible housing meeting HUD standards",
+      "Case management and life skills curriculum",
+      "24/7 on-call support availability",
+      "Partnerships with PCSA (Public Children Services Agency)",
+      "Background checks for all staff"
+    ],
+    services: [
+      "Transitional Housing",
+      "Independent Living Skills Training",
+      "Financial Literacy Education",
+      "Employment Readiness",
+      "Education Support",
+      "Case Management",
+      "Mental Health Connections"
+    ],
+    pros: [
+      "Critical community need with growing demand",
+      "Multiple funding streams available",
+      "Meaningful impact on young lives",
+      "County Board and PCSA referral pipelines"
+    ],
+    cons: [
+      "Complex multi-agency coordination",
+      "Population can have high support needs",
+      "Funding varies by county availability",
+      "Requires trauma-informed approach"
+    ],
+    averageRevenue: "$2,500 - $5,000 per youth/month",
+    startupCost: "$141,000 - $314,000",
+    waivers: ["Bridges", "ILOH", "OHTF", "County Board Funding"]
   }
 ];
 
@@ -418,13 +461,13 @@ const fundingSources = [
 
 // Comparison data for provider types
 const providerComparison = [
-  { feature: "Startup Cost", groupHome: "$150K-$500K+", icf: "$500K-$2M+", afl: "$5K-$20K", independent: "$500-$2K", agency: "$25K-$100K+" },
-  { feature: "Avg Revenue/Individual", groupHome: "$8K-$15K/mo", icf: "$12K-$25K/mo", afl: "$3K-$5K/mo", independent: "$15-$30/hr", agency: "Varies by service" },
-  { feature: "Licensing Complexity", groupHome: "High", icf: "Very High", afl: "Moderate", independent: "Low", agency: "Moderate-High" },
-  { feature: "Staffing Required", groupHome: "24/7 team", icf: "24/7 + nursing", afl: "1 caregiver", independent: "Self only", agency: "Multiple DSPs" },
-  { feature: "Regulatory Oversight", groupHome: "DODD", icf: "ODH + Federal", afl: "DODD", independent: "DODD", agency: "DODD" },
-  { feature: "Time to Start", groupHome: "6-12 months", icf: "12-24 months", afl: "2-4 months", independent: "1-2 months", agency: "3-6 months" },
-  { feature: "Scalability", groupHome: "Moderate", icf: "Limited", afl: "Limited", independent: "Limited", agency: "High" },
+  { feature: "Startup Cost", groupHome: "$150K-$500K+", icf: "$500K-$2M+", afl: "$5K-$20K", independent: "$500-$2K", agency: "$25K-$100K+", youthHousing: "$141K-$314K" },
+  { feature: "Avg Revenue/Individual", groupHome: "$8K-$15K/mo", icf: "$12K-$25K/mo", afl: "$3K-$5K/mo", independent: "$15-$30/hr", agency: "Varies by service", youthHousing: "$2.5K-$5K/mo" },
+  { feature: "Licensing Complexity", groupHome: "High", icf: "Very High", afl: "Moderate", independent: "Low", agency: "Moderate-High", youthHousing: "Moderate" },
+  { feature: "Staffing Required", groupHome: "24/7 team", icf: "24/7 + nursing", afl: "1 caregiver", independent: "Self only", agency: "Multiple DSPs", youthHousing: "Case managers + on-call" },
+  { feature: "Regulatory Oversight", groupHome: "DODD", icf: "ODH + Federal", afl: "DODD", independent: "DODD", agency: "DODD", youthHousing: "ODJFS/DODD" },
+  { feature: "Time to Start", groupHome: "6-12 months", icf: "12-24 months", afl: "2-4 months", independent: "1-2 months", agency: "3-6 months", youthHousing: "4-8 months" },
+  { feature: "Scalability", groupHome: "Moderate", icf: "Limited", afl: "Limited", independent: "Limited", agency: "High", youthHousing: "Moderate-High" },
 ];
 
 // Detailed Funding Types Data
@@ -593,44 +636,31 @@ export default function ProviderTypesPage() {
               "border-[hsl(142,71%,45%)]/40 bg-[hsl(142,71%,45%)]/10 hover:bg-[hsl(142,71%,45%)]/20",
               "border-[hsl(24,95%,53%)]/40 bg-[hsl(24,95%,53%)]/10 hover:bg-[hsl(24,95%,53%)]/20",
               "border-[hsl(280,65%,60%)]/40 bg-[hsl(280,65%,60%)]/10 hover:bg-[hsl(280,65%,60%)]/20",
-              "border-[hsl(340,75%,55%)]/40 bg-[hsl(340,75%,55%)]/10 hover:bg-[hsl(340,75%,55%)]/20"
+              "border-[hsl(340,75%,55%)]/40 bg-[hsl(340,75%,55%)]/10 hover:bg-[hsl(340,75%,55%)]/20",
+              "border-[hsl(174,72%,40%)]/40 bg-[hsl(174,72%,40%)]/10 hover:bg-[hsl(174,72%,40%)]/20"
             ];
             const iconColors = [
               "hsl(221,83%,53%)",
               "hsl(142,71%,45%)",
               "hsl(24,95%,53%)",
               "hsl(280,65%,60%)",
-              "hsl(340,75%,55%)"
+              "hsl(340,75%,55%)",
+              "hsl(174,72%,40%)"
             ];
             return (
               <a 
                 key={type.id}
                 href={`#${type.id}`}
-                className={`flex flex-col items-center p-4 rounded-xl border-2 ${colorClasses[index % 5]} hover:shadow-lg hover:scale-105 transition-all group`}
+                className={`flex flex-col items-center p-4 rounded-xl border-2 ${colorClasses[index % 6]} hover:shadow-lg hover:scale-105 transition-all group`}
               >
                 <type.icon 
                   className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" 
-                  style={{ color: iconColors[index % 5] }} 
+                  style={{ color: iconColors[index % 6] }} 
                 />
                 <span className="text-sm font-medium text-center">{type.name}</span>
               </a>
             );
           })}
-          {/* Youth Housing Quick Nav - Teal/Cyan color for distinction */}
-          <button 
-            type="button"
-            className="flex flex-col items-center p-4 rounded-xl border-2 border-[hsl(174,72%,40%)]/40 bg-[hsl(174,72%,40%)]/10 hover:bg-[hsl(174,72%,40%)]/20 hover:shadow-lg hover:scale-105 transition-all group cursor-pointer"
-            onClick={() => {
-              const tabTrigger = document.querySelector('[data-state][value="youth-housing"]') as HTMLButtonElement;
-              if (tabTrigger) {
-                tabTrigger.click();
-                tabTrigger.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }
-            }}
-          >
-            <Users className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" style={{ color: "hsl(174,72%,40%)" }} />
-            <span className="text-sm font-medium text-center">Youth Housing</span>
-          </button>
         </div>
 
         {/* Provider Type Quiz */}
@@ -1242,6 +1272,7 @@ export default function ProviderTypesPage() {
                         <th className="text-center py-3 px-2 font-semibold">AFL</th>
                         <th className="text-center py-3 px-2 font-semibold">Independent</th>
                         <th className="text-center py-3 px-2 font-semibold">Agency</th>
+                        <th className="text-center py-3 px-2 font-semibold text-[hsl(174,72%,40%)]">Youth Housing</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1253,6 +1284,7 @@ export default function ProviderTypesPage() {
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.afl}</td>
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.independent}</td>
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.agency}</td>
+                          <td className="py-3 px-2 text-center text-muted-foreground">{row.youthHousing}</td>
                         </tr>
                       ))}
                     </tbody>
