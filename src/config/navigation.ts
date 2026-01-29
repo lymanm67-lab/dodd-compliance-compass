@@ -63,8 +63,8 @@ export const navCategories: NavCategory[] = [
     icon: Target,
     items: [
       { href: "/snapshot", label: "1. Snapshot", icon: Camera }, // Free (2/year)
-      { href: "/site-prep", label: "2. Site Prep Checklist", icon: ClipboardCheck, tier: "professional" },
-      { href: "/game-plan", label: "3. 90-Day Game Plan", icon: Calendar, tier: "growth" },
+      { href: "/site-prep", label: "2. Site Prep", icon: ClipboardCheck, tier: "professional" },
+      { href: "/game-plan", label: "3. Game Plan", icon: Calendar, tier: "growth" },
       { href: "/evaluate", label: "Idea Evaluator", icon: Lightbulb, tier: "growth" },
       { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, tier: "agency" },
       { href: "/saved-ideas", label: "Saved Ideas", icon: Lightbulb, tier: "growth" },
@@ -75,17 +75,17 @@ export const navCategories: NavCategory[] = [
     label: "Learn",
     icon: GraduationCap,
     items: [
-      { href: "/demo-training", label: "App Demo/Training", icon: Download }, // Free
-      { href: "/billable-services", label: "Billable Services Guide", icon: FileCheck }, // Free
-      { href: "/resources", label: "County Boards Directory", icon: BookOpen }, // Free - High SEO value
+      { href: "/demo-training", label: "App Training", icon: Download }, // Free
+      { href: "/billable-services", label: "Billable Services", icon: FileCheck }, // Free
+      { href: "/resources", label: "County Boards", icon: BookOpen }, // Free - High SEO value
       { href: "/leader-clarity", label: "Leader Self-Care", icon: Heart }, // Free
-      { href: "/lifecourse", label: "LifeCourse Framework", icon: Flower2 }, // Free
-      { href: "/mindset", label: "Mindset Framework", icon: Brain }, // Free
+      { href: "/lifecourse", label: "LifeCourse", icon: Flower2 }, // Free
+      { href: "/mindset", label: "Mindset", icon: Brain }, // Free
       { href: "/onboarding", label: "Staff Onboarding", icon: UserPlus }, // Free
       { href: "/training-matrix", label: "Training Matrix", icon: GraduationCap }, // Free
       { href: "/user-guide", label: "User Guide", icon: FileText }, // Free
       { href: "/videos", label: "Video Library", icon: PlayCircle, tier: "growth" }, // Hybrid: 3 free, full library Growth+
-      { href: "/waiver-comparison", label: "Waiver Comparison", icon: FileText }, // Free
+      { href: "/waiver-comparison", label: "Waiver Compare", icon: FileText }, // Free
     ],
   },
   {
@@ -95,11 +95,11 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/logs", label: "Activity Logs", icon: FileText, tier: "professional" },
       { href: "/certifications", label: "Certifications", icon: Award, tier: "professional" },
-      { href: "/calendar", label: "Compliance Calendar", icon: FileCheck, tier: "growth" },
+      { href: "/calendar", label: "Calendar", icon: FileCheck, tier: "growth" },
       { href: "/dodd-changes", label: "DODD Changes", icon: Bell }, // Free (basic)
-      { href: "/dodd-forms", label: "DODD Forms & Checklists", icon: FileCheck }, // Free
-      { href: "/mui-reporting", label: "MUI Reporting Guide", icon: AlertTriangle }, // Free
-      { href: "/analytics", label: "Progress Analytics", icon: BarChart3, tier: "professional" },
+      { href: "/dodd-forms", label: "DODD Forms", icon: FileCheck }, // Free
+      { href: "/mui-reporting", label: "MUI Reporting", icon: AlertTriangle }, // Free
+      { href: "/analytics", label: "Analytics", icon: BarChart3, tier: "professional" },
     ],
   },
   {
@@ -107,9 +107,9 @@ export const navCategories: NavCategory[] = [
     label: "Manage",
     icon: FolderOpen,
     items: [
-      { href: "/report", label: "Compliance Report", icon: FileCheck, tier: "professional" },
+      { href: "/report", label: "Report", icon: FileCheck, tier: "professional" },
       { href: "/decisions", label: "Decision Log", icon: Lightbulb, tier: "agency" },
-      { href: "/documents", label: "Document Vault", icon: FolderOpen, tier: "agency" },
+      { href: "/documents", label: "Documents", icon: FolderOpen, tier: "agency" },
       { href: "/teams", label: "Teams", icon: Users, tier: "professional" },
     ],
   },
@@ -118,7 +118,7 @@ export const navCategories: NavCategory[] = [
     label: "Start Agency",
     icon: Building2,
     items: [
-      { href: "/start-agency", label: "Agency Startup Guide", icon: Rocket }, // Free
+      { href: "/start-agency", label: "Startup Guide", icon: Rocket }, // Free
       { href: "/provider-types", label: "Provider Types", icon: Building2 }, // Free
     ],
   },
