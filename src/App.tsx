@@ -1,4 +1,4 @@
-// App router v1.0.2 - includes sidebar layout for desktop
+// App router v1.0.3 - conditional sidebar layout for authenticated users only
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -125,12 +125,47 @@ function SmartHome() {
   return <CommandDashboard />;
 }
 
+// Layout wrapper that only shows sidebar for authenticated users
+function ConditionalLayout({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+  
+  // Pages that should NOT have the sidebar (public/auth pages)
+  const noSidebarRoutes = [
+    '/ad-lander',
+    '/webinar',
+    '/email-preferences',
+    '/admin/auth',
+    '/admin/reset-password',
+    '/verify',
+  ];
+  
+  const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
+  
+  // Show loading spinner while checking auth
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+  
+  // If not logged in or on a no-sidebar route, render without AppLayout
+  if (!user || isNoSidebarRoute) {
+    return <>{children}</>;
+  }
+  
+  // Logged-in users get the sidebar layout
+  return <AppLayout>{children}</AppLayout>;
+}
+
 // Animated routes wrapper component
 function AnimatedRoutes() {
   const location = useLocation();
   
   return (
-    <AppLayout>
+    <ConditionalLayout>
       <AnimatePresence mode="wait">
         <motion.div
           key={location.pathname}
@@ -291,7 +326,7 @@ function AnimatedRoutes() {
           </Routes>
         </motion.div>
       </AnimatePresence>
-    </AppLayout>
+    </ConditionalLayout>
   );
 }
 
