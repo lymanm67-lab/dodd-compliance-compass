@@ -99,6 +99,7 @@ import doddResourcesVideo from "@/assets/guide/dodd-resources.mp4";
 import muiGuideVideo from "@/assets/guide/mui-guide.mp4";
 import startAgencyVideo from "@/assets/guide/start-agency.mp4";
 import getStartedVideo from "@/assets/guide/get-started.mp4";
+import gamePlanVideo from "@/assets/guide/game-plan.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -170,6 +171,7 @@ const guideCategories: GuideCategory[] = [
         description: "Create and track 90-day compliance goals with actionable milestones and progress tracking.",
         ttsScript: "The 90-Day Game Plan helps you set strategic compliance goals. Create clear objectives, break them into milestones, and track your progress over each quarter. This keeps you focused on continuous improvement rather than reactive fixes.",
         videoNarration: "Welcome to the 90-Day Game Plan, your strategic tool for continuous compliance improvement. This page helps you set quarterly goals and track progress over time. Start by clicking Add New Goal to create an objective. Each goal can be broken into weekly milestones with specific action items. The visual progress bar shows how far you've come. Use the priority levels to focus on what matters most. The calendar view displays upcoming milestones and deadlines. Review your progress weekly and adjust as needed. At the end of each quarter, celebrate completions and set new objectives. This approach keeps you proactive rather than reactive in your compliance journey.",
+        video: gamePlanVideo,
         steps: [
           "Set your 90-day compliance objectives",
           "Break goals into weekly milestones",
