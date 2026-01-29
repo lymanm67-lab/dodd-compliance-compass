@@ -35,6 +35,7 @@ import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 import { toast } from "@/hooks/use-toast";
+import { AppTrainingTTSInstructions } from "@/components/AppTrainingTTSInstructions";
 
 const appTrainingNarration = `Welcome to the App Training Demo page. This comprehensive training environment helps you learn how to use the FDC Compliance Hub with realistic sample data.
 
@@ -268,6 +269,9 @@ export default function DemoTrainingPage() {
       </div>
 
       <div className="container py-6 space-y-6">
+
+        {/* TTS Introduction for Demo Mode */}
+        <AppTrainingTTSInstructions autoPlay />
 
         {/* Video Training Section with TTS */}
         <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 via-purple-500/5 to-accent/5">
