@@ -112,6 +112,7 @@ import providerTypeQuizVideo from "/videos/provider-type-quiz-guide.mp4";
 import startupCostCalculatorVideo from "/videos/startup-cost-calculator-guide.mp4";
 import youthHousingProgramsVideo from "/videos/youth-housing-guide.mp4";
 import leadershipGuideVideo from "/videos/leadership-guide.mp4";
+import appTrainingGuideVideo from "/videos/app-training-guide.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -271,6 +272,29 @@ const guideCategories: GuideCategory[] = [
           "Complete required training first",
           "Schedule regular refresher training",
           "Take notes on key compliance points"
+        ]
+      },
+      {
+        id: "app-training",
+        title: "App Training",
+        href: "/leader-clarity",
+        description: "Video tutorials teaching you how to use FDC Compliance Hub features including Leader Clarity and Self-Care tools.",
+        ttsScript: "App Training provides hands-on video walkthroughs of the FDC Compliance Hub. Learn how to use Leader Clarity tools, build self-care habits, and master the I WILL framework through guided demonstrations.",
+        videoNarration: "Welcome to the App Training section. This video will guide you through the Leader Clarity and Self-Care features of the FDC Compliance Hub. The Leader Clarity page helps you transform limiting beliefs into actionable commitments. Start with the I WILL Framework. Write down an I CAN'T statement, something holding you back, then reframe it as a positive I WILL commitment with specific action steps. Use the Self-Care Streak Calendar to track your daily wellness habits. Check in each day to build your streak and earn achievement badges for consistency. The Monthly Goal Tracker lets you set and monitor personal leadership objectives with visual progress bars. Review your Leadership Analytics Dashboard to see transformation trends over time. The Reflection Journal captures your growth moments and can be exported for your records. Set up Self-Care Email Reminders to maintain accountability. These tools work together to build strong leadership habits that benefit both you and your team.",
+        video: appTrainingGuideVideo,
+        steps: [
+          "Watch the guided walkthrough video",
+          "Practice using the I WILL Framework",
+          "Set up your Self-Care Streak tracking",
+          "Configure Monthly Goals",
+          "Explore the Analytics Dashboard",
+          "Set up email reminders for accountability"
+        ],
+        tips: [
+          "Watch with audio for full narration",
+          "Pause and practice each feature shown",
+          "Return to this video as a refresher",
+          "Share with team members for onboarding"
         ]
       },
       {
