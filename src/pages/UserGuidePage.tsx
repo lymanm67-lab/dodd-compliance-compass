@@ -1,30 +1,33 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/Layout";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
+import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
+import { navCategories, getTierLabel, type FeatureTier } from "@/config/navigation";
 import { 
   FileText, 
   Download, 
   Printer, 
-  Eye,
+  Volume2,
+  VolumeX,
   LayoutDashboard,
-  ClipboardCheck,
-  CheckSquare,
-  GraduationCap,
-  Award,
-  Calendar,
-  BookOpen,
-  Users,
-  FileBarChart,
   Target,
+  GraduationCap,
+  BarChart3,
+  FolderOpen,
+  Rocket,
+  BookOpen,
+  Home,
+  Camera,
+  Compass,
   ArrowRight,
   ArrowLeft,
   ExternalLink,
@@ -33,20 +36,14 @@ import {
   Sparkles,
   Presentation,
   ChevronRight,
-  Check
+  Check,
+  Square,
+  Pause
 } from "lucide-react";
 import { toast } from "sonner";
 import { DemoQuickTour } from "@/components/DemoQuickTour";
 import { useDemo } from "@/contexts/DemoContext";
 import { cn } from "@/lib/utils";
-
-// Import color screenshots
-import dashboardColorImg from "@/assets/guide/dashboard-color.png";
-import snapshotColorImg from "@/assets/guide/snapshot-color.png";
-import siteprepColorImg from "@/assets/guide/siteprep-color.png";
-import trainingColorImg from "@/assets/guide/training-color.png";
-import certificationColorImg from "@/assets/guide/certification-color.png";
-import calendarColorImg from "@/assets/guide/calendar-color.png";
 
 // Import export utilities
 import { downloadPresentation, openPresentation, type SlideContent } from "@/lib/pptxExportUtils";
@@ -61,177 +58,479 @@ const contentVariants = {
   }
 };
 
-interface GuideSection {
+interface GuideItem {
   id: string;
   title: string;
-  shortTitle: string;
+  href: string;
+  tier?: FeatureTier;
   description: string;
-  icon: React.ReactNode;
-  image: string;
-  link: string;
-  videoId?: string;
-  videoTitle?: string;
+  ttsScript: string;
   steps: string[];
   tips: string[];
-  workflow: string;
 }
 
-const guideSections: GuideSection[] = [
+interface GuideCategory {
+  id: string;
+  label: string;
+  icon: React.ReactNode;
+  description: string;
+  ttsScript: string;
+  items: GuideItem[];
+}
+
+// Full guide data matching sidebar navigation
+const guideCategories: GuideCategory[] = [
   {
-    id: "dashboard",
-    title: "Command Dashboard",
-    shortTitle: "Dashboard",
-    description: "Your central hub for monitoring compliance status, upcoming deadlines, and quick access to all tools.",
-    icon: <LayoutDashboard className="h-5 w-5" />,
-    image: dashboardColorImg,
-    link: "/dashboard",
-    videoId: "LZ4v_iL-MT8",
-    videoTitle: "DODD Compliance Made Easy - Platform Overview",
-    workflow: "Monitor & Review",
-    steps: [
-      "View your overall compliance risk level at a glance",
-      "Check the Review Countdown timer for upcoming inspections",
-      "Monitor Site Prep and Training status cards",
-      "Access Quick Actions to navigate to specific tools",
-      "Review recent activity logs"
-    ],
-    tips: [
-      "Check the dashboard daily to stay on top of deadlines",
-      "Use the AI Assistant for instant compliance guidance",
-      "Export your compliance snapshot as PDF for records"
+    id: "home",
+    label: "Home",
+    icon: <Home className="h-5 w-5" />,
+    description: "Your starting point for the FDC Compliance Hub. Access the main landing page with quick links to all features.",
+    ttsScript: "Welcome to the Home section. This is your starting point for navigating the FDC Compliance Hub. From here, you can access all the main features and get an overview of what the platform offers.",
+    items: [
+      {
+        id: "dashboard",
+        title: "Dashboard",
+        href: "/command-center",
+        description: "Your central command center for monitoring compliance status, viewing risk levels, and accessing quick actions.",
+        ttsScript: "The Dashboard is your central command center. Here you can view your overall compliance risk level at a glance, check the review countdown timer, monitor site prep and training status, and access quick action buttons to navigate to specific tools. Check your dashboard daily to stay on top of important deadlines.",
+        steps: [
+          "View your overall compliance risk level indicator",
+          "Check the Review Countdown timer for upcoming inspections",
+          "Monitor Site Prep and Training progress cards",
+          "Use Quick Actions to navigate to specific tools",
+          "Review recent activity in the timeline"
+        ],
+        tips: [
+          "Check the dashboard first thing every morning",
+          "Click on status cards to drill into details",
+          "Use the export button to save snapshots for records"
+        ]
+      },
+      {
+        id: "get-started",
+        title: "Get Started",
+        href: "/snapshot",
+        description: "Take the Compliance Snapshot assessment to evaluate your facility across 5 key domains using our SCALE methodology.",
+        ttsScript: "The Get Started section helps you take your first compliance snapshot. Complete a self-assessment across 5 domains: Structure, Compliance, Accountability, Leadership, and Excellence. Answer honestly for the most accurate results. You'll receive a personalized report with recommendations.",
+        steps: [
+          "Click 'Start Free Snapshot' to begin",
+          "Answer questions for each SCALE domain",
+          "Track progress with the completion bar",
+          "Navigate between sections using domain tabs",
+          "Submit to receive your compliance report"
+        ],
+        tips: [
+          "Answer honestly for accurate results",
+          "Complete all 5 domains for the full picture",
+          "Retake periodically to track improvement"
+        ]
+      }
     ]
   },
   {
-    id: "snapshot",
-    title: "Compliance Snapshot Assessment",
-    shortTitle: "Snapshot",
-    description: "A comprehensive self-assessment tool that evaluates your facility across 5 key compliance domains using our SCALE methodology.",
-    icon: <ClipboardCheck className="h-5 w-5" />,
-    image: snapshotColorImg,
-    link: "/snapshot",
-    videoId: "MTep43ZIr4A",
-    videoTitle: "Avoid 5 Costly Errors - Compliance Assessment Guide",
-    workflow: "Assess & Plan",
-    steps: [
-      "Click 'Start Free Snapshot' to begin your assessment",
-      "Answer questions for each SCALE domain (Structure, Compliance, Accountability, Leadership, Excellence)",
-      "Use the progress bar to track completion across all 20 questions",
-      "Navigate between sections using the domain tabs",
-      "Submit to receive your personalized compliance report with recommendations"
-    ],
-    tips: [
-      "Answer honestly for the most accurate compliance score",
-      "Complete all 5 domains for a comprehensive SCALE report",
-      "Retake periodically to track improvement over time",
-      "Use the 'Listen to Instructions' feature for audio guidance"
+    id: "prepare",
+    label: "Prepare",
+    icon: <Target className="h-5 w-5" />,
+    description: "Tools and checklists to prepare your facility for inspections, reviews, and ongoing compliance.",
+    ttsScript: "The Prepare section contains essential tools for getting your facility ready. Use the Game Plan to set 90-day goals, the Site Prep Checklist for inspection readiness, and the POC Helper for managing plans of correction.",
+    items: [
+      {
+        id: "game-plan",
+        title: "Game Plan",
+        href: "/game-plan",
+        tier: "growth",
+        description: "Create and track 90-day compliance goals with actionable milestones and progress tracking.",
+        ttsScript: "The 90-Day Game Plan helps you set strategic compliance goals. Create clear objectives, break them into milestones, and track your progress over each quarter. This keeps you focused on continuous improvement rather than reactive fixes.",
+        steps: [
+          "Set your 90-day compliance objectives",
+          "Break goals into weekly milestones",
+          "Track progress with visual indicators",
+          "Adjust priorities as needed",
+          "Review and celebrate completions"
+        ],
+        tips: [
+          "Focus on 3-5 key objectives per quarter",
+          "Update progress weekly for accuracy",
+          "Link goals to specific compliance areas"
+        ]
+      },
+      {
+        id: "site-prep",
+        title: "Site Prep",
+        href: "/site-prep",
+        tier: "professional",
+        description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
+        ttsScript: "The Site Prep Checklist ensures nothing falls through the cracks before an inspection. Work through each category: Prepare, Plan, Train, Certify, and Success. Click items to cycle through statuses. Start preparations at least two weeks before any scheduled review.",
+        steps: [
+          "Review each category section",
+          "Click items to update status",
+          "Cycle through: Not Started → In Progress → Done",
+          "Track overall completion percentage",
+          "Export as PDF for your inspection binder"
+        ],
+        tips: [
+          "Start 2 weeks before scheduled reviews",
+          "Assign items to specific staff members",
+          "Add notes for item-specific details"
+        ]
+      },
+      {
+        id: "poc-helper",
+        title: "POC Helper",
+        href: "/poc-helper",
+        tier: "agency",
+        description: "Create and manage Plans of Correction for audit findings with templates and tracking.",
+        ttsScript: "The POC Helper assists you in creating Plans of Correction after survey findings. Use templates for common citation types, track completion dates, and document corrective actions. This ensures you respond properly and prevent repeat findings.",
+        steps: [
+          "Select the citation type from templates",
+          "Document the root cause analysis",
+          "Define corrective actions with deadlines",
+          "Assign responsible parties",
+          "Track implementation progress"
+        ],
+        tips: [
+          "Address root causes, not just symptoms",
+          "Set realistic completion dates",
+          "Keep evidence of implementation"
+        ]
+      }
     ]
   },
   {
-    id: "siteprep",
-    title: "Site Prep Checklist",
-    shortTitle: "Site Prep",
-    description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
-    icon: <CheckSquare className="h-5 w-5" />,
-    image: siteprepColorImg,
-    link: "/site-prep",
-    videoId: "L8UzD6vmgpY",
-    videoTitle: "The Surprising Truth About Recordkeeping",
-    workflow: "Prepare & Execute",
-    steps: [
-      "Review each category (Prepare, Plan, Train, Certify, Success)",
-      "Click on items to cycle through statuses",
-      "Update status: Not Started → In Progress → Done",
-      "Track overall progress with the percentage indicator",
-      "Export checklist as PDF before inspections"
-    ],
-    tips: [
-      "Start preparations at least 2 weeks before reviews",
-      "Use the gear icon to assign staff and add due dates",
-      "Use the notes feature for item-specific details"
-    ]
-  },
-  {
-    id: "training",
-    title: "Training Video Library",
-    shortTitle: "Training",
-    description: "Watch required and recommended training videos for DODD compliance.",
+    id: "learn",
+    label: "Learn",
     icon: <GraduationCap className="h-5 w-5" />,
-    image: trainingColorImg,
-    link: "/videos",
-    videoId: "EMdua1YGqxw",
-    videoTitle: "Unlock the Secrets of DODD Service Planning",
-    workflow: "Learn & Develop",
-    steps: [
-      "Browse videos by category using filter tabs",
-      "Search for specific training topics",
-      "Click on a video to start watching",
-      "Track your progress with the completion indicators",
-      "Mark videos as completed when finished"
-    ],
-    tips: [
-      "Complete required training videos first",
-      "Use the search to find specific compliance topics",
-      "Review videos periodically for refresher training"
+    description: "Training resources, educational content, and reference materials for DODD compliance.",
+    ttsScript: "The Learn section is your educational hub. Access training videos, learn about DD Services, and find your county board contacts. These resources help you and your staff stay current on compliance requirements.",
+    items: [
+      {
+        id: "training",
+        title: "Training",
+        href: "/training-courses",
+        description: "Watch required and recommended training videos for DODD compliance education.",
+        ttsScript: "The Training section contains video courses for you and your staff. Browse by category, search for specific topics, and track completion. Complete required training first, then explore recommended content for deeper knowledge.",
+        steps: [
+          "Browse videos by category tabs",
+          "Search for specific training topics",
+          "Click a video to start watching",
+          "Track progress with completion indicators",
+          "Mark videos complete when finished"
+        ],
+        tips: [
+          "Complete required training first",
+          "Schedule regular refresher training",
+          "Take notes on key compliance points"
+        ]
+      },
+      {
+        id: "dd-services",
+        title: "DD Services",
+        href: "/dd-services",
+        description: "Reference guide for Developmental Disabilities services, waivers, and eligibility.",
+        ttsScript: "The DD Services section explains the various waiver types, eligibility requirements, and service definitions. Use this as a quick reference when you need to understand what services are available and how they're structured.",
+        steps: [
+          "Browse waiver type overviews",
+          "Review service definitions",
+          "Check eligibility requirements",
+          "Compare waiver options",
+          "Access official DODD links"
+        ],
+        tips: [
+          "Bookmark frequently referenced pages",
+          "Review before ISP meetings",
+          "Share with new staff for orientation"
+        ]
+      },
+      {
+        id: "county-boards",
+        title: "County Boards",
+        href: "/resources",
+        description: "Find contact information and resources for Ohio's 88 County Boards of DD.",
+        ttsScript: "The County Boards section provides contact information for all 88 Ohio counties. Find your local County Board of Developmental Disabilities, access their website, and get phone numbers for quick reference.",
+        steps: [
+          "Search for your county",
+          "View contact information",
+          "Click to visit board websites",
+          "Save frequently used contacts",
+          "Access regional resources"
+        ],
+        tips: [
+          "Keep your SSA contact info handy",
+          "Note after-hours emergency numbers",
+          "Build relationships with local staff"
+        ]
+      }
     ]
   },
   {
-    id: "certifications",
-    title: "Certification Tracker",
-    shortTitle: "Certifications",
-    description: "Manage staff certifications, track expiration dates, and ensure continuous compliance.",
-    icon: <Award className="h-5 w-5" />,
-    image: certificationColorImg,
-    link: "/certifications",
-    videoId: "L9rRrv-Whog",
-    videoTitle: "Breaking Down DODD Personnel & Policy Rules",
-    workflow: "Track & Maintain",
-    steps: [
-      "Sign in to access your certification dashboard",
-      "Add staff members to the system",
-      "Record certifications with issue and expiration dates",
-      "Set up automatic renewal reminders",
-      "View certification status dashboard"
-    ],
-    tips: [
-      "Upload digital copies of certificates",
-      "Create calendar events for renewal deadlines",
-      "Review certification requirements annually"
+    id: "track",
+    label: "Track",
+    icon: <BarChart3 className="h-5 w-5" />,
+    description: "Monitor achievements, deadlines, certifications, and regulatory changes.",
+    ttsScript: "The Track section helps you monitor everything important. View achievements, manage your compliance calendar, stay updated on DODD rule changes, track MUI reporting, and manage staff certifications.",
+    items: [
+      {
+        id: "achievements",
+        title: "Achievements",
+        href: "/achievements",
+        description: "Track your compliance milestones and celebrate progress with badges.",
+        ttsScript: "The Achievements section gamifies your compliance journey. Earn badges for completing training, maintaining documentation, and meeting goals. This helps motivate staff and provides visible recognition of progress.",
+        steps: [
+          "View earned achievement badges",
+          "Check progress toward next achievements",
+          "See team accomplishments",
+          "Share achievements with staff",
+          "Set new achievement goals"
+        ],
+        tips: [
+          "Celebrate team achievements publicly",
+          "Use badges to motivate new staff",
+          "Review monthly for progress"
+        ]
+      },
+      {
+        id: "calendar",
+        title: "Calendar",
+        href: "/calendar",
+        tier: "growth",
+        description: "Track deadlines, certifications, reviews, and I WILL commitments in one place.",
+        ttsScript: "The Compliance Calendar keeps all your important dates organized. View urgent deadlines at the top, browse upcoming events, and set reminders. Sign in to sync across devices and add custom events for your specific needs.",
+        steps: [
+          "View urgent deadlines first",
+          "Browse upcoming events by date",
+          "Add custom compliance events",
+          "Set reminder notifications",
+          "Export calendar entries"
+        ],
+        tips: [
+          "Check urgent deadlines weekly",
+          "Review next week every Monday",
+          "Color-code by event type"
+        ]
+      },
+      {
+        id: "dodd-resources",
+        title: "DODD Resources",
+        href: "/dodd-resources",
+        description: "Stay updated on DODD rule changes, guidance documents, and regulatory updates.",
+        ttsScript: "The DODD Resources section keeps you informed about regulatory changes. Browse recent rule updates, download official guidance documents, and subscribe to alerts for areas that affect your operation.",
+        steps: [
+          "Browse recent rule changes",
+          "Filter by affected area",
+          "Read impact summaries",
+          "Download official documents",
+          "Subscribe to update alerts"
+        ],
+        tips: [
+          "Check weekly for new updates",
+          "Focus on high-impact changes first",
+          "Share relevant updates with staff"
+        ]
+      },
+      {
+        id: "mui-guide",
+        title: "MUI Guide",
+        href: "/mui-reporting",
+        description: "Reference guide for Major Unusual Incident reporting requirements and procedures.",
+        ttsScript: "The MUI Guide explains Major Unusual Incident reporting requirements. Learn what qualifies as an MUI, understand reporting timelines, and follow proper documentation procedures. Timely and accurate reporting is critical for compliance.",
+        steps: [
+          "Review MUI category definitions",
+          "Understand reporting timelines",
+          "Learn documentation requirements",
+          "Access reporting forms",
+          "Review investigation steps"
+        ],
+        tips: [
+          "Know the 4-hour notification rule",
+          "Document everything immediately",
+          "Train all staff on MUI categories"
+        ]
+      },
+      {
+        id: "certifications",
+        title: "Certifications",
+        href: "/certifications",
+        tier: "professional",
+        description: "Manage staff certifications, track expiration dates, and ensure continuous compliance.",
+        ttsScript: "The Certification Tracker manages all staff credentials. Add staff members, record their certifications with issue and expiration dates, and set automatic renewal reminders. Never miss a certification deadline again.",
+        steps: [
+          "Add staff members to the system",
+          "Record each certification",
+          "Set expiration dates",
+          "Configure renewal reminders",
+          "View dashboard overview"
+        ],
+        tips: [
+          "Upload digital copies of certificates",
+          "Set reminders 90 days before expiration",
+          "Review quarterly for upcoming renewals"
+        ]
+      }
     ]
   },
   {
-    id: "calendar",
-    title: "Compliance Calendar",
-    shortTitle: "Calendar",
-    description: "Track deadlines, certifications, reviews, and I WILL commitments all in one place.",
-    icon: <Calendar className="h-5 w-5" />,
-    image: calendarColorImg,
-    link: "/calendar",
-    videoId: "Aem61nyWcJc",
-    videoTitle: "Discover the Hidden Loopholes in DODD Personal Funds",
-    workflow: "Schedule & Track",
-    steps: [
-      "View urgent deadlines at the top",
-      "Browse upcoming events sorted by date",
-      "Sign in to add custom compliance events",
-      "Track I WILL commitment targets",
-      "Configure email reminders for important dates"
-    ],
-    tips: [
-      "Check urgent deadlines weekly",
-      "Review upcoming week every Monday",
-      "Sign in to sync events across devices"
+    id: "manage",
+    label: "Manage",
+    icon: <FolderOpen className="h-5 w-5" />,
+    description: "Organize documents, manage teams, handle onboarding, and track activity.",
+    ttsScript: "The Manage section handles your operational tasks. Store important documents, manage team members and their access, onboard new staff, and review activity logs for accountability.",
+    items: [
+      {
+        id: "documents",
+        title: "Documents",
+        href: "/documents",
+        tier: "agency",
+        description: "Store and organize important compliance documents with secure cloud storage.",
+        ttsScript: "The Document Vault provides secure cloud storage for your compliance documents. Upload policies, certifications, and records. Organize with folders and tags. Access from anywhere and share with authorized team members.",
+        steps: [
+          "Upload important documents",
+          "Organize with categories and tags",
+          "Set access permissions",
+          "Search for specific files",
+          "Download or share as needed"
+        ],
+        tips: [
+          "Use consistent naming conventions",
+          "Set expiration alerts for dated documents",
+          "Back up critical files locally too"
+        ]
+      },
+      {
+        id: "teams",
+        title: "Teams",
+        href: "/teams",
+        tier: "professional",
+        description: "Manage team members, assign roles, and control access permissions.",
+        ttsScript: "The Teams section manages your staff access. Invite team members, assign roles with appropriate permissions, and track who has access to what. This ensures accountability and protects sensitive information.",
+        steps: [
+          "Invite team members by email",
+          "Assign appropriate roles",
+          "Set feature permissions",
+          "Monitor team activity",
+          "Remove access when needed"
+        ],
+        tips: [
+          "Use least-privilege principle",
+          "Review access quarterly",
+          "Remove departing staff immediately"
+        ]
+      },
+      {
+        id: "onboarding",
+        title: "Onboarding",
+        href: "/onboarding",
+        description: "Structured onboarding checklists and training paths for new staff members.",
+        ttsScript: "The Onboarding section provides structured checklists for new staff. Track completion of required training, documentation, and orientation tasks. Ensure every new team member starts with a solid compliance foundation.",
+        steps: [
+          "Create onboarding profile for new hire",
+          "Assign required training modules",
+          "Track completion of orientation tasks",
+          "Collect required documentation",
+          "Mark onboarding complete"
+        ],
+        tips: [
+          "Start onboarding before first day",
+          "Assign a mentor for questions",
+          "Review progress weekly"
+        ]
+      },
+      {
+        id: "activity-log",
+        title: "Activity Log",
+        href: "/activity-log",
+        tier: "professional",
+        description: "Track all user activity and changes for accountability and auditing.",
+        ttsScript: "The Activity Log provides a complete audit trail. See who made changes, when they occurred, and what was modified. This supports accountability and helps during audits when you need to demonstrate who did what.",
+        steps: [
+          "View recent activity timeline",
+          "Filter by user or action type",
+          "Search for specific events",
+          "Export logs for records",
+          "Review suspicious activity"
+        ],
+        tips: [
+          "Review weekly for unusual patterns",
+          "Export before major audits",
+          "Use for staff accountability"
+        ]
+      }
+    ]
+  },
+  {
+    id: "new-agency",
+    label: "New Agency",
+    icon: <Rocket className="h-5 w-5" />,
+    description: "Resources for starting a new agency or developing leadership skills.",
+    ttsScript: "The New Agency section supports those starting out. The Startup Guide walks you through establishing a new agency step by step. The Leadership section helps develop your management and compliance leadership skills.",
+    items: [
+      {
+        id: "startup-guide",
+        title: "Startup Guide",
+        href: "/start-agency",
+        description: "Step-by-step guide for starting a new DODD provider agency in Ohio.",
+        ttsScript: "The Startup Guide is your roadmap for establishing a new agency. Follow the step-by-step modules covering licensing, staffing, billing, and compliance requirements. Track your progress and access helpful resources at each stage.",
+        steps: [
+          "Review the startup journey overview",
+          "Complete each module in order",
+          "Track your progress through stages",
+          "Access templates and checklists",
+          "Get support resources"
+        ],
+        tips: [
+          "Don't skip the planning phase",
+          "Connect with experienced providers",
+          "Budget extra time for licensure"
+        ]
+      },
+      {
+        id: "leadership",
+        title: "Leadership",
+        href: "/leadership",
+        description: "Develop leadership skills for effective compliance management and team development.",
+        ttsScript: "The Leadership section helps you develop as a compliance leader. Learn about effective team management, building a culture of compliance, and leading through challenges. Strong leadership is the foundation of sustainable compliance.",
+        steps: [
+          "Assess your leadership style",
+          "Review best practices",
+          "Access leadership resources",
+          "Set development goals",
+          "Track your growth"
+        ],
+        tips: [
+          "Lead by example in compliance",
+          "Invest in staff development",
+          "Build a culture, not just rules"
+        ]
+      }
     ]
   }
 ];
 
 export default function UserGuidePage() {
-  const [activeSection, setActiveSection] = useState(guideSections[0].id);
-  const [completedSections, setCompletedSections] = useState<string[]>([]);
+  const [activeCategory, setActiveCategory] = useState(guideCategories[0].id);
+  const [activeItem, setActiveItem] = useState<string | null>(null);
+  const [completedItems, setCompletedItems] = useState<string[]>([]);
   const [showQuickTour, setShowQuickTour] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [currentSpeakingId, setCurrentSpeakingId] = useState<string | null>(null);
   const { isDemoMode, enableDemoMode } = useDemo();
+  const speechRef = useRef<SpeechSynthesisUtterance | null>(null);
 
-  const currentSection = guideSections.find(s => s.id === activeSection) || guideSections[0];
-  const currentIndex = guideSections.findIndex(s => s.id === activeSection);
+  const currentCategory = guideCategories.find(c => c.id === activeCategory) || guideCategories[0];
+  const currentItem = activeItem ? currentCategory.items.find(i => i.id === activeItem) : null;
+
+  // Load voices on mount
+  useEffect(() => {
+    waitForVoices();
+  }, []);
+
+  // Cleanup speech on unmount
+  useEffect(() => {
+    return () => {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
 
   const handleStartDemoTour = () => {
     if (!isDemoMode) {
@@ -240,28 +539,61 @@ export default function UserGuidePage() {
     setShowQuickTour(true);
   };
 
-  const markComplete = () => {
-    if (!completedSections.includes(activeSection)) {
-      setCompletedSections(prev => [...prev, activeSection]);
-      toast.success(`${currentSection.shortTitle} marked complete!`);
+  const speakText = (text: string, id: string) => {
+    if (!window.speechSynthesis) {
+      toast.error("Text-to-speech not supported in your browser");
+      return;
     }
-    // Auto-advance to next section
-    if (currentIndex < guideSections.length - 1) {
-      setActiveSection(guideSections[currentIndex + 1].id);
+
+    // Stop current speech if same button clicked
+    if (isSpeaking && currentSpeakingId === id) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      setCurrentSpeakingId(null);
+      return;
+    }
+
+    // Cancel any ongoing speech
+    window.speechSynthesis.cancel();
+
+    const utterance = createNaturalUtterance(addNaturalPauses(text));
+    speechRef.current = utterance;
+    
+    utterance.onstart = () => {
+      setIsSpeaking(true);
+      setCurrentSpeakingId(id);
+    };
+    
+    utterance.onend = () => {
+      setIsSpeaking(false);
+      setCurrentSpeakingId(null);
+    };
+    
+    utterance.onerror = () => {
+      setIsSpeaking(false);
+      setCurrentSpeakingId(null);
+    };
+
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const stopSpeaking = () => {
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    setIsSpeaking(false);
+    setCurrentSpeakingId(null);
+  };
+
+  const markItemComplete = (itemId: string) => {
+    if (!completedItems.includes(itemId)) {
+      setCompletedItems(prev => [...prev, itemId]);
+      toast.success("Section marked complete!");
     }
   };
 
-  const goToPrevious = () => {
-    if (currentIndex > 0) {
-      setActiveSection(guideSections[currentIndex - 1].id);
-    }
-  };
-
-  const goToNext = () => {
-    if (currentIndex < guideSections.length - 1) {
-      setActiveSection(guideSections[currentIndex + 1].id);
-    }
-  };
+  const totalItems = guideCategories.reduce((sum, cat) => sum + cat.items.length, 0);
+  const progress = Math.round((completedItems.length / totalItems) * 100);
 
   const generatePDFContent = () => {
     return `
@@ -270,7 +602,7 @@ export default function UserGuidePage() {
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>FDC Compliance Hub - User Guide</title>
+        <title>FDC Compliance Hub - Complete User Guide</title>
         <style>
           * { margin: 0; padding: 0; box-sizing: border-box; }
           body { 
@@ -305,110 +637,109 @@ export default function UserGuidePage() {
             border-bottom: 3px solid #1e3a5f;
             padding-bottom: 10px;
           }
+          .toc-category {
+            margin-bottom: 20px;
+          }
+          .toc-category h3 {
+            font-size: 16px;
+            color: #1e3a5f;
+            margin-bottom: 8px;
+          }
           .toc-item {
             display: flex;
             justify-content: space-between;
-            padding: 12px 0;
+            padding: 8px 0 8px 20px;
             border-bottom: 1px dotted #ddd;
           }
-          .toc-item span:first-child { font-weight: 500; }
           
-          .section {
+          .category-section {
             padding: 40px 60px;
             page-break-after: always;
           }
-          .section-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-          }
-          .section-icon {
-            width: 50px;
-            height: 50px;
-            background: #1e3a5f;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+          .category-header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
             color: white;
-            font-size: 24px;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
           }
-          .section h2 { 
-            color: #1e3a5f; 
-            font-size: 28px;
-          }
-          .section-description {
-            font-size: 16px;
-            color: #666;
-            margin-bottom: 25px;
-            padding: 15px;
+          .category-header h2 { font-size: 28px; margin-bottom: 10px; }
+          .category-header p { opacity: 0.9; }
+          
+          .item-section {
+            margin-bottom: 40px;
+            padding: 20px;
             background: #f8f9fa;
+            border-radius: 8px;
             border-left: 4px solid #1e3a5f;
           }
-          .mockup-image {
-            width: 100%;
-            max-width: 800px;
-            margin: 20px auto;
-            display: block;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-          }
-          .steps-section, .tips-section {
-            margin-top: 30px;
-          }
-          .steps-section h3, .tips-section h3 {
+          .item-section h3 {
             color: #1e3a5f;
-            font-size: 18px;
-            margin-bottom: 15px;
+            font-size: 20px;
+            margin-bottom: 10px;
           }
-          .steps-list, .tips-list {
+          .item-section .tier-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 10px;
+          }
+          .tier-free { background: #d4edda; color: #155724; }
+          .tier-growth { background: #d1ecf1; color: #0c5460; }
+          .tier-professional { background: #cce5ff; color: #004085; }
+          .tier-agency { background: #e2d5f1; color: #563d7c; }
+          
+          .steps-list {
             list-style: none;
             padding: 0;
+            margin: 20px 0;
           }
           .steps-list li {
-            padding: 10px 15px;
-            margin: 8px 0;
-            background: #f0f7ff;
-            border-radius: 6px;
+            padding: 8px 15px 8px 35px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 4px;
             position: relative;
-            padding-left: 45px;
           }
           .steps-list li::before {
             content: counter(step);
             counter-increment: step;
             position: absolute;
-            left: 12px;
-            width: 24px;
-            height: 24px;
+            left: 10px;
+            width: 20px;
+            height: 20px;
             background: #1e3a5f;
             color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: bold;
           }
           .steps-list { counter-reset: step; }
           
+          .tips-list {
+            list-style: none;
+            padding: 0;
+          }
           .tips-list li {
-            padding: 10px 15px;
-            margin: 8px 0;
+            padding: 8px 15px;
+            margin: 5px 0;
             background: #fff8e6;
-            border-radius: 6px;
-            border-left: 4px solid #f0ad4e;
+            border-radius: 4px;
+            border-left: 3px solid #f0ad4e;
           }
           .tips-list li::before {
             content: "💡 ";
           }
           
           @media print {
-            .section, .toc-page {
+            .category-section {
               page-break-after: always;
             }
-            .cover-page {
+            .cover-page, .category-header {
               -webkit-print-color-adjust: exact;
               print-color-adjust: exact;
             }
@@ -419,42 +750,49 @@ export default function UserGuidePage() {
         <div class="cover-page">
           <h1>📋 FDC Compliance Hub</h1>
           <h2>Complete User Guide</h2>
-          <p class="version">Version 2.0 | ${new Date().toLocaleDateString()}</p>
+          <p class="version">Version 3.0 | ${new Date().toLocaleDateString()}</p>
         </div>
         
         <div class="toc-page">
           <h2>📑 Table of Contents</h2>
-          ${guideSections.map((section, index) => `
-            <div class="toc-item">
-              <span>${index + 1}. ${section.title}</span>
-              <span>Page ${index + 3}</span>
+          ${guideCategories.map((cat) => `
+            <div class="toc-category">
+              <h3>${cat.label}</h3>
+              ${cat.items.map(item => `
+                <div class="toc-item">
+                  <span>${item.title}${item.tier ? ` (${getTierLabel(item.tier)})` : ' (Free)'}</span>
+                </div>
+              `).join('')}
             </div>
           `).join('')}
         </div>
         
-        ${guideSections.map((section, index) => `
-          <div class="section">
-            <div class="section-header">
-              <div class="section-icon">${index + 1}</div>
-              <h2>${section.title}</h2>
-            </div>
-            <p class="section-description">${section.description}</p>
-            
-            <img src="${section.image}" alt="${section.title} Screenshot" class="mockup-image" />
-            
-            <div class="steps-section">
-              <h3>📝 How to Use</h3>
-              <ol class="steps-list">
-                ${section.steps.map(step => `<li>${step}</li>`).join('')}
-              </ol>
+        ${guideCategories.map((cat) => `
+          <div class="category-section">
+            <div class="category-header">
+              <h2>${cat.label}</h2>
+              <p>${cat.description}</p>
             </div>
             
-            <div class="tips-section">
-              <h3>💡 Pro Tips</h3>
-              <ul class="tips-list">
-                ${section.tips.map(tip => `<li>${tip}</li>`).join('')}
-              </ul>
-            </div>
+            ${cat.items.map(item => `
+              <div class="item-section">
+                <h3>
+                  ${item.title}
+                  <span class="tier-badge tier-${item.tier || 'free'}">${item.tier ? getTierLabel(item.tier) : 'Free'}</span>
+                </h3>
+                <p style="margin-bottom: 15px; color: #666;">${item.description}</p>
+                
+                <h4 style="color: #1e3a5f; margin-bottom: 10px;">📝 How to Use</h4>
+                <ol class="steps-list">
+                  ${item.steps.map(step => `<li>${step}</li>`).join('')}
+                </ol>
+                
+                <h4 style="color: #1e3a5f; margin-bottom: 10px;">💡 Pro Tips</h4>
+                <ul class="tips-list">
+                  ${item.tips.map(tip => `<li>${tip}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
           </div>
         `).join('')}
       </body>
@@ -462,41 +800,33 @@ export default function UserGuidePage() {
     `;
   };
 
-  const handleViewPDF = () => {
+  const handlePrint = () => {
     const content = generatePDFContent();
     openPrintableContent(content, {
       title: "FDC User Guide",
       onError: (error) => toast.error(error)
     });
-    toast.success("User guide opened");
+    toast.success("Print dialog opened");
   };
 
-  const handleViewPresentation = async () => {
-    const slides: SlideContent[] = guideSections.map(section => ({
-      title: section.title,
-      description: section.description,
-      imageUrl: section.image,
-      steps: section.steps,
-      tips: section.tips
-    }));
-    
-    await openPresentation({
-      title: "FDC Compliance Hub - User Guide",
-      subtitle: "Complete Feature Walkthrough",
-      slides,
+  const handleSavePDF = () => {
+    const content = generatePDFContent();
+    openPrintableContent(content, {
+      title: "FDC User Guide",
       onError: (error) => toast.error(error)
     });
-    toast.success("Presentation opened");
+    toast.info("Use your browser's Print dialog to save as PDF");
   };
 
   const handleDownloadPresentation = async () => {
-    const slides: SlideContent[] = guideSections.map(section => ({
-      title: section.title,
-      description: section.description,
-      imageUrl: section.image,
-      steps: section.steps,
-      tips: section.tips
-    }));
+    const slides: SlideContent[] = guideCategories.flatMap(cat => 
+      cat.items.map(item => ({
+        title: `${cat.label}: ${item.title}`,
+        description: item.description,
+        steps: item.steps,
+        tips: item.tips
+      }))
+    );
     
     await downloadPresentation({
       title: "FDC-User-Guide",
@@ -508,12 +838,10 @@ export default function UserGuidePage() {
   };
 
   const userGuideFAQs = [
-    { question: "How do I take the Compliance Snapshot?", answer: "Navigate to the Snapshot page, click 'Start Assessment', answer the questions across all 5 domains, and submit to get your results." },
-    { question: "Can I track my team's certifications?", answer: "Yes! The Certification Tracker allows you to add staff, record certifications with expiration dates, and receive renewal reminders." },
-    { question: "How does the Site Prep Checklist work?", answer: "The Site Prep Checklist guides you through preparing for regulatory inspections. Click items to mark them complete and track your overall progress." },
+    { question: "How do I take the Compliance Snapshot?", answer: "Navigate to Get Started, click 'Start Assessment', answer the questions across all 5 domains, and submit to get your results." },
+    { question: "Can I track my team's certifications?", answer: "Yes! The Certification Tracker in the Track section allows you to add staff, record certifications with expiration dates, and receive renewal reminders." },
+    { question: "How does the Site Prep Checklist work?", answer: "The Site Prep Checklist in the Prepare section guides you through preparing for regulatory inspections. Click items to mark them complete and track your overall progress." },
   ];
-
-  const progress = Math.round((completedSections.length / guideSections.length) * 100);
 
   return (
     <Layout>
@@ -526,7 +854,7 @@ export default function UserGuidePage() {
 
       <div className="flex h-[calc(100vh-4rem)]">
         {/* Sidebar Navigation */}
-        <aside className="w-64 border-r bg-muted/30 flex flex-col shrink-0 hidden md:flex">
+        <aside className="w-72 border-r bg-muted/30 flex flex-col shrink-0 hidden md:flex">
           {/* Header */}
           <div className="p-4 border-b">
             <div className="flex items-center gap-2 mb-3">
@@ -535,10 +863,10 @@ export default function UserGuidePage() {
             </div>
             
             {/* Progress Bar */}
-            <div className="space-y-1">
+            <div className="space-y-1 mb-4">
               <div className="flex justify-between text-xs text-muted-foreground">
                 <span>Progress</span>
-                <span>{progress}%</span>
+                <span>{completedItems.length}/{totalItems} ({progress}%)</span>
               </div>
               <div className="h-2 bg-muted rounded-full overflow-hidden">
                 <div 
@@ -547,59 +875,114 @@ export default function UserGuidePage() {
                 />
               </div>
             </div>
+
+            {/* Export Buttons */}
+            <div className="flex gap-2">
+              <Button onClick={handlePrint} variant="outline" size="sm" className="flex-1 gap-1">
+                <Printer className="h-3.5 w-3.5" />
+                Print
+              </Button>
+              <Button onClick={handleSavePDF} variant="outline" size="sm" className="flex-1 gap-1">
+                <FileText className="h-3.5 w-3.5" />
+                PDF
+              </Button>
+              <Button onClick={handleDownloadPresentation} variant="outline" size="sm" className="flex-1 gap-1">
+                <Download className="h-3.5 w-3.5" />
+                PPT
+              </Button>
+            </div>
           </div>
 
           {/* Navigation Items */}
           <ScrollArea className="flex-1 p-2">
             <nav className="space-y-1">
-              {guideSections.map((section, index) => {
-                const isActive = section.id === activeSection;
-                const isComplete = completedSections.includes(section.id);
+              {guideCategories.map((category) => {
+                const isActiveCategory = category.id === activeCategory;
+                const categoryCompletedCount = category.items.filter(i => completedItems.includes(i.id)).length;
                 
                 return (
-                  <button
-                    key={section.id}
-                    onClick={() => setActiveSection(section.id)}
-                    className={cn(
-                      "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all",
-                      isActive 
-                        ? "bg-primary text-primary-foreground shadow-sm" 
-                        : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                  <div key={category.id}>
+                    <button
+                      onClick={() => {
+                        setActiveCategory(category.id);
+                        setActiveItem(null);
+                        stopSpeaking();
+                      }}
+                      className={cn(
+                        "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all",
+                        isActiveCategory 
+                          ? "bg-primary text-primary-foreground shadow-sm" 
+                          : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <div className={cn(
+                        "flex items-center justify-center w-7 h-7 rounded-md shrink-0",
+                        isActiveCategory ? "bg-primary-foreground/20" : "bg-muted"
+                      )}>
+                        {category.icon}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className={cn(
+                          "text-sm font-medium truncate",
+                          isActiveCategory && "text-primary-foreground"
+                        )}>
+                          {category.label}
+                        </div>
+                        <div className={cn(
+                          "text-xs truncate",
+                          isActiveCategory ? "text-primary-foreground/70" : "text-muted-foreground"
+                        )}>
+                          {categoryCompletedCount}/{category.items.length} complete
+                        </div>
+                      </div>
+                      {isActiveCategory && <ChevronRight className="h-4 w-4 shrink-0" />}
+                    </button>
+
+                    {/* Sub-items when category is active */}
+                    {isActiveCategory && (
+                      <div className="ml-4 mt-1 space-y-1 border-l pl-3">
+                        {category.items.map((item) => {
+                          const isComplete = completedItems.includes(item.id);
+                          const isActiveItem = activeItem === item.id;
+                          
+                          return (
+                            <button
+                              key={item.id}
+                              onClick={() => {
+                                setActiveItem(item.id);
+                                stopSpeaking();
+                              }}
+                              className={cn(
+                                "w-full flex items-center gap-2 px-2 py-1.5 rounded text-left text-sm transition-all",
+                                isActiveItem 
+                                  ? "bg-primary/10 text-primary font-medium" 
+                                  : "hover:bg-muted/50 text-muted-foreground hover:text-foreground"
+                              )}
+                            >
+                              {isComplete ? (
+                                <Check className="h-3.5 w-3.5 text-accent shrink-0" />
+                              ) : (
+                                <Square className="h-3.5 w-3.5 shrink-0 opacity-50" />
+                              )}
+                              <span className="truncate">{item.title}</span>
+                              {item.tier && (
+                                <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 ml-auto shrink-0">
+                                  {getTierLabel(item.tier)}
+                                </Badge>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     )}
-                  >
-                    <div className={cn(
-                      "flex items-center justify-center w-7 h-7 rounded-md text-sm font-medium shrink-0",
-                      isActive 
-                        ? "bg-primary-foreground/20" 
-                        : isComplete 
-                          ? "bg-accent/20 text-accent-foreground" 
-                          : "bg-muted"
-                    )}>
-                      {isComplete ? <Check className="h-4 w-4" /> : index + 1}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className={cn(
-                        "text-sm font-medium truncate",
-                        isActive && "text-primary-foreground"
-                      )}>
-                        {section.shortTitle}
-                      </div>
-                      <div className={cn(
-                        "text-xs truncate",
-                        isActive ? "text-primary-foreground/70" : "text-muted-foreground"
-                      )}>
-                        {section.workflow}
-                      </div>
-                    </div>
-                    {isActive && <ChevronRight className="h-4 w-4 shrink-0" />}
-                  </button>
+                  </div>
                 );
               })}
             </nav>
           </ScrollArea>
 
           {/* Quick Actions */}
-          <div className="p-3 border-t space-y-2">
+          <div className="p-3 border-t">
             <Button 
               onClick={handleStartDemoTour} 
               variant="outline" 
@@ -609,24 +992,13 @@ export default function UserGuidePage() {
               <Map className="h-4 w-4" />
               Start Demo Tour
             </Button>
-            <div className="flex gap-2">
-              <Button onClick={handleViewPDF} variant="ghost" size="sm" className="flex-1">
-                <FileText className="h-4 w-4" />
-              </Button>
-              <Button onClick={handleViewPresentation} variant="ghost" size="sm" className="flex-1">
-                <Presentation className="h-4 w-4" />
-              </Button>
-              <Button onClick={handleDownloadPresentation} variant="ghost" size="sm" className="flex-1">
-                <Download className="h-4 w-4" />
-              </Button>
-            </div>
           </div>
         </aside>
 
         {/* Main Content */}
         <main className="flex-1 overflow-auto">
           <motion.div 
-            key={activeSection}
+            key={`${activeCategory}-${activeItem}`}
             variants={contentVariants}
             initial="hidden"
             animate="visible"
@@ -635,188 +1007,249 @@ export default function UserGuidePage() {
             {/* Mobile Navigation */}
             <div className="md:hidden mb-4">
               <div className="flex items-center gap-2 overflow-x-auto pb-2">
-                {guideSections.map((section, index) => (
+                {guideCategories.map((cat) => (
                   <Button
-                    key={section.id}
-                    variant={section.id === activeSection ? "default" : "outline"}
+                    key={cat.id}
+                    variant={cat.id === activeCategory ? "default" : "outline"}
                     size="sm"
-                    onClick={() => setActiveSection(section.id)}
+                    onClick={() => {
+                      setActiveCategory(cat.id);
+                      setActiveItem(null);
+                      stopSpeaking();
+                    }}
                     className="shrink-0"
                   >
-                    {index + 1}. {section.shortTitle}
+                    {cat.label}
                   </Button>
                 ))}
               </div>
             </div>
 
-            {/* Section Header */}
-            <div className="mb-6">
-              <Badge variant="secondary" className="mb-2">
-                Step {currentIndex + 1} of {guideSections.length} • {currentSection.workflow}
-              </Badge>
-              <h1 className="text-2xl md:text-3xl font-bold mb-2">
-                {currentSection.title}
-              </h1>
-              <p className="text-muted-foreground text-lg">
-                {currentSection.description}
-              </p>
-            </div>
-
-            {/* Screenshot */}
-            <Card className="mb-6 overflow-hidden">
-              <div className="relative group">
-                <img 
-                  src={currentSection.image} 
-                  alt={`${currentSection.title} interface`}
-                  className="w-full"
-                />
-                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                  <Button asChild>
-                    <Link to={currentSection.link}>
-                      <ExternalLink className="h-4 w-4 mr-2" />
-                      Try It Now
-                    </Link>
-                  </Button>
-                  {currentSection.videoId && (
-                    <Button 
-                      variant="secondary"
-                      onClick={() => window.open(`https://www.youtube.com/watch?v=${currentSection.videoId}`, '_blank')}
-                    >
-                      <Play className="h-4 w-4 mr-2" />
-                      Watch Video
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </Card>
-
-            {/* Video Embed */}
-            {currentSection.videoId && (
-              <Card className="mb-6">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <Play className="h-5 w-5 text-primary" />
-                    Video Tutorial
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <div className="aspect-video rounded-lg overflow-hidden">
-                    <iframe
-                      src={`https://www.youtube.com/embed/${currentSection.videoId}?rel=0`}
-                      title={currentSection.videoTitle || `${currentSection.title} Demo`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-full"
-                    />
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Steps & Tips Grid */}
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              {/* How to Use */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <Target className="h-5 w-5 text-primary" />
-                    How to Use
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <ol className="space-y-3">
-                    {currentSection.steps.map((step, i) => (
-                      <li key={i} className="flex gap-3">
-                        <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary text-sm font-medium shrink-0">
-                          {i + 1}
-                        </span>
-                        <span className="text-sm text-muted-foreground">{step}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </CardContent>
-              </Card>
-
-              {/* Pro Tips */}
-              <Card className="bg-accent/5 border-accent/20">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-accent" />
-                    Pro Tips
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <ul className="space-y-3">
-                    {currentSection.tips.map((tip, i) => (
-                      <li key={i} className="flex gap-3">
-                        <span className="text-accent">💡</span>
-                        <span className="text-sm text-muted-foreground">{tip}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Action Bar */}
-            <Card className="bg-primary/5 border-primary/20">
-              <CardContent className="py-4">
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      onClick={goToPrevious}
-                      disabled={currentIndex === 0}
-                      className="gap-1"
-                    >
-                      <ArrowLeft className="h-4 w-4" />
-                      Previous
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      onClick={goToNext}
-                      disabled={currentIndex === guideSections.length - 1}
-                      className="gap-1"
-                    >
-                      Next
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
+            {/* Category Overview or Item Detail */}
+            {!activeItem ? (
+              <>
+                {/* Category Header */}
+                <div className="mb-6">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="p-2 rounded-lg bg-primary/10">
+                      {currentCategory.icon}
+                    </div>
+                    <div>
+                      <h1 className="text-2xl md:text-3xl font-bold">{currentCategory.label}</h1>
+                      <p className="text-muted-foreground">{currentCategory.description}</p>
+                    </div>
                   </div>
                   
-                  <div className="flex items-center gap-3">
-                    <Button asChild variant="outline" size="sm">
-                      <Link to={currentSection.link}>
-                        <ExternalLink className="h-4 w-4 mr-1" />
-                        Open {currentSection.shortTitle}
-                      </Link>
-                    </Button>
-                    <Button 
-                      onClick={markComplete}
-                      disabled={completedSections.includes(activeSection)}
-                      size="sm"
-                      className="gap-1"
-                    >
-                      {completedSections.includes(activeSection) ? (
-                        <>
-                          <Check className="h-4 w-4" />
-                          Completed
-                        </>
-                      ) : (
-                        <>
-                          Mark Complete
-                          <ArrowRight className="h-4 w-4" />
-                        </>
-                      )}
-                    </Button>
-                  </div>
+                  {/* TTS Button for Category */}
+                  <Button
+                    onClick={() => speakText(currentCategory.ttsScript, `cat-${currentCategory.id}`)}
+                    variant="outline"
+                    size="sm"
+                    className="gap-2"
+                  >
+                    {isSpeaking && currentSpeakingId === `cat-${currentCategory.id}` ? (
+                      <>
+                        <VolumeX className="h-4 w-4" />
+                        Stop
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="h-4 w-4" />
+                        Listen to Overview
+                      </>
+                    )}
+                  </Button>
                 </div>
-              </CardContent>
-            </Card>
+
+                {/* Items Grid */}
+                <div className="grid md:grid-cols-2 gap-4">
+                  {currentCategory.items.map((item) => {
+                    const isComplete = completedItems.includes(item.id);
+                    
+                    return (
+                      <Card 
+                        key={item.id} 
+                        className={cn(
+                          "cursor-pointer transition-all hover:shadow-md",
+                          isComplete && "border-accent/50 bg-accent/5"
+                        )}
+                        onClick={() => setActiveItem(item.id)}
+                      >
+                        <CardHeader className="pb-2">
+                          <div className="flex items-start justify-between">
+                            <CardTitle className="text-lg flex items-center gap-2">
+                              {isComplete && <Check className="h-4 w-4 text-accent" />}
+                              {item.title}
+                            </CardTitle>
+                            <Badge variant="outline" className="text-xs">
+                              {item.tier ? getTierLabel(item.tier) : "Free"}
+                            </Badge>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-sm text-muted-foreground mb-3">{item.description}</p>
+                          <div className="flex items-center justify-between">
+                            <Button variant="ghost" size="sm" className="gap-1 text-primary">
+                              Learn More <ArrowRight className="h-3.5 w-3.5" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                speakText(item.ttsScript, item.id);
+                              }}
+                            >
+                              {isSpeaking && currentSpeakingId === item.id ? (
+                                <Pause className="h-4 w-4" />
+                              ) : (
+                                <Volume2 className="h-4 w-4" />
+                              )}
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <>
+                {/* Item Detail View */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setActiveItem(null)}
+                  className="mb-4 gap-1"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Back to {currentCategory.label}
+                </Button>
+
+                <div className="mb-6">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Badge variant="secondary">{currentCategory.label}</Badge>
+                    <Badge variant="outline">
+                      {currentItem?.tier ? getTierLabel(currentItem.tier) : "Free"}
+                    </Badge>
+                  </div>
+                  <h1 className="text-2xl md:text-3xl font-bold mb-2">{currentItem?.title}</h1>
+                  <p className="text-muted-foreground text-lg">{currentItem?.description}</p>
+                </div>
+
+                {/* TTS Controls */}
+                <div className="flex gap-2 mb-6">
+                  <Button
+                    onClick={() => currentItem && speakText(currentItem.ttsScript, currentItem.id)}
+                    variant="outline"
+                    className="gap-2"
+                  >
+                    {isSpeaking && currentSpeakingId === currentItem?.id ? (
+                      <>
+                        <VolumeX className="h-4 w-4" />
+                        Stop Audio
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="h-4 w-4" />
+                        Listen to Instructions
+                      </>
+                    )}
+                  </Button>
+                  <Button asChild variant="default" className="gap-2">
+                    <Link to={currentItem?.href || "/"}>
+                      <ExternalLink className="h-4 w-4" />
+                      Open {currentItem?.title}
+                    </Link>
+                  </Button>
+                </div>
+
+                {/* Steps & Tips Grid */}
+                <div className="grid md:grid-cols-2 gap-6 mb-6">
+                  {/* How to Use */}
+                  <Card>
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-lg flex items-center gap-2">
+                        <Target className="h-5 w-5 text-primary" />
+                        How to Use
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-0">
+                      <ol className="space-y-3">
+                        {currentItem?.steps.map((step, i) => (
+                          <li key={i} className="flex gap-3">
+                            <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary text-sm font-medium shrink-0">
+                              {i + 1}
+                            </span>
+                            <span className="text-sm text-muted-foreground">{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </CardContent>
+                  </Card>
+
+                  {/* Pro Tips */}
+                  <Card className="bg-accent/5 border-accent/20">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-lg flex items-center gap-2">
+                        <Sparkles className="h-5 w-5 text-accent" />
+                        Pro Tips
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-0">
+                      <ul className="space-y-3">
+                        {currentItem?.tips.map((tip, i) => (
+                          <li key={i} className="flex gap-3">
+                            <span className="text-accent">💡</span>
+                            <span className="text-sm text-muted-foreground">{tip}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Action Bar */}
+                <Card className="bg-primary/5 border-primary/20">
+                  <CardContent className="py-4">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                      <p className="text-sm text-muted-foreground">
+                        Ready to try this feature?
+                      </p>
+                      <div className="flex items-center gap-3">
+                        <Button asChild variant="outline" size="sm">
+                          <Link to={currentItem?.href || "/"}>
+                            <ExternalLink className="h-4 w-4 mr-1" />
+                            Open {currentItem?.title}
+                          </Link>
+                        </Button>
+                        <Button 
+                          onClick={() => currentItem && markItemComplete(currentItem.id)}
+                          disabled={currentItem ? completedItems.includes(currentItem.id) : false}
+                          size="sm"
+                          className="gap-1"
+                        >
+                          {currentItem && completedItems.includes(currentItem.id) ? (
+                            <>
+                              <Check className="h-4 w-4" />
+                              Completed
+                            </>
+                          ) : (
+                            <>
+                              Mark Complete
+                              <Check className="h-4 w-4" />
+                            </>
+                          )}
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </>
+            )}
 
             {/* Celebration for completing all */}
-            {completedSections.length === guideSections.length && (
+            {completedItems.length === totalItems && (
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -832,7 +1265,7 @@ export default function UserGuidePage() {
                       You're now ready to master compliance with FDC Compliance Hub
                     </p>
                     <Button asChild>
-                      <Link to="/dashboard">
+                      <Link to="/command-center">
                         Go to Dashboard
                         <ArrowRight className="h-4 w-4 ml-2" />
                       </Link>
