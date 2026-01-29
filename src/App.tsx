@@ -315,6 +315,7 @@ function AnimatedRoutes() {
             
             {/* Legacy redirects for backwards compatibility */}
             <Route path="/dashboard" element={<Navigate to="/" replace />} />
+            <Route path="/command-center" element={<Navigate to="/" replace />} />
             <Route path="/compliance-report" element={<Navigate to="/report" replace />} />
             <Route path="/install" element={<InstallPage />} />
             <Route path="/scale" element={<Navigate to="/welcome" replace />} />
