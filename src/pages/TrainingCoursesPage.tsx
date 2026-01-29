@@ -24,7 +24,8 @@ import {
   Sparkles,
   Briefcase,
   Volume2,
-  VolumeX
+  VolumeX,
+  Award
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
@@ -334,109 +335,205 @@ export default function TrainingCoursesPage() {
 
   // Courses list view (default)
   return (
-    <div className="container py-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <Badge variant="outline" className="mb-4 gap-2">
-            <GraduationCap className="w-4 h-4" />
-            DODD Training Academy
-          </Badge>
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">
-            Refresher Training Courses
-          </h1>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-4">
-            Reinforce your knowledge and prepare for official DODD certifications with our interactive refresher courses.
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleSpeakIntro}
-            className="gap-2"
-          >
-            {isSpeakingIntro ? (
-              <>
-                <VolumeX className="w-4 h-4" />
-                Stop Reading
-              </>
-            ) : (
-              <>
-                <Volume2 className="w-4 h-4" />
-                Listen to Instructions
-              </>
-            )}
-          </Button>
-        </div>
-
-        {/* Refresher Disclaimer */}
-        <RefresherDisclaimer />
-
-        {/* Points Display */}
-        {user && <PointsDisplay totalPoints={totalPoints} badges={badges} />}
-
-        {/* Sign in prompt */}
-        {!user && (
-          <Card className="mb-6 bg-primary/5 border-primary/20">
-            <CardContent className="p-4 flex items-center justify-between">
-              <div>
-                <h3 className="font-semibold">Sign in to track your progress</h3>
-                <p className="text-sm text-muted-foreground">
-                  Earn points, unlock badges, and receive certificates upon completion
-                </p>
-              </div>
-              <Button onClick={() => navigate("/?redirect=/training-courses")}>
-                Sign In
+    <div className="min-h-screen">
+      {/* Hero Header with gradient */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-primary/20 via-accent/10 to-emerald-500/10 border-b border-primary/20">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent" />
+        <div className="container py-12 relative">
+          <div className="max-w-4xl mx-auto text-center">
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <Badge className="mb-4 gap-2 bg-gradient-to-r from-primary to-accent text-white border-0 px-4 py-1.5">
+                <GraduationCap className="w-4 h-4" />
+                Ohio DODD Training Academy
+              </Badge>
+            </motion.div>
+            <motion.h1 
+              className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary via-accent to-emerald-400 bg-clip-text text-transparent"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              Refresher Training Courses
+            </motion.h1>
+            <motion.p 
+              className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              Reinforce your knowledge and prepare for official certifications with our interactive refresher courses.
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3, delay: 0.3 }}
+            >
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={handleSpeakIntro}
+                className="gap-2 border-primary/50 hover:bg-primary/10"
+              >
+                {isSpeakingIntro ? (
+                  <>
+                    <VolumeX className="w-5 h-5 text-primary" />
+                    Stop Reading
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-5 h-5 text-primary" />
+                    Listen to Instructions
+                  </>
+                )}
               </Button>
-            </CardContent>
-          </Card>
-        )}
+            </motion.div>
+          </div>
+        </div>
+      </div>
 
-        {/* Course Categories */}
-        <div className="space-y-4 mt-6">
-          {coreTraining.length > 0 && (
-            <CourseCategory
-              title="Core Training Refreshers"
-              description="Reinforce fundamental knowledge in rights, dignity, and documentation"
-              icon={<Shield className="w-6 h-6" />}
-              courses={coreTraining}
-              defaultOpen={true}
-              onStartCourse={handleStartCourse}
-              onContinueCourse={handleContinueCourse}
-            />
+      <div className="container py-8">
+        <div className="max-w-6xl mx-auto">
+          {/* Refresher Disclaimer */}
+          <RefresherDisclaimer />
+
+          {/* Stats Cards */}
+          {user && (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+              >
+                <Card className="bg-gradient-to-br from-amber-500/20 to-orange-500/10 border-amber-500/30">
+                  <CardContent className="p-4 text-center">
+                    <Star className="w-8 h-8 mx-auto text-amber-400 mb-2" />
+                    <div className="text-2xl font-bold text-amber-400">{totalPoints}</div>
+                    <div className="text-xs text-muted-foreground">Total Points</div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+              >
+                <Card className="bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border-emerald-500/30">
+                  <CardContent className="p-4 text-center">
+                    <CheckCircle2 className="w-8 h-8 mx-auto text-emerald-400 mb-2" />
+                    <div className="text-2xl font-bold text-emerald-400">
+                      {courses.filter(c => c.progress?.status === "completed").length}
+                    </div>
+                    <div className="text-xs text-muted-foreground">Completed</div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+              >
+                <Card className="bg-gradient-to-br from-blue-500/20 to-indigo-500/10 border-blue-500/30">
+                  <CardContent className="p-4 text-center">
+                    <BookOpen className="w-8 h-8 mx-auto text-blue-400 mb-2" />
+                    <div className="text-2xl font-bold text-blue-400">{courses.length}</div>
+                    <div className="text-xs text-muted-foreground">Courses</div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+              >
+                <Card className="bg-gradient-to-br from-purple-500/20 to-pink-500/10 border-purple-500/30">
+                  <CardContent className="p-4 text-center">
+                    <Trophy className="w-8 h-8 mx-auto text-purple-400 mb-2" />
+                    <div className="text-2xl font-bold text-purple-400">{badges.length}</div>
+                    <div className="text-xs text-muted-foreground">Badges</div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </div>
           )}
 
-          {annualRefreshers.length > 0 && (
-            <CourseCategory
-              title="Annual Training Refreshers"
-              description="Prepare for MUI reporting, abuse prevention, health & safety, and HIPAA requirements"
-              icon={<Heart className="w-6 h-6" />}
-              courses={annualRefreshers}
-              defaultOpen={false}
-              onStartCourse={handleStartCourse}
-              onContinueCourse={handleContinueCourse}
-            />
+          {/* Sign in prompt */}
+          {!user && (
+            <Card className="mb-6 bg-gradient-to-r from-primary/10 via-accent/10 to-emerald-500/10 border-primary/30">
+              <CardContent className="p-6 flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-xl bg-primary/20">
+                    <Award className="w-8 h-8 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg">Sign in to track your progress</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Earn points, unlock badges, and receive certificates upon completion
+                    </p>
+                  </div>
+                </div>
+                <Button 
+                  onClick={() => navigate("/?redirect=/training-courses")}
+                  className="bg-gradient-to-r from-primary to-accent hover:opacity-90"
+                >
+                  Sign In
+                </Button>
+              </CardContent>
+            </Card>
           )}
 
-          {optionalInitiatives.length > 0 && (
-            <CourseCategory
-              title="Optional DODD Initiatives"
-              description="Explore Empathy Initiative, Technology First, and Employment First programs"
-              icon={<Sparkles className="w-6 h-6" />}
-              courses={optionalInitiatives}
-              defaultOpen={false}
-              onStartCourse={handleStartCourse}
-              onContinueCourse={handleContinueCourse}
-            />
+          {/* Course Categories */}
+          <div className="space-y-4 mt-6">
+            {coreTraining.length > 0 && (
+              <CourseCategory
+                title="Core Training Refreshers"
+                description="Reinforce fundamental knowledge in rights, dignity, and documentation"
+                icon={<Shield className="w-6 h-6" />}
+                courses={coreTraining}
+                defaultOpen={true}
+                onStartCourse={handleStartCourse}
+                onContinueCourse={handleContinueCourse}
+              />
+            )}
+
+            {annualRefreshers.length > 0 && (
+              <CourseCategory
+                title="Annual Training Refreshers"
+                description="Prepare for MUI reporting, abuse prevention, health & safety, and HIPAA requirements"
+                icon={<Heart className="w-6 h-6" />}
+                courses={annualRefreshers}
+                defaultOpen={false}
+                onStartCourse={handleStartCourse}
+                onContinueCourse={handleContinueCourse}
+              />
+            )}
+
+            {optionalInitiatives.length > 0 && (
+              <CourseCategory
+                title="Optional DODD Initiatives"
+                description="Explore Empathy Initiative, Technology First, and Employment First programs"
+                icon={<Sparkles className="w-6 h-6" />}
+                courses={optionalInitiatives}
+                defaultOpen={false}
+                onStartCourse={handleStartCourse}
+                onContinueCourse={handleContinueCourse}
+              />
+            )}
+          </div>
+
+          {courses.length === 0 && (
+            <div className="text-center py-12">
+              <div className="p-6 rounded-full bg-muted/50 w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                <BookOpen className="w-12 h-12 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-medium">No courses available yet</h3>
+              <p className="text-muted-foreground">Check back soon for new training content!</p>
+            </div>
           )}
         </div>
-
-        {courses.length === 0 && (
-          <div className="text-center py-12">
-            <BookOpen className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium">No courses available yet</h3>
-            <p className="text-muted-foreground">Check back soon for new training content!</p>
-          </div>
-        )}
       </div>
     </div>
   );
