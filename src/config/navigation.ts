@@ -118,7 +118,7 @@ export const navCategories: NavCategory[] = [
     icon: BookOpen,
     items: [
       { href: "/user-guide", label: "Guide", icon: FileText },
-      { href: "/demo-training", label: "Training", icon: PlayCircle },
+      { href: "/demo-training", label: "App Training", icon: PlayCircle },
     ],
   },
 ];
