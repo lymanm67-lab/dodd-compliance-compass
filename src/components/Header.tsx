@@ -25,6 +25,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
 import { UpgradeButton } from "@/components/UpgradeHoverCard";
 import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
+import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -68,6 +69,7 @@ export function Header() {
   const { isDemoMode, toggleDemoMode } = useDemo();
   const { tier, subscribed } = useSubscription();
   const { showUpgradePrompt } = useUpgradePrompt();
+  const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
   
   const nextTier = getNextTier(tier);
   const isMaxTier = tier === "enterprise";
@@ -100,17 +102,30 @@ export function Header() {
           {navCategories.map((category) => {
             if (category.href) {
               const isActive = location.pathname === category.href;
+              const isGetStarted = category.label === "Get Started";
+              const showCompleted = isGetStarted && isGetStartedCompleted;
+              
               return (
                 <Link key={category.label} to={category.href}>
                   <Button
                     variant="ghost"
                     className={cn(
                       "text-muted-foreground hover:text-foreground",
-                      isActive && "text-foreground bg-muted"
+                      isActive && "text-foreground bg-muted",
+                      showCompleted && "text-traffic-green"
                     )}
                   >
-                    <category.icon className="h-4 w-4 mr-1.5" />
+                    {showCompleted ? (
+                      <CheckCircle2 className="h-4 w-4 mr-1.5 text-traffic-green" />
+                    ) : (
+                      <category.icon className="h-4 w-4 mr-1.5" />
+                    )}
                     {category.label}
+                    {showCompleted && (
+                      <Badge variant="outline" className="ml-1.5 text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
+                        Done
+                      </Badge>
+                    )}
                   </Button>
                 </Link>
               );
@@ -307,6 +322,9 @@ export function Header() {
             {navCategories.map((category) => {
               if (category.href) {
                 const isActive = location.pathname === category.href;
+                const isGetStarted = category.label === "Get Started";
+                const showCompleted = isGetStarted && isGetStartedCompleted;
+                
                 return (
                   <Link
                     key={category.label}
@@ -317,11 +335,21 @@ export function Header() {
                       variant="ghost"
                       className={cn(
                         "w-full justify-start text-white/80 hover:text-white hover:bg-white/10",
-                        isActive && "text-white bg-white/20"
+                        isActive && "text-white bg-white/20",
+                        showCompleted && "text-traffic-green"
                       )}
                     >
-                      <category.icon className="h-4 w-4 mr-2" />
+                      {showCompleted ? (
+                        <CheckCircle2 className="h-4 w-4 mr-2 text-traffic-green" />
+                      ) : (
+                        <category.icon className="h-4 w-4 mr-2" />
+                      )}
                       {category.label}
+                      {showCompleted && (
+                        <Badge variant="outline" className="ml-2 text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
+                          Done
+                        </Badge>
+                      )}
                     </Button>
                   </Link>
                 );
