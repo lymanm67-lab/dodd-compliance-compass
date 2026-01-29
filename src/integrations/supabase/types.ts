@@ -2010,9 +2010,11 @@ export type Database = {
           created_at: string
           description: string | null
           difficulty_level: string | null
+          disclaimer_text: string | null
           estimated_minutes: number | null
           id: string
           is_published: boolean | null
+          is_refresher: boolean | null
           points_value: number | null
           sort_order: number | null
           thumbnail_url: string | null
@@ -2024,9 +2026,11 @@ export type Database = {
           created_at?: string
           description?: string | null
           difficulty_level?: string | null
+          disclaimer_text?: string | null
           estimated_minutes?: number | null
           id?: string
           is_published?: boolean | null
+          is_refresher?: boolean | null
           points_value?: number | null
           sort_order?: number | null
           thumbnail_url?: string | null
@@ -2038,9 +2042,11 @@ export type Database = {
           created_at?: string
           description?: string | null
           difficulty_level?: string | null
+          disclaimer_text?: string | null
           estimated_minutes?: number | null
           id?: string
           is_published?: boolean | null
+          is_refresher?: boolean | null
           points_value?: number | null
           sort_order?: number | null
           thumbnail_url?: string | null

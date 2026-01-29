@@ -1,21 +1,40 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { CourseCard } from "@/components/training/CourseCard";
+import { CourseCategory } from "@/components/training/CourseCategory";
 import { ModuleContent } from "@/components/training/ModuleContent";
 import { PointsDisplay } from "@/components/training/PointsDisplay";
+import { RefresherDisclaimer } from "@/components/training/RefresherDisclaimer";
 import { useTrainingCourses, TrainingCourse } from "@/hooks/useTrainingCourses";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Loader2, BookOpen, ChevronLeft, Trophy, Star, GraduationCap, CheckCircle2 } from "lucide-react";
+import { 
+  Loader2, 
+  BookOpen, 
+  ChevronLeft, 
+  Trophy, 
+  Star, 
+  GraduationCap, 
+  CheckCircle2,
+  Shield,
+  Heart,
+  Brain,
+  Sparkles,
+  Briefcase,
+  Volume2,
+  VolumeX
+} from "lucide-react";
 import { motion } from "framer-motion";
+import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 
-type ViewState =
+type ViewState = 
   | { type: "courses" }
   | { type: "course"; courseId: string }
   | { type: "module"; courseId: string; moduleIndex: number };
+
+const PAGE_TTS_INTRO = `Welcome to the DODD Training Academy refresher courses. These courses are designed to reinforce your knowledge and help you prepare for official DODD-required trainings. Please note that completing these refresher courses does NOT count toward your required annual DODD training hours. You must still complete all mandated trainings through approved DODD providers. Browse the categories below to find courses organized by topic. Each course includes modules with point values, and you can earn certificates upon completion.`;
 
 export default function TrainingCoursesPage() {
   const navigate = useNavigate();
@@ -32,6 +51,7 @@ export default function TrainingCoursesPage() {
   } = useTrainingCourses();
 
   const [view, setView] = useState<ViewState>({ type: "courses" });
+  const [isSpeakingIntro, setIsSpeakingIntro] = useState(false);
 
   const handleStartCourse = async (courseId: string) => {
     if (!user) {
@@ -62,6 +82,42 @@ export default function TrainingCoursesPage() {
     await completeCourse(course.id, totalCoursePoints);
     setView({ type: "courses" });
   };
+
+  const handleSpeakIntro = async () => {
+    if (isSpeakingIntro) {
+      window.speechSynthesis.cancel();
+      setIsSpeakingIntro(false);
+      return;
+    }
+
+    await waitForVoices();
+    const utterance = createNaturalUtterance(PAGE_TTS_INTRO);
+    
+    utterance.onend = () => setIsSpeakingIntro(false);
+    utterance.onerror = () => setIsSpeakingIntro(false);
+    
+    setIsSpeakingIntro(true);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis.cancel();
+    };
+  }, []);
+
+  // Categorize courses
+  const annualRefreshers = courses.filter(c => 
+    ["compliance", "safety"].includes(c.category) && c.is_refresher
+  );
+  
+  const coreTraining = courses.filter(c => 
+    ["rights", "documentation"].includes(c.category)
+  );
+  
+  const optionalInitiatives = courses.filter(c => 
+    ["empathy", "technology", "employment"].includes(c.category)
+  );
 
   if (loading) {
     return (
@@ -98,7 +154,6 @@ export default function TrainingCoursesPage() {
             if (nextIndex < (course.modules?.length || 0)) {
               setView({ type: "module", courseId: view.courseId, moduleIndex: nextIndex });
             } else {
-              // All modules done, check if course complete
               const allDone = course.modules?.every((m) => m.completed);
               if (allDone) {
                 handleCourseComplete(course);
@@ -150,14 +205,30 @@ export default function TrainingCoursesPage() {
             All Courses
           </Button>
 
+          {/* Refresher Notice */}
+          {course.is_refresher && course.disclaimer_text && (
+            <Card className="mb-4 border-accent/30 bg-accent/5">
+              <CardContent className="p-3 text-sm text-muted-foreground">
+                ⚠️ {course.disclaimer_text}
+              </CardContent>
+            </Card>
+          )}
+
           {/* Course Header */}
           <Card className="mb-6">
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div>
-                  <Badge variant="outline" className="mb-2">
-                    {course.difficulty_level}
-                  </Badge>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Badge variant="outline">
+                      {course.difficulty_level}
+                    </Badge>
+                    {course.is_refresher && (
+                      <Badge variant="secondary" className="bg-accent/20 text-accent">
+                        Refresher
+                      </Badge>
+                    )}
+                  </div>
                   <CardTitle className="text-2xl flex items-center gap-2">
                     {course.title}
                     {isCompleted && <CheckCircle2 className="w-6 h-6 text-traffic-green" />}
@@ -252,7 +323,7 @@ export default function TrainingCoursesPage() {
                 onClick={() => handleCourseComplete(course)}
               >
                 <Trophy className="w-5 h-5" />
-                Complete Course & Earn Badge
+                Complete Course & Earn Certificate
               </Button>
             </div>
           )}
@@ -272,12 +343,33 @@ export default function TrainingCoursesPage() {
             DODD Training Academy
           </Badge>
           <h1 className="text-3xl md:text-4xl font-bold mb-2">
-            Training Courses
+            Refresher Training Courses
           </h1>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Earn points, complete case studies, and master Ohio DODD compliance through our interactive training courses.
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-4">
+            Reinforce your knowledge and prepare for official DODD certifications with our interactive refresher courses.
           </p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleSpeakIntro}
+            className="gap-2"
+          >
+            {isSpeakingIntro ? (
+              <>
+                <VolumeX className="w-4 h-4" />
+                Stop Reading
+              </>
+            ) : (
+              <>
+                <Volume2 className="w-4 h-4" />
+                Listen to Instructions
+              </>
+            )}
+          </Button>
         </div>
+
+        {/* Refresher Disclaimer */}
+        <RefresherDisclaimer />
 
         {/* Points Display */}
         {user && <PointsDisplay totalPoints={totalPoints} badges={badges} />}
@@ -289,7 +381,7 @@ export default function TrainingCoursesPage() {
               <div>
                 <h3 className="font-semibold">Sign in to track your progress</h3>
                 <p className="text-sm text-muted-foreground">
-                  Earn points, unlock badges, and save your learning progress
+                  Earn points, unlock badges, and receive certificates upon completion
                 </p>
               </div>
               <Button onClick={() => navigate("/?redirect=/training-courses")}>
@@ -299,16 +391,43 @@ export default function TrainingCoursesPage() {
           </Card>
         )}
 
-        {/* Courses Grid */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mt-6">
-          {courses.map((course) => (
-            <CourseCard
-              key={course.id}
-              course={course}
-              onStart={handleStartCourse}
-              onContinue={handleContinueCourse}
+        {/* Course Categories */}
+        <div className="space-y-4 mt-6">
+          {coreTraining.length > 0 && (
+            <CourseCategory
+              title="Core Training Refreshers"
+              description="Reinforce fundamental knowledge in rights, dignity, and documentation"
+              icon={<Shield className="w-6 h-6" />}
+              courses={coreTraining}
+              defaultOpen={true}
+              onStartCourse={handleStartCourse}
+              onContinueCourse={handleContinueCourse}
             />
-          ))}
+          )}
+
+          {annualRefreshers.length > 0 && (
+            <CourseCategory
+              title="Annual Training Refreshers"
+              description="Prepare for MUI reporting, abuse prevention, health & safety, and HIPAA requirements"
+              icon={<Heart className="w-6 h-6" />}
+              courses={annualRefreshers}
+              defaultOpen={false}
+              onStartCourse={handleStartCourse}
+              onContinueCourse={handleContinueCourse}
+            />
+          )}
+
+          {optionalInitiatives.length > 0 && (
+            <CourseCategory
+              title="Optional DODD Initiatives"
+              description="Explore Empathy Initiative, Technology First, and Employment First programs"
+              icon={<Sparkles className="w-6 h-6" />}
+              courses={optionalInitiatives}
+              defaultOpen={false}
+              onStartCourse={handleStartCourse}
+              onContinueCourse={handleContinueCourse}
+            />
+          )}
         </div>
 
         {courses.length === 0 && (
