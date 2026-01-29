@@ -1276,7 +1276,7 @@ export default function SnapshotPage() {
       </div>
       
       {/* Sticky Progress Header */}
-      <div className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">
+      <div className="sticky top-0 z-[5] bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">
         <div className="container mx-auto max-w-4xl px-4 py-3">
           <div className="flex items-center justify-between gap-4">
             <div className="flex-1 min-w-0">
