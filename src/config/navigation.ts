@@ -62,7 +62,7 @@ export const navCategories: NavCategory[] = [
     label: "Prepare",
     icon: Target,
     items: [
-      { href: "/snapshot", label: "1. Compliance Snapshot", icon: Camera }, // Free (2/year)
+      { href: "/snapshot", label: "1. Snapshot", icon: Camera }, // Free (2/year)
       { href: "/site-prep", label: "2. Site Prep Checklist", icon: ClipboardCheck, tier: "professional" },
       { href: "/game-plan", label: "3. 90-Day Game Plan", icon: Calendar, tier: "growth" },
       { href: "/evaluate", label: "Idea Evaluator", icon: Lightbulb, tier: "growth" },
