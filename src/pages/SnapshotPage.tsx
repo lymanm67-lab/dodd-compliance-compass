@@ -7,8 +7,6 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
@@ -569,14 +567,12 @@ export default function SnapshotPage() {
   if (loadingSavedResults && user) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
         <main className="flex-grow flex items-center justify-center">
           <div className="text-center">
             <Loader2 className="h-8 w-8 animate-spin text-primary mx-auto mb-4" />
             <p className="text-muted-foreground">Loading your assessments...</p>
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
@@ -585,7 +581,6 @@ export default function SnapshotPage() {
   if (showSavedDashboard && savedResults.length > 0) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
         <main className="flex-grow py-8 px-4">
           <div className="container mx-auto max-w-4xl">
             <SavedSnapshotResults
@@ -595,7 +590,6 @@ export default function SnapshotPage() {
             />
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
@@ -606,8 +600,6 @@ export default function SnapshotPage() {
     
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
-        
         <main className="flex-grow py-8 px-4">
           <div className="container mx-auto max-w-2xl">
             {/* TTS Instructions */}
@@ -772,8 +764,6 @@ export default function SnapshotPage() {
             </div>
           </div>
         </main>
-
-        <Footer />
       </div>
     );
   }
@@ -788,8 +778,6 @@ export default function SnapshotPage() {
 
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
-        
         <main className="flex-grow py-8 px-4">
           <div className="container mx-auto max-w-4xl">
             {/* Demo Indicator */}
@@ -899,8 +887,6 @@ export default function SnapshotPage() {
             </Card>
           </div>
         </main>
-
-        <Footer />
       </div>
     );
   }
@@ -914,8 +900,6 @@ export default function SnapshotPage() {
 
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
-        
         <main className="flex-grow py-8 px-4">
           <div className="container mx-auto max-w-4xl">
             {/* Back to Saved Dashboard button when viewing saved result */}
@@ -1182,8 +1166,6 @@ export default function SnapshotPage() {
             </Card>
           </div>
         </main>
-
-        <Footer />
       </div>
     );
   }
@@ -1217,7 +1199,6 @@ export default function SnapshotPage() {
     <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
       <PageSEOConfig page="snapshot" />
       <PageTooltipOverlay pageId="snapshot" />
-      <Header />
       
       {/* Navigation & Tour Header */}
       <div className="w-full max-w-3xl mx-auto px-4 pt-4">
@@ -1591,8 +1572,6 @@ export default function SnapshotPage() {
           )}
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }
