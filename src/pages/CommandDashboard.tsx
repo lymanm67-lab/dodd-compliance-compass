@@ -270,6 +270,16 @@ export default function CommandDashboard() {
           {/* Dashboard TTS Instructions for Demo Mode */}
           <DashboardTTSInstructions />
 
+          {/* Success Journey - Path to Audit Success */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <div className="lg:col-span-2">
+              <SuccessJourney variant="full" />
+            </div>
+            <div>
+              <SubscriptionStatusCard />
+            </div>
+          </div>
+
           {/* Demo Data Summary Dashboard */}
           <DemoDataSummaryDashboard variant="full" className="mb-6" />
 
@@ -371,15 +381,6 @@ export default function CommandDashboard() {
           </CardContent>
           </Card>
 
-          {/* Subscription Status & Success Journey */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-            <div className="lg:col-span-2">
-              <SuccessJourney variant="full" />
-            </div>
-            <div>
-              <SubscriptionStatusCard />
-            </div>
-          </div>
 
           {/* Snapshot Results Section */}
           {snapshotResults && (
