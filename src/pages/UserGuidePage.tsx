@@ -108,6 +108,7 @@ import documentVaultVideo from "/videos/document-vault-guide.mp4";
 import staffOnboardingVideo from "/videos/staff-onboarding-guide.mp4";
 import complianceLogVideo from "/videos/compliance-log-guide.mp4";
 import providerTypesFundingVideo from "/videos/provider-types-funding-guide.mp4";
+import providerTypeQuizVideo from "/videos/provider-type-quiz-guide.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -590,19 +591,22 @@ const guideCategories: GuideCategory[] = [
         title: "Provider Type Quiz",
         href: "/provider-types",
         description: "Interactive quiz to help you determine which provider type is right for your situation and goals.",
-        ttsScript: "The Provider Type Quiz helps you discover which provider model fits your goals. Answer questions about your experience, resources, and preferences. The quiz recommends the best provider type for you, whether that's Group Home, Agency, Independent, or Youth Housing, and automatically expands the relevant details so you can learn more.",
-        videoNarration: "This is the Provider Type Quiz, an interactive tool to help you find the right provider model for your situation. Click the button labeled Which Provider Type is Right For You to start the assessment. The quiz asks about your experience level, available resources, desired service types, and long-term goals. Answer each question honestly for the most accurate recommendation. Once complete, the system displays your best-fit provider type with a match score. Click Learn More to see detailed requirements, licensing steps, and startup considerations for that model. The page automatically scrolls to expand information about your recommended provider type. You can retake the quiz anytime if your circumstances change.",
+        ttsScript: "The Provider Type Quiz helps you discover which provider model fits your goals. Answer questions about your experience, resources, and preferences. The quiz recommends the best provider type for you and automatically expands the relevant details so you can learn more.",
+        videoNarration: "Welcome to the Provider Type Quiz, an interactive assessment tool designed to help you find the right provider model for your unique situation. Look for the button labeled Which Provider Type is Right For You and click it to begin the assessment. The quiz presents a series of questions about your experience level in the developmental disabilities field, your available financial resources, the types of services you want to provide, and your long-term business goals. Take your time and answer each question honestly for the most accurate recommendation. As you progress through the questions, the system analyzes your responses to determine the best match. Once complete, your results appear with your recommended provider type and a match percentage score. The recommendation explains why this model suits your situation. Click the Learn More button to dive deeper into your recommended provider type. The page automatically scrolls down and expands the accordion section with detailed information about requirements, licensing steps, startup costs, and funding opportunities for that specific model. If your circumstances change or you want to explore other options, you can retake the quiz anytime. Use this tool as your starting point for making an informed decision about your provider journey.",
+        video: providerTypeQuizVideo,
         steps: [
           "Click 'Which Provider Type is Right For You?' to start",
-          "Answer questions about your experience and goals",
-          "Review your personalized recommendation",
-          "Click 'Learn More' to see detailed requirements",
-          "Explore funding and startup costs for your match"
+          "Answer questions about your experience and resources",
+          "Review your match score and recommendation",
+          "Click 'Learn More' to expand detailed requirements",
+          "Explore funding and startup costs for your match",
+          "Retake the quiz anytime to explore other options"
         ],
         tips: [
-          "Answer honestly for the best recommendation",
-          "The quiz links directly to provider details",
-          "Retake if your situation changes"
+          "Answer honestly for the most accurate recommendation",
+          "The Learn More button scrolls to your matched provider type",
+          "Compare your match with other provider types",
+          "Retake the quiz if your situation changes"
         ]
       },
       {
