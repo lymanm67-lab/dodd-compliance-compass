@@ -74,7 +74,7 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/training-courses", label: "Training", icon: GraduationCap },
       { href: "/dd-services", label: "DD Services", icon: BookOpen },
-      { href: "/resources", label: "County Boards", icon: Building2 },
+      { href: "/resources", label: "Compliance Resources", icon: Building2 },
     ],
   },
   {

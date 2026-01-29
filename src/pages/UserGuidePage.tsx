@@ -67,6 +67,7 @@ interface GuideItem {
   ttsScript: string;
   steps: string[];
   tips: string[];
+  screenshot?: string;
 }
 
 interface GuideCategory {
@@ -77,6 +78,14 @@ interface GuideCategory {
   ttsScript: string;
   items: GuideItem[];
 }
+
+// Import screenshots
+import dashboardImg from "@/assets/guide/dashboard-color.png";
+import snapshotImg from "@/assets/guide/snapshot-color.png";
+import siteprepImg from "@/assets/guide/siteprep-color.png";
+import trainingImg from "@/assets/guide/training-color.png";
+import certificationImg from "@/assets/guide/certification-color.png";
+import calendarImg from "@/assets/guide/calendar-color.png";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -93,6 +102,7 @@ const guideCategories: GuideCategory[] = [
         href: "/command-center",
         description: "Your central command center for monitoring compliance status, viewing risk levels, and accessing quick actions.",
         ttsScript: "The Dashboard is your central command center. Here you can view your overall compliance risk level at a glance, check the review countdown timer, monitor site prep and training status, and access quick action buttons to navigate to specific tools. Check your dashboard daily to stay on top of important deadlines.",
+        screenshot: dashboardImg,
         steps: [
           "View your overall compliance risk level indicator",
           "Check the Review Countdown timer for upcoming inspections",
@@ -112,6 +122,7 @@ const guideCategories: GuideCategory[] = [
         href: "/snapshot",
         description: "Take the Compliance Snapshot assessment to evaluate your facility across 5 key domains using our SCALE methodology.",
         ttsScript: "The Get Started section helps you take your first compliance snapshot. Complete a self-assessment across 5 domains: Structure, Compliance, Accountability, Leadership, and Excellence. Answer honestly for the most accurate results. You'll receive a personalized report with recommendations.",
+        screenshot: snapshotImg,
         steps: [
           "Click 'Start Free Snapshot' to begin",
           "Answer questions for each SCALE domain",
@@ -161,6 +172,7 @@ const guideCategories: GuideCategory[] = [
         tier: "professional",
         description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
         ttsScript: "The Site Prep Checklist ensures nothing falls through the cracks before an inspection. Work through each category: Prepare, Plan, Train, Certify, and Success. Click items to cycle through statuses. Start preparations at least two weeks before any scheduled review.",
+        screenshot: siteprepImg,
         steps: [
           "Review each category section",
           "Click items to update status",
@@ -209,6 +221,7 @@ const guideCategories: GuideCategory[] = [
         href: "/training-courses",
         description: "Watch required and recommended training videos for DODD compliance education.",
         ttsScript: "The Training section contains video courses for you and your staff. Browse by category, search for specific topics, and track completion. Complete required training first, then explore recommended content for deeper knowledge.",
+        screenshot: trainingImg,
         steps: [
           "Browse videos by category tabs",
           "Search for specific training topics",
@@ -242,22 +255,22 @@ const guideCategories: GuideCategory[] = [
         ]
       },
       {
-        id: "county-boards",
-        title: "County Boards",
+        id: "compliance-resources",
+        title: "Compliance Resources",
         href: "/resources",
-        description: "Find contact information and resources for Ohio's 88 County Boards of DD.",
-        ttsScript: "The County Boards section provides contact information for all 88 Ohio counties. Find your local County Board of Developmental Disabilities, access their website, and get phone numbers for quick reference.",
+        description: "Find contact information, county boards, and state resources for Ohio DD providers.",
+        ttsScript: "The Compliance Resources section provides contact information for all 88 Ohio County Boards of Developmental Disabilities. Find your local county board, access their website, and get phone numbers for quick reference. Also includes links to state resources and helpful compliance materials.",
         steps: [
-          "Search for your county",
+          "Search for your county board",
           "View contact information",
           "Click to visit board websites",
-          "Save frequently used contacts",
-          "Access regional resources"
+          "Access state compliance resources",
+          "Download helpful guides and templates"
         ],
         tips: [
           "Keep your SSA contact info handy",
-          "Note after-hours emergency numbers",
-          "Build relationships with local staff"
+          "Bookmark frequently used resources",
+          "Build relationships with county staff"
         ]
       }
     ]
@@ -295,6 +308,7 @@ const guideCategories: GuideCategory[] = [
         tier: "growth",
         description: "Track deadlines, certifications, reviews, and I WILL commitments in one place.",
         ttsScript: "The Compliance Calendar keeps all your important dates organized. View urgent deadlines at the top, browse upcoming events, and set reminders. Sign in to sync across devices and add custom events for your specific needs.",
+        screenshot: calendarImg,
         steps: [
           "View urgent deadlines first",
           "Browse upcoming events by date",
@@ -353,6 +367,7 @@ const guideCategories: GuideCategory[] = [
         tier: "professional",
         description: "Manage staff certifications, track expiration dates, and ensure continuous compliance.",
         ttsScript: "The Certification Tracker manages all staff credentials. Add staff members, record their certifications with issue and expiration dates, and set automatic renewal reminders. Never miss a certification deadline again.",
+        screenshot: certificationImg,
         steps: [
           "Add staff members to the system",
           "Record each certification",
@@ -1163,6 +1178,27 @@ export default function UserGuidePage() {
                     </Link>
                   </Button>
                 </div>
+
+                {/* Screenshot */}
+                {currentItem?.screenshot && (
+                  <Card className="mb-6 overflow-hidden">
+                    <div className="relative group">
+                      <img 
+                        src={currentItem.screenshot} 
+                        alt={`${currentItem.title} screenshot`}
+                        className="w-full rounded-lg border"
+                      />
+                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                        <Button asChild variant="secondary">
+                          <Link to={currentItem.href}>
+                            <ExternalLink className="h-4 w-4 mr-2" />
+                            Try It Now
+                          </Link>
+                        </Button>
+                      </div>
+                    </div>
+                  </Card>
+                )}
 
                 {/* Steps & Tips Grid */}
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
