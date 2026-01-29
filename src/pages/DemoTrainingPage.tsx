@@ -504,7 +504,7 @@ export default function DemoTrainingPage() {
                         className={cn(
                           "flex items-center justify-between p-3 rounded-lg border transition-all",
                           isOverdue && "border-traffic-red/50 bg-traffic-red/10",
-                          isUrgent && "border-traffic-red/50 bg-traffic-red/5",
+                          isUrgent && "border-traffic-yellow/50 bg-traffic-yellow/5",
                           isCompliant && "border-traffic-green/50 bg-traffic-green/5"
                         )}
                       >
@@ -512,14 +512,15 @@ export default function DemoTrainingPage() {
                           {isOverdue ? (
                             <AlertTriangle className="h-5 w-5 text-traffic-red" />
                           ) : isUrgent ? (
-                            <AlertTriangle className="h-5 w-5 text-traffic-red" />
+                            <Clock className="h-5 w-5 text-traffic-yellow" />
                           ) : (
                             <CheckCircle2 className="h-5 w-5 text-traffic-green" />
                           )}
                           <div>
                             <p className={cn(
                               "font-medium",
-                              (isOverdue || isUrgent) && "text-traffic-red"
+                              isOverdue && "text-traffic-red",
+                              isUrgent && "text-traffic-yellow"
                             )}>{event.title}</p>
                             <p className="text-sm text-muted-foreground">
                               {event.description}
@@ -530,7 +531,7 @@ export default function DemoTrainingPage() {
                           <p className={cn(
                             "font-medium",
                             isOverdue && "text-traffic-red",
-                            isUrgent && "text-traffic-red",
+                            isUrgent && "text-traffic-yellow",
                             isCompliant && "text-traffic-green"
                           )}>
                             {format(parseISO(event.event_date), "MMM d")}
@@ -540,13 +541,13 @@ export default function DemoTrainingPage() {
                             className={cn(
                               "text-xs",
                               isOverdue && "border-traffic-red/50 bg-traffic-red/10 text-traffic-red",
-                              isUrgent && "border-traffic-red/50 bg-traffic-red/10 text-traffic-red",
+                              isUrgent && "border-traffic-yellow/50 bg-traffic-yellow/10 text-traffic-yellow",
                               isCompliant && "border-traffic-green/50 bg-traffic-green/10 text-traffic-green"
                             )}
                           >
                             {isOverdue ? `${Math.abs(daysUntil)} days overdue` : 
                              daysUntil === 0 ? "Today" : 
-                             isUrgent ? `${daysUntil} days - Urgent` : 
+                             isUrgent ? `${daysUntil} days - Upcoming` : 
                              `${daysUntil} days`}
                           </Badge>
                         </div>
