@@ -100,6 +100,7 @@ import muiGuideVideo from "@/assets/guide/mui-guide.mp4";
 import startAgencyVideo from "@/assets/guide/start-agency.mp4";
 import getStartedVideo from "@/assets/guide/get-started.mp4";
 import gamePlanVideo from "@/assets/guide/game-plan.mp4";
+import complianceResourcesVideo from "@/assets/guide/compliance-resources.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -289,6 +290,7 @@ const guideCategories: GuideCategory[] = [
         description: "Find contact information, county boards, and state resources for Ohio DD providers.",
         ttsScript: "The Compliance Resources section provides contact information for all 88 Ohio County Boards of Developmental Disabilities. Find your local county board, access their website, and get phone numbers for quick reference. Also includes links to state resources and helpful compliance materials.",
         videoNarration: "This is the Compliance Resources page, your directory for Ohio DD provider contacts and materials. The page features a searchable list of all 88 County Boards of Developmental Disabilities. Type your county name in the search bar to quickly find contact information. Each listing includes the board's phone number, website link, and address. Below the county directory, you'll find links to state-level resources including DODD guidance documents, provider manuals, and regulatory references. Download templates and checklists for common compliance tasks. Bookmark this page for quick access when you need to reach your SSA or find official documentation.",
+        video: complianceResourcesVideo,
         steps: [
           "Search for your county board",
           "View contact information",
