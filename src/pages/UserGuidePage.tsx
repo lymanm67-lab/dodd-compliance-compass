@@ -97,6 +97,7 @@ import pocHelperVideo from "@/assets/guide/poc-helper.mp4";
 import sitePrepVideo from "@/assets/guide/site-prep.mp4";
 import doddResourcesVideo from "@/assets/guide/dodd-resources.mp4";
 import muiGuideVideo from "@/assets/guide/mui-guide.mp4";
+import startAgencyVideo from "@/assets/guide/start-agency.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -509,6 +510,8 @@ const guideCategories: GuideCategory[] = [
         href: "/start-agency",
         description: "Step-by-step guide for starting a new DODD provider agency in Ohio.",
         ttsScript: "The Startup Guide is your roadmap for establishing a new agency. Follow the step-by-step modules covering licensing, staffing, billing, and compliance requirements. Track your progress and access helpful resources at each stage.",
+        videoNarration: "Welcome to the Start Your Agency page, your complete guide to launching a DODD provider agency in Ohio. The page is organized into expandable modules covering every phase of startup. Begin with Foundation to define your mission and business structure. Then move through Licensing and Certification, where you'll learn about county board applications and state requirements. The Staffing and Hiring section covers background checks, Rapback enrollment, and required qualifications. Operations and Policies guides you through creating essential procedures. Finally, Billing and Revenue explains how to set up billing systems and understand DODD rates. Use the Quick Tools section to access the Provider Type Quiz, Startup Cost Calculator, and Youth Housing Hub. Track your progress as you complete each module.",
+        video: startAgencyVideo,
         steps: [
           "Review the startup journey overview",
           "Complete each module in order",
