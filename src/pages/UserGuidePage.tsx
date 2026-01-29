@@ -169,6 +169,7 @@ const guideCategories: GuideCategory[] = [
         tier: "growth",
         description: "Create and track 90-day compliance goals with actionable milestones and progress tracking.",
         ttsScript: "The 90-Day Game Plan helps you set strategic compliance goals. Create clear objectives, break them into milestones, and track your progress over each quarter. This keeps you focused on continuous improvement rather than reactive fixes.",
+        videoNarration: "Welcome to the 90-Day Game Plan, your strategic tool for continuous compliance improvement. This page helps you set quarterly goals and track progress over time. Start by clicking Add New Goal to create an objective. Each goal can be broken into weekly milestones with specific action items. The visual progress bar shows how far you've come. Use the priority levels to focus on what matters most. The calendar view displays upcoming milestones and deadlines. Review your progress weekly and adjust as needed. At the end of each quarter, celebrate completions and set new objectives. This approach keeps you proactive rather than reactive in your compliance journey.",
         steps: [
           "Set your 90-day compliance objectives",
           "Break goals into weekly milestones",
@@ -285,6 +286,7 @@ const guideCategories: GuideCategory[] = [
         href: "/resources",
         description: "Find contact information, county boards, and state resources for Ohio DD providers.",
         ttsScript: "The Compliance Resources section provides contact information for all 88 Ohio County Boards of Developmental Disabilities. Find your local county board, access their website, and get phone numbers for quick reference. Also includes links to state resources and helpful compliance materials.",
+        videoNarration: "This is the Compliance Resources page, your directory for Ohio DD provider contacts and materials. The page features a searchable list of all 88 County Boards of Developmental Disabilities. Type your county name in the search bar to quickly find contact information. Each listing includes the board's phone number, website link, and address. Below the county directory, you'll find links to state-level resources including DODD guidance documents, provider manuals, and regulatory references. Download templates and checklists for common compliance tasks. Bookmark this page for quick access when you need to reach your SSA or find official documentation.",
         steps: [
           "Search for your county board",
           "View contact information",
@@ -313,6 +315,7 @@ const guideCategories: GuideCategory[] = [
         href: "/achievements",
         description: "Track your compliance milestones and celebrate progress with badges.",
         ttsScript: "The Achievements section gamifies your compliance journey. Earn badges for completing training, maintaining documentation, and meeting goals. This helps motivate staff and provides visible recognition of progress.",
+        videoNarration: "Welcome to the Achievements page, where your compliance progress is recognized and celebrated. The page displays badges you've earned for completing training, maintaining documentation, and meeting compliance goals. Each badge shows what you accomplished and when you earned it. The progress section shows achievements you're working toward with completion percentages. Team achievements appear in a separate section so you can celebrate group accomplishments. Share these wins during staff meetings to boost morale. The leaderboard adds friendly competition while tracking overall engagement. Check back regularly to see new achievements unlock as you complete more compliance milestones.",
         steps: [
           "View earned achievement badges",
           "Check progress toward next achievements",
@@ -333,6 +336,7 @@ const guideCategories: GuideCategory[] = [
         tier: "growth",
         description: "Track deadlines, certifications, reviews, and I WILL commitments in one place.",
         ttsScript: "The Compliance Calendar keeps all your important dates organized. View urgent deadlines at the top, browse upcoming events, and set reminders. Sign in to sync across devices and add custom events for your specific needs.",
+        videoNarration: "This is the Compliance Calendar, your central hub for tracking all important dates and deadlines. Urgent items appear at the top with countdown timers showing days remaining. The calendar view displays events by week or month, use the toggle to switch views. Events are color-coded by type: red for certification expirations, blue for scheduled reviews, green for training deadlines, and gold for I WILL commitments. Click any event to see details and add notes. The Add Event button lets you create custom entries for your specific needs. Set up reminder notifications so you never miss a deadline. Export your calendar to sync with external applications. Check this page weekly to stay ahead of all compliance requirements.",
         screenshot: calendarImg,
         steps: [
           "View urgent deadlines first",
@@ -396,6 +400,7 @@ const guideCategories: GuideCategory[] = [
         tier: "professional",
         description: "Manage staff certifications, track expiration dates, and ensure continuous compliance.",
         ttsScript: "The Certification Tracker manages all staff credentials. Add staff members, record their certifications with issue and expiration dates, and set automatic renewal reminders. Never miss a certification deadline again.",
+        videoNarration: "Welcome to the Certification Tracker, your system for managing staff credentials and preventing lapses. The dashboard shows an overview of all certifications with status indicators: green for current, yellow for expiring soon, and red for expired. Click Add Staff Member to create a new profile, then add their certifications with issue and expiration dates. The system automatically calculates when renewals are due. Configure reminder notifications to alert you 90, 60, and 30 days before expiration. Upload digital copies of certificates for secure storage and easy access during audits. The reports section lets you export certification status for all staff. Review this dashboard quarterly to stay ahead of upcoming renewals.",
         screenshot: certificationImg,
         steps: [
           "Add staff members to the system",
@@ -426,6 +431,7 @@ const guideCategories: GuideCategory[] = [
         tier: "agency",
         description: "Store and organize important compliance documents with secure cloud storage.",
         ttsScript: "The Document Vault provides secure cloud storage for your compliance documents. Upload policies, certifications, and records. Organize with folders and tags. Access from anywhere and share with authorized team members.",
+        videoNarration: "This is the Document Vault, your secure cloud storage for all compliance documents. The page displays your files organized by category: Policies, Certifications, Training Records, and more. Click Upload to add new documents, you can drag and drop multiple files at once. Each document can be tagged for easy searching. Use the search bar to quickly find specific files by name or tag. Click any document to preview, download, or share with team members. Set access permissions to control who can view sensitive documents. The expiration tracking feature alerts you when dated documents need renewal. Your files are encrypted and backed up automatically. Access your document vault from any device when you need records during audits or inspections.",
         steps: [
           "Upload important documents",
           "Organize with categories and tags",
@@ -446,6 +452,7 @@ const guideCategories: GuideCategory[] = [
         tier: "professional",
         description: "Manage team members, assign roles, and control access permissions.",
         ttsScript: "The Teams section manages your staff access. Invite team members, assign roles with appropriate permissions, and track who has access to what. This ensures accountability and protects sensitive information.",
+        videoNarration: "Welcome to the Teams management page, where you control staff access and permissions. The team roster displays all members with their roles and status. Click Invite Member to add new staff by email. Assign roles that match their responsibilities: Admin for full access, Manager for department oversight, or Staff for basic features. Each role has predefined permissions that you can customize. The permissions matrix shows exactly who can access what features. Monitor team activity in the activity column to see recent logins and actions. When staff members leave, click their profile and select Remove Access to immediately revoke permissions. Review team access quarterly to ensure everyone has appropriate levels and remove inactive accounts.",
         steps: [
           "Invite team members by email",
           "Assign appropriate roles",
@@ -465,6 +472,7 @@ const guideCategories: GuideCategory[] = [
         href: "/onboarding",
         description: "Structured onboarding checklists and training paths for new staff members.",
         ttsScript: "The Onboarding section provides structured checklists for new staff. Track completion of required training, documentation, and orientation tasks. Ensure every new team member starts with a solid compliance foundation.",
+        videoNarration: "This is the Onboarding page, your structured system for bringing new staff up to speed on compliance requirements. Click Create New Onboarding to start a profile for each new hire. The system generates a customized checklist based on their role. Required training modules appear at the top with completion tracking. Orientation tasks include policy acknowledgments, background check verification, and equipment assignments. The documentation section collects required paperwork like signed agreements and emergency contacts. Progress bars show completion percentage for each category. Set target completion dates and the system sends reminders to both you and the new hire. Once all items are complete, mark the onboarding finished. This structured approach ensures every team member starts with a solid compliance foundation.",
         steps: [
           "Create onboarding profile for new hire",
           "Assign required training modules",
@@ -485,6 +493,7 @@ const guideCategories: GuideCategory[] = [
         tier: "professional",
         description: "Track all user activity and changes for accountability and auditing.",
         ttsScript: "The Activity Log provides a complete audit trail. See who made changes, when they occurred, and what was modified. This supports accountability and helps during audits when you need to demonstrate who did what.",
+        videoNarration: "Welcome to the Activity Log, your complete audit trail for accountability and compliance documentation. The timeline displays all system activity in chronological order. Each entry shows who performed the action, what they did, and when it occurred. Use the filter options to narrow results by user, action type, or date range. The search bar finds specific events quickly. Click any entry to see detailed information about what was changed, including before and after values. Export logs as PDF or spreadsheet for your audit records. Review this log weekly to spot unusual patterns or unauthorized access attempts. During regulatory audits, this trail demonstrates your accountability practices and helps answer questions about who did what and when.",
         steps: [
           "View recent activity timeline",
           "Filter by user or action type",
@@ -534,6 +543,7 @@ const guideCategories: GuideCategory[] = [
         href: "/provider-types",
         description: "Interactive quiz to help you determine which provider type is right for your situation and goals.",
         ttsScript: "The Provider Type Quiz helps you discover which provider model fits your goals. Answer questions about your experience, resources, and preferences. The quiz recommends the best provider type for you, whether that's Group Home, Agency, Independent, or Youth Housing, and automatically expands the relevant details so you can learn more.",
+        videoNarration: "This is the Provider Type Quiz, an interactive tool to help you find the right provider model for your situation. Click the button labeled Which Provider Type is Right For You to start the assessment. The quiz asks about your experience level, available resources, desired service types, and long-term goals. Answer each question honestly for the most accurate recommendation. Once complete, the system displays your best-fit provider type with a match score. Click Learn More to see detailed requirements, licensing steps, and startup considerations for that model. The page automatically scrolls to expand information about your recommended provider type. You can retake the quiz anytime if your circumstances change.",
         steps: [
           "Click 'Which Provider Type is Right For You?' to start",
           "Answer questions about your experience and goals",
@@ -553,6 +563,7 @@ const guideCategories: GuideCategory[] = [
         href: "/provider-types",
         description: "Estimate initial investment costs for different provider models with Simple and Advanced calculation modes.",
         ttsScript: "The Startup Cost Calculator helps you estimate your initial investment. Choose Simple mode for a guided questionnaire, or Advanced mode with interactive sliders for detailed control. Get real-time cost breakdowns for business formation, certifications, insurance, and operational reserves across ICF, Group Home, Agency, and Youth Housing models.",
+        videoNarration: "Welcome to the Startup Cost Calculator, your tool for estimating initial investment requirements. The calculator offers two modes: Simple and Advanced. Simple mode walks you through a guided questionnaire with basic questions about your planned operation. Advanced mode provides interactive sliders for precise control over every cost variable. Select your provider type model from the tabs: ICF, Group Home, Agency, Independent, AFL, or Youth Housing. The cost breakdown updates in real-time as you adjust parameters like staff count, capacity, and location. Categories include business formation, certifications, insurance, equipment, and operational reserves. The total estimate appears at the bottom with a range for planning purposes. Export your calculation as a PDF for your business plan or investor presentations.",
         steps: [
           "Select Simple or Advanced calculation mode",
           "Choose your provider type model",
@@ -572,6 +583,7 @@ const guideCategories: GuideCategory[] = [
         href: "/provider-types",
         description: "Comprehensive resources for serving aging-out youth including referral tracking, outcome monitoring, and funding guidance.",
         ttsScript: "The Youth Housing Hub provides everything you need to serve aging-out youth. Use the interactive Ohio map to coordinate placements by county, track referrals with real-time notifications, and monitor outcomes for housing stability, employment, and education. Access revenue calculators and funding guidance for Bridges, ILOH, and OHTF programs.",
+        videoNarration: "This is the Youth Housing Hub, your comprehensive resource for serving aging-out youth in Ohio. The interactive map displays all 88 counties with color-coding showing program availability. Click any county to see Bridges, ILOH, and OHTF coverage details. The Youth Referral Tracker helps you manage placement requests with real-time notifications when new referrals arrive. Add youth profiles, track their journey through the placement process, and document outcomes. The Outcomes Tracker monitors key success metrics: housing stability, employment status, and educational progress. Use this data for required reporting and program improvement. The revenue calculator estimates funding based on the programs you participate in. Access program-specific requirements, application timelines, and contact information for each funding source. This hub centralizes everything you need to successfully serve youth transitioning to independence.",
         steps: [
           "Explore the interactive Ohio county map",
           "Use the Youth Referral Tracker for placements",
@@ -591,6 +603,7 @@ const guideCategories: GuideCategory[] = [
         href: "/leadership",
         description: "Develop leadership skills for effective compliance management and team development.",
         ttsScript: "The Leadership section helps you develop as a compliance leader. Learn about effective team management, building a culture of compliance, and leading through challenges. Strong leadership is the foundation of sustainable compliance.",
+        videoNarration: "Welcome to the Leadership Development section, your resource for growing as a compliance leader. The page offers self-assessment tools to understand your leadership style and identify growth areas. Review best practices from successful providers who have built strong compliance cultures. The resource library includes guides on effective team communication, motivating staff around compliance goals, and handling difficult conversations. Set personal development goals and track your progress over time. The case studies section shares real scenarios and how experienced leaders navigated them. Remember that strong leadership is the foundation of sustainable compliance. When leaders model compliance behaviors and invest in their teams, the entire organization benefits.",
         steps: [
           "Assess your leadership style",
           "Review best practices",
