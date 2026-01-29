@@ -19,13 +19,22 @@ import {
 import { useNavigate } from "react-router-dom";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
+import { useDemo, demoTrainingAchievements } from "@/contexts/DemoContext";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 
 export default function AchievementsPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { courses, loading, totalPoints, badges } = useTrainingCourses();
+  const { isDemoMode } = useDemo();
+  const { courses: realCourses, loading, totalPoints: realTotalPoints, badges: realBadges } = useTrainingCourses();
 
-  if (!user) {
+  // Use demo data when in demo mode
+  const courses = isDemoMode ? demoTrainingAchievements.courses : realCourses;
+  const totalPoints = isDemoMode ? demoTrainingAchievements.totalPoints : realTotalPoints;
+  const badges = isDemoMode ? demoTrainingAchievements.badges : realBadges;
+
+  // Allow demo mode to bypass auth requirement
+  if (!user && !isDemoMode) {
     return (
       <div className="container py-12">
         <div className="max-w-md mx-auto text-center">
@@ -42,7 +51,7 @@ export default function AchievementsPage() {
     );
   }
 
-  if (loading) {
+  if (loading && !isDemoMode) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -63,10 +72,13 @@ export default function AchievementsPage() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <Badge variant="outline" className="mb-4 gap-2">
-            <Trophy className="w-4 h-4" />
-            Your Achievements
-          </Badge>
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <Badge variant="outline" className="gap-2">
+              <Trophy className="w-4 h-4" />
+              Your Achievements
+            </Badge>
+            {isDemoMode && <DemoDataIndicator />}
+          </div>
           <h1 className="text-3xl font-bold mb-2">Training Achievements</h1>
           <p className="text-muted-foreground">
             Track your progress, points, and earned certificates
