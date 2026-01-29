@@ -103,6 +103,7 @@ import gamePlanVideo from "@/assets/guide/game-plan.mp4";
 import complianceResourcesVideo from "@/assets/guide/compliance-resources.mp4";
 import trainingAchievementsVideo from "@/assets/guide/training-achievements.mp4";
 import complianceCalendarVideo from "@/assets/guide/compliance-calendar.mp4";
+import staffCertificationsVideo from "/videos/staff-certifications-guide.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -403,24 +404,27 @@ const guideCategories: GuideCategory[] = [
       },
       {
         id: "certifications",
-        title: "Certifications",
+        title: "Staff Certification Tracker",
         href: "/certifications",
         tier: "professional",
-        description: "Manage staff certifications, track expiration dates, and ensure continuous compliance.",
-        ttsScript: "The Certification Tracker manages all staff credentials. Add staff members, record their certifications with issue and expiration dates, and set automatic renewal reminders. Never miss a certification deadline again.",
-        videoNarration: "Welcome to the Certification Tracker, your system for managing staff credentials and preventing lapses. The dashboard shows an overview of all certifications with status indicators: green for current, yellow for expiring soon, and red for expired. Click Add Staff Member to create a new profile, then add their certifications with issue and expiration dates. The system automatically calculates when renewals are due. Configure reminder notifications to alert you 90, 60, and 30 days before expiration. Upload digital copies of certificates for secure storage and easy access during audits. The reports section lets you export certification status for all staff. Review this dashboard quarterly to stay ahead of upcoming renewals.",
+        description: "Manage staff certifications, track expiration dates, and ensure continuous compliance with a comprehensive certification management system.",
+        ttsScript: "The Staff Certification Tracker is your complete system for managing staff credentials and preventing certification lapses. This powerful tool helps you stay on top of all your team's certifications in one centralized dashboard.",
+        videoNarration: "Welcome to the Staff Certification Tracker, your comprehensive system for managing staff credentials and preventing certification lapses. The dashboard provides an at-a-glance overview with status indicators showing green for current certifications, yellow for those expiring soon, and red for expired credentials. Start by clicking Add Staff Member to create a new employee profile. Then add their certifications with issue dates and expiration dates. The system automatically calculates when renewals are due and displays countdown timers. The tabs let you switch between the Dashboard view, Staff List, and Certifications overview. Use the bulk actions to update multiple records at once. Configure reminder notifications to alert you 90, 60, and 30 days before any certification expires. Upload digital copies of certificates for secure storage and easy access during audits. The reports section lets you export certification status for all staff as a PDF for your records. Review this dashboard regularly to stay ahead of upcoming renewals and maintain continuous compliance.",
         screenshot: certificationImg,
+        video: staffCertificationsVideo,
         steps: [
-          "Add staff members to the system",
-          "Record each certification",
-          "Set expiration dates",
-          "Configure renewal reminders",
-          "View dashboard overview"
+          "View the dashboard for certification status overview",
+          "Add staff members with the Add Staff button",
+          "Record each certification with issue and expiration dates",
+          "Switch between Dashboard, Staff, and Certifications tabs",
+          "Configure automatic renewal reminders",
+          "Export reports for audit documentation"
         ],
         tips: [
-          "Upload digital copies of certificates",
-          "Set reminders 90 days before expiration",
-          "Review quarterly for upcoming renewals"
+          "Upload digital copies of all certificates",
+          "Set reminders 90, 60, and 30 days before expiration",
+          "Review the dashboard weekly for upcoming renewals",
+          "Use bulk actions to efficiently manage multiple staff"
         ]
       }
     ]
