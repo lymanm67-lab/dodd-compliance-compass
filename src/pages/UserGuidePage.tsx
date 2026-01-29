@@ -1359,6 +1359,10 @@ export default function UserGuidePage() {
                           ref={videoRef}
                           src={currentItem.video} 
                           controls
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
                           className="w-full rounded-lg border"
                           poster={currentItem.screenshot}
                         >
