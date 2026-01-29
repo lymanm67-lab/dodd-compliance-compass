@@ -637,43 +637,23 @@ const guideCategories: GuideCategory[] = [
       {
         id: "youth-housing",
         title: "Youth Housing Hub",
-        href: "/provider-types",
-        description: "Comprehensive resources for serving aging-out youth including referral tracking, outcome monitoring, and funding guidance.",
-        ttsScript: "The Youth Housing Hub provides everything you need to serve aging-out youth. Use the interactive Ohio map to coordinate placements by county, track referrals with real-time notifications, and monitor outcomes for housing stability, employment, and education. Access revenue calculators and funding guidance for Bridges, ILOH, and OHTF programs.",
-        videoNarration: "This is the Youth Housing Hub, your comprehensive resource for serving aging-out youth in Ohio. The interactive map displays all 88 counties with color-coding showing program availability. Click any county to see Bridges, ILOH, and OHTF coverage details. The Youth Referral Tracker helps you manage placement requests with real-time notifications when new referrals arrive. Add youth profiles, track their journey through the placement process, and document outcomes. The Outcomes Tracker monitors key success metrics: housing stability, employment status, and educational progress. Use this data for required reporting and program improvement. The revenue calculator estimates funding based on the programs you participate in. Access program-specific requirements, application timelines, and contact information for each funding source. This hub centralizes everything you need to successfully serve youth transitioning to independence.",
+        href: "/provider-types#youth-housing",
+        description: "Comprehensive resources for serving aging-out youth including Bridges, ILOH, OHTF, and PASSPORT programs with referral tracking, outcome monitoring, and funding guidance.",
+        ttsScript: "The Youth Housing Hub provides everything you need to serve aging-out youth. Use the interactive Ohio map to coordinate placements by county, track referrals with real-time notifications, and monitor outcomes for housing stability, employment, and education. Access revenue calculators and funding guidance for Bridges, ILOH, OHTF, and PASSPORT programs.",
+        videoNarration: "Welcome to the Youth Housing Hub, your comprehensive resource for serving aging-out foster youth in Ohio. These programs support young adults between ages 18 and 21 as they transition from foster care to independence. Let's explore the four main program pathways. First, Bridges provides short-term transitional support. Youth receive case management, life skills training, and temporary housing assistance as they prepare for independent living. Second, ILOH, Independent Living Ohio Housing, offers subsidized housing combined with supportive services. Youth have more autonomy while still receiving guidance on budgeting, employment, and daily living skills. Third, OHTF, the Ohio Housing Trust Fund, provides longer-term stable housing options with wraparound services tailored to individual needs. Fourth, PASSPORT extends Medicaid waiver services to eligible young adults with disabilities aging out of foster care. The interactive map displays all 88 counties with color-coding showing program availability. Click any county to see coverage details. The Youth Referral Tracker helps you manage placement requests with real-time notifications. Add youth profiles, track their journey through the placement process, and document outcomes. The Outcomes Tracker monitors key success metrics: housing stability, employment status, and educational progress. Use this data for required reporting and program improvement. The revenue calculator estimates funding based on the programs you participate in. This hub centralizes everything you need to successfully serve youth transitioning to independence.",
+        video: youthHousingProgramsVideo,
         steps: [
+          "Learn about Bridges, ILOH, OHTF, and PASSPORT programs",
           "Explore the interactive Ohio county map",
           "Use the Youth Referral Tracker for placements",
           "Monitor outcomes with the Youth Outcomes Tracker",
           "Calculate revenue with the funding tools",
-          "Access program-specific requirements"
-        ],
-        tips: [
-          "Color-coding shows program availability by county",
-          "Set up notifications for new referrals",
-          "Track longitudinal success metrics for reporting"
-        ]
-      },
-      {
-        id: "youth-housing-programs",
-        title: "Youth Housing Programs",
-        href: "/provider-types#youth-housing",
-        description: "Learn about Ohio's youth housing programs including Bridges, ILOH, OHTF, and PASSPORT for aging-out foster youth transitioning to independence.",
-        ttsScript: "Youth Housing Programs serve young adults aging out of the foster care system, typically between ages 18 and 21. Ohio offers several program pathways. Bridges provides short-term transitional support with case management and housing assistance. ILOH, or Independent Living Ohio Housing, offers subsidized housing with supportive services. OHTF, the Ohio Housing Trust Fund, provides longer-term stable housing options. PASSPORT extends Medicaid waiver services to eligible young adults. Each program has specific eligibility requirements and funding mechanisms. Understanding these programs helps you identify which services match your agency's capacity and the needs of the youth you serve.",
-        videoNarration: "Welcome to Youth Housing Programs, your guide to serving aging-out foster youth in Ohio. These programs support young adults between ages 18 and 21 as they transition from foster care to independence. Let's explore the four main program pathways. First, Bridges provides short-term transitional support. Youth receive case management, life skills training, and temporary housing assistance as they prepare for independent living. The program focuses on building foundational skills. Second, ILOH, Independent Living Ohio Housing, offers subsidized housing combined with supportive services. Youth have more autonomy while still receiving guidance on budgeting, employment, and daily living skills. This is a stepping stone between supervised care and full independence. Third, OHTF, the Ohio Housing Trust Fund, provides longer-term stable housing options. This program emphasizes housing stability with wraparound services tailored to individual needs. Youth can remain in the program longer as they establish careers and support networks. Fourth, PASSPORT extends Medicaid waiver services to eligible young adults with disabilities who are aging out of foster care. This program covers a broader range of medical and support services for those who qualify. Each program has specific eligibility criteria, application processes, and funding structures. Review the county-by-county availability map to see which programs operate in your area. Consider which programs align with your agency's mission and capacity. Many successful providers participate in multiple programs to serve a diverse population of transitioning youth.",
-        video: youthHousingProgramsVideo,
-        steps: [
-          "Learn about Bridges transitional support program",
-          "Understand ILOH subsidized housing with services",
-          "Review OHTF long-term housing options",
-          "Explore PASSPORT Medicaid waiver extensions",
-          "Check county availability on the interactive map",
-          "Determine which programs fit your agency"
+          "Check county availability for each program"
         ],
         tips: [
           "Youth must be 18-21 and aging out of foster care",
+          "Color-coding shows program availability by county",
           "Many agencies participate in multiple programs",
-          "Funding varies by program and county availability",
           "Connect with your local PCSA for referral partnerships"
         ]
       },
