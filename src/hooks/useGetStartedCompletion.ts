@@ -3,11 +3,16 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 
 export function useGetStartedCompletion() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [isCompleted, setIsCompleted] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Wait for auth to finish loading before checking
+    if (authLoading) {
+      return;
+    }
+
     async function checkCompletion() {
       if (!user) {
         // Check localStorage for anonymous users
@@ -39,7 +44,7 @@ export function useGetStartedCompletion() {
     }
 
     checkCompletion();
-  }, [user]);
+  }, [user, authLoading]);
 
   return { isCompleted, isLoading };
 }
