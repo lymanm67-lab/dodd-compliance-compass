@@ -105,6 +105,7 @@ import trainingAchievementsVideo from "@/assets/guide/training-achievements.mp4"
 import complianceCalendarVideo from "@/assets/guide/compliance-calendar.mp4";
 import staffCertificationsVideo from "/videos/staff-certifications-guide.mp4";
 import documentVaultVideo from "/videos/document-vault-guide.mp4";
+import staffOnboardingVideo from "/videos/staff-onboarding-guide.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -484,22 +485,25 @@ const guideCategories: GuideCategory[] = [
       },
       {
         id: "onboarding",
-        title: "Onboarding",
+        title: "Staff Onboarding Workflow",
         href: "/onboarding",
-        description: "Structured onboarding checklists and training paths for new staff members.",
-        ttsScript: "The Onboarding section provides structured checklists for new staff. Track completion of required training, documentation, and orientation tasks. Ensure every new team member starts with a solid compliance foundation.",
-        videoNarration: "This is the Onboarding page, your structured system for bringing new staff up to speed on compliance requirements. Click Create New Onboarding to start a profile for each new hire. The system generates a customized checklist based on their role. Required training modules appear at the top with completion tracking. Orientation tasks include policy acknowledgments, background check verification, and equipment assignments. The documentation section collects required paperwork like signed agreements and emergency contacts. Progress bars show completion percentage for each category. Set target completion dates and the system sends reminders to both you and the new hire. Once all items are complete, mark the onboarding finished. This structured approach ensures every team member starts with a solid compliance foundation.",
+        description: "Structured onboarding checklists and training paths for new staff members with progress tracking.",
+        ttsScript: "The Staff Onboarding Workflow provides structured checklists for new staff members. Track completion of required training, documentation, and orientation tasks to ensure every new team member starts with a solid compliance foundation.",
+        videoNarration: "Welcome to the Staff Onboarding Workflow, your structured system for bringing new staff up to speed on compliance requirements. This page shows all active onboarding sessions with their progress status. Click Add New Staff to create an onboarding profile for each new hire. The system generates a customized checklist based on their role and start date. Each onboarding card displays the staff member's name, role, start date, and overall completion percentage. Click on any card to expand the detailed checklist. Required tasks are organized into categories: Required Training, Policy Acknowledgments, Documentation Collection, and Orientation Tasks. Check off items as they're completed and the progress bar updates automatically. The system tracks target completion dates and displays visual alerts for overdue items. You can add notes to each task for special instructions or accommodations. Once all required items are complete, click Mark Complete to finalize the onboarding. Use the filter options to view onboardings by status: In Progress, Completed, or Overdue. This structured approach ensures consistent onboarding across all new hires and maintains compliance from day one.",
+        video: staffOnboardingVideo,
         steps: [
-          "Create onboarding profile for new hire",
-          "Assign required training modules",
-          "Track completion of orientation tasks",
-          "Collect required documentation",
-          "Mark onboarding complete"
+          "Click Add New Staff to create an onboarding profile",
+          "Enter staff details including role and start date",
+          "Review the auto-generated task checklist",
+          "Track completion of each required task",
+          "Add notes for special instructions",
+          "Mark onboarding complete when all tasks are done"
         ],
         tips: [
-          "Start onboarding before first day",
-          "Assign a mentor for questions",
-          "Review progress weekly"
+          "Start onboarding setup before the staff member's first day",
+          "Review progress weekly to catch overdue items early",
+          "Use notes to document any accommodations or exceptions",
+          "Filter by status to prioritize overdue onboardings"
         ]
       },
       {
