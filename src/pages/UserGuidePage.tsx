@@ -68,6 +68,7 @@ interface GuideItem {
   steps: string[];
   tips: string[];
   screenshot?: string;
+  video?: string;
 }
 
 interface GuideCategory {
@@ -87,6 +88,15 @@ import trainingImg from "@/assets/guide/training-color.png";
 import certificationImg from "@/assets/guide/certification-color.png";
 import calendarImg from "@/assets/guide/calendar-color.png";
 
+// Import videos
+import homePageVideo from "@/assets/guide/home-page.mp4";
+import ddServicesVideo from "@/assets/guide/dd-services.mp4";
+import trainingVideo from "@/assets/guide/training.mp4";
+import pocHelperVideo from "@/assets/guide/poc-helper.mp4";
+import sitePrepVideo from "@/assets/guide/site-prep.mp4";
+import doddResourcesVideo from "@/assets/guide/dodd-resources.mp4";
+import muiGuideVideo from "@/assets/guide/mui-guide.mp4";
+
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
   {
@@ -103,6 +113,7 @@ const guideCategories: GuideCategory[] = [
         description: "Your central command center for monitoring compliance status, viewing risk levels, and accessing quick actions.",
         ttsScript: "The Dashboard is your central command center. Here you can view your overall compliance risk level at a glance, check the review countdown timer, monitor site prep and training status, and access quick action buttons to navigate to specific tools. Check your dashboard daily to stay on top of important deadlines.",
         screenshot: dashboardImg,
+        video: homePageVideo,
         steps: [
           "View your overall compliance risk level indicator",
           "Check the Review Countdown timer for upcoming inspections",
@@ -173,6 +184,7 @@ const guideCategories: GuideCategory[] = [
         description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
         ttsScript: "The Site Prep Checklist ensures nothing falls through the cracks before an inspection. Work through each category: Prepare, Plan, Train, Certify, and Success. Click items to cycle through statuses. Start preparations at least two weeks before any scheduled review.",
         screenshot: siteprepImg,
+        video: sitePrepVideo,
         steps: [
           "Review each category section",
           "Click items to update status",
@@ -193,6 +205,7 @@ const guideCategories: GuideCategory[] = [
         tier: "agency",
         description: "Create and manage Plans of Correction for audit findings with templates and tracking.",
         ttsScript: "The POC Helper assists you in creating Plans of Correction after survey findings. Use templates for common citation types, track completion dates, and document corrective actions. This ensures you respond properly and prevent repeat findings.",
+        video: pocHelperVideo,
         steps: [
           "Select the citation type from templates",
           "Document the root cause analysis",
@@ -222,6 +235,7 @@ const guideCategories: GuideCategory[] = [
         description: "Watch required and recommended training videos for DODD compliance education.",
         ttsScript: "The Training section contains video courses for you and your staff. Browse by category, search for specific topics, and track completion. Complete required training first, then explore recommended content for deeper knowledge.",
         screenshot: trainingImg,
+        video: trainingVideo,
         steps: [
           "Browse videos by category tabs",
           "Search for specific training topics",
@@ -241,6 +255,7 @@ const guideCategories: GuideCategory[] = [
         href: "/dd-services",
         description: "Reference guide for Developmental Disabilities services, waivers, and eligibility.",
         ttsScript: "The DD Services section explains the various waiver types, eligibility requirements, and service definitions. Use this as a quick reference when you need to understand what services are available and how they're structured.",
+        video: ddServicesVideo,
         steps: [
           "Browse waiver type overviews",
           "Review service definitions",
@@ -328,6 +343,7 @@ const guideCategories: GuideCategory[] = [
         href: "/dodd-resources",
         description: "Stay updated on DODD rule changes, guidance documents, and regulatory updates.",
         ttsScript: "The DODD Resources section keeps you informed about regulatory changes. Browse recent rule updates, download official guidance documents, and subscribe to alerts for areas that affect your operation.",
+        video: doddResourcesVideo,
         steps: [
           "Browse recent rule changes",
           "Filter by affected area",
@@ -347,6 +363,7 @@ const guideCategories: GuideCategory[] = [
         href: "/mui-reporting",
         description: "Reference guide for Major Unusual Incident reporting requirements and procedures.",
         ttsScript: "The MUI Guide explains Major Unusual Incident reporting requirements. Learn what qualifies as an MUI, understand reporting timelines, and follow proper documentation procedures. Timely and accurate reporting is critical for compliance.",
+        video: muiGuideVideo,
         steps: [
           "Review MUI category definitions",
           "Understand reporting timelines",
@@ -1236,8 +1253,32 @@ export default function UserGuidePage() {
                   </Button>
                 </div>
 
-                {/* Screenshot */}
-                {currentItem?.screenshot && (
+                {/* Video */}
+                {currentItem?.video && (
+                  <Card className="mb-6 overflow-hidden">
+                    <div className="relative group">
+                      <video 
+                        src={currentItem.video} 
+                        controls
+                        className="w-full rounded-lg border"
+                        poster={currentItem.screenshot}
+                      >
+                        Your browser does not support the video tag.
+                      </video>
+                      <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button asChild variant="secondary" size="sm">
+                          <Link to={currentItem.href}>
+                            <ExternalLink className="h-4 w-4 mr-2" />
+                            Try It Now
+                          </Link>
+                        </Button>
+                      </div>
+                    </div>
+                  </Card>
+                )}
+
+                {/* Screenshot (fallback when no video) */}
+                {currentItem?.screenshot && !currentItem?.video && (
                   <Card className="mb-6 overflow-hidden">
                     <div className="relative group">
                       <img 
