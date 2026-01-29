@@ -1,5 +1,6 @@
 import { useAuth } from "@/hooks/useAuth";
 import { useTrainingCourses } from "@/hooks/useTrainingCourses";
+import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
 import { PointsDisplay } from "@/components/training/PointsDisplay";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +15,9 @@ import {
   BookOpen,
   GraduationCap,
   Loader2,
-  Lock
+  Lock,
+  Camera,
+  Sparkles
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { format } from "date-fns";
@@ -27,11 +30,15 @@ export default function AchievementsPage() {
   const navigate = useNavigate();
   const { isDemoMode } = useDemo();
   const { courses: realCourses, loading, totalPoints: realTotalPoints, badges: realBadges } = useTrainingCourses();
+  const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
 
   // Use demo data when in demo mode
   const courses = isDemoMode ? demoTrainingAchievements.courses : realCourses;
   const totalPoints = isDemoMode ? demoTrainingAchievements.totalPoints : realTotalPoints;
   const badges = isDemoMode ? demoTrainingAchievements.badges : realBadges;
+  
+  // Get Started counts as a milestone (demo mode always shows as completed)
+  const getStartedComplete = isDemoMode || isGetStartedCompleted;
 
   // Allow demo mode to bypass auth requirement
   if (!user && !isDemoMode) {
@@ -155,6 +162,90 @@ export default function AchievementsPage() {
             </CardContent>
           </Card>
         )}
+
+        {/* Milestones Section - includes Get Started completion */}
+        <Card className="mt-6">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-accent" />
+              Milestones
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Get Started / Snapshot Milestone */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className={`p-4 rounded-lg border text-center transition-all ${
+                  getStartedComplete 
+                    ? "bg-gradient-to-br from-traffic-green/10 to-emerald-500/10 border-traffic-green/30" 
+                    : "bg-muted/30 border-dashed"
+                }`}
+              >
+                {getStartedComplete ? (
+                  <CheckCircle2 className="w-10 h-10 mx-auto text-traffic-green mb-2" />
+                ) : (
+                  <Camera className="w-10 h-10 mx-auto text-muted-foreground mb-2" />
+                )}
+                <h4 className="font-semibold text-sm">
+                  {getStartedComplete ? "Get Started Complete!" : "Get Started"}
+                </h4>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {getStartedComplete 
+                    ? "You've completed your compliance snapshot assessment" 
+                    : "Complete your compliance snapshot to earn this milestone"}
+                </p>
+                {!getStartedComplete && (
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="mt-3"
+                    onClick={() => navigate("/snapshot")}
+                  >
+                    Start Now
+                  </Button>
+                )}
+              </motion.div>
+
+              {/* First Course Completed Milestone */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.1 }}
+                className={`p-4 rounded-lg border text-center transition-all ${
+                  totalCoursesCompleted > 0 
+                    ? "bg-gradient-to-br from-traffic-green/10 to-emerald-500/10 border-traffic-green/30" 
+                    : "bg-muted/30 border-dashed"
+                }`}
+              >
+                {totalCoursesCompleted > 0 ? (
+                  <GraduationCap className="w-10 h-10 mx-auto text-traffic-green mb-2" />
+                ) : (
+                  <GraduationCap className="w-10 h-10 mx-auto text-muted-foreground mb-2" />
+                )}
+                <h4 className="font-semibold text-sm">
+                  {totalCoursesCompleted > 0 ? "First Course Complete!" : "First Course"}
+                </h4>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {totalCoursesCompleted > 0 
+                    ? `You've completed ${totalCoursesCompleted} training course${totalCoursesCompleted > 1 ? 's' : ''}` 
+                    : "Complete your first training course to earn this milestone"}
+                </p>
+                {totalCoursesCompleted === 0 && (
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="mt-3"
+                    onClick={() => navigate("/training-courses")}
+                  >
+                    Browse Courses
+                  </Button>
+                )}
+              </motion.div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Completed Courses */}
         <Card className="mt-6">

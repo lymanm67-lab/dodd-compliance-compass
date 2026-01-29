@@ -1,4 +1,4 @@
-// App router v1.0.5 - cache bust for achievements 404 fix
+// App router v1.0.6 - achievements milestones section
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
