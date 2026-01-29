@@ -174,7 +174,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
   });
 
   const checkSubscription = useCallback(async () => {
-    if (!session?.access_token) {
+    if (!user) {
       setState(prev => ({ 
         ...prev, 
         subscribed: false, 
@@ -187,13 +187,75 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
     try {
       setState(prev => ({ ...prev, loading: true, error: null }));
       
+      // Always get a fresh session to ensure token is valid
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      
+      if (sessionError || !sessionData.session?.access_token) {
+        // Try to refresh the session
+        const { data: refreshData, error: refreshError } = await supabase.auth.refreshSession();
+        
+        if (refreshError || !refreshData.session?.access_token) {
+          console.error("Session refresh failed:", refreshError);
+          setState(prev => ({ 
+            ...prev, 
+            subscribed: false, 
+            tier: "free", 
+            loading: false,
+            error: "Session expired. Please log in again."
+          }));
+          return;
+        }
+      }
+      
+      // Get the current session after potential refresh
+      const { data: currentSession } = await supabase.auth.getSession();
+      const accessToken = currentSession.session?.access_token;
+      
+      if (!accessToken) {
+        setState(prev => ({ 
+          ...prev, 
+          subscribed: false, 
+          tier: "free", 
+          loading: false 
+        }));
+        return;
+      }
+      
       const { data, error } = await supabase.functions.invoke("check-subscription", {
         headers: {
-          Authorization: `Bearer ${session.access_token}`,
+          Authorization: `Bearer ${accessToken}`,
         },
       });
 
-      if (error) throw error;
+      if (error) {
+        // Check if it's a JWT error and try to refresh once more
+        const errorMessage = error.message || '';
+        if (errorMessage.includes('JWT') || errorMessage.includes('token')) {
+          const { data: retrySession } = await supabase.auth.refreshSession();
+          if (retrySession.session?.access_token) {
+            const { data: retryData, error: retryError } = await supabase.functions.invoke("check-subscription", {
+              headers: {
+                Authorization: `Bearer ${retrySession.session.access_token}`,
+              },
+            });
+            
+            if (!retryError && retryData) {
+              setState({
+                subscribed: retryData.subscribed,
+                tier: retryData.tier as SubscriptionTier,
+                subscriptionEnd: retryData.subscription_end,
+                isConsultingClient: retryData.is_consulting_client || false,
+                isTrial: retryData.is_trial || false,
+                trialEnd: retryData.trial_end || null,
+                loading: false,
+                error: null,
+              });
+              return;
+            }
+          }
+        }
+        throw error;
+      }
 
       setState({
         subscribed: data.subscribed,
@@ -213,7 +275,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
         error: error instanceof Error ? error.message : "Failed to check subscription",
       }));
     }
-  }, [session?.access_token]);
+  }, [user]);
 
   const createCheckout = useCallback(async (priceId: string, isAnnual = false): Promise<string | null> => {
     if (!session?.access_token) {
