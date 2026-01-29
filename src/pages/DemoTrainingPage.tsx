@@ -481,38 +481,64 @@ export default function DemoTrainingPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-3">
+              <div className="space-y-3">
                   {demoData.events.map((event) => {
                     const daysUntil = differenceInDays(parseISO(event.event_date), new Date());
-                    const isUrgent = daysUntil <= 7;
+                    const isOverdue = daysUntil < 0;
+                    const isUrgent = daysUntil >= 0 && daysUntil <= 7;
+                    const isCompliant = daysUntil > 7;
+                    
                     return (
                       <div
                         key={event.id}
                         className={cn(
-                          "flex items-center justify-between p-3 rounded-lg border",
-                          isUrgent && "border-traffic-yellow/50 bg-traffic-yellow/5"
+                          "flex items-center justify-between p-3 rounded-lg border transition-all",
+                          isOverdue && "border-traffic-red/50 bg-traffic-red/10",
+                          isUrgent && "border-traffic-red/50 bg-traffic-red/5",
+                          isCompliant && "border-traffic-green/50 bg-traffic-green/5"
                         )}
                       >
                         <div className="flex items-center gap-3">
-                          {isUrgent ? (
-                            <AlertTriangle className="h-5 w-5 text-traffic-yellow" />
+                          {isOverdue ? (
+                            <AlertTriangle className="h-5 w-5 text-traffic-red" />
+                          ) : isUrgent ? (
+                            <AlertTriangle className="h-5 w-5 text-traffic-red" />
                           ) : (
-                            <Clock className="h-5 w-5 text-muted-foreground" />
+                            <CheckCircle2 className="h-5 w-5 text-traffic-green" />
                           )}
                           <div>
-                            <p className="font-medium">{event.title}</p>
+                            <p className={cn(
+                              "font-medium",
+                              (isOverdue || isUrgent) && "text-traffic-red"
+                            )}>{event.title}</p>
                             <p className="text-sm text-muted-foreground">
                               {event.description}
                             </p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="font-medium">
+                          <p className={cn(
+                            "font-medium",
+                            isOverdue && "text-traffic-red",
+                            isUrgent && "text-traffic-red",
+                            isCompliant && "text-traffic-green"
+                          )}>
                             {format(parseISO(event.event_date), "MMM d")}
                           </p>
-                          <p className="text-sm text-muted-foreground">
-                            {daysUntil === 0 ? "Today" : `${daysUntil} days`}
-                          </p>
+                          <Badge
+                            variant="outline"
+                            className={cn(
+                              "text-xs",
+                              isOverdue && "border-traffic-red/50 bg-traffic-red/10 text-traffic-red",
+                              isUrgent && "border-traffic-red/50 bg-traffic-red/10 text-traffic-red",
+                              isCompliant && "border-traffic-green/50 bg-traffic-green/10 text-traffic-green"
+                            )}
+                          >
+                            {isOverdue ? `${Math.abs(daysUntil)} days overdue` : 
+                             daysUntil === 0 ? "Today" : 
+                             isUrgent ? `${daysUntil} days - Urgent` : 
+                             `${daysUntil} days`}
+                          </Badge>
                         </div>
                       </div>
                     );
