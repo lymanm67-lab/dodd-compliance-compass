@@ -27,6 +27,7 @@ import DocumentVaultPage from "./pages/DocumentVaultPage";
 import POCHelperPage from "./pages/POCHelperPage";
 import StaffOnboardingPage from "./pages/StaffOnboardingPage";
 import TrainingVideoLibraryPage from "./pages/TrainingVideoLibraryPage";
+import TrainingCoursesPage from "./pages/TrainingCoursesPage";
 import MindsetFrameworkPage from "./pages/MindsetFrameworkPage";
 import MindsetJournalPage from "./pages/MindsetJournalPage";
 import MindsetWorksheetPage from "./pages/MindsetWorksheetPage";
@@ -148,6 +149,7 @@ function AnimatedRoutes() {
           <Route path="/poc-helper" element={<POCHelperPage />} />
           <Route path="/onboarding" element={<StaffOnboardingPage />} />
           <Route path="/videos" element={<TrainingVideoLibraryPage />} />
+          <Route path="/training-courses" element={<TrainingCoursesPage />} />
           <Route path="/mindset" element={<MindsetFrameworkPage />} />
           <Route path="/mindset/journal" element={<MindsetJournalPage />} />
           <Route path="/journal" element={<MindsetJournalPage />} />

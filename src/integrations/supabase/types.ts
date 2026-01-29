@@ -1957,6 +1957,98 @@ export type Database = {
         }
         Relationships: []
       }
+      training_case_studies: {
+        Row: {
+          correct_answers: Json | null
+          created_at: string
+          id: string
+          module_id: string
+          points_value: number | null
+          questions: Json | null
+          scenario: string
+          sort_order: number | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          correct_answers?: Json | null
+          created_at?: string
+          id?: string
+          module_id: string
+          points_value?: number | null
+          questions?: Json | null
+          scenario: string
+          sort_order?: number | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          correct_answers?: Json | null
+          created_at?: string
+          id?: string
+          module_id?: string
+          points_value?: number | null
+          questions?: Json | null
+          scenario?: string
+          sort_order?: number | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "training_case_studies_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "training_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      training_courses: {
+        Row: {
+          category: string | null
+          created_at: string
+          description: string | null
+          difficulty_level: string | null
+          estimated_minutes: number | null
+          id: string
+          is_published: boolean | null
+          points_value: number | null
+          sort_order: number | null
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          difficulty_level?: string | null
+          estimated_minutes?: number | null
+          id?: string
+          is_published?: boolean | null
+          points_value?: number | null
+          sort_order?: number | null
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          difficulty_level?: string | null
+          estimated_minutes?: number | null
+          id?: string
+          is_published?: boolean | null
+          points_value?: number | null
+          sort_order?: number | null
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       training_event_reminders: {
         Row: {
           created_at: string
@@ -1988,6 +2080,53 @@ export type Database = {
             columns: ["training_event_id"]
             isOneToOne: false
             referencedRelation: "dodd_training_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      training_modules: {
+        Row: {
+          content: string | null
+          course_id: string
+          created_at: string
+          description: string | null
+          id: string
+          points_value: number | null
+          sort_order: number | null
+          title: string
+          updated_at: string
+          video_url: string | null
+        }
+        Insert: {
+          content?: string | null
+          course_id: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          points_value?: number | null
+          sort_order?: number | null
+          title: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Update: {
+          content?: string | null
+          course_id?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          points_value?: number | null
+          sort_order?: number | null
+          title?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "training_modules_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "training_courses"
             referencedColumns: ["id"]
           },
         ]
@@ -2037,6 +2176,135 @@ export type Database = {
         }
         Relationships: []
       }
+      user_case_study_attempts: {
+        Row: {
+          answers: Json | null
+          attempted_at: string | null
+          case_study_id: string
+          created_at: string
+          id: string
+          passed: boolean | null
+          points_earned: number | null
+          score: number | null
+          user_id: string
+        }
+        Insert: {
+          answers?: Json | null
+          attempted_at?: string | null
+          case_study_id: string
+          created_at?: string
+          id?: string
+          passed?: boolean | null
+          points_earned?: number | null
+          score?: number | null
+          user_id: string
+        }
+        Update: {
+          answers?: Json | null
+          attempted_at?: string | null
+          case_study_id?: string
+          created_at?: string
+          id?: string
+          passed?: boolean | null
+          points_earned?: number | null
+          score?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_case_study_attempts_case_study_id_fkey"
+            columns: ["case_study_id"]
+            isOneToOne: false
+            referencedRelation: "training_case_studies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_course_progress: {
+        Row: {
+          completed_at: string | null
+          course_id: string
+          created_at: string
+          id: string
+          points_earned: number | null
+          started_at: string | null
+          status: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          course_id: string
+          created_at?: string
+          id?: string
+          points_earned?: number | null
+          started_at?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          course_id?: string
+          created_at?: string
+          id?: string
+          points_earned?: number | null
+          started_at?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_course_progress_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "training_courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_module_progress: {
+        Row: {
+          completed: boolean | null
+          completed_at: string | null
+          created_at: string
+          id: string
+          module_id: string
+          points_earned: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean | null
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          module_id: string
+          points_earned?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean | null
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          module_id?: string
+          points_earned?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_module_progress_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "training_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -2054,6 +2322,36 @@ export type Database = {
           created_at?: string
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_training_badges: {
+        Row: {
+          badge_name: string
+          badge_type: string
+          created_at: string
+          description: string | null
+          earned_at: string | null
+          id: string
+          user_id: string
+        }
+        Insert: {
+          badge_name: string
+          badge_type: string
+          created_at?: string
+          description?: string | null
+          earned_at?: string | null
+          id?: string
+          user_id: string
+        }
+        Update: {
+          badge_name?: string
+          badge_type?: string
+          created_at?: string
+          description?: string | null
+          earned_at?: string | null
+          id?: string
           user_id?: string
         }
         Relationships: []
