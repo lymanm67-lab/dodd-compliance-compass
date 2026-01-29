@@ -34,7 +34,7 @@ type ViewState =
   | { type: "course"; courseId: string }
   | { type: "module"; courseId: string; moduleIndex: number };
 
-const PAGE_TTS_INTRO = `Welcome to the DODD Training Academy refresher courses. These courses are designed to reinforce your knowledge and help you prepare for official DODD-required trainings. Please note that completing these refresher courses does NOT count toward your required annual DODD training hours. You must still complete all mandated trainings through approved DODD providers. Browse the categories below to find courses organized by topic. Each course includes modules with point values, and you can earn certificates upon completion.`;
+const PAGE_TTS_INTRO = `Welcome to the Ohio Department of Developmental Disabilities Training Academy refresher courses. These courses are designed to reinforce your knowledge and help you prepare for official Ohio Department of Developmental Disabilities required trainings. Please note that completing these refresher courses does NOT count toward your required annual Ohio Department of Developmental Disabilities training hours. You must still complete all mandated trainings through approved Ohio Department of Developmental Disabilities providers. Browse the categories below to find courses organized by topic. Each course includes modules with point values, and you can earn certificates upon completion.`;
 
 export default function TrainingCoursesPage() {
   const navigate = useNavigate();
