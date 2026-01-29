@@ -194,7 +194,8 @@ function AnimatedRoutes() {
             <Route path="/onboarding" element={<StaffOnboardingPage />} />
             <Route path="/videos" element={<TrainingVideoLibraryPage />} />
             <Route path="/training-courses" element={<TrainingCoursesPage />} />
-            <Route path="/achievements" element={<AchievementsPage />} />
+             {/* Accept trailing slashes/subpaths to avoid accidental 404s (e.g. /achievements/). */}
+             <Route path="/achievements/*" element={<AchievementsPage />} />
             <Route path="/mindset" element={<MindsetFrameworkPage />} />
             <Route path="/mindset/journal" element={<MindsetJournalPage />} />
             <Route path="/journal" element={<MindsetJournalPage />} />
