@@ -480,7 +480,17 @@ export default function DemoTrainingPage() {
                   Track reviews, deadlines, certifications, and drills in one place
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-4">
+                {/* Video Walkthrough */}
+                <div className="relative aspect-video rounded-lg overflow-hidden bg-black/5 border border-border/50">
+                  <video
+                    src="/videos/calendar-demo.mp4"
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
+                </div>
               <div className="space-y-3">
                   {demoData.events.map((event) => {
                     const daysUntil = differenceInDays(parseISO(event.event_date), new Date());
@@ -560,7 +570,17 @@ export default function DemoTrainingPage() {
                   Monitor expiring certifications and stay ahead of renewals
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-4">
+                {/* Video Walkthrough */}
+                <div className="relative aspect-video rounded-lg overflow-hidden bg-black/5 border border-border/50">
+                  <video
+                    src="/videos/certifications-demo.mp4"
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
+                </div>
                 <div className="space-y-3">
                   {demoData.certifications.map((cert, index) => (
                     <div
