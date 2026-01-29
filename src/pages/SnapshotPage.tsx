@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -20,7 +20,8 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import { useAuth } from "@/hooks/useAuth";
 import { SavedSnapshotResults } from "@/components/SavedSnapshotResults";
-import { Loader2 } from "lucide-react";
+import { Loader2, Printer } from "lucide-react";
+import confetti from "canvas-confetti";
 import { 
   domains, 
   questions, 
@@ -205,6 +206,7 @@ export default function SnapshotPage() {
   });
   const [results, setResults] = useState<Record<string, TrafficLight>>({});
   const [direction, setDirection] = useState(0); // -1 for prev, 1 for next
+  const [hasTriggeredConfetti, setHasTriggeredConfetti] = useState(false);
   
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
@@ -218,6 +220,54 @@ export default function SnapshotPage() {
       }));
     }
   }, [answers, currentDomainIndex, showResults, showQualifyingQuestions]);
+
+  // Confetti celebration function
+  const triggerConfetti = useCallback(() => {
+    const count = 200;
+    const defaults = {
+      origin: { y: 0.7 },
+      zIndex: 9999,
+    };
+
+    function fire(particleRatio: number, opts: confetti.Options) {
+      confetti({
+        ...defaults,
+        ...opts,
+        particleCount: Math.floor(count * particleRatio),
+      });
+    }
+
+    fire(0.25, {
+      spread: 26,
+      startVelocity: 55,
+    });
+    fire(0.2, {
+      spread: 60,
+    });
+    fire(0.35, {
+      spread: 100,
+      decay: 0.91,
+      scalar: 0.8,
+    });
+    fire(0.1, {
+      spread: 120,
+      startVelocity: 25,
+      decay: 0.92,
+      scalar: 1.2,
+    });
+    fire(0.1, {
+      spread: 120,
+      startVelocity: 45,
+    });
+  }, []);
+
+  // Trigger confetti when results are shown for the first time
+  useEffect(() => {
+    if (showResults && !hasTriggeredConfetti && !viewingResult) {
+      setHasTriggeredConfetti(true);
+      triggerConfetti();
+    }
+  }, [showResults, hasTriggeredConfetti, viewingResult, triggerConfetti]);
 
   // Show toast if progress was restored
   useEffect(() => {
@@ -1007,9 +1057,38 @@ export default function SnapshotPage() {
               })}
             </div>
 
+            {/* Save & Print Actions */}
+            <Card className="mb-6 border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-primary/10">
+              <CardContent className="py-6">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="text-center sm:text-left">
+                    <div className="flex items-center gap-2 mb-1">
+                      <CheckCircle2 className="h-5 w-5 text-traffic-green" />
+                      <h3 className="font-display font-bold text-lg text-foreground">
+                        Congratulations! Assessment Complete
+                      </h3>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Save or print your results to track your compliance journey
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <SnapshotPDFExport results={results} snapshotDate={snapshotDate} />
+                    <Button 
+                      variant="outline" 
+                      onClick={() => window.print()}
+                      className="border-primary/30 hover:bg-primary/10"
+                    >
+                      <Printer className="h-4 w-4 mr-2" />
+                      Print Results
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-              <SnapshotPDFExport results={results} snapshotDate={snapshotDate} />
               <Button variant="outline" onClick={handleReset}>
                 <RotateCcw className="h-4 w-4 mr-2" />
                 Take Again
