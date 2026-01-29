@@ -130,16 +130,18 @@ export function CertificationDashboard({ stats, expiringItems }: CertificationDa
               {expiringItems.slice(0, 5).map((item, index) => (
                 <div 
                   key={index}
-                  className="flex items-center justify-between p-3 rounded-lg bg-muted/50"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg bg-muted/50 gap-2"
                 >
-                  <div>
-                    <p className="font-medium text-foreground">{item.staffName}</p>
-                    <p className="text-sm text-muted-foreground">{item.certificationName}</p>
+                  <div className="min-w-0 flex-shrink">
+                    <p className="font-medium text-foreground truncate">{item.staffName}</p>
+                    <p className="text-sm text-muted-foreground truncate">{item.certificationName}</p>
                   </div>
-                  <ExpirationCountdown 
-                    expirationDate={item.expirationDate}
-                    size="md"
-                  />
+                  <div className="flex-shrink-0">
+                    <ExpirationCountdown 
+                      expirationDate={item.expirationDate}
+                      size="md"
+                    />
+                  </div>
                 </div>
               ))}
               {expiringItems.length > 5 && (
