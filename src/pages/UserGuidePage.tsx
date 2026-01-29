@@ -498,6 +498,44 @@ const guideCategories: GuideCategory[] = [
         ]
       },
       {
+        id: "provider-type-quiz",
+        title: "Provider Type Quiz",
+        href: "/provider-types",
+        description: "Interactive quiz to help you determine which provider type is right for your situation and goals.",
+        ttsScript: "The Provider Type Quiz helps you discover which provider model fits your goals. Answer questions about your experience, resources, and preferences. The quiz recommends the best provider type for you, whether that's Group Home, Agency, Independent, or Youth Housing, and automatically expands the relevant details so you can learn more.",
+        steps: [
+          "Click 'Which Provider Type is Right For You?' to start",
+          "Answer questions about your experience and goals",
+          "Review your personalized recommendation",
+          "Click 'Learn More' to see detailed requirements",
+          "Explore funding and startup costs for your match"
+        ],
+        tips: [
+          "Answer honestly for the best recommendation",
+          "The quiz links directly to provider details",
+          "Retake if your situation changes"
+        ]
+      },
+      {
+        id: "startup-cost-calculator",
+        title: "Startup Cost Calculator",
+        href: "/provider-types",
+        description: "Estimate initial investment costs for different provider models with Simple and Advanced calculation modes.",
+        ttsScript: "The Startup Cost Calculator helps you estimate your initial investment. Choose Simple mode for a guided questionnaire, or Advanced mode with interactive sliders for detailed control. Get real-time cost breakdowns for business formation, certifications, insurance, and operational reserves across ICF, Group Home, Agency, and Youth Housing models.",
+        steps: [
+          "Select Simple or Advanced calculation mode",
+          "Choose your provider type model",
+          "Adjust parameters like staff count and capacity",
+          "Review the detailed cost breakdown",
+          "Export your estimate for planning"
+        ],
+        tips: [
+          "Advanced mode gives more detailed control",
+          "Include a contingency buffer in your budget",
+          "Compare costs across different provider models"
+        ]
+      },
+      {
         id: "youth-housing",
         title: "Youth Housing",
         href: "/provider-types",
