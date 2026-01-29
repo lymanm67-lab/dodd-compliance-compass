@@ -96,6 +96,11 @@ import ProviderTypesPage from "./pages/ProviderTypesPage";
 import AdLandingPage from "./pages/AdLandingPage";
 import EmailPreferencesPage from "./pages/EmailPreferencesPage";
 import ProfilePage from "./pages/ProfilePage";
+// Consolidated pages
+import DDServicesPage from "./pages/DDServicesPage";
+import DODDResourcesPage from "./pages/DODDResourcesPage";
+import ActivityLogPage from "./pages/ActivityLogPage";
+import LeadershipPage from "./pages/LeadershipPage";
 
 const queryClient = new QueryClient();
 
@@ -172,6 +177,12 @@ function AnimatedRoutes() {
             <Route path="/mui-reporting" element={<MUIReportingPage />} />
             <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
             <Route path="/lifecourse" element={<LifeCoursePage />} />
+            
+            {/* Consolidated pages */}
+            <Route path="/dd-services" element={<DDServicesPage />} />
+            <Route path="/dodd-resources" element={<DODDResourcesPage />} />
+            <Route path="/activity-log" element={<ActivityLogPage />} />
+            <Route path="/leadership" element={<LeadershipPage />} />
             
             {/* User Profile */}
             <Route path="/profile" element={<ProfilePage />} />
