@@ -82,6 +82,7 @@ export const navCategories: NavCategory[] = [
       { href: "/lifecourse", label: "LifeCourse", icon: Flower2 }, // Free
       { href: "/mindset", label: "Mindset", icon: Brain }, // Free
       { href: "/onboarding", label: "Staff Onboarding", icon: UserPlus }, // Free
+      { href: "/training-courses", label: "Training Courses", icon: GraduationCap }, // Free
       { href: "/training-matrix", label: "Training Matrix", icon: GraduationCap }, // Free
       { href: "/user-guide", label: "User Guide", icon: FileText }, // Free
       { href: "/videos", label: "Video Library", icon: PlayCircle, tier: "growth" }, // Hybrid: 3 free, full library Growth+
