@@ -98,6 +98,7 @@ import sitePrepVideo from "@/assets/guide/site-prep.mp4";
 import doddResourcesVideo from "@/assets/guide/dodd-resources.mp4";
 import muiGuideVideo from "@/assets/guide/mui-guide.mp4";
 import startAgencyVideo from "@/assets/guide/start-agency.mp4";
+import getStartedVideo from "@/assets/guide/get-started.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -136,7 +137,9 @@ const guideCategories: GuideCategory[] = [
         href: "/snapshot",
         description: "Take the Compliance Snapshot assessment to evaluate your facility across 5 key domains using our SCALE methodology.",
         ttsScript: "The Get Started section helps you take your first compliance snapshot. Complete a self-assessment across 5 domains: Structure, Compliance, Accountability, Leadership, and Excellence. Answer honestly for the most accurate results. You'll receive a personalized report with recommendations.",
+        videoNarration: "Welcome to the Get Started page, your first step toward compliance success. This page guides you through taking the Compliance Snapshot assessment. You'll evaluate your facility across five key domains using our SCALE methodology: Structure, Compliance, Accountability, Leadership, and Excellence. Watch as we walk through the assessment process. Answer each question honestly for the most accurate results. The progress bar shows how far you've come. Once complete, you'll receive a personalized compliance report with specific recommendations for improvement. This snapshot becomes your baseline for tracking progress over time.",
         screenshot: snapshotImg,
+        video: getStartedVideo,
         steps: [
           "Click 'Start Free Snapshot' to begin",
           "Answer questions for each SCALE domain",
