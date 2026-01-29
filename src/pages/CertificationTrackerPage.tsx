@@ -36,11 +36,8 @@ import {
   LayoutDashboard,
   Users,
   Award,
-  ArrowLeft,
   FlaskConical,
-  Sparkles,
   Bell,
-  RefreshCw,
 } from "lucide-react";
 import { format, differenceInDays, isPast } from "date-fns";
 
@@ -438,52 +435,25 @@ export default function CertificationTrackerPage() {
   if (!user && !isDemoMode) return null;
 
   return (
-    <div className={`min-h-screen flex flex-col bg-background overflow-x-hidden transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
+    <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
       <PageSEOConfig page="certifications" />
       <Header />
       
-      <main className="flex-grow py-8 px-4 w-full overflow-x-hidden">
-        <div className="container mx-auto max-w-7xl w-full overflow-hidden">
+      <main className="flex-grow py-6 px-3 sm:px-4 md:px-6 w-full">
+        <div className="w-full max-w-7xl mx-auto">
           {/* Navigation & Tour Header */}
           <PageTourHeader routePath="/certifications" />
-          {/* Demo Mode Toggle */}
-          <div className={`mb-6 p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 w-full ${
-            isDemoMode 
-              ? showDemoGlow 
-                ? 'bg-gold/20 border-gold shadow-[0_0_30px_hsl(var(--gold-400)/0.4)] animate-pulse' 
-                : 'bg-gold/10 border-gold/30'
-              : 'bg-muted/30 border-border'
-          }`}>
-            <div className="flex items-center gap-2">
-              {isDemoMode ? (
-                <>
-                  <Sparkles className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
-                  <span className="text-sm font-medium text-gold">
-                    {showDemoGlow ? 'Loading demo data...' : 'Demo Mode - Sample certifications loaded'}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <FlaskConical className="h-5 w-5 text-muted-foreground" />
-                  <span className="text-sm text-muted-foreground">
-                    Enable demo mode to see sample staff certifications
-                  </span>
-                </>
-              )}
-            </div>
-            <div className="flex items-center gap-3">
-              {isDemoMode && (
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  onClick={refreshDemoData}
-                  className="border-gold/30 text-gold hover:bg-gold/10"
-                >
-                  <RefreshCw className="h-4 w-4 mr-1" />
-                  Refresh
-                </Button>
-              )}
-              <div className="flex items-center gap-2">
+          
+          {/* Demo Mode Toggle - only show if NOT in demo mode (banner handles demo state) */}
+          {!isDemoMode && (
+            <div className="mb-4 p-3 rounded-lg border bg-muted/30 border-border flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 min-w-0">
+                <FlaskConical className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+                <span className="text-sm text-muted-foreground truncate">
+                  Enable demo mode to see sample staff certifications
+                </span>
+              </div>
+              <div className="flex items-center gap-2 flex-shrink-0">
                 <span className="text-xs text-muted-foreground">Demo</span>
                 <Switch 
                   checked={isDemoMode} 
@@ -492,46 +462,33 @@ export default function CertificationTrackerPage() {
                 />
               </div>
             </div>
-          </div>
+          )}
 
           {/* Demo Data Indicator */}
           <DemoDataIndicator 
             show={isDemoMode && settings.showCertifications} 
             label="Viewing sample staff certifications (7 staff, 24 certifications with expired, expiring, and current statuses)" 
-            className="mb-6"
+            className="mb-4"
           />
-          
-          {/* Back Button - uses browser history for reliable navigation */}
-          <Button 
-            variant="ghost" 
-            size="sm" 
-            onClick={() => window.history.back()}
-            className="mb-4 text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4 mr-1" />
-            Back
-          </Button>
 
           {/* Page Header */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
-            <div>
-              <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-3">
-                <Shield className="h-8 w-8 text-accent" />
-                Staff Certification Tracker
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground flex items-center gap-2 sm:gap-3">
+                <Shield className="h-6 w-6 sm:h-8 sm:w-8 text-accent flex-shrink-0" />
+                <span className="truncate">Staff Certification Tracker</span>
               </h1>
-              <p className="text-muted-foreground mt-1">
-                Track and manage your team&apos;s certifications in one place
+              <p className="text-sm text-muted-foreground mt-1 truncate">
+                Track and manage your team&apos;s certifications
               </p>
             </div>
-            <div className="flex items-center gap-3 mt-4 md:mt-0">
-              <span className="text-sm text-muted-foreground">{user?.email || (isDemoMode ? "Demo Mode" : "")}</span>
-              {user && (
-                <Button variant="outline" size="sm" onClick={handleSignOut}>
-                  <LogOut className="h-4 w-4 mr-2" />
-                  Sign Out
-                </Button>
-              )}
-            </div>
+            {user && (
+              <Button variant="outline" size="sm" onClick={handleSignOut} className="flex-shrink-0 self-start sm:self-auto">
+                <LogOut className="h-4 w-4 mr-1.5" />
+                <span className="hidden sm:inline">Sign Out</span>
+                <span className="sm:hidden">Out</span>
+              </Button>
+            )}
           </div>
 
           <Tabs defaultValue="dashboard" className="space-y-6 w-full">
