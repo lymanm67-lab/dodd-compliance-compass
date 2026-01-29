@@ -111,6 +111,7 @@ import providerTypesFundingVideo from "/videos/provider-types-funding-guide.mp4"
 import providerTypeQuizVideo from "/videos/provider-type-quiz-guide.mp4";
 import startupCostCalculatorVideo from "/videos/startup-cost-calculator-guide.mp4";
 import youthHousingProgramsVideo from "/videos/youth-housing-guide.mp4";
+import leadershipGuideVideo from "/videos/leadership-guide.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -661,20 +662,23 @@ const guideCategories: GuideCategory[] = [
         id: "leadership",
         title: "Leadership",
         href: "/leadership",
-        description: "Develop leadership skills for effective compliance management and team development.",
-        ttsScript: "The Leadership section helps you develop as a compliance leader. Learn about effective team management, building a culture of compliance, and leading through challenges. Strong leadership is the foundation of sustainable compliance.",
-        videoNarration: "Welcome to the Leadership Development section, your resource for growing as a compliance leader. The page offers self-assessment tools to understand your leadership style and identify growth areas. Review best practices from successful providers who have built strong compliance cultures. The resource library includes guides on effective team communication, motivating staff around compliance goals, and handling difficult conversations. Set personal development goals and track your progress over time. The case studies section shares real scenarios and how experienced leaders navigated them. Remember that strong leadership is the foundation of sustainable compliance. When leaders model compliance behaviors and invest in their teams, the entire organization benefits.",
+        description: "Develop leadership skills for effective compliance management, team development, and personal wellness with the I WILL framework.",
+        ttsScript: "The Leadership section helps you develop as a compliance leader. Transform limiting beliefs into actionable commitments using the I WILL framework. Track your self-care streak, set monthly goals, and build a culture of compliance through strong personal leadership.",
+        videoNarration: "Welcome to the Leadership Development section, your comprehensive resource for growing as a compliance leader. This page combines mindset transformation with practical self-care tools. The I CAN'T to I WILL Framework helps you identify limiting beliefs and transform them into actionable commitments. Write down what's holding you back, then reframe it as a positive I WILL statement with specific steps. The Self-Care Streak Calendar tracks your daily wellness habits. Check in each day to build consistency and earn achievement badges for maintaining your streak. The Monthly Goal Tracker lets you set and monitor personal development objectives with visual progress indicators. Use the Leadership Analytics Dashboard to visualize your transformation journey over time. See trends in your I WILL completions and self-care consistency. The Reflection Journal provides a space to document insights and growth moments, with export capability for your records. Finally, set up Self-Care Email Reminders to stay accountable to your wellness goals. Strong leadership starts with taking care of yourself. When you model healthy habits and growth mindset, your entire team benefits.",
+        video: leadershipGuideVideo,
         steps: [
-          "Assess your leadership style",
-          "Review best practices",
-          "Access leadership resources",
-          "Set development goals",
-          "Track your growth"
+          "Transform I CAN'T statements into I WILL commitments",
+          "Build your self-care streak with daily check-ins",
+          "Set and track monthly leadership goals",
+          "Review analytics to see your growth trends",
+          "Journal reflections and export for records",
+          "Set up email reminders for accountability"
         ],
         tips: [
-          "Lead by example in compliance",
-          "Invest in staff development",
-          "Build a culture, not just rules"
+          "Start each day with a self-care check-in",
+          "Reframe one limiting belief per week",
+          "Lead by example in wellness and compliance",
+          "Review your analytics monthly for patterns"
         ]
       }
     ]
