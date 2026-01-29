@@ -107,6 +107,7 @@ import staffCertificationsVideo from "/videos/staff-certifications-guide.mp4";
 import documentVaultVideo from "/videos/document-vault-guide.mp4";
 import staffOnboardingVideo from "/videos/staff-onboarding-guide.mp4";
 import complianceLogVideo from "/videos/compliance-log-guide.mp4";
+import providerTypesFundingVideo from "/videos/provider-types-funding-guide.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -559,6 +560,29 @@ const guideCategories: GuideCategory[] = [
           "Don't skip the planning phase",
           "Connect with experienced providers",
           "Budget extra time for licensure"
+        ]
+      },
+      {
+        id: "provider-types-funding",
+        title: "DD Provider Types & Funding",
+        href: "/provider-types",
+        description: "Comprehensive guide to all Ohio DD provider types including Group Homes, ICF, AFH, Independent Providers, Agency Providers, and Youth Housing with funding details.",
+        ttsScript: "The DD Provider Types and Funding page is your comprehensive reference for understanding all provider models in Ohio's developmental disabilities system. Learn about each provider type, their requirements, funding structures, and which model best fits your goals.",
+        videoNarration: "Welcome to the DD Provider Types and Funding page, your comprehensive guide to all provider models in Ohio's developmental disabilities system. This page covers six major provider types, each with unique requirements and funding structures. Group Homes are licensed residential settings serving three to eight individuals with 24-hour staffing. They require DODD certification, county board contracts, and meet specific physical site requirements. ICF, or Intermediate Care Facilities, provide the highest level of medical and habilitative care. ICFs have intensive licensing requirements through both DODD and the Ohio Department of Health, with higher reimbursement rates to match the clinical oversight needed. Adult Family Homes, or AFH, are smaller residential settings where a provider family lives with one to three individuals. They offer a home-like environment with lower startup costs but require specific training and home modifications. Independent Providers work directly with individuals, often providing homemaker personal care, transportation, or supported living services. This model offers flexibility with lower overhead but requires self-employment management skills. Agency Providers operate as businesses employing multiple DSPs to serve individuals across various settings. Agencies can scale services, take on multiple contracts, and build a diversified revenue base. Youth Housing serves aging-out foster youth through programs like Bridges, ILOH, and OHTF. This emerging sector has unique funding streams and outcome requirements focused on housing stability and independence. Use the Expand All button to view all provider types at once, or click individual sections. The Startup Cost Calculator helps estimate your investment, and the Provider Type Quiz recommends the best model for your situation. Each section includes licensing steps, funding guidance, and audit risk factors.",
+        video: providerTypesFundingVideo,
+        steps: [
+          "Review each provider type section for requirements",
+          "Compare Group Home, ICF, AFH, and Agency models",
+          "Explore Independent Provider flexibility options",
+          "Learn Youth Housing programs: Bridges, ILOH, OHTF",
+          "Use Expand All to view all types at once",
+          "Access the Startup Cost Calculator for estimates"
+        ],
+        tips: [
+          "Take the Provider Type Quiz to find your best fit",
+          "Compare funding rates across different models",
+          "Consider your experience level when choosing a type",
+          "Review audit risk factors for each provider model"
         ]
       },
       {
