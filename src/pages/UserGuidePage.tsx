@@ -630,6 +630,7 @@ export default function UserGuidePage() {
   const [currentSpeakingId, setCurrentSpeakingId] = useState<string | null>(null);
   const { isDemoMode, enableDemoMode } = useDemo();
   const speechRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const currentCategory = guideCategories.find(c => c.id === activeCategory) || guideCategories[0];
   const currentItem = activeItem ? currentCategory.items.find(i => i.id === activeItem) : null;
@@ -661,11 +662,18 @@ export default function UserGuidePage() {
       return;
     }
 
+    // Check if this is a video narration
+    const isVideoNarration = id.startsWith('video-');
+
     // Stop current speech if same button clicked
     if (isSpeaking && currentSpeakingId === id) {
       window.speechSynthesis.cancel();
       setIsSpeaking(false);
       setCurrentSpeakingId(null);
+      // Pause video if it was playing
+      if (isVideoNarration && videoRef.current) {
+        videoRef.current.pause();
+      }
       return;
     }
 
@@ -678,16 +686,32 @@ export default function UserGuidePage() {
     utterance.onstart = () => {
       setIsSpeaking(true);
       setCurrentSpeakingId(id);
+      // Auto-play video when narration starts
+      if (isVideoNarration && videoRef.current) {
+        videoRef.current.currentTime = 0;
+        videoRef.current.muted = true; // Mute video so narration is heard
+        videoRef.current.play().catch(console.error);
+      }
     };
     
     utterance.onend = () => {
       setIsSpeaking(false);
       setCurrentSpeakingId(null);
+      // Pause video when narration ends
+      if (isVideoNarration && videoRef.current) {
+        videoRef.current.pause();
+        videoRef.current.muted = false; // Unmute for manual playback
+      }
     };
     
     utterance.onerror = () => {
       setIsSpeaking(false);
       setCurrentSpeakingId(null);
+      // Pause video on error
+      if (isVideoNarration && videoRef.current) {
+        videoRef.current.pause();
+        videoRef.current.muted = false;
+      }
     };
 
     window.speechSynthesis.speak(utterance);
@@ -696,6 +720,11 @@ export default function UserGuidePage() {
   const stopSpeaking = () => {
     if (window.speechSynthesis) {
       window.speechSynthesis.cancel();
+    }
+    // Also stop video if playing
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.muted = false;
     }
     setIsSpeaking(false);
     setCurrentSpeakingId(null);
@@ -1312,13 +1341,14 @@ export default function UserGuidePage() {
                       </div>
                       {currentItem.videoNarration && (
                         <p className="text-xs text-muted-foreground mt-1">
-                          Click "Listen to Narration" for an audio explanation of what's shown in the video
+                          Click "Listen to Narration" for synced audio + video walkthrough
                         </p>
                       )}
                     </CardHeader>
                     <CardContent className="pt-0">
                       <div className="relative group">
                         <video 
+                          ref={videoRef}
                           src={currentItem.video} 
                           controls
                           className="w-full rounded-lg border"
