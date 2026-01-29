@@ -273,64 +273,6 @@ export default function DemoTrainingPage() {
         {/* TTS Introduction for Demo Mode */}
         <AppTrainingTTSInstructions autoPlay />
 
-        {/* Video Training Section with TTS */}
-        <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 via-purple-500/5 to-accent/5">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle className="flex items-center gap-2">
-                  <Play className="h-5 w-5 text-primary" />
-                  Video Walkthrough
-                </CardTitle>
-                <CardDescription>
-                  Watch and listen to learn how to use all the App Training features
-                </CardDescription>
-              </div>
-              <Button
-                onClick={handleListenToNarration}
-                variant={isNarrating ? "destructive" : "default"}
-                className="gap-2"
-                disabled={isNarrationLoading}
-              >
-                {isNarrationLoading ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Loading...
-                  </>
-                ) : isNarrating ? (
-                  <>
-                    <Volume2 className="h-4 w-4 animate-pulse" />
-                    Stop Narration
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="h-4 w-4" />
-                    Listen to Narration
-                  </>
-                )}
-              </Button>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="relative aspect-video rounded-lg overflow-hidden bg-black/5 border border-border/50">
-              <video
-                ref={videoRef}
-                src="/videos/app-training-demo.mp4"
-                className="w-full h-full object-contain"
-                controls
-                playsInline
-                preload="metadata"
-              />
-            </div>
-            {isNarrating && (
-              <p className="text-sm text-muted-foreground mt-3 flex items-center gap-2">
-                <Volume2 className="h-4 w-4 animate-pulse text-primary" />
-                Video plays automatically while narration is active
-              </p>
-            )}
-          </CardContent>
-        </Card>
-
         <Tabs data-demo="demo-tabs" defaultValue="overview" value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="bg-muted/50 p-1 border border-border/50">
             <TabsTrigger value="overview" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-purple-500 data-[state=active]:text-primary-foreground">
@@ -439,15 +381,59 @@ export default function DemoTrainingPage() {
           <TabsContent value="commitments" className="space-y-4">
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Target className="h-5 w-5 text-primary" />
-                  Sample I WILL Commitments
-                </CardTitle>
-                <CardDescription>
-                  These examples show how leaders track their compliance commitments
-                </CardDescription>
+                <div className="flex items-center justify-between flex-wrap gap-4">
+                  <div>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-primary" />
+                      Sample I WILL Commitments
+                    </CardTitle>
+                    <CardDescription>
+                      These examples show how leaders track their compliance commitments
+                    </CardDescription>
+                  </div>
+                  <Button
+                    onClick={handleListenToNarration}
+                    variant={isNarrating ? "destructive" : "default"}
+                    className="gap-2"
+                    disabled={isNarrationLoading}
+                  >
+                    {isNarrationLoading ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Loading...
+                      </>
+                    ) : isNarrating ? (
+                      <>
+                        <Volume2 className="h-4 w-4 animate-pulse" />
+                        Stop Narration
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="h-4 w-4" />
+                        Listen to Narration
+                      </>
+                    )}
+                  </Button>
+                </div>
               </CardHeader>
               <CardContent className="space-y-4">
+                {/* Video Walkthrough */}
+                <div className="relative aspect-video rounded-lg overflow-hidden bg-black/5 border border-border/50 mb-4">
+                  <video
+                    ref={videoRef}
+                    src="/videos/app-training-demo.mp4"
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
+                </div>
+                {isNarrating && (
+                  <p className="text-sm text-muted-foreground mb-4 flex items-center gap-2">
+                    <Volume2 className="h-4 w-4 animate-pulse text-primary" />
+                    Video plays automatically while narration is active
+                  </p>
+                )}
                 {demoData.commitments.map((commitment) => (
                   <Card key={commitment.id} className={cn(
                     commitment.status === "completed" && "opacity-70"
