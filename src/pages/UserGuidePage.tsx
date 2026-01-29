@@ -109,6 +109,7 @@ import staffOnboardingVideo from "/videos/staff-onboarding-guide.mp4";
 import complianceLogVideo from "/videos/compliance-log-guide.mp4";
 import providerTypesFundingVideo from "/videos/provider-types-funding-guide.mp4";
 import providerTypeQuizVideo from "/videos/provider-type-quiz-guide.mp4";
+import startupCostCalculatorVideo from "/videos/startup-cost-calculator-guide.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -614,19 +615,22 @@ const guideCategories: GuideCategory[] = [
         title: "Startup Cost Calculator",
         href: "/provider-types",
         description: "Estimate initial investment costs for different provider models with Simple and Advanced calculation modes.",
-        ttsScript: "The Startup Cost Calculator helps you estimate your initial investment. Choose Simple mode for a guided questionnaire, or Advanced mode with interactive sliders for detailed control. Get real-time cost breakdowns for business formation, certifications, insurance, and operational reserves across ICF, Group Home, Agency, and Youth Housing models.",
-        videoNarration: "Welcome to the Startup Cost Calculator, your tool for estimating initial investment requirements. The calculator offers two modes: Simple and Advanced. Simple mode walks you through a guided questionnaire with basic questions about your planned operation. Advanced mode provides interactive sliders for precise control over every cost variable. Select your provider type model from the tabs: ICF, Group Home, Agency, Independent, AFL, or Youth Housing. The cost breakdown updates in real-time as you adjust parameters like staff count, capacity, and location. Categories include business formation, certifications, insurance, equipment, and operational reserves. The total estimate appears at the bottom with a range for planning purposes. Export your calculation as a PDF for your business plan or investor presentations.",
+        ttsScript: "The Startup Cost Calculator helps you estimate your initial investment for starting a provider agency. Choose Simple mode for a guided questionnaire or Advanced mode with interactive sliders for detailed control over every cost variable.",
+        videoNarration: "Welcome to the Startup Cost Calculator, your essential tool for estimating initial investment requirements before launching your provider agency. The calculator offers two distinct modes to fit your planning needs. Simple mode walks you through a guided questionnaire with straightforward questions about your planned operation. It's perfect if you're just exploring options and want quick estimates. Advanced mode provides interactive sliders for precise control over every cost variable, ideal for detailed business planning. Start by selecting your provider type model from the available tabs: ICF, Group Home, Agency, Independent, AFL, or Youth Housing. Each model has different cost structures and requirements. As you adjust parameters like staff count, bed capacity, and geographic location, the cost breakdown updates in real-time. The calculator organizes costs into clear categories: business formation fees, required certifications and training, insurance premiums, equipment and supplies, facility modifications, and operational reserves for the first few months. Watch the total estimate at the bottom as it updates with each change, showing both a minimum and maximum range for realistic planning. When you're satisfied with your estimate, use the export feature to generate a professional PDF report. This document is perfect for your business plan, loan applications, or investor presentations. Compare costs across different provider models to find the best fit for your budget and goals.",
+        video: startupCostCalculatorVideo,
         steps: [
-          "Select Simple or Advanced calculation mode",
-          "Choose your provider type model",
+          "Choose Simple or Advanced calculation mode",
+          "Select your provider type model from the tabs",
           "Adjust parameters like staff count and capacity",
-          "Review the detailed cost breakdown",
-          "Export your estimate for planning"
+          "Review real-time cost breakdown by category",
+          "Compare estimates across different provider models",
+          "Export your calculation as a PDF report"
         ],
         tips: [
-          "Advanced mode gives more detailed control",
-          "Include a contingency buffer in your budget",
-          "Compare costs across different provider models"
+          "Start with Simple mode if you're exploring options",
+          "Use Advanced mode for detailed business planning",
+          "Include a 10-20% contingency buffer in your budget",
+          "Compare costs across models before deciding"
         ]
       },
       {
