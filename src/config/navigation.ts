@@ -94,6 +94,7 @@ export const navCategories: NavCategory[] = [
     label: "Track",
     icon: BarChart3,
     items: [
+      { href: "/achievements", label: "Achievements", icon: Award }, // Free
       { href: "/logs", label: "Activity Logs", icon: FileText, tier: "professional" },
       { href: "/certifications", label: "Certifications", icon: Award, tier: "professional" },
       { href: "/calendar", label: "Calendar", icon: FileCheck, tier: "growth" },
