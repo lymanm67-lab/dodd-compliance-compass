@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,9 @@ import {
   Sparkles,
   FlaskConical,
   Heart,
+  Volume2,
+  Loader2,
+  Play,
 } from "lucide-react";
 import { format, parseISO, differenceInDays } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -30,6 +33,24 @@ import { useNavigate } from "react-router-dom";
 import { useTourProgress } from "@/components/TourProgressBar";
 import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
+import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
+import { toast } from "@/hooks/use-toast";
+
+const appTrainingNarration = `Welcome to the App Training Demo page. This comprehensive training environment helps you learn how to use the FDC Compliance Hub with realistic sample data.
+
+The I WILL Commitment Tracker lets you set and monitor leadership goals using the I WILL framework. Transform limiting beliefs into actionable commitments with specific deadlines and progress tracking.
+
+The Compliance Calendar centralizes all your important dates including site reviews, certification renewals, fire drills, and training deadlines. Color-coded urgency indicators help you prioritize what needs attention.
+
+Accountability Partners allow you to share your commitments with trusted colleagues who can provide support and encouragement along your journey.
+
+The Certification Tracker monitors all staff credentials, alerting you when renewals are approaching so no one falls out of compliance.
+
+Use the Idea Evaluator to score new program concepts against DODD requirements before investing resources.
+
+The Document Vault provides secure storage for all your compliance records, organized by category for easy retrieval during surveys.
+
+Toggle Demo Mode on to explore each feature with pre-loaded sample data. Start the Guided Tour for a step-by-step walkthrough of all major features. Let's build compliant, thriving agencies together.`;
 
 export default function DemoTrainingPage() {
   const { isDemoMode, toggleDemoMode, demoData } = useDemo();
@@ -37,12 +58,73 @@ export default function DemoTrainingPage() {
   const [activeTab, setActiveTab] = useState("overview");
   const { isActive: isTourActive, startTour, completedSteps } = useTourProgress();
   
+  // TTS and video state
+  const [isNarrating, setIsNarrating] = useState(false);
+  const [isNarrationLoading, setIsNarrationLoading] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  
   const handleToggleDemo = async () => {
     await toggleDemoMode();
   };
 
   // Get page-specific tour config
   const tourConfig = getTourConfigForRoute("/demo-training");
+
+  // TTS narration handler with video autoplay
+  const handleListenToNarration = useCallback(() => {
+    if (!window.speechSynthesis) {
+      toast({
+        title: "Not Supported",
+        description: "Text-to-speech is not supported in your browser.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // If already narrating, stop
+    if (isNarrating) {
+      window.speechSynthesis.cancel();
+      setIsNarrating(false);
+      if (videoRef.current) {
+        videoRef.current.pause();
+      }
+      return;
+    }
+
+    setIsNarrationLoading(true);
+    window.speechSynthesis.cancel();
+
+    const utterance = createNaturalUtterance(appTrainingNarration);
+    utteranceRef.current = utterance;
+
+    utterance.onstart = () => {
+      setIsNarrationLoading(false);
+      setIsNarrating(true);
+      // Autoplay video when narration starts
+      if (videoRef.current) {
+        videoRef.current.currentTime = 0;
+        videoRef.current.muted = true;
+        videoRef.current.play().catch(console.error);
+      }
+    };
+
+    utterance.onend = () => {
+      setIsNarrating(false);
+    };
+
+    utterance.onerror = () => {
+      setIsNarrationLoading(false);
+      setIsNarrating(false);
+      toast({
+        title: "Playback Error",
+        description: "Failed to read the narration. Please try again.",
+        variant: "destructive",
+      });
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }, [isNarrating]);
 
   // Feature colors for visual appeal - balanced palette
   const featureColors = [
@@ -186,6 +268,64 @@ export default function DemoTrainingPage() {
       </div>
 
       <div className="container py-6 space-y-6">
+
+        {/* Video Training Section with TTS */}
+        <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 via-purple-500/5 to-accent/5">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="flex items-center gap-2">
+                  <Play className="h-5 w-5 text-primary" />
+                  Video Walkthrough
+                </CardTitle>
+                <CardDescription>
+                  Watch and listen to learn how to use all the App Training features
+                </CardDescription>
+              </div>
+              <Button
+                onClick={handleListenToNarration}
+                variant={isNarrating ? "destructive" : "default"}
+                className="gap-2"
+                disabled={isNarrationLoading}
+              >
+                {isNarrationLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Loading...
+                  </>
+                ) : isNarrating ? (
+                  <>
+                    <Volume2 className="h-4 w-4 animate-pulse" />
+                    Stop Narration
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="h-4 w-4" />
+                    Listen to Narration
+                  </>
+                )}
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="relative aspect-video rounded-lg overflow-hidden bg-black/5 border border-border/50">
+              <video
+                ref={videoRef}
+                src="/videos/app-training-demo.mp4"
+                className="w-full h-full object-contain"
+                controls
+                playsInline
+                preload="metadata"
+              />
+            </div>
+            {isNarrating && (
+              <p className="text-sm text-muted-foreground mt-3 flex items-center gap-2">
+                <Volume2 className="h-4 w-4 animate-pulse text-primary" />
+                Video plays automatically while narration is active
+              </p>
+            )}
+          </CardContent>
+        </Card>
 
         <Tabs data-demo="demo-tabs" defaultValue="overview" value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="bg-muted/50 p-1 border border-border/50">
