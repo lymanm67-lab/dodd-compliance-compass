@@ -244,19 +244,11 @@ export function Header() {
               </Button>
             </div>
           ) : (
-            <div className="flex items-center gap-2">
-              <Link to="/auth">
-                <Button variant="ghost" size="sm">
-                  <LogIn className="h-4 w-4 mr-1.5" />
-                  Sign In
-                </Button>
-              </Link>
-              <Link to="/auth">
-                <Button className="bg-accent text-accent-foreground hover:bg-accent/90" size="sm">
-                  Sign Up Free
-                </Button>
-              </Link>
-            </div>
+            <Link to="/">
+              <Button className="bg-accent text-accent-foreground hover:bg-accent/90" size="sm">
+                Sign Up Free
+              </Button>
+            </Link>
           )}
         </div>
 
@@ -288,15 +280,10 @@ export function Header() {
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-white/10 bg-blue-800 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto">
           <nav className="container flex flex-col gap-1 p-4">
-            {/* Auth buttons for mobile */}
+            {/* Auth button for mobile */}
             {!user && (
-              <div className="flex gap-2 mb-4 pb-4 border-b border-white/20">
-                <Link to="/auth" className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="outline" className="w-full border-white/30 text-white hover:bg-white/10">
-                    Sign In
-                  </Button>
-                </Link>
-                <Link to="/auth" className="flex-1" onClick={() => setMobileMenuOpen(false)}>
+              <div className="mb-4 pb-4 border-b border-white/20">
+                <Link to="/" onClick={() => setMobileMenuOpen(false)}>
                   <Button className="w-full bg-white text-blue-800 hover:bg-white/90">
                     Sign Up Free
                   </Button>
