@@ -104,6 +104,7 @@ import complianceResourcesVideo from "@/assets/guide/compliance-resources.mp4";
 import trainingAchievementsVideo from "@/assets/guide/training-achievements.mp4";
 import complianceCalendarVideo from "@/assets/guide/compliance-calendar.mp4";
 import staffCertificationsVideo from "/videos/staff-certifications-guide.mp4";
+import documentVaultVideo from "/videos/document-vault-guide.mp4";
 
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
@@ -438,23 +439,26 @@ const guideCategories: GuideCategory[] = [
     items: [
       {
         id: "documents",
-        title: "Documents",
+        title: "Document Vault",
         href: "/documents",
         tier: "agency",
-        description: "Store and organize important compliance documents with secure cloud storage.",
-        ttsScript: "The Document Vault provides secure cloud storage for your compliance documents. Upload policies, certifications, and records. Organize with folders and tags. Access from anywhere and share with authorized team members.",
-        videoNarration: "This is the Document Vault, your secure cloud storage for all compliance documents. The page displays your files organized by category: Policies, Certifications, Training Records, and more. Click Upload to add new documents, you can drag and drop multiple files at once. Each document can be tagged for easy searching. Use the search bar to quickly find specific files by name or tag. Click any document to preview, download, or share with team members. Set access permissions to control who can view sensitive documents. The expiration tracking feature alerts you when dated documents need renewal. Your files are encrypted and backed up automatically. Access your document vault from any device when you need records during audits or inspections.",
+        description: "Store and organize important compliance documents with secure cloud storage and expiration tracking.",
+        ttsScript: "The Document Vault is your central hub for organizing compliance documents. Missing or outdated documents are citation magnets, and this vault helps you track what you have, what's expiring, and what's missing.",
+        videoNarration: "Welcome to the Document Vault, your central hub for organizing all compliance documents. Missing or outdated documents are citation magnets, and this vault helps you track what you have, what's expiring, and what's missing so you're never scrambling during a survey. Documents are organized into five categories: Policies, Plans of Correction, Training Certificates, Monitoring Forms, and Other Documents. Click on any category card to filter the view. Use the search bar to find specific documents quickly by name or description. Pay attention to expiration badges on each document. Red means expired, yellow means expiring within 30 days, and green means valid and current. Upload new documents using the button in the top right. You can also use voice transcription to add document descriptions. Each document card shows the file name, category, description, and expiration status. Click any document to view details, download, or update the record. The system automatically tracks expiration dates and displays visual alerts so you always know when renewals are coming due. Keep this vault updated regularly to maintain continuous compliance readiness.",
+        video: documentVaultVideo,
         steps: [
-          "Upload important documents",
-          "Organize with categories and tags",
-          "Set access permissions",
-          "Search for specific files",
-          "Download or share as needed"
+          "View documents organized by category cards",
+          "Use the search bar to find specific documents",
+          "Upload new documents with the upload button",
+          "Monitor expiration badges: red, yellow, and green",
+          "Click documents to view details or download",
+          "Keep descriptions updated with voice transcription"
         ],
         tips: [
-          "Use consistent naming conventions",
-          "Set expiration alerts for dated documents",
-          "Back up critical files locally too"
+          "Check expiration badges weekly for upcoming renewals",
+          "Use consistent naming conventions for easy searching",
+          "Upload documents immediately after receiving them",
+          "Review the vault before any scheduled survey"
         ]
       },
       {
