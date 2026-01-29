@@ -144,34 +144,26 @@ export function UpgradeButton() {
   const { tier } = useSubscription();
   const isMaxTier = tier === "enterprise";
   
+  // Don't show upgrade button for enterprise users - tier badge already shows their plan
+  if (isMaxTier) {
+    return null;
+  }
+  
   // Always promote Agency plan for all non-enterprise users
   const upgradeText = "Upgrade to Agency";
 
   return (
     <UpgradeHoverCard side="bottom" align="end">
-      {isMaxTier ? (
-        <Link to="/pricing">
-          <Button 
-            size="sm"
-            variant="outline"
-            className="gap-1.5 border-accent text-accent hover:bg-accent/10"
-          >
-            <Crown className="h-4 w-4" />
-            <span className="hidden sm:inline">Enterprise</span>
-          </Button>
-        </Link>
-      ) : (
-        <Link to="/pricing">
-          <Button 
-            size="sm"
-            className="bg-gradient-to-r from-accent to-primary text-accent-foreground hover:opacity-90 gap-1.5"
-          >
-            <Sparkles className="h-4 w-4" />
-            <span className="hidden sm:inline">{upgradeText}</span>
-            <span className="sm:hidden">Upgrade</span>
-          </Button>
-        </Link>
-      )}
+      <Link to="/pricing">
+        <Button 
+          size="sm"
+          className="bg-gradient-to-r from-accent to-primary text-accent-foreground hover:opacity-90 gap-1.5"
+        >
+          <Sparkles className="h-4 w-4" />
+          <span className="hidden sm:inline">{upgradeText}</span>
+          <span className="sm:hidden">Upgrade</span>
+        </Button>
+      </Link>
     </UpgradeHoverCard>
   );
 }
