@@ -498,6 +498,25 @@ const guideCategories: GuideCategory[] = [
         ]
       },
       {
+        id: "youth-housing",
+        title: "Youth Housing",
+        href: "/provider-types",
+        description: "Comprehensive resources for serving aging-out youth including referral tracking, outcome monitoring, and funding guidance.",
+        ttsScript: "The Youth Housing Hub provides everything you need to serve aging-out youth. Use the interactive Ohio map to coordinate placements by county, track referrals with real-time notifications, and monitor outcomes for housing stability, employment, and education. Access revenue calculators and funding guidance for Bridges, ILOH, and OHTF programs.",
+        steps: [
+          "Explore the interactive Ohio county map",
+          "Use the Youth Referral Tracker for placements",
+          "Monitor outcomes with the Youth Outcomes Tracker",
+          "Calculate revenue with the funding tools",
+          "Access program-specific requirements"
+        ],
+        tips: [
+          "Color-coding shows program availability by county",
+          "Set up notifications for new referrals",
+          "Track longitudinal success metrics for reporting"
+        ]
+      },
+      {
         id: "leadership",
         title: "Leadership",
         href: "/leadership",
