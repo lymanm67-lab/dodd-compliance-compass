@@ -1220,7 +1220,7 @@ export default function SnapshotPage() {
       <Header />
       
       {/* Navigation & Tour Header */}
-      <div className="container mx-auto max-w-4xl px-4 pt-4">
+      <div className="w-full max-w-3xl mx-auto px-4 pt-4">
         <PageTourHeader routePath="/snapshot" />
       </div>
       {/* Demo Mode Toggle Banner */}
@@ -1231,7 +1231,7 @@ export default function SnapshotPage() {
             : 'bg-gold/10 border-gold/30'
           : 'bg-muted/30 border-border'
       }`}>
-        <div className="container mx-auto max-w-4xl px-4 py-3">
+        <div className="w-full max-w-3xl mx-auto px-4 py-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               {isDemoMode ? (
@@ -1277,7 +1277,7 @@ export default function SnapshotPage() {
       
       {/* Sticky Progress Header */}
       <div className="sticky top-0 z-[5] bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">
-        <div className="container mx-auto max-w-4xl px-4 py-3">
+        <div className="w-full max-w-3xl mx-auto px-4 py-3">
           <div className="flex items-center justify-between gap-4">
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between mb-1">
@@ -1313,8 +1313,8 @@ export default function SnapshotPage() {
         </div>
       </div>
       
-      <main className="flex-grow py-8 px-4">
-        <div className="container mx-auto max-w-4xl">
+      <main className="flex-grow py-8 px-4 flex justify-center">
+        <div className="w-full max-w-3xl">
           {/* TTS Instructions Banner */}
           <SnapshotTTSInstructions />
           
