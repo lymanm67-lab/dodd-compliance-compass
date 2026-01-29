@@ -13,7 +13,8 @@ import {
   Sparkles,
   Crown,
   CheckCircle2,
-  Lock
+  Lock,
+  User
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useState } from "react";
@@ -233,6 +234,18 @@ export function Header() {
               {/* Dynamic Upgrade Button with Feature Preview */}
               <UpgradeButton />
               
+              {/* Profile Button */}
+              <Link to="/profile">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  <User className="h-4 w-4 mr-1.5" />
+                  Profile
+                </Button>
+              </Link>
+              
               <Button
                 variant="ghost"
                 size="sm"
@@ -390,7 +403,7 @@ export function Header() {
               );
             })}
 
-            {/* Upgrade & Logout for mobile */}
+            {/* Profile, Upgrade & Logout for mobile */}
             {user && (
               <div className="mt-4 pt-4 border-t border-white/20 space-y-2">
                 {/* Current Tier Display */}
@@ -408,6 +421,17 @@ export function Header() {
                     {tier.charAt(0).toUpperCase() + tier.slice(1)}
                   </Badge>
                 </div>
+                
+                {/* Profile Link */}
+                <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10"
+                  >
+                    <User className="h-4 w-4 mr-2" />
+                    Profile & Settings
+                  </Button>
+                </Link>
                 
                 {!isMaxTier ? (
                   <Link to="/pricing" onClick={() => setMobileMenuOpen(false)}>
