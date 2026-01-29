@@ -93,6 +93,7 @@ import ChangelogPage from "./pages/ChangelogPage";
 import ProviderTypesPage from "./pages/ProviderTypesPage";
 import AdLandingPage from "./pages/AdLandingPage";
 import EmailPreferencesPage from "./pages/EmailPreferencesPage";
+import ProfilePage from "./pages/ProfilePage";
 
 const queryClient = new QueryClient();
 
@@ -167,6 +168,9 @@ function AnimatedRoutes() {
           <Route path="/mui-reporting" element={<MUIReportingPage />} />
           <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
           <Route path="/lifecourse" element={<LifeCoursePage />} />
+          
+          {/* User Profile */}
+          <Route path="/profile" element={<ProfilePage />} />
           
           {/* Auth - redirect to root since AuthPage is now the main landing */}
           <Route path="/auth" element={<Navigate to="/" replace />} />
