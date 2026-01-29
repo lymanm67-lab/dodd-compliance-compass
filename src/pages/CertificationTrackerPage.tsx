@@ -438,16 +438,16 @@ export default function CertificationTrackerPage() {
   if (!user && !isDemoMode) return null;
 
   return (
-    <div className={`min-h-screen flex flex-col bg-background transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
+    <div className={`min-h-screen flex flex-col bg-background overflow-x-hidden transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
       <PageSEOConfig page="certifications" />
       <Header />
       
-      <main className="flex-grow py-8 px-4">
-        <div className="container mx-auto max-w-7xl">
+      <main className="flex-grow py-8 px-4 w-full overflow-x-hidden">
+        <div className="container mx-auto max-w-7xl w-full overflow-hidden">
           {/* Navigation & Tour Header */}
           <PageTourHeader routePath="/certifications" />
           {/* Demo Mode Toggle */}
-          <div className={`mb-6 p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 ${
+          <div className={`mb-6 p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 w-full ${
             isDemoMode 
               ? showDemoGlow 
                 ? 'bg-gold/20 border-gold shadow-[0_0_30px_hsl(var(--gold-400)/0.4)] animate-pulse' 
@@ -513,7 +513,7 @@ export default function CertificationTrackerPage() {
           </Button>
 
           {/* Page Header */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between mb-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
             <div>
               <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-3">
                 <Shield className="h-8 w-8 text-accent" />
@@ -534,22 +534,23 @@ export default function CertificationTrackerPage() {
             </div>
           </div>
 
-          <Tabs defaultValue="dashboard" className="space-y-6">
-            <TabsList className="grid w-full max-w-lg grid-cols-4" data-demo="staff-list">
-              <TabsTrigger value="dashboard" className="flex items-center gap-2">
-                <LayoutDashboard className="h-4 w-4" />
-                Dashboard
+          <Tabs defaultValue="dashboard" className="space-y-6 w-full">
+            <TabsList className="grid w-full max-w-lg grid-cols-4 overflow-hidden" data-demo="staff-list">
+              <TabsTrigger value="dashboard" className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3">
+                <LayoutDashboard className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Dashboard</span>
+                <span className="sm:hidden">Dash</span>
               </TabsTrigger>
-              <TabsTrigger value="staff" className="flex items-center gap-2" data-demo="add-staff">
-                <Users className="h-4 w-4" />
+              <TabsTrigger value="staff" className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3" data-demo="add-staff">
+                <Users className="h-3 w-3 sm:h-4 sm:w-4" />
                 Staff
               </TabsTrigger>
-              <TabsTrigger value="certifications" className="flex items-center gap-2">
-                <Award className="h-4 w-4" />
+              <TabsTrigger value="certifications" className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3">
+                <Award className="h-3 w-3 sm:h-4 sm:w-4" />
                 Certs
               </TabsTrigger>
-              <TabsTrigger value="alerts" className="flex items-center gap-2" data-demo="cert-alerts">
-                <Bell className="h-4 w-4" />
+              <TabsTrigger value="alerts" className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3" data-demo="cert-alerts">
+                <Bell className="h-3 w-3 sm:h-4 sm:w-4" />
                 Alerts
               </TabsTrigger>
             </TabsList>
@@ -699,14 +700,14 @@ export default function CertificationTrackerPage() {
                       const expiredCount = certsOfType.filter(c => isPast(new Date(c.expiration_date))).length;
                       
                       return (
-                        <div key={certType.id} className="flex items-center justify-between p-4 rounded-lg bg-muted/50">
-                          <div>
-                            <p className="font-medium text-foreground">{certType.name}</p>
+                        <div key={certType.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg bg-muted/50 gap-2">
+                          <div className="min-w-0 flex-shrink">
+                            <p className="font-medium text-foreground truncate">{certType.name}</p>
                             <p className="text-sm text-muted-foreground">
                               {certType.is_required ? "Required" : "Optional"} • {certType.validity_months} months validity
                             </p>
                           </div>
-                          <div className="flex items-center gap-4 text-sm">
+                          <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-sm flex-shrink-0">
                             <span className="text-[hsl(var(--traffic-green))]">{validCount} valid</span>
                             {expiredCount > 0 && (
                               <span className="text-[hsl(var(--traffic-red))]">{expiredCount} expired</span>
