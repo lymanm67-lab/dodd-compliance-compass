@@ -33,19 +33,23 @@ import {
   Video,
   Sparkles,
   Zap,
-  MapPin
+  MapPin,
+  Presentation
 } from "lucide-react";
 import { toast } from "sonner";
 import { DemoQuickTour } from "@/components/DemoQuickTour";
 import { useDemo } from "@/contexts/DemoContext";
 
-// Import hero images
-import commandDashboardHero from "@/assets/guide/command-dashboard-hero.png";
-import snapshotHero from "@/assets/guide/snapshot-hero.png";
-import siteprepHero from "@/assets/guide/siteprep-hero.png";
-import trainingHero from "@/assets/guide/training-hero.png";
-import certificationHero from "@/assets/guide/certification-hero.png";
-import calendarHero from "@/assets/guide/calendar-hero.png";
+// Import color screenshots
+import dashboardColorImg from "@/assets/guide/dashboard-color.png";
+import snapshotColorImg from "@/assets/guide/snapshot-color.png";
+import siteprepColorImg from "@/assets/guide/siteprep-color.png";
+import trainingColorImg from "@/assets/guide/training-color.png";
+import certificationColorImg from "@/assets/guide/certification-color.png";
+import calendarColorImg from "@/assets/guide/calendar-color.png";
+
+// Import export utilities
+import { downloadPresentation, openPresentation, type SlideContent } from "@/lib/pptxExportUtils";
 
 // Animation variants
 const containerVariants = {
@@ -100,7 +104,7 @@ const guideSections: GuideSection[] = [
     title: "Command Dashboard",
     description: "Your central hub for monitoring compliance status, upcoming deadlines, and quick access to all tools.",
     icon: <LayoutDashboard className="h-6 w-6" />,
-    image: commandDashboardHero,
+    image: dashboardColorImg,
     link: "/dashboard",
     videoId: "LZ4v_iL-MT8",
     videoTitle: "DODD Compliance Made Easy - Platform Overview",
@@ -122,7 +126,7 @@ const guideSections: GuideSection[] = [
     title: "Compliance Snapshot Assessment",
     description: "A comprehensive self-assessment tool that evaluates your facility across 5 key compliance domains using our SCALE methodology.",
     icon: <ClipboardCheck className="h-6 w-6" />,
-    image: snapshotHero,
+    image: snapshotColorImg,
     link: "/snapshot",
     videoId: "MTep43ZIr4A",
     videoTitle: "Avoid 5 Costly Errors - Compliance Assessment Guide",
@@ -145,7 +149,7 @@ const guideSections: GuideSection[] = [
     title: "Site Prep Checklist",
     description: "A detailed checklist to ensure your facility is ready for regulatory inspections and reviews.",
     icon: <CheckSquare className="h-6 w-6" />,
-    image: siteprepHero,
+    image: siteprepColorImg,
     link: "/site-prep",
     videoId: "L8UzD6vmgpY",
     videoTitle: "The Surprising Truth About Recordkeeping",
@@ -167,7 +171,7 @@ const guideSections: GuideSection[] = [
     title: "Training Video Library",
     description: "Watch required and recommended training videos for DODD compliance.",
     icon: <GraduationCap className="h-6 w-6" />,
-    image: trainingHero,
+    image: trainingColorImg,
     link: "/videos",
     videoId: "EMdua1YGqxw",
     videoTitle: "Unlock the Secrets of DODD Service Planning",
@@ -189,7 +193,7 @@ const guideSections: GuideSection[] = [
     title: "Certification Tracker",
     description: "Manage staff certifications, track expiration dates, and ensure continuous compliance.",
     icon: <Award className="h-6 w-6" />,
-    image: certificationHero,
+    image: certificationColorImg,
     link: "/certifications",
     videoId: "L9rRrv-Whog",
     videoTitle: "Breaking Down DODD Personnel & Policy Rules",
@@ -211,7 +215,7 @@ const guideSections: GuideSection[] = [
     title: "Compliance Calendar",
     description: "Track deadlines, certifications, reviews, and I WILL commitments all in one place.",
     icon: <Calendar className="h-6 w-6" />,
-    image: calendarHero,
+    image: calendarColorImg,
     link: "/calendar",
     videoId: "Aem61nyWcJc",
     videoTitle: "Discover the Hidden Loopholes in DODD Personal Funds",
@@ -621,6 +625,43 @@ export default function UserGuidePage() {
     toast.success("Print dialog opened");
   };
 
+  // PowerPoint/Presentation handlers
+  const handleViewPresentation = async () => {
+    const slides: SlideContent[] = guideSections.map(section => ({
+      title: section.title,
+      description: section.description,
+      imageUrl: section.image,
+      steps: section.steps,
+      tips: section.tips
+    }));
+    
+    await openPresentation({
+      title: "FDC Compliance Hub - User Guide",
+      subtitle: "Complete Feature Walkthrough",
+      slides,
+      onError: (error) => toast.error(error)
+    });
+    toast.success("Presentation opened");
+  };
+
+  const handleDownloadPresentation = async () => {
+    const slides: SlideContent[] = guideSections.map(section => ({
+      title: section.title,
+      description: section.description,
+      imageUrl: section.image,
+      steps: section.steps,
+      tips: section.tips
+    }));
+    
+    await downloadPresentation({
+      title: "FDC-User-Guide",
+      subtitle: "Complete Feature Walkthrough",
+      slides,
+      onError: (error) => toast.error(error)
+    });
+    toast.success("Presentation downloaded!");
+  };
+
   const userGuideFAQs = [
     { question: "How do I take the Compliance Snapshot?", answer: "Navigate to the Snapshot page, click 'Start Assessment', answer the questions across all 5 domains, and submit to get your results." },
     { question: "Can I track my team's certifications?", answer: "Yes! The Certification Tracker allows you to add staff, record certifications with expiration dates, and receive renewal reminders." },
@@ -742,21 +783,52 @@ export default function UserGuidePage() {
         
         {showExportOptions && (
           <Card className="mb-4 animate-fade-in">
-            <CardContent className="py-3">
-              <div className="flex flex-wrap gap-2 justify-end">
-                <Button onClick={handleViewPDF} variant="outline" size="sm">
-                  <Eye className="h-4 w-4 mr-1" />
-                  View PDF
-                </Button>
-                <Button onClick={handlePrintPDF} variant="outline" size="sm">
-                  <Printer className="h-4 w-4 mr-1" />
-                  Print
-                </Button>
-                <Button onClick={handlePrintPDF} size="sm">
-                  <Download className="h-4 w-4 mr-1" />
-                  Save PDF
-                </Button>
+            <CardContent className="py-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                {/* PDF Export Options */}
+                <div className="space-y-2">
+                  <h4 className="text-sm font-medium flex items-center gap-2">
+                    <FileText className="h-4 w-4 text-primary" />
+                    PDF Export
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    <Button onClick={handleViewPDF} variant="outline" size="sm">
+                      <Eye className="h-4 w-4 mr-1" />
+                      View
+                    </Button>
+                    <Button onClick={handlePrintPDF} variant="outline" size="sm">
+                      <Printer className="h-4 w-4 mr-1" />
+                      Print
+                    </Button>
+                    <Button onClick={handlePrintPDF} size="sm">
+                      <Download className="h-4 w-4 mr-1" />
+                      Save PDF
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Presentation Export Options */}
+                <div className="space-y-2">
+                  <h4 className="text-sm font-medium flex items-center gap-2">
+                    <Presentation className="h-4 w-4 text-primary" />
+                    Presentation (Slides)
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    <Button onClick={handleViewPresentation} variant="outline" size="sm">
+                      <Eye className="h-4 w-4 mr-1" />
+                      View
+                    </Button>
+                    <Button onClick={handleDownloadPresentation} size="sm">
+                      <Download className="h-4 w-4 mr-1" />
+                      Download
+                    </Button>
+                  </div>
+                </div>
               </div>
+              
+              <p className="text-xs text-muted-foreground mt-3">
+                💡 Tip: Download the presentation and open in your browser, then use File → Print → Save as PDF for best results.
+              </p>
             </CardContent>
           </Card>
         )}
@@ -880,7 +952,7 @@ export default function UserGuidePage() {
                     </div>
 
                     {/* Tips - Compact */}
-                    <div className="p-3 bg-amber-50/50 dark:bg-amber-950/20 rounded-lg">
+                    <div className="p-3 bg-accent/30 rounded-lg">
                       <h4 className="font-medium text-sm mb-2 flex items-center gap-1">
                         💡 Pro Tips
                       </h4>
