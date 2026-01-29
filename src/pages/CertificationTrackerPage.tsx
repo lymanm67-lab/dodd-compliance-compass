@@ -431,9 +431,9 @@ export default function CertificationTrackerPage() {
 
   return (
     <AppLayout>
-      <div className={`py-6 px-3 sm:px-4 md:px-6 w-full transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
+      <div className={`py-6 px-4 sm:px-6 lg:px-8 w-full flex justify-center transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
         <PageSEOConfig page="certifications" />
-        <div className="w-full max-w-7xl mx-auto">
+        <div className="w-full max-w-6xl">
           {/* Navigation & Tour Header */}
           <PageTourHeader routePath="/certifications" />
           
