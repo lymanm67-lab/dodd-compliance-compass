@@ -15,6 +15,7 @@ import {
   Calculator, 
   Lightbulb, 
   ArrowRight,
+  ArrowLeft,
   CheckCircle,
   ChevronDown,
   ChevronUp,
@@ -22,6 +23,7 @@ import {
   FileText,
   Users
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const howToUseContent = `
 How to Use This Billable Services Guide:
@@ -74,6 +76,14 @@ export default function BillableServicesPage() {
         keywords="Ohio DODD, billable services, waiver services, HPC, respite care, employment services, revenue optimization"
       />
       <div className="container mx-auto px-4 py-8 max-w-6xl">
+        {/* Back Button */}
+        <Button variant="ghost" size="sm" asChild className="mb-4 gap-2 text-muted-foreground hover:text-foreground">
+          <Link to="/dd-services">
+            <ArrowLeft className="h-4 w-4" />
+            Back to DD Services
+          </Link>
+        </Button>
+
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-start justify-between gap-4 flex-wrap">
