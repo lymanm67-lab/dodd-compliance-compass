@@ -1,4 +1,4 @@
-// App router v1.0.8 - notifications page added
+// App router v1.0.9 - cache bust for SuccessJourney completion fix
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
