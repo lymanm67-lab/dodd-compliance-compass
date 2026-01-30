@@ -50,15 +50,32 @@ const MILESTONE_POINTS: Record<string, number> = {
 const checkSnapshotComplete = () => !!localStorage.getItem("complianceResults");
 
 const checkSitePrepComplete = () => {
+  // Check localStorage key used by useLocalStorage hook
   const states = localStorage.getItem("sitePrepStates");
-  if (!states) return false;
-  try {
-    const parsed = JSON.parse(states);
-    const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
-    return completed >= 20;
-  } catch {
-    return false;
+  if (states) {
+    try {
+      const parsed = JSON.parse(states);
+      const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
+      if (completed >= 20) return true;
+    } catch {
+      // Continue to check other sources
+    }
   }
+  
+  // Check legacy/alternate localStorage key from storage.ts
+  const legacyStates = localStorage.getItem("fdc_sitePrep");
+  if (legacyStates) {
+    try {
+      const parsed = JSON.parse(legacyStates);
+      const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
+      if (completed >= 20) return true;
+    } catch {
+      // Continue
+    }
+  }
+  
+  // Check for completion flag set by logged-in users (database synced)
+  return localStorage.getItem("sitePrepComplete") === "true";
 };
 
 const checkGamePlanComplete = () => {
@@ -130,8 +147,9 @@ export function SuccessJourney({
     // Listen for storage events (cross-tab)
     window.addEventListener("storage", handleRefresh);
     
-    // Listen for custom snapshot completed event (same-tab)
+    // Listen for custom completion events (same-tab)
     window.addEventListener("snapshotCompleted", handleRefresh);
+    window.addEventListener("sitePrepCompleted", handleRefresh);
     
     // Also refresh on focus (same-tab localStorage changes)
     window.addEventListener("focus", handleRefresh);
@@ -142,6 +160,7 @@ export function SuccessJourney({
     return () => {
       window.removeEventListener("storage", handleRefresh);
       window.removeEventListener("snapshotCompleted", handleRefresh);
+      window.removeEventListener("sitePrepCompleted", handleRefresh);
       window.removeEventListener("focus", handleRefresh);
     };
   }, [location.pathname]);
