@@ -398,32 +398,6 @@ export default function CommandDashboard() {
             </Card>
           )}
 
-          {/* Start Journey CTA for users without Snapshot */}
-          {!snapshotResults && (
-            <Card className="mb-6 border-2 border-dashed border-primary/50 bg-gradient-to-r from-primary/5 to-accent/5">
-              <CardContent className="py-8">
-                <div className="text-center">
-                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                    <Shield className="h-8 w-8 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-display font-bold text-foreground mb-2">
-                    Start Your Compliance Journey
-                  </h3>
-                  <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-                    Take our 5-minute Compliance Snapshot to identify your strengths and areas for improvement. 
-                    This is the first step toward being audit-ready.
-                  </p>
-                  <Button asChild size="lg" className="gap-2">
-                    <Link to="/snapshot">
-                      Take Compliance Snapshot
-                      <ArrowRight className="h-5 w-5" />
-                    </Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
           {/* Quick Actions - Collapsible */}
           <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} className="mb-6" data-demo="quick-actions-section">
             <div className="flex items-center justify-between mb-3">
