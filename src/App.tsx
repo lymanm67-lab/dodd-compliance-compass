@@ -1,4 +1,4 @@
-// App router v1.1.1 - cache bust for preview stale pages after login
+// App router v1.1.2 - cache bust for changelog 404 fix
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
