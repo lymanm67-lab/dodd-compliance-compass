@@ -122,6 +122,16 @@ export default function CommandDashboard() {
   const [logs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
   const [customStaff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
   
+  // Live clock
+  const [currentTime, setCurrentTime] = useState(new Date());
+  
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+  
   // Demo mode
   const { isDemoMode } = useDemo();
   const { settings } = useDemoSettings();
@@ -324,9 +334,18 @@ export default function CommandDashboard() {
                 </h1>
                 <RestartTooltipsButton pageId="dashboard" />
               </div>
-              <p className="text-muted-foreground mt-1">
-                {format(new Date(), "EEEE, MMMM d, yyyy")}
-              </p>
+              <div className="flex items-center gap-3 mt-1">
+                <p className="text-muted-foreground">
+                  {format(new Date(), "EEEE, MMMM d, yyyy")}
+                </p>
+                <span className="text-muted-foreground/50">•</span>
+                <div className="flex items-center gap-1.5 text-muted-foreground">
+                  <Clock className="h-4 w-4" />
+                  <span className="font-mono text-sm tabular-nums">
+                    {format(currentTime, "h:mm:ss a")}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
