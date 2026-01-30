@@ -18,7 +18,6 @@ import {
   Rocket,
   Building2,
   Bell,
-  Home,
   AlertTriangle,
   Compass,
   Heart,
@@ -44,11 +43,6 @@ export interface NavCategory {
 // Streamlined navigation - aggressive consolidation for clarity
 // Journey: Get Started → Learn → Prepare → Track → Manage
 export const navCategories: NavCategory[] = [
-  {
-    label: "Home",
-    href: "/",
-    icon: Home,
-  },
   {
     label: "Dashboard",
     href: "/command-center",
