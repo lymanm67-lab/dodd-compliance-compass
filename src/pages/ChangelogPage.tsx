@@ -31,6 +31,14 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.5",
+    date: "2026-01-30",
+    time: "12:00 PM",
+    changes: [
+      { type: "feature", description: "Added live clock display to Command Center header" },
+    ]
+  },
+  {
     version: "1.3.4",
     date: "2026-01-30",
     time: "11:55 AM",
