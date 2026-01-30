@@ -4,7 +4,7 @@ import {
   Calendar, 
   Bell, 
   BellOff, 
-  ExternalLink, 
+  Eye, 
   Heart, 
   RefreshCw,
   GraduationCap,
@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
+import { IframeLinkViewer } from "@/components/IframeLinkViewer";
 import { useDODDTrainingEvents, DODDTrainingEvent } from "@/hooks/useDODDTrainingEvents";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
@@ -118,21 +119,21 @@ function TrainingEventCard({
             )}
             
             {event.registration_url && (
-              <Button
-                variant="outline"
-                size="icon"
-                className="h-8 w-8"
-                asChild
+              <IframeLinkViewer
+                url={event.registration_url}
+                title={event.title}
+                description="Register for this training event"
+                showExternalLink={false}
               >
-                <a 
-                  href={event.registration_url} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="h-8 w-8"
                   title="Register"
                 >
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              </Button>
+                  <Eye className="h-4 w-4" />
+                </Button>
+              </IframeLinkViewer>
             )}
           </div>
         </div>
@@ -265,15 +266,15 @@ export function DODDTrainingCalendar() {
         </Tabs>
         
         <div className="mt-4 pt-4 border-t">
-          <a
-            href="https://dodd.ohio.gov/training/training"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-muted-foreground hover:text-primary flex items-center gap-1"
-          >
-            <ExternalLink className="h-3 w-3" />
-            View full calendar on DODD website
-          </a>
+          <IframeLinkViewer
+            url="https://dodd.ohio.gov/training/training"
+            title="DODD Training Calendar"
+            description="View full calendar on DODD website"
+            buttonVariant="ghost"
+            buttonSize="sm"
+            buttonClassName="text-xs text-muted-foreground hover:text-primary p-0 h-auto"
+            triggerLabel="View full calendar on DODD website"
+          />
         </div>
       </CardContent>
     </Card>

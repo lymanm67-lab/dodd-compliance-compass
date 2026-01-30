@@ -1,8 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { IframeLinkViewer } from "@/components/IframeLinkViewer";
 import { 
-  ExternalLink, 
   Users, 
   BookOpen, 
   Heart, 
@@ -77,17 +76,13 @@ export function DSPToolkitResources() {
               Comprehensive resources from DODD for Direct Support Professionals and providers
             </CardDescription>
           </div>
-          <Button asChild>
-            <a 
-              href="https://padlet.com/DODDOhio/dsp-provider-support-toolkit-nxna3abrb2ov36pr" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="gap-2"
-            >
-              <ExternalLink className="h-4 w-4" />
-              Open Full Toolkit
-            </a>
-          </Button>
+          <IframeLinkViewer
+            url="https://padlet.com/DODDOhio/dsp-provider-support-toolkit-nxna3abrb2ov36pr"
+            title="DSP & Provider Support Toolkit"
+            description="Comprehensive resources from DODD for Direct Support Professionals and providers"
+            buttonVariant="default"
+            triggerLabel="Open Full Toolkit"
+          />
         </div>
       </CardHeader>
       <CardContent>

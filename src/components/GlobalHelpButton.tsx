@@ -10,6 +10,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoQuickTour } from "@/components/DemoQuickTour";
+import { IframeLinkViewer } from "@/components/IframeLinkViewer";
 import {
   HelpCircle,
   BookOpen,
@@ -17,7 +18,7 @@ import {
   MessageCircle,
   Sparkles,
   Camera,
-  ExternalLink,
+  Headphones,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -105,20 +106,20 @@ export function GlobalHelpButton() {
 
           <DropdownMenuSeparator />
 
-          <DropdownMenuItem asChild className="gap-2 cursor-pointer">
-            <a 
-              href="https://focuseddrivencompliance.com/contact" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="flex items-center gap-2"
-            >
-              <ExternalLink className="h-4 w-4 text-muted-foreground" />
+          <IframeLinkViewer
+            url="https://focuseddrivencompliance.com/contact"
+            title="Contact Support"
+            description="Get personalized help from Focused Driven Compliance"
+            showExternalLink={false}
+          >
+            <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="gap-2 cursor-pointer">
+              <Headphones className="h-4 w-4 text-muted-foreground" />
               <div className="flex-1">
                 <p className="font-medium">Contact Support</p>
                 <p className="text-xs text-muted-foreground">Get personalized help</p>
               </div>
-            </a>
-          </DropdownMenuItem>
+            </DropdownMenuItem>
+          </IframeLinkViewer>
         </DropdownMenuContent>
       </DropdownMenu>
 

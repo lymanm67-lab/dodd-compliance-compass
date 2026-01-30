@@ -395,26 +395,30 @@ export default function ResourcesPage() {
                 ];
                 const color = colors[idx % colors.length];
                 return (
-                  <a
+                  <IframeLinkViewer
                     key={link.url}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center gap-3 p-4 rounded-xl border ${color.border} bg-gradient-to-br ${color.bg} hover:scale-[1.02] transition-all duration-200 group`}
+                    url={link.url}
+                    title={link.title}
+                    description="Official DODD Resource"
+                    showExternalLink={false}
                   >
-                    <div className={`w-10 h-10 rounded-lg ${color.icon} flex items-center justify-center`}>
-                      <Icon className="h-5 w-5" />
+                    <div
+                      className={`flex items-center gap-3 p-4 rounded-xl border ${color.border} bg-gradient-to-br ${color.bg} hover:scale-[1.02] transition-all duration-200 group cursor-pointer`}
+                    >
+                      <div className={`w-10 h-10 rounded-lg ${color.icon} flex items-center justify-center`}>
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <span className="text-sm font-medium text-foreground block truncate">
+                          {link.title}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          Official Resource
+                        </span>
+                      </div>
+                      <BookOpen className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <span className="text-sm font-medium text-foreground block truncate">
-                        {link.title}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        Official Resource
-                      </span>
-                    </div>
-                    <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </a>
+                  </IframeLinkViewer>
                 );
               })}
             </div>
@@ -640,12 +644,14 @@ export default function ResourcesPage() {
                               ))}
                             </ul>
                           </div>
-                          <Button asChild variant="outline" size="sm">
-                            <a href={rule.url} target="_blank" rel="noopener noreferrer">
-                              View Full Rule
-                              <ExternalLink className="h-3 w-3 ml-2" />
-                            </a>
-                          </Button>
+                          <IframeLinkViewer
+                            url={rule.url}
+                            title={rule.title}
+                            description={rule.description}
+                            buttonVariant="outline"
+                            buttonSize="sm"
+                            triggerLabel="View Full Rule"
+                          />
                         </div>
                       </AccordionContent>
                     </AccordionItem>
@@ -693,12 +699,14 @@ export default function ResourcesPage() {
                     Empathy training helps staff understand the experiences of individuals with developmental disabilities, 
                     improving care quality and reducing incidents. Look for training events marked with the 💗 Empathy badge above.
                   </p>
-                  <Button asChild variant="outline" size="sm">
-                    <a href="https://dodd.ohio.gov/training/empathy-initiative" target="_blank" rel="noopener noreferrer">
-                      Learn About Empathy Initiative
-                      <ExternalLink className="h-3 w-3 ml-2" />
-                    </a>
-                  </Button>
+                  <IframeLinkViewer
+                    url="https://dodd.ohio.gov/training/empathy-initiative"
+                    title="DODD Empathy Initiative"
+                    description="Trauma-informed, person-centered care training programs"
+                    buttonVariant="outline"
+                    buttonSize="sm"
+                    triggerLabel="Learn About Empathy Initiative"
+                  />
                 </CardContent>
               </Card>
 
@@ -713,12 +721,14 @@ export default function ResourcesPage() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-muted-foreground mb-4">{resource.description}</p>
-                      <Button asChild variant="outline" size="sm">
-                        <a href={resource.url} target="_blank" rel="noopener noreferrer">
-                          Access Resource
-                          <ExternalLink className="h-3 w-3 ml-2" />
-                        </a>
-                      </Button>
+                      <IframeLinkViewer
+                        url={resource.url}
+                        title={resource.title}
+                        description={resource.description}
+                        buttonVariant="outline"
+                        buttonSize="sm"
+                        triggerLabel="Access Resource"
+                      />
                     </CardContent>
                   </Card>
                 ))}
@@ -800,16 +810,14 @@ export default function ResourcesPage() {
                     <p className="text-sm text-muted-foreground">
                       A curated collection of compliance training videos
                     </p>
-                    <Button asChild variant="outline" size="sm">
-                      <a 
-                        href="https://www.youtube.com/watch?v=LZ4v_iL-MT8&list=PLLJ-NqFs_FU5ZVIxLxcS5yo5YNNI9oFQU" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                      >
-                        View Full Playlist
-                        <ExternalLink className="h-3 w-3 ml-2" />
-                      </a>
-                    </Button>
+                    <IframeLinkViewer
+                      url="https://www.youtube.com/watch?v=LZ4v_iL-MT8&list=PLLJ-NqFs_FU5ZVIxLxcS5yo5YNNI9oFQU"
+                      title="DODD Compliance Training Playlist"
+                      description="Full YouTube playlist of compliance training videos"
+                      buttonVariant="outline"
+                      buttonSize="sm"
+                      triggerLabel="View Full Playlist"
+                    />
                   </div>
                 </CardContent>
               </Card>
