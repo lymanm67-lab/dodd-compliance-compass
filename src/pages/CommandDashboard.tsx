@@ -249,10 +249,12 @@ export default function CommandDashboard() {
       <PageTooltipOverlay pageId="dashboard" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
-          {/* Navigation & Tour Header - no back button on Command Center, with aligned Show Me How + Consultation */}
+          {/* Navigation & Tour Header */}
           <PageTourHeader routePath="/dashboard" showConsultation={true} hideBackButton={true} />
           
-          {/* Header */}
+          {/* ═══════════════════════════════════════════════════════════════════
+              SECTION 1: HEADER - Welcome & Context
+          ═══════════════════════════════════════════════════════════════════ */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <div className="flex items-center gap-2">
@@ -267,69 +269,19 @@ export default function CommandDashboard() {
             </div>
           </div>
 
-          {/* Dashboard TTS Instructions for Demo Mode */}
           <DashboardTTSInstructions />
-
-          {/* Success Journey - Path to Audit Success */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-            <div className="lg:col-span-2">
-              <SuccessJourney variant="full" />
-            </div>
-            <div>
-              <SubscriptionStatusCard />
-            </div>
-          </div>
-
-          {/* Demo Data Summary Dashboard */}
           <DemoDataSummaryDashboard variant="full" className="mb-6" />
 
-          {/* Colorful Billing Metrics Dashboard */}
-          <ColorfulMetricsDashboard />
+          {/* ═══════════════════════════════════════════════════════════════════
+              SECTION 2: YOUR JOURNEY - The Roadmap to Success
+          ═══════════════════════════════════════════════════════════════════ */}
+          <div className="mb-8">
+            <SuccessJourney variant="full" />
+          </div>
 
-          {/* Billing Features Tabs */}
-          <Tabs defaultValue="overview" className="mb-8">
-            <TabsList className="grid w-full grid-cols-7 mb-4">
-              <TabsTrigger value="overview" className="gap-1">
-                <LayoutDashboard className="w-4 h-4" />
-                <span className="hidden sm:inline">Overview</span>
-              </TabsTrigger>
-              <TabsTrigger value="claims" className="gap-1">
-                <Activity className="w-4 h-4" />
-                <span className="hidden sm:inline">Live Claims</span>
-              </TabsTrigger>
-              <TabsTrigger value="evv" className="gap-1">
-                <FileCheck className="w-4 h-4" />
-                <span className="hidden sm:inline">EVV</span>
-              </TabsTrigger>
-              <TabsTrigger value="appeals" className="gap-1">
-                <Gavel className="w-4 h-4" />
-                <span className="hidden sm:inline">Appeals</span>
-              </TabsTrigger>
-              <TabsTrigger value="analysis" className="gap-1">
-                <Brain className="w-4 h-4" />
-                <span className="hidden sm:inline">AI Analysis</span>
-              </TabsTrigger>
-              <TabsTrigger value="digests" className="gap-1">
-                <Mail className="w-4 h-4" />
-                <span className="hidden sm:inline">Digests</span>
-              </TabsTrigger>
-              <TabsTrigger value="alerts" className="gap-1">
-                <BellRing className="w-4 h-4" />
-                <span className="hidden sm:inline">Alerts</span>
-              </TabsTrigger>
-            </TabsList>
-            
-            <TabsContent value="overview">
-              {/* Demo Data Indicator */}
-              {showDemoData && (sitePrepStates.length === 0 || trainingStatuses.length === 0) && (
-                <DemoDataIndicator 
-                  show={true} 
-                  label="Showing demo metrics - your real data will appear once you start using the app"
-                  className="mb-6"
-                />
-              )}
-
-          {/* Risk/Opportunity Snapshot */}
+          {/* ═══════════════════════════════════════════════════════════════════
+              SECTION 3: CURRENT STATUS - Risk Assessment at a Glance
+          ═══════════════════════════════════════════════════════════════════ */}
           <Card className={cn(
             "mb-6 border-0 shadow-lg overflow-hidden",
             riskLevel === "high" ? "bg-gradient-to-br from-rose-500/10 to-pink-500/5" :
@@ -378,11 +330,12 @@ export default function CommandDashboard() {
                   </p>
                 </div>
               </div>
-          </CardContent>
+            </CardContent>
           </Card>
 
-
-          {/* Snapshot Results Section */}
+          {/* ═══════════════════════════════════════════════════════════════════
+              SECTION 4: YOUR ASSESSMENT - Snapshot Results or Start CTA
+          ═══════════════════════════════════════════════════════════════════ */}
           {snapshotResults && (
             <Card className="mb-6 border-2 border-accent/30" data-demo="snapshot-card">
               <CardHeader className="pb-3">
@@ -662,8 +615,10 @@ export default function CommandDashboard() {
             </Card>
           </div>
 
-          {/* Recent Activity */}
-          <Card>
+          {/* ═══════════════════════════════════════════════════════════════════
+              SECTION 6: RECENT ACTIVITY - What's Been Happening
+          ═══════════════════════════════════════════════════════════════════ */}
+          <Card className="mb-8">
             <CardHeader>
               <CardTitle className="text-lg">Recent Activity</CardTitle>
             </CardHeader>
@@ -701,32 +656,80 @@ export default function CommandDashboard() {
               )}
             </CardContent>
           </Card>
-            </TabsContent>
-            
-            <TabsContent value="claims">
-              <RealTimeClaimTracker />
-            </TabsContent>
-            
-            <TabsContent value="evv">
-              <EVVReconciliationTool />
-            </TabsContent>
-            
-            <TabsContent value="appeals">
-              <ClaimAppealsWorkflow />
-            </TabsContent>
-            
-            <TabsContent value="analysis">
-              <AIDenialAnalysis />
-            </TabsContent>
-            
-            <TabsContent value="digests">
-              <ScheduledBillingDigests />
-            </TabsContent>
-            
-            <TabsContent value="alerts">
-              <BillingPushNotifications />
-            </TabsContent>
-          </Tabs>
+
+          {/* ═══════════════════════════════════════════════════════════════════
+              SECTION 7: BILLING TOOLS - Advanced Features (Collapsible)
+          ═══════════════════════════════════════════════════════════════════ */}
+          <Collapsible className="mb-6">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-lg font-semibold text-foreground">Billing & Claims Tools</h2>
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
+                  <ChevronDown className="h-4 w-4" />
+                  <span className="text-sm">Expand</span>
+                </Button>
+              </CollapsibleTrigger>
+            </div>
+            <CollapsibleContent>
+              <Tabs defaultValue="claims" className="mb-4">
+                <TabsList className="grid w-full grid-cols-6 mb-4">
+                  <TabsTrigger value="claims" className="gap-1">
+                    <Activity className="w-4 h-4" />
+                    <span className="hidden sm:inline">Claims</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="evv" className="gap-1">
+                    <FileCheck className="w-4 h-4" />
+                    <span className="hidden sm:inline">EVV</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="appeals" className="gap-1">
+                    <Gavel className="w-4 h-4" />
+                    <span className="hidden sm:inline">Appeals</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="analysis" className="gap-1">
+                    <Brain className="w-4 h-4" />
+                    <span className="hidden sm:inline">AI Analysis</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="digests" className="gap-1">
+                    <Mail className="w-4 h-4" />
+                    <span className="hidden sm:inline">Digests</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="alerts" className="gap-1">
+                    <BellRing className="w-4 h-4" />
+                    <span className="hidden sm:inline">Alerts</span>
+                  </TabsTrigger>
+                </TabsList>
+                
+                <TabsContent value="claims">
+                  <RealTimeClaimTracker />
+                </TabsContent>
+                
+                <TabsContent value="evv">
+                  <EVVReconciliationTool />
+                </TabsContent>
+                
+                <TabsContent value="appeals">
+                  <ClaimAppealsWorkflow />
+                </TabsContent>
+                
+                <TabsContent value="analysis">
+                  <AIDenialAnalysis />
+                </TabsContent>
+                
+                <TabsContent value="digests">
+                  <ScheduledBillingDigests />
+                </TabsContent>
+                
+                <TabsContent value="alerts">
+                  <BillingPushNotifications />
+                </TabsContent>
+              </Tabs>
+            </CollapsibleContent>
+          </Collapsible>
+
+          {/* ═══════════════════════════════════════════════════════════════════
+              SECTION 8: SUBSCRIPTION STATUS - Your Plan
+          ═══════════════════════════════════════════════════════════════════ */}
+          <SubscriptionStatusCard />
         </div>
       </div>
 
