@@ -62,15 +62,26 @@ export function AdminCacheToggle() {
         );
       }
 
-      // Clear localStorage app data (but keep auth)
-      const keysToKeep = ["sb-", "supabase", "auth"];
+      // Clear localStorage app data (but keep auth + critical user progress)
+      // NOTE: Users were losing their 90-Day Game Plan progress because this wiped game plan keys.
+      const keysToKeep = [
+        // auth/session
+        "sb-",
+        "supabase",
+        "auth",
+        // game plan progress
+        "gamePlanProgress",
+        "gamePlanTaskDetails",
+        "gamePlanComplete",
+      ];
       const keysToRemove: string[] = [];
       
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && !keysToKeep.some(k => key.startsWith(k))) {
-          keysToRemove.push(key);
-        }
+        if (!key) continue;
+
+        const keep = keysToKeep.some((k) => (k.endsWith("-") ? key.startsWith(k) : key === k || key.startsWith(k)));
+        if (!keep) keysToRemove.push(key);
       }
       
       keysToRemove.forEach(key => localStorage.removeItem(key));
