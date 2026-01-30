@@ -77,21 +77,24 @@ export function SuccessJourney({
   
   // Force refresh on mount and when storage changes
   useEffect(() => {
-    const handleStorageChange = () => setRefreshKey(k => k + 1);
+    const handleRefresh = () => setRefreshKey(k => k + 1);
     
     // Listen for storage events (cross-tab)
-    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("storage", handleRefresh);
+    
+    // Listen for custom snapshot completed event (same-tab)
+    window.addEventListener("snapshotCompleted", handleRefresh);
     
     // Also refresh on focus (same-tab localStorage changes)
-    const handleFocus = () => setRefreshKey(k => k + 1);
-    window.addEventListener("focus", handleFocus);
+    window.addEventListener("focus", handleRefresh);
     
     // Refresh on route change
     setRefreshKey(k => k + 1);
     
     return () => {
-      window.removeEventListener("storage", handleStorageChange);
-      window.removeEventListener("focus", handleFocus);
+      window.removeEventListener("storage", handleRefresh);
+      window.removeEventListener("snapshotCompleted", handleRefresh);
+      window.removeEventListener("focus", handleRefresh);
     };
   }, [location.pathname]);
   
