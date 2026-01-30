@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,10 +13,13 @@ import {
   BookOpen,
   FileQuestion,
   Trophy,
-  AlertCircle
+  AlertCircle,
+  Volume2,
+  VolumeX
 } from "lucide-react";
 import { TrainingModule, CaseStudy } from "@/hooks/useTrainingCourses";
 import { motion, AnimatePresence } from "framer-motion";
+import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 
 interface ModuleContentProps {
   module: TrainingModule;
@@ -48,9 +51,48 @@ export function ModuleContent({
   const [caseStudyAnswers, setCaseStudyAnswers] = useState<Record<string, string>>({});
   const [caseStudyResult, setCaseStudyResult] = useState<{ passed: boolean; score: number } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const caseStudy = module.case_studies?.[0];
   const progress = ((moduleIndex + 1) / totalModules) * 100;
+
+  // Build TTS text for module
+  const getModuleTTSText = () => {
+    let text = `Module ${moduleIndex + 1}: ${module.title}. `;
+    if (module.description) {
+      text += `${module.description}. `;
+    }
+    if (module.content) {
+      text += addNaturalPauses(module.content);
+    }
+    text += ` Key takeaways: Understanding this concept is critical for compliance. Apply these principles in your daily practice. Document your implementation of these guidelines.`;
+    return text;
+  };
+
+  const handleSpeak = async () => {
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      return;
+    }
+
+    await waitForVoices();
+    const utterance = createNaturalUtterance(getModuleTTSText());
+    
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = () => setIsSpeaking(false);
+    
+    setIsSpeaking(true);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  // Cleanup speech on unmount or module change
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+    };
+  }, [module.id]);
 
   const handleCompleteModule = () => {
     if (caseStudy && !caseStudyResult) {
@@ -121,12 +163,32 @@ export function ModuleContent({
           >
             <Card>
               <CardHeader>
-                <div className="flex items-center gap-2 mb-2">
-                  <BookOpen className="w-5 h-5 text-primary" />
-                  <Badge variant="secondary">Module {moduleIndex + 1}</Badge>
-                  {module.completed && (
-                    <CheckCircle2 className="w-5 h-5 text-traffic-green" />
-                  )}
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="w-5 h-5 text-primary" />
+                    <Badge variant="secondary">Module {moduleIndex + 1}</Badge>
+                    {module.completed && (
+                      <CheckCircle2 className="w-5 h-5 text-traffic-green" />
+                    )}
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleSpeak}
+                    className="gap-2"
+                  >
+                    {isSpeaking ? (
+                      <>
+                        <VolumeX className="w-4 h-4 text-primary" />
+                        Stop
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-4 h-4 text-primary" />
+                        Listen
+                      </>
+                    )}
+                  </Button>
                 </div>
                 <CardTitle className="text-2xl">{module.title}</CardTitle>
                 <CardDescription>{module.description}</CardDescription>
@@ -253,18 +315,77 @@ function CaseStudyView({
   onRetry,
   onBack,
 }: CaseStudyViewProps) {
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const allAnswered = caseStudy.questions.every((q) => answers[q.id]);
+
+  // Build TTS text for case study
+  const getCaseStudyTTSText = () => {
+    let text = `Case Study: ${caseStudy.title}. `;
+    text += `Scenario: ${addNaturalPauses(caseStudy.scenario)}. `;
+    text += `Now, please answer the following questions. `;
+    caseStudy.questions.forEach((q, idx) => {
+      text += `Question ${idx + 1}: ${q.question}. `;
+      text += `The options are: ${q.options.join(", ")}. `;
+    });
+    return text;
+  };
+
+  const handleSpeak = async () => {
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      return;
+    }
+
+    await waitForVoices();
+    const utterance = createNaturalUtterance(getCaseStudyTTSText());
+    
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = () => setIsSpeaking(false);
+    
+    setIsSpeaking(true);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis.cancel();
+    };
+  }, []);
 
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center gap-2 mb-2">
-          <FileQuestion className="w-5 h-5 text-accent" />
-          <Badge className="bg-accent text-accent-foreground">Case Study</Badge>
-          <Badge variant="outline" className="gap-1 ml-auto">
-            <Star className="w-3 h-3" />
-            {caseStudy.points_value} points
-          </Badge>
+        <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center gap-2">
+            <FileQuestion className="w-5 h-5 text-accent" />
+            <Badge className="bg-accent text-accent-foreground">Case Study</Badge>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleSpeak}
+              className="gap-2"
+            >
+              {isSpeaking ? (
+                <>
+                  <VolumeX className="w-4 h-4 text-accent" />
+                  Stop
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-4 h-4 text-accent" />
+                  Listen
+                </>
+              )}
+            </Button>
+            <Badge variant="outline" className="gap-1">
+              <Star className="w-3 h-3" />
+              {caseStudy.points_value} points
+            </Badge>
+          </div>
         </div>
         <CardTitle>{caseStudy.title}</CardTitle>
       </CardHeader>
