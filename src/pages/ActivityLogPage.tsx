@@ -34,6 +34,7 @@ const logTypeIcons: Record<LogType, React.ElementType> = {
   "File audit": FolderSearch,
   "Medication check": Pill,
   "Internal monitoring": ClipboardList,
+  "Training": ClipboardList,
 };
 
 const logTypeColors: Record<LogType, string> = {
@@ -41,6 +42,7 @@ const logTypeColors: Record<LogType, string> = {
   "File audit": "bg-purple-500",
   "Medication check": "bg-green-500",
   "Internal monitoring": "bg-orange-500",
+  "Training": "bg-teal-500",
 };
 
 export default function ActivityLogPage() {
@@ -68,6 +70,7 @@ export default function ActivityLogPage() {
       "File audit": 0,
       "Medication check": 0,
       "Internal monitoring": 0,
+      "Training": 0,
     };
     logs.forEach(log => {
       counts[log.type]++;
