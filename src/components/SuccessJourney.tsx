@@ -50,13 +50,19 @@ const MILESTONE_POINTS: Record<string, number> = {
 const checkSnapshotComplete = () => !!localStorage.getItem("complianceResults");
 
 const checkSitePrepComplete = () => {
+  // Check for explicit completion flag first (most reliable)
+  if (localStorage.getItem("sitePrepComplete") === "true") return true;
+  
   // Check localStorage key used by useLocalStorage hook
   const states = localStorage.getItem("sitePrepStates");
   if (states) {
     try {
       const parsed = JSON.parse(states);
+      // Count completed items - threshold lowered for realistic completion
       const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
-      if (completed >= 20) return true;
+      const total = parsed.length || 1;
+      // Consider complete if 80%+ done OR at least 15 items completed
+      if (completed >= 15 || (completed / total) >= 0.8) return true;
     } catch {
       // Continue to check other sources
     }
@@ -68,22 +74,28 @@ const checkSitePrepComplete = () => {
     try {
       const parsed = JSON.parse(legacyStates);
       const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
-      if (completed >= 20) return true;
+      const total = parsed.length || 1;
+      if (completed >= 15 || (completed / total) >= 0.8) return true;
     } catch {
       // Continue
     }
   }
   
-  // Check for completion flag set by logged-in users (database synced)
-  return localStorage.getItem("sitePrepComplete") === "true";
+  return false;
 };
 
 const checkGamePlanComplete = () => {
+  // Check explicit completion flag first
+  if (localStorage.getItem("gamePlanComplete") === "true") return true;
+  
   const progress = localStorage.getItem("gamePlanProgress");
   if (!progress) return false;
   try {
     const parsed = JSON.parse(progress);
-    return (parsed.completedTasks?.length || 0) >= 20;
+    const completed = parsed.completedTasks?.length || 0;
+    const total = parsed.totalTasks || 24; // Default to 24 tasks in game plan
+    // Consider complete if 80%+ done OR at least 15 tasks completed
+    return completed >= 15 || (completed / total) >= 0.8;
   } catch {
     return false;
   }
