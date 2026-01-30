@@ -20,6 +20,7 @@ import {
 import confetti from "canvas-confetti";
 import { toast } from "sonner";
 import { MilestoneCertificate } from "./MilestoneCertificate";
+import { useJourneyCompletion } from "@/hooks/useJourneyCompletion";
 
 interface JourneyStep {
   id: string;
@@ -46,71 +47,7 @@ const MILESTONE_POINTS: Record<string, number> = {
   success: 500,
 };
 
-// Helper functions to check completion status
-const checkSnapshotComplete = () => !!localStorage.getItem("complianceResults");
-
-const checkSitePrepComplete = () => {
-  // Check for explicit completion flag first (most reliable)
-  if (localStorage.getItem("sitePrepComplete") === "true") return true;
-  
-  // Check localStorage key used by useLocalStorage hook
-  const states = localStorage.getItem("sitePrepStates");
-  if (states) {
-    try {
-      const parsed = JSON.parse(states);
-      // Count completed items - threshold lowered for realistic completion
-      const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
-      const total = parsed.length || 1;
-      // Consider complete if 80%+ done OR at least 15 items completed
-      if (completed >= 15 || (completed / total) >= 0.8) return true;
-    } catch {
-      // Continue to check other sources
-    }
-  }
-  
-  // Check legacy/alternate localStorage key from storage.ts
-  const legacyStates = localStorage.getItem("fdc_sitePrep");
-  if (legacyStates) {
-    try {
-      const parsed = JSON.parse(legacyStates);
-      const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
-      const total = parsed.length || 1;
-      if (completed >= 15 || (completed / total) >= 0.8) return true;
-    } catch {
-      // Continue
-    }
-  }
-  
-  return false;
-};
-
-const checkGamePlanComplete = () => {
-  // Check explicit completion flag first
-  if (localStorage.getItem("gamePlanComplete") === "true") return true;
-  
-  const progress = localStorage.getItem("gamePlanProgress");
-  if (!progress) return false;
-  try {
-    const parsed = JSON.parse(progress);
-    const completed = parsed.completedTasks?.length || 0;
-    const total = parsed.totalTasks || 24; // Default to 24 tasks in game plan
-    // Consider complete if 80%+ done OR at least 15 tasks completed
-    return completed >= 15 || (completed / total) >= 0.8;
-  } catch {
-    return false;
-  }
-};
-
-const checkTrainingComplete = () => {
-  const statuses = localStorage.getItem("trainingStatuses");
-  if (!statuses) return false;
-  try {
-    const parsed = JSON.parse(statuses);
-    return parsed.length >= 5;
-  } catch {
-    return false;
-  }
-};
+// Note: Completion checking logic is now in useJourneyCompletion hook
 
 // Store achievement in localStorage
 const saveAchievement = (stepId: string, stepTitle: string, stepDescription: string, points: number) => {
@@ -147,35 +84,17 @@ export function SuccessJourney({
   currentStep 
 }: SuccessJourneyProps) {
   const location = useLocation();
-  const [refreshKey, setRefreshKey] = useState(0);
   const [certificateOpen, setCertificateOpen] = useState(false);
   const [selectedMilestone, setSelectedMilestone] = useState<JourneyStep | null>(null);
   const celebratedRef = useRef<Set<string>>(getCelebratedMilestones());
   
-  // Force refresh on mount and when storage changes
+  // Use the hook for database + localStorage completion checking
+  const { completionStatus, refresh } = useJourneyCompletion();
+  
+  // Force refresh on route change
   useEffect(() => {
-    const handleRefresh = () => setRefreshKey(k => k + 1);
-    
-    // Listen for storage events (cross-tab)
-    window.addEventListener("storage", handleRefresh);
-    
-    // Listen for custom completion events (same-tab)
-    window.addEventListener("snapshotCompleted", handleRefresh);
-    window.addEventListener("sitePrepCompleted", handleRefresh);
-    
-    // Also refresh on focus (same-tab localStorage changes)
-    window.addEventListener("focus", handleRefresh);
-    
-    // Refresh on route change
-    setRefreshKey(k => k + 1);
-    
-    return () => {
-      window.removeEventListener("storage", handleRefresh);
-      window.removeEventListener("snapshotCompleted", handleRefresh);
-      window.removeEventListener("sitePrepCompleted", handleRefresh);
-      window.removeEventListener("focus", handleRefresh);
-    };
-  }, [location.pathname]);
+    refresh();
+  }, [location.pathname, refresh]);
   
   const journeySteps: JourneyStep[] = useMemo(() => [
     {
@@ -228,19 +147,7 @@ export function SuccessJourney({
     },
   ], []);
 
-  // Check completion status with refreshKey dependency to force re-evaluation
-  const completionStatus = useMemo(() => {
-    // refreshKey forces this to re-evaluate
-    void refreshKey;
-    return {
-      snapshot: checkSnapshotComplete(),
-      "site-prep": checkSitePrepComplete(),
-      "game-plan": checkGamePlanComplete(),
-      training: checkTrainingComplete(),
-      certifications: false,
-      success: false,
-    };
-  }, [refreshKey]);
+  // completionStatus is now provided by useJourneyCompletion hook
 
   const isComplete = useCallback((stepId: string) => {
     return completionStatus[stepId as keyof typeof completionStatus] ?? false;
