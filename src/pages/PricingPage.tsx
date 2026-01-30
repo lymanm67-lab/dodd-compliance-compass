@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { PricingSection } from "@/components/PricingSection";
 import { PricingCalculator } from "@/components/PricingCalculator";
 import { ContactSection } from "@/components/ContactSection";
@@ -63,21 +61,18 @@ export default function PricingPage() {
   if (autoCheckoutProcessing) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
         <main className="flex-grow flex items-center justify-center">
           <div className="text-center">
             <Loader2 className="h-12 w-12 animate-spin text-primary mx-auto mb-4" />
             <p className="text-lg text-muted-foreground">Preparing your checkout...</p>
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
       <PageSEOConfig page="pricing" />
       <FAQSchema faqs={pricingFAQs} />
       
@@ -124,8 +119,6 @@ export default function PricingPage() {
         
         <ContactSection />
       </main>
-
-      <Footer />
     </div>
   );
 }

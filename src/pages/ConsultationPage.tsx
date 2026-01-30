@@ -23,8 +23,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { 
@@ -183,8 +181,6 @@ export default function ConsultationPage() {
   if (isSubmitted) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
-        
         <main className="flex-grow py-12 px-4">
           <div className="container mx-auto max-w-2xl text-center">
             <div className="w-20 h-20 rounded-full bg-[hsl(var(--traffic-green))]/20 flex items-center justify-center mx-auto mb-6">
@@ -249,8 +245,6 @@ export default function ConsultationPage() {
             </div>
           </div>
         </main>
-
-        <Footer />
       </div>
     );
   }
@@ -264,7 +258,6 @@ export default function ConsultationPage() {
         startDate={new Date().toISOString()}
         eventType="BusinessEvent"
       />
-      <Header />
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-4xl">
@@ -607,8 +600,6 @@ export default function ConsultationPage() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

@@ -3,8 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { FeatureTour, useFeatureTour } from "@/components/FeatureTour";
 import { FeaturedToolsSection } from "@/components/FeaturedToolsSection";
 import { PlanComparisonWidget } from "@/components/PlanComparisonWidget";
@@ -133,7 +131,6 @@ export default function DashboardPage() {
     return (
       <div className="min-h-screen flex flex-col bg-background">
         <PageSEOConfig page="dashboard" />
-        <Header />
         {showTour && <FeatureTour onComplete={endTour} onSkip={endTour} />}
         {showFreeFeaturesTour && (
           <FreeFeaturesTour 
@@ -444,7 +441,6 @@ export default function DashboardPage() {
             </Card>
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
@@ -466,7 +462,6 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <PageSEOConfig page="dashboard" />
-      <Header />
       {showTour && <FeatureTour onComplete={endTour} onSkip={endTour} />}
       
       <main className="flex-grow py-8 px-4">
@@ -697,8 +692,6 @@ export default function DashboardPage() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

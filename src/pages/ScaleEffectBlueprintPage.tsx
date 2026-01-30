@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { HowToSchema } from "@/components/seo/StructuredData";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -302,7 +300,6 @@ export default function ScaleEffectBlueprintPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
       <PageSEOConfig page="scaleBlueprint" />
       <HowToSchema 
         name="The SCALE Effect Blueprint for Compliance Excellence"
@@ -566,8 +563,6 @@ export default function ScaleEffectBlueprintPage() {
           </div>
         </section>
       </main>
-      
-      <Footer />
     </div>
   );
 }

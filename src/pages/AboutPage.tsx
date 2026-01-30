@@ -1,5 +1,3 @@
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { CoreValuesSection } from "@/components/CoreValuesSection";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { LocalBusinessSchema, ServiceSchema } from "@/components/seo/StructuredData";
@@ -35,7 +33,6 @@ export default function AboutPage() {
         description="Expert compliance consulting services for Ohio DODD provider agencies, including audits, training, and POC guidance."
         serviceType="Compliance Consulting"
       />
-      <Header />
       
       <main className="flex-grow">
         {/* Hero */}
@@ -352,8 +349,6 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   );
 }

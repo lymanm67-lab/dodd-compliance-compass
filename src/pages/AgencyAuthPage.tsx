@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { useAgencyAuth } from "@/hooks/useAgencyAuth";
 import { toast } from "sonner";
 import { Loader2, Shield, UserPlus, LogIn, CheckCircle, RefreshCw, AlertTriangle } from "lucide-react";
@@ -136,8 +134,6 @@ export default function AgencyAuthPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
-      
       <main className="flex-grow flex items-center justify-center py-12 px-4">
         <Card className="w-full max-w-md">
           {verificationPending ? (
@@ -279,8 +275,6 @@ export default function AgencyAuthPage() {
           )}
         </Card>
       </main>
-
-      <Footer />
     </div>
   );
 }

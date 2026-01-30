@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { domains } from "@/complianceContent";
 import { 
@@ -50,7 +48,6 @@ export default function HowItWorksPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <PageSEOConfig page="about" />
-      <Header />
       
       <main className="flex-1">
         {/* Hero */}
@@ -200,8 +197,6 @@ export default function HowItWorksPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   );
 }

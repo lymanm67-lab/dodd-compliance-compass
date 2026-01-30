@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CheckCircle, ArrowRight, Loader2, PartyPopper } from "lucide-react";
@@ -33,8 +31,6 @@ export default function SubscriptionSuccessPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
-      
       <main className="flex-grow flex items-center justify-center py-16">
         <div className="container px-4 max-w-lg">
           <motion.div
@@ -105,8 +101,6 @@ export default function SubscriptionSuccessPage() {
           </motion.div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }
