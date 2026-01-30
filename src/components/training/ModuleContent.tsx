@@ -428,45 +428,78 @@ function CaseStudyView({
 
         {/* Questions */}
         <div className="space-y-6">
-          {caseStudy.questions.map((question, idx) => (
-            <div key={question.id} className="space-y-3">
-              <Label className="text-base font-medium">
-                {idx + 1}. {question.question}
-              </Label>
-              <RadioGroup
-                value={answers[question.id] || ""}
-                onValueChange={(value) => onAnswerChange(question.id, value)}
-                disabled={result !== null}
-              >
-                {question.options.map((option) => {
-                  const isCorrect = result && caseStudy.correct_answers[question.id] === option;
-                  const isWrong = result && answers[question.id] === option && !isCorrect;
-                  
-                  return (
-                    <div
-                      key={option}
-                      className={`flex items-center space-x-2 p-3 rounded-lg border transition-colors ${
-                        isCorrect
-                          ? "bg-traffic-green/10 border-traffic-green"
-                          : isWrong
-                          ? "bg-traffic-red/10 border-traffic-red"
-                          : "hover:bg-muted/50"
-                      }`}
+          {caseStudy.questions.map((question, idx) => {
+            const userAnswer = answers[question.id];
+            const correctAnswer = caseStudy.correct_answers[question.id];
+            const isQuestionCorrect = result && userAnswer === correctAnswer;
+            const isQuestionWrong = result && userAnswer !== correctAnswer;
+
+            return (
+              <div key={question.id} className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <Label className="text-base font-medium">
+                    {idx + 1}. {question.question}
+                  </Label>
+                  {result && (
+                    <Badge 
+                      variant="outline" 
+                      className={isQuestionCorrect 
+                        ? "bg-traffic-green/10 text-traffic-green border-traffic-green" 
+                        : "bg-traffic-red/10 text-traffic-red border-traffic-red"
+                      }
                     >
-                      <RadioGroupItem value={option} id={`${question.id}-${option}`} />
-                      <Label
-                        htmlFor={`${question.id}-${option}`}
-                        className="flex-1 cursor-pointer text-sm"
+                      {isQuestionCorrect ? "Correct" : "Incorrect"}
+                    </Badge>
+                  )}
+                </div>
+                <RadioGroup
+                  value={userAnswer || ""}
+                  onValueChange={(value) => onAnswerChange(question.id, value)}
+                  disabled={result !== null}
+                >
+                  {question.options.map((option) => {
+                    const isCorrectOption = result && correctAnswer === option;
+                    const isUserWrongChoice = result && userAnswer === option && option !== correctAnswer;
+                    
+                    return (
+                      <div
+                        key={option}
+                        className={`flex items-center space-x-2 p-3 rounded-lg border transition-colors ${
+                          isCorrectOption
+                            ? "bg-traffic-green/10 border-traffic-green"
+                            : isUserWrongChoice
+                            ? "bg-traffic-red/10 border-traffic-red"
+                            : "hover:bg-muted/50"
+                        }`}
                       >
-                        {option}
-                      </Label>
-                      {isCorrect && <CheckCircle2 className="w-4 h-4 text-traffic-green" />}
-                    </div>
-                  );
-                })}
-              </RadioGroup>
-            </div>
-          ))}
+                        <RadioGroupItem value={option} id={`${question.id}-${option}`} />
+                        <Label
+                          htmlFor={`${question.id}-${option}`}
+                          className="flex-1 cursor-pointer text-sm"
+                        >
+                          {option}
+                        </Label>
+                        <div className="flex items-center gap-2">
+                          {isCorrectOption && (
+                            <span className="flex items-center gap-1 text-xs font-medium text-traffic-green">
+                              <CheckCircle2 className="w-4 h-4" />
+                              Correct Answer
+                            </span>
+                          )}
+                          {isUserWrongChoice && (
+                            <span className="flex items-center gap-1 text-xs font-medium text-traffic-red">
+                              <AlertCircle className="w-4 h-4" />
+                              Your Answer
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </RadioGroup>
+              </div>
+            );
+          })}
         </div>
 
         {/* Actions */}
