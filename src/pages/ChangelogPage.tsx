@@ -31,6 +31,26 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.4",
+    date: "2026-01-30",
+    time: "11:55 AM",
+    changes: [
+      { type: "fix", description: "Fixed infinite refresh loop caused by cache manager on page load" },
+      { type: "improvement", description: "Cache invalidation now only triggers on actual login events" },
+      { type: "fix", description: "Fixed Changelog page 404 and flickering issues" },
+    ]
+  },
+  {
+    version: "1.3.3",
+    date: "2026-01-30",
+    time: "11:45 AM",
+    changes: [
+      { type: "feature", description: "Added automatic cache invalidation after login" },
+      { type: "feature", description: "Added idle detection for automatic refresh after 5 min inactivity" },
+      { type: "feature", description: "Added Training as new log type in compliance logs" },
+    ]
+  },
+  {
     version: "1.3.2",
     date: "2026-01-30",
     time: "7:25 AM",

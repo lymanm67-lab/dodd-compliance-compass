@@ -1,0 +1,16 @@
+# Memory: technical/pwa-cache-management-and-updates-v5
+Updated: 2026-01-30
+
+Application updates are documented in the 'ChangelogPage' component using EST timestamps (e.g., '2026-01-30 at 11:55 AM EST') to help users verify if their preview is up-to-date. To resolve 404 errors or stale pages caused by PWA caching, the app router version in 'src/App.tsx' is incremented, forcing a service worker refresh and cache-bust.
+
+## Important: Always Update Changelog & Memory
+When making fixes or adding features, always:
+1. Add entries to the `CHANGELOG` array in `src/pages/ChangelogPage.tsx`
+2. Update relevant memory files in `.memory/` for future reference
+3. Increment the router version comment in `src/App.tsx` if cache-related
+
+## Cache Invalidation
+The `useCacheManager` hook in `src/hooks/useCacheManager.tsx` provides cache clearing utilities. For login-based cache invalidation, use the `SIGNED_IN` event from Supabase auth (see `.memory/technical/cache-invalidation-patterns.md`).
+
+## Changelog Timestamps
+All changelog entries include EST timestamps (e.g., "2026-01-30 at 11:55 AM EST") to help users verify they're viewing the latest version.
