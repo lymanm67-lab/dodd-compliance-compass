@@ -21,6 +21,7 @@ import {
   AlertTriangle,
   Compass,
   Heart,
+  History,
   type LucideIcon,
 } from "lucide-react";
 
@@ -106,6 +107,8 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/user-guide", label: "User Guide", icon: FileText },
       { href: "/demo-training", label: "App Training", icon: PlayCircle },
+      { href: "/notifications", label: "Notifications", icon: Bell },
+      { href: "/changelog", label: "Changelog", icon: History },
     ],
   },
 ];
