@@ -1,4 +1,4 @@
-// App router v1.0.7 - achievements colorful UI update
+// App router v1.0.8 - notifications page added
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -101,6 +101,7 @@ import DDServicesPage from "./pages/DDServicesPage";
 import DODDResourcesPage from "./pages/DODDResourcesPage";
 import ActivityLogPage from "./pages/ActivityLogPage";
 import LeadershipPage from "./pages/LeadershipPage";
+import NotificationsPage from "./pages/NotificationsPage";
 
 const queryClient = new QueryClient();
 
@@ -301,6 +302,7 @@ function AnimatedRoutes() {
             <Route path="/how-it-works" element={<HowItWorksPage />} />
             <Route path="/dodd-forms" element={<DODDFormsPage />} />
             <Route path="/changelog" element={<ChangelogPage />} />
+            <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/provider-types" element={<ProviderTypesPage />} />
             <Route path="/ad-lander" element={<AdLandingPage />} />
             <Route path="/webinar" element={<WebinarPage />} />
