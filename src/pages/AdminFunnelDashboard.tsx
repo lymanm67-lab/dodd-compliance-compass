@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { 
@@ -248,7 +246,6 @@ export default function AdminFunnelDashboard() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-7xl">
@@ -568,8 +565,6 @@ export default function AdminFunnelDashboard() {
           )}
         </div>
       </main>
-      
-      <Footer />
     </div>
   );
 }

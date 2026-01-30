@@ -1,5 +1,3 @@
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { AppChangelog } from "@/components/AppChangelog";
 import { AppVersion, APP_VERSION, BUILD_DATE } from "@/components/AppVersion";
 import { AdminCacheToggle } from "@/components/AdminCacheToggle";
@@ -12,7 +10,6 @@ export default function ChangelogPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <PageSEOConfig page="snapshot" />
-      <Header />
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-4xl">
@@ -92,8 +89,6 @@ export default function ChangelogPage() {
           </Card>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

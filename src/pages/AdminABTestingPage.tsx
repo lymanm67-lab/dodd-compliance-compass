@@ -12,8 +12,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
@@ -312,7 +310,6 @@ export default function AdminABTestingPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
       
       <main className="flex-1 container px-4 py-8">
         <div className="flex items-center justify-between mb-8">
@@ -640,8 +637,6 @@ export default function AdminABTestingPage() {
           </>
         )}
       </main>
-
-      <Footer />
     </div>
   );
 }

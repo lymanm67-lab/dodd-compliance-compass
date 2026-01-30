@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -143,7 +141,6 @@ export default function AdminAnalyticsPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
       
       <main className="flex-grow container mx-auto px-4 py-8">
         <div className="mb-8">
@@ -377,8 +374,6 @@ export default function AdminAnalyticsPage() {
           </>
         )}
       </main>
-      
-      <Footer />
     </div>
   );
 }

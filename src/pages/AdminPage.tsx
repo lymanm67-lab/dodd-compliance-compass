@@ -19,8 +19,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { ConsultingClientAdmin } from "@/components/ConsultingClientAdmin";
 import { DODDChangesAdmin } from "@/components/admin/DODDChangesAdmin";
 import { TrainingVideosAdmin } from "@/components/admin/TrainingVideosAdmin";
@@ -266,7 +264,6 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-7xl">
@@ -592,8 +589,6 @@ export default function AdminPage() {
           <DODDChangesAdmin />
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }
