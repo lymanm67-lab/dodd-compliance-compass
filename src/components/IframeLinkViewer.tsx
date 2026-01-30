@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Eye, Maximize2, Download } from "lucide-react";
+import { ExternalLink, Eye, Maximize2, Download, AlertTriangle, Globe } from "lucide-react";
 
 interface IframeLinkViewerProps {
   url: string;
@@ -29,9 +29,25 @@ export function IframeLinkViewer({
   showExternalLink = true,
 }: IframeLinkViewerProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [iframeError, setIframeError] = useState(false);
+  const [iframeLoading, setIframeLoading] = useState(true);
+
+  // Reset state when dialog opens
+  useEffect(() => {
+    if (isOpen) {
+      setIframeError(false);
+      setIframeLoading(true);
+      
+      // Set a timeout to detect if iframe loaded - most blocked iframes won't trigger onError
+      const timeout = setTimeout(() => {
+        setIframeLoading(false);
+      }, 3000);
+      
+      return () => clearTimeout(timeout);
+    }
+  }, [isOpen]);
 
   const handleDownload = () => {
-    // Create a download link
     const link = document.createElement("a");
     link.href = url;
     link.download = title.replace(/[^a-zA-Z0-9]/g, "_") + ".pdf";
@@ -40,6 +56,19 @@ export function IframeLinkViewer({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  };
+
+  const handleIframeError = () => {
+    setIframeError(true);
+    setIframeLoading(false);
+  };
+
+  const handleIframeLoad = () => {
+    setIframeLoading(false);
+  };
+
+  const openInNewTab = () => {
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -102,28 +131,53 @@ export function IframeLinkViewer({
                 <Button
                   variant="outline"
                   size="sm"
-                  asChild
+                  onClick={openInNewTab}
                   className="gap-1.5"
                 >
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Maximize2 className="w-4 h-4" />
-                    Open Full Page
-                  </a>
+                  <Maximize2 className="w-4 h-4" />
+                  Open Full Page
                 </Button>
               </div>
             </div>
           </DialogHeader>
-          <div className="flex-1 overflow-hidden bg-muted/30">
-            <iframe
-              src={url}
-              className="w-full h-full border-0"
-              title={title}
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
-            />
+          <div className="flex-1 overflow-hidden bg-muted/30 relative">
+            {/* Loading state */}
+            {iframeLoading && !iframeError && (
+              <div className="absolute inset-0 flex items-center justify-center bg-background/80 z-10">
+                <div className="text-center">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-3"></div>
+                  <p className="text-sm text-muted-foreground">Loading resource...</p>
+                </div>
+              </div>
+            )}
+            
+            {/* Fallback message when iframe is blocked */}
+            {iframeError ? (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="text-center p-8 max-w-md">
+                  <div className="w-16 h-16 rounded-full bg-amber-500/10 flex items-center justify-center mx-auto mb-4">
+                    <AlertTriangle className="h-8 w-8 text-amber-500" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">Unable to display in-app</h3>
+                  <p className="text-sm text-muted-foreground mb-6">
+                    This website doesn't allow embedding. Click below to view it in a new tab.
+                  </p>
+                  <Button onClick={openInNewTab} className="gap-2">
+                    <Globe className="h-4 w-4" />
+                    Open in New Tab
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <iframe
+                src={url}
+                className="w-full h-full border-0"
+                title={title}
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
+                onError={handleIframeError}
+                onLoad={handleIframeLoad}
+              />
+            )}
           </div>
         </DialogContent>
       </Dialog>
