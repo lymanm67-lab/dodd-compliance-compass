@@ -52,8 +52,10 @@ const checkLocalGamePlanComplete = () => {
   try {
     const parsed = JSON.parse(progress);
     const completed = parsed.completedTasks?.length || 0;
+    // The game plan has ~24 tasks across 8 phases, but completion threshold should be flexible
+    // Consider complete if user has checked off a significant portion (50%+) or at least 12 tasks
     const total = parsed.totalTasks || 24;
-    return completed >= 15 || (completed / total) >= 0.8;
+    return completed >= 12 || (completed / total) >= 0.5;
   } catch {
     return false;
   }
