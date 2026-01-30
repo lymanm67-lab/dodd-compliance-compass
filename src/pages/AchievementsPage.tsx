@@ -74,269 +74,424 @@ export default function AchievementsPage() {
     0
   );
 
+  // Color themes for stats cards
+  const statsConfig = [
+    { 
+      label: "Total Points", 
+      value: totalPoints, 
+      icon: Star,
+      gradient: "from-amber-500/20 via-yellow-500/20 to-orange-500/20",
+      iconBg: "bg-gradient-to-br from-amber-500 to-yellow-500",
+      textColor: "text-amber-400",
+      borderColor: "border-amber-500/30"
+    },
+    { 
+      label: "Courses Completed", 
+      value: totalCoursesCompleted, 
+      icon: CheckCircle2,
+      gradient: "from-emerald-500/20 via-green-500/20 to-teal-500/20",
+      iconBg: "bg-gradient-to-br from-emerald-500 to-green-500",
+      textColor: "text-emerald-400",
+      borderColor: "border-emerald-500/30"
+    },
+    { 
+      label: "Modules Completed", 
+      value: totalModulesCompleted, 
+      icon: BookOpen,
+      gradient: "from-blue-500/20 via-cyan-500/20 to-sky-500/20",
+      iconBg: "bg-gradient-to-br from-blue-500 to-cyan-500",
+      textColor: "text-blue-400",
+      borderColor: "border-blue-500/30"
+    },
+    { 
+      label: "Badges Earned", 
+      value: badges.length, 
+      icon: Award,
+      gradient: "from-purple-500/20 via-pink-500/20 to-fuchsia-500/20",
+      iconBg: "bg-gradient-to-br from-purple-500 to-pink-500",
+      textColor: "text-purple-400",
+      borderColor: "border-purple-500/30"
+    },
+  ];
+
+  // Badge color rotation
+  const badgeColors = [
+    { gradient: "from-amber-500/20 to-orange-500/20", border: "border-amber-500/30", icon: "text-amber-400" },
+    { gradient: "from-emerald-500/20 to-teal-500/20", border: "border-emerald-500/30", icon: "text-emerald-400" },
+    { gradient: "from-blue-500/20 to-indigo-500/20", border: "border-blue-500/30", icon: "text-blue-400" },
+    { gradient: "from-purple-500/20 to-pink-500/20", border: "border-purple-500/30", icon: "text-purple-400" },
+    { gradient: "from-rose-500/20 to-red-500/20", border: "border-rose-500/30", icon: "text-rose-400" },
+    { gradient: "from-cyan-500/20 to-sky-500/20", border: "border-cyan-500/30", icon: "text-cyan-400" },
+  ];
+
   return (
     <div className="container py-8">
       <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Badge variant="outline" className="gap-2">
-              <Trophy className="w-4 h-4" />
-              Your Achievements
-            </Badge>
-            {isDemoMode && <DemoDataIndicator />}
+        {/* Colorful Hero Header */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-purple-600/20 via-pink-500/20 to-amber-500/20 border border-purple-500/20 p-8 mb-8"
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-600/10 via-transparent to-amber-500/10" />
+          <div className="absolute top-4 right-4 opacity-20">
+            <motion.div
+              animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.1, 1] }}
+              transition={{ duration: 4, repeat: Infinity }}
+            >
+              <Trophy className="w-32 h-32 text-amber-400" />
+            </motion.div>
           </div>
-          <h1 className="text-3xl font-bold mb-2">Training Achievements</h1>
-          <p className="text-muted-foreground">
-            Track your progress, points, and earned certificates
-          </p>
-        </div>
+          
+          <div className="relative z-10 text-center">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <Badge className="gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0">
+                <Trophy className="w-4 h-4" />
+                Your Achievements
+              </Badge>
+              {isDemoMode && <DemoDataIndicator />}
+            </div>
+            <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-purple-400 via-pink-400 to-amber-400 bg-clip-text text-transparent">
+              Training Achievements
+            </h1>
+            <p className="text-muted-foreground">
+              Track your progress, points, and earned certificates
+            </p>
+          </div>
+        </motion.div>
 
         {/* Points Display */}
         <PointsDisplay totalPoints={totalPoints} badges={badges} />
 
-        {/* Stats Cards */}
+        {/* Colorful Stats Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-          <Card>
-            <CardContent className="p-4 text-center">
-              <Star className="w-8 h-8 mx-auto text-accent mb-2" />
-              <div className="text-2xl font-bold">{totalPoints}</div>
-              <div className="text-xs text-muted-foreground">Total Points</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-4 text-center">
-              <CheckCircle2 className="w-8 h-8 mx-auto text-traffic-green mb-2" />
-              <div className="text-2xl font-bold">{totalCoursesCompleted}</div>
-              <div className="text-xs text-muted-foreground">Courses Completed</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-4 text-center">
-              <BookOpen className="w-8 h-8 mx-auto text-primary mb-2" />
-              <div className="text-2xl font-bold">{totalModulesCompleted}</div>
-              <div className="text-xs text-muted-foreground">Modules Completed</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-4 text-center">
-              <Award className="w-8 h-8 mx-auto text-primary mb-2" />
-              <div className="text-2xl font-bold">{badges.length}</div>
-              <div className="text-xs text-muted-foreground">Badges Earned</div>
-            </CardContent>
-          </Card>
+          {statsConfig.map((stat, idx) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              whileHover={{ scale: 1.05, y: -5 }}
+            >
+              <Card className={`bg-gradient-to-br ${stat.gradient} ${stat.borderColor} border overflow-hidden`}>
+                <CardContent className="p-4 text-center relative">
+                  <div className={`w-12 h-12 mx-auto rounded-xl ${stat.iconBg} flex items-center justify-center mb-3 shadow-lg`}>
+                    <stat.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <div className={`text-3xl font-bold ${stat.textColor}`}>{stat.value}</div>
+                  <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
         </div>
 
         {/* Badges Section */}
         {badges.length > 0 && (
-          <Card className="mt-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+          >
+            <Card className="mt-6 bg-gradient-to-br from-purple-500/5 to-pink-500/5 border-purple-500/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <div className="p-2 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500">
+                    <Trophy className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Earned Badges
+                  </span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  {badges.map((badge, idx) => {
+                    const colorScheme = badgeColors[idx % badgeColors.length];
+                    return (
+                      <motion.div
+                        key={badge.id}
+                        initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                        transition={{ delay: idx * 0.1, type: "spring" }}
+                        whileHover={{ scale: 1.05, rotate: 2 }}
+                        className={`p-4 rounded-xl border ${colorScheme.border} bg-gradient-to-br ${colorScheme.gradient} text-center`}
+                      >
+                        <div className="relative inline-block">
+                          <Award className={`w-12 h-12 mx-auto ${colorScheme.icon} mb-2`} />
+                          <motion.div
+                            animate={{ scale: [1, 1.2, 1] }}
+                            transition={{ duration: 2, repeat: Infinity, delay: idx * 0.3 }}
+                            className="absolute -top-1 -right-1"
+                          >
+                            <Sparkles className={`w-4 h-4 ${colorScheme.icon}`} />
+                          </motion.div>
+                        </div>
+                        <h4 className="font-semibold text-sm">{badge.badge_name}</h4>
+                        {badge.description && (
+                          <p className="text-xs text-muted-foreground mt-1">{badge.description}</p>
+                        )}
+                        {badge.earned_at && (
+                          <Badge variant="outline" className="mt-2 text-xs">
+                            {format(new Date(badge.earned_at), "MMM d, yyyy")}
+                          </Badge>
+                        )}
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        )}
+
+        {/* Milestones Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+        >
+          <Card className="mt-6 bg-gradient-to-br from-cyan-500/5 to-blue-500/5 border-cyan-500/20">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-accent" />
-                Earned Badges
+                <div className="p-2 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500">
+                  <Sparkles className="w-5 h-5 text-white" />
+                </div>
+                <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                  Milestones
+                </span>
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                {badges.map((badge, idx) => (
-                  <motion.div
-                    key={badge.id}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: idx * 0.1 }}
-                    className="p-4 rounded-lg border bg-gradient-to-br from-accent/10 to-primary/10 text-center"
-                  >
-                    <Award className="w-10 h-10 mx-auto text-accent mb-2" />
-                    <h4 className="font-semibold text-sm">{badge.badge_name}</h4>
-                    {badge.description && (
-                      <p className="text-xs text-muted-foreground mt-1">{badge.description}</p>
-                    )}
-                    {badge.earned_at && (
-                      <p className="text-xs text-muted-foreground mt-2">
-                        {format(new Date(badge.earned_at), "MMM d, yyyy")}
-                      </p>
-                    )}
-                  </motion.div>
-                ))}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Get Started / Snapshot Milestone */}
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  className={`p-5 rounded-xl border text-center transition-all ${
+                    getStartedComplete 
+                      ? "bg-gradient-to-br from-emerald-500/20 via-green-500/15 to-teal-500/20 border-emerald-500/40 shadow-lg shadow-emerald-500/10" 
+                      : "bg-muted/30 border-dashed border-muted-foreground/30"
+                  }`}
+                >
+                  {getStartedComplete ? (
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: "spring", bounce: 0.5 }}
+                      className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-emerald-500 to-green-500 flex items-center justify-center mb-3 shadow-lg shadow-emerald-500/30"
+                    >
+                      <CheckCircle2 className="w-8 h-8 text-white" />
+                    </motion.div>
+                  ) : (
+                    <div className="w-16 h-16 mx-auto rounded-full bg-muted/50 flex items-center justify-center mb-3">
+                      <Camera className="w-8 h-8 text-muted-foreground" />
+                    </div>
+                  )}
+                  <h4 className={`font-semibold ${getStartedComplete ? "text-emerald-400" : ""}`}>
+                    {getStartedComplete ? "Get Started Complete!" : "Get Started"}
+                  </h4>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {getStartedComplete 
+                      ? "You've completed your compliance snapshot assessment" 
+                      : "Complete your compliance snapshot to earn this milestone"}
+                  </p>
+                  {getStartedComplete && (
+                    <Badge className="mt-3 bg-gradient-to-r from-emerald-500 to-green-500 text-white border-0">
+                      <CheckCircle2 className="w-3 h-3 mr-1" /> Done
+                    </Badge>
+                  )}
+                  {!getStartedComplete && (
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="mt-3 border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10"
+                      onClick={() => navigate("/snapshot")}
+                    >
+                      Start Now
+                    </Button>
+                  )}
+                </motion.div>
+
+                {/* First Course Completed Milestone */}
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  className={`p-5 rounded-xl border text-center transition-all ${
+                    totalCoursesCompleted > 0 
+                      ? "bg-gradient-to-br from-blue-500/20 via-indigo-500/15 to-purple-500/20 border-blue-500/40 shadow-lg shadow-blue-500/10" 
+                      : "bg-muted/30 border-dashed border-muted-foreground/30"
+                  }`}
+                >
+                  {totalCoursesCompleted > 0 ? (
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: "spring", bounce: 0.5 }}
+                      className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center mb-3 shadow-lg shadow-blue-500/30"
+                    >
+                      <GraduationCap className="w-8 h-8 text-white" />
+                    </motion.div>
+                  ) : (
+                    <div className="w-16 h-16 mx-auto rounded-full bg-muted/50 flex items-center justify-center mb-3">
+                      <GraduationCap className="w-8 h-8 text-muted-foreground" />
+                    </div>
+                  )}
+                  <h4 className={`font-semibold ${totalCoursesCompleted > 0 ? "text-blue-400" : ""}`}>
+                    {totalCoursesCompleted > 0 ? "First Course Complete!" : "First Course"}
+                  </h4>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {totalCoursesCompleted > 0 
+                      ? `You've completed ${totalCoursesCompleted} training course${totalCoursesCompleted > 1 ? 's' : ''}` 
+                      : "Complete your first training course to earn this milestone"}
+                  </p>
+                  {totalCoursesCompleted > 0 && (
+                    <Badge className="mt-3 bg-gradient-to-r from-blue-500 to-indigo-500 text-white border-0">
+                      <CheckCircle2 className="w-3 h-3 mr-1" /> Done
+                    </Badge>
+                  )}
+                  {totalCoursesCompleted === 0 && (
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="mt-3 border-purple-500/50 text-purple-400 hover:bg-purple-500/10"
+                      onClick={() => navigate("/training-courses")}
+                    >
+                      Browse Courses
+                    </Button>
+                  )}
+                </motion.div>
               </div>
             </CardContent>
           </Card>
-        )}
+        </motion.div>
 
-        {/* Milestones Section - includes Get Started completion */}
-        <Card className="mt-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-accent" />
-              Milestones
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Get Started / Snapshot Milestone */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className={`p-4 rounded-lg border text-center transition-all ${
-                  getStartedComplete 
-                    ? "bg-gradient-to-br from-traffic-green/10 to-emerald-500/10 border-traffic-green/30" 
-                    : "bg-muted/30 border-dashed"
-                }`}
-              >
-                {getStartedComplete ? (
-                  <CheckCircle2 className="w-10 h-10 mx-auto text-traffic-green mb-2" />
-                ) : (
-                  <Camera className="w-10 h-10 mx-auto text-muted-foreground mb-2" />
-                )}
-                <h4 className="font-semibold text-sm">
-                  {getStartedComplete ? "Get Started Complete!" : "Get Started"}
-                </h4>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {getStartedComplete 
-                    ? "You've completed your compliance snapshot assessment" 
-                    : "Complete your compliance snapshot to earn this milestone"}
-                </p>
-                {!getStartedComplete && (
+        {/* Completed Courses */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+        >
+          <Card className="mt-6 bg-gradient-to-br from-emerald-500/5 to-green-500/5 border-emerald-500/20">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-emerald-500 to-green-500">
+                  <CheckCircle2 className="w-5 h-5 text-white" />
+                </div>
+                <span className="bg-gradient-to-r from-emerald-400 to-green-400 bg-clip-text text-transparent">
+                  Completed Courses
+                </span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {completedCourses.length === 0 ? (
+                <div className="text-center py-8">
+                  <div className="w-16 h-16 mx-auto rounded-full bg-muted/50 flex items-center justify-center mb-4">
+                    <GraduationCap className="w-8 h-8 text-muted-foreground" />
+                  </div>
+                  <p className="text-muted-foreground">No courses completed yet</p>
                   <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="mt-3"
-                    onClick={() => navigate("/snapshot")}
-                  >
-                    Start Now
-                  </Button>
-                )}
-              </motion.div>
-
-              {/* First Course Completed Milestone */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.1 }}
-                className={`p-4 rounded-lg border text-center transition-all ${
-                  totalCoursesCompleted > 0 
-                    ? "bg-gradient-to-br from-traffic-green/10 to-emerald-500/10 border-traffic-green/30" 
-                    : "bg-muted/30 border-dashed"
-                }`}
-              >
-                {totalCoursesCompleted > 0 ? (
-                  <GraduationCap className="w-10 h-10 mx-auto text-traffic-green mb-2" />
-                ) : (
-                  <GraduationCap className="w-10 h-10 mx-auto text-muted-foreground mb-2" />
-                )}
-                <h4 className="font-semibold text-sm">
-                  {totalCoursesCompleted > 0 ? "First Course Complete!" : "First Course"}
-                </h4>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {totalCoursesCompleted > 0 
-                    ? `You've completed ${totalCoursesCompleted} training course${totalCoursesCompleted > 1 ? 's' : ''}` 
-                    : "Complete your first training course to earn this milestone"}
-                </p>
-                {totalCoursesCompleted === 0 && (
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="mt-3"
+                    className="mt-4 bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white border-0"
                     onClick={() => navigate("/training-courses")}
                   >
                     Browse Courses
                   </Button>
-                )}
-              </motion.div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Completed Courses */}
-        <Card className="mt-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-traffic-green" />
-              Completed Courses
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {completedCourses.length === 0 ? (
-              <div className="text-center py-8">
-                <GraduationCap className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-                <p className="text-muted-foreground">No courses completed yet</p>
-                <Button 
-                  variant="outline" 
-                  className="mt-4"
-                  onClick={() => navigate("/training-courses")}
-                >
-                  Browse Courses
-                </Button>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {completedCourses.map((course) => (
-                  <div 
-                    key={course.id}
-                    className="flex items-center justify-between p-4 rounded-lg border bg-traffic-green/5 border-traffic-green/20"
-                  >
-                    <div className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-traffic-green" />
-                      <div>
-                        <h4 className="font-medium">{course.title}</h4>
-                        <p className="text-sm text-muted-foreground">
-                          {course.modules?.length || 0} modules • {course.estimated_minutes} min
-                        </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {completedCourses.map((course, idx) => (
+                    <motion.div 
+                      key={course.id}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.1 }}
+                      whileHover={{ scale: 1.01, x: 5 }}
+                      className="flex items-center justify-between p-4 rounded-xl border bg-gradient-to-r from-emerald-500/10 to-green-500/10 border-emerald-500/30"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 rounded-lg bg-gradient-to-br from-emerald-500 to-green-500">
+                          <CheckCircle2 className="w-5 h-5 text-white" />
+                        </div>
+                        <div>
+                          <h4 className="font-medium">{course.title}</h4>
+                          <p className="text-sm text-muted-foreground">
+                            {course.modules?.length || 0} modules • {course.estimated_minutes} min
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <div className="text-right">
-                      <Badge variant="secondary" className="gap-1">
-                        <Star className="w-3 h-3" />
-                        {course.progress?.points_earned || course.points_value} pts
-                      </Badge>
-                      {course.progress?.completed_at && (
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {format(new Date(course.progress.completed_at), "MMM d, yyyy")}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                      <div className="text-right">
+                        <Badge className="gap-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0">
+                          <Star className="w-3 h-3" />
+                          {course.progress?.points_earned || course.points_value} pts
+                        </Badge>
+                        {course.progress?.completed_at && (
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {format(new Date(course.progress.completed_at), "MMM d, yyyy")}
+                          </p>
+                        )}
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </motion.div>
 
         {/* In Progress Courses */}
         {inProgressCourses.length > 0 && (
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-primary" />
-                In Progress
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {inProgressCourses.map((course) => {
-                  const completedModules = course.modules?.filter(m => m.completed).length || 0;
-                  const totalModules = course.modules?.length || 0;
-                  const progress = totalModules > 0 ? (completedModules / totalModules) * 100 : 0;
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
+          >
+            <Card className="mt-6 bg-gradient-to-br from-amber-500/5 to-orange-500/5 border-amber-500/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500">
+                    <Clock className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">
+                    In Progress
+                  </span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {inProgressCourses.map((course, idx) => {
+                    const completedModules = course.modules?.filter(m => m.completed).length || 0;
+                    const totalModules = course.modules?.length || 0;
+                    const progress = totalModules > 0 ? (completedModules / totalModules) * 100 : 0;
 
-                  return (
-                    <div 
-                      key={course.id}
-                      className="p-4 rounded-lg border cursor-pointer hover:bg-muted/50 transition-colors"
-                      onClick={() => navigate("/training-courses")}
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-medium">{course.title}</h4>
-                        <span className="text-sm text-muted-foreground">
-                          {completedModules}/{totalModules} modules
-                        </span>
-                      </div>
-                      <Progress value={progress} className="h-2" />
-                    </div>
-                  );
-                })}
-              </div>
-            </CardContent>
-          </Card>
+                    return (
+                      <motion.div 
+                        key={course.id}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.1 }}
+                        whileHover={{ scale: 1.01 }}
+                        className="p-4 rounded-xl border bg-gradient-to-r from-amber-500/10 to-orange-500/10 border-amber-500/30 cursor-pointer"
+                        onClick={() => navigate("/training-courses")}
+                      >
+                        <div className="flex items-center justify-between mb-3">
+                          <h4 className="font-medium">{course.title}</h4>
+                          <Badge variant="outline" className="border-amber-500/50 text-amber-400">
+                            {completedModules}/{totalModules} modules
+                          </Badge>
+                        </div>
+                        <div className="relative h-3 bg-muted rounded-full overflow-hidden">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            animate={{ width: `${progress}%` }}
+                            transition={{ duration: 1, ease: "easeOut" }}
+                            className="absolute inset-y-0 left-0 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full"
+                          />
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
         )}
       </div>
     </div>
