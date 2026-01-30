@@ -12,8 +12,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { useUTMParams } from "@/hooks/useUTMParams";
 import { useABTest, EXPERIMENTS } from "@/hooks/useABTest";
 import { supabase } from "@/integrations/supabase/client";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { PasswordStrengthMeter } from "@/components/PasswordStrengthMeter";
 import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
 import { FreeToolsSection } from "@/components/FreeToolsSection";
@@ -358,7 +356,6 @@ export default function AuthPage() {
         description="Stay audit-ready without the guesswork. The complete compliance management platform for Ohio DODD provider agencies."
       />
       <FAQSchema faqs={homeFaqs} />
-      <Header />
       
       {/* Welcome Modal for new users */}
       <WelcomeModal />
@@ -893,8 +890,6 @@ export default function AuthPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   );
 }

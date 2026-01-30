@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -141,11 +139,9 @@ export default function AdminAuth() {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
         <main className="flex-grow flex items-center justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </main>
-        <Footer />
       </div>
     );
   }
@@ -153,7 +149,6 @@ export default function AdminAuth() {
   if (user && !isAdmin) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
         <main className="flex-grow flex items-center justify-center py-16 px-4">
           <Card className="max-w-md w-full">
             <CardContent className="pt-8 pb-8 text-center">
@@ -178,7 +173,6 @@ export default function AdminAuth() {
             </CardContent>
           </Card>
         </main>
-        <Footer />
       </div>
     );
   }
@@ -187,12 +181,11 @@ export default function AdminAuth() {
   if (isForgotPassword && resetSent) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
         <main className="flex-grow flex items-center justify-center py-16 px-4">
           <Card className="max-w-md w-full">
             <CardContent className="pt-8 pb-8 text-center">
-              <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-                <CheckCircle className="h-8 w-8 text-green-600" />
+              <div className="w-16 h-16 rounded-full bg-[hsl(var(--traffic-green))]/10 flex items-center justify-center mx-auto mb-6">
+                <CheckCircle className="h-8 w-8 text-[hsl(var(--traffic-green))]" />
               </div>
               <h2 className="font-display text-2xl font-bold text-foreground mb-3">
                 Check Your Email
@@ -215,7 +208,6 @@ export default function AdminAuth() {
             </CardContent>
           </Card>
         </main>
-        <Footer />
       </div>
     );
   }
@@ -224,8 +216,6 @@ export default function AdminAuth() {
   if (isForgotPassword) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
-        
         <main className="flex-grow flex items-center justify-center py-16 px-4">
           <Card className="max-w-md w-full">
             <CardHeader className="text-center">
@@ -291,16 +281,12 @@ export default function AdminAuth() {
             </CardContent>
           </Card>
         </main>
-
-        <Footer />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
-      
       <main className="flex-grow flex items-center justify-center py-16 px-4">
         <Card className="max-w-md w-full">
           <CardHeader className="text-center">
@@ -405,8 +391,6 @@ export default function AdminAuth() {
           </CardContent>
         </Card>
       </main>
-
-      <Footer />
     </div>
   );
 }

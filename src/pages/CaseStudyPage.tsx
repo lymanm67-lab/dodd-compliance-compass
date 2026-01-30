@@ -1,6 +1,4 @@
 import { useParams, Link } from "react-router-dom";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { SEOHead } from "@/components/SEOHead";
 import { ReviewSchema } from "@/components/seo/StructuredData";
 import { Button } from "@/components/ui/button";
@@ -45,7 +43,6 @@ export default function CaseStudyPage() {
   if (!caseStudy) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
         <main className="flex-grow flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-2xl font-bold text-foreground mb-4">Case Study Not Found</h1>
@@ -57,7 +54,6 @@ export default function CaseStudyPage() {
             </Button>
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
@@ -68,8 +64,7 @@ export default function CaseStudyPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
-      <SEOHead 
+      <SEOHead
         title={`${caseStudy.agency} Case Study`}
         description={`Learn how ${caseStudy.agency} transformed their compliance operations. ${caseStudy.quote}`}
         keywords={`DODD case study, ${caseStudy.agency}, compliance success story, Ohio DD agency`}
@@ -431,8 +426,6 @@ export default function CaseStudyPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   );
 }
