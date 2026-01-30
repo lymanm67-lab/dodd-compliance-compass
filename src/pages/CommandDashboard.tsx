@@ -10,6 +10,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
+import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { AIAssistant } from "@/components/AIAssistant";
 import { ConsultationForm } from "@/components/ConsultationForm";
@@ -242,6 +243,7 @@ export default function CommandDashboard() {
   };
 
   const [calendarCompleted, setCalendarCompleted] = useState<boolean>(() => getCalendarCompleted());
+  const [calendarDbCompleted, setCalendarDbCompleted] = useState<boolean>(false);
 
   useEffect(() => {
     const sync = () => setCalendarCompleted(getCalendarCompleted());
@@ -262,6 +264,28 @@ export default function CommandDashboard() {
       window.removeEventListener("calendarVisited", sync as EventListener);
     };
   }, []);
+
+  // Fallback: if the user has already used the calendar (events exist), consider it completed.
+  // This covers users who completed it before we introduced the localStorage tracking.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const { count, error } = await supabase
+          .from("compliance_events")
+          .select("id", { count: "exact", head: true });
+
+        if (error) return;
+        if (!cancelled && (count ?? 0) > 0) setCalendarDbCompleted(true);
+      } catch {
+        // ignore (unauthenticated or network)
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   
   const quickActions = [
     { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, gradient: "from-blue-500 to-indigo-600", shadow: "shadow-blue-500/30", completed: sitePrepStats.percentage === 100 },
@@ -271,7 +295,7 @@ export default function CommandDashboard() {
     { href: "/evaluate", label: "AI Idea Evaluator", icon: Lightbulb, gradient: "from-amber-400 to-orange-500", shadow: "shadow-amber-500/30" },
     { href: "/dodd-changes", label: "DODD Rule Changes", icon: Scale, gradient: "from-orange-500 to-red-600", shadow: "shadow-orange-500/30" },
     { href: "/onboarding", label: "Staff Onboarding", icon: Users, gradient: "from-teal-500 to-cyan-600", shadow: "shadow-teal-500/30" },
-    { href: "/calendar", label: "Compliance Calendar", icon: Calendar, gradient: "from-indigo-500 to-purple-600", shadow: "shadow-indigo-500/30", completed: calendarCompleted },
+    { href: "/calendar", label: "Compliance Calendar", icon: Calendar, gradient: "from-indigo-500 to-purple-600", shadow: "shadow-indigo-500/30", completed: calendarCompleted || calendarDbCompleted },
   ];
 
   // Risk assessment summary
