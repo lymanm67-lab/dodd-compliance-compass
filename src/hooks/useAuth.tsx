@@ -1,7 +1,6 @@
 import { useState, useEffect, createContext, useContext, ReactNode, useRef } from "react";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { invalidateAppCache } from "./useCacheManager";
 
 interface AuthContextType {
   user: User | null;
@@ -23,32 +22,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
-  const previousUserIdRef = useRef<string | null>(null);
+  const hasInitializedRef = useRef(false);
 
   useEffect(() => {
     // Set up auth state listener FIRST
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, newSession) => {
-        const newUserId = newSession?.user?.id ?? null;
-        const previousUserId = previousUserIdRef.current;
-        
-        // Detect login: transitioning from no user to having a user
-        const isLogin = !previousUserId && newUserId;
-        
         setSession(newSession);
         setUser(newSession?.user ?? null);
-        previousUserIdRef.current = newUserId;
         
-        // On login, invalidate cache and refresh to ensure fresh content
-        if (isLogin) {
-          console.log("[Auth] Login detected, invalidating cache...");
-          invalidateAppCache().then(() => {
-            // Small delay to let state settle, then soft refresh
-            setTimeout(() => {
-              window.location.replace("/");
-            }, 100);
+        // Only trigger cache invalidation on actual SIGNED_IN event (not initial session restore)
+        if (event === "SIGNED_IN" && hasInitializedRef.current) {
+          console.log("[Auth] Fresh login detected, invalidating cache...");
+          // Don't do a full refresh - just clear cache for next navigation
+          import("./useCacheManager").then(({ invalidateAppCache }) => {
+            invalidateAppCache();
           });
-          return;
         }
         
         // Defer admin check to prevent deadlock
@@ -67,6 +56,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
+      // Mark as initialized AFTER initial session check
+      hasInitializedRef.current = true;
       
       if (session?.user) {
         checkAdminRole(session.user.id);

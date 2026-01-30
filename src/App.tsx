@@ -1,4 +1,4 @@
-// App router v1.1.4 - cache bust fix 404
+// App router v1.1.5 - fix infinite refresh loop
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,7 +15,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
-import { useCacheManager } from "@/hooks/useCacheManager";
 import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
@@ -162,12 +161,9 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   return <AppLayout>{children}</AppLayout>;
 }
 
-// Animated routes wrapper component with idle detection
+// Animated routes wrapper component
 function AnimatedRoutes() {
   const location = useLocation();
-  
-  // Enable idle refresh - will auto-refresh after 5 minutes of inactivity
-  useCacheManager({ enableIdleRefresh: true });
   
   return (
     <ConditionalLayout>
