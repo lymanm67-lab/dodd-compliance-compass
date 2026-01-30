@@ -14,6 +14,7 @@ import {
 interface ChangelogEntry {
   version: string;
   date: string;
+  time: string; // EST time
   changes: {
     type: "feature" | "fix" | "security" | "performance" | "improvement";
     description: string;
@@ -22,8 +23,19 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.1",
+    date: "2026-01-30",
+    time: "7:10 AM",
+    changes: [
+      { type: "feature", description: "90-Day Game Plan progress now syncs to your account" },
+      { type: "fix", description: "Fixed cache clearing to preserve game plan progress" },
+      { type: "improvement", description: "Added timestamps to changelog for cache troubleshooting" },
+    ]
+  },
+  {
     version: "1.3.0",
     date: "2026-01-30",
+    time: "12:00 AM",
     changes: [
       { type: "feature", description: "Added Notifications page to Help section" },
       { type: "feature", description: "Added Changelog page to Help sidebar menu" },
@@ -33,6 +45,7 @@ const CHANGELOG: ChangelogEntry[] = [
   },
   {
     version: "1.2.0",
+    time: "10:00 AM",
     date: "2026-01-24",
     changes: [
       { type: "fix", description: "Fixed print button in Compliance Snapshot Results" },
@@ -46,6 +59,7 @@ const CHANGELOG: ChangelogEntry[] = [
   },
   {
     version: "1.1.0",
+    time: "2:00 PM",
     date: "2026-01-23",
     changes: [
       { type: "fix", description: "Fixed deep navy theme across all pages" },
@@ -56,6 +70,7 @@ const CHANGELOG: ChangelogEntry[] = [
   },
   {
     version: "1.0.0",
+    time: "9:00 AM",
     date: "2026-01-20",
     changes: [
       { type: "feature", description: "Initial release of Compliance Compass App" },
@@ -126,7 +141,7 @@ export function AppChangelog({ maxHeight = "400px", showTitle = true }: AppChang
                   </Badge>
                   <span className="text-sm text-muted-foreground flex items-center gap-1">
                     <Calendar className="h-3 w-3" />
-                    {entry.date}
+                    {entry.date} at {entry.time} EST
                   </span>
                 </div>
                 
