@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { BookmarkIcon, Trash2, ExternalLink, Eye, FileText } from "lucide-react";
+import { BookmarkIcon, Trash2, Eye, FileText } from "lucide-react";
 import { BookmarkedForm } from "@/hooks/useFormBookmarks";
 import { IframeLinkViewer } from "./IframeLinkViewer";
 
@@ -58,14 +58,17 @@ export function FormBookmarksPanel({ bookmarks, onRemove }: FormBookmarksPanelPr
                   <Eye className="w-4 h-4" />
                 </Button>
               </IframeLinkViewer>
-              <a
-                href={bookmark.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center h-8 w-8 rounded-md hover:bg-accent"
+              <IframeLinkViewer
+                url={bookmark.url}
+                title={bookmark.name}
+                description={bookmark.category}
+                showDownload
+                showExternalLink={false}
               >
-                <ExternalLink className="w-4 h-4 text-muted-foreground hover:text-primary" />
-              </a>
+                <Button variant="ghost" size="icon" className="h-8 w-8">
+                  <FileText className="w-4 h-4 text-muted-foreground hover:text-primary" />
+                </Button>
+              </IframeLinkViewer>
               <Button
                 variant="ghost"
                 size="icon"

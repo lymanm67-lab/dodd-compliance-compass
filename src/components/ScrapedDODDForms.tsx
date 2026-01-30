@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { IframeLinkViewer } from "@/components/IframeLinkViewer";
 import { 
   FileText, 
   ExternalLink, 
@@ -866,15 +867,20 @@ export function ScrapedDODDForms() {
                               <Eye className="w-4 h-4" />
                               View
                             </Button>
-                            <a
-                              href={form.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center h-8 w-8 rounded-md hover:bg-accent text-muted-foreground hover:text-primary transition-colors"
-                              title="Open in new tab"
+                            <IframeLinkViewer
+                              url={form.url}
+                              title={form.name}
+                              description={form.description}
+                              showDownload
+                              showExternalLink={false}
                             >
-                              <ExternalLink className="w-4 h-4" />
-                            </a>
+                              <span
+                                className="inline-flex items-center justify-center h-8 w-8 rounded-md hover:bg-accent text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+                                title="Open in viewer"
+                              >
+                                <FileText className="w-4 h-4" />
+                              </span>
+                            </IframeLinkViewer>
                           </div>
                         </div>
                       ))}
@@ -919,12 +925,13 @@ export function ScrapedDODDForms() {
                 Visit the official DODD website for additional forms and resources
               </p>
             </div>
-            <Button asChild variant="outline">
-              <a href="https://dodd.ohio.gov/forms-and-rules/forms/forms" target="_blank" rel="noopener noreferrer">
-                Visit Official Site
-                <ExternalLink className="w-4 h-4 ml-2" />
-              </a>
-            </Button>
+            <IframeLinkViewer
+              url="https://dodd.ohio.gov/forms-and-rules/forms/forms"
+              title="DODD Forms & Rules"
+              description="Visit the official DODD website for additional forms and resources"
+              buttonVariant="outline"
+              triggerLabel="Visit Official Site"
+            />
           </div>
         </CardContent>
       </Card>

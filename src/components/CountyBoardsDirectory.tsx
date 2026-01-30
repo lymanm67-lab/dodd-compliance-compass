@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { IframeLinkViewer } from "@/components/IframeLinkViewer";
 import { 
   Search, 
   MapPin, 
@@ -14,7 +15,6 @@ import {
   Globe, 
   Building2, 
   RefreshCw,
-  ExternalLink,
   Mail,
   Users,
   Filter,
@@ -461,16 +461,15 @@ export default function CountyBoardsDirectory() {
                         </a>
                       )}
                       {board.website && (
-                        <a 
-                          href={board.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-sm text-primary hover:underline"
-                        >
-                          <Globe className="h-4 w-4" />
-                          Visit Website
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
+                        <IframeLinkViewer
+                          url={board.website}
+                          title={`${board.name} Website`}
+                          description={`Official website for ${board.county} County Board of DD`}
+                          buttonVariant="ghost"
+                          buttonSize="sm"
+                          buttonClassName="text-primary hover:underline p-0 h-auto"
+                          triggerLabel="Visit Website"
+                        />
                       )}
                       {board.services && (
                         <div className="flex flex-wrap gap-1 pt-2">
@@ -582,16 +581,15 @@ export default function CountyBoardsDirectory() {
                     </a>
                   )}
                   {board.website && (
-                    <a 
-                      href={board.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm text-primary hover:underline"
-                    >
-                      <Globe className="h-4 w-4" />
-                      Visit Website
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
+                    <IframeLinkViewer
+                      url={board.website}
+                      title={`${board.name} Website`}
+                      description={`Official website for ${board.county} County Board of DD`}
+                      buttonVariant="ghost"
+                      buttonSize="sm"
+                      buttonClassName="text-primary hover:underline p-0 h-auto"
+                      triggerLabel="Visit Website"
+                    />
                   )}
                   {board.services && (
                     <div className="flex flex-wrap gap-1 pt-2">
@@ -689,12 +687,14 @@ export default function CountyBoardsDirectory() {
                           )}
                         </Button>
                         {board.website && (
-                          <Button variant="outline" size="sm" asChild>
-                            <a href={board.website} target="_blank" rel="noopener noreferrer">
-                              <Globe className="h-4 w-4 mr-1" />
-                              Website
-                            </a>
-                          </Button>
+                          <IframeLinkViewer
+                            url={board.website}
+                            title={`${board.name} Website`}
+                            description={`Official website for ${board.county} County Board of DD`}
+                            buttonVariant="outline"
+                            buttonSize="sm"
+                            triggerLabel="Website"
+                          />
                         )}
                       </div>
                     </div>
@@ -732,21 +732,23 @@ export default function CountyBoardsDirectory() {
                                 <div key={i} className="flex items-center justify-between text-sm">
                                   <span>{board.county}</span>
                                   {board.website && (
-                                    <Tooltip>
-                                      <TooltipTrigger asChild>
-                                        <a 
-                                          href={board.website} 
-                                          target="_blank" 
-                                          rel="noopener noreferrer"
-                                          className="text-primary hover:underline p-1"
-                                        >
-                                          <ExternalLink className="h-3 w-3" />
-                                        </a>
-                                      </TooltipTrigger>
-                                      <TooltipContent side="left" className="max-w-xs">
-                                        <p className="text-xs break-all">{board.website}</p>
-                                      </TooltipContent>
-                                    </Tooltip>
+                                    <IframeLinkViewer
+                                      url={board.website}
+                                      title={`${board.name} Website`}
+                                      description={`Official website for ${board.county} County Board of DD`}
+                                      showExternalLink={false}
+                                    >
+                                      <Tooltip>
+                                        <TooltipTrigger asChild>
+                                          <span className="text-primary hover:underline p-1 cursor-pointer">
+                                            <Globe className="h-3 w-3" />
+                                          </span>
+                                        </TooltipTrigger>
+                                        <TooltipContent side="left" className="max-w-xs">
+                                          <p className="text-xs break-all">{board.website}</p>
+                                        </TooltipContent>
+                                      </Tooltip>
+                                    </IframeLinkViewer>
                                   )}
                                 </div>
                               ))}
@@ -784,18 +786,13 @@ export default function CountyBoardsDirectory() {
                 Access the official Ohio DODD website for the most current information
               </p>
             </div>
-            <Button asChild>
-              <a 
-                href="https://dodd.ohio.gov/county-boards" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="gap-2"
-              >
-                <Globe className="h-4 w-4" />
-                Visit DODD
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            </Button>
+            <IframeLinkViewer
+              url="https://dodd.ohio.gov/county-boards"
+              title="Official DODD County Boards Page"
+              description="Access the official Ohio DODD website for the most current information"
+              buttonVariant="default"
+              triggerLabel="Visit DODD"
+            />
           </div>
         </CardContent>
       </Card>
