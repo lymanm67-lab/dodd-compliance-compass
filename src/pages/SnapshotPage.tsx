@@ -424,6 +424,9 @@ export default function SnapshotPage() {
     // Persist results for qualifying page to use
     localStorage.setItem("snapshot-pending-results", JSON.stringify(calculatedResults));
     
+    // Dispatch custom event to notify other components of completion
+    window.dispatchEvent(new CustomEvent("snapshotCompleted"));
+    
     // Set state synchronously
     setResults(calculatedResults);
     setShowQualifyingQuestions(true);
