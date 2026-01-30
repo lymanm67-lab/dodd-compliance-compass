@@ -23,6 +23,14 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.2",
+    date: "2026-01-30",
+    time: "7:25 AM",
+    changes: [
+      { type: "fix", description: "Fixed live preview showing stale pages after login (PWA cache bust)" },
+    ]
+  },
+  {
     version: "1.3.1",
     date: "2026-01-30",
     time: "7:10 AM",
