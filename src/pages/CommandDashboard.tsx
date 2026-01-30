@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import { cn } from "@/lib/utils";
 import { AIAssistant } from "@/components/AIAssistant";
 import { ConsultationForm } from "@/components/ConsultationForm";
@@ -115,7 +116,7 @@ type ResultsMap = Record<string, TrafficLight>;
 
 export default function CommandDashboard() {
   const [quickActionsOpen, setQuickActionsOpen] = useState(true);
-  const [sitePrepStates] = useLocalStorage<SitePrepItemState[]>("sitePrepStates", []);
+  const { itemStates: sitePrepStates } = useSitePrepProgress();
   const [trainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
   const [logs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
   const [customStaff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
