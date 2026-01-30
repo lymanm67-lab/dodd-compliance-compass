@@ -23,8 +23,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { IdeaPDFExport } from "@/components/IdeaPDFExport";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -314,7 +312,6 @@ Summary: ${idea.result?.summary || "N/A"}
   if (!user) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
         <main className="flex-grow py-16 px-4">
           <div className="container mx-auto max-w-2xl text-center">
             <Lightbulb className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
@@ -327,14 +324,12 @@ Summary: ${idea.result?.summary || "N/A"}
             </Button>
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-6xl">
@@ -769,8 +764,6 @@ Summary: ${idea.result?.summary || "N/A"}
           </DialogFooter>
         </DialogContent>
       </Dialog>
-
-      <Footer />
     </div>
   );
 }

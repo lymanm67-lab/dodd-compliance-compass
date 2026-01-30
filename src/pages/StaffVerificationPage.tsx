@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { supabase } from "@/integrations/supabase/client";
 import { Html5QrcodeScanner, Html5QrcodeScanType } from "html5-qrcode";
@@ -273,7 +271,6 @@ export default function StaffVerificationPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <PageSEOConfig page="certifications" />
-      <Header />
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-2xl">
@@ -563,8 +560,6 @@ export default function StaffVerificationPage() {
           )}
         </div>
       </main>
-      
-      <Footer />
     </div>
   );
 }
