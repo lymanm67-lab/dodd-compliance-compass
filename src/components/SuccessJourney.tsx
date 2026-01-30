@@ -185,7 +185,7 @@ export function SuccessJourney({
     {
       id: "game-plan",
       title: "Plan",
-      description: "Follow 30-Day Game Plan",
+      description: "Follow 90-Day Game Plan",
       icon: Calendar,
       href: "/game-plan",
       points: MILESTONE_POINTS["game-plan"],

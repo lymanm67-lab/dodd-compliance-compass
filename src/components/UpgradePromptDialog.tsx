@@ -48,7 +48,7 @@ const tierConfig: Record<FeatureTier, { color: string; bgColor: string; features
       "Compliance Calendar",
       "AI Idea Evaluator", 
       "Saved Ideas",
-      "30-Day Game Plan"
+      "90-Day Game Plan"
     ] 
   },
   professional: { 
