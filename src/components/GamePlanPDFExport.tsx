@@ -157,7 +157,7 @@ export function GamePlanPDFExport({ completedTasks, taskDetails, siteVisitDate }
       <!DOCTYPE html>
       <html>
       <head>
-        <title>30-Day Game Plan Progress Report</title>
+        <title>90-Day Game Plan Progress Report</title>
         <style>
           * { box-sizing: border-box; margin: 0; padding: 0; }
           body { 
@@ -324,7 +324,7 @@ export function GamePlanPDFExport({ completedTasks, taskDetails, siteVisitDate }
             </div>
           </div>
           <div class="header-right">
-            <h2>30-Day Game Plan Progress Report</h2>
+            <h2>90-Day Game Plan Progress Report</h2>
             <p>Generated: ${date}</p>
             ${siteVisitDate ? `<p>Site Visit: ${format(siteVisitDate, "MMMM d, yyyy")}</p>` : ""}
           </div>
@@ -371,7 +371,7 @@ export function GamePlanPDFExport({ completedTasks, taskDetails, siteVisitDate }
     `;
 
     openPrintableContent(content, {
-      title: "30-Day Game Plan Progress Report",
+      title: "90-Day Game Plan Progress Report",
       onError: (error) => {
         toast({
           title: "Export Failed",

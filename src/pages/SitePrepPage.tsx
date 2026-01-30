@@ -485,7 +485,7 @@ export default function SitePrepPage() {
                       All {stats.total} checklist items completed!
                     </p>
                     <p className="text-muted-foreground max-w-md">
-                      Your preparation is complete. Now it's time to focus on your mental readiness with the 30-Day Game Plan.
+                      Your preparation is complete. Now it's time to focus on your mental readiness with the 90-Day Game Plan.
                     </p>
                   </div>
                   
@@ -501,7 +501,7 @@ export default function SitePrepPage() {
                     <Button asChild size="lg" className="bg-primary hover:bg-primary/90 shadow-lg">
                       <Link to="/game-plan">
                         <CalendarDays className="h-5 w-5 mr-2" />
-                        Start 30-Day Game Plan
+                        Start 90-Day Game Plan
                         <ArrowRight className="h-5 w-5 ml-2" />
                       </Link>
                     </Button>
@@ -521,7 +521,7 @@ export default function SitePrepPage() {
                     <CalendarDays className="h-6 w-6 text-primary" />
                     <div>
                       <p className="font-semibold text-foreground">Ready to level up?</p>
-                      <p className="text-sm text-muted-foreground">Start your 30-Day Game Plan for mental & procedural prep</p>
+                      <p className="text-sm text-muted-foreground">Start your 90-Day Game Plan for mental & procedural prep</p>
                     </div>
                   </div>
                   <Button variant="outline" asChild>
@@ -894,7 +894,7 @@ export default function SitePrepPage() {
                       className="group p-4 rounded-lg bg-background border-2 border-primary hover:bg-primary/10 transition-all text-left"
                     >
                       <CalendarDays className="h-6 w-6 text-primary mb-2 group-hover:scale-110 transition-transform" />
-                      <p className="font-semibold text-foreground group-hover:text-primary transition-colors">Start 30-Day Game Plan</p>
+                      <p className="font-semibold text-foreground group-hover:text-primary transition-colors">Start 90-Day Game Plan</p>
                       <p className="text-xs text-muted-foreground mt-1">Mental & procedural prep for your visit</p>
                     </Link>
                     <Link 
