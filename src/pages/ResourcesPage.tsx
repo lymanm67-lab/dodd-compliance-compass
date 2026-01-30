@@ -7,8 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { SurveyResultsSection } from "@/components/SurveyResultsSection";
 import { DODDTrainingCalendar } from "@/components/DODDTrainingCalendar";
 import { TrainingCompletionTracker } from "@/components/TrainingCompletionTracker";
@@ -334,7 +332,6 @@ export default function ResourcesPage() {
         serviceType="Compliance Resources"
       />
       <FAQSchema faqs={resourceFaqs} />
-      <Header />
       
       <main className="flex-grow py-8 px-4">
         <div className="container mx-auto max-w-6xl">
@@ -977,8 +974,6 @@ export default function ResourcesPage() {
           </Card>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }
