@@ -99,7 +99,7 @@ export default function ComplianceCalendarPage() {
 
   // Mark calendar as visited for Quick Actions completion tracking
   useEffect(() => {
-    localStorage.setItem("calendarVisited", "true");
+    localStorage.setItem("calendarVisited", JSON.stringify(true));
   }, []);
 
   const handleDemoToggle = (enabled: boolean) => {

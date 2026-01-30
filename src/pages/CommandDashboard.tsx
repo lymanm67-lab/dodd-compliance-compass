@@ -228,7 +228,8 @@ export default function CommandDashboard() {
   }, [logs]);
 
   // Check if Compliance Calendar is "completed" (user has visited/configured it)
-  const calendarCompleted = localStorage.getItem("calendarVisited") === "true";
+  const [calendarVisited] = useLocalStorage<boolean>("calendarVisited", false);
+  const calendarCompleted = calendarVisited === true;
   
   const quickActions = [
     { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, gradient: "from-blue-500 to-indigo-600", shadow: "shadow-blue-500/30", completed: sitePrepStats.percentage === 100 },
