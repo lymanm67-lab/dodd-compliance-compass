@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -96,6 +96,11 @@ export default function ComplianceCalendarPage() {
     reminder_days: "7",
   });
   const [saving, setSaving] = useState(false);
+
+  // Mark calendar as visited for Quick Actions completion tracking
+  useEffect(() => {
+    localStorage.setItem("calendarVisited", "true");
+  }, []);
 
   const handleDemoToggle = (enabled: boolean) => {
     if (enabled) {
