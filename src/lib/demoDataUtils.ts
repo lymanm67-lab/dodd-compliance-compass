@@ -86,7 +86,6 @@ export const DEMO_ONLY_KEYS = [
   "training-matrix",
   "mindset-journal-entries",
   "staff-onboarding",
-  "gamePlanProgress",
   "agencyStartupProgress",
   "demo-settings",
   "demo-scenario",

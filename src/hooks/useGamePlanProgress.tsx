@@ -15,11 +15,29 @@ export function useGamePlanProgress() {
     if (saved) {
       try {
         const parsed = JSON.parse(saved) as GamePlanProgress;
-        return parsed.completedTasks || [];
+        const fromProgress = parsed.completedTasks || [];
+        if (fromProgress.length > 0) return fromProgress;
       } catch {
-        return [];
+        // fall through to attempt recovery
       }
     }
+
+    // Recovery path: if progress was cleared, rebuild from task details (completedAt timestamps).
+    // This prevents users losing progress if demo-data tools or cache tools removed gamePlanProgress.
+    try {
+      const rawDetails = localStorage.getItem("gamePlanTaskDetails");
+      if (rawDetails) {
+        const details = JSON.parse(rawDetails) as Array<{ taskId: string; completedAt: string | null }>;
+        const recovered = details
+          .filter((d) => !!d.completedAt)
+          .map((d) => d.taskId)
+          .filter(Boolean);
+        if (recovered.length > 0) return recovered;
+      }
+    } catch {
+      // ignore
+    }
+
     return [];
   });
   const [loading, setLoading] = useState(false);
