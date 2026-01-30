@@ -644,9 +644,6 @@ export function seedDemoData(): void {
   localStorage.setItem("staff-onboarding", JSON.stringify(demoStaffOnboarding));
   localStorage.setItem("compliance-logs", JSON.stringify(demoComplianceLogs));
   
-  // Game plan progress
-  localStorage.setItem("gamePlanProgress", JSON.stringify(demoGamePlanProgress));
-  
   // Agency startup progress
   localStorage.setItem("agencyStartupProgress", JSON.stringify(demoAgencyStartupProgress));
   
@@ -671,7 +668,6 @@ export function clearDemoData(): void {
     "training-matrix",
     "mindset-journal-entries",
     "staff-onboarding",
-    "gamePlanProgress",
     "agencyStartupProgress",
     "demo-settings",
     "demo-scenario",
