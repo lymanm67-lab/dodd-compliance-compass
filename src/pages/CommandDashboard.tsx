@@ -227,15 +227,18 @@ export default function CommandDashboard() {
       .slice(0, 3);
   }, [logs]);
 
+  // Check if Compliance Calendar is "completed" (user has visited/configured it)
+  const calendarCompleted = localStorage.getItem("calendarVisited") === "true";
+  
   const quickActions = [
-    { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, gradient: "from-blue-500 to-indigo-600", shadow: "shadow-blue-500/30" },
+    { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, gradient: "from-blue-500 to-indigo-600", shadow: "shadow-blue-500/30", completed: sitePrepStats.percentage === 100 },
     { href: "/training", label: "Training Matrix", icon: GraduationCap, gradient: "from-emerald-500 to-teal-600", shadow: "shadow-emerald-500/30" },
     { href: "/logs", label: "Add Log Entry", icon: FileText, gradient: "from-purple-500 to-violet-600", shadow: "shadow-purple-500/30" },
     { href: "/training-videos", label: "Training Video Library", icon: PlayCircle, gradient: "from-pink-500 to-rose-600", shadow: "shadow-pink-500/30" },
     { href: "/evaluate", label: "AI Idea Evaluator", icon: Lightbulb, gradient: "from-amber-400 to-orange-500", shadow: "shadow-amber-500/30" },
     { href: "/dodd-changes", label: "DODD Rule Changes", icon: Scale, gradient: "from-orange-500 to-red-600", shadow: "shadow-orange-500/30" },
     { href: "/onboarding", label: "Staff Onboarding", icon: Users, gradient: "from-teal-500 to-cyan-600", shadow: "shadow-teal-500/30" },
-    { href: "/calendar", label: "Compliance Calendar", icon: Calendar, gradient: "from-indigo-500 to-purple-600", shadow: "shadow-indigo-500/30" },
+    { href: "/calendar", label: "Compliance Calendar", icon: Calendar, gradient: "from-indigo-500 to-purple-600", shadow: "shadow-indigo-500/30", completed: calendarCompleted },
   ];
 
   // Risk assessment summary
@@ -424,9 +427,18 @@ export default function CommandDashboard() {
                 {quickActions.map((action, idx) => (
                   <Link key={action.href} to={action.href} data-demo={idx === 0 ? "quick-action" : undefined}>
                     <Card className={cn(
-                      "hover:scale-105 transition-all cursor-pointer h-full border-0 shadow-lg",
+                      "transition-all cursor-pointer h-full border-0 shadow-lg relative",
+                      action.completed 
+                        ? "opacity-60 grayscale hover:opacity-80 hover:grayscale-0" 
+                        : "hover:scale-105",
                       action.shadow
                     )}>
+                      {action.completed && (
+                        <Badge className="absolute -top-2 -right-2 bg-traffic-green text-white text-xs shadow-md z-10">
+                          <CheckCircle2 className="h-3 w-3 mr-1" />
+                          Done
+                        </Badge>
+                      )}
                       <CardContent className="p-4 flex flex-col items-center text-center">
                         <div className={cn(
                           "w-12 h-12 rounded-xl flex items-center justify-center mb-3 bg-gradient-to-br",
