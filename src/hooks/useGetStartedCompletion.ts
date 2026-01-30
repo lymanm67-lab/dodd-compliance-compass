@@ -16,7 +16,7 @@ export function useGetStartedCompletion() {
     async function checkCompletion() {
       if (!user) {
         // Check localStorage for anonymous users
-        const localResults = localStorage.getItem("snapshotResults");
+        const localResults = localStorage.getItem("complianceResults");
         setIsCompleted(!!localResults);
         setIsLoading(false);
         return;
