@@ -1086,6 +1086,24 @@ export type Database = {
         }
         Relationships: []
       }
+      game_plan_progress: {
+        Row: {
+          completed_tasks: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_tasks?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_tasks?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       iwill_commitments: {
         Row: {
           created_at: string
