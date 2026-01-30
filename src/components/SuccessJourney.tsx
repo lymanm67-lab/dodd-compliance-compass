@@ -143,12 +143,16 @@ export function SuccessJourney({
     return -1;
   }, [currentStep, location.pathname, journeySteps]);
 
+  // Find the next incomplete step
+  const nextStepIndex = journeySteps.findIndex(step => !step.checkComplete());
+
   if (variant === "compact") {
     return (
       <div className="flex items-center gap-2 overflow-x-auto pb-2">
         {journeySteps.map((step, index) => {
           const isComplete = step.checkComplete();
           const isActive = index === activeStepIndex;
+          const isNext = index === nextStepIndex;
           const Icon = step.icon;
           
           return (
@@ -160,16 +164,18 @@ export function SuccessJourney({
                 isActive
                   ? "bg-primary text-primary-foreground"
                   : isComplete
-                  ? "bg-traffic-green/20 text-traffic-green"
+                  ? "bg-muted/60 text-muted-foreground line-through"
+                  : isNext
+                  ? "bg-accent text-accent-foreground ring-2 ring-accent ring-offset-1"
                   : "bg-muted text-muted-foreground hover:bg-muted/80"
               )}
             >
               {isComplete ? (
-                <CheckCircle2 className="h-3 w-3" />
+                <CheckCircle2 className="h-3 w-3 text-traffic-green" />
               ) : (
                 <Icon className="h-3 w-3" />
               )}
-              {step.title}
+              {isComplete ? "Done" : step.title}
             </Link>
           );
         })}
@@ -200,10 +206,10 @@ export function SuccessJourney({
         <Progress value={progressPercent} className="h-2 mb-6" />
         
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          {journeySteps.map((step, index) => {
+        {journeySteps.map((step, index) => {
             const isComplete = step.checkComplete();
             const isActive = index === activeStepIndex;
-            const isNext = index === completedSteps && !isComplete;
+            const isNext = index === nextStepIndex;
             const Icon = step.icon;
             
             return (
@@ -212,12 +218,12 @@ export function SuccessJourney({
                 to={step.href}
                 className={cn(
                   "relative flex flex-col items-center text-center p-4 rounded-xl transition-all",
-                  isActive
+                  isActive && !isComplete
                     ? "bg-primary text-primary-foreground ring-2 ring-primary ring-offset-2"
                     : isComplete
-                    ? "bg-traffic-green/10 text-traffic-green border border-traffic-green/30"
+                    ? "bg-muted/40 text-muted-foreground opacity-60"
                     : isNext
-                    ? "bg-accent/10 text-accent border-2 border-accent/30 border-dashed"
+                    ? "bg-gradient-to-br from-accent/20 to-primary/20 text-foreground border-2 border-accent shadow-lg shadow-accent/20 ring-2 ring-accent/30"
                     : "bg-muted/50 text-muted-foreground hover:bg-muted"
                 )}
               >
@@ -225,33 +231,42 @@ export function SuccessJourney({
                 {index < journeySteps.length - 1 && (
                   <div className={cn(
                     "hidden lg:block absolute top-1/2 -right-2 w-4 h-0.5",
-                    isComplete ? "bg-traffic-green" : "bg-border"
+                    isComplete ? "bg-muted-foreground/30" : "bg-border"
                   )} />
                 )}
                 
                 <div className={cn(
                   "w-10 h-10 rounded-full flex items-center justify-center mb-2",
-                  isActive
+                  isActive && !isComplete
                     ? "bg-primary-foreground/20"
                     : isComplete
                     ? "bg-traffic-green/20"
                     : isNext
-                    ? "bg-accent/20"
+                    ? "bg-accent/30"
                     : "bg-background"
                 )}>
                   {isComplete ? (
-                    <CheckCircle2 className="h-5 w-5" />
+                    <CheckCircle2 className="h-5 w-5 text-traffic-green" />
                   ) : (
                     <Icon className="h-5 w-5" />
                   )}
                 </div>
                 
-                <span className="font-semibold text-sm">{step.title}</span>
+                <span className={cn(
+                  "font-semibold text-sm",
+                  isComplete && "line-through"
+                )}>{step.title}</span>
                 <span className="text-xs opacity-80 line-clamp-2">{step.description}</span>
                 
+                {isComplete && (
+                  <Badge variant="outline" className="absolute -top-2 -right-2 bg-muted text-muted-foreground text-xs border-muted-foreground/30">
+                    Done
+                  </Badge>
+                )}
+                
                 {isNext && (
-                  <Badge className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-xs">
-                    Next
+                  <Badge className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-xs animate-pulse">
+                    Next Step
                   </Badge>
                 )}
               </Link>
