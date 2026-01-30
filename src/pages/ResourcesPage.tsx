@@ -333,122 +333,144 @@ export default function ResourcesPage() {
       />
       <FAQSchema faqs={resourceFaqs} />
       
-      <main className="flex-grow py-8 px-4">
-        <div className="container mx-auto max-w-6xl">
-          {/* Header */}
-          <div className="mb-10 text-center">
-            <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Ohio DODD Compliance Resources
-            </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
-              Comprehensive resources for Ohio DODD provider compliance including OAC rules, 
-              training requirements, and official guidance.
-            </p>
-            <div className="flex items-center justify-center gap-4 flex-wrap">
-              <Button
-                onClick={handleSyncContent}
-                disabled={syncing}
-                variant="outline"
-                className="gap-2"
-              >
-                {syncing ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <RefreshCw className="h-4 w-4" />
+      <main className="flex-grow">
+        {/* Hero Header with Gradient */}
+        <div className="relative overflow-hidden bg-gradient-to-br from-primary/20 via-accent/10 to-emerald-500/10 border-b border-border">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+          <div className="container mx-auto max-w-6xl px-4 py-12 relative">
+            <div className="text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
+                <BookOpen className="h-4 w-4 text-primary" />
+                <span className="text-sm font-medium text-primary">Official Compliance Library</span>
+              </div>
+              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
+                Ohio DODD Compliance Resources
+              </h1>
+              <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
+                Comprehensive resources for Ohio DODD provider compliance including OAC rules, 
+                training requirements, and official guidance.
+              </p>
+              <div className="flex items-center justify-center gap-4 flex-wrap">
+                <Button
+                  onClick={handleSyncContent}
+                  disabled={syncing}
+                  className="gap-2 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70"
+                >
+                  {syncing ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <RefreshCw className="h-4 w-4" />
+                  )}
+                  Sync Latest from DODD
+                </Button>
+                {lastSync && (
+                  <Badge variant="secondary" className="gap-1 bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
+                    <Clock className="h-3 w-3" />
+                    Last synced: {new Date(lastSync).toLocaleDateString()}
+                  </Badge>
                 )}
-                Sync Latest from DODD
-              </Button>
-              {lastSync && (
-                <Badge variant="secondary" className="gap-1">
-                  <Clock className="h-3 w-3" />
-                  Last synced: {new Date(lastSync).toLocaleDateString()}
-                </Badge>
-              )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="container mx-auto max-w-6xl px-4 py-8">
+
+          {/* Quick Links - Colorful Grid */}
+          <div className="mb-8">
+            <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
+              <ExternalLink className="h-5 w-5 text-primary" />
+              Quick Links to Official Resources
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              {quickLinks.map((link, idx) => {
+                const Icon = link.icon;
+                const colors = [
+                  { bg: "from-blue-500/20 to-blue-600/10", border: "border-blue-500/30", icon: "bg-blue-500/20 text-blue-400" },
+                  { bg: "from-emerald-500/20 to-emerald-600/10", border: "border-emerald-500/30", icon: "bg-emerald-500/20 text-emerald-400" },
+                  { bg: "from-purple-500/20 to-purple-600/10", border: "border-purple-500/30", icon: "bg-purple-500/20 text-purple-400" },
+                  { bg: "from-amber-500/20 to-amber-600/10", border: "border-amber-500/30", icon: "bg-amber-500/20 text-amber-400" },
+                  { bg: "from-rose-500/20 to-rose-600/10", border: "border-rose-500/30", icon: "bg-rose-500/20 text-rose-400" },
+                  { bg: "from-cyan-500/20 to-cyan-600/10", border: "border-cyan-500/30", icon: "bg-cyan-500/20 text-cyan-400" },
+                ];
+                const color = colors[idx % colors.length];
+                return (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex items-center gap-3 p-4 rounded-xl border ${color.border} bg-gradient-to-br ${color.bg} hover:scale-[1.02] transition-all duration-200 group`}
+                  >
+                    <div className={`w-10 h-10 rounded-lg ${color.icon} flex items-center justify-center`}>
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <span className="text-sm font-medium text-foreground block truncate">
+                        {link.title}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        Official Resource
+                      </span>
+                    </div>
+                    <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <ExternalLink className="h-5 w-5 text-primary" />
-                Quick Links to Official Resources
-              </CardTitle>
-              <CardDescription>
-                Direct access to Ohio DODD official websites and portals
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                {quickLinks.map((link) => {
-                  const Icon = link.icon;
-                  return (
-                    <a
-                      key={link.url}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 p-4 rounded-lg border border-border hover:bg-accent/10 hover:border-accent/30 transition-colors group"
-                    >
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <Icon className="h-5 w-5 text-primary" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <span className="text-sm font-medium text-foreground block truncate">
-                          {link.title}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          Official Resource
-                        </span>
-                      </div>
-                      <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                  );
-                })}
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Main Content Tabs */}
           <Tabs defaultValue="county-boards" className="mb-10">
-            <TabsList className="grid w-full grid-cols-6">
-            <TabsTrigger value="county-boards" className="gap-2">
-              <Building2 className="h-4 w-4" />
-              <span className="hidden sm:inline">County Boards</span>
-            </TabsTrigger>
-            <TabsTrigger value="parents" className="gap-2">
-              <HandHeart className="h-4 w-4" />
-              <span className="hidden sm:inline">Parents</span>
-            </TabsTrigger>
-            <TabsTrigger value="programs" className="gap-2">
-              <BarChart3 className="h-4 w-4" />
-              <span className="hidden sm:inline">Programs</span>
-            </TabsTrigger>
-            <TabsTrigger value="rules" className="gap-2">
-              <Scale className="h-4 w-4" />
-              <span className="hidden sm:inline">OAC Rules</span>
-            </TabsTrigger>
-            <TabsTrigger value="training" className="gap-2">
-              <GraduationCap className="h-4 w-4" />
-              <span className="hidden sm:inline">Training</span>
-            </TabsTrigger>
-            <TabsTrigger value="checklists" className="gap-2">
-              <ClipboardList className="h-4 w-4" />
-              <span className="hidden sm:inline">Checklists</span>
-            </TabsTrigger>
-          </TabsList>
+            <TabsList className="grid w-full grid-cols-6 bg-muted/50 p-1">
+              <TabsTrigger value="county-boards" className="gap-2 data-[state=active]:bg-blue-500/20 data-[state=active]:text-blue-400">
+                <Building2 className="h-4 w-4" />
+                <span className="hidden sm:inline">County Boards</span>
+              </TabsTrigger>
+              <TabsTrigger value="parents" className="gap-2 data-[state=active]:bg-rose-500/20 data-[state=active]:text-rose-400">
+                <HandHeart className="h-4 w-4" />
+                <span className="hidden sm:inline">Parents</span>
+              </TabsTrigger>
+              <TabsTrigger value="programs" className="gap-2 data-[state=active]:bg-emerald-500/20 data-[state=active]:text-emerald-400">
+                <BarChart3 className="h-4 w-4" />
+                <span className="hidden sm:inline">Programs</span>
+              </TabsTrigger>
+              <TabsTrigger value="rules" className="gap-2 data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-400">
+                <Scale className="h-4 w-4" />
+                <span className="hidden sm:inline">OAC Rules</span>
+              </TabsTrigger>
+              <TabsTrigger value="training" className="gap-2 data-[state=active]:bg-purple-500/20 data-[state=active]:text-purple-400">
+                <GraduationCap className="h-4 w-4" />
+                <span className="hidden sm:inline">Training</span>
+              </TabsTrigger>
+              <TabsTrigger value="checklists" className="gap-2 data-[state=active]:bg-cyan-500/20 data-[state=active]:text-cyan-400">
+                <ClipboardList className="h-4 w-4" />
+                <span className="hidden sm:inline">Checklists</span>
+              </TabsTrigger>
+            </TabsList>
 
           {/* County Boards Directory Tab */}
           <TabsContent value="county-boards" className="mt-6">
+            <Card className="mb-6 border-blue-500/30 bg-gradient-to-br from-blue-500/10 to-blue-600/5">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-blue-400">
+                  <Building2 className="h-5 w-5" />
+                  County Boards Directory
+                </CardTitle>
+                <CardDescription>
+                  Find contact information and resources for your local County Board of Developmental Disabilities.
+                </CardDescription>
+              </CardHeader>
+            </Card>
             <CountyBoardsDirectory />
           </TabsContent>
 
           {/* Parents As Caregivers Tab */}
           <TabsContent value="parents" className="mt-6">
-            <Card className="mb-6 border-accent/30 bg-accent/5">
+            <Card className="mb-6 border-rose-500/30 bg-gradient-to-br from-rose-500/10 to-rose-600/5">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <HandHeart className="h-5 w-5 text-accent" />
+                <CardTitle className="flex items-center gap-2 text-rose-400">
+                  <HandHeart className="h-5 w-5" />
                   Parents As Caregivers Resources
                 </CardTitle>
                 <CardDescription>
@@ -461,11 +483,11 @@ export default function ResourcesPage() {
               {parentsAsCaregiverResources.map((resource, idx) => {
                 const Icon = resource.icon;
                 return (
-                  <Card key={idx} className="hover:border-primary/30 transition-colors">
+                  <Card key={idx} className="hover:border-rose-500/30 transition-all hover:shadow-lg hover:shadow-rose-500/5">
                     <CardHeader className="pb-2">
                       <div className="flex items-start gap-3">
-                        <div className="p-2 rounded-lg bg-primary/10">
-                          <Icon className="h-5 w-5 text-primary" />
+                        <div className="p-2 rounded-lg bg-rose-500/10">
+                          <Icon className="h-5 w-5 text-rose-400" />
                         </div>
                         <div className="flex-1">
                           <CardTitle className="text-lg">{resource.title}</CardTitle>
@@ -491,10 +513,10 @@ export default function ResourcesPage() {
 
           {/* Programs and Initiatives Tab */}
           <TabsContent value="programs" className="mt-6">
-            <Card className="mb-6 border-primary/30 bg-primary/5">
+            <Card className="mb-6 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-emerald-600/5">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5 text-primary" />
+                <CardTitle className="flex items-center gap-2 text-emerald-400">
+                  <BarChart3 className="h-5 w-5" />
                   DODD Programs & Initiatives
                 </CardTitle>
                 <CardDescription>
@@ -508,11 +530,11 @@ export default function ResourcesPage() {
               {programsAndInitiatives.map((program, idx) => {
                 const Icon = program.icon;
                 return (
-                  <Card key={idx} className="hover:border-primary/30 transition-colors">
+                  <Card key={idx} className="hover:border-emerald-500/30 transition-all hover:shadow-lg hover:shadow-emerald-500/5">
                     <CardHeader className="pb-2">
                       <div className="flex items-start gap-3">
-                        <div className="p-2 rounded-lg bg-primary/10">
-                          <Icon className="h-5 w-5 text-primary" />
+                        <div className="p-2 rounded-lg bg-emerald-500/10">
+                          <Icon className="h-5 w-5 text-emerald-400" />
                         </div>
                         <div className="flex-1">
                           <CardTitle className="text-lg">{program.title}</CardTitle>
@@ -525,13 +547,13 @@ export default function ResourcesPage() {
                       {program.examples && program.examples.length > 0 && (
                         <div className="mb-4">
                           <h4 className="text-sm font-medium mb-2 flex items-center gap-1">
-                            <CheckCircle2 className="h-3 w-3 text-primary" />
+                            <CheckCircle2 className="h-3 w-3 text-emerald-400" />
                             Examples & Scenarios:
                           </h4>
                           <ul className="space-y-1">
                             {program.examples.map((example, exIdx) => (
                               <li key={exIdx} className="text-xs text-muted-foreground flex items-start gap-2">
-                                <span className="text-primary">•</span>
+                                <span className="text-emerald-400">•</span>
                                 {example}
                               </li>
                             ))}
@@ -554,7 +576,7 @@ export default function ResourcesPage() {
             </div>
             
             {/* CTA to main programs page */}
-            <Card className="mt-6 border-accent/30 bg-accent/5">
+            <Card className="mt-6 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-emerald-600/5">
               <CardContent className="py-6">
                 <div className="flex items-center justify-between flex-wrap gap-4">
                   <div>
@@ -579,14 +601,25 @@ export default function ResourcesPage() {
 
             {/* OAC Rules Tab */}
             <TabsContent value="rules" className="mt-6">
+              <Card className="mb-6 border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-amber-600/5">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-amber-400">
+                    <Scale className="h-5 w-5" />
+                    Ohio Administrative Code (OAC) Rules
+                  </CardTitle>
+                  <CardDescription>
+                    Key regulatory requirements for DODD provider compliance. Click each rule to view key requirements.
+                  </CardDescription>
+                </CardHeader>
+              </Card>
               <div className="space-y-4">
                 <Accordion type="single" collapsible className="space-y-4">
                   {oacRules.map((rule) => (
-                    <AccordionItem key={rule.id} value={rule.id} className="border rounded-lg px-4">
+                    <AccordionItem key={rule.id} value={rule.id} className="border border-amber-500/20 rounded-lg px-4 hover:border-amber-500/40 transition-colors">
                       <AccordionTrigger className="hover:no-underline py-4">
                         <div className="flex items-start gap-4 text-left">
-                          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                            <FileText className="h-5 w-5 text-primary" />
+                          <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                            <FileText className="h-5 w-5 text-amber-400" />
                           </div>
                           <div>
                             <h3 className="font-semibold text-foreground">{rule.title}</h3>
@@ -622,6 +655,18 @@ export default function ResourcesPage() {
             </TabsContent>
 
             <TabsContent value="training" className="mt-6">
+              <Card className="mb-6 border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-purple-600/5">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-purple-400">
+                    <GraduationCap className="h-5 w-5" />
+                    Training & Professional Development
+                  </CardTitle>
+                  <CardDescription>
+                    Required trainings, certifications, and professional development resources for Ohio DODD providers.
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+              
               {/* Training Completion Tracker */}
               <div className="mb-6">
                 <TrainingCompletionTracker />
@@ -633,10 +678,10 @@ export default function ResourcesPage() {
               </div>
 
               {/* Empathy Training Highlight */}
-              <Card className="mb-6 border-accent/30 bg-accent/5">
+              <Card className="mb-6 border-pink-500/30 bg-gradient-to-br from-pink-500/10 to-pink-600/5">
                 <CardHeader className="pb-2">
-                  <CardTitle className="flex items-center gap-2 text-accent-foreground">
-                    <Heart className="h-5 w-5 text-accent" />
+                  <CardTitle className="flex items-center gap-2 text-pink-400">
+                    <Heart className="h-5 w-5" />
                     DODD Empathy Initiative
                   </CardTitle>
                   <CardDescription>
@@ -659,11 +704,11 @@ export default function ResourcesPage() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 {trainingResources.map((resource, idx) => (
-                  <Card key={idx} className="hover:border-primary/30 transition-colors">
+                  <Card key={idx} className="hover:border-purple-500/30 transition-all hover:shadow-lg hover:shadow-purple-500/5">
                     <CardHeader className="pb-2">
                       <div className="flex items-start justify-between">
                         <CardTitle className="text-lg">{resource.title}</CardTitle>
-                        <Badge variant="secondary">{resource.type}</Badge>
+                        <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20">{resource.type}</Badge>
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -680,11 +725,11 @@ export default function ResourcesPage() {
               </div>
 
               {/* Training Matrix CTA */}
-              <Card className="mt-6 border-primary/30 bg-primary/5">
+              <Card className="mt-6 border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-purple-600/5">
                 <CardContent className="py-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <Shield className="h-6 w-6 text-primary" />
+                    <div className="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                      <Shield className="h-6 w-6 text-purple-400" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-2">
@@ -705,11 +750,11 @@ export default function ResourcesPage() {
                 </CardContent>
               </Card>
 
-              <Card className="mt-6 border-accent/30 bg-accent/5">
+              <Card className="mt-6 border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-purple-600/5">
                 <CardContent className="py-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center flex-shrink-0">
-                      <GraduationCap className="h-6 w-6 text-accent" />
+                    <div className="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                      <GraduationCap className="h-6 w-6 text-purple-400" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-2">
@@ -731,10 +776,10 @@ export default function ResourcesPage() {
               </Card>
 
               {/* Compliance Video Playlist */}
-              <Card className="mt-6">
+              <Card className="mt-6 border-purple-500/20">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <GraduationCap className="h-5 w-5 text-primary" />
+                  <CardTitle className="flex items-center gap-2 text-purple-400">
+                    <GraduationCap className="h-5 w-5" />
                     DODD Compliance Training Playlist
                   </CardTitle>
                   <CardDescription>
@@ -776,11 +821,23 @@ export default function ResourcesPage() {
 
             {/* Checklists Tab */}
             <TabsContent value="checklists" className="mt-6">
+              <Card className="mb-6 border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 to-cyan-600/5">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-cyan-400">
+                    <ClipboardList className="h-5 w-5" />
+                    Compliance Checklists & Tools
+                  </CardTitle>
+                  <CardDescription>
+                    Ready-to-use checklists for survey prep, audits, and ongoing compliance monitoring.
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+              
               <div className="grid md:grid-cols-2 gap-6">
-                <Card>
+                <Card className="border-cyan-500/20 hover:border-cyan-500/40 transition-colors">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Shield className="h-5 w-5 text-primary" />
+                    <CardTitle className="flex items-center gap-2 text-cyan-400">
+                      <Shield className="h-5 w-5" />
                       Survey Preparation Checklist
                     </CardTitle>
                     <CardDescription>
@@ -799,7 +856,7 @@ export default function ResourcesPage() {
                         "Service documentation complete and billable"
                       ].map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-sm">
-                          <CheckCircle2 className="h-4 w-4 text-muted-foreground mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-cyan-400 mt-0.5" />
                           <span className="text-muted-foreground">{item}</span>
                         </li>
                       ))}
@@ -813,10 +870,10 @@ export default function ResourcesPage() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-red-500/20 hover:border-red-500/40 transition-colors">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <AlertCircle className="h-5 w-5 text-primary" />
+                    <CardTitle className="flex items-center gap-2 text-red-400">
+                      <AlertCircle className="h-5 w-5" />
                       Common Citation Areas
                     </CardTitle>
                     <CardDescription>
@@ -835,7 +892,7 @@ export default function ResourcesPage() {
                         "Supervision documentation frequency"
                       ].map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-sm">
-                          <AlertCircle className="h-4 w-4 text-destructive/60 mt-0.5" />
+                          <AlertCircle className="h-4 w-4 text-red-400/70 mt-0.5" />
                           <span className="text-muted-foreground">{item}</span>
                         </li>
                       ))}
