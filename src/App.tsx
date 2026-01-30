@@ -1,4 +1,4 @@
-// App router v1.1.2 - cache bust for changelog 404 fix
+// App router v1.1.3 - auto cache invalidation on login/idle
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +15,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
+import { useCacheManager } from "@/hooks/useCacheManager";
 import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
@@ -161,9 +162,12 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   return <AppLayout>{children}</AppLayout>;
 }
 
-// Animated routes wrapper component
+// Animated routes wrapper component with idle detection
 function AnimatedRoutes() {
   const location = useLocation();
+  
+  // Enable idle refresh - will auto-refresh after 5 minutes of inactivity
+  useCacheManager({ enableIdleRefresh: true });
   
   return (
     <ConditionalLayout>
