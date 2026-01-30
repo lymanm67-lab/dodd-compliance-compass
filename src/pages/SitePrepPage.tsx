@@ -202,9 +202,23 @@ export default function SitePrepPage() {
   const isAllComplete = stats.percentage === 100;
   const prevCompleteRef = useRef(false);
 
-  // Trigger confetti when all items are completed
+  // Set completion flag on mount if already complete (for previously completed users)
+  useEffect(() => {
+    if (isAllComplete && !loading) {
+      localStorage.setItem("sitePrepComplete", "true");
+      window.dispatchEvent(new CustomEvent("sitePrepCompleted"));
+    }
+  }, [isAllComplete, loading]);
+
+  // Trigger confetti and dispatch completion event when all items are completed
   useEffect(() => {
     if (isAllComplete && !prevCompleteRef.current && !loading) {
+      // Set completion flag for SuccessJourney (especially for logged-in users with DB storage)
+      localStorage.setItem("sitePrepComplete", "true");
+      
+      // Dispatch completion event for SuccessJourney to detect
+      window.dispatchEvent(new CustomEvent("sitePrepCompleted"));
+      
       const duration = 3000;
       const end = Date.now() + duration;
 
