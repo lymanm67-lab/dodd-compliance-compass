@@ -1,4 +1,4 @@
-// App router v1.1.3 - auto cache invalidation on login/idle
+// App router v1.1.4 - cache bust fix 404
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
