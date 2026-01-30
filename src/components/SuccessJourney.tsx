@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState, useEffect, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -22,7 +22,6 @@ interface JourneyStep {
   description: string;
   icon: React.ElementType;
   href: string;
-  checkComplete: () => boolean;
 }
 
 interface SuccessJourneyProps {
@@ -31,12 +30,70 @@ interface SuccessJourneyProps {
   currentStep?: string;
 }
 
+// Helper functions to check completion status
+const checkSnapshotComplete = () => !!localStorage.getItem("complianceResults");
+
+const checkSitePrepComplete = () => {
+  const states = localStorage.getItem("sitePrepStates");
+  if (!states) return false;
+  try {
+    const parsed = JSON.parse(states);
+    const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
+    return completed >= 20;
+  } catch {
+    return false;
+  }
+};
+
+const checkGamePlanComplete = () => {
+  const progress = localStorage.getItem("gamePlanProgress");
+  if (!progress) return false;
+  try {
+    const parsed = JSON.parse(progress);
+    return (parsed.completedTasks?.length || 0) >= 20;
+  } catch {
+    return false;
+  }
+};
+
+const checkTrainingComplete = () => {
+  const statuses = localStorage.getItem("trainingStatuses");
+  if (!statuses) return false;
+  try {
+    const parsed = JSON.parse(statuses);
+    return parsed.length >= 5;
+  } catch {
+    return false;
+  }
+};
+
 export function SuccessJourney({ 
   variant = "full", 
   showTitle = true,
   currentStep 
 }: SuccessJourneyProps) {
   const location = useLocation();
+  const [refreshKey, setRefreshKey] = useState(0);
+  
+  // Force refresh on mount and when storage changes
+  useEffect(() => {
+    const handleStorageChange = () => setRefreshKey(k => k + 1);
+    
+    // Listen for storage events (cross-tab)
+    window.addEventListener("storage", handleStorageChange);
+    
+    // Also refresh on focus (same-tab localStorage changes)
+    const handleFocus = () => setRefreshKey(k => k + 1);
+    window.addEventListener("focus", handleFocus);
+    
+    // Refresh on route change
+    setRefreshKey(k => k + 1);
+    
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("focus", handleFocus);
+    };
+  }, [location.pathname]);
   
   const journeySteps: JourneyStep[] = useMemo(() => [
     {
@@ -45,10 +102,6 @@ export function SuccessJourney({
       description: "Take Compliance Snapshot",
       icon: Camera,
       href: "/snapshot",
-      checkComplete: () => {
-        const results = localStorage.getItem("complianceResults");
-        return !!results;
-      },
     },
     {
       id: "site-prep",
@@ -56,17 +109,6 @@ export function SuccessJourney({
       description: "Complete Site Prep Checklist",
       icon: ClipboardCheck,
       href: "/site-prep",
-      checkComplete: () => {
-        const states = localStorage.getItem("sitePrepStates");
-        if (!states) return false;
-        try {
-          const parsed = JSON.parse(states);
-          const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
-          return completed >= 20; // Consider "complete" at 50%+ of typical items
-        } catch {
-          return false;
-        }
-      },
     },
     {
       id: "game-plan",
@@ -74,16 +116,6 @@ export function SuccessJourney({
       description: "Follow 30-Day Game Plan",
       icon: Calendar,
       href: "/game-plan",
-      checkComplete: () => {
-        const progress = localStorage.getItem("gamePlanProgress");
-        if (!progress) return false;
-        try {
-          const parsed = JSON.parse(progress);
-          return (parsed.completedTasks?.length || 0) >= 20;
-        } catch {
-          return false;
-        }
-      },
     },
     {
       id: "training",
@@ -91,16 +123,6 @@ export function SuccessJourney({
       description: "Complete Staff Training",
       icon: GraduationCap,
       href: "/training",
-      checkComplete: () => {
-        const statuses = localStorage.getItem("trainingStatuses");
-        if (!statuses) return false;
-        try {
-          const parsed = JSON.parse(statuses);
-          return parsed.length >= 5;
-        } catch {
-          return false;
-        }
-      },
     },
     {
       id: "certifications",
@@ -108,10 +130,6 @@ export function SuccessJourney({
       description: "Track Certifications",
       icon: Award,
       href: "/certifications",
-      checkComplete: () => {
-        // Check if user has tracked any certifications
-        return false; // This would need DB check for accurate status
-      },
     },
     {
       id: "success",
@@ -119,14 +137,28 @@ export function SuccessJourney({
       description: "Audit-Ready Status",
       icon: Trophy,
       href: "/analytics",
-      checkComplete: () => {
-        // All previous steps complete
-        return false;
-      },
     },
   ], []);
 
-  const completedSteps = journeySteps.filter(step => step.checkComplete()).length;
+  // Check completion status with refreshKey dependency to force re-evaluation
+  const completionStatus = useMemo(() => {
+    // refreshKey forces this to re-evaluate
+    void refreshKey;
+    return {
+      snapshot: checkSnapshotComplete(),
+      "site-prep": checkSitePrepComplete(),
+      "game-plan": checkGamePlanComplete(),
+      training: checkTrainingComplete(),
+      certifications: false,
+      success: false,
+    };
+  }, [refreshKey]);
+
+  const isComplete = useCallback((stepId: string) => {
+    return completionStatus[stepId as keyof typeof completionStatus] ?? false;
+  }, [completionStatus]);
+
+  const completedSteps = journeySteps.filter(step => isComplete(step.id)).length;
   const progressPercent = Math.round((completedSteps / journeySteps.length) * 100);
   
   const activeStepIndex = useMemo(() => {
@@ -144,13 +176,13 @@ export function SuccessJourney({
   }, [currentStep, location.pathname, journeySteps]);
 
   // Find the next incomplete step
-  const nextStepIndex = journeySteps.findIndex(step => !step.checkComplete());
+  const nextStepIndex = journeySteps.findIndex(step => !isComplete(step.id));
 
   if (variant === "compact") {
     return (
       <div className="flex items-center gap-2 overflow-x-auto pb-2">
         {journeySteps.map((step, index) => {
-          const isComplete = step.checkComplete();
+          const stepComplete = isComplete(step.id);
           const isActive = index === activeStepIndex;
           const isNext = index === nextStepIndex;
           const Icon = step.icon;
@@ -163,19 +195,19 @@ export function SuccessJourney({
                 "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap",
                 isActive
                   ? "bg-primary text-primary-foreground"
-                  : isComplete
+                  : stepComplete
                   ? "bg-muted/60 text-muted-foreground line-through"
                   : isNext
                   ? "bg-accent text-accent-foreground ring-2 ring-accent ring-offset-1"
                   : "bg-muted text-muted-foreground hover:bg-muted/80"
               )}
             >
-              {isComplete ? (
+              {stepComplete ? (
                 <CheckCircle2 className="h-3 w-3 text-traffic-green" />
               ) : (
                 <Icon className="h-3 w-3" />
               )}
-              {isComplete ? "Done" : step.title}
+              {stepComplete ? "Done" : step.title}
             </Link>
           );
         })}
@@ -207,7 +239,7 @@ export function SuccessJourney({
         
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {journeySteps.map((step, index) => {
-            const isComplete = step.checkComplete();
+            const stepComplete = isComplete(step.id);
             const isActive = index === activeStepIndex;
             const isNext = index === nextStepIndex;
             const Icon = step.icon;
@@ -218,9 +250,9 @@ export function SuccessJourney({
                 to={step.href}
                 className={cn(
                   "relative flex flex-col items-center text-center p-4 rounded-xl transition-all",
-                  isActive && !isComplete
+                  isActive && !stepComplete
                     ? "bg-primary text-primary-foreground ring-2 ring-primary ring-offset-2"
-                    : isComplete
+                    : stepComplete
                     ? "bg-muted/40 text-muted-foreground opacity-60"
                     : isNext
                     ? "bg-gradient-to-br from-accent/20 to-primary/20 text-foreground border-2 border-accent shadow-lg shadow-accent/20 ring-2 ring-accent/30"
@@ -231,21 +263,21 @@ export function SuccessJourney({
                 {index < journeySteps.length - 1 && (
                   <div className={cn(
                     "hidden lg:block absolute top-1/2 -right-2 w-4 h-0.5",
-                    isComplete ? "bg-muted-foreground/30" : "bg-border"
+                    stepComplete ? "bg-muted-foreground/30" : "bg-border"
                   )} />
                 )}
                 
                 <div className={cn(
                   "w-10 h-10 rounded-full flex items-center justify-center mb-2",
-                  isActive && !isComplete
+                  isActive && !stepComplete
                     ? "bg-primary-foreground/20"
-                    : isComplete
+                    : stepComplete
                     ? "bg-traffic-green/20"
                     : isNext
                     ? "bg-accent/30"
                     : "bg-background"
                 )}>
-                  {isComplete ? (
+                  {stepComplete ? (
                     <CheckCircle2 className="h-5 w-5 text-traffic-green" />
                   ) : (
                     <Icon className="h-5 w-5" />
@@ -254,11 +286,11 @@ export function SuccessJourney({
                 
                 <span className={cn(
                   "font-semibold text-sm",
-                  isComplete && "line-through"
+                  stepComplete && "line-through"
                 )}>{step.title}</span>
                 <span className="text-xs opacity-80 line-clamp-2">{step.description}</span>
                 
-                {isComplete && (
+                {stepComplete && (
                   <Badge variant="outline" className="absolute -top-2 -right-2 bg-muted text-muted-foreground text-xs border-muted-foreground/30">
                     Done
                   </Badge>
