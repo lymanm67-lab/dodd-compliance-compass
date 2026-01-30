@@ -1,0 +1,188 @@
+import { useState, useEffect, useCallback } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+
+export interface JourneyCompletionStatus {
+  snapshot: boolean;
+  "site-prep": boolean;
+  "game-plan": boolean;
+  training: boolean;
+  certifications: boolean;
+  success: boolean;
+}
+
+// Helper functions to check localStorage completion status
+const checkLocalSnapshotComplete = () => !!localStorage.getItem("complianceResults");
+
+const checkLocalSitePrepComplete = () => {
+  if (localStorage.getItem("sitePrepComplete") === "true") return true;
+  
+  const states = localStorage.getItem("sitePrepStates");
+  if (states) {
+    try {
+      const parsed = JSON.parse(states);
+      const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
+      const total = parsed.length || 1;
+      if (completed >= 15 || (completed / total) >= 0.8) return true;
+    } catch {
+      // Continue
+    }
+  }
+  
+  const legacyStates = localStorage.getItem("fdc_sitePrep");
+  if (legacyStates) {
+    try {
+      const parsed = JSON.parse(legacyStates);
+      const completed = parsed.filter((s: { status: string }) => s.status === "done").length;
+      const total = parsed.length || 1;
+      if (completed >= 15 || (completed / total) >= 0.8) return true;
+    } catch {
+      // Continue
+    }
+  }
+  
+  return false;
+};
+
+const checkLocalGamePlanComplete = () => {
+  if (localStorage.getItem("gamePlanComplete") === "true") return true;
+  
+  const progress = localStorage.getItem("gamePlanProgress");
+  if (!progress) return false;
+  try {
+    const parsed = JSON.parse(progress);
+    const completed = parsed.completedTasks?.length || 0;
+    const total = parsed.totalTasks || 24;
+    return completed >= 15 || (completed / total) >= 0.8;
+  } catch {
+    return false;
+  }
+};
+
+const checkLocalTrainingComplete = () => {
+  const statuses = localStorage.getItem("trainingStatuses");
+  if (!statuses) return false;
+  try {
+    const parsed = JSON.parse(statuses);
+    return parsed.length >= 5;
+  } catch {
+    return false;
+  }
+};
+
+export function useJourneyCompletion() {
+  const { user } = useAuth();
+  const [completionStatus, setCompletionStatus] = useState<JourneyCompletionStatus>({
+    snapshot: false,
+    "site-prep": false,
+    "game-plan": false,
+    training: false,
+    certifications: false,
+    success: false,
+  });
+  const [isLoading, setIsLoading] = useState(true);
+
+  const checkCompletion = useCallback(async () => {
+    // Start with localStorage checks (works for both logged-in and anonymous users)
+    let snapshot = checkLocalSnapshotComplete();
+    let sitePrepComplete = checkLocalSitePrepComplete();
+    let gamePlanComplete = checkLocalGamePlanComplete();
+    let trainingComplete = checkLocalTrainingComplete();
+
+    // For logged-in users, also check the database
+    if (user) {
+      try {
+        // Check snapshot in database
+        const { data: snapshotData } = await supabase
+          .from("snapshot_results")
+          .select("id")
+          .eq("user_id", user.id)
+          .limit(1);
+        
+        if (snapshotData && snapshotData.length > 0) {
+          snapshot = true;
+          // Also set localStorage flag for faster future checks
+          localStorage.setItem("complianceResults", "db-synced");
+        }
+
+        // Check site prep in database
+        const { data: sitePrepData } = await supabase
+          .from("site_prep_progress")
+          .select("status")
+          .eq("user_id", user.id);
+        
+        if (sitePrepData && sitePrepData.length > 0) {
+          const completed = sitePrepData.filter(s => s.status === "done").length;
+          const total = sitePrepData.length || 1;
+          if (completed >= 15 || (completed / total) >= 0.8) {
+            sitePrepComplete = true;
+            localStorage.setItem("sitePrepComplete", "true");
+          }
+        }
+
+        // Check agency startup progress (game plan) in database
+        const { data: gamePlanData } = await supabase
+          .from("agency_startup_progress")
+          .select("completed")
+          .eq("user_id", user.id);
+        
+        if (gamePlanData && gamePlanData.length > 0) {
+          const completed = gamePlanData.filter(s => s.completed).length;
+          const total = gamePlanData.length || 1;
+          if (completed >= 15 || (completed / total) >= 0.8) {
+            gamePlanComplete = true;
+            localStorage.setItem("gamePlanComplete", "true");
+          }
+        }
+
+        // Check staff training completions
+        const { data: trainingData } = await supabase
+          .from("staff_training_completions")
+          .select("id")
+          .eq("user_id", user.id);
+        
+        if (trainingData && trainingData.length >= 5) {
+          trainingComplete = true;
+        }
+
+      } catch (error) {
+        console.error("Error checking database completion:", error);
+      }
+    }
+
+    setCompletionStatus({
+      snapshot,
+      "site-prep": sitePrepComplete,
+      "game-plan": gamePlanComplete,
+      training: trainingComplete,
+      certifications: false, // Not yet implemented
+      success: false, // Requires all others
+    });
+    
+    setIsLoading(false);
+  }, [user]);
+
+  useEffect(() => {
+    checkCompletion();
+
+    // Listen for storage events
+    const handleStorageChange = () => checkCompletion();
+    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("snapshotCompleted", handleStorageChange);
+    window.addEventListener("sitePrepCompleted", handleStorageChange);
+    window.addEventListener("focus", handleStorageChange);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("snapshotCompleted", handleStorageChange);
+      window.removeEventListener("sitePrepCompleted", handleStorageChange);
+      window.removeEventListener("focus", handleStorageChange);
+    };
+  }, [checkCompletion]);
+
+  const refresh = useCallback(() => {
+    checkCompletion();
+  }, [checkCompletion]);
+
+  return { completionStatus, isLoading, refresh };
+}
