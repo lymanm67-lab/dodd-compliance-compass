@@ -198,8 +198,8 @@ export default function GamePlanPage() {
   }, [itemStates]);
 
   useEffect(() => {
-    // Check if snapshot was completed
-    const snapshotResults = localStorage.getItem("snapshotResults");
+    // Check if snapshot was completed (check both possible keys)
+    const snapshotResults = localStorage.getItem("complianceResults") || localStorage.getItem("snapshotResults");
     setSnapshotCompleted(!!snapshotResults || isDemoMode);
     
     // Get certifications due count from localStorage
@@ -399,6 +399,65 @@ export default function GamePlanPage() {
           <div className="mb-8">
             <SuccessJourney variant="compact" currentStep="game-plan" />
           </div>
+
+          {/* Prerequisites Status */}
+          <Card className="mb-8 border-border/50">
+            <CardContent className="py-4">
+              <div className="flex items-center justify-between">
+                <h3 className="font-semibold text-foreground flex items-center gap-2">
+                  <ClipboardCheck className="h-5 w-5 text-primary" />
+                  Prerequisites
+                </h3>
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* Compliance Snapshot Status */}
+                  <Link 
+                    to="/snapshot"
+                    className={cn(
+                      "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-all",
+                      snapshotCompleted 
+                        ? "bg-traffic-green/10 text-traffic-green border border-traffic-green/30" 
+                        : "bg-muted text-muted-foreground hover:bg-primary/10 hover:text-primary border border-border"
+                    )}
+                  >
+                    {snapshotCompleted ? (
+                      <CheckCircle2 className="h-4 w-4" />
+                    ) : (
+                      <AlertCircle className="h-4 w-4" />
+                    )}
+                    Compliance Snapshot
+                    {snapshotCompleted && <Badge variant="outline" className="ml-1 bg-traffic-green/20 text-traffic-green border-traffic-green/30 text-xs">Done</Badge>}
+                  </Link>
+                  
+                  {/* Site Prep Status */}
+                  <Link 
+                    to="/site-prep"
+                    className={cn(
+                      "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-all",
+                      sitePrepProgress === 100 
+                        ? "bg-traffic-green/10 text-traffic-green border border-traffic-green/30" 
+                        : sitePrepProgress > 0
+                        ? "bg-traffic-yellow/10 text-traffic-yellow border border-traffic-yellow/30"
+                        : "bg-muted text-muted-foreground hover:bg-primary/10 hover:text-primary border border-border"
+                    )}
+                  >
+                    {sitePrepProgress === 100 ? (
+                      <CheckCircle2 className="h-4 w-4" />
+                    ) : sitePrepProgress > 0 ? (
+                      <Clock className="h-4 w-4" />
+                    ) : (
+                      <AlertCircle className="h-4 w-4" />
+                    )}
+                    Site Prep
+                    {sitePrepProgress === 100 ? (
+                      <Badge variant="outline" className="ml-1 bg-traffic-green/20 text-traffic-green border-traffic-green/30 text-xs">Done</Badge>
+                    ) : sitePrepProgress > 0 ? (
+                      <Badge variant="outline" className="ml-1 bg-traffic-yellow/20 text-traffic-yellow border-traffic-yellow/30 text-xs">{sitePrepProgress}%</Badge>
+                    ) : null}
+                  </Link>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Progress Report */}
           {showReport && (
