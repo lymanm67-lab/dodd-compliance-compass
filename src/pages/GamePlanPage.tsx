@@ -231,6 +231,15 @@ export default function GamePlanPage() {
     return Math.round((completedTasks.length / totalTasks) * 100);
   }, [completedTasks, totalTasks]);
 
+  // When the user finishes the entire plan, persist a simple completion flag
+  // and notify other pages (e.g., the Command Center journey widget) immediately.
+  useEffect(() => {
+    if (totalTasks > 0 && completedTasks.length >= totalTasks) {
+      localStorage.setItem("gamePlanComplete", "true");
+      window.dispatchEvent(new CustomEvent("gamePlanCompleted"));
+    }
+  }, [completedTasks.length, totalTasks]);
+
   const getPhaseProgress = useCallback((phase: GamePlanPhase) => {
     const taskIds = phase.modules.flatMap(m => m.tasks.map(t => t.id));
     return getModuleProgress(taskIds);

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { gamePlanPhases } from "@/data/gamePlanContent";
 
 export interface JourneyCompletionStatus {
   snapshot: boolean;
@@ -52,10 +53,20 @@ const checkLocalGamePlanComplete = () => {
   try {
     const parsed = JSON.parse(progress);
     const completed = parsed.completedTasks?.length || 0;
-    // The game plan has ~24 tasks across 8 phases, but completion threshold should be flexible
-    // Consider complete if user has checked off a significant portion (50%+) or at least 12 tasks
-    const total = parsed.totalTasks || 24;
-    return completed >= 12 || (completed / total) >= 0.5;
+    // Canonical total task count comes from the content source of truth.
+    const total = gamePlanPhases.reduce(
+      (sum, phase) => sum + phase.modules.reduce((mSum, mod) => mSum + mod.tasks.length, 0),
+      0
+    );
+
+    // If they truly completed everything, lock it in.
+    if (total > 0 && completed >= total) {
+      localStorage.setItem("gamePlanComplete", "true");
+      return true;
+    }
+
+    // Otherwise, consider complete if a significant portion is done.
+    return completed >= 12 || (total > 0 && (completed / total) >= 0.5);
   } catch {
     return false;
   }
@@ -172,12 +183,14 @@ export function useJourneyCompletion() {
     window.addEventListener("storage", handleStorageChange);
     window.addEventListener("snapshotCompleted", handleStorageChange);
     window.addEventListener("sitePrepCompleted", handleStorageChange);
+    window.addEventListener("gamePlanCompleted", handleStorageChange);
     window.addEventListener("focus", handleStorageChange);
 
     return () => {
       window.removeEventListener("storage", handleStorageChange);
       window.removeEventListener("snapshotCompleted", handleStorageChange);
       window.removeEventListener("sitePrepCompleted", handleStorageChange);
+      window.removeEventListener("gamePlanCompleted", handleStorageChange);
       window.removeEventListener("focus", handleStorageChange);
     };
   }, [checkCompletion]);
