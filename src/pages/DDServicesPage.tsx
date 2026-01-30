@@ -174,17 +174,19 @@ export default function DDServicesPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: idx * 0.05 }}
                 >
-                  <Card className="hover:shadow-lg transition-all hover:border-primary/30 cursor-pointer">
-                    <CardContent className="pt-6">
-                      <div className="flex items-center gap-4">
-                        <span className="text-3xl">{category.icon}</span>
-                        <div>
-                          <h3 className="font-semibold">{category.name}</h3>
-                          <p className="text-sm text-muted-foreground">{category.services} services</p>
+                  <Link to={`/billable-services?category=${encodeURIComponent(category.name)}`}>
+                    <Card className="hover:shadow-lg transition-all hover:border-primary/30 cursor-pointer h-full">
+                      <CardContent className="pt-6">
+                        <div className="flex items-center gap-4">
+                          <span className="text-3xl">{category.icon}</span>
+                          <div>
+                            <h3 className="font-semibold">{category.name}</h3>
+                            <p className="text-sm text-muted-foreground">{category.services} services</p>
+                          </div>
                         </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+                      </CardContent>
+                    </Card>
+                  </Link>
                 </motion.div>
               ))}
             </div>
