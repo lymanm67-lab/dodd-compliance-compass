@@ -22,6 +22,16 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.0",
+    date: "2026-01-30",
+    changes: [
+      { type: "feature", description: "Added Notifications page to Help section" },
+      { type: "feature", description: "Added Changelog page to Help sidebar menu" },
+      { type: "improvement", description: "Streamlined sidebar by removing redundant Home link" },
+      { type: "improvement", description: "Dashboard is now the primary entry point for authenticated users" },
+    ]
+  },
+  {
     version: "1.2.0",
     date: "2026-01-24",
     changes: [
