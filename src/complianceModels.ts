@@ -49,7 +49,8 @@ export type LogType =
   | "Home visit"
   | "File audit"
   | "Medication check"
-  | "Internal monitoring";
+  | "Internal monitoring"
+  | "Training";
 
 export interface LogEntry {
   id: string;
@@ -163,6 +164,7 @@ export const logTypes: LogType[] = [
   "File audit",
   "Medication check",
   "Internal monitoring",
+  "Training",
 ];
 
 // Service types for decision tool
