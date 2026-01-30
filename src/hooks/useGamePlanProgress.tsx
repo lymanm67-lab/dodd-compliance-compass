@@ -1,7 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 
 const LOCAL_STORAGE_KEY = "gamePlanProgress";
+const DB_TABLE = "game_plan_progress";
 
 export interface GamePlanProgress {
   completedTasks: string[];
@@ -41,6 +43,8 @@ export function useGamePlanProgress() {
     return [];
   });
   const [loading, setLoading] = useState(false);
+  const hasLoadedFromDbRef = useRef(false);
+  const saveTimerRef = useRef<number | null>(null);
 
   // Save to local storage whenever tasks change
   useEffect(() => {
@@ -50,6 +54,84 @@ export function useGamePlanProgress() {
     };
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(progress));
   }, [completedTasks]);
+
+  // Load/sync from backend when logged in (prevents losing progress across refreshes/devices)
+  useEffect(() => {
+    if (!user) {
+      hasLoadedFromDbRef.current = false;
+      return;
+    }
+
+    let cancelled = false;
+
+    const load = async () => {
+      setLoading(true);
+      try {
+        const { data, error } = await (supabase as any)
+          .from(DB_TABLE)
+          .select("completed_tasks")
+          .eq("user_id", user.id)
+          .maybeSingle();
+
+        if (cancelled) return;
+
+        if (error) {
+          console.error("Failed to load game plan progress from backend:", error);
+          return;
+        }
+
+        const dbTasks: string[] = Array.isArray(data?.completed_tasks) ? data.completed_tasks : [];
+
+        // Mark as loaded even if backend is empty (so we can push local -> backend)
+        hasLoadedFromDbRef.current = true;
+
+        if (dbTasks.length === 0) return;
+
+        // Merge local + backend (never drop progress)
+        const merged = Array.from(new Set([...(completedTasks || []), ...dbTasks]));
+        setCompletedTasks(merged);
+      } catch (e) {
+        console.error("Failed to load game plan progress from backend:", e);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
+
+  // Persist to backend whenever progress changes (debounced)
+  useEffect(() => {
+    if (!user) return;
+    if (!hasLoadedFromDbRef.current) return;
+
+    if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
+
+    saveTimerRef.current = window.setTimeout(async () => {
+      try {
+        const payload = {
+          user_id: user.id,
+          completed_tasks: completedTasks,
+        };
+
+        const { error } = await (supabase as any)
+          .from(DB_TABLE)
+          .upsert(payload, { onConflict: "user_id" });
+
+        if (error) console.error("Failed to save game plan progress to backend:", error);
+      } catch (e) {
+        console.error("Failed to save game plan progress to backend:", e);
+      }
+    }, 500);
+
+    return () => {
+      if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
+    };
+  }, [completedTasks, user]);
 
   const toggleTask = (taskId: string) => {
     setCompletedTasks(prev => {
