@@ -100,6 +100,8 @@ export default function ComplianceCalendarPage() {
   // Mark calendar as visited for Quick Actions completion tracking
   useEffect(() => {
     localStorage.setItem("calendarVisited", JSON.stringify(true));
+    // Notify the dashboard immediately (same tab) so the Quick Action can update without refresh.
+    window.dispatchEvent(new Event("calendarVisited"));
   }, []);
 
   const handleDemoToggle = (enabled: boolean) => {

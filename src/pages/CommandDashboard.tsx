@@ -228,9 +228,40 @@ export default function CommandDashboard() {
   }, [logs]);
 
   // Check if Compliance Calendar is "completed" (user has visited/configured it)
-  // Handle both old string "true" and new boolean true formats
-  const rawCalendarVisited = localStorage.getItem("calendarVisited");
-  const calendarCompleted = rawCalendarVisited === "true" || rawCalendarVisited === JSON.stringify(true);
+  // NOTE: We keep this reactive via an in-app event + focus listener so it updates
+  // immediately when the user returns from the calendar.
+  const getCalendarCompleted = () => {
+    const raw = localStorage.getItem("calendarVisited");
+    if (!raw) return false;
+    if (raw === "true") return true; // legacy format
+    try {
+      return JSON.parse(raw) === true;
+    } catch {
+      return false;
+    }
+  };
+
+  const [calendarCompleted, setCalendarCompleted] = useState<boolean>(() => getCalendarCompleted());
+
+  useEffect(() => {
+    const sync = () => setCalendarCompleted(getCalendarCompleted());
+
+    // When the user comes back to the tab / page
+    window.addEventListener("focus", sync);
+
+    // Custom app event fired from the calendar page
+    window.addEventListener("calendarVisited", sync as EventListener);
+
+    // Works across tabs/windows
+    window.addEventListener("storage", (e) => {
+      if (e.key === "calendarVisited") sync();
+    });
+
+    return () => {
+      window.removeEventListener("focus", sync);
+      window.removeEventListener("calendarVisited", sync as EventListener);
+    };
+  }, []);
   
   const quickActions = [
     { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, gradient: "from-blue-500 to-indigo-600", shadow: "shadow-blue-500/30", completed: sitePrepStats.percentage === 100 },
