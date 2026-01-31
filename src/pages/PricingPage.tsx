@@ -7,6 +7,7 @@ import { ComparisonSection } from "@/components/ComparisonSection";
 import { FeatureComparisonTable } from "@/components/FeatureComparisonTable";
 import { CountyBoardsComparisonTable } from "@/components/CountyBoardsComparisonTable";
 import { ConsultationValueComparison } from "@/components/ConsultationValueComparison";
+import { CompetitiveComparison } from "@/components/CompetitiveComparison";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
 import { Badge } from "@/components/ui/badge";
@@ -99,6 +100,9 @@ export default function PricingPage() {
         
         {/* App vs Consultation Comparison */}
         <ConsultationValueComparison />
+        
+        {/* Competitive Comparison Rankings */}
+        <CompetitiveComparison />
         
         {/* Feature Comparison Table */}
         <section className="py-16 bg-muted/30">

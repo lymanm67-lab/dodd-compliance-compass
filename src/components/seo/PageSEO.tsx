@@ -3,15 +3,15 @@ import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 // Pre-configured SEO for specific pages
 export const pagesSEO = {
   home: {
-    title: "Ohio DODD Compliance Management Platform | Stay Audit-Ready",
-    description: "Transform compliance from a burden into your competitive advantage. Join 500+ Ohio DODD agencies using our tools to pass DODD audits, track staff training & stay audit-ready.",
-    keywords: "Ohio DODD compliance, DD agency management, audit preparation, staff training tracker, DODD certification, compliance software Ohio",
+    title: "#1 Ohio DODD Compliance Software | Compliance Compass App",
+    description: "Compliance Compass App - The #1 rated compliance platform for Ohio DODD agencies. Join 500+ providers using our tools to pass audits, track staff training & stay audit-ready 24/7.",
+    keywords: "Compliance Compass App, Ohio DODD compliance software, DD agency management, audit preparation app, staff training tracker, DODD certification software, Ohio compliance tool, best DODD software",
   },
   // Paid traffic variant with conversion-focused copy
   homePaid: {
-    title: "Ohio DODD Compliance Tools | Free Snapshot Assessment",
-    description: "Stop stressing about surveys. Get instant compliance insights with our free 5-minute Snapshot. Used by 500+ Ohio DD agencies. No credit card required.",
-    keywords: "Ohio DODD compliance tool, free compliance assessment, DD agency audit prep, survey preparation, compliance checklist free",
+    title: "Compliance Compass App | Free DODD Compliance Assessment",
+    description: "Compliance Compass App - Stop stressing about audits. Get instant compliance insights with our free 5-minute Snapshot. Used by 500+ Ohio DD agencies. No credit card required.",
+    keywords: "Compliance Compass App, Ohio DODD compliance tool, free compliance assessment, DD agency audit prep, audit preparation app, compliance checklist free",
   },
   snapshot: {
     title: "Free Compliance Snapshot Assessment",

@@ -19,7 +19,7 @@ interface SEOHeadProps {
 const BASE_URL = "https://focusdrivencompliance.com";
 const DEFAULT_IMAGE = "/og-image.png";
 const SITE_NAME = "Compliance Compass App™";
-const DEFAULT_DESCRIPTION = "Stay audit-ready without the guesswork. Take our quick Compliance Snapshot to see where your Ohio DODD agency stands across key compliance domains.";
+const DEFAULT_DESCRIPTION = "Compliance Compass App - The #1 rated compliance platform for Ohio DODD providers. Stay audit-ready 24/7 with our comprehensive compliance tools, AI-powered insights, and expert guidance.";
 
 export function SEOHead({
   title,
