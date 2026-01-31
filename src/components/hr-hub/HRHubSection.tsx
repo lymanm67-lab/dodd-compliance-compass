@@ -8,7 +8,9 @@ import {
   TrendingUp,
   AlertCircle,
   BookOpen,
-  ChevronRight
+  ChevronRight,
+  Lock,
+  Sparkles
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -18,10 +20,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HRTopicCard } from "./HRTopicCard";
 import { HR_HUB_TOPICS, HR_DEMO_SCENARIOS, HR_QUICK_REFERENCE } from "@/data/hrHubData";
 import { cn } from "@/lib/utils";
+import { Link } from "react-router-dom";
 
 interface HRHubSectionProps {
   isDemo?: boolean;
+  limitedAccess?: boolean;
 }
+
+// Basic topics available at Professional tier
+const BASIC_TOPICS = ["background-checks", "recruiting", "interviewing", "hr-policies"];
 
 const TOPIC_CATEGORIES = [
   {
@@ -44,7 +51,7 @@ const TOPIC_CATEGORIES = [
   }
 ];
 
-export function HRHubSection({ isDemo }: HRHubSectionProps) {
+export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProps) {
   const [activeCategory, setActiveCategory] = useState("hiring");
 
   const currentCategory = TOPIC_CATEGORIES.find(c => c.id === activeCategory);
@@ -174,9 +181,43 @@ export function HRHubSection({ isDemo }: HRHubSectionProps) {
             
             {HR_HUB_TOPICS
               .filter(topic => category.topics.includes(topic.id))
-              .map((topic) => (
-                <HRTopicCard key={topic.id} topic={topic} isDemo={isDemo} />
-              ))}
+              .map((topic) => {
+                const isLocked = limitedAccess && !BASIC_TOPICS.includes(topic.id);
+                
+                if (isLocked) {
+                  return (
+                    <Card key={topic.id} className="border-dashed border-2 border-muted-foreground/25 bg-muted/20">
+                      <CardContent className="py-6">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center">
+                              <Lock className="w-5 h-5 text-muted-foreground" />
+                            </div>
+                            <div>
+                              <h4 className="font-medium text-muted-foreground">{topic.title}</h4>
+                              <p className="text-xs text-muted-foreground/80">{topic.description}</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge variant="secondary" className="text-xs gap-1">
+                              <Lock className="w-3 h-3" />
+                              Agency
+                            </Badge>
+                            <Link to="/pricing">
+                              <Button size="sm" variant="outline" className="gap-1.5 text-xs">
+                                <Sparkles className="w-3 h-3" />
+                                Upgrade
+                              </Button>
+                            </Link>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                }
+                
+                return <HRTopicCard key={topic.id} topic={topic} isDemo={isDemo} />;
+              })}
           </TabsContent>
         ))}
       </Tabs>
