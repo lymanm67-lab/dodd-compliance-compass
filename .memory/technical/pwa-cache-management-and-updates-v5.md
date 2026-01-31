@@ -19,5 +19,9 @@ If users report the preview/custom domain is stuck on old UI even after publishi
 - Reloads the page
 This prevents an older service worker from continuing to serve stale HTML/JS bundles.
 
+## iOS Installed App "Fresh Start" (Standalone PWA)
+Some iOS installed PWAs can boot into an older service-worker-controlled shell until the first user interaction.
+To prevent that, `UpdatePrompt` performs a one-time-per-session iOS fresh start (unregister SW + clear Cache Storage + cache-busting reload) when running in standalone mode.
+
 ## Changelog Timestamps
 All changelog entries include EST timestamps (e.g., "2026-01-30 at 11:55 AM EST") to help users verify they're viewing the latest version.
