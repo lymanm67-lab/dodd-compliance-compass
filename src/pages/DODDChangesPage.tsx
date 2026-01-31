@@ -68,6 +68,32 @@ const statusLabels: Record<string, string> = {
   cancelled: "Cancelled",
 };
 
+// Helper to clean markdown content for preview
+const cleanMarkdownPreview = (content: string | null): string => {
+  if (!content) return "No content available";
+  
+  return content
+    // Remove images (including broken 404 images)
+    .replace(/!\[.*?\]\(.*?\)/g, '')
+    // Remove links but keep text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    // Remove headers
+    .replace(/^#{1,6}\s+/gm, '')
+    // Remove bold/italic
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    // Remove code blocks
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`([^`]+)`/g, '$1')
+    // Remove horizontal rules
+    .replace(/^---+$/gm, '')
+    // Remove extra whitespace
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, 200) + '...';
+};
+
+
 export default function DODDChangesPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -395,7 +421,7 @@ export default function DODDChangesPage() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-muted-foreground line-clamp-3">
-                        {item.content?.slice(0, 200)}...
+                        {cleanMarkdownPreview(item.content)}
                       </p>
                       <div className="flex items-center gap-1 mt-3 text-xs text-muted-foreground">
                         <Clock className="h-3 w-3" />
