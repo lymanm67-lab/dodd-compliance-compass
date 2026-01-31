@@ -13,6 +13,7 @@ interface PitstopQuestion {
   focus: "consistency" | "engagement" | "results";
   exampleGood: string;
   exampleBad: string;
+  optional?: boolean;
 }
 
 const PITSTOP_QUESTIONS: PitstopQuestion[] = [
@@ -44,22 +45,24 @@ const PITSTOP_QUESTIONS: PitstopQuestion[] = [
     exampleBad: "Nothing. I'm good. Whatever.",
   },
   {
-    id: "wins",
-    question: "What's one win or accomplishment from this week we should recognize?",
-    purpose: "Celebrates progress and reinforces positive behaviors across the team",
+    id: "wellbeing",
+    question: "How are you doing personally—anything affecting your wellbeing?",
+    purpose: "Shows you care about the whole person, not just their output",
     icon: <TrendingUp className="w-4 h-4" />,
     focus: "engagement",
-    exampleGood: "Sarah completed all 5 incident reports within 24 hours this week, and we passed the fire inspection with zero findings.",
-    exampleBad: "Nothing. It was just a normal week.",
+    exampleGood: "I've been feeling stretched thin covering extra shifts. A day off next week would help me recharge and come back stronger.",
+    exampleBad: "Fine. I'm okay. No complaints.",
+    optional: true,
   },
   {
-    id: "priorities",
-    question: "What is your top priority for the coming week?",
-    purpose: "Ensures alignment and focus on what matters most",
+    id: "resources",
+    question: "Do you need any resources or supplies to do your job better?",
+    purpose: "Ensures staff have what they need to deliver quality care",
     icon: <Shield className="w-4 h-4" />,
-    focus: "results",
-    exampleGood: "Completing the MUI investigation report by Tuesday and scheduling the remaining 3 staff CPR recertifications before they expire on the 15th.",
-    exampleBad: "Just the usual stuff. Same as always.",
+    focus: "consistency",
+    exampleGood: "We're running low on incident report forms and could use a second blood pressure cuff for the upstairs unit—the current one takes too long to share.",
+    exampleBad: "Nope. We're good. Nothing.",
+    optional: true,
   },
 ];
 
@@ -102,7 +105,7 @@ export function PitstopMeetingAgenda() {
           </div>
         </div>
         <p className="text-sm text-muted-foreground mt-1">
-          5 essential questions to build consistency, engagement, and results with your team
+          3 essential questions + 2 optional wellness check-ins for your team
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -118,9 +121,16 @@ export function PitstopMeetingAgenda() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-2">
                   <p className="font-medium text-sm">{item.question}</p>
-                  <Badge variant="outline" className={`text-[10px] shrink-0 ${FOCUS_COLORS[item.focus]}`}>
-                    {item.focus}
-                  </Badge>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {item.optional && (
+                      <Badge variant="outline" className="text-[10px] bg-muted/50 text-muted-foreground border-muted-foreground/30">
+                        optional
+                      </Badge>
+                    )}
+                    <Badge variant="outline" className={`text-[10px] ${FOCUS_COLORS[item.focus]}`}>
+                      {item.focus}
+                    </Badge>
+                  </div>
                 </div>
                 <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
                   {item.icon}
