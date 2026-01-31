@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { 
   Download, 
   Printer, 
@@ -12,7 +13,8 @@ import {
   Shield,
   FileText,
   Users,
-  Clock
+  Clock,
+  Calendar
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -460,8 +462,8 @@ export function AssessmentResultsReport({
 
         <div class="cta">
           <h3 style="margin: 0 0 8px 0;">Need Help Improving Your Score?</h3>
-          <p style="margin: 0; opacity: 0.9;">Contact Focused Driven Compliance Advisors for personalized compliance support.</p>
-          <p style="margin-top: 10px; font-size: 14px;">${PDF_BRANDING.website}</p>
+          <p style="margin: 0; opacity: 0.9;">Get personalized compliance support with a 1-on-1 consultation. Our advisors help agencies achieve certification faster.</p>
+          <p style="margin-top: 15px;"><a href="${PDF_BRANDING.website}/consultation-intake" style="background: white; color: ${PDF_BRANDING.primaryColor}; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600;">Schedule Free Consultation</a></p>
         </div>
 
         ${getPDFFooter()}
@@ -651,11 +653,14 @@ export function AssessmentResultsReport({
         <CardContent className="p-5 text-center">
           <h4 className="font-semibold mb-2">Need Help Improving Your Score?</h4>
           <p className="text-sm opacity-90 mb-3">
-            Contact Focused Driven Compliance Advisors for personalized support.
+            Get personalized compliance support with a 1-on-1 consultation. Our advisors help agencies achieve certification faster.
           </p>
-          <Badge variant="secondary" className="bg-white/20 hover:bg-white/30">
-            www.focusdrivencompliance.com
-          </Badge>
+          <Link to="/consultation-intake">
+            <Button variant="secondary" size="sm" className="gap-2">
+              <Calendar className="w-4 h-4" />
+              Schedule Free Consultation
+            </Button>
+          </Link>
         </CardContent>
       </Card>
     </motion.div>
