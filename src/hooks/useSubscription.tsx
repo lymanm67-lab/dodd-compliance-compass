@@ -29,14 +29,18 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "mui_reporting_basic", "waiver_comparison", "lifecourse_framework",
     "county_boards_directory", "provider_search", "county_map",
     // Agency Lifecycle - Free
-    "agency_starting_basic", "agency_sustaining_basic"
+    "agency_starting_basic", "agency_sustaining_basic",
+    // Agency Types - Free (basic info only)
+    "agency_types_basic"
   ],
   starter: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
     "mui_reporting_basic", "waiver_comparison", "lifecourse_framework",
     "county_boards_directory", "provider_search", "county_map",
     // Agency Lifecycle - Starter
-    "agency_starting_basic", "agency_sustaining_basic"
+    "agency_starting_basic", "agency_sustaining_basic",
+    // Agency Types - Starter
+    "agency_types_basic"
   ],
   growth: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -46,7 +50,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "idea_evaluator_limited", "saved_ideas", "compliance_calendar",
     "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Growth
-    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_limited"
+    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_limited",
+    // Agency Types with Lifecycle - Growth
+    "agency_types_lifecycle", "youth_housing_lifecycle"
   ],
   professional: [
     "snapshot_unlimited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -57,7 +63,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
     "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Professional
-    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_basic"
+    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_basic",
+    // Agency Types with Full Lifecycle - Professional
+    "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced"
   ],
   agency: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -70,7 +78,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "dodd_changes_full", "agency_startup_full",
     "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Agency
-    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_full"
+    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_full",
+    // Agency Types with Full Lifecycle & Advanced - Agency
+    "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced", "youth_housing_full"
   ],
   enterprise: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -84,7 +94,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "teams", "command_dashboard", "progress_analytics", "priority_support",
     "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Enterprise
-    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_full"
+    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_full",
+    // Agency Types with Full Lifecycle & All Features - Enterprise
+    "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced", "youth_housing_full"
   ],
 };
 

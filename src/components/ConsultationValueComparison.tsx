@@ -198,6 +198,32 @@ export function ConsultationValueComparison() {
           })}
         </motion.div>
 
+        {/* Enterprise Bonus */}
+        <motion.div 
+          className="bg-gradient-to-r from-accent/20 to-primary/20 rounded-xl p-6 mb-12 border border-accent/30"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+        >
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center">
+                <Award className="h-6 w-6 text-accent" />
+              </div>
+              <div>
+                <h4 className="font-bold text-foreground">Enterprise Access FREE</h4>
+                <p className="text-sm text-muted-foreground">
+                  Included with any 6-month consultation package ($2,094 value)
+                </p>
+              </div>
+            </div>
+            <Badge className="bg-accent text-accent-foreground text-sm px-4 py-2">
+              Best Value
+            </Badge>
+          </div>
+        </motion.div>
+
         {/* CTA Section */}
         <motion.div 
           className="bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 rounded-2xl p-8 md:p-12 text-center"
@@ -217,7 +243,7 @@ export function ConsultationValueComparison() {
           </h3>
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
             Schedule a free consultation to discover how our expert team can create a 
-            personalized roadmap for your agency's success.
+            personalized roadmap for your agency's success. <strong>6-month packages include FREE Enterprise access!</strong>
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="gap-2">
