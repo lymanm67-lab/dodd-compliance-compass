@@ -446,12 +446,15 @@ export function PricingSection() {
           })}
         </motion.div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-8 text-center space-y-2">
           <p className="text-sm text-muted-foreground">
-            Growth, Professional, Agency & Enterprise plans include a <strong>15-day free trial</strong>. Cancel anytime.
+            Growth, Professional, Agency & Enterprise plans include a <strong>15-day free trial</strong>.
           </p>
-          <p className="text-sm text-muted-foreground mt-2">
-            Consulting clients receive <strong>Enterprise access free</strong> for the duration of their engagement.
+          <p className="text-sm text-muted-foreground">
+            All paid subscriptions require a <strong>3-month minimum commitment</strong>. Save up to <strong>30% with annual billing</strong>.
+          </p>
+          <p className="text-sm font-medium text-accent">
+            🎁 <strong>Enterprise access FREE</strong> with any 6-month consultation package!
           </p>
         </div>
 
