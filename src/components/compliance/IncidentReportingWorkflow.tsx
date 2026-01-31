@@ -367,6 +367,39 @@ export function IncidentReportingWorkflow() {
 
                         {step.id === 4 && (
                           <div className="space-y-4">
+                            {/* Timeframe Alert */}
+                            {selectedMUI && (
+                              <div className={`p-4 rounded-lg border ${
+                                selectedMUI.severity === "critical" 
+                                  ? "bg-red-500/10 border-red-500/30" 
+                                  : selectedMUI.severity === "high"
+                                  ? "bg-orange-500/10 border-orange-500/30"
+                                  : "bg-yellow-500/10 border-yellow-500/30"
+                              }`}>
+                                <div className="flex items-start gap-3">
+                                  <Clock className={`h-5 w-5 mt-0.5 ${
+                                    selectedMUI.severity === "critical" ? "text-red-500" : 
+                                    selectedMUI.severity === "high" ? "text-orange-500" : "text-yellow-500"
+                                  }`} />
+                                  <div>
+                                    <h4 className="font-semibold text-sm">Required Reporting Timeframe</h4>
+                                    <p className="text-sm text-muted-foreground mt-1">
+                                      <strong>{selectedMUI.label}</strong> must be reported to the County Board{" "}
+                                      <Badge className={`${getSeverityColor(selectedMUI.severity)} ml-1`}>
+                                        {selectedMUI.reportTime}
+                                      </Badge>
+                                    </p>
+                                    <p className="text-xs text-muted-foreground mt-2">
+                                      {selectedMUI.reportTime === "Immediately" 
+                                        ? "Critical incidents require immediate verbal notification followed by written report within 24 hours."
+                                        : "Standard incidents must be reported within 3 calendar days of discovery."
+                                      }
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+
                             <div className="grid sm:grid-cols-2 gap-4">
                               <div>
                                 <Label>Incident Date</Label>
@@ -409,6 +442,98 @@ export function IncidentReportingWorkflow() {
                                 value={incidentData.description}
                                 onChange={(e) => setIncidentData(prev => ({ ...prev, description: e.target.value }))}
                               />
+                            </div>
+
+                            {/* Save & Print Actions for County Board Report */}
+                            <div className="flex flex-wrap gap-2 pt-4 border-t border-dashed">
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                onClick={() => {
+                                  localStorage.setItem("county_board_report_draft", JSON.stringify({
+                                    ...incidentData,
+                                    category: selectedCategory,
+                                    categoryLabel: selectedMUI?.label,
+                                    reportTime: selectedMUI?.reportTime,
+                                    savedAt: new Date().toISOString()
+                                  }));
+                                  toast.success("County Board report saved locally");
+                                }}
+                              >
+                                <Save className="h-4 w-4 mr-1" />
+                                Save Report
+                              </Button>
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                onClick={() => {
+                                  const printContent = `
+                                    <html>
+                                    <head>
+                                      <title>MUI Report to County Board</title>
+                                      <style>
+                                        body { font-family: Arial, sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; }
+                                        h1 { color: #1a1a1a; border-bottom: 2px solid #0066cc; padding-bottom: 10px; }
+                                        .header-info { background: #f5f5f5; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+                                        .field { margin-bottom: 15px; }
+                                        .field label { font-weight: bold; display: block; margin-bottom: 5px; color: #333; }
+                                        .field-value { padding: 10px; background: #fafafa; border: 1px solid #ddd; border-radius: 4px; min-height: 20px; }
+                                        .timeframe { background: #fff3cd; padding: 10px; border-radius: 4px; border-left: 4px solid #ffc107; margin-bottom: 20px; }
+                                        .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 12px; color: #666; }
+                                        @media print { body { padding: 20px; } }
+                                      </style>
+                                    </head>
+                                    <body>
+                                      <h1>MUI Incident Report to County Board</h1>
+                                      <div class="header-info">
+                                        <strong>OAC 5123-17-02 Compliant Report</strong><br/>
+                                        Generated: ${new Date().toLocaleString()}
+                                      </div>
+                                      ${selectedMUI ? `
+                                        <div class="timeframe">
+                                          <strong>Category:</strong> ${selectedMUI.label}<br/>
+                                          <strong>Required Reporting Timeframe:</strong> ${selectedMUI.reportTime}
+                                        </div>
+                                      ` : ''}
+                                      <div class="field">
+                                        <label>Incident Date</label>
+                                        <div class="field-value">${incidentData.date || 'Not specified'}</div>
+                                      </div>
+                                      <div class="field">
+                                        <label>Incident Time</label>
+                                        <div class="field-value">${incidentData.time || 'Not specified'}</div>
+                                      </div>
+                                      <div class="field">
+                                        <label>Location</label>
+                                        <div class="field-value">${incidentData.location || 'Not specified'}</div>
+                                      </div>
+                                      <div class="field">
+                                        <label>Individual's Name</label>
+                                        <div class="field-value">${incidentData.individualName || 'Not specified'}</div>
+                                      </div>
+                                      <div class="field">
+                                        <label>Description of Incident</label>
+                                        <div class="field-value">${incidentData.description || 'Not specified'}</div>
+                                      </div>
+                                      <div class="footer">
+                                        <p>This report was generated using the Compliance Compass MUI Incident Reporting Workflow.</p>
+                                        <p>Retain this document for your records and submit to the County Board as required.</p>
+                                      </div>
+                                    </body>
+                                    </html>
+                                  `;
+                                  const printWindow = window.open('', '_blank');
+                                  if (printWindow) {
+                                    printWindow.document.write(printContent);
+                                    printWindow.document.close();
+                                    printWindow.print();
+                                  }
+                                  toast.success("Print dialog opened for County Board report");
+                                }}
+                              >
+                                <Printer className="h-4 w-4 mr-1" />
+                                Print Report
+                              </Button>
                             </div>
                           </div>
                         )}
