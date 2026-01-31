@@ -31,6 +31,14 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.10",
+    date: "2026-01-31",
+    time: "2:15 PM",
+    changes: [
+      { type: "fix", description: "Forced a one-time service worker/cache reset for users stuck seeing an older dashboard" },
+    ]
+  },
+  {
     version: "1.3.9",
     date: "2026-01-30",
     time: "8:10 PM",
