@@ -20,8 +20,7 @@ import {
   Award,
   Lock,
   Handshake,
-  RotateCcw,
-  UserCog
+  RotateCcw
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -39,7 +38,7 @@ import { CycleScenariosPanel } from "@/components/agency-lifecycle/CycleScenario
 import { AssessmentResultsReport } from "@/components/agency-lifecycle/AssessmentResultsReport";
 import { ComplianceReminderSetup } from "@/components/agency-lifecycle/ComplianceReminderSetup";
 import { PitstopMeetingAgenda } from "@/components/agency-lifecycle/PitstopMeetingAgenda";
-import { HRHubSection } from "@/components/hr-hub/HRHubSection";
+
 import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
@@ -358,8 +357,6 @@ Remember: an honest self-assessment is your first line of defense against compli
   const hasWeeklyHuddle = hasFeatureAccess("sustaining_weekly_huddle");
   const hasReminderSetup = hasFeatureAccess("sustaining_reminder_setup");
   const hasAuditScenarios = hasFeatureAccess("sustaining_audit_scenarios");
-  const hasHRHubBasic = hasFeatureAccess("sustaining_hr_hub_basic");
-  const hasHRHubFull = hasFeatureAccess("sustaining_hr_hub_full");
   const hasPdfExport = hasFeatureAccess("sustaining_pdf_export");
 
   const toggleItem = (itemId: string) => {
@@ -838,32 +835,6 @@ Remember: an honest self-assessment is your first line of defense against compli
               </div>
             </CardContent>
           </Card>
-
-          {/* HR Hub Section */}
-          <CollapsiblePageSection
-            title="Human Resources Hub"
-            description="Background checks, recruiting, investigations, discipline, and termination best practices"
-            icon={<UserCog className="w-5 h-5" />}
-            defaultOpen={false}
-            headerExtra={
-              !hasHRHubBasic ? (
-                <Badge variant="secondary" className="text-xs gap-1">
-                  <Lock className="w-3 h-3" />
-                  Pro+
-                </Badge>
-              ) : !hasHRHubFull ? (
-                <Badge variant="secondary" className="text-xs">Basic</Badge>
-              ) : (
-                <Badge className="bg-primary text-primary-foreground text-xs">Full Access</Badge>
-              )
-            }
-          >
-            <div className="px-4 md:px-8">
-              <FeatureGate feature="sustaining_hr_hub_basic" showUpgradePrompt={true}>
-                <HRHubSection isDemo={isDemo} limitedAccess={!hasHRHubFull} />
-              </FeatureGate>
-            </div>
-          </CollapsiblePageSection>
 
           {/* Audit Scenarios Section */}
           <CollapsiblePageSection
