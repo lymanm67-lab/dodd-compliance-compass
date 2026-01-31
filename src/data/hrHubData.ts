@@ -828,11 +828,13 @@ export const HR_QUICK_REFERENCE = [
   {
     title: "Progressive Discipline Steps",
     items: [
-      "Step 1: Memo of Expectations (MOE)",
-      "Step 2: Written warning",
-      "Step 3: Final written warning / PIP",
-      "Step 4: Termination"
-    ]
+      "Step 1: Verbal Coaching (documented)",
+      "Step 2: Memo of Expectations (MOE)",
+      "Step 3: Written warning",
+      "Step 4: Final written warning / PIP",
+      "Step 5: Termination"
+    ],
+    note: "Verbal Coaching and MOE do NOT go into the employee's personnel file. Only Written Warning, Final Warning, and Termination documentation are placed in the permanent file. Written and Final Warnings are active for 12 months—they remain in the file but cannot be used against an employee for promotions, transfers, or pay increases after that period. Exception: Serious offenses (violence, harassment, etc.) remain active for the duration of employment."
   },
   {
     title: "Background Check Timeline",

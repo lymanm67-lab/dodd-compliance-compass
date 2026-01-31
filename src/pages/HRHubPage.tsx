@@ -364,6 +364,11 @@ export default function HRHubPage() {
                         </li>
                       ))}
                     </ol>
+                    {guide.note && (
+                      <p className="text-[10px] text-muted-foreground mt-2 pt-2 border-t border-white/10 italic">
+                        {guide.note}
+                      </p>
+                    )}
                   </div>
                 );
               })}
