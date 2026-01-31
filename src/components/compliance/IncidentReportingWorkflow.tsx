@@ -35,11 +35,11 @@ const MUI_CATEGORIES = [
   { id: "unapproved_behavior", label: "Unapproved Behavior Support", severity: "medium", reportTime: "3 Calendar Days" },
 ];
 
-const WORKFLOW_STEPS = [
+const getWorkflowSteps = (selectedMUI: typeof MUI_CATEGORIES[0] | null) => [
   { id: 1, title: "Ensure Safety", description: "Ensure immediate safety of the individual" },
   { id: 2, title: "Notify Authorities", description: "Call 911 if emergency, notify supervisor" },
   { id: 3, title: "Preserve Evidence", description: "Do not alter scene, document everything" },
-  { id: 4, title: "Report to County Board", description: "File MUI report within required timeframe" },
+  { id: 4, title: "Report to County Board", description: selectedMUI ? `File MUI report within ${selectedMUI.reportTime}` : "File MUI report within required timeframe" },
   { id: 5, title: "Internal Documentation", description: "Complete agency incident report" },
   { id: 6, title: "Follow-Up Actions", description: "Implement corrective measures" },
 ];
@@ -112,20 +112,21 @@ export function IncidentReportingWorkflow() {
   };
 
   const selectedMUI = MUI_CATEGORIES.find(c => c.id === selectedCategory);
-  const progress = (completedSteps.length / WORKFLOW_STEPS.length) * 100;
+  const workflowSteps = getWorkflowSteps(selectedMUI || null);
+  const progress = (completedSteps.length / workflowSteps.length) * 100;
 
   const handleStepComplete = (stepId: number) => {
     if (!completedSteps.includes(stepId)) {
       setCompletedSteps([...completedSteps, stepId]);
       toast.success(`Step ${stepId} completed`);
-      if (stepId < WORKFLOW_STEPS.length) {
+      if (stepId < workflowSteps.length) {
         setActiveStep(stepId + 1);
       }
     }
   };
 
   const handleSpeakGuidance = () => {
-    const step = WORKFLOW_STEPS.find(s => s.id === activeStep);
+    const step = workflowSteps.find(s => s.id === activeStep);
     if (step) {
       speakText(`Step ${step.id}: ${step.title}. ${step.description}`);
     }
@@ -184,11 +185,11 @@ export function IncidentReportingWorkflow() {
         <CardContent className="pt-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium">Workflow Progress</span>
-            <span className="text-sm text-muted-foreground">{completedSteps.length}/{WORKFLOW_STEPS.length} steps</span>
+            <span className="text-sm text-muted-foreground">{completedSteps.length}/{workflowSteps.length} steps</span>
           </div>
           <Progress value={progress} className="h-2" />
           <div className="flex justify-between mt-4 overflow-x-auto pb-2">
-            {WORKFLOW_STEPS.map((step) => (
+            {workflowSteps.map((step) => (
               <div 
                 key={step.id}
                 className={`flex flex-col items-center min-w-[80px] cursor-pointer transition-all ${
@@ -286,7 +287,7 @@ export function IncidentReportingWorkflow() {
         <div className="lg:col-span-2">
           <Tabs value={`step-${activeStep}`} className="w-full">
             <TabsList className="w-full justify-start overflow-x-auto">
-              {WORKFLOW_STEPS.map((step) => (
+              {workflowSteps.map((step) => (
                 <TabsTrigger 
                   key={step.id} 
                   value={`step-${step.id}`}
@@ -301,7 +302,7 @@ export function IncidentReportingWorkflow() {
               ))}
             </TabsList>
 
-            {WORKFLOW_STEPS.map((step) => (
+            {workflowSteps.map((step) => (
               <TabsContent key={step.id} value={`step-${step.id}`}>
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -781,7 +782,7 @@ export function IncidentReportingWorkflow() {
       </div>
 
       {/* Completion Summary */}
-      {completedSteps.length === WORKFLOW_STEPS.length && (
+      {completedSteps.length === workflowSteps.length && (
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
