@@ -4,6 +4,11 @@ import { toast } from "@/hooks/use-toast";
 import { Volume2, VolumeX, Pause, Play, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface TextToSpeechProps {
   text: string;
@@ -148,20 +153,26 @@ export function TextToSpeech({ text, className, variant = "icon", label = "Liste
   }
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={isPlaying ? stop : speak}
-      className={cn("h-8 w-8", className)}
-      title={isPlaying ? "Stop reading" : "Read aloud"}
-    >
-      {isLoading ? (
-        <Loader2 className="h-4 w-4 animate-spin" />
-      ) : isPlaying ? (
-        <VolumeX className="h-4 w-4 text-destructive" />
-      ) : (
-        <Volume2 className="h-4 w-4" />
-      )}
-    </Button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={isPlaying ? stop : speak}
+          className={cn("h-8 w-8", className)}
+        >
+          {isLoading ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : isPlaying ? (
+            <VolumeX className="h-4 w-4 text-destructive" />
+          ) : (
+            <Volume2 className="h-4 w-4" />
+          )}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p>{isPlaying ? "Stop Reading" : "Read Aloud"}</p>
+      </TooltipContent>
+    </Tooltip>
   );
 }

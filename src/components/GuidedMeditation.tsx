@@ -20,6 +20,11 @@ import {
   Clock
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface MeditationTrack {
   id: string;
@@ -367,9 +372,16 @@ export function GuidedMeditation({ className }: GuidedMeditationProps) {
 
         {/* Volume Control */}
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={toggleMute} className="h-8 w-8">
-            {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={toggleMute} className="h-8 w-8">
+                {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>{isMuted ? "Unmute" : "Mute"}</p>
+            </TooltipContent>
+          </Tooltip>
           <Slider
             value={[isMuted ? 0 : volume]}
             onValueChange={handleVolumeChange}
@@ -385,9 +397,16 @@ export function GuidedMeditation({ className }: GuidedMeditationProps) {
 
         {/* Controls */}
         <div className="flex justify-center gap-3">
-          <Button variant="outline" size="icon" onClick={handleStop} disabled={currentTime === 0}>
-            <SkipBack className="h-5 w-5" />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="outline" size="icon" onClick={handleStop} disabled={currentTime === 0}>
+                <SkipBack className="h-5 w-5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Restart</p>
+            </TooltipContent>
+          </Tooltip>
           {!isPlaying ? (
             <Button size="lg" onClick={handlePlay} className="gap-2 px-8">
               <Play className="h-5 w-5" />
