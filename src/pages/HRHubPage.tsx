@@ -29,6 +29,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { HRTopicCard } from "@/components/hr-hub/HRTopicCard";
 import { HRDecisionTree } from "@/components/hr-hub/HRDecisionTree";
 import { TerminationLetterTemplates } from "@/components/hr-hub/TerminationLetterTemplates";
@@ -535,40 +541,65 @@ export default function HRHubPage() {
                   </span>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-4">
-                  {allScenarios.map((scenario) => {
-                    const isBasicTopic = BASIC_TOPICS.includes(scenario.topicId);
-                    const isLocked = !hasFullHR && !isBasicTopic && !hasBasicHR;
-                    const category = MAIN_CATEGORIES.find(c => c.topics.includes(scenario.topicId));
-
-                    if (isLocked) {
-                      return (
-                        <Card key={scenario.id} className="border-dashed border-2 border-muted-foreground/25 bg-muted/20">
-                          <CardContent className="py-6">
-                            <div className="flex items-center gap-3">
-                              <Lock className="w-5 h-5 text-muted-foreground" />
-                              <div>
-                                <h4 className="font-medium text-muted-foreground text-sm">{scenario.title}</h4>
-                                <p className="text-xs text-muted-foreground/80">{scenario.topicTitle}</p>
-                              </div>
-                              <Badge className={cn("text-xs ml-auto border-0", category?.badgeBg, category?.badgeText)}>
-                                {category?.shortLabel}
-                              </Badge>
-                            </div>
-                          </CardContent>
-                        </Card>
-                      );
-                    }
-
+                <Accordion type="multiple" className="space-y-3">
+                  {MAIN_CATEGORIES.map((category) => {
+                    const categoryScenarios = allScenarios.filter(s => category.topics.includes(s.topicId));
+                    if (categoryScenarios.length === 0) return null;
+                    
                     return (
-                      <HRDecisionTree
-                        key={scenario.id}
-                        scenario={scenario}
-                        topicTitle={scenario.topicTitle}
-                      />
+                      <AccordionItem 
+                        key={category.id} 
+                        value={category.id}
+                        className={cn("border rounded-lg overflow-hidden", category.borderColor)}
+                      >
+                        <AccordionTrigger className={cn("px-4 py-3 hover:no-underline", category.bgColor)}>
+                          <div className="flex items-center gap-3">
+                            <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center", category.bgColor)}>
+                              <category.icon className={cn("w-4 h-4", category.color)} />
+                            </div>
+                            <span className={cn("font-semibold", category.color)}>{category.label}</span>
+                            <Badge className={cn("text-xs border-0", category.badgeBg, category.badgeText)}>
+                              {categoryScenarios.length} scenarios
+                            </Badge>
+                          </div>
+                        </AccordionTrigger>
+                        <AccordionContent className="px-4 pb-4 pt-2">
+                          <div className="grid md:grid-cols-2 gap-4">
+                            {categoryScenarios.map((scenario) => {
+                              const isBasicTopic = BASIC_TOPICS.includes(scenario.topicId);
+                              const isLocked = !hasFullHR && !isBasicTopic && !hasBasicHR;
+
+                              if (isLocked) {
+                                return (
+                                  <Card key={scenario.id} className="border-dashed border-2 border-muted-foreground/25 bg-muted/20">
+                                    <CardContent className="py-4">
+                                      <div className="flex items-center gap-3">
+                                        <Lock className="w-4 h-4 text-muted-foreground" />
+                                        <div className="flex-1 min-w-0">
+                                          <h4 className="font-medium text-muted-foreground text-sm truncate">{scenario.title}</h4>
+                                          <p className="text-xs text-muted-foreground/80">{scenario.topicTitle}</p>
+                                        </div>
+                                        <Badge className="text-xs bg-purple-500/20 text-purple-300 border-0 shrink-0">Locked</Badge>
+                                      </div>
+                                    </CardContent>
+                                  </Card>
+                                );
+                              }
+
+                              return (
+                                <HRDecisionTree
+                                  key={scenario.id}
+                                  scenario={scenario}
+                                  topicTitle={scenario.topicTitle}
+                                />
+                              );
+                            })}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
                     );
                   })}
-                </div>
+                </Accordion>
               </TabsContent>
 
               {/* Forms & Templates */}
