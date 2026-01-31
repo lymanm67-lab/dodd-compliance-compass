@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { TextToSpeech } from "@/components/TextToSpeech";
 import { 
   FileText, 
   DollarSign, 
@@ -437,14 +438,21 @@ export default function DDServicesPage() {
           <TabsContent value="lifecourse" className="space-y-6">
             <Card className="bg-gradient-to-br from-pink-500/5 to-purple-500/5 border-purple-500/20">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Flower2 className="h-5 w-5 text-purple-500" />
-                  Charting the LifeCourse Framework
-                </CardTitle>
-                <CardDescription>
-                  A person-centered framework for life planning across all stages and domains. 
-                  Click each domain to explore discovery questions, examples, and sample data.
-                </CardDescription>
+                <div className="flex items-start justify-between">
+                  <div>
+                    <CardTitle className="flex items-center gap-2">
+                      <Flower2 className="h-5 w-5 text-purple-500" />
+                      Charting the LifeCourse Framework
+                    </CardTitle>
+                    <CardDescription className="mt-2">
+                      A person-centered framework for life planning across all stages and domains. 
+                      Click each domain to explore discovery questions, examples, and sample data.
+                    </CardDescription>
+                  </div>
+                  <TextToSpeech 
+                    text="Charting the LifeCourse Framework. A person-centered framework for life planning across all stages and domains. This framework helps individuals and families explore six key life domains: Daily Life and Employment, Community Living, Social and Spirituality, Healthy Living, Safety and Security, and Citizenship and Advocacy. Click each domain to explore discovery questions, examples, and sample individual planning data."
+                  />
+                </div>
               </CardHeader>
             </Card>
 
@@ -469,6 +477,15 @@ export default function DDServicesPage() {
                       </div>
                     </AccordionTrigger>
                     <AccordionContent className="px-4 pb-4 pt-2 space-y-4">
+                      {/* TTS for this domain */}
+                      <div className="flex justify-end">
+                        <TextToSpeech 
+                          text={`${domain.name}. ${domain.description}. Discovery Questions: ${domain.questions.join(". ")}. Examples include: ${domain.examples.join(", ")}.`}
+                          variant="button"
+                          label="Listen to Domain"
+                        />
+                      </div>
+                      
                       {/* Discovery Questions */}
                       <div className="p-3 rounded-lg bg-muted/50">
                         <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
