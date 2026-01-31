@@ -20,8 +20,7 @@ import {
   Award,
   Lock,
   Handshake,
-  RotateCcw,
-  Save
+  RotateCcw
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -608,44 +607,23 @@ Remember: an honest self-assessment is your first line of defense against compli
                     ))}
 
                     {Object.keys(assessmentAnswers).length === ASSESSMENT_QUESTIONS.length && (
-                      <>
-                        <AssessmentResultsReport
-                          questions={ASSESSMENT_QUESTIONS}
-                          answers={assessmentAnswers}
-                          score={calculateAssessmentScore()}
-                          grade={getAssessmentGrade(calculateAssessmentScore())}
-                        />
-                        
-                        {/* Save Button */}
-                        {(!isCompleted || isRetaking) && (
-                          <div className="flex justify-center pt-4">
-                            <Button
-                              onClick={async () => {
-                                const score = calculateAssessmentScore();
-                                const grade = getAssessmentGrade(score);
-                                const success = await saveResult(assessmentAnswers, score, grade);
-                                if (success) {
-                                  setIsRetaking(false);
-                                }
-                              }}
-                              disabled={isSaving}
-                              className="gap-2"
-                            >
-                              {isSaving ? (
-                                <>
-                                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                                  Saving...
-                                </>
-                              ) : (
-                                <>
-                                  <Save className="w-4 h-4" />
-                                  Save Assessment Results
-                                </>
-                              )}
-                            </Button>
-                          </div>
-                        )}
-                      </>
+                      <AssessmentResultsReport
+                        questions={ASSESSMENT_QUESTIONS}
+                        answers={assessmentAnswers}
+                        score={calculateAssessmentScore()}
+                        grade={getAssessmentGrade(calculateAssessmentScore())}
+                        showSaveButton={!isCompleted || isRetaking}
+                        isSaving={isSaving}
+                        onSave={async () => {
+                          const score = calculateAssessmentScore();
+                          const grade = getAssessmentGrade(score);
+                          const success = await saveResult(assessmentAnswers, score, grade);
+                          if (success) {
+                            setIsRetaking(false);
+                          }
+                          return success;
+                        }}
+                      />
                     )}
                   </>
                 )}

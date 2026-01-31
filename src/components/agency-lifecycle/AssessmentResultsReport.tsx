@@ -14,7 +14,8 @@ import {
   FileText,
   Users,
   Clock,
-  Calendar
+  Calendar,
+  Save
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -35,6 +36,9 @@ interface AssessmentResultsReportProps {
   answers: Record<string, number>;
   score: number;
   grade: { grade: string; label: string; color: string };
+  onSave?: () => Promise<boolean>;
+  isSaving?: boolean;
+  showSaveButton?: boolean;
 }
 
 interface Recommendation {
@@ -231,13 +235,37 @@ export function AssessmentResultsReport({
   questions, 
   answers, 
   score, 
-  grade 
+  grade,
+  onSave,
+  isSaving = false,
+  showSaveButton = false
 }: AssessmentResultsReportProps) {
   const recommendations = getRecommendations(questions, answers);
   const nextSteps = getNextSteps(score);
   
   const highPriority = recommendations.filter(r => r.priority === "high").length;
   const mediumPriority = recommendations.filter(r => r.priority === "medium").length;
+
+  const handleSaveAndExport = async () => {
+    try {
+      // First save to database if save function provided
+      if (onSave) {
+        const success = await onSave();
+        if (!success) return; // Don't proceed to PDF if save failed
+      }
+      
+      // Then generate and open PDF
+      const html = await generatePrintableHTML();
+      openPrintableContent(html, {
+        title: "Operations Readiness Assessment Report",
+        onError: (error) => {
+          toast.error("PDF export failed", { description: error });
+        }
+      });
+    } catch (error) {
+      toast.error("Failed to save and export");
+    }
+  };
 
   const generatePrintableHTML = async () => {
     const base64Logo = await getBase64Logo();
@@ -542,15 +570,37 @@ export function AssessmentResultsReport({
               <Printer className="w-4 h-4 mr-2" />
               Print
             </Button>
-            <Button 
-              variant="secondary" 
-              size="sm" 
-              onClick={handleSavePDF}
-              className="bg-white/20 hover:bg-white/30 text-white border-white/30"
-            >
-              <Download className="w-4 h-4 mr-2" />
-              Save PDF
-            </Button>
+            {showSaveButton ? (
+              <Button 
+                variant="secondary" 
+                size="sm" 
+                onClick={handleSaveAndExport}
+                disabled={isSaving}
+                className="bg-white/20 hover:bg-white/30 text-white border-white/30"
+              >
+                {isSaving ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                    Saving...
+                  </>
+                ) : (
+                  <>
+                    <Save className="w-4 h-4 mr-2" />
+                    Save & Export PDF
+                  </>
+                )}
+              </Button>
+            ) : (
+              <Button 
+                variant="secondary" 
+                size="sm" 
+                onClick={handleSavePDF}
+                className="bg-white/20 hover:bg-white/30 text-white border-white/30"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Save PDF
+              </Button>
+            )}
           </div>
         </div>
       </div>
