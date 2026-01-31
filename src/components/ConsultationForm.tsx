@@ -100,6 +100,8 @@ interface ConsultationFormProps {
   variant?: "default" | "hero";
   /** Show only the icon without text */
   iconOnly?: boolean;
+  /** Render as sidebar-compatible element (icon + text, no button) */
+  sidebarMode?: boolean;
 }
 
 const primaryNeeds = [
@@ -143,7 +145,7 @@ const ohioStates = [
   "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"
 ];
 
-export function ConsultationForm({ variant = "default", iconOnly = false }: ConsultationFormProps) {
+export function ConsultationForm({ variant = "default", iconOnly = false, sidebarMode = false }: ConsultationFormProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -222,25 +224,32 @@ export function ConsultationForm({ variant = "default", iconOnly = false }: Cons
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button 
-          variant={iconOnly ? "ghost" : (variant === "hero" ? "secondary" : "default")} 
-          size={iconOnly ? "icon" : (variant === "hero" ? "xl" : "sm")}
-          className={iconOnly 
-            ? "h-8 w-8 sm:h-9 sm:w-9 text-white/70 hover:text-white hover:bg-white/10"
-            : variant === "hero" 
-              ? "gap-2 bg-white text-primary hover:bg-white/90 font-bold" 
-              : "gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3 h-8 sm:h-9"
-          }
-          title="Request Consultation"
-        >
-          <Calendar className={iconOnly ? "h-4 w-4" : "h-3 w-3 sm:h-4 sm:w-4"} />
-          {!iconOnly && (
-            <>
-              <span className="hidden sm:inline">Request Consultation</span>
-              <span className="sm:hidden">Consult</span>
-            </>
-          )}
-        </Button>
+        {sidebarMode ? (
+          <div className="flex items-center gap-2 w-full cursor-pointer">
+            <Calendar className="h-4 w-4" />
+            <span>Request Consultation</span>
+          </div>
+        ) : (
+          <Button 
+            variant={iconOnly ? "ghost" : (variant === "hero" ? "secondary" : "default")} 
+            size={iconOnly ? "icon" : (variant === "hero" ? "xl" : "sm")}
+            className={iconOnly 
+              ? "h-8 w-8 sm:h-9 sm:w-9 text-white/70 hover:text-white hover:bg-white/10"
+              : variant === "hero" 
+                ? "gap-2 bg-white text-primary hover:bg-white/90 font-bold" 
+                : "gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3 h-8 sm:h-9"
+            }
+            title="Request Consultation"
+          >
+            <Calendar className={iconOnly ? "h-4 w-4" : "h-3 w-3 sm:h-4 sm:w-4"} />
+            {!iconOnly && (
+              <>
+                <span className="hidden sm:inline">Request Consultation</span>
+                <span className="sm:hidden">Consult</span>
+              </>
+            )}
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="sm:max-w-[550px] max-h-[90vh] p-0">
         <DialogHeader className="px-6 pt-6 pb-2">

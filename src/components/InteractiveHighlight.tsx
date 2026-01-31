@@ -26,13 +26,16 @@ interface InteractiveHighlightProps {
   featureName?: string;
   /** Show only the icon without text */
   iconOnly?: boolean;
+  /** Render as sidebar-compatible element (icon + text, no button) */
+  sidebarMode?: boolean;
 }
 
 export function InteractiveHighlight({ 
   targets, 
   onComplete,
   featureName = "Feature",
-  iconOnly = false
+  iconOnly = false,
+  sidebarMode = false
 }: InteractiveHighlightProps) {
   const [isActive, setIsActive] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -158,6 +161,16 @@ export function InteractiveHighlight({
   };
 
   if (!isActive) {
+    // Sidebar mode: render just icon + text for use inside SidebarMenuButton
+    if (sidebarMode) {
+      return (
+        <div onClick={handleStart} className="flex items-center gap-2 w-full">
+          <Eye className="h-4 w-4" />
+          <span>Show Me How</span>
+        </div>
+      );
+    }
+
     return (
       <Button
         variant={iconOnly ? "ghost" : "default"}
