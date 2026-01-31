@@ -181,12 +181,12 @@ export default function ProgressAnalyticsPage() {
         {/* Header */}
         <div className="mb-8">
           <Badge className="mb-2 bg-accent text-accent-foreground">Analytics</Badge>
-          <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-2">
-            <TrendingUp className="h-8 w-8 text-gold" />
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center gap-2 whitespace-nowrap">
+            <TrendingUp className="h-6 w-6 sm:h-8 sm:w-8 text-gold shrink-0" />
             Progress Analytics
           </h1>
-          <p className="text-muted-foreground mt-1">
-            Track your compliance journey and measure improvement over time
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+            Track your compliance journey
           </p>
         </div>
 

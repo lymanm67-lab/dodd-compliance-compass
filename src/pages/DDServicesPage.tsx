@@ -91,8 +91,8 @@ export default function DDServicesPage() {
                 <BookOpen className="h-8 w-8 text-primary" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold">DD Services Guide</h1>
-                <p className="text-muted-foreground">Waivers, Billables & LifeCourse Framework</p>
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">DD Services Guide</h1>
+                <p className="text-xs sm:text-sm text-muted-foreground">Waivers, Billables & LifeCourse</p>
               </div>
             </div>
             <p className="text-muted-foreground max-w-2xl">

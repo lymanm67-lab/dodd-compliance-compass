@@ -1076,10 +1076,10 @@ export default function LeaderClarityPage() {
                   <Heart className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-3xl font-display font-bold text-foreground">
+                  <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
                     Leader Clarity & Self-Care
                   </h1>
-                  <p className="text-muted-foreground">
+                  <p className="text-xs sm:text-sm text-muted-foreground">
                     For DOOs, CEOs, and Leadership Teams
                   </p>
                 </div>

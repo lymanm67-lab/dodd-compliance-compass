@@ -279,12 +279,12 @@ export default function MindsetJournalPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-2">
-              <BookOpen className="h-8 w-8 text-gold" />
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center gap-2 whitespace-nowrap">
+              <BookOpen className="h-6 w-6 sm:h-8 sm:w-8 text-gold shrink-0" />
               Transformation Journal
             </h1>
-            <p className="text-muted-foreground mt-1">
-              Daily reflection to transform from I CAN'T to I WILL
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              Daily reflection: I CAN'T to I WILL
             </p>
           </div>
           <div className="flex gap-2">

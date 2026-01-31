@@ -279,11 +279,11 @@ export default function StaffVerificationPage() {
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 mb-4">
               <Shield className="h-8 w-8 text-accent" />
             </div>
-            <h1 className="text-3xl font-display font-bold text-foreground">
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
               Staff Certification Verification
             </h1>
-            <p className="text-muted-foreground mt-2">
-              Scan a QR code or enter a staff ID to verify compliance status
+            <p className="text-xs sm:text-sm text-muted-foreground mt-2">
+              Scan QR code or enter staff ID to verify
             </p>
           </div>
 

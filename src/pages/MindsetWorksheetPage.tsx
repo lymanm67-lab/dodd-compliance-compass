@@ -37,11 +37,11 @@ export default function MindsetWorksheetPage() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 print:hidden">
           <div>
             <Badge className="mb-2 bg-accent text-accent-foreground">Printable Worksheet</Badge>
-            <h1 className="text-3xl font-display font-bold text-foreground">
-              Mindset Transformation Worksheet
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
+              Mindset Transformation
             </h1>
-            <p className="text-muted-foreground mt-1">
-              From I CAN'T to I WILL - A self-reflection tool for DODD agency leaders
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              From I CAN'T to I WILL - A self-reflection tool
             </p>
           </div>
           <div className="flex gap-2">

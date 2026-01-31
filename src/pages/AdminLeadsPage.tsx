@@ -246,8 +246,8 @@ export default function AdminLeadsPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Consultation Leads</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground whitespace-nowrap">Consultation Leads</h1>
+            <p className="text-xs sm:text-sm text-muted-foreground">
               Manage and track consultation requests
             </p>
           </div>

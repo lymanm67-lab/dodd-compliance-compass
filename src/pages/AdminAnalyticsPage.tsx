@@ -144,11 +144,11 @@ export default function AdminAnalyticsPage() {
       
       <main className="flex-grow container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-display font-bold text-foreground mb-2">
-            Consultation Analytics Dashboard
+          <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2 whitespace-nowrap">
+            Consultation Analytics
           </h1>
-          <p className="text-muted-foreground">
-            Insights from consultation requests to optimize your services
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Insights from consultation requests
           </p>
         </div>
 

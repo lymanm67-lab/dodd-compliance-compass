@@ -14,8 +14,8 @@ export function TermsPage() {
               <FileText className="h-6 w-6 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="text-3xl font-display font-bold text-foreground">Terms of Use</h1>
-              <p className="text-muted-foreground">Last updated: {currentYear}</p>
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">Terms of Use</h1>
+              <p className="text-xs sm:text-sm text-muted-foreground">Last updated: {currentYear}</p>
             </div>
           </div>
 
@@ -119,8 +119,8 @@ export function PrivacyPage() {
               <Shield className="h-6 w-6 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-display font-bold text-foreground">Privacy Policy</h1>
-              <p className="text-muted-foreground">Last updated: {currentYear}</p>
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">Privacy Policy</h1>
+              <p className="text-xs sm:text-sm text-muted-foreground">Last updated: {currentYear}</p>
             </div>
           </div>
 
@@ -203,8 +203,8 @@ export function DisclaimerPage() {
               <AlertTriangle className="h-6 w-6 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-display font-bold text-foreground">Disclaimer</h1>
-              <p className="text-muted-foreground">Last updated: {currentYear}</p>
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">Disclaimer</h1>
+              <p className="text-xs sm:text-sm text-muted-foreground">Last updated: {currentYear}</p>
             </div>
           </div>
 

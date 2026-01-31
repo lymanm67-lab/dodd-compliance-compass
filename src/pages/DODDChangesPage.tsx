@@ -105,9 +105,9 @@ export default function DODDChangesPage() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">DODD Changes Dashboard</h1>
-            <p className="text-muted-foreground mt-1">
-              Stay informed about regulatory updates and compliance requirements
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-bold tracking-tight whitespace-nowrap">DODD Changes</h1>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              Regulatory updates and compliance requirements
             </p>
           </div>
           <div className="flex items-center gap-3 self-start md:self-center">

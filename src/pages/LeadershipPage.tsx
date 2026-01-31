@@ -76,8 +76,8 @@ export default function LeadershipPage() {
                 <Heart className="h-8 w-8 text-white" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold">Leadership Hub</h1>
-                <p className="text-muted-foreground">Mindset Transformation & Self-Care</p>
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Leadership Hub</h1>
+                <p className="text-xs sm:text-sm text-muted-foreground">Mindset Transformation & Self-Care</p>
               </div>
             </div>
             <p className="text-muted-foreground max-w-2xl">

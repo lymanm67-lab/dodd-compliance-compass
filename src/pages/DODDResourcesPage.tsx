@@ -58,8 +58,8 @@ export default function DODDResourcesPage() {
                 <Bell className="h-8 w-8 text-amber-600" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold">DODD Resources</h1>
-                <p className="text-muted-foreground">Updates, Forms & Compliance Tools</p>
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">DODD Resources</h1>
+                <p className="text-xs sm:text-sm text-muted-foreground">Updates, Forms & Tools</p>
               </div>
             </div>
             <p className="text-muted-foreground max-w-2xl">

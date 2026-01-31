@@ -231,10 +231,10 @@ export default function ChangelogPage() {
                   <Rocket className="h-7 w-7 text-primary-foreground" />
                 </div>
                 <div>
-                  <h1 className="text-3xl font-display font-bold text-foreground">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
                     What's New
                   </h1>
-                  <p className="text-muted-foreground">
+                  <p className="text-xs sm:text-sm text-muted-foreground">
                     Updates, fixes & improvements
                   </p>
                 </div>

@@ -336,11 +336,11 @@ Summary: ${idea.result?.summary || "N/A"}
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
             <div>
-              <h1 className="font-display text-3xl font-bold text-foreground flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent to-accent/60 flex items-center justify-center">
-                  <Lightbulb className="h-6 w-6 text-accent-foreground" />
+              <h1 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2 sm:gap-3 whitespace-nowrap">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-accent to-accent/60 flex items-center justify-center shrink-0">
+                  <Lightbulb className="h-5 w-5 sm:h-6 sm:w-6 text-accent-foreground" />
                 </div>
-                Saved Ideas Dashboard
+                Saved Ideas
               </h1>
               <p className="text-muted-foreground mt-2">
                 View, compare, and track all your evaluated ideas

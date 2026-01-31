@@ -438,11 +438,11 @@ export default function AgencyStartupPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Rocket className="h-8 w-8 text-primary" />
-              <h1 className="text-3xl font-bold tracking-tight">Start Your Agency</h1>
+              <Rocket className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight whitespace-nowrap">Start Your Agency</h1>
             </div>
-            <p className="text-muted-foreground">
-              Complete guide to launching your DD agency in Ohio
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Guide to launching your DD agency in Ohio
             </p>
           </div>
           {user && (
