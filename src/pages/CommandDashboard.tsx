@@ -335,8 +335,8 @@ export default function CommandDashboard() {
           ═══════════════════════════════════════════════════════════════════ */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-3xl font-display font-bold text-foreground">
+              <div className="flex items-center gap-1 sm:gap-2">
+                <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
                   Compliance Command Center
                 </h1>
                 <RestartTooltipsButton pageId="dashboard" />

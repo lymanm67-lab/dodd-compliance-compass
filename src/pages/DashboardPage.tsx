@@ -164,7 +164,7 @@ export default function DashboardPage() {
               <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
                 <Shield className="h-10 w-10 text-primary" />
               </div>
-              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
+              <h1 className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3">
                 Welcome to Your Compliance Command Center
               </h1>
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
