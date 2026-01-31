@@ -515,10 +515,15 @@ Remember: an honest self-assessment is your first line of defense against compli
                     Operations Readiness Assessment
                   </CardTitle>
                   {isCompleted && !isRetaking && savedResult && (
-                    <Badge className="bg-green-500 text-white gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
-                      Completed: {savedResult.score}% ({savedResult.grade})
-                    </Badge>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <Badge className="bg-green-500 text-white gap-1">
+                        <CheckCircle2 className="w-3 h-3" />
+                        Done: {savedResult.score}% ({savedResult.grade})
+                      </Badge>
+                      <Badge variant="secondary" className="bg-amber-500/20 text-amber-600 border-amber-500/30">
+                        +250 pts
+                      </Badge>
+                    </div>
                   )}
                 </div>
                 <div className="flex items-center gap-2">
