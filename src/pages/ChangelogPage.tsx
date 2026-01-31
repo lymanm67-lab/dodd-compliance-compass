@@ -31,6 +31,15 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.4.5",
+    date: "2026-01-31",
+    time: "4:30 PM",
+    changes: [
+      { type: "feature", description: "Progress & Rewards now sync to database for logged-in users" },
+      { type: "improvement", description: "Checklist and streak data persist across devices and logins" },
+    ]
+  },
+  {
     version: "1.4.4",
     date: "2026-01-31",
     time: "4:15 PM",

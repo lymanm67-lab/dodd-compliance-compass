@@ -2097,6 +2097,33 @@ export type Database = {
         }
         Relationships: []
       }
+      lifecycle_progress: {
+        Row: {
+          created_at: string
+          id: string
+          progress_data: Json
+          progress_type: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          progress_data?: Json
+          progress_type: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          progress_data?: Json
+          progress_type?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           created_at: string

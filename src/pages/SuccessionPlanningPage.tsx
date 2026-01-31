@@ -34,6 +34,8 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useDemo } from "@/contexts/DemoContext";
+import { useLifecycleProgress, updateStreakOnActivity, syncStreakToDatabase } from "@/hooks/useLifecycleProgress";
+import { useAuth } from "@/hooks/useAuth";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface TimelinePhase {
@@ -182,9 +184,12 @@ const DEMO_SUCCESSION_ITEMS = [
 export default function SuccessionPlanningPage() {
   const { hasFeatureAccess, tier } = useSubscription();
   const { isDemoMode: isDemo } = useDemo();
+  const { user } = useAuth();
+  const { loadProgress, saveProgress, isAuthenticated } = useLifecycleProgress("succession-checklist");
 
   const [activeTab, setActiveTab] = useState("succession");
   const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
+  const [isLoadingChecklist, setIsLoadingChecklist] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [currentAudio, setCurrentAudio] = useState<string | null>(null);
   const [expandedPhase, setExpandedPhase] = useState<string | null>("assess");
@@ -192,40 +197,34 @@ export default function SuccessionPlanningPage() {
   const hasFullAccess = hasFeatureAccess("agency_succession_full");
   const hasBasicAccess = hasFeatureAccess("agency_succession_basic");
 
-  // Load demo data when in demo mode
+  // Load checklist from database or localStorage on mount
   useEffect(() => {
     if (isDemo) {
       setCompletedItems(new Set(DEMO_SUCCESSION_ITEMS));
-      localStorage.setItem("succession-planning-checklist", JSON.stringify(DEMO_SUCCESSION_ITEMS));
+      setIsLoadingChecklist(false);
     } else {
-      const savedChecklist = localStorage.getItem("succession-planning-checklist");
-      if (savedChecklist) {
-        try {
-          setCompletedItems(new Set(JSON.parse(savedChecklist)));
-        } catch (e) {}
-      }
+      loadProgress().then((items) => {
+        if (Array.isArray(items)) {
+          setCompletedItems(new Set(items));
+        }
+        setIsLoadingChecklist(false);
+      });
     }
-  }, [isDemo]);
+  }, [isDemo, loadProgress]);
 
-  // Auto-save checklist to localStorage whenever it changes
+  // Save checklist to database and localStorage when changed
   useEffect(() => {
-    if (!isDemo) {
-      localStorage.setItem("succession-planning-checklist", JSON.stringify([...completedItems]));
+    if (!isDemo && !isLoadingChecklist) {
+      saveProgress([...completedItems]);
     }
-  }, [completedItems, isDemo]);
+  }, [completedItems, isDemo, isLoadingChecklist, saveProgress]);
 
-  // Update streak when items are toggled
-  const updateStreak = () => {
-    const today = new Date().toISOString().split("T")[0];
-    const lastActivity = localStorage.getItem("lifecycle-last-activity");
-    
-    if (lastActivity !== today) {
-      const currentStreak = parseInt(localStorage.getItem("lifecycle-streak") || "0");
-      const newStreak = currentStreak + 1;
-      localStorage.setItem("lifecycle-streak", newStreak.toString());
-      localStorage.setItem("lifecycle-last-activity", today);
+  // Sync streak to database when user is authenticated
+  useEffect(() => {
+    if (user?.id && completedItems.size > 0) {
+      syncStreakToDatabase(user.id);
     }
-  };
+  }, [user?.id, completedItems.size]);
 
   const toggleItem = (itemId: string) => {
     setCompletedItems(prev => {
@@ -235,7 +234,7 @@ export default function SuccessionPlanningPage() {
       } else {
         next.add(itemId);
         // Update streak when completing an item
-        updateStreak();
+        updateStreakOnActivity();
       }
       return next;
     });
