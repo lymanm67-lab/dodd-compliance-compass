@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import confetti from "canvas-confetti";
 import { 
   Download, 
   Printer, 
@@ -246,12 +247,56 @@ export function AssessmentResultsReport({
   const highPriority = recommendations.filter(r => r.priority === "high").length;
   const mediumPriority = recommendations.filter(r => r.priority === "medium").length;
 
+  const ASSESSMENT_POINTS = 250;
+
+  const triggerCelebration = () => {
+    // Fire confetti from multiple angles
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ["#22C55E", "#F59E0B", "#3B82F6", "#8B5CF6"],
+    });
+    setTimeout(() => {
+      confetti({
+        particleCount: 50,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 },
+        colors: ["#22C55E", "#F59E0B"],
+      });
+      confetti({
+        particleCount: 50,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 },
+        colors: ["#3B82F6", "#8B5CF6"],
+      });
+    }, 250);
+
+    // Mark assessment as complete in localStorage
+    localStorage.setItem("operationsAssessmentComplete", "true");
+    localStorage.setItem("operationsAssessmentPoints", String(ASSESSMENT_POINTS));
+    
+    // Dispatch event for any listeners
+    window.dispatchEvent(new CustomEvent("assessmentCompleted"));
+  };
+
   const handleSaveAndExport = async () => {
     try {
       // First save to database if save function provided
       if (onSave) {
         const success = await onSave();
         if (!success) return; // Don't proceed to PDF if save failed
+        
+        // Trigger celebration after successful save
+        triggerCelebration();
+        
+        // Show success toast with points
+        toast.success("🎉 Assessment Complete!", {
+          description: `+${ASSESSMENT_POINTS} points earned! Your results have been saved.`,
+          duration: 5000,
+        });
       }
       
       // Then generate and open PDF
