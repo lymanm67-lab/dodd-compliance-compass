@@ -350,7 +350,7 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                   )}
                   <div
                     className={cn(
-                      "max-w-[80%] rounded-lg px-3 py-2 text-sm relative group",
+                      "max-w-[80%] rounded-lg px-3 py-2 text-sm",
                       msg.role === "user"
                         ? "bg-navy text-white"
                         : "bg-muted"
@@ -358,8 +358,8 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                   >
                     {msg.content}
                     {msg.role === "assistant" && (
-                      <div className="absolute -bottom-1 -right-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <TextToSpeech text={msg.content} className="bg-background shadow-sm rounded-full" />
+                      <div className="flex justify-end mt-2 pt-2 border-t border-border/50">
+                        <TextToSpeech text={msg.content} className="h-7 w-7" />
                       </div>
                     )}
                   </div>
