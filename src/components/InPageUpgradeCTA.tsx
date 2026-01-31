@@ -18,21 +18,21 @@ const tierConfig = {
     color: "from-blue-500 to-blue-600",
     bgColor: "bg-blue-50 dark:bg-blue-950/30",
     borderColor: "border-blue-200 dark:border-blue-800",
-    price: "$29/mo",
+    price: "$69/mo",
   },
   professional: {
     name: "Professional",
     color: "from-accent to-yellow-500",
     bgColor: "bg-accent/5",
     borderColor: "border-accent/30",
-    price: "$79/mo",
+    price: "$99/mo",
   },
   agency: {
     name: "Agency",
     color: "from-purple-500 to-purple-600",
     bgColor: "bg-purple-50 dark:bg-purple-950/30",
     borderColor: "border-purple-200 dark:border-purple-800",
-    price: "$149/mo",
+    price: "$179/mo",
   },
 };
 

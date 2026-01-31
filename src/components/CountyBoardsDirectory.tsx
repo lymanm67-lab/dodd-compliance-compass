@@ -393,7 +393,7 @@ export default function CountyBoardsDirectory() {
               <Link to="/pricing">
                 <Button className="gap-2">
                   <Sparkles className="h-4 w-4" />
-                  Upgrade to Growth - $59/mo
+                  Upgrade to Growth - $69/mo
                 </Button>
               </Link>
             </Card>
@@ -530,7 +530,7 @@ export default function CountyBoardsDirectory() {
               <Link to="/pricing">
                 <Button className="gap-2">
                   <Sparkles className="h-4 w-4" />
-                  Upgrade to Professional - $79/mo
+                  Upgrade to Professional - $99/mo
                 </Button>
               </Link>
             </Card>

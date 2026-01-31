@@ -31,6 +31,20 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.4.0",
+    date: "2026-01-31",
+    time: "10:30 PM",
+    changes: [
+      { type: "feature", description: "Added MUI Incident Reporting Workflow (OAC 5123-17-02 compliant)" },
+      { type: "feature", description: "Added PWA Install Guide page for mobile users" },
+      { type: "improvement", description: "Updated pricing tiers based on market analysis: Starter $29, Growth $69, Professional $99, Agency $179, Enterprise $349" },
+      { type: "improvement", description: "New Stripe price integration with updated product IDs" },
+      { type: "feature", description: "Added gamification system to Agency Lifecycle sections with confetti celebrations" },
+      { type: "feature", description: "Added PDF/Print reports with pie charts and bar graphs for lifecycle progress" },
+      { type: "feature", description: "Added Professional Networking Resources directory (OPRA, OACBDD, The Arc)" },
+    ]
+  },
+  {
     version: "1.3.12",
     date: "2026-01-31",
     time: "7:10 PM",

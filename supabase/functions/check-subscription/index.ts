@@ -12,8 +12,15 @@ const logStep = (step: string, details?: any) => {
   console.log(`[CHECK-SUBSCRIPTION] ${step}${detailsStr}`);
 };
 
-// Product IDs mapped to tiers
+// Product IDs mapped to tiers (updated 2026-01-31)
 const PRODUCT_TO_TIER: Record<string, string> = {
+  // New updated products (current)
+  "prod_TtSNcQNtCgFXdn": "starter",
+  "prod_TtSNDlYCpD6CZd": "growth",
+  "prod_TtSNThJ6X42EC5": "professional",
+  "prod_TtSNd5VLC0nWqc": "agency",
+  "prod_TtSNPQe6PAfaJQ": "enterprise",
+  // Legacy products (for existing subscribers)
   "prod_TVvoaBMY56VTfg": "starter",
   "prod_TVvpZWgNXau2rh": "growth",
   "prod_TVvp6tylA42gqP": "professional",
