@@ -100,9 +100,22 @@ export default function DashboardPage() {
     const savedResults = localStorage.getItem("complianceResults");
     const savedDate = localStorage.getItem("snapshotDate");
     
-    if (savedResults) {
-      setResults(JSON.parse(savedResults));
-      setIsShowingDemoData(false);
+    // Handle "db-synced" marker which indicates data is in database, not localStorage
+    if (savedResults && savedResults !== "db-synced") {
+      try {
+        setResults(JSON.parse(savedResults));
+        setIsShowingDemoData(false);
+      } catch (e) {
+        console.warn("Failed to parse complianceResults:", e);
+        // Fall through to demo data check
+        if (isDemoMode && settings.showSnapshot) {
+          setResults(demoSnapshotResults as ResultsMap);
+          setIsShowingDemoData(true);
+          setShowDemoGlow(true);
+          const timer = setTimeout(() => setShowDemoGlow(false), 3000);
+          return () => clearTimeout(timer);
+        }
+      }
     } else if (isDemoMode && settings.showSnapshot) {
       setResults(demoSnapshotResults as ResultsMap);
       setIsShowingDemoData(true);

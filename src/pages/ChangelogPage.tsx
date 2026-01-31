@@ -31,6 +31,15 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.8",
+    date: "2026-01-30",
+    time: "7:55 PM",
+    changes: [
+      { type: "fix", description: "Fixed 'Unexpected token' JSON parse error when loading dashboard" },
+      { type: "fix", description: "Handle db-synced localStorage marker without crashing" },
+    ]
+  },
+  {
     version: "1.3.7",
     date: "2026-01-30",
     time: "12:10 PM",
