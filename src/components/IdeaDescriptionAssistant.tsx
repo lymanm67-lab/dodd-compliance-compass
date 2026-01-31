@@ -255,7 +255,8 @@ Return ONLY the description text, no explanations or headers.`,
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Bot className="h-5 w-5 text-primary" />
-            <CardTitle className="text-base">AI Description Assistant</CardTitle>
+            <CardTitle className="text-base">Ask Compass</CardTitle>
+            <span className="text-xs text-muted-foreground">Your AI Guide</span>
           </div>
           <Badge variant="outline" className="text-xs">
             {currentStep + 1} / {questions.length}
