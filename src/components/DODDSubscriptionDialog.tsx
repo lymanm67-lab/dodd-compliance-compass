@@ -127,9 +127,9 @@ export function DODDSubscriptionDialog() {
     return (
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline" className="gap-2">
-            <Bell className="h-4 w-4" />
-            Subscribe
+          <Button variant="outline" size="sm" className="gap-1.5 h-7 px-2 sm:px-3 text-xs">
+            <Bell className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Subscribe</span>
           </Button>
         </DialogTrigger>
         <DialogContent>
@@ -152,9 +152,9 @@ export function DODDSubscriptionDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant={subscription ? "default" : "outline"} className="gap-2">
-          {subscription ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
-          {subscription ? "Subscribed" : "Subscribe"}
+        <Button variant={subscription ? "default" : "outline"} size="sm" className="gap-1.5 h-7 px-2 sm:px-3 text-xs">
+          {subscription ? <Bell className="h-3.5 w-3.5" /> : <BellOff className="h-3.5 w-3.5" />}
+          <span className="hidden sm:inline">{subscription ? "Subscribed" : "Subscribe"}</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
