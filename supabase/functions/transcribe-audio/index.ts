@@ -6,6 +6,21 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+function inferInputAudioFormat(mimeType?: string): string {
+  const mt = (mimeType || "").toLowerCase();
+
+  // Keep this mapping conservative: only return formats we have a strong
+  // signal for. If unknown, prefer wav (the most commonly accepted) but the
+  // caller should ideally upload wav or webm.
+  if (mt.includes("webm")) return "webm";
+  if (mt.includes("wav")) return "wav";
+  if (mt.includes("mpeg") || mt.includes("mp3")) return "mp3";
+  if (mt.includes("ogg")) return "ogg";
+  if (mt.includes("mp4") || mt.includes("m4a") || mt.includes("aac")) return "mp4";
+
+  return "wav";
+}
+
 // Process base64 in chunks to prevent memory issues
 function processBase64Chunks(base64String: string, chunkSize = 32768): Uint8Array {
   const chunks: Uint8Array[] = [];
@@ -92,7 +107,7 @@ serve(async (req) => {
                 type: "input_audio",
                 input_audio: {
                   data: base64Audio,
-                  format: mimeType?.includes("webm") ? "webm" : "wav"
+                  format: inferInputAudioFormat(mimeType)
                 }
               }
             ]
