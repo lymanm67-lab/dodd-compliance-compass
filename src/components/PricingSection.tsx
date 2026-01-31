@@ -261,7 +261,7 @@ export function PricingSection() {
             Choose Your Compliance Plan
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Start with a 30-day free trial on any plan. No credit card required to explore.
+            Growth plans and above include a <strong>15-day free trial</strong>. No credit card required to explore.
           </p>
           
           {isConsultingClient && (
@@ -433,7 +433,7 @@ export function PricingSection() {
                           </>
                         ) : (
                           <>
-                            Start Free Trial
+                            {key === "starter" ? "Subscribe Now" : "Start 15-Day Trial"}
                             <ArrowRight className="h-4 w-4" />
                           </>
                         )}
@@ -448,7 +448,7 @@ export function PricingSection() {
 
         <div className="mt-8 text-center">
           <p className="text-sm text-muted-foreground">
-            All plans include a <strong>30-day free trial</strong>. Cancel anytime.
+            Growth, Professional, Agency & Enterprise plans include a <strong>15-day free trial</strong>. Cancel anytime.
           </p>
           <p className="text-sm text-muted-foreground mt-2">
             Consulting clients receive <strong>Enterprise access free</strong> for the duration of their engagement.

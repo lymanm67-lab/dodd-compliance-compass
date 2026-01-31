@@ -13,13 +13,24 @@ const logStep = (step: string, details?: any) => {
   console.log(`[CREATE-CHECKOUT] ${step}${detailsStr}`);
 };
 
-// Price IDs for each tier (monthly)
+// Price IDs for each tier (monthly) - Updated 2025-01
 const PRICE_IDS = {
-  starter: "price_1SYtxALMtnFcNpvTIHPT53o6",
-  growth: "price_1SYtxwLMtnFcNpvTlAxmEEl2",
-  professional: "price_1SYty5LMtnFcNpvTg1e2QnzD",
-  agency: "price_1SYty7LMtnFcNpvT0KzMs9Bc",
-  enterprise: "price_1SYty8LMtnFcNpvTqhol1dq6",
+  starter: "price_1SvfSfLMtnFcNpvTZx36PLFv",
+  growth: "price_1SvfSgLMtnFcNpvTLvO0EEL8",
+  professional: "price_1SvfShLMtnFcNpvT0xeWAY7u",
+  agency: "price_1SvfSiLMtnFcNpvTtWMQ6Qkr",
+  enterprise: "price_1SvfSjLMtnFcNpvTUJcQUw4P",
+};
+
+// Tiers eligible for 15-day free trial (Growth and above)
+const TRIAL_ELIGIBLE_TIERS = ["growth", "professional", "agency", "enterprise"];
+
+// Get tier from price ID
+const getTierFromPriceId = (priceId: string): string | null => {
+  for (const [tier, id] of Object.entries(PRICE_IDS)) {
+    if (id === priceId) return tier;
+  }
+  return null;
 };
 
 serve(async (req) => {
@@ -72,6 +83,11 @@ serve(async (req) => {
     // For annual billing, we'll pass metadata
     const origin = req.headers.get("origin") || "https://lovable.dev";
     
+    // Determine if this tier is eligible for free trial (Growth and above)
+    const tier = getTierFromPriceId(priceId);
+    const isTrialEligible = tier && TRIAL_ELIGIBLE_TIERS.includes(tier);
+    logStep("Trial eligibility check", { tier, isTrialEligible });
+    
     const sessionConfig: any = {
       customer: customerId,
       customer_email: customerId ? undefined : user.email,
@@ -85,10 +101,12 @@ serve(async (req) => {
       success_url: `${origin}/subscription-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/pricing`,
       subscription_data: {
-        trial_period_days: 30,
+        // 15-day trial for Growth and above only
+        ...(isTrialEligible ? { trial_period_days: 15 } : {}),
         metadata: {
           user_id: user.id,
           is_annual: isAnnual ? "true" : "false",
+          tier: tier || "unknown",
         },
       },
       allow_promotion_codes: true,
