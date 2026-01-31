@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -6,7 +6,11 @@ import { motion, AnimatePresence } from "framer-motion";
 // IMPORTANT: bump this whenever we need to guarantee clients drop a stale Service Worker.
 // This is intentionally duplicated from the App router comment so UpdatePrompt can run
 // before anything else and force a one-time hard reset when versions change.
-const APP_BUILD_ID = "app-router-v1.1.10";
+const APP_BUILD_ID = "app-router-v1.1.11";
+
+// Detect iOS for special handling
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 // Force clear all caches on startup to prevent stale content
 async function clearAllCaches() {
@@ -14,11 +18,22 @@ async function clearAllCaches() {
     try {
       const cacheNames = await caches.keys();
       await Promise.all(cacheNames.map(name => caches.delete(name)));
-      console.log("[UpdatePrompt] Cleared all caches on startup");
+      console.log("[UpdatePrompt] Cleared all caches on startup:", cacheNames.length);
+      return true;
     } catch (e) {
       console.warn("[UpdatePrompt] Failed to clear caches:", e);
+      return false;
     }
   }
+  return false;
+}
+
+// iOS-specific: Force reload with cache bypass
+function forceIOSReload() {
+  // iOS Safari requires special handling - add timestamp to bypass cache
+  const url = new URL(window.location.href);
+  url.searchParams.set('_refresh', Date.now().toString());
+  window.location.href = url.toString();
 }
 
 async function hardResetIfBuildChanged() {
@@ -30,7 +45,7 @@ async function hardResetIfBuildChanged() {
   if (storedBuild === APP_BUILD_ID) return;
 
   try {
-    console.log("[UpdatePrompt] Build changed", { from: storedBuild, to: APP_BUILD_ID });
+    console.log("[UpdatePrompt] Build changed", { from: storedBuild, to: APP_BUILD_ID, isIOS });
 
     // Mark before doing anything destructive to prevent reload loops.
     sessionStorage.setItem(sessionKey, "true");
@@ -46,18 +61,38 @@ async function hardResetIfBuildChanged() {
     // Clear all caches so any previously cached bundles are gone.
     await clearAllCaches();
 
-    // Force a reload (new SW can be installed again after load).
-    window.location.reload();
+    // iOS needs special reload handling
+    if (isIOS) {
+      forceIOSReload();
+    } else {
+      window.location.reload();
+    }
   } catch (e) {
     console.warn("[UpdatePrompt] Hard reset failed:", e);
     // Still attempt a basic reload.
-    window.location.reload();
+    if (isIOS) {
+      forceIOSReload();
+    } else {
+      window.location.reload();
+    }
   }
 }
 
 export function UpdatePrompt() {
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(false);
   const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
+
+  // Periodic update check for iOS (which doesn't handle SW updates well in background)
+  const checkForUpdates = useCallback(async () => {
+    if ("serviceWorker" in navigator && registration) {
+      try {
+        await registration.update();
+        console.log("[UpdatePrompt] Periodic update check completed");
+      } catch (e) {
+        console.warn("[UpdatePrompt] Update check failed:", e);
+      }
+    }
+  }, [registration]);
 
   useEffect(() => {
     // If the build changed, force-drop any old SW/caches once.
@@ -71,22 +106,33 @@ export function UpdatePrompt() {
       navigator.serviceWorker.ready.then((reg) => {
         setRegistration(reg);
         
-        // Force check for updates
+        // Force check for updates immediately
         reg.update().catch(console.warn);
         
         // Check for waiting worker (new version ready)
         if (reg.waiting) {
+          console.log("[UpdatePrompt] Found waiting service worker on load");
           setShowUpdatePrompt(true);
+          // On iOS, auto-activate waiting SW for better UX
+          if (isIOS && reg.waiting) {
+            reg.waiting.postMessage({ type: "SKIP_WAITING" });
+          }
         }
 
         // Listen for new service worker installation
         reg.addEventListener("updatefound", () => {
           const newWorker = reg.installing;
+          console.log("[UpdatePrompt] New service worker found, state:", newWorker?.state);
           if (newWorker) {
             newWorker.addEventListener("statechange", () => {
+              console.log("[UpdatePrompt] SW state changed to:", newWorker.state);
               if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
                 // New version available
                 setShowUpdatePrompt(true);
+                // On iOS, auto-activate for better UX
+                if (isIOS) {
+                  newWorker.postMessage({ type: "SKIP_WAITING" });
+                }
               }
             });
           }
@@ -96,21 +142,60 @@ export function UpdatePrompt() {
       // Handle controller change (after skip waiting)
       let refreshing = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => {
+        console.log("[UpdatePrompt] Controller changed, refreshing:", !refreshing);
         if (!refreshing) {
           refreshing = true;
-          window.location.reload();
+          if (isIOS) {
+            forceIOSReload();
+          } else {
+            window.location.reload();
+          }
         }
       });
     }
   }, []);
 
-  const handleUpdate = () => {
+  // iOS: Check for updates more frequently (every 30 seconds when visible)
+  useEffect(() => {
+    if (!isIOS) return;
+    
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        checkForUpdates();
+      }
+    }, 30000); // Check every 30 seconds on iOS
+
+    // Also check when app becomes visible (user switches back to PWA)
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        console.log("[UpdatePrompt] iOS app became visible, checking for updates");
+        checkForUpdates();
+        clearAllCaches(); // Clear caches when returning to app
+      }
+    };
+    
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [checkForUpdates]);
+
+  const handleUpdate = async () => {
+    // Clear all caches first
+    await clearAllCaches();
+    
     if (registration?.waiting) {
       // Tell the waiting service worker to skip waiting
       registration.waiting.postMessage({ type: "SKIP_WAITING" });
     } else {
-      // Fallback: just reload the page
-      window.location.reload();
+      // Fallback: force reload
+      if (isIOS) {
+        forceIOSReload();
+      } else {
+        window.location.reload();
+      }
     }
   };
 
