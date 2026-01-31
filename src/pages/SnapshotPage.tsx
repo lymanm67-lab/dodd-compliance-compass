@@ -613,10 +613,10 @@ export default function SnapshotPage() {
             <QualifyingTTSInstructions />
             
             <div className="text-center mb-8">
-              <h1 className="text-3xl font-display font-bold text-foreground mb-2">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
                 Almost There!
               </h1>
-              <p className="text-muted-foreground">
+              <p className="text-xs sm:text-sm text-muted-foreground">
                 Help us understand your needs so we can provide the best recommendations.
               </p>
             </div>
@@ -796,10 +796,10 @@ export default function SnapshotPage() {
 
             {/* Results Header */}
             <div className="text-center mb-8">
-              <h1 className="text-3xl font-display font-bold text-foreground mb-2">
+              <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2 whitespace-nowrap">
                 Sample Compliance Snapshot Results
               </h1>
-              <p className="text-muted-foreground">
+              <p className="text-xs sm:text-sm text-muted-foreground">
                 Demo view showing sample results across all 5 SCALE domains
               </p>
             </div>
@@ -925,10 +925,10 @@ export default function SnapshotPage() {
 
             {/* Results Header */}
             <div className="text-center mb-8">
-              <h1 className="text-3xl font-display font-bold text-foreground mb-2">
+              <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2 whitespace-nowrap">
                 Your Compliance Snapshot Results
               </h1>
-              <p className="text-muted-foreground">
+              <p className="text-xs sm:text-sm text-muted-foreground">
                 {viewingResult 
                   ? `Assessment from ${new Date(viewingResult.created_at).toLocaleDateString()}`
                   : "Based on your responses across all 5 SCALE domains"

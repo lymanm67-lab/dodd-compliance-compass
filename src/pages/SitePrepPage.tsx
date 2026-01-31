@@ -296,10 +296,10 @@ export default function SitePrepPage() {
 
           {/* Header */}
           <div className="mb-6">
-            <h1 className="text-3xl font-display font-bold text-foreground">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
               Site Visit Prep
             </h1>
-            <p className="text-muted-foreground mt-1">
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               Prepare for your next DODD survey or audit
             </p>
           </div>
