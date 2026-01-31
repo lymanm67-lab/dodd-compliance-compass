@@ -413,18 +413,28 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {topic.requiredForms.map((form, idx) => {
-                    const formUrls: Record<string, string> = {
+                    // External URLs for Ohio government forms
+                    const externalUrls: Record<string, string> = {
                       "BCI/FBI Request Form": "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck/Webcheck-Community-Listing",
                       "Rapback Enrollment Form": "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/RAPBACK",
                       "ARCS Registry Check": "https://its.prodapps.dodd.ohio.gov/ARCS_Internet/"
                     };
-                    const url = formUrls[form];
                     
-                    if (url) {
+                    // Internal forms available in Forms & Templates section
+                    const internalForms = [
+                      "Investigation Documentation Template",
+                      "Witness Statement Form", 
+                      "Investigation Findings Report"
+                    ];
+                    
+                    const externalUrl = externalUrls[form];
+                    const isInternalForm = internalForms.includes(form);
+                    
+                    if (externalUrl) {
                       return (
                         <a
                           key={idx}
-                          href={url}
+                          href={externalUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/30 hover:border-blue-500/50 transition-colors"
@@ -435,6 +445,30 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
                         </a>
                       );
                     }
+                    
+                    if (isInternalForm) {
+                      return (
+                        <a
+                          key={idx}
+                          href="#hr-tools-forms"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            // Dispatch custom event to switch to forms tab
+                            window.dispatchEvent(new CustomEvent('hr-hub-navigate', { detail: { tab: 'forms' } }));
+                            // Scroll to HR Tools section
+                            const element = document.getElementById('hr-tools-section');
+                            if (element) {
+                              element.scrollIntoView({ behavior: 'smooth' });
+                            }
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 border border-orange-500/30 hover:border-orange-500/50 transition-colors cursor-pointer"
+                        >
+                          <ClipboardList className="w-3 h-3" />
+                          {form}
+                        </a>
+                      );
+                    }
+                    
                     return (
                       <Badge key={idx} variant="secondary" className="text-xs">
                         {form}
