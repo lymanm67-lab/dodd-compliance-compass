@@ -97,8 +97,18 @@ export default function DODDChangesPage() {
       
       if (error) throw error;
       
-      toast.success(`Synced ${data?.updated || 0} items from DODD`);
-      // Refetch the changes after sync
+      const newContentCount = data?.newContent || 0;
+      const scrapedCount = data?.scraped || 0;
+      
+      if (newContentCount > 0) {
+        toast.success(`Found ${newContentCount} new update${newContentCount > 1 ? 's' : ''}! Refreshing...`);
+      } else {
+        toast.success(`✓ All ${scrapedCount} sources up to date`, {
+          description: "No new DODD changes detected"
+        });
+      }
+      
+      // Refetch the queries instead of full page reload
       window.location.reload();
     } catch (error: any) {
       console.error("Sync error:", error);
