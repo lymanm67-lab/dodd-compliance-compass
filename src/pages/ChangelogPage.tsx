@@ -31,6 +31,14 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.6",
+    date: "2026-01-30",
+    time: "12:05 PM",
+    changes: [
+      { type: "fix", description: "Cache bust to resolve stale dashboard content on page load" },
+    ]
+  },
+  {
     version: "1.3.5",
     date: "2026-01-30",
     time: "12:00 PM",
