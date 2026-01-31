@@ -1,5 +1,5 @@
 # Memory: technical/pwa-cache-management-and-updates-v5
-Updated: 2026-01-30
+Updated: 2026-01-31
 
 Application updates are documented in the 'ChangelogPage' component using EST timestamps (e.g., '2026-01-30 at 11:55 AM EST') to help users verify if their preview is up-to-date. To resolve 404 errors or stale pages caused by PWA caching, the app router version in 'src/App.tsx' is incremented, forcing a service worker refresh and cache-bust.
 
@@ -13,7 +13,7 @@ When making fixes or adding features, always:
 The `useCacheManager` hook in `src/hooks/useCacheManager.tsx` provides cache clearing utilities. For login-based cache invalidation, use the `SIGNED_IN` event from Supabase auth (see `.memory/technical/cache-invalidation-patterns.md`).
 
 ## Hard Reset on Build Change (Preview + Custom Domain)
-If users report the preview/custom domain is stuck on old UI even after publishing, the `UpdatePrompt` performs a one-time hard reset when `APP_BUILD_ID` changes:
+If users report the preview/custom domain is stuck on old UI even after publishing, the `UpdatePrompt` performs a one-time hard reset when `APP_BUILD_ID` changes (and the matching App router version comment is bumped):
 - Unregisters existing service workers
 - Clears all Cache Storage entries
 - Reloads the page
