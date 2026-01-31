@@ -349,7 +349,7 @@ export default function AuthPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
       <PageSEOConfig page="home" isPaidTraffic={isPaidTraffic} />
       <ProductSchema 
         name="Compliance Compass App" 
@@ -360,7 +360,7 @@ export default function AuthPage() {
       {/* Welcome Modal for new users */}
       <WelcomeModal />
       
-      <main className="flex-1">
+      <main className="flex-1 min-w-0">
         {/* Hero Section - Matching Landing Page */}
         <section className="relative overflow-hidden bg-background py-10 md:py-24 lg:py-32">
           {/* Animated background elements - hidden on mobile for performance */}
