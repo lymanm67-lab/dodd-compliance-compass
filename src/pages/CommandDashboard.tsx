@@ -358,7 +358,7 @@ export default function CommandDashboard() {
           {/* ═══════════════════════════════════════════════════════════════════
               SECTION 2: YOUR JOURNEY - The Roadmap to Success
           ═══════════════════════════════════════════════════════════════════ */}
-          <div className="mb-8">
+          <div className="mb-8" data-tour="command-journey">
             <SuccessJourney variant="full" />
           </div>
 
@@ -534,7 +534,7 @@ export default function CommandDashboard() {
             </CollapsibleContent>
           </Collapsible>
           {/* Stats Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" data-tour="command-metrics">
             {/* Review Countdown */}
             <ReviewCountdown />
             
@@ -684,7 +684,7 @@ export default function CommandDashboard() {
           {/* ═══════════════════════════════════════════════════════════════════
               SECTION 6: RECENT ACTIVITY - What's Been Happening
           ═══════════════════════════════════════════════════════════════════ */}
-          <Card className="mb-8">
+          <Card className="mb-8" data-tour="command-activity">
             <CardHeader>
               <CardTitle className="text-lg">Recent Activity</CardTitle>
             </CardHeader>
