@@ -36,6 +36,7 @@ import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleRepor
 import { CycleScenariosPanel } from "@/components/agency-lifecycle/CycleScenariosPanel";
 import { AssessmentResultsReport } from "@/components/agency-lifecycle/AssessmentResultsReport";
 import { ComplianceReminderSetup } from "@/components/agency-lifecycle/ComplianceReminderSetup";
+import { PitstopMeetingAgenda } from "@/components/agency-lifecycle/PitstopMeetingAgenda";
 import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
@@ -690,6 +691,11 @@ Remember: an honest self-assessment is your first line of defense against compli
                     cycleId={cycle.id} 
                     data={CYCLE_SCENARIOS_DATA[cycle.id]} 
                   />
+                )}
+
+                {/* Pitstop Meeting Agenda - Weekly Only */}
+                {cycle.id === "weekly" && (
+                  <PitstopMeetingAgenda />
                 )}
 
                 {/* Checklist */}
