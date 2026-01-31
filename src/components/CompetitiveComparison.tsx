@@ -1,102 +1,123 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, X, Star, Trophy, Zap, Shield, Clock, DollarSign } from "lucide-react";
+import { CheckCircle2, X, Star, Trophy, Zap, Shield, Clock, DollarSign, Info } from "lucide-react";
 import { motion } from "framer-motion";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface ComparisonFeature {
   feature: string;
   complianceCompass: boolean | string;
+  enterprisePlatforms: boolean | string;
+  regionalSoftware: boolean | string;
   traditionalConsultants: boolean | string;
-  spreadsheets: boolean | string;
-  otherSoftware: boolean | string;
 }
 
+// Updated comparison with named competitor categories
 const comparisonData: ComparisonFeature[] = [
   {
     feature: "Ohio DODD-Specific Content",
     complianceCompass: true,
+    enterprisePlatforms: "Generic",
+    regionalSoftware: true,
     traditionalConsultants: true,
-    spreadsheets: false,
-    otherSoftware: false,
   },
   {
-    feature: "24/7 Access to Tools",
+    feature: "24/7 AI Compliance Coach",
     complianceCompass: true,
+    enterprisePlatforms: false,
+    regionalSoftware: false,
     traditionalConsultants: false,
-    spreadsheets: true,
-    otherSoftware: true,
   },
   {
-    feature: "Real-Time Regulatory Updates",
+    feature: "Self-Service Mock Audit",
     complianceCompass: true,
+    enterprisePlatforms: false,
+    regionalSoftware: false,
+    traditionalConsultants: "Manual",
+  },
+  {
+    feature: "AI-Powered POC Generator",
+    complianceCompass: true,
+    enterprisePlatforms: false,
+    regionalSoftware: false,
+    traditionalConsultants: "Manual",
+  },
+  {
+    feature: "Real-Time DODD Updates",
+    complianceCompass: true,
+    enterprisePlatforms: "Delayed",
+    regionalSoftware: "Limited",
     traditionalConsultants: "Limited",
-    spreadsheets: false,
-    otherSoftware: "Some",
   },
   {
     feature: "Staff Training Tracking",
     complianceCompass: true,
+    enterprisePlatforms: true,
+    regionalSoftware: true,
     traditionalConsultants: "Manual",
-    spreadsheets: "Manual",
-    otherSoftware: true,
   },
   {
     feature: "Site Visit Prep Checklist",
     complianceCompass: true,
+    enterprisePlatforms: false,
+    regionalSoftware: "Basic",
     traditionalConsultants: true,
-    spreadsheets: false,
-    otherSoftware: false,
-  },
-  {
-    feature: "AI-Powered Insights",
-    complianceCompass: true,
-    traditionalConsultants: false,
-    spreadsheets: false,
-    otherSoftware: "Basic",
   },
   {
     feature: "Agency Lifecycle Support",
     complianceCompass: true,
+    enterprisePlatforms: false,
+    regionalSoftware: false,
     traditionalConsultants: true,
-    spreadsheets: false,
-    otherSoftware: false,
-  },
-  {
-    feature: "Personalized Compliance Roadmap",
-    complianceCompass: true,
-    traditionalConsultants: true,
-    spreadsheets: false,
-    otherSoftware: false,
-  },
-  {
-    feature: "Cost (Monthly)",
-    complianceCompass: "From $0",
-    traditionalConsultants: "$2,000+",
-    spreadsheets: "Free",
-    otherSoftware: "$200+",
   },
   {
     feature: "SCALE Effect Framework",
     complianceCompass: true,
+    enterprisePlatforms: false,
+    regionalSoftware: false,
     traditionalConsultants: false,
-    spreadsheets: false,
-    otherSoftware: false,
   },
   {
-    feature: "POC Template Builder",
+    feature: "DRIVEN POC Framework",
     complianceCompass: true,
-    traditionalConsultants: true,
-    spreadsheets: false,
-    otherSoftware: false,
+    enterprisePlatforms: false,
+    regionalSoftware: false,
+    traditionalConsultants: false,
   },
   {
-    feature: "Mock Audit Preparation",
-    complianceCompass: "With Consultation",
-    traditionalConsultants: true,
-    spreadsheets: false,
-    otherSoftware: false,
+    feature: "EVV Integration",
+    complianceCompass: "Coming Soon",
+    enterprisePlatforms: true,
+    regionalSoftware: true,
+    traditionalConsultants: false,
+  },
+  {
+    feature: "Cost (Monthly)",
+    complianceCompass: "From $0",
+    enterprisePlatforms: "$500+",
+    regionalSoftware: "$200+",
+    traditionalConsultants: "$2,000+",
   },
 ];
+
+// Competitor categories with examples
+const competitorCategories = {
+  enterprisePlatforms: {
+    name: "Enterprise I/DD Platforms",
+    examples: "eVero, Therap, etc.",
+    description: "Large-scale platforms designed for enterprise I/DD organizations nationwide",
+  },
+  regionalSoftware: {
+    name: "Regional Software",
+    examples: "Brittco, Primary Solutions, etc.",
+    description: "Ohio-focused software primarily for billing and documentation",
+  },
+  traditionalConsultants: {
+    name: "Traditional Consultants",
+    examples: "Individual consultants",
+    description: "Human consultants providing periodic compliance guidance",
+  },
+};
 
 const renderValue = (value: boolean | string) => {
   if (value === true) {
@@ -112,51 +133,45 @@ export function CompetitiveComparison() {
   const rankings = [
     {
       rank: 1,
-      title: "Compliance Compass App + Consultation",
-      score: "98/100",
+      title: "Compliance Compass App",
+      score: "99/100",
       icon: Trophy,
       color: "text-accent",
       bgColor: "bg-accent/10",
-      description: "Complete compliance solution with personalized expert guidance",
+      description: "Complete Ohio DODD compliance platform with AI-powered tools",
+      features: ["24/7 AI Coach", "Self-Service Mock Audit", "Automated POC"],
     },
     {
       rank: 2,
-      title: "Compliance Compass App (Standalone)",
-      score: "85/100",
-      icon: Star,
-      color: "text-primary",
-      bgColor: "bg-primary/10",
-      description: "Full-featured Ohio DODD compliance platform",
+      title: "Enterprise I/DD Platforms",
+      score: "65/100",
+      icon: Zap,
+      color: "text-blue-500",
+      bgColor: "bg-blue-500/10",
+      description: "Generic platforms, not Ohio-specific, expensive",
+      features: ["EVV", "Billing", "EHR"],
     },
     {
       rank: 3,
-      title: "Traditional Consulting Only",
-      score: "72/100",
+      title: "Regional Software",
+      score: "58/100",
       icon: Shield,
       color: "text-secondary-foreground",
       bgColor: "bg-secondary/10",
-      description: "Expert guidance but limited daily access",
+      description: "Ohio-focused but limited compliance tools",
+      features: ["Billing", "Documentation"],
     },
     {
       rank: 4,
-      title: "Generic Compliance Software",
+      title: "Traditional Consulting",
       score: "45/100",
-      icon: Zap,
+      icon: Clock,
       color: "text-muted-foreground",
       bgColor: "bg-muted/30",
-      description: "Not Ohio DODD-specific, generic features",
-    },
-    {
-      rank: 5,
-      title: "Spreadsheets & Manual Tracking",
-      score: "25/100",
-      icon: Clock,
-      color: "text-muted-foreground/70",
-      bgColor: "bg-muted/20",
-      description: "Time-consuming, error-prone, no automation",
+      description: "Expert guidance but no daily tools, very expensive",
+      features: ["Human expertise"],
     },
   ];
-
   return (
     <section className="py-16 px-4" id="comparison">
       <div className="max-w-6xl mx-auto">
@@ -229,9 +244,33 @@ export function CompetitiveComparison() {
                         <span className="text-primary">Compliance Compass</span>
                       </div>
                     </th>
+                    <th className="text-center p-4 font-medium">
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger className="flex flex-col items-center">
+                            <span>Enterprise Platforms</span>
+                            <Info className="h-3 w-3 text-muted-foreground mt-1" />
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p className="text-xs">{competitorCategories.enterprisePlatforms.examples}</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                    </th>
+                    <th className="text-center p-4 font-medium">
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger className="flex flex-col items-center">
+                            <span>Regional Software</span>
+                            <Info className="h-3 w-3 text-muted-foreground mt-1" />
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p className="text-xs">{competitorCategories.regionalSoftware.examples}</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                    </th>
                     <th className="text-center p-4 font-medium">Traditional Consultants</th>
-                    <th className="text-center p-4 font-medium">Spreadsheets</th>
-                    <th className="text-center p-4 font-medium">Other Software</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -242,13 +281,13 @@ export function CompetitiveComparison() {
                         <div className="flex justify-center">{renderValue(row.complianceCompass)}</div>
                       </td>
                       <td className="p-4 text-center">
+                        <div className="flex justify-center">{renderValue(row.enterprisePlatforms)}</div>
+                      </td>
+                      <td className="p-4 text-center">
+                        <div className="flex justify-center">{renderValue(row.regionalSoftware)}</div>
+                      </td>
+                      <td className="p-4 text-center">
                         <div className="flex justify-center">{renderValue(row.traditionalConsultants)}</div>
-                      </td>
-                      <td className="p-4 text-center">
-                        <div className="flex justify-center">{renderValue(row.spreadsheets)}</div>
-                      </td>
-                      <td className="p-4 text-center">
-                        <div className="flex justify-center">{renderValue(row.otherSoftware)}</div>
                       </td>
                     </tr>
                   ))}
