@@ -74,9 +74,9 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar collapsible="icon">
-      {/* Header with logo */}
-      <SidebarHeader className="border-b border-sidebar-border">
+    <Sidebar collapsible="offcanvas">
+      {/* Header with logo - hidden on mobile since we have mobile header in AppLayout */}
+      <SidebarHeader className="border-b border-sidebar-border hidden md:block">
         <div className="flex items-center gap-2 px-2 py-1">
           <Link to="/" className="flex items-center gap-2 group flex-1 min-w-0">
             <img 
