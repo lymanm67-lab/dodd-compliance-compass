@@ -160,10 +160,11 @@ export function InteractiveHighlight({
   if (!isActive) {
     return (
       <Button
+        variant={iconOnly ? "ghost" : "default"}
         size={iconOnly ? "icon" : "sm"}
         onClick={handleStart}
         className={iconOnly 
-          ? "h-8 w-8 sm:h-9 sm:w-9 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md"
+          ? "h-8 w-8 sm:h-9 sm:w-9 text-white/70 hover:text-white hover:bg-white/10"
           : "gap-1 sm:gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md pulse text-xs sm:text-sm px-2 sm:px-3 h-8 sm:h-9"
         }
         title="Show Me How"
