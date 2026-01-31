@@ -192,7 +192,7 @@ const getExpirationStatus = (date?: string) => {
     <Layout>
       <PageSEOConfig page="documents" />
       <div className="py-6 px-4">
-        <div className="container mx-auto max-w-6xl">
+        <div className="container mx-auto max-w-6xl pb-20">
           {/* Back Button and Show Me How */}
           <PageTourHeader routePath="/documents" />
           
