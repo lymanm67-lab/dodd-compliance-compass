@@ -133,8 +133,8 @@ export default function AgencyAuthPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <main className="flex-grow flex items-center justify-center py-12 px-4">
+    <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
+      <main className="flex-grow flex items-center justify-center py-6 sm:py-12 px-3 sm:px-4">
         <Card className="w-full max-w-md">
           {verificationPending ? (
             <>
