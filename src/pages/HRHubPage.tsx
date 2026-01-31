@@ -22,7 +22,8 @@ import {
   FileCheck,
   Scale,
   AlertTriangle,
-  ClipboardCheck
+  ClipboardCheck,
+  Info
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,11 @@ import { toast } from "sonner";
 import { useSubscription } from "@/hooks/useSubscription";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { AppLayout } from "@/components/AppLayout";
 import { SEOHead } from "@/components/SEOHead";
 
@@ -365,9 +371,17 @@ export default function HRHubPage() {
                       ))}
                     </ol>
                     {guide.note && (
-                      <p className="text-[10px] text-muted-foreground mt-2 pt-2 border-t border-white/10 italic">
-                        {guide.note}
-                      </p>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button className="flex items-center gap-1 text-[10px] text-violet-400 hover:text-violet-300 mt-2 pt-2 border-t border-white/10 transition-colors">
+                            <Info className="w-3 h-3" />
+                            <span>File Policy</span>
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom" className="max-w-xs text-xs">
+                          <p>{guide.note}</p>
+                        </TooltipContent>
+                      </Tooltip>
                     )}
                   </div>
                 );
