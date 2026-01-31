@@ -31,6 +31,17 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.4.1",
+    date: "2026-01-31",
+    time: "11:45 PM",
+    changes: [
+      { type: "feature", description: "Added 15-day free trial for Growth, Professional, Agency & Enterprise tiers" },
+      { type: "feature", description: "Added 'App vs App + Consultation' comparison section on pricing page" },
+      { type: "improvement", description: "Starter tier now has no trial (direct subscription)" },
+      { type: "improvement", description: "Updated pricing page copy and CTA buttons to reflect trial eligibility" },
+    ]
+  },
+  {
     version: "1.4.0",
     date: "2026-01-31",
     time: "10:30 PM",
