@@ -274,6 +274,42 @@ export default function SustainingAgencyPage() {
   const [currentAudio, setCurrentAudio] = useState<string | null>(null);
   const [assessmentAnswers, setAssessmentAnswers] = useState<Record<string, number>>({});
   const [showAssessment, setShowAssessment] = useState(false);
+  const [isAssessmentTTSSpeaking, setIsAssessmentTTSSpeaking] = useState(false);
+
+  const ASSESSMENT_TTS_SCRIPT = `Welcome to the Operations Readiness Assessment. This 10-question evaluation measures your agency's operational maturity across critical compliance areas.
+
+Why take this assessment? This tool helps you identify gaps before they become citations. DODD site surveys often focus on these exact areas: documentation practices, MUI reporting, ISP currency, medication administration, and quality assurance systems. By honestly assessing your current state, you can prioritize improvements that matter most.
+
+What the report includes: After completing all 10 questions, you'll receive a comprehensive report featuring your overall score and letter grade from A through D. The report identifies high-priority and medium-priority areas needing immediate attention. Each recommendation includes the specific issue found, a recommended action step, and a timeline for completion. You'll also see which areas are already strong.
+
+How to use your report: Start with high-priority items marked in red. These are compliance risks that could result in citations. Use the Print or Save PDF buttons to share with your leadership team. Revisit the assessment monthly to track improvement. The recommendations link directly to the compliance checklists below, so you can take action immediately.
+
+Remember: an honest self-assessment is your first line of defense against compliance issues. Answer based on your current reality, not your aspirations.`;
+
+  const speakAssessmentGuidance = async () => {
+    if (!window.speechSynthesis) {
+      toast.error("Text-to-speech not supported");
+      return;
+    }
+
+    if (isAssessmentTTSSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsAssessmentTTSSpeaking(false);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    await waitForVoices();
+
+    const text = addNaturalPauses(ASSESSMENT_TTS_SCRIPT);
+    const utterance = createNaturalUtterance(text);
+
+    utterance.onstart = () => setIsAssessmentTTSSpeaking(true);
+    utterance.onend = () => setIsAssessmentTTSSpeaking(false);
+    utterance.onerror = () => setIsAssessmentTTSSpeaking(false);
+
+    window.speechSynthesis.speak(utterance);
+  };
 
   // Load demo data when in demo mode
   useEffect(() => {
@@ -467,20 +503,48 @@ export default function SustainingAgencyPage() {
           {/* Quick Assessment */}
           <Card>
             <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-wrap gap-3">
                 <CardTitle className="flex items-center gap-2">
                   <ClipboardCheck className="w-5 h-5 text-primary" />
                   Operations Readiness Assessment
                 </CardTitle>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setShowAssessment(!showAssessment)}
-                >
-                  {showAssessment ? "Hide" : "Take Assessment"}
-                  <ChevronDown className={cn("w-4 h-4 ml-1 transition-transform", showAssessment && "rotate-180")} />
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={speakAssessmentGuidance}
+                        className="gap-2"
+                      >
+                        {isAssessmentTTSSpeaking ? (
+                          <>
+                            <VolumeX className="w-4 h-4" />
+                            Stop
+                          </>
+                        ) : (
+                          <>
+                            <Volume2 className="w-4 h-4" />
+                            Instructions
+                          </>
+                        )}
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>Listen to assessment instructions and how to use the report</TooltipContent>
+                  </Tooltip>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowAssessment(!showAssessment)}
+                  >
+                    {showAssessment ? "Hide" : "Take Assessment"}
+                    <ChevronDown className={cn("w-4 h-4 ml-1 transition-transform", showAssessment && "rotate-180")} />
+                  </Button>
+                </div>
               </div>
+              <p className="text-sm text-muted-foreground mt-2">
+                Evaluate your agency's operational compliance across 10 key areas. Complete all questions for a personalized report with recommendations.
+              </p>
             </CardHeader>
             {showAssessment && (
               <CardContent className="space-y-6">
