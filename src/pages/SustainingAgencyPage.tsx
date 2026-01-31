@@ -19,7 +19,9 @@ import {
   AlertTriangle,
   Award,
   Lock,
-  Handshake
+  Handshake,
+  RotateCcw,
+  Save
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -40,6 +42,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useDemo } from "@/contexts/DemoContext";
+import { useOperationsAssessment } from "@/hooks/useOperationsAssessment";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface ChecklistItem {
@@ -268,6 +271,7 @@ const DEMO_ASSESSMENT_ANSWERS = {
 export default function SustainingAgencyPage() {
   const { hasFeatureAccess, tier } = useSubscription();
   const { isDemoMode: isDemo } = useDemo();
+  const { savedResult, isLoading: isLoadingAssessment, isSaving, saveResult, clearResult, isCompleted } = useOperationsAssessment();
   
   const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -275,6 +279,7 @@ export default function SustainingAgencyPage() {
   const [assessmentAnswers, setAssessmentAnswers] = useState<Record<string, number>>({});
   const [showAssessment, setShowAssessment] = useState(false);
   const [isAssessmentTTSSpeaking, setIsAssessmentTTSSpeaking] = useState(false);
+  const [isRetaking, setIsRetaking] = useState(false);
 
   const ASSESSMENT_TTS_SCRIPT = `Welcome to the Operations Readiness Assessment. This 10-question evaluation measures your agency's operational maturity across critical compliance areas.
 
@@ -311,6 +316,13 @@ Remember: an honest self-assessment is your first line of defense against compli
     window.speechSynthesis.speak(utterance);
   };
 
+  // Load saved assessment from database when available
+  useEffect(() => {
+    if (savedResult && !isRetaking) {
+      setAssessmentAnswers(savedResult.answers);
+    }
+  }, [savedResult, isRetaking]);
+
   // Load demo data when in demo mode
   useEffect(() => {
     if (isDemo) {
@@ -320,17 +332,11 @@ Remember: an honest self-assessment is your first line of defense against compli
       localStorage.setItem("sustaining-agency-checklist", JSON.stringify(DEMO_COMPLETED_ITEMS));
       localStorage.setItem("sustaining-agency-assessment", JSON.stringify(DEMO_ASSESSMENT_ANSWERS));
     } else {
-      // Load from localStorage if available
+      // Load from localStorage if available (fallback)
       const savedChecklist = localStorage.getItem("sustaining-agency-checklist");
-      const savedAssessment = localStorage.getItem("sustaining-agency-assessment");
       if (savedChecklist) {
         try {
           setCompletedItems(new Set(JSON.parse(savedChecklist)));
-        } catch (e) {}
-      }
-      if (savedAssessment) {
-        try {
-          setAssessmentAnswers(JSON.parse(savedAssessment));
         } catch (e) {}
       }
     }
@@ -501,13 +507,21 @@ Remember: an honest self-assessment is your first line of defense against compli
         {/* Main Content */}
         <div className="container max-w-6xl mx-auto px-4 py-8 space-y-6">
           {/* Quick Assessment */}
-          <Card>
+          <Card className={isCompleted && !isRetaking ? "border-green-500/30" : ""}>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between flex-wrap gap-3">
-                <CardTitle className="flex items-center gap-2">
-                  <ClipboardCheck className="w-5 h-5 text-primary" />
-                  Operations Readiness Assessment
-                </CardTitle>
+                <div className="flex items-center gap-3">
+                  <CardTitle className="flex items-center gap-2">
+                    <ClipboardCheck className="w-5 h-5 text-primary" />
+                    Operations Readiness Assessment
+                  </CardTitle>
+                  {isCompleted && !isRetaking && savedResult && (
+                    <Badge className="bg-green-500 text-white gap-1">
+                      <CheckCircle2 className="w-3 h-3" />
+                      Completed: {savedResult.score}% ({savedResult.grade})
+                    </Badge>
+                  )}
+                </div>
                 <div className="flex items-center gap-2">
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -532,50 +546,108 @@ Remember: an honest self-assessment is your first line of defense against compli
                     </TooltipTrigger>
                     <TooltipContent>Listen to assessment instructions and how to use the report</TooltipContent>
                   </Tooltip>
+                  {isCompleted && !isRetaking && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setIsRetaking(true);
+                        setAssessmentAnswers({});
+                        setShowAssessment(true);
+                      }}
+                      className="gap-1"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                      Retake
+                    </Button>
+                  )}
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => setShowAssessment(!showAssessment)}
                   >
-                    {showAssessment ? "Hide" : "Take Assessment"}
+                    {showAssessment ? "Hide" : isCompleted && !isRetaking ? "View Results" : "Take Assessment"}
                     <ChevronDown className={cn("w-4 h-4 ml-1 transition-transform", showAssessment && "rotate-180")} />
                   </Button>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground mt-2">
-                Evaluate your agency's operational compliance across 10 key areas. Complete all questions for a personalized report with recommendations.
+                {isCompleted && !isRetaking 
+                  ? `Last completed on ${new Date(savedResult?.completed_at || '').toLocaleDateString()}. Your results have been saved.`
+                  : "Evaluate your agency's operational compliance across 10 key areas. Complete all questions for a personalized report with recommendations."
+                }
               </p>
             </CardHeader>
             {showAssessment && (
               <CardContent className="space-y-6">
-                {ASSESSMENT_QUESTIONS.map((q, idx) => (
-                  <div key={q.id} className="space-y-3">
-                    <p className="font-medium">
-                      {idx + 1}. {q.question}
-                    </p>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                      {q.options.map((opt) => (
-                        <Button
-                          key={opt.label}
-                          variant={assessmentAnswers[q.id] === opt.score ? "default" : "outline"}
-                          size="sm"
-                          className="justify-start h-auto py-2 px-3 text-left whitespace-normal"
-                          onClick={() => setAssessmentAnswers(prev => ({ ...prev, [q.id]: opt.score }))}
-                        >
-                          {opt.label}
-                        </Button>
-                      ))}
-                    </div>
+                {isLoadingAssessment ? (
+                  <div className="flex items-center justify-center py-8">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
                   </div>
-                ))}
+                ) : (
+                  <>
+                    {ASSESSMENT_QUESTIONS.map((q, idx) => (
+                      <div key={q.id} className="space-y-3">
+                        <p className="font-medium">
+                          {idx + 1}. {q.question}
+                        </p>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                          {q.options.map((opt) => (
+                            <Button
+                              key={opt.label}
+                              variant={assessmentAnswers[q.id] === opt.score ? "default" : "outline"}
+                              size="sm"
+                              className="justify-start h-auto py-2 px-3 text-left whitespace-normal"
+                              onClick={() => setAssessmentAnswers(prev => ({ ...prev, [q.id]: opt.score }))}
+                            >
+                              {opt.label}
+                            </Button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
 
-                {Object.keys(assessmentAnswers).length === ASSESSMENT_QUESTIONS.length && (
-                  <AssessmentResultsReport
-                    questions={ASSESSMENT_QUESTIONS}
-                    answers={assessmentAnswers}
-                    score={calculateAssessmentScore()}
-                    grade={getAssessmentGrade(calculateAssessmentScore())}
-                  />
+                    {Object.keys(assessmentAnswers).length === ASSESSMENT_QUESTIONS.length && (
+                      <>
+                        <AssessmentResultsReport
+                          questions={ASSESSMENT_QUESTIONS}
+                          answers={assessmentAnswers}
+                          score={calculateAssessmentScore()}
+                          grade={getAssessmentGrade(calculateAssessmentScore())}
+                        />
+                        
+                        {/* Save Button */}
+                        {(!isCompleted || isRetaking) && (
+                          <div className="flex justify-center pt-4">
+                            <Button
+                              onClick={async () => {
+                                const score = calculateAssessmentScore();
+                                const grade = getAssessmentGrade(score);
+                                const success = await saveResult(assessmentAnswers, score, grade);
+                                if (success) {
+                                  setIsRetaking(false);
+                                }
+                              }}
+                              disabled={isSaving}
+                              className="gap-2"
+                            >
+                              {isSaving ? (
+                                <>
+                                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                                  Saving...
+                                </>
+                              ) : (
+                                <>
+                                  <Save className="w-4 h-4" />
+                                  Save Assessment Results
+                                </>
+                              )}
+                            </Button>
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </>
                 )}
               </CardContent>
             )}
