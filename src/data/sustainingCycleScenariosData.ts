@@ -12,6 +12,11 @@ export interface CycleScenarioData {
     description: string;
     tip?: string;
   }>;
+  pitfalls: Array<{
+    title: string;
+    description: string;
+    prevention: string;
+  }>;
   ttsScript: string;
 }
 
@@ -59,7 +64,29 @@ export const CYCLE_SCENARIOS_DATA: Record<string, CycleScenarioData> = {
         tip: "Compare attendance logs to schedules at end of each day."
       }
     ],
-    ttsScript: "Daily operations are the foundation of compliance success. Let me walk you through key scenarios and points. First scenario: Missing Staff Coverage. When a staff member calls off, immediately activate your on-call system and document all steps taken. Second scenario: Medication errors must be corrected with late entries the same day. Third scenario: Behavioral incidents require same-shift documentation and MUI assessment. Key points to remember: Always complete documentation the same day. Monitor staff ratios constantly. Formalize shift change handoffs. And verify billing accuracy daily before discrepancies accumulate."
+    pitfalls: [
+      {
+        title: "Documentation Backlog Creep",
+        description: "Allowing 'just one day' of documentation backlog that snowballs into weeks of missing notes.",
+        prevention: "Enforce same-day documentation as non-negotiable. No exceptions builds the habit."
+      },
+      {
+        title: "Verbal-Only Communication",
+        description: "Relying on verbal shift handoffs without written documentation leads to information loss.",
+        prevention: "Use a shift report form that must be signed by both outgoing and incoming staff."
+      },
+      {
+        title: "Ignoring Minor Incidents",
+        description: "Dismissing small behavioral or health concerns that later escalate into MUI-reportable events.",
+        prevention: "Document everything. Minor today could be pattern evidence tomorrow."
+      },
+      {
+        title: "Assuming Coverage",
+        description: "Not verifying that scheduled staff actually arrived, leading to ratio violations.",
+        prevention: "Require clock-in confirmation and visual verification at shift start."
+      }
+    ],
+    ttsScript: "Daily operations are the foundation of compliance success. Let me walk you through key scenarios and points. First scenario: Missing Staff Coverage. When a staff member calls off, immediately activate your on-call system and document all steps taken. Second scenario: Medication errors must be corrected with late entries the same day. Third scenario: Behavioral incidents require same-shift documentation and MUI assessment. Key points to remember: Always complete documentation the same day. Monitor staff ratios constantly. Formalize shift change handoffs. And verify billing accuracy daily before discrepancies accumulate. Watch out for common pitfalls: documentation backlogs that snowball, verbal-only handoffs, ignoring minor incidents, and assuming coverage without verification."
   },
   weekly: {
     scenarios: [
@@ -104,7 +131,29 @@ export const CYCLE_SCENARIOS_DATA: Record<string, CycleScenarioData> = {
         tip: "Look for specific examples of goal-directed activities in documentation."
       }
     ],
-    ttsScript: "Weekly reviews help you stay ahead of compliance issues. Scenario one: Training expirations. Always check training status weekly and maintain a 30-day renewal buffer. Scenario two: When documentation audits reveal gaps, address them immediately and improve your daily verification systems. Scenario three: Open action items must be escalated if they remain unaddressed. Key points: Schedule trainings 30 days out. Do weekly spot-checks of 2 to 3 files. Hold brief team huddles. And verify ISP goals are being actively worked on, not just maintained."
+    pitfalls: [
+      {
+        title: "Training Expiration Surprises",
+        description: "Only discovering expired certifications when a surveyor asks for documentation.",
+        prevention: "Run training reports weekly and maintain a 30-day minimum buffer for all renewals."
+      },
+      {
+        title: "Inconsistent Audit Samples",
+        description: "Always auditing the same staff or individuals, missing patterns elsewhere.",
+        prevention: "Create a rotation schedule ensuring every staff and individual is audited monthly."
+      },
+      {
+        title: "Meeting-Heavy, Action-Light",
+        description: "Holding team meetings without follow-up on discussed action items.",
+        prevention: "End every meeting with assigned tasks, owners, and deadlines. Track completion weekly."
+      },
+      {
+        title: "Passive Progress Notes",
+        description: "Progress notes that describe activities but don't connect them to ISP goals.",
+        prevention: "Train staff to explicitly reference which ISP goal each activity addresses."
+      }
+    ],
+    ttsScript: "Weekly reviews help you stay ahead of compliance issues. Scenario one: Training expirations. Always check training status weekly and maintain a 30-day renewal buffer. Scenario two: When documentation audits reveal gaps, address them immediately and improve your daily verification systems. Scenario three: Open action items must be escalated if they remain unaddressed. Key points: Schedule trainings 30 days out. Do weekly spot-checks of 2 to 3 files. Hold brief team huddles. And verify ISP goals are being actively worked on. Pitfalls to avoid: training expiration surprises, inconsistent audit samples, meetings without action follow-up, and progress notes that don't connect to ISP goals."
   },
   monthly: {
     scenarios: [
@@ -149,7 +198,29 @@ export const CYCLE_SCENARIOS_DATA: Record<string, CycleScenarioData> = {
         tip: "A simple tally chart by category can reveal patterns quickly."
       }
     ],
-    ttsScript: "Monthly cycles focus on financial health and compliance milestones. Scenario one: Billing deadlines are critical. Submit what you can on time and document any delayed claims with correction plans. Scenario two: Fire drill gaps happen. When found, conduct the drill immediately, document honestly, and fix your reminder system. Scenario three: MUI trends require root cause analysis and corrective action. Key points: Know your billing deadlines and prepare 5 days early. Schedule fire drills at month start. Reconcile payments monthly. And analyze MUI patterns, not just individual incidents."
+    pitfalls: [
+      {
+        title: "End-of-Month Fire Drill Rush",
+        description: "Waiting until the last week to conduct required fire drills, risking missed deadlines.",
+        prevention: "Schedule all fire drills for the first week of each month. No exceptions."
+      },
+      {
+        title: "Billing Documentation Disconnect",
+        description: "Submitting claims without verifying supporting documentation exists and is complete.",
+        prevention: "Build a pre-billing checklist that requires documentation verification before claim submission."
+      },
+      {
+        title: "Ignoring Payment Denials",
+        description: "Not following up on denied claims, leaving money on the table.",
+        prevention: "Review all denials monthly, appeal appropriate claims, and track denial patterns."
+      },
+      {
+        title: "Reactive MUI Response",
+        description: "Only responding to individual MUIs without analyzing for patterns across the organization.",
+        prevention: "Create a monthly MUI dashboard tracking incidents by type, location, time, and staff."
+      }
+    ],
+    ttsScript: "Monthly cycles focus on financial health and compliance milestones. Scenario one: Billing deadlines are critical. Submit what you can on time and document any delayed claims with correction plans. Scenario two: Fire drill gaps happen. When found, conduct the drill immediately, document honestly, and fix your reminder system. Scenario three: MUI trends require root cause analysis and corrective action. Key points: Know your billing deadlines and prepare 5 days early. Schedule fire drills at month start. Reconcile payments monthly. And analyze MUI patterns, not just individual incidents. Avoid these pitfalls: end-of-month fire drill rushes, billing without documentation verification, ignoring payment denials, and reactive MUI responses without pattern analysis."
   },
   quarterly: {
     scenarios: [
@@ -194,7 +265,29 @@ export const CYCLE_SCENARIOS_DATA: Record<string, CycleScenarioData> = {
         tip: "Compare each quarter to the same quarter last year for meaningful trends."
       }
     ],
-    ttsScript: "Quarterly reviews provide strategic oversight. Scenario one: Comprehensive file audits may reveal systemic gaps like missing consents. Create a tracking system and fix the root cause. Scenario two: ISP preparation requires compiled outcome data. Start this process well before meetings. Scenario three: Address staff performance issues with specific improvement plans and documentation. Key points: Touch every file quarterly, not just samples. Prepare ISP outcomes continuously. Use reviews for development, not just criticism. And compare financial trends year over year."
+    pitfalls: [
+      {
+        title: "Surface-Level File Reviews",
+        description: "Checking that documents exist without verifying they're current and complete.",
+        prevention: "Create detailed file audit checklists with expiration date verification requirements."
+      },
+      {
+        title: "ISP Cramming",
+        description: "Scrambling to compile outcome data days before annual ISP meetings.",
+        prevention: "Maintain running outcome summaries updated monthly, not annually."
+      },
+      {
+        title: "Avoiding Difficult Conversations",
+        description: "Skipping performance feedback with struggling staff to avoid conflict.",
+        prevention: "Document performance issues in real-time and address quarterly without exception."
+      },
+      {
+        title: "Financial Tunnel Vision",
+        description: "Only looking at current quarter numbers without year-over-year comparison.",
+        prevention: "Always include same-quarter prior year comparisons in financial reviews."
+      }
+    ],
+    ttsScript: "Quarterly reviews provide strategic oversight. Scenario one: Comprehensive file audits may reveal systemic gaps like missing consents. Create a tracking system and fix the root cause. Scenario two: ISP preparation requires compiled outcome data. Start this process well before meetings. Scenario three: Address staff performance issues with specific improvement plans and documentation. Key points: Touch every file quarterly, not just samples. Prepare ISP outcomes continuously. Use reviews for development, not just criticism. And compare financial trends year over year. Avoid these pitfalls: surface-level file reviews, ISP data cramming, avoiding difficult performance conversations, and financial tunnel vision without historical comparison."
   },
   annual: {
     scenarios: [
@@ -239,6 +332,28 @@ export const CYCLE_SCENARIOS_DATA: Record<string, CycleScenarioData> = {
         tip: "Involve key staff in planning to increase buy-in and gather diverse perspectives."
       }
     ],
-    ttsScript: "Annual requirements are critical compliance milestones. Scenario one: Never let certification renewals become emergencies. Start 90 days before expiration. Scenario two: Insurance coverage must match your actual operations. Review annually with your broker. Scenario three: Outdated policies are a common citation. Review all policies against current DODD rules annually. Key points: The 90-day rule for certifications is non-negotiable. Insurance must align with actual services. Keep policies current with regulations. And involve staff in strategic planning for better outcomes."
+    pitfalls: [
+      {
+        title: "Certification Procrastination",
+        description: "Treating certification renewal as a low priority until it becomes an emergency.",
+        prevention: "Start 90 days before expiration. Put it on leadership meeting agendas monthly."
+      },
+      {
+        title: "Insurance Assumptions",
+        description: "Assuming your coverage is adequate without annual verification with your broker.",
+        prevention: "Schedule mandatory annual insurance review. Document coverage matches services."
+      },
+      {
+        title: "Stale Policies",
+        description: "Policies that haven't been updated since initial certification, missing rule changes.",
+        prevention: "Create annual policy review calendar. Track all DODD rule changes when published."
+      },
+      {
+        title: "Planning Without Accountability",
+        description: "Creating strategic plans that sit in a drawer rather than driving operations.",
+        prevention: "Break annual goals into quarterly milestones. Review progress monthly."
+      }
+    ],
+    ttsScript: "Annual requirements are critical compliance milestones. Scenario one: Never let certification renewals become emergencies. Start 90 days before expiration. Scenario two: Insurance coverage must match your actual operations. Review annually with your broker. Scenario three: Outdated policies are a common citation. Review all policies against current DODD rules annually. Key points: The 90-day rule for certifications is non-negotiable. Insurance must align with actual services. Keep policies current with regulations. And involve staff in strategic planning for better outcomes. Watch out for these pitfalls: certification procrastination, making insurance assumptions, letting policies go stale, and creating plans without accountability systems."
   }
 };

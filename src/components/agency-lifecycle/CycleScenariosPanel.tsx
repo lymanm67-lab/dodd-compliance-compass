@@ -6,8 +6,10 @@ import {
   Lightbulb, 
   BookOpen, 
   AlertCircle,
+  AlertTriangle,
   ChevronDown,
-  Loader2
+  Loader2,
+  ShieldAlert
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -30,9 +32,16 @@ interface KeyPoint {
   tip?: string;
 }
 
+interface Pitfall {
+  title: string;
+  description: string;
+  prevention: string;
+}
+
 interface CycleScenarioData {
   scenarios: Scenario[];
   keyPoints: KeyPoint[];
+  pitfalls: Pitfall[];
   ttsScript: string;
 }
 
@@ -261,6 +270,39 @@ export function CycleScenariosPanel({ cycleId, data }: CycleScenariosProps) {
                   ))}
                 </div>
               </div>
+
+              {/* Pitfalls to Avoid */}
+              {data.pitfalls && data.pitfalls.length > 0 && (
+                <div className="space-y-3">
+                  <h4 className="text-sm font-semibold flex items-center gap-2">
+                    <ShieldAlert className="w-4 h-4 text-destructive" />
+                    Pitfalls to Avoid
+                  </h4>
+                  <div className="grid gap-2">
+                    {data.pitfalls.map((pitfall, idx) => (
+                      <motion.div
+                        key={idx}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.05 }}
+                        className="p-3 bg-destructive/5 rounded-lg border border-destructive/20"
+                      >
+                        <div className="flex items-start gap-2">
+                          <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
+                          <div className="flex-1">
+                            <p className="font-medium text-sm">{pitfall.title}</p>
+                            <p className="text-xs text-muted-foreground mt-1">{pitfall.description}</p>
+                            <p className="text-xs mt-1.5 flex items-start gap-1">
+                              <span className="text-emerald-600 font-medium shrink-0">Prevention:</span>
+                              <span className="text-muted-foreground">{pitfall.prevention}</span>
+                            </p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
