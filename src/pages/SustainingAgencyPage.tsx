@@ -644,6 +644,16 @@ Remember: an honest self-assessment is your first line of defense against compli
               description={cycle.description}
               icon={cycle.icon}
               defaultOpen={index === 0}
+              headerExtra={
+                getProgress(cycle) === 100 ? (
+                  <Badge className="bg-green-500 text-white gap-1">
+                    <CheckCircle2 className="w-3 h-3" />
+                    Done
+                  </Badge>
+                ) : (
+                  <Badge variant="secondary">{getProgress(cycle)}%</Badge>
+                )
+              }
             >
               <div className="px-4 md:px-8 space-y-4">
                 {/* Audio Guide */}
@@ -671,14 +681,6 @@ Remember: an honest self-assessment is your first line of defense against compli
                     </TooltipTrigger>
                     <TooltipContent>Audio guidance for this section</TooltipContent>
                   </Tooltip>
-                  {getProgress(cycle) === 100 ? (
-                    <Badge className="bg-green-500 text-white gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
-                      Done
-                    </Badge>
-                  ) : (
-                    <Badge variant="secondary">{getProgress(cycle)}% Complete</Badge>
-                  )}
                 </div>
 
                 {/* Scenarios & Key Points Panel */}
