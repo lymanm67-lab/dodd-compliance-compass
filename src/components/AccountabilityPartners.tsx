@@ -25,6 +25,11 @@ import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
 import { Users, UserPlus, Mail, Trash2, Link2, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export function AccountabilityPartners() {
   const { user } = useAuth();
@@ -218,14 +223,21 @@ export function AccountabilityPartners() {
                       )}
                       {partner.status}
                     </Badge>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="text-muted-foreground hover:text-destructive"
-                      onClick={() => removePartner(partner.id)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-muted-foreground hover:text-destructive"
+                          onClick={() => removePartner(partner.id)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Remove Partner</p>
+                      </TooltipContent>
+                    </Tooltip>
                   </div>
                 </div>
               );

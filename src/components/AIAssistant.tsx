@@ -23,6 +23,11 @@ import {
 import { cn } from "@/lib/utils";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface Message {
   role: "user" | "assistant";
@@ -264,14 +269,21 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
 
   if (!isOpen) {
     return (
-      <Button
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 h-14 w-14 rounded-full bg-gold text-navy shadow-lg hover:bg-gold/90 z-50"
-        size="icon"
-        data-ai-assistant-trigger
-      >
-        <Sparkles className="h-6 w-6" />
-      </Button>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            onClick={() => setIsOpen(true)}
+            className="fixed bottom-6 right-6 h-14 w-14 rounded-full bg-gold text-navy shadow-lg hover:bg-gold/90 z-50"
+            size="icon"
+            data-ai-assistant-trigger
+          >
+            <Sparkles className="h-6 w-6" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="left">
+          <p>AI Compliance Assistant</p>
+        </TooltipContent>
+      </Tooltip>
     );
   }
 

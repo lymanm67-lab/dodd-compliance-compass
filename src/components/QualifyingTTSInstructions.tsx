@@ -5,6 +5,11 @@ import { Volume2, VolumeX, Pause, Play, Loader2, HelpCircle, X } from "lucide-re
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const INSTRUCTIONS_TEXT = `
 You're almost done! This page has two quick questions to help us personalize your recommendations.
@@ -130,14 +135,21 @@ export function QualifyingTTSInstructions() {
                     </>
                   )}
                 </Button>
-                <Button
-                  variant="destructive"
-                  size="icon"
-                  className="h-8 w-8"
-                  onClick={stop}
-                >
-                  <VolumeX className="h-4 w-4" />
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="destructive"
+                      size="icon"
+                      className="h-8 w-8"
+                      onClick={stop}
+                    >
+                      <VolumeX className="h-4 w-4" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Stop</p>
+                  </TooltipContent>
+                </Tooltip>
               </>
             ) : (
               <Button
@@ -173,14 +185,21 @@ export function QualifyingTTSInstructions() {
               <div className="mt-4 pt-4 border-t border-primary/10">
                 <div className="flex justify-between items-start mb-2">
                   <p className="font-medium text-sm text-foreground">How to Complete This Page</p>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-6 w-6"
-                    onClick={() => setIsExpanded(false)}
-                  >
-                    <X className="h-4 w-4" />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6"
+                        onClick={() => setIsExpanded(false)}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Close</p>
+                    </TooltipContent>
+                  </Tooltip>
                 </div>
                 <div className="text-sm text-muted-foreground space-y-3">
                   <div className="space-y-2">
