@@ -362,9 +362,9 @@ export default function AuthPage() {
       
       <main className="flex-1">
         {/* Hero Section - Matching Landing Page */}
-        <section className="relative overflow-hidden bg-background py-16 md:py-24 lg:py-32">
-          {/* Animated background elements */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <section className="relative overflow-hidden bg-background py-10 md:py-24 lg:py-32">
+          {/* Animated background elements - hidden on mobile for performance */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none hidden sm:block">
             <motion.div 
               className="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
               animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
@@ -387,7 +387,7 @@ export default function AuthPage() {
             />
           </div>
           
-          <div className="container relative z-10 px-4">
+          <div className="container relative z-10 px-3 sm:px-4">
             <motion.div 
               className="max-w-4xl mx-auto text-center"
               variants={containerVariants}
@@ -398,28 +398,28 @@ export default function AuthPage() {
               <motion.div variants={itemVariants}>
                 <Badge 
                   variant="secondary" 
-                  className="inline-flex items-center gap-2 bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground px-4 py-2 text-sm mb-6"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm mb-4 sm:mb-6"
                 >
                   <div className="flex items-center gap-0.5">
                     {[1,2,3,4,5].map((i) => (
-                      <Star key={i} className="w-3 h-3 fill-accent text-accent" />
+                      <Star key={i} className="w-2.5 sm:w-3 h-2.5 sm:h-3 fill-accent text-accent" />
                     ))}
                   </div>
-                  <span className="font-medium">Trusted by 500+ Ohio Agencies</span>
+                  <span className="font-medium">Trusted by 500+ Agencies</span>
                 </Badge>
               </motion.div>
               
               {/* App Name */}
-              <motion.div variants={itemVariants} className="mb-4">
-                <h2 className="text-lg md:text-xl font-semibold text-accent tracking-wide">
-                  Focused Driven Compliance Compass App™
+              <motion.div variants={itemVariants} className="mb-3 sm:mb-4">
+                <h2 className="text-sm sm:text-lg md:text-xl font-semibold text-accent tracking-wide">
+                  FDC Compliance Compass™
                 </h2>
               </motion.div>
               
               {/* Main Headline - A/B tested with UTM override for paid traffic */}
               <motion.h1 
                 variants={itemVariants}
-                className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-foreground mb-6 leading-tight"
+                className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-foreground mb-4 sm:mb-6 leading-tight"
               >
                 {(() => {
                   // For paid traffic, use urgency variant regardless of A/B test
@@ -427,7 +427,7 @@ export default function AuthPage() {
                     return (
                       <>
                         Stop Stressing About
-                        <span className="block mt-2 text-gradient-gold">Your Next Survey</span>
+                        <span className="block mt-1 sm:mt-2 text-gradient-gold">Your Next Survey</span>
                       </>
                     );
                   }
@@ -436,7 +436,7 @@ export default function AuthPage() {
                   return (
                     <>
                       {copy.headline.line1}
-                      <span className="block mt-2 text-gradient-gold">{copy.headline.line2}</span>
+                      <span className="block mt-1 sm:mt-2 text-gradient-gold">{copy.headline.line2}</span>
                     </>
                   );
                 })()}
@@ -445,7 +445,7 @@ export default function AuthPage() {
               {/* Tagline - A/B tested with UTM override for paid traffic */}
               <motion.p 
                 variants={itemVariants}
-                className="text-lg md:text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto leading-relaxed"
+                className="text-sm sm:text-lg md:text-xl text-primary-foreground/80 mb-6 sm:mb-10 max-w-2xl mx-auto leading-relaxed px-2 sm:px-0"
               >
                 {isPaidTraffic 
                   ? "Get instant compliance insights in 5 minutes. See where your Ohio DODD agency stands — free, no signup required."
@@ -454,7 +454,7 @@ export default function AuthPage() {
               </motion.p>
 
               {/* Auth Card - Centered */}
-              <motion.div variants={itemVariants} className="max-w-md mx-auto mb-10">
+              <motion.div variants={itemVariants} className="max-w-md mx-auto mb-6 sm:mb-10 px-1 sm:px-0">
                 <Card className="border-border/50 bg-card/95 backdrop-blur-sm shadow-2xl">
                   {verificationPending ? (
                     <>
@@ -715,20 +715,20 @@ export default function AuthPage() {
                 </Card>
                 
                 {/* Testimonial Quote */}
-                <div className="mt-6 p-4 rounded-lg bg-primary-foreground/5 border border-primary-foreground/10 backdrop-blur-sm">
-                  <div className="flex items-start gap-3">
-                    <Quote className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                <div className="mt-4 sm:mt-6 p-3 sm:p-4 rounded-lg bg-primary-foreground/5 border border-primary-foreground/10 backdrop-blur-sm">
+                  <div className="flex items-start gap-2 sm:gap-3">
+                    <Quote className="w-4 sm:w-5 h-4 sm:h-5 text-accent shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-sm text-primary-foreground/90 italic leading-relaxed">
+                      <p className="text-xs sm:text-sm text-primary-foreground/90 italic leading-relaxed">
                         "This platform saved us 10+ hours weekly on compliance tracking. Our last survey was citation-free!"
                       </p>
-                      <div className="mt-2 flex items-center gap-2">
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
                         <div className="flex items-center gap-0.5">
                           {[1,2,3,4,5].map((i) => (
-                            <Star key={i} className="w-3 h-3 fill-accent text-accent" />
+                            <Star key={i} className="w-2.5 sm:w-3 h-2.5 sm:h-3 fill-accent text-accent" />
                           ))}
                         </div>
-                        <span className="text-xs text-primary-foreground/60">— Sarah M., Agency Director</span>
+                        <span className="text-[10px] sm:text-xs text-primary-foreground/60">— Sarah M., Agency Director</span>
                       </div>
                     </div>
                   </div>
@@ -738,16 +738,16 @@ export default function AuthPage() {
               {/* Quick Stats Bar */}
               <motion.div 
                 variants={itemVariants}
-                className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 max-w-2xl mx-auto px-1 sm:px-0"
               >
                 {quickStats.map((stat, idx) => (
                   <div 
                     key={idx}
-                    className="flex flex-col items-center p-3 rounded-lg bg-primary-foreground/5 border border-primary-foreground/10"
+                    className="flex flex-col items-center p-2 sm:p-3 rounded-lg bg-primary-foreground/5 border border-primary-foreground/10"
                   >
-                    <stat.icon className="w-5 h-5 text-accent mb-1" />
-                    <span className="text-xl font-bold text-primary-foreground">{stat.value}</span>
-                    <span className="text-xs text-primary-foreground/60">{stat.label}</span>
+                    <stat.icon className="w-4 sm:w-5 h-4 sm:h-5 text-accent mb-1" />
+                    <span className="text-base sm:text-xl font-bold text-primary-foreground">{stat.value}</span>
+                    <span className="text-[10px] sm:text-xs text-primary-foreground/60">{stat.label}</span>
                   </div>
                 ))}
               </motion.div>
@@ -766,8 +766,8 @@ export default function AuthPage() {
         </section>
 
         {/* Prominent Snapshot Lead Capture CTA */}
-        <section className="py-12 bg-muted/30">
-          <div className="container px-4">
+        <section className="py-8 sm:py-12 bg-muted/30">
+          <div className="container px-3 sm:px-4">
             <div className="max-w-3xl mx-auto">
               <SnapshotLeadCaptureCTA variant="prominent" />
             </div>
@@ -775,28 +775,28 @@ export default function AuthPage() {
         </section>
 
         {/* Feature Cards Section */}
-        <section className="py-16 md:py-24 bg-background">
-          <div className="container px-4">
+        <section className="py-10 sm:py-16 md:py-24 bg-background">
+          <div className="container px-3 sm:px-4">
             <motion.div 
-              className="text-center mb-12"
+              className="text-center mb-8 sm:mb-12"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <Badge variant="outline" className="mb-4 px-4 py-1">
-                <Sparkles className="w-3 h-3 mr-2" />
+              <Badge variant="outline" className="mb-3 sm:mb-4 px-3 sm:px-4 py-1">
+                <Sparkles className="w-3 h-3 mr-1.5 sm:mr-2" />
                 Why Join Us
               </Badge>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-foreground mb-3 sm:mb-4">
                 What You'll Get
               </h2>
-              <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+              <p className="text-sm sm:text-lg text-muted-foreground max-w-xl mx-auto px-2 sm:px-0">
                 Everything you need to stay compliant and stress-free
               </p>
             </motion.div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 max-w-5xl mx-auto">
               {features.map((item, index) => (
                 <motion.div
                   key={index}
@@ -807,18 +807,18 @@ export default function AuthPage() {
                 >
                   <Card className="relative overflow-hidden group hover:shadow-xl transition-all duration-300 border-border/50 h-full">
                     <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.color}`} />
-                    <CardContent className="pt-8 pb-6 px-6 text-center">
+                    <CardContent className="pt-6 sm:pt-8 pb-4 sm:pb-6 px-4 sm:px-6 text-center">
                       <motion.div 
-                        className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-5 shadow-lg`}
+                        className={`w-12 sm:w-14 h-12 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-3 sm:mb-5 shadow-lg`}
                         whileHover={{ scale: 1.1, rotate: 5 }}
                         transition={{ type: "spring", stiffness: 400 }}
                       >
-                        <item.icon className="w-7 h-7 text-white" />
+                        <item.icon className="w-6 sm:w-7 h-6 sm:h-7 text-white" />
                       </motion.div>
-                      <h3 className="text-xl font-display font-semibold text-foreground mb-3">
+                      <h3 className="text-lg sm:text-xl font-display font-semibold text-foreground mb-2 sm:mb-3">
                         {item.title}
                       </h3>
-                      <p className="text-muted-foreground leading-relaxed">
+                      <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                         {item.description}
                       </p>
                     </CardContent>
@@ -843,49 +843,51 @@ export default function AuthPage() {
 
 
         {/* Bottom CTA Buttons */}
-        <section className="py-12 bg-muted/30 border-t border-border">
-          <div className="container px-4">
+        <section className="py-8 sm:py-12 bg-muted/30 border-t border-border">
+          <div className="container px-3 sm:px-4">
             <motion.div 
-              className="text-center mb-8"
+              className="text-center mb-6 sm:mb-8"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h3 className="text-2xl font-display font-bold text-foreground mb-2">
+              <h3 className="text-xl sm:text-2xl font-display font-bold text-foreground mb-2">
                 Explore Before You Sign Up
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-sm sm:text-base text-muted-foreground">
                 Try our free tools or see what premium features can do for you
               </p>
             </motion.div>
             
             <motion.div 
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
+              className="flex flex-col items-center justify-center gap-3 sm:gap-4"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <Link to="/snapshot">
-                <Button size="lg" className="gap-2 min-w-[200px]">
+              <Link to="/snapshot" className="w-full sm:w-auto">
+                <Button size="lg" className="gap-2 w-full sm:min-w-[200px]">
                   <Play className="w-4 h-4" />
                   Start Free Snapshot
                 </Button>
               </Link>
               
-              <Link to="/user-guide">
-                <Button size="lg" variant="outline" className="gap-2 min-w-[200px]">
-                  <Sparkles className="w-4 h-4" />
-                  Free Features Tour
-                </Button>
-              </Link>
-              
-              <Link to="/pricing">
-                <Button size="lg" variant="secondary" className="gap-2 min-w-[200px]">
-                  <TrendingUp className="w-4 h-4" />
-                  See Pro Features
-                </Button>
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
+                <Link to="/user-guide" className="w-full sm:w-auto">
+                  <Button size="lg" variant="outline" className="gap-2 w-full sm:min-w-[200px]">
+                    <Sparkles className="w-4 h-4" />
+                    Free Features Tour
+                  </Button>
+                </Link>
+                
+                <Link to="/pricing" className="w-full sm:w-auto">
+                  <Button size="lg" variant="secondary" className="gap-2 w-full sm:min-w-[200px]">
+                    <TrendingUp className="w-4 h-4" />
+                    See Pro Features
+                  </Button>
+                </Link>
+              </div>
             </motion.div>
           </div>
         </section>
