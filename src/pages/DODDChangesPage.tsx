@@ -145,21 +145,21 @@ export default function DODDChangesPage() {
               Regulatory updates and compliance requirements
             </p>
           </div>
-          <div className="flex items-center gap-2 self-start md:self-center">
+          <div className="flex items-center gap-1.5 sm:gap-2 self-start md:self-center">
             <DODDSubscriptionDialog />
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button 
                   variant="ghost" 
                   size="icon" 
-                  className="h-8 w-8"
+                  className="h-7 w-7"
                   onClick={handleScanDodd}
                   disabled={isSyncing || !hasLiveSync}
                 >
                   {isSyncing ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   ) : (
-                    <ScanLine className="h-4 w-4" />
+                    <ScanLine className="h-3.5 w-3.5" />
                   )}
                 </Button>
               </TooltipTrigger>
@@ -167,9 +167,10 @@ export default function DODDChangesPage() {
                 {hasLiveSync ? "Scan DODD Changes" : "Upgrade to scan (Pro+)"}
               </TooltipContent>
             </Tooltip>
-            <Badge variant="outline" className="gap-2 text-xs">
-              <Clock className="h-3 w-3" />
-              Updated {changes.length > 0 ? format(new Date(changes[0]?.created_at), "MMM d, yyyy") : "—"}
+            <Badge variant="outline" className="gap-1 sm:gap-1.5 text-[10px] sm:text-xs h-6 sm:h-7 px-1.5 sm:px-2">
+              <Clock className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+              <span className="hidden xs:inline">Updated </span>
+              {changes.length > 0 ? format(new Date(changes[0]?.created_at), "MMM d, yyyy") : "—"}
             </Badge>
           </div>
         </div>
