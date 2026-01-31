@@ -150,11 +150,21 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
     setInput(prompt);
   };
 
-  // Listen for custom event to open assistant
+  // Listen for custom events to open assistant (with optional prompt)
   useEffect(() => {
-    const handleOpenAssistant = () => setIsOpen(true);
+    const handleOpenAssistant = (e: Event) => {
+      setIsOpen(true);
+      const customEvent = e as CustomEvent<{ prompt?: string }>;
+      if (customEvent.detail?.prompt) {
+        setInput(customEvent.detail.prompt);
+      }
+    };
     window.addEventListener('open-ai-assistant', handleOpenAssistant);
-    return () => window.removeEventListener('open-ai-assistant', handleOpenAssistant);
+    window.addEventListener('openAIAssistant', handleOpenAssistant);
+    return () => {
+      window.removeEventListener('open-ai-assistant', handleOpenAssistant);
+      window.removeEventListener('openAIAssistant', handleOpenAssistant);
+    };
   }, []);
 
   useEffect(() => {
