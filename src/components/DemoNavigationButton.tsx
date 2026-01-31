@@ -1,4 +1,4 @@
-import { GraduationCap, X } from "lucide-react";
+import { GraduationCap, X, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/contexts/DemoContext";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -29,6 +29,14 @@ export function DemoNavigationButton() {
 
   const handleNavigate = () => {
     navigate("/demo-training");
+  };
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/");
+    }
   };
 
   const handleDismiss = (e: React.MouseEvent) => {
@@ -66,6 +74,17 @@ export function DemoNavigationButton() {
       )}
     >
       <div className="relative">
+        {/* Back button */}
+        <Button
+          onClick={handleBack}
+          size="icon"
+          variant="outline"
+          className="absolute -top-2 -left-2 h-6 w-6 rounded-full bg-muted border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors z-10"
+          title="Go back"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+        </Button>
+
         {/* Close button */}
         <button
           onClick={handleClose}
