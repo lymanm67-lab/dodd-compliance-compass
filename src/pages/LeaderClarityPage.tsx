@@ -1062,12 +1062,12 @@ export default function LeaderClarityPage() {
           {/* Header with Back Button and Tour */}
           <div className="mb-8">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
                 <Button 
                   variant="outline" 
                   size="sm"
                   onClick={() => navigate(-1)}
-                  className="shrink-0"
+                  className="shrink-0 hidden sm:flex"
                 >
                   <ArrowLeft className="h-4 w-4 mr-1" />
                   Back
@@ -1080,7 +1080,7 @@ export default function LeaderClarityPage() {
                     Leader Clarity & Self-Care
                   </h1>
                   <p className="text-xs sm:text-sm text-muted-foreground">
-                    For DOOs, CEOs, and Leadership Teams
+                    For Leadership Teams
                   </p>
                 </div>
               </div>

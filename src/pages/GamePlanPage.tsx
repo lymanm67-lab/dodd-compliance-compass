@@ -341,22 +341,22 @@ export default function GamePlanPage() {
               <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-amber-500/5" />
               <CardContent className="py-8 px-6 relative">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
                     <div className="p-4 rounded-2xl bg-gradient-to-br from-primary via-purple-500 to-cyan-500 shadow-lg shadow-primary/25">
                       <Target className="h-8 w-8 text-white" />
                     </div>
                     <div>
-                      <h1 className="text-3xl md:text-4xl font-display font-bold bg-gradient-to-r from-primary via-purple-500 to-cyan-500 bg-clip-text text-transparent">
+                      <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold bg-gradient-to-r from-primary via-purple-500 to-cyan-500 bg-clip-text text-transparent whitespace-nowrap">
                         90-Day Game Plan
                       </h1>
-                      <p className="text-muted-foreground mt-1 text-sm md:text-base">
-                        Your comprehensive 8-phase guide to audit preparation and success
+                      <p className="text-muted-foreground mt-1 text-xs sm:text-sm md:text-base">
+                        Your guide to audit preparation
                       </p>
                     </div>
                   </div>
 
                   {/* Overall Progress Badge */}
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-center sm:justify-end gap-3">
                     <div className="text-center px-4 py-2 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/10 border border-green-500/30">
                       <p className="text-3xl font-bold text-green-500">{overallProgress}%</p>
                       <p className="text-xs text-muted-foreground">Complete</p>

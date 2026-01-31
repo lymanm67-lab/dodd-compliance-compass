@@ -12,9 +12,6 @@ import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { AIAssistant } from "@/components/AIAssistant";
-import { ConsultationForm } from "@/components/ConsultationForm";
-import { InteractiveHighlight } from "@/components/InteractiveHighlight";
-import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { ReviewCountdown } from "@/components/ReviewCountdown";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SuccessJourney } from "@/components/SuccessJourney";
@@ -331,9 +328,9 @@ export default function CommandDashboard() {
           {/* ═══════════════════════════════════════════════════════════════════
               SECTION 1: HEADER - Welcome & Context
           ═══════════════════════════════════════════════════════════════════ */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex flex-col gap-2 mb-6">
+            <div className="text-center sm:text-left">
+              <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2">
                 <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
                   Compliance Command Center
                 </h1>
@@ -352,17 +349,6 @@ export default function CommandDashboard() {
                   </span>
                 </div>
               </div>
-            </div>
-            {/* Tour & Consult Icons */}
-            <div className="flex items-center gap-2">
-              {getTourConfigForRoute("/dashboard") && (
-                <InteractiveHighlight 
-                  targets={getTourConfigForRoute("/dashboard")!.targets}
-                  featureName={getTourConfigForRoute("/dashboard")!.featureName}
-                  iconOnly
-                />
-              )}
-              <ConsultationForm iconOnly />
             </div>
           </div>
 

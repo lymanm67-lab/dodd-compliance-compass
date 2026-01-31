@@ -133,9 +133,9 @@ export default function NotificationsPage() {
 
   return (
     <div className="container py-8 max-w-4xl">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-4 mb-6 text-center sm:text-left">
         <div>
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center gap-2 sm:gap-3 whitespace-nowrap">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center justify-center sm:justify-start gap-2 sm:gap-3 whitespace-nowrap">
             <Bell className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
             Notifications
           </h1>

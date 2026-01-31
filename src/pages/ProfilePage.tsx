@@ -112,11 +112,12 @@ export default function ProfilePage() {
       <main className="flex-1 container py-8">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
-          <div className="flex items-center gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row items-center gap-4 mb-8 text-center sm:text-left">
             <Button 
               variant="ghost" 
               size="icon"
               onClick={() => navigate(-1)}
+              className="hidden sm:flex"
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
