@@ -85,6 +85,8 @@ import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import WebinarPage from "./pages/WebinarPage";
 import DODDChangesPage from "./pages/DODDChangesPage";
 import AgencyStartupPage from "./pages/AgencyStartupPage";
+import SustainingAgencyPage from "./pages/SustainingAgencyPage";
+import SuccessionPlanningPage from "./pages/SuccessionPlanningPage";
 import BillableServicesPage from "./pages/BillableServicesPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import MUIReportingPage from "./pages/MUIReportingPage";
@@ -210,6 +212,8 @@ function AnimatedRoutes() {
             <Route path="/demo-training" element={<DemoTrainingPage />} />
             <Route path="/dodd-changes" element={<DODDChangesPage />} />
             <Route path="/start-agency" element={<AgencyStartupPage />} />
+            <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
+            <Route path="/succession-planning" element={<SuccessionPlanningPage />} />
             <Route path="/billable-services" element={<BillableServicesPage />} />
             <Route path="/mui-reporting" element={<MUIReportingPage />} />
             <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
