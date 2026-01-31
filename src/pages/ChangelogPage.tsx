@@ -31,6 +31,16 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.11",
+    date: "2026-01-31",
+    time: "4:30 PM",
+    changes: [
+      { type: "feature", description: "Added tooltips to icon buttons across the app for better mobile accessibility" },
+      { type: "feature", description: "Added persistent App Training icon in navigation header" },
+      { type: "improvement", description: "All icon-only buttons now show descriptive tooltips on hover" },
+    ]
+  },
+  {
     version: "1.3.10",
     date: "2026-01-31",
     time: "2:15 PM",
