@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { 
@@ -18,7 +18,8 @@ import {
   ClipboardCheck,
   AlertTriangle,
   Award,
-  Lock
+  Lock,
+  Handshake
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,6 +29,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { AuditScenarios } from "@/components/agency-lifecycle/AuditScenarios";
+import { LifecycleGamification } from "@/components/agency-lifecycle/LifecycleGamification";
+import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingResources";
+import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -308,6 +312,27 @@ export default function SustainingAgencyPage() {
   const totalCompleted = completedItems.size;
   const overallProgress = Math.round((totalCompleted / totalItems) * 100);
 
+  // Calculate cycle progress for gamification
+  const cycleProgress = useMemo(() => {
+    const progress: Record<string, number> = {};
+    SUSTAINING_CYCLES.forEach(cycle => {
+      progress[cycle.id] = cycle.checklist.filter(item => completedItems.has(item.id)).length;
+    });
+    return progress;
+  }, [completedItems]);
+
+  // Prepare data for PDF report
+  const reportCycleData = useMemo(() => {
+    return SUSTAINING_CYCLES.map(cycle => ({
+      id: cycle.id,
+      title: cycle.title,
+      completed: cycle.checklist.filter(item => completedItems.has(item.id)).length,
+      total: cycle.checklist.length,
+      criticalCompleted: cycle.checklist.filter(item => item.critical && completedItems.has(item.id)).length,
+      criticalTotal: cycle.checklist.filter(item => item.critical).length,
+    }));
+  }, [completedItems]);
+
   return (
     <>
       <Helmet>
@@ -324,35 +349,46 @@ export default function SustainingAgencyPage() {
               animate={{ opacity: 1, y: 0 }}
               className="space-y-4"
             >
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                  <BarChart3 className="w-6 h-6 text-primary-foreground" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
-                      Sustaining Your Agency
-                    </h1>
-                    {isDemo && <DemoDataBadge />}
+              <div className="flex items-center justify-between flex-wrap gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                    <BarChart3 className="w-6 h-6 text-primary-foreground" />
                   </div>
-                  <p className="text-muted-foreground">
-                    Operational rhythms for long-term compliance success
-                  </p>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
+                        Sustaining Your Agency
+                      </h1>
+                      {isDemo && <DemoDataBadge />}
+                    </div>
+                    <p className="text-muted-foreground">
+                      Operational rhythms for long-term compliance success
+                    </p>
+                  </div>
                 </div>
+                
+                {/* Export Button */}
+                <LifecycleReportPDF
+                  reportType="sustaining"
+                  cycleData={reportCycleData}
+                  totalPoints={Object.values(cycleProgress).reduce((sum, val) => sum + val * 15, 0)}
+                  currentMilestone="Operations Progress"
+                  streakDays={parseInt(localStorage.getItem("lifecycle-streak") || "0")}
+                  assessmentScore={Object.keys(assessmentAnswers).length === ASSESSMENT_QUESTIONS.length ? calculateAssessmentScore() : undefined}
+                />
               </div>
 
-              {/* Overall Progress */}
-              <Card className="bg-card/50 backdrop-blur">
-                <CardContent className="p-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium">Overall Checklist Progress</span>
-                    <Badge variant={overallProgress === 100 ? "default" : "secondary"}>
-                      {totalCompleted}/{totalItems} Complete
-                    </Badge>
-                  </div>
-                  <Progress value={overallProgress} className="h-2" />
-                </CardContent>
-              </Card>
+              {/* Gamification */}
+              <LifecycleGamification
+                totalCompleted={totalCompleted}
+                totalItems={totalItems}
+                cycleProgress={cycleProgress}
+                onMilestoneReached={(milestone, points) => {
+                  toast.success(`🎉 New milestone: ${milestone}!`, {
+                    description: `You've earned ${points} points!`
+                  });
+                }}
+              />
             </motion.div>
           </div>
         </div>
@@ -570,6 +606,18 @@ export default function SustainingAgencyPage() {
                   </CardContent>
                 </Card>
               )}
+            </div>
+          </CollapsiblePageSection>
+
+          {/* Networking & Memberships Section */}
+          <CollapsiblePageSection
+            title="Professional Networking & Memberships"
+            description="Build relationships with key organizations in the DD community"
+            icon={<Handshake className="w-5 h-5" />}
+            defaultOpen={false}
+          >
+            <div className="px-4 md:px-8">
+              <NetworkingResources />
             </div>
           </CollapsiblePageSection>
         </div>

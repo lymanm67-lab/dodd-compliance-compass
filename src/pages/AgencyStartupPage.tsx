@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Layout } from "@/components/Layout";
@@ -12,6 +12,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { AgencyFundingScenarios } from "@/components/AgencyFundingScenarios";
+import { LifecycleGamification } from "@/components/agency-lifecycle/LifecycleGamification";
+import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingResources";
+import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
+import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { 
   BookOpen, 
   Building2, 
@@ -29,7 +33,8 @@ import {
   HelpCircle,
   Calculator,
   Home,
-  ArrowRight
+  ArrowRight,
+  Handshake
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess } from "@/components/FeatureGate";
@@ -408,6 +413,31 @@ export default function AgencyStartupPage() {
   // Preview mode for lower tiers
   const isPreviewMode = !hasFullAccess;
 
+  // Gamification data
+  const cycleProgress = useMemo(() => {
+    const progressMap: Record<string, number> = {};
+    AGENCY_MODULES.forEach(module => {
+      const completed = module.steps.filter(s => isStepCompleted(module.id, s.id)).length;
+      progressMap[module.id] = completed;
+    });
+    return progressMap;
+  }, [progress]);
+
+  // Report data
+  const reportCycleData = useMemo(() => {
+    return AGENCY_MODULES.map(module => ({
+      id: module.id,
+      title: module.title,
+      completed: module.steps.filter(s => isStepCompleted(module.id, s.id)).length,
+      total: module.steps.length,
+      criticalCompleted: 0,
+      criticalTotal: 0,
+    }));
+  }, [progress]);
+
+  const totalSteps = AGENCY_MODULES.reduce((acc, m) => acc + m.steps.length, 0);
+  const totalCompletedSteps = progress.filter(p => p.completed).length;
+
   const startupSteps = [
     { name: "Foundation & Planning", text: "Define your vision, conduct market research, and develop a comprehensive business plan." },
     { name: "Legal & Business Structure", text: "Choose your business entity, complete registration, and secure necessary insurance." },
@@ -445,18 +475,41 @@ export default function AgencyStartupPage() {
               Guide to launching your DD agency in Ohio
             </p>
           </div>
-          {user && (
-            <div className="flex items-center gap-4">
-              <div className="text-right">
-                <div className="text-sm text-muted-foreground">Overall Progress</div>
-                <div className="text-2xl font-bold">{totalProgress()}%</div>
-              </div>
-              <div className="w-24">
-                <Progress value={totalProgress()} className="h-3" />
-              </div>
-            </div>
-          )}
+          <div className="flex items-center gap-4">
+            {user && (
+              <>
+                <div className="text-right">
+                  <div className="text-sm text-muted-foreground">Overall Progress</div>
+                  <div className="text-2xl font-bold">{totalProgress()}%</div>
+                </div>
+                <div className="w-24">
+                  <Progress value={totalProgress()} className="h-3" />
+                </div>
+              </>
+            )}
+            <LifecycleReportPDF
+              reportType="starting"
+              cycleData={reportCycleData}
+              totalPoints={Object.values(cycleProgress).reduce((sum, val) => sum + val * 25, 0)}
+              currentMilestone="Startup Journey"
+              streakDays={parseInt(localStorage.getItem("lifecycle-streak") || "0")}
+            />
+          </div>
         </div>
+
+        {/* Gamification */}
+        {user && (
+          <LifecycleGamification
+            totalCompleted={totalCompletedSteps}
+            totalItems={totalSteps}
+            cycleProgress={cycleProgress}
+            onMilestoneReached={(milestone, points) => {
+              toast.success(`🎉 New milestone: ${milestone}!`, {
+                description: `You've earned ${points} points!`
+              });
+            }}
+          />
+        )}
 
         {/* Preview Banner */}
         {isPreviewMode && (
@@ -785,6 +838,18 @@ export default function AgencyStartupPage() {
             )}
           </div>
         </div>
+
+        {/* Professional Networking & Memberships */}
+        <CollapsiblePageSection
+          title="Professional Networking & Memberships"
+          description="Build relationships with key organizations for agency success"
+          icon={<Handshake className="w-5 h-5" />}
+          defaultOpen={false}
+        >
+          <div className="px-4 md:px-8">
+            <NetworkingResources />
+          </div>
+        </CollapsiblePageSection>
       </div>
     </Layout>
   );
