@@ -153,6 +153,26 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
       },
     ],
   },
+  "/command-center": {
+    featureName: "Command Center",
+    targets: [
+      {
+        selector: "[data-tour='command-metrics']",
+        title: "Compliance Metrics",
+        description: "👆 View your key compliance metrics and status indicators at a glance.",
+      },
+      {
+        selector: "[data-tour='command-journey']",
+        title: "Success Journey",
+        description: "👆 Track your progress on the path to audit success.",
+      },
+      {
+        selector: "[data-tour='command-activity']",
+        title: "Recent Activity",
+        description: "👆 See your latest compliance actions and updates.",
+      },
+    ],
+  },
   "/evaluate": {
     featureName: "Idea Evaluator",
     targets: [
