@@ -157,7 +157,7 @@ const ASSESSMENT_QUESTIONS = [
       { label: "Yes, automated alerts", score: 3 },
       { label: "Yes, manual tracking", score: 2 },
       { label: "Somewhat", score: 1 },
-      { label: "No system in place", score: 0 },
+      { label: "No system", score: 0 },
     ],
   },
   {
@@ -174,10 +174,70 @@ const ASSESSMENT_QUESTIONS = [
     id: "q4",
     question: "How do you handle MUI reporting?",
     options: [
-      { label: "Immediate reporting, documented process", score: 3 },
+      { label: "Immediate & documented", score: 3 },
       { label: "Same-day reporting", score: 2 },
-      { label: "Within required timeframe", score: 1 },
+      { label: "Within timeframe", score: 1 },
       { label: "Inconsistent", score: 0 },
+    ],
+  },
+  {
+    id: "q5",
+    question: "How current are your ISP documents?",
+    options: [
+      { label: "Always current", score: 3 },
+      { label: "Mostly current", score: 2 },
+      { label: "Some outdated", score: 1 },
+      { label: "Many outdated", score: 0 },
+    ],
+  },
+  {
+    id: "q6",
+    question: "How do you verify staff-to-individual ratios?",
+    options: [
+      { label: "Real-time tracking", score: 3 },
+      { label: "Daily verification", score: 2 },
+      { label: "Periodic checks", score: 1 },
+      { label: "No formal process", score: 0 },
+    ],
+  },
+  {
+    id: "q7",
+    question: "How do you handle medication administration records (MAR)?",
+    options: [
+      { label: "Electronic, real-time", score: 3 },
+      { label: "Paper, same-day", score: 2 },
+      { label: "Completed later", score: 1 },
+      { label: "Often delayed", score: 0 },
+    ],
+  },
+  {
+    id: "q8",
+    question: "How do you track and address individual rights restrictions?",
+    options: [
+      { label: "Formal committee review", score: 3 },
+      { label: "Documented process", score: 2 },
+      { label: "Informal tracking", score: 1 },
+      { label: "No formal process", score: 0 },
+    ],
+  },
+  {
+    id: "q9",
+    question: "How do you ensure billing documentation matches services provided?",
+    options: [
+      { label: "Daily reconciliation", score: 3 },
+      { label: "Weekly review", score: 2 },
+      { label: "Monthly audit", score: 1 },
+      { label: "Rarely verified", score: 0 },
+    ],
+  },
+  {
+    id: "q10",
+    question: "How do you conduct internal quality assurance reviews?",
+    options: [
+      { label: "Scheduled & documented", score: 3 },
+      { label: "Regular but informal", score: 2 },
+      { label: "Occasional", score: 1 },
+      { label: "None conducted", score: 0 },
     ],
   },
 ];
@@ -195,7 +255,13 @@ const DEMO_ASSESSMENT_ANSWERS = {
   q1: 2,
   q2: 3,
   q3: 2,
-  q4: 2
+  q4: 2,
+  q5: 3,
+  q6: 2,
+  q7: 2,
+  q8: 1,
+  q9: 2,
+  q10: 2
 };
 
 export default function SustainingAgencyPage() {
@@ -428,7 +494,7 @@ export default function SustainingAgencyPage() {
                           key={opt.label}
                           variant={assessmentAnswers[q.id] === opt.score ? "default" : "outline"}
                           size="sm"
-                          className="justify-start"
+                          className="justify-start h-auto py-2 px-3 text-left whitespace-normal"
                           onClick={() => setAssessmentAnswers(prev => ({ ...prev, [q.id]: opt.score }))}
                         >
                           {opt.label}
