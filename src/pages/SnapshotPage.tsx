@@ -57,6 +57,7 @@ import { toast } from "sonner";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SnapshotComparison } from "@/components/SnapshotComparison";
 import { SnapshotTTSInstructions } from "@/components/SnapshotTTSInstructions";
+import { ScaleFrameworkTTS } from "@/components/ScaleFrameworkTTS";
 import { QualifyingTTSInstructions } from "@/components/QualifyingTTSInstructions";
 import { Link, useNavigate } from "react-router-dom";
 import { PageTourHeader } from "@/components/PageTourHeader";
@@ -1306,83 +1307,7 @@ export default function SnapshotPage() {
           <SnapshotTTSInstructions />
           
           {/* What is SCALE Framework */}
-          <Collapsible className="mb-6">
-            <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
-              <CollapsibleTrigger asChild>
-                <CardHeader className="cursor-pointer hover:bg-primary/5 transition-colors rounded-t-lg">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                        <HelpCircle className="h-5 w-5 text-primary" />
-                      </div>
-                      <div>
-                        <CardTitle className="text-lg">What is the SCALE Framework?</CardTitle>
-                        <CardDescription>Learn about the 5 domains of compliance</CardDescription>
-                      </div>
-                    </div>
-                    <ChevronDown className="h-5 w-5 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
-                  </div>
-                </CardHeader>
-              </CollapsibleTrigger>
-              <CollapsibleContent>
-                <CardContent className="pt-0 pb-6">
-                  <p className="text-sm text-muted-foreground mb-4">
-                    The SCALE Framework is a comprehensive compliance assessment model designed specifically for Ohio DODD providers. Each letter represents a critical domain of agency operations:
-                  </p>
-                  <div className="space-y-3">
-                    <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
-                      <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                        <Building2 className="h-4 w-4 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-foreground">S — Structure</p>
-                        <p className="text-sm text-muted-foreground">Policies, procedures, and documentation that form your operational foundation.</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
-                      <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                        <Shield className="h-4 w-4 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-foreground">C — Compliance</p>
-                        <p className="text-sm text-muted-foreground">Adherence to Ohio DODD rules, certifications, and reporting requirements.</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
-                      <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                        <Users className="h-4 w-4 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-foreground">A — Accountability</p>
-                        <p className="text-sm text-muted-foreground">Training records, performance tracking, and supervision documentation.</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
-                      <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                        <Crown className="h-4 w-4 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-foreground">L — Leadership</p>
-                        <p className="text-sm text-muted-foreground">Succession planning, leadership training, and organizational vision.</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
-                      <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                        <Star className="h-4 w-4 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-foreground">E — Excellence</p>
-                        <p className="text-sm text-muted-foreground">Quality of care metrics, individual outcomes, and continuous improvement.</p>
-                      </div>
-                    </div>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-4 p-3 bg-accent/10 rounded-lg border border-accent/20">
-                    <strong>How it works:</strong> Answer questions in each domain using a traffic-light system (Green = Strong, Yellow = Needs Attention, Red = Critical). Your responses generate a personalized compliance snapshot with actionable recommendations.
-                  </p>
-                </CardContent>
-              </CollapsibleContent>
-            </Card>
-          </Collapsible>
+          <ScaleFrameworkTTS />
           
           {/* Progress Header - kept for detailed view */}
           <div className="mb-8">
