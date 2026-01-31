@@ -14,7 +14,8 @@ import {
   LogOut,
   FlaskConical,
   X,
-  PlayCircle
+  PlayCircle,
+  RefreshCw
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -320,6 +321,30 @@ export function AppHeader() {
                 <TooltipContent>
                   <p>Guided Tour</p>
                 </TooltipContent>
+          </Tooltip>
+          {/* Refresh App Button */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="h-8 w-8 sm:h-9 sm:w-9"
+                onClick={async () => {
+                  // Clear all caches
+                  if ("caches" in window) {
+                    const cacheNames = await caches.keys();
+                    await Promise.all(cacheNames.map(name => caches.delete(name)));
+                  }
+                  // Force reload
+                  window.location.reload();
+                }}
+              >
+                <RefreshCw className="h-4 w-4 sm:h-5 sm:w-5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Refresh App</p>
+            </TooltipContent>
           </Tooltip>
           {/* Consultation Icon */}
           <Tooltip>
