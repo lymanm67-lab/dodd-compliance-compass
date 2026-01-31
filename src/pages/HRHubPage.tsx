@@ -333,7 +333,7 @@ export default function HRHubPage() {
               ) : (
                 <Volume2 className="h-4 w-4 text-purple-400" />
               )}
-              {isLoadingTTS ? "Loading..." : isSpeaking ? "Stop Audio" : "Listen to Overview"}
+              {isLoadingTTS ? "Loading..." : isSpeaking ? "Stop Audio" : "Overview"}
             </Button>
           </div>
         </motion.div>
@@ -396,8 +396,8 @@ export default function HRHubPage() {
               className="gap-2 py-2.5 data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-300 data-[state=active]:shadow-md"
             >
               <FolderOpen className="w-4 h-4 text-amber-400" />
-              <span className="hidden sm:inline">HR Resources</span>
-              <span className="sm:hidden">Resources</span>
+              <span className="hidden sm:inline">Tools</span>
+              <span className="sm:hidden">Tools</span>
             </TabsTrigger>
           </TabsList>
 
@@ -418,7 +418,7 @@ export default function HRHubPage() {
                     <FolderOpen className="w-7 h-7 text-white" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-amber-400">HR Resources</h2>
+                    <h2 className="text-xl font-bold text-amber-400">Tools</h2>
                     <p className="text-sm text-muted-foreground">
                       Topic guides, interactive scenarios, forms, and templates
                     </p>
