@@ -412,11 +412,35 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
                   Related Forms & Templates
                 </h4>
                 <div className="flex flex-wrap gap-2">
-                  {topic.requiredForms.map((form, idx) => (
-                    <Badge key={idx} variant="secondary" className="text-xs">
-                      {form}
-                    </Badge>
-                  ))}
+                  {topic.requiredForms.map((form, idx) => {
+                    const formUrls: Record<string, string> = {
+                      "BCI/FBI Request Form": "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck/Webcheck-Community-Listing",
+                      "Rapback Enrollment Form": "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/RAPBACK",
+                      "ARCS Registry Check": "https://its.prodapps.dodd.ohio.gov/ARCS_Internet/"
+                    };
+                    const url = formUrls[form];
+                    
+                    if (url) {
+                      return (
+                        <a
+                          key={idx}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/30 hover:border-blue-500/50 transition-colors"
+                        >
+                          <Shield className="w-3 h-3" />
+                          {form}
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      );
+                    }
+                    return (
+                      <Badge key={idx} variant="secondary" className="text-xs">
+                        {form}
+                      </Badge>
+                    );
+                  })}
                 </div>
               </div>
             )}
