@@ -288,7 +288,7 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
   }
 
   return (
-    <Card className="fixed bottom-6 right-6 w-[400px] max-w-[calc(100vw-48px)] h-[600px] max-h-[calc(100vh-100px)] shadow-2xl z-50 flex flex-col">
+    <Card className="fixed bottom-6 right-6 w-[400px] max-w-[calc(100vw-48px)] h-[650px] max-h-[calc(100vh-100px)] shadow-2xl z-50 flex flex-col overflow-visible">
       <CardHeader className="bg-navy text-white rounded-t-lg py-3 px-4 flex-shrink-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -322,8 +322,8 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="chat" className="flex-1 flex flex-col overflow-hidden m-0">
-          <ScrollArea className="flex-1 p-4" ref={scrollRef}>
+        <TabsContent value="chat" className="flex-1 flex flex-col m-0 min-h-0">
+          <ScrollArea className="flex-1 p-4 min-h-0" ref={scrollRef}>
             <div className="space-y-4">
               {messages.map((msg, i) => (
                 <div
@@ -372,15 +372,15 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
               )}
             </div>
           </ScrollArea>
-          <div className="p-4 border-t flex-shrink-0 space-y-3">
+          <div className="p-3 border-t flex-shrink-0 space-y-2">
             {/* Contextual Quick Prompts */}
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1">
               {contextualPrompts.map((prompt, i) => (
                 <Button
                   key={i}
                   variant="outline"
                   size="sm"
-                  className="h-7 text-xs gap-1 bg-gold/5 border-gold/30 hover:bg-gold/10 text-foreground"
+                  className="h-6 text-xs gap-1 bg-gold/5 border-gold/30 hover:bg-gold/10 text-foreground px-2"
                   onClick={() => handlePromptClick(prompt.prompt)}
                 >
                   <Zap className="w-3 h-3 text-gold" />
@@ -401,20 +401,20 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask about compliance..."
                   disabled={isLoading}
-                  className="flex-1"
+                  className="flex-1 h-9"
                 />
                 <Button
                   type="submit"
                   size="icon"
                   disabled={isLoading || !input.trim()}
-                  className="bg-gold text-navy hover:bg-gold/90"
+                  className="bg-gold text-navy hover:bg-gold/90 h-9 w-9"
                 >
                   <Send className="h-4 w-4" />
                 </Button>
               </div>
               <div className="flex justify-between items-center">
                 <VoiceRecorder onTranscript={handleVoiceTranscript} />
-                <span className="text-xs text-muted-foreground">Speak or type your question</span>
+                <span className="text-xs text-muted-foreground">Speak or type</span>
               </div>
             </form>
           </div>
