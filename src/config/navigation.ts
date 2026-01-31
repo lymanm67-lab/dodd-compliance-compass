@@ -100,6 +100,7 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/start-agency", label: "Starting", icon: Rocket },
       { href: "/sustaining-agency", label: "Sustaining", icon: BarChart3 },
+      { href: "/hr-hub", label: "HR Hub", icon: Users, tier: "professional" },
       { href: "/succession-planning", label: "Succession", icon: Heart, tier: "professional" },
       { href: "/leadership", label: "Leadership", icon: Users },
     ],
