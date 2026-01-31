@@ -356,11 +356,24 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                         : "bg-muted"
                     )}
                   >
-                    {msg.content}
-                    {msg.role === "assistant" && (
-                      <div className="flex justify-end mt-2 pt-2 border-t border-border/50">
-                        <TextToSpeech text={msg.content} className="h-7 w-7" />
+                    {msg.role === "assistant" ? (
+                      <div className="space-y-3">
+                        {msg.content.split(/\n\n+/).map((paragraph, pIdx) => (
+                          <p key={pIdx} className="leading-relaxed">
+                            {paragraph.split('\n').map((line, lIdx, arr) => (
+                              <span key={lIdx}>
+                                {line}
+                                {lIdx < arr.length - 1 && <br />}
+                              </span>
+                            ))}
+                          </p>
+                        ))}
+                        <div className="flex justify-end mt-2 pt-2 border-t border-border/50">
+                          <TextToSpeech text={msg.content} className="h-7 w-7" />
+                        </div>
                       </div>
+                    ) : (
+                      msg.content
                     )}
                   </div>
                   {msg.role === "user" && (
