@@ -9,7 +9,9 @@ import {
   AlertTriangle,
   ChevronDown,
   Loader2,
-  ShieldAlert
+  ShieldAlert,
+  FileText,
+  ExternalLink
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,12 +20,19 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { Link } from "react-router-dom";
+
+interface FormLink {
+  name: string;
+  url: string;
+}
 
 interface Scenario {
   title: string;
   situation: string;
   response: string;
   outcome: string;
+  formLinks?: FormLink[];
 }
 
 interface KeyPoint {
@@ -234,9 +243,41 @@ export function CycleScenariosPanel({ cycleId, data }: CycleScenariosProps) {
                         <p className="font-medium text-sm">{scenario.title}</p>
                         <div className="space-y-1.5 text-sm">
                           <p><span className="text-muted-foreground">Situation:</span> {scenario.situation}</p>
-                          <p><span className="text-emerald-600 font-medium">Response:</span> {scenario.response}</p>
+                          <p><span className="text-emerald-600 dark:text-emerald-400 font-medium">Response:</span> {scenario.response}</p>
                           <p><span className="text-primary font-medium">Outcome:</span> {scenario.outcome}</p>
                         </div>
+                        {scenario.formLinks && scenario.formLinks.length > 0 && (
+                          <div className="mt-3 pt-3 border-t border-border/50">
+                            <p className="text-xs font-medium flex items-center gap-1.5 mb-2">
+                              <FileText className="w-3.5 h-3.5 text-primary" />
+                              Required Forms
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {scenario.formLinks.map((link, linkIdx) => (
+                                link.url.startsWith("http") ? (
+                                  <a
+                                    key={linkIdx}
+                                    href={link.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary hover:bg-primary/20 px-2 py-1 rounded-md transition-colors"
+                                  >
+                                    {link.name}
+                                    <ExternalLink className="w-3 h-3" />
+                                  </a>
+                                ) : (
+                                  <Link
+                                    key={linkIdx}
+                                    to={link.url}
+                                    className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary hover:bg-primary/20 px-2 py-1 rounded-md transition-colors"
+                                  >
+                                    {link.name}
+                                  </Link>
+                                )
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </CardContent>
                     </Card>
                   </motion.div>
