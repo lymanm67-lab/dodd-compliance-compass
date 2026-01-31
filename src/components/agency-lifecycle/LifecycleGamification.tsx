@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { 
   Star, 
   Trophy, 
@@ -19,13 +21,52 @@ import {
   HelpCircle,
   Volume2,
   VolumeX,
-  ChevronDown
+  ChevronDown,
+  ExternalLink,
+  Calendar,
+  ClipboardList,
+  FileText,
+  Users,
+  ShieldCheck
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 
 const EXPLANATION_TEXT = `The Progress and Rewards system helps you stay motivated while building your agency. You earn points by completing tasks organized by frequency. Daily tasks, like documentation and check-ins, earn 10 points each. Weekly tasks, such as schedule reviews and training logs, earn 15 points. Monthly tasks like audits and compliance reports earn 25 points. Quarterly reviews including MUI summaries and staff evaluations earn 50 points. Annual milestones like certifications and renewals earn 100 points, the highest value. As you accumulate points, you unlock achievement milestones: Getting Started at 100 points, Building Momentum at 250, Compliance Champion at 500, Operations Expert at 750, and Agency Master at 1000 points. Maintain a daily streak to earn bonus points. A 3-day streak adds 25 points, a weekly streak adds 75, two weeks adds 150, and a full month streak awards 500 bonus points.`;
+
+const CYCLE_INFO = {
+  daily: {
+    icon: ClipboardList,
+    examples: ["Progress notes & documentation", "Medication logs", "Daily check-ins", "Incident reporting"],
+    route: "/compliance-log",
+    routeLabel: "Compliance Log"
+  },
+  weekly: {
+    icon: Calendar,
+    examples: ["Staff schedule reviews", "Training log updates", "EVV verification", "Service hour tracking"],
+    route: "/evv",
+    routeLabel: "EVV Dashboard"
+  },
+  monthly: {
+    icon: FileText,
+    examples: ["Compliance audits", "Billing reconciliation", "Policy reviews", "Staff meeting notes"],
+    route: "/compliance-calendar",
+    routeLabel: "Compliance Calendar"
+  },
+  quarterly: {
+    icon: Users,
+    examples: ["MUI summaries", "Staff evaluations", "Quality reviews", "ISP updates"],
+    route: "/mui-guide",
+    routeLabel: "MUI Guide"
+  },
+  annual: {
+    icon: ShieldCheck,
+    examples: ["DODD certification renewal", "Medicaid re-enrollment", "Insurance renewals", "Background check updates"],
+    route: "/start-agency",
+    routeLabel: "Agency Lifecycle"
+  }
+};
 
 interface LifecycleGamificationProps {
   totalCompleted: number;
@@ -63,6 +104,7 @@ export function LifecycleGamification({
   cycleProgress,
   onMilestoneReached
 }: LifecycleGamificationProps) {
+  const navigate = useNavigate();
   const [totalPoints, setTotalPoints] = useState(0);
   const [currentMilestone, setCurrentMilestone] = useState(0);
   const [showCelebration, setShowCelebration] = useState(false);
@@ -269,15 +311,53 @@ export function LifecycleGamification({
 
         {/* Cycle Points Breakdown */}
         <div className="grid grid-cols-5 gap-1 mt-4">
-          {Object.entries(POINT_VALUES).map(([cycle, points]) => (
-            <div
-              key={cycle}
-              className="text-center p-2 bg-muted/50 rounded-lg"
-            >
-              <p className="text-xs text-muted-foreground capitalize">{cycle}</p>
-              <p className="text-sm font-bold text-primary">+{points}</p>
-            </div>
-          ))}
+          {Object.entries(POINT_VALUES).map(([cycle, points]) => {
+            const info = CYCLE_INFO[cycle as keyof typeof CYCLE_INFO];
+            const CycleIcon = info?.icon || Calendar;
+            return (
+              <Popover key={cycle}>
+                <PopoverTrigger asChild>
+                  <button
+                    className="text-center p-2 bg-muted/50 rounded-lg hover:bg-muted transition-colors cursor-pointer group"
+                  >
+                    <CycleIcon className="w-4 h-4 mx-auto mb-1 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <p className="text-xs text-muted-foreground capitalize group-hover:text-foreground">{cycle}</p>
+                    <p className="text-sm font-bold text-primary">+{points}</p>
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent className="w-64 p-3" align="center">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2">
+                      <CycleIcon className="w-5 h-5 text-primary" />
+                      <h4 className="font-semibold capitalize">{cycle} Tasks</h4>
+                      <Badge variant="secondary" className="ml-auto">+{points} pts</Badge>
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-xs font-medium text-muted-foreground">Examples:</p>
+                      <ul className="text-sm space-y-1">
+                        {info?.examples.map((example, idx) => (
+                          <li key={idx} className="flex items-center gap-2">
+                            <span className="w-1 h-1 rounded-full bg-primary shrink-0" />
+                            {example}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    {info?.route && (
+                      <Button 
+                        size="sm" 
+                        className="w-full"
+                        onClick={() => navigate(info.route)}
+                      >
+                        <ExternalLink className="w-3 h-3 mr-2" />
+                        Go to {info.routeLabel}
+                      </Button>
+                    )}
+                  </div>
+                </PopoverContent>
+              </Popover>
+            );
+          })}
         </div>
 
         {/* Streak Bonuses */}
