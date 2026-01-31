@@ -70,7 +70,7 @@ const MAIN_CATEGORIES = [
     id: "performance",
     label: "Performance Management",
     shortLabel: "Performance",
-    description: "Documentation, evaluations, and workplace investigations",
+    description: "Evaluations, documentation, and workplace investigations",
     icon: TrendingUp,
     color: "text-blue-400",
     bgColor: "bg-blue-500/10",
@@ -79,11 +79,11 @@ const MAIN_CATEGORIES = [
     gradientTo: "to-indigo-500/10",
     badgeBg: "bg-blue-500/20",
     badgeText: "text-blue-300",
-    topics: ["investigations", "due-process", "documentation"],
+    topics: ["employee-evaluations", "investigations", "due-process", "documentation"],
     highlights: [
-      { icon: FileCheck, label: "Documentation", color: "text-blue-400" },
-      { icon: Scale, label: "Due Process", color: "text-indigo-400" },
-      { icon: AlertTriangle, label: "Investigations", color: "text-cyan-400" }
+      { icon: ClipboardCheck, label: "Evaluations", color: "text-blue-400" },
+      { icon: FileCheck, label: "Documentation", color: "text-indigo-400" },
+      { icon: Scale, label: "Due Process", color: "text-cyan-400" }
     ]
   },
   {

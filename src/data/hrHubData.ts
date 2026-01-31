@@ -179,6 +179,42 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         incorrectApproach: "Asking about their religious practices, what holidays they observe, or making assumptions about availability based on appearance.",
         outcome: "The candidate confirmed they could meet scheduling requirements. The interview remained legally compliant and professionally respectful.",
         keyTakeaway: "Focus on job requirements, not personal characteristics. Ask the same questions of all candidates."
+      },
+      {
+        id: "int-3",
+        title: "Age Discrimination Trap",
+        situation: "An applicant mentions they've been in the field for 30 years. You wonder if they'll be able to keep up with technology requirements and have energy for this physical role.",
+        correctApproach: "Focus on job requirements: 'This position requires proficiency with electronic documentation systems and ability to assist with transfers and positioning. Tell me about your experience with these tasks.' Ask about skills and abilities, not age.",
+        incorrectApproach: "Asking 'How much longer do you plan to work?' or 'Do you think you can keep up with younger staff?' or commenting 'You'd be working with people half your age.'",
+        outcome: "The candidate demonstrated strong technology skills from their current role and described physical capabilities that exceeded requirements. Age assumptions would have caused you to miss an excellent hire.",
+        keyTakeaway: "Never make assumptions about capability based on age. Focus on whether they can perform the essential functions of the job."
+      },
+      {
+        id: "int-4",
+        title: "Family Status Questions",
+        situation: "A candidate mentions she recently moved to the area. You want to know about her support system and whether she'll have childcare issues.",
+        correctApproach: "Ask: 'This position may require occasional overtime or schedule changes with short notice. Are you able to meet those requirements?' This addresses the legitimate concern without inquiring about family status.",
+        incorrectApproach: "Asking 'Do you have children?' or 'Who will watch your kids when you work evenings?' or 'Are you planning to have more children?' or 'Is your husband supportive of you working these hours?'",
+        outcome: "The candidate confirmed flexibility without any discussion of family status. Her personal arrangements are not your business as long as she can meet job requirements.",
+        keyTakeaway: "Questions about children, pregnancy plans, marital status, or childcare arrangements are discriminatory. Focus only on whether the candidate can meet scheduling requirements."
+      },
+      {
+        id: "int-5",
+        title: "Disability Accommodation Inquiry",
+        situation: "A candidate arrives using a wheelchair. The DSP position involves assisting individuals with mobility needs, including transfers.",
+        correctApproach: "Ask all candidates the same question: 'This position requires assisting individuals with transfers, positioning, and mobility. Can you perform these functions with or without reasonable accommodation?' Let the candidate identify what they can do.",
+        incorrectApproach: "Asking 'What's wrong with you?' or 'How did you end up in a wheelchair?' or 'I don't see how you could do this job' or assuming they can't perform duties without asking.",
+        outcome: "The candidate explained they had successfully performed similar duties at their previous employer using adaptive equipment. They provided references who confirmed their excellent performance.",
+        keyTakeaway: "Never assume a person with a visible disability cannot perform job functions. Ask if they can perform essential functions with or without accommodation—let them tell you what they can do."
+      },
+      {
+        id: "int-6",
+        title: "National Origin and Language",
+        situation: "A candidate has an accent and a name you're not sure how to pronounce. You're wondering if communication will be an issue with individuals served and their families.",
+        correctApproach: "Ask: 'This position requires clear communication with individuals served, families, and team members. Tell me about a time when you had to communicate complex information to someone. How did you ensure they understood?' Assess communication skills through behavioral questions.",
+        incorrectApproach: "Asking 'Where are you from originally?' or 'Is English your first language?' or 'How long have you been in this country?' or commenting 'Your accent might be hard for our clients to understand.'",
+        outcome: "The candidate's communication skills were excellent—they demonstrated patience and clarity in explaining complex concepts during the interview itself. Their diverse background was an asset for serving a diverse population.",
+        keyTakeaway: "Having an accent is not a job disqualifier. Assess actual communication ability through the interview itself and behavioral questions, not assumptions based on national origin."
       }
     ],
     bestPractices: [
@@ -186,7 +222,10 @@ export const HR_HUB_TOPICS: HRTopic[] = [
       "Use a consistent rating scale for all candidates",
       "Include scenario-based questions relevant to DD services",
       "Have multiple interviewers when possible to reduce bias",
-      "Allow candidates to ask questions—their questions reveal priorities"
+      "Allow candidates to ask questions—their questions reveal priorities",
+      "Focus only on ability to perform essential job functions",
+      "Ask all candidates the same core questions for fair comparison",
+      "Never ask about protected characteristics: age, race, religion, national origin, disability, pregnancy, family status"
     ],
     pitfalls: [
       {
@@ -198,6 +237,16 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         title: "Talking Too Much",
         description: "Interviewers who dominate the conversation learn little about the candidate.",
         prevention: "Follow the 70/30 rule: candidates should talk 70% of the time."
+      },
+      {
+        title: "Asking Discriminatory Questions",
+        description: "Questions about age, family, religion, disability, or national origin expose the agency to discrimination lawsuits.",
+        prevention: "Keep a list of prohibited questions visible during interviews. Train all interviewers on legal requirements. Focus only on job-related qualifications."
+      },
+      {
+        title: "Making Assumptions Based on Appearance",
+        description: "Prejudging candidates based on visible characteristics leads to missed opportunities and legal exposure.",
+        prevention: "Use structured questions and scoring rubrics. Evaluate what candidates say and demonstrate, not how they look."
       }
     ],
     ttsScript: "Remember, it's an intake interview, not an interrogation. Your goal is to create a comfortable environment where candidates can authentically share their experiences. Use behavioral questions that ask about specific past situations. Past behavior predicts future performance better than hypothetical scenarios. Listen actively, take notes, and evaluate candidates against consistent criteria."
@@ -615,6 +664,119 @@ export const HR_HUB_TOPICS: HRTopic[] = [
     ],
     requiredForms: ["Termination Checklist", "Exit Interview Form", "Final Pay Authorization", "Property Return Form"],
     ttsScript: "Termination is never easy, but it can be handled with dignity and professionalism. Preparation is key: know what you'll say, have paperwork ready, and have a witness present. Be direct but compassionate. The goal is a professional ending, not punishment. Remember, remaining employees are watching how you treat people—terminations done poorly damage trust with everyone."
+  },
+  {
+    id: "employee-evaluations",
+    title: "Conducting Employee Evaluations",
+    icon: "ClipboardCheck",
+    description: "Conduct fair, bias-free performance evaluations using IPAD methodology by Dr. Lyman Montgomery",
+    keyPrinciples: [
+      "Performance evaluation is ongoing, not just an annual event—document throughout the year",
+      "Use standardized criteria tied to job descriptions and measurable outcomes",
+      "Avoid evaluation biases that distort ratings and create legal exposure",
+      "Give employees opportunity to respond and participate in goal-setting",
+      "Focus on behavior change and development, not just rating and ranking"
+    ],
+    scenarios: [
+      {
+        id: "eval-1",
+        title: "The Leniency Error Trap",
+        situation: "You're conducting annual reviews for your team of 8 DSPs. You genuinely like all of them and tend to avoid conflict. Your draft evaluations show everyone rated as 'Exceeds Expectations' across all categories.",
+        correctApproach: "Review each competency against specific examples and documentation. Ask yourself: 'What evidence do I have that this person exceeded expectations in THIS area?' Differentiate between solid performance (Meets) and truly exceptional performance (Exceeds). Use the full rating scale—it exists for a reason.",
+        incorrectApproach: "Giving everyone high ratings to avoid uncomfortable conversations, to be liked, or because you didn't document issues throughout the year.",
+        outcome: "After reflection, you adjusted ratings to reflect actual performance. Two employees truly exceeded expectations and were recognized. Others received 'Meets' ratings with specific feedback on how to grow. Everyone understood where they stood.",
+        keyTakeaway: "Leniency Error gives everyone high ratings regardless of actual performance. This demotivates top performers, enables underperformance, and eliminates meaningful feedback."
+      },
+      {
+        id: "eval-2",
+        title: "The Recency Error",
+        situation: "You're evaluating a DSP who had excellent performance for 10 months but made a significant documentation error last week. Your gut reaction is to rate them poorly.",
+        correctApproach: "Review your documentation from the entire evaluation period. Weight performance across all months equally. Address the recent error separately—document it, provide coaching, but don't let it overshadow months of strong performance. Note: 'While recent documentation issues require attention, overall annual performance has been strong.'",
+        incorrectApproach: "Basing the entire evaluation on the last few weeks, either positively or negatively, ignoring the rest of the review period.",
+        outcome: "The employee received a fair evaluation reflecting their overall strong year, with specific feedback about the recent documentation issue and a plan to improve. They felt the evaluation was fair and were motivated to address the concern.",
+        keyTakeaway: "Recency Error focuses only on recent events. Keep notes throughout the year. Evaluate the entire period, addressing recent issues separately from overall performance."
+      },
+      {
+        id: "eval-3",
+        title: "The Halo Effect",
+        situation: "A DSP is extremely popular with families and individuals served. They have a warm personality and everyone loves them. You're about to give them top ratings across all categories.",
+        correctApproach: "Evaluate each competency independently. Being beloved is wonderful, but ask: 'How is their documentation? Do they complete tasks on time? Do they follow behavior support plans accurately?' Rate each area based on evidence for THAT specific competency, not overall likability.",
+        incorrectApproach: "Letting one positive trait (being personable) inflate ratings in unrelated areas (documentation, punctuality, following procedures).",
+        outcome: "The evaluation revealed the employee was exceptional in interpersonal skills but needed improvement in timely documentation. They appreciated the honest feedback and improved their documentation within 60 days.",
+        keyTakeaway: "The Halo Effect lets one favored trait inflate all ratings. Rate each competency separately based on specific evidence for that area."
+      },
+      {
+        id: "eval-4",
+        title: "The Horns Effect",
+        situation: "A DSP is chronically 5-10 minutes late. This frustrates you. As you write their evaluation, you notice you're rating them low across all categories, even though their actual work quality is excellent.",
+        correctApproach: "Rate attendance/punctuality appropriately low—that's a real issue. But evaluate other competencies independently. If their documentation is excellent, rate it as excellent. If their person-centered approach is strong, rate it as strong. Address the tardiness as a specific issue requiring improvement.",
+        incorrectApproach: "Letting one negative trait (tardiness) contaminate ratings in unrelated areas where performance is actually good.",
+        outcome: "The evaluation accurately reflected the employee's strengths and the specific attendance issue. They appreciated the balanced feedback and worked with you to address the punctuality problem while feeling recognized for their quality work.",
+        keyTakeaway: "The Horns Effect lets one disfavored trait lower all ratings unfairly. Evaluate each competency on its own merits, addressing problem areas specifically."
+      },
+      {
+        id: "eval-5",
+        title: "The Central Tendency Error",
+        situation: "Your organization has had some challenging terminations. You're nervous about giving any ratings at the extremes—too high might create entitlement, too low might trigger complaints. You rate everyone as 'Meets Expectations.'",
+        correctApproach: "Use specific criteria and documentation to support ratings at all levels. If someone truly exceeds expectations, document why and rate accordingly. If someone needs improvement, document specifically and rate honestly. Ratings should reflect actual performance, not your comfort level.",
+        incorrectApproach: "Clustering everyone in the middle to avoid extremes, conflict, or difficult conversations.",
+        outcome: "When you differentiated ratings based on evidence, top performers felt recognized, underperformers understood expectations, and evaluations became meaningful tools for improvement rather than bureaucratic exercises.",
+        keyTakeaway: "Central Tendency Error clusters everyone in the middle. This fails to recognize excellence and fails to address problems. Use the full scale based on evidence."
+      },
+      {
+        id: "eval-6",
+        title: "90-Day New Hire Evaluation",
+        situation: "A new DSP is completing their 90-day probationary period. They're friendly and eager but have been slow to complete required training modules. Their coworkers like them.",
+        correctApproach: "Use the 90-Day Evaluation form systematically. Evaluate all IPAD competencies with specific examples. Note strengths (attitude, cooperation) and concerns (training completion, possibly productivity). Determine whether to pass probation, extend it with specific requirements, or end employment. Be honest—probation exists to assess fit.",
+        incorrectApproach: "Passing everyone through probation because 'they seem nice' or because you don't want to start recruiting again. Or being overly harsh because they're not yet fully proficient.",
+        outcome: "The evaluation revealed training was behind schedule due to staffing issues limiting shadowing opportunities. You extended probation by 30 days with specific training milestones. The employee successfully completed requirements and became a solid team member.",
+        keyTakeaway: "The 90-day evaluation should honestly assess whether the employee is on track for success. Probation extensions are appropriate when issues are addressable with time and support."
+      }
+    ],
+    bestPractices: [
+      "Document performance examples throughout the year—not just at review time",
+      "Use standardized evaluation forms tied to job descriptions",
+      "Schedule evaluation meetings with adequate time for two-way discussion",
+      "Gather input from multiple sources (colleagues, individuals served, families) when appropriate",
+      "Set specific, measurable goals for the next review period",
+      "Provide both positive feedback and constructive development areas",
+      "Give employees opportunity to respond and add their comments",
+      "Review for bias before finalizing—check each rating against specific evidence"
+    ],
+    pitfalls: [
+      {
+        title: "Leniency Error",
+        description: "Giving everyone high ratings regardless of actual performance to avoid conflict or be liked.",
+        prevention: "Require specific documented examples for any rating of 'Exceeds.' Ask: 'What evidence supports this rating?'"
+      },
+      {
+        title: "Recency Error",
+        description: "Over-weighting recent events (positive or negative) while ignoring performance during the rest of the review period.",
+        prevention: "Keep a running log of performance throughout the year. Review all documentation before writing evaluations."
+      },
+      {
+        title: "Halo Effect",
+        description: "Letting one favored trait (like personality) inflate ratings in all areas.",
+        prevention: "Rate each competency separately with specific evidence. A great personality doesn't equal great documentation."
+      },
+      {
+        title: "Horns Effect",
+        description: "Letting one disfavored trait (like tardiness) lower ratings in unrelated areas.",
+        prevention: "Address problem behaviors specifically in their category. Don't let frustration contaminate accurate ratings elsewhere."
+      },
+      {
+        title: "Central Tendency Error",
+        description: "Rating everyone in the middle to avoid extremes, conflict, or documentation requirements.",
+        prevention: "Use full rating scale with documented justification. Differentiate between good and excellent, and between acceptable and needs improvement."
+      },
+      {
+        title: "Guilt by Association",
+        description: "Allowing employee's associations (friends, social groups) to influence performance ratings.",
+        prevention: "Evaluate only job-related behaviors and outcomes. Personal associations are irrelevant to performance assessment."
+      }
+    ],
+    requiredForms: ["90-Day New Hire Evaluation (IPAD)", "Annual Employee Evaluation (IPAD)", "Self-Evaluation Form"],
+    ttsScript: "Employee evaluations should be fair, documented, and free from bias. The IPAD framework by Dr. Lyman Montgomery provides a systematic approach to assessing performance across key competencies like cooperation, attendance, initiative, dependability, and attitude. Watch out for common evaluation errors: Leniency Error gives everyone high ratings to avoid conflict. Recency Error overweights recent events. The Halo and Horns Effects let single traits distort overall ratings. Central Tendency clusters everyone in the middle. Document throughout the year, rate each competency separately with evidence, and give employees meaningful feedback they can act on."
   }
 ];
 
@@ -2497,6 +2659,451 @@ Notes: ________________________________________________________`,
       "Don't grant exceptions verbally - always document",
       "Consider whether the exception accommodates a disability or protected status",
       "Denials should explain why and suggest alternatives when possible"
+    ]
+  },
+  // ===== EMPLOYEE EVALUATION FORMS =====
+  {
+    id: "form-90-day-evaluation",
+    category: "performance",
+    title: "90-Day New Hire Evaluation (IPAD)",
+    description: "Comprehensive 90-day probationary period evaluation based on IPAD methodology by Dr. Lyman Montgomery.",
+    formTemplate: `[AGENCY NAME]
+90-DAY NEW HIRE EVALUATION
+Individual Performance Assessment Design (IPAD) Framework
+Based on methodology by Dr. Lyman A. Montgomery, MBA
+
+═══════════════════════════════════════════════════════════════════
+EMPLOYEE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Employee Name: _________________________________________________
+Job Title: _____________________________________________________
+Department/Program: ____________________________________________
+Supervisor: ____________________________________________________
+Date of Hire: __________________________________________________
+90-Day Review Date: ____________________________________________
+
+═══════════════════════════════════════════════════════════════════
+RATING SCALE
+═══════════════════════════════════════════════════════════════════
+
+4 = Exceptional - Exceeds all requirements; ready for additional responsibility
+3 = Meets Requirements - Solid performance; on track for success
+2 = Needs Improvement - Some gaps; additional support/training needed
+1 = Does Not Meet Requirements - Significant concerns; may not be suitable
+
+═══════════════════════════════════════════════════════════════════
+SECTION 1: CORE COMPETENCIES
+═══════════════════════════════════════════════════════════════════
+
+COOPERATION                                                 SCORE: [ ]
+Willingness to assist co-workers; adaptability when schedules 
+must be changed; willingness to work extra hours when needed.
+Comments: _____________________________________________________
+______________________________________________________________
+
+ATTENDANCE & PUNCTUALITY                                    SCORE: [ ]
+Reports to work on time; stays as needed; follows call-off 
+procedures; reliable scheduling.
+Comments: _____________________________________________________
+______________________________________________________________
+
+INITIATIVE                                                  SCORE: [ ]
+Sees when something needs to be done and does it without being 
+asked; proactive problem-solving.
+Comments: _____________________________________________________
+______________________________________________________________
+
+DEPENDABILITY                                               SCORE: [ ]
+Can be counted on to carry out assignments; follows through on 
+commitments; meets deadlines.
+Comments: _____________________________________________________
+______________________________________________________________
+
+ATTITUDE                                                    SCORE: [ ]
+Offers assistance willingly; makes positive contribution to morale; 
+maintains professional demeanor.
+Comments: _____________________________________________________
+______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 2: JOB-SPECIFIC PERFORMANCE
+═══════════════════════════════════════════════════════════════════
+
+JUDGMENT                                                    SCORE: [ ]
+Demonstrates good judgment in handling routine problems; makes 
+appropriate decisions within scope of authority.
+Comments: _____________________________________________________
+______________________________________________________________
+
+COMMUNICATION                                               SCORE: [ ]
+Keeps manager and coworkers informed; demonstrates written and 
+verbal communication skills appropriate for role.
+Comments: _____________________________________________________
+______________________________________________________________
+
+PRODUCTIVITY                                                SCORE: [ ]
+Work completion is consistently adequate for training level; 
+quality meets standards.
+Comments: _____________________________________________________
+______________________________________________________________
+
+INTERPERSONAL RELATIONSHIPS                                 SCORE: [ ]
+Maintains positive relations with management, coworkers, and 
+individuals served/their families.
+Comments: _____________________________________________________
+______________________________________________________________
+
+ORGANIZATIONAL SKILLS                                       SCORE: [ ]
+Performs work in an organized and efficient manner; manages time 
+effectively.
+Comments: _____________________________________________________
+______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 3: TRAINING COMPLETION
+═══════════════════════════════════════════════════════════════════
+
+Required Training Status:
+□ Orientation completed on: ___________________________________
+□ DODD DSP training completed: □ Yes □ In Progress □ Not Started
+□ Medication Administration: □ Yes □ In Progress □ N/A
+□ CPR/First Aid: □ Yes □ In Progress
+□ Agency-specific training: □ Yes □ In Progress
+□ Individual-specific training: □ Yes □ In Progress
+
+Comments on Training Progress: _________________________________
+______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 4: 90-DAY ASSESSMENT SUMMARY
+═══════════════════════════════════════════════════════════════════
+
+OVERALL PERFORMANCE RATING:                                 SCORE: [ ]
+
+Total Score (sum of 10 competencies): _________ / 40
+
+□ PROBATION SUCCESSFULLY COMPLETED
+  Employee has demonstrated competence and is recommended for 
+  continuation of employment.
+
+□ PROBATION EXTENDED
+  Additional time needed to assess performance.
+  Extension Period: _______ days    New End Date: ______________
+  Specific areas requiring improvement: ________________________
+  ______________________________________________________________
+
+□ PROBATION NOT SUCCESSFULLY COMPLETED
+  Employee has not demonstrated required competence.
+  Recommended Action: □ Termination □ Transfer □ Other: _________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 5: DEVELOPMENT PLAN
+═══════════════════════════════════════════════════════════════════
+
+Strengths Demonstrated:
+______________________________________________________________
+______________________________________________________________
+
+Areas for Continued Development:
+______________________________________________________________
+______________________________________________________________
+
+Goals for Next Review Period:
+1. ____________________________________________________________
+2. ____________________________________________________________
+3. ____________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 6: SIGNATURES
+═══════════════════════════════════════════════════════════════════
+
+SUPERVISOR:
+I have reviewed this employee's performance during the probationary 
+period and certify this evaluation is accurate.
+
+Signature: __________________________ Date: ____________________
+Print Name: _____________________________________________________
+
+EMPLOYEE:
+My signature acknowledges that I have received and discussed this 
+evaluation. I understand I may submit written comments.
+
+Signature: __________________________ Date: ____________________
+□ Employee declined to sign. Witness: ___________________________
+
+Employee Comments (optional):
+______________________________________________________________
+______________________________________________________________
+______________________________________________________________
+
+HR REVIEW:
+Signature: __________________________ Date: ____________________`,
+    instructions: [
+      "Schedule 90-day review before probation ends - don't let it slip",
+      "Gather input from all supervisors who have worked with new hire",
+      "Review training completion records before evaluation",
+      "Have specific examples ready for each rating",
+      "Conduct in private, allow time for employee questions"
+    ],
+    tips: [
+      "If extension is needed, be specific about what must improve",
+      "Document any concerns throughout probation - don't save them for review",
+      "Focus on observable behaviors, not personality traits",
+      "Compare against job description and training standards",
+      "New hires should show improvement trajectory, even if not yet proficient"
+    ]
+  },
+  {
+    id: "form-annual-evaluation-ipad",
+    category: "performance",
+    title: "Annual Employee Evaluation (IPAD)",
+    description: "Comprehensive annual performance evaluation using IPAD methodology for experienced staff.",
+    formTemplate: `[AGENCY NAME]
+ANNUAL EMPLOYEE PERFORMANCE EVALUATION
+Individual Performance Assessment Design (IPAD) Framework
+Based on methodology by Dr. Lyman A. Montgomery, MBA
+
+═══════════════════════════════════════════════════════════════════
+EMPLOYEE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Employee Name: _________________________________________________
+Job Title: _____________________________________________________
+Department/Program: ____________________________________________
+Supervisor: ____________________________________________________
+Review Period: From ______________ To ______________
+Years of Service: ______________________________________________
+
+═══════════════════════════════════════════════════════════════════
+RATING SCALE - DESCRIPTIVE SCALE PERFORMANCE EVALUATION
+═══════════════════════════════════════════════════════════════════
+
+5 = Exceptional - Consistently exceeds all requirements; role model
+4 = Exceeds Requirements - Frequently surpasses expectations
+3 = Meets Requirements - Solid, reliable performance
+2 = Needs Improvement - Performance gaps require attention
+1 = Does Not Meet Requirements - Immediate improvement required
+
+═══════════════════════════════════════════════════════════════════
+SECTION 1: CORE COMPETENCIES
+(Evaluate against job description and performance standards)
+═══════════════════════════════════════════════════════════════════
+
+COOPERATION                                                 SCORE: [ ]
+Willingness to assist co-workers; adaptability when schedules 
+must be changed; willingness to work extra hours when needed.
+
+Specific Examples: _____________________________________________
+______________________________________________________________
+______________________________________________________________
+
+ATTENDANCE & PUNCTUALITY                                    SCORE: [ ]
+Reports to work on time; stays as needed; reliable; follows 
+call-off procedures appropriately.
+
+Attendance Record This Period:
+□ Excellent (0-2 occurrences)  □ Good (3-5)  □ Needs Improvement (6+)
+Specific Examples: _____________________________________________
+______________________________________________________________
+
+INITIATIVE                                                  SCORE: [ ]
+Sees when something needs to be done and does it; proactive 
+problem-solving; suggests improvements.
+
+Specific Examples: _____________________________________________
+______________________________________________________________
+______________________________________________________________
+
+DEPENDABILITY                                               SCORE: [ ]
+Can be counted on to carry out assignments; follows through 
+on commitments; meets deadlines consistently.
+
+Specific Examples: _____________________________________________
+______________________________________________________________
+______________________________________________________________
+
+ATTITUDE                                                    SCORE: [ ]
+Offers assistance willingly; makes positive contribution to 
+morale; professional demeanor; represents agency positively.
+
+Specific Examples: _____________________________________________
+______________________________________________________________
+______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 2: JOB-SPECIFIC PERFORMANCE
+═══════════════════════════════════════════════════════════════════
+
+JUDGMENT                                                    SCORE: [ ]
+Demonstrates good judgment in handling routine and complex 
+problems; makes appropriate decisions within scope.
+
+Specific Examples: _____________________________________________
+______________________________________________________________
+______________________________________________________________
+
+COMMUNICATION                                               SCORE: [ ]
+Keeps manager and coworkers informed; excellent written and 
+verbal communication; documents appropriately.
+
+Specific Examples: _____________________________________________
+______________________________________________________________
+______________________________________________________________
+
+PRODUCTIVITY                                                SCORE: [ ]
+Work completion is consistently high; quality meets or exceeds 
+standards; efficient use of time.
+
+Specific Examples: _____________________________________________
+______________________________________________________________
+______________________________________________________________
+
+INTERPERSONAL RELATIONSHIPS                                 SCORE: [ ]
+Maintains positive relations with management, coworkers, 
+individuals served, and families.
+
+Specific Examples: _____________________________________________
+______________________________________________________________
+______________________________________________________________
+
+ORGANIZATIONAL SKILLS                                       SCORE: [ ]
+Performs work in an organized and efficient manner; manages 
+time effectively; prioritizes appropriately.
+
+Specific Examples: _____________________________________________
+______________________________________________________________
+______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 3: ROLE-SPECIFIC COMPETENCIES (if applicable)
+═══════════════════════════════════════════════════════════════════
+
+For DSP/Direct Care Staff:
+PERSON-CENTERED APPROACH                                    SCORE: [ ]
+Respects individual choices; promotes independence; follows 
+ISPs accurately.
+Comments: _____________________________________________________
+
+BEHAVIORAL SUPPORT                                          SCORE: [ ]
+Uses positive approaches; de-escalates effectively; follows 
+behavior support plans.
+Comments: _____________________________________________________
+
+For Supervisors/Managers:
+LEADERSHIP                                                  SCORE: [ ]
+Provides clear direction; develops staff; addresses issues 
+promptly and fairly.
+Comments: _____________________________________________________
+
+TEAM DEVELOPMENT                                            SCORE: [ ]
+Builds cohesive teams; delegates appropriately; recognizes 
+contributions.
+Comments: _____________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 4: GOALS FROM PREVIOUS REVIEW
+═══════════════════════════════════════════════════════════════════
+
+Goal 1: ________________________________________________________
+Status: □ Achieved □ Partially Achieved □ Not Achieved □ N/A
+Comments: _____________________________________________________
+
+Goal 2: ________________________________________________________
+Status: □ Achieved □ Partially Achieved □ Not Achieved □ N/A
+Comments: _____________________________________________________
+
+Goal 3: ________________________________________________________
+Status: □ Achieved □ Partially Achieved □ Not Achieved □ N/A
+Comments: _____________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 5: OVERALL ASSESSMENT
+═══════════════════════════════════════════════════════════════════
+
+OVERALL PERFORMANCE RATING:                                 SCORE: [ ]
+
+Total Score (sum of 10 core competencies): _________ / 50
+
+Performance Category:
+□ Exceptional (45-50): Consistently exceeds expectations
+□ Exceeds Requirements (38-44): Strong performer
+□ Meets Requirements (30-37): Solid, reliable performance  
+□ Needs Improvement (20-29): Performance plan recommended
+□ Does Not Meet (Below 20): Immediate action required
+
+KEY ACCOMPLISHMENTS THIS PERIOD:
+______________________________________________________________
+______________________________________________________________
+______________________________________________________________
+
+AREAS REQUIRING IMPROVEMENT:
+______________________________________________________________
+______________________________________________________________
+______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 6: DEVELOPMENT PLAN
+═══════════════════════════════════════════════════════════════════
+
+GOALS FOR NEXT REVIEW PERIOD:
+
+Goal 1: ________________________________________________________
+Measurement: ___________________________________________________
+Target Date: ___________________________________________________
+
+Goal 2: ________________________________________________________
+Measurement: ___________________________________________________
+Target Date: ___________________________________________________
+
+Goal 3: ________________________________________________________
+Measurement: ___________________________________________________
+Target Date: ___________________________________________________
+
+TRAINING/DEVELOPMENT NEEDS:
+□ Required training due: _______________________________________
+□ Professional development: ____________________________________
+□ Career growth opportunities: _________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 7: SIGNATURES
+═══════════════════════════════════════════════════════════════════
+
+SUPERVISOR:
+I have discussed this evaluation with the employee and certify 
+that it accurately reflects their performance during this period.
+
+Signature: __________________________ Date: ____________________
+Print Name: _____________________________________________________
+
+EMPLOYEE:
+My signature acknowledges receipt and discussion of this evaluation. 
+I understand I may submit written comments within 10 business days.
+
+Signature: __________________________ Date: ____________________
+□ Employee declined to sign. Witness: ___________________________
+
+Employee Comments:
+______________________________________________________________
+______________________________________________________________
+______________________________________________________________
+
+NEXT LEVEL REVIEW (if required):
+Signature: __________________________ Date: ____________________
+Title: __________________________________________________________`,
+    instructions: [
+      "Schedule evaluation meeting at least 1 week in advance",
+      "Review previous evaluation, goals, and documentation before writing",
+      "Gather input from others who work with employee (360 feedback)",
+      "Have specific examples for each rating - avoid generalizations",
+      "Allow adequate time for two-way discussion"
+    ],
+    tips: [
+      "Avoid the Recency Error - consider entire review period",
+      "Avoid the Halo Effect - rate each competency independently",
+      "Avoid Leniency Error - differentiate between good and exceptional",
+      "Avoid Central Tendency - don't rate everyone as 'meets expectations'",
+      "Focus on observable behaviors and measurable outcomes"
     ]
   }
 ];
