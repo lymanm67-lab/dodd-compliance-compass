@@ -345,7 +345,7 @@ export default function HRHubPage() {
           animate={{ opacity: 1, y: 0 }}
           className="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-500/20 via-blue-500/10 to-pink-500/20 p-6 border border-purple-500/20"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-500/10 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-500/10 via-transparent to-transparent pointer-events-none" />
           <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/25">
