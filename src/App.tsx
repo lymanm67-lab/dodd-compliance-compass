@@ -15,6 +15,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
+import { CompassAICoach } from "@/components/CompassAICoach";
 import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
@@ -59,6 +60,8 @@ import SnapshotPage from "./pages/SnapshotPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import IdeaEvaluatorPage from "./pages/IdeaEvaluatorPage";
 import SavedIdeasPage from "./pages/SavedIdeasPage";
+import MockAuditPage from "./pages/MockAuditPage";
+import POCGeneratorPage from "./pages/POCGeneratorPage";
 
 import NotFound from "./pages/NotFound";
 import TeamsPage from "./pages/TeamsPage";
@@ -195,6 +198,8 @@ function AnimatedRoutes() {
             <Route path="/decisions" element={<DecisionsPage />} />
             <Route path="/documents" element={<DocumentVaultPage />} />
             <Route path="/poc-helper" element={<POCHelperPage />} />
+            <Route path="/poc-generator" element={<POCGeneratorPage />} />
+            <Route path="/mock-audit" element={<MockAuditPage />} />
             <Route path="/onboarding" element={<StaffOnboardingPage />} />
             <Route path="/videos" element={<TrainingVideoLibraryPage />} />
             <Route path="/training-courses" element={<TrainingCoursesPage />} />
@@ -360,6 +365,7 @@ const App = () => (
                         <KeyboardShortcutsDialog />
                         <UpdatePrompt />
                         <AnimatedRoutes />
+                        <CompassAICoach />
                       </DemoProvider>
                     </AgencyAuthProvider>
                   </UpgradePromptProvider>
