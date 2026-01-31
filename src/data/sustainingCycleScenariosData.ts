@@ -6,6 +6,10 @@ export interface CycleScenarioData {
     situation: string;
     response: string;
     outcome: string;
+    formLinks?: Array<{
+      name: string;
+      url: string;
+    }>;
   }>;
   keyPoints: Array<{
     title: string;
@@ -27,19 +31,33 @@ export const CYCLE_SCENARIOS_DATA: Record<string, CycleScenarioData> = {
         title: "Missing Staff Coverage",
         situation: "A DSP calls off sick 30 minutes before their shift starts, leaving a residential home under-staffed.",
         response: "Immediately activate on-call staff, contact available part-time employees, and document the coverage gap in the incident log. Notify supervisory staff.",
-        outcome: "Coverage maintained within ratio requirements. Documentation shows proactive response if surveyed."
+        outcome: "Coverage maintained within ratio requirements. Documentation shows proactive response if surveyed.",
+        formLinks: [
+          { name: "Staff Schedule Log", url: "/dodd-forms?category=staffing" },
+          { name: "Coverage Gap Documentation", url: "/dodd-forms?category=staffing" }
+        ]
       },
       {
         title: "Medication Administration Error",
         situation: "A staff member realizes they gave a PRN medication without documenting the reason in the MAR.",
         response: "Complete late entry documentation immediately with timestamp. Notify supervisor. Review MAR process with staff member and document corrective coaching.",
-        outcome: "Error corrected same-day. Pattern tracking prevents future occurrences. Survey-ready documentation."
+        outcome: "Error corrected same-day. Pattern tracking prevents future occurrences. Survey-ready documentation.",
+        formLinks: [
+          { name: "MAR Late Entry Form", url: "/dodd-forms?category=incidents" },
+          { name: "Medication Error Report", url: "https://dodd.ohio.gov/forms-and-rules" },
+          { name: "Staff Coaching Documentation", url: "/dodd-forms?category=staffing" }
+        ]
       },
       {
         title: "Incident Requiring Immediate Action",
         situation: "An individual has a behavioral escalation resulting in property damage during evening hours.",
         response: "Ensure safety first, complete incident documentation same-shift, determine if MUI criteria met, notify administrator immediately if reportable.",
-        outcome: "Timely MUI reporting (if applicable), proper documentation chain, and individual safety maintained."
+        outcome: "Timely MUI reporting (if applicable), proper documentation chain, and individual safety maintained.",
+        formLinks: [
+          { name: "Incident Report Form", url: "/dodd-forms?category=incidents" },
+          { name: "MUI Reporting Form", url: "https://dodd.ohio.gov/about-us/incident-tracking" },
+          { name: "Behavior Incident Log", url: "/dodd-forms?category=incidents" }
+        ]
       }
     ],
     keyPoints: [
@@ -94,19 +112,33 @@ export const CYCLE_SCENARIOS_DATA: Record<string, CycleScenarioData> = {
         title: "Training Expiration Alert",
         situation: "During weekly review, you discover a DSP's CPR certification expires in 5 days with no renewal scheduled.",
         response: "Immediately schedule emergency recertification. If certification lapses, reassign staff to non-direct care duties until renewed. Document action plan.",
-        outcome: "Certification renewed before expiration or staff appropriately reassigned. No compliance gap."
+        outcome: "Certification renewed before expiration or staff appropriately reassigned. No compliance gap.",
+        formLinks: [
+          { name: "Training Tracking Form", url: "/dodd-forms?category=staffing" },
+          { name: "Staff Assignment Change Log", url: "/dodd-forms?category=staffing" },
+          { name: "DODD Training Calendar", url: "https://dodd.ohio.gov/providers/training" }
+        ]
       },
       {
         title: "Documentation Audit Findings",
         situation: "Spot-check reveals 3 individuals are missing progress notes for the past week.",
         response: "Meet with responsible staff immediately. Complete late entries with proper timestamps. Implement daily documentation verification for those staff.",
-        outcome: "Documentation gaps closed. Staff accountability increased. System improved for prevention."
+        outcome: "Documentation gaps closed. Staff accountability increased. System improved for prevention.",
+        formLinks: [
+          { name: "Progress Note Template", url: "/dodd-forms?category=isp" },
+          { name: "Documentation Audit Checklist", url: "/dodd-forms?category=certification" },
+          { name: "Staff Performance Log", url: "/dodd-forms?category=staffing" }
+        ]
       },
       {
         title: "Open Action Item Review",
         situation: "Two action items from last month's internal audit remain unaddressed.",
         response: "Escalate to responsible parties with firm deadlines. Schedule follow-up meeting within 48 hours. Document escalation and barriers.",
-        outcome: "Action items closed. Accountability demonstrated. Survey-ready documentation of follow-through."
+        outcome: "Action items closed. Accountability demonstrated. Survey-ready documentation of follow-through.",
+        formLinks: [
+          { name: "Corrective Action Plan", url: "/dodd-forms?category=certification" },
+          { name: "Action Item Tracker", url: "/dodd-forms?category=certification" }
+        ]
       }
     ],
     keyPoints: [
@@ -161,19 +193,35 @@ export const CYCLE_SCENARIOS_DATA: Record<string, CycleScenarioData> = {
         title: "Billing Submission Deadline",
         situation: "It's the 5th of the month and you realize several claims from last month have documentation errors preventing submission.",
         response: "Prioritize claim correction. Contact affected staff for documentation amendments. Submit partial batch on time, document delayed claims with correction plan.",
-        outcome: "Majority of billing submitted on time. Delayed claims documented with clear plan. Cash flow impact minimized."
+        outcome: "Majority of billing submitted on time. Delayed claims documented with clear plan. Cash flow impact minimized.",
+        formLinks: [
+          { name: "Billing Claim Form", url: "/dodd-forms?category=billing" },
+          { name: "Documentation Amendment Log", url: "/dodd-forms?category=billing" },
+          { name: "MCO Portal Access", url: "/billing-mco" }
+        ]
       },
       {
         title: "Fire Drill Documentation Gap",
         situation: "During monthly review, you discover one residential site missed their required fire drill last month.",
         response: "Conduct fire drill immediately. Document the miss as a compliance gap. Implement calendar alerts for all sites. Review with site supervisor.",
-        outcome: "Drill completed. Gap documented honestly. Prevention system improved."
+        outcome: "Drill completed. Gap documented honestly. Prevention system improved.",
+        formLinks: [
+          { name: "Fire Drill Log", url: "/dodd-forms?category=certification" },
+          { name: "Safety Compliance Checklist", url: "/dodd-forms?category=certification" },
+          { name: "Site Supervisor Review Form", url: "/dodd-forms?category=staffing" }
+        ]
       },
       {
         title: "MUI Trend Identified",
         situation: "Monthly MUI review shows 4 medication errors at the same site in the past 30 days.",
         response: "Investigate root cause. Implement targeted training. Increase supervision at that site. Create corrective action plan with measurable outcomes.",
-        outcome: "Pattern interrupted. Staff competency improved. Documentation shows proactive quality improvement."
+        outcome: "Pattern interrupted. Staff competency improved. Documentation shows proactive quality improvement.",
+        formLinks: [
+          { name: "MUI Trend Analysis Form", url: "/dodd-forms?category=incidents" },
+          { name: "Corrective Action Plan", url: "/dodd-forms?category=certification" },
+          { name: "Staff Training Record", url: "/dodd-forms?category=staffing" },
+          { name: "DODD Incident Tracking", url: "https://dodd.ohio.gov/about-us/incident-tracking" }
+        ]
       }
     ],
     keyPoints: [
@@ -228,19 +276,34 @@ export const CYCLE_SCENARIOS_DATA: Record<string, CycleScenarioData> = {
         title: "Comprehensive File Audit",
         situation: "Quarterly audit reveals 25% of individual files are missing updated consent forms.",
         response: "Generate list of missing consents. Schedule family contacts within 2 weeks. Implement consent tracking in file review checklist. Report findings to leadership.",
-        outcome: "Consents obtained. System gap identified and fixed. Quality improvement documented."
+        outcome: "Consents obtained. System gap identified and fixed. Quality improvement documented.",
+        formLinks: [
+          { name: "Consent Form Template", url: "/dodd-forms?category=rights" },
+          { name: "File Audit Checklist", url: "/dodd-forms?category=certification" },
+          { name: "Quality Improvement Report", url: "/dodd-forms?category=certification" }
+        ]
       },
       {
         title: "ISP Annual Meeting Preparation",
         situation: "Three individuals have ISP meetings scheduled next month but their outcome data hasn't been compiled.",
         response: "Assign staff to compile outcome data immediately. Schedule pre-meeting prep sessions. Ensure all assessments are current before meetings.",
-        outcome: "ISP meetings well-prepared. Individual-centered outcomes documented. Team input gathered."
+        outcome: "ISP meetings well-prepared. Individual-centered outcomes documented. Team input gathered.",
+        formLinks: [
+          { name: "ISP Outcome Summary", url: "/dodd-forms?category=isp" },
+          { name: "Assessment Review Checklist", url: "/dodd-forms?category=isp" },
+          { name: "Team Input Form", url: "/dodd-forms?category=isp" }
+        ]
       },
       {
         title: "Staff Performance Issues",
         situation: "Quarterly reviews identify two staff members with consistent documentation quality issues.",
         response: "Develop specific improvement plans with measurable goals. Provide targeted training. Set 30-day follow-up. Document all coaching conversations.",
-        outcome: "Performance expectations clear. Improvement opportunity given. Documentation trail established."
+        outcome: "Performance expectations clear. Improvement opportunity given. Documentation trail established.",
+        formLinks: [
+          { name: "Performance Improvement Plan", url: "/dodd-forms?category=staffing" },
+          { name: "Staff Coaching Log", url: "/dodd-forms?category=staffing" },
+          { name: "Training Completion Record", url: "/dodd-forms?category=staffing" }
+        ]
       }
     ],
     keyPoints: [
@@ -295,19 +358,34 @@ export const CYCLE_SCENARIOS_DATA: Record<string, CycleScenarioData> = {
         title: "Certification Renewal Rush",
         situation: "Your DODD provider certification expires in 45 days and the renewal packet isn't started.",
         response: "Immediately assign staff to complete renewal requirements. Request extension if needed. Prioritize this above all other administrative tasks.",
-        outcome: "Certification renewed, though process was stressful. Lesson learned to start 90 days out."
+        outcome: "Certification renewed, though process was stressful. Lesson learned to start 90 days out.",
+        formLinks: [
+          { name: "Provider Certification Application", url: "https://dodd.ohio.gov/providers/provider-certification" },
+          { name: "Certification Checklist", url: "/dodd-forms?category=certification" },
+          { name: "DODD Forms Portal", url: "https://dodd.ohio.gov/forms-and-rules" }
+        ]
       },
       {
         title: "Insurance Coverage Gap",
         situation: "Annual review reveals your professional liability coverage hasn't been updated to reflect service expansion.",
         response: "Contact insurance broker immediately. Document current services and census. Obtain updated coverage before any claims arise.",
-        outcome: "Coverage updated to match actual operations. Potential exposure eliminated."
+        outcome: "Coverage updated to match actual operations. Potential exposure eliminated.",
+        formLinks: [
+          { name: "Insurance Verification Form", url: "/dodd-forms?category=certification" },
+          { name: "Service Expansion Log", url: "/dodd-forms?category=certification" },
+          { name: "Risk Assessment Checklist", url: "/dodd-forms?category=certification" }
+        ]
       },
       {
         title: "Policy Manual Outdated",
         situation: "Annual policy review reveals several policies reference outdated DODD regulations from 3 years ago.",
         response: "Prioritize policy updates. Review all DODD rules changes. Update policies systematically. Train staff on significant changes.",
-        outcome: "Policies aligned with current regulations. Staff trained. Survey readiness improved."
+        outcome: "Policies aligned with current regulations. Staff trained. Survey readiness improved.",
+        formLinks: [
+          { name: "Policy Update Log", url: "/dodd-forms?category=certification" },
+          { name: "Staff Training Acknowledgment", url: "/dodd-forms?category=staffing" },
+          { name: "DODD Rule Changes", url: "/dodd-changes" }
+        ]
       }
     ],
     keyPoints: [
