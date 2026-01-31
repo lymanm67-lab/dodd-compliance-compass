@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { AlertTriangle, Calendar, CheckCircle, Clock, FileText, Filter, Search, ExternalLink, Lock, Settings, ScanLine, Loader2 } from "lucide-react";
+import { AlertTriangle, Calendar, CheckCircle, Clock, FileText, Filter, Search, ExternalLink, Lock, Settings, ScanLine, Loader2, Sparkles } from "lucide-react";
 import { format } from "date-fns";
 import { useTierAccess } from "@/components/FeatureGate";
 import { Link } from "react-router-dom";
@@ -100,6 +100,7 @@ export default function DODDChangesPage() {
   const [impactFilter, setImpactFilter] = useState<string>("all");
   const [selectedChange, setSelectedChange] = useState<DODDChange | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
+  const [isParsing, setIsParsing] = useState(false);
   
   const queryClient = useQueryClient();
   const hasFullAccess = useTierAccess("agency");
@@ -144,6 +145,41 @@ export default function DODDChangesPage() {
       toast.error("Sync failed: " + (error.message || "Unknown error"));
     } finally {
       setIsSyncing(false);
+    }
+  };
+
+  const handleParseContent = async () => {
+    if (!hasLiveSync) {
+      toast.error("AI parsing requires Professional plan or higher");
+      return;
+    }
+    
+    setIsParsing(true);
+    toast.info("Analyzing scraped content with AI...", { duration: 5000 });
+    
+    try {
+      const { data, error } = await supabase.functions.invoke("parse-dodd-content");
+      
+      if (error) throw error;
+      
+      if (data?.inserted > 0) {
+        toast.success(`✓ Created ${data.inserted} new regulatory change entries`, {
+          description: `Analyzed ${data.extracted} potential changes`
+        });
+      } else if (data?.extracted > 0) {
+        toast.info("No new unique changes found", {
+          description: `${data.extracted} changes already exist in the database`
+        });
+      } else {
+        toast.info("No regulatory changes detected in current content");
+      }
+      
+      queryClient.invalidateQueries({ queryKey: ["dodd-changes"] });
+    } catch (error: any) {
+      console.error("Parse error:", error);
+      toast.error("Parsing failed: " + (error.message || "Unknown error"));
+    } finally {
+      setIsParsing(false);
     }
   };
 
@@ -235,6 +271,26 @@ export default function DODDChangesPage() {
               </TooltipTrigger>
             <TooltipContent>
                 {hasLiveSync ? "Scan DODD Changes" : "Upgrade to scan (Pro+)"}
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-7 w-7"
+                  onClick={handleParseContent}
+                  disabled={isParsing || !hasLiveSync}
+                >
+                  {isParsing ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Sparkles className="h-3.5 w-3.5" />
+                  )}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                {hasLiveSync ? "AI Parse Content" : "Upgrade to parse (Pro+)"}
               </TooltipContent>
             </Tooltip>
             <Badge variant="outline" className="gap-1 sm:gap-1.5 text-[10px] sm:text-xs h-6 sm:h-7 px-1.5 sm:px-2">
