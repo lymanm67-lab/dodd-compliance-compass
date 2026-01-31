@@ -682,3 +682,346 @@ export const HR_QUICK_REFERENCE = [
     ]
   }
 ];
+
+// Termination Letter Templates
+export interface TerminationLetter {
+  id: string;
+  type: "attendance" | "performance" | "behavior" | "rif";
+  title: string;
+  category: string;
+  description: string;
+  letterTemplate: string;
+  keyElements: string[];
+  warnings: string[];
+}
+
+export const TERMINATION_LETTER_TEMPLATES: TerminationLetter[] = [
+  {
+    id: "term-attendance",
+    type: "attendance",
+    title: "Termination for Attendance Issues",
+    category: "Policy Violation",
+    description: "Use when an employee has exceeded absence limits or has a pattern of unexcused absences despite prior warnings.",
+    letterTemplate: `[AGENCY LETTERHEAD]
+
+[Date]
+
+CONFIDENTIAL - HAND DELIVERED
+
+[Employee Name]
+[Employee Address]
+[City, State ZIP]
+
+RE: Notice of Employment Termination - Attendance Policy Violation
+
+Dear [Employee Name]:
+
+This letter serves as official notice that your employment with [Agency Name] is terminated effective [Date], due to excessive absenteeism in violation of agency attendance policy.
+
+As documented in your personnel file:
+• On [Date], you received a verbal warning regarding attendance concerns
+• On [Date], you received a written warning after [X] unexcused absences
+• On [Date], you received a final written warning specifying that further attendance issues would result in termination
+• Since your final warning, you have accumulated [X] additional unexcused absences on [dates]
+
+Despite multiple opportunities to correct this pattern, your attendance has not improved to meet the requirements of your position. Consistent attendance is essential to providing quality services to the individuals we serve and to support your coworkers who depend on reliable staffing.
+
+Effective immediately:
+• Your final paycheck, including payment for [X] hours of accrued PTO, will be [mailed to your address / available for pickup]
+• Your health insurance coverage will end on [Date]. You will receive COBRA continuation information under separate cover
+• Please return all agency property including [keys, badge, uniform, etc.] to [Name/Location]
+
+You may be eligible for unemployment benefits. We will respond promptly to any verification requests from the Ohio Department of Job and Family Services.
+
+If you have questions regarding your final pay or benefits, please contact [HR Contact] at [phone/email].
+
+We wish you success in your future endeavors.
+
+Sincerely,
+
+[Supervisor/HR Name]
+[Title]
+[Agency Name]
+
+cc: Personnel File
+Enclosure: Final Pay Information, COBRA Notice`,
+    keyElements: [
+      "Reference specific policy violated",
+      "Document progressive discipline history with dates",
+      "State specific attendance violations since last warning",
+      "Include final pay and benefits information",
+      "List property to be returned",
+      "Mention COBRA and unemployment eligibility"
+    ],
+    warnings: [
+      "Ensure all prior warnings are documented in personnel file",
+      "Verify FMLA/ADA leave was not improperly counted as absences",
+      "Check if absences were related to protected leave",
+      "Have witness present when delivering letter"
+    ]
+  },
+  {
+    id: "term-performance",
+    type: "performance",
+    title: "Termination for Performance Issues",
+    category: "Performance",
+    description: "Use when an employee has failed to meet job requirements despite coaching, training, and a Performance Improvement Plan.",
+    letterTemplate: `[AGENCY LETTERHEAD]
+
+[Date]
+
+CONFIDENTIAL - HAND DELIVERED
+
+[Employee Name]
+[Employee Address]
+[City, State ZIP]
+
+RE: Notice of Employment Termination - Failure to Meet Performance Standards
+
+Dear [Employee Name]:
+
+This letter serves as official notice that your employment with [Agency Name] is terminated effective [Date], due to failure to meet the performance requirements of your [Job Title] position despite documented improvement efforts.
+
+Performance History:
+• On [Date], your supervisor discussed performance concerns regarding [specific issues]
+• On [Date], you received a written performance warning outlining required improvements
+• On [Date], you were placed on a 60-day Performance Improvement Plan (PIP) with specific, measurable goals including:
+  - [Goal 1]
+  - [Goal 2]
+  - [Goal 3]
+• During weekly check-ins, you were provided with coaching, resources, and feedback
+• At the conclusion of your PIP on [Date], the following goals remained unmet:
+  - [Unmet goal with specific examples]
+  - [Unmet goal with specific examples]
+
+We have made significant efforts to support your success, including [additional training, modified duties, extended timelines, etc.]. Despite these interventions, your performance has not reached the level required to fulfill your job responsibilities and maintain the quality of care our individuals deserve.
+
+This decision was not made lightly. However, the individuals we serve depend on consistent, quality support, and we must ensure our staffing meets those needs.
+
+Final Employment Information:
+• Your last day of employment is [Date]
+• Your final paycheck will include [X] hours of accrued PTO and will be [mailed/available]
+• Health insurance coverage ends [Date]; COBRA information will be sent separately
+• Please return [agency property] to [location] by [date]
+
+You are encouraged to apply for unemployment benefits. We will respond to verification requests promptly and factually.
+
+For questions about final pay or benefits, contact [HR Contact] at [phone/email].
+
+Sincerely,
+
+[Supervisor Name]
+[Title]
+[Agency Name]
+
+cc: Personnel File
+Enclosures: Final Pay Summary, COBRA Notice, PIP Documentation Summary`,
+    keyElements: [
+      "Document specific performance deficiencies",
+      "Reference PIP goals and outcomes",
+      "Show efforts made to support improvement",
+      "Connect performance to service quality",
+      "Include clear separation logistics",
+      "Maintain professional, non-punitive tone"
+    ],
+    warnings: [
+      "Ensure PIP goals were specific, measurable, and achievable",
+      "Verify employee received adequate training and resources",
+      "Check that feedback was documented consistently",
+      "Consider if performance issues relate to a disability requiring accommodation"
+    ]
+  },
+  {
+    id: "term-harassment",
+    type: "behavior",
+    title: "Termination for Sexual Harassment",
+    category: "Serious Misconduct",
+    description: "Use following a thorough investigation that substantiates sexual harassment allegations. Consult legal counsel before delivery.",
+    letterTemplate: `[AGENCY LETTERHEAD]
+
+[Date]
+
+CONFIDENTIAL - HAND DELIVERED
+
+[Employee Name]
+[Employee Address]
+[City, State ZIP]
+
+RE: Notice of Immediate Employment Termination - Policy Violation
+
+Dear [Employee Name]:
+
+This letter serves as official notice that your employment with [Agency Name] is terminated effective immediately, [Date], due to serious violation of agency policy.
+
+Following a thorough investigation into allegations of workplace misconduct, we have determined that your conduct violated [Agency Name]'s Workplace Harassment Policy and Code of Conduct. Specifically, the investigation concluded that you engaged in conduct that created a hostile work environment for [a coworker/coworkers].
+
+The behaviors substantiated through our investigation are inconsistent with our agency's values, policies, and legal obligations to provide a workplace free from harassment. Given the serious nature of these findings, termination is the appropriate response.
+
+This decision is final and not subject to appeal.
+
+Separation Terms:
+• Your employment ends effective immediately as of [Date and Time]
+• Your final paycheck, including any accrued PTO, will be mailed to your address on file
+• Health insurance coverage terminates [Date]. COBRA information will be mailed separately
+• All agency property must be returned immediately, including [badge, keys, equipment]
+• You are not to contact any current employees regarding this matter or your employment
+
+A representative will escort you to collect personal belongings from your workspace. 
+
+Questions regarding final pay may be directed to [HR Contact] at [phone]. We will provide only dates of employment and job title in response to reference requests.
+
+Sincerely,
+
+[HR Director/Executive Director Name]
+[Title]
+[Agency Name]
+
+cc: Personnel File (Investigation Report Maintained Separately)`,
+    keyElements: [
+      "Reference policy violated without detailed allegations in letter",
+      "State investigation was conducted",
+      "Make termination effective immediately",
+      "Restrict contact with employees",
+      "Limit reference information",
+      "Keep investigation details in separate confidential file"
+    ],
+    warnings: [
+      "CONSULT LEGAL COUNSEL before delivery",
+      "Ensure investigation was thorough, documented, and fair",
+      "Have witness present - ideally HR and supervisor",
+      "Be prepared for emotional reaction; have security plan",
+      "Do not provide detailed findings in termination letter",
+      "Protect confidentiality of complainant(s)"
+    ]
+  },
+  {
+    id: "term-client-misconduct",
+    type: "behavior",
+    title: "Termination for Misconduct Toward Individual Served",
+    category: "Serious Misconduct",
+    description: "Use when an employee has been rude, disrespectful, or engaged in verbal/emotional abuse toward an individual served. Immediate termination is often appropriate.",
+    letterTemplate: `[AGENCY LETTERHEAD]
+
+[Date]
+
+CONFIDENTIAL - HAND DELIVERED
+
+[Employee Name]
+[Employee Address]
+[City, State ZIP]
+
+RE: Notice of Immediate Employment Termination - Violation of Individual Rights
+
+Dear [Employee Name]:
+
+This letter serves as official notice that your employment with [Agency Name] is terminated effective immediately, [Date], due to conduct that violated the rights and dignity of an individual we serve.
+
+On [Date], you engaged in behavior toward [Individual's initials or "an individual served"] that was inconsistent with our mission, policies, and the standards required of Direct Support Professionals. Specifically, [brief factual description without excessive detail: "you spoke to the individual in a demeaning and disrespectful manner" or "your conduct caused distress to the individual"].
+
+This conduct violates:
+• [Agency Name] Code of Conduct
+• Individual Rights Policy
+• DODD Standards for Direct Support Professionals
+• Ohio Administrative Code [cite if applicable]
+
+The individuals we serve are entitled to be treated with dignity and respect at all times. Staff who cannot meet this fundamental requirement cannot continue in their roles. Given the nature of this conduct, termination is immediate.
+
+As required, this incident [has been/will be] reported to [DODD, County Board, MUI, as applicable].
+
+Separation Terms:
+• Your employment ends effective immediately
+• Final paycheck including accrued PTO will be mailed to your address on file
+• Health insurance ends [Date]; COBRA information will follow
+• Return all agency property immediately to [location]
+• Do not contact individuals served, their families, or current staff regarding this matter
+
+For questions about final pay, contact [HR Contact] at [phone].
+
+Sincerely,
+
+[Executive Director/HR Director Name]
+[Title]
+[Agency Name]
+
+cc: Personnel File
+cc: [County Board SSA / DODD as applicable - if required by incident type]`,
+    keyElements: [
+      "Reference rights violation without sensationalizing",
+      "Connect to agency mission and individual dignity",
+      "Cite applicable policies and regulations",
+      "Note required reporting (MUI, County Board)",
+      "Prohibit contact with individuals and families",
+      "Make effective immediately"
+    ],
+    warnings: [
+      "File MUI/UI report if required before or concurrent with termination",
+      "Consult with County Board SSA if incident is reportable",
+      "Document the incident thoroughly in separate investigation file",
+      "Consider if conduct rises to level requiring notification to registry",
+      "Ensure individual served has support following incident"
+    ]
+  },
+  {
+    id: "term-rif-budget",
+    type: "rif",
+    title: "Layoff Due to Budget Reduction / Lack of Work",
+    category: "Reduction in Force",
+    description: "Use when eliminating positions due to funding cuts, census decline, contract loss, or organizational restructuring. Not based on employee performance.",
+    letterTemplate: `[AGENCY LETTERHEAD]
+
+[Date]
+
+[Employee Name]
+[Employee Address]
+[City, State ZIP]
+
+RE: Notice of Layoff - Position Elimination
+
+Dear [Employee Name]:
+
+It is with regret that I inform you that your position of [Job Title] is being eliminated effective [Date - typically 2 weeks notice or more], due to [budget reductions / reduction in census / loss of contract / organizational restructuring].
+
+This decision is not a reflection of your performance or conduct. [Agency Name] is facing [brief explanation: "a significant reduction in Medicaid reimbursement rates" or "the closure of our Day Services program due to declining enrollment" or "budget constraints requiring workforce reduction"]. As a result, we must reduce staffing levels to align with our current operational needs.
+
+We understand this news is difficult. Please know that this decision was made only after careful consideration of all alternatives.
+
+Support During Transition:
+• Your final day of work will be [Date]
+• You will receive [2 weeks] pay in lieu of extended notice OR You will continue working through [Date]
+• Your final paycheck will include payment for [X] hours of accrued PTO
+• Health insurance coverage continues through [Date]. COBRA continuation information will be mailed
+• You are encouraged to file for unemployment benefits; we will respond promptly to verify your employment
+• We are happy to provide a positive reference for future employment opportunities
+
+If positions become available in the future that match your qualifications, we encourage you to apply. [Optional: We will retain your application on file for [6 months/1 year] for consideration should openings occur.]
+
+We sincerely appreciate your [X years] of dedicated service to [Agency Name] and the individuals we serve. Your contributions to [specific program/team] have been valued.
+
+Please contact [HR Contact] at [phone/email] with questions about final pay, benefits continuation, or references.
+
+With appreciation,
+
+[Executive Director Name]
+[Title]
+[Agency Name]
+
+cc: Personnel File
+Enclosures: Final Pay Information, COBRA Notice, Reference Contact Information`,
+    keyElements: [
+      "Clearly state this is not performance-related",
+      "Explain business reason briefly and honestly",
+      "Provide adequate notice when possible",
+      "Offer support: references, rehire consideration",
+      "Express genuine appreciation for service",
+      "Maintain employee dignity throughout"
+    ],
+    warnings: [
+      "Ensure layoff decisions don't disproportionately impact protected classes",
+      "Apply consistent criteria for selecting positions to eliminate",
+      "Consider seniority, skills, and business needs objectively",
+      "Check if WARN Act applies (100+ employees, mass layoff)",
+      "Document business justification for position elimination",
+      "Consider offering severance in exchange for release of claims"
+    ]
+  }
+];
