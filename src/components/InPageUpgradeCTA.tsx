@@ -47,7 +47,7 @@ export function InPageUpgradeCTA({
   const config = tierConfig[requiredTier];
 
   // Check if user has access
-  const tierOrder = ["free", "growth", "professional", "agency"];
+  const tierOrder = ["free", "starter", "growth", "professional", "agency", "enterprise"];
   const userTierIndex = tierOrder.indexOf(tier || "free");
   const requiredTierIndex = tierOrder.indexOf(requiredTier);
   
