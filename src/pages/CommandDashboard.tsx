@@ -341,14 +341,15 @@ export default function CommandDashboard() {
                 </h1>
                 <RestartTooltipsButton pageId="dashboard" />
               </div>
-              <div className="flex items-center gap-3 mt-1">
-                <p className="text-muted-foreground">
-                  {format(new Date(), "EEEE, MMMM d, yyyy")}
+              <div className="flex items-center gap-1.5 sm:gap-3 mt-1 text-xs sm:text-sm">
+                <p className="text-muted-foreground whitespace-nowrap">
+                  {format(new Date(), "EEE, MMM d")}
+                  <span className="hidden sm:inline">, {format(new Date(), "yyyy")}</span>
                 </p>
                 <span className="text-muted-foreground/50">•</span>
-                <div className="flex items-center gap-1.5 text-muted-foreground">
-                  <Clock className="h-4 w-4" />
-                  <span className="font-mono text-sm tabular-nums">
+                <div className="flex items-center gap-1 sm:gap-1.5 text-muted-foreground">
+                  <Clock className="h-3 w-3 sm:h-4 sm:w-4" />
+                  <span className="font-mono tabular-nums">
                     {format(currentTime, "h:mm:ss a")}
                   </span>
                 </div>
