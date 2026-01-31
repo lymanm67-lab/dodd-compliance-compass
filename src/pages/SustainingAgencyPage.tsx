@@ -33,6 +33,7 @@ import { LifecycleGamification } from "@/components/agency-lifecycle/LifecycleGa
 import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingResources";
 import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
 import { CycleScenariosPanel } from "@/components/agency-lifecycle/CycleScenariosPanel";
+import { AssessmentResultsReport } from "@/components/agency-lifecycle/AssessmentResultsReport";
 import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
@@ -505,29 +506,12 @@ export default function SustainingAgencyPage() {
                 ))}
 
                 {Object.keys(assessmentAnswers).length === ASSESSMENT_QUESTIONS.length && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="p-4 bg-muted/50 rounded-lg"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm text-muted-foreground">Your Score</p>
-                        <p className={cn("text-2xl font-bold", getAssessmentGrade(calculateAssessmentScore()).color)}>
-                          {calculateAssessmentScore()}%
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-sm text-muted-foreground">Grade</p>
-                        <p className={cn("text-2xl font-bold", getAssessmentGrade(calculateAssessmentScore()).color)}>
-                          {getAssessmentGrade(calculateAssessmentScore()).grade}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-2 text-sm">
-                      {getAssessmentGrade(calculateAssessmentScore()).label} - Review the checklists below to strengthen your operations.
-                    </p>
-                  </motion.div>
+                  <AssessmentResultsReport
+                    questions={ASSESSMENT_QUESTIONS}
+                    answers={assessmentAnswers}
+                    score={calculateAssessmentScore()}
+                    grade={getAssessmentGrade(calculateAssessmentScore())}
+                  />
                 )}
               </CardContent>
             )}
