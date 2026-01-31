@@ -82,19 +82,19 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="flex h-14 items-center px-4 gap-4">
+      <div className="flex h-12 sm:h-14 items-center px-3 sm:px-4 gap-2 sm:gap-4">
         {/* Hamburger Menu */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="shrink-0">
-              <Menu className="h-5 w-5" />
+            <Button variant="ghost" size="icon" className="shrink-0 h-8 w-8 sm:h-9 sm:w-9">
+              <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
               <span className="sr-only">Toggle menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-[300px] sm:w-[350px] p-0 overflow-y-auto">
-            <SheetHeader className="p-4 border-b border-border">
-              <SheetTitle className="flex items-center gap-2">
-                <img src={fdcLogo} alt="FDC" className="h-8 w-8 object-contain" />
+          <SheetContent side="left" className="w-[280px] sm:w-[350px] p-0 overflow-y-auto">
+            <SheetHeader className="p-3 sm:p-4 border-b border-border">
+              <SheetTitle className="flex items-center gap-2 text-base sm:text-lg">
+                <img src={fdcLogo} alt="FDC" className="h-7 w-7 sm:h-8 sm:w-8 object-contain" />
                 <span className="font-display font-bold">FDC Compass</span>
               </SheetTitle>
             </SheetHeader>
@@ -270,9 +270,9 @@ export function AppHeader() {
         </Sheet>
 
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2">
-          <img src={fdcLogo} alt="FDC" className="h-7 w-7 object-contain" />
-          <span className="font-display font-bold text-foreground hidden sm:inline">
+        <Link to="/" className="flex items-center gap-1.5 sm:gap-2">
+          <img src={fdcLogo} alt="FDC" className="h-6 w-6 sm:h-7 sm:w-7 object-contain" />
+          <span className="font-display font-bold text-sm sm:text-base text-foreground hidden sm:inline">
             FDC Compass
           </span>
         </Link>
