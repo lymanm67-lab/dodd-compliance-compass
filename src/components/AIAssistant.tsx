@@ -353,7 +353,11 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                     )}
                   >
                     {msg.role === "assistant" ? (
-                      <div className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-1 pb-1 border-b border-border/50">
+                          <TextToSpeech text={msg.content} className="h-6 w-6" />
+                          <span className="text-xs text-muted-foreground">Listen</span>
+                        </div>
                         {msg.content.split(/\n\n+/).map((paragraph, pIdx) => (
                           <p key={pIdx} className="leading-relaxed">
                             {paragraph.split('\n').map((line, lIdx, arr) => (
@@ -364,9 +368,6 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                             ))}
                           </p>
                         ))}
-                        <div className="flex justify-end mt-2 pt-2 border-t border-border/50">
-                          <TextToSpeech text={msg.content} className="h-7 w-7" />
-                        </div>
                       </div>
                     ) : (
                       msg.content
