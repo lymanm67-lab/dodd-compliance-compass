@@ -747,30 +747,60 @@ export default function CommandDashboard() {
             <CollapsibleContent>
               <Tabs defaultValue="claims" className="mb-4">
                 <TabsList className="grid w-full grid-cols-6 mb-4">
-                  <TabsTrigger value="claims" className="gap-1">
-                    <Activity className="w-4 h-4" />
-                    <span className="hidden sm:inline">Claims</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="evv" className="gap-1">
-                    <FileCheck className="w-4 h-4" />
-                    <span className="hidden sm:inline">EVV</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="appeals" className="gap-1">
-                    <Gavel className="w-4 h-4" />
-                    <span className="hidden sm:inline">Appeals</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="analysis" className="gap-1">
-                    <Brain className="w-4 h-4" />
-                    <span className="hidden sm:inline">AI Analysis</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="digests" className="gap-1">
-                    <Mail className="w-4 h-4" />
-                    <span className="hidden sm:inline">Digests</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="alerts" className="gap-1">
-                    <BellRing className="w-4 h-4" />
-                    <span className="hidden sm:inline">Alerts</span>
-                  </TabsTrigger>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <TabsTrigger value="claims" className="gap-1">
+                        <Activity className="w-4 h-4" />
+                        <span className="hidden sm:inline">Claims</span>
+                      </TabsTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent><p>Claims Tracker</p></TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <TabsTrigger value="evv" className="gap-1">
+                        <FileCheck className="w-4 h-4" />
+                        <span className="hidden sm:inline">EVV</span>
+                      </TabsTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent><p>EVV Reconciliation</p></TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <TabsTrigger value="appeals" className="gap-1">
+                        <Gavel className="w-4 h-4" />
+                        <span className="hidden sm:inline">Appeals</span>
+                      </TabsTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent><p>Claim Appeals</p></TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <TabsTrigger value="analysis" className="gap-1">
+                        <Brain className="w-4 h-4" />
+                        <span className="hidden sm:inline">AI Analysis</span>
+                      </TabsTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent><p>AI Denial Analysis</p></TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <TabsTrigger value="digests" className="gap-1">
+                        <Mail className="w-4 h-4" />
+                        <span className="hidden sm:inline">Digests</span>
+                      </TabsTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent><p>Billing Digests</p></TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <TabsTrigger value="alerts" className="gap-1">
+                        <BellRing className="w-4 h-4" />
+                        <span className="hidden sm:inline">Alerts</span>
+                      </TabsTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent><p>Push Notifications</p></TooltipContent>
+                  </Tooltip>
                 </TabsList>
                 
                 <TabsContent value="claims">
