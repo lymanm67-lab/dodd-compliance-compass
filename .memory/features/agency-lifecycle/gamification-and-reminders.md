@@ -1,0 +1,22 @@
+# Memory: features/agency-lifecycle/gamification-and-reminders
+Updated: 2026-01-31
+
+## Overview
+The application incentivizes compliance through a point-based gamification system: Daily (10), Weekly (15), Monthly (25), Quarterly (50), and Annual (100) tasks. Users can earn additional points (10-50) by configuring 'Smart Reminders' at 60, 30, 15, 7, and 0-day intervals for critical deadlines. Interactive popovers in the 'Progress & Rewards' section provide task examples and direct navigation to corresponding modules.
+
+## Data Persistence
+Progress is stored in localStorage with the following keys (all whitelisted in cache manager):
+- `sustaining-agency-checklist` - Completed checklist items for Sustaining Agency page
+- `sustaining-agency-assessment` - Operations assessment answers
+- `succession-planning-checklist` - Completed checklist items for Succession Planning page
+- `lifecycle-streak` - Current day streak count
+- `lifecycle-last-activity` - Last activity date for streak tracking
+
+## Points Calculation
+Points are calculated dynamically from `cycleProgress` in the LifecycleGamification component:
+- Points are NOT persisted directly - they're recalculated from completed checklist items
+- Streak bonuses are added: 3-day (+25), 7-day (+75), 14-day (+150), 30-day (+500)
+
+## Recent Fixes (v1.4.3)
+- Added all lifecycle-related localStorage keys to the cache manager whitelist
+- Progress now persists correctly across cache clears, logins, and idle refreshes

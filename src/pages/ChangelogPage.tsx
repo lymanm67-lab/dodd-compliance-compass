@@ -31,6 +31,15 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.4.3",
+    date: "2026-01-31",
+    time: "3:45 PM",
+    changes: [
+      { type: "fix", description: "Fixed Progress & Rewards points not persisting after cache clear" },
+      { type: "improvement", description: "Added sustaining agency, succession planning, and streak data to cache whitelist" },
+    ]
+  },
+  {
     version: "1.4.2",
     date: "2026-01-31",
     time: "3:25 PM",

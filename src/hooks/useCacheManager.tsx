@@ -25,6 +25,12 @@ export async function invalidateAppCache() {
       "gamePlanTaskDetails",
       "gamePlanComplete",
       "fdc_cache_enabled",
+      // Agency lifecycle progress
+      "sustaining-agency-checklist",
+      "sustaining-agency-assessment",
+      "succession-planning-checklist",
+      "lifecycle-streak",
+      "lifecycle-last-activity",
     ];
     const keysToRemove: string[] = [];
 
