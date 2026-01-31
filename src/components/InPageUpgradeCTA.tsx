@@ -109,7 +109,7 @@ export function InPageUpgradeCTA({
           </div>
         </div>
         <Link to="/pricing">
-          <Button variant="secondary" className="gap-2 bg-white text-foreground hover:bg-white/90">
+          <Button className="gap-2 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold">
             Upgrade Now
             <ArrowRight className="h-4 w-4" />
           </Button>
