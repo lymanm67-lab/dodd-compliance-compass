@@ -11,7 +11,8 @@ import {
   FileText,
   Sparkles,
   Lock,
-  UserMinus
+  UserMinus,
+  ClipboardList
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HRTopicCard } from "@/components/hr-hub/HRTopicCard";
 import { HRDecisionTree } from "@/components/hr-hub/HRDecisionTree";
 import { TerminationLetterTemplates } from "@/components/hr-hub/TerminationLetterTemplates";
+import { HRFormsTemplates } from "@/components/hr-hub/HRFormsTemplates";
 import { HR_HUB_TOPICS, HR_QUICK_REFERENCE } from "@/data/hrHubData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
@@ -56,7 +58,7 @@ const TOPIC_CATEGORIES = [
 const PAGE_INTRO_TTS = `Welcome to the HR Hub, your comprehensive resource for human resources best practices in developmental disabilities services. This section covers everything from background checks and recruiting, to workplace investigations and proper documentation. Each topic includes real-world scenarios where you can practice decision-making, plus expert guidance from Dr. Lyman Montgomery's twenty-five years of employee relations experience. Select a category to explore topics, or try an interactive scenario to test your HR knowledge.`;
 
 export default function HRHubPage() {
-  const [activeTab, setActiveTab] = useState<"topics" | "scenarios" | "templates">("topics");
+  const [activeTab, setActiveTab] = useState<"topics" | "scenarios" | "forms" | "templates">("topics");
   const [activeCategory, setActiveCategory] = useState("hiring");
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isLoadingTTS, setIsLoadingTTS] = useState(false);
@@ -192,8 +194,8 @@ export default function HRHubPage() {
         </Card>
 
         {/* Main Content Tabs */}
-        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "topics" | "scenarios" | "templates")}>
-          <TabsList className="grid w-full grid-cols-3 mb-4">
+        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "topics" | "scenarios" | "forms" | "templates")}>
+          <TabsList className="grid w-full grid-cols-4 mb-4">
             <TabsTrigger value="topics" className="gap-2">
               <BookOpen className="w-4 h-4" />
               <span className="hidden sm:inline">Topic Guides</span>
@@ -201,12 +203,17 @@ export default function HRHubPage() {
             </TabsTrigger>
             <TabsTrigger value="scenarios" className="gap-2">
               <PlayCircle className="w-4 h-4" />
-              <span className="hidden sm:inline">Interactive Scenarios</span>
+              <span className="hidden sm:inline">Scenarios</span>
               <span className="sm:hidden">Scenarios</span>
+            </TabsTrigger>
+            <TabsTrigger value="forms" className="gap-2">
+              <ClipboardList className="w-4 h-4" />
+              <span className="hidden sm:inline">Forms & Templates</span>
+              <span className="sm:hidden">Forms</span>
             </TabsTrigger>
             <TabsTrigger value="templates" className="gap-2">
               <UserMinus className="w-4 h-4" />
-              <span className="hidden sm:inline">Termination Letters</span>
+              <span className="hidden sm:inline">Separation Letters</span>
               <span className="sm:hidden">Letters</span>
             </TabsTrigger>
           </TabsList>
@@ -327,6 +334,11 @@ export default function HRHubPage() {
                 );
               })}
             </div>
+          </TabsContent>
+
+          {/* Forms & Templates Tab */}
+          <TabsContent value="forms" className="space-y-4">
+            <HRFormsTemplates />
           </TabsContent>
 
           {/* Termination Letter Templates Tab */}

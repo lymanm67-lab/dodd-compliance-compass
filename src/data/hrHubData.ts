@@ -683,6 +683,1825 @@ export const HR_QUICK_REFERENCE = [
   }
 ];
 
+// HR Forms and Templates
+export interface HRFormTemplate {
+  id: string;
+  category: "hiring" | "performance" | "policy";
+  title: string;
+  description: string;
+  formTemplate: string;
+  instructions: string[];
+  tips: string[];
+}
+
+export const HR_FORM_TEMPLATES: HRFormTemplate[] = [
+  // ===== HIRING & ONBOARDING FORMS =====
+  {
+    id: "form-job-application",
+    category: "hiring",
+    title: "Employment Application Form",
+    description: "Comprehensive application form for DSP and support staff positions, compliant with Ohio employment law.",
+    formTemplate: `[AGENCY NAME]
+EMPLOYMENT APPLICATION
+
+Equal Opportunity Employer - We consider applicants for all positions without regard to race, color, religion, sex, national origin, age, disability, veteran status, or any other legally protected status.
+
+═══════════════════════════════════════════════════════════════════
+SECTION 1: PERSONAL INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Full Legal Name: _________________________________________________
+                 Last                First              Middle
+
+Other Names Used (for background check purposes): _________________
+
+Address: ________________________________________________________
+         Street                    City         State      ZIP
+
+Phone: (Primary) ___________________ (Alternate) _________________
+
+Email Address: __________________________________________________
+
+Are you legally authorized to work in the United States?  □ Yes  □ No
+(If hired, you will be required to provide documentation of work authorization)
+
+Are you at least 18 years of age?  □ Yes  □ No
+
+Position(s) Applied For: ________________________________________
+
+Date Available to Start: ________________________________________
+
+Desired Pay Rate: $____________  □ Hourly  □ Annual
+
+Employment Type Desired:  □ Full-time  □ Part-time  □ Either
+
+Shift Availability (check all that apply):
+□ Day Shift    □ Evening Shift    □ Overnight    □ Weekends    □ Holidays
+
+How did you hear about this position?
+□ Indeed  □ Agency Website  □ Employee Referral  □ Job Fair  □ Other: ______
+
+═══════════════════════════════════════════════════════════════════
+SECTION 2: EDUCATION
+═══════════════════════════════════════════════════════════════════
+
+High School: ____________________________________________________
+            Name                    City/State         □ Diploma  □ GED
+
+College/University: _____________________________________________
+                    Name          City/State    Degree    Major
+
+Vocational/Technical Training: __________________________________
+                               Name          Certificate/License
+
+Current Certifications (check all that apply):
+□ CPR/First Aid (Exp: ______)    □ Medication Administration (Exp: ______)
+□ DODD DSP Certificate           □ CNA (Exp: ______)
+□ Other: ________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 3: EMPLOYMENT HISTORY
+═══════════════════════════════════════════════════════════════════
+(List most recent employer first. Include all employment for past 7 years)
+
+EMPLOYER 1 (Most Recent):
+Company Name: __________________________________________________
+Address: ______________________________________________________
+Phone: ____________________  Supervisor Name: ___________________
+Job Title: ____________________________________________________
+Dates Employed: From ____/____/____ To ____/____/____
+Starting Pay: $_______ Ending Pay: $_______
+Duties: _______________________________________________________
+_____________________________________________________________
+Reason for Leaving: ___________________________________________
+May we contact this employer?  □ Yes  □ No
+
+EMPLOYER 2:
+Company Name: __________________________________________________
+Address: ______________________________________________________
+Phone: ____________________  Supervisor Name: ___________________
+Job Title: ____________________________________________________
+Dates Employed: From ____/____/____ To ____/____/____
+Starting Pay: $_______ Ending Pay: $_______
+Duties: _______________________________________________________
+_____________________________________________________________
+Reason for Leaving: ___________________________________________
+May we contact this employer?  □ Yes  □ No
+
+EMPLOYER 3:
+Company Name: __________________________________________________
+Address: ______________________________________________________
+Phone: ____________________  Supervisor Name: ___________________
+Job Title: ____________________________________________________
+Dates Employed: From ____/____/____ To ____/____/____
+Starting Pay: $_______ Ending Pay: $_______
+Duties: _______________________________________________________
+Reason for Leaving: ___________________________________________
+May we contact this employer?  □ Yes  □ No
+
+═══════════════════════════════════════════════════════════════════
+SECTION 4: PROFESSIONAL REFERENCES
+═══════════════════════════════════════════════════════════════════
+(List three professional references - not relatives)
+
+1. Name: _________________________ Relationship: ________________
+   Phone: ________________________ Email: ______________________
+
+2. Name: _________________________ Relationship: ________________
+   Phone: ________________________ Email: ______________________
+
+3. Name: _________________________ Relationship: ________________
+   Phone: ________________________ Email: ______________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 5: BACKGROUND INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Have you ever been employed by [Agency Name] before?  □ Yes  □ No
+If yes, when? ______________ Position: _________________________
+
+Do you have any relatives currently employed by [Agency Name]?  □ Yes  □ No
+If yes, name and relationship: ________________________________
+
+Have you ever been convicted of a felony?  □ Yes  □ No
+(A conviction will not necessarily disqualify you from employment)
+If yes, please explain: _______________________________________
+
+Do you have a valid driver's license?  □ Yes  □ No
+License Number: _________________ State: ____ Exp: ____________
+(Required only if driving is part of job duties)
+
+═══════════════════════════════════════════════════════════════════
+SECTION 6: APPLICANT CERTIFICATION
+═══════════════════════════════════════════════════════════════════
+
+I certify that the information provided in this application is true and complete to the best of my knowledge. I understand that falsification, misrepresentation, or omission of information may result in disqualification from consideration or termination of employment.
+
+I authorize [Agency Name] to verify all information provided and to contact the employers and references listed. I release all parties from liability for providing information.
+
+I understand that employment with [Agency Name] is at-will and may be terminated by either party at any time with or without cause or notice.
+
+I understand that this application does not constitute an offer of employment and that if hired, I will be required to complete BCI/FBI background checks, drug screening, and other pre-employment requirements.
+
+Signature: ______________________________ Date: ________________
+
+Print Name: _____________________________`,
+    instructions: [
+      "Provide this form to all applicants at the start of the hiring process",
+      "Ensure applicants complete all sections - follow up on incomplete applications",
+      "Review for any obvious disqualifiers before scheduling interviews",
+      "Retain applications for 2 years per EEOC guidelines",
+      "Store applications in secure location - they contain sensitive information"
+    ],
+    tips: [
+      "Use the same application for all positions to ensure consistency",
+      "Don't ask about age, marital status, children, or health conditions",
+      "The felony question should not appear on initial application in 'ban the box' jurisdictions",
+      "Include your EEO statement prominently"
+    ]
+  },
+  {
+    id: "form-interview-evaluation",
+    category: "hiring",
+    title: "Interview Evaluation Scorecard",
+    description: "Structured evaluation form for consistent, fair candidate assessment aligned with job requirements.",
+    formTemplate: `[AGENCY NAME]
+INTERVIEW EVALUATION SCORECARD
+
+═══════════════════════════════════════════════════════════════════
+CANDIDATE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Candidate Name: ________________________________________________
+Position Applied For: __________________________________________
+Interview Date: ______________________ Time: ____________________
+Interviewer(s): ________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+RATING SCALE
+═══════════════════════════════════════════════════════════════════
+
+1 = Does Not Meet Requirements - No evidence of competency
+2 = Partially Meets Requirements - Some evidence, significant gaps
+3 = Meets Requirements - Solid evidence of competency
+4 = Exceeds Requirements - Strong evidence with concrete examples
+5 = Exceptional - Outstanding evidence, would elevate team
+
+═══════════════════════════════════════════════════════════════════
+COMPETENCY ASSESSMENT
+═══════════════════════════════════════════════════════════════════
+
+PERSON-CENTERED APPROACH                                    SCORE: [ ]
+Question: "Tell me about a time you had to adapt your approach to meet 
+someone's individual needs or preferences."
+Notes: _________________________________________________________
+_______________________________________________________________
+
+BEHAVIORAL SUPPORT                                          SCORE: [ ]
+Question: "Describe a specific situation where you de-escalated a 
+challenging behavior. What did you do and what was the outcome?"
+Notes: _________________________________________________________
+_______________________________________________________________
+
+COMMUNICATION SKILLS                                        SCORE: [ ]
+Question: "Give an example of how you've communicated effectively with 
+someone who communicates differently than you do."
+Notes: _________________________________________________________
+_______________________________________________________________
+
+RELIABILITY & DEPENDABILITY                                 SCORE: [ ]
+Question: "Tell me about your attendance history. How do you handle it 
+when you have a conflict with your work schedule?"
+Notes: _________________________________________________________
+_______________________________________________________________
+
+TEAMWORK                                                    SCORE: [ ]
+Question: "Describe a time you had to work closely with someone you 
+didn't agree with. How did you handle it?"
+Notes: _________________________________________________________
+_______________________________________________________________
+
+ETHICS & BOUNDARIES                                         SCORE: [ ]
+Question: "What would you do if you witnessed a coworker doing something 
+that made you uncomfortable with how they treated an individual?"
+Notes: _________________________________________________________
+_______________________________________________________________
+
+PROBLEM SOLVING                                             SCORE: [ ]
+Question: "Tell me about a time when something didn't go as planned 
+during your shift. How did you handle it?"
+Notes: _________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+ADDITIONAL OBSERVATIONS
+═══════════════════════════════════════════════════════════════════
+
+Professionalism/Presentation: __________________________________
+_______________________________________________________________
+
+Questions Candidate Asked (quality/thoughtfulness): _____________
+_______________________________________________________________
+
+Red Flags or Concerns: ________________________________________
+_______________________________________________________________
+
+Strengths: ____________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SCORING SUMMARY
+═══════════════════════════════════════════════════════════════════
+
+Person-Centered Approach:    [ ] / 5
+Behavioral Support:          [ ] / 5
+Communication Skills:        [ ] / 5
+Reliability & Dependability: [ ] / 5
+Teamwork:                    [ ] / 5
+Ethics & Boundaries:         [ ] / 5
+Problem Solving:             [ ] / 5
+─────────────────────────────────
+TOTAL SCORE:                 [ ] / 35
+
+═══════════════════════════════════════════════════════════════════
+RECOMMENDATION
+═══════════════════════════════════════════════════════════════════
+
+□ STRONGLY RECOMMEND - Hire immediately if background clears
+□ RECOMMEND - Good candidate, proceed to next steps
+□ RECOMMEND WITH RESERVATIONS - May hire if stronger candidates unavailable
+□ DO NOT RECOMMEND - Does not meet requirements
+
+Justification for Recommendation:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+Interviewer Signature: _________________________ Date: __________
+
+Second Interviewer (if applicable): _____________ Date: __________`,
+    instructions: [
+      "Use the same questions and scorecard for all candidates for the same position",
+      "Complete scoring immediately after each interview while details are fresh",
+      "Score each competency independently - don't let one area influence others",
+      "Use behavioral questions (past behavior predicts future behavior)",
+      "Have at least two interviewers when possible to reduce bias"
+    ],
+    tips: [
+      "Minimum recommended score: 21/35 (average of 3 per category)",
+      "Red flags to watch: vague answers, blaming others, inability to give specific examples",
+      "The candidate's questions reveal their priorities and preparation",
+      "Don't let 'halo effect' from one strong answer inflate other scores"
+    ]
+  },
+  {
+    id: "form-new-hire-checklist",
+    category: "hiring",
+    title: "New Employee Onboarding Checklist",
+    description: "Comprehensive checklist ensuring all pre-employment requirements and first-week activities are completed.",
+    formTemplate: `[AGENCY NAME]
+NEW EMPLOYEE ONBOARDING CHECKLIST
+
+═══════════════════════════════════════════════════════════════════
+EMPLOYEE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Employee Name: _________________________________________________
+Position: ____________________ Department: ______________________
+Start Date: ___________________ Supervisor: _____________________
+HR Representative: _____________________________________________
+
+═══════════════════════════════════════════════════════════════════
+PRE-EMPLOYMENT REQUIREMENTS (Complete Before Start Date)
+═══════════════════════════════════════════════════════════════════
+
+□ Conditional offer letter signed                    Date: ________
+□ BCI fingerprint submission completed              Date: ________
+□ FBI fingerprint submission completed              Date: ________
+□ Background check results received - CLEARED       Date: ________
+□ ARCS Registry check completed - CLEARED          Date: ________
+□ Rapback enrollment initiated                     Date: ________
+□ Drug screen completed - PASSED                   Date: ________
+□ Professional references verified (minimum 2)     Date: ________
+□ Education/certifications verified                Date: ________
+□ Driver's license/insurance verified (if applicable) Date: ______
+
+═══════════════════════════════════════════════════════════════════
+DAY ONE PAPERWORK
+═══════════════════════════════════════════════════════════════════
+
+□ I-9 Employment Eligibility Verification          Date: ________
+  - Section 1 completed by employee
+  - Section 2 completed by employer (within 3 business days)
+  - Acceptable documents reviewed and copied
+
+□ W-4 Federal Tax Withholding                      Date: ________
+□ Ohio IT-4 State Tax Withholding                  Date: ________
+□ Direct Deposit Authorization                     Date: ________
+□ Emergency Contact Form                           Date: ________
+□ Employee Handbook Acknowledgment                 Date: ________
+□ Confidentiality Agreement                        Date: ________
+□ Code of Conduct Acknowledgment                   Date: ________
+□ Technology/Social Media Policy Acknowledgment    Date: ________
+□ Drug-Free Workplace Policy Acknowledgment        Date: ________
+□ Benefits Enrollment Forms (if eligible)          Date: ________
+
+═══════════════════════════════════════════════════════════════════
+FIRST WEEK TRAINING (Must Complete Before Working Alone)
+═══════════════════════════════════════════════════════════════════
+
+REQUIRED DODD TRAINING:
+□ First Aid/CPR (if not current)                   Date: ________
+□ Rights of Individuals Served                     Date: ________
+□ Abuse, Neglect, Exploitation Recognition & Reporting Date: _____
+□ MUI Reporting Requirements                       Date: ________
+□ Person-Centered Thinking Overview                Date: ________
+□ Medication Administration (if applicable)        Date: ________
+□ Individual-Specific Training for assigned individuals Date: _____
+
+AGENCY ORIENTATION:
+□ Mission, Vision, Values Overview                 Date: ________
+□ Organizational Structure & Key Contacts          Date: ________
+□ Timekeeping System & Payroll Procedures          Date: ________
+□ Documentation Requirements & EVV                 Date: ________
+□ Emergency Procedures & Safety Protocols          Date: ________
+□ HIPAA & Confidentiality Training                 Date: ________
+□ Workplace Harassment Prevention                  Date: ________
+□ Tour of Facility/Program Locations               Date: ________
+
+═══════════════════════════════════════════════════════════════════
+EQUIPMENT & ACCESS
+═══════════════════════════════════════════════════════════════════
+
+□ Photo ID/Badge issued                            ID#: __________
+□ Keys issued (list): _____________________________
+□ Email account created                            Date: ________
+□ Time clock/EVV system access                     Date: ________
+□ Electronic health record access                  Date: ________
+□ Agency cell phone (if applicable)                #: ____________
+□ Uniform/name badge provided                      Date: ________
+
+═══════════════════════════════════════════════════════════════════
+30/60/90 DAY CHECK-INS
+═══════════════════════════════════════════════════════════════════
+
+30-DAY CHECK-IN:                                   Date: ________
+□ All required training completed?
+□ Performance concerns identified?
+□ Employee questions/concerns addressed?
+Supervisor Notes: ______________________________________________
+_______________________________________________________________
+
+60-DAY CHECK-IN:                                   Date: ________
+□ Working independently as expected?
+□ Documentation quality acceptable?
+□ Attendance/reliability satisfactory?
+Supervisor Notes: ______________________________________________
+_______________________________________________________________
+
+90-DAY REVIEW (End of Probation):                  Date: ________
+□ Performance meets expectations?
+□ RECOMMENDATION: □ Continue Employment  □ Extend Probation  □ Terminate
+Supervisor Notes: ______________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SIGNATURES
+═══════════════════════════════════════════════════════════════════
+
+I confirm that all items checked above have been completed.
+
+Employee Signature: __________________________ Date: _____________
+
+Supervisor Signature: ________________________ Date: _____________
+
+HR Signature: _______________________________ Date: _____________`,
+    instructions: [
+      "Begin checklist as soon as job offer is accepted",
+      "Do NOT allow unsupervised contact with individuals until all background checks clear",
+      "I-9 must be completed on first day of work - Section 2 within 3 business days",
+      "Schedule 30/60/90 day check-ins in advance",
+      "Retain completed checklist in personnel file"
+    ],
+    tips: [
+      "Use non-contact orientation activities while waiting for background clearance",
+      "Have a backup plan if background results are delayed",
+      "Document any training exemptions (e.g., current certifications from prior employer)",
+      "First impressions matter - make Day 1 welcoming and organized"
+    ]
+  },
+  {
+    id: "form-reference-check",
+    category: "hiring",
+    title: "Reference Check Form",
+    description: "Structured reference check questions for verifying candidate qualifications and work history.",
+    formTemplate: `[AGENCY NAME]
+PROFESSIONAL REFERENCE CHECK FORM
+
+═══════════════════════════════════════════════════════════════════
+CANDIDATE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Candidate Name: ________________________________________________
+Position Applied For: __________________________________________
+Reference Check Conducted By: __________________________________
+Date: _________________ Time: ____________
+
+═══════════════════════════════════════════════════════════════════
+REFERENCE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Reference Name: ________________________________________________
+Title/Position: ________________________________________________
+Organization: _________________________________________________
+Phone: _________________________ Email: ________________________
+Relationship to Candidate: ____________________________________
+How long have you known the candidate? _________________________
+
+═══════════════════════════════════════════════════════════════════
+VERIFICATION QUESTIONS
+═══════════════════════════════════════════════════════════════════
+
+1. Can you confirm the candidate worked at [Organization] from 
+   [dates] in the position of [title]?
+   □ Yes, confirmed  □ No, dates differ: ________________________
+   □ Unable to verify
+
+2. What were the candidate's primary responsibilities?
+   _______________________________________________________________
+   _______________________________________________________________
+
+3. How would you describe the quality of their work?
+   □ Excellent  □ Good  □ Satisfactory  □ Below expectations
+   Comments: ____________________________________________________
+
+4. How would you describe their reliability and attendance?
+   □ Excellent  □ Good  □ Satisfactory  □ Below expectations
+   Comments: ____________________________________________________
+
+5. How did they handle stressful situations or challenging behaviors?
+   _______________________________________________________________
+   _______________________________________________________________
+
+6. How did they interact with the individuals/clients they served?
+   _______________________________________________________________
+   _______________________________________________________________
+
+7. How did they work as part of a team?
+   _______________________________________________________________
+   _______________________________________________________________
+
+8. What would you say are their greatest strengths?
+   _______________________________________________________________
+   _______________________________________________________________
+
+9. What areas could they improve in?
+   _______________________________________________________________
+   _______________________________________________________________
+
+10. What was their reason for leaving?
+    □ Voluntary resignation  □ End of assignment  □ Terminated
+    □ Laid off  □ Other: _______________________________________
+
+11. Would you rehire this person?
+    □ Yes, without hesitation  □ Yes, with reservations  
+    □ No  □ Not eligible per policy
+    If no or with reservations, please explain: _________________
+    _______________________________________________________________
+
+12. Is there anything else you think we should know about this 
+    candidate's suitability for a position supporting individuals 
+    with developmental disabilities?
+    _______________________________________________________________
+    _______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+OVERALL ASSESSMENT
+═══════════════════════════════════════════════════════════════════
+
+Reference Check Result:
+□ Positive - Proceed with hiring process
+□ Mixed - Discuss with hiring manager before proceeding
+□ Negative - Do not proceed with hire
+□ Unable to complete - Reference declined to provide information
+
+Notes/Concerns: ________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+Signature: ____________________________ Date: __________________`,
+    instructions: [
+      "Complete at least 2 professional references before extending final offer",
+      "Call references directly - don't just accept written letters",
+      "Ask the same questions of all references for fair comparison",
+      "Document if reference declines to answer specific questions",
+      "Note any hesitations or tone changes during conversation"
+    ],
+    tips: [
+      "'Would you rehire?' is often the most revealing question",
+      "Ask follow-up questions when answers are vague",
+      "Pay attention to what's NOT said as much as what is",
+      "If you can't reach listed references, ask candidate for alternatives",
+      "Personal references (friends, family) are less valuable than professional ones"
+    ]
+  },
+
+  // ===== PERFORMANCE MANAGEMENT FORMS =====
+  {
+    id: "form-performance-review",
+    category: "performance",
+    title: "Annual Performance Evaluation",
+    description: "Comprehensive annual review form covering job performance, competencies, and professional development.",
+    formTemplate: `[AGENCY NAME]
+ANNUAL PERFORMANCE EVALUATION
+
+═══════════════════════════════════════════════════════════════════
+EMPLOYEE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Employee Name: _________________________________________________
+Job Title: _____________________________________________________
+Department/Program: ____________________________________________
+Supervisor: ____________________________________________________
+Review Period: From _________________ To _______________________
+Date of Review: ________________________________________________
+□ Annual Review  □ Probationary Review  □ Other: _______________
+
+═══════════════════════════════════════════════════════════════════
+RATING SCALE
+═══════════════════════════════════════════════════════════════════
+
+5 = EXCEPTIONAL - Consistently exceeds expectations; role model for others
+4 = EXCEEDS EXPECTATIONS - Frequently exceeds requirements
+3 = MEETS EXPECTATIONS - Consistently meets job requirements
+2 = NEEDS IMPROVEMENT - Occasionally falls short of requirements
+1 = UNSATISFACTORY - Consistently fails to meet requirements
+
+═══════════════════════════════════════════════════════════════════
+SECTION 1: JOB PERFORMANCE COMPETENCIES
+═══════════════════════════════════════════════════════════════════
+
+QUALITY OF WORK                                             [ ]/5
+Accuracy, thoroughness, and attention to detail
+Comments: ______________________________________________________
+_______________________________________________________________
+
+PRODUCTIVITY                                                [ ]/5
+Volume of work completed; efficient use of time
+Comments: ______________________________________________________
+_______________________________________________________________
+
+JOB KNOWLEDGE                                              [ ]/5
+Understanding of job duties, procedures, and regulations
+Comments: ______________________________________________________
+_______________________________________________________________
+
+RELIABILITY                                                 [ ]/5
+Attendance, punctuality, and dependability
+Absences this period: ______ Late arrivals: ______
+Comments: ______________________________________________________
+_______________________________________________________________
+
+DOCUMENTATION                                               [ ]/5
+Timeliness, accuracy, and completeness of required documentation
+Comments: ______________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 2: INTERPERSONAL COMPETENCIES
+═══════════════════════════════════════════════════════════════════
+
+PERSON-CENTERED SUPPORT                                     [ ]/5
+Respects individual preferences, promotes choice and dignity
+Comments: ______________________________________________________
+_______________________________________________________________
+
+COMMUNICATION                                               [ ]/5
+Clear verbal/written communication; appropriate with individuals, 
+families, and team members
+Comments: ______________________________________________________
+_______________________________________________________________
+
+TEAMWORK                                                    [ ]/5
+Collaboration with coworkers; supports team goals
+Comments: ______________________________________________________
+_______________________________________________________________
+
+PROFESSIONALISM                                             [ ]/5
+Maintains appropriate boundaries; represents agency positively
+Comments: ______________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 3: COMPLIANCE & SAFETY
+═══════════════════════════════════════════════════════════════════
+
+POLICY COMPLIANCE                                           [ ]/5
+Follows agency policies, procedures, and DODD regulations
+Comments: ______________________________________________________
+_______________________________________________________________
+
+SAFETY PRACTICES                                            [ ]/5
+Maintains safe environment; follows emergency procedures
+Comments: ______________________________________________________
+_______________________________________________________________
+
+TRAINING COMPLIANCE                                         [ ]/5
+Completes required training on time; applies training to work
+Current Training Status: □ All current  □ Overdue: ____________
+Comments: ______________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 4: GOALS REVIEW
+═══════════════════════════════════════════════════════════════════
+
+PREVIOUS PERIOD GOALS:
+Goal 1: ________________________________________________________
+Result: □ Achieved  □ Partially achieved  □ Not achieved
+Comments: ______________________________________________________
+
+Goal 2: ________________________________________________________
+Result: □ Achieved  □ Partially achieved  □ Not achieved
+Comments: ______________________________________________________
+
+Goal 3: ________________________________________________________
+Result: □ Achieved  □ Partially achieved  □ Not achieved
+Comments: ______________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 5: GOALS FOR NEXT PERIOD
+═══════════════════════════════════════════════════════════════════
+
+Goal 1: ________________________________________________________
+Measurement: ___________________________________________________
+Target Date: ___________________________________________________
+
+Goal 2: ________________________________________________________
+Measurement: ___________________________________________________
+Target Date: ___________________________________________________
+
+Goal 3: ________________________________________________________
+Measurement: ___________________________________________________
+Target Date: ___________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 6: PROFESSIONAL DEVELOPMENT
+═══════════════════════════════════════════════════════════════════
+
+Strengths to Leverage: _________________________________________
+_______________________________________________________________
+
+Areas for Development: _________________________________________
+_______________________________________________________________
+
+Training/Development Needs: ____________________________________
+_______________________________________________________________
+
+Career Interests: ______________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 7: OVERALL RATING & SUMMARY
+═══════════════════════════════════════════════════════════════════
+
+                                           TOTAL SCORE: [ ]/65
+
+OVERALL PERFORMANCE RATING:
+□ Exceptional (58-65)    □ Exceeds Expectations (49-57)
+□ Meets Expectations (39-48)    □ Needs Improvement (26-38)
+□ Unsatisfactory (13-25)
+
+SUPERVISOR SUMMARY:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+EMPLOYEE COMMENTS (optional):
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SIGNATURES
+═══════════════════════════════════════════════════════════════════
+
+My signature indicates this evaluation has been discussed with me. 
+It does not necessarily indicate agreement with the evaluation.
+
+Employee Signature: _________________________ Date: _____________
+
+Supervisor Signature: ________________________ Date: _____________
+
+Manager/Director Review: _____________________ Date: _____________
+
+Next Review Date: ______________________________________________`,
+    instructions: [
+      "Complete annually on or near employee's anniversary date",
+      "Gather input throughout the year - don't rely only on recent memory",
+      "Schedule 30-60 minutes for the review conversation",
+      "Give employee a copy of the blank form a week in advance for self-assessment",
+      "Focus on specific examples, not generalizations"
+    ],
+    tips: [
+      "No surprises - major issues should have been addressed throughout the year",
+      "Balance constructive feedback with recognition of strengths",
+      "Make goals SMART: Specific, Measurable, Achievable, Relevant, Time-bound",
+      "Document the conversation even if the employee refuses to sign",
+      "Link performance to compensation decisions if applicable"
+    ]
+  },
+  {
+    id: "form-pip",
+    category: "performance",
+    title: "Performance Improvement Plan (PIP)",
+    description: "Formal improvement plan for employees not meeting job requirements, with clear expectations and timelines.",
+    formTemplate: `[AGENCY NAME]
+PERFORMANCE IMPROVEMENT PLAN (PIP)
+
+═══════════════════════════════════════════════════════════════════
+EMPLOYEE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Employee Name: _________________________________________________
+Job Title: _____________________________________________________
+Department/Program: ____________________________________________
+Supervisor: ____________________________________________________
+Date PIP Issued: _______________________________________________
+PIP Duration: _____________ weeks (typically 30, 60, or 90 days)
+PIP End Date: __________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+PURPOSE OF THIS PLAN
+═══════════════════════════════════════════════════════════════════
+
+This Performance Improvement Plan is designed to address specific 
+performance concerns and provide you with clear expectations, 
+support, and a pathway to successful performance. This is an 
+opportunity for improvement, not a predetermined outcome.
+
+═══════════════════════════════════════════════════════════════════
+SECTION 1: PERFORMANCE CONCERNS
+═══════════════════════════════════════════════════════════════════
+
+The following performance issues have been identified and must 
+be addressed during this improvement period:
+
+CONCERN #1: ____________________________________________________
+Specific examples:
+• Date: _______ Incident: _______________________________________
+• Date: _______ Incident: _______________________________________
+Impact on operations/individuals served: ________________________
+_______________________________________________________________
+
+CONCERN #2: ____________________________________________________
+Specific examples:
+• Date: _______ Incident: _______________________________________
+• Date: _______ Incident: _______________________________________
+Impact on operations/individuals served: ________________________
+_______________________________________________________________
+
+CONCERN #3: ____________________________________________________
+Specific examples:
+• Date: _______ Incident: _______________________________________
+• Date: _______ Incident: _______________________________________
+Impact on operations/individuals served: ________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 2: PERFORMANCE EXPECTATIONS
+═══════════════════════════════════════════════════════════════════
+
+To successfully complete this PIP, you must achieve the following:
+
+EXPECTATION #1:
+Goal: __________________________________________________________
+Measurement: ___________________________________________________
+Target: ________________________________________________________
+
+EXPECTATION #2:
+Goal: __________________________________________________________
+Measurement: ___________________________________________________
+Target: ________________________________________________________
+
+EXPECTATION #3:
+Goal: __________________________________________________________
+Measurement: ___________________________________________________
+Target: ________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 3: SUPPORT PROVIDED
+═══════════════════════════════════════════════════════════════════
+
+The agency will provide the following support to help you succeed:
+
+□ Weekly check-in meetings with supervisor (Schedule: ___________)
+□ Additional training: __________________________________________
+□ Mentorship/coaching from: ____________________________________
+□ Modified duties or schedule: _________________________________
+□ Other support: _______________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 4: PROGRESS CHECK-INS
+═══════════════════════════════════════════════════════════════════
+
+CHECK-IN #1 - Date: ____________
+Progress toward expectations: __________________________________
+_______________________________________________________________
+On track?  □ Yes  □ No - concerns: _____________________________
+Employee Comments: _____________________________________________
+Supervisor Signature: _________________ Employee Initials: _____
+
+CHECK-IN #2 - Date: ____________
+Progress toward expectations: __________________________________
+_______________________________________________________________
+On track?  □ Yes  □ No - concerns: _____________________________
+Employee Comments: _____________________________________________
+Supervisor Signature: _________________ Employee Initials: _____
+
+CHECK-IN #3 - Date: ____________
+Progress toward expectations: __________________________________
+_______________________________________________________________
+On track?  □ Yes  □ No - concerns: _____________________________
+Employee Comments: _____________________________________________
+Supervisor Signature: _________________ Employee Initials: _____
+
+CHECK-IN #4 - Date: ____________ (Final)
+Progress toward expectations: __________________________________
+_______________________________________________________________
+Supervisor Signature: _________________ Employee Initials: _____
+
+═══════════════════════════════════════════════════════════════════
+SECTION 5: CONSEQUENCES
+═══════════════════════════════════════════════════════════════════
+
+□ Successful completion of this PIP will result in continuation of 
+  employment with expectations maintained going forward.
+
+□ Failure to meet the expectations outlined in this PIP, or any 
+  additional performance issues during this period, may result in 
+  further disciplinary action up to and including termination.
+
+═══════════════════════════════════════════════════════════════════
+SECTION 6: PIP OUTCOME
+═══════════════════════════════════════════════════════════════════
+
+Date of Final Review: __________________________________________
+
+□ PIP SUCCESSFULLY COMPLETED
+  Employee has met all expectations. PIP is closed. Continued 
+  satisfactory performance is expected.
+
+□ PIP EXTENDED
+  Additional time needed. New end date: _________________________
+  Reason: ______________________________________________________
+
+□ PIP NOT SUCCESSFULLY COMPLETED
+  Employee has not met required expectations.
+  Action taken: □ Termination  □ Demotion  □ Other: _____________
+
+Final Comments: ________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+ACKNOWLEDGMENT
+═══════════════════════════════════════════════════════════════════
+
+My signature acknowledges that I have received and understand this
+Performance Improvement Plan. I understand the expectations, the 
+support available, and the consequences of not meeting expectations.
+
+Employee Signature: _________________________ Date: _____________
+□ Employee declined to sign. Witness: __________________________
+
+Supervisor Signature: ________________________ Date: _____________
+
+HR Signature: ________________________________ Date: _____________`,
+    instructions: [
+      "PIPs should only be issued after informal coaching has been attempted",
+      "Be specific about performance gaps - vague PIPs are indefensible",
+      "Set realistic, achievable expectations with clear measurements",
+      "Hold regular check-ins - don't wait until the end to evaluate",
+      "Document all check-ins and any new performance issues"
+    ],
+    tips: [
+      "Typical PIP duration: 30 days for behavioral issues, 60-90 days for skill development",
+      "Focus on 2-3 key issues maximum - too many goals set employees up to fail",
+      "The goal is improvement, not documentation for termination",
+      "Provide genuine support - training, coaching, resources",
+      "Consult HR before issuing PIP to ensure consistency"
+    ]
+  },
+  {
+    id: "form-written-warning",
+    category: "performance",
+    title: "Written Warning Notice",
+    description: "Formal documentation of policy violation or performance issue with expectations for improvement.",
+    formTemplate: `[AGENCY NAME]
+WRITTEN WARNING NOTICE
+
+═══════════════════════════════════════════════════════════════════
+EMPLOYEE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Employee Name: _________________________________________________
+Job Title: _____________________________________________________
+Department/Program: ____________________________________________
+Supervisor: ____________________________________________________
+Date of Warning: _______________________________________________
+Type: □ First Written Warning  □ Final Written Warning
+
+═══════════════════════════════════════════════════════════════════
+REASON FOR WARNING
+═══════════════════════════════════════════════════════════════════
+
+Category of Concern:
+□ Attendance/Punctuality     □ Job Performance
+□ Policy Violation           □ Conduct/Behavior
+□ Safety Violation           □ Documentation
+□ Other: ______________________________________________________
+
+SPECIFIC INCIDENT(S):
+Date: ________________
+Description: ___________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+Additional incidents (if applicable):
+Date: ________________
+Description: ___________________________________________________
+_______________________________________________________________
+
+Policy/Procedure Violated: _____________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+PRIOR DISCUSSIONS/WARNINGS
+═══════════════════════════════════════════════════════════════════
+
+□ Verbal coaching on _________________ regarding ________________
+□ Written warning on _________________ regarding ________________
+□ Other prior action: __________________________________________
+
+═══════════════════════════════════════════════════════════════════
+EMPLOYEE'S EXPLANATION
+═══════════════════════════════════════════════════════════════════
+
+Employee was given opportunity to respond. Employee stated:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+□ Employee declined to provide explanation
+
+═══════════════════════════════════════════════════════════════════
+EXPECTATIONS FOR IMPROVEMENT
+═══════════════════════════════════════════════════════════════════
+
+The following improvement is required:
+1. ____________________________________________________________
+2. ____________________________________________________________
+3. ____________________________________________________________
+
+Timeframe for improvement: _____________________________________
+
+═══════════════════════════════════════════════════════════════════
+CONSEQUENCES
+═══════════════════════════════════════════════════════════════════
+
+Failure to meet the above expectations, or further violations of 
+agency policy, may result in additional disciplinary action up to 
+and including termination of employment.
+
+□ This is a FINAL WARNING. Any further issues of this nature 
+  will result in termination.
+
+═══════════════════════════════════════════════════════════════════
+ACKNOWLEDGMENT
+═══════════════════════════════════════════════════════════════════
+
+My signature acknowledges receipt of this warning and that it has 
+been discussed with me. My signature does not necessarily indicate 
+agreement with the contents of this warning.
+
+Employee Signature: _________________________ Date: _____________
+□ Employee refused to sign. Witness: ___________________________
+
+Supervisor Signature: ________________________ Date: _____________
+
+cc: Personnel File
+    Human Resources`,
+    instructions: [
+      "Conduct a pre-disciplinary meeting before issuing the warning",
+      "Be specific about the behavior or incident - include dates and facts",
+      "Document the employee's explanation, even if you disagree",
+      "Clearly state expectations for improvement",
+      "Have a witness present when delivering the warning"
+    ],
+    tips: [
+      "Focus on behavior, not personality or attitude",
+      "Avoid words like 'always' and 'never' - use specific examples",
+      "If employee refuses to sign, document the refusal with a witness",
+      "Keep a copy in the personnel file and give one to the employee",
+      "Follow up to acknowledge improvement or address continued issues"
+    ]
+  },
+  {
+    id: "form-coaching-log",
+    category: "performance",
+    title: "Coaching & Feedback Log",
+    description: "Documentation template for informal coaching conversations and positive feedback.",
+    formTemplate: `[AGENCY NAME]
+COACHING & FEEDBACK LOG
+
+═══════════════════════════════════════════════════════════════════
+EMPLOYEE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Employee Name: _________________________________________________
+Job Title: _____________________________________________________
+Supervisor: ____________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+COACHING CONVERSATION RECORD
+═══════════════════════════════════════════════════════════════════
+
+Date: _________________________ Time: ___________________________
+Location: ______________________________________________________
+
+Type of Feedback:
+□ Positive Recognition          □ Developmental Coaching
+□ Performance Concern          □ Goal Check-In
+□ Training Follow-Up           □ Other: _________________________
+
+───────────────────────────────────────────────────────────────────
+TOPIC DISCUSSED:
+_______________________________________________________________
+_______________________________________________________________
+
+SPECIFIC EXAMPLES/OBSERVATIONS:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+EMPLOYEE'S RESPONSE:
+_______________________________________________________________
+_______________________________________________________________
+
+ACTION ITEMS/NEXT STEPS:
+□ ____________________________________________________________
+□ ____________________________________________________________
+□ ____________________________________________________________
+
+FOLLOW-UP DATE (if applicable): ________________________________
+
+───────────────────────────────────────────────────────────────────
+Supervisor Signature: _________________________ Date: ____________
+
+═══════════════════════════════════════════════════════════════════
+
+Date: _________________________ Time: ___________________________
+Location: ______________________________________________________
+
+Type of Feedback:
+□ Positive Recognition          □ Developmental Coaching
+□ Performance Concern          □ Goal Check-In
+□ Training Follow-Up           □ Other: _________________________
+
+───────────────────────────────────────────────────────────────────
+TOPIC DISCUSSED:
+_______________________________________________________________
+_______________________________________________________________
+
+SPECIFIC EXAMPLES/OBSERVATIONS:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+EMPLOYEE'S RESPONSE:
+_______________________________________________________________
+_______________________________________________________________
+
+ACTION ITEMS/NEXT STEPS:
+□ ____________________________________________________________
+□ ____________________________________________________________
+□ ____________________________________________________________
+
+FOLLOW-UP DATE (if applicable): ________________________________
+
+───────────────────────────────────────────────────────────────────
+Supervisor Signature: _________________________ Date: ____________
+
+═══════════════════════════════════════════════════════════════════
+
+Date: _________________________ Time: ___________________________
+Location: ______________________________________________________
+
+Type of Feedback:
+□ Positive Recognition          □ Developmental Coaching
+□ Performance Concern          □ Goal Check-In
+□ Training Follow-Up           □ Other: _________________________
+
+───────────────────────────────────────────────────────────────────
+TOPIC DISCUSSED:
+_______________________________________________________________
+_______________________________________________________________
+
+SPECIFIC EXAMPLES/OBSERVATIONS:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+EMPLOYEE'S RESPONSE:
+_______________________________________________________________
+_______________________________________________________________
+
+ACTION ITEMS/NEXT STEPS:
+□ ____________________________________________________________
+□ ____________________________________________________________
+□ ____________________________________________________________
+
+FOLLOW-UP DATE (if applicable): ________________________________
+
+───────────────────────────────────────────────────────────────────
+Supervisor Signature: _________________________ Date: ____________`,
+    instructions: [
+      "Use this log to document both positive feedback AND coaching conversations",
+      "Document coaching within 24-48 hours while details are fresh",
+      "Keep coaching logs in a supervisor working file, not official personnel file",
+      "Transfer to personnel file only if issue escalates to formal discipline",
+      "Reference this log during annual performance reviews"
+    ],
+    tips: [
+      "Documenting positive feedback shows balanced management approach",
+      "Short, frequent notes are better than long, infrequent documentation",
+      "Be specific - 'good job today' isn't useful; describe what they did well",
+      "Ask employee to suggest solutions during coaching conversations",
+      "If patterns emerge, address them before they become formal discipline"
+    ]
+  },
+
+  // ===== POLICIES & PROCEDURES FORMS =====
+  {
+    id: "form-policy-acknowledgment",
+    category: "policy",
+    title: "Policy Acknowledgment Form",
+    description: "Documentation that employee has received, read, and understands agency policies.",
+    formTemplate: `[AGENCY NAME]
+POLICY ACKNOWLEDGMENT FORM
+
+═══════════════════════════════════════════════════════════════════
+EMPLOYEE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Employee Name: _________________________________________________
+Job Title: _____________________________________________________
+Department: ____________________________________________________
+Date of Hire: __________________________________________________
+Date of Acknowledgment: ________________________________________
+
+═══════════════════════════════════════════════════════════════════
+POLICIES ACKNOWLEDGED
+═══════════════════════════════════════════════════════════════════
+
+I acknowledge that I have received, read, and understand the 
+following [Agency Name] policies and procedures:
+
+EMPLOYEE HANDBOOK:
+□ Employee Handbook (Version/Date: _________)
+
+OPERATIONAL POLICIES:
+□ Code of Conduct and Ethics
+□ Attendance and Punctuality Policy
+□ Dress Code and Appearance Standards
+□ Documentation Requirements and Timeliness
+□ Electronic Devices and Social Media Policy
+□ Vehicle Use and Transportation Policy
+
+COMPLIANCE POLICIES:
+□ HIPAA and Confidentiality Policy
+□ Individual Rights Policy
+□ Abuse, Neglect, and Exploitation Reporting
+□ MUI/UI Reporting Procedures
+□ Medication Administration Policy (if applicable)
+□ Behavior Support Guidelines
+
+WORKPLACE POLICIES:
+□ Anti-Harassment and Non-Discrimination Policy
+□ Drug-Free Workplace Policy
+□ Workplace Safety and Emergency Procedures
+□ Conflict of Interest Policy
+□ Progressive Discipline Policy
+□ Grievance Procedure
+
+═══════════════════════════════════════════════════════════════════
+EMPLOYEE ACKNOWLEDGMENT
+═══════════════════════════════════════════════════════════════════
+
+By signing below, I acknowledge and confirm that:
+
+1. I have received copies of or access to all policies checked above.
+
+2. I have read and understand these policies, or have had the 
+   opportunity to ask questions about any policies I did not 
+   understand.
+
+3. I agree to comply with all agency policies and procedures as a 
+   condition of my employment.
+
+4. I understand that policies may be updated periodically and that 
+   I am responsible for reviewing updates when notified.
+
+5. I understand that violation of agency policies may result in 
+   disciplinary action up to and including termination.
+
+6. I understand that these policies do not constitute a contract 
+   of employment and that my employment remains at-will.
+
+QUESTIONS OR CONCERNS:
+If you have questions about any policy, please note them here:
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SIGNATURES
+═══════════════════════════════════════════════════════════════════
+
+Employee Signature: _________________________ Date: _____________
+
+Print Name: ____________________________________________________
+
+Witness/HR Signature: _______________________ Date: _____________
+
+═══════════════════════════════════════════════════════════════════
+FOR HR USE ONLY
+═══════════════════════════════════════════════════════════════════
+
+□ Original filed in personnel file
+□ Copy provided to employee
+□ Questions noted above addressed on: ____________ By: ___________
+
+Notes: _________________________________________________________`,
+    instructions: [
+      "Have new employees sign on first day of employment",
+      "Review acknowledgments annually or when policies significantly change",
+      "Ensure employee has time to actually read policies before signing",
+      "Keep signed acknowledgments in personnel file permanently",
+      "Provide copies of all policies in accessible format"
+    ],
+    tips: [
+      "Don't rush the process - meaningful acknowledgment requires time to read",
+      "Consider offering policies in multiple languages if needed",
+      "Update this form whenever you add or revise major policies",
+      "Electronic acknowledgments are acceptable if properly documented",
+      "For remote employees, use video call to review key policies"
+    ]
+  },
+  {
+    id: "form-policy-template",
+    category: "policy",
+    title: "Policy Development Template",
+    description: "Standard template for creating consistent, compliant agency policies.",
+    formTemplate: `[AGENCY NAME]
+POLICY DOCUMENT
+
+═══════════════════════════════════════════════════════════════════
+POLICY INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Policy Title: __________________________________________________
+Policy Number: _________________ Effective Date: ________________
+Department: □ Agency-Wide  □ Specific: _________________________
+Supersedes: ____________________________________________________
+Approval Authority: ____________________________________________
+
+───────────────────────────────────────────────────────────────────
+VERSION CONTROL
+───────────────────────────────────────────────────────────────────
+
+| Version | Date       | Author      | Changes Made              |
+|---------|------------|-------------|---------------------------|
+| 1.0     |            |             | Original policy           |
+| 1.1     |            |             |                           |
+| 2.0     |            |             |                           |
+
+Next Review Date: ______________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 1: PURPOSE
+═══════════════════════════════════════════════════════════════════
+
+[State the reason this policy exists. What problem does it solve? 
+What behavior or outcome does it support?]
+
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 2: SCOPE
+═══════════════════════════════════════════════════════════════════
+
+This policy applies to:
+□ All employees
+□ Specific positions: _________________________________________
+□ Specific programs/locations: ________________________________
+□ Contractors/Volunteers: □ Yes  □ No
+□ Other: _____________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 3: DEFINITIONS
+═══════════════════════════════════════════════════════════════════
+
+[Define any terms that may be unclear or have specific meaning 
+within this policy]
+
+Term: _________________________________________________________
+Definition: ___________________________________________________
+
+Term: _________________________________________________________
+Definition: ___________________________________________________
+
+Term: _________________________________________________________
+Definition: ___________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 4: POLICY STATEMENT
+═══════════════════════════════════════════════════════════════════
+
+[State the policy clearly and directly. What is required, 
+prohibited, or expected?]
+
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 5: PROCEDURES
+═══════════════════════════════════════════════════════════════════
+
+[Provide step-by-step procedures for implementing this policy]
+
+5.1 ___________________________________________________________
+    ___________________________________________________________
+
+5.2 ___________________________________________________________
+    ___________________________________________________________
+
+5.3 ___________________________________________________________
+    ___________________________________________________________
+
+5.4 ___________________________________________________________
+    ___________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 6: RESPONSIBILITIES
+═══════════════════════════════════════════════════════════════════
+
+EMPLOYEES are responsible for:
+• ______________________________________________________________
+• ______________________________________________________________
+
+SUPERVISORS are responsible for:
+• ______________________________________________________________
+• ______________________________________________________________
+
+HUMAN RESOURCES is responsible for:
+• ______________________________________________________________
+• ______________________________________________________________
+
+EXECUTIVE DIRECTOR/LEADERSHIP is responsible for:
+• ______________________________________________________________
+• ______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 7: EXCEPTIONS
+═══════════════════════════════════════════════════════════════════
+
+[Describe any permitted exceptions and the process for requesting 
+them. If no exceptions are permitted, state that clearly.]
+
+_______________________________________________________________
+_______________________________________________________________
+
+Exception requests must be submitted to: ________________________
+Approval authority for exceptions: _____________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 8: CONSEQUENCES OF VIOLATION
+═══════════════════════════════════════════════════════════════════
+
+Violation of this policy may result in disciplinary action up to 
+and including termination of employment. Specific consequences 
+may include:
+
+• ______________________________________________________________
+• ______________________________________________________________
+• ______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 9: RELATED DOCUMENTS
+═══════════════════════════════════════════════════════════════════
+
+Related Policies: ______________________________________________
+Related Procedures/SOPs: _______________________________________
+Related Forms: _________________________________________________
+Applicable Regulations: ________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SECTION 10: APPROVAL
+═══════════════════════════════════════════════════════════════════
+
+Prepared By: ____________________________ Date: ________________
+Reviewed By: ____________________________ Date: ________________
+Approved By: ____________________________ Date: ________________
+
+═══════════════════════════════════════════════════════════════════
+DISTRIBUTION
+═══════════════════════════════════════════════════════════════════
+
+□ Posted on agency intranet/shared drive
+□ Included in employee handbook
+□ Distributed via email to all staff
+□ Training completed on: ___________
+□ Acknowledgments collected by: ___________`,
+    instructions: [
+      "Use this template for all new policy development for consistency",
+      "Involve frontline staff in policy development when appropriate",
+      "Have policies reviewed by legal counsel before implementation",
+      "Ensure policies align with current DODD regulations and OAC",
+      "Maintain version history for audit trail"
+    ],
+    tips: [
+      "Write in plain language - avoid legal jargon when possible",
+      "Keep policies focused - one topic per policy is easier to manage",
+      "Include examples when procedures are complex",
+      "Test policies with front-line supervisors before finalizing",
+      "Set calendar reminders for annual policy reviews"
+    ]
+  },
+  {
+    id: "form-policy-review-checklist",
+    category: "policy",
+    title: "Annual Policy Review Checklist",
+    description: "Systematic review tool to ensure policies remain current and compliant.",
+    formTemplate: `[AGENCY NAME]
+ANNUAL POLICY REVIEW CHECKLIST
+
+═══════════════════════════════════════════════════════════════════
+REVIEW INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Reviewer Name: _________________________________________________
+Review Period: _________________________________________________
+Date of Review: ________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+POLICY INVENTORY
+═══════════════════════════════════════════════════════════════════
+
+Policy Name                      | Last Updated | Status
+─────────────────────────────────|──────────────|──────────────────
+                                 |              | □ Current □ Update
+                                 |              | □ Current □ Update
+                                 |              | □ Current □ Update
+                                 |              | □ Current □ Update
+                                 |              | □ Current □ Update
+                                 |              | □ Current □ Update
+                                 |              | □ Current □ Update
+                                 |              | □ Current □ Update
+                                 |              | □ Current □ Update
+                                 |              | □ Current □ Update
+
+═══════════════════════════════════════════════════════════════════
+REVIEW CRITERIA - FOR EACH POLICY, VERIFY:
+═══════════════════════════════════════════════════════════════════
+
+LEGAL & REGULATORY COMPLIANCE:
+□ Policy complies with current DODD rules and OAC requirements
+□ Policy reflects any regulatory changes in the past year
+□ Policy complies with federal laws (FMLA, ADA, FLSA, etc.)
+□ Policy complies with state employment laws
+□ No conflict with collective bargaining agreement (if applicable)
+
+ALIGNMENT WITH PRACTICE:
+□ Policy reflects how things are actually done
+□ Procedures are still practical and achievable
+□ No complaints or confusion from staff about this policy
+□ No incidents where policy was unclear or contradictory
+
+CLARITY & ACCESSIBILITY:
+□ Policy is written in clear, understandable language
+□ Definitions are current and accurate
+□ Procedures are step-by-step and actionable
+□ Policy is accessible to all staff who need it
+
+CONSISTENCY:
+□ Policy does not conflict with other agency policies
+□ Policy has been applied consistently across the organization
+□ Exception process (if any) is clear and documented
+
+═══════════════════════════════════════════════════════════════════
+POLICIES REQUIRING UPDATE
+═══════════════════════════════════════════════════════════════════
+
+Policy: ________________________________________________________
+Reason for Update: _____________________________________________
+_______________________________________________________________
+Priority: □ High  □ Medium  □ Low
+Assigned To: ____________________ Due Date: ____________________
+
+Policy: ________________________________________________________
+Reason for Update: _____________________________________________
+_______________________________________________________________
+Priority: □ High  □ Medium  □ Low
+Assigned To: ____________________ Due Date: ____________________
+
+Policy: ________________________________________________________
+Reason for Update: _____________________________________________
+_______________________________________________________________
+Priority: □ High  □ Medium  □ Low
+Assigned To: ____________________ Due Date: ____________________
+
+═══════════════════════════════════════════════════════════════════
+NEW POLICIES NEEDED
+═══════════════════════════════════════════════════════════════════
+
+Topic: _________________________________________________________
+Reason: ________________________________________________________
+Priority: □ High  □ Medium  □ Low
+Assigned To: ____________________ Due Date: ____________________
+
+Topic: _________________________________________________________
+Reason: ________________________________________________________
+Priority: □ High  □ Medium  □ Low
+Assigned To: ____________________ Due Date: ____________________
+
+═══════════════════════════════════════════════════════════════════
+POLICIES TO RETIRE/ARCHIVE
+═══════════════════════════════════════════════════════════════════
+
+Policy: ________________________________________________________
+Reason: ________________________________________________________
+
+Policy: ________________________________________________________
+Reason: ________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+TRAINING NEEDS IDENTIFIED
+═══════════════════════════════════════════════════════════════════
+
+□ Supervisors need refresher training on: ______________________
+□ All staff need training on new/revised policy: _______________
+□ Specific departments need training on: _______________________
+
+═══════════════════════════════════════════════════════════════════
+REVIEW SUMMARY
+═══════════════════════════════════════════════════════════════════
+
+Total Policies Reviewed: _______________________________________
+Policies Requiring Update: _____________________________________
+New Policies Needed: __________________________________________
+Policies to Retire: ___________________________________________
+
+Overall Assessment:
+□ Policy manual is current and compliant
+□ Minor updates needed (specify above)
+□ Significant updates needed (specify above)
+
+Next Review Scheduled: ________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SIGNATURES
+═══════════════════════════════════════════════════════════════════
+
+Reviewer Signature: ________________________ Date: ______________
+HR Director Signature: ______________________ Date: ______________
+Executive Director Signature: ________________ Date: ______________`,
+    instructions: [
+      "Schedule annual policy reviews in advance - don't let them slip",
+      "Involve relevant department heads in reviewing their policies",
+      "Check DODD bulletins and OAC changes before reviewing policies",
+      "Document all review decisions, even for policies that don't change",
+      "Track update assignments to completion"
+    ],
+    tips: [
+      "Create a rolling review calendar so all policies aren't reviewed at once",
+      "Ask front-line staff what policies are confusing or outdated",
+      "Review incident reports and grievances for policy gaps",
+      "Consider external audit findings when prioritizing updates",
+      "Archive old versions - don't delete them"
+    ]
+  },
+  {
+    id: "form-policy-exception-request",
+    category: "policy",
+    title: "Policy Exception Request Form",
+    description: "Formal request and approval process for deviating from standard policy.",
+    formTemplate: `[AGENCY NAME]
+POLICY EXCEPTION REQUEST FORM
+
+═══════════════════════════════════════════════════════════════════
+REQUEST INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Date of Request: _______________________________________________
+Requestor Name: ________________________________________________
+Position/Title: ________________________________________________
+Department/Program: ____________________________________________
+Supervisor Name: _______________________________________________
+
+═══════════════════════════════════════════════════════════════════
+EXCEPTION DETAILS
+═══════════════════════════════════════════════════════════════════
+
+Policy Name/Number: ____________________________________________
+Specific Policy Section: _______________________________________
+
+Type of Exception:
+□ One-time exception for specific situation
+□ Ongoing exception for specific employee
+□ Ongoing exception for specific program/location
+□ Other: ______________________________________________________
+
+───────────────────────────────────────────────────────────────────
+WHAT IS BEING REQUESTED?
+Describe specifically what deviation from policy is being requested:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+───────────────────────────────────────────────────────────────────
+WHY IS THIS EXCEPTION NEEDED?
+Explain the circumstances that require a policy exception:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+───────────────────────────────────────────────────────────────────
+DURATION OF EXCEPTION (if approved):
+Start Date: ______________________ End Date: ___________________
+□ Indefinite (explain why): ____________________________________
+
+───────────────────────────────────────────────────────────────────
+ALTERNATIVE SOLUTIONS CONSIDERED:
+What other options were considered before requesting an exception?
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+IMPACT ANALYSIS
+═══════════════════════════════════════════════════════════════════
+
+Impact on Individuals Served:
+□ No impact  □ Positive impact  □ Potential negative impact
+Explain: ______________________________________________________
+_______________________________________________________________
+
+Impact on Other Employees:
+□ No impact  □ May create fairness concerns
+Explain: ______________________________________________________
+_______________________________________________________________
+
+Compliance Considerations:
+□ No regulatory concerns
+□ May impact DODD compliance (explain): ________________________
+□ May impact other regulatory compliance (explain): ____________
+_______________________________________________________________
+
+Precedent Concerns:
+□ This is a unique situation unlikely to recur
+□ Similar requests may be expected from others
+□ This creates precedent for: _________________________________
+
+═══════════════════════════════════════════════════════════════════
+SUPERVISOR RECOMMENDATION
+═══════════════════════════════════════════════════════════════════
+
+□ Recommend approval
+□ Recommend approval with modifications: _______________________
+□ Do not recommend approval
+
+Supervisor Comments: ___________________________________________
+_______________________________________________________________
+
+Supervisor Signature: _______________________ Date: _____________
+
+═══════════════════════════════════════════════════════════════════
+HR REVIEW
+═══════════════════════════════════════════════════════════════════
+
+□ Legal/compliance concerns identified: ________________________
+□ Precedent concerns: _________________________________________
+□ Alternative recommendation: _________________________________
+
+HR Signature: ______________________________ Date: ______________
+
+═══════════════════════════════════════════════════════════════════
+APPROVAL DECISION
+═══════════════════════════════════════════════════════════════════
+
+□ APPROVED as requested
+□ APPROVED with modifications: ________________________________
+  ___________________________________________________________
+□ DENIED
+
+Reason for Decision: __________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+Conditions of Approval (if applicable):
+_______________________________________________________________
+_______________________________________________________________
+
+Review Date (for ongoing exceptions): __________________________
+
+Approval Authority Signature: _________________ Date: ___________
+Print Name: ___________________________________________________
+Title: ________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+DISTRIBUTION
+═══════════════════════════════════════════════════════════════════
+
+□ Copy to requestor
+□ Copy to employee's personnel file (if employee-specific)
+□ Copy to HR department file
+□ Copy to department/program file
+
+═══════════════════════════════════════════════════════════════════
+FOR ONGOING EXCEPTIONS: REVIEW LOG
+═══════════════════════════════════════════════════════════════════
+
+Review Date: _________________ Reviewer: _______________________
+□ Exception still needed  □ Exception no longer needed  □ Modify
+Notes: ________________________________________________________
+
+Review Date: _________________ Reviewer: _______________________
+□ Exception still needed  □ Exception no longer needed  □ Modify
+Notes: ________________________________________________________`,
+    instructions: [
+      "All policy exception requests should go through formal approval process",
+      "Consider precedent impact before approving - similar situations should receive similar treatment",
+      "Document the business rationale for approval or denial",
+      "Set review dates for ongoing exceptions - they shouldn't last indefinitely",
+      "Consult legal counsel for exceptions that may have compliance implications"
+    ],
+    tips: [
+      "If you get multiple exception requests for the same policy, the policy may need revision",
+      "Exceptions for one employee create expectations for others - be consistent",
+      "Don't grant exceptions verbally - always document",
+      "Consider whether the exception accommodates a disability or protected status",
+      "Denials should explain why and suggest alternatives when possible"
+    ]
+  }
+];
+
+
 // Termination Letter Templates
 export interface TerminationLetter {
   id: string;
