@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Users, MessageCircle, Target, TrendingUp, Shield, Copy, Check } from "lucide-react";
+import { Users, TrendingUp, Shield, Copy, Check, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,8 @@ interface PitstopQuestion {
   purpose: string;
   icon: React.ReactNode;
   focus: "consistency" | "engagement" | "results";
+  exampleGood: string;
+  exampleBad: string;
 }
 
 const PITSTOP_QUESTIONS: PitstopQuestion[] = [
@@ -20,6 +22,8 @@ const PITSTOP_QUESTIONS: PitstopQuestion[] = [
     purpose: "Gets a quick status update on current priorities and deliverables",
     icon: <TrendingUp className="w-4 h-4" />,
     focus: "results",
+    exampleGood: "The ISP updates for John and Maria are 80% complete—I'll have both finalized by Thursday. The staff training binder is on track for Friday's deadline.",
+    exampleBad: "Good. Fine. Everything's okay.",
   },
   {
     id: "barriers",
@@ -27,6 +31,8 @@ const PITSTOP_QUESTIONS: PitstopQuestion[] = [
     purpose: "Surfaces obstacles early before they derail deadlines or compliance",
     icon: <Shield className="w-4 h-4" />,
     focus: "consistency",
+    exampleGood: "I'm waiting on the physician's signature for Marcus's annual physical—I've called twice and will follow up again tomorrow morning.",
+    exampleBad: "No. Not really. I'm fine.",
   },
   {
     id: "support",
@@ -34,6 +40,8 @@ const PITSTOP_QUESTIONS: PitstopQuestion[] = [
     purpose: "Shows leadership commitment and removes roadblocks proactively",
     icon: <Users className="w-4 h-4" />,
     focus: "engagement",
+    exampleGood: "If you could cover the 2pm med pass on Wednesday, I can use that time to finish the quarterly fire drill documentation before the deadline.",
+    exampleBad: "Nothing. I'm good. Whatever.",
   },
 ];
 
@@ -48,10 +56,10 @@ export function PitstopMeetingAgenda() {
 
   const copyAgenda = () => {
     const agendaText = PITSTOP_QUESTIONS.map((q, i) => 
-      `${i + 1}. ${q.question}\n   Purpose: ${q.purpose}`
+      `${i + 1}. ${q.question}\n   Purpose: ${q.purpose}\n   ✓ Good: "${q.exampleGood}"\n   ✗ Avoid: "${q.exampleBad}"`
     ).join("\n\n");
     
-    const fullText = `WEEKLY HUDDLE AGENDA\n${"=".repeat(20)}\n\n${agendaText}\n\n---\nTip: Keep huddles to 15-30 minutes. Focus on answers, not updates.`;
+    const fullText = `WEEKLY HUDDLE AGENDA\n${"=".repeat(20)}\n\n${agendaText}\n\n---\nTip: Keep huddles to 15-30 minutes. Encourage specific responses—avoid one-word answers like "good," "fine," or "okay."`;
     
     navigator.clipboard.writeText(fullText);
     setCopied(true);
@@ -79,32 +87,52 @@ export function PitstopMeetingAgenda() {
           3 essential questions to build consistency, engagement, and results with your team
         </p>
       </CardHeader>
-      <CardContent className="space-y-3">
+      <CardContent className="space-y-4">
         {PITSTOP_QUESTIONS.map((item, index) => (
           <div
             key={item.id}
-            className="flex items-start gap-3 p-3 rounded-lg bg-card border"
+            className="p-3 rounded-lg bg-card border space-y-2"
           >
-            <div className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm shrink-0">
-              {index + 1}
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-start justify-between gap-2">
-                <p className="font-medium text-sm">{item.question}</p>
-                <Badge variant="outline" className={`text-[10px] shrink-0 ${FOCUS_COLORS[item.focus]}`}>
-                  {item.focus}
-                </Badge>
+            <div className="flex items-start gap-3">
+              <div className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-sm shrink-0">
+                {index + 1}
               </div>
-              <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
-                {item.icon}
-                {item.purpose}
-              </p>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="font-medium text-sm">{item.question}</p>
+                  <Badge variant="outline" className={`text-[10px] shrink-0 ${FOCUS_COLORS[item.focus]}`}>
+                    {item.focus}
+                  </Badge>
+                </div>
+                <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
+                  {item.icon}
+                  {item.purpose}
+                </p>
+              </div>
+            </div>
+            
+            {/* Example Responses */}
+            <div className="ml-10 space-y-1.5 text-xs">
+              <div className="flex items-start gap-2 p-2 rounded bg-emerald-500/10 border border-emerald-500/20">
+                <ThumbsUp className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-medium text-emerald-700">Good response:</span>
+                  <p className="text-muted-foreground italic">"{item.exampleGood}"</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2 p-2 rounded bg-red-500/10 border border-red-500/20">
+                <ThumbsDown className="w-3.5 h-3.5 text-red-600 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-medium text-red-700">Avoid:</span>
+                  <p className="text-muted-foreground italic">"{item.exampleBad}"</p>
+                </div>
+              </div>
             </div>
           </div>
         ))}
         
         <div className="pt-2 border-t text-xs text-muted-foreground">
-          <strong>Pro Tip:</strong> Rotate who leads the huddle each week to build ownership and engagement across your team. Ideal huddles are 15 minutes; never exceed 30.
+          <strong>Pro Tip:</strong> Encourage specifics! Generic responses like "good," "fine," or "okay" don't surface real issues. Rotate who leads the huddle each week. Ideal is 15 minutes; never exceed 30.
         </div>
       </CardContent>
     </Card>
