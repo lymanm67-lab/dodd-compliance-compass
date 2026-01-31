@@ -10,7 +10,9 @@ import {
   Sparkles,
   User,
   LogOut,
-  FlaskConical
+  FlaskConical,
+  Eye,
+  Calendar
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -20,6 +22,9 @@ import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
 import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
+import { InteractiveHighlight } from "@/components/InteractiveHighlight";
+import { ConsultationForm } from "@/components/ConsultationForm";
+import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import {
   Sidebar,
   SidebarContent,
@@ -250,6 +255,31 @@ export function AppSidebar() {
               <ThemeToggle />
             </div>
           </SidebarMenuItem>
+
+          {/* Tour & Consultation - Quick Actions */}
+          {getTourConfigForRoute(location.pathname) && (
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild tooltip="Page Tour">
+                <div className="cursor-pointer">
+                  <InteractiveHighlight 
+                    targets={getTourConfigForRoute(location.pathname)!.targets}
+                    featureName={getTourConfigForRoute(location.pathname)!.featureName}
+                    sidebarMode
+                  />
+                </div>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          )}
+
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip="Request Consultation">
+              <div className="cursor-pointer">
+                <ConsultationForm sidebarMode />
+              </div>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarSeparator />
 
           {user ? (
             <>
