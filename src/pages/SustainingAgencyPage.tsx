@@ -35,6 +35,7 @@ import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingRes
 import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
 import { CycleScenariosPanel } from "@/components/agency-lifecycle/CycleScenariosPanel";
 import { AssessmentResultsReport } from "@/components/agency-lifecycle/AssessmentResultsReport";
+import { ComplianceReminderSetup } from "@/components/agency-lifecycle/ComplianceReminderSetup";
 import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
@@ -750,7 +751,7 @@ Remember: an honest self-assessment is your first line of defense against compli
                 Common Pitfalls to Avoid
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-4">
               <ul className="space-y-2 text-sm">
                 <li className="flex items-start gap-2">
                   <span className="text-yellow-500">•</span>
@@ -769,6 +770,14 @@ Remember: an honest self-assessment is your first line of defense against compli
                   <span>Billing submission delays - late submissions risk payment denials</span>
                 </li>
               </ul>
+              
+              {/* Reminder Setup Link */}
+              <div className="pt-2 border-t border-yellow-500/20">
+                <p className="text-sm text-muted-foreground mb-2">
+                  Avoid these pitfalls with proactive deadline management:
+                </p>
+                <ComplianceReminderSetup />
+              </div>
             </CardContent>
           </Card>
 
