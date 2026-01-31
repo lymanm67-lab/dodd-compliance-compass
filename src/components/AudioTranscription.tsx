@@ -32,6 +32,21 @@ interface AudioTranscriptionProps {
 
 type MicPermissionStatus = "prompt" | "granted" | "denied" | "checking";
 
+function pickSupportedAudioMimeType(): string | undefined {
+  // Safari support is inconsistent; let the browser pick if none matches.
+  const candidates = [
+    "audio/webm;codecs=opus",
+    "audio/webm",
+    "audio/mp4",
+    "audio/mpeg",
+    "audio/ogg;codecs=opus",
+    "audio/ogg",
+  ];
+
+  if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) return undefined;
+  return candidates.find((t) => MediaRecorder.isTypeSupported(t));
+}
+
 export function AudioTranscription({ onTranscript, className, showCard = true }: AudioTranscriptionProps) {
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
@@ -91,6 +106,11 @@ export function AudioTranscription({ onTranscript, className, showCard = true }:
 
   const requestMicrophoneAccess = async () => {
     try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error(
+          "Microphone access is not available in this browser/environment. Please use a modern browser (Chrome/Edge/Firefox/Safari) and ensure the site is loaded over HTTPS."
+        );
+      }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       stream.getTracks().forEach(track => track.stop()); // Stop immediately, just testing
       setMicPermission("granted");
@@ -117,6 +137,18 @@ export function AudioTranscription({ onTranscript, className, showCard = true }:
 
   const startRecording = async () => {
     try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error(
+          "Microphone access is not available in this browser/environment. Please use a modern browser (Chrome/Edge/Firefox/Safari) and ensure the site is loaded over HTTPS."
+        );
+      }
+
+      if (typeof MediaRecorder === "undefined") {
+        throw new Error(
+          "Audio recording is not supported in this browser. Please try Chrome/Edge/Firefox, or upload an audio file instead."
+        );
+      }
+
       const stream = await navigator.mediaDevices.getUserMedia({ 
         audio: {
           sampleRate: 16000,
@@ -128,10 +160,14 @@ export function AudioTranscription({ onTranscript, className, showCard = true }:
       });
       
       setMicPermission("granted");
+
+      const supportedMimeType = pickSupportedAudioMimeType();
       
-      const mediaRecorder = new MediaRecorder(stream, {
-        mimeType: MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "audio/mp4",
-      });
+      // If we force an unsupported mimeType, MediaRecorder constructor throws.
+      // Passing no mimeType lets the browser pick the best available container/codec.
+      const mediaRecorder = supportedMimeType
+        ? new MediaRecorder(stream, { mimeType: supportedMimeType })
+        : new MediaRecorder(stream);
       
       mediaRecorderRef.current = mediaRecorder;
       chunksRef.current = [];
@@ -390,7 +426,14 @@ ${transcript}`,
         ) : (
           <Button
             variant="outline"
-            onClick={startRecording}
+            onClick={async () => {
+              // Some browsers won't show the permission prompt unless we explicitly
+              // request access from a user gesture.
+              if (micPermission === "prompt") {
+                await requestMicrophoneAccess();
+              }
+              await startRecording();
+            }}
             disabled={micPermission === "denied" || micPermission === "checking"}
             className="gap-2"
           >
