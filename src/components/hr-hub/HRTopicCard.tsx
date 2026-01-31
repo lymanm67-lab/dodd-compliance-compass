@@ -420,16 +420,9 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
                       "ARCS Registry Check": "https://its.prodapps.dodd.ohio.gov/ARCS_Internet/"
                     };
                     
-                    // Internal forms available in Forms & Templates section
-                    const internalForms = [
-                      "Investigation Documentation Template",
-                      "Witness Statement Form", 
-                      "Investigation Findings Report"
-                    ];
-                    
                     const externalUrl = externalUrls[form];
-                    const isInternalForm = internalForms.includes(form);
                     
+                    // External government forms
                     if (externalUrl) {
                       return (
                         <a
@@ -446,33 +439,26 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
                       );
                     }
                     
-                    if (isInternalForm) {
-                      return (
-                        <a
-                          key={idx}
-                          href="#hr-tools-forms"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            // Dispatch custom event to switch to forms tab
-                            window.dispatchEvent(new CustomEvent('hr-hub-navigate', { detail: { tab: 'forms' } }));
-                            // Scroll to HR Tools section
-                            const element = document.getElementById('hr-tools-section');
-                            if (element) {
-                              element.scrollIntoView({ behavior: 'smooth' });
-                            }
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 border border-orange-500/30 hover:border-orange-500/50 transition-colors cursor-pointer"
-                        >
-                          <ClipboardList className="w-3 h-3" />
-                          {form}
-                        </a>
-                      );
-                    }
-                    
+                    // All other forms link to Forms & Templates section
                     return (
-                      <Badge key={idx} variant="secondary" className="text-xs">
+                      <a
+                        key={idx}
+                        href="#hr-tools-forms"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          // Dispatch custom event to switch to forms tab
+                          window.dispatchEvent(new CustomEvent('hr-hub-navigate', { detail: { tab: 'forms' } }));
+                          // Scroll to HR Tools section
+                          const element = document.getElementById('hr-tools-section');
+                          if (element) {
+                            element.scrollIntoView({ behavior: 'smooth' });
+                          }
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 border border-orange-500/30 hover:border-orange-500/50 transition-colors cursor-pointer"
+                      >
+                        <ClipboardList className="w-3 h-3" />
                         {form}
-                      </Badge>
+                      </a>
                     );
                   })}
                 </div>
