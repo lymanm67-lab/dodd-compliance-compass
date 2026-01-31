@@ -21,8 +21,9 @@ Points are calculated dynamically from `cycleProgress` in the LifecycleGamificat
 - Points are NOT persisted directly - they're recalculated from completed checklist items
 - Streak bonuses are added: 3-day (+25), 7-day (+75), 14-day (+150), 30-day (+500)
 
-## Recent Fixes (v1.4.4)
-- Added all lifecycle-related localStorage keys to the cache manager whitelist
-- Progress now persists correctly across cache clears, logins, and idle refreshes
-- Checklist items now auto-save on every change (removed size > 0 condition)
-- Streaks update immediately when completing items via `updateStreak()` helper
+## Recent Fixes (v1.4.5)
+- Database sync: `lifecycle_progress` table stores checklist and streak data for logged-in users
+- `useLifecycleProgress` hook manages load/save from database with localStorage fallback
+- `syncStreakToDatabase()` syncs streak data when user is authenticated
+- Progress persists across devices and logins for authenticated users
+- Local storage remains as offline fallback
