@@ -317,9 +317,9 @@ export function AppHeader() {
                 </Link>
               </Button>
             </TooltipTrigger>
-            <TooltipContent>
-              <p>App Training</p>
-            </TooltipContent>
+                <TooltipContent>
+                  <p>Guided Tour</p>
+                </TooltipContent>
           </Tooltip>
           {/* Consultation Icon */}
           <Tooltip>
