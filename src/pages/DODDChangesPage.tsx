@@ -121,6 +121,22 @@ export default function DODDChangesPage() {
     },
   });
 
+  // Fetch last scan date from dodd_content table
+  const { data: lastScanDate } = useQuery({
+    queryKey: ["dodd-last-scan"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("dodd_content")
+        .select("last_scraped")
+        .order("last_scraped", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      
+      if (error) throw error;
+      return data?.last_scraped ? new Date(data.last_scraped) : null;
+    },
+  });
+
   const filteredChanges = changes.filter((change) => {
     const matchesSearch = 
       change.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -171,14 +187,7 @@ export default function DODDChangesPage() {
             <Badge variant="outline" className="gap-1 sm:gap-1.5 text-[10px] sm:text-xs h-6 sm:h-7 px-1.5 sm:px-2">
               <Clock className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
               <span className="hidden xs:inline">Scanned </span>
-              {changes.length > 0 
-                ? format(
-                    new Date(Math.max(...changes.map(c => new Date(c.updated_at).getTime()))), 
-                    "MMM d, yyyy"
-                  ) 
-                : "—"}
-              <span className="hidden xs:inline">Updated </span>
-              {changes.length > 0 ? format(new Date(changes[0]?.created_at), "MMM d, yyyy") : "—"}
+              {lastScanDate ? format(lastScanDate, "MMM d, yyyy") : "—"}
             </Badge>
           </div>
         </div>
