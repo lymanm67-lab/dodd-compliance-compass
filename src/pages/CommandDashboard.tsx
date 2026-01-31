@@ -1,4 +1,4 @@
-import { useMemo, useEffect, useState } from "react";
+import { useMemo, useEffect, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -116,7 +116,7 @@ type ResultsMap = Record<string, TrafficLight>;
 
 export default function CommandDashboard() {
   const [quickActionsOpen, setQuickActionsOpen] = useState(true);
-  const { itemStates: sitePrepStates } = useSitePrepProgress();
+  const { itemStates: sitePrepStates, refetch: refetchSitePrep } = useSitePrepProgress();
   const [trainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
   const [logs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
   const [customStaff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
@@ -130,6 +130,22 @@ export default function CommandDashboard() {
     }, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  // Force refetch site prep on visibility change (fixes iOS PWA stale data)
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        refetchSitePrep();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    // Also refetch on mount after a small delay to ensure auth is ready
+    const mountTimeout = setTimeout(() => refetchSitePrep(), 100);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      clearTimeout(mountTimeout);
+    };
+  }, [refetchSitePrep]);
   
   // Demo mode
   const { isDemoMode } = useDemo();
@@ -266,6 +282,9 @@ export default function CommandDashboard() {
 
     // When the user comes back to the tab / page
     window.addEventListener("focus", sync);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === 'visible') sync();
+    });
 
     // Custom app event fired from the calendar page
     window.addEventListener("calendarVisited", sync as EventListener);
@@ -275,6 +294,9 @@ export default function CommandDashboard() {
       if (e.key === "calendarVisited") sync();
     });
 
+    // iOS PWA: sync immediately on mount
+    sync();
+
     return () => {
       window.removeEventListener("focus", sync);
       window.removeEventListener("calendarVisited", sync as EventListener);
@@ -283,25 +305,34 @@ export default function CommandDashboard() {
 
   // Fallback: if the user has already used the calendar (events exist), consider it completed.
   // This covers users who completed it before we introduced the localStorage tracking.
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const { count, error } = await supabase
-          .from("compliance_events")
-          .select("id", { count: "exact", head: true });
+  const checkCalendarDb = useCallback(async () => {
+    try {
+      const { count, error } = await supabase
+        .from("compliance_events")
+        .select("id", { count: "exact", head: true });
 
-        if (error) return;
-        if (!cancelled && (count ?? 0) > 0) setCalendarDbCompleted(true);
-      } catch {
-        // ignore (unauthenticated or network)
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
+      if (error) return;
+      if ((count ?? 0) > 0) setCalendarDbCompleted(true);
+    } catch {
+      // ignore (unauthenticated or network)
+    }
   }, []);
+
+  useEffect(() => {
+    checkCalendarDb();
+    
+    // Also refetch on visibility change (iOS PWA fix)
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        checkCalendarDb();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [checkCalendarDb]);
   
   const quickActions = [
     { href: "/site-prep", label: "Site Prep Checklist", icon: ClipboardCheck, gradient: "from-blue-500 to-indigo-600", shadow: "shadow-blue-500/30", completed: sitePrepStats.percentage === 100 },
