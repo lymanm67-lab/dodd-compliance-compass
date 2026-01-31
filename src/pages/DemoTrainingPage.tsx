@@ -26,6 +26,12 @@ import {
   Volume2,
   Loader2,
   Play,
+  Building2,
+  Home,
+  User,
+  Rocket,
+  RefreshCw,
+  ArrowUpRight,
 } from "lucide-react";
 import { format, parseISO, differenceInDays } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -180,6 +186,13 @@ export default function DemoTrainingPage() {
       route: "/documents",
       demoCount: demoData.documents.length,
     },
+    {
+      title: "Agency Types & Lifecycle",
+      description: "Provider types with Starting, Sustaining, Succession guides",
+      icon: Building2,
+      route: "/provider-types",
+      demoCount: 6, // 6 provider types
+    },
   ];
 
   const getStatusColor = (status: string) => {
@@ -274,7 +287,7 @@ export default function DemoTrainingPage() {
         <AppTrainingTTSInstructions autoPlay />
 
         <Tabs data-demo="demo-tabs" defaultValue="overview" value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 border border-border/50">
+          <TabsList className="bg-muted/50 p-1 border border-border/50 flex-wrap">
             <TabsTrigger value="overview" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-purple-500 data-[state=active]:text-primary-foreground">
               Overview
             </TabsTrigger>
@@ -286,6 +299,9 @@ export default function DemoTrainingPage() {
             </TabsTrigger>
             <TabsTrigger value="certifications" className="data-[state=active]:bg-traffic-green data-[state=active]:text-white">
               Certifications Demo
+            </TabsTrigger>
+            <TabsTrigger value="agency-types" className="data-[state=active]:bg-teal-500 data-[state=active]:text-white">
+              Agency Types & Lifecycle
             </TabsTrigger>
           </TabsList>
 
@@ -617,6 +633,378 @@ export default function DemoTrainingPage() {
                       </div>
                     </div>
                   ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Agency Types & Lifecycle Demo Tab */}
+          <TabsContent value="agency-types" className="space-y-6">
+            {/* Provider Types Overview */}
+            <Card className="border-2 border-teal-500/30 bg-gradient-to-br from-teal-500/5 to-cyan-500/5">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Building2 className="h-5 w-5 text-teal-500" />
+                  DD Provider Types with Agency Lifecycle
+                </CardTitle>
+                <CardDescription>
+                  Learn how the Agency Lifecycle framework applies to each provider type
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-muted-foreground">
+                  Every DD provider follows the same three-stage lifecycle: <strong>Starting</strong> (formation & certification), 
+                  <strong>Sustaining</strong> (operations & compliance), and <strong>Succession</strong> (transition planning).
+                  Here's how it applies to each agency type:
+                </p>
+                
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {/* Group Homes */}
+                  <Card className="border-[hsl(221,83%,53%)]/40 bg-[hsl(221,83%,53%)]/5 hover:shadow-lg transition-all">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="flex items-center gap-2 text-base">
+                        <Home className="h-4 w-4 text-[hsl(221,83%,53%)]" />
+                        Group Homes
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs">
+                          <Rocket className="h-3 w-3 text-primary" />
+                          <span className="font-medium">Starting:</span>
+                          <span className="text-muted-foreground">Property, licensing, staffing plan</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <RefreshCw className="h-3 w-3 text-cyan-500" />
+                          <span className="font-medium">Sustaining:</span>
+                          <span className="text-muted-foreground">24/7 operations, surveys, fire drills</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
+                          <span className="font-medium">Succession:</span>
+                          <span className="text-muted-foreground">Property transfer, resident continuity</span>
+                        </div>
+                      </div>
+                      <Badge variant="outline" className="text-[hsl(221,83%,53%)] border-[hsl(221,83%,53%)]/50">
+                        $150K-$500K+ startup
+                      </Badge>
+                    </CardContent>
+                  </Card>
+
+                  {/* ICF */}
+                  <Card className="border-[hsl(142,71%,45%)]/40 bg-[hsl(142,71%,45%)]/5 hover:shadow-lg transition-all">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="flex items-center gap-2 text-base">
+                        <Building2 className="h-4 w-4 text-[hsl(142,71%,45%)]" />
+                        ICF Facilities
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs">
+                          <Rocket className="h-3 w-3 text-primary" />
+                          <span className="font-medium">Starting:</span>
+                          <span className="text-muted-foreground">Medicaid certification, medical staffing</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <RefreshCw className="h-3 w-3 text-cyan-500" />
+                          <span className="font-medium">Sustaining:</span>
+                          <span className="text-muted-foreground">Clinical oversight, annual surveys</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
+                          <span className="font-medium">Succession:</span>
+                          <span className="text-muted-foreground">Licensure transfer, Medicaid re-cert</span>
+                        </div>
+                      </div>
+                      <Badge variant="outline" className="text-[hsl(142,71%,45%)] border-[hsl(142,71%,45%)]/50">
+                        $300K-$1M+ startup
+                      </Badge>
+                    </CardContent>
+                  </Card>
+
+                  {/* Independent Providers */}
+                  <Card className="border-[hsl(280,65%,60%)]/40 bg-[hsl(280,65%,60%)]/5 hover:shadow-lg transition-all">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="flex items-center gap-2 text-base">
+                        <User className="h-4 w-4 text-[hsl(280,65%,60%)]" />
+                        Independent Providers
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs">
+                          <Rocket className="h-3 w-3 text-primary" />
+                          <span className="font-medium">Starting:</span>
+                          <span className="text-muted-foreground">DODD cert, business registration</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <RefreshCw className="h-3 w-3 text-cyan-500" />
+                          <span className="font-medium">Sustaining:</span>
+                          <span className="text-muted-foreground">Documentation, billing, renewals</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
+                          <span className="font-medium">Succession:</span>
+                          <span className="text-muted-foreground">Client transition plans</span>
+                        </div>
+                      </div>
+                      <Badge variant="outline" className="text-[hsl(280,65%,60%)] border-[hsl(280,65%,60%)]/50">
+                        $5K-$15K startup
+                      </Badge>
+                    </CardContent>
+                  </Card>
+
+                  {/* Agency Providers */}
+                  <Card className="border-[hsl(340,75%,55%)]/40 bg-[hsl(340,75%,55%)]/5 hover:shadow-lg transition-all">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="flex items-center gap-2 text-base">
+                        <Users className="h-4 w-4 text-[hsl(340,75%,55%)]" />
+                        Agency Providers
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs">
+                          <Rocket className="h-3 w-3 text-primary" />
+                          <span className="font-medium">Starting:</span>
+                          <span className="text-muted-foreground">LLC formation, policies, hiring</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <RefreshCw className="h-3 w-3 text-cyan-500" />
+                          <span className="font-medium">Sustaining:</span>
+                          <span className="text-muted-foreground">Staff management, EVV, MCO contracts</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
+                          <span className="font-medium">Succession:</span>
+                          <span className="text-muted-foreground">Business valuation, leadership pipeline</span>
+                        </div>
+                      </div>
+                      <Badge variant="outline" className="text-[hsl(340,75%,55%)] border-[hsl(340,75%,55%)]/50">
+                        $20K-$75K startup
+                      </Badge>
+                    </CardContent>
+                  </Card>
+
+                  {/* Youth Housing - Highlighted */}
+                  <Card className="border-[hsl(174,72%,40%)]/40 bg-[hsl(174,72%,40%)]/5 hover:shadow-lg transition-all md:col-span-2 lg:col-span-1">
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="flex items-center gap-2 text-base">
+                          <Heart className="h-4 w-4 text-[hsl(174,72%,40%)]" />
+                          Youth Housing
+                        </CardTitle>
+                        <Badge className="bg-[hsl(174,72%,40%)] text-white text-xs">Specialized</Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs">
+                          <Rocket className="h-3 w-3 text-primary" />
+                          <span className="font-medium">Starting:</span>
+                          <span className="text-muted-foreground">Bridges/ILOH cert, youth-specific training</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <RefreshCw className="h-3 w-3 text-cyan-500" />
+                          <span className="font-medium">Sustaining:</span>
+                          <span className="text-muted-foreground">Transition planning, outcomes tracking</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
+                          <span className="font-medium">Succession:</span>
+                          <span className="text-muted-foreground">Program continuity, referral networks</span>
+                        </div>
+                      </div>
+                      <Badge variant="outline" className="text-[hsl(174,72%,40%)] border-[hsl(174,72%,40%)]/50">
+                        $15K-$50K startup
+                      </Badge>
+                    </CardContent>
+                  </Card>
+
+                  {/* AFL */}
+                  <Card className="border-[hsl(24,95%,53%)]/40 bg-[hsl(24,95%,53%)]/5 hover:shadow-lg transition-all">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="flex items-center gap-2 text-base">
+                        <Home className="h-4 w-4 text-[hsl(24,95%,53%)]" />
+                        Adult Family Living
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs">
+                          <Rocket className="h-3 w-3 text-primary" />
+                          <span className="font-medium">Starting:</span>
+                          <span className="text-muted-foreground">Home certification, family training</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <RefreshCw className="h-3 w-3 text-cyan-500" />
+                          <span className="font-medium">Sustaining:</span>
+                          <span className="text-muted-foreground">Monthly visits, ISP compliance</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
+                          <span className="font-medium">Succession:</span>
+                          <span className="text-muted-foreground">Caregiver backup plans, aging support</span>
+                        </div>
+                      </div>
+                      <Badge variant="outline" className="text-[hsl(24,95%,53%)] border-[hsl(24,95%,53%)]/50">
+                        $3K-$10K startup
+                      </Badge>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Agency Lifecycle Quick Guide */}
+            <div className="grid gap-4 md:grid-cols-3">
+              <Card className="border-primary/30 bg-gradient-to-br from-primary/10 to-primary/5 hover:shadow-lg transition-all">
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center gap-2 text-lg">
+                    <Rocket className="h-5 w-5 text-primary" />
+                    Starting Your Agency
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      Business entity formation (LLC/Corp)
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      DODD provider certification
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      Staff recruitment & training
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      County Board relationships
+                    </li>
+                  </ul>
+                  <Button variant="outline" size="sm" className="w-full gap-1" onClick={() => navigate("/agency-startup")}>
+                    Explore Starting Guide <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 to-cyan-500/5 hover:shadow-lg transition-all">
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center gap-2 text-lg">
+                    <RefreshCw className="h-5 w-5 text-cyan-500" />
+                    Sustaining Operations
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
+                      Annual compliance cycles
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
+                      Survey preparation & readiness
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
+                      Staff certification tracking
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
+                      Quality improvement processes
+                    </li>
+                  </ul>
+                  <Button variant="outline" size="sm" className="w-full gap-1" onClick={() => navigate("/sustaining")}>
+                    Explore Sustaining Guide <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-purple-500/5 hover:shadow-lg transition-all">
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center gap-2 text-lg">
+                    <ArrowUpRight className="h-5 w-5 text-purple-500" />
+                    Succession Planning
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-purple-500 shrink-0 mt-0.5" />
+                      Leadership transition planning
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-purple-500 shrink-0 mt-0.5" />
+                      Business valuation methods
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-purple-500 shrink-0 mt-0.5" />
+                      Sale vs. closure considerations
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-purple-500 shrink-0 mt-0.5" />
+                      Client transition protocols
+                    </li>
+                  </ul>
+                  <Button variant="outline" size="sm" className="w-full gap-1" onClick={() => navigate("/succession")}>
+                    Explore Succession Guide <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Youth Housing Lifecycle Focus */}
+            <Card className="border-[hsl(174,72%,40%)]/30 bg-gradient-to-br from-[hsl(174,72%,40%)]/5 to-cyan-500/5">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Heart className="h-5 w-5 text-[hsl(174,72%,40%)]" />
+                  Youth Housing Lifecycle Spotlight
+                </CardTitle>
+                <CardDescription>
+                  Specialized lifecycle considerations for aging-out youth services (Bridges, ILOH, OHTF, PASSPORT)
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold flex items-center gap-2 text-[hsl(174,72%,40%)]">
+                      <Rocket className="h-4 w-4" />
+                      Starting Youth Housing Services
+                    </h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li>• Bridges provider certification requirements</li>
+                      <li>• ILOH program enrollment process</li>
+                      <li>• Youth-specific staff training (trauma-informed)</li>
+                      <li>• County Board youth services partnerships</li>
+                      <li>• Housing First model implementation</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-3">
+                    <h4 className="font-semibold flex items-center gap-2 text-cyan-500">
+                      <RefreshCw className="h-4 w-4" />
+                      Sustaining Youth Programs
+                    </h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li>• Transition planning documentation (ages 14-21)</li>
+                      <li>• Outcome tracking and reporting requirements</li>
+                      <li>• Educational and employment coordination</li>
+                      <li>• Independent living skills assessments</li>
+                      <li>• Money manager and financial literacy support</li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <Button variant="default" size="sm" className="gap-1 bg-[hsl(174,72%,40%)] hover:bg-[hsl(174,72%,35%)]" onClick={() => navigate("/provider-types")}>
+                    <Building2 className="h-4 w-4" />
+                    Youth Housing Hub
+                  </Button>
+                  <Button variant="outline" size="sm" className="gap-1" onClick={() => navigate("/provider-types")}>
+                    <FileText className="h-4 w-4" />
+                    Provider Types & Funding
+                  </Button>
                 </div>
               </CardContent>
             </Card>
