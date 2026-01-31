@@ -1,4 +1,4 @@
-// App router v1.1.15 - iOS PWA fresh-start to prevent stale dashboard on launch
+// App router v1.1.16 - iOS PWA always forces fresh-start on cold launch
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";

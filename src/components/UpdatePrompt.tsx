@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 // IMPORTANT: bump this whenever we need to guarantee clients drop a stale Service Worker.
 // This is intentionally duplicated from the App router comment so UpdatePrompt can run
 // before anything else and force a one-time hard reset when versions change.
-const APP_BUILD_ID = "app-router-v1.1.15";
+const APP_BUILD_ID = "app-router-v1.1.16";
 
 // Detect iOS for special handling
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
@@ -56,25 +56,22 @@ function isStandalonePwa(): boolean {
 async function ensureIOSFreshStart() {
   if (!isIOS) return;
   if (!isStandalonePwa()) return;
-  if (!("serviceWorker" in navigator)) return;
 
   // One-time guard per tab session (per build)
   const sessionKey = `__cc_ios_fresh_start_done__:${APP_BUILD_ID}`;
   if (sessionStorage.getItem(sessionKey) === "true") return;
 
+  // Mark immediately to prevent loops
+  sessionStorage.setItem(sessionKey, "true");
+
   try {
-    // If we are already NOT controlled by a service worker, don't be destructive.
-    // (This avoids unnecessary reloads.)
-    if (!navigator.serviceWorker.controller) {
-      sessionStorage.setItem(sessionKey, "true");
-      return;
+    console.log("[UpdatePrompt] iOS fresh start: clearing caches + reloading");
+
+    // Always unregister any service workers and clear caches on iOS standalone
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
     }
-
-    console.log("[UpdatePrompt] iOS fresh start: unregistering SW + clearing caches");
-    sessionStorage.setItem(sessionKey, "true");
-
-    const regs = await navigator.serviceWorker.getRegistrations();
-    await Promise.all(regs.map((r) => r.unregister()));
     await clearAllCaches();
     forceIOSReload();
   } catch (e) {
