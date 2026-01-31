@@ -50,7 +50,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { AppLayout } from "@/components/AppLayout";
 import { SEOHead } from "@/components/SEOHead";
 
 // Basic topics available at Professional tier
@@ -333,7 +332,7 @@ export default function HRHubPage() {
   };
 
   return (
-    <AppLayout>
+    <>
       <SEOHead
         title="HR Hub - Employee Relations Best Practices"
         description="Comprehensive HR guidance for DD agencies including background checks, recruiting, investigations, and performance management with interactive decision-making scenarios."
@@ -687,6 +686,6 @@ export default function HRHubPage() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }
