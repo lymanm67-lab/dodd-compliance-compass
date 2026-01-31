@@ -24,12 +24,15 @@ interface InteractiveHighlightProps {
   targets: HighlightTarget[];
   onComplete?: () => void;
   featureName?: string;
+  /** Show only the icon without text */
+  iconOnly?: boolean;
 }
 
 export function InteractiveHighlight({ 
   targets, 
   onComplete,
-  featureName = "Feature"
+  featureName = "Feature",
+  iconOnly = false
 }: InteractiveHighlightProps) {
   const [isActive, setIsActive] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -157,13 +160,21 @@ export function InteractiveHighlight({
   if (!isActive) {
     return (
       <Button
-        size="sm"
+        size={iconOnly ? "icon" : "sm"}
         onClick={handleStart}
-        className="gap-1 sm:gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md pulse text-xs sm:text-sm px-2 sm:px-3 h-8 sm:h-9"
+        className={iconOnly 
+          ? "h-8 w-8 sm:h-9 sm:w-9 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md"
+          : "gap-1 sm:gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md pulse text-xs sm:text-sm px-2 sm:px-3 h-8 sm:h-9"
+        }
+        title="Show Me How"
       >
-        <Eye className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
-        <span className="hidden sm:inline">Show Me How</span>
-        <span className="sm:hidden">Tour</span>
+        <Eye className={iconOnly ? "h-4 w-4" : "h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0"} />
+        {!iconOnly && (
+          <>
+            <span className="hidden sm:inline">Show Me How</span>
+            <span className="sm:hidden">Tour</span>
+          </>
+        )}
       </Button>
     );
   }

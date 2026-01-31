@@ -1,6 +1,5 @@
 import { useMemo, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { PageTourHeader } from "@/components/PageTourHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +13,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { AIAssistant } from "@/components/AIAssistant";
 import { ConsultationForm } from "@/components/ConsultationForm";
+import { InteractiveHighlight } from "@/components/InteractiveHighlight";
+import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { ReviewCountdown } from "@/components/ReviewCountdown";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SuccessJourney } from "@/components/SuccessJourney";
@@ -327,9 +328,6 @@ export default function CommandDashboard() {
       <PageTooltipOverlay pageId="dashboard" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
-          {/* Navigation & Tour Header */}
-          <PageTourHeader routePath="/dashboard" showConsultation={true} hideBackButton={true} />
-          
           {/* ═══════════════════════════════════════════════════════════════════
               SECTION 1: HEADER - Welcome & Context
           ═══════════════════════════════════════════════════════════════════ */}
@@ -354,6 +352,17 @@ export default function CommandDashboard() {
                   </span>
                 </div>
               </div>
+            </div>
+            {/* Tour & Consult Icons */}
+            <div className="flex items-center gap-2">
+              {getTourConfigForRoute("/dashboard") && (
+                <InteractiveHighlight 
+                  targets={getTourConfigForRoute("/dashboard")!.targets}
+                  featureName={getTourConfigForRoute("/dashboard")!.featureName}
+                  iconOnly
+                />
+              )}
+              <ConsultationForm iconOnly />
             </div>
           </div>
 

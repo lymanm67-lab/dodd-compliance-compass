@@ -98,6 +98,8 @@ type ConsultationFormData = z.infer<typeof consultationSchema>;
 
 interface ConsultationFormProps {
   variant?: "default" | "hero";
+  /** Show only the icon without text */
+  iconOnly?: boolean;
 }
 
 const primaryNeeds = [
@@ -141,7 +143,7 @@ const ohioStates = [
   "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"
 ];
 
-export function ConsultationForm({ variant = "default" }: ConsultationFormProps) {
+export function ConsultationForm({ variant = "default", iconOnly = false }: ConsultationFormProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -222,12 +224,22 @@ export function ConsultationForm({ variant = "default" }: ConsultationFormProps)
       <DialogTrigger asChild>
         <Button 
           variant={variant === "hero" ? "secondary" : "default"} 
-          size={variant === "hero" ? "xl" : "sm"}
-          className={variant === "hero" ? "gap-2 bg-white text-primary hover:bg-white/90 font-bold" : "gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3 h-8 sm:h-9"}
+          size={iconOnly ? "icon" : (variant === "hero" ? "xl" : "sm")}
+          className={iconOnly 
+            ? "h-8 w-8 sm:h-9 sm:w-9"
+            : variant === "hero" 
+              ? "gap-2 bg-white text-primary hover:bg-white/90 font-bold" 
+              : "gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3 h-8 sm:h-9"
+          }
+          title="Request Consultation"
         >
-          <Calendar className="h-3 w-3 sm:h-4 sm:w-4" />
-          <span className="hidden sm:inline">Request Consultation</span>
-          <span className="sm:hidden">Consult</span>
+          <Calendar className={iconOnly ? "h-4 w-4" : "h-3 w-3 sm:h-4 sm:w-4"} />
+          {!iconOnly && (
+            <>
+              <span className="hidden sm:inline">Request Consultation</span>
+              <span className="sm:hidden">Consult</span>
+            </>
+          )}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[550px] max-h-[90vh] p-0">
