@@ -21,7 +21,7 @@ import {
   Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { VoiceRecorder } from "@/components/VoiceRecorder";
+
 import { TextToSpeech } from "@/components/TextToSpeech";
 import {
   Tooltip,
@@ -141,10 +141,6 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
     const path = location.pathname;
     return PAGE_PROMPTS[path] || PAGE_PROMPTS.default;
   }, [location.pathname]);
-
-  const handleVoiceTranscript = (text: string) => {
-    setInput(prev => prev + (prev ? " " : "") + text);
-  };
 
   const handlePromptClick = (prompt: string) => {
     setInput(prompt);
@@ -435,10 +431,6 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                   <Send className="h-4 w-4" />
                 </Button>
               </div>
-              <div className="flex justify-between items-center">
-                <VoiceRecorder onTranscript={handleVoiceTranscript} />
-                <span className="text-xs text-muted-foreground">Speak or type</span>
-              </div>
             </form>
           </div>
         </TabsContent>
@@ -528,17 +520,11 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
                 />
               </div>
               <div>
-                <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium">Your Notes</label>
-                  <VoiceRecorder 
-                    onTranscript={(text) => setReportInput(prev => ({ ...prev, notes: prev.notes + (prev.notes ? " " : "") + text }))} 
-                    className="scale-90"
-                  />
-                </div>
+                <label className="text-sm font-medium">Your Notes</label>
                 <textarea
                   value={reportInput.notes}
                   onChange={(e) => setReportInput(prev => ({ ...prev, notes: e.target.value }))}
-                  placeholder="Enter your observations and notes or use voice input..."
+                  placeholder="Enter your observations and notes..."
                   className="w-full mt-1 p-2 border rounded-md text-sm min-h-[100px]"
                 />
               </div>
