@@ -1,6 +1,8 @@
 import { useAuth } from "@/hooks/useAuth";
 import { useTrainingCourses } from "@/hooks/useTrainingCourses";
 import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
+import { useUserPoints } from "@/hooks/useUserPoints";
+import { useUserAchievements, ACHIEVEMENT_DEFINITIONS } from "@/hooks/useUserAchievements";
 import { PointsDisplay } from "@/components/training/PointsDisplay";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +19,10 @@ import {
   Loader2,
   Lock,
   Camera,
-  Sparkles
+  Sparkles,
+  Flame,
+  Target,
+  Building2
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { format } from "date-fns";
@@ -25,17 +30,40 @@ import { motion } from "framer-motion";
 import { useDemo, demoTrainingAchievements } from "@/contexts/DemoContext";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 
+// Icon mapping for dynamic badge icons
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  Award,
+  Trophy,
+  Star,
+  CheckCircle2,
+  GraduationCap,
+  Flame,
+  Target,
+  Building2,
+  Sparkles,
+};
+
 export default function AchievementsPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { isDemoMode } = useDemo();
-  const { courses: realCourses, loading, totalPoints: realTotalPoints, badges: realBadges } = useTrainingCourses();
+  const { courses: realCourses, loading, totalPoints: trainingPoints, badges: trainingBadges } = useTrainingCourses();
   const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
+  
+  // Database-backed points and achievements
+  const { points: userPoints, isLoading: pointsLoading } = useUserPoints();
+  const { achievements, isLoading: achievementsLoading } = useUserAchievements();
 
   // Use demo data when in demo mode
   const courses = isDemoMode ? demoTrainingAchievements.courses : realCourses;
-  const totalPoints = isDemoMode ? demoTrainingAchievements.totalPoints : realTotalPoints;
-  const badges = isDemoMode ? demoTrainingAchievements.badges : realBadges;
+  
+  // Combine training points with database points
+  const totalPoints = isDemoMode 
+    ? demoTrainingAchievements.totalPoints 
+    : trainingPoints + userPoints.total_points;
+  
+  // Combine training badges with database achievements
+  const badges = isDemoMode ? demoTrainingAchievements.badges : trainingBadges;
   
   // Get Started counts as a milestone (demo mode always shows as completed)
   const getStartedComplete = isDemoMode || isGetStartedCompleted;
@@ -58,7 +86,7 @@ export default function AchievementsPage() {
     );
   }
 
-  if (loading && !isDemoMode) {
+  if ((loading || pointsLoading || achievementsLoading) && !isDemoMode) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -105,7 +133,7 @@ export default function AchievementsPage() {
     },
     { 
       label: "Badges Earned", 
-      value: badges.length, 
+      value: badges.length + achievements.length, 
       icon: Award,
       gradient: "from-purple-500/20 via-pink-500/20 to-fuchsia-500/20",
       iconBg: "bg-gradient-to-br from-purple-500 to-pink-500",
@@ -113,6 +141,9 @@ export default function AchievementsPage() {
       borderColor: "border-purple-500/30"
     },
   ];
+  
+  // Current streak display
+  const currentStreak = userPoints.current_streak;
 
   // Badge color rotation
   const badgeColors = [
@@ -186,8 +217,44 @@ export default function AchievementsPage() {
           ))}
         </div>
 
-        {/* Badges Section */}
-        {badges.length > 0 && (
+        {/* Current Streak Display */}
+        {currentStreak > 0 && !isDemoMode && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35 }}
+          >
+            <Card className="mt-6 bg-gradient-to-br from-orange-500/10 to-red-500/10 border-orange-500/30">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <motion.div
+                      animate={{ scale: [1, 1.1, 1] }}
+                      transition={{ duration: 1, repeat: Infinity }}
+                      className="p-3 rounded-full bg-gradient-to-br from-orange-500 to-red-500"
+                    >
+                      <Flame className="w-6 h-6 text-white" />
+                    </motion.div>
+                    <div>
+                      <h3 className="font-bold text-lg text-orange-400">{currentStreak} Day Streak!</h3>
+                      <p className="text-sm text-muted-foreground">
+                        Keep it up! Longest: {userPoints.longest_streak} days
+                      </p>
+                    </div>
+                  </div>
+                  {userPoints.streak_bonus > 0 && (
+                    <Badge className="bg-gradient-to-r from-orange-500 to-red-500 text-white border-0">
+                      +{userPoints.streak_bonus} bonus pts
+                    </Badge>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        )}
+
+        {/* Database Achievements Section */}
+        {achievements.length > 0 && !isDemoMode && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -200,7 +267,75 @@ export default function AchievementsPage() {
                     <Trophy className="w-5 h-5 text-white" />
                   </div>
                   <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                    Earned Badges
+                    Unlocked Achievements
+                  </span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  {achievements.map((achievement, idx) => {
+                    const IconComponent = ICON_MAP[achievement.badge_icon || "Award"] || Award;
+                    const iconColor = achievement.badge_color || "text-purple-400";
+                    const colorScheme = badgeColors[idx % badgeColors.length];
+                    
+                    return (
+                      <motion.div
+                        key={achievement.id}
+                        initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                        transition={{ delay: idx * 0.1, type: "spring" }}
+                        whileHover={{ scale: 1.05, rotate: 2 }}
+                        className={`p-4 rounded-xl border ${colorScheme.border} bg-gradient-to-br ${colorScheme.gradient} text-center`}
+                      >
+                        <div className="relative inline-block">
+                          <IconComponent className={`w-12 h-12 mx-auto ${iconColor} mb-2`} />
+                          <motion.div
+                            animate={{ scale: [1, 1.2, 1] }}
+                            transition={{ duration: 2, repeat: Infinity, delay: idx * 0.3 }}
+                            className="absolute -top-1 -right-1"
+                          >
+                            <Sparkles className={`w-4 h-4 ${iconColor}`} />
+                          </motion.div>
+                        </div>
+                        <h4 className="font-semibold text-sm">{achievement.achievement_name}</h4>
+                        {achievement.achievement_description && (
+                          <p className="text-xs text-muted-foreground mt-1">{achievement.achievement_description}</p>
+                        )}
+                        <div className="flex items-center justify-center gap-1 mt-2">
+                          <Badge className="bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0 text-xs">
+                            <Star className="w-3 h-3 mr-1" />
+                            {achievement.points_awarded} pts
+                          </Badge>
+                        </div>
+                        {achievement.unlocked_at && (
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {format(new Date(achievement.unlocked_at), "MMM d, yyyy")}
+                          </p>
+                        )}
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        )}
+
+        {/* Training Badges Section */}
+        {badges.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45 }}
+          >
+            <Card className="mt-6 bg-gradient-to-br from-cyan-500/5 to-teal-500/5 border-cyan-500/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <div className="p-2 rounded-lg bg-gradient-to-br from-cyan-500 to-teal-500">
+                    <GraduationCap className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">
+                    Training Badges
                   </span>
                 </CardTitle>
               </CardHeader>
