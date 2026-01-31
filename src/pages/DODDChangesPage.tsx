@@ -163,12 +163,19 @@ export default function DODDChangesPage() {
                   )}
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>
+            <TooltipContent>
                 {hasLiveSync ? "Scan DODD Changes" : "Upgrade to scan (Pro+)"}
               </TooltipContent>
             </Tooltip>
             <Badge variant="outline" className="gap-1 sm:gap-1.5 text-[10px] sm:text-xs h-6 sm:h-7 px-1.5 sm:px-2">
               <Clock className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+              <span className="hidden xs:inline">Scanned </span>
+              {changes.length > 0 
+                ? format(
+                    new Date(Math.max(...changes.map(c => new Date(c.created_at).getTime()))), 
+                    "MMM d, yyyy"
+                  ) 
+                : "—"}
               <span className="hidden xs:inline">Updated </span>
               {changes.length > 0 ? format(new Date(changes[0]?.created_at), "MMM d, yyyy") : "—"}
             </Badge>
