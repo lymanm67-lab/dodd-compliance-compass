@@ -815,7 +815,7 @@ export const HR_DEMO_SCENARIOS = {
   }
 };
 
-export const HR_QUICK_REFERENCE = [
+export const HR_QUICK_REFERENCE: Array<{ title: string; items: string[]; note?: string }> = [
   {
     title: "Investigation Timeline",
     items: [
