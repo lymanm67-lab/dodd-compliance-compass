@@ -2175,6 +2175,42 @@ export type Database = {
         }
         Relationships: []
       }
+      operations_assessment_results: {
+        Row: {
+          answers: Json
+          completed_at: string
+          created_at: string
+          grade: string
+          grade_label: string
+          id: string
+          score: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          answers?: Json
+          completed_at?: string
+          created_at?: string
+          grade: string
+          grade_label: string
+          id?: string
+          score: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answers?: Json
+          completed_at?: string
+          created_at?: string
+          grade?: string
+          grade_label?: string
+          id?: string
+          score?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       poc_templates: {
         Row: {
           citation_description: string | null
