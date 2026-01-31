@@ -105,9 +105,17 @@ export function waitForVoices(): Promise<SpeechSynthesisVoice[]> {
 
     // Chrome loads voices asynchronously
     if (window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = () => {
+      // Set up the handler
+      const handleVoicesChanged = () => {
         resolve(window.speechSynthesis.getVoices());
       };
+      window.speechSynthesis.onvoiceschanged = handleVoicesChanged;
+      
+      // Timeout fallback - don't hang forever if voices never load
+      setTimeout(() => {
+        const fallbackVoices = window.speechSynthesis?.getVoices() || [];
+        resolve(fallbackVoices);
+      }, 1000);
     } else {
       resolve([]);
     }
