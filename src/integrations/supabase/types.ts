@@ -2316,6 +2316,36 @@ export type Database = {
         }
         Relationships: []
       }
+      reward_redemptions: {
+        Row: {
+          created_at: string
+          id: string
+          points_spent: number
+          redeemed_at: string
+          reward_id: string
+          reward_name: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          points_spent: number
+          redeemed_at?: string
+          reward_id: string
+          reward_name: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          points_spent?: number
+          redeemed_at?: string
+          reward_id?: string
+          reward_name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       scheduled_campaigns: {
         Row: {
           created_at: string
@@ -2992,6 +3022,48 @@ export type Database = {
         }
         Relationships: []
       }
+      user_achievements: {
+        Row: {
+          achievement_category: string
+          achievement_description: string | null
+          achievement_id: string
+          achievement_name: string
+          badge_color: string | null
+          badge_icon: string | null
+          created_at: string
+          id: string
+          points_awarded: number
+          unlocked_at: string
+          user_id: string
+        }
+        Insert: {
+          achievement_category: string
+          achievement_description?: string | null
+          achievement_id: string
+          achievement_name: string
+          badge_color?: string | null
+          badge_icon?: string | null
+          created_at?: string
+          id?: string
+          points_awarded?: number
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          achievement_category?: string
+          achievement_description?: string | null
+          achievement_id?: string
+          achievement_name?: string
+          badge_color?: string | null
+          badge_icon?: string | null
+          created_at?: string
+          id?: string
+          points_awarded?: number
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_case_study_attempts: {
         Row: {
           answers: Json | null
@@ -3120,6 +3192,57 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_points: {
+        Row: {
+          annual_points: number
+          created_at: string
+          current_streak: number
+          daily_points: number
+          id: string
+          last_activity_date: string | null
+          longest_streak: number
+          monthly_points: number
+          quarterly_points: number
+          streak_bonus: number
+          total_points: number
+          updated_at: string
+          user_id: string
+          weekly_points: number
+        }
+        Insert: {
+          annual_points?: number
+          created_at?: string
+          current_streak?: number
+          daily_points?: number
+          id?: string
+          last_activity_date?: string | null
+          longest_streak?: number
+          monthly_points?: number
+          quarterly_points?: number
+          streak_bonus?: number
+          total_points?: number
+          updated_at?: string
+          user_id: string
+          weekly_points?: number
+        }
+        Update: {
+          annual_points?: number
+          created_at?: string
+          current_streak?: number
+          daily_points?: number
+          id?: string
+          last_activity_date?: string | null
+          longest_streak?: number
+          monthly_points?: number
+          quarterly_points?: number
+          streak_bonus?: number
+          total_points?: number
+          updated_at?: string
+          user_id?: string
+          weekly_points?: number
+        }
+        Relationships: []
       }
       user_roles: {
         Row: {
