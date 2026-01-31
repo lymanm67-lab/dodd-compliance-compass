@@ -247,7 +247,7 @@ export default function HRHubPage() {
           category.borderColor
         )}>
           <div className={cn(
-            "absolute inset-0 bg-gradient-to-r opacity-50",
+            "absolute inset-0 bg-gradient-to-r opacity-50 pointer-events-none",
             category.gradientFrom,
             category.gradientTo
           )} />
@@ -469,7 +469,7 @@ export default function HRHubPage() {
           {/* HR Resources Tab */}
           <TabsContent value="resources" className="space-y-4">
             <Card className="border-l-4 border-amber-400 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/10 opacity-50" />
+              <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/10 opacity-50 pointer-events-none" />
               <CardContent className="py-5 relative">
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/25">
