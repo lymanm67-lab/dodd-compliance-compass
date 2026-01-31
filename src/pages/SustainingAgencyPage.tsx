@@ -671,7 +671,14 @@ Remember: an honest self-assessment is your first line of defense against compli
                     </TooltipTrigger>
                     <TooltipContent>Audio guidance for this section</TooltipContent>
                   </Tooltip>
-                  <Badge variant="secondary">{getProgress(cycle)}% Complete</Badge>
+                  {getProgress(cycle) === 100 ? (
+                    <Badge className="bg-green-500 text-white gap-1">
+                      <CheckCircle2 className="w-3 h-3" />
+                      Done
+                    </Badge>
+                  ) : (
+                    <Badge variant="secondary">{getProgress(cycle)}% Complete</Badge>
+                  )}
                 </div>
 
                 {/* Scenarios & Key Points Panel */}
