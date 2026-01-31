@@ -1,4 +1,4 @@
-// App router v1.1.10 - hard reset SW/caches when build changes
+// App router v1.1.11 - iOS PWA aggressive cache clearing and update detection
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
