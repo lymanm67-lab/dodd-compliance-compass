@@ -49,15 +49,15 @@ export function PageTourHeader({ routePath, className = "", showConsultation = f
   }
 
   return (
-    <div className={`flex items-center justify-between gap-3 mb-4 ${className}`}>
+    <div className={`flex items-center justify-between gap-2 sm:gap-3 mb-4 ${className}`}>
       {!hideBackButton ? (
         <Button 
           variant="outline" 
           size="sm" 
           onClick={handleBack}
-          className="gap-1.5"
+          className="gap-1 sm:gap-1.5 text-xs sm:text-sm px-2 sm:px-3 h-8 sm:h-9"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-3 w-3 sm:h-4 sm:w-4" />
           Back
         </Button>
       ) : (
@@ -65,7 +65,7 @@ export function PageTourHeader({ routePath, className = "", showConsultation = f
       )}
       
       {/* Right side: Tour button and optional Consultation button aligned */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2">
         {tourConfig && (
           <InteractiveHighlight 
             targets={tourConfig.targets}
