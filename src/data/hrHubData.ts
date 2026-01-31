@@ -2045,6 +2045,606 @@ Supervisor Signature: _________________________ Date: ____________`,
     ]
   },
 
+  // ===== INVESTIGATION FORMS =====
+  {
+    id: "form-investigation-documentation",
+    category: "performance",
+    title: "Investigation Documentation Template",
+    description: "Comprehensive template for documenting workplace investigation process, interviews, and evidence.",
+    formTemplate: `[AGENCY NAME]
+WORKPLACE INVESTIGATION DOCUMENTATION
+
+═══════════════════════════════════════════════════════════════════
+CASE INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Case Number: INV-________-________ (Year-Sequential Number)
+Date Investigation Opened: _____________________________________
+Investigator Name: ___________________________________________
+Investigator Title: __________________________________________
+
+Type of Allegation:
+□ Harassment          □ Discrimination       □ Retaliation
+□ Policy Violation    □ Misconduct           □ Theft/Fraud
+□ Safety Violation    □ Attendance Pattern   □ Other: ___________
+
+═══════════════════════════════════════════════════════════════════
+COMPLAINT/ALLEGATION DETAILS
+═══════════════════════════════════════════════════════════════════
+
+Complainant Name: _____________________________________________
+(If anonymous, note: "Anonymous Complaint Received")
+
+Accused Employee Name: ________________________________________
+Accused Employee Title: _______________________________________
+Accused Employee Supervisor: __________________________________
+
+Date Complaint Received: ______________________________________
+How Complaint Was Received: □ Written  □ Verbal  □ Anonymous  □ Third Party
+
+Summary of Allegation (Include specific dates, times, locations, and behaviors):
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+Witnesses Identified:
+1. ___________________________ Relationship: ___________________
+2. ___________________________ Relationship: ___________________
+3. ___________________________ Relationship: ___________________
+
+═══════════════════════════════════════════════════════════════════
+INVESTIGATION TIMELINE
+═══════════════════════════════════════════════════════════════════
+
+Date/Time              Action Taken                    By Whom
+____________  ________________________________  ___________________
+____________  ________________________________  ___________________
+____________  ________________________________  ___________________
+____________  ________________________________  ___________________
+____________  ________________________________  ___________________
+
+═══════════════════════════════════════════════════════════════════
+EVIDENCE COLLECTED
+═══════════════════════════════════════════════════════════════════
+
+Documents Reviewed:
+□ Personnel file           □ Time records         □ Email records
+□ Incident reports         □ Training records     □ Prior warnings
+□ Security footage         □ Text messages        □ Other: _________
+
+Description of Evidence:
+_______________________________________________________________
+_______________________________________________________________
+
+Physical Evidence (if any):
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+INTERVIEW SUMMARY
+═══════════════════════════════════════════════════════════════════
+(Attach separate Witness Statement Forms for each interview)
+
+Complainant Interview:
+Date: _____________ Time: _____________ Duration: ________________
+Key Points: ___________________________________________________
+_______________________________________________________________
+
+Accused Employee Interview:
+Date: _____________ Time: _____________ Duration: ________________
+Key Points: ___________________________________________________
+_______________________________________________________________
+
+Witness Interviews Conducted: (List names and dates)
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+CREDIBILITY ASSESSMENT
+═══════════════════════════════════════════════════════════════════
+
+Factors Considered:
+□ Specificity of accounts    □ Consistency of statements
+□ Corroborating evidence     □ Demeanor during interview
+□ Motive to lie              □ Pattern of behavior
+□ Plausibility of accounts
+
+Credibility Analysis:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+INVESTIGATION STATUS
+═══════════════════════════════════════════════════════════════════
+
+□ Open - Investigation in Progress
+□ Pending - Awaiting Additional Information
+□ Closed - Investigation Complete
+
+Date Investigation Closed: ____________________________________
+Reason for Closure: __________________________________________
+
+═══════════════════════════════════════════════════════════════════
+DOCUMENTATION RETENTION
+═══════════════════════════════════════════════════════════════════
+
+All investigation documentation maintained in:
+□ Confidential Investigation File (separate from personnel file)
+□ Copies to HR Director
+□ Copies to Legal Counsel (if applicable)
+
+Retention Period: Minimum 7 years from date of closure
+
+───────────────────────────────────────────────────────────────────
+Investigator Signature: _________________________ Date: ___________
+HR Director Review: ____________________________ Date: ___________`,
+    instructions: [
+      "Open this form immediately upon receiving a complaint or allegation",
+      "Assign a unique case number and maintain chronological timeline",
+      "Document ALL actions taken during investigation, no matter how small",
+      "Keep investigation files separate from regular personnel files",
+      "Update this form after each interview or evidence collection"
+    ],
+    tips: [
+      "The timeline section is your proof of prompt, thorough investigation",
+      "Be objective - document facts, not opinions or conclusions until the end",
+      "If you consult legal counsel, note it in the timeline without details",
+      "This document may be subpoenaed - write as if it will be read by a judge",
+      "Include negative findings too - 'No evidence found supporting...' is important"
+    ]
+  },
+  {
+    id: "form-witness-statement",
+    category: "performance",
+    title: "Witness Statement Form",
+    description: "Standardized form for documenting witness interviews during workplace investigations.",
+    formTemplate: `[AGENCY NAME]
+WITNESS STATEMENT FORM
+
+═══════════════════════════════════════════════════════════════════
+STATEMENT INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Case Number: INV-________-________
+Date of Statement: ____________________________________________
+Time Started: _________________ Time Ended: ___________________
+Location of Interview: ________________________________________
+Interviewer Name/Title: _______________________________________
+
+═══════════════════════════════════════════════════════════════════
+WITNESS INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Witness Name: _________________________________________________
+Job Title: ____________________________________________________
+Department: ___________________________________________________
+Work Schedule: ________________________________________________
+Phone: _____________________ Email: ___________________________
+Relationship to Complainant: __________________________________
+Relationship to Accused: ______________________________________
+How long has witness known both parties? _______________________
+
+═══════════════════════════════════════════════════════════════════
+CONFIDENTIALITY NOTICE
+═══════════════════════════════════════════════════════════════════
+
+The following statement has been read to the witness:
+
+"This interview is part of an internal investigation. You are 
+expected to keep this interview confidential and not discuss it 
+with coworkers. Confidentiality protects the integrity of the 
+investigation and all parties involved. Retaliation against anyone 
+participating in this investigation is strictly prohibited and 
+will result in disciplinary action."
+
+Witness acknowledges understanding: □ Yes  □ No
+If no, explain: _______________________________________________
+
+═══════════════════════════════════════════════════════════════════
+WITNESS STATEMENT
+═══════════════════════════════════════════════════════════════════
+
+Opening Question: "Please tell me, in your own words, what you 
+know about [brief description of matter being investigated]."
+
+(Document witness response verbatim or as close as possible)
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+FOLLOW-UP QUESTIONS AND RESPONSES
+═══════════════════════════════════════════════════════════════════
+
+Q1: _________________________________________________________
+A1: _________________________________________________________
+_______________________________________________________________
+
+Q2: _________________________________________________________
+A2: _________________________________________________________
+_______________________________________________________________
+
+Q3: _________________________________________________________
+A3: _________________________________________________________
+_______________________________________________________________
+
+Q4: _________________________________________________________
+A4: _________________________________________________________
+_______________________________________________________________
+
+Q5: _________________________________________________________
+A5: _________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+SPECIFIC DETAILS
+═══════════════════════════════════════════════════════════════════
+
+Date(s) of incident(s) witnessed: _____________________________
+Time(s): _____________________________________________________
+Location(s): _________________________________________________
+
+Who else was present? _________________________________________
+_______________________________________________________________
+
+What exactly did you see? (Be specific)
+_______________________________________________________________
+_______________________________________________________________
+
+What exactly did you hear? (Use exact words if possible)
+_______________________________________________________________
+_______________________________________________________________
+
+What happened immediately before the incident?
+_______________________________________________________________
+_______________________________________________________________
+
+What happened immediately after the incident?
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+DOCUMENTATION AWARENESS
+═══════════════════════════════════════════════════════════════════
+
+Does the witness have any documents, texts, emails, photos, or 
+other evidence related to this matter?
+□ Yes  □ No
+
+If yes, describe: _____________________________________________
+_______________________________________________________________
+
+Has witness provided copies? □ Yes  □ No (If yes, attach)
+
+═══════════════════════════════════════════════════════════════════
+PRIOR KNOWLEDGE
+═══════════════════════════════════════════════════════════════════
+
+Has the witness observed similar behavior before?
+□ Yes  □ No  □ Unknown
+
+If yes, describe: _____________________________________________
+_______________________________________________________________
+
+Has the witness received any reports or complaints from others?
+□ Yes  □ No
+
+If yes, describe: _____________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+CREDIBILITY OBSERVATIONS (Investigator Use Only)
+═══════════════════════════════════════════════════════════════════
+
+Demeanor during interview: ____________________________________
+Consistency of account: _______________________________________
+Level of detail provided: _____________________________________
+Potential bias or motive: _____________________________________
+
+═══════════════════════════════════════════════════════════════════
+WITNESS CERTIFICATION
+═══════════════════════════════════════════════════════════════════
+
+"I affirm that the information I have provided in this statement 
+is true and accurate to the best of my knowledge. I understand 
+that providing false information during an investigation may 
+result in disciplinary action."
+
+Witness Signature: ____________________________ Date: __________
+Witness Printed Name: _________________________________________
+
+───────────────────────────────────────────────────────────────────
+Interviewer Signature: ________________________ Date: __________
+Interviewer Printed Name: _____________________________________`,
+    instructions: [
+      "Complete a separate form for EACH witness interviewed",
+      "Interview witnesses separately - never together",
+      "Read the confidentiality notice aloud at the start of each interview",
+      "Document responses as close to verbatim as possible",
+      "Have witness sign the statement before concluding"
+    ],
+    tips: [
+      "Start with open-ended questions before getting specific",
+      "Don't lead the witness - ask 'What did you see?' not 'Did you see them argue?'",
+      "Allow pauses - witnesses often remember more details after a moment of silence",
+      "If witness refuses to sign, note 'Witness declined to sign' and sign it yourself",
+      "Complete the credibility section immediately after the interview while fresh"
+    ]
+  },
+  {
+    id: "form-investigation-findings",
+    category: "performance",
+    title: "Investigation Findings Report",
+    description: "Final report template summarizing investigation findings, conclusions, and recommended actions.",
+    formTemplate: `[AGENCY NAME]
+INVESTIGATION FINDINGS REPORT
+
+═══════════════════════════════════════════════════════════════════
+REPORT INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+Case Number: INV-________-________
+Report Date: _________________________________________________
+Prepared By: _________________________________________________
+Title: _______________________________________________________
+
+CONFIDENTIAL - FOR AUTHORIZED PERSONNEL ONLY
+This report contains confidential information and should be 
+handled in accordance with agency privacy policies.
+
+═══════════════════════════════════════════════════════════════════
+EXECUTIVE SUMMARY
+═══════════════════════════════════════════════════════════════════
+
+Nature of Complaint: __________________________________________
+_______________________________________________________________
+
+Investigation Duration: From _____________ to _________________
+
+Brief Summary of Findings:
+□ Allegation(s) Substantiated
+□ Allegation(s) Partially Substantiated
+□ Allegation(s) Not Substantiated
+□ Inconclusive - Insufficient Evidence
+
+One-paragraph summary of findings:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+PARTIES INVOLVED
+═══════════════════════════════════════════════════════════════════
+
+Complainant:
+Name: __________________________ Title: _______________________
+Department: ____________________ Hire Date: ___________________
+
+Respondent (Accused):
+Name: __________________________ Title: _______________________
+Department: ____________________ Hire Date: ___________________
+Prior Disciplinary History: □ Yes  □ No
+If yes, summarize: ____________________________________________
+
+═══════════════════════════════════════════════════════════════════
+ALLEGATION(S)
+═══════════════════════════════════════════════════════════════════
+
+Allegation 1: ________________________________________________
+_______________________________________________________________
+Policy/Standard Allegedly Violated: ___________________________
+
+Allegation 2 (if applicable): _________________________________
+_______________________________________________________________
+Policy/Standard Allegedly Violated: ___________________________
+
+Allegation 3 (if applicable): _________________________________
+_______________________________________________________________
+Policy/Standard Allegedly Violated: ___________________________
+
+═══════════════════════════════════════════════════════════════════
+INVESTIGATION METHODOLOGY
+═══════════════════════════════════════════════════════════════════
+
+Interviews Conducted:
+Name                    Title                   Date
+___________________  _____________________  ___________________
+___________________  _____________________  ___________________
+___________________  _____________________  ___________________
+___________________  _____________________  ___________________
+
+Documents/Evidence Reviewed:
+□ Personnel files          □ Time and attendance records
+□ Email correspondence     □ Text messages/communications
+□ Incident reports         □ Training records
+□ Security footage         □ Prior disciplinary records
+□ Policies/procedures      □ Other: _________________________
+
+═══════════════════════════════════════════════════════════════════
+SUMMARY OF EVIDENCE
+═══════════════════════════════════════════════════════════════════
+
+Complainant's Account:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+Respondent's Account:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+Corroborating Evidence:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+Conflicting Evidence:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+CREDIBILITY ANALYSIS
+═══════════════════════════════════════════════════════════════════
+
+Factors Considered:
+• Inherent plausibility of each account
+• Corroboration from other evidence or witnesses
+• Specificity and consistency of accounts
+• Demeanor during interviews
+• Motive to falsify (for all parties)
+• Past record of similar behavior
+
+Analysis:
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+FINDINGS OF FACT
+═══════════════════════════════════════════════════════════════════
+(State each finding based on preponderance of evidence standard)
+
+Finding 1: ____________________________________________________
+_______________________________________________________________
+Supporting Evidence: __________________________________________
+
+Finding 2: ____________________________________________________
+_______________________________________________________________
+Supporting Evidence: __________________________________________
+
+Finding 3: ____________________________________________________
+_______________________________________________________________
+Supporting Evidence: __________________________________________
+
+═══════════════════════════════════════════════════════════════════
+CONCLUSIONS
+═══════════════════════════════════════════════════════════════════
+
+Allegation 1:
+□ Substantiated  □ Not Substantiated  □ Inconclusive
+Basis for Conclusion: _________________________________________
+_______________________________________________________________
+
+Allegation 2 (if applicable):
+□ Substantiated  □ Not Substantiated  □ Inconclusive
+Basis for Conclusion: _________________________________________
+_______________________________________________________________
+
+Allegation 3 (if applicable):
+□ Substantiated  □ Not Substantiated  □ Inconclusive
+Basis for Conclusion: _________________________________________
+_______________________________________________________________
+
+Policy Violations Found:
+□ Yes  □ No
+If yes, specify policies violated: ____________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+RECOMMENDATIONS
+═══════════════════════════════════════════════════════════════════
+
+For Respondent:
+□ No action warranted
+□ Coaching/counseling
+□ Verbal warning
+□ Written warning
+□ Final written warning
+□ Suspension (Duration: __________)
+□ Demotion
+□ Termination
+□ Other: ______________________________________________________
+
+Recommended Action Details:
+_______________________________________________________________
+_______________________________________________________________
+
+For Complainant:
+□ No action needed
+□ Safety measures implemented
+□ Follow-up meeting scheduled
+□ Other: ______________________________________________________
+
+Systemic Recommendations:
+□ Policy clarification needed
+□ Additional training recommended
+□ Process improvement identified
+□ Other: ______________________________________________________
+
+Details: ______________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+FOLLOW-UP REQUIRED
+═══════════════════════════════════════════════════════════════════
+
+□ Notify complainant of outcome
+□ Implement disciplinary action
+□ Schedule follow-up with affected parties
+□ Monitor workplace dynamics
+□ Update policies/procedures
+□ Conduct training
+
+Timeline for Follow-Up Actions:
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════════════
+APPROVAL
+═══════════════════════════════════════════════════════════════════
+
+Investigator Signature: ______________________ Date: ___________
+Investigator Printed Name: ___________________________________
+
+HR Director Review: __________________________ Date: ___________
+HR Director Printed Name: ____________________________________
+
+Executive Director Review: ____________________ Date: ___________
+(Required for termination recommendations)
+
+Legal Counsel Review: ________________________ Date: ___________
+(If applicable)
+
+═══════════════════════════════════════════════════════════════════
+ATTACHMENTS
+═══════════════════════════════════════════════════════════════════
+
+□ Investigation Documentation Template
+□ Witness Statement Forms (Number: _____)
+□ Documentary Evidence
+□ Photos/Screenshots
+□ Prior Disciplinary Records
+□ Other: ______________________________________________________
+
+───────────────────────────────────────────────────────────────────
+DISTRIBUTION: This report is confidential and distributed only to:
+□ HR Director  □ Executive Director  □ Legal Counsel  □ Board (if applicable)
+Do NOT place in employee personnel file. Maintain in confidential investigation file.`,
+    instructions: [
+      "Complete this report within 5 business days of concluding the investigation",
+      "Use the preponderance of evidence standard (more likely than not)",
+      "State findings objectively - avoid inflammatory language",
+      "Include all evidence, even evidence that doesn't support your conclusion",
+      "Have HR Director review before finalizing"
+    ],
+    tips: [
+      "Write as if this report will be read by a judge or jury - it might be",
+      "Be thorough but concise - decision-makers need clear conclusions",
+      "Separate facts from conclusions - let the reader follow your reasoning",
+      "If evidence is conflicting, explain how you weighed it",
+      "Recommendations should be proportionate to the findings"
+    ]
+  },
+
   // ===== POLICIES & PROCEDURES FORMS =====
   {
     id: "form-policy-acknowledgment",

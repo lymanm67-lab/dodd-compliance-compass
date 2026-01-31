@@ -160,12 +160,22 @@ export default function HRHubPage() {
   const hasBasicHR = hasFeatureAccess("sustaining_hr_hub_basic");
   const hasFullHR = hasFeatureAccess("sustaining_hr_hub_full");
 
-  // Stop speech on unmount
+  // Stop speech on unmount and handle navigation events
   useEffect(() => {
+    const handleNavigation = (event: CustomEvent<{ tab: string }>) => {
+      if (event.detail?.tab) {
+        setResourceTab(event.detail.tab);
+        setActiveTab("resources");
+      }
+    };
+
+    window.addEventListener('hr-hub-navigate', handleNavigation as EventListener);
+
     return () => {
       if (window.speechSynthesis) {
         window.speechSynthesis.cancel();
       }
+      window.removeEventListener('hr-hub-navigate', handleNavigation as EventListener);
     };
   }, []);
 
@@ -467,7 +477,7 @@ export default function HRHubPage() {
           ))}
 
           {/* HR Resources Tab */}
-          <TabsContent value="resources" className="space-y-4">
+          <TabsContent value="resources" className="space-y-4" id="hr-tools-section">
             <Card className="border-l-4 border-amber-400 overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/10 opacity-50 pointer-events-none" />
               <CardContent className="py-5 relative">
