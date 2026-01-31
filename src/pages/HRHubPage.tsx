@@ -159,6 +159,9 @@ export default function HRHubPage() {
     try {
       await waitForVoices();
       window.speechSynthesis.cancel();
+      
+      // Small delay after cancel for browser stability
+      await new Promise(resolve => setTimeout(resolve, 100));
 
       const utterance = createNaturalUtterance(addNaturalPauses(PAGE_INTRO_TTS));
 
@@ -167,12 +170,22 @@ export default function HRHubPage() {
         setIsSpeaking(true);
       };
       utterance.onend = () => setIsSpeaking(false);
-      utterance.onerror = () => {
+      utterance.onerror = (e) => {
+        console.error("TTS error:", e);
         setIsLoadingTTS(false);
         setIsSpeaking(false);
+        toast.error("Audio playback failed");
       };
 
       window.speechSynthesis.speak(utterance);
+      
+      // Fallback: if onstart doesn't fire within 500ms, update state anyway
+      setTimeout(() => {
+        if (window.speechSynthesis.speaking) {
+          setIsLoadingTTS(false);
+          setIsSpeaking(true);
+        }
+      }, 500);
     } catch {
       setIsLoadingTTS(false);
       toast.error("Failed to initialize audio");
