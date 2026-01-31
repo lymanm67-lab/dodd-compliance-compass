@@ -1,4 +1,4 @@
-// App router v1.1.12 - force PWA update on iOS
+// App router v1.1.13 - journey completion refresh on iOS PWA
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";

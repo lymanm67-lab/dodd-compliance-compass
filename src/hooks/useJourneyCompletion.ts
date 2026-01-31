@@ -1,7 +1,12 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { gamePlanPhases } from "@/data/gamePlanContent";
+
+// Detect iOS for special handling
+const isIOS = typeof navigator !== 'undefined' && 
+  (/iPad|iPhone|iPod/.test(navigator.userAgent) || 
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 
 export interface JourneyCompletionStatus {
   snapshot: boolean;
@@ -94,15 +99,21 @@ export function useJourneyCompletion() {
     success: false,
   });
   const [isLoading, setIsLoading] = useState(true);
+  const lastCheckRef = useRef<number>(0);
 
   const checkCompletion = useCallback(async () => {
+    // Debounce rapid calls (especially on iOS)
+    const now = Date.now();
+    if (now - lastCheckRef.current < 500) return;
+    lastCheckRef.current = now;
+    
     // Start with localStorage checks (works for both logged-in and anonymous users)
     let snapshot = checkLocalSnapshotComplete();
     let sitePrepComplete = checkLocalSitePrepComplete();
     let gamePlanComplete = checkLocalGamePlanComplete();
     let trainingComplete = checkLocalTrainingComplete();
 
-    // For logged-in users, also check the database
+    // For logged-in users, also check the database (always on iOS to bypass stale cache)
     if (user) {
       try {
         // Check snapshot in database
@@ -186,12 +197,22 @@ export function useJourneyCompletion() {
     window.addEventListener("gamePlanCompleted", handleStorageChange);
     window.addEventListener("focus", handleStorageChange);
 
+    // iOS-specific: aggressive refresh when app becomes visible
+    const handleVisibilityChange = () => {
+      if (isIOS && document.visibilityState === 'visible') {
+        console.log("[useJourneyCompletion] iOS visibility change - forcing refresh");
+        checkCompletion();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     return () => {
       window.removeEventListener("storage", handleStorageChange);
       window.removeEventListener("snapshotCompleted", handleStorageChange);
       window.removeEventListener("sitePrepCompleted", handleStorageChange);
       window.removeEventListener("gamePlanCompleted", handleStorageChange);
       window.removeEventListener("focus", handleStorageChange);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [checkCompletion]);
 
