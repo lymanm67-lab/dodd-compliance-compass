@@ -828,7 +828,7 @@ export const HR_QUICK_REFERENCE = [
   {
     title: "Progressive Discipline Steps",
     items: [
-      "Step 1: Verbal coaching (documented)",
+      "Step 1: Memo of Expectations (MOE)",
       "Step 2: Written warning",
       "Step 3: Final written warning / PIP",
       "Step 4: Termination"
@@ -1841,7 +1841,7 @@ _______________________________________________________________
 PRIOR DISCUSSIONS/WARNINGS
 ═══════════════════════════════════════════════════════════════════
 
-□ Verbal coaching on _________________ regarding ________________
+□ Memo of Expectations (MOE) on _________________ regarding ________________
 □ Written warning on _________________ regarding ________________
 □ Other prior action: __________________________________________
 
