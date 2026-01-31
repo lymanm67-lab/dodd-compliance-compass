@@ -11,6 +11,7 @@ import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AgencyFundingScenarios } from "@/components/AgencyFundingScenarios";
 import { LifecycleGamification } from "@/components/agency-lifecycle/LifecycleGamification";
 import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingResources";
@@ -34,7 +35,10 @@ import {
   Calculator,
   Home,
   ArrowRight,
-  Handshake
+  Handshake,
+  Volume2,
+  VolumeX,
+  Info
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess } from "@/components/FeatureGate";
@@ -43,6 +47,9 @@ import { toast } from "sonner";
 import { useDemo, demoAgencyStartupProgress } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { speakText, stopSpeaking } from "@/lib/speechUtils";
+
+const INSTRUCTIONS_TEXT = `Welcome to the Agency Lifecycle Starting guide. This comprehensive tool helps you launch your Ohio developmental disabilities agency step by step. Work through each of the six modules: Foundation and Planning, Legal and Business Structure, DODD Certification, Medicaid Enrollment, Operations Setup, and Staffing and Training. Check off each step as you complete it, and add notes to track your progress. Use the Quick Tools section below to estimate startup costs and find the right provider type for your goals. Your progress is saved automatically, and you can generate a PDF report anytime.`;
 
 interface Module {
   id: string;
@@ -329,8 +336,26 @@ export default function AgencyStartupPage() {
   const hasFullAccess = useTierAccess("agency");
   const [activeModule, setActiveModule] = useState<string>("foundation");
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const [isSpeakingInstructions, setIsSpeakingInstructions] = useState(false);
   const { isDemoMode } = useDemo();
   const { settings } = useDemoSettings();
+
+  const handleToggleInstructions = () => {
+    if (isSpeakingInstructions) {
+      stopSpeaking();
+      setIsSpeakingInstructions(false);
+    } else {
+      speakText(INSTRUCTIONS_TEXT);
+      setIsSpeakingInstructions(true);
+      // Auto-stop after speech ends (approximate)
+      setTimeout(() => setIsSpeakingInstructions(false), 45000);
+    }
+  };
+
+  // Stop TTS on unmount
+  useEffect(() => {
+    return () => stopSpeaking();
+  }, []);
 
   // Fetch progress
   const { data: dbProgress = [] } = useQuery({
@@ -496,6 +521,29 @@ export default function AgencyStartupPage() {
             />
           </div>
         </div>
+
+        {/* Instructions with TTS */}
+        <Alert className="border-primary/30 bg-primary/5">
+          <Info className="h-5 w-5 text-primary" />
+          <AlertTitle className="flex items-center justify-between">
+            <span>How to Use This Guide</span>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleToggleInstructions}
+              className="ml-2"
+            >
+              {isSpeakingInstructions ? (
+                <><VolumeX className="h-4 w-4 mr-1" /> Stop</>
+              ) : (
+                <><Volume2 className="h-4 w-4 mr-1" /> Listen</>
+              )}
+            </Button>
+          </AlertTitle>
+          <AlertDescription className="text-muted-foreground">
+            Work through each of the six modules to launch your Ohio DD agency. Check off steps as you complete them, add notes, and track your progress. Use the Quick Tools below for cost estimation and provider type guidance. Generate a PDF report anytime.
+          </AlertDescription>
+        </Alert>
 
         {/* Gamification */}
         {user && (
