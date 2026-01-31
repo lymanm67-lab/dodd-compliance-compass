@@ -68,9 +68,20 @@ const statusLabels: Record<string, string> = {
   cancelled: "Cancelled",
 };
 
+// Helper to check if content is a 404 error page
+const is404Page = (content: string | null): boolean => {
+  if (!content) return false;
+  const lower = content.toLowerCase();
+  return (
+    lower.includes('404') && 
+    (lower.includes('page not found') || lower.includes('error-404'))
+  );
+};
+
 // Helper to clean markdown content for preview
 const cleanMarkdownPreview = (content: string | null): string => {
   if (!content) return "No content available";
+  if (is404Page(content)) return "⚠️ Page returned 404 error - content unavailable";
   
   return content
     // Remove images (including broken 404 images)
@@ -87,6 +98,8 @@ const cleanMarkdownPreview = (content: string | null): string => {
     .replace(/`([^`]+)`/g, '$1')
     // Remove horizontal rules
     .replace(/^---+$/gm, '')
+    // Remove table syntax
+    .replace(/\|/g, '')
     // Remove extra whitespace
     .replace(/\n{3,}/g, '\n\n')
     .trim()
@@ -456,36 +469,46 @@ export default function DODDChangesPage() {
               </Card>
             ) : (
               <div className="grid gap-4 md:grid-cols-2">
-                {scrapedContent.map((item) => (
-                  <Card key={item.id} className="hover:shadow-md transition-shadow">
-                    <CardHeader className="pb-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="space-y-1 flex-1 min-w-0">
-                          <Badge variant="outline" className="mb-1">
-                            {item.category}
-                          </Badge>
-                          <CardTitle className="text-base line-clamp-2">{item.title}</CardTitle>
+                {scrapedContent.map((item) => {
+                  const isError = is404Page(item.content);
+                  return (
+                    <Card key={item.id} className={`hover:shadow-md transition-shadow ${isError ? 'opacity-60 border-dashed' : ''}`}>
+                      <CardHeader className="pb-2">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="space-y-1 flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1">
+                              <Badge variant="outline">
+                                {item.category}
+                              </Badge>
+                              {isError && (
+                                <Badge variant="destructive" className="text-xs">
+                                  404 Error
+                                </Badge>
+                              )}
+                            </div>
+                            <CardTitle className="text-base line-clamp-2">{item.title}</CardTitle>
+                          </div>
+                          {item.url && (
+                            <Button variant="ghost" size="icon" className="shrink-0 h-8 w-8" asChild>
+                              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="h-4 w-4" />
+                              </a>
+                            </Button>
+                          )}
                         </div>
-                        {item.url && (
-                          <Button variant="ghost" size="icon" className="shrink-0 h-8 w-8" asChild>
-                            <a href={item.url} target="_blank" rel="noopener noreferrer">
-                              <ExternalLink className="h-4 w-4" />
-                            </a>
-                          </Button>
-                        )}
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground line-clamp-3">
-                        {cleanMarkdownPreview(item.content)}
-                      </p>
-                      <div className="flex items-center gap-1 mt-3 text-xs text-muted-foreground">
-                        <Clock className="h-3 w-3" />
-                        Scraped {item.last_scraped ? format(new Date(item.last_scraped), "MMM d, yyyy 'at' h:mm a") : "—"}
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground line-clamp-3">
+                          {cleanMarkdownPreview(item.content)}
+                        </p>
+                        <div className="flex items-center gap-1 mt-3 text-xs text-muted-foreground">
+                          <Clock className="h-3 w-3" />
+                          Scraped {item.last_scraped ? format(new Date(item.last_scraped), "MMM d, yyyy 'at' h:mm a") : "—"}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
               </div>
             )}
           </TabsContent>
