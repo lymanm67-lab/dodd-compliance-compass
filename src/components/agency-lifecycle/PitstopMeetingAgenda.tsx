@@ -51,7 +51,7 @@ export function PitstopMeetingAgenda() {
       `${i + 1}. ${q.question}\n   Purpose: ${q.purpose}`
     ).join("\n\n");
     
-    const fullText = `WEEKLY PITSTOP MEETING AGENDA\n${"=".repeat(30)}\n\n${agendaText}\n\n---\nTip: Keep meetings under 15 minutes. Focus on answers, not updates.`;
+    const fullText = `WEEKLY HUDDLE AGENDA\n${"=".repeat(20)}\n\n${agendaText}\n\n---\nTip: Keep huddles to 15-30 minutes. Focus on answers, not updates.`;
     
     navigator.clipboard.writeText(fullText);
     setCopied(true);
@@ -65,10 +65,10 @@ export function PitstopMeetingAgenda() {
         <div className="flex items-center justify-between flex-wrap gap-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <Users className="w-5 h-5 text-primary" />
-            Weekly Pitstop Meeting Agenda
+            Weekly Huddle Agenda
           </CardTitle>
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="text-xs">15 min max</Badge>
+            <Badge variant="outline" className="text-xs">15-30 min</Badge>
             <Button variant="outline" size="sm" onClick={copyAgenda} className="gap-1.5">
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               {copied ? "Copied!" : "Copy"}
@@ -104,7 +104,7 @@ export function PitstopMeetingAgenda() {
         ))}
         
         <div className="pt-2 border-t text-xs text-muted-foreground">
-          <strong>Pro Tip:</strong> Rotate who leads the pitstop each week to build ownership and engagement across your team.
+          <strong>Pro Tip:</strong> Rotate who leads the huddle each week to build ownership and engagement across your team. Ideal huddles are 15 minutes; never exceed 30.
         </div>
       </CardContent>
     </Card>
