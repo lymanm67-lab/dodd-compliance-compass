@@ -52,6 +52,7 @@ import { DocumentVaultTTSInstructions } from "@/components/DocumentVaultTTSInstr
 import { PageTourHeader } from "@/components/PageTourHeader";
 import { cn } from "@/lib/utils";
 import { MessageSquare, Zap } from "lucide-react";
+import { AIAssistant } from "@/components/AIAssistant";
 import { format, parseISO, isPast, differenceInDays } from "date-fns";
 
 interface Document {
@@ -538,6 +539,9 @@ const getExpirationStatus = (date?: string) => {
           </Dialog>
         </div>
       </div>
+
+      {/* AI Assistant */}
+      <AIAssistant />
     </Layout>
   );
 }
