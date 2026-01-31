@@ -272,22 +272,22 @@ export function SuccessJourney({
     <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
       <CardContent className="py-6">
         {showTitle && (
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 mb-4">
             <div>
-              <h3 className="font-semibold text-foreground flex items-center gap-2">
-                <Trophy className="h-5 w-5 text-accent" />
+              <h3 className="font-semibold text-sm sm:text-base text-foreground flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                <Trophy className="h-4 w-4 sm:h-5 sm:w-5 text-accent shrink-0" />
                 Your Path to Audit Success
               </h3>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-xs sm:text-sm text-muted-foreground">
                 Follow these steps to become fully compliant
               </p>
             </div>
-            <div className="flex items-center gap-3">
-              <Badge variant="secondary" className="bg-accent/10 text-accent border-0 gap-1">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <Badge variant="secondary" className="bg-accent/10 text-accent border-0 gap-1 text-xs sm:text-sm">
                 <Star className="h-3 w-3 fill-current" />
                 {totalPoints} pts
               </Badge>
-              <Badge variant="outline" className="text-primary">
+              <Badge variant="outline" className="text-primary text-xs sm:text-sm">
                 {completedSteps}/{journeySteps.length} Complete
               </Badge>
             </div>
