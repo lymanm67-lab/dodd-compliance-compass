@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { AppHeader } from "@/components/AppHeader";
 import { AppSidebar } from "@/components/AppSidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { DateTimeDisplay } from "@/components/DateTimeDisplay";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -22,6 +23,9 @@ export function AppLayout({ children }: AppLayoutProps) {
           <div className="md:hidden">
             <AppHeader />
           </div>
+          
+          {/* Date and Time Display */}
+          <DateTimeDisplay />
           
           <main className="flex-1">
             {children}
