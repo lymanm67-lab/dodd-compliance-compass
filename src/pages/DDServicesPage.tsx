@@ -3,6 +3,7 @@ import { Layout } from "@/components/Layout";
 import { SEOHead } from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { 
@@ -11,10 +12,20 @@ import {
   Flower2,
   BookOpen,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  Briefcase,
+  Home,
+  Heart,
+  Shield,
+  Star,
+  Lightbulb,
+  Users,
+  Target,
+  CheckCircle2
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useDemo } from "@/contexts/DemoContext";
 
 // Waiver summary data
 const WAIVER_SUMMARY = [
@@ -58,15 +69,229 @@ const BILLABLE_CATEGORIES = [
   { name: "Remote Support", services: 2, icon: "📱" },
 ];
 
-// LifeCourse domains
+// LifeCourse domains with detailed content
 const LIFECOURSE_DOMAINS = [
-  { name: "Daily Life & Employment", icon: "💼", color: "bg-blue-500/10 text-blue-600" },
-  { name: "Community Living", icon: "🏠", color: "bg-green-500/10 text-green-600" },
-  { name: "Social & Spirituality", icon: "💜", color: "bg-pink-500/10 text-pink-600" },
-  { name: "Healthy Living", icon: "❤️", color: "bg-red-500/10 text-red-600" },
-  { name: "Safety & Security", icon: "🛡️", color: "bg-amber-500/10 text-amber-600" },
-  { name: "Citizenship & Advocacy", icon: "⭐", color: "bg-purple-500/10 text-purple-600" },
+  { 
+    id: "daily-life",
+    name: "Daily Life & Employment", 
+    icon: Briefcase, 
+    emoji: "💼",
+    color: "bg-blue-500/10",
+    textColor: "text-blue-500",
+    borderColor: "border-blue-500/30",
+    description: "Routines, daily activities, work, and meaningful contribution",
+    questions: [
+      "What does a good day look like?",
+      "What activities bring meaning and purpose?",
+      "What are aspirations for work or volunteering?",
+      "What supports are needed for daily routines?"
+    ],
+    examples: [
+      "Morning routines that support independence",
+      "Competitive integrated employment goals",
+      "Volunteer opportunities in the community",
+      "Technology for task management"
+    ],
+    demoData: {
+      individual: "Marcus T.",
+      goals: ["Obtain part-time job at grocery store", "Learn to use public transit independently"],
+      supports: ["Job coach 10 hrs/week", "Travel training twice weekly"],
+      progress: "Interview scheduled for Feb 15th"
+    }
+  },
+  { 
+    id: "community-living",
+    name: "Community Living", 
+    icon: Home, 
+    emoji: "🏠",
+    color: "bg-green-500/10",
+    textColor: "text-green-500",
+    borderColor: "border-green-500/30",
+    description: "Where and how one lives, housing options, and daily living supports",
+    questions: [
+      "Where does the person want to live?",
+      "Who do they want to live with?",
+      "What supports are needed at home?",
+      "How can the home environment be optimized?"
+    ],
+    examples: [
+      "Independent living with remote support",
+      "Shared living arrangements",
+      "Home modifications for accessibility",
+      "Smart home technology"
+    ],
+    demoData: {
+      individual: "Sarah M.",
+      goals: ["Move into own apartment by June", "Learn meal preparation skills"],
+      supports: ["Homemaker services 15 hrs/week", "Remote monitoring overnight"],
+      progress: "Apartment applications submitted to 3 complexes"
+    }
+  },
+  { 
+    id: "social",
+    name: "Social & Spirituality", 
+    icon: Heart, 
+    emoji: "💜",
+    color: "bg-pink-500/10",
+    textColor: "text-pink-500",
+    borderColor: "border-pink-500/30",
+    description: "Relationships, friendships, faith, and personal connections",
+    questions: [
+      "Who are the important people in their life?",
+      "How do they connect with others?",
+      "What community groups bring meaning?",
+      "How are spiritual needs met?"
+    ],
+    examples: [
+      "Peer support groups and friendships",
+      "Faith community involvement",
+      "Social clubs and hobby groups",
+      "Dating and relationship support"
+    ],
+    demoData: {
+      individual: "James R.",
+      goals: ["Join church youth group", "Make 2 new friends this quarter"],
+      supports: ["Community integration 8 hrs/week", "Social skills coaching"],
+      progress: "Attended 3 church events, connected with peer mentor"
+    }
+  },
+  { 
+    id: "health",
+    name: "Healthy Living", 
+    icon: Shield, 
+    emoji: "❤️",
+    color: "bg-red-500/10",
+    textColor: "text-red-500",
+    borderColor: "border-red-500/30",
+    description: "Physical, mental, and emotional wellness",
+    questions: [
+      "What are their health goals?",
+      "How do they manage healthcare?",
+      "What mental health supports are needed?",
+      "How is wellness promoted daily?"
+    ],
+    examples: [
+      "Regular medical appointments",
+      "Mental health counseling access",
+      "Exercise and nutrition programs",
+      "Stress management strategies"
+    ],
+    demoData: {
+      individual: "Emily K.",
+      goals: ["Lose 15 lbs through exercise", "Manage anxiety without medication increase"],
+      supports: ["Nursing services monthly", "Counseling bi-weekly"],
+      progress: "Lost 8 lbs, anxiety scores improved 20%"
+    }
+  },
+  { 
+    id: "safety",
+    name: "Safety & Security", 
+    icon: Shield, 
+    emoji: "🛡️",
+    color: "bg-amber-500/10",
+    textColor: "text-amber-500",
+    borderColor: "border-amber-500/30",
+    description: "Being safe, feeling secure, and crisis prevention",
+    questions: [
+      "What makes them feel safe?",
+      "What are potential safety concerns?",
+      "How are emergencies handled?",
+      "What crisis prevention is in place?"
+    ],
+    examples: [
+      "Emergency response planning",
+      "Behavioral crisis prevention",
+      "Financial safety and protection",
+      "Abuse prevention education"
+    ],
+    demoData: {
+      individual: "David L.",
+      goals: ["Learn to call 911 independently", "Identify 3 trusted adults"],
+      supports: ["Safety skills training weekly", "Behavior support plan active"],
+      progress: "Successfully completed emergency drill, updated crisis plan"
+    }
+  },
+  { 
+    id: "citizenship",
+    name: "Citizenship & Advocacy", 
+    icon: Star, 
+    emoji: "⭐",
+    color: "bg-purple-500/10",
+    textColor: "text-purple-500",
+    borderColor: "border-purple-500/30",
+    description: "Rights, self-advocacy, community participation, voting",
+    questions: [
+      "How do they exercise their rights?",
+      "What advocacy support is needed?",
+      "How are they involved in decisions?",
+      "What civic activities interest them?"
+    ],
+    examples: [
+      "Self-advocacy training",
+      "Voting participation",
+      "Speaking at public events",
+      "Joining advocacy organizations"
+    ],
+    demoData: {
+      individual: "Angela P.",
+      goals: ["Register to vote", "Attend county board meeting"],
+      supports: ["Self-advocacy group monthly", "Rights education quarterly"],
+      progress: "Registered to vote, attended first public meeting in January"
+    }
+  }
 ];
+
+// Demo mode content component for LifeCourse domains
+function DemoModeContent({ domain }: { domain: typeof LIFECOURSE_DOMAINS[0] }) {
+  const { isDemoMode } = useDemo();
+  
+  if (!isDemoMode) return null;
+  
+  return (
+    <div className="p-4 rounded-lg bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border border-emerald-500/30">
+      <div className="flex items-center gap-2 mb-3">
+        <Badge className="bg-emerald-500 text-white">Demo Mode</Badge>
+        <span className="text-sm font-medium">Sample Individual Data</span>
+      </div>
+      
+      <div className="space-y-3">
+        <div>
+          <span className="text-xs text-muted-foreground">Individual:</span>
+          <p className="font-semibold text-foreground">{domain.demoData.individual}</p>
+        </div>
+        
+        <div>
+          <span className="text-xs text-muted-foreground">Goals:</span>
+          <ul className="mt-1">
+            {domain.demoData.goals.map((goal, idx) => (
+              <li key={idx} className="text-sm flex items-center gap-2">
+                <CheckCircle2 className="h-3 w-3 text-emerald-500" />
+                {goal}
+              </li>
+            ))}
+          </ul>
+        </div>
+        
+        <div>
+          <span className="text-xs text-muted-foreground">Current Supports:</span>
+          <ul className="mt-1">
+            {domain.demoData.supports.map((support, idx) => (
+              <li key={idx} className="text-sm flex items-center gap-2">
+                <Users className="h-3 w-3 text-blue-500" />
+                {support}
+              </li>
+            ))}
+          </ul>
+        </div>
+        
+        <div className="pt-2 border-t border-emerald-500/20">
+          <span className="text-xs text-muted-foreground">Progress Update:</span>
+          <p className="text-sm text-emerald-600 font-medium">{domain.demoData.progress}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function DDServicesPage() {
   const [activeTab, setActiveTab] = useState("waivers");
@@ -217,36 +442,74 @@ export default function DDServicesPage() {
                   Charting the LifeCourse Framework
                 </CardTitle>
                 <CardDescription>
-                  A person-centered framework for life planning across all stages and domains
+                  A person-centered framework for life planning across all stages and domains. 
+                  Click each domain to explore discovery questions, examples, and sample data.
                 </CardDescription>
               </CardHeader>
             </Card>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {LIFECOURSE_DOMAINS.map((domain, idx) => (
-                <motion.div
-                  key={domain.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.05 }}
-                >
-                  <Card className="hover:shadow-md transition-shadow">
-                    <CardContent className="pt-6">
+            <Accordion type="single" collapsible className="space-y-3">
+              {LIFECOURSE_DOMAINS.map((domain, idx) => {
+                const Icon = domain.icon;
+                return (
+                  <AccordionItem 
+                    key={domain.id} 
+                    value={domain.id}
+                    className={`border rounded-lg ${domain.borderColor} overflow-hidden`}
+                  >
+                    <AccordionTrigger className={`px-4 py-3 hover:no-underline ${domain.color}`}>
                       <div className="flex items-center gap-3">
                         <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${domain.color}`}>
-                          <span className="text-xl">{domain.icon}</span>
+                          <Icon className={`h-5 w-5 ${domain.textColor}`} />
                         </div>
-                        <span className="font-medium text-sm">{domain.name}</span>
+                        <div className="text-left">
+                          <span className="font-semibold text-foreground">{domain.name}</span>
+                          <p className="text-xs text-muted-foreground font-normal">{domain.description}</p>
+                        </div>
                       </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="px-4 pb-4 pt-2 space-y-4">
+                      {/* Discovery Questions */}
+                      <div className="p-3 rounded-lg bg-muted/50">
+                        <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
+                          <Lightbulb className="h-4 w-4 text-amber-500" />
+                          Discovery Questions
+                        </h4>
+                        <ul className="space-y-1">
+                          {domain.questions.map((q, qIdx) => (
+                            <li key={qIdx} className="text-sm text-muted-foreground flex items-start gap-2">
+                              <span className="text-primary">•</span> {q}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Examples */}
+                      <div className="p-3 rounded-lg bg-muted/50">
+                        <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
+                          <Target className="h-4 w-4 text-emerald-500" />
+                          Examples
+                        </h4>
+                        <ul className="space-y-1">
+                          {domain.examples.map((ex, exIdx) => (
+                            <li key={exIdx} className="text-sm text-muted-foreground flex items-start gap-2">
+                              <span className="text-emerald-500">•</span> {ex}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Demo Data - only show in demo mode */}
+                      <DemoModeContent domain={domain} />
+                    </AccordionContent>
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
 
             <Card className="bg-purple-500/5 border-purple-500/20">
               <CardContent className="pt-6">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between flex-wrap gap-3">
                   <div className="flex items-center gap-3">
                     <Flower2 className="h-5 w-5 text-purple-500" />
                     <span className="font-medium">Explore all planning tools</span>
