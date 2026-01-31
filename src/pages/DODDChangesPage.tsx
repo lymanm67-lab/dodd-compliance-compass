@@ -68,44 +68,6 @@ const statusLabels: Record<string, string> = {
   cancelled: "Cancelled",
 };
 
-// Helper to check if content is a 404 error page
-const is404Page = (content: string | null): boolean => {
-  if (!content) return false;
-  const lower = content.toLowerCase();
-  return (
-    lower.includes('404') && 
-    (lower.includes('page not found') || lower.includes('error-404'))
-  );
-};
-
-// Helper to clean markdown content for preview
-const cleanMarkdownPreview = (content: string | null): string => {
-  if (!content) return "No content available";
-  if (is404Page(content)) return "⚠️ Page returned 404 error - content unavailable";
-  
-  return content
-    // Remove images (including broken 404 images)
-    .replace(/!\[.*?\]\(.*?\)/g, '')
-    // Remove links but keep text
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    // Remove headers
-    .replace(/^#{1,6}\s+/gm, '')
-    // Remove bold/italic
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    // Remove code blocks
-    .replace(/```[\s\S]*?```/g, '')
-    .replace(/`([^`]+)`/g, '$1')
-    // Remove horizontal rules
-    .replace(/^---+$/gm, '')
-    // Remove table syntax
-    .replace(/\|/g, '')
-    // Remove extra whitespace
-    .replace(/\n{3,}/g, '\n\n')
-    .trim()
-    .slice(0, 200) + '...';
-};
-
 
 export default function DODDChangesPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -152,7 +114,6 @@ export default function DODDChangesPage() {
       // Invalidate queries to refresh data without page reload
       queryClient.invalidateQueries({ queryKey: ["dodd-changes"] });
       queryClient.invalidateQueries({ queryKey: ["dodd-last-scan"] });
-      queryClient.invalidateQueries({ queryKey: ["dodd-content"] });
     } catch (error: any) {
       console.error("Sync error:", error);
       toast.error("Sync failed: " + (error.message || "Unknown error"));
@@ -206,20 +167,6 @@ export default function DODDChangesPage() {
       
       if (error) throw error;
       return data as DODDChange[];
-    },
-  });
-
-  // Fetch scraped content from dodd_content table
-  const { data: scrapedContent = [], isLoading: isLoadingScraped } = useQuery({
-    queryKey: ["dodd-content"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("dodd_content")
-        .select("*")
-        .order("last_scraped", { ascending: false });
-      
-      if (error) throw error;
-      return data;
     },
   });
 
@@ -416,7 +363,6 @@ export default function DODDChangesPage() {
         <Tabs defaultValue="all" className="space-y-6">
           <TabsList className="flex-wrap h-auto">
             <TabsTrigger value="all">All Changes</TabsTrigger>
-            <TabsTrigger value="sources">Scraped Sources ({scrapedContent.filter(item => !is404Page(item.content)).length})</TabsTrigger>
             <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
             <TabsTrigger value="effective">Effective</TabsTrigger>
             <TabsTrigger value="preferences" className="gap-2">
@@ -449,58 +395,6 @@ export default function DODDChangesPage() {
                     onClick={() => setSelectedChange(change)}
                   />
                 ))}
-              </div>
-            )}
-          </TabsContent>
-
-          <TabsContent value="sources" className="space-y-4">
-            {isLoadingScraped ? (
-              <div className="space-y-4">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-32 bg-muted animate-pulse rounded-lg" />
-                ))}
-              </div>
-            ) : scrapedContent.length === 0 ? (
-              <Card>
-                <CardContent className="py-12 text-center">
-                  <FileText className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                  <p className="text-muted-foreground">No scraped content yet. Click the scan button to fetch DODD sources.</p>
-                </CardContent>
-              </Card>
-            ) : (
-              <div className="grid gap-4 md:grid-cols-2">
-                {scrapedContent
-                  .filter((item) => !is404Page(item.content))
-                  .map((item) => (
-                    <Card key={item.id} className="hover:shadow-md transition-shadow">
-                      <CardHeader className="pb-2">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="space-y-1 flex-1 min-w-0">
-                            <Badge variant="outline" className="mb-1">
-                              {item.category}
-                            </Badge>
-                            <CardTitle className="text-base line-clamp-2">{item.title}</CardTitle>
-                          </div>
-                          {item.url && (
-                            <Button variant="ghost" size="icon" className="shrink-0 h-8 w-8" asChild>
-                              <a href={item.url} target="_blank" rel="noopener noreferrer">
-                                <ExternalLink className="h-4 w-4" />
-                              </a>
-                            </Button>
-                          )}
-                        </div>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground line-clamp-3">
-                          {cleanMarkdownPreview(item.content)}
-                        </p>
-                        <div className="flex items-center gap-1 mt-3 text-xs text-muted-foreground">
-                          <Clock className="h-3 w-3" />
-                          Scraped {item.last_scraped ? format(new Date(item.last_scraped), "MMM d, yyyy 'at' h:mm a") : "—"}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
               </div>
             )}
           </TabsContent>
