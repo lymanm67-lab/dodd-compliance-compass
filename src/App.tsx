@@ -1,4 +1,4 @@
-// App router v1.1.7 - aggressive cache clearing on startup
+// App router v1.1.8 - fix JSON parse error for db-synced marker
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";

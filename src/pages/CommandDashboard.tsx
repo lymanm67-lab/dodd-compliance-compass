@@ -154,9 +154,16 @@ export default function CommandDashboard() {
     }
     
     // Demo mode is on - show real data if available, otherwise show demo data
-    if (savedResults) {
-      setSnapshotResults(JSON.parse(savedResults));
-      setSnapshotDate(savedDate || null);
+    // Handle "db-synced" marker which indicates data is in database, not localStorage
+    if (savedResults && savedResults !== "db-synced") {
+      try {
+        setSnapshotResults(JSON.parse(savedResults));
+        setSnapshotDate(savedDate || null);
+      } catch (e) {
+        console.warn("Failed to parse complianceResults:", e);
+        setSnapshotResults(null);
+        setSnapshotDate(null);
+      }
     } else if (showDemoData) {
       setSnapshotResults(demoSnapshotResults as ResultsMap);
       setSnapshotDate(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString());
