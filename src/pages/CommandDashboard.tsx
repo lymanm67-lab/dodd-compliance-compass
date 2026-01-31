@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useSitePrepProgress } from "@/hooks/useSitePrepProgress";
@@ -729,12 +730,19 @@ export default function CommandDashboard() {
           <Collapsible className="mb-6">
             <div className="flex items-center justify-between mb-3 gap-2">
               <h2 className="text-lg font-semibold text-foreground whitespace-nowrap">Billing & Claims</h2>
-              <CollapsibleTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
-                  <ChevronDown className="h-4 w-4" />
-                  <span className="text-sm">Expand</span>
-                </Button>
-              </CollapsibleTrigger>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <CollapsibleTrigger asChild>
+                    <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
+                      <ChevronDown className="h-4 w-4" />
+                      <span className="text-sm">Expand</span>
+                    </Button>
+                  </CollapsibleTrigger>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Expand Billing Tools</p>
+                </TooltipContent>
+              </Tooltip>
             </div>
             <CollapsibleContent>
               <Tabs defaultValue="claims" className="mb-4">
