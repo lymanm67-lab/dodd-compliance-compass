@@ -43,6 +43,24 @@ const PITSTOP_QUESTIONS: PitstopQuestion[] = [
     exampleGood: "If you could cover the 2pm med pass on Wednesday, I can use that time to finish the quarterly fire drill documentation before the deadline.",
     exampleBad: "Nothing. I'm good. Whatever.",
   },
+  {
+    id: "wins",
+    question: "What's one win or accomplishment from this week we should recognize?",
+    purpose: "Celebrates progress and reinforces positive behaviors across the team",
+    icon: <TrendingUp className="w-4 h-4" />,
+    focus: "engagement",
+    exampleGood: "Sarah completed all 5 incident reports within 24 hours this week, and we passed the fire inspection with zero findings.",
+    exampleBad: "Nothing. It was just a normal week.",
+  },
+  {
+    id: "priorities",
+    question: "What is your top priority for the coming week?",
+    purpose: "Ensures alignment and focus on what matters most",
+    icon: <Shield className="w-4 h-4" />,
+    focus: "results",
+    exampleGood: "Completing the MUI investigation report by Tuesday and scheduling the remaining 3 staff CPR recertifications before they expire on the 15th.",
+    exampleBad: "Just the usual stuff. Same as always.",
+  },
 ];
 
 const FOCUS_COLORS = {
@@ -84,7 +102,7 @@ export function PitstopMeetingAgenda() {
           </div>
         </div>
         <p className="text-sm text-muted-foreground mt-1">
-          3 essential questions to build consistency, engagement, and results with your team
+          5 essential questions to build consistency, engagement, and results with your team
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
