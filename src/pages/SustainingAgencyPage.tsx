@@ -1,0 +1,492 @@
+import { useState } from "react";
+import { Helmet } from "react-helmet-async";
+import { motion } from "framer-motion";
+import { 
+  BarChart3, 
+  Calendar, 
+  CheckCircle2, 
+  Circle, 
+  Clock, 
+  FileText, 
+  Users, 
+  DollarSign,
+  Shield,
+  TrendingUp,
+  Volume2,
+  VolumeX,
+  ChevronDown,
+  ClipboardCheck,
+  AlertTriangle,
+  Award
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
+import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
+import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+
+interface ChecklistItem {
+  id: string;
+  label: string;
+  description?: string;
+  critical?: boolean;
+}
+
+interface TimelineCycle {
+  id: string;
+  title: string;
+  icon: React.ReactNode;
+  description: string;
+  checklist: ChecklistItem[];
+  audioScript: string;
+}
+
+const SUSTAINING_CYCLES: TimelineCycle[] = [
+  {
+    id: "daily",
+    title: "Daily Operations",
+    icon: <Clock className="w-5 h-5" />,
+    description: "Essential tasks to maintain service quality and compliance every day",
+    audioScript: "Daily operations form the backbone of your agency. Focus on staff scheduling, service documentation, medication administration tracking, and incident monitoring. Consistent daily habits prevent compliance gaps from accumulating.",
+    checklist: [
+      { id: "daily-1", label: "Review staff schedule and coverage", description: "Ensure all shifts are covered and ratios met" },
+      { id: "daily-2", label: "Monitor service documentation completion", description: "Check DSP notes are entered same-day" },
+      { id: "daily-3", label: "Verify medication administration logs", description: "Confirm all MAR entries are complete", critical: true },
+      { id: "daily-4", label: "Review incident reports", description: "Address any MUIs or unusual incidents immediately", critical: true },
+      { id: "daily-5", label: "Check individual attendance and billing", description: "Verify services match scheduled hours" },
+      { id: "daily-6", label: "Monitor vehicle and transportation logs", description: "Ensure driver logs are current" },
+    ],
+  },
+  {
+    id: "weekly",
+    title: "Weekly Reviews",
+    icon: <Calendar className="w-5 h-5" />,
+    description: "Regular check-ins to catch issues before they become problems",
+    audioScript: "Weekly reviews help you stay ahead of compliance issues. Hold brief team huddles, review training expirations, audit a sample of documentation, and address any open action items from the previous week.",
+    checklist: [
+      { id: "weekly-1", label: "Conduct team huddle or staff meeting", description: "Review priorities and address concerns" },
+      { id: "weekly-2", label: "Review upcoming training expirations", description: "Schedule renewals at least 30 days out" },
+      { id: "weekly-3", label: "Audit sample of service documentation", description: "Spot-check 2-3 individual files" },
+      { id: "weekly-4", label: "Review and close open action items", description: "Follow up on pending corrections" },
+      { id: "weekly-5", label: "Check payroll accuracy", description: "Verify hours against schedules" },
+      { id: "weekly-6", label: "Review individual progress notes", description: "Ensure ISP goals are being addressed" },
+    ],
+  },
+  {
+    id: "monthly",
+    title: "Monthly Cycles",
+    icon: <FileText className="w-5 h-5" />,
+    description: "Billing, training tracking, and compliance monitoring",
+    audioScript: "Monthly cycles focus on financial health and compliance tracking. Submit billing on time, reconcile payments, complete required trainings, and review your compliance dashboard for any gaps that need attention.",
+    checklist: [
+      { id: "monthly-1", label: "Submit billing to County Board/MCOs", description: "Meet all submission deadlines", critical: true },
+      { id: "monthly-2", label: "Reconcile payments received", description: "Match payments to submitted claims" },
+      { id: "monthly-3", label: "Review staff training compliance", description: "Address any overdue certifications" },
+      { id: "monthly-4", label: "Conduct fire drill and document", description: "Required monthly at residential sites", critical: true },
+      { id: "monthly-5", label: "Review budget vs actual expenses", description: "Track financial health metrics" },
+      { id: "monthly-6", label: "Update staff performance notes", description: "Document coaching and recognition" },
+      { id: "monthly-7", label: "Review MUI trends and patterns", description: "Identify systemic issues early" },
+    ],
+  },
+  {
+    id: "quarterly",
+    title: "Quarterly Reviews",
+    icon: <TrendingUp className="w-5 h-5" />,
+    description: "Quality assurance, financial health, and staff development",
+    audioScript: "Quarterly reviews provide strategic oversight. Conduct comprehensive file audits, review your quality improvement plan, assess staff development needs, and evaluate your financial position. This is also a good time to assess individual outcomes.",
+    checklist: [
+      { id: "quarterly-1", label: "Conduct comprehensive file audits", description: "Review all individual files for completeness" },
+      { id: "quarterly-2", label: "Update Quality Improvement Plan", description: "Document progress on QI initiatives" },
+      { id: "quarterly-3", label: "Review ISP outcomes and progress", description: "Assess if individuals are meeting goals", critical: true },
+      { id: "quarterly-4", label: "Staff performance reviews", description: "Formal feedback and development planning" },
+      { id: "quarterly-5", label: "Financial health assessment", description: "Review revenue, expenses, and cash flow" },
+      { id: "quarterly-6", label: "Emergency preparedness review", description: "Update emergency plans and contacts" },
+      { id: "quarterly-7", label: "Vehicle maintenance review", description: "Ensure all vehicles meet safety standards" },
+    ],
+  },
+  {
+    id: "annual",
+    title: "Annual Requirements",
+    icon: <Award className="w-5 h-5" />,
+    description: "Certifications, audits, strategic planning, and renewals",
+    audioScript: "Annual requirements are critical compliance milestones. Renew all certifications before expiration, complete required audits, update your strategic plan, and prepare for site surveys. Missing annual deadlines can jeopardize your certification.",
+    checklist: [
+      { id: "annual-1", label: "Renew DODD provider certification", description: "Submit 90 days before expiration", critical: true },
+      { id: "annual-2", label: "Complete annual staff evaluations", description: "Document all DSP performance reviews" },
+      { id: "annual-3", label: "Update policies and procedures", description: "Review and revise as needed" },
+      { id: "annual-4", label: "Renew liability insurance", description: "Verify coverage meets requirements", critical: true },
+      { id: "annual-5", label: "Complete individual satisfaction surveys", description: "Required for accreditation" },
+      { id: "annual-6", label: "Strategic planning session", description: "Set goals for coming year" },
+      { id: "annual-7", label: "Review and update job descriptions", description: "Ensure alignment with current roles" },
+      { id: "annual-8", label: "Background check renewals", description: "Verify all staff are current" },
+    ],
+  },
+];
+
+const ASSESSMENT_QUESTIONS = [
+  {
+    id: "q1",
+    question: "How often do you review service documentation for completeness?",
+    options: [
+      { label: "Daily", score: 3 },
+      { label: "Weekly", score: 2 },
+      { label: "Monthly", score: 1 },
+      { label: "Rarely", score: 0 },
+    ],
+  },
+  {
+    id: "q2",
+    question: "Do you have a system for tracking training expirations?",
+    options: [
+      { label: "Yes, automated alerts", score: 3 },
+      { label: "Yes, manual tracking", score: 2 },
+      { label: "Somewhat", score: 1 },
+      { label: "No system in place", score: 0 },
+    ],
+  },
+  {
+    id: "q3",
+    question: "How prepared are you for an unannounced site visit?",
+    options: [
+      { label: "Always ready", score: 3 },
+      { label: "Mostly ready", score: 2 },
+      { label: "Would need time", score: 1 },
+      { label: "Not prepared", score: 0 },
+    ],
+  },
+  {
+    id: "q4",
+    question: "How do you handle MUI reporting?",
+    options: [
+      { label: "Immediate reporting, documented process", score: 3 },
+      { label: "Same-day reporting", score: 2 },
+      { label: "Within required timeframe", score: 1 },
+      { label: "Inconsistent", score: 0 },
+    ],
+  },
+];
+
+export default function SustainingAgencyPage() {
+  const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [currentAudio, setCurrentAudio] = useState<string | null>(null);
+  const [assessmentAnswers, setAssessmentAnswers] = useState<Record<string, number>>({});
+  const [showAssessment, setShowAssessment] = useState(false);
+
+  const toggleItem = (itemId: string) => {
+    setCompletedItems(prev => {
+      const next = new Set(prev);
+      if (next.has(itemId)) {
+        next.delete(itemId);
+      } else {
+        next.add(itemId);
+      }
+      return next;
+    });
+  };
+
+  const getProgress = (cycle: TimelineCycle) => {
+    const completed = cycle.checklist.filter(item => completedItems.has(item.id)).length;
+    return Math.round((completed / cycle.checklist.length) * 100);
+  };
+
+  const speakCycleGuidance = async (cycle: TimelineCycle) => {
+    if (!window.speechSynthesis) {
+      toast.error("Text-to-speech not supported");
+      return;
+    }
+
+    if (isSpeaking && currentAudio === cycle.id) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      setCurrentAudio(null);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    await waitForVoices();
+
+    const text = addNaturalPauses(cycle.audioScript);
+    const utterance = createNaturalUtterance(text);
+
+    utterance.onstart = () => {
+      setIsSpeaking(true);
+      setCurrentAudio(cycle.id);
+    };
+
+    utterance.onend = () => {
+      setIsSpeaking(false);
+      setCurrentAudio(null);
+    };
+
+    utterance.onerror = () => {
+      setIsSpeaking(false);
+      setCurrentAudio(null);
+    };
+
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const calculateAssessmentScore = () => {
+    const totalScore = Object.values(assessmentAnswers).reduce((a, b) => a + b, 0);
+    const maxScore = ASSESSMENT_QUESTIONS.length * 3;
+    return Math.round((totalScore / maxScore) * 100);
+  };
+
+  const getAssessmentGrade = (score: number) => {
+    if (score >= 90) return { grade: "A", label: "Excellent", color: "text-emerald-500" };
+    if (score >= 75) return { grade: "B", label: "Good", color: "text-green-500" };
+    if (score >= 60) return { grade: "C", label: "Needs Improvement", color: "text-yellow-500" };
+    return { grade: "D", label: "At Risk", color: "text-red-500" };
+  };
+
+  const totalItems = SUSTAINING_CYCLES.reduce((acc, cycle) => acc + cycle.checklist.length, 0);
+  const totalCompleted = completedItems.size;
+  const overallProgress = Math.round((totalCompleted / totalItems) * 100);
+
+  return (
+    <>
+      <Helmet>
+        <title>Sustaining Your Agency | Compliance Compass</title>
+        <meta name="description" content="Operational timelines and checklists for running a successful DD agency in Ohio" />
+      </Helmet>
+
+      <div className="min-h-screen bg-background">
+        {/* Hero Section */}
+        <div className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b border-border/50">
+          <div className="container max-w-6xl mx-auto px-4 py-8 md:py-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-4"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                  <BarChart3 className="w-6 h-6 text-primary-foreground" />
+                </div>
+                <div>
+                  <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
+                    Sustaining Your Agency
+                  </h1>
+                  <p className="text-muted-foreground">
+                    Operational rhythms for long-term compliance success
+                  </p>
+                </div>
+              </div>
+
+              {/* Overall Progress */}
+              <Card className="bg-card/50 backdrop-blur">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm font-medium">Overall Checklist Progress</span>
+                    <Badge variant={overallProgress === 100 ? "default" : "secondary"}>
+                      {totalCompleted}/{totalItems} Complete
+                    </Badge>
+                  </div>
+                  <Progress value={overallProgress} className="h-2" />
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Main Content */}
+        <div className="container max-w-6xl mx-auto px-4 py-8 space-y-6">
+          {/* Quick Assessment */}
+          <Card>
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <CardTitle className="flex items-center gap-2">
+                  <ClipboardCheck className="w-5 h-5 text-primary" />
+                  Operations Readiness Assessment
+                </CardTitle>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowAssessment(!showAssessment)}
+                >
+                  {showAssessment ? "Hide" : "Take Assessment"}
+                  <ChevronDown className={cn("w-4 h-4 ml-1 transition-transform", showAssessment && "rotate-180")} />
+                </Button>
+              </div>
+            </CardHeader>
+            {showAssessment && (
+              <CardContent className="space-y-6">
+                {ASSESSMENT_QUESTIONS.map((q, idx) => (
+                  <div key={q.id} className="space-y-3">
+                    <p className="font-medium">
+                      {idx + 1}. {q.question}
+                    </p>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                      {q.options.map((opt) => (
+                        <Button
+                          key={opt.label}
+                          variant={assessmentAnswers[q.id] === opt.score ? "default" : "outline"}
+                          size="sm"
+                          className="justify-start"
+                          onClick={() => setAssessmentAnswers(prev => ({ ...prev, [q.id]: opt.score }))}
+                        >
+                          {opt.label}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+
+                {Object.keys(assessmentAnswers).length === ASSESSMENT_QUESTIONS.length && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="p-4 bg-muted/50 rounded-lg"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-muted-foreground">Your Score</p>
+                        <p className={cn("text-2xl font-bold", getAssessmentGrade(calculateAssessmentScore()).color)}>
+                          {calculateAssessmentScore()}%
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm text-muted-foreground">Grade</p>
+                        <p className={cn("text-2xl font-bold", getAssessmentGrade(calculateAssessmentScore()).color)}>
+                          {getAssessmentGrade(calculateAssessmentScore()).grade}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mt-2 text-sm">
+                      {getAssessmentGrade(calculateAssessmentScore()).label} - Review the checklists below to strengthen your operations.
+                    </p>
+                  </motion.div>
+                )}
+              </CardContent>
+            )}
+          </Card>
+
+          {/* Timeline Cycles */}
+          {SUSTAINING_CYCLES.map((cycle, index) => (
+            <CollapsiblePageSection
+              key={cycle.id}
+              title={cycle.title}
+              description={cycle.description}
+              icon={cycle.icon}
+              defaultOpen={index === 0}
+            >
+              <div className="px-4 md:px-8 space-y-4">
+                {/* Audio Guide */}
+                <div className="flex items-center gap-2">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => speakCycleGuidance(cycle)}
+                        className="gap-2"
+                      >
+                        {isSpeaking && currentAudio === cycle.id ? (
+                          <>
+                            <VolumeX className="w-4 h-4" />
+                            Stop
+                          </>
+                        ) : (
+                          <>
+                            <Volume2 className="w-4 h-4" />
+                            Listen to Guidance
+                          </>
+                        )}
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>Audio guidance for this section</TooltipContent>
+                  </Tooltip>
+                  <Badge variant="secondary">{getProgress(cycle)}% Complete</Badge>
+                </div>
+
+                {/* Checklist */}
+                <div className="grid gap-3">
+                  {cycle.checklist.map((item) => (
+                    <motion.div
+                      key={item.id}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      className={cn(
+                        "flex items-start gap-3 p-3 rounded-lg border transition-colors",
+                        completedItems.has(item.id) 
+                          ? "bg-emerald-500/10 border-emerald-500/30" 
+                          : "bg-card border-border hover:bg-muted/50"
+                      )}
+                    >
+                      <Checkbox
+                        id={item.id}
+                        checked={completedItems.has(item.id)}
+                        onCheckedChange={() => toggleItem(item.id)}
+                        className="mt-0.5"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <label
+                          htmlFor={item.id}
+                          className={cn(
+                            "font-medium cursor-pointer flex items-center gap-2",
+                            completedItems.has(item.id) && "line-through text-muted-foreground"
+                          )}
+                        >
+                          {item.label}
+                          {item.critical && (
+                            <Badge variant="destructive" className="text-xs">Critical</Badge>
+                          )}
+                        </label>
+                        {item.description && (
+                          <p className="text-sm text-muted-foreground mt-0.5">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+                      {completedItems.has(item.id) ? (
+                        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                      ) : (
+                        <Circle className="w-5 h-5 text-muted-foreground/30 shrink-0" />
+                      )}
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </CollapsiblePageSection>
+          ))}
+
+          {/* Warning Indicators */}
+          <Card className="border-yellow-500/30 bg-yellow-500/5">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-yellow-600">
+                <AlertTriangle className="w-5 h-5" />
+                Common Pitfalls to Avoid
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-start gap-2">
+                  <span className="text-yellow-500">•</span>
+                  <span>Letting training certifications lapse - set reminders 60 days before expiration</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-yellow-500">•</span>
+                  <span>Documentation backlogs - same-day documentation prevents compliance gaps</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-yellow-500">•</span>
+                  <span>MUI reporting delays - must report within required timeframes</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-yellow-500">•</span>
+                  <span>Billing submission delays - late submissions risk payment denials</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </>
+  );
+}

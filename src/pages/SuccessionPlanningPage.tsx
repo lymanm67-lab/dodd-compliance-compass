@@ -1,0 +1,670 @@
+import { useState } from "react";
+import { Helmet } from "react-helmet-async";
+import { motion, AnimatePresence } from "framer-motion";
+import { 
+  Heart, 
+  Users, 
+  DollarSign, 
+  FileText, 
+  CheckCircle2, 
+  Circle,
+  Volume2,
+  VolumeX,
+  ChevronRight,
+  Building2,
+  Scale,
+  Handshake,
+  Clock,
+  AlertTriangle,
+  Shield,
+  TrendingUp,
+  UserCheck,
+  Briefcase
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
+import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+
+interface TimelinePhase {
+  id: string;
+  title: string;
+  timeframe: string;
+  icon: React.ReactNode;
+  description: string;
+  tasks: {
+    id: string;
+    label: string;
+    description?: string;
+    critical?: boolean;
+  }[];
+  audioScript: string;
+}
+
+const SUCCESSION_PHASES: TimelinePhase[] = [
+  {
+    id: "assess",
+    title: "Assess & Plan",
+    timeframe: "12-24 Months Before",
+    icon: <Scale className="w-5 h-5" />,
+    description: "Evaluate your options and develop a transition strategy",
+    audioScript: "Begin your succession planning 12 to 24 months before your target exit date. Start by assessing your agency's value, documenting all processes, and identifying potential successors or buyers. This timeline gives you flexibility to maximize value and ensure a smooth transition.",
+    tasks: [
+      { id: "assess-1", label: "Determine exit timeline and goals", description: "Define your ideal outcome: sale, succession, or closure" },
+      { id: "assess-2", label: "Get professional business valuation", description: "Understand your agency's market value", critical: true },
+      { id: "assess-3", label: "Review all contracts and agreements", description: "County Board, MCO, leases, vendor contracts" },
+      { id: "assess-4", label: "Document all operational processes", description: "Create comprehensive operations manual" },
+      { id: "assess-5", label: "Assess leadership team readiness", description: "Identify potential internal successors" },
+      { id: "assess-6", label: "Consult with attorney and accountant", description: "Understand legal and tax implications", critical: true },
+    ],
+  },
+  {
+    id: "prepare",
+    title: "Prepare for Transition",
+    timeframe: "6-12 Months Before",
+    icon: <FileText className="w-5 h-5" />,
+    description: "Strengthen operations and documentation for transfer",
+    audioScript: "Six to twelve months out, focus on strengthening your agency's position. Clean up any compliance issues, ensure all documentation is current, and begin preparing staff for the transition. A well-documented agency commands a higher value and transfers more smoothly.",
+    tasks: [
+      { id: "prepare-1", label: "Resolve any open compliance issues", description: "Address citations, POCs, or audit findings", critical: true },
+      { id: "prepare-2", label: "Update all policies and procedures", description: "Ensure documentation is current and complete" },
+      { id: "prepare-3", label: "Verify all staff credentials are current", description: "Training, certifications, background checks" },
+      { id: "prepare-4", label: "Organize financial records", description: "3+ years of clean financial statements" },
+      { id: "prepare-5", label: "Create staff transition plan", description: "Retention strategies and communication plan" },
+      { id: "prepare-6", label: "Identify key relationships to transfer", description: "County Board, SSA, family contacts" },
+    ],
+  },
+  {
+    id: "execute",
+    title: "Execute Transition",
+    timeframe: "0-6 Months",
+    icon: <Handshake className="w-5 h-5" />,
+    description: "Complete the transfer while maintaining service quality",
+    audioScript: "During the final six months, execute your transition plan while maintaining service quality. Notify DODD and County Boards as required, transfer provider agreements, and ensure new ownership or leadership is fully prepared. Communication with families and staff is critical during this phase.",
+    tasks: [
+      { id: "execute-1", label: "Notify DODD of ownership/control change", description: "Required 60+ days before transfer", critical: true },
+      { id: "execute-2", label: "Notify County Boards and SSAs", description: "Follow notification requirements in contracts" },
+      { id: "execute-3", label: "Transfer provider certification", description: "Work with DODD on certification transfer", critical: true },
+      { id: "execute-4", label: "Execute sale/transition agreement", description: "With legal counsel review" },
+      { id: "execute-5", label: "Communicate with families/guardians", description: "Provide written notice of changes" },
+      { id: "execute-6", label: "Staff communication and retention", description: "Clear messaging about their future" },
+      { id: "execute-7", label: "Knowledge transfer to new leadership", description: "Comprehensive handoff meetings" },
+    ],
+  },
+];
+
+const CLOSING_PHASES: TimelinePhase[] = [
+  {
+    id: "decide",
+    title: "Decision & Planning",
+    timeframe: "90+ Days Before",
+    icon: <Clock className="w-5 h-5" />,
+    description: "Make the decision and begin closure planning",
+    audioScript: "If you've decided to close your agency, begin planning at least 90 days before your target date. Notify DODD and County Boards immediately, and begin working with SSAs to transition individuals to other providers. Your primary obligation is ensuring continuity of care.",
+    tasks: [
+      { id: "close-1", label: "Submit written notice to DODD", description: "Required 90 days before closure", critical: true },
+      { id: "close-2", label: "Notify County Boards in writing", description: "Per contract requirements", critical: true },
+      { id: "close-3", label: "Meet with SSAs for transition planning", description: "Coordinate individual transitions" },
+      { id: "close-4", label: "Create individual transition timeline", description: "Allow adequate time for each person" },
+      { id: "close-5", label: "Review lease and contract terminations", description: "Understand your obligations" },
+    ],
+  },
+  {
+    id: "transition",
+    title: "Individual Transitions",
+    timeframe: "30-90 Days Before",
+    icon: <Users className="w-5 h-5" />,
+    description: "Ensure smooth transitions for all individuals served",
+    audioScript: "Your top priority during closure is ensuring every individual has a smooth transition to a new provider. Work closely with SSAs, families, and receiving providers. Transfer all documentation and provide thorough handoffs to protect continuity of care.",
+    tasks: [
+      { id: "trans-1", label: "Coordinate with receiving providers", description: "Ensure smooth handoffs for each individual" },
+      { id: "trans-2", label: "Complete transition documentation", description: "Transfer all individual records", critical: true },
+      { id: "trans-3", label: "Conduct transition meetings", description: "With individuals, families, and new providers" },
+      { id: "trans-4", label: "Transfer medications and supplies", description: "Document chain of custody" },
+      { id: "trans-5", label: "Final ISP transition notes", description: "Comprehensive status on all goals" },
+    ],
+  },
+  {
+    id: "finalize",
+    title: "Finalize Closure",
+    timeframe: "Final 30 Days",
+    icon: <Building2 className="w-5 h-5" />,
+    description: "Complete all regulatory and business requirements",
+    audioScript: "In the final 30 days, complete all regulatory requirements and wind down business operations. Submit final billing, handle staff separations properly, maintain required records, and formally notify DODD of closure completion.",
+    tasks: [
+      { id: "final-1", label: "Submit final billing", description: "All outstanding claims", critical: true },
+      { id: "final-2", label: "Complete staff separations", description: "Final pay, COBRA, documentation" },
+      { id: "final-3", label: "Archive records per requirements", description: "7+ year retention requirement", critical: true },
+      { id: "final-4", label: "Return DODD certification", description: "Formal surrender of provider status" },
+      { id: "final-5", label: "Cancel insurance policies", description: "After appropriate tail coverage" },
+      { id: "final-6", label: "Final tax filings", description: "Work with accountant on requirements" },
+    ],
+  },
+];
+
+const SELLING_CHECKLIST = [
+  { id: "sell-1", label: "Confidential Information Memorandum (CIM)", description: "Professional summary for potential buyers" },
+  { id: "sell-2", label: "Financial statements (3 years)", description: "Audited or reviewed preferred" },
+  { id: "sell-3", label: "Provider certification documentation", description: "Current certification and history" },
+  { id: "sell-4", label: "Staff roster with credentials", description: "Tenure, certifications, roles" },
+  { id: "sell-5", label: "Individual census and services", description: "Revenue by individual/service" },
+  { id: "sell-6", label: "Contract summaries", description: "County Board, MCO, leases, vendors" },
+  { id: "sell-7", label: "Compliance history", description: "Survey results, POCs, MUI summary" },
+  { id: "sell-8", label: "Quality metrics", description: "Outcomes, satisfaction, retention" },
+];
+
+const VALUATION_FACTORS = [
+  { factor: "Annual Revenue", impact: "Primary driver of valuation" },
+  { factor: "Profitability (EBITDA)", impact: "Multiplier applied to earnings" },
+  { factor: "Compliance History", impact: "Clean record commands premium" },
+  { factor: "Staff Retention", impact: "Stable team adds value" },
+  { factor: "Contract Diversity", impact: "Multiple revenue sources preferred" },
+  { factor: "Documentation Quality", impact: "Well-documented operations transfer easier" },
+];
+
+export default function SuccessionPlanningPage() {
+  const [activeTab, setActiveTab] = useState("succession");
+  const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [currentAudio, setCurrentAudio] = useState<string | null>(null);
+  const [expandedPhase, setExpandedPhase] = useState<string | null>("assess");
+
+  const toggleItem = (itemId: string) => {
+    setCompletedItems(prev => {
+      const next = new Set(prev);
+      if (next.has(itemId)) {
+        next.delete(itemId);
+      } else {
+        next.add(itemId);
+      }
+      return next;
+    });
+  };
+
+  const speakPhaseGuidance = async (phase: TimelinePhase) => {
+    if (!window.speechSynthesis) {
+      toast.error("Text-to-speech not supported");
+      return;
+    }
+
+    if (isSpeaking && currentAudio === phase.id) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      setCurrentAudio(null);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    await waitForVoices();
+
+    const text = addNaturalPauses(phase.audioScript);
+    const utterance = createNaturalUtterance(text);
+
+    utterance.onstart = () => {
+      setIsSpeaking(true);
+      setCurrentAudio(phase.id);
+    };
+
+    utterance.onend = () => {
+      setIsSpeaking(false);
+      setCurrentAudio(null);
+    };
+
+    utterance.onerror = () => {
+      setIsSpeaking(false);
+      setCurrentAudio(null);
+    };
+
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const getPhaseProgress = (phase: TimelinePhase) => {
+    const completed = phase.tasks.filter(task => completedItems.has(task.id)).length;
+    return Math.round((completed / phase.tasks.length) * 100);
+  };
+
+  const currentPhases = activeTab === "succession" ? SUCCESSION_PHASES : CLOSING_PHASES;
+
+  return (
+    <>
+      <Helmet>
+        <title>Succession Planning | Compliance Compass</title>
+        <meta name="description" content="Plan your agency exit strategy - succession, sale, or closure guidance for Ohio DD providers" />
+      </Helmet>
+
+      <div className="min-h-screen bg-background">
+        {/* Hero Section */}
+        <div className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b border-border/50">
+          <div className="container max-w-6xl mx-auto px-4 py-8 md:py-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-4"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                  <Heart className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
+                    Succession Planning
+                  </h1>
+                  <p className="text-muted-foreground">
+                    Transition, sell, or close your agency with confidence
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Main Content */}
+        <div className="container max-w-6xl mx-auto px-4 py-8">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+            <TabsList className="grid w-full grid-cols-3 max-w-lg">
+              <TabsTrigger value="succession" className="gap-2">
+                <UserCheck className="w-4 h-4" />
+                <span className="hidden sm:inline">Succession</span>
+              </TabsTrigger>
+              <TabsTrigger value="selling" className="gap-2">
+                <DollarSign className="w-4 h-4" />
+                <span className="hidden sm:inline">Selling</span>
+              </TabsTrigger>
+              <TabsTrigger value="closing" className="gap-2">
+                <Building2 className="w-4 h-4" />
+                <span className="hidden sm:inline">Closing</span>
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Succession/Closing Timeline */}
+            <TabsContent value="succession" className="space-y-6">
+              <Card className="bg-muted/30">
+                <CardContent className="p-4">
+                  <p className="text-sm">
+                    <strong>Internal succession</strong> involves transitioning leadership to existing staff or family members. 
+                    This path requires developing successors and gradually transferring responsibilities over 1-2 years.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {SUCCESSION_PHASES.map((phase, index) => (
+                <motion.div
+                  key={phase.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <Card className={cn(
+                    "transition-all",
+                    expandedPhase === phase.id && "ring-2 ring-primary/50"
+                  )}>
+                    <CardHeader 
+                      className="cursor-pointer"
+                      onClick={() => setExpandedPhase(expandedPhase === phase.id ? null : phase.id)}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className={cn(
+                            "w-10 h-10 rounded-full flex items-center justify-center",
+                            getPhaseProgress(phase) === 100 
+                              ? "bg-emerald-500/20 text-emerald-500"
+                              : "bg-primary/20 text-primary"
+                          )}>
+                            {getPhaseProgress(phase) === 100 ? (
+                              <CheckCircle2 className="w-5 h-5" />
+                            ) : (
+                              phase.icon
+                            )}
+                          </div>
+                          <div>
+                            <CardTitle className="text-lg">{phase.title}</CardTitle>
+                            <CardDescription>{phase.timeframe}</CardDescription>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <Badge variant={getPhaseProgress(phase) === 100 ? "default" : "secondary"}>
+                            {getPhaseProgress(phase)}%
+                          </Badge>
+                          <ChevronRight className={cn(
+                            "w-5 h-5 transition-transform",
+                            expandedPhase === phase.id && "rotate-90"
+                          )} />
+                        </div>
+                      </div>
+                      <Progress value={getPhaseProgress(phase)} className="h-1 mt-3" />
+                    </CardHeader>
+
+                    <AnimatePresence>
+                      {expandedPhase === phase.id && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <CardContent className="pt-0 space-y-4">
+                            <p className="text-sm text-muted-foreground">{phase.description}</p>
+
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    speakPhaseGuidance(phase);
+                                  }}
+                                  className="gap-2"
+                                >
+                                  {isSpeaking && currentAudio === phase.id ? (
+                                    <>
+                                      <VolumeX className="w-4 h-4" />
+                                      Stop
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Volume2 className="w-4 h-4" />
+                                      Listen to Guidance
+                                    </>
+                                  )}
+                                </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>Audio guidance for this phase</TooltipContent>
+                            </Tooltip>
+
+                            <div className="space-y-2">
+                              {phase.tasks.map((task) => (
+                                <div
+                                  key={task.id}
+                                  className={cn(
+                                    "flex items-start gap-3 p-3 rounded-lg border transition-colors",
+                                    completedItems.has(task.id)
+                                      ? "bg-emerald-500/10 border-emerald-500/30"
+                                      : "bg-card border-border"
+                                  )}
+                                >
+                                  <Checkbox
+                                    id={task.id}
+                                    checked={completedItems.has(task.id)}
+                                    onCheckedChange={() => toggleItem(task.id)}
+                                    className="mt-0.5"
+                                  />
+                                  <div className="flex-1">
+                                    <label
+                                      htmlFor={task.id}
+                                      className={cn(
+                                        "font-medium cursor-pointer flex items-center gap-2",
+                                        completedItems.has(task.id) && "line-through text-muted-foreground"
+                                      )}
+                                    >
+                                      {task.label}
+                                      {task.critical && (
+                                        <Badge variant="destructive" className="text-xs">Critical</Badge>
+                                      )}
+                                    </label>
+                                    {task.description && (
+                                      <p className="text-sm text-muted-foreground">{task.description}</p>
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </Card>
+                </motion.div>
+              ))}
+            </TabsContent>
+
+            {/* Selling Tab */}
+            <TabsContent value="selling" className="space-y-6">
+              <Card className="bg-muted/30">
+                <CardContent className="p-4">
+                  <p className="text-sm">
+                    <strong>Selling your agency</strong> to an outside buyer can maximize your return while ensuring continuity for individuals served. 
+                    DD provider agencies typically sell for 2-4x annual EBITDA depending on various factors.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Valuation Factors */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <TrendingUp className="w-5 h-5 text-primary" />
+                    Valuation Factors
+                  </CardTitle>
+                  <CardDescription>
+                    What buyers look for when evaluating your agency
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {VALUATION_FACTORS.map((item) => (
+                      <div key={item.factor} className="p-3 bg-muted/30 rounded-lg">
+                        <p className="font-medium">{item.factor}</p>
+                        <p className="text-sm text-muted-foreground">{item.impact}</p>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Due Diligence Checklist */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Briefcase className="w-5 h-5 text-primary" />
+                    Due Diligence Preparation
+                  </CardTitle>
+                  <CardDescription>
+                    Documents and information buyers will request
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {SELLING_CHECKLIST.map((item) => (
+                    <div
+                      key={item.id}
+                      className={cn(
+                        "flex items-start gap-3 p-3 rounded-lg border transition-colors",
+                        completedItems.has(item.id)
+                          ? "bg-emerald-500/10 border-emerald-500/30"
+                          : "bg-card border-border"
+                      )}
+                    >
+                      <Checkbox
+                        id={item.id}
+                        checked={completedItems.has(item.id)}
+                        onCheckedChange={() => toggleItem(item.id)}
+                        className="mt-0.5"
+                      />
+                      <div className="flex-1">
+                        <label
+                          htmlFor={item.id}
+                          className={cn(
+                            "font-medium cursor-pointer",
+                            completedItems.has(item.id) && "line-through text-muted-foreground"
+                          )}
+                        >
+                          {item.label}
+                        </label>
+                        <p className="text-sm text-muted-foreground">{item.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+              {/* Warning */}
+              <Card className="border-yellow-500/30 bg-yellow-500/5">
+                <CardContent className="p-4">
+                  <div className="flex items-start gap-3">
+                    <AlertTriangle className="w-5 h-5 text-yellow-500 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-medium text-yellow-600">Confidentiality is Critical</p>
+                      <p className="text-sm text-muted-foreground">
+                        Keep sale discussions confidential until a deal is finalized. Premature disclosure can cause 
+                        staff turnover and uncertainty that hurts your agency's value.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Closing Tab */}
+            <TabsContent value="closing" className="space-y-6">
+              <Card className="border-red-500/30 bg-red-500/5">
+                <CardContent className="p-4">
+                  <div className="flex items-start gap-3">
+                    <Shield className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-medium text-red-600">Critical Obligation</p>
+                      <p className="text-sm text-muted-foreground">
+                        Your primary responsibility when closing is ensuring continuity of care for all individuals served. 
+                        Work closely with SSAs to ensure smooth transitions to new providers.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {CLOSING_PHASES.map((phase, index) => (
+                <motion.div
+                  key={phase.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <Card className={cn(
+                    "transition-all",
+                    expandedPhase === phase.id && "ring-2 ring-primary/50"
+                  )}>
+                    <CardHeader
+                      className="cursor-pointer"
+                      onClick={() => setExpandedPhase(expandedPhase === phase.id ? null : phase.id)}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className={cn(
+                            "w-10 h-10 rounded-full flex items-center justify-center",
+                            getPhaseProgress(phase) === 100
+                              ? "bg-emerald-500/20 text-emerald-500"
+                              : "bg-red-500/20 text-red-500"
+                          )}>
+                            {getPhaseProgress(phase) === 100 ? (
+                              <CheckCircle2 className="w-5 h-5" />
+                            ) : (
+                              phase.icon
+                            )}
+                          </div>
+                          <div>
+                            <CardTitle className="text-lg">{phase.title}</CardTitle>
+                            <CardDescription>{phase.timeframe}</CardDescription>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <Badge variant={getPhaseProgress(phase) === 100 ? "default" : "secondary"}>
+                            {getPhaseProgress(phase)}%
+                          </Badge>
+                          <ChevronRight className={cn(
+                            "w-5 h-5 transition-transform",
+                            expandedPhase === phase.id && "rotate-90"
+                          )} />
+                        </div>
+                      </div>
+                      <Progress value={getPhaseProgress(phase)} className="h-1 mt-3" />
+                    </CardHeader>
+
+                    <AnimatePresence>
+                      {expandedPhase === phase.id && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <CardContent className="pt-0 space-y-4">
+                            <p className="text-sm text-muted-foreground">{phase.description}</p>
+
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                speakPhaseGuidance(phase);
+                              }}
+                              className="gap-2"
+                            >
+                              {isSpeaking && currentAudio === phase.id ? (
+                                <>
+                                  <VolumeX className="w-4 h-4" />
+                                  Stop
+                                </>
+                              ) : (
+                                <>
+                                  <Volume2 className="w-4 h-4" />
+                                  Listen to Guidance
+                                </>
+                              )}
+                            </Button>
+
+                            <div className="space-y-2">
+                              {phase.tasks.map((task) => (
+                                <div
+                                  key={task.id}
+                                  className={cn(
+                                    "flex items-start gap-3 p-3 rounded-lg border transition-colors",
+                                    completedItems.has(task.id)
+                                      ? "bg-emerald-500/10 border-emerald-500/30"
+                                      : "bg-card border-border"
+                                  )}
+                                >
+                                  <Checkbox
+                                    id={task.id}
+                                    checked={completedItems.has(task.id)}
+                                    onCheckedChange={() => toggleItem(task.id)}
+                                    className="mt-0.5"
+                                  />
+                                  <div className="flex-1">
+                                    <label
+                                      htmlFor={task.id}
+                                      className={cn(
+                                        "font-medium cursor-pointer flex items-center gap-2",
+                                        completedItems.has(task.id) && "line-through text-muted-foreground"
+                                      )}
+                                    >
+                                      {task.label}
+                                      {task.critical && (
+                                        <Badge variant="destructive" className="text-xs">Critical</Badge>
+                                      )}
+                                    </label>
+                                    {task.description && (
+                                      <p className="text-sm text-muted-foreground">{task.description}</p>
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </Card>
+                </motion.div>
+              ))}
+            </TabsContent>
+          </Tabs>
+        </div>
+      </div>
+    </>
+  );
+}

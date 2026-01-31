@@ -94,11 +94,13 @@ export const navCategories: NavCategory[] = [
     ],
   },
   {
-    label: "New Agency",
+    label: "Agency Lifecycle",
     icon: Rocket,
     items: [
-      { href: "/start-agency", label: "Startup Guide", icon: Rocket },
-      { href: "/leadership", label: "Leadership", icon: Heart },
+      { href: "/start-agency", label: "Starting", icon: Rocket },
+      { href: "/sustaining-agency", label: "Sustaining", icon: BarChart3 },
+      { href: "/succession-planning", label: "Succession", icon: Heart },
+      { href: "/leadership", label: "Leadership", icon: Users },
     ],
   },
   {
