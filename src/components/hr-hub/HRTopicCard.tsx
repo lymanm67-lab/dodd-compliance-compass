@@ -286,6 +286,75 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
                               {scenario.keyTakeaway}
                             </p>
                           </div>
+
+                          {/* Example SOP Section */}
+                          {scenario.exampleSOP && (
+                            <div className="mt-4 p-4 rounded-lg bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-500/30">
+                              <div className="flex items-center gap-2 mb-3">
+                                <ClipboardList className="w-5 h-5 text-blue-500" />
+                                <h5 className="font-semibold text-sm">Example SOP: {scenario.exampleSOP.title}</h5>
+                                <Badge variant="secondary" className="text-[10px] ml-auto">
+                                  v{scenario.exampleSOP.version}
+                                </Badge>
+                              </div>
+
+                              <div className="space-y-3">
+                                <div>
+                                  <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mb-1">Purpose</p>
+                                  <p className="text-sm text-muted-foreground">{scenario.exampleSOP.purpose}</p>
+                                </div>
+
+                                <div>
+                                  <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mb-1">Scope</p>
+                                  <p className="text-sm text-muted-foreground">{scenario.exampleSOP.scope}</p>
+                                </div>
+
+                                <div>
+                                  <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mb-2">Responsibilities</p>
+                                  <div className="space-y-2">
+                                    {scenario.exampleSOP.responsibilities.map((resp, rIdx) => (
+                                      <div key={rIdx} className="p-2 rounded bg-background/50 border border-border">
+                                        <p className="text-xs font-semibold text-primary mb-1">{resp.role}</p>
+                                        <ul className="space-y-0.5">
+                                          {resp.duties.map((duty, dIdx) => (
+                                            <li key={dIdx} className="text-xs text-muted-foreground flex items-start gap-1">
+                                              <span className="text-blue-500">•</span>
+                                              {duty}
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mb-2">Procedure Steps</p>
+                                  <div className="space-y-2">
+                                    {scenario.exampleSOP.procedure.map((step, sIdx) => (
+                                      <div key={sIdx} className="flex items-start gap-2 p-2 rounded bg-background/50 border border-border">
+                                        <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary/20 text-primary text-xs font-bold shrink-0">
+                                          {step.step}
+                                        </span>
+                                        <div className="flex-1">
+                                          <p className="text-sm font-medium">{step.action}</p>
+                                          {step.details && (
+                                            <p className="text-xs text-muted-foreground mt-0.5">{step.details}</p>
+                                          )}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center justify-between pt-2 border-t border-border">
+                                  <p className="text-xs text-muted-foreground">
+                                    <span className="font-medium">Review:</span> {scenario.exampleSOP.reviewDate}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          )}
                         </CardContent>
                       </CollapsibleContent>
                     </Card>
