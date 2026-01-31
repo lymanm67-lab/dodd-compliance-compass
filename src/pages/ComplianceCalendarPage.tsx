@@ -276,13 +276,13 @@ export default function ComplianceCalendarPage() {
         
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+          <div className="text-center sm:text-left">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 whitespace-nowrap">
               <CalendarDays className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
               Compliance Calendar
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Track deadlines, certifications, reviews, and I WILL commitments
+              Track deadlines and certifications
             </p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">

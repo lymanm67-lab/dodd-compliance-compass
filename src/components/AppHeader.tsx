@@ -22,6 +22,9 @@ import { useSubscription, SubscriptionTier } from "@/hooks/useSubscription";
 import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
 import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { InteractiveHighlight } from "@/components/InteractiveHighlight";
+import { ConsultationForm } from "@/components/ConsultationForm";
+import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -281,13 +284,23 @@ export function AppHeader() {
         <div className="flex-1" />
 
         {/* Right side actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          {/* Tour Icon */}
+          {getTourConfigForRoute(location.pathname) && (
+            <InteractiveHighlight 
+              targets={getTourConfigForRoute(location.pathname)!.targets}
+              featureName={getTourConfigForRoute(location.pathname)!.featureName}
+              iconOnly
+            />
+          )}
+          {/* Consultation Icon */}
+          <ConsultationForm iconOnly />
           <ThemeToggle />
           {user && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <User className="h-5 w-5" />
+                <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9">
+                  <User className="h-4 w-4 sm:h-5 sm:w-5" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">

@@ -138,11 +138,11 @@ export default function TrainingVideoLibraryPage() {
       <PullToRefresh onRefresh={handleRefresh} className="h-full">
         <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+        <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-4 mb-8 text-center md:text-left">
           <div>
             <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">Training Videos</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-              Required and recommended DODD compliance videos
+              Required DODD compliance videos
             </p>
           </div>
           <Button 

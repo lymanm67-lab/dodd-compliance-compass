@@ -179,9 +179,9 @@ export default function ProgressAnalyticsPage() {
       <PageSEOConfig page="progressAnalytics" />
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-8 text-center sm:text-left">
           <Badge className="mb-2 bg-accent text-accent-foreground">Analytics</Badge>
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center gap-2 whitespace-nowrap">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center justify-center sm:justify-start gap-2 whitespace-nowrap">
             <TrendingUp className="h-6 w-6 sm:h-8 sm:w-8 text-gold shrink-0" />
             Progress Analytics
           </h1>
