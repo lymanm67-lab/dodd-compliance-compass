@@ -86,12 +86,8 @@ export default function PricingPage() {
               <Shield className="h-3 w-3 mr-1" />
               Plans & Pricing
             </Badge>
-            <h1 className="font-display text-3xl md:text-4xl font-bold mb-4">
-              <span className="text-foreground">The </span>
-              <span className="bg-gradient-to-r from-emerald-400 via-primary to-violet-500 bg-clip-text text-transparent">Compliance Operating System</span>
-              <span className="text-foreground"> for </span>
-              <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Ohio DODD</span>
-              <span className="text-foreground"> Providers</span>
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
+              The <span className="bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent">Compliance Operating System</span> for Ohio DODD Providers
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Choose the plan that fits your agency's compliance needs. All plans include our core compliance tools.
