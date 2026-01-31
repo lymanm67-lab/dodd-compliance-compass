@@ -203,7 +203,7 @@ export function RestartTooltipsButton({ pageId, className }: RestartTooltipsButt
       variant="ghost"
       size="sm"
       onClick={restartTooltips}
-      className={cn("gap-2 text-muted-foreground", className)}
+      className={cn("hidden sm:flex gap-2 text-muted-foreground", className)}
     >
       <RotateCcw className="h-4 w-4" />
       Show Tips
