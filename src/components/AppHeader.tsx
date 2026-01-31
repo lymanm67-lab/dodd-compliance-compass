@@ -13,7 +13,8 @@ import {
   User,
   LogOut,
   FlaskConical,
-  X
+  X,
+  PlayCircle
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -290,7 +291,7 @@ export function AppHeader() {
 
         {/* Right side actions */}
         <div className="flex items-center gap-1 sm:gap-2">
-          {/* Tour Icon */}
+          {/* Page-specific Tour Icon */}
           {getTourConfigForRoute(location.pathname) && (
             <Tooltip>
               <TooltipTrigger asChild>
@@ -307,6 +308,19 @@ export function AppHeader() {
               </TooltipContent>
             </Tooltip>
           )}
+          {/* App Training Tour Icon */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9" asChild>
+                <Link to="/demo-training">
+                  <PlayCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+                </Link>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>App Training</p>
+            </TooltipContent>
+          </Tooltip>
           {/* Consultation Icon */}
           <Tooltip>
             <TooltipTrigger asChild>
