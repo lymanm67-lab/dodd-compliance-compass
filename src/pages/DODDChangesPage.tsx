@@ -36,6 +36,7 @@ interface DODDChange {
   status: string;
   is_featured: boolean;
   created_at: string;
+  updated_at: string;
 }
 
 const impactColors: Record<string, string> = {
@@ -172,7 +173,7 @@ export default function DODDChangesPage() {
               <span className="hidden xs:inline">Scanned </span>
               {changes.length > 0 
                 ? format(
-                    new Date(Math.max(...changes.map(c => new Date(c.created_at).getTime()))), 
+                    new Date(Math.max(...changes.map(c => new Date(c.updated_at).getTime()))), 
                     "MMM d, yyyy"
                   ) 
                 : "—"}
