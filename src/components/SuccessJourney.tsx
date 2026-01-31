@@ -278,8 +278,8 @@ export function SuccessJourney({
                 <Trophy className="h-4 w-4 sm:h-5 sm:w-5 text-accent shrink-0" />
                 Your Path to Audit Success
               </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                Follow these steps to become fully compliant
+              <p className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
+                Your roadmap to compliance
               </p>
             </div>
             <div className="flex items-center gap-2 sm:gap-3">
