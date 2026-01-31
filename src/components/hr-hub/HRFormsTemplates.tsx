@@ -16,10 +16,36 @@ import {
   FileText,
   CheckCircle,
   Lightbulb,
-  ClipboardList
+  ClipboardList,
+  ExternalLink,
+  Shield
 } from "lucide-react";
 import { toast } from "sonner";
 import { HR_FORM_TEMPLATES, type HRFormTemplate } from "@/data/hrHubData";
+
+const RELATED_EXTERNAL_FORMS = [
+  {
+    id: "bci-fbi",
+    title: "BCI/FBI Request Form",
+    description: "Ohio Bureau of Criminal Investigation fingerprint and background check request",
+    url: "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck/Webcheck-Community-Listing",
+    icon: Shield
+  },
+  {
+    id: "rapback",
+    title: "Rapback Enrollment Form",
+    description: "Continuous criminal record monitoring enrollment for care providers",
+    url: "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/RAPBACK",
+    icon: Shield
+  },
+  {
+    id: "arcs",
+    title: "ARCS Registry Check",
+    description: "Abuser Registry Check System for Ohio DD providers",
+    url: "https://its.prodapps.dodd.ohio.gov/ARCS_Internet/",
+    icon: Shield
+  }
+];
 
 const CATEGORY_INFO = {
   hiring: {
@@ -207,6 +233,47 @@ export function HRFormsTemplates() {
           Copy or download templates and customize for your agency.
         </p>
       </div>
+
+      {/* Related External Forms */}
+      <Card className="border-l-4 border-blue-500 bg-blue-500/5">
+        <CardHeader className="pb-3">
+          <div className="flex items-center gap-2">
+            <Shield className="w-5 h-5 text-blue-400" />
+            <CardTitle className="text-base">Related Forms & Templates</CardTitle>
+          </div>
+          <CardDescription>
+            External Ohio background check and registry forms
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="pt-0">
+          <div className="grid sm:grid-cols-3 gap-3">
+            {RELATED_EXTERNAL_FORMS.map((form) => (
+              <a
+                key={form.id}
+                href={form.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 p-3 rounded-lg border border-border/50 hover:border-blue-500/50 hover:bg-blue-500/10 transition-all group"
+              >
+                <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
+                  <form.icon className="w-4 h-4 text-blue-400" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-1">
+                    <span className="font-medium text-sm group-hover:text-blue-300 transition-colors">
+                      {form.title}
+                    </span>
+                    <ExternalLink className="w-3 h-3 text-muted-foreground group-hover:text-blue-400" />
+                  </div>
+                  <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5">
+                    {form.description}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Category Tabs */}
       <Tabs value={activeCategory} onValueChange={(v) => setActiveCategory(v as typeof activeCategory)}>
