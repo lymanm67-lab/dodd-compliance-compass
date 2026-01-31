@@ -31,12 +31,14 @@ export interface NavItem {
   href: string;
   label: string;
   icon: LucideIcon;
+  iconColor?: string;
   tier?: FeatureTier; // undefined means free
 }
 
 export interface NavCategory {
   label: string;
   icon: LucideIcon;
+  iconColor?: string;
   href?: string;
   items?: NavItem[];
 }
@@ -48,71 +50,79 @@ export const navCategories: NavCategory[] = [
     label: "Dashboard",
     href: "/command-center",
     icon: Compass,
+    iconColor: "text-sky-400",
   },
   {
     label: "Get Started",
     href: "/snapshot",
     icon: Camera,
+    iconColor: "text-emerald-400",
   },
   {
     label: "Prepare",
     icon: Target,
+    iconColor: "text-orange-400",
     items: [
-      { href: "/game-plan", label: "Game Plan", icon: Calendar, tier: "growth" },
-      { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, tier: "professional" },
-      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, tier: "agency" },
+      { href: "/game-plan", label: "Game Plan", icon: Calendar, iconColor: "text-orange-400", tier: "growth" },
+      { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional" },
+      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency" },
     ],
   },
   {
     label: "Learn",
     icon: GraduationCap,
+    iconColor: "text-violet-400",
     items: [
-      { href: "/training-courses", label: "Training", icon: GraduationCap },
-      { href: "/dd-services", label: "DD Services", icon: BookOpen },
-      { href: "/resources", label: "Compliance Resources", icon: Building2 },
+      { href: "/training-courses", label: "Training", icon: GraduationCap, iconColor: "text-violet-400" },
+      { href: "/dd-services", label: "DD Services", icon: BookOpen, iconColor: "text-indigo-400" },
+      { href: "/resources", label: "Compliance Resources", icon: Building2, iconColor: "text-blue-400" },
     ],
   },
   {
     label: "Track",
     icon: BarChart3,
+    iconColor: "text-cyan-400",
     items: [
-      { href: "/achievements", label: "Achievements", icon: Award },
-      { href: "/calendar", label: "Calendar", icon: Calendar, tier: "growth" },
-      { href: "/dodd-resources", label: "DODD Resources", icon: Bell },
-      { href: "/mui-reporting", label: "MUI Guide", icon: AlertTriangle },
-      { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, tier: "growth" },
-      { href: "/certifications", label: "Certifications", icon: FileCheck, tier: "professional" },
+      { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400" },
+      { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth" },
+      { href: "/dodd-resources", label: "DODD Resources", icon: Bell, iconColor: "text-teal-400" },
+      { href: "/mui-reporting", label: "MUI Guide", icon: AlertTriangle, iconColor: "text-amber-500" },
+      { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth" },
+      { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional" },
     ],
   },
   {
     label: "Manage",
     icon: FolderOpen,
+    iconColor: "text-amber-400",
     items: [
-      { href: "/documents", label: "Documents", icon: FolderOpen, tier: "agency" },
-      { href: "/teams", label: "Teams", icon: Users, tier: "professional" },
-      { href: "/onboarding", label: "Onboarding", icon: UserPlus },
-      { href: "/activity-log", label: "Activity Log", icon: FileText, tier: "professional" },
+      { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency" },
+      { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "professional" },
+      { href: "/onboarding", label: "Onboarding", icon: UserPlus, iconColor: "text-green-400" },
+      { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional" },
     ],
   },
   {
     label: "Agency Lifecycle",
     icon: Rocket,
+    iconColor: "text-pink-400",
     items: [
-      { href: "/start-agency", label: "Starting", icon: Rocket },
-      { href: "/sustaining-agency", label: "Sustaining", icon: BarChart3 },
-      { href: "/hr-hub", label: "HR Hub", icon: Users, tier: "professional" },
-      { href: "/succession-planning", label: "Succession", icon: Heart, tier: "professional" },
-      { href: "/leadership", label: "Leadership", icon: Users },
+      { href: "/start-agency", label: "Starting", icon: Rocket, iconColor: "text-pink-400" },
+      { href: "/sustaining-agency", label: "Sustaining", icon: BarChart3, iconColor: "text-teal-400" },
+      { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional" },
+      { href: "/succession-planning", label: "Succession", icon: Heart, iconColor: "text-rose-400", tier: "professional" },
+      { href: "/leadership", label: "Leadership", icon: Users, iconColor: "text-indigo-400" },
     ],
   },
   {
     label: "Help",
     icon: BookOpen,
+    iconColor: "text-gray-400",
     items: [
-      { href: "/user-guide", label: "User Guide", icon: FileText },
-      { href: "/demo-training", label: "App Training", icon: PlayCircle },
-      { href: "/notifications", label: "Notifications", icon: Bell },
-      { href: "/changelog", label: "Changelog", icon: History },
+      { href: "/user-guide", label: "User Guide", icon: FileText, iconColor: "text-gray-400" },
+      { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
+      { href: "/notifications", label: "Notifications", icon: Bell, iconColor: "text-yellow-400" },
+      { href: "/changelog", label: "Changelog", icon: History, iconColor: "text-slate-400" },
     ],
   },
 ];
