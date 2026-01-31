@@ -50,8 +50,8 @@ import {
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { DocumentVaultTTSInstructions } from "@/components/DocumentVaultTTSInstructions";
 import { PageTourHeader } from "@/components/PageTourHeader";
-import { AudioTranscription } from "@/components/AudioTranscription";
 import { cn } from "@/lib/utils";
+import { MessageSquare, Zap } from "lucide-react";
 import { format, parseISO, isPast, differenceInDays } from "date-fns";
 
 interface Document {
@@ -260,24 +260,38 @@ const getExpirationStatus = (date?: string) => {
             </CardContent>
           </Card>
 
-          {/* Audio Transcription Section */}
-          <div className="mb-6">
-            <AudioTranscription 
-              onTranscript={(text) => {
-                setUploadForm(prev => ({ 
-                  ...prev, 
-                  description: prev.description 
-                    ? `${prev.description}\n\n${text}` 
-                    : text 
-                }));
-                setShowUpload(true);
-                toast({
-                  title: "Transcription ready",
-                  description: "Use the transcribed text as a document description or notes.",
-                });
-              }}
-            />
-          </div>
+          {/* Compass AI Prompts Section */}
+          <Card className="mb-6 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
+            <CardContent className="py-4">
+              <div className="flex items-center gap-2 mb-3">
+                <MessageSquare className="h-5 w-5 text-primary" />
+                <span className="font-medium text-foreground">Ask Compass</span>
+                <span className="text-sm text-muted-foreground">— Your compliance document assistant</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "What documents do I need for a DODD survey?",
+                  "How long should I keep training certificates?",
+                  "What's required in a policy manual?",
+                  "Help me organize my compliance documents",
+                ].map((prompt, i) => (
+                  <Button
+                    key={i}
+                    variant="outline"
+                    size="sm"
+                    className="gap-1.5 bg-background/80 hover:bg-primary/10 border-primary/30"
+                    onClick={() => {
+                      // Dispatch custom event to open AI assistant with this prompt
+                      window.dispatchEvent(new CustomEvent('openAIAssistant', { detail: { prompt } }));
+                    }}
+                  >
+                    <Zap className="h-3 w-3 text-gold" />
+                    {prompt}
+                  </Button>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Category Stats */}
           <div data-tour="doc-categories" className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
