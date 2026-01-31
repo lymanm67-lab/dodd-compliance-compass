@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { 
@@ -46,6 +46,8 @@ import { cn } from "@/lib/utils";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useDemo } from "@/contexts/DemoContext";
 import { useOperationsAssessment } from "@/hooks/useOperationsAssessment";
+import { useLifecycleProgress, updateStreakOnActivity, syncStreakToDatabase } from "@/hooks/useLifecycleProgress";
+import { useAuth } from "@/hooks/useAuth";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface ChecklistItem {
@@ -274,9 +276,12 @@ const DEMO_ASSESSMENT_ANSWERS = {
 export default function SustainingAgencyPage() {
   const { hasFeatureAccess, tier } = useSubscription();
   const { isDemoMode: isDemo } = useDemo();
+  const { user } = useAuth();
   const { savedResult, isLoading: isLoadingAssessment, isSaving, saveResult, clearResult, isCompleted } = useOperationsAssessment();
+  const { loadProgress, saveProgress, isAuthenticated } = useLifecycleProgress("sustaining-checklist");
   
   const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
+  const [isLoadingChecklist, setIsLoadingChecklist] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [currentAudio, setCurrentAudio] = useState<string | null>(null);
   const [assessmentAnswers, setAssessmentAnswers] = useState<Record<string, number>>({});
@@ -326,45 +331,36 @@ Remember: an honest self-assessment is your first line of defense against compli
     }
   }, [savedResult, isRetaking]);
 
-  // Load demo data when in demo mode
+  // Load checklist from database or localStorage on mount
   useEffect(() => {
     if (isDemo) {
       setCompletedItems(new Set(DEMO_COMPLETED_ITEMS));
       setAssessmentAnswers(DEMO_ASSESSMENT_ANSWERS);
       setShowAssessment(true);
-      localStorage.setItem("sustaining-agency-checklist", JSON.stringify(DEMO_COMPLETED_ITEMS));
-      localStorage.setItem("sustaining-agency-assessment", JSON.stringify(DEMO_ASSESSMENT_ANSWERS));
+      setIsLoadingChecklist(false);
     } else {
-      // Load from localStorage if available (fallback)
-      const savedChecklist = localStorage.getItem("sustaining-agency-checklist");
-      if (savedChecklist) {
-        try {
-          setCompletedItems(new Set(JSON.parse(savedChecklist)));
-        } catch (e) {}
-      }
+      loadProgress().then((items) => {
+        if (Array.isArray(items)) {
+          setCompletedItems(new Set(items));
+        }
+        setIsLoadingChecklist(false);
+      });
     }
-  }, [isDemo]);
+  }, [isDemo, loadProgress]);
 
-  // Save checklist to localStorage when changed
-  // Auto-save checklist to localStorage whenever it changes
+  // Save checklist to database and localStorage when changed
   useEffect(() => {
-    if (!isDemo) {
-      localStorage.setItem("sustaining-agency-checklist", JSON.stringify([...completedItems]));
+    if (!isDemo && !isLoadingChecklist) {
+      saveProgress([...completedItems]);
     }
-  }, [completedItems, isDemo]);
+  }, [completedItems, isDemo, isLoadingChecklist, saveProgress]);
 
-  // Update streak when items are toggled
-  const updateStreak = () => {
-    const today = new Date().toISOString().split("T")[0];
-    const lastActivity = localStorage.getItem("lifecycle-last-activity");
-    
-    if (lastActivity !== today) {
-      const currentStreak = parseInt(localStorage.getItem("lifecycle-streak") || "0");
-      const newStreak = currentStreak + 1;
-      localStorage.setItem("lifecycle-streak", newStreak.toString());
-      localStorage.setItem("lifecycle-last-activity", today);
+  // Sync streak to database when user is authenticated
+  useEffect(() => {
+    if (user?.id && completedItems.size > 0) {
+      syncStreakToDatabase(user.id);
     }
-  };
+  }, [user?.id, completedItems.size]);
 
   const hasMonthly = hasFeatureAccess("sustaining_monthly");
   const hasQuarterlyAnnual = hasFeatureAccess("sustaining_quarterly_annual");
@@ -381,7 +377,7 @@ Remember: an honest self-assessment is your first line of defense against compli
       } else {
         next.add(itemId);
         // Update streak when completing an item
-        updateStreak();
+        updateStreakOnActivity();
       }
       return next;
     });
