@@ -223,10 +223,10 @@ export function ConsultationForm({ variant = "default", iconOnly = false }: Cons
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <Button 
-          variant={variant === "hero" ? "secondary" : "default"} 
+          variant={iconOnly ? "ghost" : (variant === "hero" ? "secondary" : "default")} 
           size={iconOnly ? "icon" : (variant === "hero" ? "xl" : "sm")}
           className={iconOnly 
-            ? "h-8 w-8 sm:h-9 sm:w-9"
+            ? "h-8 w-8 sm:h-9 sm:w-9 text-white/70 hover:text-white hover:bg-white/10"
             : variant === "hero" 
               ? "gap-2 bg-white text-primary hover:bg-white/90 font-bold" 
               : "gap-1 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3 h-8 sm:h-9"
