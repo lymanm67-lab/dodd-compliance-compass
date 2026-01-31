@@ -144,7 +144,7 @@ export function CountyBoardsComparisonTable() {
                     <Badge className="bg-accent/10 text-accent border-accent/30">
                       Growth
                     </Badge>
-                    <span className="text-xs font-normal text-muted-foreground">$59/mo</span>
+                    <span className="text-xs font-normal text-muted-foreground">$69/mo</span>
                   </div>
                 </TableHead>
                 <TableHead className="text-center bg-accent/5 min-w-[120px]">
@@ -153,7 +153,7 @@ export function CountyBoardsComparisonTable() {
                       <Sparkles className="h-3 w-3 mr-1" />
                       Professional
                     </Badge>
-                    <span className="text-xs font-normal text-muted-foreground">$79/mo</span>
+                    <span className="text-xs font-normal text-muted-foreground">$99/mo</span>
                   </div>
                 </TableHead>
               </TableRow>
