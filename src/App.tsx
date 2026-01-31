@@ -62,6 +62,9 @@ import IdeaEvaluatorPage from "./pages/IdeaEvaluatorPage";
 import SavedIdeasPage from "./pages/SavedIdeasPage";
 import MockAuditPage from "./pages/MockAuditPage";
 import POCGeneratorPage from "./pages/POCGeneratorPage";
+import EVVPage from "./pages/EVVPage";
+import BillingPage from "./pages/BillingPage";
+import EHRPage from "./pages/EHRPage";
 
 import NotFound from "./pages/NotFound";
 import TeamsPage from "./pages/TeamsPage";
@@ -200,6 +203,9 @@ function AnimatedRoutes() {
             <Route path="/poc-helper" element={<POCHelperPage />} />
             <Route path="/poc-generator" element={<POCGeneratorPage />} />
             <Route path="/mock-audit" element={<MockAuditPage />} />
+            <Route path="/evv" element={<EVVPage />} />
+            <Route path="/billing" element={<BillingPage />} />
+            <Route path="/ehr" element={<EHRPage />} />
             <Route path="/onboarding" element={<StaffOnboardingPage />} />
             <Route path="/videos" element={<TrainingVideoLibraryPage />} />
             <Route path="/training-courses" element={<TrainingCoursesPage />} />

@@ -261,6 +261,206 @@ export type Database = {
         }
         Relationships: []
       }
+      billing_claims: {
+        Row: {
+          adjustment_amount: number | null
+          billed_amount: number
+          claim_number: string | null
+          client_id: string | null
+          created_at: string
+          denial_code: string | null
+          denial_reason: string | null
+          id: string
+          mco_name: string | null
+          notes: string | null
+          paid_amount: number | null
+          payer_type: string | null
+          payment_date: string | null
+          service_code: string
+          service_date_end: string
+          service_date_start: string
+          service_description: string | null
+          status: string | null
+          submission_date: string | null
+          unit_rate: number
+          units: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          adjustment_amount?: number | null
+          billed_amount: number
+          claim_number?: string | null
+          client_id?: string | null
+          created_at?: string
+          denial_code?: string | null
+          denial_reason?: string | null
+          id?: string
+          mco_name?: string | null
+          notes?: string | null
+          paid_amount?: number | null
+          payer_type?: string | null
+          payment_date?: string | null
+          service_code: string
+          service_date_end: string
+          service_date_start: string
+          service_description?: string | null
+          status?: string | null
+          submission_date?: string | null
+          unit_rate: number
+          units: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          adjustment_amount?: number | null
+          billed_amount?: number
+          claim_number?: string | null
+          client_id?: string | null
+          created_at?: string
+          denial_code?: string | null
+          denial_reason?: string | null
+          id?: string
+          mco_name?: string | null
+          notes?: string | null
+          paid_amount?: number | null
+          payer_type?: string | null
+          payment_date?: string | null
+          service_code?: string
+          service_date_end?: string
+          service_date_start?: string
+          service_description?: string | null
+          status?: string | null
+          submission_date?: string | null
+          unit_rate?: number
+          units?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "billing_claims_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "evv_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      billing_mco_contracts: {
+        Row: {
+          contact_email: string | null
+          contact_name: string | null
+          contact_phone: string | null
+          contract_number: string | null
+          created_at: string
+          effective_date: string | null
+          id: string
+          mco_name: string
+          notes: string | null
+          npi: string | null
+          portal_url: string | null
+          provider_id: string | null
+          rates: Json | null
+          status: string | null
+          termination_date: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          contract_number?: string | null
+          created_at?: string
+          effective_date?: string | null
+          id?: string
+          mco_name: string
+          notes?: string | null
+          npi?: string | null
+          portal_url?: string | null
+          provider_id?: string | null
+          rates?: Json | null
+          status?: string | null
+          termination_date?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          contract_number?: string | null
+          created_at?: string
+          effective_date?: string | null
+          id?: string
+          mco_name?: string
+          notes?: string | null
+          npi?: string | null
+          portal_url?: string | null
+          provider_id?: string | null
+          rates?: Json | null
+          status?: string | null
+          termination_date?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      billing_remittances: {
+        Row: {
+          check_number: string | null
+          claims_adjusted: number | null
+          claims_denied: number | null
+          claims_paid: number | null
+          created_at: string
+          eft_trace_number: string | null
+          id: string
+          notes: string | null
+          payer_name: string
+          payment_amount: number
+          payment_date: string
+          payment_method: string | null
+          remittance_number: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          check_number?: string | null
+          claims_adjusted?: number | null
+          claims_denied?: number | null
+          claims_paid?: number | null
+          created_at?: string
+          eft_trace_number?: string | null
+          id?: string
+          notes?: string | null
+          payer_name: string
+          payment_amount: number
+          payment_date: string
+          payment_method?: string | null
+          remittance_number?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          check_number?: string | null
+          claims_adjusted?: number | null
+          claims_denied?: number | null
+          claims_paid?: number | null
+          created_at?: string
+          eft_trace_number?: string | null
+          id?: string
+          notes?: string | null
+          payer_name?: string
+          payment_amount?: number
+          payment_date?: string
+          payment_method?: string | null
+          remittance_number?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       certification_types: {
         Row: {
           created_at: string
@@ -768,6 +968,334 @@ export type Database = {
         }
         Relationships: []
       }
+      ehr_assessments: {
+        Row: {
+          assessment_date: string
+          assessment_name: string
+          assessment_type: string
+          assessor_credentials: string | null
+          assessor_name: string
+          created_at: string
+          findings: string | null
+          id: string
+          individual_id: string | null
+          next_assessment_date: string | null
+          recommendations: string | null
+          scores: Json | null
+          status: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          assessment_date: string
+          assessment_name: string
+          assessment_type: string
+          assessor_credentials?: string | null
+          assessor_name: string
+          created_at?: string
+          findings?: string | null
+          id?: string
+          individual_id?: string | null
+          next_assessment_date?: string | null
+          recommendations?: string | null
+          scores?: Json | null
+          status?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          assessment_date?: string
+          assessment_name?: string
+          assessment_type?: string
+          assessor_credentials?: string | null
+          assessor_name?: string
+          created_at?: string
+          findings?: string | null
+          id?: string
+          individual_id?: string | null
+          next_assessment_date?: string | null
+          recommendations?: string | null
+          scores?: Json | null
+          status?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ehr_assessments_individual_id_fkey"
+            columns: ["individual_id"]
+            isOneToOne: false
+            referencedRelation: "ehr_individuals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ehr_care_plans: {
+        Row: {
+          approved_by: string | null
+          approved_date: string | null
+          created_at: string
+          effective_date: string
+          frequency: string | null
+          goals: Json | null
+          id: string
+          individual_id: string | null
+          interventions: Json | null
+          notes: string | null
+          objectives: Json | null
+          plan_name: string
+          plan_type: string
+          responsible_parties: Json | null
+          review_date: string | null
+          status: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          approved_by?: string | null
+          approved_date?: string | null
+          created_at?: string
+          effective_date: string
+          frequency?: string | null
+          goals?: Json | null
+          id?: string
+          individual_id?: string | null
+          interventions?: Json | null
+          notes?: string | null
+          objectives?: Json | null
+          plan_name: string
+          plan_type: string
+          responsible_parties?: Json | null
+          review_date?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          approved_by?: string | null
+          approved_date?: string | null
+          created_at?: string
+          effective_date?: string
+          frequency?: string | null
+          goals?: Json | null
+          id?: string
+          individual_id?: string | null
+          interventions?: Json | null
+          notes?: string | null
+          objectives?: Json | null
+          plan_name?: string
+          plan_type?: string
+          responsible_parties?: Json | null
+          review_date?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ehr_care_plans_individual_id_fkey"
+            columns: ["individual_id"]
+            isOneToOne: false
+            referencedRelation: "ehr_individuals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ehr_individuals: {
+        Row: {
+          allergies: string[] | null
+          behavioral_considerations: string | null
+          communication_preferences: string | null
+          created_at: string
+          date_of_birth: string | null
+          diagnosis_codes: string[] | null
+          dietary_requirements: string | null
+          evv_client_id: string | null
+          first_name: string
+          gender: string | null
+          guardian_name: string | null
+          guardian_phone: string | null
+          guardian_relationship: string | null
+          id: string
+          last_name: string
+          medicaid_id: string | null
+          medicare_id: string | null
+          medications: Json | null
+          mobility_status: string | null
+          physician_phone: string | null
+          preferred_name: string | null
+          primary_physician: string | null
+          ssn_last_four: string | null
+          status: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          allergies?: string[] | null
+          behavioral_considerations?: string | null
+          communication_preferences?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          diagnosis_codes?: string[] | null
+          dietary_requirements?: string | null
+          evv_client_id?: string | null
+          first_name: string
+          gender?: string | null
+          guardian_name?: string | null
+          guardian_phone?: string | null
+          guardian_relationship?: string | null
+          id?: string
+          last_name: string
+          medicaid_id?: string | null
+          medicare_id?: string | null
+          medications?: Json | null
+          mobility_status?: string | null
+          physician_phone?: string | null
+          preferred_name?: string | null
+          primary_physician?: string | null
+          ssn_last_four?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          allergies?: string[] | null
+          behavioral_considerations?: string | null
+          communication_preferences?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          diagnosis_codes?: string[] | null
+          dietary_requirements?: string | null
+          evv_client_id?: string | null
+          first_name?: string
+          gender?: string | null
+          guardian_name?: string | null
+          guardian_phone?: string | null
+          guardian_relationship?: string | null
+          id?: string
+          last_name?: string
+          medicaid_id?: string | null
+          medicare_id?: string | null
+          medications?: Json | null
+          mobility_status?: string | null
+          physician_phone?: string | null
+          preferred_name?: string | null
+          primary_physician?: string | null
+          ssn_last_four?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ehr_individuals_evv_client_id_fkey"
+            columns: ["evv_client_id"]
+            isOneToOne: false
+            referencedRelation: "evv_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ehr_progress_notes: {
+        Row: {
+          assessment: string | null
+          author_credentials: string | null
+          author_name: string
+          care_plan_id: string | null
+          created_at: string
+          goals_addressed: string[] | null
+          id: string
+          individual_id: string | null
+          individual_response: string | null
+          interventions_used: string[] | null
+          next_steps: string | null
+          note_date: string
+          note_time: string | null
+          note_type: string | null
+          objective: string | null
+          plan: string | null
+          signature: string | null
+          signature_date: string | null
+          status: string | null
+          subjective: string | null
+          updated_at: string
+          user_id: string
+          visit_id: string | null
+        }
+        Insert: {
+          assessment?: string | null
+          author_credentials?: string | null
+          author_name: string
+          care_plan_id?: string | null
+          created_at?: string
+          goals_addressed?: string[] | null
+          id?: string
+          individual_id?: string | null
+          individual_response?: string | null
+          interventions_used?: string[] | null
+          next_steps?: string | null
+          note_date: string
+          note_time?: string | null
+          note_type?: string | null
+          objective?: string | null
+          plan?: string | null
+          signature?: string | null
+          signature_date?: string | null
+          status?: string | null
+          subjective?: string | null
+          updated_at?: string
+          user_id: string
+          visit_id?: string | null
+        }
+        Update: {
+          assessment?: string | null
+          author_credentials?: string | null
+          author_name?: string
+          care_plan_id?: string | null
+          created_at?: string
+          goals_addressed?: string[] | null
+          id?: string
+          individual_id?: string | null
+          individual_response?: string | null
+          interventions_used?: string[] | null
+          next_steps?: string | null
+          note_date?: string
+          note_time?: string | null
+          note_type?: string | null
+          objective?: string | null
+          plan?: string | null
+          signature?: string | null
+          signature_date?: string | null
+          status?: string | null
+          subjective?: string | null
+          updated_at?: string
+          user_id?: string
+          visit_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ehr_progress_notes_care_plan_id_fkey"
+            columns: ["care_plan_id"]
+            isOneToOne: false
+            referencedRelation: "ehr_care_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ehr_progress_notes_individual_id_fkey"
+            columns: ["individual_id"]
+            isOneToOne: false
+            referencedRelation: "ehr_individuals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ehr_progress_notes_visit_id_fkey"
+            columns: ["visit_id"]
+            isOneToOne: false
+            referencedRelation: "evv_visits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       email_bounce_log: {
         Row: {
           bounce_type: string
@@ -1049,6 +1577,207 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      evv_caregivers: {
+        Row: {
+          certifications: string[] | null
+          created_at: string
+          email: string | null
+          employee_id: string | null
+          first_name: string
+          hire_date: string | null
+          hourly_rate: number | null
+          id: string
+          last_name: string
+          phone: string | null
+          status: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          certifications?: string[] | null
+          created_at?: string
+          email?: string | null
+          employee_id?: string | null
+          first_name: string
+          hire_date?: string | null
+          hourly_rate?: number | null
+          id?: string
+          last_name: string
+          phone?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          certifications?: string[] | null
+          created_at?: string
+          email?: string | null
+          employee_id?: string | null
+          first_name?: string
+          hire_date?: string | null
+          hourly_rate?: number | null
+          id?: string
+          last_name?: string
+          phone?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      evv_clients: {
+        Row: {
+          address: string | null
+          city: string | null
+          created_at: string
+          date_of_birth: string | null
+          emergency_contact_name: string | null
+          emergency_contact_phone: string | null
+          first_name: string
+          id: string
+          last_name: string
+          medicaid_id: string | null
+          notes: string | null
+          phone: string | null
+          service_coordinator: string | null
+          state: string | null
+          status: string | null
+          updated_at: string
+          user_id: string
+          zip_code: string | null
+        }
+        Insert: {
+          address?: string | null
+          city?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          first_name: string
+          id?: string
+          last_name: string
+          medicaid_id?: string | null
+          notes?: string | null
+          phone?: string | null
+          service_coordinator?: string | null
+          state?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id: string
+          zip_code?: string | null
+        }
+        Update: {
+          address?: string | null
+          city?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          first_name?: string
+          id?: string
+          last_name?: string
+          medicaid_id?: string | null
+          notes?: string | null
+          phone?: string | null
+          service_coordinator?: string | null
+          state?: string | null
+          status?: string | null
+          updated_at?: string
+          user_id?: string
+          zip_code?: string | null
+        }
+        Relationships: []
+      }
+      evv_visits: {
+        Row: {
+          actual_clock_in: string | null
+          actual_clock_out: string | null
+          billing_status: string | null
+          caregiver_id: string | null
+          client_id: string | null
+          clock_in_latitude: number | null
+          clock_in_longitude: number | null
+          clock_in_method: string | null
+          clock_out_latitude: number | null
+          clock_out_longitude: number | null
+          clock_out_method: string | null
+          created_at: string
+          id: string
+          scheduled_end: string | null
+          scheduled_start: string | null
+          service_type: string
+          status: string | null
+          tasks_completed: string[] | null
+          updated_at: string
+          user_id: string
+          verification_status: string | null
+          visit_notes: string | null
+        }
+        Insert: {
+          actual_clock_in?: string | null
+          actual_clock_out?: string | null
+          billing_status?: string | null
+          caregiver_id?: string | null
+          client_id?: string | null
+          clock_in_latitude?: number | null
+          clock_in_longitude?: number | null
+          clock_in_method?: string | null
+          clock_out_latitude?: number | null
+          clock_out_longitude?: number | null
+          clock_out_method?: string | null
+          created_at?: string
+          id?: string
+          scheduled_end?: string | null
+          scheduled_start?: string | null
+          service_type: string
+          status?: string | null
+          tasks_completed?: string[] | null
+          updated_at?: string
+          user_id: string
+          verification_status?: string | null
+          visit_notes?: string | null
+        }
+        Update: {
+          actual_clock_in?: string | null
+          actual_clock_out?: string | null
+          billing_status?: string | null
+          caregiver_id?: string | null
+          client_id?: string | null
+          clock_in_latitude?: number | null
+          clock_in_longitude?: number | null
+          clock_in_method?: string | null
+          clock_out_latitude?: number | null
+          clock_out_longitude?: number | null
+          clock_out_method?: string | null
+          created_at?: string
+          id?: string
+          scheduled_end?: string | null
+          scheduled_start?: string | null
+          service_type?: string
+          status?: string | null
+          tasks_completed?: string[] | null
+          updated_at?: string
+          user_id?: string
+          verification_status?: string | null
+          visit_notes?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evv_visits_caregiver_id_fkey"
+            columns: ["caregiver_id"]
+            isOneToOne: false
+            referencedRelation: "evv_caregivers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "evv_visits_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "evv_clients"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       faq_submissions: {
         Row: {
