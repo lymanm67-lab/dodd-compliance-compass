@@ -27,19 +27,25 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
   free: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
     "mui_reporting_basic", "waiver_comparison", "lifecourse_framework",
-    "county_boards_directory", "provider_search", "county_map"
+    "county_boards_directory", "provider_search", "county_map",
+    // Agency Lifecycle - Free
+    "agency_starting_basic", "agency_sustaining_basic"
   ],
   starter: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
     "mui_reporting_basic", "waiver_comparison", "lifecourse_framework",
-    "county_boards_directory", "provider_search", "county_map"
+    "county_boards_directory", "provider_search", "county_map",
+    // Agency Lifecycle - Starter
+    "agency_starting_basic", "agency_sustaining_basic"
   ],
   growth: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
     "mui_reporting_basic", "waiver_comparison", "lifecourse_framework",
     "county_boards_directory", "provider_search", "county_map",
     "county_favorites", "county_contact_forms",
-    "idea_evaluator_limited", "saved_ideas", "compliance_calendar"
+    "idea_evaluator_limited", "saved_ideas", "compliance_calendar",
+    // Agency Lifecycle - Growth
+    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_limited"
   ],
   professional: [
     "snapshot_unlimited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -47,7 +53,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "county_boards_directory", "provider_search", "county_map",
     "county_favorites", "county_contact_forms", "county_comparison",
     "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
-    "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync"
+    "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
+    // Agency Lifecycle - Professional
+    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_basic"
   ],
   agency: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -57,7 +65,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
     "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant",
-    "dodd_changes_full", "agency_startup_full"
+    "dodd_changes_full", "agency_startup_full",
+    // Agency Lifecycle - Agency
+    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_full"
   ],
   enterprise: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -68,7 +78,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
     "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant",
     "dodd_changes_full", "agency_startup_full",
-    "teams", "command_dashboard", "progress_analytics", "priority_support"
+    "teams", "command_dashboard", "progress_analytics", "priority_support",
+    // Agency Lifecycle - Enterprise
+    "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_full"
   ],
 };
 

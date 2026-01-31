@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { 
@@ -17,7 +17,8 @@ import {
   ChevronDown,
   ClipboardCheck,
   AlertTriangle,
-  Award
+  Award,
+  Lock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,9 +27,13 @@ import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
+import { AuditScenarios } from "@/components/agency-lifecycle/AuditScenarios";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { useSubscription } from "@/hooks/useSubscription";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface ChecklistItem {
   id: string;
@@ -171,12 +176,66 @@ const ASSESSMENT_QUESTIONS = [
   },
 ];
 
+// Demo data for pre-populated checklist
+const DEMO_COMPLETED_ITEMS = [
+  "daily-1", "daily-2", "daily-5",
+  "weekly-1", "weekly-2", "weekly-5",
+  "monthly-1", "monthly-3", "monthly-5",
+  "quarterly-1", "quarterly-5",
+  "annual-2", "annual-3", "annual-7"
+];
+
+const DEMO_ASSESSMENT_ANSWERS = {
+  q1: 2,
+  q2: 3,
+  q3: 2,
+  q4: 2
+};
+
 export default function SustainingAgencyPage() {
+  const { hasFeatureAccess, tier } = useSubscription();
+  const { isDemoMode: isDemo } = useDemo();
+  
   const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [currentAudio, setCurrentAudio] = useState<string | null>(null);
   const [assessmentAnswers, setAssessmentAnswers] = useState<Record<string, number>>({});
   const [showAssessment, setShowAssessment] = useState(false);
+
+  // Load demo data when in demo mode
+  useEffect(() => {
+    if (isDemo) {
+      setCompletedItems(new Set(DEMO_COMPLETED_ITEMS));
+      setAssessmentAnswers(DEMO_ASSESSMENT_ANSWERS);
+      setShowAssessment(true);
+      localStorage.setItem("sustaining-agency-checklist", JSON.stringify(DEMO_COMPLETED_ITEMS));
+      localStorage.setItem("sustaining-agency-assessment", JSON.stringify(DEMO_ASSESSMENT_ANSWERS));
+    } else {
+      // Load from localStorage if available
+      const savedChecklist = localStorage.getItem("sustaining-agency-checklist");
+      const savedAssessment = localStorage.getItem("sustaining-agency-assessment");
+      if (savedChecklist) {
+        try {
+          setCompletedItems(new Set(JSON.parse(savedChecklist)));
+        } catch (e) {}
+      }
+      if (savedAssessment) {
+        try {
+          setAssessmentAnswers(JSON.parse(savedAssessment));
+        } catch (e) {}
+      }
+    }
+  }, [isDemo]);
+
+  // Save checklist to localStorage when changed
+  useEffect(() => {
+    if (!isDemo && completedItems.size > 0) {
+      localStorage.setItem("sustaining-agency-checklist", JSON.stringify([...completedItems]));
+    }
+  }, [completedItems, isDemo]);
+
+  const hasFullAccess = hasFeatureAccess("agency_sustaining_full");
+  const hasAuditScenarios = hasFeatureAccess("audit_scenarios_full") || hasFeatureAccess("audit_scenarios_limited");
 
   const toggleItem = (itemId: string) => {
     setCompletedItems(prev => {
@@ -270,9 +329,12 @@ export default function SustainingAgencyPage() {
                   <BarChart3 className="w-6 h-6 text-primary-foreground" />
                 </div>
                 <div>
-                  <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
-                    Sustaining Your Agency
-                  </h1>
+                  <div className="flex items-center gap-2">
+                    <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
+                      Sustaining Your Agency
+                    </h1>
+                    {isDemo && <DemoDataBadge />}
+                  </div>
                   <p className="text-muted-foreground">
                     Operational rhythms for long-term compliance success
                   </p>
@@ -485,6 +547,31 @@ export default function SustainingAgencyPage() {
               </ul>
             </CardContent>
           </Card>
+
+          {/* Audit Scenarios Section */}
+          <CollapsiblePageSection
+            title="Audit Preparation Scenarios"
+            description="Learn from realistic audit scenarios with TTS guidance"
+            icon={<Shield className="w-5 h-5" />}
+            defaultOpen={false}
+          >
+            <div className="px-4 md:px-8">
+              {hasAuditScenarios ? (
+                <AuditScenarios isDemo={isDemo} />
+              ) : (
+                <Card className="bg-muted/30 border-dashed">
+                  <CardContent className="py-8 text-center">
+                    <Lock className="w-8 h-8 mx-auto mb-3 text-muted-foreground" />
+                    <p className="font-medium">Audit Scenarios</p>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      Upgrade to Growth tier to access realistic audit scenarios with TTS preparation
+                    </p>
+                    <Badge variant="secondary" className="mt-3">Growth+</Badge>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </CollapsiblePageSection>
         </div>
       </div>
     </>

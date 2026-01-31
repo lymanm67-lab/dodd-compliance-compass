@@ -91,4 +91,9 @@ export const DEMO_ONLY_KEYS = [
   "demo-scenario",
   "demo_tts_autoplay_done",
   "mits-submissions",
+  // Agency Lifecycle Demo Data
+  "sustaining-agency-checklist",
+  "sustaining-agency-assessment",
+  "succession-planning-checklist",
+  "agency-lifecycle-progress",
 ] as const;
