@@ -9,12 +9,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertTriangle, Calendar, CheckCircle, Clock, FileText, Filter, Search, ExternalLink, Lock, Settings } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { AlertTriangle, Calendar, CheckCircle, Clock, FileText, Filter, Search, ExternalLink, Lock, Settings, ScanLine, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import { useTierAccess } from "@/components/FeatureGate";
 import { Link } from "react-router-dom";
 import { DODDSubscriptionDialog } from "@/components/DODDSubscriptionDialog";
 import { DODDAlertPreferences } from "@/components/DODDAlertPreferences";
+import { toast } from "sonner";
+import { useSubscription } from "@/hooks/useSubscription";
 
 interface DODDChange {
   id: string;
@@ -69,8 +72,40 @@ export default function DODDChangesPage() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [impactFilter, setImpactFilter] = useState<string>("all");
   const [selectedChange, setSelectedChange] = useState<DODDChange | null>(null);
+  const [isSyncing, setIsSyncing] = useState(false);
   
   const hasFullAccess = useTierAccess("agency");
+  const { hasFeatureAccess } = useSubscription();
+  const hasLiveSync = hasFeatureAccess("live_dodd_sync");
+
+  const handleScanDodd = async () => {
+    if (!hasLiveSync) {
+      toast.error("Live sync requires Professional plan or higher");
+      return;
+    }
+    
+    if (!navigator.onLine) {
+      toast.error("No internet connection");
+      return;
+    }
+    
+    setIsSyncing(true);
+    
+    try {
+      const { data, error } = await supabase.functions.invoke("scrape-dodd");
+      
+      if (error) throw error;
+      
+      toast.success(`Synced ${data?.updated || 0} items from DODD`);
+      // Refetch the changes after sync
+      window.location.reload();
+    } catch (error: any) {
+      console.error("Sync error:", error);
+      toast.error("Sync failed: " + (error.message || "Unknown error"));
+    } finally {
+      setIsSyncing(false);
+    }
+  };
 
   const { data: changes = [], isLoading } = useQuery({
     queryKey: ["dodd-changes"],
@@ -110,9 +145,29 @@ export default function DODDChangesPage() {
               Regulatory updates and compliance requirements
             </p>
           </div>
-          <div className="flex items-center gap-3 self-start md:self-center">
+          <div className="flex items-center gap-2 self-start md:self-center">
             <DODDSubscriptionDialog />
-            <Badge variant="outline" className="gap-2">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-8 w-8"
+                  onClick={handleScanDodd}
+                  disabled={isSyncing || !hasLiveSync}
+                >
+                  {isSyncing ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <ScanLine className="h-4 w-4" />
+                  )}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                {hasLiveSync ? "Scan DODD Changes" : "Upgrade to scan (Pro+)"}
+              </TooltipContent>
+            </Tooltip>
+            <Badge variant="outline" className="gap-2 text-xs">
               <Clock className="h-3 w-3" />
               Updated {changes.length > 0 ? format(new Date(changes[0]?.created_at), "MMM d, yyyy") : "—"}
             </Badge>
