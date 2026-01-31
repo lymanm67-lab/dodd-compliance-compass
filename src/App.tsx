@@ -90,6 +90,7 @@ import SuccessionPlanningPage from "./pages/SuccessionPlanningPage";
 import BillableServicesPage from "./pages/BillableServicesPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import MUIReportingPage from "./pages/MUIReportingPage";
+import IncidentReportingPage from "./pages/IncidentReportingPage";
 import WaiverComparisonPage from "./pages/WaiverComparisonPage";
 import LifeCoursePage from "./pages/LifeCoursePage";
 import DODDFormsPage from "./pages/DODDFormsPage";
@@ -216,6 +217,7 @@ function AnimatedRoutes() {
             <Route path="/succession-planning" element={<SuccessionPlanningPage />} />
             <Route path="/billable-services" element={<BillableServicesPage />} />
             <Route path="/mui-reporting" element={<MUIReportingPage />} />
+            <Route path="/incident-reporting" element={<IncidentReportingPage />} />
             <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
             <Route path="/lifecourse" element={<LifeCoursePage />} />
             

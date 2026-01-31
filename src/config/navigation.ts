@@ -80,6 +80,7 @@ export const navCategories: NavCategory[] = [
       { href: "/calendar", label: "Calendar", icon: Calendar, tier: "growth" },
       { href: "/dodd-resources", label: "DODD Resources", icon: Bell },
       { href: "/mui-reporting", label: "MUI Guide", icon: AlertTriangle },
+      { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, tier: "growth" },
       { href: "/certifications", label: "Certifications", icon: FileCheck, tier: "professional" },
     ],
   },

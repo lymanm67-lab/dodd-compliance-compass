@@ -129,3 +129,28 @@ export function addNaturalPauses(text: string): string {
     .replace(/\s+/g, " ")
     .trim();
 }
+
+/**
+ * Speaks text using natural-sounding TTS
+ */
+export function speakText(text: string): void {
+  if (!window.speechSynthesis) {
+    console.warn("Speech synthesis not supported");
+    return;
+  }
+  
+  // Stop any current speech
+  window.speechSynthesis.cancel();
+  
+  const utterance = createNaturalUtterance(addNaturalPauses(text));
+  window.speechSynthesis.speak(utterance);
+}
+
+/**
+ * Stops current speech
+ */
+export function stopSpeaking(): void {
+  if (window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+  }
+}

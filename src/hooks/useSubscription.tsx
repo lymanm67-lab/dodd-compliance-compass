@@ -44,6 +44,7 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "county_boards_directory", "provider_search", "county_map",
     "county_favorites", "county_contact_forms",
     "idea_evaluator_limited", "saved_ideas", "compliance_calendar",
+    "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Growth
     "agency_starting_full", "agency_sustaining_full", "audit_scenarios_limited"
   ],
@@ -54,6 +55,7 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "county_favorites", "county_contact_forms", "county_comparison",
     "idea_evaluator_unlimited", "saved_ideas", "compliance_calendar",
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
+    "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Professional
     "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_basic"
   ],
@@ -66,6 +68,7 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "pdf_exports", "certification_tracker", "site_prep", "live_dodd_sync",
     "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant",
     "dodd_changes_full", "agency_startup_full",
+    "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Agency
     "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_full"
   ],
@@ -79,12 +82,13 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "document_vault", "poc_helper", "iwill_tracker", "mindset_tools", "ai_assistant",
     "dodd_changes_full", "agency_startup_full",
     "teams", "command_dashboard", "progress_analytics", "priority_support",
+    "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Enterprise
     "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_full"
   ],
 };
 
-// Price configuration
+// Price configuration - Competitive pricing based on market analysis
 export const SUBSCRIPTION_TIERS: Record<string, {
   name: string;
   monthlyPrice: number;
@@ -94,78 +98,94 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   productId: string;
   features: string[];
   popular?: boolean;
+  tagline?: string;
 }> = {
   starter: {
     name: "Starter",
-    monthlyPrice: 39,
-    annualPrice: 39,
+    monthlyPrice: 29,
+    annualPrice: 24,
+    annualDiscount: 17,
     priceId: "price_1SYtxALMtnFcNpvTIHPT53o6",
     productId: "prod_TVvoaBMY56VTfg",
+    tagline: "Perfect for new agencies",
     features: [
       "SCALE Snapshot (2 assessments)",
       "Static compliance resources",
       "Basic training content",
+      "MUI Reporting Guide",
+      "Waiver Comparison Tool",
     ],
   },
   growth: {
     name: "Growth",
-    monthlyPrice: 59,
-    annualPrice: 59,
+    monthlyPrice: 69,
+    annualPrice: 55,
+    annualDiscount: 20,
     priceId: "price_1SYtxwLMtnFcNpvTlAxmEEl2",
     productId: "prod_TVvpZWgNXau2rh",
+    tagline: "For scaling agencies",
     features: [
       "Everything in Starter",
       "Idea Evaluator (5/month)",
       "Saved Ideas Dashboard",
       "Compliance Calendar",
+      "Incident Reporting Workflow",
+      "Audit Scenario Training",
     ],
   },
   professional: {
     name: "Professional",
-    monthlyPrice: 79,
-    annualPrice: 55,
+    monthlyPrice: 99,
+    annualPrice: 69,
     annualDiscount: 30,
     priceId: "price_1SYty5LMtnFcNpvTg1e2QnzD",
     productId: "prod_TVvp6tylA42gqP",
+    tagline: "Most popular choice",
     features: [
       "Everything in Growth",
       "Unlimited Idea Evaluations",
-      "PDF Exports",
+      "PDF Exports & Reports",
       "Certification Tracker",
       "Site Prep Checklist",
       "Live DODD Data Sync",
+      "Full Audit Scenarios",
     ],
     popular: true,
   },
   agency: {
     name: "Agency",
-    monthlyPrice: 150,
-    annualPrice: 105,
+    monthlyPrice: 179,
+    annualPrice: 125,
     annualDiscount: 30,
     priceId: "price_1SYty7LMtnFcNpvT0KzMs9Bc",
     productId: "prod_TVvp9zARrVjj4V",
+    tagline: "Complete compliance suite",
     features: [
       "Everything in Professional",
-      "Document Vault",
+      "Document Vault (Unlimited)",
       "POC Helper",
       "I Will Tracker",
-      "Mindset Tools",
-      "AI Assistant",
+      "Mindset & Leadership Tools",
+      "AI Compliance Assistant",
+      "Succession Planning Tools",
     ],
   },
   enterprise: {
     name: "Enterprise",
-    monthlyPrice: 199,
-    annualPrice: 139,
+    monthlyPrice: 349,
+    annualPrice: 245,
     annualDiscount: 30,
     priceId: "price_1SYty8LMtnFcNpvTqhol1dq6",
     productId: "prod_TVvpVlNdJ97pDd",
+    tagline: "Multi-agency & teams",
     features: [
       "Everything in Agency",
       "Teams & Collaboration",
       "Command Dashboard",
       "Progress Analytics",
       "Priority Support",
+      "White-Label Options",
+      "API Access",
     ],
   },
 };
