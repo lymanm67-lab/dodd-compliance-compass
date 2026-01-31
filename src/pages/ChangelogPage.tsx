@@ -31,6 +31,14 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.9",
+    date: "2026-01-30",
+    time: "8:10 PM",
+    changes: [
+      { type: "fix", description: "Force one-time service worker + cache reset when the app build changes to prevent stale preview" },
+    ]
+  },
+  {
     version: "1.3.8",
     date: "2026-01-30",
     time: "7:55 PM",

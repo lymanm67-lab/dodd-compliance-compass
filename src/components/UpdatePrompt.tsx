@@ -3,6 +3,11 @@ import { Button } from "@/components/ui/button";
 import { RefreshCw, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+// IMPORTANT: bump this whenever we need to guarantee clients drop a stale Service Worker.
+// This is intentionally duplicated from the App router comment so UpdatePrompt can run
+// before anything else and force a one-time hard reset when versions change.
+const APP_BUILD_ID = "app-router-v1.1.9";
+
 // Force clear all caches on startup to prevent stale content
 async function clearAllCaches() {
   if ("caches" in window) {
@@ -16,11 +21,48 @@ async function clearAllCaches() {
   }
 }
 
+async function hardResetIfBuildChanged() {
+  // Avoid infinite loops: only allow one reset per build per tab session.
+  const sessionKey = `__cc_hard_reset_done__:${APP_BUILD_ID}`;
+  if (sessionStorage.getItem(sessionKey) === "true") return;
+
+  const storedBuild = localStorage.getItem("appBuildId");
+  if (storedBuild === APP_BUILD_ID) return;
+
+  try {
+    console.log("[UpdatePrompt] Build changed", { from: storedBuild, to: APP_BUILD_ID });
+
+    // Mark before doing anything destructive to prevent reload loops.
+    sessionStorage.setItem(sessionKey, "true");
+    localStorage.setItem("appBuildId", APP_BUILD_ID);
+
+    // Unregister any old service workers so they can't keep serving stale HTML/JS.
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+      console.log("[UpdatePrompt] Unregistered service workers:", regs.length);
+    }
+
+    // Clear all caches so any previously cached bundles are gone.
+    await clearAllCaches();
+
+    // Force a reload (new SW can be installed again after load).
+    window.location.reload();
+  } catch (e) {
+    console.warn("[UpdatePrompt] Hard reset failed:", e);
+    // Still attempt a basic reload.
+    window.location.reload();
+  }
+}
+
 export function UpdatePrompt() {
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(false);
   const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
 
   useEffect(() => {
+    // If the build changed, force-drop any old SW/caches once.
+    hardResetIfBuildChanged();
+
     // Clear caches immediately on mount to prevent stale content
     clearAllCaches();
 
