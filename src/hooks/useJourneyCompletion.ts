@@ -148,18 +148,39 @@ export function useJourneyCompletion() {
           }
         }
 
-        // Check agency startup progress (game plan) in database
-        const { data: gamePlanData } = await supabase
-          .from("agency_startup_progress")
-          .select("completed")
-          .eq("user_id", user.id);
+        // Check game plan progress in database (primary table)
+        const { data: gamePlanProgressData } = await supabase
+          .from("game_plan_progress")
+          .select("completed_tasks")
+          .eq("user_id", user.id)
+          .maybeSingle();
         
-        if (gamePlanData && gamePlanData.length > 0) {
-          const completed = gamePlanData.filter(s => s.completed).length;
-          const total = gamePlanData.length || 1;
-          if (completed >= 15 || (completed / total) >= 0.8) {
+        if (gamePlanProgressData?.completed_tasks) {
+          const completedCount = gamePlanProgressData.completed_tasks.length;
+          const total = gamePlanPhases.reduce(
+            (sum, phase) => sum + phase.modules.reduce((mSum, mod) => mSum + mod.tasks.length, 0),
+            0
+          );
+          if (completedCount >= 12 || (total > 0 && (completedCount / total) >= 0.5)) {
             gamePlanComplete = true;
             localStorage.setItem("gamePlanComplete", "true");
+          }
+        }
+        
+        // Also check agency startup progress (legacy/alternative table)
+        if (!gamePlanComplete) {
+          const { data: agencyData } = await supabase
+            .from("agency_startup_progress")
+            .select("completed")
+            .eq("user_id", user.id);
+          
+          if (agencyData && agencyData.length > 0) {
+            const completed = agencyData.filter(s => s.completed).length;
+            const total = agencyData.length || 1;
+            if (completed >= 15 || (completed / total) >= 0.8) {
+              gamePlanComplete = true;
+              localStorage.setItem("gamePlanComplete", "true");
+            }
           }
         }
 
