@@ -25,12 +25,12 @@ interface SubscriptionContextType extends SubscriptionState {
 // Feature access by tier
 const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
   free: [
-    "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
+    "static_resources", "basic_training", "dodd_changes_basic",
     "mui_reporting_basic", "waiver_comparison", "lifecourse_framework",
     "county_boards_directory", "provider_search", "county_map",
     // Agency Lifecycle - Free
     "agency_starting_basic", "agency_sustaining_basic",
-    // Sustaining Page - Free
+    // Sustaining Page - Free (Assessment + Daily/Weekly)
     "sustaining_assessment", "sustaining_daily_weekly",
     // Agency Types - Free (basic info only)
     "agency_types_basic"
@@ -41,8 +41,8 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "county_boards_directory", "provider_search", "county_map",
     // Agency Lifecycle - Starter
     "agency_starting_basic", "agency_sustaining_basic",
-    // Sustaining Page - Starter
-    "sustaining_assessment", "sustaining_daily_weekly",
+    // Sustaining Page - Starter (+ Monthly)
+    "sustaining_assessment", "sustaining_daily_weekly", "sustaining_monthly",
     // Agency Types - Starter
     "agency_types_basic"
   ],
@@ -55,9 +55,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Growth
     "agency_starting_full", "agency_sustaining_full", "audit_scenarios_limited",
-    // Sustaining Page - Growth
-    "sustaining_assessment", "sustaining_daily_weekly", "sustaining_extended_cycles",
-    "sustaining_weekly_huddle", "sustaining_reminder_setup",
+    // Sustaining Page - Growth (+ Quarterly/Annual, Huddle, Reminders)
+    "sustaining_assessment", "sustaining_daily_weekly", "sustaining_monthly",
+    "sustaining_quarterly_annual", "sustaining_weekly_huddle", "sustaining_reminder_setup",
     // Agency Types with Lifecycle - Growth
     "agency_types_lifecycle", "youth_housing_lifecycle"
   ],
@@ -71,10 +71,10 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Professional
     "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_basic",
-    // Sustaining Page - Professional
-    "sustaining_assessment", "sustaining_daily_weekly", "sustaining_extended_cycles",
-    "sustaining_weekly_huddle", "sustaining_reminder_setup", "sustaining_audit_scenarios",
-    "sustaining_hr_hub_basic", "sustaining_pdf_export",
+    // Sustaining Page - Professional (+ Audit Scenarios, HR Hub Basic, PDF Export)
+    "sustaining_assessment", "sustaining_daily_weekly", "sustaining_monthly",
+    "sustaining_quarterly_annual", "sustaining_weekly_huddle", "sustaining_reminder_setup",
+    "sustaining_audit_scenarios", "sustaining_hr_hub_basic", "sustaining_pdf_export",
     // Agency Types with Full Lifecycle - Professional
     "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced"
   ],
@@ -90,10 +90,11 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "incident_reporting", // MUI Incident Workflow
     // Agency Lifecycle - Agency
     "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_full",
-    // Sustaining Page - Agency (Full Access)
-    "sustaining_assessment", "sustaining_daily_weekly", "sustaining_extended_cycles",
-    "sustaining_weekly_huddle", "sustaining_reminder_setup", "sustaining_audit_scenarios",
-    "sustaining_hr_hub_basic", "sustaining_hr_hub_full", "sustaining_pdf_export",
+    // Sustaining Page - Agency (Full Access including HR Hub Full, Networking, History)
+    "sustaining_assessment", "sustaining_daily_weekly", "sustaining_monthly",
+    "sustaining_quarterly_annual", "sustaining_weekly_huddle", "sustaining_reminder_setup",
+    "sustaining_audit_scenarios", "sustaining_hr_hub_basic", "sustaining_hr_hub_full",
+    "sustaining_pdf_export", "sustaining_networking", "sustaining_assessment_history",
     // Agency Types with Full Lifecycle & Advanced - Agency
     "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced", "youth_housing_full"
   ],
@@ -111,9 +112,10 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     // Agency Lifecycle - Enterprise
     "agency_starting_full", "agency_sustaining_full", "audit_scenarios_full", "agency_succession_full",
     // Sustaining Page - Enterprise (Full Access)
-    "sustaining_assessment", "sustaining_daily_weekly", "sustaining_extended_cycles",
-    "sustaining_weekly_huddle", "sustaining_reminder_setup", "sustaining_audit_scenarios",
-    "sustaining_hr_hub_basic", "sustaining_hr_hub_full", "sustaining_pdf_export",
+    "sustaining_assessment", "sustaining_daily_weekly", "sustaining_monthly",
+    "sustaining_quarterly_annual", "sustaining_weekly_huddle", "sustaining_reminder_setup",
+    "sustaining_audit_scenarios", "sustaining_hr_hub_basic", "sustaining_hr_hub_full",
+    "sustaining_pdf_export", "sustaining_networking", "sustaining_assessment_history",
     // Agency Types with Full Lifecycle & All Features - Enterprise
     "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced", "youth_housing_full"
   ],

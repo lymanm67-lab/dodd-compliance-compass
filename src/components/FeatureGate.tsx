@@ -15,8 +15,7 @@ interface FeatureGateProps {
 
 // Map features to minimum required tier
 const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
-  // Free/Starter features (available to all)
-  snapshot_limited: "starter",
+  // Free features (available to all)
   static_resources: "free",
   basic_training: "free",
   dodd_changes_basic: "free",
@@ -29,18 +28,22 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   sustaining_assessment: "free",
   sustaining_daily_weekly: "free",
   
-  // Growth features
+  // Starter features ($29)
+  snapshot_limited: "starter",
+  sustaining_monthly: "starter",
+  
+  // Growth features ($69)
   idea_evaluator_limited: "growth",
   saved_ideas: "growth",
   compliance_calendar: "growth",
   training_videos_full: "growth",
   county_favorites: "growth",
   county_contact_forms: "growth",
-  sustaining_extended_cycles: "growth",
+  sustaining_quarterly_annual: "growth",
   sustaining_weekly_huddle: "growth",
   sustaining_reminder_setup: "growth",
   
-  // Professional features
+  // Professional features ($99)
   snapshot_unlimited: "professional",
   idea_evaluator_unlimited: "professional",
   pdf_exports: "professional",
@@ -53,7 +56,7 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   sustaining_hr_hub_basic: "professional",
   sustaining_pdf_export: "professional",
   
-  // Agency features
+  // Agency features ($179)
   document_vault: "agency",
   poc_helper: "agency",
   iwill_tracker: "agency",
@@ -62,8 +65,10 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   dodd_changes_full: "agency",
   agency_startup_full: "agency",
   sustaining_hr_hub_full: "agency",
+  sustaining_networking: "agency",
+  sustaining_assessment_history: "agency",
   
-  // Enterprise features
+  // Enterprise features ($349)
   teams: "enterprise",
   command_dashboard: "enterprise",
   progress_analytics: "enterprise",

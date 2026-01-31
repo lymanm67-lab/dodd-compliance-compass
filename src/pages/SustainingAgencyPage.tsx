@@ -353,7 +353,8 @@ Remember: an honest self-assessment is your first line of defense against compli
     }
   }, [completedItems, isDemo]);
 
-  const hasExtendedCycles = hasFeatureAccess("sustaining_extended_cycles");
+  const hasMonthly = hasFeatureAccess("sustaining_monthly");
+  const hasQuarterlyAnnual = hasFeatureAccess("sustaining_quarterly_annual");
   const hasWeeklyHuddle = hasFeatureAccess("sustaining_weekly_huddle");
   const hasReminderSetup = hasFeatureAccess("sustaining_reminder_setup");
   const hasAuditScenarios = hasFeatureAccess("sustaining_audit_scenarios");
@@ -661,7 +662,12 @@ Remember: an honest self-assessment is your first line of defense against compli
 
           {/* Timeline Cycles */}
           {SUSTAINING_CYCLES.map((cycle, index) => {
-            const isExtendedCycle = ["monthly", "quarterly", "annual"].includes(cycle.id);
+            const isMonthly = cycle.id === "monthly";
+            const isQuarterlyAnnual = ["quarterly", "annual"].includes(cycle.id);
+            const isLocked = (isMonthly && !hasMonthly) || (isQuarterlyAnnual && !hasQuarterlyAnnual);
+            const requiredTier = isMonthly ? "Starter+" : "Growth+";
+            const featureKey = isMonthly ? "sustaining_monthly" : "sustaining_quarterly_annual";
+            
             const cycleContent = (
               <CollapsiblePageSection
                 key={cycle.id}
@@ -671,10 +677,10 @@ Remember: an honest self-assessment is your first line of defense against compli
                 defaultOpen={index === 0}
                 headerExtra={
                   <>
-                    {isExtendedCycle && !hasExtendedCycles && (
+                    {isLocked && (
                       <Badge variant="secondary" className="text-xs gap-1 mr-2">
                         <Lock className="w-3 h-3" />
-                        Growth+
+                        {requiredTier}
                       </Badge>
                     )}
                     {getProgress(cycle) === 100 ? (
@@ -688,9 +694,9 @@ Remember: an honest self-assessment is your first line of defense against compli
                   </>
                 }
               >
-                {isExtendedCycle && !hasExtendedCycles ? (
+                {isLocked ? (
                   <div className="px-4 md:px-8">
-                    <FeatureGate feature="sustaining_extended_cycles" showUpgradePrompt={true}>
+                    <FeatureGate feature={featureKey} showUpgradePrompt={true}>
                       <div />
                     </FeatureGate>
                   </div>
