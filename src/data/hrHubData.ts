@@ -22,6 +22,17 @@ export interface HRScenario {
   incorrectApproach: string;
   outcome: string;
   keyTakeaway: string;
+  exampleSOP?: ExampleSOP;
+}
+
+export interface ExampleSOP {
+  title: string;
+  purpose: string;
+  scope: string;
+  responsibilities: { role: string; duties: string[] }[];
+  procedure: { step: number; action: string; details?: string }[];
+  reviewDate: string;
+  version: string;
 }
 
 export interface HRPitfall {
@@ -427,7 +438,50 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Work with the retiring employee to document their processes step-by-step. Video record key procedures with appropriate consent. Have them train others using the new documentation. Test the SOPs by having other staff follow them while the experienced employee observes.",
         incorrectApproach: "Assuming institutional knowledge will somehow transfer naturally or waiting until after they leave to figure out processes.",
         outcome: "Twenty-three detailed care procedures were documented, including specific preferences and techniques for each individual. New staff could provide consistent care even without the retiring employee.",
-        keyTakeaway: "Capture institutional knowledge proactively. When someone says 'only I know how to do this,' that's a risk, not a feature."
+        keyTakeaway: "Capture institutional knowledge proactively. When someone says 'only I know how to do this,' that's a risk, not a feature.",
+        exampleSOP: {
+          title: "Knowledge Transfer & Succession Planning SOP",
+          purpose: "To ensure critical institutional knowledge is documented and transferred before key personnel departures, preventing service disruption and maintaining care quality.",
+          scope: "Applies to all employees with specialized knowledge, unique skills, or exclusive responsibility for critical processes, especially those within 60 days of departure.",
+          responsibilities: [
+            {
+              role: "Departing Employee",
+              duties: [
+                "Identify all unique processes, routines, and individual-specific knowledge",
+                "Participate in documentation sessions and training of replacement staff",
+                "Review and approve final SOPs for accuracy"
+              ]
+            },
+            {
+              role: "Supervisor/Manager",
+              duties: [
+                "Initiate knowledge transfer process within 5 days of notice",
+                "Schedule documentation and training sessions",
+                "Assign successor(s) for knowledge transfer",
+                "Verify completion of all transfer activities"
+              ]
+            },
+            {
+              role: "Successor Employee(s)",
+              duties: [
+                "Participate in shadow shifts and hands-on training",
+                "Ask clarifying questions and document additional details",
+                "Demonstrate competency before departing employee's last day"
+              ]
+            }
+          ],
+          procedure: [
+            { step: 1, action: "Knowledge Audit", details: "Within 5 days of departure notice, supervisor meets with departing employee to inventory all unique knowledge, processes, and individual-specific care routines." },
+            { step: 2, action: "Prioritize Critical Knowledge", details: "Rank items by criticality: (A) Cannot operate without, (B) Important but workarounds exist, (C) Nice to have. Focus on A items first." },
+            { step: 3, action: "Schedule Documentation Sessions", details: "Block 2-4 hours per critical process for thorough documentation. Include time for video recording with appropriate consents." },
+            { step: 4, action: "Create Step-by-Step Documentation", details: "Document each process with numbered steps, photos/videos, individual preferences, and common issues with solutions." },
+            { step: 5, action: "Conduct Training Sessions", details: "Departing employee trains successor(s) using new documentation. Successor follows written steps while departing employee observes." },
+            { step: 6, action: "Competency Verification", details: "Successor demonstrates each process independently. Departing employee provides feedback and signs off on competency." },
+            { step: 7, action: "Final Review & Handoff", details: "All documentation reviewed for completeness. Files stored in designated location. Emergency contact information obtained if appropriate." }
+          ],
+          reviewDate: "Annual or upon significant process change",
+          version: "1.0"
+        }
       },
       {
         id: "sop-2",
@@ -436,7 +490,54 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Don't blame staff for not following an unworkable procedure. Review the SOP with frontline staff to understand the gap. Either modify the physical setup to match the SOP or revise the SOP to reflect safe, compliant practices that work in your setting.",
         incorrectApproach: "Disciplining staff for not following the SOP without understanding why they aren't, or accepting the non-compliance as 'just how things are.'",
         outcome: "The medication storage location was reorganized to match the SOP steps. Staff compliance improved immediately because the procedure now made sense in their environment.",
-        keyTakeaway: "If people consistently don't follow an SOP, the problem is often the SOP, not the people. Investigate before disciplining."
+        keyTakeaway: "If people consistently don't follow an SOP, the problem is often the SOP, not the people. Investigate before disciplining.",
+        exampleSOP: {
+          title: "Medication Administration SOP",
+          purpose: "To ensure safe, accurate, and compliant administration of medications to individuals served, following the Six Rights of Medication Administration.",
+          scope: "Applies to all trained staff who administer medications in any program location. Staff must have completed agency medication administration training and passed competency assessment.",
+          responsibilities: [
+            {
+              role: "Medication-Certified Staff",
+              duties: [
+                "Verify the Six Rights before each administration",
+                "Document administration immediately in the MAR",
+                "Report and document any errors or refusals",
+                "Complete medication counts at shift change"
+              ]
+            },
+            {
+              role: "Program Supervisor",
+              duties: [
+                "Ensure all administering staff have current certification",
+                "Conduct monthly medication area audits",
+                "Review MARs weekly for completeness and accuracy",
+                "Address compliance issues promptly"
+              ]
+            },
+            {
+              role: "Nurse/Medical Coordinator",
+              duties: [
+                "Maintain current medication orders and profiles",
+                "Provide training and competency verification",
+                "Investigate and document medication errors",
+                "Communicate with prescribers as needed"
+              ]
+            }
+          ],
+          procedure: [
+            { step: 1, action: "Prepare the Environment", details: "Wash hands. Ensure adequate lighting and clean workspace. Gather supplies: MAR, medications, cups, water." },
+            { step: 2, action: "Verify Right Individual", details: "Check that you are administering to the correct person. Know who you are serving—do not rely solely on the individual stating their name." },
+            { step: 3, action: "Verify Right Medication", details: "Compare medication label to MAR three times: when removing from storage, when preparing, and before administering. Check that medication matches prescription exactly." },
+            { step: 4, action: "Verify Right Dose", details: "Confirm the dose on the label matches the MAR. Do not split, crush, or alter medications unless specifically ordered and documented." },
+            { step: 5, action: "Verify Right Route", details: "Confirm administration method: oral, topical, inhaled, etc. Follow any special instructions (with food, on empty stomach, etc.)." },
+            { step: 6, action: "Verify Right Time", details: "Administer within 60 minutes before or after scheduled time. If outside this window, follow agency protocol for late administration." },
+            { step: 7, action: "Administer and Observe", details: "Give medication to individual. Observe that they swallow oral medications. Remain with individual for topical/inhaled medications until complete." },
+            { step: 8, action: "Document Immediately", details: "Sign MAR immediately after administration. Never pre-document. Note any refusals, adverse reactions, or PRN effectiveness." },
+            { step: 9, action: "Error Reporting", details: "If an error occurs, ensure individual's safety first. Notify supervisor and nurse immediately. Complete incident report within 24 hours." }
+          ],
+          reviewDate: "Annual or when regulations/processes change",
+          version: "2.1"
+        }
       }
     ],
     bestPractices: [
