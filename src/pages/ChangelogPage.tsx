@@ -31,6 +31,15 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.12",
+    date: "2026-01-31",
+    time: "7:10 PM",
+    changes: [
+      { type: "fix", description: "Fixed iOS installed app sometimes booting into an older cached Command Center until the first interaction" },
+      { type: "improvement", description: "On iOS standalone installs, the app now performs a one-time fresh-start (unregister SW + clear caches + cache-busting reload) to guarantee the latest build loads immediately" },
+    ]
+  },
+  {
     version: "1.3.11",
     date: "2026-01-31",
     time: "4:30 PM",

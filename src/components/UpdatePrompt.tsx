@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 // IMPORTANT: bump this whenever we need to guarantee clients drop a stale Service Worker.
 // This is intentionally duplicated from the App router comment so UpdatePrompt can run
 // before anything else and force a one-time hard reset when versions change.
-const APP_BUILD_ID = "app-router-v1.1.14";
+const APP_BUILD_ID = "app-router-v1.1.15";
 
 // Detect iOS for special handling
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
@@ -34,6 +34,54 @@ function forceIOSReload() {
   const url = new URL(window.location.href);
   url.searchParams.set('_refresh', Date.now().toString());
   window.location.href = url.toString();
+}
+
+function isStandalonePwa(): boolean {
+  try {
+    return window.matchMedia?.("(display-mode: standalone)")?.matches ?? false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * iOS standalone PWAs can intermittently boot into an older SW-controlled shell until
+ * the user interacts (at which point the new controller takes over).
+ *
+ * To prevent that, do a one-time-per-tab-session fresh start:
+ *  - unregister all service workers
+ *  - clear Cache Storage
+ *  - reload with a cache-busting param
+ */
+async function ensureIOSFreshStart() {
+  if (!isIOS) return;
+  if (!isStandalonePwa()) return;
+  if (!("serviceWorker" in navigator)) return;
+
+  // One-time guard per tab session (per build)
+  const sessionKey = `__cc_ios_fresh_start_done__:${APP_BUILD_ID}`;
+  if (sessionStorage.getItem(sessionKey) === "true") return;
+
+  try {
+    // If we are already NOT controlled by a service worker, don't be destructive.
+    // (This avoids unnecessary reloads.)
+    if (!navigator.serviceWorker.controller) {
+      sessionStorage.setItem(sessionKey, "true");
+      return;
+    }
+
+    console.log("[UpdatePrompt] iOS fresh start: unregistering SW + clearing caches");
+    sessionStorage.setItem(sessionKey, "true");
+
+    const regs = await navigator.serviceWorker.getRegistrations();
+    await Promise.all(regs.map((r) => r.unregister()));
+    await clearAllCaches();
+    forceIOSReload();
+  } catch (e) {
+    console.warn("[UpdatePrompt] iOS fresh start failed:", e);
+    // Best-effort fallback
+    forceIOSReload();
+  }
 }
 
 async function hardResetIfBuildChanged() {
@@ -95,6 +143,10 @@ export function UpdatePrompt() {
   }, [registration]);
 
   useEffect(() => {
+    // iOS installed PWAs can intermittently boot into a stale SW-controlled shell.
+    // Do a one-time fresh start per session to ensure we're always on the latest build.
+    ensureIOSFreshStart();
+
     // If the build changed, force-drop any old SW/caches once.
     hardResetIfBuildChanged();
 
