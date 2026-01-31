@@ -122,7 +122,7 @@ export function AppSidebar() {
                         {showCompleted ? (
                           <CheckCircle2 className="text-traffic-green" />
                         ) : (
-                          <category.icon />
+                          <category.icon className={category.iconColor} />
                         )}
                         <span>{category.label}</span>
                         {showCompleted && !isCollapsed && (
@@ -146,7 +146,7 @@ export function AppSidebar() {
               <SidebarGroup className="py-0">
                 <SidebarGroupLabel asChild className="px-2">
                   <CollapsibleTrigger className="flex w-full items-center gap-2 hover:bg-sidebar-accent rounded-md transition-colors">
-                    <category.icon className="h-4 w-4" />
+                    <category.icon className={cn("h-4 w-4", category.iconColor)} />
                     {!isCollapsed && (
                       <>
                         <span className="flex-1 text-left">{category.label}</span>
@@ -170,7 +170,7 @@ export function AppSidebar() {
                                 tooltip={`${item.label} (${getTierLabel(item.tier)})`}
                                 className="opacity-70 cursor-pointer"
                               >
-                                <item.icon />
+                                <item.icon className={cn(item.iconColor, "opacity-60")} />
                                 <span className="flex-1">{item.label}</span>
                                 {!isCollapsed && (
                                   <Lock className={cn("h-3 w-3", getTierBadgeColor(item.tier))} />
@@ -188,7 +188,7 @@ export function AppSidebar() {
                               tooltip={item.label}
                             >
                               <Link to={item.href}>
-                                <item.icon />
+                                <item.icon className={item.iconColor} />
                                 <span className="flex-1">{item.label}</span>
                                 {!isCollapsed && (
                                   <>
