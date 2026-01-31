@@ -44,7 +44,7 @@ import { SEOHead } from "@/components/SEOHead";
 // Basic topics available at Professional tier
 const BASIC_TOPICS = ["background-checks", "recruiting", "interviewing", "hr-policies"];
 
-// Main workflow categories
+// Main workflow categories with enhanced colors
 const MAIN_CATEGORIES = [
   {
     id: "hiring",
@@ -54,11 +54,16 @@ const MAIN_CATEGORIES = [
     icon: UserPlus,
     color: "text-emerald-400",
     bgColor: "bg-emerald-500/10",
+    borderColor: "border-emerald-500/50",
+    gradientFrom: "from-emerald-500/20",
+    gradientTo: "to-teal-500/10",
+    badgeBg: "bg-emerald-500/20",
+    badgeText: "text-emerald-300",
     topics: ["background-checks", "recruiting", "interviewing"],
     highlights: [
-      { icon: Search, label: "Background Checks" },
-      { icon: Users, label: "Recruiting Best Practices" },
-      { icon: CheckCircle2, label: "Interview Techniques" }
+      { icon: Search, label: "Background Checks", color: "text-emerald-400" },
+      { icon: Users, label: "Recruiting", color: "text-teal-400" },
+      { icon: CheckCircle2, label: "Interviews", color: "text-green-400" }
     ]
   },
   {
@@ -69,11 +74,16 @@ const MAIN_CATEGORIES = [
     icon: TrendingUp,
     color: "text-blue-400",
     bgColor: "bg-blue-500/10",
+    borderColor: "border-blue-500/50",
+    gradientFrom: "from-blue-500/20",
+    gradientTo: "to-indigo-500/10",
+    badgeBg: "bg-blue-500/20",
+    badgeText: "text-blue-300",
     topics: ["investigations", "due-process", "documentation"],
     highlights: [
-      { icon: FileCheck, label: "Documentation Standards" },
-      { icon: Scale, label: "Due Process" },
-      { icon: AlertTriangle, label: "Investigations" }
+      { icon: FileCheck, label: "Documentation", color: "text-blue-400" },
+      { icon: Scale, label: "Due Process", color: "text-indigo-400" },
+      { icon: AlertTriangle, label: "Investigations", color: "text-cyan-400" }
     ]
   },
   {
@@ -84,21 +94,26 @@ const MAIN_CATEGORIES = [
     icon: Shield,
     color: "text-violet-400",
     bgColor: "bg-violet-500/10",
+    borderColor: "border-violet-500/50",
+    gradientFrom: "from-violet-500/20",
+    gradientTo: "to-purple-500/10",
+    badgeBg: "bg-violet-500/20",
+    badgeText: "text-violet-300",
     topics: ["hr-policies", "sop-creation", "termination"],
     highlights: [
-      { icon: ClipboardCheck, label: "Policy Development" },
-      { icon: FileText, label: "SOP Creation" },
-      { icon: UserMinus, label: "Termination Procedures" }
+      { icon: ClipboardCheck, label: "Policies", color: "text-violet-400" },
+      { icon: FileText, label: "SOPs", color: "text-purple-400" },
+      { icon: UserMinus, label: "Termination", color: "text-pink-400" }
     ]
   }
 ];
 
-// HR Resources sub-tabs
+// HR Resources sub-tabs with colors
 const RESOURCE_TABS = [
-  { id: "topics", label: "Topic Guides", shortLabel: "Guides", icon: BookOpen },
-  { id: "scenarios", label: "Scenarios", shortLabel: "Scenarios", icon: PlayCircle },
-  { id: "forms", label: "Forms & Templates", shortLabel: "Forms", icon: ClipboardList },
-  { id: "letters", label: "Separation Letters", shortLabel: "Letters", icon: UserMinus }
+  { id: "topics", label: "Topic Guides", shortLabel: "Guides", icon: BookOpen, color: "text-cyan-400" },
+  { id: "scenarios", label: "Scenarios", shortLabel: "Scenarios", icon: PlayCircle, color: "text-green-400" },
+  { id: "forms", label: "Forms & Templates", shortLabel: "Forms", icon: ClipboardList, color: "text-orange-400" },
+  { id: "letters", label: "Separation Letters", shortLabel: "Letters", icon: UserMinus, color: "text-rose-400" }
 ];
 
 const PAGE_INTRO_TTS = `Welcome to the HR Hub, your comprehensive resource for human resources best practices in developmental disabilities services. This section covers everything from background checks and recruiting, to workplace investigations and proper documentation. Each topic includes real-world scenarios where you can practice decision-making, plus expert guidance from Dr. Lyman Montgomery's twenty-five years of employee relations experience. Select a category to explore topics, or try an interactive scenario to test your HR knowledge.`;
@@ -181,23 +196,42 @@ export default function HRHubPage() {
     
     return (
       <div className="space-y-6">
-        {/* Category Header Card */}
-        <Card className={cn("border-l-4", category.color.replace("text-", "border-"))}>
-          <CardContent className="py-5">
+        {/* Category Header Card with Gradient */}
+        <Card className={cn(
+          "border-l-4 overflow-hidden",
+          category.borderColor
+        )}>
+          <div className={cn(
+            "absolute inset-0 bg-gradient-to-r opacity-50",
+            category.gradientFrom,
+            category.gradientTo
+          )} />
+          <CardContent className="py-5 relative">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center", category.bgColor)}>
-                  <category.icon className={cn("w-6 h-6", category.color)} />
+                <div className={cn(
+                  "w-14 h-14 rounded-xl flex items-center justify-center shadow-lg",
+                  category.bgColor,
+                  "ring-2 ring-white/10"
+                )}>
+                  <category.icon className={cn("w-7 h-7", category.color)} />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold">{category.label}</h2>
+                  <h2 className={cn("text-xl font-bold", category.color)}>{category.label}</h2>
                   <p className="text-sm text-muted-foreground">{category.description}</p>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
                 {category.highlights.map((highlight, idx) => (
-                  <Badge key={idx} variant="secondary" className="gap-1.5 text-xs">
-                    <highlight.icon className="w-3 h-3" />
+                  <Badge 
+                    key={idx} 
+                    className={cn(
+                      "gap-1.5 text-xs border-0",
+                      category.badgeBg,
+                      category.badgeText
+                    )}
+                  >
+                    <highlight.icon className={cn("w-3 h-3", highlight.color)} />
                     {highlight.label}
                   </Badge>
                 ))}
@@ -228,12 +262,12 @@ export default function HRHubPage() {
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Badge variant="secondary" className="text-xs gap-1">
+                        <Badge className="text-xs gap-1 bg-purple-500/20 text-purple-300 border-0">
                           <Lock className="w-3 h-3" />
                           {needsUpgrade ? "Agency" : "Professional+"}
                         </Badge>
                         <Link to="/pricing">
-                          <Button size="sm" variant="outline" className="gap-1.5 text-xs">
+                          <Button size="sm" className="gap-1.5 text-xs bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 border-0">
                             <Sparkles className="w-3 h-3" />
                             Upgrade
                           </Button>
@@ -260,76 +294,97 @@ export default function HRHubPage() {
       />
 
       <div className="container max-w-6xl mx-auto py-6 px-4 space-y-6">
-        {/* Header */}
+        {/* Hero Header with Gradient */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col md:flex-row md:items-center justify-between gap-4"
+          className="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-500/20 via-blue-500/10 to-pink-500/20 p-6 border border-purple-500/20"
         >
-          <div>
-            <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center">
-                <Briefcase className="w-5 h-5 text-purple-400" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-500/10 via-transparent to-transparent" />
+          <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/25">
+                <Briefcase className="w-7 h-7 text-white" />
               </div>
-              HR Hub
-            </h1>
-            <p className="text-muted-foreground mt-1">
-              Employee relations best practices for DD agencies
-            </p>
-          </div>
+              <div>
+                <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+                  HR Hub
+                </h1>
+                <p className="text-muted-foreground mt-1">
+                  Employee relations best practices for DD agencies
+                </p>
+              </div>
+            </div>
 
-          <Button
-            onClick={handlePageTTS}
-            disabled={isLoadingTTS}
-            variant={isSpeaking ? "default" : "outline"}
-            className="gap-2 shrink-0"
-          >
-            {isLoadingTTS ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : isSpeaking ? (
-              <VolumeX className="h-4 w-4" />
-            ) : (
-              <Volume2 className="h-4 w-4" />
-            )}
-            {isLoadingTTS ? "Loading..." : isSpeaking ? "Stop Audio" : "Listen to Overview"}
-          </Button>
+            <Button
+              onClick={handlePageTTS}
+              disabled={isLoadingTTS}
+              className={cn(
+                "gap-2 shrink-0",
+                isSpeaking 
+                  ? "bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600" 
+                  : "bg-muted/50 hover:bg-muted text-foreground border border-purple-500/30"
+              )}
+            >
+              {isLoadingTTS ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : isSpeaking ? (
+                <VolumeX className="h-4 w-4" />
+              ) : (
+                <Volume2 className="h-4 w-4 text-purple-400" />
+              )}
+              {isLoadingTTS ? "Loading..." : isSpeaking ? "Stop Audio" : "Listen to Overview"}
+            </Button>
+          </div>
         </motion.div>
 
-        {/* Quick Reference Panel */}
-        <Card className="bg-gradient-to-r from-muted/50 to-muted/30 border-border/50">
+        {/* Quick Reference Panel with Color Coding */}
+        <Card className="bg-gradient-to-r from-slate-800/50 to-slate-900/30 border-cyan-500/20">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-primary" />
-              Quick Reference Guides
+              <div className="w-6 h-6 rounded-md bg-cyan-500/20 flex items-center justify-center">
+                <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
+              </div>
+              <span className="text-cyan-400">Quick Reference Guides</span>
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
             <div className="grid md:grid-cols-3 gap-4">
-              {HR_QUICK_REFERENCE.map((guide, idx) => (
-                <div key={idx} className="space-y-2">
-                  <h5 className="text-xs font-semibold text-primary">{guide.title}</h5>
-                  <ol className="space-y-1">
-                    {guide.items.map((item, itemIdx) => (
-                      <li key={itemIdx} className="text-xs text-muted-foreground flex items-start gap-1.5">
-                        <span className="text-primary font-medium shrink-0">{itemIdx + 1}.</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
+              {HR_QUICK_REFERENCE.map((guide, idx) => {
+                const colors = ["text-emerald-400", "text-blue-400", "text-violet-400"];
+                const bgColors = ["bg-emerald-500/10", "bg-blue-500/10", "bg-violet-500/10"];
+                return (
+                  <div key={idx} className={cn("space-y-2 p-3 rounded-lg", bgColors[idx])}>
+                    <h5 className={cn("text-xs font-semibold", colors[idx])}>{guide.title}</h5>
+                    <ol className="space-y-1">
+                      {guide.items.map((item, itemIdx) => (
+                        <li key={itemIdx} className="text-xs text-muted-foreground flex items-start gap-1.5">
+                          <span className={cn("font-medium shrink-0", colors[idx])}>{itemIdx + 1}.</span>
+                          {item}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                );
+              })}
             </div>
           </CardContent>
         </Card>
 
         {/* Main Content Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full grid-cols-4 mb-4 h-auto">
+          <TabsList className="grid w-full grid-cols-4 mb-4 h-auto bg-muted/50 p-1">
             {MAIN_CATEGORIES.map((category) => (
               <TabsTrigger 
                 key={category.id} 
                 value={category.id} 
-                className="gap-2 py-2.5 data-[state=active]:bg-primary/10"
+                className={cn(
+                  "gap-2 py-2.5 transition-all",
+                  "data-[state=active]:shadow-md",
+                  category.id === "hiring" && "data-[state=active]:bg-emerald-500/20 data-[state=active]:text-emerald-300",
+                  category.id === "performance" && "data-[state=active]:bg-blue-500/20 data-[state=active]:text-blue-300",
+                  category.id === "policies" && "data-[state=active]:bg-violet-500/20 data-[state=active]:text-violet-300"
+                )}
               >
                 <category.icon className={cn("w-4 h-4", category.color)} />
                 <span className="hidden sm:inline">{category.label}</span>
@@ -338,7 +393,7 @@ export default function HRHubPage() {
             ))}
             <TabsTrigger 
               value="resources" 
-              className="gap-2 py-2.5 data-[state=active]:bg-amber-500/10"
+              className="gap-2 py-2.5 data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-300 data-[state=active]:shadow-md"
             >
               <FolderOpen className="w-4 h-4 text-amber-400" />
               <span className="hidden sm:inline">HR Resources</span>
@@ -355,14 +410,15 @@ export default function HRHubPage() {
 
           {/* HR Resources Tab */}
           <TabsContent value="resources" className="space-y-4">
-            <Card className="border-l-4 border-amber-400">
-              <CardContent className="py-5">
+            <Card className="border-l-4 border-amber-400 overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/10 opacity-50" />
+              <CardContent className="py-5 relative">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
-                    <FolderOpen className="w-6 h-6 text-amber-400" />
+                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/25">
+                    <FolderOpen className="w-7 h-7 text-white" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-semibold">HR Resources</h2>
+                    <h2 className="text-xl font-bold text-amber-400">HR Resources</h2>
                     <p className="text-sm text-muted-foreground">
                       Topic guides, interactive scenarios, forms, and templates
                     </p>
@@ -371,12 +427,22 @@ export default function HRHubPage() {
               </CardContent>
             </Card>
 
-            {/* Resource Sub-Tabs */}
+            {/* Resource Sub-Tabs with Colors */}
             <Tabs value={resourceTab} onValueChange={setResourceTab}>
-              <TabsList className="grid w-full grid-cols-4 mb-4">
+              <TabsList className="grid w-full grid-cols-4 mb-4 bg-muted/50 p-1">
                 {RESOURCE_TABS.map((tab) => (
-                  <TabsTrigger key={tab.id} value={tab.id} className="gap-2">
-                    <tab.icon className="w-4 h-4" />
+                  <TabsTrigger 
+                    key={tab.id} 
+                    value={tab.id} 
+                    className={cn(
+                      "gap-2 transition-all",
+                      tab.id === "topics" && "data-[state=active]:bg-cyan-500/20 data-[state=active]:text-cyan-300",
+                      tab.id === "scenarios" && "data-[state=active]:bg-green-500/20 data-[state=active]:text-green-300",
+                      tab.id === "forms" && "data-[state=active]:bg-orange-500/20 data-[state=active]:text-orange-300",
+                      tab.id === "letters" && "data-[state=active]:bg-rose-500/20 data-[state=active]:text-rose-300"
+                    )}
+                  >
+                    <tab.icon className={cn("w-4 h-4", tab.color)} />
                     <span className="hidden sm:inline">{tab.label}</span>
                     <span className="sm:hidden">{tab.shortLabel}</span>
                   </TabsTrigger>
@@ -386,7 +452,7 @@ export default function HRHubPage() {
               {/* Topic Guides */}
               <TabsContent value="topics" className="space-y-4">
                 <div className="flex items-center gap-2 mb-4">
-                  <Badge variant="secondary" className="text-xs">
+                  <Badge className="text-xs bg-cyan-500/20 text-cyan-300 border-0">
                     {HR_HUB_TOPICS.length} Topics
                   </Badge>
                   <span className="text-sm text-muted-foreground">
@@ -396,30 +462,30 @@ export default function HRHubPage() {
 
                 {MAIN_CATEGORIES.map((category) => (
                   <div key={category.id} className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <category.icon className={cn("w-4 h-4", category.color)} />
-                      <h3 className="text-sm font-semibold">{category.label}</h3>
+                    <div className={cn("flex items-center gap-2 p-2 rounded-lg", category.bgColor)}>
+                      <category.icon className={cn("w-5 h-5", category.color)} />
+                      <h3 className={cn("text-sm font-semibold", category.color)}>{category.label}</h3>
                     </div>
-                    <div className="space-y-3 pl-6">
+                    <div className="space-y-3 pl-2 border-l-2 ml-2" style={{ borderColor: `var(--${category.color.replace('text-', '').split('-')[0]}-500)` }}>
                       {getTopicsForCategory(category.id).map((topic) => {
                         const isBasicTopic = BASIC_TOPICS.includes(topic.id);
                         const isLocked = !hasFullHR && !isBasicTopic && !hasBasicHR;
 
                         if (isLocked) {
                           return (
-                            <Card key={topic.id} className="border-dashed border-2 border-muted-foreground/25 bg-muted/20">
+                            <Card key={topic.id} className="border-dashed border-2 border-muted-foreground/25 bg-muted/20 ml-4">
                               <CardContent className="py-4">
                                 <div className="flex items-center gap-3">
                                   <Lock className="w-4 h-4 text-muted-foreground" />
                                   <span className="text-sm text-muted-foreground">{topic.title}</span>
-                                  <Badge variant="secondary" className="text-xs ml-auto">Locked</Badge>
+                                  <Badge className="text-xs ml-auto bg-purple-500/20 text-purple-300 border-0">Locked</Badge>
                                 </div>
                               </CardContent>
                             </Card>
                           );
                         }
 
-                        return <HRTopicCard key={topic.id} topic={topic} />;
+                        return <div key={topic.id} className="ml-4"><HRTopicCard topic={topic} /></div>;
                       })}
                     </div>
                   </div>
@@ -429,7 +495,7 @@ export default function HRHubPage() {
               {/* Scenarios */}
               <TabsContent value="scenarios" className="space-y-4">
                 <div className="flex items-center gap-2 mb-4">
-                  <Badge variant="secondary" className="text-xs">
+                  <Badge className="text-xs bg-green-500/20 text-green-300 border-0">
                     {allScenarios.length} Scenarios
                   </Badge>
                   <span className="text-sm text-muted-foreground">
@@ -441,6 +507,7 @@ export default function HRHubPage() {
                   {allScenarios.map((scenario) => {
                     const isBasicTopic = BASIC_TOPICS.includes(scenario.topicId);
                     const isLocked = !hasFullHR && !isBasicTopic && !hasBasicHR;
+                    const category = MAIN_CATEGORIES.find(c => c.topics.includes(scenario.topicId));
 
                     if (isLocked) {
                       return (
@@ -452,6 +519,9 @@ export default function HRHubPage() {
                                 <h4 className="font-medium text-muted-foreground text-sm">{scenario.title}</h4>
                                 <p className="text-xs text-muted-foreground/80">{scenario.topicTitle}</p>
                               </div>
+                              <Badge className={cn("text-xs ml-auto border-0", category?.badgeBg, category?.badgeText)}>
+                                {category?.shortLabel}
+                              </Badge>
                             </div>
                           </CardContent>
                         </Card>
@@ -477,7 +547,7 @@ export default function HRHubPage() {
               {/* Separation Letters */}
               <TabsContent value="letters" className="space-y-4">
                 <div className="flex items-center gap-2 mb-4">
-                  <Badge variant="secondary" className="text-xs">
+                  <Badge className="text-xs bg-rose-500/20 text-rose-300 border-0">
                     5 Templates
                   </Badge>
                   <span className="text-sm text-muted-foreground">
@@ -490,15 +560,17 @@ export default function HRHubPage() {
           </TabsContent>
         </Tabs>
 
-        {/* Attribution */}
-        <Card className="bg-muted/30 border-dashed">
+        {/* Attribution with Color */}
+        <Card className="bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border-indigo-500/20">
           <CardContent className="py-4">
             <div className="flex items-start gap-3">
-              <BookOpen className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+              <div className="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center shrink-0">
+                <BookOpen className="w-4 h-4 text-indigo-400" />
+              </div>
               <div>
-                <p className="text-sm font-medium">Content Inspired By</p>
+                <p className="text-sm font-medium text-indigo-300">Content Inspired By</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  <em>"Harmony in the Hustle: Reimagining Employee Relations for the Modern Workforce"</em> by Dr. Lyman A. Montgomery, PhD.
+                  <em className="text-indigo-200/80">"Harmony in the Hustle: Reimagining Employee Relations for the Modern Workforce"</em> by Dr. Lyman A. Montgomery, PhD.
                   The scenarios and principles in this section are adapted from Dr. Montgomery's 25+ years of employee relations experience.
                 </p>
               </div>
