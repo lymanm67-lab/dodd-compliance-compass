@@ -1,4 +1,4 @@
-// App router v1.1.5 - fix infinite refresh loop
+// App router v1.1.6 - cache bust for stale dashboard
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
