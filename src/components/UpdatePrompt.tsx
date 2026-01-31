@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 // IMPORTANT: bump this whenever we need to guarantee clients drop a stale Service Worker.
 // This is intentionally duplicated from the App router comment so UpdatePrompt can run
 // before anything else and force a one-time hard reset when versions change.
-const APP_BUILD_ID = "app-router-v1.1.13";
+const APP_BUILD_ID = "app-router-v1.1.14";
 
 // Detect iOS for special handling
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 

@@ -101,17 +101,21 @@ export function useJourneyCompletion() {
   const [isLoading, setIsLoading] = useState(true);
   const lastCheckRef = useRef<number>(0);
 
-  const checkCompletion = useCallback(async () => {
-    // Debounce rapid calls (especially on iOS)
+  const checkCompletion = useCallback(async (force = false) => {
+    // Debounce rapid calls (especially on iOS) unless forced
     const now = Date.now();
-    if (now - lastCheckRef.current < 500) return;
+    if (!force && now - lastCheckRef.current < 500) return;
     lastCheckRef.current = now;
+    
+    console.log("[useJourneyCompletion] Checking completion status", { force, isIOS, userId: user?.id });
     
     // Start with localStorage checks (works for both logged-in and anonymous users)
     let snapshot = checkLocalSnapshotComplete();
     let sitePrepComplete = checkLocalSitePrepComplete();
     let gamePlanComplete = checkLocalGamePlanComplete();
     let trainingComplete = checkLocalTrainingComplete();
+    
+    console.log("[useJourneyCompletion] Local storage status", { snapshot, sitePrepComplete, gamePlanComplete, trainingComplete });
 
     // For logged-in users, also check the database (always on iOS to bypass stale cache)
     if (user) {
@@ -199,12 +203,22 @@ export function useJourneyCompletion() {
 
     // iOS-specific: aggressive refresh when app becomes visible
     const handleVisibilityChange = () => {
-      if (isIOS && document.visibilityState === 'visible') {
-        console.log("[useJourneyCompletion] iOS visibility change - forcing refresh");
-        checkCompletion();
+      if (document.visibilityState === 'visible') {
+        console.log("[useJourneyCompletion] App became visible - forcing refresh (iOS:", isIOS, ")");
+        // Always force refresh when becoming visible, not just on iOS
+        checkCompletion(true);
       }
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
+    
+    // Also refresh on pageshow (handles iOS back-forward cache)
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        console.log("[useJourneyCompletion] Page restored from bfcache - forcing refresh");
+        checkCompletion(true);
+      }
+    };
+    window.addEventListener('pageshow', handlePageShow);
 
     return () => {
       window.removeEventListener("storage", handleStorageChange);
@@ -213,6 +227,7 @@ export function useJourneyCompletion() {
       window.removeEventListener("gamePlanCompleted", handleStorageChange);
       window.removeEventListener("focus", handleStorageChange);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pageshow', handlePageShow as EventListener);
     };
   }, [checkCompletion]);
 
