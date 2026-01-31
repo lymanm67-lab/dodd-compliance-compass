@@ -3,15 +3,34 @@ import { Button } from "@/components/ui/button";
 import { RefreshCw, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+// Force clear all caches on startup to prevent stale content
+async function clearAllCaches() {
+  if ("caches" in window) {
+    try {
+      const cacheNames = await caches.keys();
+      await Promise.all(cacheNames.map(name => caches.delete(name)));
+      console.log("[UpdatePrompt] Cleared all caches on startup");
+    } catch (e) {
+      console.warn("[UpdatePrompt] Failed to clear caches:", e);
+    }
+  }
+}
+
 export function UpdatePrompt() {
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(false);
   const [registration, setRegistration] = useState<ServiceWorkerRegistration | null>(null);
 
   useEffect(() => {
+    // Clear caches immediately on mount to prevent stale content
+    clearAllCaches();
+
     // Check for service worker updates
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.ready.then((reg) => {
         setRegistration(reg);
+        
+        // Force check for updates
+        reg.update().catch(console.warn);
         
         // Check for waiting worker (new version ready)
         if (reg.waiting) {

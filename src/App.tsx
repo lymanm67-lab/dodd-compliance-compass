@@ -1,4 +1,4 @@
-// App router v1.1.6 - cache bust for stale dashboard
+// App router v1.1.7 - aggressive cache clearing on startup
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";

@@ -31,6 +31,15 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.3.7",
+    date: "2026-01-30",
+    time: "12:10 PM",
+    changes: [
+      { type: "fix", description: "Aggressive cache clearing on app startup to prevent stale pages" },
+      { type: "improvement", description: "Service worker now force-checks for updates on mount" },
+    ]
+  },
+  {
     version: "1.3.6",
     date: "2026-01-30",
     time: "12:05 PM",
