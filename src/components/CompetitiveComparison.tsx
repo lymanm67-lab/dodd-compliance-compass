@@ -100,22 +100,19 @@ const comparisonData: ComparisonFeature[] = [
   },
 ];
 
-// Competitor categories with examples
+// Competitor categories (generic to avoid legal concerns)
 const competitorCategories = {
   enterprisePlatforms: {
     name: "Enterprise I/DD Platforms",
-    examples: "eVero, Therap, etc.",
-    description: "Large-scale platforms designed for enterprise I/DD organizations nationwide",
+    description: "Large-scale platforms designed for enterprise I/DD organizations nationwide with robust EVV and billing",
   },
   regionalSoftware: {
     name: "Regional Software",
-    examples: "Brittco, Primary Solutions, etc.",
-    description: "Ohio-focused software primarily for billing and documentation",
+    description: "Ohio-focused software primarily for billing, documentation, and EVV compliance",
   },
   traditionalConsultants: {
     name: "Traditional Consultants",
-    examples: "Individual consultants",
-    description: "Human consultants providing periodic compliance guidance",
+    description: "Human consultants providing periodic compliance guidance and personalized support",
   },
 };
 
@@ -252,7 +249,7 @@ export function CompetitiveComparison() {
                             <Info className="h-3 w-3 text-muted-foreground mt-1" />
                           </TooltipTrigger>
                           <TooltipContent>
-                            <p className="text-xs">{competitorCategories.enterprisePlatforms.examples}</p>
+                            <p className="text-xs max-w-48">{competitorCategories.enterprisePlatforms.description}</p>
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
@@ -265,7 +262,7 @@ export function CompetitiveComparison() {
                             <Info className="h-3 w-3 text-muted-foreground mt-1" />
                           </TooltipTrigger>
                           <TooltipContent>
-                            <p className="text-xs">{competitorCategories.regionalSoftware.examples}</p>
+                            <p className="text-xs max-w-48">{competitorCategories.regionalSoftware.description}</p>
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
