@@ -464,8 +464,8 @@ export default function MUIReportingPage() {
               <AlertTriangle className="h-8 w-8 text-destructive" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold">MUI/UI Reporting Guide</h1>
-              <p className="text-muted-foreground">OAC 5123-17 Compliance Requirements</p>
+              <h1 className="text-lg sm:text-2xl md:text-3xl font-bold whitespace-nowrap">MUI/UI Reporting</h1>
+              <p className="text-xs sm:text-sm text-muted-foreground">OAC 5123-17 Compliance</p>
             </div>
             <MUIPocketCard />
           </div>

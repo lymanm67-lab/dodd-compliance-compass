@@ -88,12 +88,11 @@ export default function BillableServicesPage() {
         <div className="mb-6">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
-                Ohio DODD Billable Services Guide
+              <h1 className="font-display text-xl sm:text-2xl md:text-4xl font-bold text-foreground mb-2 whitespace-nowrap">
+                Billable Services Guide
               </h1>
-              <p className="text-lg text-muted-foreground max-w-3xl">
-                Many providers leave money on the table by not billing for all eligible services. 
-                This comprehensive guide helps you identify opportunities you may be missing.
+              <p className="text-xs sm:text-sm md:text-lg text-muted-foreground max-w-3xl">
+                Identify billing opportunities you may be missing
               </p>
             </div>
             <div className="flex items-center gap-2">

@@ -187,7 +187,7 @@ export default function ConsultationPage() {
               <CheckCircle2 className="h-10 w-10 text-[hsl(var(--traffic-green))]" />
             </div>
             
-            <h1 className="text-3xl font-display font-bold text-foreground mb-4">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-4 whitespace-nowrap">
               Application Received!
             </h1>
             
@@ -263,12 +263,11 @@ export default function ConsultationPage() {
         <div className="container mx-auto max-w-4xl">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-display font-bold text-foreground mb-2">
-              Start Your Compliance Improvement Journey
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2 whitespace-nowrap">
+              Start Your Compliance Journey
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Complete this application to connect with our compliance experts. We'll review your 
-              information along with your snapshot results to provide personalized recommendations.
+            <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
+              Complete this application to connect with our compliance experts.
             </p>
           </div>
 

@@ -497,10 +497,10 @@ export default function DODDFormsPage() {
             <FileText className="w-4 h-4" />
             Official Resources
           </div>
-          <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
-            DODD Forms & Compliance Resources
+          <h1 className="text-xl sm:text-2xl md:text-4xl font-display font-bold text-foreground mb-3 whitespace-nowrap">
+            DODD Forms & Resources
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xs sm:text-sm md:text-lg text-muted-foreground max-w-2xl mx-auto">
             Access official Ohio DODD forms, use our categorized checklists based on Form 004, 
             and prepare for your certification review.
           </p>

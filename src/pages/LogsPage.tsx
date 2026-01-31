@@ -140,11 +140,11 @@ export default function LogsPage() {
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <h1 className="text-3xl font-display font-bold text-foreground">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
                 Compliance Logs
               </h1>
-              <p className="text-muted-foreground mt-1">
-                Track your monitoring and audit activities
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                Track monitoring and audit activities
               </p>
             </div>
             <Button onClick={() => setShowAddLog(true)} className="bg-gold text-navy hover:bg-gold/90 flex-shrink-0">

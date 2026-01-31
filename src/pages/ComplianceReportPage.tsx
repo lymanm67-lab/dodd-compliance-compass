@@ -176,12 +176,12 @@ export default function ComplianceReportPage() {
               <Badge className="bg-primary/10 text-primary border border-primary/20">PDF Export</Badge>
               {isDemoMode && usingDemoData && <DemoDataIndicator />}
             </div>
-            <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-2">
-              <FileText className="h-8 w-8 text-primary" />
-              Compliance Report Generator
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center gap-2 whitespace-nowrap">
+              <FileText className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
+              Compliance Report
             </h1>
-            <p className="text-muted-foreground mt-1">
-              Generate a comprehensive compliance status report for your agency
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              Generate a comprehensive compliance status report
             </p>
           </div>
           <div className="flex items-center gap-2">

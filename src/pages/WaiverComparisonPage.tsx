@@ -371,8 +371,8 @@ export default function WaiverComparisonPage() {
                 <FileText className="h-8 w-8 text-primary" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold">Waiver Comparison Tool</h1>
-                <p className="text-muted-foreground">Compare Ohio DD Waivers side-by-side</p>
+                <h1 className="text-lg sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Waiver Comparison</h1>
+                <p className="text-xs sm:text-sm text-muted-foreground">Compare Ohio DD Waivers</p>
               </div>
             </div>
             {isDemoMode && <DemoDataBadge />}

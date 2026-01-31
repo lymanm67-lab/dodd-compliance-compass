@@ -111,8 +111,8 @@ export default function ActivityLogPage() {
                 <FileText className="h-8 w-8 text-purple-600" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold">Activity Log</h1>
-                <p className="text-muted-foreground">Compliance Logs & Decision Tracking</p>
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Activity Log</h1>
+                <p className="text-xs sm:text-sm text-muted-foreground">Compliance Logs & Decisions</p>
               </div>
             </div>
             <p className="text-muted-foreground max-w-2xl">

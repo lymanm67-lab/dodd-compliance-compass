@@ -321,12 +321,12 @@ export default function AdminABTestingPage() {
               </Button>
             </Link>
             <div>
-              <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-3">
-                <BarChart3 className="h-8 w-8 text-primary" />
-                A/B Testing Dashboard
+              <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center gap-2 sm:gap-3 whitespace-nowrap">
+                <BarChart3 className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
+                A/B Testing
               </h1>
-              <p className="text-muted-foreground mt-1">
-                Monitor experiment performance and conversion rates
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                Monitor experiment performance
               </p>
             </div>
           </div>

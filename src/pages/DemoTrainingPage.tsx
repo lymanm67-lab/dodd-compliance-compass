@@ -217,7 +217,7 @@ export default function DemoTrainingPage() {
                   <div className="p-2 rounded-xl bg-white/20 backdrop-blur-sm">
                     <GraduationCap className="h-8 w-8 text-white" />
                   </div>
-                  <h1 className="text-3xl font-bold text-white">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white whitespace-nowrap">
                     App Training Demo
                   </h1>
                 </div>

@@ -493,8 +493,8 @@ export default function DashboardPage() {
           <div className="mb-10">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
               <div>
-                <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground">
-                  Your Compliance Snapshot
+                <h1 className="font-display text-xl sm:text-2xl md:text-4xl font-bold text-foreground whitespace-nowrap">
+                  Compliance Snapshot
                 </h1>
                 {formattedDate && (
                   <p className="text-muted-foreground flex items-center gap-2 mt-2">

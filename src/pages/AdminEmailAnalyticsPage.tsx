@@ -327,8 +327,8 @@ export default function AdminEmailAnalyticsPage() {
               </Button>
             </Link>
             <div>
-              <h1 className="text-3xl font-display font-bold text-foreground">Email Analytics</h1>
-              <p className="text-muted-foreground">Track opens, clicks, and A/B test performance</p>
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">Email Analytics</h1>
+              <p className="text-xs sm:text-sm text-muted-foreground">Track opens, clicks, and A/B tests</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
