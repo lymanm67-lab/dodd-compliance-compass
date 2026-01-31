@@ -30,6 +30,7 @@ import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
+import { FeatureGate } from "@/components/FeatureGate";
 import { AuditScenarios } from "@/components/agency-lifecycle/AuditScenarios";
 import { LifecycleGamification } from "@/components/agency-lifecycle/LifecycleGamification";
 import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingResources";
@@ -352,8 +353,13 @@ Remember: an honest self-assessment is your first line of defense against compli
     }
   }, [completedItems, isDemo]);
 
-  const hasFullAccess = hasFeatureAccess("agency_sustaining_full");
-  const hasAuditScenarios = hasFeatureAccess("audit_scenarios_full") || hasFeatureAccess("audit_scenarios_limited");
+  const hasExtendedCycles = hasFeatureAccess("sustaining_extended_cycles");
+  const hasWeeklyHuddle = hasFeatureAccess("sustaining_weekly_huddle");
+  const hasReminderSetup = hasFeatureAccess("sustaining_reminder_setup");
+  const hasAuditScenarios = hasFeatureAccess("sustaining_audit_scenarios");
+  const hasHRHubBasic = hasFeatureAccess("sustaining_hr_hub_basic");
+  const hasHRHubFull = hasFeatureAccess("sustaining_hr_hub_full");
+  const hasPdfExport = hasFeatureAccess("sustaining_pdf_export");
 
   const toggleItem = (itemId: string) => {
     setCompletedItems(prev => {
@@ -481,15 +487,28 @@ Remember: an honest self-assessment is your first line of defense against compli
                   </div>
                 </div>
                 
-                {/* Export Button */}
-                <LifecycleReportPDF
-                  reportType="sustaining"
-                  cycleData={reportCycleData}
-                  totalPoints={Object.values(cycleProgress).reduce((sum, val) => sum + val * 15, 0)}
-                  currentMilestone="Operations Progress"
-                  streakDays={parseInt(localStorage.getItem("lifecycle-streak") || "0")}
-                  assessmentScore={Object.keys(assessmentAnswers).length === ASSESSMENT_QUESTIONS.length ? calculateAssessmentScore() : undefined}
-                />
+                {/* Export Button - Professional+ */}
+                {hasPdfExport ? (
+                  <LifecycleReportPDF
+                    reportType="sustaining"
+                    cycleData={reportCycleData}
+                    totalPoints={Object.values(cycleProgress).reduce((sum, val) => sum + val * 15, 0)}
+                    currentMilestone="Operations Progress"
+                    streakDays={parseInt(localStorage.getItem("lifecycle-streak") || "0")}
+                    assessmentScore={Object.keys(assessmentAnswers).length === ASSESSMENT_QUESTIONS.length ? calculateAssessmentScore() : undefined}
+                  />
+                ) : (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button variant="outline" size="sm" disabled className="gap-2 opacity-60">
+                        <Lock className="w-4 h-4" />
+                        Export PDF
+                        <Badge variant="secondary" className="text-[10px]">Pro+</Badge>
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>Upgrade to Professional to export reports</TooltipContent>
+                  </Tooltip>
+                )}
               </div>
 
               {/* Gamification */}
@@ -641,115 +660,138 @@ Remember: an honest self-assessment is your first line of defense against compli
           </Card>
 
           {/* Timeline Cycles */}
-          {SUSTAINING_CYCLES.map((cycle, index) => (
-            <CollapsiblePageSection
-              key={cycle.id}
-              title={cycle.title}
-              description={cycle.description}
-              icon={cycle.icon}
-              defaultOpen={index === 0}
-              headerExtra={
-                getProgress(cycle) === 100 ? (
-                  <Badge className="bg-green-500 text-white gap-1">
-                    <CheckCircle2 className="w-3 h-3" />
-                    Done
-                  </Badge>
+          {SUSTAINING_CYCLES.map((cycle, index) => {
+            const isExtendedCycle = ["monthly", "quarterly", "annual"].includes(cycle.id);
+            const cycleContent = (
+              <CollapsiblePageSection
+                key={cycle.id}
+                title={cycle.title}
+                description={cycle.description}
+                icon={cycle.icon}
+                defaultOpen={index === 0}
+                headerExtra={
+                  <>
+                    {isExtendedCycle && !hasExtendedCycles && (
+                      <Badge variant="secondary" className="text-xs gap-1 mr-2">
+                        <Lock className="w-3 h-3" />
+                        Growth+
+                      </Badge>
+                    )}
+                    {getProgress(cycle) === 100 ? (
+                      <Badge className="bg-green-500 text-white gap-1">
+                        <CheckCircle2 className="w-3 h-3" />
+                        Done
+                      </Badge>
+                    ) : (
+                      <Badge variant="secondary">{getProgress(cycle)}%</Badge>
+                    )}
+                  </>
+                }
+              >
+                {isExtendedCycle && !hasExtendedCycles ? (
+                  <div className="px-4 md:px-8">
+                    <FeatureGate feature="sustaining_extended_cycles" showUpgradePrompt={true}>
+                      <div />
+                    </FeatureGate>
+                  </div>
                 ) : (
-                  <Badge variant="secondary">{getProgress(cycle)}%</Badge>
-                )
-              }
-            >
-              <div className="px-4 md:px-8 space-y-4">
-                {/* Audio Guide */}
-                <div className="flex items-center gap-2">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => speakCycleGuidance(cycle)}
-                        className="gap-2"
-                      >
-                        {isSpeaking && currentAudio === cycle.id ? (
-                          <>
-                            <VolumeX className="w-4 h-4" />
-                            Stop
-                          </>
-                        ) : (
-                          <>
-                            <Volume2 className="w-4 h-4" />
-                            Listen to Guidance
-                          </>
-                        )}
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>Audio guidance for this section</TooltipContent>
-                  </Tooltip>
-                </div>
+                  <div className="px-4 md:px-8 space-y-4">
+                    {/* Audio Guide */}
+                    <div className="flex items-center gap-2">
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => speakCycleGuidance(cycle)}
+                            className="gap-2"
+                          >
+                            {isSpeaking && currentAudio === cycle.id ? (
+                              <>
+                                <VolumeX className="w-4 h-4" />
+                                Stop
+                              </>
+                            ) : (
+                              <>
+                                <Volume2 className="w-4 h-4" />
+                                Listen to Guidance
+                              </>
+                            )}
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>Audio guidance for this section</TooltipContent>
+                      </Tooltip>
+                    </div>
 
-                {/* Scenarios & Key Points Panel */}
-                {CYCLE_SCENARIOS_DATA[cycle.id] && (
-                  <CycleScenariosPanel 
-                    cycleId={cycle.id} 
-                    data={CYCLE_SCENARIOS_DATA[cycle.id]} 
-                  />
-                )}
-
-                {/* Pitstop Meeting Agenda - Weekly Only */}
-                {cycle.id === "weekly" && (
-                  <PitstopMeetingAgenda />
-                )}
-
-                {/* Checklist */}
-                <div className="grid gap-3">
-                  {cycle.checklist.map((item) => (
-                    <motion.div
-                      key={item.id}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      className={cn(
-                        "flex items-start gap-3 p-3 rounded-lg border transition-colors",
-                        completedItems.has(item.id) 
-                          ? "bg-emerald-500/10 border-emerald-500/30" 
-                          : "bg-card border-border hover:bg-muted/50"
-                      )}
-                    >
-                      <Checkbox
-                        id={item.id}
-                        checked={completedItems.has(item.id)}
-                        onCheckedChange={() => toggleItem(item.id)}
-                        className="mt-0.5"
+                    {/* Scenarios & Key Points Panel */}
+                    {CYCLE_SCENARIOS_DATA[cycle.id] && (
+                      <CycleScenariosPanel 
+                        cycleId={cycle.id} 
+                        data={CYCLE_SCENARIOS_DATA[cycle.id]} 
                       />
-                      <div className="flex-1 min-w-0">
-                        <label
-                          htmlFor={item.id}
+                    )}
+
+                    {/* Pitstop Meeting Agenda - Weekly Only - Growth+ */}
+                    {cycle.id === "weekly" && (
+                      <FeatureGate feature="sustaining_weekly_huddle" showUpgradePrompt={true}>
+                        <PitstopMeetingAgenda />
+                      </FeatureGate>
+                    )}
+
+                    {/* Checklist */}
+                    <div className="grid gap-3">
+                      {cycle.checklist.map((item) => (
+                        <motion.div
+                          key={item.id}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
                           className={cn(
-                            "font-medium cursor-pointer flex items-center gap-2",
-                            completedItems.has(item.id) && "line-through text-muted-foreground"
+                            "flex items-start gap-3 p-3 rounded-lg border transition-colors",
+                            completedItems.has(item.id) 
+                              ? "bg-emerald-500/10 border-emerald-500/30" 
+                              : "bg-card border-border hover:bg-muted/50"
                           )}
                         >
-                          {item.label}
-                          {item.critical && (
-                            <Badge variant="destructive" className="text-xs">Critical</Badge>
+                          <Checkbox
+                            id={item.id}
+                            checked={completedItems.has(item.id)}
+                            onCheckedChange={() => toggleItem(item.id)}
+                            className="mt-0.5"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <label
+                              htmlFor={item.id}
+                              className={cn(
+                                "font-medium cursor-pointer flex items-center gap-2",
+                                completedItems.has(item.id) && "line-through text-muted-foreground"
+                              )}
+                            >
+                              {item.label}
+                              {item.critical && (
+                                <Badge variant="destructive" className="text-xs">Critical</Badge>
+                              )}
+                            </label>
+                            {item.description && (
+                              <p className="text-sm text-muted-foreground mt-0.5">
+                                {item.description}
+                              </p>
+                            )}
+                          </div>
+                          {completedItems.has(item.id) ? (
+                            <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                          ) : (
+                            <Circle className="w-5 h-5 text-muted-foreground/30 shrink-0" />
                           )}
-                        </label>
-                        {item.description && (
-                          <p className="text-sm text-muted-foreground mt-0.5">
-                            {item.description}
-                          </p>
-                        )}
-                      </div>
-                      {completedItems.has(item.id) ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                      ) : (
-                        <Circle className="w-5 h-5 text-muted-foreground/30 shrink-0" />
-                      )}
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </CollapsiblePageSection>
-          ))}
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </CollapsiblePageSection>
+            );
+            
+            return <div key={cycle.id}>{cycleContent}</div>;
+          })}
 
           {/* Warning Indicators */}
           <Card className="border-yellow-500/30 bg-yellow-500/5">
@@ -779,12 +821,14 @@ Remember: an honest self-assessment is your first line of defense against compli
                 </li>
               </ul>
               
-              {/* Reminder Setup Link */}
+              {/* Reminder Setup Link - Growth+ */}
               <div className="pt-2 border-t border-yellow-500/20">
                 <p className="text-sm text-muted-foreground mb-2">
                   Avoid these pitfalls with proactive deadline management:
                 </p>
-                <ComplianceReminderSetup />
+                <FeatureGate feature="sustaining_reminder_setup" showUpgradePrompt={true}>
+                  <ComplianceReminderSetup />
+                </FeatureGate>
               </div>
             </CardContent>
           </Card>
@@ -795,9 +839,23 @@ Remember: an honest self-assessment is your first line of defense against compli
             description="Background checks, recruiting, investigations, discipline, and termination best practices"
             icon={<UserCog className="w-5 h-5" />}
             defaultOpen={false}
+            headerExtra={
+              !hasHRHubBasic ? (
+                <Badge variant="secondary" className="text-xs gap-1">
+                  <Lock className="w-3 h-3" />
+                  Pro+
+                </Badge>
+              ) : !hasHRHubFull ? (
+                <Badge variant="secondary" className="text-xs">Basic</Badge>
+              ) : (
+                <Badge className="bg-primary text-primary-foreground text-xs">Full Access</Badge>
+              )
+            }
           >
             <div className="px-4 md:px-8">
-              <HRHubSection isDemo={isDemo} />
+              <FeatureGate feature="sustaining_hr_hub_basic" showUpgradePrompt={true}>
+                <HRHubSection isDemo={isDemo} limitedAccess={!hasHRHubFull} />
+              </FeatureGate>
             </div>
           </CollapsiblePageSection>
 
@@ -807,22 +865,19 @@ Remember: an honest self-assessment is your first line of defense against compli
             description="Learn from realistic audit scenarios with TTS guidance"
             icon={<Shield className="w-5 h-5" />}
             defaultOpen={false}
+            headerExtra={
+              !hasAuditScenarios && (
+                <Badge variant="secondary" className="text-xs gap-1">
+                  <Lock className="w-3 h-3" />
+                  Pro+
+                </Badge>
+              )
+            }
           >
             <div className="px-4 md:px-8">
-              {hasAuditScenarios ? (
+              <FeatureGate feature="sustaining_audit_scenarios" showUpgradePrompt={true}>
                 <AuditScenarios isDemo={isDemo} />
-              ) : (
-                <Card className="bg-muted/30 border-dashed">
-                  <CardContent className="py-8 text-center">
-                    <Lock className="w-8 h-8 mx-auto mb-3 text-muted-foreground" />
-                    <p className="font-medium">Audit Scenarios</p>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Upgrade to Growth tier to access realistic audit scenarios with TTS preparation
-                    </p>
-                    <Badge variant="secondary" className="mt-3">Growth+</Badge>
-                  </CardContent>
-                </Card>
-              )}
+              </FeatureGate>
             </div>
           </CollapsiblePageSection>
 

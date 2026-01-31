@@ -26,6 +26,8 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   county_boards_directory: "free",
   provider_search: "free",
   county_map: "free",
+  sustaining_assessment: "free",
+  sustaining_daily_weekly: "free",
   
   // Growth features
   idea_evaluator_limited: "growth",
@@ -34,6 +36,9 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   training_videos_full: "growth",
   county_favorites: "growth",
   county_contact_forms: "growth",
+  sustaining_extended_cycles: "growth",
+  sustaining_weekly_huddle: "growth",
+  sustaining_reminder_setup: "growth",
   
   // Professional features
   snapshot_unlimited: "professional",
@@ -44,6 +49,9 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   live_dodd_sync: "professional",
   mui_reporting_full: "professional",
   county_comparison: "professional",
+  sustaining_audit_scenarios: "professional",
+  sustaining_hr_hub_basic: "professional",
+  sustaining_pdf_export: "professional",
   
   // Agency features
   document_vault: "agency",
@@ -53,6 +61,7 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   ai_assistant: "agency",
   dodd_changes_full: "agency",
   agency_startup_full: "agency",
+  sustaining_hr_hub_full: "agency",
   
   // Enterprise features
   teams: "enterprise",
