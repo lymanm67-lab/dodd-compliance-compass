@@ -18,22 +18,38 @@ const benefits = [
   {
     icon: Shield,
     title: "Audit Readiness Focus",
-    description: "Built specifically for DODD survey preparation, not billing workflows. Know exactly where you stand before surveyors arrive."
+    description: "Built specifically for DODD survey preparation, not billing workflows. Know exactly where you stand before surveyors arrive.",
+    gradient: "from-emerald-500/20 to-teal-500/10",
+    iconBg: "bg-emerald-500/20",
+    iconColor: "text-emerald-400",
+    borderColor: "border-emerald-500/30 hover:border-emerald-500/50"
   },
   {
     icon: Bell,
     title: "Real-Time DODD Updates",
-    description: "Stay ahead of regulatory changes with instant notifications when Ohio DODD rules change. Never be caught off guard."
+    description: "Stay ahead of regulatory changes with instant notifications when Ohio DODD rules change. Never be caught off guard.",
+    gradient: "from-amber-500/20 to-orange-500/10",
+    iconBg: "bg-amber-500/20",
+    iconColor: "text-amber-400",
+    borderColor: "border-amber-500/30 hover:border-amber-500/50"
   },
   {
     icon: Calendar,
     title: "Site Prep & Compliance Calendar",
-    description: "Comprehensive checklists and deadline tracking to ensure nothing falls through the cracks before your review."
+    description: "Comprehensive checklists and deadline tracking to ensure nothing falls through the cracks before your review.",
+    gradient: "from-blue-500/20 to-indigo-500/10",
+    iconBg: "bg-blue-500/20",
+    iconColor: "text-blue-400",
+    borderColor: "border-blue-500/30 hover:border-blue-500/50"
   },
   {
     icon: ClipboardCheck,
     title: "Free Compliance Snapshot",
-    description: "Get an honest assessment of your compliance standing in 10 minutes—no pressure, no sales pitch, just clarity."
+    description: "Get an honest assessment of your compliance standing in 10 minutes—no pressure, no sales pitch, just clarity.",
+    gradient: "from-violet-500/20 to-purple-500/10",
+    iconBg: "bg-violet-500/20",
+    iconColor: "text-violet-400",
+    borderColor: "border-violet-500/30 hover:border-violet-500/50"
   }
 ];
 
@@ -73,10 +89,10 @@ export function ComparisonSection() {
         <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {benefits.map((benefit, index) => (
             <HoverScale key={index}>
-              <Card className="bg-card border-accent/20 hover:border-accent/40 hover:shadow-lg transition-all h-full">
+              <Card className={`bg-gradient-to-br ${benefit.gradient} ${benefit.borderColor} hover:shadow-lg transition-all h-full`}>
                 <CardContent className="pt-6">
-                  <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-4">
-                    <benefit.icon className="h-6 w-6 text-accent" />
+                  <div className={`w-12 h-12 rounded-full ${benefit.iconBg} flex items-center justify-center mb-4`}>
+                    <benefit.icon className={`h-6 w-6 ${benefit.iconColor}`} />
                   </div>
                   <h3 className="font-semibold text-lg text-foreground mb-2">{benefit.title}</h3>
                   <p className="text-muted-foreground text-sm">{benefit.description}</p>
