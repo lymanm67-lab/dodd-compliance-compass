@@ -32,6 +32,8 @@ import { AuditScenarios } from "@/components/agency-lifecycle/AuditScenarios";
 import { LifecycleGamification } from "@/components/agency-lifecycle/LifecycleGamification";
 import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingResources";
 import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
+import { CycleScenariosPanel } from "@/components/agency-lifecycle/CycleScenariosPanel";
+import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -502,6 +504,14 @@ export default function SustainingAgencyPage() {
                   </Tooltip>
                   <Badge variant="secondary">{getProgress(cycle)}% Complete</Badge>
                 </div>
+
+                {/* Scenarios & Key Points Panel */}
+                {CYCLE_SCENARIOS_DATA[cycle.id] && (
+                  <CycleScenariosPanel 
+                    cycleId={cycle.id} 
+                    data={CYCLE_SCENARIOS_DATA[cycle.id]} 
+                  />
+                )}
 
                 {/* Checklist */}
                 <div className="grid gap-3">
