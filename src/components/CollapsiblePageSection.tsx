@@ -7,6 +7,7 @@ interface CollapsiblePageSectionProps {
   title: string;
   description?: string;
   icon?: React.ReactNode;
+  headerExtra?: React.ReactNode;
   children: React.ReactNode;
   defaultOpen?: boolean;
   className?: string;
@@ -17,6 +18,7 @@ export function CollapsiblePageSection({
   title,
   description,
   icon,
+  headerExtra,
   children,
   defaultOpen = false,
   className,
@@ -33,16 +35,19 @@ export function CollapsiblePageSection({
           headerClassName
         )}
       >
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 flex-1 min-w-0">
           {icon && (
             <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shrink-0">
               {icon}
             </div>
           )}
-          <div>
-            <h2 className="text-lg md:text-xl lg:text-2xl font-display font-bold text-foreground">
-              {title}
-            </h2>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-lg md:text-xl lg:text-2xl font-display font-bold text-foreground">
+                {title}
+              </h2>
+              {headerExtra}
+            </div>
             {description && (
               <p className="text-sm md:text-base text-muted-foreground mt-1">
                 {description}
