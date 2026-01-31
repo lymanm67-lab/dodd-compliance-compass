@@ -416,7 +416,7 @@ export default function DODDChangesPage() {
         <Tabs defaultValue="all" className="space-y-6">
           <TabsList className="flex-wrap h-auto">
             <TabsTrigger value="all">All Changes</TabsTrigger>
-            <TabsTrigger value="sources">Scraped Sources ({scrapedContent.length})</TabsTrigger>
+            <TabsTrigger value="sources">Scraped Sources ({scrapedContent.filter(item => !is404Page(item.content)).length})</TabsTrigger>
             <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
             <TabsTrigger value="effective">Effective</TabsTrigger>
             <TabsTrigger value="preferences" className="gap-2">
@@ -469,23 +469,16 @@ export default function DODDChangesPage() {
               </Card>
             ) : (
               <div className="grid gap-4 md:grid-cols-2">
-                {scrapedContent.map((item) => {
-                  const isError = is404Page(item.content);
-                  return (
-                    <Card key={item.id} className={`hover:shadow-md transition-shadow ${isError ? 'opacity-60 border-dashed' : ''}`}>
+                {scrapedContent
+                  .filter((item) => !is404Page(item.content))
+                  .map((item) => (
+                    <Card key={item.id} className="hover:shadow-md transition-shadow">
                       <CardHeader className="pb-2">
                         <div className="flex items-start justify-between gap-2">
                           <div className="space-y-1 flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1">
-                              <Badge variant="outline">
-                                {item.category}
-                              </Badge>
-                              {isError && (
-                                <Badge variant="destructive" className="text-xs">
-                                  404 Error
-                                </Badge>
-                              )}
-                            </div>
+                            <Badge variant="outline" className="mb-1">
+                              {item.category}
+                            </Badge>
                             <CardTitle className="text-base line-clamp-2">{item.title}</CardTitle>
                           </div>
                           {item.url && (
@@ -507,8 +500,7 @@ export default function DODDChangesPage() {
                         </div>
                       </CardContent>
                     </Card>
-                  );
-                })}
+                  ))}
               </div>
             )}
           </TabsContent>
