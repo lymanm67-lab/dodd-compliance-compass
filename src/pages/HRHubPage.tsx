@@ -128,6 +128,27 @@ const RESOURCE_TABS = [
   { id: "letters", label: "Separation Letters", shortLabel: "Letters", icon: UserMinus, color: "text-rose-400" }
 ];
 
+// Map topics to their related forms (by form category)
+const TOPIC_FORM_MAPPING: Record<string, { category: "hiring" | "performance" | "policy"; label: string }[]> = {
+  "background-checks": [{ category: "hiring", label: "Hiring Forms" }],
+  "recruiting": [{ category: "hiring", label: "Hiring Forms" }],
+  "interviewing": [{ category: "hiring", label: "Interview & Reference Forms" }],
+  "employee-evaluations": [{ category: "performance", label: "Evaluation Forms" }],
+  "investigations": [{ category: "performance", label: "Documentation Forms" }],
+  "due-process": [{ category: "performance", label: "Discipline Forms" }],
+  "documentation": [{ category: "performance", label: "Documentation Forms" }],
+  "hr-policies": [{ category: "policy", label: "Policy Templates" }],
+  "sop-creation": [{ category: "policy", label: "Policy Templates" }],
+  "termination": [{ category: "policy", label: "Separation Forms" }]
+};
+
+// Map main categories to form categories
+const CATEGORY_FORM_MAPPING: Record<string, { category: "hiring" | "performance" | "policy"; label: string }> = {
+  "hiring": { category: "hiring", label: "Hiring & Onboarding Forms" },
+  "performance": { category: "performance", label: "Performance Management Forms" },
+  "policies": { category: "policy", label: "Policies & Procedures Templates" }
+};
+
 const PAGE_INTRO_TTS = `Welcome to the HR Hub, your comprehensive resource for human resources best practices in developmental disabilities services. This section covers everything from background checks and recruiting, to workplace investigations and proper documentation. Each topic includes real-world scenarios where you can practice decision-making, plus expert guidance from Dr. Lyman Montgomery's twenty-five years of employee relations experience. Select a category to explore topics, or try an interactive scenario to test your HR knowledge.`;
 
 export default function HRHubPage() {
@@ -498,36 +519,50 @@ export default function HRHubPage() {
                   </span>
                 </div>
 
-                {MAIN_CATEGORIES.map((category) => (
-                  <div key={category.id} className="space-y-3">
-                    <div className={cn("flex items-center gap-2 p-2 rounded-lg", category.bgColor)}>
-                      <category.icon className={cn("w-5 h-5", category.color)} />
-                      <h3 className={cn("text-sm font-semibold", category.color)}>{category.label}</h3>
-                    </div>
-                    <div className="space-y-3 pl-2 border-l-2 ml-2" style={{ borderColor: `var(--${category.color.replace('text-', '').split('-')[0]}-500)` }}>
-                      {getTopicsForCategory(category.id).map((topic) => {
-                        const isBasicTopic = BASIC_TOPICS.includes(topic.id);
-                        const isLocked = !hasFullHR && !isBasicTopic && !hasBasicHR;
+                {MAIN_CATEGORIES.map((category) => {
+                  const categoryFormInfo = CATEGORY_FORM_MAPPING[category.id];
+                  return (
+                    <div key={category.id} className="space-y-3">
+                      <div className={cn("flex items-center justify-between p-2 rounded-lg", category.bgColor)}>
+                        <div className="flex items-center gap-2">
+                          <category.icon className={cn("w-5 h-5", category.color)} />
+                          <h3 className={cn("text-sm font-semibold", category.color)}>{category.label}</h3>
+                        </div>
+                        {categoryFormInfo && (
+                          <button
+                            onClick={() => setResourceTab("forms")}
+                            className="flex items-center gap-1.5 text-xs text-orange-400 hover:text-orange-300 transition-colors"
+                          >
+                            <ClipboardList className="w-3.5 h-3.5" />
+                            <span>{categoryFormInfo.label}</span>
+                          </button>
+                        )}
+                      </div>
+                      <div className="space-y-3 pl-2 border-l-2 ml-2" style={{ borderColor: `var(--${category.color.replace('text-', '').split('-')[0]}-500)` }}>
+                        {getTopicsForCategory(category.id).map((topic) => {
+                          const isBasicTopic = BASIC_TOPICS.includes(topic.id);
+                          const isLocked = !hasFullHR && !isBasicTopic && !hasBasicHR;
 
-                        if (isLocked) {
-                          return (
-                            <Card key={topic.id} className="border-dashed border-2 border-muted-foreground/25 bg-muted/20 ml-4">
-                              <CardContent className="py-4">
-                                <div className="flex items-center gap-3">
-                                  <Lock className="w-4 h-4 text-muted-foreground" />
-                                  <span className="text-sm text-muted-foreground">{topic.title}</span>
-                                  <Badge className="text-xs ml-auto bg-purple-500/20 text-purple-300 border-0">Locked</Badge>
-                                </div>
-                              </CardContent>
-                            </Card>
-                          );
-                        }
+                          if (isLocked) {
+                            return (
+                              <Card key={topic.id} className="border-dashed border-2 border-muted-foreground/25 bg-muted/20 ml-4">
+                                <CardContent className="py-4">
+                                  <div className="flex items-center gap-3">
+                                    <Lock className="w-4 h-4 text-muted-foreground" />
+                                    <span className="text-sm text-muted-foreground">{topic.title}</span>
+                                    <Badge className="text-xs ml-auto bg-purple-500/20 text-purple-300 border-0">Locked</Badge>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            );
+                          }
 
-                        return <div key={topic.id} className="ml-4"><HRTopicCard topic={topic} /></div>;
-                      })}
+                          return <div key={topic.id} className="ml-4"><HRTopicCard topic={topic} /></div>;
+                        })}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </TabsContent>
 
               {/* Scenarios */}
@@ -544,6 +579,7 @@ export default function HRHubPage() {
                 <Accordion type="multiple" className="space-y-3">
                   {MAIN_CATEGORIES.map((category) => {
                     const categoryScenarios = allScenarios.filter(s => category.topics.includes(s.topicId));
+                    const categoryFormInfo = CATEGORY_FORM_MAPPING[category.id];
                     if (categoryScenarios.length === 0) return null;
                     
                     return (
@@ -553,7 +589,7 @@ export default function HRHubPage() {
                         className={cn("border rounded-lg overflow-hidden", category.borderColor)}
                       >
                         <AccordionTrigger className={cn("px-4 py-3 hover:no-underline", category.bgColor)}>
-                          <div className="flex items-center gap-3">
+                          <div className="flex items-center gap-3 flex-1">
                             <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center", category.bgColor)}>
                               <category.icon className={cn("w-4 h-4", category.color)} />
                             </div>
@@ -563,7 +599,17 @@ export default function HRHubPage() {
                             </Badge>
                           </div>
                         </AccordionTrigger>
-                        <AccordionContent className="px-4 pb-4 pt-2">
+                        <AccordionContent className="px-4 pb-4 pt-2 space-y-4">
+                          {/* Related Forms Link */}
+                          {categoryFormInfo && (
+                            <button
+                              onClick={() => setResourceTab("forms")}
+                              className="flex items-center gap-2 text-xs text-orange-400 hover:text-orange-300 transition-colors bg-orange-500/10 px-3 py-2 rounded-lg w-fit"
+                            >
+                              <ClipboardList className="w-3.5 h-3.5" />
+                              <span>View {categoryFormInfo.label}</span>
+                            </button>
+                          )}
                           <div className="grid md:grid-cols-2 gap-4">
                             {categoryScenarios.map((scenario) => {
                               const isBasicTopic = BASIC_TOPICS.includes(scenario.topicId);
