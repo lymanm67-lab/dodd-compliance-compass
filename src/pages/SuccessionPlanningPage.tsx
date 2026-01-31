@@ -207,12 +207,25 @@ export default function SuccessionPlanningPage() {
     }
   }, [isDemo]);
 
-  // Save checklist to localStorage when changed
+  // Auto-save checklist to localStorage whenever it changes
   useEffect(() => {
-    if (!isDemo && completedItems.size > 0) {
+    if (!isDemo) {
       localStorage.setItem("succession-planning-checklist", JSON.stringify([...completedItems]));
     }
   }, [completedItems, isDemo]);
+
+  // Update streak when items are toggled
+  const updateStreak = () => {
+    const today = new Date().toISOString().split("T")[0];
+    const lastActivity = localStorage.getItem("lifecycle-last-activity");
+    
+    if (lastActivity !== today) {
+      const currentStreak = parseInt(localStorage.getItem("lifecycle-streak") || "0");
+      const newStreak = currentStreak + 1;
+      localStorage.setItem("lifecycle-streak", newStreak.toString());
+      localStorage.setItem("lifecycle-last-activity", today);
+    }
+  };
 
   const toggleItem = (itemId: string) => {
     setCompletedItems(prev => {
@@ -221,6 +234,8 @@ export default function SuccessionPlanningPage() {
         next.delete(itemId);
       } else {
         next.add(itemId);
+        // Update streak when completing an item
+        updateStreak();
       }
       return next;
     });
