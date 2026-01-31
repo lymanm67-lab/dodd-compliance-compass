@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
-import { AlertTriangle, Shield } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { AlertTriangle, Shield, Clock } from "lucide-react";
 import { IncidentReportingWorkflow } from "@/components/compliance/IncidentReportingWorkflow";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -51,6 +52,17 @@ export default function IncidentReportingPage() {
               <p className="text-xs text-muted-foreground">Standard Report Time</p>
             </div>
           </div>
+
+          {/* Important Reporting Note */}
+          <Alert className="mt-6 border-amber-500 bg-amber-50 dark:bg-amber-950/20">
+            <Clock className="h-5 w-5 text-amber-600" />
+            <AlertTitle className="text-amber-800 dark:text-amber-400 font-semibold">
+              Important Reporting Requirements
+            </AlertTitle>
+            <AlertDescription className="text-amber-700 dark:text-amber-300">
+              Report all MUIs <strong>immediately to your supervisor</strong> and file with the <strong>County Board within 24 hours</strong> for critical incidents. Timely reporting is required per OAC 5123-17-02.
+            </AlertDescription>
+          </Alert>
         </section>
 
         {/* Upgrade CTA or Content */}
