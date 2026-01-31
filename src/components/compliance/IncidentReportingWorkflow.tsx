@@ -54,7 +54,7 @@ interface IncidentData {
   witnesses: string;
   immediateActions: string;
   reportedTo: string;
-  staffInvolved: string;
+  staffInvolved: string[];
 }
 
 export function IncidentReportingWorkflow() {
@@ -72,7 +72,7 @@ export function IncidentReportingWorkflow() {
     witnesses: "",
     immediateActions: "",
     reportedTo: "",
-    staffInvolved: "",
+    staffInvolved: [""],
   });
 
   const addLocation = () => {
@@ -108,6 +108,24 @@ export function IncidentReportingWorkflow() {
     setIncidentData(prev => ({
       ...prev,
       individuals: prev.individuals.map((ind, i) => i === index ? value : ind)
+    }));
+  };
+
+  const addStaff = () => {
+    setIncidentData(prev => ({ ...prev, staffInvolved: [...prev.staffInvolved, ""] }));
+  };
+
+  const removeStaff = (index: number) => {
+    setIncidentData(prev => ({
+      ...prev,
+      staffInvolved: prev.staffInvolved.filter((_, i) => i !== index)
+    }));
+  };
+
+  const updateStaff = (index: number, value: string) => {
+    setIncidentData(prev => ({
+      ...prev,
+      staffInvolved: prev.staffInvolved.map((staff, i) => i === index ? value : staff)
     }));
   };
 
@@ -690,13 +708,37 @@ export function IncidentReportingWorkflow() {
 
                         {step.id === 5 && (
                           <div className="space-y-4">
-                            <div>
+                            <div className="space-y-2">
                               <Label>Staff Involved</Label>
-                              <Textarea 
-                                placeholder="List all staff present or involved..."
-                                value={incidentData.staffInvolved}
-                                onChange={(e) => setIncidentData(prev => ({ ...prev, staffInvolved: e.target.value }))}
-                              />
+                              {incidentData.staffInvolved.map((staff, index) => (
+                                <div key={index} className="flex gap-2">
+                                  <Input 
+                                    placeholder={`Staff member ${index + 1} name/role...`}
+                                    value={staff}
+                                    onChange={(e) => updateStaff(index, e.target.value)}
+                                  />
+                                  {incidentData.staffInvolved.length > 1 && (
+                                    <Button 
+                                      type="button" 
+                                      variant="outline" 
+                                      size="icon"
+                                      onClick={() => removeStaff(index)}
+                                    >
+                                      <X className="h-4 w-4" />
+                                    </Button>
+                                  )}
+                                </div>
+                              ))}
+                              <Button 
+                                type="button" 
+                                variant="outline" 
+                                size="sm" 
+                                onClick={addStaff}
+                                className="mt-2"
+                              >
+                                <Plus className="h-4 w-4 mr-1" />
+                                Add Staff Member
+                              </Button>
                             </div>
                             <div>
                               <Label>Immediate Actions Taken</Label>
