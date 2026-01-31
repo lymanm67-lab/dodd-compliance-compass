@@ -49,6 +49,11 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useState } from "react";
 
 function hasAccessToTier(userTier: SubscriptionTier, requiredTier?: FeatureTier): boolean {
@@ -287,32 +292,68 @@ export function AppHeader() {
         <div className="flex items-center gap-1 sm:gap-2">
           {/* Tour Icon */}
           {getTourConfigForRoute(location.pathname) && (
-            <InteractiveHighlight 
-              targets={getTourConfigForRoute(location.pathname)!.targets}
-              featureName={getTourConfigForRoute(location.pathname)!.featureName}
-              iconOnly
-            />
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div>
+                  <InteractiveHighlight 
+                    targets={getTourConfigForRoute(location.pathname)!.targets}
+                    featureName={getTourConfigForRoute(location.pathname)!.featureName}
+                    iconOnly
+                  />
+                </div>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Page Tour</p>
+              </TooltipContent>
+            </Tooltip>
           )}
           {/* Consultation Icon */}
-          <ConsultationForm iconOnly />
-          <ThemeToggle />
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div>
+                <ConsultationForm iconOnly />
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Request Consultation</p>
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div>
+                <ThemeToggle />
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Toggle Theme</p>
+            </TooltipContent>
+          </Tooltip>
           {user && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9">
-                  <User className="h-4 w-4 sm:h-5 sm:w-5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem asChild>
-                  <Link to="/profile">Profile</Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => signOut()}>
-                  Logout
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9">
+                        <User className="h-4 w-4 sm:h-5 sm:w-5" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem asChild>
+                        <Link to="/profile">Profile</Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={() => signOut()}>
+                        Logout
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Account</p>
+              </TooltipContent>
+            </Tooltip>
           )}
         </div>
       </div>
