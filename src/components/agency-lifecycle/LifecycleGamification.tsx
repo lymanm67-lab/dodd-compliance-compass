@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 
-const EXPLANATION_TEXT = `The Progress and Rewards system helps you stay motivated while building your agency. You earn points by completing tasks organized by frequency. Daily tasks, like documentation and check-ins, earn 10 points each. Weekly tasks, such as schedule reviews and training logs, earn 15 points. Monthly tasks like audits and compliance reports earn 25 points. Quarterly reviews including MUI summaries and staff evaluations earn 50 points. Annual milestones like certifications and renewals earn 100 points, the highest value. As you accumulate points, you unlock achievement milestones: Getting Started at 100 points, Building Momentum at 250, Compliance Champion at 500, Operations Expert at 750, and Agency Master at 1000 points. Maintain a daily streak to earn bonus points. A 3-day streak adds 25 points, a weekly streak adds 75, two weeks adds 150, and a full month streak awards 500 bonus points.`;
+const EXPLANATION_TEXT = `The Progress and Rewards system helps you stay motivated while building your agency. You earn points by completing tasks organized by frequency. Click any cycle to see examples and navigate to related tools. Daily tasks, like documentation and check-ins, earn 10 points each and link to the Compliance Log. Weekly tasks, such as schedule reviews and training logs, earn 15 points and connect to the EVV Dashboard. Monthly tasks like audits and compliance reports earn 25 points, linking to the Compliance Calendar. Quarterly reviews including MUI summaries and staff evaluations earn 50 points, connecting to the MUI Guide. Annual milestones like certifications and renewals earn 100 points, the highest value, and link back to this Agency Lifecycle page. As you accumulate points, you unlock achievement milestones: Getting Started at 100 points, Building Momentum at 250, Compliance Champion at 500, Operations Expert at 750, and Agency Master at 1000 points. Maintain a daily streak to earn bonus points. A 3-day streak adds 25 points, a weekly streak adds 75, two weeks adds 150, and a full month streak awards 500 bonus points. Keep up the great work!`;
 
 const CYCLE_INFO = {
   daily: {
@@ -112,6 +112,26 @@ export function LifecycleGamification({
   const [lastActivity, setLastActivity] = useState<string | null>(null);
   const [isExplanationOpen, setIsExplanationOpen] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [hasViewedExplanation, setHasViewedExplanation] = useState(false);
+
+  const triggerExplanationConfetti = () => {
+    confetti({
+      particleCount: 80,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#22c55e', '#3b82f6', '#a855f7', '#eab308']
+    });
+    toast.success("🎉 You're ready to track your progress!");
+  };
+
+  const handleExplanationOpenChange = (open: boolean) => {
+    setIsExplanationOpen(open);
+    if (open && !hasViewedExplanation) {
+      setHasViewedExplanation(true);
+      // Small delay so user sees the content first
+      setTimeout(() => triggerExplanationConfetti(), 500);
+    }
+  };
 
   const handleToggleTTS = () => {
     if (isSpeaking) {
@@ -120,7 +140,8 @@ export function LifecycleGamification({
     } else {
       speakText(EXPLANATION_TEXT);
       setIsSpeaking(true);
-      setTimeout(() => setIsSpeaking(false), 60000);
+      // Reset speaking state after approximate duration
+      setTimeout(() => setIsSpeaking(false), 55000);
     }
   };
 
@@ -377,7 +398,7 @@ export function LifecycleGamification({
         </div>
 
         {/* Explanation Section with TTS */}
-        <Collapsible open={isExplanationOpen} onOpenChange={setIsExplanationOpen}>
+        <Collapsible open={isExplanationOpen} onOpenChange={handleExplanationOpenChange}>
           <CollapsibleTrigger asChild>
             <Button variant="ghost" size="sm" className="w-full justify-between mt-2 text-muted-foreground hover:text-foreground">
               <span className="flex items-center gap-2">
@@ -391,7 +412,7 @@ export function LifecycleGamification({
             <div className="p-3 bg-muted/50 rounded-lg space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Earn points by completing tasks organized by frequency. <strong>Daily</strong> tasks (+10 pts) include documentation and check-ins. <strong>Weekly</strong> tasks (+15 pts) cover schedule reviews. <strong>Monthly</strong> tasks (+25 pts) are audits and reports. <strong>Quarterly</strong> tasks (+50 pts) include MUI summaries. <strong>Annual</strong> tasks (+100 pts) are certifications and renewals.
+                  Earn points by completing tasks organized by frequency. <strong>Click any cycle above</strong> to see examples and navigate to related tools. <strong>Daily</strong> (+10 pts) → Compliance Log. <strong>Weekly</strong> (+15 pts) → EVV Dashboard. <strong>Monthly</strong> (+25 pts) → Compliance Calendar. <strong>Quarterly</strong> (+50 pts) → MUI Guide. <strong>Annual</strong> (+100 pts) → Agency Lifecycle.
                 </p>
                 <Button
                   variant="outline"
