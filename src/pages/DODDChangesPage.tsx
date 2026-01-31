@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Layout } from "@/components/Layout";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
@@ -75,6 +75,7 @@ export default function DODDChangesPage() {
   const [selectedChange, setSelectedChange] = useState<DODDChange | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
   
+  const queryClient = useQueryClient();
   const hasFullAccess = useTierAccess("agency");
   const { hasFeatureAccess } = useSubscription();
   const hasLiveSync = hasFeatureAccess("live_dodd_sync");
@@ -108,8 +109,9 @@ export default function DODDChangesPage() {
         });
       }
       
-      // Refetch the queries instead of full page reload
-      window.location.reload();
+      // Invalidate queries to refresh data without page reload
+      queryClient.invalidateQueries({ queryKey: ["dodd-changes"] });
+      queryClient.invalidateQueries({ queryKey: ["dodd-last-scan"] });
     } catch (error: any) {
       console.error("Sync error:", error);
       toast.error("Sync failed: " + (error.message || "Unknown error"));
