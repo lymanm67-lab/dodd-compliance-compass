@@ -273,8 +273,8 @@ export function SuccessJourney({
       <CardContent className="py-6">
         {showTitle && (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 mb-4">
-            <div>
-              <h3 className="font-semibold text-sm sm:text-base text-foreground flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+            <div className="text-center sm:text-left">
+              <h3 className="font-semibold text-sm sm:text-base text-foreground flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 whitespace-nowrap">
                 <Trophy className="h-4 w-4 sm:h-5 sm:w-5 text-accent shrink-0" />
                 Your Path to Audit Success
               </h3>
