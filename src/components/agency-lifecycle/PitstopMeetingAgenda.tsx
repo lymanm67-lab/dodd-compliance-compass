@@ -15,39 +15,25 @@ interface PitstopQuestion {
 
 const PITSTOP_QUESTIONS: PitstopQuestion[] = [
   {
-    id: "wins",
-    question: "What's one win from this week we should celebrate?",
-    purpose: "Builds morale and reinforces positive behaviors",
+    id: "progress",
+    question: "How are your specific projects or tasks going?",
+    purpose: "Gets a quick status update on current priorities and deliverables",
     icon: <TrendingUp className="w-4 h-4" />,
-    focus: "engagement",
+    focus: "results",
   },
   {
-    id: "blockers",
-    question: "What's blocking you from doing your best work right now?",
-    purpose: "Surfaces issues early before they become compliance gaps",
+    id: "barriers",
+    question: "Are there any barriers or issues with your project or task(s)?",
+    purpose: "Surfaces obstacles early before they derail deadlines or compliance",
     icon: <Shield className="w-4 h-4" />,
     focus: "consistency",
   },
   {
     id: "support",
-    question: "What does your team need from leadership this week?",
-    purpose: "Creates accountability and shows you're listening",
+    question: "How can I best support you to ensure the deadline is met?",
+    purpose: "Shows leadership commitment and removes roadblocks proactively",
     icon: <Users className="w-4 h-4" />,
     focus: "engagement",
-  },
-  {
-    id: "focus",
-    question: "What's the ONE thing we must accomplish before next week?",
-    purpose: "Drives focus and measurable weekly progress",
-    icon: <Target className="w-4 h-4" />,
-    focus: "results",
-  },
-  {
-    id: "individuals",
-    question: "How are our individuals doing - any concerns to address?",
-    purpose: "Keeps person-centered care at the forefront",
-    icon: <MessageCircle className="w-4 h-4" />,
-    focus: "results",
   },
 ];
 
@@ -90,7 +76,7 @@ export function PitstopMeetingAgenda() {
           </div>
         </div>
         <p className="text-sm text-muted-foreground mt-1">
-          5 critical questions to build consistency, engagement, and results with your team
+          3 essential questions to build consistency, engagement, and results with your team
         </p>
       </CardHeader>
       <CardContent className="space-y-3">
