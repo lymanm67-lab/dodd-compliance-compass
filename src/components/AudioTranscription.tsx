@@ -233,20 +233,21 @@ export function AudioTranscription({ onTranscript, className, showCard = true }:
         throw new Error(data.error);
       }
 
-      if (data.text) {
-        setTranscript(data.text);
-        onTranscript?.(data.text);
-        toast({
-          title: "Transcription Complete",
-          description: "Your audio has been converted to text. You can edit or polish it with Compass.",
-        });
-      } else {
+      if (data.noSpeech || !data.text) {
         toast({
           title: "No Speech Detected",
-          description: "Please try again with clearer audio or speak louder.",
+          description: "Could not detect clear speech. Please speak louder and closer to your microphone.",
           variant: "destructive",
         });
+        return;
       }
+
+      setTranscript(data.text);
+      onTranscript?.(data.text);
+      toast({
+        title: "Transcription Complete",
+        description: "Your audio has been converted to text. You can edit or polish it with Compass.",
+      });
     } catch (error: any) {
       console.error("Transcription error:", error);
       toast({

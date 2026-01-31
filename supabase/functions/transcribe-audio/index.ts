@@ -67,7 +67,7 @@ serve(async (req) => {
     }
     base64Audio = btoa(base64Audio);
 
-    // Use Gemini for transcription
+    // Use Gemini for transcription with strict instructions
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -79,14 +79,14 @@ serve(async (req) => {
         messages: [
           {
             role: "system",
-            content: "You are an expert speech-to-text transcriber specializing in healthcare, disability services, DODD compliance, and business terminology. Listen extremely carefully and transcribe with maximum accuracy."
+            content: "You are a precise speech-to-text transcriber. Your ONLY job is to transcribe exactly what is spoken in the audio. You must NEVER generate, invent, or hallucinate content. If you cannot hear clear speech, respond with exactly: [NO_SPEECH_DETECTED]. Do not add explanations, context, or content that was not spoken."
           },
           {
             role: "user",
             content: [
               {
                 type: "text",
-                text: "Transcribe this audio recording exactly as spoken. Focus on accuracy - every word matters. The speaker may be discussing: business ideas, healthcare services, disability support, compliance topics, or general descriptions. Return ONLY the spoken words with no added commentary."
+                text: "Listen to this audio and transcribe ONLY the exact words that are spoken. Rules:\n1. Output ONLY what you actually hear being said\n2. If there is silence or no clear speech, respond with: [NO_SPEECH_DETECTED]\n3. Do NOT generate any content based on context or assumptions\n4. Do NOT add any explanations or commentary\n5. If audio quality is poor but you can make out some words, transcribe those words only"
               },
               {
                 type: "input_audio",
@@ -98,6 +98,7 @@ serve(async (req) => {
             ]
           }
         ],
+        temperature: 0.1,
       }),
     });
 
@@ -116,7 +117,16 @@ serve(async (req) => {
     }
 
     const data = await response.json();
-    const text = data.choices?.[0]?.message?.content || "";
+    let text = data.choices?.[0]?.message?.content || "";
+
+    // Check for no speech detected
+    if (text.includes("[NO_SPEECH_DETECTED]") || text.trim() === "") {
+      console.log("No speech detected in audio");
+      return new Response(
+        JSON.stringify({ text: "", noSpeech: true }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
 
     console.log("Transcription successful, length:", text.length);
 
