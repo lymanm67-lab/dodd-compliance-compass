@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { 
   Star, 
   Trophy, 
@@ -14,10 +15,17 @@ import {
   Flame,
   Crown,
   Sparkles,
-  Gift
+  Gift,
+  HelpCircle,
+  Volume2,
+  VolumeX,
+  ChevronDown
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { speakText, stopSpeaking } from "@/lib/speechUtils";
+
+const EXPLANATION_TEXT = `The Progress and Rewards system helps you stay motivated while building your agency. You earn points by completing tasks organized by frequency. Daily tasks, like documentation and check-ins, earn 10 points each. Weekly tasks, such as schedule reviews and training logs, earn 15 points. Monthly tasks like audits and compliance reports earn 25 points. Quarterly reviews including MUI summaries and staff evaluations earn 50 points. Annual milestones like certifications and renewals earn 100 points, the highest value. As you accumulate points, you unlock achievement milestones: Getting Started at 100 points, Building Momentum at 250, Compliance Champion at 500, Operations Expert at 750, and Agency Master at 1000 points. Maintain a daily streak to earn bonus points. A 3-day streak adds 25 points, a weekly streak adds 75, two weeks adds 150, and a full month streak awards 500 bonus points.`;
 
 interface LifecycleGamificationProps {
   totalCompleted: number;
@@ -60,6 +68,24 @@ export function LifecycleGamification({
   const [showCelebration, setShowCelebration] = useState(false);
   const [streak, setStreak] = useState(0);
   const [lastActivity, setLastActivity] = useState<string | null>(null);
+  const [isExplanationOpen, setIsExplanationOpen] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  const handleToggleTTS = () => {
+    if (isSpeaking) {
+      stopSpeaking();
+      setIsSpeaking(false);
+    } else {
+      speakText(EXPLANATION_TEXT);
+      setIsSpeaking(true);
+      setTimeout(() => setIsSpeaking(false), 60000);
+    }
+  };
+
+  // Stop TTS on unmount
+  useEffect(() => {
+    return () => stopSpeaking();
+  }, []);
 
   // Calculate points based on completed items
   useEffect(() => {
@@ -269,6 +295,43 @@ export function LifecycleGamification({
             </Badge>
           ))}
         </div>
+
+        {/* Explanation Section with TTS */}
+        <Collapsible open={isExplanationOpen} onOpenChange={setIsExplanationOpen}>
+          <CollapsibleTrigger asChild>
+            <Button variant="ghost" size="sm" className="w-full justify-between mt-2 text-muted-foreground hover:text-foreground">
+              <span className="flex items-center gap-2">
+                <HelpCircle className="w-4 h-4" />
+                How does this work?
+              </span>
+              <ChevronDown className={cn("w-4 h-4 transition-transform", isExplanationOpen && "rotate-180")} />
+            </Button>
+          </CollapsibleTrigger>
+          <CollapsibleContent className="mt-2">
+            <div className="p-3 bg-muted/50 rounded-lg space-y-3">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Earn points by completing tasks organized by frequency. <strong>Daily</strong> tasks (+10 pts) include documentation and check-ins. <strong>Weekly</strong> tasks (+15 pts) cover schedule reviews. <strong>Monthly</strong> tasks (+25 pts) are audits and reports. <strong>Quarterly</strong> tasks (+50 pts) include MUI summaries. <strong>Annual</strong> tasks (+100 pts) are certifications and renewals.
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleToggleTTS}
+                  className="shrink-0"
+                >
+                  {isSpeaking ? (
+                    <><VolumeX className="h-4 w-4 mr-1" /> Stop</>
+                  ) : (
+                    <><Volume2 className="h-4 w-4 mr-1" /> Listen</>
+                  )}
+                </Button>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                <strong>Milestones:</strong> Getting Started (100 pts) → Building Momentum (250) → Compliance Champion (500) → Operations Expert (750) → Agency Master (1000). <strong>Streaks:</strong> Maintain daily activity for bonus points!
+              </p>
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
       </CardContent>
 
       {/* Celebration Overlay */}
