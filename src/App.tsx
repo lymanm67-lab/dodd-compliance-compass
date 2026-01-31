@@ -1,4 +1,4 @@
-// App router v1.1.11 - iOS PWA aggressive cache clearing and update detection
+// App router v1.1.12 - force PWA update on iOS
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
