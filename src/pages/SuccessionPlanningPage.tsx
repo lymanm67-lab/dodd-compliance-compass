@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -19,7 +19,8 @@ import {
   Shield,
   TrendingUp,
   UserCheck,
-  Briefcase
+  Briefcase,
+  Lock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -31,6 +32,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { useSubscription } from "@/hooks/useSubscription";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface TimelinePhase {
   id: string;
@@ -168,12 +172,47 @@ const VALUATION_FACTORS = [
   { factor: "Documentation Quality", impact: "Well-documented operations transfer easier" },
 ];
 
+// Demo data for pre-populated checklist
+const DEMO_SUCCESSION_ITEMS = [
+  "assess-1", "assess-3", "assess-4",
+  "prepare-2", "prepare-3",
+  "sell-1", "sell-2", "sell-3"
+];
+
 export default function SuccessionPlanningPage() {
+  const { hasFeatureAccess, tier } = useSubscription();
+  const { isDemoMode: isDemo } = useDemo();
+
   const [activeTab, setActiveTab] = useState("succession");
   const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [currentAudio, setCurrentAudio] = useState<string | null>(null);
   const [expandedPhase, setExpandedPhase] = useState<string | null>("assess");
+
+  const hasFullAccess = hasFeatureAccess("agency_succession_full");
+  const hasBasicAccess = hasFeatureAccess("agency_succession_basic");
+
+  // Load demo data when in demo mode
+  useEffect(() => {
+    if (isDemo) {
+      setCompletedItems(new Set(DEMO_SUCCESSION_ITEMS));
+      localStorage.setItem("succession-planning-checklist", JSON.stringify(DEMO_SUCCESSION_ITEMS));
+    } else {
+      const savedChecklist = localStorage.getItem("succession-planning-checklist");
+      if (savedChecklist) {
+        try {
+          setCompletedItems(new Set(JSON.parse(savedChecklist)));
+        } catch (e) {}
+      }
+    }
+  }, [isDemo]);
+
+  // Save checklist to localStorage when changed
+  useEffect(() => {
+    if (!isDemo && completedItems.size > 0) {
+      localStorage.setItem("succession-planning-checklist", JSON.stringify([...completedItems]));
+    }
+  }, [completedItems, isDemo]);
 
   const toggleItem = (itemId: string) => {
     setCompletedItems(prev => {
@@ -252,9 +291,12 @@ export default function SuccessionPlanningPage() {
                   <Heart className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
-                    Succession Planning
-                  </h1>
+                  <div className="flex items-center gap-2">
+                    <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
+                      Succession Planning
+                    </h1>
+                    {isDemo && <DemoDataBadge />}
+                  </div>
                   <p className="text-muted-foreground">
                     Transition, sell, or close your agency with confidence
                   </p>
