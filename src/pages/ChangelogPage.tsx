@@ -31,6 +31,15 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.4.4",
+    date: "2026-01-31",
+    time: "4:15 PM",
+    changes: [
+      { type: "fix", description: "Fixed checklist items and daily streaks not auto-saving" },
+      { type: "improvement", description: "Streaks now update immediately when completing checklist items" },
+    ]
+  },
+  {
     version: "1.4.3",
     date: "2026-01-31",
     time: "3:45 PM",
