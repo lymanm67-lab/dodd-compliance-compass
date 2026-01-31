@@ -12,5 +12,12 @@ When making fixes or adding features, always:
 ## Cache Invalidation
 The `useCacheManager` hook in `src/hooks/useCacheManager.tsx` provides cache clearing utilities. For login-based cache invalidation, use the `SIGNED_IN` event from Supabase auth (see `.memory/technical/cache-invalidation-patterns.md`).
 
+## Hard Reset on Build Change (Preview + Custom Domain)
+If users report the preview/custom domain is stuck on old UI even after publishing, the `UpdatePrompt` performs a one-time hard reset when `APP_BUILD_ID` changes:
+- Unregisters existing service workers
+- Clears all Cache Storage entries
+- Reloads the page
+This prevents an older service worker from continuing to serve stale HTML/JS bundles.
+
 ## Changelog Timestamps
 All changelog entries include EST timestamps (e.g., "2026-01-30 at 11:55 AM EST") to help users verify they're viewing the latest version.
