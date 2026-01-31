@@ -12,7 +12,7 @@ import { Progress } from "@/components/ui/progress";
 import { 
   AlertTriangle, Clock, CheckCircle2, FileText, Phone, 
   AlertCircle, User, Calendar, MapPin, ClipboardList,
-  ArrowRight, Download, Printer, Volume2, Save
+  ArrowRight, Download, Printer, Volume2, Save, Plus, X, Send
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
@@ -48,8 +48,8 @@ interface IncidentData {
   category: string;
   date: string;
   time: string;
-  location: string;
-  individualName: string;
+  locations: string[];
+  individuals: string[];
   description: string;
   witnesses: string;
   immediateActions: string;
@@ -61,18 +61,55 @@ export function IncidentReportingWorkflow() {
   const [activeStep, setActiveStep] = useState(1);
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [showReportComplete, setShowReportComplete] = useState(false);
   const [incidentData, setIncidentData] = useState<IncidentData>({
     category: "",
     date: new Date().toISOString().split("T")[0],
     time: new Date().toTimeString().slice(0, 5),
-    location: "",
-    individualName: "",
+    locations: [""],
+    individuals: [""],
     description: "",
     witnesses: "",
     immediateActions: "",
     reportedTo: "",
     staffInvolved: "",
   });
+
+  const addLocation = () => {
+    setIncidentData(prev => ({ ...prev, locations: [...prev.locations, ""] }));
+  };
+
+  const removeLocation = (index: number) => {
+    setIncidentData(prev => ({
+      ...prev,
+      locations: prev.locations.filter((_, i) => i !== index)
+    }));
+  };
+
+  const updateLocation = (index: number, value: string) => {
+    setIncidentData(prev => ({
+      ...prev,
+      locations: prev.locations.map((loc, i) => i === index ? value : loc)
+    }));
+  };
+
+  const addIndividual = () => {
+    setIncidentData(prev => ({ ...prev, individuals: [...prev.individuals, ""] }));
+  };
+
+  const removeIndividual = (index: number) => {
+    setIncidentData(prev => ({
+      ...prev,
+      individuals: prev.individuals.filter((_, i) => i !== index)
+    }));
+  };
+
+  const updateIndividual = (index: number, value: string) => {
+    setIncidentData(prev => ({
+      ...prev,
+      individuals: prev.individuals.map((ind, i) => i === index ? value : ind)
+    }));
+  };
 
   const selectedMUI = MUI_CATEGORIES.find(c => c.id === selectedCategory);
   const progress = (completedSteps.length / WORKFLOW_STEPS.length) * 100;
@@ -418,22 +455,87 @@ export function IncidentReportingWorkflow() {
                                 />
                               </div>
                             </div>
-                            <div>
-                              <Label>Location</Label>
-                              <Input 
-                                placeholder="Where did the incident occur?"
-                                value={incidentData.location}
-                                onChange={(e) => setIncidentData(prev => ({ ...prev, location: e.target.value }))}
-                              />
+
+                            {/* Multiple Locations */}
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <Label className="flex items-center gap-2">
+                                  <MapPin className="h-4 w-4 text-muted-foreground" />
+                                  Location(s)
+                                </Label>
+                                <Button 
+                                  type="button" 
+                                  variant="ghost" 
+                                  size="sm"
+                                  onClick={addLocation}
+                                  className="text-primary hover:text-primary/80"
+                                >
+                                  <Plus className="h-4 w-4 mr-1" />
+                                  Add Location
+                                </Button>
+                              </div>
+                              {incidentData.locations.map((loc, index) => (
+                                <div key={index} className="flex gap-2">
+                                  <Input 
+                                    placeholder={`Location ${index + 1} - Where did the incident occur?`}
+                                    value={loc}
+                                    onChange={(e) => updateLocation(index, e.target.value)}
+                                  />
+                                  {incidentData.locations.length > 1 && (
+                                    <Button 
+                                      type="button"
+                                      variant="ghost" 
+                                      size="icon"
+                                      onClick={() => removeLocation(index)}
+                                      className="shrink-0 text-destructive hover:text-destructive/80"
+                                    >
+                                      <X className="h-4 w-4" />
+                                    </Button>
+                                  )}
+                                </div>
+                              ))}
                             </div>
-                            <div>
-                              <Label>Individual's Name</Label>
-                              <Input 
-                                placeholder="Name of individual involved"
-                                value={incidentData.individualName}
-                                onChange={(e) => setIncidentData(prev => ({ ...prev, individualName: e.target.value }))}
-                              />
+
+                            {/* Multiple Individuals */}
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <Label className="flex items-center gap-2">
+                                  <User className="h-4 w-4 text-muted-foreground" />
+                                  Individual(s) Involved
+                                </Label>
+                                <Button 
+                                  type="button" 
+                                  variant="ghost" 
+                                  size="sm"
+                                  onClick={addIndividual}
+                                  className="text-primary hover:text-primary/80"
+                                >
+                                  <Plus className="h-4 w-4 mr-1" />
+                                  Add Individual
+                                </Button>
+                              </div>
+                              {incidentData.individuals.map((ind, index) => (
+                                <div key={index} className="flex gap-2">
+                                  <Input 
+                                    placeholder={`Individual ${index + 1} - Name of person involved`}
+                                    value={ind}
+                                    onChange={(e) => updateIndividual(index, e.target.value)}
+                                  />
+                                  {incidentData.individuals.length > 1 && (
+                                    <Button 
+                                      type="button"
+                                      variant="ghost" 
+                                      size="icon"
+                                      onClick={() => removeIndividual(index)}
+                                      className="shrink-0 text-destructive hover:text-destructive/80"
+                                    >
+                                      <X className="h-4 w-4" />
+                                    </Button>
+                                  )}
+                                </div>
+                              ))}
                             </div>
+
                             <div>
                               <Label>Description of Incident</Label>
                               <Textarea 
@@ -444,7 +546,24 @@ export function IncidentReportingWorkflow() {
                               />
                             </div>
 
-                            {/* Save & Print Actions for County Board Report */}
+                            {/* Report Complete Alert */}
+                            {showReportComplete && (
+                              <motion.div
+                                initial={{ opacity: 0, scale: 0.95 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                className="p-4 rounded-lg bg-[hsl(var(--traffic-green))]/10 border border-[hsl(var(--traffic-green))]/30"
+                              >
+                                <div className="flex items-center gap-2 text-[hsl(var(--traffic-green))]">
+                                  <CheckCircle2 className="h-5 w-5" />
+                                  <span className="font-semibold">County Board Report Complete</span>
+                                </div>
+                                <p className="text-sm text-muted-foreground mt-1">
+                                  Your report has been prepared. Use the buttons below to save or print your official report.
+                                </p>
+                              </motion.div>
+                            )}
+
+                            {/* Save, Print & Complete Actions */}
                             <div className="flex flex-wrap gap-2 pt-4 border-t border-dashed">
                               <Button 
                                 variant="outline" 
@@ -467,6 +586,13 @@ export function IncidentReportingWorkflow() {
                                 variant="outline" 
                                 size="sm"
                                 onClick={() => {
+                                  const locationsHtml = incidentData.locations.filter(l => l).length > 0
+                                    ? incidentData.locations.filter(l => l).map((loc, i) => `<li>${loc}</li>`).join('')
+                                    : '<li>Not specified</li>';
+                                  const individualsHtml = incidentData.individuals.filter(i => i).length > 0
+                                    ? incidentData.individuals.filter(i => i).map((ind, i) => `<li>${ind}</li>`).join('')
+                                    : '<li>Not specified</li>';
+                                    
                                   const printContent = `
                                     <html>
                                     <head>
@@ -478,7 +604,9 @@ export function IncidentReportingWorkflow() {
                                         .field { margin-bottom: 15px; }
                                         .field label { font-weight: bold; display: block; margin-bottom: 5px; color: #333; }
                                         .field-value { padding: 10px; background: #fafafa; border: 1px solid #ddd; border-radius: 4px; min-height: 20px; }
+                                        .field-value ul { margin: 0; padding-left: 20px; }
                                         .timeframe { background: #fff3cd; padding: 10px; border-radius: 4px; border-left: 4px solid #ffc107; margin-bottom: 20px; }
+                                        .alert { background: #f8d7da; padding: 10px; border-radius: 4px; border-left: 4px solid #dc3545; margin-bottom: 20px; }
                                         .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 12px; color: #666; }
                                         @media print { body { padding: 20px; } }
                                       </style>
@@ -490,9 +618,12 @@ export function IncidentReportingWorkflow() {
                                         Generated: ${new Date().toLocaleString()}
                                       </div>
                                       ${selectedMUI ? `
-                                        <div class="timeframe">
+                                        <div class="${selectedMUI.severity === 'critical' ? 'alert' : 'timeframe'}">
                                           <strong>Category:</strong> ${selectedMUI.label}<br/>
-                                          <strong>Required Reporting Timeframe:</strong> ${selectedMUI.reportTime}
+                                          <strong>Required Reporting Timeframe:</strong> ${selectedMUI.reportTime}<br/>
+                                          <small>${selectedMUI.reportTime === 'Immediately' 
+                                            ? 'Critical incidents require immediate verbal notification followed by written report within 24 hours.'
+                                            : 'Standard incidents must be reported within 3 calendar days of discovery.'}</small>
                                         </div>
                                       ` : ''}
                                       <div class="field">
@@ -504,12 +635,12 @@ export function IncidentReportingWorkflow() {
                                         <div class="field-value">${incidentData.time || 'Not specified'}</div>
                                       </div>
                                       <div class="field">
-                                        <label>Location</label>
-                                        <div class="field-value">${incidentData.location || 'Not specified'}</div>
+                                        <label>Location(s)</label>
+                                        <div class="field-value"><ul>${locationsHtml}</ul></div>
                                       </div>
                                       <div class="field">
-                                        <label>Individual's Name</label>
-                                        <div class="field-value">${incidentData.individualName || 'Not specified'}</div>
+                                        <label>Individual(s) Involved</label>
+                                        <div class="field-value"><ul>${individualsHtml}</ul></div>
                                       </div>
                                       <div class="field">
                                         <label>Description of Incident</label>
@@ -533,6 +664,24 @@ export function IncidentReportingWorkflow() {
                               >
                                 <Printer className="h-4 w-4 mr-1" />
                                 Print Report
+                              </Button>
+                              <Button 
+                                size="sm"
+                                onClick={() => {
+                                  setShowReportComplete(true);
+                                  localStorage.setItem("county_board_report_completed", JSON.stringify({
+                                    ...incidentData,
+                                    category: selectedCategory,
+                                    categoryLabel: selectedMUI?.label,
+                                    reportTime: selectedMUI?.reportTime,
+                                    completedAt: new Date().toISOString()
+                                  }));
+                                  toast.success("County Board report marked as complete!");
+                                }}
+                                className="bg-primary hover:bg-primary/90"
+                              >
+                                <Send className="h-4 w-4 mr-1" />
+                                Complete Report
                               </Button>
                             </div>
                           </div>
