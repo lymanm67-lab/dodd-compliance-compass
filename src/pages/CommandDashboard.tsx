@@ -727,8 +727,8 @@ export default function CommandDashboard() {
               SECTION 7: BILLING TOOLS - Advanced Features (Collapsible)
           ═══════════════════════════════════════════════════════════════════ */}
           <Collapsible className="mb-6">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg font-semibold text-foreground">Billing & Claims Tools</h2>
+            <div className="flex items-center justify-between mb-3 gap-2">
+              <h2 className="text-lg font-semibold text-foreground whitespace-nowrap">Billing & Claims</h2>
               <CollapsibleTrigger asChild>
                 <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
                   <ChevronDown className="h-4 w-4" />

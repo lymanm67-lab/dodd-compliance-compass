@@ -147,9 +147,9 @@ export function SubscriptionStatusCard() {
   return (
     <Card className={cn("border-2", config.borderColor, config.bgColor)}>
       <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-lg flex items-center gap-2">
-            <TierIcon className={cn("h-5 w-5", config.color)} />
+        <div className="flex items-center justify-between gap-2">
+          <CardTitle className="text-lg flex items-center gap-2 whitespace-nowrap">
+            <TierIcon className={cn("h-5 w-5 flex-shrink-0", config.color)} />
             Your Plan
           </CardTitle>
           {subscribed && (
@@ -167,11 +167,13 @@ export function SubscriptionStatusCard() {
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Current Plan Badge */}
-        <div className="flex items-center gap-3">
-          <Badge className={cn("text-base px-3 py-1", config.bgColor, config.color, "border", config.borderColor)}>
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <Badge className={cn("text-sm sm:text-base px-2 sm:px-3 py-1 whitespace-nowrap", config.bgColor, config.color, "border", config.borderColor)}>
             {config.label}
-            {isTrial && " (Trial)"}
-            {isConsultingClient && " (Consulting)"}
+            {isTrial && <span className="hidden sm:inline"> (Trial)</span>}
+            {isTrial && <span className="sm:hidden"> Trial</span>}
+            {isConsultingClient && <span className="hidden sm:inline"> (Consulting)</span>}
+            {isConsultingClient && <span className="sm:hidden"> Consult</span>}
           </Badge>
           {subscribed && (
             <span className="text-sm text-muted-foreground flex items-center gap-1">
