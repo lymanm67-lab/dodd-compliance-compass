@@ -23,6 +23,16 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.4.6",
+    date: "2026-01-31",
+    time: "4:45 PM",
+    changes: [
+      { type: "feature", description: "Points and achievement badges now sync to database" },
+      { type: "feature", description: "Added user_points, user_achievements, and reward_redemptions tables" },
+      { type: "improvement", description: "All gamification data persists across devices and logins" },
+    ]
+  },
+  {
     version: "1.4.5",
     date: "2026-01-31",
     time: "4:30 PM",
