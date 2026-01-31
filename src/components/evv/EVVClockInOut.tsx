@@ -4,15 +4,24 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Clock, MapPin, Play, Square, CheckCircle2, AlertCircle } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { Clock, MapPin, Play, Square, CheckCircle2, AlertCircle, Phone, Home, Fingerprint } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+
+type VerificationMethod = "gps" | "manual_address" | "telephony" | "fvv";
 
 interface Client {
   id: string;
   first_name: string;
   last_name: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  zip_code?: string;
 }
 
 export function EVVClockInOut() {
@@ -25,18 +34,42 @@ export function EVVClockInOut() {
   const [currentVisit, setCurrentVisit] = useState<any>(null);
   const [location, setLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [verificationMethod, setVerificationMethod] = useState<VerificationMethod>("gps");
+  const [gpsAvailable, setGpsAvailable] = useState(true);
+  const [manualAddress, setManualAddress] = useState("");
+  const [telephonyCode, setTelephonyCode] = useState("");
 
   useEffect(() => {
     if (user) {
       fetchClients();
       checkActiveVisit();
+      checkGPSAvailability();
     }
   }, [user]);
+
+  const checkGPSAvailability = () => {
+    if (!navigator.geolocation) {
+      setGpsAvailable(false);
+      setVerificationMethod("manual_address");
+      return;
+    }
+    
+    navigator.geolocation.getCurrentPosition(
+      () => setGpsAvailable(true),
+      (error) => {
+        if (error.code === error.PERMISSION_DENIED || error.code === error.POSITION_UNAVAILABLE) {
+          setGpsAvailable(false);
+          setVerificationMethod("manual_address");
+        }
+      },
+      { timeout: 5000 }
+    );
+  };
 
   const fetchClients = async () => {
     const { data, error } = await supabase
       .from("evv_clients")
-      .select("id, first_name, last_name")
+      .select("id, first_name, last_name, address, city, state, zip_code")
       .eq("user_id", user?.id)
       .eq("status", "active");
     
@@ -59,10 +92,10 @@ export function EVVClockInOut() {
     }
   };
 
-  const getCurrentLocation = (): Promise<{ lat: number; lng: number }> => {
-    return new Promise((resolve, reject) => {
-      if (!navigator.geolocation) {
-        reject(new Error("Geolocation not supported"));
+  const getCurrentLocation = (): Promise<{ lat: number; lng: number } | null> => {
+    return new Promise((resolve) => {
+      if (!navigator.geolocation || verificationMethod !== "gps") {
+        resolve(null);
         return;
       }
       navigator.geolocation.getCurrentPosition(
@@ -72,10 +105,51 @@ export function EVVClockInOut() {
             lng: position.coords.longitude
           });
         },
-        (error) => reject(error),
+        () => resolve(null),
         { enableHighAccuracy: true, timeout: 10000 }
       );
     });
+  };
+
+  const getVerificationData = async () => {
+    switch (verificationMethod) {
+      case "gps":
+        const loc = await getCurrentLocation();
+        if (!loc) {
+          toast.error("GPS unavailable. Please select an alternative verification method.");
+          return null;
+        }
+        return {
+          clock_in_latitude: loc.lat,
+          clock_in_longitude: loc.lng,
+          clock_in_method: "gps"
+        };
+      case "manual_address":
+        if (!manualAddress.trim()) {
+          toast.error("Please enter the service address");
+          return null;
+        }
+        return {
+          clock_in_method: "manual_address",
+          visit_notes: `Manual Address Verification: ${manualAddress}`
+        };
+      case "telephony":
+        if (!telephonyCode.trim()) {
+          toast.error("Please enter the telephony verification code");
+          return null;
+        }
+        return {
+          clock_in_method: "telephony",
+          visit_notes: `Telephony Code: ${telephonyCode}`
+        };
+      case "fvv":
+        return {
+          clock_in_method: "fvv",
+          visit_notes: "Fixed Visit Verification device used"
+        };
+      default:
+        return null;
+    }
   };
 
   const handleClockIn = async () => {
@@ -86,8 +160,11 @@ export function EVVClockInOut() {
 
     setIsLoading(true);
     try {
-      const loc = await getCurrentLocation();
-      setLocation(loc);
+      const verificationData = await getVerificationData();
+      if (!verificationData) {
+        setIsLoading(false);
+        return;
+      }
 
       const { data, error } = await supabase
         .from("evv_visits")
@@ -96,10 +173,8 @@ export function EVVClockInOut() {
           client_id: selectedClient,
           service_type: serviceType,
           actual_clock_in: new Date().toISOString(),
-          clock_in_latitude: loc.lat,
-          clock_in_longitude: loc.lng,
-          clock_in_method: "gps",
-          status: "in_progress"
+          status: "in_progress",
+          ...verificationData
         })
         .select()
         .single();
@@ -108,7 +183,7 @@ export function EVVClockInOut() {
 
       setCurrentVisit(data);
       setIsClockedIn(true);
-      toast.success("Successfully clocked in with GPS verification");
+      toast.success(`Successfully clocked in with ${verificationMethod.replace("_", " ")} verification`);
     } catch (error: any) {
       toast.error(error.message || "Failed to clock in");
     } finally {
@@ -121,19 +196,24 @@ export function EVVClockInOut() {
 
     setIsLoading(true);
     try {
-      const loc = await getCurrentLocation();
+      const loc = verificationMethod === "gps" ? await getCurrentLocation() : null;
+
+      const clockOutData: any = {
+        actual_clock_out: new Date().toISOString(),
+        clock_out_method: verificationMethod,
+        visit_notes: notes,
+        status: "completed",
+        verification_status: "verified"
+      };
+
+      if (loc) {
+        clockOutData.clock_out_latitude = loc.lat;
+        clockOutData.clock_out_longitude = loc.lng;
+      }
 
       const { error } = await supabase
         .from("evv_visits")
-        .update({
-          actual_clock_out: new Date().toISOString(),
-          clock_out_latitude: loc.lat,
-          clock_out_longitude: loc.lng,
-          clock_out_method: "gps",
-          visit_notes: notes,
-          status: "completed",
-          verification_status: "verified"
-        })
+        .update(clockOutData)
         .eq("id", currentVisit.id);
 
       if (error) throw error;
@@ -143,7 +223,9 @@ export function EVVClockInOut() {
       setNotes("");
       setSelectedClient("");
       setServiceType("");
-      toast.success("Successfully clocked out with GPS verification");
+      setManualAddress("");
+      setTelephonyCode("");
+      toast.success(`Successfully clocked out with ${verificationMethod.replace("_", " ")} verification`);
     } catch (error: any) {
       toast.error(error.message || "Failed to clock out");
     } finally {
@@ -161,6 +243,8 @@ export function EVVClockInOut() {
     "Remote Support",
     "Community Integration"
   ];
+
+  const selectedClientData = clients.find(c => c.id === selectedClient);
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
@@ -182,7 +266,13 @@ export function EVVClockInOut() {
             <>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Client</label>
-                <Select value={selectedClient} onValueChange={setSelectedClient}>
+                <Select value={selectedClient} onValueChange={(value) => {
+                  setSelectedClient(value);
+                  const client = clients.find(c => c.id === value);
+                  if (client?.address) {
+                    setManualAddress(`${client.address}, ${client.city || ""}, ${client.state || ""} ${client.zip_code || ""}`.trim());
+                  }
+                }}>
                   <SelectTrigger>
                     <SelectValue placeholder="Select client" />
                   </SelectTrigger>
@@ -212,6 +302,87 @@ export function EVVClockInOut() {
                 </Select>
               </div>
 
+              {/* Verification Method Selection */}
+              <div className="space-y-3">
+                <label className="text-sm font-medium">Verification Method</label>
+                {!gpsAvailable && (
+                  <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-sm">
+                    <AlertCircle className="h-4 w-4 inline mr-2 text-amber-500" />
+                    GPS unavailable. Please use an alternative method.
+                  </div>
+                )}
+                <RadioGroup value={verificationMethod} onValueChange={(v) => setVerificationMethod(v as VerificationMethod)}>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="gps" id="gps" disabled={!gpsAvailable} />
+                    <Label htmlFor="gps" className={`flex items-center gap-2 ${!gpsAvailable ? "text-muted-foreground" : ""}`}>
+                      <MapPin className="h-4 w-4" />
+                      GPS Location {!gpsAvailable && "(Unavailable)"}
+                    </Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="manual_address" id="manual" />
+                    <Label htmlFor="manual" className="flex items-center gap-2">
+                      <Home className="h-4 w-4" />
+                      Manual Address Entry
+                    </Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="telephony" id="telephony" />
+                    <Label htmlFor="telephony" className="flex items-center gap-2">
+                      <Phone className="h-4 w-4" />
+                      Telephony (Phone Verification)
+                    </Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="fvv" id="fvv" />
+                    <Label htmlFor="fvv" className="flex items-center gap-2">
+                      <Fingerprint className="h-4 w-4" />
+                      Fixed Visit Verification Device
+                    </Label>
+                  </div>
+                </RadioGroup>
+              </div>
+
+              {/* Alternative Method Inputs */}
+              {verificationMethod === "manual_address" && (
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Service Location Address</label>
+                  <Input
+                    value={manualAddress}
+                    onChange={(e) => setManualAddress(e.target.value)}
+                    placeholder="Enter the address where service is being provided"
+                  />
+                  {selectedClientData?.address && (
+                    <p className="text-xs text-muted-foreground">
+                      Client's registered address: {selectedClientData.address}, {selectedClientData.city}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {verificationMethod === "telephony" && (
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Telephony Verification Code</label>
+                  <Input
+                    value={telephonyCode}
+                    onChange={(e) => setTelephonyCode(e.target.value)}
+                    placeholder="Enter code from IVR system"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Call 1-800-XXX-XXXX and enter client ID to receive verification code
+                  </p>
+                </div>
+              )}
+
+              {verificationMethod === "fvv" && (
+                <div className="p-3 rounded-lg bg-muted text-sm">
+                  <p>Using Fixed Visit Verification device at client's home.</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Ensure the FVV device displays a green confirmation light.
+                  </p>
+                </div>
+              )}
+
               <Button 
                 onClick={handleClockIn} 
                 disabled={isLoading || !selectedClient || !serviceType}
@@ -219,7 +390,7 @@ export function EVVClockInOut() {
                 size="lg"
               >
                 <Play className="h-4 w-4 mr-2" />
-                {isLoading ? "Getting Location..." : "Clock In with GPS"}
+                {isLoading ? "Verifying..." : `Clock In with ${verificationMethod === "gps" ? "GPS" : verificationMethod === "manual_address" ? "Address" : verificationMethod === "telephony" ? "Phone" : "FVV"}`}
               </Button>
             </>
           ) : (
@@ -235,6 +406,9 @@ export function EVVClockInOut() {
                 <p className="text-sm text-muted-foreground">
                   Started: {new Date(currentVisit?.actual_clock_in).toLocaleTimeString()}
                 </p>
+                <Badge variant="outline" className="mt-2">
+                  Method: {currentVisit?.clock_in_method?.replace("_", " ")}
+                </Badge>
               </div>
 
               <div className="space-y-2">
@@ -255,7 +429,7 @@ export function EVVClockInOut() {
                 size="lg"
               >
                 <Square className="h-4 w-4 mr-2" />
-                {isLoading ? "Getting Location..." : "Clock Out with GPS"}
+                {isLoading ? "Verifying..." : "Clock Out"}
               </Button>
             </>
           )}
@@ -266,10 +440,10 @@ export function EVVClockInOut() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MapPin className="h-5 w-5" />
-            GPS Verification
+            EVV Verification Methods
           </CardTitle>
           <CardDescription>
-            Location is captured automatically for EVV compliance
+            Multiple verification options for Ohio EVV compliance
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -277,25 +451,33 @@ export function EVVClockInOut() {
             <div className="p-4 rounded-lg bg-muted">
               <h4 className="font-medium mb-2">Ohio EVV Requirements</h4>
               <ul className="text-sm text-muted-foreground space-y-1">
-                <li>• GPS coordinates captured at clock-in and clock-out</li>
-                <li>• Service type and duration tracked</li>
-                <li>• Automatic verification against client address</li>
+                <li>• GPS coordinates (preferred method)</li>
+                <li>• Manual address entry (when GPS unavailable)</li>
+                <li>• Telephony/IVR verification</li>
+                <li>• Fixed Visit Verification devices</li>
                 <li>• Compliant with 21st Century Cures Act</li>
               </ul>
             </div>
 
             {isClockedIn && currentVisit && (
               <div className="p-4 rounded-lg border">
-                <h4 className="font-medium mb-2">Clock-In Location</h4>
-                <p className="text-sm text-muted-foreground">
-                  Lat: {currentVisit.clock_in_latitude?.toFixed(6)}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Lng: {currentVisit.clock_in_longitude?.toFixed(6)}
-                </p>
+                <h4 className="font-medium mb-2">Current Visit Verification</h4>
+                <Badge variant="outline" className="mb-2">
+                  {currentVisit.clock_in_method?.replace("_", " ").toUpperCase()}
+                </Badge>
+                {currentVisit.clock_in_latitude && (
+                  <>
+                    <p className="text-sm text-muted-foreground">
+                      Lat: {currentVisit.clock_in_latitude?.toFixed(6)}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      Lng: {currentVisit.clock_in_longitude?.toFixed(6)}
+                    </p>
+                  </>
+                )}
                 <Badge variant="outline" className="mt-2">
                   <CheckCircle2 className="h-3 w-3 mr-1" />
-                  GPS Verified
+                  Verified
                 </Badge>
               </div>
             )}
