@@ -411,7 +411,7 @@ export default function AuthPage() {
               
               {/* App Name */}
               <motion.div variants={itemVariants} className="mb-3 sm:mb-4">
-                <h2 className="text-sm sm:text-lg md:text-xl font-semibold text-accent tracking-wide">
+                <h2 className="text-xs sm:text-base md:text-lg lg:text-xl font-semibold text-accent tracking-wide">
                   FDC Compliance Compass™
                 </h2>
               </motion.div>
@@ -419,7 +419,7 @@ export default function AuthPage() {
               {/* Main Headline - A/B tested with UTM override for paid traffic */}
               <motion.h1 
                 variants={itemVariants}
-                className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-foreground mb-4 sm:mb-6 leading-tight"
+                className="text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-primary-foreground mb-4 sm:mb-6 leading-tight"
               >
                 {(() => {
                   // For paid traffic, use urgency variant regardless of A/B test
@@ -445,7 +445,7 @@ export default function AuthPage() {
               {/* Tagline - A/B tested with UTM override for paid traffic */}
               <motion.p 
                 variants={itemVariants}
-                className="text-sm sm:text-lg md:text-xl text-primary-foreground/80 mb-6 sm:mb-10 max-w-2xl mx-auto leading-relaxed px-2 sm:px-0"
+                className="text-xs sm:text-base md:text-lg lg:text-xl text-primary-foreground/80 mb-6 sm:mb-10 max-w-2xl mx-auto leading-relaxed px-2 sm:px-0"
               >
                 {isPaidTraffic 
                   ? "Get instant compliance insights in 5 minutes. See where your Ohio DODD agency stands — free, no signup required."
