@@ -1,0 +1,308 @@
+import { Link, useLocation } from "react-router-dom";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { navCategories, getTierBadgeColor, getTierLabel, type FeatureTier } from "@/config/navigation";
+import { 
+  Menu,
+  ChevronDown,
+  CheckCircle2,
+  Lock,
+  Crown,
+  Sparkles,
+  User,
+  LogOut,
+  FlaskConical,
+  X
+} from "lucide-react";
+import fdcLogo from "@/assets/fdc-app-logo.png";
+import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
+import { useSubscription, SubscriptionTier } from "@/hooks/useSubscription";
+import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
+import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  DropdownMenuPortal,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetClose,
+} from "@/components/ui/sheet";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { useState } from "react";
+
+function hasAccessToTier(userTier: SubscriptionTier, requiredTier?: FeatureTier): boolean {
+  if (!requiredTier) return true;
+  const tierOrder: string[] = ["free", "starter", "growth", "professional", "agency", "enterprise"];
+  return tierOrder.indexOf(userTier) >= tierOrder.indexOf(requiredTier);
+}
+
+export function AppHeader() {
+  const location = useLocation();
+  const { user, signOut } = useAuth();
+  const { isDemoMode, toggleDemoMode } = useDemo();
+  const { tier } = useSubscription();
+  const { showUpgradePrompt } = useUpgradePrompt();
+  const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
+  const [isOpen, setIsOpen] = useState(false);
+  const [openGroups, setOpenGroups] = useState<string[]>([]);
+
+  const handleLockedFeatureClick = (e: React.MouseEvent, featureName: string, requiredTier: FeatureTier) => {
+    e.preventDefault();
+    e.stopPropagation();
+    showUpgradePrompt(featureName, requiredTier);
+  };
+
+  const toggleGroup = (label: string) => {
+    setOpenGroups(prev => 
+      prev.includes(label) 
+        ? prev.filter(g => g !== label)
+        : [...prev, label]
+    );
+  };
+
+  const closeSheet = () => setIsOpen(false);
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="flex h-14 items-center px-4 gap-4">
+        {/* Hamburger Menu */}
+        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="shrink-0">
+              <Menu className="h-5 w-5" />
+              <span className="sr-only">Toggle menu</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-[300px] sm:w-[350px] p-0 overflow-y-auto">
+            <SheetHeader className="p-4 border-b border-border">
+              <SheetTitle className="flex items-center gap-2">
+                <img src={fdcLogo} alt="FDC" className="h-8 w-8 object-contain" />
+                <span className="font-display font-bold">FDC Compass</span>
+              </SheetTitle>
+            </SheetHeader>
+            
+            <nav className="flex flex-col p-2">
+              {navCategories.map((category) => {
+                // Direct links (Dashboard, Get Started)
+                if (category.href) {
+                  const isActive = location.pathname === category.href;
+                  const isGetStarted = category.label === "Get Started";
+                  const showCompleted = isGetStarted && isGetStartedCompleted;
+
+                  return (
+                    <SheetClose asChild key={category.label}>
+                      <Link
+                        to={category.href}
+                        className={cn(
+                          "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
+                          isActive ? "bg-accent text-accent-foreground" : "hover:bg-accent/50",
+                          showCompleted && "text-traffic-green"
+                        )}
+                      >
+                        {showCompleted ? (
+                          <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                        ) : (
+                          <category.icon className="h-4 w-4" />
+                        )}
+                        <span className="flex-1">{category.label}</span>
+                        {showCompleted && (
+                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
+                            Done
+                          </Badge>
+                        )}
+                      </Link>
+                    </SheetClose>
+                  );
+                }
+
+                // Collapsible groups
+                const isGroupOpen = openGroups.includes(category.label);
+
+                return (
+                  <Collapsible key={category.label} open={isGroupOpen} onOpenChange={() => toggleGroup(category.label)}>
+                    <CollapsibleTrigger className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors">
+                      <category.icon className="h-4 w-4" />
+                      <span className="flex-1 text-left">{category.label}</span>
+                      <ChevronDown className={cn("h-4 w-4 transition-transform", isGroupOpen && "rotate-180")} />
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="pl-4">
+                      {category.items?.map((item) => {
+                        const hasAccess = hasAccessToTier(tier, item.tier);
+                        const isItemActive = location.pathname === item.href;
+
+                        if (!hasAccess && item.tier) {
+                          return (
+                            <button
+                              key={item.href}
+                              onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
+                              className="flex w-full items-center gap-3 px-3 py-2 rounded-md text-sm opacity-70 hover:bg-accent/30 transition-colors"
+                            >
+                              <item.icon className="h-4 w-4" />
+                              <span className="flex-1 text-left">{item.label}</span>
+                              <Lock className={cn("h-3 w-3", getTierBadgeColor(item.tier))} />
+                            </button>
+                          );
+                        }
+
+                        return (
+                          <SheetClose asChild key={item.href}>
+                            <Link
+                              to={item.href}
+                              className={cn(
+                                "flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors",
+                                isItemActive ? "bg-accent text-accent-foreground" : "hover:bg-accent/50"
+                              )}
+                            >
+                              <item.icon className="h-4 w-4" />
+                              <span className="flex-1">{item.label}</span>
+                              {item.tier && hasAccess && (
+                                <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0 h-4", getTierBadgeColor(item.tier))}>
+                                  {getTierLabel(item.tier)}
+                                </Badge>
+                              )}
+                              {!item.tier && (
+                                <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
+                                  Free
+                                </Badge>
+                              )}
+                            </Link>
+                          </SheetClose>
+                        );
+                      })}
+                    </CollapsibleContent>
+                  </Collapsible>
+                );
+              })}
+
+              {/* Footer actions */}
+              <div className="mt-4 pt-4 border-t border-border space-y-1">
+                {/* Demo Mode Toggle */}
+                <button
+                  onClick={toggleDemoMode}
+                  className={cn(
+                    "flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
+                    isDemoMode ? "bg-emerald-600/20 text-emerald-400" : "hover:bg-accent/50"
+                  )}
+                >
+                  <FlaskConical className="h-4 w-4" />
+                  <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
+                </button>
+
+                {/* Theme Toggle */}
+                <div className="flex items-center justify-between px-3 py-2">
+                  <span className="text-sm text-muted-foreground">Theme</span>
+                  <ThemeToggle />
+                </div>
+
+                {user ? (
+                  <>
+                    {/* Current Tier */}
+                    <div className="flex items-center gap-3 px-3 py-2.5 text-sm">
+                      {tier === "enterprise" ? <Crown className="h-4 w-4 text-accent" /> : <Sparkles className="h-4 w-4" />}
+                      <span className="capitalize">{tier} Plan</span>
+                    </div>
+
+                    {/* Upgrade Button */}
+                    {tier !== "enterprise" && (
+                      <SheetClose asChild>
+                        <Link
+                          to="/pricing"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium bg-accent/20 hover:bg-accent/30 transition-colors"
+                        >
+                          <Sparkles className="h-4 w-4 text-accent" />
+                          <span>Upgrade to Agency</span>
+                        </Link>
+                      </SheetClose>
+                    )}
+
+                    {/* Profile */}
+                    <SheetClose asChild>
+                      <Link
+                        to="/profile"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm hover:bg-accent/50 transition-colors"
+                      >
+                        <User className="h-4 w-4" />
+                        <span>Profile</span>
+                      </Link>
+                    </SheetClose>
+
+                    {/* Logout */}
+                    <button
+                      onClick={() => signOut()}
+                      className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm hover:bg-accent/50 transition-colors"
+                    >
+                      <LogOut className="h-4 w-4" />
+                      <span>Logout</span>
+                    </button>
+                  </>
+                ) : (
+                  <SheetClose asChild>
+                    <Link
+                      to="/"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium bg-accent text-accent-foreground hover:bg-accent/90 transition-colors"
+                    >
+                      <Sparkles className="h-4 w-4" />
+                      <span>Sign Up Free</span>
+                    </Link>
+                  </SheetClose>
+                )}
+              </div>
+            </nav>
+          </SheetContent>
+        </Sheet>
+
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-2">
+          <img src={fdcLogo} alt="FDC" className="h-7 w-7 object-contain" />
+          <span className="font-display font-bold text-foreground hidden sm:inline">
+            FDC Compass
+          </span>
+        </Link>
+
+        {/* Spacer */}
+        <div className="flex-1" />
+
+        {/* Right side actions */}
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          {user && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <User className="h-5 w-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild>
+                  <Link to="/profile">Profile</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => signOut()}>
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
