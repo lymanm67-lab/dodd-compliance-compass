@@ -24,8 +24,10 @@ export function AppLayout({ children }: AppLayoutProps) {
             <AppHeader />
           </div>
           
-          {/* Date and Time Display */}
-          <DateTimeDisplay />
+          {/* Date and Time Display - only on desktop (sidebar layout) */}
+          <div className="hidden md:block">
+            <DateTimeDisplay />
+          </div>
           
           <main className="flex-1">
             {children}
