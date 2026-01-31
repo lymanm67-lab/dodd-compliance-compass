@@ -358,7 +358,7 @@ export default function HRHubPage() {
                     <h5 className={cn("text-xs font-semibold", colors[idx])}>{guide.title}</h5>
                     <ol className="space-y-1">
                       {guide.items.map((item, itemIdx) => (
-                        <li key={itemIdx} className="text-xs text-muted-foreground flex items-start gap-1.5">
+                        <li key={itemIdx} className="text-xs text-white flex items-start gap-1.5">
                           <span className={cn("font-medium shrink-0", colors[idx])}>{itemIdx + 1}.</span>
                           {item}
                         </li>
