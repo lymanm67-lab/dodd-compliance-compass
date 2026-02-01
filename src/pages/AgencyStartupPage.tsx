@@ -548,20 +548,6 @@ export default function AgencyStartupPage() {
           </AlertDescription>
         </Alert>
 
-        {/* Gamification */}
-        {user && (
-          <LifecycleGamification
-            totalCompleted={totalCompletedSteps}
-            totalItems={totalSteps}
-            cycleProgress={cycleProgress}
-            onMilestoneReached={(milestone, points) => {
-              toast.success(`🎉 New milestone: ${milestone}!`, {
-                description: `You've earned ${points} points!`
-              });
-            }}
-          />
-        )}
-
         {/* Preview Banner */}
         {isPreviewMode && (
           <Card className="border-primary/50 bg-primary/5">
@@ -582,10 +568,7 @@ export default function AgencyStartupPage() {
           </Card>
         )}
 
-        {/* Agency Funding Scenarios */}
-        <AgencyFundingScenarios />
-
-        {/* Quick Tools Section */}
+        {/* 1. PLAN: Quick Tools for Decision Making */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -667,9 +650,23 @@ export default function AgencyStartupPage() {
           </CardContent>
         </Card>
 
-        {/* Client Acquisition Section */}
-        <ClientAcquisitionSection mode="starting" />
+        {/* 2. FUND: Understanding Capital Requirements */}
+        <AgencyFundingScenarios />
 
+        {/* 3. FUND: Financing & Application Tools */}
+        <CollapsiblePageSection
+          title="Startup Tools"
+          description="Financing options and county board application tracking"
+          icon={<Calculator className="w-5 h-5 text-primary" />}
+          defaultOpen={true}
+        >
+          <div className="px-4 md:px-8 grid md:grid-cols-2 gap-6">
+            <LoanProviderIntegration />
+            <CountyBoardTracker />
+          </div>
+        </CollapsiblePageSection>
+
+        {/* 4. EXECUTE: Step-by-Step Modules */}
         <CollapsiblePageSection
           title="Startup Modules"
           description="Step-by-step guides for launching your Ohio DD agency"
@@ -902,30 +899,43 @@ export default function AgencyStartupPage() {
           </div>
         </CollapsiblePageSection>
 
-        {/* Startup Tools Section */}
-        <CollapsiblePageSection
-          title="Startup Tools"
-          description="Financing options and county board application tracking"
-          icon={<Calculator className="w-5 h-5" />}
-          defaultOpen={true}
-        >
-          <div className="px-4 md:px-8 grid md:grid-cols-2 gap-6">
-            <LoanProviderIntegration />
-            <CountyBoardTracker />
-          </div>
-        </CollapsiblePageSection>
+        {/* 5. GROW: Client Acquisition */}
+        <ClientAcquisitionSection mode="starting" />
 
-        {/* Professional Networking & Memberships */}
+        {/* 6. GROW: Professional Networking & Memberships */}
         <CollapsiblePageSection
           title="Professional Networking & Memberships"
           description="Build relationships with key organizations for agency success"
-          icon={<Handshake className="w-5 h-5" />}
+          icon={<Handshake className="w-5 h-5 text-primary" />}
           defaultOpen={false}
         >
           <div className="px-4 md:px-8">
             <NetworkingResources />
           </div>
         </CollapsiblePageSection>
+
+        {/* 7. TRACK: Gamification & Progress */}
+        {user && (
+          <CollapsiblePageSection
+            title="Your Progress & Achievements"
+            description="Track your startup journey milestones and earn rewards"
+            icon={<Sparkles className="w-5 h-5 text-primary" />}
+            defaultOpen={true}
+          >
+            <div className="px-4 md:px-8">
+              <LifecycleGamification
+                totalCompleted={totalCompletedSteps}
+                totalItems={totalSteps}
+                cycleProgress={cycleProgress}
+                onMilestoneReached={(milestone, points) => {
+                  toast.success(`🎉 New milestone: ${milestone}!`, {
+                    description: `You've earned ${points} points!`
+                  });
+                }}
+              />
+            </div>
+          </CollapsiblePageSection>
+        )}
       </div>
     </Layout>
   );
