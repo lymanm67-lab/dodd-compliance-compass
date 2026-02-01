@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Play, Trash2, Loader2, Database, Sparkles } from "lucide-react";
+import { Play, Trash2, Loader2, Database, Sparkles, RotateCcw } from "lucide-react";
 import { useBillingDemoData } from "@/hooks/useBillingDemoData";
 
 export function BillingDemoBanner() {
@@ -41,7 +41,7 @@ export function BillingDemoBanner() {
             </div>
             <p className="text-sm text-muted-foreground">
               {isDemoActive 
-                ? "Viewing sample billing data with 10 claims, 4 MCO contracts, and 3 remittances" 
+                ? "Viewing sample data: 12 claims, 6 MCO contracts (including Aetna & AmeriHealth), 5 remittances" 
                 : "Load realistic sample billing data to explore all features"}
             </p>
           </div>
@@ -49,20 +49,36 @@ export function BillingDemoBanner() {
         
         <div className="flex gap-2">
           {isDemoActive ? (
-            <Button 
-              variant="outline" 
-              size="sm"
-              onClick={clearDemoData}
-              disabled={isLoading}
-              className="border-red-500/30 text-red-600 hover:bg-red-500/10"
-            >
-              {isLoading ? (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-              ) : (
-                <Trash2 className="h-4 w-4 mr-2" />
-              )}
-              Clear Demo Data
-            </Button>
+            <>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={loadDemoData}
+                disabled={isLoading}
+                className="border-primary/30 text-primary hover:bg-primary/10"
+              >
+                {isLoading ? (
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                ) : (
+                  <RotateCcw className="h-4 w-4 mr-2" />
+                )}
+                Reset Demo
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={clearDemoData}
+                disabled={isLoading}
+                className="border-red-500/30 text-red-600 hover:bg-red-500/10"
+              >
+                {isLoading ? (
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                ) : (
+                  <Trash2 className="h-4 w-4 mr-2" />
+                )}
+                Clear Demo
+              </Button>
+            </>
           ) : (
             <Button 
               variant="default" 
@@ -76,7 +92,7 @@ export function BillingDemoBanner() {
               ) : (
                 <Play className="h-4 w-4 mr-2" />
               )}
-              Load Demo Data
+              Load Demo
             </Button>
           )}
         </div>
@@ -87,19 +103,19 @@ export function BillingDemoBanner() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
             <div>
               <p className="text-muted-foreground">Claims</p>
-              <p className="font-semibold">10 sample claims</p>
+              <p className="font-semibold">12 sample claims</p>
             </div>
             <div>
               <p className="text-muted-foreground">MCO Contracts</p>
-              <p className="font-semibold">4 Ohio MCOs</p>
+              <p className="font-semibold">6 Ohio MCOs</p>
             </div>
             <div>
               <p className="text-muted-foreground">Remittances</p>
-              <p className="font-semibold">3 payments</p>
+              <p className="font-semibold">5 payments</p>
             </div>
             <div>
               <p className="text-muted-foreground">Total Value</p>
-              <p className="font-semibold">$1,672.50 billed</p>
+              <p className="font-semibold">$2,022.50 billed</p>
             </div>
           </div>
         </div>

@@ -25,6 +25,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { MCOClaimsTTSInstructions } from "./MCOClaimsTTSInstructions";
 
 interface DenialPattern {
   code: string;
@@ -257,6 +258,9 @@ Sincerely,
 
   return (
     <div className="space-y-6">
+      {/* TTS Instructions for 837P */}
+      <MCOClaimsTTSInstructions />
+
       {/* Summary Cards */}
       <div className="grid md:grid-cols-4 gap-4">
         <Card>
