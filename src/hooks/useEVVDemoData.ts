@@ -87,6 +87,7 @@ const DEMO_CLIENTS = [
 ];
 
 const DEMO_CAREGIVERS = [
+  // DD Waiver DSPs
   {
     first_name: "Emily",
     last_name: "Martinez",
@@ -120,26 +121,49 @@ const DEMO_CAREGIVERS = [
     certifications: ["CPR", "First Aid", "DODD DSP"],
     status: "active",
   },
+  // Home Health Care Staff
   {
-    first_name: "Carlos",
-    last_name: "Garcia",
+    first_name: "Rebecca",
+    last_name: "Chen",
     employee_id: "DEMO-EMP-004",
-    email: "carlos.garcia@demo.com",
+    email: "rebecca.chen@demo.com",
     phone: "(513) 555-1004",
     hire_date: "2020-06-20",
-    hourly_rate: 19.25,
-    certifications: ["CPR", "First Aid", "DODD DSP", "Medication Administration", "Behavior Support"],
+    hourly_rate: 35.00,
+    certifications: ["CPR", "First Aid", "RN License", "ACLS", "Wound Care"],
     status: "active",
   },
   {
-    first_name: "Amanda",
+    first_name: "Marcus",
     last_name: "Thompson",
     employee_id: "DEMO-EMP-005",
-    email: "amanda.thompson@demo.com",
+    email: "marcus.thompson@demo.com",
     phone: "(419) 555-1005",
-    hire_date: "2022-11-15",
-    hourly_rate: 17.00,
-    certifications: ["CPR", "First Aid", "DODD DSP"],
+    hire_date: "2021-09-15",
+    hourly_rate: 28.00,
+    certifications: ["CPR", "First Aid", "LPN License", "IV Therapy"],
+    status: "active",
+  },
+  {
+    first_name: "Angela",
+    last_name: "Rodriguez",
+    employee_id: "DEMO-EMP-006",
+    email: "angela.rodriguez@demo.com",
+    phone: "(330) 555-1006",
+    hire_date: "2022-04-10",
+    hourly_rate: 18.50,
+    certifications: ["CPR", "First Aid", "CNA", "Home Health Aide"],
+    status: "active",
+  },
+  {
+    first_name: "Kevin",
+    last_name: "Patel",
+    employee_id: "DEMO-EMP-007",
+    email: "kevin.patel@demo.com",
+    phone: "(614) 555-1007",
+    hire_date: "2023-02-20",
+    hourly_rate: 45.00,
+    certifications: ["CPR", "DPT License", "Physical Therapy"],
     status: "active",
   },
 ];
@@ -147,14 +171,30 @@ const DEMO_CAREGIVERS = [
 // Generate visits for the past week
 const generateDemoVisits = () => {
   const visits = [];
-  const serviceTypes = ["Day Habilitation", "Residential Habilitation", "Personal Care", "Supported Employment"];
+  // DD Waiver Services
+  const ddServiceTypes = [
+    "Homemaker/Personal Care", 
+    "Adult Day Services", 
+    "Residential Habilitation", 
+    "Supported Employment"
+  ];
+  // Home Health Services
+  const hhServiceTypes = [
+    "G0299 - Skilled Nursing (RN)",
+    "G0300 - Skilled Nursing (LPN)",
+    "T1019 - Personal Care Services",
+    "T1021 - Home Health Aide",
+    "97110 - Physical Therapy"
+  ];
+  const allServiceTypes = [...ddServiceTypes, ...hhServiceTypes];
   const statuses = ["completed", "completed", "completed", "in_progress", "scheduled"];
   const verificationStatuses = ["verified", "verified", "verified", "pending", "pending"];
   
   const today = new Date();
   
-  for (let i = 0; i < 15; i++) {
-    const daysAgo = Math.floor(i / 3);
+  // Generate 20 visits (mix of DD and Home Health)
+  for (let i = 0; i < 20; i++) {
+    const daysAgo = Math.floor(i / 4);
     const visitDate = new Date(today);
     visitDate.setDate(visitDate.getDate() - daysAgo);
     
@@ -162,8 +202,11 @@ const generateDemoVisits = () => {
     const scheduledStart = new Date(visitDate);
     scheduledStart.setHours(startHour, 0, 0, 0);
     
+    // Home health visits are typically shorter (1-2 hours)
+    const isHomeHealth = i >= 12;
+    const visitDuration = isHomeHealth ? 1 + (i % 2) : 4;
     const scheduledEnd = new Date(scheduledStart);
-    scheduledEnd.setHours(startHour + 4, 0, 0, 0);
+    scheduledEnd.setHours(startHour + visitDuration, 0, 0, 0);
     
     const status = statuses[i % statuses.length];
     const isCompleted = status === "completed";
@@ -174,8 +217,21 @@ const generateDemoVisits = () => {
     const actualClockIn = isCompleted ? new Date(scheduledStart.getTime() + clockInVariance * 60000) : null;
     const actualClockOut = isCompleted ? new Date(scheduledEnd.getTime() + clockOutVariance * 60000) : null;
     
+    // Select service type based on visit index
+    const serviceType = isHomeHealth 
+      ? hhServiceTypes[(i - 12) % hhServiceTypes.length]
+      : ddServiceTypes[i % ddServiceTypes.length];
+    
+    // Home health tasks vs DD tasks
+    const hhTasks = ["Vital signs check", "Wound care", "Medication management", "Patient education", "Documentation"];
+    const ddTasks = ["Personal hygiene assistance", "Meal preparation", "Community outing", "Documentation"];
+    const tasks = isHomeHealth ? hhTasks : ddTasks;
+    
+    // Assign appropriate caregiver (indices 0-2 DD, 3-6 Home Health)
+    const caregiverIndex = isHomeHealth ? 3 + ((i - 12) % 4) : i % 3;
+    
     visits.push({
-      service_type: serviceTypes[i % serviceTypes.length],
+      service_type: serviceType,
       scheduled_start: scheduledStart.toISOString(),
       scheduled_end: scheduledEnd.toISOString(),
       actual_clock_in: actualClockIn?.toISOString() || null,
@@ -189,10 +245,14 @@ const generateDemoVisits = () => {
       status,
       verification_status: verificationStatuses[i % verificationStatuses.length],
       billing_status: isCompleted ? "ready" : "pending",
-      tasks_completed: isCompleted ? ["Personal hygiene assistance", "Meal preparation", "Community outing", "Documentation"] : [],
-      visit_notes: isCompleted ? `Demo visit completed successfully. Individual was in good spirits and participated in all planned activities.` : null,
+      tasks_completed: isCompleted ? tasks.slice(0, 3 + (i % 2)) : [],
+      visit_notes: isCompleted 
+        ? isHomeHealth 
+          ? `Home health visit completed. Patient stable, vitals within normal limits. Plan of care followed.`
+          : `Demo visit completed successfully. Individual was in good spirits and participated in all planned activities.`
+        : null,
       client_index: i % DEMO_CLIENTS.length,
-      caregiver_index: i % DEMO_CAREGIVERS.length,
+      caregiver_index: caregiverIndex,
     });
   }
   
@@ -278,7 +338,7 @@ export function useEVVDemoData() {
       setIsDemoActive(true);
       toast({
         title: "Demo Data Loaded",
-        description: "Sample EVV data (5 clients, 5 caregivers, 15 visits) has been added.",
+        description: "Sample EVV data (5 clients, 7 staff incl. RN/LPN/PT, 20 visits with DD & Home Health services) has been added.",
       });
 
       window.location.reload();
