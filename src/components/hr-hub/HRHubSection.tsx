@@ -9,15 +9,18 @@ import {
   AlertCircle,
   BookOpen,
   ChevronRight,
+  ChevronDown,
   Lock,
   Sparkles,
-  FolderArchive
+  FolderArchive,
+  ExternalLink
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { HRTopicCard } from "./HRTopicCard";
 import { HR_HUB_TOPICS, HR_DEMO_SCENARIOS, HR_QUICK_REFERENCE } from "@/data/hrHubData";
 import { cn } from "@/lib/utils";
@@ -149,29 +152,40 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
                   {guide.items.map((item, itemIdx) => {
                     const isObject = typeof item === 'object';
                     const text = isObject ? item.text : item;
-                    const reference = isObject ? item.reference : undefined;
-                    const referenceUrl = isObject ? item.referenceUrl : undefined;
                     
                     return (
                       <li key={itemIdx} className="text-xs text-muted-foreground flex items-start gap-1.5">
                         <span className="text-primary font-medium shrink-0">{itemIdx + 1}.</span>
-                        <span>
-                          {text}
-                          {reference && referenceUrl && (
-                            <a 
-                              href={referenceUrl} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="ml-1 text-primary hover:underline text-[10px]"
-                            >
-                              ({reference})
-                            </a>
-                          )}
-                        </span>
+                        <span>{text}</span>
                       </li>
                     );
                   })}
                 </ol>
+                {guide.note && (
+                  <p className="text-[10px] text-muted-foreground/80 italic mt-2">{guide.note}</p>
+                )}
+                {guide.references && guide.references.length > 0 && (
+                  <Collapsible className="mt-2">
+                    <CollapsibleTrigger className="flex items-center gap-1 text-[10px] text-primary hover:underline group">
+                      <ChevronRight className="w-3 h-3 transition-transform group-data-[state=open]:rotate-90" />
+                      <span>References ({guide.references.length})</span>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="pt-1.5 pl-4 space-y-1">
+                      {guide.references.map((ref, refIdx) => (
+                        <a
+                          key={refIdx}
+                          href={ref.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-primary transition-colors"
+                        >
+                          <ExternalLink className="w-2.5 h-2.5 shrink-0" />
+                          <span>{ref.label}</span>
+                        </a>
+                      ))}
+                    </CollapsibleContent>
+                  </Collapsible>
+                )}
               </div>
             ))}
           </div>
