@@ -46,6 +46,8 @@ import { ValuationCalculator } from "@/components/succession/ValuationCalculator
 import { DueDiligenceSection } from "@/components/succession/DueDiligenceSection";
 import { ValuationFactorsDropdown } from "@/components/succession/ValuationFactorsDropdown";
 import { ExitModelsSection } from "@/components/succession/ExitModelsSection";
+import { BuyerMarketplace } from "@/components/succession/BuyerMarketplace";
+import { LegalDocumentTemplates } from "@/components/succession/LegalDocumentTemplates";
 import { CheckCircle, XCircle } from "lucide-react";
 
 // Section-level TTS audio scripts
@@ -859,6 +861,9 @@ export default function SuccessionPlanningPage() {
                 toggleItem={toggleItem}
               />
 
+              {/* Buyer Marketplace */}
+              <BuyerMarketplace />
+
               {/* Warning */}
               <Card className="border-yellow-500/30 bg-yellow-500/5">
                 <CardContent className="p-4">
@@ -1121,6 +1126,9 @@ export default function SuccessionPlanningPage() {
                 </CardContent>
               </Card>
               <SuccessionForms />
+              
+              {/* Legal Document Templates */}
+              <LegalDocumentTemplates />
             </TabsContent>
           </Tabs>
         </div>

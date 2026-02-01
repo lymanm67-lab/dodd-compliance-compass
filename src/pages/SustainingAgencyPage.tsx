@@ -39,6 +39,12 @@ import { AssessmentResultsReport } from "@/components/agency-lifecycle/Assessmen
 import { ComplianceReminderSetup } from "@/components/agency-lifecycle/ComplianceReminderSetup";
 import { PitstopMeetingAgenda } from "@/components/agency-lifecycle/PitstopMeetingAgenda";
 import { ClientAcquisitionSection } from "@/components/agency-lifecycle/ClientAcquisitionSection";
+import { StaffRetentionDashboard } from "@/components/agency-lifecycle/StaffRetentionDashboard";
+import { RevenueForecastingDashboard } from "@/components/agency-lifecycle/RevenueForecastingDashboard";
+import { MobileClockInPlaceholder } from "@/components/agency-lifecycle/MobileClockInPlaceholder";
+import { MCOClaimSubmissionPlaceholder } from "@/components/agency-lifecycle/MCOClaimSubmissionPlaceholder";
+import { FamilyPortalPlaceholder } from "@/components/agency-lifecycle/FamilyPortalPlaceholder";
+import { PayrollIntegrationPlaceholder } from "@/components/agency-lifecycle/PayrollIntegrationPlaceholder";
 
 import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
@@ -871,6 +877,27 @@ Remember: an honest self-assessment is your first line of defense against compli
               <FeatureGate feature="sustaining_audit_scenarios" showUpgradePrompt={true}>
                 <AuditScenarios isDemo={isDemo} />
               </FeatureGate>
+            </div>
+          </CollapsiblePageSection>
+
+          {/* Management Tools Section */}
+          <CollapsiblePageSection
+            title="Operations & Management Tools"
+            description="Advanced tools for staff, billing, and family engagement"
+            icon={<Users className="w-5 h-5" />}
+            defaultOpen={false}
+          >
+            <div className="px-4 md:px-8 space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <StaffRetentionDashboard />
+                <RevenueForecastingDashboard />
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <MobileClockInPlaceholder />
+                <MCOClaimSubmissionPlaceholder />
+                <FamilyPortalPlaceholder />
+                <PayrollIntegrationPlaceholder />
+              </div>
             </div>
           </CollapsiblePageSection>
 

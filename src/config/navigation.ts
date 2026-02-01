@@ -22,6 +22,8 @@ import {
   Compass,
   Heart,
   History,
+  DollarSign,
+  Smartphone,
   type LucideIcon,
 } from "lucide-react";
 
@@ -44,7 +46,7 @@ export interface NavCategory {
 }
 
 // Streamlined navigation - aggressive consolidation for clarity
-// Journey: Get Started → Learn → Prepare → Track → Manage
+// Journey: Dashboard → Get Started → Learn → Lifecycle → Operations → Help
 export const navCategories: NavCategory[] = [
   {
     label: "Dashboard",
@@ -59,6 +61,29 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-emerald-400",
   },
   {
+    label: "Learn",
+    icon: GraduationCap,
+    iconColor: "text-violet-400",
+    items: [
+      { href: "/training-courses", label: "Training", icon: GraduationCap, iconColor: "text-violet-400" },
+      { href: "/dd-services", label: "DD Services", icon: BookOpen, iconColor: "text-indigo-400" },
+      { href: "/resources", label: "Compliance Resources", icon: Building2, iconColor: "text-blue-400" },
+      { href: "/dodd-resources", label: "DODD Resources", icon: Bell, iconColor: "text-teal-400" },
+      { href: "/mui-reporting", label: "MUI Guide", icon: AlertTriangle, iconColor: "text-amber-500" },
+    ],
+  },
+  {
+    label: "Agency Lifecycle",
+    icon: Building2,
+    iconColor: "text-pink-400",
+    items: [
+      { href: "/start-agency", label: "Starting", icon: Rocket, iconColor: "text-pink-400" },
+      { href: "/sustaining-agency", label: "Sustaining", icon: BarChart3, iconColor: "text-teal-400" },
+      { href: "/succession-planning", label: "Succession", icon: Heart, iconColor: "text-rose-400", tier: "professional" },
+      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
+    ],
+  },
+  {
     label: "Prepare",
     icon: Target,
     iconColor: "text-orange-400",
@@ -69,49 +94,27 @@ export const navCategories: NavCategory[] = [
     ],
   },
   {
-    label: "Learn",
-    icon: GraduationCap,
-    iconColor: "text-violet-400",
+    label: "Operations",
+    icon: FolderOpen,
+    iconColor: "text-cyan-400",
     items: [
-      { href: "/training-courses", label: "Training", icon: GraduationCap, iconColor: "text-violet-400" },
-      { href: "/dd-services", label: "DD Services", icon: BookOpen, iconColor: "text-indigo-400" },
-      { href: "/resources", label: "Compliance Resources", icon: Building2, iconColor: "text-blue-400" },
+      { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional" },
+      { href: "/evv", label: "EVV System", icon: Smartphone, iconColor: "text-green-400", tier: "growth" },
+      { href: "/billing", label: "Billing", icon: DollarSign, iconColor: "text-emerald-400", tier: "professional" },
+      { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional" },
+      { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth" },
     ],
   },
   {
     label: "Track",
     icon: BarChart3,
-    iconColor: "text-cyan-400",
+    iconColor: "text-amber-400",
     items: [
       { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400" },
       { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth" },
-      { href: "/dodd-resources", label: "DODD Resources", icon: Bell, iconColor: "text-teal-400" },
-      { href: "/mui-reporting", label: "MUI Guide", icon: AlertTriangle, iconColor: "text-amber-500" },
-      { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth" },
-      { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional" },
-    ],
-  },
-  {
-    label: "Manage",
-    icon: FolderOpen,
-    iconColor: "text-amber-400",
-    items: [
       { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency" },
       { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "professional" },
-      { href: "/onboarding", label: "Onboarding", icon: UserPlus, iconColor: "text-green-400" },
       { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional" },
-    ],
-  },
-  {
-    label: "Agency Lifecycle",
-    icon: Building2,
-    iconColor: "text-pink-400",
-    items: [
-      { href: "/start-agency", label: "Starting", icon: Rocket, iconColor: "text-pink-400" },
-      { href: "/sustaining-agency", label: "Sustaining", icon: BarChart3, iconColor: "text-teal-400" },
-      { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional" },
-      { href: "/succession-planning", label: "Succession", icon: Heart, iconColor: "text-rose-400", tier: "professional" },
-      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
     ],
   },
   {
@@ -121,6 +124,7 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/user-guide", label: "User Guide", icon: FileText, iconColor: "text-gray-400" },
       { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
+      { href: "/onboarding", label: "Onboarding", icon: UserPlus, iconColor: "text-green-400" },
       { href: "/notifications", label: "Notifications", icon: Bell, iconColor: "text-yellow-400" },
       { href: "/changelog", label: "Changelog", icon: History, iconColor: "text-slate-400" },
     ],
