@@ -575,6 +575,145 @@ POST-INTAKE:
 COMPLETED BY: _______________  DATE: _____`
       }
     ]
+  },
+  {
+    id: "open-house-starting",
+    title: "Open House Events",
+    icon: Building2,
+    color: "text-violet-500",
+    bgColor: "bg-violet-500/10",
+    description: "Showcase your facility and vision before you have clients",
+    tips: [
+      "Host an open house even before accepting clients",
+      "Invite SSAs, County Board staff, and community partners",
+      "Give tours and explain your services and philosophy",
+      "Let visitors meet the director and key staff",
+      "Collect contact information for future follow-up"
+    ],
+    examples: [
+      "\"We hosted our first open house before we had any clients. SSAs from three counties came, and two sent referrals within a month.\"",
+      "\"Our pre-launch open house let families see our facility and meet our team. Three families signed up from that event alone.\"",
+      "\"We invited the County Board director to cut the ribbon—it was great publicity and established our credibility from day one.\""
+    ],
+    pitfalls: [
+      {
+        mistake: "Waiting until you have clients to host an open house",
+        consequence: "You miss early visibility opportunities and referral connections",
+        solution: "Host a 'Grand Opening' or 'Meet the Director' event as soon as your facility is ready"
+      },
+      {
+        mistake: "Not preparing talking points for visitors",
+        consequence: "You can't clearly articulate what makes your agency unique",
+        solution: "Prepare a brief presentation covering your mission, services, and what sets you apart"
+      },
+      {
+        mistake: "Failing to follow up with attendees",
+        consequence: "Initial interest fades without action",
+        solution: "Send thank-you notes within 48 hours and schedule follow-up calls with interested parties"
+      }
+    ],
+    scenarios: [
+      {
+        situation: "Your facility is ready but you don't have any clients yet. Should you wait?",
+        response: "No! Host a 'Grand Opening' event immediately. Invite SSAs, County Board staff, other providers, and community members. This establishes your presence and generates early referrals.",
+        outcome: "Early visibility means you're top-of-mind when referral opportunities arise. Many agencies get their first clients from these launch events."
+      },
+      {
+        situation: "An SSA asks if they can bring a family who's looking for services to your open house.",
+        response: "Absolutely! Welcome them warmly, give a personal tour, and take time to understand their needs. This is a perfect opportunity to convert interest into a client relationship.",
+        outcome: "The family sees your facility, meets your team, and feels comfortable. They choose your agency because of the personal connection made at the event."
+      }
+    ],
+    tools: [
+      {
+        name: "Grand Opening Event Checklist",
+        description: "Planning guide for your pre-launch or grand opening open house",
+        template: `GRAND OPENING / PRE-LAUNCH OPEN HOUSE CHECKLIST
+
+EVENT DATE: _______________ TIME: _______________
+LOCATION: _______________
+
+8 WEEKS BEFORE:
+☐ Set date (coordinate with County Board calendar)
+☐ Confirm facility is ready for visitors
+☐ Create invitation list:
+  ☐ All County Board SSAs in your service area
+  ☐ County Board directors and supervisors
+  ☐ Other providers for networking
+  ☐ Chamber of Commerce
+  ☐ Local elected officials
+  ☐ Hospital discharge planners
+  ☐ School transition coordinators
+☐ Design invitation/flyer
+
+4 WEEKS BEFORE:
+☐ Send formal invitations
+☐ Post on social media
+☐ Contact local newspaper for potential coverage
+☐ Plan refreshments
+☐ Prepare presentation/talking points
+☐ Create sign-in sheet for contact collection
+☐ Order promotional materials (business cards, brochures)
+
+1 WEEK BEFORE:
+☐ Confirm RSVPs
+☐ Brief all staff on their roles
+☐ Prepare facility tour route
+☐ Test any A/V equipment
+☐ Deep clean facility
+☐ Prepare director's welcome remarks
+
+DAY OF EVENT:
+☐ Set up welcome table with sign-in sheet
+☐ Display materials about services
+☐ Position staff as tour guides
+☐ Take photos for marketing
+☐ Collect all contact information
+
+DIRECTOR'S WELCOME REMARKS (5 minutes):
+• Thank everyone for coming
+• Share your vision and why you started this agency
+• Describe your services and what makes you unique
+• Invite questions and tours
+• Express excitement about serving the community
+
+FOLLOW-UP (within 48 hours):
+☐ Send personalized thank-you emails to all attendees
+☐ Call SSAs who attended to thank them personally
+☐ Follow up with any families who expressed interest
+☐ Post photos on social media`
+      },
+      {
+        name: "Director Introduction Script",
+        description: "Talking points for introducing yourself and your agency",
+        template: `DIRECTOR INTRODUCTION SCRIPT
+
+Use this when meeting SSAs, families, and community members at your open house.
+
+OPENING:
+"Hi, I'm [Your Name], the founder/director of [Agency Name]. Thank you so much for coming today!"
+
+YOUR BACKGROUND (30 seconds):
+"I have [X years] of experience in DD services, working at [previous roles]. I started this agency because [your why—e.g., I saw a need for..., I wanted to create..., My passion is...]"
+
+WHAT MAKES US DIFFERENT (30 seconds):
+"What sets us apart is [your unique value proposition]:
+• [Key differentiator 1—e.g., specialized training]
+• [Key differentiator 2—e.g., extended hours]
+• [Key differentiator 3—e.g., specific population expertise]"
+
+OUR SERVICES:
+"We're certified to provide [list your services]. We serve [counties/areas]."
+
+THE ASK:
+For SSAs: "We'd love to be a resource for your caseload. May I follow up with you next week to learn more about the families you serve?"
+
+For families: "We'd be honored to support your family. Can I schedule a time to learn more about [individual's name]'s needs?"
+
+CLOSING:
+"Thank you again for being here. Please enjoy refreshments, take a tour, and don't hesitate to ask questions. Here's my card—I'd love to stay in touch."`
+      }
+    ]
   }
 ];
 
