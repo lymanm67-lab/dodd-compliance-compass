@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   ClipboardCheck,
   ChevronRight,
   ChevronLeft,
+  ChevronDown,
   RotateCcw,
   Award,
   TrendingUp,
+  Phone,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -57,6 +60,7 @@ export function SuccessionAssessment() {
   const [showResults, setShowResults] = useState(false);
   const [savedResult, setSavedResult] = useState<AssessmentResult | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isResultsCollapsed, setIsResultsCollapsed] = useState(false);
 
   const questions = SUCCESSION_ASSESSMENT_QUESTIONS;
   const maxScore = questions.length * 4; // Max 4 points per question
@@ -193,87 +197,132 @@ export function SuccessionAssessment() {
         animate={{ opacity: 1, y: 0 }}
       >
         <Card>
-          <CardHeader>
+          <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
+              <button 
+                onClick={() => setIsResultsCollapsed(!isResultsCollapsed)}
+                className="flex items-center gap-3 text-left hover:opacity-80 transition-opacity"
+              >
                 <div className={cn(
                   "w-12 h-12 rounded-xl flex items-center justify-center",
-                  `bg-${grade.color}-500/20 text-${grade.color}-500`
+                  "bg-primary/20 text-primary"
                 )}>
                   <Award className="w-6 h-6" />
                 </div>
                 <div>
-                  <CardTitle>Assessment Results</CardTitle>
-                  <CardDescription>
-                    Completed {new Date(savedResult.completedAt).toLocaleDateString()}
-                  </CardDescription>
+                  <CardTitle className="flex items-center gap-2">
+                    Assessment Results
+                    <Badge variant="secondary" className="text-xs">{grade.grade}</Badge>
+                    <ChevronDown className={cn(
+                      "h-4 w-4 text-muted-foreground transition-transform",
+                      !isResultsCollapsed && "rotate-180"
+                    )} />
+                  </CardTitle>
+                  {!isResultsCollapsed && (
+                    <CardDescription className="mt-1">
+                      Completed {new Date(savedResult.completedAt).toLocaleDateString()}
+                    </CardDescription>
+                  )}
                 </div>
-              </div>
-              <Button variant="outline" size="sm" onClick={handleReset} className="gap-2">
-                <RotateCcw className="w-4 h-4" />
-                Retake
-              </Button>
+              </button>
+              {!isResultsCollapsed && (
+                <Button variant="outline" size="sm" onClick={handleReset} className="gap-2">
+                  <RotateCcw className="w-4 h-4" />
+                  Retake
+                </Button>
+              )}
             </div>
+            {isResultsCollapsed && (
+              <div className="mt-3 flex items-center justify-end">
+                <Link 
+                  to="/consultation" 
+                  className="text-xs text-primary hover:underline flex items-center gap-1"
+                >
+                  <Phone className="h-3 w-3" />
+                  Need help? Schedule a consultation
+                </Link>
+              </div>
+            )}
           </CardHeader>
-          <CardContent className="space-y-6">
-            {/* Score Display */}
-            <div className="text-center p-6 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 border">
-              <div className="text-6xl font-bold text-primary mb-2">{grade.grade}</div>
-              <div className="text-xl font-semibold">{grade.label}</div>
-              <div className="text-muted-foreground mt-1">
-                {savedResult.score} / {savedResult.maxScore} points ({percentage}%)
-              </div>
-            </div>
-
-            {/* Progress Bar */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span>Succession Readiness</span>
-                <span className="font-medium">{percentage}%</span>
-              </div>
-              <Progress value={percentage} className="h-3" />
-            </div>
-
-            {/* Grade Description */}
-            <div className={cn(
-              "p-4 rounded-lg border",
-              `bg-${grade.color}-500/10 border-${grade.color}-500/30`
-            )}>
-              <div className="flex items-start gap-3">
-                <TrendingUp className={cn("w-5 h-5 shrink-0 mt-0.5", `text-${grade.color}-500`)} />
-                <div>
-                  <p className="font-medium">{grade.label}</p>
-                  <p className="text-sm text-muted-foreground mt-1">{grade.description}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Answer Summary */}
-            <div className="space-y-3">
-              <h4 className="font-semibold">Your Responses</h4>
-              {questions.map((q, idx) => {
-                const answer = savedResult.answers[q.id];
-                const option = q.options.find(o => o.value === answer);
-                
-                return (
-                  <div key={q.id} className="p-3 rounded-lg bg-muted/30 border">
-                    <div className="flex items-start gap-2">
-                      <Badge variant="outline" className="shrink-0">{idx + 1}</Badge>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium">{q.question}</p>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          {option?.label || "Not answered"}
-                        </p>
-                      </div>
-                      <Badge variant={answer === 4 ? "default" : answer >= 2 ? "secondary" : "destructive"}>
-                        {answer}/4
-                      </Badge>
+          
+          <AnimatePresence>
+            {!isResultsCollapsed && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+              >
+                <CardContent className="space-y-6 pt-0">
+                  {/* Score Display */}
+                  <div className="text-center p-6 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 border">
+                    <div className="text-6xl font-bold text-primary mb-2">{grade.grade}</div>
+                    <div className="text-xl font-semibold">{grade.label}</div>
+                    <div className="text-muted-foreground mt-1">
+                      {savedResult.score} / {savedResult.maxScore} points ({percentage}%)
                     </div>
                   </div>
-                );
-              })}
-            </div>
-          </CardContent>
+
+                  {/* Progress Bar */}
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Succession Readiness</span>
+                      <span className="font-medium">{percentage}%</span>
+                    </div>
+                    <Progress value={percentage} className="h-3" />
+                  </div>
+
+                  {/* Grade Description */}
+                  <div className={cn(
+                    "p-4 rounded-lg border",
+                    grade.color === "emerald" ? "bg-emerald-500/10 border-emerald-500/30" :
+                    grade.color === "green" ? "bg-green-500/10 border-green-500/30" :
+                    grade.color === "yellow" ? "bg-yellow-500/10 border-yellow-500/30" :
+                    "bg-red-500/10 border-red-500/30"
+                  )}>
+                    <div className="flex items-start gap-3">
+                      <TrendingUp className={cn(
+                        "w-5 h-5 shrink-0 mt-0.5",
+                        grade.color === "emerald" ? "text-emerald-500" :
+                        grade.color === "green" ? "text-green-500" :
+                        grade.color === "yellow" ? "text-yellow-500" :
+                        "text-red-500"
+                      )} />
+                      <div>
+                        <p className="font-medium">{grade.label}</p>
+                        <p className="text-sm text-muted-foreground mt-1">{grade.description}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Answer Summary */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Your Responses</h4>
+                    {questions.map((q, idx) => {
+                      const answer = savedResult.answers[q.id];
+                      const option = q.options.find(o => o.value === answer);
+                      
+                      return (
+                        <div key={q.id} className="p-3 rounded-lg bg-muted/30 border">
+                          <div className="flex items-start gap-2">
+                            <Badge variant="outline" className="shrink-0">{idx + 1}</Badge>
+                            <div className="flex-1">
+                              <p className="text-sm font-medium">{q.question}</p>
+                              <p className="text-sm text-muted-foreground mt-1">
+                                {option?.label || "Not answered"}
+                              </p>
+                            </div>
+                            <Badge variant={answer === 4 ? "default" : answer >= 2 ? "secondary" : "destructive"}>
+                              {answer}/4
+                            </Badge>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </Card>
       </motion.div>
     );
