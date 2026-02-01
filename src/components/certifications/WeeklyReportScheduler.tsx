@@ -73,9 +73,10 @@ export function WeeklyReportScheduler() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm">
-          <Calendar className="h-4 w-4 mr-2" />
-          Schedule Reports
+        <Button variant="outline" size="sm" className="gap-1.5 whitespace-nowrap">
+          <Calendar className="h-4 w-4 shrink-0" />
+          <span className="hidden sm:inline">Schedule</span>
+          <span className="sm:hidden">Schedule</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">

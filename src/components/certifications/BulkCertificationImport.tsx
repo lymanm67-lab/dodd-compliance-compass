@@ -290,9 +290,10 @@ export function BulkCertificationImport({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="gap-2">
-          <Upload className="h-4 w-4" />
-          Bulk Import Certs
+        <Button variant="outline" size="sm" className="gap-1.5 whitespace-nowrap">
+          <Upload className="h-4 w-4 shrink-0" />
+          <span className="hidden sm:inline">Import Certs</span>
+          <span className="sm:hidden">Certs</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
