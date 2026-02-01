@@ -45,11 +45,11 @@ export function useScenarioCompletions(moduleType: string) {
     }
 
     try {
-      const { data, error } = await supabase
-        .from("scenario_completions")
+      const { data, error } = await (supabase
+        .from("scenario_completions" as any)
         .select("*")
         .eq("user_id", user.id)
-        .eq("module_type", moduleType);
+        .eq("module_type", moduleType) as any);
 
       if (error) throw error;
       setCompletions(data || []);
@@ -95,8 +95,8 @@ export function useScenarioCompletions(moduleType: string) {
     }
 
     try {
-      const { data, error } = await supabase
-        .from("scenario_completions")
+      const { data, error } = await (supabase
+        .from("scenario_completions" as any)
         .upsert({
           user_id: user.id,
           module_type: moduleType,
@@ -109,7 +109,7 @@ export function useScenarioCompletions(moduleType: string) {
           onConflict: "user_id,module_type,category_id,scenario_id"
         })
         .select()
-        .single();
+        .single() as any);
 
       if (error) throw error;
       
@@ -172,12 +172,12 @@ export function useScenarioCompletions(moduleType: string) {
     if (!user?.id) return;
 
     try {
-      await supabase
-        .from("scenario_completions")
+      await (supabase
+        .from("scenario_completions" as any)
         .delete()
         .eq("user_id", user.id)
         .eq("module_type", moduleType)
-        .eq("category_id", categoryId);
+        .eq("category_id", categoryId) as any);
 
       setCompletions(prev => prev.filter(c => c.category_id !== categoryId));
     } catch (error) {
