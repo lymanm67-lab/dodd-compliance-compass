@@ -24,6 +24,7 @@ import {
   History,
   DollarSign,
   Smartphone,
+  Stethoscope,
   type LucideIcon,
 } from "lucide-react";
 
@@ -85,6 +86,7 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-pink-400",
     items: [
       { href: "/start-agency", label: "Start Agency", icon: Rocket, iconColor: "text-pink-400" },
+      { href: "/provider-types", label: "Provider Types", icon: Building2, iconColor: "text-blue-400" },
       { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
     ],
   },

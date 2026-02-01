@@ -5,7 +5,8 @@ import {
   Shield,
   UserCog,
   CheckCircle2,
-  Users
+  Users,
+  Stethoscope
 } from "lucide-react";
 
 const containerVariants = {
@@ -53,6 +54,13 @@ const audiences = [
     benefit: "who need proof fast and clean",
     color: "text-amber-500",
     bgColor: "bg-amber-500/10"
+  },
+  {
+    icon: Stethoscope,
+    title: "Home health and home care agencies",
+    benefit: "who want MCO billing and EVV compliance",
+    color: "text-rose-500",
+    bgColor: "bg-rose-500/10"
   }
 ];
 
@@ -79,7 +87,7 @@ export function WhoIsItFor() {
           </motion.div>
 
           {/* Audience Grid */}
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {audiences.map((audience, idx) => (
               <motion.div
                 key={idx}
