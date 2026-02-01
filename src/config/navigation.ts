@@ -45,44 +45,50 @@ export interface NavCategory {
   items?: NavItem[];
 }
 
-// Streamlined navigation - aggressive consolidation for clarity
-// Journey: Dashboard → Get Started → Learn → Lifecycle → Operations → Help
+// User Journey Flow: Dashboard → Get Started → Learn → Starting → Prepare → Operations → Sustaining → Track → Succession → Help
 export const navCategories: NavCategory[] = [
+  // 1. Home Base
   {
     label: "Dashboard",
     href: "/command-center",
     icon: Compass,
     iconColor: "text-sky-400",
   },
+  // 2. Initial Setup & Onboarding
   {
     label: "Get Started",
-    href: "/snapshot",
     icon: Camera,
     iconColor: "text-emerald-400",
+    items: [
+      { href: "/snapshot", label: "Compliance Snapshot", icon: Camera, iconColor: "text-emerald-400" },
+      { href: "/onboarding", label: "Onboarding", icon: UserPlus, iconColor: "text-green-400" },
+      { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
+    ],
   },
+  // 3. Education & Resources
   {
     label: "Learn",
     icon: GraduationCap,
     iconColor: "text-violet-400",
     items: [
-      { href: "/training-courses", label: "Training", icon: GraduationCap, iconColor: "text-violet-400" },
+      { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
       { href: "/dd-services", label: "DD Services", icon: BookOpen, iconColor: "text-indigo-400" },
       { href: "/resources", label: "Compliance Resources", icon: Building2, iconColor: "text-blue-400" },
       { href: "/dodd-resources", label: "DODD Resources", icon: Bell, iconColor: "text-teal-400" },
       { href: "/mui-reporting", label: "MUI Guide", icon: AlertTriangle, iconColor: "text-amber-500" },
     ],
   },
+  // 4. Starting Your Agency
   {
-    label: "Agency Lifecycle",
-    icon: Building2,
+    label: "Starting",
+    icon: Rocket,
     iconColor: "text-pink-400",
     items: [
-      { href: "/start-agency", label: "Starting", icon: Rocket, iconColor: "text-pink-400" },
-      { href: "/sustaining-agency", label: "Sustaining", icon: BarChart3, iconColor: "text-teal-400" },
-      { href: "/succession-planning", label: "Succession", icon: Heart, iconColor: "text-rose-400", tier: "professional" },
+      { href: "/start-agency", label: "Start Agency", icon: Rocket, iconColor: "text-pink-400" },
       { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
     ],
   },
+  // 5. Preparation & Planning
   {
     label: "Prepare",
     icon: Target,
@@ -93,6 +99,7 @@ export const navCategories: NavCategory[] = [
       { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency" },
     ],
   },
+  // 6. Day-to-Day Operations
   {
     label: "Operations",
     icon: FolderOpen,
@@ -105,6 +112,14 @@ export const navCategories: NavCategory[] = [
       { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth" },
     ],
   },
+  // 7. Sustaining & Growth
+  {
+    label: "Sustaining",
+    href: "/sustaining-agency",
+    icon: BarChart3,
+    iconColor: "text-teal-400",
+  },
+  // 8. Progress Tracking
   {
     label: "Track",
     icon: BarChart3,
@@ -117,14 +132,20 @@ export const navCategories: NavCategory[] = [
       { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional" },
     ],
   },
+  // 9. Exit Planning
+  {
+    label: "Succession",
+    href: "/succession-planning",
+    icon: Heart,
+    iconColor: "text-rose-400",
+  },
+  // 10. Support
   {
     label: "Help",
     icon: BookOpen,
     iconColor: "text-gray-400",
     items: [
       { href: "/user-guide", label: "User Guide", icon: FileText, iconColor: "text-gray-400" },
-      { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
-      { href: "/onboarding", label: "Onboarding", icon: UserPlus, iconColor: "text-green-400" },
       { href: "/notifications", label: "Notifications", icon: Bell, iconColor: "text-yellow-400" },
       { href: "/changelog", label: "Changelog", icon: History, iconColor: "text-slate-400" },
     ],
