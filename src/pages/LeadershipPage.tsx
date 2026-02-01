@@ -9,25 +9,16 @@ import { Progress } from "@/components/ui/progress";
 import { 
   Heart, 
   Brain,
-  Target,
   ArrowRight,
   Sparkles,
   TrendingUp,
-  RefreshCw,
-  CheckCircle2
+  RefreshCw
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
 import { useIWillCommitments } from "@/hooks/useIWillCommitments";
-import confetti from "canvas-confetti";
-
-const QUICK_RESETS = [
-  { label: "Deep Breaths", icon: "🌬️", desc: "5 slow breaths" },
-  { label: "Stretch", icon: "🧘", desc: "Stand & stretch" },
-  { label: "Gratitude", icon: "✨", desc: "Name 3 good things" },
-  { label: "Hydrate", icon: "💧", desc: "Drink water" },
-];
+import { QuickResetCards } from "@/components/leadership/QuickResetCard";
 
 const IWILL_LETTERS = [
   { letter: "I", word: "Intention", color: "from-blue-500 to-blue-600" },
@@ -46,15 +37,6 @@ export default function LeadershipPage() {
   const transformationProgress = totalCommitments > 0 
     ? Math.round((completedCommitments.length / totalCommitments) * 100) 
     : 0;
-
-  const handleQuickReset = (label: string) => {
-    confetti({
-      particleCount: 30,
-      spread: 60,
-      origin: { y: 0.7 },
-      colors: ['#22c55e', '#3b82f6', '#a855f7'],
-    });
-  };
 
   return (
     <Layout>
@@ -114,25 +96,8 @@ export default function LeadershipPage() {
         )}
 
         {/* Quick Reset Actions */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-          {QUICK_RESETS.map((action, idx) => (
-            <motion.div
-              key={action.label}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.05 }}
-            >
-              <Button
-                variant="outline"
-                className="w-full h-auto py-4 flex flex-col gap-1 hover:bg-primary/5 hover:border-primary/30"
-                onClick={() => handleQuickReset(action.label)}
-              >
-                <span className="text-2xl">{action.icon}</span>
-                <span className="font-medium text-sm">{action.label}</span>
-                <span className="text-xs text-muted-foreground">{action.desc}</span>
-              </Button>
-            </motion.div>
-          ))}
+        <div className="mb-8">
+          <QuickResetCards />
         </div>
 
         {/* Main Tabs */}
