@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Calculator, DollarSign, Building, TrendingUp, Info } from "lucide-react";
+import { Calculator, DollarSign, Building, TrendingUp, Info, Volume2, VolumeX } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 
 interface ValuationInputs {
   annualRevenue: number;
@@ -23,6 +25,8 @@ const MULTIPLIER_RANGES = {
   premium: { min: 4.0, max: 5.0, label: "Premium", description: "Exceptional metrics, established relationships, diverse contracts" },
 };
 
+const CALCULATOR_AUDIO_SCRIPT = `This Agency Valuation Calculator helps you estimate your agency's potential sale value. Start by entering your annual revenue, which is your total billing from all services including Medicaid waiver, ICF, and private pay. Next, adjust your EBITDA margin, which typically ranges from 10 to 25% for DD agencies. This represents your profit before interest, taxes, depreciation, and amortization. Then select your Agency Quality Rating based on factors like compliance history, staff retention, revenue stability, and contract diversity. Better ratings command higher multipliers, ranging from 1.5x for below average agencies to 5x for premium performers. If your agency owns real estate like group homes or day program facilities, toggle that option and enter the estimated property value. Real estate is valued separately and added to your business value. The calculator will show your estimated valuation range based on these inputs. Remember, this is an estimate only. Actual valuations require professional appraisal and thorough due diligence.`;
+
 export function ValuationCalculator() {
   const [inputs, setInputs] = useState<ValuationInputs>({
     annualRevenue: 500000,
@@ -31,6 +35,7 @@ export function ValuationCalculator() {
     ownsRealEstate: false,
   });
   const [selectedMultiplier, setSelectedMultiplier] = useState<keyof typeof MULTIPLIER_RANGES>("medium");
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const ebitda = inputs.annualRevenue * (inputs.ebitdaMargin / 100);
   const multiplierRange = MULTIPLIER_RANGES[selectedMultiplier];
@@ -48,16 +53,67 @@ export function ValuationCalculator() {
     }).format(value);
   };
 
+  const speakInstructions = async () => {
+    if (!window.speechSynthesis) {
+      return;
+    }
+
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    await waitForVoices();
+
+    const text = addNaturalPauses(CALCULATOR_AUDIO_SCRIPT);
+    const utterance = createNaturalUtterance(text);
+
+    utterance.onstart = () => setIsSpeaking(true);
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = () => setIsSpeaking(false);
+
+    window.speechSynthesis.speak(utterance);
+  };
+
   return (
     <Card className="border-primary/20">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Calculator className="w-5 h-5 text-primary" />
-          Agency Valuation Calculator
-        </CardTitle>
-        <CardDescription>
-          Estimate your agency's potential sale value based on key financial metrics
-        </CardDescription>
+        <div className="flex items-start justify-between">
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <Calculator className="w-5 h-5 text-primary" />
+              Agency Valuation Calculator
+            </CardTitle>
+            <CardDescription className="mt-1">
+              Estimate your agency's potential sale value based on key financial metrics
+            </CardDescription>
+          </div>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={speakInstructions}
+                className="gap-2 shrink-0"
+              >
+                {isSpeaking ? (
+                  <>
+                    <VolumeX className="w-4 h-4" />
+                    Stop
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-4 h-4" />
+                    Instructions
+                  </>
+                )}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Listen to calculator instructions</TooltipContent>
+          </Tooltip>
+        </div>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Annual Revenue Input */}
