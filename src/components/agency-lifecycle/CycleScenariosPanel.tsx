@@ -253,14 +253,14 @@ export function CycleScenariosPanel({ cycleId, data }: CycleScenariosProps) {
                               Required Forms
                             </p>
                             <div className="flex flex-wrap gap-2">
-                              {scenario.formLinks.map((link, linkIdx) => (
+                            {scenario.formLinks.map((link, linkIdx) => (
                                 link.url.startsWith("http") ? (
                                   <a
                                     key={linkIdx}
                                     href={link.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary hover:bg-primary/20 px-2 py-1 rounded-md transition-colors"
+                                    className="inline-flex items-center gap-1 text-xs bg-muted/50 text-foreground hover:bg-muted px-2 py-1 rounded-md transition-colors border border-border/50"
                                   >
                                     {link.name}
                                     <ExternalLink className="w-3 h-3" />
@@ -269,7 +269,7 @@ export function CycleScenariosPanel({ cycleId, data }: CycleScenariosProps) {
                                   <Link
                                     key={linkIdx}
                                     to={link.url}
-                                    className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary hover:bg-primary/20 px-2 py-1 rounded-md transition-colors"
+                                    className="inline-flex items-center gap-1 text-xs bg-muted/50 text-foreground hover:bg-muted px-2 py-1 rounded-md transition-colors border border-border/50"
                                   >
                                     {link.name}
                                   </Link>
