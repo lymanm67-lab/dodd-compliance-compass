@@ -228,7 +228,7 @@ export function DueDiligenceSection({ completedItems, toggleItem }: Props) {
                 {DUE_DILIGENCE_PITFALLS.map((pitfall, idx) => (
                   <div key={idx} className="p-3 rounded-lg bg-amber-500/5 border border-amber-500/20">
                     <p className="font-medium text-sm">{pitfall.title}</p>
-                    <p className="text-xs text-muted-foreground mt-1">{pitfall.description}</p>
+                    <p className="text-xs text-foreground mt-1">{pitfall.description}</p>
                   </div>
                 ))}
               </motion.div>

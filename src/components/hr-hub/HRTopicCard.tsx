@@ -393,10 +393,10 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
                         <AlertTriangle className="w-3.5 h-3.5 text-destructive" />
                         {pitfall.title}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-1">{pitfall.description}</p>
+                      <p className="text-xs text-foreground mt-1">{pitfall.description}</p>
                       <p className="text-xs mt-2 flex items-start gap-1">
                         <span className="text-emerald-600 font-medium shrink-0">Prevention:</span>
-                        <span className="text-muted-foreground">{pitfall.prevention}</span>
+                        <span className="text-foreground">{pitfall.prevention}</span>
                       </p>
                     </div>
                   ))}

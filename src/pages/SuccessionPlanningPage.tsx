@@ -793,7 +793,7 @@ export default function SuccessionPlanningPage() {
                                     {PHASE_GUIDANCE[phase.id].pitfalls.map((pitfall, idx) => (
                                       <div key={idx} className="text-sm">
                                         <p className="font-medium">{pitfall.title}</p>
-                                        <p className="text-xs text-muted-foreground">{pitfall.description}</p>
+                                        <p className="text-xs text-foreground">{pitfall.description}</p>
                                       </div>
                                     ))}
                                   </div>
@@ -1071,7 +1071,7 @@ export default function SuccessionPlanningPage() {
                                     {PHASE_GUIDANCE[phase.id].pitfalls.map((pitfall, idx) => (
                                       <div key={idx} className="text-sm">
                                         <p className="font-medium">{pitfall.title}</p>
-                                        <p className="text-xs text-muted-foreground">{pitfall.description}</p>
+                                        <p className="text-xs text-foreground">{pitfall.description}</p>
                                       </div>
                                     ))}
                                   </div>
