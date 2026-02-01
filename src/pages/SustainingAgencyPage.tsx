@@ -527,18 +527,6 @@ Remember: an honest self-assessment is your first line of defense against compli
                   </Tooltip>
                 )}
               </div>
-
-              {/* Gamification */}
-              <LifecycleGamification
-                totalCompleted={totalCompleted}
-                totalItems={totalItems}
-                cycleProgress={cycleProgress}
-                onMilestoneReached={(milestone, points) => {
-                  toast.success(`🎉 New milestone: ${milestone}!`, {
-                    description: `You've earned ${points} points!`
-                  });
-                }}
-              />
             </motion.div>
           </div>
         </div>
@@ -815,10 +803,7 @@ Remember: an honest self-assessment is your first line of defense against compli
             return <div key={cycle.id}>{cycleContent}</div>;
           })}
 
-          {/* Client Acquisition Section */}
-          <ClientAcquisitionSection mode="sustaining" />
-
-          {/* Warning Indicators */}
+          {/* 4. PREPARE: Warning Indicators */}
           <Card className="border-yellow-500/30 bg-yellow-500/5">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-yellow-600">
@@ -901,15 +886,39 @@ Remember: an honest self-assessment is your first line of defense against compli
             </div>
           </CollapsiblePageSection>
 
-          {/* Networking & Memberships Section */}
+          {/* 6. GROW: Client Retention */}
+          <ClientAcquisitionSection mode="sustaining" />
+
+          {/* 7. GROW: Networking & Memberships Section */}
           <CollapsiblePageSection
             title="Professional Networking & Memberships"
             description="Build relationships with key organizations in the DD community"
-            icon={<Handshake className="w-5 h-5" />}
+            icon={<Handshake className="w-5 h-5 text-primary" />}
             defaultOpen={false}
           >
             <div className="px-4 md:px-8">
               <NetworkingResources />
+            </div>
+          </CollapsiblePageSection>
+
+          {/* 8. TRACK: Progress & Achievements */}
+          <CollapsiblePageSection
+            title="Your Progress & Achievements"
+            description="Track your operational milestones and earn rewards"
+            icon={<Award className="w-5 h-5 text-primary" />}
+            defaultOpen={false}
+          >
+            <div className="px-4 md:px-8">
+              <LifecycleGamification
+                totalCompleted={totalCompleted}
+                totalItems={totalItems}
+                cycleProgress={cycleProgress}
+                onMilestoneReached={(milestone, points) => {
+                  toast.success(`🎉 New milestone: ${milestone}!`, {
+                    description: `You've earned ${points} points!`
+                  });
+                }}
+              />
             </div>
           </CollapsiblePageSection>
         </div>
