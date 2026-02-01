@@ -790,12 +790,169 @@ CLOSING:
       {
         name: "Pre-Service Expectations Survey",
         description: "Capture family expectations and goals before services begin",
-        template: "PRE-SERVICE EXPECTATIONS SURVEY\n[Agency Name]\n\nIndividual: _______________ Date: _______________\nCompleted By: _______________ Relationship: _______________\n\nEXPECTATIONS & GOALS\n\nWhat are your top 3 goals for services?\n1. _______________________________________________\n2. _______________________________________________\n3. _______________________________________________\n\nWhat does success look like in 6 months?\n_______________________________________________\n\nWhat does success look like in 1 year?\n_______________________________________________\n\nCOMMUNICATION PREFERENCES\n\nHow often would you like updates? [ ] Daily [ ] Weekly [ ] Monthly [ ] As needed\nPreferred contact method: [ ] Phone [ ] Email [ ] Text [ ] In-person\n\nCONCERNS & PRIORITIES\n\nWhat concerns do you have about starting services?\n_______________________________________________\n\nWhat is most important to you in a service provider?\n[ ] Staff consistency [ ] Flexible scheduling [ ] Communication\n[ ] Progress on goals [ ] Safety [ ] Other: _______________\n\nBASELINE RATINGS (1=Very Concerned, 5=Very Confident)\n\n___ Confidence that services will meet your expectations\n___ Confidence in your family member's current skill level\n___ Satisfaction with current quality of life\n___ Comfort level with starting new services\n\nThank you! We will use this information to tailor services to your family's needs."
+        template: `PRE-SERVICE EXPECTATIONS SURVEY
+[Agency Name]
+
+Individual: _______________ Date: _______________
+Completed By: _______________ Relationship: _______________
+
+EXPECTATIONS & GOALS
+
+What are your top 3 goals for services?
+1. _______________________________________________
+2. _______________________________________________
+3. _______________________________________________
+
+What does success look like in 6 months?
+_______________________________________________
+
+What does success look like in 1 year?
+_______________________________________________
+
+COMMUNICATION PREFERENCES
+
+How often would you like updates? [ ] Daily [ ] Weekly [ ] Monthly [ ] As needed
+Preferred contact method: [ ] Phone [ ] Email [ ] Text [ ] In-person
+
+CONCERNS & PRIORITIES
+
+What concerns do you have about starting services?
+_______________________________________________
+
+What is most important to you in a service provider?
+[ ] Staff consistency [ ] Flexible scheduling [ ] Communication
+[ ] Progress on goals [ ] Safety [ ] Other: _______________
+
+BASELINE RATINGS (1=Very Concerned, 5=Very Confident)
+
+___ Confidence that services will meet your expectations
+___ Confidence in your family member's current skill level
+___ Satisfaction with current quality of life
+___ Comfort level with starting new services
+
+Thank you! We will use this information to tailor services to your family's needs.`
       },
       {
         name: "Post-Service Satisfaction Survey",
         description: "Measure outcomes and satisfaction after service period",
-        template: "POST-SERVICE SATISFACTION SURVEY\n[Agency Name]\n\nIndividual: _______________ Date: _______________\nCompleted By: _______________ Relationship: _______________\nService Period: From _______________ To _______________\n\nGOAL ACHIEVEMENT\n\nGoal 1: _______________________________________________\nProgress: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met\n\nGoal 2: _______________________________________________\nProgress: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met\n\nGoal 3: _______________________________________________\nProgress: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met\n\nSERVICE QUALITY (1=Poor, 5=Excellent)\n\n___ Staff professionalism and respect\n___ Consistency of assigned staff\n___ Quality of direct support provided\n___ Progress toward ISP goals\n___ Overall service quality\n\nCOMMUNICATION (1=Poor, 5=Excellent)\n\n___ Frequency of updates\n___ Response time to concerns\n___ Clarity of communication\n___ Accessibility of staff/management\n\nOVERALL SATISFACTION\n\n___ How satisfied are you with services overall? (1-5)\n___ How likely are you to recommend us? (1-10)\n\nFEEDBACK\n\nWhat do we do well?\n_______________________________________________\n\nWhat should we improve?\n_______________________________________________\n\nWould you like a follow-up call? [ ] Yes [ ] No\n\nThank you for your feedback!"
+        template: `POST-SERVICE SATISFACTION SURVEY
+[Agency Name]
+
+Individual: _______________ Date: _______________
+Completed By: _______________ Relationship: _______________
+Service Period: From _______________ To _______________
+
+GOAL ACHIEVEMENT
+
+Goal 1: _______________________________________________
+Progress: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met
+
+Goal 2: _______________________________________________
+Progress: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met
+
+Goal 3: _______________________________________________
+Progress: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met
+
+SERVICE QUALITY (1=Poor, 5=Excellent)
+
+___ Staff professionalism and respect
+___ Consistency of assigned staff
+___ Quality of direct support provided
+___ Progress toward ISP goals
+___ Overall service quality
+
+COMMUNICATION (1=Poor, 5=Excellent)
+
+___ Frequency of updates
+___ Response time to concerns
+___ Clarity of communication
+___ Accessibility of staff/management
+
+OVERALL SATISFACTION
+
+___ How satisfied are you with services overall? (1-5)
+___ How likely are you to recommend us? (1-10)
+
+FEEDBACK
+
+What do we do well?
+_______________________________________________
+
+What should we improve?
+_______________________________________________
+
+Would you like a follow-up call? [ ] Yes [ ] No
+
+Thank you for your feedback!`
+      },
+      {
+        name: "Annual Assessment Survey",
+        description: "Comprehensive yearly review comparing to baseline expectations",
+        template: `ANNUAL ASSESSMENT SURVEY
+[Agency Name]
+
+Individual: _______________ Date: _______________
+Completed By: _______________ Relationship: _______________
+Review Period: _______________ to _______________
+
+YEAR-OVER-YEAR COMPARISON
+
+Original Goals (from Pre-Service Survey):
+1. _______________________________________________
+   Status: [ ] Achieved [ ] In Progress [ ] Modified [ ] Discontinued
+
+2. _______________________________________________
+   Status: [ ] Achieved [ ] In Progress [ ] Modified [ ] Discontinued
+
+3. _______________________________________________
+   Status: [ ] Achieved [ ] In Progress [ ] Modified [ ] Discontinued
+
+PROGRESS RATINGS (Compare to Baseline)
+Rate improvement since services began (1=Declined, 3=No Change, 5=Significant Improvement)
+
+___ Independence in daily living skills
+___ Community integration and participation
+___ Social relationships and connections
+___ Communication abilities
+___ Overall quality of life
+___ Family/caregiver stress levels
+
+ISP GOAL ACHIEVEMENT THIS YEAR
+
+| Goal | Progress % | Notes |
+|------|-----------|-------|
+|      |           |       |
+|      |           |       |
+|      |           |       |
+
+SERVICE SATISFACTION TRENDS
+
+___ Staff quality and professionalism (1-5)
+___ Communication effectiveness (1-5)
+___ Responsiveness to concerns (1-5)
+___ Overall value of services (1-5)
+
+LOOKING AHEAD
+
+What goals would you like to focus on next year?
+_______________________________________________
+
+Are there any new services or supports you'd like to explore?
+_______________________________________________
+
+Any concerns or changes we should know about?
+_______________________________________________
+
+OVERALL ANNUAL RATING
+
+___ How would you rate our services this past year? (1-10)
+___ Would you continue services with us? [ ] Yes [ ] No [ ] Undecided
+
+COMMENTS:
+_______________________________________________
+
+Completed by: _______________ Date: _______________
+Reviewed by: _______________ Date: _______________`
       }
     ]
   }
