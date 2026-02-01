@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { toast } from "@/hooks/use-toast";
+import { useColorTheme, COLOR_THEMES, ColorTheme } from "@/hooks/useColorTheme";
+import { cn } from "@/lib/utils";
 import { 
   User, 
   Bell, 
@@ -17,7 +19,8 @@ import {
   Palette, 
   Mail,
   Save,
-  ArrowLeft
+  ArrowLeft,
+  Check
 } from "lucide-react";
 
 interface UserSettings {
@@ -39,6 +42,7 @@ interface UserSettings {
 export default function ProfilePage() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const { colorTheme, setColorTheme } = useColorTheme();
   
   const [settings, setSettings] = useState<UserSettings>({
     displayName: "",
@@ -343,6 +347,62 @@ export default function ProfilePage() {
                         preferences: { ...prev.preferences, compactMode: checked }
                       }))}
                     />
+                  </div>
+                  <Separator />
+                  
+                  {/* Color Theme Selector */}
+                  <div className="space-y-4">
+                    <div className="space-y-0.5">
+                      <Label className="text-base">Color Theme</Label>
+                      <p className="text-sm text-muted-foreground">
+                        Choose a color palette that suits your style
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                      {COLOR_THEMES.map((theme) => (
+                        <button
+                          key={theme.id}
+                          onClick={() => {
+                            setColorTheme(theme.id);
+                            toast({
+                              title: "Theme Updated",
+                              description: `Switched to ${theme.name} theme`,
+                            });
+                          }}
+                          className={cn(
+                            "relative p-3 rounded-lg border-2 transition-all duration-200 text-left",
+                            colorTheme === theme.id
+                              ? "border-primary ring-2 ring-primary/20"
+                              : "border-border hover:border-primary/50"
+                          )}
+                        >
+                          {/* Color Preview */}
+                          <div className="flex gap-1.5 mb-2">
+                            <div
+                              className="w-6 h-6 rounded-full border border-white/20"
+                              style={{ backgroundColor: theme.preview.background }}
+                            />
+                            <div
+                              className="w-6 h-6 rounded-full"
+                              style={{ backgroundColor: theme.preview.primary }}
+                            />
+                            <div
+                              className="w-6 h-6 rounded-full"
+                              style={{ backgroundColor: theme.preview.accent }}
+                            />
+                          </div>
+                          <p className="font-medium text-sm">{theme.name}</p>
+                          <p className="text-xs text-muted-foreground line-clamp-2">
+                            {theme.description}
+                          </p>
+                          {colorTheme === theme.id && (
+                            <div className="absolute top-2 right-2 w-5 h-5 bg-primary rounded-full flex items-center justify-center">
+                              <Check className="w-3 h-3 text-primary-foreground" />
+                            </div>
+                          )}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
