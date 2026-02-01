@@ -290,7 +290,7 @@ export function StartupToolsTTSInstructions() {
                         </TabsList>
 
                         <TabsContent value="overview" className="space-y-3">
-                          <div className="p-3 bg-background/50 rounded-lg text-sm text-muted-foreground whitespace-pre-line">
+                          <div className="p-3 bg-background/50 rounded-lg text-sm text-foreground whitespace-pre-line">
                             {INSTRUCTIONS_TEXT.trim()}
                           </div>
                           <Button
@@ -311,7 +311,7 @@ export function StartupToolsTTSInstructions() {
                                 <Target className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
                                 <h4 className="font-medium text-sm">{scenario.title}</h4>
                               </div>
-                              <p className="text-xs text-muted-foreground mb-2">{scenario.description}</p>
+                              <p className="text-xs text-foreground/90 mb-2">{scenario.description}</p>
                               <p className="text-xs text-emerald-600 dark:text-emerald-400">
                                 <strong>Outcome:</strong> {scenario.outcome}
                               </p>
@@ -335,7 +335,7 @@ export function StartupToolsTTSInstructions() {
                                 <Lightbulb className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
                                 <h4 className="font-medium text-sm">{example.title}</h4>
                               </div>
-                              <p className="text-xs text-muted-foreground">{example.content}</p>
+                              <p className="text-xs text-foreground/90">{example.content}</p>
                             </div>
                           ))}
                           <Button
@@ -356,7 +356,7 @@ export function StartupToolsTTSInstructions() {
                                 <AlertTriangle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
                                 <h4 className="font-medium text-sm text-destructive">{pitfall.title}</h4>
                               </div>
-                              <p className="text-xs text-muted-foreground mb-2">{pitfall.description}</p>
+                              <p className="text-xs text-foreground/90 mb-2">{pitfall.description}</p>
                               <p className="text-xs text-emerald-600 dark:text-emerald-400">
                                 <strong>Solution:</strong> {pitfall.solution}
                               </p>
