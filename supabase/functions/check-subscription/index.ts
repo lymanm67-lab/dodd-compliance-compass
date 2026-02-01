@@ -12,9 +12,21 @@ const logStep = (step: string, details?: any) => {
   console.log(`[CHECK-SUBSCRIPTION] ${step}${detailsStr}`);
 };
 
-// Product IDs mapped to tiers (updated 2026-02-01 with premium pricing)
+// Product IDs mapped to tiers (updated 2026-02-01 with QUARTERLY billing)
 const PRODUCT_TO_TIER: Record<string, string> = {
-  // Premium pricing products (2026-02-01) - Competitive market positioning
+  // Quarterly billing products (2026-02-01) - Current pricing
+  "prod_Ttv6bThmrySQyY": "starter",      // $237/quarter ($79/mo equivalent)
+  "prod_Ttv6Png8nsxHtE": "growth",       // $447/quarter ($149/mo equivalent)
+  "prod_Ttv6CVaI73XDWG": "professional", // $747/quarter ($249/mo equivalent)
+  "prod_Ttv6ZnW9Ff9BUz": "agency",       // $1,047/quarter ($349/mo equivalent)
+  "prod_Ttv63LX8HAU0mM": "enterprise",   // $1,797/quarter ($599/mo equivalent)
+  // Annual billing products (15% discount)
+  "prod_Ttv6YSj8dusK7g": "starter",      // $806/year
+  "prod_Ttv6iaQwOUVD9L": "growth",       // $1,520/year
+  "prod_Ttv6afInaICZuX": "professional", // $2,540/year
+  "prod_Ttv6MsnXQfj4Hi": "agency",       // $3,560/year
+  "prod_Ttv6irm7P91iGH": "enterprise",   // $6,110/year
+  // Premium monthly products (legacy - grandfathered)
   "prod_TtuzgkiAs7dbsT": "starter",      // $79/mo
   "prod_Ttuzg0lDI7GT1U": "growth",       // $149/mo
   "prod_Ttuz97s8A71kvr": "professional", // $249/mo

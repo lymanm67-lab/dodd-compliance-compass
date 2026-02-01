@@ -44,8 +44,11 @@ export default function PricingPage() {
         // Clear the URL params
         setSearchParams({});
         
+        // Use annual or quarterly price ID based on URL param
+        const priceId = annual ? tierConfig.annualPriceId : tierConfig.priceId;
+        
         // Trigger checkout
-        createCheckout(tierConfig.priceId, annual)
+        createCheckout(priceId, annual)
           .then((url) => {
             if (url) {
               window.location.href = url;
