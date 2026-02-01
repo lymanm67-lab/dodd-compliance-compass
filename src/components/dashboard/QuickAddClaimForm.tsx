@@ -22,6 +22,7 @@ interface Claim {
 }
 
 const SERVICE_TYPES = [
+  // DD Waiver Services
   "HPC - Homemaker Personal Care",
   "Respite - In-Home",
   "Respite - Camp",
@@ -29,6 +30,15 @@ const SERVICE_TYPES = [
   "Vocational Habilitation",
   "Remote Support",
   "Transportation",
+  // Home Health Services
+  "G0299 - Skilled Nursing (RN)",
+  "G0300 - Skilled Nursing (LPN)",
+  "T1019 - Personal Care Services",
+  "T1021 - Home Health Aide",
+  "97110 - Physical Therapy",
+  "97530 - Occupational Therapy",
+  "92507 - Speech Therapy",
+  // Legacy Nursing (DD)
   "Nursing - RN",
   "Nursing - LPN",
 ];
