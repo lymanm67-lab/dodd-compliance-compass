@@ -540,7 +540,7 @@ Remember: an honest self-assessment is your first line of defense against compli
                   <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
                     <ClipboardCheck className="w-4 h-4 sm:w-5 sm:h-5 text-primary shrink-0" />
                     <span className="leading-tight">
-                      <span className="sm:hidden">Ops Readiness</span>
+                      <span className="sm:hidden">Assessment</span>
                       <span className="hidden sm:inline">Operations Readiness Assessment</span>
                     </span>
                   </CardTitle>
@@ -556,7 +556,7 @@ Remember: an honest self-assessment is your first line of defense against compli
                     </div>
                   )}
                 </div>
-                <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
+                <div className="flex items-center gap-2 sm:gap-2 flex-wrap justify-start">
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
