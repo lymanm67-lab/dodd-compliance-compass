@@ -13,21 +13,34 @@ const logStep = (step: string, details?: any) => {
   console.log(`[CREATE-CHECKOUT] ${step}${detailsStr}`);
 };
 
-// Price IDs for each tier (monthly) - Updated 2026-02-01 with premium pricing
-const PRICE_IDS = {
-  starter: "price_1Sw79BLMtnFcNpvT1Ip1epQp",       // $79/mo (solo providers <5 clients)
-  growth: "price_1Sw79DLMtnFcNpvTdgOxAfWX",       // $149/mo (small agencies 5-15 clients)
-  professional: "price_1Sw79ELMtnFcNpvTs3triul6", // $249/mo (mid-size 15-50 clients)
-  agency: "price_1Sw79FLMtnFcNpvTmeLYSCgo",       // $349/mo (large 50-100 clients)
-  enterprise: "price_1Sw79GLMtnFcNpvTWOjmuf1i",   // $599/mo (multi-location 100+ clients)
+// Price IDs for each tier - Updated 2026-02-01 with QUARTERLY billing (prevents churn)
+// Quarterly prices
+const QUARTERLY_PRICE_IDS = {
+  starter: "price_1Sw7GLLMtnFcNpvTxCEP5TKi",       // $237/quarter ($79/mo equivalent)
+  growth: "price_1Sw7GMLMtnFcNpvTeB5ieIeX",        // $447/quarter ($149/mo equivalent)
+  professional: "price_1Sw7GNLMtnFcNpvT4yziiEzu",  // $747/quarter ($249/mo equivalent)
+  agency: "price_1Sw7GOLMtnFcNpvTghvwQ6AA",        // $1,047/quarter ($349/mo equivalent)
+  enterprise: "price_1Sw7GPLMtnFcNpvTmLAZ3nYf",    // $1,797/quarter ($599/mo equivalent)
+};
+
+// Annual prices (15% discount)
+const ANNUAL_PRICE_IDS = {
+  starter: "price_1Sw7GWLMtnFcNpvTbV0bU8u3",       // $806/year ($67/mo equivalent)
+  growth: "price_1Sw7GXLMtnFcNpvTGRoyhhlz",        // $1,520/year ($127/mo equivalent)
+  professional: "price_1Sw7GYLMtnFcNpvTZUCnLEJP",  // $2,540/year ($212/mo equivalent)
+  agency: "price_1Sw7GYLMtnFcNpvTRHHLYDFB",        // $3,560/year ($297/mo equivalent)
+  enterprise: "price_1Sw7GZLMtnFcNpvTgamajNtQ",    // $6,110/year ($509/mo equivalent)
 };
 
 // Tiers eligible for 15-day free trial (Growth and above)
 const TRIAL_ELIGIBLE_TIERS = ["growth", "professional", "agency", "enterprise"];
 
-// Get tier from price ID
+// Get tier from price ID (check both quarterly and annual)
 const getTierFromPriceId = (priceId: string): string | null => {
-  for (const [tier, id] of Object.entries(PRICE_IDS)) {
+  for (const [tier, id] of Object.entries(QUARTERLY_PRICE_IDS)) {
+    if (id === priceId) return tier;
+  }
+  for (const [tier, id] of Object.entries(ANNUAL_PRICE_IDS)) {
     if (id === priceId) return tier;
   }
   return null;

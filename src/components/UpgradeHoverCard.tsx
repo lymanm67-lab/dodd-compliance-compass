@@ -96,14 +96,12 @@ export function UpgradeHoverCard({ children, side = "bottom", align = "center" }
               <span className="font-display font-bold">{nextTierDetails.name}</span>
             </div>
             <Badge variant="secondary" className="bg-white/20 text-white border-0">
-              ${nextTierDetails.monthlyPrice}/mo
+              ${nextTierDetails.quarterlyPrice}/quarter
             </Badge>
           </div>
-          {nextTierDetails.annualDiscount && (
-            <p className="text-xs text-white/80 mt-1">
-              Save {nextTierDetails.annualDiscount}% with annual billing
-            </p>
-          )}
+          <p className="text-xs text-white/80 mt-1">
+            ${nextTierDetails.monthlyEquivalent}/mo equivalent • Save {nextTierDetails.annualDiscount}% annually
+          </p>
         </div>
 
         {/* Features list */}

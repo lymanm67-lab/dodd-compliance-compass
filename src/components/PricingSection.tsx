@@ -187,7 +187,7 @@ export function PricingSection() {
 
   const tiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
 
-  const handleSubscribe = async (tierKey: string, priceId: string) => {
+  const handleSubscribe = async (tierKey: string, tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
     if (!user) {
       toast.info("Please sign in to subscribe");
       // Store selected tier in URL so we can auto-checkout after login
@@ -197,6 +197,8 @@ export function PricingSection() {
 
     setLoadingTier(tierKey);
     try {
+      // Use annual or quarterly price ID based on toggle
+      const priceId = isAnnual ? tier.annualPriceId : tier.priceId;
       const url = await createCheckout(priceId, isAnnual);
       if (url) {
         window.location.href = url;
@@ -218,17 +220,22 @@ export function PricingSection() {
   };
 
   const getPrice = (tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
-    if (isAnnual && tier.annualPrice) {
+    if (isAnnual) {
       return tier.annualPrice;
     }
-    return tier.monthlyPrice;
+    return tier.quarterlyPrice;
+  };
+
+  const getMonthlyEquivalent = (tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
+    if (isAnnual) {
+      return tier.annualMonthlyEquivalent;
+    }
+    return tier.monthlyEquivalent;
   };
 
   const getAnnualSavings = (tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
-    if (tier.annualDiscount) {
-      return Math.round((tier.monthlyPrice - tier.annualPrice) * 12);
-    }
-    return 0;
+    // Annual saves 15% compared to 4 quarters
+    return Math.round(tier.quarterlyPrice * 4 - tier.annualPrice);
   };
 
   const isCurrentPlan = (tierKey: string) => {
@@ -282,7 +289,7 @@ export function PricingSection() {
             <span className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
               !isAnnual ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
             }`}>
-              Monthly
+              Quarterly
             </span>
             <Switch
               checked={isAnnual}
@@ -302,7 +309,7 @@ export function PricingSection() {
                   exit={{ opacity: 0, x: -10 }}
                   className="ml-2 px-3 py-1 bg-accent text-accent-foreground text-xs font-bold rounded-full"
                 >
-                  Save up to 30%
+                  Save 15%
                 </motion.span>
               )}
             </AnimatePresence>
@@ -372,11 +379,17 @@ export function PricingSection() {
                           <span className="text-3xl font-display font-bold text-foreground">
                             ${getPrice(tier)}
                           </span>
-                          <span className="text-muted-foreground text-sm">/mo</span>
+                          <span className="text-muted-foreground text-sm">
+                            {isAnnual ? "/year" : "/quarter"}
+                          </span>
                         </motion.div>
                       </AnimatePresence>
                       
-                      {isAnnual && tier.annualDiscount && (
+                      <p className="text-xs text-muted-foreground mt-1">
+                        ${getMonthlyEquivalent(tier)}/mo equivalent
+                      </p>
+                      
+                      {isAnnual && (
                         <motion.p
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
@@ -423,7 +436,7 @@ export function PricingSection() {
                       <Button 
                         variant={isPopular ? "default" : "outline"}
                         className="w-full gap-2"
-                        onClick={() => handleSubscribe(key, tier.priceId)}
+                        onClick={() => handleSubscribe(key, tier)}
                         disabled={loadingTier === key}
                       >
                         {loadingTier === key ? (
@@ -451,7 +464,7 @@ export function PricingSection() {
             Growth, Professional, Agency & Enterprise plans include a <strong>15-day free trial</strong>.
           </p>
           <p className="text-sm text-muted-foreground">
-            All paid subscriptions require a <strong>3-month minimum commitment</strong>. Save up to <strong>30% with annual billing</strong>.
+            All plans are <strong>billed quarterly</strong> (every 3 months). Save <strong>15% with annual billing</strong>.
           </p>
           <p className="text-sm font-medium text-accent">
             🎁 <strong>Enterprise access FREE</strong> with any 6-month consultation package!

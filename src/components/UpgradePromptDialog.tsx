@@ -144,7 +144,7 @@ export function UpgradePromptProvider({ children }: UpgradePromptProviderProps) 
                       </div>
                       {tierDetails && (
                         <span className="text-sm text-muted-foreground">
-                          ${tierDetails.monthlyPrice}/mo
+                          ${tierDetails.quarterlyPrice}/quarter
                         </span>
                       )}
                     </div>

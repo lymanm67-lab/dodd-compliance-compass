@@ -155,28 +155,36 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
   ],
 };
 
-// Price configuration - Premium pricing based on market analysis (competitors $75-$300)
+// Price configuration - Quarterly billing (prevents quick churn) with 15% annual discount
 export const SUBSCRIPTION_TIERS: Record<string, {
   name: string;
-  monthlyPrice: number;
+  quarterlyPrice: number;
   annualPrice: number;
-  annualDiscount?: number;
+  monthlyEquivalent: number;
+  annualMonthlyEquivalent: number;
+  annualDiscount: number;
   priceId: string;
+  annualPriceId: string;
   productId: string;
   features: string[];
   popular?: boolean;
   tagline?: string;
   clientRange?: string;
+  trialDays?: number;
 }> = {
   starter: {
     name: "Starter",
-    monthlyPrice: 79,
-    annualPrice: 59,
-    annualDiscount: 25,
-    priceId: "price_1Sw79BLMtnFcNpvT1Ip1epQp",
-    productId: "prod_TtuzgkiAs7dbsT",
+    quarterlyPrice: 237,
+    annualPrice: 806,
+    monthlyEquivalent: 79,
+    annualMonthlyEquivalent: 67,
+    annualDiscount: 15,
+    priceId: "price_1Sw7GLLMtnFcNpvTxCEP5TKi",
+    annualPriceId: "price_1Sw7GWLMtnFcNpvTbV0bU8u3",
+    productId: "prod_Ttv6bThmrySQyY",
     tagline: "Solo providers (<5 clients)",
     clientRange: "1-5 clients",
+    trialDays: 0,
     features: [
       "Operations Assessment",
       "Daily/Weekly Checklists",
@@ -187,13 +195,17 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   },
   growth: {
     name: "Growth",
-    monthlyPrice: 149,
-    annualPrice: 119,
-    annualDiscount: 20,
-    priceId: "price_1Sw79DLMtnFcNpvTdgOxAfWX",
-    productId: "prod_Ttuzg0lDI7GT1U",
+    quarterlyPrice: 447,
+    annualPrice: 1520,
+    monthlyEquivalent: 149,
+    annualMonthlyEquivalent: 127,
+    annualDiscount: 15,
+    priceId: "price_1Sw7GMLMtnFcNpvTeB5ieIeX",
+    annualPriceId: "price_1Sw7GXLMtnFcNpvTGRoyhhlz",
+    productId: "prod_Ttv6Png8nsxHtE",
     tagline: "Small agencies (5-15 clients)",
     clientRange: "5-15 clients",
+    trialDays: 15,
     features: [
       "Everything in Starter",
       "EVV Mobile Clock-In",
@@ -205,13 +217,17 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   },
   professional: {
     name: "Professional",
-    monthlyPrice: 249,
-    annualPrice: 199,
-    annualDiscount: 20,
-    priceId: "price_1Sw79ELMtnFcNpvTs3triul6",
-    productId: "prod_Ttuz97s8A71kvr",
+    quarterlyPrice: 747,
+    annualPrice: 2540,
+    monthlyEquivalent: 249,
+    annualMonthlyEquivalent: 212,
+    annualDiscount: 15,
+    priceId: "price_1Sw7GNLMtnFcNpvT4yziiEzu",
+    annualPriceId: "price_1Sw7GYLMtnFcNpvTZUCnLEJP",
+    productId: "prod_Ttv6CVaI73XDWG",
     tagline: "Mid-size agencies (15-50 clients)",
     clientRange: "15-50 clients",
+    trialDays: 15,
     features: [
       "Everything in Growth",
       "837P Claims Automation",
@@ -225,13 +241,17 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   },
   agency: {
     name: "Agency",
-    monthlyPrice: 349,
-    annualPrice: 279,
-    annualDiscount: 20,
-    priceId: "price_1Sw79FLMtnFcNpvTmeLYSCgo",
-    productId: "prod_TtuzvbfFz1Iz31",
+    quarterlyPrice: 1047,
+    annualPrice: 3560,
+    monthlyEquivalent: 349,
+    annualMonthlyEquivalent: 297,
+    annualDiscount: 15,
+    priceId: "price_1Sw7GOLMtnFcNpvTghvwQ6AA",
+    annualPriceId: "price_1Sw7GYLMtnFcNpvTRHHLYDFB",
+    productId: "prod_Ttv6ZnW9Ff9BUz",
     tagline: "Large agencies (50-100 clients)",
     clientRange: "50-100 clients",
+    trialDays: 15,
     features: [
       "Everything in Professional",
       "Revenue Forecasting",
@@ -244,13 +264,17 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   },
   enterprise: {
     name: "Enterprise",
-    monthlyPrice: 599,
-    annualPrice: 499,
-    annualDiscount: 17,
-    priceId: "price_1Sw79GLMtnFcNpvTWOjmuf1i",
-    productId: "prod_Ttuz2zxsEgti30",
+    quarterlyPrice: 1797,
+    annualPrice: 6110,
+    monthlyEquivalent: 599,
+    annualMonthlyEquivalent: 509,
+    annualDiscount: 15,
+    priceId: "price_1Sw7GPLMtnFcNpvTmLAZ3nYf",
+    annualPriceId: "price_1Sw7GZLMtnFcNpvTgamajNtQ",
+    productId: "prod_Ttv63LX8HAU0mM",
     tagline: "Multi-location (100+ clients)",
     clientRange: "100+ clients",
+    trialDays: 15,
     features: [
       "Everything in Agency",
       "Buyer Marketplace",

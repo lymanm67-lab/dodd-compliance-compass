@@ -1,40 +1,33 @@
 # Memory: project/pricing-tiers-v2
 Updated: 2026-02-01
 
-## Pricing Tiers (Premium Market Positioning - Updated 2026-02-01)
-Based on competitive analysis - competitors charge $75-$300/month for partial solutions.
-**Raised all tiers 50-70% to capture full system value and match market expectations.**
+## Pricing Tiers - QUARTERLY BILLING (Updated 2026-02-01)
+All plans are now billed quarterly to reduce churn. 15% discount for annual billing.
 
-### Current Pricing Structure (Premium)
-| Tier | Monthly | Annual | Trial | Client Range | Stripe Price ID | Product ID |
-|------|---------|--------|-------|--------------|-----------------|------------|
-| Starter | $79 | $59 | None | <5 clients | price_1Sw79BLMtnFcNpvT1Ip1epQp | prod_TtuzgkiAs7dbsT |
-| Growth | $149 | $119 | 15 days | 5-15 clients | price_1Sw79DLMtnFcNpvTdgOxAfWX | prod_Ttuzg0lDI7GT1U |
-| Professional | $249 | $199 | 15 days | 15-50 clients | price_1Sw79ELMtnFcNpvTs3triul6 | prod_Ttuz97s8A71kvr |
-| Agency | $349 | $279 | 15 days | 50-100 clients | price_1Sw79FLMtnFcNpvTmeLYSCgo | prod_TtuzvbfFz1Iz31 |
-| Enterprise | $599 | $499 | 15 days | 100+ clients | price_1Sw79GLMtnFcNpvTWOjmuf1i | prod_Ttuz2zxsEgti30 |
+### Current Pricing Structure (Quarterly Billing)
+| Tier | Quarterly | Annual | Monthly Equiv | Trial | Client Range | Quarterly Price ID | Annual Price ID | Product ID |
+|------|-----------|--------|---------------|-------|--------------|-------------------|-----------------|------------|
+| Starter | $237 | $806 | $67-79 | None | <5 clients | price_1Sw7GLLMtnFcNpvTxCEP5TKi | price_1Sw7GWLMtnFcNpvTbV0bU8u3 | prod_Ttv6bThmrySQyY |
+| Growth | $447 | $1,520 | $127-149 | 15 days | 5-15 clients | price_1Sw7GMLMtnFcNpvTeB5ieIeX | price_1Sw7GXLMtnFcNpvTGRoyhhlz | prod_Ttv6Png8nsxHtE |
+| Professional | $747 | $2,540 | $212-249 | 15 days | 15-50 clients | price_1Sw7GNLMtnFcNpvT4yziiEzu | price_1Sw7GYLMtnFcNpvTZUCnLEJP | prod_Ttv6CVaI73XDWG |
+| Agency | $1,047 | $3,560 | $297-349 | 15 days | 50-100 clients | price_1Sw7GOLMtnFcNpvTghvwQ6AA | price_1Sw7GYLMtnFcNpvTRHHLYDFB | prod_Ttv6ZnW9Ff9BUz |
+| Enterprise | $1,797 | $6,110 | $509-599 | 15 days | 100+ clients | price_1Sw7GPLMtnFcNpvTmLAZ3nYf | price_1Sw7GZLMtnFcNpvTgamajNtQ | prod_Ttv63LX8HAU0mM |
 
-## Pricing Rationale (2026-02-01)
-| Tier | Old Price | New Price | Change | Justification |
-|------|-----------|-----------|--------|---------------|
-| Starter | $29 | $79 | +$50 (+172%) | Still below competitor floor ($75), full system access |
-| Growth | $69 | $149 | +$80 (+116%) | EVV + County Board Tracker = $100+/mo value |
-| Professional | $129 | $249 | +$120 (+93%) | 837P automation saves $200+/mo in billing labor |
-| Agency | $179 | $349 | +$170 (+95%) | Revenue forecasting + legal templates = enterprise value |
-| Enterprise | $449 | $599 | +$150 (+33%) | Payroll integration + marketplace = high-stakes features |
+## Billing Rationale (2026-02-01)
+| Change | Reason |
+|--------|--------|
+| Quarterly billing | Prevents quick churn, 3-month minimum commitment |
+| 15% annual discount | Incentivizes longer commitments |
+| Premium pricing | Competitors charge $75-$300/mo for PARTIAL solutions |
 
 ## Market Positioning
-- **Competitor Range**: $75-$300/month for PARTIAL solutions (billing OR compliance)
+- **Competitor Range**: $75-$300/month for partial solutions (billing OR compliance)
 - **Our Value**: Full compliance + billing + EVV + payroll in ONE system
-- **Price Position**: Mid-to-premium within market, justified by comprehensive feature set
+- **Quarterly billing**: Reduces churn, ensures commitment
+- **Price Position**: Mid-to-premium, justified by comprehensive feature set
 
 ## Legacy Products (Grandfathered - for existing subscribers)
-The check-subscription function maintains backward compatibility:
-- prod_TtufZWIIbkIvNP → professional ($129)
-- prod_TtufnUAJ1BIizj → enterprise ($449)
-- prod_TtSNcQNtCgFXdn → starter ($29)
-- prod_TtSNDlYCpD6CZd → growth ($69)
-- prod_TtSNd5VLC0nWqc → agency ($179)
+The check-subscription function maintains backward compatibility for all legacy products.
 
 ## Key Files
 - `src/hooks/useSubscription.tsx` - SUBSCRIPTION_TIERS configuration
