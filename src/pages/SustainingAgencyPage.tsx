@@ -537,9 +537,12 @@ Remember: an honest self-assessment is your first line of defense against compli
             <CardHeader className="pb-3">
               <div className="flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-2">
-                  <CardTitle className="flex items-center gap-2 text-sm sm:text-base md:text-lg">
+                  <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
                     <ClipboardCheck className="w-4 h-4 sm:w-5 sm:h-5 text-primary shrink-0" />
-                    <span className="leading-tight">Operations Readiness Assessment</span>
+                    <span className="leading-tight">
+                      <span className="sm:hidden">Ops Readiness</span>
+                      <span className="hidden sm:inline">Operations Readiness Assessment</span>
+                    </span>
                   </CardTitle>
                   {isCompleted && !isRetaking && savedResult && (
                     <div className="flex items-center gap-1 sm:gap-2 flex-wrap shrink-0">
