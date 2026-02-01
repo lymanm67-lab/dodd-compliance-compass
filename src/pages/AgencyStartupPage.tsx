@@ -13,7 +13,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AgencyFundingScenarios } from "@/components/AgencyFundingScenarios";
-import { LifecycleGamification } from "@/components/agency-lifecycle/LifecycleGamification";
 import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingResources";
 import { ClientAcquisitionSection } from "@/components/agency-lifecycle/ClientAcquisitionSection";
 import { LoanProviderIntegration } from "@/components/agency-lifecycle/LoanProviderIntegration";
@@ -923,29 +922,6 @@ export default function AgencyStartupPage() {
             <NetworkingResources />
           </div>
         </CollapsiblePageSection>
-
-        {/* 7. TRACK: Gamification & Progress */}
-        {user && (
-          <CollapsiblePageSection
-            title="Your Progress & Achievements"
-            description="Track your startup journey milestones and earn rewards"
-            icon={<Sparkles className="w-5 h-5 text-primary" />}
-            defaultOpen={true}
-          >
-            <div className="px-4 md:px-8">
-              <LifecycleGamification
-                totalCompleted={totalCompletedSteps}
-                totalItems={totalSteps}
-                cycleProgress={cycleProgress}
-                onMilestoneReached={(milestone, points) => {
-                  toast.success(`🎉 New milestone: ${milestone}!`, {
-                    description: `You've earned ${points} points!`
-                  });
-                }}
-              />
-            </div>
-          </CollapsiblePageSection>
-        )}
       </div>
     </Layout>
   );

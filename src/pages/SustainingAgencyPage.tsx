@@ -31,7 +31,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { FeatureGate } from "@/components/FeatureGate";
 import { AuditScenarios } from "@/components/agency-lifecycle/AuditScenarios";
-import { LifecycleGamification } from "@/components/agency-lifecycle/LifecycleGamification";
 import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingResources";
 import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
 import { CycleScenariosPanel } from "@/components/agency-lifecycle/CycleScenariosPanel";
@@ -898,27 +897,6 @@ Remember: an honest self-assessment is your first line of defense against compli
           >
             <div className="px-4 md:px-8">
               <NetworkingResources />
-            </div>
-          </CollapsiblePageSection>
-
-          {/* 8. TRACK: Progress & Achievements */}
-          <CollapsiblePageSection
-            title="Your Progress & Achievements"
-            description="Track your operational milestones and earn rewards"
-            icon={<Award className="w-5 h-5 text-primary" />}
-            defaultOpen={false}
-          >
-            <div className="px-4 md:px-8">
-              <LifecycleGamification
-                totalCompleted={totalCompleted}
-                totalItems={totalItems}
-                cycleProgress={cycleProgress}
-                onMilestoneReached={(milestone, points) => {
-                  toast.success(`🎉 New milestone: ${milestone}!`, {
-                    description: `You've earned ${points} points!`
-                  });
-                }}
-              />
             </div>
           </CollapsiblePageSection>
         </div>
