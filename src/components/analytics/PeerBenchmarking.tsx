@@ -5,9 +5,10 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Trophy, TrendingUp, Users, Target, Award, 
-  BarChart3, Percent, Star, Medal, Crown
+  BarChart3, Percent, Star, Medal, Crown, FlaskConical
 } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useDemo } from "@/contexts/DemoContext";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 
 interface BenchmarkMetric {
@@ -79,7 +80,8 @@ const BENCHMARK_METRICS: BenchmarkMetric[] = [
 
 export function PeerBenchmarking() {
   const { hasFeatureAccess, tier } = useSubscription();
-  const hasAccess = hasFeatureAccess("peer_benchmarking") || ["growth", "professional", "agency", "enterprise"].includes(tier);
+  const { isDemoMode } = useDemo();
+  const hasAccess = isDemoMode || hasFeatureAccess("peer_benchmarking") || ["growth", "professional", "agency", "enterprise"].includes(tier);
   
   const [selectedMetric, setSelectedMetric] = useState<BenchmarkMetric | null>(null);
 

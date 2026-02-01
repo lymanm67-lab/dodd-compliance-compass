@@ -11,13 +11,17 @@ import {
   ProviderHealthScore, 
   PeerBenchmarking, 
   ROICalculator,
-  ChurnPredictionAlerts
+  ChurnPredictionAlerts,
+  AnalyticsDashboardOverview,
+  AnalyticsDemoBanner
 } from "@/components/analytics";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
 
 export default function AnalyticsDashboard() {
   const navigate = useNavigate();
   const { isAdmin } = useAuth();
+  const { isDemoMode } = useDemo();
 
   return (
     <>
@@ -38,6 +42,12 @@ export default function AnalyticsDashboard() {
             </p>
           </div>
         </div>
+
+        {/* TTS Overview Section */}
+        <AnalyticsDashboardOverview />
+
+        {/* Demo Banner */}
+        <AnalyticsDemoBanner />
 
         <Tabs defaultValue="survey" className="space-y-6">
           <TabsList className="flex flex-wrap h-auto gap-1 p-1 w-full">
