@@ -216,9 +216,10 @@ export function ValuationCalculator() {
                 <Input
                   id="realEstateValue"
                   type="number"
-                  value={inputs.realEstateValue}
-                  onChange={(e) => setInputs({ ...inputs, realEstateValue: Number(e.target.value) })}
+                  value={inputs.realEstateValue || ""}
+                  onChange={(e) => setInputs({ ...inputs, realEstateValue: e.target.value === "" ? 0 : Number(e.target.value) })}
                   className="max-w-[200px]"
+                  placeholder="0"
                 />
               </div>
               <p className="text-xs text-muted-foreground">
