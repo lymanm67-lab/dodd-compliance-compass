@@ -329,7 +329,7 @@ export function SuccessionScenarios({ isDemo }: SuccessionScenariosProps) {
                           htmlFor={choice.id}
                           className={cn(
                             "cursor-pointer font-medium",
-                            showCorrect && "text-emerald-600",
+                            showCorrect && "text-foreground",
                             showIncorrect && "text-destructive"
                           )}
                         >
@@ -346,7 +346,7 @@ export function SuccessionScenarios({ isDemo }: SuccessionScenariosProps) {
                             >
                               <p className={cn(
                                 "text-sm p-2 rounded",
-                                choice.isCorrect ? "bg-emerald-500/10 text-emerald-700" : "bg-destructive/10 text-destructive"
+                                choice.isCorrect ? "bg-primary/10 text-foreground" : "bg-destructive/10 text-destructive"
                               )}>
                                 {choice.isCorrect ? "✓ Correct: " : "✗ Incorrect: "}
                                 {choice.explanation}
