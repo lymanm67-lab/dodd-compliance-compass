@@ -2346,6 +2346,45 @@ export type Database = {
         }
         Relationships: []
       }
+      scenario_completions: {
+        Row: {
+          category_id: string
+          completed_at: string
+          created_at: string
+          id: string
+          is_correct: boolean
+          module_type: string
+          points_earned: number
+          scenario_id: string
+          selected_answer: string | null
+          user_id: string
+        }
+        Insert: {
+          category_id: string
+          completed_at?: string
+          created_at?: string
+          id?: string
+          is_correct?: boolean
+          module_type: string
+          points_earned?: number
+          scenario_id: string
+          selected_answer?: string | null
+          user_id: string
+        }
+        Update: {
+          category_id?: string
+          completed_at?: string
+          created_at?: string
+          id?: string
+          is_correct?: boolean
+          module_type?: string
+          points_earned?: number
+          scenario_id?: string
+          selected_answer?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       scheduled_campaigns: {
         Row: {
           created_at: string
