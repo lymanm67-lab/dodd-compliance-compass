@@ -395,16 +395,16 @@ export default function WaiverComparisonPage() {
         </div>
 
         <Tabs defaultValue={isDemoMode ? "scenarios" : "overview"} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-4 lg:w-auto lg:inline-grid">
             {isDemoMode && (
-              <TabsTrigger value="scenarios" className="gap-1">
-                <Lightbulb className="h-4 w-4" />
+              <TabsTrigger value="scenarios" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
+                <Lightbulb className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
                 Scenarios
               </TabsTrigger>
             )}
-            <TabsTrigger value="overview">Waiver Overview</TabsTrigger>
-            <TabsTrigger value="services">Service Comparison</TabsTrigger>
-            <TabsTrigger value="eligibility">Eligibility Guide</TabsTrigger>
+            <TabsTrigger value="overview" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Overview</TabsTrigger>
+            <TabsTrigger value="services" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Services</TabsTrigger>
+            <TabsTrigger value="eligibility" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Eligibility</TabsTrigger>
           </TabsList>
 
           {/* Demo Scenarios Tab */}

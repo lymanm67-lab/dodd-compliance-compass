@@ -378,14 +378,14 @@ export default function FlashCardPractice() {
         </DialogHeader>
 
         <Tabs value={mode} onValueChange={(v) => setMode(v as "practice" | "quiz")} className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="practice" className="gap-2">
-              <BookOpen className="h-4 w-4" />
-              Practice Mode
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-2">
+            <TabsTrigger value="practice" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[90px] gap-1">
+              <BookOpen className="h-3 w-3 sm:h-4 sm:w-4" />
+              Practice
             </TabsTrigger>
-            <TabsTrigger value="quiz" className="gap-2">
-              <Target className="h-4 w-4" />
-              Quiz Mode
+            <TabsTrigger value="quiz" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[90px] gap-1">
+              <Target className="h-3 w-3 sm:h-4 sm:w-4" />
+              Quiz
             </TabsTrigger>
           </TabsList>
 

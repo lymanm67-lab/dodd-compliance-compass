@@ -351,11 +351,11 @@ export function YouthProviderScenarios() {
         </CardHeader>
         <CardContent className="pt-6">
           <Tabs defaultValue="application" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="application">Application</TabsTrigger>
-              <TabsTrigger value="timeline">Timeline</TabsTrigger>
-              <TabsTrigger value="financials">Financials</TabsTrigger>
-              <TabsTrigger value="growth">Tips & Growth</TabsTrigger>
+            <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-4">
+              <TabsTrigger value="application" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Application</TabsTrigger>
+              <TabsTrigger value="timeline" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Timeline</TabsTrigger>
+              <TabsTrigger value="financials" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Financials</TabsTrigger>
+              <TabsTrigger value="growth" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Tips</TabsTrigger>
             </TabsList>
 
             {/* Application Tab */}

@@ -175,18 +175,18 @@ export function EVVComplianceTracker() {
         </div>
 
         <Tabs defaultValue="tracker" className="space-y-4">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="tracker" className="gap-1 text-xs">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-3">
+            <TabsTrigger value="tracker" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
               <AlertTriangle className="w-3 h-3" />
-              Discrepancies
+              Issues
             </TabsTrigger>
-            <TabsTrigger value="add" className="gap-1 text-xs">
+            <TabsTrigger value="add" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
               <Plus className="w-3 h-3" />
-              Log New
+              New
             </TabsTrigger>
-            <TabsTrigger value="resources" className="gap-1 text-xs">
+            <TabsTrigger value="resources" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
               <FileText className="w-3 h-3" />
-              Resources
+              Help
             </TabsTrigger>
           </TabsList>
 

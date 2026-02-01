@@ -559,25 +559,25 @@ export function HRFormsTemplates() {
 
       {/* Category Tabs */}
       <Tabs value={activeCategory} onValueChange={(v) => setActiveCategory(v as typeof activeCategory)}>
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="all" className="gap-2">
+        <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-4">
+          <TabsTrigger value="all" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
             All
-            <Badge variant="secondary" className="ml-1">{categoryCounts.all}</Badge>
+            <Badge variant="secondary" className="ml-1 text-[9px] sm:text-xs">{categoryCounts.all}</Badge>
           </TabsTrigger>
-          <TabsTrigger value="hiring" className="gap-2">
-            <UserPlus className="w-4 h-4" />
-            <span className="hidden sm:inline">Hiring</span>
-            <Badge variant="secondary" className="ml-1">{categoryCounts.hiring}</Badge>
+          <TabsTrigger value="hiring" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+            <UserPlus className="w-3 h-3 sm:w-4 sm:h-4 hidden sm:inline" />
+            <span>Hiring</span>
+            <Badge variant="secondary" className="ml-1 text-[9px] sm:text-xs">{categoryCounts.hiring}</Badge>
           </TabsTrigger>
-          <TabsTrigger value="performance" className="gap-2">
-            <TrendingUp className="w-4 h-4" />
-            <span className="hidden sm:inline">Performance</span>
-            <Badge variant="secondary" className="ml-1">{categoryCounts.performance}</Badge>
+          <TabsTrigger value="performance" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+            <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4 hidden sm:inline" />
+            <span>Perf</span>
+            <Badge variant="secondary" className="ml-1 text-[9px] sm:text-xs">{categoryCounts.performance}</Badge>
           </TabsTrigger>
-          <TabsTrigger value="policy" className="gap-2">
-            <BookOpen className="w-4 h-4" />
-            <span className="hidden sm:inline">Policy</span>
-            <Badge variant="secondary" className="ml-1">{categoryCounts.policy}</Badge>
+          <TabsTrigger value="policy" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+            <BookOpen className="w-3 h-3 sm:w-4 sm:h-4 hidden sm:inline" />
+            <span>Policy</span>
+            <Badge variant="secondary" className="ml-1 text-[9px] sm:text-xs">{categoryCounts.policy}</Badge>
           </TabsTrigger>
         </TabsList>
 

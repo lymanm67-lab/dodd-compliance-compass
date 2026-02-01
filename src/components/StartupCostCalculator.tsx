@@ -351,9 +351,9 @@ export function StartupCostCalculator() {
 
         {/* Mode Toggle */}
         <Tabs value={mode} onValueChange={(v) => setMode(v as "simple" | "advanced")}>
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="simple">Simple Estimate</TabsTrigger>
-            <TabsTrigger value="advanced">Detailed Breakdown</TabsTrigger>
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-2">
+            <TabsTrigger value="simple" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[90px]">Simple</TabsTrigger>
+            <TabsTrigger value="advanced" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[90px]">Detailed</TabsTrigger>
           </TabsList>
 
           <TabsContent value="simple" className="space-y-4 mt-4">

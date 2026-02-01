@@ -208,18 +208,18 @@ export function DODDTrainingCalendar() {
       
       <CardContent>
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-3 mb-4">
-            <TabsTrigger value="all" className="text-xs">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-3 mb-4">
+            <TabsTrigger value="all" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">
               <Calendar className="h-3 w-3 mr-1" />
               All ({upcomingEvents.length})
             </TabsTrigger>
-            <TabsTrigger value="empathy" className="text-xs">
+            <TabsTrigger value="empathy" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">
               <Heart className="h-3 w-3 mr-1" />
               Empathy ({upcomingEmpathyEvents.length})
             </TabsTrigger>
-            <TabsTrigger value="reminders" className="text-xs">
+            <TabsTrigger value="reminders" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">
               <Bell className="h-3 w-3 mr-1" />
-              My Reminders ({eventsWithReminders.length})
+              My ({eventsWithReminders.length})
             </TabsTrigger>
           </TabsList>
           

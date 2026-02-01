@@ -327,14 +327,14 @@ export function ClaimsDashboard() {
         </div>
 
         <Tabs defaultValue="claims" className="space-y-4">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="claims" className="gap-1 text-xs">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-2">
+            <TabsTrigger value="claims" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[80px] gap-1">
               <FileText className="w-3 h-3" />
-              Claims List
+              Claims
             </TabsTrigger>
-            <TabsTrigger value="add" className="gap-1 text-xs">
+            <TabsTrigger value="add" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[80px] gap-1">
               <Plus className="w-3 h-3" />
-              Add Claim
+              Add
             </TabsTrigger>
           </TabsList>
 

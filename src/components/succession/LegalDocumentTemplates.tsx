@@ -300,11 +300,11 @@ export function LegalDocumentTemplates() {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="sale" className="space-y-4">
-          <TabsList className="grid grid-cols-3 w-full">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-3">
             {categories.map(cat => (
-              <TabsTrigger key={cat.id} value={cat.id} className="gap-1">
-                <cat.icon className="h-4 w-4" />
-                <span className="hidden sm:inline">{cat.label}</span>
+              <TabsTrigger key={cat.id} value={cat.id} className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
+                <cat.icon className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span>{cat.label}</span>
               </TabsTrigger>
             ))}
           </TabsList>

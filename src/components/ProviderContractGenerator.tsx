@@ -354,10 +354,10 @@ ${PDF_BRANDING.copyrightNotice}
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="template" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="template">1. Select Template</TabsTrigger>
-            <TabsTrigger value="details">2. Enter Details</TabsTrigger>
-            <TabsTrigger value="preview">3. Preview & Export</TabsTrigger>
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-3">
+            <TabsTrigger value="template" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[80px]">1. Template</TabsTrigger>
+            <TabsTrigger value="details" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[80px]">2. Details</TabsTrigger>
+            <TabsTrigger value="preview" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[80px]">3. Preview</TabsTrigger>
           </TabsList>
 
           <TabsContent value="template" className="space-y-4">

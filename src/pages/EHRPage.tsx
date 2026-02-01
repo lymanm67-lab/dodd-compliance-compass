@@ -39,26 +39,26 @@ export default function EHRPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 lg:w-auto lg:inline-grid">
-            <TabsTrigger value="dashboard" className="flex items-center gap-2">
-              <Activity className="h-4 w-4" />
-              Dashboard
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-5 lg:w-auto lg:inline-grid">
+            <TabsTrigger value="dashboard" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
+              <Activity className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Dash
             </TabsTrigger>
-            <TabsTrigger value="individuals" className="flex items-center gap-2">
-              <Users className="h-4 w-4" />
-              Individuals
+            <TabsTrigger value="individuals" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
+              <Users className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              People
             </TabsTrigger>
-            <TabsTrigger value="careplans" className="flex items-center gap-2">
-              <ClipboardList className="h-4 w-4" />
-              Care Plans
+            <TabsTrigger value="careplans" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
+              <ClipboardList className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Plans
             </TabsTrigger>
-            <TabsTrigger value="notes" className="flex items-center gap-2">
-              <FileText className="h-4 w-4" />
-              Progress Notes
+            <TabsTrigger value="notes" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
+              <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Notes
             </TabsTrigger>
-            <TabsTrigger value="assessments" className="flex items-center gap-2">
-              <FileHeart className="h-4 w-4" />
-              Assessments
+            <TabsTrigger value="assessments" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
+              <FileHeart className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Assess
             </TabsTrigger>
           </TabsList>
 

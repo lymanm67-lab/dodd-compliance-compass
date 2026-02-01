@@ -301,17 +301,17 @@ export default function MindsetJournalPage() {
 
         {/* Journal Type Tabs */}
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "leadership" | "staff" | "analytics")}>
-          <TabsList className="grid w-full grid-cols-3 mb-6">
-            <TabsTrigger value="leadership" className="gap-2">
-              <Crown className="h-4 w-4" />
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-3 mb-6">
+            <TabsTrigger value="leadership" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[80px] gap-1">
+              <Crown className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Leadership
             </TabsTrigger>
-            <TabsTrigger value="staff" className="gap-2">
-              <Briefcase className="h-4 w-4" />
+            <TabsTrigger value="staff" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[80px] gap-1">
+              <Briefcase className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Staff
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="gap-2">
-              <BarChart3 className="h-4 w-4" />
+            <TabsTrigger value="analytics" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[80px] gap-1">
+              <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Analytics
             </TabsTrigger>
           </TabsList>

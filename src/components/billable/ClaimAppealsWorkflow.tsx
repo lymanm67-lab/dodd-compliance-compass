@@ -316,14 +316,14 @@ export function ClaimAppealsWorkflow() {
       </div>
 
       <Tabs defaultValue="appeals" className="space-y-4">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="appeals" className="gap-2">
-            <Gavel className="h-4 w-4" />
-            Active Appeals ({appeals.length})
+        <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-2">
+          <TabsTrigger value="appeals" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[100px] gap-1">
+            <Gavel className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+            Appeals ({appeals.length})
           </TabsTrigger>
-          <TabsTrigger value="denied" className="gap-2">
-            <XCircle className="h-4 w-4" />
-            Denied Claims ({deniedClaims.length})
+          <TabsTrigger value="denied" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[100px] gap-1">
+            <XCircle className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+            Denied ({deniedClaims.length})
           </TabsTrigger>
         </TabsList>
 
