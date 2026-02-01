@@ -592,6 +592,110 @@ const SUSTAINING_STRATEGIES: Strategy[] = [
       "Celebrate individual achievements and milestones",
       "Maintain open communication with families/guardians",
       "Ask satisfied families for referrals"
+    ],
+    examples: [
+      "\"We send birthday cards and achievement certificates to celebrate individual milestones—families share these on social media!\"",
+      "\"Our quarterly survey asks: 'On a scale of 1-10, how likely are you to recommend us?' Anything below 8 triggers a personal follow-up call.\"",
+      "\"We host an annual family appreciation picnic—it's become our biggest referral generator.\""
+    ],
+    pitfalls: [
+      {
+        mistake: "Only surveying families when you think things are going well",
+        consequence: "You miss problems until they escalate to complaints or terminations",
+        solution: "Survey consistently every quarter regardless of perceived satisfaction levels"
+      },
+      {
+        mistake: "Collecting feedback but not acting on it",
+        consequence: "Families feel ignored and stop providing input",
+        solution: "Close the loop: Share what changes you made based on feedback"
+      },
+      {
+        mistake: "Only communicating when there's a problem",
+        consequence: "Families associate your calls with bad news",
+        solution: "Share positive updates, achievements, and good news regularly"
+      }
+    ],
+    scenarios: [
+      {
+        situation: "A guardian complains that their family member isn't making progress on ISP goals.",
+        response: "Schedule an in-person meeting within 48 hours. Review goals together, acknowledge concerns, and collaboratively adjust the plan. Document everything and follow up in 2 weeks.",
+        outcome: "The family feels heard, goals are realigned, and you've demonstrated responsiveness that builds long-term trust."
+      },
+      {
+        situation: "Your satisfaction survey shows declining scores over the past two quarters.",
+        response: "Conduct individual follow-up calls with low scorers, identify patterns, and present findings to your team with an action plan. Communicate changes to all families.",
+        outcome: "Proactive response prevents attrition and shows families you take their feedback seriously."
+      }
+    ],
+    tools: [
+      {
+        name: "Family Satisfaction Survey",
+        description: "Quarterly survey template to measure and track satisfaction",
+        template: `[AGENCY NAME] FAMILY SATISFACTION SURVEY
+
+Individual Served: _______________ Date: _______________
+Relationship to Individual: _______________
+
+Please rate the following (1=Poor, 5=Excellent):
+
+SERVICE QUALITY:
+___ Staff treat my family member with dignity and respect
+___ Services are delivered as scheduled
+___ Staff are knowledgeable and well-trained
+___ My family member is making progress on goals
+
+COMMUNICATION:
+___ I receive regular updates about services
+___ Staff respond promptly to my questions/concerns
+___ I feel comfortable raising issues with the agency
+___ The agency keeps me informed of changes
+
+OVERALL:
+___ I am satisfied with services overall
+___ I would recommend this agency to others
+
+What does our agency do well?
+_____________________________________________
+
+What could we improve?
+_____________________________________________
+
+May we contact you to discuss your feedback? ☐ Yes ☐ No
+
+Thank you for helping us improve!`
+      },
+      {
+        name: "Satisfaction Improvement Tracker",
+        description: "Track concerns and resolution actions",
+        template: `SATISFACTION ISSUE TRACKER
+
+DATE RECEIVED: _______________
+FAMILY/INDIVIDUAL: _______________
+REPORTED BY: _______________
+ISSUE TYPE: ☐ Service Quality ☐ Communication ☐ Staff ☐ Other
+
+ISSUE DESCRIPTION:
+_____________________________________________
+
+ROOT CAUSE IDENTIFIED:
+_____________________________________________
+
+ACTION PLAN:
+| Action | Responsible Party | Due Date | Status |
+|--------|-------------------|----------|--------|
+|        |                   |          |        |
+|        |                   |          |        |
+
+FOLLOW-UP CONTACT:
+Date: _______________ Method: ☐ Phone ☐ In-Person ☐ Email
+Family Response: _______________
+
+RESOLUTION CONFIRMED: ☐ Yes ☐ No
+Date Closed: _______________
+
+LESSONS LEARNED / SYSTEMIC CHANGES:
+_____________________________________________`
+      }
     ]
   },
   {
@@ -607,6 +711,101 @@ const SUSTAINING_STRATEGIES: Strategy[] = [
       "Proactively address service quality issues",
       "Maintain excellent documentation and communication",
       "Adapt services as individual needs change"
+    ],
+    examples: [
+      "\"We assign primary and backup DSPs to each individual—families know exactly who to expect and who to call if there's an absence.\"",
+      "\"When an individual's needs change, we proactively schedule an ISP review rather than waiting for the annual meeting.\"",
+      "\"Our retention rate jumped from 78% to 94% after we implemented consistent staff assignments.\""
+    ],
+    pitfalls: [
+      {
+        mistake: "Rotating staff frequently to 'cross-train'",
+        consequence: "Individuals never build rapport with caregivers, leading to behavioral issues and family frustration",
+        solution: "Prioritize consistency; cross-train through overlap shifts, not full rotations"
+      },
+      {
+        mistake: "Waiting for annual ISP meetings to address changing needs",
+        consequence: "Services become misaligned, families seek other providers",
+        solution: "Request ISP amendments proactively whenever significant changes occur"
+      },
+      {
+        mistake: "Ignoring small complaints because 'it's not a big deal'",
+        consequence: "Small issues compound into major dissatisfaction",
+        solution: "Address every concern within 48 hours, no matter how small"
+      }
+    ],
+    scenarios: [
+      {
+        situation: "A family's preferred DSP resigns unexpectedly.",
+        response: "Contact the family immediately, acknowledge the loss, introduce the replacement DSP personally, and offer a transition meeting. Have the departing DSP (if possible) introduce the replacement.",
+        outcome: "The family feels supported through the transition rather than blindsided, maintaining trust in your agency."
+      },
+      {
+        situation: "An individual's health has declined, and current services no longer meet their needs.",
+        response: "Proactively contact the SSA to request an ISP review. Present your observations with documentation. Propose service modifications before the family has to ask.",
+        outcome: "Your proactive approach demonstrates expertise and commitment, strengthening the relationship with both the family and SSA."
+      }
+    ],
+    tools: [
+      {
+        name: "Client Retention Risk Assessment",
+        description: "Quarterly checklist to identify at-risk clients",
+        template: `CLIENT RETENTION RISK ASSESSMENT
+
+Individual: _______________ Date: _______________
+Reviewer: _______________
+
+RISK INDICATORS (check all that apply):
+☐ Satisfaction score below 7 (last survey)
+☐ Recent complaint or grievance filed
+☐ Staff turnover affecting this individual
+☐ Missed or cancelled services in past 30 days
+☐ ISP goals not being met
+☐ Family communication has decreased
+☐ Competing provider has contacted family
+☐ Individual's needs have significantly changed
+☐ Billing or service authorization issues
+☐ Family requested meeting to 'discuss services'
+
+RISK LEVEL:
+☐ Low (0-2 indicators) - Standard monitoring
+☐ Medium (3-4 indicators) - Schedule family check-in
+☐ High (5+ indicators) - Immediate intervention required
+
+ACTION PLAN FOR MEDIUM/HIGH RISK:
+_____________________________________________
+_____________________________________________
+
+FOLLOW-UP DATE: _______________
+ASSIGNED TO: _______________`
+      },
+      {
+        name: "Staff Consistency Tracker",
+        description: "Monitor staff assignment stability",
+        template: `STAFF CONSISTENCY TRACKER
+
+Individual: _______________
+Preferred Staff: 1. _______________ 2. _______________
+
+MONTHLY CONSISTENCY LOG:
+| Week | Scheduled Staff | Actual Staff | Variance Reason |
+|------|-----------------|--------------|-----------------|
+| 1    |                 |              |                 |
+| 2    |                 |              |                 |
+| 3    |                 |              |                 |
+| 4    |                 |              |                 |
+
+CONSISTENCY RATE: _____% (Target: 85%+)
+
+If below 85%, action required:
+☐ Review scheduling process
+☐ Address staff availability issues
+☐ Hire/train backup staff
+☐ Communicate with family about challenges
+
+NOTES:
+_____________________________________________`
+      }
     ]
   },
   {
@@ -622,6 +821,107 @@ const SUSTAINING_STRATEGIES: Strategy[] = [
       "Share success stories (with appropriate consent)",
       "Offer to mentor new providers (builds reputation)",
       "Participate in provider quality initiatives"
+    ],
+    examples: [
+      "\"We send quarterly updates to every SSA who has referred to us—they love hearing about the progress their referrals are making.\"",
+      "\"After implementing a thank-you note system, our SSA referrals increased 40% in six months.\"",
+      "\"We volunteer to mentor new providers through the County Board—it positions us as experts and builds goodwill.\""
+    ],
+    pitfalls: [
+      {
+        mistake: "Only contacting SSAs when you need referrals or have capacity",
+        consequence: "SSAs feel used and refer to more engaged providers",
+        solution: "Check in quarterly even when census is full; share updates on individuals you serve"
+      },
+      {
+        mistake: "Not tracking which referral sources are most productive",
+        consequence: "You waste time on low-yield relationships while neglecting top referrers",
+        solution: "Track referral source, conversion rate, and retention by source"
+      },
+      {
+        mistake: "Sharing success stories without proper consent",
+        consequence: "HIPAA violation and damaged trust",
+        solution: "Always obtain written consent before sharing any identifying information"
+      }
+    ],
+    scenarios: [
+      {
+        situation: "An SSA who referred three individuals to you last year hasn't sent any referrals recently.",
+        response: "Call to check in: \"I wanted to thank you for the referrals last year—they're all doing great. I also wanted to see if there's anything we could do better to serve your caseload.\"",
+        outcome: "You learn the SSA has been overwhelmed with a new caseload. Your check-in reminds them you exist and opens dialogue about their current needs."
+      },
+      {
+        situation: "A satisfied family asks how they can help your agency grow.",
+        response: "Provide a simple referral card and say: \"If you know other families seeking services, we'd be honored if you'd share our information. Word-of-mouth is our best marketing.\"",
+        outcome: "Family referrals convert at 80%+ because they come with built-in trust."
+      }
+    ],
+    tools: [
+      {
+        name: "SSA Relationship Maintenance Calendar",
+        description: "Schedule regular touchpoints with referral sources",
+        template: `SSA RELATIONSHIP CALENDAR
+
+SSA NAME: _______________
+COUNTY: _______________
+SPECIALTY: _______________
+LAST REFERRAL: _______________
+
+QUARTERLY TOUCHPOINT SCHEDULE:
+| Quarter | Activity | Date Completed | Notes |
+|---------|----------|----------------|-------|
+| Q1      | Thank-you card + update | | |
+| Q2      | Coffee meeting or call | | |
+| Q3      | Share success story | | |
+| Q4      | Holiday card + capacity update | | |
+
+REFERRAL HISTORY:
+| Date | Individual | Service Type | Status | Still Active? |
+|------|------------|--------------|--------|---------------|
+|      |            |              |        |               |
+|      |            |              |        |               |
+
+RELATIONSHIP NOTES:
+• Personal details (birthday, interests): _______________
+• Preferences (email vs. call): _______________
+• Key concerns/priorities: _______________
+
+NEXT SCHEDULED CONTACT: _______________`
+      },
+      {
+        name: "Success Story Template",
+        description: "Share outcomes with referral sources (with consent)",
+        template: `SUCCESS STORY SHARING TEMPLATE
+
+CONSENT OBTAINED: ☐ Yes (attach form)
+
+INDIVIDUAL IDENTIFIER: [Use initials or pseudonym]
+
+BACKGROUND (2-3 sentences):
+When [Individual] came to us in [date], they were...
+
+SERVICES PROVIDED:
+• [Service 1]
+• [Service 2]
+
+OUTCOMES ACHIEVED:
+• [Measurable outcome 1]
+• [Measurable outcome 2]
+• [Quality of life improvement]
+
+FAMILY QUOTE (with permission):
+"_______________________________________________"
+
+KEY SUCCESS FACTORS:
+What made this outcome possible?
+_______________________________________________
+
+TO SHARE WITH:
+☐ Referring SSA  ☐ County Board  ☐ Website (anonymized)
+☐ Family Newsletter  ☐ Provider Fair Materials
+
+DATE SHARED: _______________ SHARED BY: _______________`
+      }
     ]
   },
   {
@@ -637,6 +937,114 @@ const SUSTAINING_STRATEGIES: Strategy[] = [
       "Share testimonials (with permission)",
       "Present at conferences and community events",
       "Build a professional social media presence"
+    ],
+    examples: [
+      "\"We redesigned our website to highlight our autism specialization—now 60% of new inquiries specifically mention that expertise.\"",
+      "\"Presenting at the Ohio Provider Resource Association conference led to three new County Board relationships.\"",
+      "\"Our monthly Facebook posts showcasing (anonymized) success stories generate 2-3 family inquiries per month.\""
+    ],
+    pitfalls: [
+      {
+        mistake: "Having an outdated website with incorrect contact information",
+        consequence: "Referrals go to competitors; you appear unprofessional",
+        solution: "Review website quarterly; update services, contact info, and staff photos"
+      },
+      {
+        mistake: "Marketing everything to everyone",
+        consequence: "You blend in with every other provider; no differentiation",
+        solution: "Identify 2-3 specializations and build your marketing around them"
+      },
+      {
+        mistake: "Ignoring online reviews and reputation",
+        consequence: "Negative reviews deter referrals; families research online",
+        solution: "Monitor Google, Facebook, and request reviews from satisfied families"
+      }
+    ],
+    scenarios: [
+      {
+        situation: "A competitor has a much stronger online presence and is attracting families who might otherwise choose you.",
+        response: "Invest in your digital presence: Update website with testimonials, create a Google Business profile, post monthly on social media, and encourage satisfied families to leave reviews.",
+        outcome: "Within 6 months, your online visibility improves, and families mention finding you through Google search."
+      },
+      {
+        situation: "You're invited to present at a County Board family event but have never done public speaking.",
+        response: "Accept the invitation. Prepare a 15-minute presentation on a topic you know well (e.g., 'Questions to Ask When Choosing a Provider'). Practice with your team. Bring materials.",
+        outcome: "Your presentation establishes you as an expert, builds County Board relationship, and introduces you directly to families seeking services."
+      }
+    ],
+    tools: [
+      {
+        name: "Website Audit Checklist",
+        description: "Quarterly review to ensure website effectiveness",
+        template: `WEBSITE AUDIT CHECKLIST
+
+Date: _______________ Reviewed By: _______________
+
+BASIC INFORMATION (verify accuracy):
+☐ Agency name, address, phone correct
+☐ Email address works (test it)
+☐ Hours of operation current
+☐ Service area/counties listed
+☐ Services offered accurately described
+
+CONTENT QUALITY:
+☐ No broken links
+☐ No outdated information (dates, events)
+☐ Staff photos current
+☐ Testimonials current (within 2 years)
+☐ Mobile-friendly (test on phone)
+
+CREDIBILITY ELEMENTS:
+☐ DODD certification mentioned
+☐ Staff credentials highlighted
+☐ Specializations clearly stated
+☐ Contact form works (test it)
+☐ Response time promised is accurate
+
+SEO BASICS:
+☐ Agency appears on Google search "[County] DD provider"
+☐ Google Business profile claimed and updated
+☐ County Board directory links to correct URL
+
+ACTION ITEMS:
+| Issue Found | Fix Required | Assigned To | Due Date |
+|-------------|--------------|-------------|----------|
+|             |              |             |          |
+|             |              |             |          |
+
+NEXT AUDIT DATE: _______________`
+      },
+      {
+        name: "Speaking Engagement Tracker",
+        description: "Track and plan conference/event presentations",
+        template: `SPEAKING ENGAGEMENT TRACKER
+
+ANNUAL GOAL: _____ presentations
+
+UPCOMING OPPORTUNITIES:
+| Event | Date | Audience | Topic | Status |
+|-------|------|----------|-------|--------|
+| OPRA Conference | | Providers | | ☐ Submit proposal |
+| County Board Family Night | | Families | | ☐ Volunteer |
+| Transition Fair | | Families/Schools | | ☐ Request table |
+
+COMPLETED PRESENTATIONS:
+| Date | Event | Topic | Audience Size | Leads Generated |
+|------|-------|-------|---------------|-----------------|
+|      |       |       |               |                 |
+
+PRESENTATION TOPICS (ready to deliver):
+☐ Choosing a DD Provider: Questions to Ask
+☐ Understanding Your Rights Under Ohio DD Law
+☐ [Your Specialization] Best Practices
+☐ Transition Planning: What Families Need to Know
+
+MATERIALS INVENTORY:
+☐ PowerPoint templates
+☐ Handouts (qty: ____)
+☐ Business cards (qty: ____)
+☐ Capability sheets (qty: ____)`
+      }
     ]
   },
   {
@@ -652,6 +1060,121 @@ const SUSTAINING_STRATEGIES: Strategy[] = [
       "Provide realistic timeline expectations",
       "Prioritize based on urgency and fit",
       "Plan capacity expansion when waitlist grows"
+    ],
+    examples: [
+      "\"We contact every waitlisted family monthly with an update—even if it's just 'no change yet.' They appreciate being remembered.\"",
+      "\"Our waitlist dashboard shows us exactly who's been waiting longest and who has urgent needs.\"",
+      "\"When our waitlist exceeded 10 families, we started planning to hire two new DSPs—that waitlist funded our expansion.\""
+    ],
+    pitfalls: [
+      {
+        mistake: "Adding families to a waitlist and then forgetting about them",
+        consequence: "Families feel ignored and find another provider; you lose future revenue",
+        solution: "Set calendar reminders for monthly waitlist outreach"
+      },
+      {
+        mistake: "Promising timeline estimates you can't keep",
+        consequence: "Families become frustrated and complain to SSAs",
+        solution: "Provide conservative estimates and communicate proactively if delays occur"
+      },
+      {
+        mistake: "Not having criteria for waitlist prioritization",
+        consequence: "You can't explain why some families wait longer than others",
+        solution: "Document clear, fair criteria (urgency, service type, date added)"
+      }
+    ],
+    scenarios: [
+      {
+        situation: "Your waitlist has grown to 15 families, but you're hesitant to hire more staff because you're unsure if the demand will last.",
+        response: "Analyze your waitlist: How many have confirmed funding? What services do they need? Create a hiring plan triggered when waitlist hits 10 confirmed families.",
+        outcome: "You expand strategically rather than reactively, maintaining quality while capturing growth opportunities."
+      },
+      {
+        situation: "A waitlisted family calls, frustrated that they've been waiting 4 months while they see you posting about accepting new clients.",
+        response: "Apologize for the confusion and explain your capacity by service type. If they qualify for an opening, prioritize them. If not, provide a clear explanation and realistic timeline.",
+        outcome: "Transparent communication salvages the relationship. The family understands and appreciates your honesty."
+      }
+    ],
+    tools: [
+      {
+        name: "Waitlist Management Spreadsheet",
+        description: "Track and prioritize waitlisted families",
+        template: `WAITLIST MANAGEMENT TRACKER
+
+Last Updated: _______________
+
+WAITLIST ENTRIES:
+| # | Date Added | Family Name | Contact | Service Needed | Urgency | SSA | Funding Status | Last Contact | Notes |
+|---|------------|-------------|---------|----------------|---------|-----|----------------|--------------|-------|
+| 1 |            |             |         |                | H/M/L   |     | ☐ Confirmed    |              |       |
+| 2 |            |             |         |                | H/M/L   |     | ☐ Confirmed    |              |       |
+| 3 |            |             |         |                | H/M/L   |     | ☐ Confirmed    |              |       |
+
+PRIORITIZATION CRITERIA:
+1. High Urgency (safety concerns, loss of current provider)
+2. Confirmed funding
+3. Date added to waitlist
+4. Service type match
+
+CAPACITY DASHBOARD:
+Current Census: _____ | Capacity: _____ | Openings: _____
+
+WAITLIST BY SERVICE TYPE:
+• Homemaker/Personal Care: _____
+• Day Services: _____
+• Residential: _____
+• Respite: _____
+
+EXPANSION TRIGGER: When waitlist exceeds _____ confirmed families, initiate hiring process.`
+      },
+      {
+        name: "Waitlist Communication Templates",
+        description: "Monthly outreach templates for waitlisted families",
+        template: `WAITLIST COMMUNICATION TEMPLATES
+
+INITIAL WAITLIST CONFIRMATION:
+Dear [Family Name],
+
+Thank you for your interest in [Agency Name]. We've added [Individual Name] to our waitlist for [service type].
+
+Current waitlist position: #___
+Estimated wait time: [X-Y months] (this is an estimate and may change)
+
+We will contact you monthly with updates. In the meantime, please let us know if:
+• Your contact information changes
+• Your service needs change
+• You find services elsewhere
+
+We look forward to serving your family.
+[Signature]
+
+---
+
+MONTHLY UPDATE (No Change):
+Dear [Family Name],
+
+This is your monthly update regarding [Individual Name]'s place on our waitlist.
+
+Current status: Waitlist position #___
+Estimated availability: [Month/timeframe]
+
+Nothing has changed since our last update. We continue to keep you in mind as capacity opens.
+
+Please reply to confirm your continued interest.
+[Signature]
+
+---
+
+CAPACITY AVAILABLE:
+Dear [Family Name],
+
+Great news! We have capacity available for [service type] and would like to schedule an intake meeting for [Individual Name].
+
+Please contact us within 5 business days at [phone] or [email] to schedule.
+
+We look forward to welcoming you to [Agency Name]!
+[Signature]`
+      }
     ]
   }
 ];
