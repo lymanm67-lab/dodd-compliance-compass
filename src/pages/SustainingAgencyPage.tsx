@@ -581,19 +581,24 @@ Remember: an honest self-assessment is your first line of defense against compli
                     <TooltipContent>Listen to assessment instructions and how to use the report</TooltipContent>
                   </Tooltip>
                   {isCompleted && !isRetaking && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        setIsRetaking(true);
-                        setAssessmentAnswers({});
-                        setShowAssessment(true);
-                      }}
-                      className="gap-1 text-xs px-2 sm:px-3"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                      <span className="hidden sm:inline">Retake</span>
-                    </Button>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            setIsRetaking(true);
+                            setAssessmentAnswers({});
+                            setShowAssessment(true);
+                          }}
+                          className="gap-1 text-xs px-2 sm:px-3"
+                        >
+                          <RotateCcw className="w-4 h-4" />
+                          <span className="hidden sm:inline">Retake</span>
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>Retake assessment</TooltipContent>
+                    </Tooltip>
                   )}
                   <Button
                     variant="outline"
