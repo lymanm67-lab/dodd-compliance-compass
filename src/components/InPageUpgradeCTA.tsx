@@ -25,7 +25,7 @@ const tierConfig = {
     color: "from-accent to-yellow-500",
     bgColor: "bg-accent/5",
     borderColor: "border-accent/30",
-    price: "$99/mo",
+    price: "$129/mo",
   },
   agency: {
     name: "Agency",
@@ -39,7 +39,7 @@ const tierConfig = {
     color: "from-emerald-500 to-teal-600",
     bgColor: "bg-emerald-50 dark:bg-emerald-950/30",
     borderColor: "border-emerald-200 dark:border-emerald-800",
-    price: "$349/mo",
+    price: "$449/mo",
   },
 };
 
