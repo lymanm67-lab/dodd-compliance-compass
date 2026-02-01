@@ -1019,6 +1019,143 @@ export const HR_HUB_TOPICS: HRTopic[] = [
     ],
     requiredForms: ["Records Retention Schedule", "Record Destruction Authorization Form", "File Access Log", "Backup Verification Checklist"],
     ttsScript: "Proper file management protects your agency, your employees, and the individuals you serve. Different records have different retention requirements. Personnel files must be kept 7 years after separation. Background check records require secure, centralized storage. Investigation files need strict confidentiality controls. Tax and payroll records should be retained 7-10 years. Individual service records stay 7 years after discharge. Always use a documented retention schedule, never destroy records without authorization, and back up electronic records with tested recovery procedures."
+  },
+  {
+    id: "staff-engagement",
+    title: "Staff Engagement & Retention",
+    icon: "Heart",
+    description: "Build a culture of recognition, growth, and career advancement to retain your best employees",
+    keyPrinciples: [
+      "Recognition is the foundation of engagement—acknowledge effort consistently and meaningfully",
+      "Career paths give employees a reason to stay—show them their future with your agency",
+      "Professional development demonstrates investment in your team's growth",
+      "Fair compensation and benefits compete with market rates",
+      "Work-life balance prevents burnout and turnover in demanding caregiving roles",
+      "Regular feedback and open communication build trust and loyalty"
+    ],
+    scenarios: [
+      {
+        id: "se-1",
+        title: "High Performer Considering Leaving",
+        situation: "Your best DSP mentions they're considering leaving for a position at another agency that pays $1/hour more. They've been with you for 3 years and are beloved by families.",
+        correctApproach: "Schedule a private meeting immediately. Listen to their concerns beyond just pay. Discuss their career goals and what would make them want to stay. Consider a raise, promotion to Lead DSP, or other incentives. Create a retention plan that addresses their specific motivations.",
+        incorrectApproach: "Assuming it's only about money and offering a small raise, or letting them go without a conversation because you 'can't compete with other agencies.'",
+        outcome: "After learning the DSP wanted more responsibility, the director created a Lead DSP position with training duties, a $2/hour raise, and a path to becoming a trainer. The employee stayed and became the agency's top mentor.",
+        keyTakeaway: "Retention requires understanding individual motivations. Money matters, but career growth and recognition often matter more.",
+        quizOptions: {
+          correct: "Schedule a private meeting to understand their full concerns and discuss career growth options",
+          incorrect: "Match the competing offer with a $1/hour raise to keep them",
+          correctHint: "Understanding motivations leads to lasting retention",
+          incorrectHint: "Matching pay alone doesn't address deeper concerns"
+        }
+      },
+      {
+        id: "se-2",
+        title: "Low Morale After Difficult Period",
+        situation: "After a challenging month with multiple call-offs, a complaint investigation, and increased workloads, your team seems exhausted and disengaged. Staff meetings feel tense, and you've noticed more errors in documentation.",
+        correctApproach: "Acknowledge the difficult period openly. Host a team appreciation event—even something simple like pizza and recognition. Give specific praise to those who stepped up. Address workload concerns with a concrete plan. Consider temporary incentives like bonus pay for extra shifts.",
+        incorrectApproach: "Ignoring the morale issue and hoping it resolves itself, or focusing only on correcting the documentation errors without addressing the underlying exhaustion.",
+        outcome: "The director held a 'Thank You Thursday' with catered lunch and individual recognition cards. She announced a $25 bonus for anyone who picked up extra shifts that month. Within two weeks, morale improved and errors decreased.",
+        keyTakeaway: "Difficult periods require immediate acknowledgment and appreciation. Ignoring low morale leads to turnover.",
+        quizOptions: {
+          correct: "Acknowledge the challenges, host an appreciation event, and address workload concerns",
+          incorrect: "Schedule additional training to address the documentation errors",
+          correctHint: "Recognition during hard times builds loyalty",
+          incorrectHint: "Training alone ignores the root cause of burnout"
+        }
+      },
+      {
+        id: "se-3",
+        title: "Creating Career Advancement Opportunities",
+        situation: "You notice that most of your DSPs leave after 2-3 years, often citing lack of advancement. You're a small agency with few supervisory positions. How do you create career paths?",
+        correctApproach: "Create non-supervisory advancement tracks: Lead DSP, Trainer, Mentor, Specialized Care Provider (behavioral, medical complexity), Quality Assurance Assistant. Each role has clear criteria, additional responsibilities, and increased pay. Document the career ladder and share it during hiring and performance reviews.",
+        incorrectApproach: "Telling employees there's no room for advancement because you're a small agency, or creating meaningless title changes without real responsibility or pay increases.",
+        outcome: "The agency created three advancement levels: DSP I (entry), DSP II (after certification milestones), and DSP III (specialized or training duties). Each level had defined criteria and pay increases. Turnover dropped 40% within a year.",
+        keyTakeaway: "Career paths don't require supervisory positions. Create meaningful progression through specialization, training roles, and skill development.",
+        quizOptions: {
+          correct: "Create non-supervisory advancement tracks with clear criteria and meaningful pay increases",
+          incorrect: "Explain that small agencies can't offer advancement like larger organizations",
+          correctHint: "Advancement comes from responsibility, not just titles",
+          incorrectHint: "Size doesn't prevent creative career pathing"
+        }
+      },
+      {
+        id: "se-4",
+        title: "Recognition Program Design",
+        situation: "You want to implement a staff recognition program but aren't sure what would be meaningful. Some employees seem motivated by public praise, others by tangible rewards, and some just want to be left alone to do their work.",
+        correctApproach: "Create a multi-faceted recognition program: monthly verbal recognition in team meetings, quarterly awards with small gifts ($25-50), annual 'Excellence Awards' with meaningful prizes, and private thank-you notes for those who prefer low-key appreciation. Ask employees directly how they like to be recognized.",
+        incorrectApproach: "Implementing a one-size-fits-all program like monthly 'Employee of the Month' that embarrasses introverts or creates competition, or recognition that feels forced or inauthentic.",
+        outcome: "After surveying staff, the agency created 'Recognition Bingo'—staff could earn squares for various achievements and choose their own reward type. Some chose public recognition, others gift cards, others extra PTO hours. Engagement scores increased significantly.",
+        keyTakeaway: "Effective recognition matches the recipient's preferences. What motivates one person may embarrass another. Offer choices.",
+        quizOptions: {
+          correct: "Create a multi-faceted program with choices and ask employees how they prefer to be recognized",
+          incorrect: "Launch a monthly Employee of the Month program with public announcement",
+          correctHint: "Recognition should match individual preferences",
+          incorrectHint: "One-size-fits-all programs miss individual motivations"
+        }
+      },
+      {
+        id: "se-5",
+        title: "Exit Interview Reveals Systemic Issues",
+        situation: "During exit interviews, the last three departing DSPs all mentioned the same issue: a supervisor who micromanages, criticizes publicly, and never says 'thank you.' You've received similar feedback before but the supervisor meets all their metrics.",
+        correctApproach: "Take the pattern seriously—three similar reports indicate a systemic problem. Meet with the supervisor privately to share the feedback (without naming sources). Provide coaching on recognition and leadership style. Monitor for improvement through staff surveys and follow-up. Address that meeting metrics isn't enough if it causes turnover.",
+        incorrectApproach: "Dismissing the feedback because the supervisor 'gets results,' or defending the supervisor because departing employees 'just couldn't handle feedback.'",
+        outcome: "The director required the supervisor to attend leadership coaching focused on recognition and communication. After 90 days, staff survey scores improved. The supervisor learned that appreciation and results aren't mutually exclusive.",
+        keyTakeaway: "Supervisor behavior directly impacts retention. Meeting metrics while driving away staff is a net loss for the agency.",
+        quizOptions: {
+          correct: "Take the pattern seriously, provide coaching to the supervisor, and monitor for improvement",
+          incorrect: "Keep the supervisor since they meet their metrics and performance standards",
+          correctHint: "High turnover costs more than any metric gain",
+          incorrectHint: "Results without retention is ultimately costly"
+        }
+      }
+    ],
+    bestPractices: [
+      "Recognize staff publicly and privately—both are important for different people",
+      "Create clear career advancement criteria and share them with all employees",
+      "Conduct 'stay interviews' with high performers to understand what keeps them engaged",
+      "Offer professional development opportunities: certifications, conferences, training",
+      "Celebrate work anniversaries, certifications earned, and personal milestones",
+      "Survey staff engagement annually and act on the feedback",
+      "Train supervisors on recognition and appreciation as core leadership skills",
+      "Exit interviews should be conducted by someone other than the direct supervisor",
+      "Competitive pay matters—benchmark against market rates regularly",
+      "Consider creative benefits: flexible scheduling, PTO donations, wellness programs"
+    ],
+    pitfalls: [
+      {
+        title: "Recognition Inconsistency",
+        description: "Recognizing some employees frequently while overlooking others, creating perceptions of favoritism.",
+        prevention: "Track recognition to ensure all employees receive acknowledgment. Rotate 'spotlight' opportunities. Ask supervisors to recognize at least one team member weekly."
+      },
+      {
+        title: "Empty Career Promises",
+        description: "Discussing advancement opportunities that never materialize, eroding trust and increasing turnover.",
+        prevention: "Only promise what you can deliver. Create documented career ladders with specific criteria. When advancement isn't possible, be honest about timeline and alternatives."
+      },
+      {
+        title: "Ignoring Exit Interview Patterns",
+        description: "Conducting exit interviews but not analyzing or acting on recurring themes.",
+        prevention: "Review exit interview data quarterly. Look for patterns. When multiple employees cite the same issue, treat it as systemic and address it directly."
+      },
+      {
+        title: "Supervisor Blind Spots",
+        description: "Not training supervisors on engagement and recognition, leading to inconsistent employee experiences.",
+        prevention: "Include engagement skills in supervisor training and evaluations. Hold supervisors accountable for their team's retention and satisfaction scores."
+      },
+      {
+        title: "One-Size-Fits-All Recognition",
+        description: "Assuming all employees want the same type of recognition (public praise, gifts, etc.).",
+        prevention: "Ask employees directly how they prefer to be recognized. Offer multiple recognition formats. Respect that some prefer private acknowledgment."
+      },
+      {
+        title: "Neglecting Work-Life Balance",
+        description: "Expecting caregivers to always be available, leading to burnout in an already demanding field.",
+        prevention: "Honor scheduled time off. Limit last-minute schedule changes. Recognize that DSPs need recovery time. Model healthy boundaries from leadership."
+      }
+    ],
+    requiredForms: ["Stay Interview Guide", "Career Development Plan", "Recognition Nomination Form", "Staff Engagement Survey", "Exit Interview Form"],
+    ttsScript: "Staff engagement and retention are critical for agency success. In the DD field, turnover is expensive and disruptive to the individuals you serve. Focus on five key areas: First, recognition—acknowledge effort consistently through both public praise and private thank-yous. Second, career paths—show employees their future with your agency through clear advancement criteria. Third, professional development—invest in certifications and training. Fourth, competitive compensation—benchmark regularly against market rates. Fifth, work-life balance—prevent burnout by respecting time off. Remember that supervisor behavior directly impacts retention. Train your leaders on appreciation as a core skill. Conduct stay interviews with high performers and act on exit interview patterns. Engaged employees provide better care and stay longer."
   }
 ];
 

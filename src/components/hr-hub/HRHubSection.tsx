@@ -50,6 +50,12 @@ const TOPIC_CATEGORIES = [
     icon: <FileText className="w-4 h-4" />
   },
   {
+    id: "engagement",
+    label: "Staff Engagement",
+    topics: ["staff-engagement"],
+    icon: <TrendingUp className="w-4 h-4" />
+  },
+  {
     id: "compliance",
     label: "Policies & Procedures",
     topics: ["hr-policies", "sop-creation", "termination"],
