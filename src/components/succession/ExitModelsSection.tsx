@@ -28,7 +28,31 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
+import { TextToSpeech } from "@/components/TextToSpeech";
 import { toast } from "sonner";
+
+// Helper functions to generate TTS text for each content type
+const generateExamplesText = (examples: string[]): string => {
+  return "Examples. " + examples.map((ex, i) => `Example ${i + 1}: ${ex}`).join(". ");
+};
+
+const generatePitfallsText = (pitfalls: { mistake: string; consequence: string; solution: string }[]): string => {
+  return "Common Pitfalls. " + pitfalls.map((p, i) => 
+    `Pitfall ${i + 1}: ${p.mistake}. Consequence: ${p.consequence}. Solution: ${p.solution}`
+  ).join(". ");
+};
+
+const generateScenariosText = (scenarios: { situation: string; response: string; outcome: string }[]): string => {
+  return "Scenarios. " + scenarios.map((s, i) => 
+    `Scenario ${i + 1}. Situation: ${s.situation}. Best Response: ${s.response}. Expected Outcome: ${s.outcome}`
+  ).join(". ");
+};
+
+const generateToolsText = (tools: { name: string; description: string; template: string }[]): string => {
+  return "Tools and Templates. " + tools.map((t, i) => 
+    `Tool ${i + 1}: ${t.name}. ${t.description}`
+  ).join(". ");
+};
 
 interface ExitModel {
   id: string;
@@ -946,6 +970,16 @@ export function ExitModelsSection() {
 
                                 {/* Examples Tab */}
                                 <TabsContent value="examples" className="mt-4 space-y-3">
+                                  {model.examples && model.examples.length > 0 && (
+                                    <div className="flex justify-end mb-2">
+                                      <TextToSpeech 
+                                        text={generateExamplesText(model.examples)} 
+                                        variant="button" 
+                                        label="Listen" 
+                                        className="scale-90"
+                                      />
+                                    </div>
+                                  )}
                                   {model.examples?.map((example, idx) => (
                                     <div key={idx} className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
                                       <div className="flex items-start gap-2">
@@ -958,6 +992,16 @@ export function ExitModelsSection() {
 
                                 {/* Pitfalls Tab */}
                                 <TabsContent value="pitfalls" className="mt-4 space-y-4">
+                                  {model.pitfalls && model.pitfalls.length > 0 && (
+                                    <div className="flex justify-end mb-2">
+                                      <TextToSpeech 
+                                        text={generatePitfallsText(model.pitfalls)} 
+                                        variant="button" 
+                                        label="Listen" 
+                                        className="scale-90"
+                                      />
+                                    </div>
+                                  )}
                                   {model.pitfalls?.map((pitfall, idx) => (
                                     <div key={idx} className="p-4 rounded-lg border border-red-500/20 bg-red-500/5">
                                       <div className="flex items-start gap-2 mb-2">
@@ -986,6 +1030,16 @@ export function ExitModelsSection() {
 
                                 {/* Scenarios Tab */}
                                 <TabsContent value="scenarios" className="mt-4 space-y-4">
+                                  {model.scenarios && model.scenarios.length > 0 && (
+                                    <div className="flex justify-end mb-2">
+                                      <TextToSpeech 
+                                        text={generateScenariosText(model.scenarios)} 
+                                        variant="button" 
+                                        label="Listen" 
+                                        className="scale-90"
+                                      />
+                                    </div>
+                                  )}
                                   {model.scenarios?.map((scenario, idx) => (
                                     <div key={idx} className="p-4 rounded-lg border border-purple-500/20 bg-purple-500/5">
                                       <div className="space-y-3">
@@ -1017,6 +1071,16 @@ export function ExitModelsSection() {
 
                                 {/* Tools Tab */}
                                 <TabsContent value="tools" className="mt-4 space-y-4">
+                                  {model.tools && model.tools.length > 0 && (
+                                    <div className="flex justify-end mb-2">
+                                      <TextToSpeech 
+                                        text={generateToolsText(model.tools)} 
+                                        variant="button" 
+                                        label="Listen" 
+                                        className="scale-90"
+                                      />
+                                    </div>
+                                  )}
                                   {model.tools?.map((tool, idx) => (
                                     <div key={idx} className="p-4 rounded-lg border border-emerald-500/20 bg-emerald-500/5">
                                       <div className="flex items-start justify-between mb-3">
