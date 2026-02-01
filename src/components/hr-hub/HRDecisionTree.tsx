@@ -36,13 +36,18 @@ interface HRDecisionTreeProps {
 
 // Generate decision tree from scenario data
 function generateDecisionTree(scenario: HRScenario): DecisionNode {
+  const correctText = scenario.quizOptions?.correct || "Handle professionally following best practices";
+  const incorrectText = scenario.quizOptions?.incorrect || "Take the quick or easy approach";
+  const correctHint = scenario.quizOptions?.correctHint;
+  const incorrectHint = scenario.quizOptions?.incorrectHint;
+
   return {
     id: "start",
     text: scenario.situation,
     nextNodes: [
       {
         id: "correct",
-        text: "Handle professionally following best practices",
+        text: correctText + (correctHint ? ` (Hint: ${correctHint})` : ""),
         isCorrect: true,
         feedback: scenario.correctApproach,
         nextNodes: [
@@ -56,7 +61,7 @@ function generateDecisionTree(scenario: HRScenario): DecisionNode {
       },
       {
         id: "incorrect",
-        text: "Take the quick or easy approach",
+        text: incorrectText + (incorrectHint ? ` (Hint: ${incorrectHint})` : ""),
         isCorrect: false,
         feedback: scenario.incorrectApproach,
         nextNodes: [
