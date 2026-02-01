@@ -488,30 +488,60 @@ export default function SuccessionPlanningPage() {
         <div className="container max-w-6xl mx-auto px-4 py-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <TabsList className="grid w-full grid-cols-6 max-w-3xl">
-              <TabsTrigger value="assessment" className="gap-2">
-                <ClipboardCheck className="w-4 h-4" />
-                <span className="hidden sm:inline">Assessment</span>
-              </TabsTrigger>
-              <TabsTrigger value="scenarios" className="gap-2">
-                <GraduationCap className="w-4 h-4" />
-                <span className="hidden sm:inline">Scenarios</span>
-              </TabsTrigger>
-              <TabsTrigger value="succession" className="gap-2">
-                <UserCheck className="w-4 h-4" />
-                <span className="hidden sm:inline">Succession</span>
-              </TabsTrigger>
-              <TabsTrigger value="selling" className="gap-2">
-                <DollarSign className="w-4 h-4" />
-                <span className="hidden sm:inline">Selling</span>
-              </TabsTrigger>
-              <TabsTrigger value="closing" className="gap-2">
-                <Building2 className="w-4 h-4" />
-                <span className="hidden sm:inline">Closing</span>
-              </TabsTrigger>
-              <TabsTrigger value="forms" className="gap-2">
-                <FileText className="w-4 h-4" />
-                <span className="hidden sm:inline">Forms</span>
-              </TabsTrigger>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <TabsTrigger value="assessment" className="gap-2">
+                    <ClipboardCheck className="w-4 h-4" />
+                    <span className="hidden sm:inline">Assessment</span>
+                  </TabsTrigger>
+                </TooltipTrigger>
+                <TooltipContent>Readiness Assessment</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <TabsTrigger value="scenarios" className="gap-2">
+                    <GraduationCap className="w-4 h-4" />
+                    <span className="hidden sm:inline">Scenarios</span>
+                  </TabsTrigger>
+                </TooltipTrigger>
+                <TooltipContent>Practice Scenarios</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <TabsTrigger value="succession" className="gap-2">
+                    <UserCheck className="w-4 h-4" />
+                    <span className="hidden sm:inline">Succession</span>
+                  </TabsTrigger>
+                </TooltipTrigger>
+                <TooltipContent>Succession Timeline</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <TabsTrigger value="selling" className="gap-2">
+                    <DollarSign className="w-4 h-4" />
+                    <span className="hidden sm:inline">Selling</span>
+                  </TabsTrigger>
+                </TooltipTrigger>
+                <TooltipContent>Selling Your Agency</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <TabsTrigger value="closing" className="gap-2">
+                    <Building2 className="w-4 h-4" />
+                    <span className="hidden sm:inline">Closing</span>
+                  </TabsTrigger>
+                </TooltipTrigger>
+                <TooltipContent>Agency Closure</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <TabsTrigger value="forms" className="gap-2">
+                    <FileText className="w-4 h-4" />
+                    <span className="hidden sm:inline">Forms</span>
+                  </TabsTrigger>
+                </TooltipTrigger>
+                <TooltipContent>Forms & Templates</TooltipContent>
+              </Tooltip>
             </TabsList>
             
             {/* Assessment Tab */}
