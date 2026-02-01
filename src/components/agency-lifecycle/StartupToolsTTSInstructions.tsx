@@ -276,14 +276,14 @@ export function StartupToolsTTSInstructions() {
                       className="mt-3"
                     >
                       <Tabs value={activeTab} onValueChange={setActiveTab}>
-                        <TabsList className={`grid w-full ${isDemoMode ? 'grid-cols-5' : 'grid-cols-4'} mb-4`}>
-                          <TabsTrigger value="overview" className="text-xs">Overview</TabsTrigger>
-                          <TabsTrigger value="scenarios" className="text-xs">Scenarios</TabsTrigger>
-                          <TabsTrigger value="examples" className="text-xs">Examples</TabsTrigger>
-                          <TabsTrigger value="pitfalls" className="text-xs">Pitfalls</TabsTrigger>
+                        <TabsList className={`flex flex-wrap h-auto gap-1 w-full mb-4 ${isDemoMode ? 'sm:grid sm:grid-cols-5' : 'sm:grid sm:grid-cols-4'}`}>
+                          <TabsTrigger value="overview" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Overview</TabsTrigger>
+                          <TabsTrigger value="scenarios" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Scenarios</TabsTrigger>
+                          <TabsTrigger value="examples" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Examples</TabsTrigger>
+                          <TabsTrigger value="pitfalls" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Pitfalls</TabsTrigger>
                           {isDemoMode && (
-                            <TabsTrigger value="demo-status" className="text-xs text-emerald-600">
-                              <FlaskConical className="h-3 w-3 mr-1" />
+                            <TabsTrigger value="demo-status" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] text-emerald-600">
+                              <FlaskConical className="h-3 w-3 mr-1 hidden sm:inline" />
                               Status
                             </TabsTrigger>
                           )}
