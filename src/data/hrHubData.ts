@@ -1119,19 +1119,21 @@ export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickRe
   {
     title: "Record Retention Requirements",
     items: [
-      { text: "Personnel Files: 7 years after separation", reference: "OAC 5123-2-08", referenceUrl: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08" },
-      { text: "Background Checks: 7 years (store separately)", reference: "OAC 5123-2-02", referenceUrl: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02" },
-      { text: "Investigation Files: 7 years (confidential storage)", reference: "OAC 5123-17-02", referenceUrl: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" },
-      { text: "Tax/Payroll: 7-10 years minimum", reference: "26 CFR §31.6001-1", referenceUrl: "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-C/part-31/subpart-G/section-31.6001-1" },
-      { text: "Individual Records: 7 years after discharge", reference: "OAC 5123-2-08", referenceUrl: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08" },
-      { text: "Training Records: Duration of employment + 5 years", reference: "OAC 5123-2-08", referenceUrl: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08" },
-      { text: "I-9 Forms: 3 years after hire OR 1 year after termination", reference: "8 CFR §274a.2", referenceUrl: "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-274a/subpart-A/section-274a.2" }
+      "Personnel Files: 7 years after separation",
+      "Background Checks: 7 years (store separately)",
+      "Investigation Files: 7 years (confidential storage)",
+      "Tax/Payroll: 7-10 years minimum",
+      "Individual Records: 7 years after discharge",
+      "Training Records: Duration of employment + 5 years",
+      "I-9 Forms: 3 years after hire OR 1 year after termination"
     ],
     note: "These are minimum requirements. When in doubt, retain longer. Consult your attorney for specific situations. Electronic records require the same retention periods as paper records.",
     references: [
       { label: "OAC 5123-2-08 (Provider Requirements)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08" },
       { label: "OAC 5123-2-02 (Background Checks)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02" },
-      { label: "OAC 5123-17-02 (MUI Investigations)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" }
+      { label: "OAC 5123-17-02 (MUI Investigations)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" },
+      { label: "26 CFR §31.6001-1 (Tax/Payroll)", url: "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-C/part-31/subpart-G/section-31.6001-1" },
+      { label: "8 CFR §274a.2 (I-9 Forms)", url: "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-274a/subpart-A/section-274a.2" }
     ],
     collapsible: true
   }
