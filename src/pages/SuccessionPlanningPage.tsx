@@ -43,7 +43,18 @@ import { SuccessionAssessment } from "@/components/succession/SuccessionAssessme
 import { SuccessionScenarios } from "@/components/succession/SuccessionScenarios";
 import { SuccessionForms } from "@/components/succession/SuccessionForms";
 import { ValuationCalculator } from "@/components/succession/ValuationCalculator";
+import { ValuationFactorsDropdown } from "@/components/succession/ValuationFactorsDropdown";
 import { CheckCircle, XCircle } from "lucide-react";
+
+// Section-level TTS audio scripts
+const SECTION_AUDIO_SCRIPTS = {
+  assessment: "The Succession Readiness Assessment evaluates your agency's preparedness for transition. Answer questions about your operations, compliance, documentation, and leadership to receive a readiness grade. This helps identify areas needing attention before you can successfully transition, sell, or close your agency. Take your time and answer honestly for the most accurate assessment.",
+  scenarios: "The Succession Scenarios section lets you practice real-world decision making through interactive quizzes. Work through challenging situations involving leadership transitions, compliance considerations, and stakeholder communication. Earn points for correct answers and test your readiness for actual succession events.",
+  succession: "The Succession Timeline guides you through internal leadership transitions over 12 to 24 months. The three phases are: Assess and Plan, where you evaluate options and develop strategy. Prepare for Transition, where you strengthen operations and documentation. And Execute Transition, where you complete the transfer while maintaining service quality. Each phase includes critical tasks and checklists to keep you on track.",
+  selling: "When selling your agency, preparation is key to maximizing value. DD provider agencies typically sell for 2 to 4 times annual EBITDA, depending on factors like compliance history, staff retention, contract diversity, and documentation quality. Use the valuation calculator to estimate your agency's worth, and review the due diligence checklist to prepare for buyer inquiries.",
+  closing: "If you decide to close your agency, your primary obligation is ensuring continuity of care for all individuals served. Begin planning at least 90 days before your target date, notify DODD and County Boards immediately, and work closely with SSAs to transition individuals to other providers. The timeline covers decision and planning, individual transitions, and finalizing closure requirements.",
+  forms: "The Forms and Templates section provides ready-to-use documents for succession planning. Access checklists, notification templates, transition planning forms, and other resources to streamline your exit process. Toggle Demo Mode to see examples with sample data filled in.",
+};
 
 interface TimelinePhase {
   id: string;
@@ -170,16 +181,6 @@ const SELLING_CHECKLIST = [
   { id: "sell-6", label: "Contract summaries", description: "County Board, MCO, leases, vendors" },
   { id: "sell-7", label: "Compliance history", description: "Survey results, POCs, MUI summary" },
   { id: "sell-8", label: "Quality metrics", description: "Outcomes, satisfaction, retention" },
-];
-
-const VALUATION_FACTORS = [
-  { factor: "Annual Revenue", impact: "Primary driver of valuation" },
-  { factor: "Profitability (EBITDA)", impact: "Multiplier applied to earnings" },
-  { factor: "Compliance History", impact: "Clean record commands premium" },
-  { factor: "Staff Retention", impact: "Stable team adds value" },
-  { factor: "Contract Diversity", impact: "Multiple revenue sources preferred" },
-  { factor: "Documentation Quality", impact: "Well-documented operations transfer easier" },
-  { factor: "Real Estate Ownership", impact: "Owned property adds tangible asset value to sale" },
 ];
 
 const DUE_DILIGENCE_EXAMPLES = {
@@ -309,6 +310,43 @@ export default function SuccessionPlanningPage() {
     window.speechSynthesis.speak(utterance);
   };
 
+  const speakSectionGuidance = async (sectionKey: keyof typeof SECTION_AUDIO_SCRIPTS) => {
+    if (!window.speechSynthesis) {
+      toast.error("Text-to-speech not supported");
+      return;
+    }
+
+    if (isSpeaking && currentAudio === sectionKey) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      setCurrentAudio(null);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    await waitForVoices();
+
+    const text = addNaturalPauses(SECTION_AUDIO_SCRIPTS[sectionKey]);
+    const utterance = createNaturalUtterance(text);
+
+    utterance.onstart = () => {
+      setIsSpeaking(true);
+      setCurrentAudio(sectionKey);
+    };
+
+    utterance.onend = () => {
+      setIsSpeaking(false);
+      setCurrentAudio(null);
+    };
+
+    utterance.onerror = () => {
+      setIsSpeaking(false);
+      setCurrentAudio(null);
+    };
+
+    window.speechSynthesis.speak(utterance);
+  };
+
   const getPhaseProgress = (phase: TimelinePhase) => {
     const completed = phase.tasks.filter(task => completedItems.has(task.id)).length;
     return Math.round((completed / phase.tasks.length) * 100);
@@ -386,9 +424,29 @@ export default function SuccessionPlanningPage() {
             <TabsContent value="assessment" className="space-y-6">
               <Card className="bg-muted/30">
                 <CardContent className="p-4">
-                  <p className="text-sm">
-                    Take the <strong>Succession Readiness Assessment</strong> to evaluate where your agency stands and identify areas needing attention before transition.
-                  </p>
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="text-sm">
+                      Take the <strong>Succession Readiness Assessment</strong> to evaluate where your agency stands and identify areas needing attention before transition.
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => speakSectionGuidance("assessment")}
+                      className="gap-2 shrink-0"
+                    >
+                      {isSpeaking && currentAudio === "assessment" ? (
+                        <>
+                          <VolumeX className="w-4 h-4" />
+                          Stop
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-4 h-4" />
+                          Instructions
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
               <SuccessionAssessment />
@@ -398,9 +456,29 @@ export default function SuccessionPlanningPage() {
             <TabsContent value="scenarios" className="space-y-6">
               <Card className="bg-muted/30">
                 <CardContent className="p-4">
-                  <p className="text-sm">
-                    Practice <strong>real-world succession scenarios</strong> to test your decision-making skills. Earn points for correct answers and celebrate when you master each category!
-                  </p>
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="text-sm">
+                      Practice <strong>real-world succession scenarios</strong> to test your decision-making skills. Earn points for correct answers and celebrate when you master each category!
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => speakSectionGuidance("scenarios")}
+                      className="gap-2 shrink-0"
+                    >
+                      {isSpeaking && currentAudio === "scenarios" ? (
+                        <>
+                          <VolumeX className="w-4 h-4" />
+                          Stop
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-4 h-4" />
+                          Instructions
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
               <SuccessionScenarios isDemo={isDemo} />
@@ -410,10 +488,30 @@ export default function SuccessionPlanningPage() {
             <TabsContent value="succession" className="space-y-6">
               <Card className="bg-muted/30">
                 <CardContent className="p-4">
-                  <p className="text-sm">
-                    <strong>Internal succession</strong> involves transitioning leadership to existing staff or family members. 
-                    This path requires developing successors and gradually transferring responsibilities over 1-2 years.
-                  </p>
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="text-sm">
+                      <strong>Internal succession</strong> involves transitioning leadership to existing staff or family members. 
+                      This path requires developing successors and gradually transferring responsibilities over 1-2 years.
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => speakSectionGuidance("succession")}
+                      className="gap-2 shrink-0"
+                    >
+                      {isSpeaking && currentAudio === "succession" ? (
+                        <>
+                          <VolumeX className="w-4 h-4" />
+                          Stop
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-4 h-4" />
+                          Instructions
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
 
@@ -552,35 +650,35 @@ export default function SuccessionPlanningPage() {
             <TabsContent value="selling" className="space-y-6">
               <Card className="bg-muted/30">
                 <CardContent className="p-4">
-                  <p className="text-sm">
-                    <strong>Selling your agency</strong> to an outside buyer can maximize your return while ensuring continuity for individuals served. 
-                    DD provider agencies typically sell for 2-4x annual EBITDA depending on various factors.
-                  </p>
-                </CardContent>
-              </Card>
-
-              {/* Valuation Factors */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-primary" />
-                    Valuation Factors
-                  </CardTitle>
-                  <CardDescription>
-                    What buyers look for when evaluating your agency
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                    {VALUATION_FACTORS.map((item) => (
-                      <div key={item.factor} className="p-3 bg-muted/30 rounded-lg">
-                        <p className="font-medium">{item.factor}</p>
-                        <p className="text-sm text-muted-foreground">{item.impact}</p>
-                      </div>
-                    ))}
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="text-sm">
+                      <strong>Selling your agency</strong> to an outside buyer can maximize your return while ensuring continuity for individuals served. 
+                      DD provider agencies typically sell for 2-4x annual EBITDA depending on various factors.
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => speakSectionGuidance("selling")}
+                      className="gap-2 shrink-0"
+                    >
+                      {isSpeaking && currentAudio === "selling" ? (
+                        <>
+                          <VolumeX className="w-4 h-4" />
+                          Stop
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-4 h-4" />
+                          Instructions
+                        </>
+                      )}
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Valuation Factors Dropdown */}
+              <ValuationFactorsDropdown />
 
               {/* Valuation Calculator */}
               <ValuationCalculator />
@@ -700,12 +798,41 @@ export default function SuccessionPlanningPage() {
 
             {/* Closing Tab */}
             <TabsContent value="closing" className="space-y-6">
-              <Card className="border-red-500/30 bg-red-500/5">
+              <Card className="bg-muted/30">
+                <CardContent className="p-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="text-sm">
+                      If you decide to <strong>close your agency</strong>, your primary responsibility is ensuring continuity of care for all individuals served.
+                      Begin planning at least 90 days before your target date.
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => speakSectionGuidance("closing")}
+                      className="gap-2 shrink-0"
+                    >
+                      {isSpeaking && currentAudio === "closing" ? (
+                        <>
+                          <VolumeX className="w-4 h-4" />
+                          Stop
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-4 h-4" />
+                          Instructions
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-destructive/30 bg-destructive/5">
                 <CardContent className="p-4">
                   <div className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+                    <Shield className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-medium text-red-600">Critical Obligation</p>
+                      <p className="font-medium text-destructive">Critical Obligation</p>
                       <p className="text-sm text-muted-foreground">
                         Your primary responsibility when closing is ensuring continuity of care for all individuals served. 
                         Work closely with SSAs to ensure smooth transitions to new providers.
@@ -845,9 +972,29 @@ export default function SuccessionPlanningPage() {
             <TabsContent value="forms" className="space-y-6">
               <Card className="bg-muted/30">
                 <CardContent className="p-4">
-                  <p className="text-sm">
-                    Access <strong>ready-to-use forms, checklists, and templates</strong> for succession planning. Toggle Demo Mode to see examples with sample data.
-                  </p>
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="text-sm">
+                      Access <strong>ready-to-use forms, checklists, and templates</strong> for succession planning. Toggle Demo Mode to see examples with sample data.
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => speakSectionGuidance("forms")}
+                      className="gap-2 shrink-0"
+                    >
+                      {isSpeaking && currentAudio === "forms" ? (
+                        <>
+                          <VolumeX className="w-4 h-4" />
+                          Stop
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-4 h-4" />
+                          Instructions
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
               <SuccessionForms />
