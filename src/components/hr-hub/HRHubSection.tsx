@@ -146,12 +146,31 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
               <div key={idx} className="space-y-2">
                 <h5 className="text-xs font-semibold text-primary">{guide.title}</h5>
                 <ol className="space-y-1">
-                  {guide.items.map((item, itemIdx) => (
-                    <li key={itemIdx} className="text-xs text-muted-foreground flex items-start gap-1.5">
-                      <span className="text-primary font-medium shrink-0">{itemIdx + 1}.</span>
-                      {item}
-                    </li>
-                  ))}
+                  {guide.items.map((item, itemIdx) => {
+                    const isObject = typeof item === 'object';
+                    const text = isObject ? item.text : item;
+                    const reference = isObject ? item.reference : undefined;
+                    const referenceUrl = isObject ? item.referenceUrl : undefined;
+                    
+                    return (
+                      <li key={itemIdx} className="text-xs text-muted-foreground flex items-start gap-1.5">
+                        <span className="text-primary font-medium shrink-0">{itemIdx + 1}.</span>
+                        <span>
+                          {text}
+                          {reference && referenceUrl && (
+                            <a 
+                              href={referenceUrl} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="ml-1 text-primary hover:underline text-[10px]"
+                            >
+                              ({reference})
+                            </a>
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
             ))}

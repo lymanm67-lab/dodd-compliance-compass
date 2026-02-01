@@ -406,18 +406,37 @@ export default function HRHubPage() {
           <CardContent className="pt-0">
             <div className="grid md:grid-cols-3 gap-4">
               {HR_QUICK_REFERENCE.map((guide, idx) => {
-                const colors = ["text-emerald-400", "text-blue-400", "text-violet-400"];
-                const bgColors = ["bg-emerald-500/10", "bg-blue-500/10", "bg-violet-500/10"];
+                const colors = ["text-emerald-400", "text-blue-400", "text-violet-400", "text-amber-400"];
+                const bgColors = ["bg-emerald-500/10", "bg-blue-500/10", "bg-violet-500/10", "bg-amber-500/10"];
                 return (
-                  <div key={idx} className={cn("space-y-2 p-3 rounded-lg", bgColors[idx])}>
-                    <h5 className={cn("text-xs font-semibold", colors[idx])}>{guide.title}</h5>
+                  <div key={idx} className={cn("space-y-2 p-3 rounded-lg", bgColors[idx % bgColors.length])}>
+                    <h5 className={cn("text-xs font-semibold", colors[idx % colors.length])}>{guide.title}</h5>
                     <ol className="space-y-1">
-                      {guide.items.map((item, itemIdx) => (
-                        <li key={itemIdx} className="text-xs text-white flex items-start gap-1.5">
-                          <span className={cn("font-medium shrink-0", colors[idx])}>{itemIdx + 1}.</span>
-                          {item}
-                        </li>
-                      ))}
+                      {guide.items.map((item, itemIdx) => {
+                        const isObject = typeof item === 'object';
+                        const text = isObject ? item.text : item;
+                        const reference = isObject ? item.reference : undefined;
+                        const referenceUrl = isObject ? item.referenceUrl : undefined;
+                        
+                        return (
+                          <li key={itemIdx} className="text-xs text-white flex items-start gap-1.5">
+                            <span className={cn("font-medium shrink-0", colors[idx % colors.length])}>{itemIdx + 1}.</span>
+                            <span>
+                              {text}
+                              {reference && referenceUrl && (
+                                <a 
+                                  href={referenceUrl} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer"
+                                  className="ml-1 text-amber-400 hover:text-amber-300 hover:underline text-[10px]"
+                                >
+                                  ({reference})
+                                </a>
+                              )}
+                            </span>
+                          </li>
+                        );
+                      })}
                     </ol>
                     {guide.note && (
                       <Tooltip>
@@ -431,6 +450,22 @@ export default function HRHubPage() {
                           <p>{guide.note}</p>
                         </TooltipContent>
                       </Tooltip>
+                    )}
+                    {guide.references && (
+                      <div className="mt-2 pt-2 border-t border-white/10 space-y-1">
+                        <span className="text-[10px] text-muted-foreground">References:</span>
+                        {guide.references.map((ref, refIdx) => (
+                          <a 
+                            key={refIdx}
+                            href={ref.url} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="block text-[10px] text-amber-400 hover:text-amber-300 hover:underline"
+                          >
+                            {ref.label}
+                          </a>
+                        ))}
+                      </div>
                     )}
                   </div>
                 );
