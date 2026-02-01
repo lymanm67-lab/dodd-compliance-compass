@@ -208,7 +208,13 @@ export function IncidentReportActions({
             <Volume2 className="h-4 w-4 sm:mr-1.5" />
             <span className="hidden sm:inline">Audio</span>
           </Button>
-          <Button variant="outline" size="sm" onClick={handleSaveDraft} className="flex-1 sm:flex-none">
+          <Button 
+            id="save-draft"
+            variant="outline" 
+            size="sm" 
+            onClick={handleSaveDraft} 
+            className="flex-1 sm:flex-none transition-all duration-300"
+          >
             <Save className="h-4 w-4 sm:mr-1.5" />
             <span className="hidden sm:inline">Save Draft</span>
           </Button>
