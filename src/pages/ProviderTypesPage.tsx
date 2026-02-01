@@ -748,7 +748,7 @@ export default function ProviderTypesPage() {
         </div>
 
         {/* Quick Navigation - Provider Type Cards with Colors */}
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-12">
           {providerTypes.map((type, index) => {
             const colorClasses = [
               "border-[hsl(221,83%,53%)]/40 bg-[hsl(221,83%,53%)]/10 hover:bg-[hsl(221,83%,53%)]/20",
@@ -756,7 +756,8 @@ export default function ProviderTypesPage() {
               "border-[hsl(24,95%,53%)]/40 bg-[hsl(24,95%,53%)]/10 hover:bg-[hsl(24,95%,53%)]/20",
               "border-[hsl(280,65%,60%)]/40 bg-[hsl(280,65%,60%)]/10 hover:bg-[hsl(280,65%,60%)]/20",
               "border-[hsl(340,75%,55%)]/40 bg-[hsl(340,75%,55%)]/10 hover:bg-[hsl(340,75%,55%)]/20",
-              "border-[hsl(174,72%,40%)]/40 bg-[hsl(174,72%,40%)]/10 hover:bg-[hsl(174,72%,40%)]/20"
+              "border-[hsl(174,72%,40%)]/40 bg-[hsl(174,72%,40%)]/10 hover:bg-[hsl(174,72%,40%)]/20",
+              "border-[hsl(350,80%,50%)]/40 bg-[hsl(350,80%,50%)]/10 hover:bg-[hsl(350,80%,50%)]/20"
             ];
             const iconColors = [
               "hsl(221,83%,53%)",
@@ -764,20 +765,21 @@ export default function ProviderTypesPage() {
               "hsl(24,95%,53%)",
               "hsl(280,65%,60%)",
               "hsl(340,75%,55%)",
-              "hsl(174,72%,40%)"
+              "hsl(174,72%,40%)",
+              "hsl(350,80%,50%)"
             ];
             return (
               <button 
                 key={type.id}
                 type="button"
                 onClick={() => handleProviderCardClick(type.id)}
-                className={`flex flex-col items-center p-4 rounded-xl border-2 ${colorClasses[index % 6]} hover:shadow-lg hover:scale-105 transition-all group cursor-pointer`}
+                className={`flex flex-col items-center p-3 rounded-xl border-2 ${colorClasses[index]} hover:shadow-lg hover:scale-105 transition-all group cursor-pointer`}
               >
                 <type.icon 
-                  className="h-8 w-8 mb-2 group-hover:scale-110 transition-transform" 
-                  style={{ color: iconColors[index % 6] }} 
+                  className="h-7 w-7 mb-2 group-hover:scale-110 transition-transform" 
+                  style={{ color: iconColors[index] }} 
                 />
-                <span className="text-sm font-medium text-center">{type.name}</span>
+                <span className="text-xs font-medium text-center leading-tight">{type.name}</span>
               </button>
             );
           })}
