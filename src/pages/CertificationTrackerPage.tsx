@@ -475,6 +475,12 @@ export default function CertificationTrackerPage() {
                 Track and manage your team&apos;s certifications
               </p>
             </div>
+            <CertificationReportPDF
+              staffMembers={staff}
+              certifications={certifications}
+              certificationTypes={certificationTypes}
+              agencyName={user?.email?.split('@')[1]?.split('.')[0] || "Your Agency"}
+            />
           </div>
 
           <Tabs defaultValue="dashboard" className="space-y-6 w-full">
@@ -514,12 +520,6 @@ export default function CertificationTrackerPage() {
                         staffMembers={staff.map(s => ({ id: s.id, first_name: s.first_name, last_name: s.last_name }))}
                         certificationTypes={certificationTypes.map(ct => ({ id: ct.id, name: ct.name }))}
                         onImportComplete={fetchData}
-                      />
-                      <CertificationReportPDF
-                        staffMembers={staff}
-                        certifications={certifications}
-                        certificationTypes={certificationTypes}
-                        agencyName={user?.email?.split('@')[1]?.split('.')[0] || "Your Agency"}
                       />
                       <WeeklyReportScheduler />
                     </div>

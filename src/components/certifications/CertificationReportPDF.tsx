@@ -435,16 +435,14 @@ export function CertificationReportPDF({
       onClick={generatePDF} 
       disabled={generating || staffMembers.length === 0}
       variant="outline"
-      size="sm"
-      className="gap-1.5 whitespace-nowrap"
+      className="gap-2"
     >
       {generating ? (
-        <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+        <Loader2 className="h-4 w-4 animate-spin" />
       ) : (
-        <FileDown className="h-4 w-4 shrink-0" />
+        <FileDown className="h-4 w-4" />
       )}
-      <span className="hidden sm:inline">Export Report</span>
-      <span className="sm:hidden">Export</span>
+      Export Report
     </Button>
   );
 }
