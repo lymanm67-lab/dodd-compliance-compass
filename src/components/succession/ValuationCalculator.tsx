@@ -285,12 +285,14 @@ export function ValuationCalculator() {
         </Collapsible>
 
         {/* Multiplier Selection */}
-        <div className="space-y-3">
+        <div className="space-y-3 relative z-10">
           <div className="flex items-center gap-2">
             <Label>Agency Quality Rating</Label>
             <Tooltip>
-              <TooltipTrigger>
-                <Info className="w-4 h-4 text-muted-foreground" />
+              <TooltipTrigger asChild>
+                <button type="button" className="cursor-help">
+                  <Info className="w-4 h-4 text-muted-foreground" />
+                </button>
               </TooltipTrigger>
               <TooltipContent>
                 <p className="max-w-xs">Select the rating that best describes your agency. This determines the multiplier applied to your EBITDA.</p>
@@ -300,13 +302,14 @@ export function ValuationCalculator() {
           <div className="grid grid-cols-2 gap-2">
             {(Object.entries(MULTIPLIER_RANGES) as [keyof typeof MULTIPLIER_RANGES, typeof MULTIPLIER_RANGES.low][]).map(([key, range]) => (
               <button
+                type="button"
                 key={key}
                 onClick={() => setSelectedMultiplier(key)}
                 className={cn(
-                  "p-3 rounded-lg border text-left transition-all",
+                  "p-3 rounded-lg border text-left transition-all cursor-pointer relative z-10",
                   selectedMultiplier === key
-                    ? "border-primary bg-primary/10"
-                    : "border-border hover:border-primary/50"
+                    ? "border-primary bg-primary/10 ring-2 ring-primary/20"
+                    : "border-border hover:border-primary/50 hover:bg-muted/30"
                 )}
               >
                 <div className="flex items-center justify-between mb-1">
@@ -320,6 +323,103 @@ export function ValuationCalculator() {
             ))}
           </div>
         </div>
+
+        {/* Complete Scenario Example - Collapsible */}
+        <Collapsible>
+          <div className="bg-primary/5 border border-primary/20 rounded-lg overflow-hidden">
+            <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-primary/10 transition-colors">
+              <div className="flex items-center gap-2">
+                <Calculator className="w-5 h-5 text-primary" />
+                <h4 className="font-semibold text-foreground">📊 Complete Valuation Scenario</h4>
+              </div>
+              <ChevronDown className="w-5 h-5 text-muted-foreground transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <div className="px-4 pb-4 space-y-4">
+                <div className="bg-background rounded-lg p-4 border">
+                  <h5 className="font-semibold text-primary mb-2">🏢 Meet "Sunrise Supported Living"</h5>
+                  <p className="text-sm text-muted-foreground">
+                    A 12-year-old Ohio agency serving 45 individuals across residential and day services. 
+                    Owner Sarah is planning retirement in 3 years.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h5 className="font-medium flex items-center gap-2">
+                    <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
+                    Gather Financial Data
+                  </h5>
+                  <div className="ml-8 bg-muted/30 rounded-md p-3 space-y-1 text-sm">
+                    <div className="flex justify-between"><span>Annual Revenue:</span><strong>$1,200,000</strong></div>
+                    <div className="flex justify-between"><span>Operating Expenses:</span><span>$1,020,000</span></div>
+                    <div className="flex justify-between border-t pt-1 mt-1"><span>EBITDA:</span><strong>$180,000</strong></div>
+                    <div className="flex justify-between text-muted-foreground"><span>EBITDA Margin:</span><span>15%</span></div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <h5 className="font-medium flex items-center gap-2">
+                    <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
+                    Assess Agency Quality
+                  </h5>
+                  <div className="ml-8 bg-muted/30 rounded-md p-3 text-sm space-y-2">
+                    <p className="text-muted-foreground">Sarah evaluates her agency:</p>
+                    <ul className="space-y-1">
+                      <li className="flex items-center gap-2">✅ Zero compliance citations in 3 years</li>
+                      <li className="flex items-center gap-2">✅ 85% staff retention rate</li>
+                      <li className="flex items-center gap-2">✅ 5-year contracts with 2 MCOs</li>
+                      <li className="flex items-center gap-2">⚠️ Revenue concentration: 60% from one MCO</li>
+                    </ul>
+                    <div className="bg-background p-2 rounded mt-2">
+                      <strong>Rating: Above Average</strong> → <Badge variant="secondary">3.0x - 4.0x Multiplier</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <h5 className="font-medium flex items-center gap-2">
+                    <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span>
+                    Add Real Estate Value
+                  </h5>
+                  <div className="ml-8 bg-muted/30 rounded-md p-3 text-sm space-y-1">
+                    <p className="text-muted-foreground">Agency owns 2 group homes:</p>
+                    <div className="flex justify-between"><span>Home 1 (4-bed, purchased 2015):</span><strong>$185,000</strong></div>
+                    <div className="flex justify-between"><span>Home 2 (4-bed, purchased 2018):</span><strong>$215,000</strong></div>
+                    <div className="flex justify-between border-t pt-1 mt-1"><span>Total Real Estate:</span><strong>$400,000</strong></div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <h5 className="font-medium flex items-center gap-2">
+                    <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">4</span>
+                    Calculate Valuation
+                  </h5>
+                  <div className="ml-8 bg-gradient-to-br from-primary/10 to-accent/10 rounded-md p-4 text-sm space-y-2 border border-primary/20">
+                    <div className="font-mono space-y-1 text-muted-foreground">
+                      <div>EBITDA = $1,200,000 × 15% = <strong className="text-foreground">$180,000</strong></div>
+                      <div className="pt-2 border-t">Low Estimate: $180,000 × 3.0 = <strong className="text-foreground">$540,000</strong></div>
+                      <div>High Estimate: $180,000 × 4.0 = <strong className="text-foreground">$720,000</strong></div>
+                      <div className="pt-2 border-t">Add Real Estate: + <strong className="text-foreground">$400,000</strong></div>
+                    </div>
+                    <div className="bg-primary/20 p-3 rounded-md mt-3">
+                      <p className="text-xs text-muted-foreground mb-1">Total Agency Value Range:</p>
+                      <p className="text-xl font-bold text-primary">$940,000 — $1,120,000</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-amber-500/10 border border-amber-500/30 rounded-md p-3 text-sm">
+                  <p className="font-medium text-amber-700 dark:text-amber-400 mb-1">💡 Key Takeaway</p>
+                  <p className="text-muted-foreground">
+                    Sarah's agency value is heavily influenced by her <strong>quality rating</strong>. 
+                    If she improves MCO diversification (reducing the "Above Average" to "Premium"), 
+                    her multiplier could increase to 4.0x-5.0x, boosting business value by <strong>$180,000+</strong>.
+                  </p>
+                </div>
+              </div>
+            </CollapsibleContent>
+          </div>
+        </Collapsible>
 
         {/* Valuation Result */}
         <motion.div
