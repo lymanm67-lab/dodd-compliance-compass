@@ -384,6 +384,37 @@ Sincerely,
                   ))}
                 </div>
               </div>
+
+              {/* Home Health Billing Guide */}
+              <div className="p-4 rounded-lg border border-[hsl(350,80%,50%)]/30 bg-[hsl(350,80%,50%)]/5">
+                <h4 className="font-medium mb-2 flex items-center gap-2">
+                  <span className="text-[hsl(350,80%,50%)]">🏥</span>
+                  Home Health Billing (Buckeye HCBS)
+                </h4>
+                <div className="space-y-3 text-sm">
+                  <div>
+                    <p className="font-medium text-xs text-muted-foreground mb-1">Common Service Codes:</p>
+                    <div className="grid grid-cols-2 gap-1">
+                      <Badge variant="secondary" className="text-xs justify-start">G0299 - RN Visit</Badge>
+                      <Badge variant="secondary" className="text-xs justify-start">G0300 - LPN Visit</Badge>
+                      <Badge variant="secondary" className="text-xs justify-start">T1019 - Personal Care</Badge>
+                      <Badge variant="secondary" className="text-xs justify-start">T1021 - HH Aide</Badge>
+                    </div>
+                  </div>
+                  <div className="p-2 rounded bg-background">
+                    <p className="text-xs text-muted-foreground">
+                      <strong>Buckeye Requirements:</strong> Ensure Plan of Care (POC) is on file, EVV verified, 
+                      and prior authorization obtained for skilled services. Claims must be submitted within 
+                      180 days of service date.
+                    </p>
+                  </div>
+                  <div className="flex gap-2 flex-wrap">
+                    <Badge variant="outline" className="text-xs">NPI Required</Badge>
+                    <Badge variant="outline" className="text-xs">Taxonomy: 251E00000X</Badge>
+                    <Badge variant="outline" className="text-xs">ODH HEA 0411</Badge>
+                  </div>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
