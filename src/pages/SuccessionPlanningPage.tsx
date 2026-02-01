@@ -42,6 +42,8 @@ import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { SuccessionAssessment } from "@/components/succession/SuccessionAssessment";
 import { SuccessionScenarios } from "@/components/succession/SuccessionScenarios";
 import { SuccessionForms } from "@/components/succession/SuccessionForms";
+import { ValuationCalculator } from "@/components/succession/ValuationCalculator";
+import { CheckCircle, XCircle } from "lucide-react";
 
 interface TimelinePhase {
   id: string;
@@ -177,6 +179,31 @@ const VALUATION_FACTORS = [
   { factor: "Staff Retention", impact: "Stable team adds value" },
   { factor: "Contract Diversity", impact: "Multiple revenue sources preferred" },
   { factor: "Documentation Quality", impact: "Well-documented operations transfer easier" },
+  { factor: "Real Estate Ownership", impact: "Owned property adds tangible asset value to sale" },
+];
+
+const DUE_DILIGENCE_EXAMPLES = {
+  good: [
+    "Organized digital records with clear folder structure by year and category",
+    "All staff credentials current with 90+ days before expiration",
+    "Clean survey history with no citations in past 3 years",
+    "Consistent EBITDA margins above 15% year-over-year",
+  ],
+  bad: [
+    "Scattered paper files mixed with digital documents across multiple locations",
+    "Multiple staff with expired or expiring credentials within 30 days",
+    "Recent citations or open Plans of Correction (POCs)",
+    "Inconsistent financial records or commingled personal/business expenses",
+  ],
+};
+
+const DUE_DILIGENCE_PITFALLS = [
+  { title: "Incomplete Records", description: "Missing ISPs, incident reports, or training records create red flags and reduce value" },
+  { title: "Unresolved Compliance Issues", description: "Open MUIs, citations, or POCs must be resolved before closing" },
+  { title: "Verbal Agreements", description: "Undocumented arrangements with County Boards, landlords, or staff won't transfer" },
+  { title: "Hidden Liabilities", description: "Undisclosed lawsuits, wage claims, or tax issues can derail deals" },
+  { title: "Key Person Dependency", description: "If the business can't operate without you, buyers see increased risk" },
+  { title: "Deferred Maintenance", description: "Neglected facility repairs or vehicle maintenance reduce value" },
 ];
 
 // Demo data for pre-populated checklist
@@ -544,7 +571,7 @@ export default function SuccessionPlanningPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid gap-3 md:grid-cols-2">
+                  <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                     {VALUATION_FACTORS.map((item) => (
                       <div key={item.factor} className="p-3 bg-muted/30 rounded-lg">
                         <p className="font-medium">{item.factor}</p>
@@ -554,6 +581,9 @@ export default function SuccessionPlanningPage() {
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Valuation Calculator */}
+              <ValuationCalculator />
 
               {/* Due Diligence Checklist */}
               <Card>
@@ -566,37 +596,88 @@ export default function SuccessionPlanningPage() {
                     Documents and information buyers will request
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  {SELLING_CHECKLIST.map((item) => (
-                    <div
-                      key={item.id}
-                      className={cn(
-                        "flex items-start gap-3 p-3 rounded-lg border transition-colors",
-                        completedItems.has(item.id)
-                          ? "bg-emerald-500/10 border-emerald-500/30"
-                          : "bg-card border-border"
-                      )}
-                    >
-                      <Checkbox
-                        id={item.id}
-                        checked={completedItems.has(item.id)}
-                        onCheckedChange={() => toggleItem(item.id)}
-                        className="mt-0.5"
-                      />
-                      <div className="flex-1">
-                        <label
-                          htmlFor={item.id}
-                          className={cn(
-                            "font-medium cursor-pointer",
-                            completedItems.has(item.id) && "line-through text-muted-foreground"
-                          )}
-                        >
-                          {item.label}
-                        </label>
-                        <p className="text-sm text-muted-foreground">{item.description}</p>
+                <CardContent className="space-y-6">
+                  {/* Checklist */}
+                  <div className="space-y-3">
+                    {SELLING_CHECKLIST.map((item) => (
+                      <div
+                        key={item.id}
+                        className={cn(
+                          "flex items-start gap-3 p-3 rounded-lg border transition-colors",
+                          completedItems.has(item.id)
+                            ? "bg-emerald-500/10 border-emerald-500/30"
+                            : "bg-card border-border"
+                        )}
+                      >
+                        <Checkbox
+                          id={item.id}
+                          checked={completedItems.has(item.id)}
+                          onCheckedChange={() => toggleItem(item.id)}
+                          className="mt-0.5"
+                        />
+                        <div className="flex-1">
+                          <label
+                            htmlFor={item.id}
+                            className={cn(
+                              "font-medium cursor-pointer",
+                              completedItems.has(item.id) && "line-through text-muted-foreground"
+                            )}
+                          >
+                            {item.label}
+                          </label>
+                          <p className="text-sm text-muted-foreground">{item.description}</p>
+                        </div>
                       </div>
+                    ))}
+                  </div>
+
+                  {/* Examples: Good vs Bad */}
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+                      <h4 className="font-medium text-emerald-600 flex items-center gap-2 mb-3">
+                        <CheckCircle className="w-4 h-4" />
+                        Best Practices
+                      </h4>
+                      <ul className="space-y-2">
+                        {DUE_DILIGENCE_EXAMPLES.good.map((example, idx) => (
+                          <li key={idx} className="text-sm flex items-start gap-2">
+                            <span className="text-emerald-500 mt-1">✓</span>
+                            {example}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  ))}
+                    <div className="p-4 rounded-lg bg-destructive/10 border border-destructive/30">
+                      <h4 className="font-medium text-destructive flex items-center gap-2 mb-3">
+                        <XCircle className="w-4 h-4" />
+                        Red Flags to Avoid
+                      </h4>
+                      <ul className="space-y-2">
+                        {DUE_DILIGENCE_EXAMPLES.bad.map((example, idx) => (
+                          <li key={idx} className="text-sm flex items-start gap-2">
+                            <span className="text-destructive mt-1">✗</span>
+                            {example}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Pitfalls to Avoid */}
+                  <div className="space-y-3">
+                    <h4 className="font-medium flex items-center gap-2">
+                      <AlertTriangle className="w-4 h-4 text-amber-500" />
+                      Common Pitfalls to Avoid
+                    </h4>
+                    <div className="grid gap-3 md:grid-cols-2">
+                      {DUE_DILIGENCE_PITFALLS.map((pitfall, idx) => (
+                        <div key={idx} className="p-3 rounded-lg bg-amber-500/5 border border-amber-500/20">
+                          <p className="font-medium text-sm">{pitfall.title}</p>
+                          <p className="text-xs text-muted-foreground mt-1">{pitfall.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
 

@@ -1,4 +1,4 @@
-// App router v1.1.19 - HR scenarios realistic choices update
+// App router v1.1.20 - Succession valuation calculator
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
