@@ -155,6 +155,26 @@ export function IncidentReportingTTSGuide() {
     setPlayingTab(null);
   }, []);
 
+  const scrollToTool = useCallback((toolId: string) => {
+    const element = document.getElementById(toolId);
+    if (element) {
+      // Collapse the guide first
+      setIsExpanded(false);
+      // Scroll to element after a short delay
+      setTimeout(() => {
+        element.scrollIntoView({ behavior: "smooth", block: "center" });
+        // Add highlight effect
+        element.classList.add("ring-2", "ring-primary", "ring-offset-2");
+        setTimeout(() => {
+          element.classList.remove("ring-2", "ring-primary", "ring-offset-2");
+        }, 2000);
+      }, 300);
+      toast.success(`Scrolled to ${toolId.replace(/-/g, " ")}`);
+    } else {
+      toast.info("This tool is available within the workflow steps");
+    }
+  }, []);
+
   useEffect(() => {
     return () => {
       window.speechSynthesis.cancel();
@@ -429,32 +449,51 @@ export function IncidentReportingTTSGuide() {
                       </h4>
                       {renderPlayButton("tools")}
                     </div>
+                    <p className="text-xs text-muted-foreground">Click any tool to scroll to it in the workflow below</p>
                     <div className="text-sm text-muted-foreground space-y-2">
                       <div className="grid sm:grid-cols-2 gap-2">
-                        <div className="p-3 border rounded-lg">
+                        <button
+                          onClick={() => scrollToTool("category-selector")}
+                          className="p-3 border rounded-lg text-left hover:bg-accent/50 hover:border-primary/50 transition-colors cursor-pointer"
+                        >
                           <p className="font-medium text-foreground text-xs mb-1">📋 Category Selector</p>
                           <p className="text-xs">Color-coded categories with definitions and deadlines</p>
-                        </div>
-                        <div className="p-3 border rounded-lg">
+                        </button>
+                        <button
+                          onClick={() => scrollToTool("workflow-stepper")}
+                          className="p-3 border rounded-lg text-left hover:bg-accent/50 hover:border-primary/50 transition-colors cursor-pointer"
+                        >
                           <p className="font-medium text-foreground text-xs mb-1">✓ Step-by-Step Workflow</p>
                           <p className="text-xs">6-phase process with checklists and progress tracking</p>
-                        </div>
-                        <div className="p-3 border rounded-lg">
+                        </button>
+                        <button
+                          onClick={() => scrollToTool("documentation-form")}
+                          className="p-3 border rounded-lg text-left hover:bg-accent/50 hover:border-primary/50 transition-colors cursor-pointer"
+                        >
                           <p className="font-medium text-foreground text-xs mb-1">📝 Documentation Forms</p>
                           <p className="text-xs">Structured fields for all required information</p>
-                        </div>
-                        <div className="p-3 border rounded-lg">
+                        </button>
+                        <button
+                          onClick={() => scrollToTool("print-report")}
+                          className="p-3 border rounded-lg text-left hover:bg-accent/50 hover:border-primary/50 transition-colors cursor-pointer"
+                        >
                           <p className="font-medium text-foreground text-xs mb-1">🖨️ Print Report</p>
                           <p className="text-xs">Generate OAC-compliant formatted documents</p>
-                        </div>
-                        <div className="p-3 border rounded-lg">
+                        </button>
+                        <button
+                          onClick={() => scrollToTool("save-draft")}
+                          className="p-3 border rounded-lg text-left hover:bg-accent/50 hover:border-primary/50 transition-colors cursor-pointer"
+                        >
                           <p className="font-medium text-foreground text-xs mb-1">💾 Save Draft</p>
                           <p className="text-xs">Save progress and return for complex incidents</p>
-                        </div>
-                        <div className="p-3 border rounded-lg">
+                        </button>
+                        <button
+                          onClick={() => scrollToTool("timeline-indicator")}
+                          className="p-3 border rounded-lg text-left hover:bg-accent/50 hover:border-primary/50 transition-colors cursor-pointer"
+                        >
                           <p className="font-medium text-foreground text-xs mb-1">⏱️ Timeline Indicators</p>
                           <p className="text-xs">Visual deadline tracking for compliance</p>
-                        </div>
+                        </button>
                       </div>
                     </div>
                   </TabsContent>

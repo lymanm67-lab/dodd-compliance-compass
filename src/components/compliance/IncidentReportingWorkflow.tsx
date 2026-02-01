@@ -144,7 +144,7 @@ export function IncidentReportingWorkflow() {
       <IncidentDemoBanner />
 
       {/* Progress Bar */}
-      <Card>
+      <Card id="timeline-indicator" className="transition-all duration-300">
         <CardContent className="py-4">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium">Progress</span>
@@ -157,17 +157,19 @@ export function IncidentReportingWorkflow() {
       </Card>
 
       {/* Stepper */}
-      <IncidentStepper
-        steps={WORKFLOW_STEPS}
-        activeStep={activeStep}
-        completedSteps={completedSteps}
-        onStepClick={setActiveStep}
-      />
+      <div id="workflow-stepper" className="transition-all duration-300">
+        <IncidentStepper
+          steps={WORKFLOW_STEPS}
+          activeStep={activeStep}
+          completedSteps={completedSteps}
+          onStepClick={setActiveStep}
+        />
+      </div>
 
       {/* Main Content Grid */}
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Left: Category Selector */}
-        <div className="lg:col-span-1">
+        <div id="category-selector" className="lg:col-span-1 transition-all duration-300">
           <IncidentCategorySelector
             selectedCategory={selectedCategory}
             onSelect={handleCategorySelect}
@@ -177,36 +179,40 @@ export function IncidentReportingWorkflow() {
         {/* Right: Workflow Content */}
         <div className="lg:col-span-2 space-y-4">
           {/* Actions Bar */}
-          <IncidentReportActions
-            incidentData={incidentData}
-            selectedMUI={selectedMUI}
-            activeStep={activeStep}
-            totalSteps={WORKFLOW_STEPS.length}
-          />
+          <div id="print-report" className="transition-all duration-300">
+            <IncidentReportActions
+              incidentData={incidentData}
+              selectedMUI={selectedMUI}
+              activeStep={activeStep}
+              totalSteps={WORKFLOW_STEPS.length}
+            />
+          </div>
 
           {/* Step Content */}
           {!isWorkflowComplete ? (
             <AnimatePresence mode="wait">
-              <IncidentStepContent
-                key={activeStep}
-                step={activeStep}
-                selectedMUI={selectedMUI}
-                incidentData={incidentData}
-                onDataChange={handleDataChange}
-                onAddLocation={addLocation}
-                onRemoveLocation={removeLocation}
-                onUpdateLocation={updateLocation}
-                onAddIndividual={addIndividual}
-                onRemoveIndividual={removeIndividual}
-                onUpdateIndividual={updateIndividual}
-                onAddStaff={addStaff}
-                onRemoveStaff={removeStaff}
-                onUpdateStaff={updateStaff}
-                onComplete={handleStepComplete}
-                onPrevious={handlePrevious}
-                isCompleted={completedSteps.includes(activeStep)}
-                isFirstStep={activeStep === 1}
-              />
+              <div id="documentation-form" className="transition-all duration-300">
+                <IncidentStepContent
+                  key={activeStep}
+                  step={activeStep}
+                  selectedMUI={selectedMUI}
+                  incidentData={incidentData}
+                  onDataChange={handleDataChange}
+                  onAddLocation={addLocation}
+                  onRemoveLocation={removeLocation}
+                  onUpdateLocation={updateLocation}
+                  onAddIndividual={addIndividual}
+                  onRemoveIndividual={removeIndividual}
+                  onUpdateIndividual={updateIndividual}
+                  onAddStaff={addStaff}
+                  onRemoveStaff={removeStaff}
+                  onUpdateStaff={updateStaff}
+                  onComplete={handleStepComplete}
+                  onPrevious={handlePrevious}
+                  isCompleted={completedSteps.includes(activeStep)}
+                  isFirstStep={activeStep === 1}
+                />
+              </div>
             </AnimatePresence>
           ) : (
             <IncidentCompletionCard
