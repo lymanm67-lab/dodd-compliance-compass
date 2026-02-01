@@ -736,12 +736,12 @@ export default function ProviderTypesPage() {
           </h1>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Comprehensive guide to becoming a developmental disabilities provider in Ohio—from 
-            Group Homes and ICFs to Independent Providers—plus essential information on MCO 
-            funding sources like Buckeye, Molina, and CareSource.
+            Group Homes and ICFs to Independent Providers and Home Health & Home Care—plus essential 
+            information on MCO funding sources like Buckeye, Molina, and CareSource.
           </p>
           <div className="flex justify-center mt-4">
             <TextToSpeech 
-              text="Ohio DD Provider Types and Funding Guide. This comprehensive guide covers becoming a developmental disabilities provider in Ohio, including Group Homes, ICFs, Adult Foster Living, Independent Providers, and Agency Providers. Learn about startup costs, requirements, funding sources, and MCO enrollment."
+              text="Ohio DD Provider Types and Funding Guide. This comprehensive guide covers becoming a developmental disabilities provider in Ohio, including Group Homes, ICFs, Adult Foster Living, Independent Providers, Agency Providers, Youth Housing, and Home Health & Home Care. Learn about startup costs, requirements, funding sources, and MCO enrollment."
               variant="button"
               label="Listen to Overview"
             />

@@ -191,7 +191,7 @@ export default function DemoTrainingPage() {
       description: "Provider types with Starting, Sustaining, Succession guides",
       icon: Building2,
       route: "/provider-types",
-      demoCount: 6, // 6 provider types
+      demoCount: 7, // 7 provider types including Home Health
     },
   ];
 
@@ -850,6 +850,38 @@ export default function DemoTrainingPage() {
                       </div>
                       <Badge variant="outline" className="text-[hsl(24,95%,53%)] border-[hsl(24,95%,53%)]/50">
                         $3K-$10K startup
+                      </Badge>
+                    </CardContent>
+                  </Card>
+
+                  {/* Home Health */}
+                  <Card className="border-[hsl(350,80%,50%)]/40 bg-[hsl(350,80%,50%)]/5 hover:shadow-lg transition-all">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="flex items-center gap-2 text-base">
+                        <Heart className="h-4 w-4 text-[hsl(350,80%,50%)]" />
+                        Home Health & Home Care
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs">
+                          <Rocket className="h-3 w-3 text-primary" />
+                          <span className="font-medium">Starting:</span>
+                          <span className="text-muted-foreground">ODH licensing, MCO credentialing</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <RefreshCw className="h-3 w-3 text-cyan-500" />
+                          <span className="font-medium">Sustaining:</span>
+                          <span className="text-muted-foreground">Multi-payer billing, EVV, RN oversight</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
+                          <span className="font-medium">Succession:</span>
+                          <span className="text-muted-foreground">MCO contract transfer, staff retention</span>
+                        </div>
+                      </div>
+                      <Badge variant="outline" className="text-[hsl(350,80%,50%)] border-[hsl(350,80%,50%)]/50">
+                        $50K-$200K startup
                       </Badge>
                     </CardContent>
                   </Card>
