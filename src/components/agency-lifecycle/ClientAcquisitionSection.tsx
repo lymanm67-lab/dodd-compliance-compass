@@ -727,7 +727,7 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                 {title}
                 <Badge variant="secondary" className="text-xs">Essential</Badge>
                 <ChevronDown className={cn(
-                  "h-4 w-4 text-muted-foreground transition-transform",
+                  "h-6 w-6 text-muted-foreground transition-transform",
                   !isSectionCollapsed && "rotate-180"
                 )} />
               </CardTitle>
