@@ -1134,8 +1134,7 @@ export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickRe
       { label: "OAC 5123-17-02 (MUI Investigations)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" },
       { label: "26 CFR §31.6001-1 (Tax/Payroll)", url: "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-C/part-31/subpart-G/section-31.6001-1" },
       { label: "8 CFR §274a.2 (I-9 Forms)", url: "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-274a/subpart-A/section-274a.2" }
-    ],
-    collapsible: true
+    ]
   }
 ];
 

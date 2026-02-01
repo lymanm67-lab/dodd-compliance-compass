@@ -411,12 +411,44 @@ export default function HRHubPage() {
           <CardContent className="pt-0">
             <div className="grid md:grid-cols-3 gap-3">
               {HR_QUICK_REFERENCE.map((guide, idx) => {
+                // Special styling for Record Retention Requirements
+                const isRecordRetention = guide.title === "Record Retention Requirements";
                 const colors = ["text-emerald-400", "text-blue-400", "text-violet-400", "text-amber-400", "text-cyan-400", "text-rose-400"];
                 const bgColors = ["bg-emerald-500/10", "bg-blue-500/10", "bg-violet-500/10", "bg-amber-500/10", "bg-cyan-500/10", "bg-rose-500/10"];
-                const isCollapsible = guide.collapsible;
+                const cardColor = isRecordRetention ? "text-orange-400" : colors[idx % colors.length];
+                const cardBgColor = isRecordRetention ? "bg-orange-500/10" : bgColors[idx % bgColors.length];
                 
-                const cardContent = (
-                  <>
+                return (
+                  <div key={idx} className={cn("space-y-2 p-3 rounded-lg", cardBgColor)}>
+                    <div className="flex items-center gap-2">
+                      <h5 className={cn("text-xs font-semibold", cardColor)}>{guide.title}</h5>
+                      {/* References moved to tooltip for Record Retention */}
+                      {isRecordRetention && guide.references && guide.references.length > 0 && (
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <button className="text-orange-400 hover:text-orange-300 transition-colors">
+                              <Info className="w-3.5 h-3.5" />
+                            </button>
+                          </TooltipTrigger>
+                          <TooltipContent side="right" className="max-w-xs text-xs">
+                            <div className="space-y-1.5">
+                              <p className="font-medium text-foreground">References</p>
+                              {guide.references.map((ref, refIdx) => (
+                                <a
+                                  key={refIdx}
+                                  href={ref.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-orange-400 transition-colors"
+                                >
+                                  <span>{ref.label}</span>
+                                </a>
+                              ))}
+                            </div>
+                          </TooltipContent>
+                        </Tooltip>
+                      )}
+                    </div>
                     <ol className="space-y-1">
                       {guide.items.map((item, itemIdx) => {
                         const isObject = typeof item === 'object';
@@ -426,7 +458,7 @@ export default function HRHubPage() {
                         
                         return (
                           <li key={itemIdx} className="text-xs text-white flex items-start gap-1.5">
-                            <span className={cn("font-medium shrink-0", colors[idx % colors.length])}>{itemIdx + 1}.</span>
+                            <span className={cn("font-medium shrink-0", cardColor)}>{itemIdx + 1}.</span>
                             <span>
                               {text}
                               {reference && referenceUrl && (
@@ -444,10 +476,10 @@ export default function HRHubPage() {
                         );
                       })}
                     </ol>
-                    {guide.note && !isCollapsible && (
+                    {guide.note && (
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <button className="flex items-center gap-1 text-[10px] text-violet-400 hover:text-violet-300 mt-2 pt-2 border-t border-white/10 transition-colors">
+                          <button className={cn("flex items-center gap-1 text-[10px] hover:opacity-80 mt-2 pt-2 border-t border-white/10 transition-colors", isRecordRetention ? "text-orange-400" : "text-violet-400")}>
                             <Info className="w-3 h-3" />
                             <span>File Policy</span>
                           </button>
@@ -457,7 +489,8 @@ export default function HRHubPage() {
                         </TooltipContent>
                       </Tooltip>
                     )}
-                    {guide.references && (
+                    {/* Show references inline only for non-Record Retention cards */}
+                    {!isRecordRetention && guide.references && (
                       <div className="mt-2 pt-2 border-t border-white/10 space-y-1">
                         <span className="text-[10px] text-muted-foreground">References:</span>
                         {guide.references.map((ref, refIdx) => (
@@ -473,34 +506,6 @@ export default function HRHubPage() {
                         ))}
                       </div>
                     )}
-                  </>
-                );
-                
-                if (isCollapsible) {
-                  return (
-                    <Collapsible key={idx} className={cn("p-3 rounded-lg", bgColors[idx % bgColors.length])}>
-                      <CollapsibleTrigger className="flex items-center justify-between w-full group">
-                        <h5 className={cn("text-xs font-semibold", colors[idx % colors.length])}>{guide.title}</h5>
-                        <svg 
-                          className={cn("w-4 h-4 transition-transform duration-200 group-data-[state=open]:rotate-180", colors[idx % colors.length])} 
-                          fill="none" 
-                          viewBox="0 0 24 24" 
-                          stroke="currentColor"
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                        </svg>
-                      </CollapsibleTrigger>
-                      <CollapsibleContent className="pt-2 space-y-2">
-                        {cardContent}
-                      </CollapsibleContent>
-                    </Collapsible>
-                  );
-                }
-                
-                return (
-                  <div key={idx} className={cn("space-y-2 p-3 rounded-lg", bgColors[idx % bgColors.length])}>
-                    <h5 className={cn("text-xs font-semibold", colors[idx % colors.length])}>{guide.title}</h5>
-                    {cardContent}
                   </div>
                 );
               })}
