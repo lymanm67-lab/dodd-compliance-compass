@@ -8,10 +8,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Activity, Shield, Users, FileCheck, TrendingUp, TrendingDown,
   AlertTriangle, CheckCircle2, Clock, Calendar, ArrowRight,
-  Zap, Target, Award
+  Zap, Target, Award, FlaskConical
 } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -39,7 +40,8 @@ interface HealthScoreData {
 export function ProviderHealthScore() {
   const { user } = useAuth();
   const { hasFeatureAccess, tier } = useSubscription();
-  const hasAccess = hasFeatureAccess("provider_health_score") || ["growth", "professional", "agency", "enterprise"].includes(tier);
+  const { isDemoMode } = useDemo();
+  const hasAccess = isDemoMode || hasFeatureAccess("provider_health_score") || ["growth", "professional", "agency", "enterprise"].includes(tier);
   
   // Simulated health score data (would come from DB in production)
   const [healthData, setHealthData] = useState<HealthScoreData>({

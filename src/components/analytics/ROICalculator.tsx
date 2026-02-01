@@ -8,9 +8,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Calculator, DollarSign, Clock, TrendingUp, Users, 
   FileCheck, AlertTriangle, Zap, Download, PiggyBank,
-  CheckCircle2
+  CheckCircle2, FlaskConical
 } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useDemo } from "@/contexts/DemoContext";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 
 interface ROIInputs {
@@ -36,7 +37,8 @@ interface SavingsBreakdown {
 
 export function ROICalculator() {
   const { hasFeatureAccess, tier } = useSubscription();
-  const hasAccess = hasFeatureAccess("roi_calculator") || ["growth", "professional", "agency", "enterprise"].includes(tier);
+  const { isDemoMode } = useDemo();
+  const hasAccess = isDemoMode || hasFeatureAccess("roi_calculator") || ["growth", "professional", "agency", "enterprise"].includes(tier);
   
   const [inputs, setInputs] = useState<ROIInputs>({
     staffCount: 15,

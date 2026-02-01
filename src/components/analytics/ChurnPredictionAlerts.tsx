@@ -7,10 +7,11 @@ import { Progress } from "@/components/ui/progress";
 import { 
   AlertTriangle, TrendingDown, Clock, Mail, Phone,
   UserX, Activity, Calendar, ChevronRight, Bell,
-  CheckCircle2, XCircle, Target
+  CheckCircle2, XCircle, Target, FlaskConical
 } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -66,9 +67,10 @@ const DEMO_PREDICTIONS: ChurnPrediction[] = [
 export function ChurnPredictionAlerts() {
   const { user, isAdmin } = useAuth();
   const { hasFeatureAccess, tier } = useSubscription();
+  const { isDemoMode } = useDemo();
   
   // This is an admin/enterprise feature for monitoring platform health
-  const hasAccess = isAdmin || tier === "enterprise";
+  const hasAccess = isDemoMode || isAdmin || tier === "enterprise";
   
   const [selectedPrediction, setSelectedPrediction] = useState<ChurnPrediction | null>(null);
   const [actionsTaken, setActionsTaken] = useState<Set<string>>(new Set());

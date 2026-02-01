@@ -12,10 +12,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { 
   DollarSign, TrendingUp, TrendingDown, MapPin, Users, 
   FileText, Download, BarChart3, CheckCircle2, Lock,
-  Building2, Percent, Clock
+  Building2, Percent, Clock, FlaskConical
 } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -72,38 +73,125 @@ interface BenchmarkData {
   sample_size: number;
 }
 
+// Demo benchmark data for demo mode
+const DEMO_BENCHMARKS: Record<string, BenchmarkData> = {
+  "central": {
+    region: "central",
+    county: null,
+    avg_hourly_wage: 17.25,
+    median_hourly_wage: 16.75,
+    min_hourly_wage: 14.50,
+    max_hourly_wage: 22.00,
+    percentile_25: 15.50,
+    percentile_75: 18.75,
+    avg_turnover_rate: 38,
+    health_insurance_pct: 62,
+    pto_pct: 78,
+    retirement_pct: 45,
+    sample_size: 127,
+  },
+  "northeast": {
+    region: "northeast",
+    county: null,
+    avg_hourly_wage: 17.85,
+    median_hourly_wage: 17.25,
+    min_hourly_wage: 15.00,
+    max_hourly_wage: 23.50,
+    percentile_25: 16.00,
+    percentile_75: 19.50,
+    avg_turnover_rate: 35,
+    health_insurance_pct: 68,
+    pto_pct: 82,
+    retirement_pct: 52,
+    sample_size: 156,
+  },
+  "southwest": {
+    region: "southwest",
+    county: null,
+    avg_hourly_wage: 17.50,
+    median_hourly_wage: 17.00,
+    min_hourly_wage: 14.75,
+    max_hourly_wage: 22.50,
+    percentile_25: 15.75,
+    percentile_75: 19.00,
+    avg_turnover_rate: 36,
+    health_insurance_pct: 65,
+    pto_pct: 80,
+    retirement_pct: 48,
+    sample_size: 142,
+  },
+  "northwest": {
+    region: "northwest",
+    county: null,
+    avg_hourly_wage: 16.75,
+    median_hourly_wage: 16.25,
+    min_hourly_wage: 14.25,
+    max_hourly_wage: 21.00,
+    percentile_25: 15.25,
+    percentile_75: 18.25,
+    avg_turnover_rate: 40,
+    health_insurance_pct: 58,
+    pto_pct: 75,
+    retirement_pct: 42,
+    sample_size: 98,
+  },
+  "southeast": {
+    region: "southeast",
+    county: null,
+    avg_hourly_wage: 16.25,
+    median_hourly_wage: 15.75,
+    min_hourly_wage: 14.00,
+    max_hourly_wage: 20.00,
+    percentile_25: 14.75,
+    percentile_75: 17.50,
+    avg_turnover_rate: 42,
+    health_insurance_pct: 52,
+    pto_pct: 70,
+    retirement_pct: 38,
+    sample_size: 76,
+  },
+};
+
+const DEMO_ALL_BENCHMARKS: BenchmarkData[] = Object.values(DEMO_BENCHMARKS);
+
 export function DSPCompensationSurvey() {
   const { user } = useAuth();
   const { hasFeatureAccess, tier } = useSubscription();
+  const { isDemoMode } = useDemo();
   const queryClient = useQueryClient();
   
-  const hasBasicReport = hasFeatureAccess("dsp_compensation_basic") || tier !== "free";
-  const hasFullAnalytics = hasFeatureAccess("dsp_compensation_full") || ["professional", "agency", "enterprise"].includes(tier);
+  const hasBasicReport = isDemoMode || hasFeatureAccess("dsp_compensation_basic") || tier !== "free";
+  const hasFullAnalytics = isDemoMode || hasFeatureAccess("dsp_compensation_full") || ["professional", "agency", "enterprise"].includes(tier);
   
-  const [activeTab, setActiveTab] = useState("submit");
-  const [submitted, setSubmitted] = useState(false);
-  const [selectedRegion, setSelectedRegion] = useState<string>("");
+  const [activeTab, setActiveTab] = useState(isDemoMode ? "report" : "submit");
+  const [submitted, setSubmitted] = useState(isDemoMode);
+  const [selectedRegion, setSelectedRegion] = useState<string>(isDemoMode ? "central" : "");
   const [selectedCounty, setSelectedCounty] = useState<string>("");
   
   const [formData, setFormData] = useState<SurveyFormData>({
-    county: "",
-    region: "",
+    county: isDemoMode ? "Franklin" : "",
+    region: isDemoMode ? "central" : "",
     hourlyWageMin: 14,
     hourlyWageMax: 20,
     hourlyWageAvg: 16.50,
     staffCount: 10,
     turnoverRate: 35,
     yearsInOperation: 5,
-    benefitsOffered: [],
-    healthInsurance: false,
+    benefitsOffered: isDemoMode ? ["health_insurance", "pto", "retirement_401k"] : [],
+    healthInsurance: isDemoMode,
     paidTimeOff: true,
-    retirementPlan: false,
+    retirementPlan: isDemoMode,
   });
 
   // Fetch benchmarks
   const { data: benchmarks, isLoading: loadingBenchmarks } = useQuery({
-    queryKey: ["dsp-benchmarks", selectedRegion, selectedCounty],
+    queryKey: ["dsp-benchmarks", selectedRegion, selectedCounty, isDemoMode],
     queryFn: async () => {
+      // Return demo data if in demo mode
+      if (isDemoMode) {
+        return DEMO_BENCHMARKS[selectedRegion] || DEMO_BENCHMARKS["central"];
+      }
+      
       let query = supabase
         .from("dsp_compensation_benchmarks")
         .select("*")
@@ -119,13 +207,18 @@ export function DSPCompensationSurvey() {
       if (error) throw error;
       return data?.[0] as BenchmarkData | undefined;
     },
-    enabled: !!selectedRegion || !!selectedCounty,
+    enabled: (!!selectedRegion || !!selectedCounty) || isDemoMode,
   });
 
   // Fetch all regional benchmarks for comparison
   const { data: allBenchmarks } = useQuery({
-    queryKey: ["dsp-benchmarks-all"],
+    queryKey: ["dsp-benchmarks-all", isDemoMode],
     queryFn: async () => {
+      // Return demo data if in demo mode
+      if (isDemoMode) {
+        return DEMO_ALL_BENCHMARKS;
+      }
+      
       const { data, error } = await supabase
         .from("dsp_compensation_benchmarks")
         .select("*")
@@ -134,7 +227,7 @@ export function DSPCompensationSurvey() {
       if (error) throw error;
       return data as BenchmarkData[];
     },
-    enabled: hasFullAnalytics,
+    enabled: hasFullAnalytics || isDemoMode,
   });
 
   // Submit survey mutation
