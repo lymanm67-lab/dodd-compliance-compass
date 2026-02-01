@@ -1176,12 +1176,152 @@ We look forward to welcoming you to [Agency Name]!
 [Signature]`
       }
     ]
+  },
+  {
+    id: "open-house",
+    title: "Open House Events",
+    icon: Building2,
+    color: "text-violet-500",
+    bgColor: "bg-violet-500/10",
+    description: "Showcase your agency and build community connections",
+    tips: [
+      "Host annual or semi-annual open house events",
+      "Invite families, SSAs, County Board staff, and referral partners",
+      "Showcase your facility, staff, and services",
+      "Provide refreshments and tour opportunities",
+      "Collect contact information from attendees"
+    ],
+    examples: [
+      "\"Our annual open house brings in 40+ families and consistently generates 5-7 new referrals within the following month.\"",
+      "\"We partnered with the County Board to co-host an open house—they promoted it to all families in their system.\"",
+      "\"Our spring open house features staff introductions, activity demonstrations, and testimonials from current families.\""
+    ],
+    pitfalls: [
+      {
+        mistake: "Hosting an open house without proper planning or promotion",
+        consequence: "Low attendance makes your agency look unsuccessful",
+        solution: "Start planning 2-3 months ahead; promote through SSAs, County Boards, social media, and current families"
+      },
+      {
+        mistake: "Focusing only on facility tours without showcasing outcomes",
+        consequence: "Visitors remember the building but not what makes you special",
+        solution: "Include success stories, staff introductions, and demonstrations of how you support individuals"
+      },
+      {
+        mistake: "Not having a follow-up plan for attendees",
+        consequence: "Interest generated at the event fades without action",
+        solution: "Collect contact info, send thank-you emails within 48 hours, and schedule follow-up calls with interested families"
+      }
+    ],
+    scenarios: [
+      {
+        situation: "You want to host your first open house but don't know where to start.",
+        response: "Pick a date 3 months out. Create a planning checklist covering: invitations, refreshments, tours, staff assignments, materials, and follow-up plan. Partner with your County Board for promotion.",
+        outcome: "A well-organized event establishes your agency's professionalism and generates meaningful connections."
+      },
+      {
+        situation: "Your last open house had poor attendance despite your promotion efforts.",
+        response: "Survey past attendees and non-attendees about timing and barriers. Consider partnering with another agency or organization to combine audiences. Offer an incentive like a raffle or giveaway.",
+        outcome: "Improved attendance through better timing and partnership amplifies your reach and impact."
+      }
+    ],
+    tools: [
+      {
+        name: "Open House Planning Checklist",
+        description: "Comprehensive planning guide for hosting a successful open house",
+        template: `OPEN HOUSE PLANNING CHECKLIST
+
+EVENT DATE: _______________ TIME: _______________
+LOCATION: _______________
+TARGET ATTENDANCE: _____
+
+12 WEEKS BEFORE:
+☐ Set date and time (avoid holidays, consider SSA schedules)
+☐ Reserve venue/confirm facility availability
+☐ Create budget (refreshments, materials, decorations)
+☐ Identify staff assignments
+
+8 WEEKS BEFORE:
+☐ Design invitation/flyer
+☐ Create attendee registration form
+☐ Draft social media posts
+☐ Contact County Board about promotion
+☐ Reach out to SSAs personally
+
+4 WEEKS BEFORE:
+☐ Send formal invitations to:
+  ☐ Current families ☐ Waitlisted families ☐ SSAs
+  ☐ County Board staff ☐ Referral partners
+☐ Post on social media
+☐ Order refreshments
+☐ Prepare presentation materials
+☐ Plan tour route
+
+1 WEEK BEFORE:
+☐ Confirm RSVPs and adjust refreshments
+☐ Brief all staff on roles and talking points
+☐ Prepare sign-in sheet/contact collection
+☐ Test A/V equipment if presenting
+☐ Clean and prepare facility
+☐ Print materials and name tags
+
+DAY OF EVENT:
+☐ Set up refreshments, signage, and materials
+☐ Assign greeters at entrance
+☐ Conduct tours at scheduled intervals
+☐ Collect contact information from all attendees
+☐ Take photos (with permission)
+
+AFTER EVENT:
+☐ Send thank-you emails within 48 hours
+☐ Follow up with interested families within 1 week
+☐ Share photos on social media
+☐ Debrief with staff—what worked, what to improve
+☐ Document lessons learned for next event`
+      },
+      {
+        name: "Open House Follow-Up Template",
+        description: "Post-event outreach to convert attendees to clients",
+        template: `OPEN HOUSE FOLLOW-UP TEMPLATES
+
+THANK-YOU EMAIL (Send within 48 hours):
+Subject: Thank You for Visiting [Agency Name]!
+
+Dear [Name],
+
+Thank you for attending our open house on [date]. We enjoyed meeting you and [sharing our services / answering your questions / showing you our facility].
+
+[If they expressed interest:]
+You mentioned interest in [service type] for [individual]. I'd love to schedule a time to discuss how we can support your family. Please reply with your availability, or call me at [phone].
+
+[If general attendance:]
+If you have any questions about our services, please don't hesitate to reach out. We'd be honored to support your family when the time is right.
+
+Warm regards,
+[Your Name]
+[Agency Name]
+[Phone] | [Email]
+
+---
+
+PHONE FOLLOW-UP SCRIPT (1 week after event):
+"Hi [Name], this is [Your Name] from [Agency Name]. I wanted to follow up from our open house last week. Did you have any questions about what you saw or learned? ... [Listen and respond] ... Would it be helpful to schedule a meeting to discuss your family's specific situation?"
+
+---
+
+FOLLOW-UP TRACKER:
+| Attendee | Contact Info | Interest Level | Follow-Up Date | Outcome |
+|----------|--------------|----------------|----------------|---------|
+|          |              | Hot/Warm/Cool  |                |         |
+|          |              |                |                |         |`
+      }
+    ]
   }
 ];
 
 const TTS_SCRIPTS = {
   starting: `Building your client base is essential when starting a DD agency. Clients are the lifeblood of your business. Focus on four key areas: First, build relationships with Service and Support Administrators. They coordinate services and make referrals. Second, establish County Board partnerships by registering on provider directories and attending community events. Third, develop referral networks with hospitals, schools, and other providers. Finally, make great first impressions by responding quickly and setting realistic expectations.`,
-  sustaining: `Getting and retaining clients is critical for sustaining your agency. Focus on client satisfaction through regular surveys and prompt issue resolution. Implement retention best practices like consistent staffing and adapting to changing needs. Cultivate referrals by maintaining SSA relationships and sharing success stories. Market your established agency through your website and community presence. Finally, manage your waitlist strategically to plan for growth.`
+  sustaining: `Getting and retaining clients is critical for sustaining your agency. Focus on client satisfaction through regular surveys and prompt issue resolution. Implement retention best practices like consistent staffing and adapting to changing needs. Cultivate referrals by maintaining SSA relationships and sharing success stories. Market your established agency through your website and community presence. Manage your waitlist strategically to plan for growth. Finally, host open house events to showcase your agency and build community connections.`
 };
 
 export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps) {

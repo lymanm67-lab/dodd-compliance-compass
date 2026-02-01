@@ -683,6 +683,17 @@ Remember: an honest self-assessment is your first line of defense against compli
           {/* Getting & Retaining Clients - Revenue Foundation */}
           <ClientAcquisitionSection mode="sustaining" />
 
+          {/* Timeline Cycles Section Header */}
+          <div className="space-y-2 pt-4">
+            <h2 className="text-xl font-bold flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-primary" />
+              Timeline Cycles
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Daily, Weekly, Monthly, Quarterly, and Annual operational cycles to keep your agency running smoothly
+            </p>
+          </div>
+
           {/* Timeline Cycles */}
           {SUSTAINING_CYCLES.map((cycle, index) => {
             const isMonthly = cycle.id === "monthly";
