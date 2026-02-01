@@ -17,6 +17,7 @@ import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
 import { FreeToolsSection } from "@/components/FreeToolsSection";
 import { CombinedSocialProof } from "@/components/CombinedSocialProof";
 import { FAQSection } from "@/components/FAQSection";
+import { MultiStateExpansion } from "@/components/MultiStateExpansion";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ProductSchema } from "@/components/seo/StructuredData";
 import { WelcomeModal } from "@/components/WelcomeModal";
@@ -794,6 +795,13 @@ export default function AuthPage() {
 
         {/* NEW: Who Is It For Section */}
         <WhoIsItFor />
+
+        {/* Multi-State Expansion Section */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="container px-4">
+            <MultiStateExpansion />
+          </div>
+        </section>
 
         {/* Free Tools Section */}
         <FreeToolsSection />
