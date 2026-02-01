@@ -4,3 +4,4 @@ export { IncidentStepper } from "./IncidentStepper";
 export { IncidentStepContent } from "./IncidentStepContent";
 export type { IncidentData } from "./IncidentStepContent";
 export { IncidentReportActions, IncidentCompletionCard } from "./IncidentReportActions";
+export { IncidentReportingTTSGuide } from "./IncidentReportingTTSGuide";
