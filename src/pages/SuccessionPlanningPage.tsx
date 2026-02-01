@@ -45,6 +45,7 @@ import { SuccessionForms } from "@/components/succession/SuccessionForms";
 import { ValuationCalculator } from "@/components/succession/ValuationCalculator";
 import { DueDiligenceSection } from "@/components/succession/DueDiligenceSection";
 import { ValuationFactorsDropdown } from "@/components/succession/ValuationFactorsDropdown";
+import { ExitModelsSection } from "@/components/succession/ExitModelsSection";
 import { CheckCircle, XCircle } from "lucide-react";
 
 // Section-level TTS audio scripts
@@ -90,6 +91,34 @@ const PHASE_GUIDANCE: Record<string, PhaseExamplesAndPitfalls> = {
       { title: "Skipping Professional Valuation", description: "DIY valuations often miss key factors, leaving money on the table" },
       { title: "Ignoring Tax Planning", description: "Last-minute sales miss opportunities for tax-efficient structuring" },
       { title: "Undocumented Processes", description: "Tribal knowledge in owner's head makes buyers nervous and reduces offers" },
+    ],
+  },
+  prepare: {
+    examples: [
+      "Agency resolved 3-year-old citation 9 months before sale, removing major buyer concern",
+      "Updated all policies to current OAC requirements, demonstrating proactive compliance culture",
+      "Staff credential audit caught 4 expiring certifications, renewed before they became a problem",
+      "Created detailed staff retention bonuses tied to successful transition, reducing turnover risk",
+    ],
+    pitfalls: [
+      { title: "Delaying Compliance Resolution", description: "Open citations at time of sale dramatically reduce value or kill deals" },
+      { title: "Outdated Documentation", description: "Policies dated 5+ years ago signal neglect and increase buyer due diligence concerns" },
+      { title: "Credential Gaps", description: "Expired staff credentials are audit findings waiting to happen during transition" },
+      { title: "Ignoring Staff Concerns", description: "Staff who feel uncertain will job hunt, causing turnover that hurts sale value" },
+    ],
+  },
+  execute: {
+    examples: [
+      "DODD notified 90 days before transfer, certification transferred smoothly on schedule",
+      "Joint announcement with buyer to County Boards maintained strong relationships",
+      "Family letters explained transition benefits, resulting in zero complaints to DODD",
+      "30-day overlap period allowed knowledge transfer without service disruption",
+    ],
+    pitfalls: [
+      { title: "Late DODD Notification", description: "Missing the 60+ day notification requirement delays or voids the transfer" },
+      { title: "Surprising County Boards", description: "County Boards learning from other sources damages relationships and future contracts" },
+      { title: "Poor Family Communication", description: "Families left in the dark file complaints that complicate the transition" },
+      { title: "Abrupt Handoffs", description: "No overlap period means critical knowledge walks out the door" },
     ],
   },
   decide: {
@@ -580,6 +609,9 @@ export default function SuccessionPlanningPage() {
                 </CardContent>
               </Card>
 
+              {/* Exit Models */}
+              <ExitModelsSection />
+
               {SUCCESSION_PHASES.map((phase, index) => (
                 <motion.div
                   key={phase.id}
@@ -703,18 +735,18 @@ export default function SuccessionPlanningPage() {
                               ))}
                             </div>
 
-                            {/* Examples & Pitfalls for Assess phase */}
-                            {phase.id === "assess" && PHASE_GUIDANCE.assess && (
+                            {/* Examples & Pitfalls for Succession phases */}
+                            {PHASE_GUIDANCE[phase.id] && (
                               <div className="space-y-4 mt-4 pt-4 border-t">
-                                <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-                                  <h5 className="font-medium text-emerald-600 flex items-center gap-2 mb-3">
+                                <div className="p-4 rounded-lg bg-primary/5 border border-primary/20">
+                                  <h5 className="font-medium text-primary flex items-center gap-2 mb-3">
                                     <CheckCircle className="w-4 h-4" />
                                     Success Examples
                                   </h5>
                                   <ul className="space-y-2">
-                                    {PHASE_GUIDANCE.assess.examples.map((ex, idx) => (
+                                    {PHASE_GUIDANCE[phase.id].examples.map((ex, idx) => (
                                       <li key={idx} className="text-sm flex items-start gap-2">
-                                        <span className="text-emerald-500 mt-1">✓</span>
+                                        <span className="text-primary mt-1">✓</span>
                                         {ex}
                                       </li>
                                     ))}
@@ -726,7 +758,7 @@ export default function SuccessionPlanningPage() {
                                     Pitfalls to Avoid
                                   </h5>
                                   <div className="grid gap-2 sm:grid-cols-2">
-                                    {PHASE_GUIDANCE.assess.pitfalls.map((pitfall, idx) => (
+                                    {PHASE_GUIDANCE[phase.id].pitfalls.map((pitfall, idx) => (
                                       <div key={idx} className="text-sm">
                                         <p className="font-medium">{pitfall.title}</p>
                                         <p className="text-xs text-muted-foreground">{pitfall.description}</p>
@@ -734,6 +766,15 @@ export default function SuccessionPlanningPage() {
                                     ))}
                                   </div>
                                 </div>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => setActiveTab("forms")}
+                                  className="gap-2"
+                                >
+                                  <FileText className="w-4 h-4" />
+                                  View Forms & Templates
+                                </Button>
                               </div>
                             )}
                           </CardContent>
@@ -972,15 +1013,15 @@ export default function SuccessionPlanningPage() {
                             {/* Examples & Pitfalls for Closing phases */}
                             {PHASE_GUIDANCE[phase.id] && (
                               <div className="space-y-4 mt-4 pt-4 border-t">
-                                <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-                                  <h5 className="font-medium text-emerald-600 flex items-center gap-2 mb-3">
+                                <div className="p-4 rounded-lg bg-primary/5 border border-primary/20">
+                                  <h5 className="font-medium text-primary flex items-center gap-2 mb-3">
                                     <CheckCircle className="w-4 h-4" />
                                     Success Examples
                                   </h5>
                                   <ul className="space-y-2">
                                     {PHASE_GUIDANCE[phase.id].examples.map((ex, idx) => (
                                       <li key={idx} className="text-sm flex items-start gap-2">
-                                        <span className="text-emerald-500 mt-1">✓</span>
+                                        <span className="text-primary mt-1">✓</span>
                                         {ex}
                                       </li>
                                     ))}
@@ -1000,6 +1041,15 @@ export default function SuccessionPlanningPage() {
                                     ))}
                                   </div>
                                 </div>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => setActiveTab("forms")}
+                                  className="gap-2"
+                                >
+                                  <FileText className="w-4 h-4" />
+                                  View Forms & Templates
+                                </Button>
                               </div>
                             )}
                           </CardContent>
