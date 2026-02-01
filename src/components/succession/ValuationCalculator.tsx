@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Calculator, DollarSign, Building, TrendingUp, Info, Volume2, VolumeX } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Calculator, DollarSign, Building, TrendingUp, Info, Volume2, VolumeX, ChevronDown } from "lucide-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -36,6 +37,7 @@ export function ValuationCalculator() {
   });
   const [selectedMultiplier, setSelectedMultiplier] = useState<keyof typeof MULTIPLIER_RANGES>("medium");
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [multiplierExplanationOpen, setMultiplierExplanationOpen] = useState(false);
 
   const ebitda = inputs.annualRevenue * (inputs.ebitdaMargin / 100);
   const multiplierRange = MULTIPLIER_RANGES[selectedMultiplier];
@@ -226,39 +228,60 @@ export function ValuationCalculator() {
           )}
         </div>
 
-        {/* Multiplier Explanation */}
-        <div className="p-4 bg-accent/30 border border-accent/50 rounded-lg space-y-3">
-          <div className="flex items-center gap-2">
-            <Info className="w-5 h-5 text-accent-foreground" />
-            <h4 className="font-semibold text-foreground">Understanding the Multiplier Effect</h4>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            The <strong>multiplier</strong> is a factor applied to your agency's EBITDA to estimate market value. 
-            Higher multipliers are awarded to agencies with strong compliance, stable revenue, and diversified contracts.
-          </p>
-          
-          <div className="bg-background/50 rounded-md p-3 space-y-2">
-            <p className="text-sm font-medium text-foreground">Formula:</p>
-            <code className="block text-sm bg-muted px-3 py-2 rounded text-primary">
-              Agency Value = EBITDA × Multiplier + Real Estate Value
-            </code>
-          </div>
+        {/* Multiplier Explanation - Collapsible */}
+        <Collapsible open={multiplierExplanationOpen} onOpenChange={setMultiplierExplanationOpen}>
+          <div className="bg-accent/30 border border-accent/50 rounded-lg overflow-hidden">
+            <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-accent/40 transition-colors">
+              <div className="flex items-center gap-2">
+                <Info className="w-5 h-5 text-accent-foreground" />
+                <h4 className="font-semibold text-foreground">Understanding the Multiplier Effect</h4>
+              </div>
+              <ChevronDown className={cn(
+                "w-5 h-5 text-muted-foreground transition-transform duration-200",
+                multiplierExplanationOpen && "rotate-180"
+              )} />
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <AnimatePresence>
+                {multiplierExplanationOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="px-4 pb-4 space-y-3"
+                  >
+                    <p className="text-sm text-muted-foreground">
+                      The <strong>multiplier</strong> is a factor applied to your agency's EBITDA to estimate market value. 
+                      Higher multipliers are awarded to agencies with strong compliance, stable revenue, and diversified contracts.
+                    </p>
+                    
+                    <div className="bg-background/50 rounded-md p-3 space-y-2">
+                      <p className="text-sm font-medium text-foreground">Formula:</p>
+                      <code className="block text-sm bg-muted px-3 py-2 rounded text-primary">
+                        Agency Value = EBITDA × Multiplier + Real Estate Value
+                      </code>
+                    </div>
 
-          <div className="bg-background/50 rounded-md p-3 space-y-2">
-            <p className="text-sm font-medium text-foreground">Example Calculation:</p>
-            <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
-              <li>Annual Revenue: <strong className="text-foreground">$800,000</strong></li>
-              <li>EBITDA Margin: <strong className="text-foreground">20%</strong></li>
-              <li>EBITDA: $800,000 × 0.20 = <strong className="text-foreground">$160,000</strong></li>
-              <li>Multiplier (Above Average): <strong className="text-foreground">3.5x</strong></li>
-              <li>Business Value: $160,000 × 3.5 = <strong className="text-foreground">$560,000</strong></li>
-              <li>Real Estate Owned: <strong className="text-foreground">$250,000</strong></li>
-              <li className="pt-1 border-t border-border/50">
-                <strong className="text-primary">Total Estimated Value: $810,000</strong>
-              </li>
-            </ul>
+                    <div className="bg-background/50 rounded-md p-3 space-y-2">
+                      <p className="text-sm font-medium text-foreground">Example Calculation:</p>
+                      <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+                        <li>Annual Revenue: <strong className="text-foreground">$800,000</strong></li>
+                        <li>EBITDA Margin: <strong className="text-foreground">20%</strong></li>
+                        <li>EBITDA: $800,000 × 0.20 = <strong className="text-foreground">$160,000</strong></li>
+                        <li>Multiplier (Above Average): <strong className="text-foreground">3.5x</strong></li>
+                        <li>Business Value: $160,000 × 3.5 = <strong className="text-foreground">$560,000</strong></li>
+                        <li>Real Estate Owned: <strong className="text-foreground">$250,000</strong></li>
+                        <li className="pt-1 border-t border-border/50">
+                          <strong className="text-primary">Total Estimated Value: $810,000</strong>
+                        </li>
+                      </ul>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </CollapsibleContent>
           </div>
-        </div>
+        </Collapsible>
 
         {/* Multiplier Selection */}
         <div className="space-y-3">
