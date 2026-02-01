@@ -535,42 +535,42 @@ Remember: an honest self-assessment is your first line of defense against compli
           {/* Quick Assessment */}
           <Card className={isCompleted && !isRetaking ? "border-green-500/30" : ""}>
             <CardHeader className="pb-3">
-              <div className="flex items-center justify-between flex-wrap gap-3">
-                <div className="flex items-center gap-3">
-                  <CardTitle className="flex items-center gap-2">
-                    <ClipboardCheck className="w-5 h-5 text-primary" />
-                    Operations Readiness Assessment
+              <div className="flex flex-col gap-3">
+                <div className="flex items-start justify-between gap-2">
+                  <CardTitle className="flex items-center gap-2 text-sm sm:text-base md:text-lg">
+                    <ClipboardCheck className="w-4 h-4 sm:w-5 sm:h-5 text-primary shrink-0" />
+                    <span className="leading-tight">Operations Readiness Assessment</span>
                   </CardTitle>
                   {isCompleted && !isRetaking && savedResult && (
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <Badge className="bg-green-500 text-white gap-1">
+                    <div className="flex items-center gap-1 sm:gap-2 flex-wrap shrink-0">
+                      <Badge className="bg-green-500 text-white gap-1 text-[10px] sm:text-xs">
                         <CheckCircle2 className="w-3 h-3" />
-                        Done: {savedResult.score}% ({savedResult.grade})
+                        <span className="hidden sm:inline">Done:</span> {savedResult.score}%
                       </Badge>
-                      <Badge variant="secondary" className="bg-amber-500/20 text-amber-600 border-amber-500/30">
+                      <Badge variant="secondary" className="bg-amber-500/20 text-amber-600 border-amber-500/30 text-[10px] sm:text-xs">
                         +250 pts
                       </Badge>
                     </div>
                   )}
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={speakAssessmentGuidance}
-                        className="gap-2"
+                        className="gap-1 text-xs px-2 sm:px-3"
                       >
                         {isAssessmentTTSSpeaking ? (
                           <>
                             <VolumeX className="w-4 h-4" />
-                            Stop
+                            <span className="hidden sm:inline">Stop</span>
                           </>
                         ) : (
                           <>
                             <Volume2 className="w-4 h-4" />
-                            Instructions
+                            <span className="hidden sm:inline">Instructions</span>
                           </>
                         )}
                       </Button>
@@ -586,26 +586,28 @@ Remember: an honest self-assessment is your first line of defense against compli
                         setAssessmentAnswers({});
                         setShowAssessment(true);
                       }}
-                      className="gap-1"
+                      className="gap-1 text-xs px-2 sm:px-3"
                     >
                       <RotateCcw className="w-4 h-4" />
-                      Retake
+                      <span className="hidden sm:inline">Retake</span>
                     </Button>
                   )}
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => setShowAssessment(!showAssessment)}
+                    className="gap-1 text-xs px-2 sm:px-3"
                   >
-                    {showAssessment ? "Hide" : isCompleted && !isRetaking ? "View Results" : "Take Assessment"}
-                    <ChevronDown className={cn("w-4 h-4 ml-1 transition-transform", showAssessment && "rotate-180")} />
+                    <span className="hidden sm:inline">{showAssessment ? "Hide" : isCompleted && !isRetaking ? "View Results" : "Take Assessment"}</span>
+                    <span className="sm:hidden">{showAssessment ? "Hide" : isCompleted && !isRetaking ? "View" : "Start"}</span>
+                    <ChevronDown className={cn("w-4 h-4 transition-transform", showAssessment && "rotate-180")} />
                   </Button>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground mt-2">
+              <p className="text-xs sm:text-sm text-muted-foreground mt-2">
                 {isCompleted && !isRetaking 
                   ? `Last completed on ${new Date(savedResult?.completed_at || '').toLocaleDateString()}. Your results have been saved.`
-                  : "Evaluate your agency's operational compliance across 10 key areas. Complete all questions for a personalized report with recommendations."
+                  : "Evaluate your agency's operational compliance across 10 key areas."
                 }
               </p>
             </CardHeader>
