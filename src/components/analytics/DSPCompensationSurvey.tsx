@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -163,25 +163,43 @@ export function DSPCompensationSurvey() {
   const hasBasicReport = isDemoMode || hasFeatureAccess("dsp_compensation_basic") || tier !== "free";
   const hasFullAnalytics = isDemoMode || hasFeatureAccess("dsp_compensation_full") || ["professional", "agency", "enterprise"].includes(tier);
   
-  const [activeTab, setActiveTab] = useState(isDemoMode ? "report" : "submit");
-  const [submitted, setSubmitted] = useState(isDemoMode);
-  const [selectedRegion, setSelectedRegion] = useState<string>(isDemoMode ? "central" : "");
+  const [activeTab, setActiveTab] = useState("submit");
+  const [submitted, setSubmitted] = useState(false);
+  const [selectedRegion, setSelectedRegion] = useState<string>("");
   const [selectedCounty, setSelectedCounty] = useState<string>("");
   
   const [formData, setFormData] = useState<SurveyFormData>({
-    county: isDemoMode ? "Franklin" : "",
-    region: isDemoMode ? "central" : "",
+    county: "",
+    region: "",
     hourlyWageMin: 14,
     hourlyWageMax: 20,
     hourlyWageAvg: 16.50,
     staffCount: 10,
     turnoverRate: 35,
     yearsInOperation: 5,
-    benefitsOffered: isDemoMode ? ["health_insurance", "pto", "retirement_401k"] : [],
-    healthInsurance: isDemoMode,
+    benefitsOffered: [],
+    healthInsurance: false,
     paidTimeOff: true,
-    retirementPlan: isDemoMode,
+    retirementPlan: false,
   });
+
+  // Auto-populate demo data when demo mode is enabled
+  useEffect(() => {
+    if (isDemoMode) {
+      setActiveTab("report");
+      setSubmitted(true);
+      setSelectedRegion("central");
+      setSelectedCounty("");
+      setFormData(prev => ({
+        ...prev,
+        county: "Franklin",
+        region: "central",
+        benefitsOffered: ["health_insurance", "pto", "retirement_401k"],
+        healthInsurance: true,
+        retirementPlan: true,
+      }));
+    }
+  }, [isDemoMode]);
 
   // Fetch benchmarks
   const { data: benchmarks, isLoading: loadingBenchmarks } = useQuery({
