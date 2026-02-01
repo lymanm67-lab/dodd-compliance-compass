@@ -32,7 +32,31 @@ import {
   ClipboardList
 } from "lucide-react";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
+import { TextToSpeech } from "@/components/TextToSpeech";
 import { cn } from "@/lib/utils";
+
+// Helper functions to generate TTS text for each content type
+const generateExamplesText = (examples: string[]): string => {
+  return "Examples. " + examples.map((ex, i) => `Example ${i + 1}: ${ex}`).join(". ");
+};
+
+const generatePitfallsText = (pitfalls: { mistake: string; consequence: string; solution: string }[]): string => {
+  return "Common Pitfalls. " + pitfalls.map((p, i) => 
+    `Pitfall ${i + 1}: ${p.mistake}. Consequence: ${p.consequence}. Solution: ${p.solution}`
+  ).join(". ");
+};
+
+const generateScenariosText = (scenarios: { situation: string; response: string; outcome: string }[]): string => {
+  return "Scenarios. " + scenarios.map((s, i) => 
+    `Scenario ${i + 1}. Situation: ${s.situation}. Best Response: ${s.response}. Expected Outcome: ${s.outcome}`
+  ).join(". ");
+};
+
+const generateToolsText = (tools: { name: string; description: string; template?: string }[]): string => {
+  return "Tools and Templates. " + tools.map((t, i) => 
+    `Tool ${i + 1}: ${t.name}. ${t.description}`
+  ).join(". ")
+};
 
 interface ClientAcquisitionSectionProps {
   mode: "starting" | "sustaining";
@@ -846,6 +870,16 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                                   </TabsContent>
 
                                   <TabsContent value="examples" className="mt-4 space-y-3">
+                                    {strategy.examples && strategy.examples.length > 0 && (
+                                      <div className="flex justify-end mb-2">
+                                        <TextToSpeech 
+                                          text={generateExamplesText(strategy.examples)} 
+                                          variant="button" 
+                                          label="Listen" 
+                                          className="scale-90"
+                                        />
+                                      </div>
+                                    )}
                                     {strategy.examples?.map((example, idx) => (
                                       <div key={idx} className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
                                         <div className="flex items-start gap-2">
@@ -857,6 +891,16 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                                   </TabsContent>
 
                                   <TabsContent value="pitfalls" className="mt-4 space-y-4">
+                                    {strategy.pitfalls && strategy.pitfalls.length > 0 && (
+                                      <div className="flex justify-end mb-2">
+                                        <TextToSpeech 
+                                          text={generatePitfallsText(strategy.pitfalls)} 
+                                          variant="button" 
+                                          label="Listen" 
+                                          className="scale-90"
+                                        />
+                                      </div>
+                                    )}
                                     {strategy.pitfalls?.map((pitfall, idx) => (
                                       <div key={idx} className="p-4 rounded-lg border border-red-500/20 bg-red-500/5">
                                         <div className="flex items-start gap-2 mb-2">
@@ -884,6 +928,16 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                                   </TabsContent>
 
                                   <TabsContent value="scenarios" className="mt-4 space-y-4">
+                                    {strategy.scenarios && strategy.scenarios.length > 0 && (
+                                      <div className="flex justify-end mb-2">
+                                        <TextToSpeech 
+                                          text={generateScenariosText(strategy.scenarios)} 
+                                          variant="button" 
+                                          label="Listen" 
+                                          className="scale-90"
+                                        />
+                                      </div>
+                                    )}
                                     {strategy.scenarios?.map((scenario, idx) => (
                                       <div key={idx} className="p-4 rounded-lg border border-purple-500/20 bg-purple-500/5">
                                         <div className="space-y-3">
@@ -914,6 +968,16 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                                   </TabsContent>
 
                                   <TabsContent value="tools" className="mt-4 space-y-4">
+                                    {strategy.tools && strategy.tools.length > 0 && (
+                                      <div className="flex justify-end mb-2">
+                                        <TextToSpeech 
+                                          text={generateToolsText(strategy.tools)} 
+                                          variant="button" 
+                                          label="Listen" 
+                                          className="scale-90"
+                                        />
+                                      </div>
+                                    )}
                                     {strategy.tools?.map((tool, idx) => (
                                       <div key={idx} className="p-4 rounded-lg border border-emerald-500/20 bg-emerald-500/5">
                                         <div className="flex items-center justify-between mb-2">
