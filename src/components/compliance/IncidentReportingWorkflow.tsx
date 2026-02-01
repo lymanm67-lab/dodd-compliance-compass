@@ -7,6 +7,7 @@ import { IncidentCategorySelector, MUI_CATEGORIES, MUICategory } from "@/compone
 import { IncidentStepper } from "@/components/incident/IncidentStepper";
 import { IncidentStepContent, IncidentData } from "@/components/incident/IncidentStepContent";
 import { IncidentReportActions, IncidentCompletionCard } from "@/components/incident/IncidentReportActions";
+import { IncidentDemoBanner } from "@/components/incident/IncidentDemoBanner";
 
 const WORKFLOW_STEPS = [
   { id: 1, title: "Ensure Safety First", shortTitle: "Safety" },
@@ -21,6 +22,7 @@ export function IncidentReportingWorkflow() {
   const [activeStep, setActiveStep] = useState(1);
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [isDemoMode, setIsDemoMode] = useState(false);
   const [incidentData, setIncidentData] = useState<IncidentData>({
     category: "",
     date: new Date().toISOString().split("T")[0],
@@ -45,6 +47,17 @@ export function IncidentReportingWorkflow() {
         }
         if (data.category) {
           setSelectedCategory(data.category);
+        }
+        if (data.completedSteps && Array.isArray(data.completedSteps)) {
+          setCompletedSteps(data.completedSteps);
+          // Set active step to first incomplete step
+          const firstIncomplete = [1, 2, 3, 4, 5, 6].find(s => !data.completedSteps.includes(s));
+          if (firstIncomplete) {
+            setActiveStep(firstIncomplete);
+          }
+        }
+        if (data.isDemo) {
+          setIsDemoMode(true);
         }
       } catch (e) {
         console.error("Failed to load draft:", e);
@@ -106,6 +119,7 @@ export function IncidentReportingWorkflow() {
     setActiveStep(1);
     setCompletedSteps([]);
     setSelectedCategory("");
+    setIsDemoMode(false);
     setIncidentData({
       category: "",
       date: new Date().toISOString().split("T")[0],
@@ -119,11 +133,16 @@ export function IncidentReportingWorkflow() {
       staffInvolved: [""],
     });
     localStorage.removeItem("incident_draft");
+    localStorage.removeItem("incident_demo_mode");
+    localStorage.removeItem("incident_demo_active");
     toast.success("Started new report");
   };
 
   return (
     <div className="space-y-6">
+      {/* Demo Banner */}
+      <IncidentDemoBanner />
+
       {/* Progress Bar */}
       <Card>
         <CardContent className="py-4">
