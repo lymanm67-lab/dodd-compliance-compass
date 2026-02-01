@@ -723,11 +723,11 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
               <Users className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle className="flex items-center gap-2">
-                {title}
-                <Badge variant="secondary" className="text-xs">Essential</Badge>
+              <CardTitle className="flex items-center gap-1 sm:gap-2 text-base sm:text-lg md:text-xl flex-wrap">
+                <span className="whitespace-nowrap">{title}</span>
+                <Badge variant="secondary" className="text-[10px] sm:text-xs hidden sm:inline-flex">Essential</Badge>
                 <ChevronDown className={cn(
-                  "h-6 w-6 text-muted-foreground transition-transform",
+                  "h-6 w-6 sm:h-5 sm:w-5 text-muted-foreground transition-transform shrink-0",
                   !isSectionCollapsed && "rotate-180"
                 )} />
               </CardTitle>
