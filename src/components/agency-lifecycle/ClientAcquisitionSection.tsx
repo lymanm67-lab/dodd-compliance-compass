@@ -641,6 +641,7 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
   const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [selectedTab, setSelectedTab] = useState<Record<string, string>>({});
+  const [isSectionCollapsed, setIsSectionCollapsed] = useState(false);
 
   const strategies = mode === "starting" ? STARTING_STRATEGIES : SUSTAINING_STRATEGIES;
   const title = mode === "starting" ? "Building Your Client Base" : "Getting & Retaining Clients";
@@ -658,6 +659,13 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
       }
       return next;
     });
+  };
+
+  const toggleSectionCollapse = () => {
+    setIsSectionCollapsed(!isSectionCollapsed);
+    if (!isSectionCollapsed) {
+      setExpandedCards(new Set()); // Collapse all cards when collapsing section
+    }
   };
 
   const handleTTS = () => {
@@ -681,9 +689,12 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
 
   return (
     <Card className="border-2 border-primary/20">
-      <CardHeader>
+      <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <button 
+            onClick={toggleSectionCollapse}
+            className="flex items-center gap-3 text-left hover:opacity-80 transition-opacity"
+          >
             <div className="p-2 rounded-lg bg-primary/10">
               <Users className="h-5 w-5 text-primary" />
             </div>
@@ -691,240 +702,282 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
               <CardTitle className="flex items-center gap-2">
                 {title}
                 <Badge variant="secondary" className="text-xs">Essential</Badge>
+                <ChevronDown className={cn(
+                  "h-4 w-4 text-muted-foreground transition-transform",
+                  !isSectionCollapsed && "rotate-180"
+                )} />
               </CardTitle>
-              <CardDescription className="mt-1">{description}</CardDescription>
+              {!isSectionCollapsed && (
+                <CardDescription className="mt-1">{description}</CardDescription>
+              )}
             </div>
+          </button>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleTTS}
+              className="shrink-0"
+            >
+              {isSpeaking ? (
+                <VolumeX className="h-4 w-4" />
+              ) : (
+                <Volume2 className="h-4 w-4" />
+              )}
+            </Button>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleTTS}
-            className="shrink-0"
-          >
-            {isSpeaking ? (
-              <VolumeX className="h-4 w-4" />
-            ) : (
-              <Volume2 className="h-4 w-4" />
-            )}
-          </Button>
         </div>
+        {/* Consultation Link - Always visible */}
+        {isSectionCollapsed && (
+          <div className="mt-3 flex items-center justify-end">
+            <a 
+              href="/consultation" 
+              className="text-xs text-primary hover:underline flex items-center gap-1"
+            >
+              <Phone className="h-3 w-3" />
+              Need help? Schedule a consultation
+            </a>
+          </div>
+        )}
       </CardHeader>
-      <CardContent className="space-y-4">
-        {/* Key Message */}
-        <div className="flex items-start gap-3 p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
-          <Lightbulb className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-          <div>
-            <p className="font-medium text-sm text-amber-700 dark:text-amber-400">
-              Remember: Clients are the Lifeblood of Your Agency
-            </p>
-            <p className="text-sm text-muted-foreground mt-1">
-              {mode === "starting" 
-                ? "Start building relationships before you're certified—SSAs need to know you exist before they can refer."
-                : "A strong retention rate (90%+) is more valuable than constantly chasing new referrals."}
-            </p>
-          </div>
-        </div>
+      
+      <AnimatePresence>
+        {!isSectionCollapsed && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+          >
+            <CardContent className="space-y-4 pt-0">
+              {/* Key Message */}
+              <div className="flex items-start gap-3 p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                <Lightbulb className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-medium text-sm text-amber-700 dark:text-amber-400">
+                    Remember: Clients are the Lifeblood of Your Agency
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {mode === "starting" 
+                      ? "Start building relationships before you're certified—SSAs need to know you exist before they can refer."
+                      : "A strong retention rate (90%+) is more valuable than constantly chasing new referrals."}
+                  </p>
+                </div>
+              </div>
 
-        {/* Strategy Cards */}
-        <div className="grid gap-3">
-          {strategies.map((strategy) => {
-            const Icon = strategy.icon;
-            const isExpanded = expandedCards.has(strategy.id);
-            const currentTab = selectedTab[strategy.id] || "tips";
-            const hasExtendedContent = strategy.examples || strategy.pitfalls || strategy.scenarios || strategy.tools;
+              {/* Strategy Cards */}
+              <div className="grid gap-3">
+                {strategies.map((strategy) => {
+                  const Icon = strategy.icon;
+                  const isExpanded = expandedCards.has(strategy.id);
+                  const currentTab = selectedTab[strategy.id] || "tips";
+                  const hasExtendedContent = strategy.examples || strategy.pitfalls || strategy.scenarios || strategy.tools;
             
-            return (
-              <Collapsible
-                key={strategy.id}
-                open={isExpanded}
-                onOpenChange={() => toggleCard(strategy.id)}
-              >
-                <CollapsibleTrigger asChild>
-                  <button className={cn(
-                    "w-full text-left p-4 rounded-lg border transition-all",
-                    isExpanded 
-                      ? "border-primary/40 bg-primary/5" 
-                      : "border-border hover:border-primary/30 hover:bg-muted/50"
-                  )}>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className={cn("p-2 rounded-lg", strategy.bgColor)}>
-                          <Icon className={cn("h-4 w-4", strategy.color)} />
-                        </div>
-                        <div>
-                          <h4 className="font-medium">{strategy.title}</h4>
-                          <p className="text-sm text-muted-foreground">{strategy.description}</p>
-                        </div>
-                      </div>
-                      <ChevronDown className={cn(
-                        "h-4 w-4 text-muted-foreground transition-transform",
-                        isExpanded && "rotate-180"
-                      )} />
-                    </div>
-                  </button>
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="px-4 pb-4"
-                      >
-                        {hasExtendedContent ? (
-                          <Tabs value={currentTab} onValueChange={(val) => handleTabChange(strategy.id, val)} className="mt-4">
-                            <TabsList className="grid grid-cols-5 w-full">
-                              <TabsTrigger value="tips" className="text-xs">
-                                <CheckCircle2 className="h-3 w-3 mr-1" />
-                                Tips
-                              </TabsTrigger>
-                              <TabsTrigger value="examples" className="text-xs">
-                                <MessageCircle className="h-3 w-3 mr-1" />
-                                Examples
-                              </TabsTrigger>
-                              <TabsTrigger value="pitfalls" className="text-xs">
-                                <AlertTriangle className="h-3 w-3 mr-1" />
-                                Pitfalls
-                              </TabsTrigger>
-                              <TabsTrigger value="scenarios" className="text-xs">
-                                <BookOpen className="h-3 w-3 mr-1" />
-                                Scenarios
-                              </TabsTrigger>
-                              <TabsTrigger value="tools" className="text-xs">
-                                <FileText className="h-3 w-3 mr-1" />
-                                Tools
-                              </TabsTrigger>
-                            </TabsList>
-
-                            <TabsContent value="tips" className="mt-4 space-y-2">
-                              {strategy.tips.map((tip, idx) => (
-                                <div key={idx} className="flex items-start gap-2">
-                                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                                  <span className="text-sm">{tip}</span>
-                                </div>
-                              ))}
-                            </TabsContent>
-
-                            <TabsContent value="examples" className="mt-4 space-y-3">
-                              {strategy.examples?.map((example, idx) => (
-                                <div key={idx} className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                                  <div className="flex items-start gap-2">
-                                    <MessageCircle className="h-4 w-4 text-blue-500 shrink-0 mt-0.5" />
-                                    <p className="text-sm italic">{example}</p>
-                                  </div>
-                                </div>
-                              ))}
-                            </TabsContent>
-
-                            <TabsContent value="pitfalls" className="mt-4 space-y-4">
-                              {strategy.pitfalls?.map((pitfall, idx) => (
-                                <div key={idx} className="p-4 rounded-lg border border-red-500/20 bg-red-500/5">
-                                  <div className="flex items-start gap-2 mb-2">
-                                    <XCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
-                                    <span className="text-sm font-medium text-red-700 dark:text-red-400">
-                                      {pitfall.mistake}
-                                    </span>
-                                  </div>
-                                  <div className="ml-6 space-y-2">
-                                    <div className="flex items-start gap-2">
-                                      <AlertTriangle className="h-3 w-3 text-amber-500 shrink-0 mt-0.5" />
-                                      <span className="text-xs text-muted-foreground">
-                                        <strong>Consequence:</strong> {pitfall.consequence}
-                                      </span>
-                                    </div>
-                                    <div className="flex items-start gap-2">
-                                      <CheckCircle2 className="h-3 w-3 text-emerald-500 shrink-0 mt-0.5" />
-                                      <span className="text-xs text-muted-foreground">
-                                        <strong>Solution:</strong> {pitfall.solution}
-                                      </span>
-                                    </div>
-                                  </div>
-                                </div>
-                              ))}
-                            </TabsContent>
-
-                            <TabsContent value="scenarios" className="mt-4 space-y-4">
-                              {strategy.scenarios?.map((scenario, idx) => (
-                                <div key={idx} className="p-4 rounded-lg border border-purple-500/20 bg-purple-500/5">
-                                  <div className="space-y-3">
-                                    <div>
-                                      <div className="flex items-center gap-2 mb-1">
-                                        <CircleDot className="h-3 w-3 text-purple-500" />
-                                        <span className="text-xs font-semibold uppercase text-purple-600 dark:text-purple-400">Situation</span>
-                                      </div>
-                                      <p className="text-sm ml-5">{scenario.situation}</p>
-                                    </div>
-                                    <div>
-                                      <div className="flex items-center gap-2 mb-1">
-                                        <MessageCircle className="h-3 w-3 text-blue-500" />
-                                        <span className="text-xs font-semibold uppercase text-blue-600 dark:text-blue-400">Best Response</span>
-                                      </div>
-                                      <p className="text-sm ml-5 italic">{scenario.response}</p>
-                                    </div>
-                                    <div>
-                                      <div className="flex items-center gap-2 mb-1">
-                                        <Star className="h-3 w-3 text-amber-500" />
-                                        <span className="text-xs font-semibold uppercase text-amber-600 dark:text-amber-400">Expected Outcome</span>
-                                      </div>
-                                      <p className="text-sm ml-5">{scenario.outcome}</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              ))}
-                            </TabsContent>
-
-                            <TabsContent value="tools" className="mt-4 space-y-4">
-                              {strategy.tools?.map((tool, idx) => (
-                                <div key={idx} className="p-4 rounded-lg border border-emerald-500/20 bg-emerald-500/5">
-                                  <div className="flex items-center justify-between mb-2">
-                                    <div className="flex items-center gap-2">
-                                      <FileText className="h-4 w-4 text-emerald-500" />
-                                      <span className="font-medium text-sm">{tool.name}</span>
-                                    </div>
-                                    {tool.template && (
-                                      <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        onClick={() => copyToClipboard(tool.template!)}
-                                        className="text-xs"
-                                      >
-                                        <Download className="h-3 w-3 mr-1" />
-                                        Copy
-                                      </Button>
-                                    )}
-                                  </div>
-                                  <p className="text-xs text-muted-foreground mb-3">{tool.description}</p>
-                                  {tool.template && (
-                                    <div className="bg-background/80 rounded-lg p-3 border">
-                                      <pre className="text-xs whitespace-pre-wrap font-mono overflow-x-auto">
-                                        {tool.template}
-                                      </pre>
-                                    </div>
-                                  )}
-                                </div>
-                              ))}
-                            </TabsContent>
-                          </Tabs>
-                        ) : (
-                          <div className="mt-3 ml-11 space-y-2">
-                            {strategy.tips.map((tip, idx) => (
-                              <div key={idx} className="flex items-start gap-2">
-                                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                                <span className="text-sm">{tip}</span>
+                  return (
+                    <Collapsible
+                      key={strategy.id}
+                      open={isExpanded}
+                      onOpenChange={() => toggleCard(strategy.id)}
+                    >
+                      <CollapsibleTrigger asChild>
+                        <button className={cn(
+                          "w-full text-left p-4 rounded-lg border transition-all",
+                          isExpanded 
+                            ? "border-primary/40 bg-primary/5" 
+                            : "border-border hover:border-primary/30 hover:bg-muted/50"
+                        )}>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                              <div className={cn("p-2 rounded-lg", strategy.bgColor)}>
+                                <Icon className={cn("h-4 w-4", strategy.color)} />
                               </div>
-                            ))}
+                              <div>
+                                <h4 className="font-medium">{strategy.title}</h4>
+                                <p className="text-sm text-muted-foreground">{strategy.description}</p>
+                              </div>
+                            </div>
+                            <ChevronDown className={cn(
+                              "h-4 w-4 text-muted-foreground transition-transform",
+                              isExpanded && "rotate-180"
+                            )} />
                           </div>
-                        )}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </CollapsibleContent>
-              </Collapsible>
-            );
-          })}
-        </div>
-      </CardContent>
+                        </button>
+                      </CollapsibleTrigger>
+                      <CollapsibleContent>
+                        <AnimatePresence>
+                          {isExpanded && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              className="px-4 pb-4"
+                            >
+                              {hasExtendedContent ? (
+                                <Tabs value={currentTab} onValueChange={(val) => handleTabChange(strategy.id, val)} className="mt-4">
+                                  <TabsList className="grid grid-cols-5 w-full">
+                                    <TabsTrigger value="tips" className="text-xs">
+                                      <CheckCircle2 className="h-3 w-3 mr-1" />
+                                      Tips
+                                    </TabsTrigger>
+                                    <TabsTrigger value="examples" className="text-xs">
+                                      <MessageCircle className="h-3 w-3 mr-1" />
+                                      Examples
+                                    </TabsTrigger>
+                                    <TabsTrigger value="pitfalls" className="text-xs">
+                                      <AlertTriangle className="h-3 w-3 mr-1" />
+                                      Pitfalls
+                                    </TabsTrigger>
+                                    <TabsTrigger value="scenarios" className="text-xs">
+                                      <BookOpen className="h-3 w-3 mr-1" />
+                                      Scenarios
+                                    </TabsTrigger>
+                                    <TabsTrigger value="tools" className="text-xs">
+                                      <FileText className="h-3 w-3 mr-1" />
+                                      Tools
+                                    </TabsTrigger>
+                                  </TabsList>
+
+                                  <TabsContent value="tips" className="mt-4 space-y-2">
+                                    {strategy.tips.map((tip, idx) => (
+                                      <div key={idx} className="flex items-start gap-2">
+                                        <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                                        <span className="text-sm">{tip}</span>
+                                      </div>
+                                    ))}
+                                  </TabsContent>
+
+                                  <TabsContent value="examples" className="mt-4 space-y-3">
+                                    {strategy.examples?.map((example, idx) => (
+                                      <div key={idx} className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                                        <div className="flex items-start gap-2">
+                                          <MessageCircle className="h-4 w-4 text-blue-500 shrink-0 mt-0.5" />
+                                          <p className="text-sm italic">{example}</p>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </TabsContent>
+
+                                  <TabsContent value="pitfalls" className="mt-4 space-y-4">
+                                    {strategy.pitfalls?.map((pitfall, idx) => (
+                                      <div key={idx} className="p-4 rounded-lg border border-red-500/20 bg-red-500/5">
+                                        <div className="flex items-start gap-2 mb-2">
+                                          <XCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
+                                          <span className="text-sm font-medium text-red-700 dark:text-red-400">
+                                            {pitfall.mistake}
+                                          </span>
+                                        </div>
+                                        <div className="ml-6 space-y-2">
+                                          <div className="flex items-start gap-2">
+                                            <AlertTriangle className="h-3 w-3 text-amber-500 shrink-0 mt-0.5" />
+                                            <span className="text-xs text-muted-foreground">
+                                              <strong>Consequence:</strong> {pitfall.consequence}
+                                            </span>
+                                          </div>
+                                          <div className="flex items-start gap-2">
+                                            <CheckCircle2 className="h-3 w-3 text-emerald-500 shrink-0 mt-0.5" />
+                                            <span className="text-xs text-muted-foreground">
+                                              <strong>Solution:</strong> {pitfall.solution}
+                                            </span>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </TabsContent>
+
+                                  <TabsContent value="scenarios" className="mt-4 space-y-4">
+                                    {strategy.scenarios?.map((scenario, idx) => (
+                                      <div key={idx} className="p-4 rounded-lg border border-purple-500/20 bg-purple-500/5">
+                                        <div className="space-y-3">
+                                          <div>
+                                            <div className="flex items-center gap-2 mb-1">
+                                              <CircleDot className="h-3 w-3 text-purple-500" />
+                                              <span className="text-xs font-semibold uppercase text-purple-600 dark:text-purple-400">Situation</span>
+                                            </div>
+                                            <p className="text-sm ml-5">{scenario.situation}</p>
+                                          </div>
+                                          <div>
+                                            <div className="flex items-center gap-2 mb-1">
+                                              <MessageCircle className="h-3 w-3 text-blue-500" />
+                                              <span className="text-xs font-semibold uppercase text-blue-600 dark:text-blue-400">Best Response</span>
+                                            </div>
+                                            <p className="text-sm ml-5 italic">{scenario.response}</p>
+                                          </div>
+                                          <div>
+                                            <div className="flex items-center gap-2 mb-1">
+                                              <Star className="h-3 w-3 text-amber-500" />
+                                              <span className="text-xs font-semibold uppercase text-amber-600 dark:text-amber-400">Expected Outcome</span>
+                                            </div>
+                                            <p className="text-sm ml-5">{scenario.outcome}</p>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </TabsContent>
+
+                                  <TabsContent value="tools" className="mt-4 space-y-4">
+                                    {strategy.tools?.map((tool, idx) => (
+                                      <div key={idx} className="p-4 rounded-lg border border-emerald-500/20 bg-emerald-500/5">
+                                        <div className="flex items-center justify-between mb-2">
+                                          <div className="flex items-center gap-2">
+                                            <FileText className="h-4 w-4 text-emerald-500" />
+                                            <span className="font-medium text-sm">{tool.name}</span>
+                                          </div>
+                                          {tool.template && (
+                                            <Button
+                                              variant="ghost"
+                                              size="sm"
+                                              onClick={() => copyToClipboard(tool.template!)}
+                                              className="text-xs"
+                                            >
+                                              <Download className="h-3 w-3 mr-1" />
+                                              Copy
+                                            </Button>
+                                          )}
+                                        </div>
+                                        <p className="text-xs text-muted-foreground mb-3">{tool.description}</p>
+                                        {tool.template && (
+                                          <div className="bg-background/80 rounded-lg p-3 border">
+                                            <pre className="text-xs whitespace-pre-wrap font-mono overflow-x-auto">
+                                              {tool.template}
+                                            </pre>
+                                          </div>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </TabsContent>
+                                </Tabs>
+                              ) : (
+                                <div className="mt-3 ml-11 space-y-2">
+                                  {strategy.tips.map((tip, idx) => (
+                                    <div key={idx} className="flex items-start gap-2">
+                                      <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                                      <span className="text-sm">{tip}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </CollapsibleContent>
+                    </Collapsible>
+                  );
+                })}
+              </div>
+        
+              {/* Consultation Link */}
+              <div className="pt-4 border-t border-border/50 flex items-center justify-center">
+                <a 
+                  href="/consultation" 
+                  className="text-sm text-primary hover:underline flex items-center gap-2"
+                >
+                  <Phone className="h-4 w-4" />
+                  Need help with implementation? Schedule a consultation
+                </a>
+              </div>
+            </CardContent>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Card>
   );
 }
