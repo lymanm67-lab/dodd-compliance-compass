@@ -226,9 +226,53 @@ export function ValuationCalculator() {
           )}
         </div>
 
+        {/* Multiplier Explanation */}
+        <div className="p-4 bg-accent/30 border border-accent/50 rounded-lg space-y-3">
+          <div className="flex items-center gap-2">
+            <Info className="w-5 h-5 text-accent-foreground" />
+            <h4 className="font-semibold text-foreground">Understanding the Multiplier Effect</h4>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            The <strong>multiplier</strong> is a factor applied to your agency's EBITDA to estimate market value. 
+            Higher multipliers are awarded to agencies with strong compliance, stable revenue, and diversified contracts.
+          </p>
+          
+          <div className="bg-background/50 rounded-md p-3 space-y-2">
+            <p className="text-sm font-medium text-foreground">Formula:</p>
+            <code className="block text-sm bg-muted px-3 py-2 rounded text-primary">
+              Agency Value = EBITDA × Multiplier + Real Estate Value
+            </code>
+          </div>
+
+          <div className="bg-background/50 rounded-md p-3 space-y-2">
+            <p className="text-sm font-medium text-foreground">Example Calculation:</p>
+            <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+              <li>Annual Revenue: <strong className="text-foreground">$800,000</strong></li>
+              <li>EBITDA Margin: <strong className="text-foreground">20%</strong></li>
+              <li>EBITDA: $800,000 × 0.20 = <strong className="text-foreground">$160,000</strong></li>
+              <li>Multiplier (Above Average): <strong className="text-foreground">3.5x</strong></li>
+              <li>Business Value: $160,000 × 3.5 = <strong className="text-foreground">$560,000</strong></li>
+              <li>Real Estate Owned: <strong className="text-foreground">$250,000</strong></li>
+              <li className="pt-1 border-t border-border/50">
+                <strong className="text-primary">Total Estimated Value: $810,000</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+
         {/* Multiplier Selection */}
         <div className="space-y-3">
-          <Label>Agency Quality Rating</Label>
+          <div className="flex items-center gap-2">
+            <Label>Agency Quality Rating</Label>
+            <Tooltip>
+              <TooltipTrigger>
+                <Info className="w-4 h-4 text-muted-foreground" />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p className="max-w-xs">Select the rating that best describes your agency. This determines the multiplier applied to your EBITDA.</p>
+              </TooltipContent>
+            </Tooltip>
+          </div>
           <div className="grid grid-cols-2 gap-2">
             {(Object.entries(MULTIPLIER_RANGES) as [keyof typeof MULTIPLIER_RANGES, typeof MULTIPLIER_RANGES.low][]).map(([key, range]) => (
               <button
