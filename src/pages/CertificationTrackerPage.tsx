@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
-import { AppLayout } from "@/components/AppLayout";
 import { StaffList } from "@/components/certifications/StaffList";
 import { AddStaffDialog, StaffFormData } from "@/components/certifications/AddStaffDialog";
 import { CertificationCard } from "@/components/certifications/CertificationCard";
@@ -410,27 +409,25 @@ export default function CertificationTrackerPage() {
 
   if (authLoading || loading) {
     return (
-      <AppLayout>
-        <div className="py-8 px-4">
-          <div className="max-w-7xl mx-auto space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between mb-8">
-              <div>
-                <div className="h-8 w-64 bg-muted animate-pulse rounded mb-2" />
-                <div className="h-4 w-48 bg-muted animate-pulse rounded" />
-              </div>
+      <div className="py-8 px-4">
+        <div className="max-w-7xl mx-auto space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between mb-8">
+            <div>
+              <div className="h-8 w-64 bg-muted animate-pulse rounded mb-2" />
+              <div className="h-4 w-48 bg-muted animate-pulse rounded" />
             </div>
-            <StatsGridSkeleton count={4} />
-            <TabsSkeleton tabCount={3} />
           </div>
+          <StatsGridSkeleton count={4} />
+          <TabsSkeleton tabCount={3} />
         </div>
-      </AppLayout>
+      </div>
     );
   }
 
   if (!user && !isDemoMode) return null;
 
   return (
-    <AppLayout>
+    <>
       <div className={`py-6 px-4 sm:px-6 lg:px-8 w-full flex justify-center transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
         <PageSEOConfig page="certifications" />
         <div className="w-full max-w-6xl">
@@ -722,9 +719,9 @@ export default function CertificationTrackerPage() {
                 </div>
               </div>
             </TabsContent>
-          </Tabs>
+            </Tabs>
+          </div>
         </div>
-      </div>
 
       {/* Dialogs */}
       <AddStaffDialog
@@ -772,6 +769,6 @@ export default function CertificationTrackerPage() {
           id: editingCert.id,
         } : undefined}
       />
-    </AppLayout>
+    </>
   );
 }
