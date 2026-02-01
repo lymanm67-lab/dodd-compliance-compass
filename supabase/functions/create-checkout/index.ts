@@ -13,13 +13,13 @@ const logStep = (step: string, details?: any) => {
   console.log(`[CREATE-CHECKOUT] ${step}${detailsStr}`);
 };
 
-// Price IDs for each tier (monthly) - Updated 2025-01
+// Price IDs for each tier (monthly) - Updated 2026-02-01 with competitive pricing
 const PRICE_IDS = {
   starter: "price_1SvfSfLMtnFcNpvTZx36PLFv",
   growth: "price_1SvfSgLMtnFcNpvTLvO0EEL8",
-  professional: "price_1SvfShLMtnFcNpvT0xeWAY7u",
+  professional: "price_1Sw6q9LMtnFcNpvTvpQPrKET", // $129/mo
   agency: "price_1SvfSiLMtnFcNpvTtWMQ6Qkr",
-  enterprise: "price_1SvfSjLMtnFcNpvTUJcQUw4P",
+  enterprise: "price_1Sw6qALMtnFcNpvTrWLDuVqQ", // $449/mo
 };
 
 // Tiers eligible for 15-day free trial (Growth and above)
