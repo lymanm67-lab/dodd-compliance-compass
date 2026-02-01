@@ -38,6 +38,26 @@ import { toast } from "sonner";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { cn } from "@/lib/utils";
 
+const downloadAsPDF = (title: string, content: string) => {
+  const htmlContent = `
+    <html>
+    <head>
+      <title>${title}</title>
+      <style>
+        body { font-family: Arial, sans-serif; padding: 40px; line-height: 1.6; }
+        pre { white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 12px; }
+        h1 { font-size: 18px; margin-bottom: 20px; }
+      </style>
+    </head>
+    <body>
+      <h1>${title}</h1>
+      <pre>${content}</pre>
+    </body>
+    </html>
+  `;
+  openPrintableContent(htmlContent, title);
+};
+
 // Helper functions to generate TTS text for each content type
 const generateExamplesText = (examples: string[]): string => {
   return "Examples. " + examples.map((ex, i) => `Example ${i + 1}: ${ex}`).join(". ");
@@ -161,20 +181,20 @@ Sincerely,
         template: `[AGENCY NAME] - Provider Capability Summary
 
 SERVICES OFFERED:
-☐ Homemaker/Personal Care  ☐ Adult Day Support
-☐ Vocational Habilitation   ☐ Non-Medical Transportation
-☐ Respite                   ☐ Residential Services
-☐ Remote Support            ☐ [Other]
+[ ] Homemaker/Personal Care  [ ] Adult Day Support
+[ ] Vocational Habilitation   [ ] Non-Medical Transportation
+[ ] Respite                   [ ] Residential Services
+[ ] Remote Support            [ ] [Other]
 
 SERVICE AREA: [Counties]
 
 CURRENT AVAILABILITY:
 • [X] openings for [service type]
-• Accepting referrals: ☐ Yes ☐ Waitlist only
+• Accepting referrals: [ ] Yes [ ] Waitlist only
 
 POPULATIONS SERVED:
-☐ Adults 18+  ☐ Children  ☐ Dual Diagnosis
-☐ Complex Medical  ☐ Behavioral Needs
+[ ] Adults 18+  [ ] Children  [ ] Dual Diagnosis
+[ ] Complex Medical  [ ] Behavioral Needs
 
 HOURS OF OPERATION: [Days/Times]
 
@@ -251,9 +271,9 @@ KEY CONTACTS:
 |      |      |       |       |              |
 
 ENROLLMENT STATUS:
-☐ Application Submitted  Date: ______
-☐ Approved as Provider   Date: ______
-☐ Listed in Directory    Verified: ______
+[ ] Application Submitted  Date: ______
+[ ] Approved as Provider   Date: ______
+[ ] Listed in Directory    Verified: ______
 
 EVENTS ATTENDED:
 | Date | Event | Notes/Follow-ups |
@@ -269,17 +289,17 @@ NEXT FOLLOW-UP DATE: _____`
         template: `PROVIDER FAIR PREPARATION CHECKLIST
 
 ONE WEEK BEFORE:
-☐ Confirm registration and table assignment
-☐ Print materials (100 capability sheets, 50 business cards minimum)
-☐ Prepare table display (banner, tablecloth, sign-up sheet)
-☐ Prepare giveaways (pens, notepads with agency logo)
-☐ Review current availability and services
+[ ] Confirm registration and table assignment
+[ ] Print materials (100 capability sheets, 50 business cards minimum)
+[ ] Prepare table display (banner, tablecloth, sign-up sheet)
+[ ] Prepare giveaways (pens, notepads with agency logo)
+[ ] Review current availability and services
 
 DAY OF EVENT:
-☐ Professional attire
-☐ Arrive 30 minutes early for setup
-☐ Bring sign-in sheet for contact collection
-☐ Bring tablet/phone for showing website
+[ ] Professional attire
+[ ] Arrive 30 minutes early for setup
+[ ] Bring sign-in sheet for contact collection
+[ ] Bring tablet/phone for showing website
 
 CONVERSATION STARTERS:
 • "What services are you currently looking for?"
@@ -287,9 +307,9 @@ CONVERSATION STARTERS:
 • "Would you like me to follow up with more information?"
 
 FOLLOW-UP (Within 48 hours):
-☐ Email all sign-up contacts
-☐ Connect with SSAs/staff you met
-☐ Send thank-you to event organizers`
+[ ] Email all sign-up contacts
+[ ] Connect with SSAs/staff you met
+[ ] Send thank-you to event organizers`
       }
     ]
   },
@@ -399,7 +419,7 @@ REFERRALS RECEIVED:
 TOTAL REFERRALS YTD: _____
 CONVERSION RATE: _____%
 
-THANK-YOU SENT: ☐ Yes  Date: _____
+THANK-YOU SENT: [ ] Yes  Date: _____
 NEXT FOLLOW-UP: _____
 
 NOTES:
@@ -489,9 +509,9 @@ CLOSE THE CALL:
 "Thank you for considering [Agency Name]. I'll follow up within [timeframe]."
 
 AFTER THE CALL:
-☐ Log inquiry in tracking system
-☐ Send intake packet within 24 hours
-☐ Schedule follow-up reminder`
+[ ] Log inquiry in tracking system
+[ ] Send intake packet within 24 hours
+[ ] Schedule follow-up reminder`
       },
       {
         name: "New Client Welcome Letter",
@@ -538,42 +558,42 @@ Warm regards,
 INDIVIDUAL: _______________ DATE: _______________
 
 PRE-INTAKE (Before first meeting):
-☐ Inquiry logged in system
-☐ Initial phone screening completed
-☐ Intake packet sent
-☐ Intake appointment scheduled
-☐ County Board contacted (if applicable)
-☐ SSA notified of pending intake
+[ ] Inquiry logged in system
+[ ] Initial phone screening completed
+[ ] Intake packet sent
+[ ] Intake appointment scheduled
+[ ] County Board contacted (if applicable)
+[ ] SSA notified of pending intake
 
 DOCUMENTATION RECEIVED:
-☐ Completed intake application
-☐ ISP or service plan (if available)
-☐ Medical information/diagnoses
-☐ Emergency contacts
-☐ Photo ID
-☐ Insurance/Medicaid information
-☐ Consent forms signed
-☐ Rights acknowledgment signed
+[ ] Completed intake application
+[ ] ISP or service plan (if available)
+[ ] Medical information/diagnoses
+[ ] Emergency contacts
+[ ] Photo ID
+[ ] Insurance/Medicaid information
+[ ] Consent forms signed
+[ ] Rights acknowledgment signed
 
 INTAKE ASSESSMENT:
-☐ Home visit completed  Date: _____
-☐ Individual interview completed
-☐ Family/guardian interview completed
-☐ Safety assessment completed
-☐ Needs assessment completed
+[ ] Home visit completed  Date: _____
+[ ] Individual interview completed
+[ ] Family/guardian interview completed
+[ ] Safety assessment completed
+[ ] Needs assessment completed
 
 SERVICE PLANNING:
-☐ Services matched to needs
-☐ Staff assigned
-☐ Schedule established
-☐ Service agreement signed
-☐ Start date confirmed
+[ ] Services matched to needs
+[ ] Staff assigned
+[ ] Schedule established
+[ ] Service agreement signed
+[ ] Start date confirmed
 
 POST-INTAKE:
-☐ Welcome letter sent
-☐ SSA notified of start date
-☐ 30-day follow-up scheduled
-☐ File created and organized
+[ ] Welcome letter sent
+[ ] SSA notified of start date
+[ ] 30-day follow-up scheduled
+[ ] File created and organized
 
 COMPLETED BY: _______________  DATE: _____`
       }
@@ -637,41 +657,41 @@ EVENT DATE: _______________ TIME: _______________
 LOCATION: _______________
 
 8 WEEKS BEFORE:
-☐ Set date (coordinate with County Board calendar)
-☐ Confirm facility is ready for visitors
-☐ Create invitation list:
-  ☐ All County Board SSAs in your service area
-  ☐ County Board directors and supervisors
-  ☐ Other providers for networking
-  ☐ Chamber of Commerce
-  ☐ Local elected officials
-  ☐ Hospital discharge planners
-  ☐ School transition coordinators
-☐ Design invitation/flyer
+[ ] Set date (coordinate with County Board calendar)
+[ ] Confirm facility is ready for visitors
+[ ] Create invitation list:
+  [ ] All County Board SSAs in your service area
+  [ ] County Board directors and supervisors
+  [ ] Other providers for networking
+  [ ] Chamber of Commerce
+  [ ] Local elected officials
+  [ ] Hospital discharge planners
+  [ ] School transition coordinators
+[ ] Design invitation/flyer
 
 4 WEEKS BEFORE:
-☐ Send formal invitations
-☐ Post on social media
-☐ Contact local newspaper for potential coverage
-☐ Plan refreshments
-☐ Prepare presentation/talking points
-☐ Create sign-in sheet for contact collection
-☐ Order promotional materials (business cards, brochures)
+[ ] Send formal invitations
+[ ] Post on social media
+[ ] Contact local newspaper for potential coverage
+[ ] Plan refreshments
+[ ] Prepare presentation/talking points
+[ ] Create sign-in sheet for contact collection
+[ ] Order promotional materials (business cards, brochures)
 
 1 WEEK BEFORE:
-☐ Confirm RSVPs
-☐ Brief all staff on their roles
-☐ Prepare facility tour route
-☐ Test any A/V equipment
-☐ Deep clean facility
-☐ Prepare director's welcome remarks
+[ ] Confirm RSVPs
+[ ] Brief all staff on their roles
+[ ] Prepare facility tour route
+[ ] Test any A/V equipment
+[ ] Deep clean facility
+[ ] Prepare director's welcome remarks
 
 DAY OF EVENT:
-☐ Set up welcome table with sign-in sheet
-☐ Display materials about services
-☐ Position staff as tour guides
-☐ Take photos for marketing
-☐ Collect all contact information
+[ ] Set up welcome table with sign-in sheet
+[ ] Display materials about services
+[ ] Position staff as tour guides
+[ ] Take photos for marketing
+[ ] Collect all contact information
 
 DIRECTOR'S WELCOME REMARKS (5 minutes):
 • Thank everyone for coming
@@ -681,10 +701,10 @@ DIRECTOR'S WELCOME REMARKS (5 minutes):
 • Express excitement about serving the community
 
 FOLLOW-UP (within 48 hours):
-☐ Send personalized thank-you emails to all attendees
-☐ Call SSAs who attended to thank them personally
-☐ Follow up with any families who expressed interest
-☐ Post photos on social media`
+[ ] Send personalized thank-you emails to all attendees
+[ ] Call SSAs who attended to thank them personally
+[ ] Follow up with any families who expressed interest
+[ ] Post photos on social media`
       },
       {
         name: "Director Introduction Script",
@@ -834,70 +854,12 @@ const SUSTAINING_STRATEGIES: Strategy[] = [
       {
         name: "Family Satisfaction Survey",
         description: "Quarterly survey template to measure and track satisfaction",
-        template: `[AGENCY NAME] FAMILY SATISFACTION SURVEY
-
-Individual Served: _______________ Date: _______________
-Relationship to Individual: _______________
-
-Please rate the following (1=Poor, 5=Excellent):
-
-SERVICE QUALITY:
-___ Staff treat my family member with dignity and respect
-___ Services are delivered as scheduled
-___ Staff are knowledgeable and well-trained
-___ My family member is making progress on goals
-
-COMMUNICATION:
-___ I receive regular updates about services
-___ Staff respond promptly to my questions/concerns
-___ I feel comfortable raising issues with the agency
-___ The agency keeps me informed of changes
-
-OVERALL:
-___ I am satisfied with services overall
-___ I would recommend this agency to others
-
-What does our agency do well?
-_____________________________________________
-
-What could we improve?
-_____________________________________________
-
-May we contact you to discuss your feedback? ☐ Yes ☐ No
-
-Thank you for helping us improve!`
+        template: "[AGENCY NAME] FAMILY SATISFACTION SURVEY\n\nIndividual Served: _______________ Date: _______________\nRelationship to Individual: _______________\n\nPlease rate the following (1=Poor, 5=Excellent):\n\nSERVICE QUALITY:\n___ Staff treat my family member with dignity and respect\n___ Services are delivered as scheduled\n___ Staff are knowledgeable and well-trained\n___ My family member is making progress on goals\n\nCOMMUNICATION:\n___ I receive regular updates about services\n___ Staff respond promptly to my questions/concerns\n___ I feel comfortable raising issues with the agency\n___ The agency keeps me informed of changes\n\nOVERALL:\n___ I am satisfied with services overall\n___ I would recommend this agency to others\n\nWhat does our agency do well?\n_____________________________________________\n\nWhat could we improve?\n_____________________________________________\n\nMay we contact you to discuss your feedback? [ ] Yes [ ] No\n\nThank you for helping us improve!"
       },
       {
         name: "Satisfaction Improvement Tracker",
         description: "Track concerns and resolution actions",
-        template: `SATISFACTION ISSUE TRACKER
-
-DATE RECEIVED: _______________
-FAMILY/INDIVIDUAL: _______________
-REPORTED BY: _______________
-ISSUE TYPE: ☐ Service Quality ☐ Communication ☐ Staff ☐ Other
-
-ISSUE DESCRIPTION:
-_____________________________________________
-
-ROOT CAUSE IDENTIFIED:
-_____________________________________________
-
-ACTION PLAN:
-| Action | Responsible Party | Due Date | Status |
-|--------|-------------------|----------|--------|
-|        |                   |          |        |
-|        |                   |          |        |
-
-FOLLOW-UP CONTACT:
-Date: _______________ Method: ☐ Phone ☐ In-Person ☐ Email
-Family Response: _______________
-
-RESOLUTION CONFIRMED: ☐ Yes ☐ No
-Date Closed: _______________
-
-LESSONS LEARNED / SYSTEMIC CHANGES:
-_____________________________________________`
+        template: "SATISFACTION ISSUE TRACKER\n\nDATE RECEIVED: _______________\nFAMILY/INDIVIDUAL: _______________\nREPORTED BY: _______________\nISSUE TYPE: [ ] Service Quality [ ] Communication [ ] Staff [ ] Other\n\nISSUE DESCRIPTION:\n_____________________________________________\n\nROOT CAUSE IDENTIFIED:\n_____________________________________________\n\nACTION PLAN:\n| Action | Responsible Party | Due Date | Status |\n|--------|-------------------|----------|--------|\n|        |                   |          |        |\n|        |                   |          |        |\n\nFOLLOW-UP CONTACT:\nDate: _______________ Method: [ ] Phone [ ] In-Person [ ] Email\nFamily Response: _______________\n\nRESOLUTION CONFIRMED: [ ] Yes [ ] No\nDate Closed: _______________\n\nLESSONS LEARNED / SYSTEMIC CHANGES:\n_____________________________________________"
       }
     ]
   },
@@ -959,21 +921,21 @@ Individual: _______________ Date: _______________
 Reviewer: _______________
 
 RISK INDICATORS (check all that apply):
-☐ Satisfaction score below 7 (last survey)
-☐ Recent complaint or grievance filed
-☐ Staff turnover affecting this individual
-☐ Missed or cancelled services in past 30 days
-☐ ISP goals not being met
-☐ Family communication has decreased
-☐ Competing provider has contacted family
-☐ Individual's needs have significantly changed
-☐ Billing or service authorization issues
-☐ Family requested meeting to 'discuss services'
+[ ] Satisfaction score below 7 (last survey)
+[ ] Recent complaint or grievance filed
+[ ] Staff turnover affecting this individual
+[ ] Missed or cancelled services in past 30 days
+[ ] ISP goals not being met
+[ ] Family communication has decreased
+[ ] Competing provider has contacted family
+[ ] Individual's needs have significantly changed
+[ ] Billing or service authorization issues
+[ ] Family requested meeting to 'discuss services'
 
 RISK LEVEL:
-☐ Low (0-2 indicators) - Standard monitoring
-☐ Medium (3-4 indicators) - Schedule family check-in
-☐ High (5+ indicators) - Immediate intervention required
+[ ] Low (0-2 indicators) - Standard monitoring
+[ ] Medium (3-4 indicators) - Schedule family check-in
+[ ] High (5+ indicators) - Immediate intervention required
 
 ACTION PLAN FOR MEDIUM/HIGH RISK:
 _____________________________________________
@@ -1001,10 +963,10 @@ MONTHLY CONSISTENCY LOG:
 CONSISTENCY RATE: _____% (Target: 85%+)
 
 If below 85%, action required:
-☐ Review scheduling process
-☐ Address staff availability issues
-☐ Hire/train backup staff
-☐ Communicate with family about challenges
+[ ] Review scheduling process
+[ ] Address staff availability issues
+[ ] Hire/train backup staff
+[ ] Communicate with family about challenges
 
 NOTES:
 _____________________________________________`
@@ -1096,7 +1058,7 @@ NEXT SCHEDULED CONTACT: _______________`
         description: "Share outcomes with referral sources (with consent)",
         template: `SUCCESS STORY SHARING TEMPLATE
 
-CONSENT OBTAINED: ☐ Yes (attach form)
+CONSENT OBTAINED: [ ] Yes (attach form)
 
 INDIVIDUAL IDENTIFIER: [Use initials or pseudonym]
 
@@ -1120,8 +1082,8 @@ What made this outcome possible?
 _______________________________________________
 
 TO SHARE WITH:
-☐ Referring SSA  ☐ County Board  ☐ Website (anonymized)
-☐ Family Newsletter  ☐ Provider Fair Materials
+[ ] Referring SSA  [ ] County Board  [ ] Website (anonymized)
+[ ] Family Newsletter  [ ] Provider Fair Materials
 
 DATE SHARED: _______________ SHARED BY: _______________`
       }
@@ -1184,30 +1146,30 @@ DATE SHARED: _______________ SHARED BY: _______________`
 Date: _______________ Reviewed By: _______________
 
 BASIC INFORMATION (verify accuracy):
-☐ Agency name, address, phone correct
-☐ Email address works (test it)
-☐ Hours of operation current
-☐ Service area/counties listed
-☐ Services offered accurately described
+[ ] Agency name, address, phone correct
+[ ] Email address works (test it)
+[ ] Hours of operation current
+[ ] Service area/counties listed
+[ ] Services offered accurately described
 
 CONTENT QUALITY:
-☐ No broken links
-☐ No outdated information (dates, events)
-☐ Staff photos current
-☐ Testimonials current (within 2 years)
-☐ Mobile-friendly (test on phone)
+[ ] No broken links
+[ ] No outdated information (dates, events)
+[ ] Staff photos current
+[ ] Testimonials current (within 2 years)
+[ ] Mobile-friendly (test on phone)
 
 CREDIBILITY ELEMENTS:
-☐ DODD certification mentioned
-☐ Staff credentials highlighted
-☐ Specializations clearly stated
-☐ Contact form works (test it)
-☐ Response time promised is accurate
+[ ] DODD certification mentioned
+[ ] Staff credentials highlighted
+[ ] Specializations clearly stated
+[ ] Contact form works (test it)
+[ ] Response time promised is accurate
 
 SEO BASICS:
-☐ Agency appears on Google search "[County] DD provider"
-☐ Google Business profile claimed and updated
-☐ County Board directory links to correct URL
+[ ] Agency appears on Google search "[County] DD provider"
+[ ] Google Business profile claimed and updated
+[ ] County Board directory links to correct URL
 
 ACTION ITEMS:
 | Issue Found | Fix Required | Assigned To | Due Date |
@@ -1227,9 +1189,9 @@ ANNUAL GOAL: _____ presentations
 UPCOMING OPPORTUNITIES:
 | Event | Date | Audience | Topic | Status |
 |-------|------|----------|-------|--------|
-| OPRA Conference | | Providers | | ☐ Submit proposal |
-| County Board Family Night | | Families | | ☐ Volunteer |
-| Transition Fair | | Families/Schools | | ☐ Request table |
+| OPRA Conference | | Providers | | [ ] Submit proposal |
+| County Board Family Night | | Families | | [ ] Volunteer |
+| Transition Fair | | Families/Schools | | [ ] Request table |
 
 COMPLETED PRESENTATIONS:
 | Date | Event | Topic | Audience Size | Leads Generated |
@@ -1237,16 +1199,16 @@ COMPLETED PRESENTATIONS:
 |      |       |       |               |                 |
 
 PRESENTATION TOPICS (ready to deliver):
-☐ Choosing a DD Provider: Questions to Ask
-☐ Understanding Your Rights Under Ohio DD Law
-☐ [Your Specialization] Best Practices
-☐ Transition Planning: What Families Need to Know
+[ ] Choosing a DD Provider: Questions to Ask
+[ ] Understanding Your Rights Under Ohio DD Law
+[ ] [Your Specialization] Best Practices
+[ ] Transition Planning: What Families Need to Know
 
 MATERIALS INVENTORY:
-☐ PowerPoint templates
-☐ Handouts (qty: ____)
-☐ Business cards (qty: ____)
-☐ Capability sheets (qty: ____)`
+[ ] PowerPoint templates
+[ ] Handouts (qty: ____)
+[ ] Business cards (qty: ____)
+[ ] Capability sheets (qty: ____)`
       }
     ]
   },
@@ -1309,9 +1271,9 @@ Last Updated: _______________
 WAITLIST ENTRIES:
 | # | Date Added | Family Name | Contact | Service Needed | Urgency | SSA | Funding Status | Last Contact | Notes |
 |---|------------|-------------|---------|----------------|---------|-----|----------------|--------------|-------|
-| 1 |            |             |         |                | H/M/L   |     | ☐ Confirmed    |              |       |
-| 2 |            |             |         |                | H/M/L   |     | ☐ Confirmed    |              |       |
-| 3 |            |             |         |                | H/M/L   |     | ☐ Confirmed    |              |       |
+| 1 |            |             |         |                | H/M/L   |     | [ ] Confirmed    |              |       |
+| 2 |            |             |         |                | H/M/L   |     | [ ] Confirmed    |              |       |
+| 3 |            |             |         |                | H/M/L   |     | [ ] Confirmed    |              |       |
 
 PRIORITIZATION CRITERIA:
 1. High Urgency (safety concerns, loss of current provider)
@@ -1439,48 +1401,48 @@ LOCATION: _______________
 TARGET ATTENDANCE: _____
 
 12 WEEKS BEFORE:
-☐ Set date and time (avoid holidays, consider SSA schedules)
-☐ Reserve venue/confirm facility availability
-☐ Create budget (refreshments, materials, decorations)
-☐ Identify staff assignments
+[ ] Set date and time (avoid holidays, consider SSA schedules)
+[ ] Reserve venue/confirm facility availability
+[ ] Create budget (refreshments, materials, decorations)
+[ ] Identify staff assignments
 
 8 WEEKS BEFORE:
-☐ Design invitation/flyer
-☐ Create attendee registration form
-☐ Draft social media posts
-☐ Contact County Board about promotion
-☐ Reach out to SSAs personally
+[ ] Design invitation/flyer
+[ ] Create attendee registration form
+[ ] Draft social media posts
+[ ] Contact County Board about promotion
+[ ] Reach out to SSAs personally
 
 4 WEEKS BEFORE:
-☐ Send formal invitations to:
-  ☐ Current families ☐ Waitlisted families ☐ SSAs
-  ☐ County Board staff ☐ Referral partners
-☐ Post on social media
-☐ Order refreshments
-☐ Prepare presentation materials
-☐ Plan tour route
+[ ] Send formal invitations to:
+  [ ] Current families [ ] Waitlisted families [ ] SSAs
+  [ ] County Board staff [ ] Referral partners
+[ ] Post on social media
+[ ] Order refreshments
+[ ] Prepare presentation materials
+[ ] Plan tour route
 
 1 WEEK BEFORE:
-☐ Confirm RSVPs and adjust refreshments
-☐ Brief all staff on roles and talking points
-☐ Prepare sign-in sheet/contact collection
-☐ Test A/V equipment if presenting
-☐ Clean and prepare facility
-☐ Print materials and name tags
+[ ] Confirm RSVPs and adjust refreshments
+[ ] Brief all staff on roles and talking points
+[ ] Prepare sign-in sheet/contact collection
+[ ] Test A/V equipment if presenting
+[ ] Clean and prepare facility
+[ ] Print materials and name tags
 
 DAY OF EVENT:
-☐ Set up refreshments, signage, and materials
-☐ Assign greeters at entrance
-☐ Conduct tours at scheduled intervals
-☐ Collect contact information from all attendees
-☐ Take photos (with permission)
+[ ] Set up refreshments, signage, and materials
+[ ] Assign greeters at entrance
+[ ] Conduct tours at scheduled intervals
+[ ] Collect contact information from all attendees
+[ ] Take photos (with permission)
 
 AFTER EVENT:
-☐ Send thank-you emails within 48 hours
-☐ Follow up with interested families within 1 week
-☐ Share photos on social media
-☐ Debrief with staff—what worked, what to improve
-☐ Document lessons learned for next event`
+[ ] Send thank-you emails within 48 hours
+[ ] Follow up with interested families within 1 week
+[ ] Share photos on social media
+[ ] Debrief with staff—what worked, what to improve
+[ ] Document lessons learned for next event`
       },
       {
         name: "Open House Follow-Up Template",
