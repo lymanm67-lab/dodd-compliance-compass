@@ -43,6 +43,7 @@ import { SuccessionAssessment } from "@/components/succession/SuccessionAssessme
 import { SuccessionScenarios } from "@/components/succession/SuccessionScenarios";
 import { SuccessionForms } from "@/components/succession/SuccessionForms";
 import { ValuationCalculator } from "@/components/succession/ValuationCalculator";
+import { DueDiligenceSection } from "@/components/succession/DueDiligenceSection";
 import { ValuationFactorsDropdown } from "@/components/succession/ValuationFactorsDropdown";
 import { CheckCircle, XCircle } from "lucide-react";
 
@@ -70,6 +71,70 @@ interface TimelinePhase {
   }[];
   audioScript: string;
 }
+
+interface PhaseExamplesAndPitfalls {
+  examples: string[];
+  pitfalls: { title: string; description: string }[];
+}
+
+const PHASE_GUIDANCE: Record<string, PhaseExamplesAndPitfalls> = {
+  assess: {
+    examples: [
+      "Owner began planning 18 months out, had time to improve financials before listing",
+      "Professional valuation revealed real estate was undervalued, added $150K to sale price",
+      "Early attorney consultation identified tax strategies saving 15% on capital gains",
+      "Operations manual documentation made the agency more attractive to buyers",
+    ],
+    pitfalls: [
+      { title: "Starting Too Late", description: "Rushed timelines force unfavorable terms and reduce negotiating power" },
+      { title: "Skipping Professional Valuation", description: "DIY valuations often miss key factors, leaving money on the table" },
+      { title: "Ignoring Tax Planning", description: "Last-minute sales miss opportunities for tax-efficient structuring" },
+      { title: "Undocumented Processes", description: "Tribal knowledge in owner's head makes buyers nervous and reduces offers" },
+    ],
+  },
+  decide: {
+    examples: [
+      "Provider gave DODD 120-day notice, allowing time for smooth individual transitions",
+      "Early SSA coordination identified receiving providers before families were notified",
+      "Comprehensive transition plan outlined every individual's needs and timeline",
+      "Proactive lease termination negotiations avoided costly penalties",
+    ],
+    pitfalls: [
+      { title: "Insufficient Notice", description: "90 days is minimum; less time creates chaos and regulatory problems" },
+      { title: "Poor SSA Coordination", description: "Waiting until last minute to engage SSAs delays individual placements" },
+      { title: "No Transition Plan", description: "Ad-hoc approaches leave individuals without proper receiving providers" },
+      { title: "Ignoring Contract Obligations", description: "Early termination fees and notice requirements can be costly surprises" },
+    ],
+  },
+  transition: {
+    examples: [
+      "Detailed transition packets prepared for each individual ensured nothing was missed",
+      "Joint meetings with receiving providers, families, and SSAs built trust and reduced anxiety",
+      "Medication transfer with full documentation chain prevented any gaps in care",
+      "Comprehensive ISP summaries helped new providers hit the ground running",
+    ],
+    pitfalls: [
+      { title: "Incomplete Records Transfer", description: "Missing documentation creates liability and care gaps for new providers" },
+      { title: "Family Communication Gaps", description: "Families learning about changes secondhand erodes trust and creates complaints" },
+      { title: "Rushed Transitions", description: "Individuals moved too quickly without proper preparation experience trauma" },
+      { title: "Medication Errors", description: "Poor medication transfer documentation can result in dangerous gaps or duplications" },
+    ],
+  },
+  finalize: {
+    examples: [
+      "All billing submitted 60 days before closure ensured full collection",
+      "Staff received proper WARN Act notices and COBRA information on schedule",
+      "Records archived digitally with clear 7-year retention plan satisfied audit requirements",
+      "Final DODD notification completed with all documentation in order",
+    ],
+    pitfalls: [
+      { title: "Missed Final Billing", description: "Rushing to close without submitting all claims leaves significant revenue uncollected" },
+      { title: "Improper Staff Terminations", description: "WARN Act violations and improper final pay processing create legal liability" },
+      { title: "Poor Record Retention", description: "Destroying or losing records before 7-year requirement creates future liability" },
+      { title: "Incomplete DODD Closure", description: "Failing to properly surrender certification leaves regulatory loose ends" },
+    ],
+  },
+};
 
 const SUCCESSION_PHASES: TimelinePhase[] = [
   {
@@ -637,6 +702,40 @@ export default function SuccessionPlanningPage() {
                                 </div>
                               ))}
                             </div>
+
+                            {/* Examples & Pitfalls for Assess phase */}
+                            {phase.id === "assess" && PHASE_GUIDANCE.assess && (
+                              <div className="space-y-4 mt-4 pt-4 border-t">
+                                <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+                                  <h5 className="font-medium text-emerald-600 flex items-center gap-2 mb-3">
+                                    <CheckCircle className="w-4 h-4" />
+                                    Success Examples
+                                  </h5>
+                                  <ul className="space-y-2">
+                                    {PHASE_GUIDANCE.assess.examples.map((ex, idx) => (
+                                      <li key={idx} className="text-sm flex items-start gap-2">
+                                        <span className="text-emerald-500 mt-1">✓</span>
+                                        {ex}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                                <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                                  <h5 className="font-medium text-amber-600 flex items-center gap-2 mb-3">
+                                    <AlertTriangle className="w-4 h-4" />
+                                    Pitfalls to Avoid
+                                  </h5>
+                                  <div className="grid gap-2 sm:grid-cols-2">
+                                    {PHASE_GUIDANCE.assess.pitfalls.map((pitfall, idx) => (
+                                      <div key={idx} className="text-sm">
+                                        <p className="font-medium">{pitfall.title}</p>
+                                        <p className="text-xs text-muted-foreground">{pitfall.description}</p>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
                           </CardContent>
                         </motion.div>
                       )}
@@ -684,100 +783,10 @@ export default function SuccessionPlanningPage() {
               <ValuationCalculator />
 
               {/* Due Diligence Checklist */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Briefcase className="w-5 h-5 text-primary" />
-                    Due Diligence Preparation
-                  </CardTitle>
-                  <CardDescription>
-                    Documents and information buyers will request
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  {/* Checklist */}
-                  <div className="space-y-3">
-                    {SELLING_CHECKLIST.map((item) => (
-                      <div
-                        key={item.id}
-                        className={cn(
-                          "flex items-start gap-3 p-3 rounded-lg border transition-colors",
-                          completedItems.has(item.id)
-                            ? "bg-emerald-500/10 border-emerald-500/30"
-                            : "bg-card border-border"
-                        )}
-                      >
-                        <Checkbox
-                          id={item.id}
-                          checked={completedItems.has(item.id)}
-                          onCheckedChange={() => toggleItem(item.id)}
-                          className="mt-0.5"
-                        />
-                        <div className="flex-1">
-                          <label
-                            htmlFor={item.id}
-                            className={cn(
-                              "font-medium cursor-pointer",
-                              completedItems.has(item.id) && "line-through text-muted-foreground"
-                            )}
-                          >
-                            {item.label}
-                          </label>
-                          <p className="text-sm text-muted-foreground">{item.description}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Examples: Good vs Bad */}
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-                      <h4 className="font-medium text-emerald-600 flex items-center gap-2 mb-3">
-                        <CheckCircle className="w-4 h-4" />
-                        Best Practices
-                      </h4>
-                      <ul className="space-y-2">
-                        {DUE_DILIGENCE_EXAMPLES.good.map((example, idx) => (
-                          <li key={idx} className="text-sm flex items-start gap-2">
-                            <span className="text-emerald-500 mt-1">✓</span>
-                            {example}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="p-4 rounded-lg bg-destructive/10 border border-destructive/30">
-                      <h4 className="font-medium text-destructive flex items-center gap-2 mb-3">
-                        <XCircle className="w-4 h-4" />
-                        Red Flags to Avoid
-                      </h4>
-                      <ul className="space-y-2">
-                        {DUE_DILIGENCE_EXAMPLES.bad.map((example, idx) => (
-                          <li key={idx} className="text-sm flex items-start gap-2">
-                            <span className="text-destructive mt-1">✗</span>
-                            {example}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Pitfalls to Avoid */}
-                  <div className="space-y-3">
-                    <h4 className="font-medium flex items-center gap-2">
-                      <AlertTriangle className="w-4 h-4 text-amber-500" />
-                      Common Pitfalls to Avoid
-                    </h4>
-                    <div className="grid gap-3 md:grid-cols-2">
-                      {DUE_DILIGENCE_PITFALLS.map((pitfall, idx) => (
-                        <div key={idx} className="p-3 rounded-lg bg-amber-500/5 border border-amber-500/20">
-                          <p className="font-medium text-sm">{pitfall.title}</p>
-                          <p className="text-xs text-muted-foreground mt-1">{pitfall.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+              <DueDiligenceSection
+                completedItems={completedItems}
+                toggleItem={toggleItem}
+              />
 
               {/* Warning */}
               <Card className="border-yellow-500/30 bg-yellow-500/5">
@@ -959,6 +968,40 @@ export default function SuccessionPlanningPage() {
                                 </div>
                               ))}
                             </div>
+
+                            {/* Examples & Pitfalls for Closing phases */}
+                            {PHASE_GUIDANCE[phase.id] && (
+                              <div className="space-y-4 mt-4 pt-4 border-t">
+                                <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+                                  <h5 className="font-medium text-emerald-600 flex items-center gap-2 mb-3">
+                                    <CheckCircle className="w-4 h-4" />
+                                    Success Examples
+                                  </h5>
+                                  <ul className="space-y-2">
+                                    {PHASE_GUIDANCE[phase.id].examples.map((ex, idx) => (
+                                      <li key={idx} className="text-sm flex items-start gap-2">
+                                        <span className="text-emerald-500 mt-1">✓</span>
+                                        {ex}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                                <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                                  <h5 className="font-medium text-amber-600 flex items-center gap-2 mb-3">
+                                    <AlertTriangle className="w-4 h-4" />
+                                    Pitfalls to Avoid
+                                  </h5>
+                                  <div className="grid gap-2 sm:grid-cols-2">
+                                    {PHASE_GUIDANCE[phase.id].pitfalls.map((pitfall, idx) => (
+                                      <div key={idx} className="text-sm">
+                                        <p className="font-medium">{pitfall.title}</p>
+                                        <p className="text-xs text-muted-foreground">{pitfall.description}</p>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
                           </CardContent>
                         </motion.div>
                       )}

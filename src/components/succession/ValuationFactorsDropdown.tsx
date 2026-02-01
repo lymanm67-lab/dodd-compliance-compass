@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, TrendingUp, Users, Building, DollarSign, Shield, FileCheck, Handshake, Volume2, VolumeX } from "lucide-react";
+import { ChevronDown, ChevronUp, TrendingUp, Users, Building, DollarSign, Shield, FileCheck, Handshake, Volume2, VolumeX, MapPin, Clock } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -212,6 +212,60 @@ const VALUATION_FACTORS_DETAILED: ValuationFactor[] = [
     ],
     audioScript: "Documentation quality demonstrates professionalism and enables smooth transition. Complete policy manuals, organized digital records, current ISPs, and thorough training documentation show that operations can transfer to new ownership without disruption. Poor documentation creates risk and reduces value.",
   },
+  {
+    id: "geography",
+    factor: "Geographic Market Position",
+    icon: <MapPin className="w-5 h-5" />,
+    impact: "Service area characteristics affect growth potential and competitive dynamics",
+    multiplierEffect: "Strong market position can add 0.15-0.35x to multiplier",
+    examples: {
+      strong: [
+        "Established presence in growing counties with strong referral pipelines",
+        "Limited competition in service area",
+        "Good relationships with multiple County Boards in region",
+        "Service area with favorable reimbursement rates",
+      ],
+      weak: [
+        "Highly saturated market with aggressive competitors",
+        "Service area with declining population or waiver slots",
+        "Poor relationships or history of conflict with County Boards",
+        "Remote location making staff recruitment difficult",
+      ],
+    },
+    tips: [
+      "Document market share and competitive landscape",
+      "Highlight barriers to entry for competitors",
+      "Show growth trends in your service counties",
+    ],
+    audioScript: "Geographic market position matters because location affects growth potential, competition, and staffing. Agencies in growing markets with limited competition and strong County Board relationships are more attractive. Document your market position, competitive advantages, and the growth trends in your service area.",
+  },
+  {
+    id: "leadership",
+    factor: "Management Team Depth",
+    icon: <Clock className="w-5 h-5" />,
+    impact: "Strong leadership team reduces owner dependency and transition risk",
+    multiplierEffect: "Deep management bench can add 0.2-0.4x to multiplier",
+    examples: {
+      strong: [
+        "Experienced operations manager capable of running day-to-day",
+        "Clear organizational structure with defined roles",
+        "Leadership team committed to staying through transition",
+        "Documented succession plan for key positions",
+      ],
+      weak: [
+        "Owner handles most critical decisions personally",
+        "No clear second-in-command or backup leadership",
+        "Key managers planning to leave with current owner",
+        "Flat structure with no management development",
+      ],
+    },
+    tips: [
+      "Identify and develop internal leadership talent",
+      "Document all processes so they're not dependent on any one person",
+      "Secure written commitments from key managers for transition period",
+    ],
+    audioScript: "Management team depth directly impacts valuation because buyers want assurance the agency can operate without the current owner. Strong operations managers, clear organizational structure, and leadership committed to staying through transition significantly reduce risk. Owner-dependent agencies command lower multiples.",
+  },
 ];
 
 interface Props {
@@ -267,16 +321,63 @@ export function ValuationFactorsDropdown({ onFactorChange }: Props) {
     window.speechSynthesis.speak(utterance);
   };
 
+  const [allExpanded, setAllExpanded] = useState(false);
+
+  const toggleAllFactors = () => {
+    if (allExpanded) {
+      setExpandedFactor(null);
+      setAllExpanded(false);
+    } else {
+      // Expand first factor when expanding all
+      setExpandedFactor(VALUATION_FACTORS_DETAILED[0].id);
+      setAllExpanded(true);
+    }
+  };
+
+  const expandAll = () => {
+    setAllExpanded(true);
+  };
+
+  const collapseAll = () => {
+    setExpandedFactor(null);
+    setAllExpanded(false);
+  };
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <TrendingUp className="w-5 h-5 text-primary" />
-          Valuation Factors
-        </CardTitle>
-        <CardDescription>
-          Click each factor to see detailed examples, explanations, and tips. Listen to audio guidance for each factor.
-        </CardDescription>
+        <div className="flex items-start justify-between">
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-primary" />
+              Valuation Factors
+            </CardTitle>
+            <CardDescription>
+              Click each factor to see detailed examples, explanations, and tips. Listen to audio guidance for each factor.
+            </CardDescription>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={collapseAll}
+              className="gap-1"
+              disabled={!expandedFactor}
+            >
+              <ChevronUp className="w-4 h-4" />
+              Collapse
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={expandAll}
+              className="gap-1"
+            >
+              <ChevronDown className="w-4 h-4" />
+              Expand
+            </Button>
+          </div>
+        </div>
       </CardHeader>
       <CardContent className="space-y-3">
         {VALUATION_FACTORS_DETAILED.map((factor) => (
