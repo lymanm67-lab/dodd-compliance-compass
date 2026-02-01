@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronUp, TrendingUp, Users, Building, DollarSign, Shield, FileCheck, Handshake, Volume2, VolumeX, MapPin, Clock } from "lucide-react";
+import { ChevronDown, ChevronUp, TrendingUp, Users, Building, DollarSign, Shield, FileCheck, Handshake, Volume2, VolumeX, MapPin, Clock, Calendar } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -496,6 +497,21 @@ export function ValuationFactorsDropdown({ onFactorChange }: Props) {
                             </li>
                           ))}
                         </ul>
+                      </div>
+
+                      {/* Consultation CTA */}
+                      <div className="p-3 rounded-lg bg-primary/5 border border-primary/20">
+                        <div className="flex items-center justify-between gap-3 flex-wrap">
+                          <p className="text-sm text-muted-foreground">
+                            Need help optimizing your <span className="font-medium text-foreground">{factor.factor.toLowerCase()}</span> for maximum valuation?
+                          </p>
+                          <Link to="/consultation">
+                            <Button size="sm" variant="default" className="gap-2">
+                              <Calendar className="w-4 h-4" />
+                              Schedule Consultation
+                            </Button>
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </motion.div>
