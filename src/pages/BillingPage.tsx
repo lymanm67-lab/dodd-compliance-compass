@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { DollarSign, FileText, Building2, CreditCard, TrendingUp } from "lucide-react";
+import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2 } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
 import { MCOManager } from "@/components/billing/MCOManager";
 import { RemittanceTracker } from "@/components/billing/RemittanceTracker";
+import { BillingAPIConnect } from "@/components/billing/BillingAPIConnect";
 import { useAuth } from "@/hooks/useAuth";
 import { Navigate } from "react-router-dom";
 
@@ -38,7 +39,7 @@ export default function BillingPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-4 lg:w-auto lg:inline-grid">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-5 lg:w-auto lg:inline-grid">
             <TabsTrigger value="dashboard" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
               <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Dashboard
@@ -54,6 +55,10 @@ export default function BillingPage() {
             <TabsTrigger value="remittances" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
               <CreditCard className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Remit
+            </TabsTrigger>
+            <TabsTrigger value="api" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
+              <Link2 className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              API
             </TabsTrigger>
           </TabsList>
 
@@ -71,6 +76,10 @@ export default function BillingPage() {
 
           <TabsContent value="remittances">
             <RemittanceTracker />
+          </TabsContent>
+
+          <TabsContent value="api">
+            <BillingAPIConnect />
           </TabsContent>
         </Tabs>
       </main>
