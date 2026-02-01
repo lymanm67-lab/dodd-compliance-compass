@@ -29,9 +29,12 @@ import {
   XCircle,
   CircleDot,
   Mail,
-  ClipboardList
+  ClipboardList,
+  Printer
 } from "lucide-react";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
+import { toast } from "sonner";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { cn } from "@/lib/utils";
 
@@ -711,7 +714,68 @@ For SSAs: "We'd love to be a resource for your caseload. May I follow up with yo
 For families: "We'd be honored to support your family. Can I schedule a time to learn more about [individual's name]'s needs?"
 
 CLOSING:
-"Thank you again for being here. Please enjoy refreshments, take a tour, and don't hesitate to ask questions. Here's my card—I'd love to stay in touch."`
+"Thank you again for being here. Please enjoy refreshments, take a tour, and don't hesitate to ask questions. Here's my card—I'd love to stay in touch."\`
+      }
+    ]
+  },
+  {
+    id: "client-surveys-starting",
+    title: "Pre & Post Service Surveys",
+    icon: ClipboardList,
+    color: "text-indigo-500",
+    bgColor: "bg-indigo-500/10",
+    description: "Gather baseline expectations and measure service impact",
+    tips: [
+      "Conduct pre-service surveys during intake to understand expectations",
+      "Use post-service surveys to measure satisfaction and outcomes",
+      "Compare pre/post results to demonstrate your value",
+      "Share aggregated results with SSAs and County Boards",
+      "Use survey data to improve services continuously"
+    ],
+    examples: [
+      "\\"Our pre-service survey asks families what success looks like for them—we reference this throughout services to stay aligned.\\"",
+      "\\"We compare pre and post surveys at the annual ISP meeting to show measurable progress.\\"",
+      "\\"Sharing our aggregated satisfaction data with the County Board helped us get on their preferred provider list.\\""
+    ],
+    pitfalls: [
+      {
+        mistake: "Only surveying at the end of services",
+        consequence: "You can't demonstrate improvement without baseline data",
+        solution: "Always conduct a pre-service survey during intake to establish expectations"
+      },
+      {
+        mistake: "Asking vague questions that don't measure outcomes",
+        consequence: "Survey data isn't actionable or meaningful",
+        solution: "Use specific, measurable questions that can be compared over time"
+      },
+      {
+        mistake: "Not closing the loop on survey feedback",
+        consequence: "Families feel their input doesn't matter",
+        solution: "Share what changes you've made based on survey results"
+      }
+    ],
+    scenarios: [
+      {
+        situation: "A family completes your pre-service survey and indicates they expect their loved one to gain employment within 6 months.",
+        response: "Discuss realistic timelines during the intake meeting. Document the expectation and create measurable milestones. Schedule 90-day check-ins to track progress and adjust goals.",
+        outcome: "Expectations are aligned early, preventing disappointment later. Progress is documented and celebrated along the way."
+      },
+      {
+        situation: "Your post-service survey shows declining satisfaction scores for communication.",
+        response: "Analyze which specific communication aspects scored low. Implement improvements (e.g., weekly updates, family portal access). Resurvey in 90 days to measure impact.",
+        outcome: "Targeted improvements address the specific concern, and follow-up survey shows measurable improvement."
+      }
+    ],
+    tools: [
+      {
+        name: "Pre-Service Expectations Survey",
+        description: "Capture family expectations and goals before services begin",
+        template: "PRE-SERVICE EXPECTATIONS SURVEY\n[Agency Name]\n\nIndividual: _______________ Date: _______________\nCompleted By: _______________ Relationship: _______________\n\nEXPECTATIONS & GOALS\n\nWhat are your top 3 goals for services?\n1. _______________________________________________\n2. _______________________________________________\n3. _______________________________________________\n\nWhat does success look like in 6 months?\n_______________________________________________\n\nWhat does success look like in 1 year?\n_______________________________________________\n\nCOMMUNICATION PREFERENCES\n\nHow often would you like updates? [ ] Daily [ ] Weekly [ ] Monthly [ ] As needed\nPreferred contact method: [ ] Phone [ ] Email [ ] Text [ ] In-person\n\nCONCERNS & PRIORITIES\n\nWhat concerns do you have about starting services?\n_______________________________________________\n\nWhat is most important to you in a service provider?\n[ ] Staff consistency [ ] Flexible scheduling [ ] Communication\n[ ] Progress on goals [ ] Safety [ ] Other: _______________\n\nBASELINE RATINGS (1=Very Concerned, 5=Very Confident)\n\n___ Confidence that services will meet your expectations\n___ Confidence in your family member's current skill level\n___ Satisfaction with current quality of life\n___ Comfort level with starting new services\n\nThank you! We will use this information to tailor services to your family's needs."
+      },
+      {
+        name: "Post-Service Satisfaction Survey",
+        description: "Measure outcomes and satisfaction after service period",
+        template: "POST-SERVICE SATISFACTION SURVEY\n[Agency Name]\n\nIndividual: _______________ Date: _______________\nCompleted By: _______________ Relationship: _______________\nService Period: From _______________ To _______________\n\nGOAL ACHIEVEMENT\n\nGoal 1: _______________________________________________\nProgress: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met\n\nGoal 2: _______________________________________________\nProgress: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met\n\nGoal 3: _______________________________________________\nProgress: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met\n\nSERVICE QUALITY (1=Poor, 5=Excellent)\n\n___ Staff professionalism and respect\n___ Consistency of assigned staff\n___ Quality of direct support provided\n___ Progress toward ISP goals\n___ Overall service quality\n\nCOMMUNICATION (1=Poor, 5=Excellent)\n\n___ Frequency of updates\n___ Response time to concerns\n___ Clarity of communication\n___ Accessibility of staff/management\n\nOVERALL SATISFACTION\n\n___ How satisfied are you with services overall? (1-5)\n___ How likely are you to recommend us? (1-10)\n\nFEEDBACK\n\nWhat do we do well?\n_______________________________________________\n\nWhat should we improve?\n_______________________________________________\n\nWould you like a follow-up call? [ ] Yes [ ] No\n\nThank you for your feedback!"
       }
     ]
   }
@@ -1455,6 +1519,192 @@ FOLLOW-UP TRACKER:
 |          |              |                |                |         |`
       }
     ]
+  },
+  {
+    id: "client-surveys-sustaining",
+    title: "Pre & Post Service Surveys",
+    icon: ClipboardList,
+    color: "text-indigo-500",
+    bgColor: "bg-indigo-500/10",
+    description: "Measure service impact and demonstrate continuous improvement",
+    tips: [
+      "Use annual pre/post surveys to track progress over time",
+      "Compare year-over-year data to identify trends",
+      "Share improvement metrics with SSAs during reviews",
+      "Use survey data in marketing materials (aggregated)",
+      "Create action plans based on survey findings"
+    ],
+    examples: [
+      "\"Our annual comparison report shows 94% of families report improved quality of life—this data helped us win a County Board contract.\"",
+      "\"We share our aggregated satisfaction scores in our capability statement—it differentiates us from competitors.\"",
+      "\"Survey data revealed families wanted more communication, so we implemented monthly progress reports.\""
+    ],
+    pitfalls: [
+      {
+        mistake: "Surveying but not analyzing or acting on results",
+        consequence: "Missed improvement opportunities and wasted family time",
+        solution: "Schedule quarterly review of survey data with action item creation"
+      },
+      {
+        mistake: "Only sharing positive survey results",
+        consequence: "You miss opportunities to demonstrate improvement over time",
+        solution: "Share challenges AND how you addressed them—it shows responsiveness"
+      },
+      {
+        mistake: "Using generic surveys that don't match your services",
+        consequence: "Data doesn't reflect what matters to your specific population",
+        solution: "Customize surveys to your service types and population served"
+      }
+    ],
+    scenarios: [
+      {
+        situation: "Your annual survey shows communication scores dropped from 4.2 to 3.8 this year.",
+        response: "Conduct follow-up interviews with low scorers to identify specific issues. Implement targeted improvements (e.g., family portal, weekly updates). Track metrics monthly until scores improve.",
+        outcome: "Next quarter's survey shows communication scores back to 4.0, demonstrating responsiveness to feedback."
+      },
+      {
+        situation: "An SSA asks for evidence that your services make a difference during a provider review meeting.",
+        response: "Present your pre/post comparison data showing measurable improvements in goal achievement, quality of life scores, and family satisfaction. Include specific examples.",
+        outcome: "The SSA is impressed by your data-driven approach and increases referrals to your agency."
+      }
+    ],
+    tools: [
+      {
+        name: "Annual Pre-Service Assessment",
+        description: "Beginning of year baseline for annual service planning",
+        template: `ANNUAL PRE-SERVICE ASSESSMENT
+[Agency Name] - Beginning of Service Year
+
+Individual: _______________ Assessment Date: _______________
+Completed By: _______________ Service Year: _______________
+
+CURRENT STATUS BASELINE
+
+Independence Level (1=Full Support, 5=Independent):
+___ Daily living skills (hygiene, meals, household)
+___ Community participation
+___ Social skills and relationships
+___ Communication
+___ Health management
+___ Safety awareness
+
+Quality of Life Indicators (1=Poor, 5=Excellent):
+___ Overall happiness/contentment
+___ Engagement in preferred activities
+___ Social connections
+___ Community involvement
+___ Choice and self-determination
+
+GOALS FOR THIS YEAR
+
+Priority Goal 1: _______________________________________________
+How will we measure success? _______________________________________________
+Target date: _______________
+
+Priority Goal 2: _______________________________________________
+How will we measure success? _______________________________________________
+Target date: _______________
+
+Priority Goal 3: _______________________________________________
+How will we measure success? _______________________________________________
+Target date: _______________
+
+FAMILY/GUARDIAN PRIORITIES THIS YEAR
+
+What is most important to focus on this year?
+_______________________________________________
+
+What concerns do you have for the coming year?
+_______________________________________________
+
+SERVICE EXPECTATIONS
+
+Communication preference: [ ] Weekly [ ] Monthly [ ] Quarterly [ ] As needed
+Preferred meeting frequency: [ ] Monthly [ ] Quarterly [ ] Semi-annual
+
+Baseline Satisfaction (1=Very Dissatisfied, 5=Very Satisfied):
+___ Current services overall
+___ Staff consistency
+___ Progress toward goals
+___ Agency communication
+
+Signatures:
+Family/Guardian: _______________ Date: _______________
+Agency Representative: _______________ Date: _______________`
+      },
+      {
+        name: "Annual Post-Service Review",
+        description: "End of year assessment comparing to baseline",
+        template: `ANNUAL POST-SERVICE REVIEW
+[Agency Name] - End of Service Year
+
+Individual: _______________ Review Date: _______________
+Completed By: _______________ Service Year: _______________
+
+PROGRESS COMPARISON (vs. Beginning of Year Assessment)
+
+Independence Level Changes:
+| Area | Start of Year | End of Year | Change |
+|------|---------------|-------------|--------|
+| Daily living skills |   |   | +/- |
+| Community participation |   |   | +/- |
+| Social skills |   |   | +/- |
+| Communication |   |   | +/- |
+| Health management |   |   | +/- |
+| Safety awareness |   |   | +/- |
+
+Quality of Life Changes:
+| Indicator | Start of Year | End of Year | Change |
+|-----------|---------------|-------------|--------|
+| Happiness/contentment |   |   | +/- |
+| Activity engagement |   |   | +/- |
+| Social connections |   |   | +/- |
+| Community involvement |   |   | +/- |
+| Self-determination |   |   | +/- |
+
+GOAL ACHIEVEMENT
+
+Goal 1: _______________________________________________
+Status: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met
+Evidence: _______________________________________________
+
+Goal 2: _______________________________________________
+Status: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met
+Evidence: _______________________________________________
+
+Goal 3: _______________________________________________
+Status: [ ] Exceeded [ ] Met [ ] Partially Met [ ] Not Met
+Evidence: _______________________________________________
+
+SERVICE SATISFACTION (1=Very Dissatisfied, 5=Very Satisfied)
+
+___ Services overall
+___ Staff consistency
+___ Progress toward goals
+___ Agency communication
+___ Would recommend to others (1=Never, 10=Absolutely)
+
+YEAR IN REVIEW
+
+Greatest achievements this year:
+_______________________________________________
+
+Areas needing more focus next year:
+_______________________________________________
+
+Family feedback/comments:
+_______________________________________________
+
+NEXT YEAR PLANNING
+
+Recommended focus areas: _______________________________________________
+Proposed goals: _______________________________________________
+
+Signatures:
+Family/Guardian: _______________ Date: _______________
+Agency Representative: _______________ Date: _______________`
+      }
+    ]
   }
 ];
 
@@ -1793,15 +2043,26 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                                             <span className="font-medium text-sm">{tool.name}</span>
                                           </div>
                                           {tool.template && (
-                                            <Button
-                                              variant="ghost"
-                                              size="sm"
-                                              onClick={() => copyToClipboard(tool.template!)}
-                                              className="text-xs"
-                                            >
-                                              <Download className="h-3 w-3 mr-1" />
-                                              Copy
-                                            </Button>
+                                            <div className="flex items-center gap-1">
+                                              <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() => copyToClipboard(tool.template!)}
+                                                className="text-xs"
+                                              >
+                                                <Download className="h-3 w-3 mr-1" />
+                                                Copy
+                                              </Button>
+                                              <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() => downloadAsPDF(tool.name, tool.template!)}
+                                                className="text-xs"
+                                              >
+                                                <Printer className="h-3 w-3 mr-1" />
+                                                PDF
+                                              </Button>
+                                            </div>
                                           )}
                                         </div>
                                         <p className="text-xs text-muted-foreground mb-3">{tool.description}</p>
