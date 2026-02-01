@@ -15,6 +15,7 @@ import { YouthHousingProviders } from "@/components/YouthHousingProviders";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { RapbackARCSGuide } from "@/components/RapbackARCSGuide";
 import { MoneyManagerServices } from "@/components/MoneyManagerServices";
+import { BuckeyeHCBSTraining } from "@/components/BuckeyeHCBSTraining";
 import {
   Home,
   Building2,
@@ -44,7 +45,8 @@ import {
   Target,
   Info,
   Table,
-  Volume2
+  Volume2,
+  Stethoscope
 } from "lucide-react";
 
 // Provider Types Data with distinct colors
@@ -343,6 +345,61 @@ const providerTypes = [
       "Work with County Boards on dual-eligible youth (DD + foster care)",
       "Develop relationships with juvenile courts for OHTF referrals"
     ]
+  },
+  {
+    id: "home-healthcare",
+    name: "Home Health & Home Care",
+    icon: Heart,
+    shortDescription: "Licensed home health agencies and non-medical home care providing HCBS services",
+    color: "hsl(350,80%,50%)",
+    bgColor: "bg-[hsl(350,80%,50%)]/10",
+    borderColor: "border-[hsl(350,80%,50%)]/40",
+    headerBg: "bg-[hsl(350,80%,50%)]",
+    overview: "Home Health and Home Care providers deliver healthcare and personal care services in individuals' homes. Home Health Agencies (HHA) are licensed by the Ohio Department of Health (ODH) and can provide skilled nursing, therapy, and aide services. Home Care (non-medical) agencies focus on personal care, homemaker services, and companion care. Both can contract with MCOs like Buckeye Health Plan for HCBS services.",
+    requirements: [
+      "ODH licensure for Home Health Agencies (HHA)",
+      "Medicare/Medicaid certification (for HHA)",
+      "DODD certification for DD-specific services (optional)",
+      "MCO credentialing (Buckeye, Molina, CareSource, etc.)",
+      "RN supervision for skilled services",
+      "Background checks (BCI/FBI) for all staff",
+      "EVV (Electronic Visit Verification) compliance"
+    ],
+    services: [
+      "Skilled Nursing (RN/LPN visits)",
+      "Physical Therapy (PT)",
+      "Occupational Therapy (OT)",
+      "Speech-Language Pathology (SLP)",
+      "Home Health Aide Services",
+      "Personal Care/Homemaker Services",
+      "Private Duty Nursing (PDN)",
+      "Companion/Respite Care"
+    ],
+    pros: [
+      "Multiple payer sources (MCOs, Medicare, Medicaid, private)",
+      "Growing demand due to aging population",
+      "Can serve DD and non-DD populations",
+      "Scalable with flexible staffing models",
+      "MCO contracts provide steady referral pipeline"
+    ],
+    cons: [
+      "Complex multi-payer billing requirements",
+      "ODH licensing is rigorous for HHA",
+      "Competitive market with many established agencies",
+      "RN supervision requirements add overhead",
+      "EVV compliance can be challenging"
+    ],
+    averageRevenue: "$50-$150/visit (skilled); $18-$30/hr (personal care)",
+    startupCost: "$50,000 - $200,000 (HHA); $15,000 - $50,000 (Home Care)",
+    waivers: ["MCO HCBS", "PASSPORT", "MyCare Ohio", "ODM State Plan"],
+    clientTips: [
+      "Enroll with ALL Ohio MCOs—each has different member populations",
+      "Buckeye Health Plan HCBS is a major referral source—complete training first",
+      "Build relationships with hospital discharge planners",
+      "Offer evening/weekend services—many agencies don't",
+      "Partner with DD providers for specialized nursing needs",
+      "Get certified for OhioRISE for behavioral health-related referrals"
+    ]
   }
 ];
 
@@ -504,13 +561,13 @@ const fundingSources = [
 
 // Comparison data for provider types
 const providerComparison = [
-  { feature: "Startup Cost", groupHome: "$150K-$500K+", icf: "$500K-$2M+", afl: "$5K-$20K", independent: "$500-$2K", agency: "$25K-$100K+", youthHousing: "$141K-$314K" },
-  { feature: "Avg Revenue/Individual", groupHome: "$8K-$15K/mo", icf: "$12K-$25K/mo", afl: "$3K-$5K/mo", independent: "$15-$30/hr", agency: "Varies by service", youthHousing: "$2.5K-$5K/mo" },
-  { feature: "Licensing Complexity", groupHome: "High", icf: "Very High", afl: "Moderate", independent: "Low", agency: "Moderate-High", youthHousing: "Moderate" },
-  { feature: "Staffing Required", groupHome: "24/7 team", icf: "24/7 + nursing", afl: "1 caregiver", independent: "Self only", agency: "Multiple DSPs", youthHousing: "Case managers + on-call" },
-  { feature: "Regulatory Oversight", groupHome: "DODD", icf: "ODH + Federal", afl: "DODD", independent: "DODD", agency: "DODD", youthHousing: "ODJFS/DODD" },
-  { feature: "Time to Start", groupHome: "6-12 months", icf: "12-24 months", afl: "2-4 months", independent: "1-2 months", agency: "3-6 months", youthHousing: "4-8 months" },
-  { feature: "Scalability", groupHome: "Moderate", icf: "Limited", afl: "Limited", independent: "Limited", agency: "High", youthHousing: "Moderate-High" },
+  { feature: "Startup Cost", groupHome: "$150K-$500K+", icf: "$500K-$2M+", afl: "$5K-$20K", independent: "$500-$2K", agency: "$25K-$100K+", youthHousing: "$141K-$314K", homeHealth: "$15K-$200K" },
+  { feature: "Avg Revenue/Individual", groupHome: "$8K-$15K/mo", icf: "$12K-$25K/mo", afl: "$3K-$5K/mo", independent: "$15-$30/hr", agency: "Varies by service", youthHousing: "$2.5K-$5K/mo", homeHealth: "$50-$150/visit" },
+  { feature: "Licensing Complexity", groupHome: "High", icf: "Very High", afl: "Moderate", independent: "Low", agency: "Moderate-High", youthHousing: "Moderate", homeHealth: "High (ODH)" },
+  { feature: "Staffing Required", groupHome: "24/7 team", icf: "24/7 + nursing", afl: "1 caregiver", independent: "Self only", agency: "Multiple DSPs", youthHousing: "Case managers + on-call", homeHealth: "RN + aides" },
+  { feature: "Regulatory Oversight", groupHome: "DODD", icf: "ODH + Federal", afl: "DODD", independent: "DODD", agency: "DODD", youthHousing: "ODJFS/DODD", homeHealth: "ODH + MCOs" },
+  { feature: "Time to Start", groupHome: "6-12 months", icf: "12-24 months", afl: "2-4 months", independent: "1-2 months", agency: "3-6 months", youthHousing: "4-8 months", homeHealth: "4-8 months" },
+  { feature: "Scalability", groupHome: "Moderate", icf: "Limited", afl: "Limited", independent: "Limited", agency: "High", youthHousing: "Moderate-High", homeHealth: "High" },
 ];
 
 // Detailed Funding Types Data
@@ -1171,6 +1228,9 @@ export default function ProviderTypesPage() {
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Buckeye HCBS Training */}
+              <BuckeyeHCBSTraining />
             </div>
           </TabsContent>
 
