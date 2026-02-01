@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Users, MapPin, Calendar, FileCheck, AlertTriangle } from "lucide-react";
+import { Clock, Users, Calendar, FileCheck } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
 import { EVVVisitList } from "@/components/evv/EVVVisitList";
 import { EVVClientManager } from "@/components/evv/EVVClientManager";
 import { EVVCaregiverManager } from "@/components/evv/EVVCaregiverManager";
 import { EVVDashboard } from "@/components/evv/EVVDashboard";
+import { EVVDemoBanner } from "@/components/evv/EVVDemoBanner";
 import { useAuth } from "@/hooks/useAuth";
 import { Navigate } from "react-router-dom";
 
@@ -28,16 +28,19 @@ export default function EVVPage() {
     <div className="min-h-screen bg-background">
       <AppHeader />
       <main className="container mx-auto px-4 py-8">
-        <div className="mb-8">
+        <div className="mb-6">
           <div className="flex items-center gap-3 mb-2">
             <Clock className="h-8 w-8 text-primary" />
             <h1 className="text-3xl font-bold">Electronic Visit Verification (EVV)</h1>
-            <Badge variant="default" className="bg-green-500">Active</Badge>
+            <Badge variant="default" className="bg-emerald-500">Active</Badge>
           </div>
           <p className="text-muted-foreground">
             GPS-verified clock-in/out, visit tracking, and compliance reporting for Ohio DODD services
           </p>
         </div>
+
+        {/* Demo Mode Banner */}
+        <EVVDemoBanner />
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="grid w-full grid-cols-5 lg:w-auto lg:inline-grid">
