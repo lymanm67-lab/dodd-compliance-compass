@@ -16,7 +16,9 @@ import {
   User,
   Building,
   Trophy,
-  Sparkles
+  Sparkles,
+  Users,
+  Stethoscope
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -35,60 +37,80 @@ const questions: QuizQuestion[] = [
     id: "capital",
     question: "How much startup capital do you have available?",
     options: [
-      { value: "minimal", label: "Under $5,000", scores: { independent: 3, afl: 2, agency: 0, groupHome: 0, icf: 0 } },
-      { value: "modest", label: "$5,000 - $25,000", scores: { independent: 2, afl: 3, agency: 2, groupHome: 0, icf: 0 } },
-      { value: "moderate", label: "$25,000 - $150,000", scores: { independent: 1, afl: 1, agency: 3, groupHome: 1, icf: 0 } },
-      { value: "significant", label: "$150,000+", scores: { independent: 0, afl: 0, agency: 2, groupHome: 3, icf: 2 } },
+      { value: "minimal", label: "Under $5,000", scores: { independent: 3, afl: 2, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0 } },
+      { value: "modest", label: "$5,000 - $25,000", scores: { independent: 2, afl: 3, agency: 2, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 2 } },
+      { value: "moderate", label: "$25,000 - $150,000", scores: { independent: 1, afl: 1, agency: 3, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 3 } },
+      { value: "significant", label: "$150,000+", scores: { independent: 0, afl: 0, agency: 2, groupHome: 3, icf: 2, youthHousing: 3, homeHealth: 2 } },
     ]
   },
   {
     id: "experience",
-    question: "What is your experience level with DD services?",
+    question: "What is your experience level with DD or healthcare services?",
     options: [
-      { value: "none", label: "New to the field", scores: { independent: 3, afl: 2, agency: 1, groupHome: 0, icf: 0 } },
-      { value: "some", label: "1-3 years as DSP", scores: { independent: 2, afl: 3, agency: 2, groupHome: 1, icf: 0 } },
-      { value: "experienced", label: "3-5 years in DD", scores: { independent: 1, afl: 2, agency: 3, groupHome: 2, icf: 1 } },
-      { value: "expert", label: "5+ years management", scores: { independent: 0, afl: 1, agency: 2, groupHome: 3, icf: 3 } },
+      { value: "none", label: "New to the field", scores: { independent: 3, afl: 2, agency: 1, groupHome: 0, icf: 0, youthHousing: 1, homeHealth: 0 } },
+      { value: "some", label: "1-3 years as DSP/CNA", scores: { independent: 2, afl: 3, agency: 2, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 2 } },
+      { value: "experienced", label: "3-5 years in DD/Healthcare", scores: { independent: 1, afl: 2, agency: 3, groupHome: 2, icf: 1, youthHousing: 2, homeHealth: 3 } },
+      { value: "expert", label: "5+ years management/clinical", scores: { independent: 0, afl: 1, agency: 2, groupHome: 3, icf: 3, youthHousing: 3, homeHealth: 3 } },
     ]
   },
   {
     id: "scale",
     question: "How many individuals do you want to serve?",
     options: [
-      { value: "few", label: "1-2 individuals", scores: { independent: 3, afl: 3, agency: 0, groupHome: 0, icf: 0 } },
-      { value: "several", label: "3-10 individuals", scores: { independent: 1, afl: 1, agency: 3, groupHome: 2, icf: 0 } },
-      { value: "many", label: "10-50 individuals", scores: { independent: 0, afl: 0, agency: 3, groupHome: 3, icf: 2 } },
-      { value: "large", label: "50+ individuals", scores: { independent: 0, afl: 0, agency: 2, groupHome: 2, icf: 3 } },
+      { value: "few", label: "1-2 individuals", scores: { independent: 3, afl: 3, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0 } },
+      { value: "several", label: "3-10 individuals", scores: { independent: 1, afl: 1, agency: 3, groupHome: 2, icf: 0, youthHousing: 2, homeHealth: 2 } },
+      { value: "many", label: "10-50 individuals", scores: { independent: 0, afl: 0, agency: 3, groupHome: 3, icf: 2, youthHousing: 3, homeHealth: 3 } },
+      { value: "large", label: "50+ individuals", scores: { independent: 0, afl: 0, agency: 2, groupHome: 2, icf: 3, youthHousing: 2, homeHealth: 3 } },
     ]
   },
   {
     id: "time",
     question: "How quickly do you want to start?",
     options: [
-      { value: "asap", label: "Within 1-2 months", scores: { independent: 3, afl: 2, agency: 1, groupHome: 0, icf: 0 } },
-      { value: "soon", label: "2-6 months", scores: { independent: 2, afl: 3, agency: 2, groupHome: 1, icf: 0 } },
-      { value: "planning", label: "6-12 months", scores: { independent: 1, afl: 1, agency: 2, groupHome: 3, icf: 1 } },
-      { value: "longterm", label: "1+ year planning", scores: { independent: 0, afl: 0, agency: 1, groupHome: 2, icf: 3 } },
+      { value: "asap", label: "Within 1-2 months", scores: { independent: 3, afl: 2, agency: 1, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0 } },
+      { value: "soon", label: "2-6 months", scores: { independent: 2, afl: 3, agency: 2, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 2 } },
+      { value: "planning", label: "6-12 months", scores: { independent: 1, afl: 1, agency: 2, groupHome: 3, icf: 1, youthHousing: 3, homeHealth: 3 } },
+      { value: "longterm", label: "1+ year planning", scores: { independent: 0, afl: 0, agency: 1, groupHome: 2, icf: 3, youthHousing: 2, homeHealth: 2 } },
     ]
   },
   {
     id: "lifestyle",
     question: "What work-life balance are you looking for?",
     options: [
-      { value: "flexible", label: "Flexible, part-time work", scores: { independent: 3, afl: 1, agency: 1, groupHome: 0, icf: 0 } },
-      { value: "fulltime", label: "Standard full-time", scores: { independent: 2, afl: 2, agency: 3, groupHome: 1, icf: 1 } },
-      { value: "committed", label: "Very committed, long hours", scores: { independent: 1, afl: 3, agency: 2, groupHome: 2, icf: 2 } },
-      { value: "allIn", label: "All-in, live-in possible", scores: { independent: 0, afl: 3, agency: 1, groupHome: 3, icf: 2 } },
+      { value: "flexible", label: "Flexible, part-time work", scores: { independent: 3, afl: 1, agency: 1, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 1 } },
+      { value: "fulltime", label: "Standard full-time", scores: { independent: 2, afl: 2, agency: 3, groupHome: 1, icf: 1, youthHousing: 2, homeHealth: 3 } },
+      { value: "committed", label: "Very committed, long hours", scores: { independent: 1, afl: 3, agency: 2, groupHome: 2, icf: 2, youthHousing: 3, homeHealth: 2 } },
+      { value: "allIn", label: "All-in, live-in possible", scores: { independent: 0, afl: 3, agency: 1, groupHome: 3, icf: 2, youthHousing: 2, homeHealth: 1 } },
     ]
   },
   {
     id: "housing",
     question: "Do you want to provide residential services?",
     options: [
-      { value: "no", label: "No, non-residential only", scores: { independent: 3, afl: 0, agency: 3, groupHome: 0, icf: 0 } },
-      { value: "myHome", label: "Yes, in my own home", scores: { independent: 0, afl: 3, agency: 0, groupHome: 0, icf: 0 } },
-      { value: "separate", label: "Yes, in a separate facility", scores: { independent: 0, afl: 0, agency: 1, groupHome: 3, icf: 3 } },
-      { value: "maybe", label: "Maybe in the future", scores: { independent: 2, afl: 2, agency: 2, groupHome: 1, icf: 1 } },
+      { value: "no", label: "No, non-residential/in-home only", scores: { independent: 3, afl: 0, agency: 3, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 3 } },
+      { value: "myHome", label: "Yes, in my own home", scores: { independent: 0, afl: 3, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0 } },
+      { value: "separate", label: "Yes, in a separate facility", scores: { independent: 0, afl: 0, agency: 1, groupHome: 3, icf: 3, youthHousing: 3, homeHealth: 0 } },
+      { value: "maybe", label: "Maybe in the future", scores: { independent: 2, afl: 2, agency: 2, groupHome: 1, icf: 1, youthHousing: 2, homeHealth: 2 } },
+    ]
+  },
+  {
+    id: "population",
+    question: "Which population are you most interested in serving?",
+    options: [
+      { value: "dd", label: "Adults with developmental disabilities", scores: { independent: 3, afl: 3, agency: 3, groupHome: 3, icf: 3, youthHousing: 0, homeHealth: 1 } },
+      { value: "youth", label: "Youth aging out of foster care", scores: { independent: 0, afl: 1, agency: 2, groupHome: 1, icf: 0, youthHousing: 3, homeHealth: 0 } },
+      { value: "aging", label: "Seniors/Aging population", scores: { independent: 1, afl: 1, agency: 2, groupHome: 1, icf: 1, youthHousing: 0, homeHealth: 3 } },
+      { value: "multiple", label: "Multiple populations", scores: { independent: 1, afl: 1, agency: 3, groupHome: 2, icf: 2, youthHousing: 2, homeHealth: 3 } },
+    ]
+  },
+  {
+    id: "clinical",
+    question: "Do you have clinical/nursing credentials or want to offer skilled services?",
+    options: [
+      { value: "no", label: "No clinical background", scores: { independent: 3, afl: 3, agency: 2, groupHome: 2, icf: 0, youthHousing: 3, homeHealth: 0 } },
+      { value: "cna", label: "CNA/STNA certified", scores: { independent: 2, afl: 2, agency: 3, groupHome: 2, icf: 1, youthHousing: 2, homeHealth: 2 } },
+      { value: "nurse", label: "RN/LPN licensed", scores: { independent: 1, afl: 1, agency: 2, groupHome: 2, icf: 3, youthHousing: 1, homeHealth: 3 } },
+      { value: "hire", label: "Plan to hire clinical staff", scores: { independent: 0, afl: 0, agency: 3, groupHome: 2, icf: 3, youthHousing: 1, homeHealth: 3 } },
     ]
   },
 ];
@@ -97,7 +119,7 @@ const providerResults = {
   independent: {
     name: "Independent Provider",
     icon: User,
-    color: "bg-[hsl(var(--chart-4))]",
+    color: "bg-[hsl(280,65%,60%)]",
     description: "Perfect for starting small with minimal investment. You'll provide direct services one-on-one with flexibility and personal relationships.",
     startupCost: "$500 - $2,000",
     timeToStart: "1-2 months",
@@ -106,7 +128,7 @@ const providerResults = {
   afl: {
     name: "Adult Foster Living (AFL)",
     icon: Heart,
-    color: "bg-[hsl(var(--traffic-green))]",
+    color: "bg-[hsl(24,95%,53%)]",
     description: "Ideal for those who want to provide family-style care in their own home. Low overhead with meaningful daily impact.",
     startupCost: "$5,000 - $20,000",
     timeToStart: "2-4 months",
@@ -115,7 +137,7 @@ const providerResults = {
   agency: {
     name: "Agency Provider",
     icon: Building,
-    color: "bg-[hsl(var(--chart-5))]",
+    color: "bg-[hsl(340,75%,55%)]",
     description: "Great for building a scalable business with employees. Offers diverse services and professional infrastructure.",
     startupCost: "$25,000 - $100,000+",
     timeToStart: "3-6 months",
@@ -124,7 +146,7 @@ const providerResults = {
   groupHome: {
     name: "Group Home",
     icon: Home,
-    color: "bg-primary",
+    color: "bg-[hsl(221,83%,53%)]",
     description: "For those ready to make a significant investment in residential care. Predictable revenue with 24/7 staffing.",
     startupCost: "$150,000 - $500,000+",
     timeToStart: "6-12 months",
@@ -133,11 +155,29 @@ const providerResults = {
   icf: {
     name: "Intermediate Care Facility (ICF)",
     icon: Building2,
-    color: "bg-accent",
+    color: "bg-[hsl(142,71%,45%)]",
     description: "Highest level of care for individuals with intensive needs. Requires significant capital and expertise.",
     startupCost: "$500,000 - $2,000,000+",
     timeToStart: "12-24 months",
     bestFor: "Healthcare professionals, institutional care specialists, large-scale operators"
+  },
+  youthHousing: {
+    name: "Youth Housing Programs",
+    icon: Users,
+    color: "bg-[hsl(174,72%,40%)]",
+    description: "Serve young adults aging out of foster care through transitional housing and independent living programs like Bridges and ILOH.",
+    startupCost: "$141,000 - $314,000",
+    timeToStart: "4-8 months",
+    bestFor: "Those passionate about youth development, PCSA connections, transitional support specialists"
+  },
+  homeHealth: {
+    name: "Home Health & Home Care",
+    icon: Stethoscope,
+    color: "bg-[hsl(350,80%,50%)]",
+    description: "Deliver healthcare and personal care services in individuals' homes. Contract with MCOs like Buckeye for HCBS services.",
+    startupCost: "$15,000 - $200,000",
+    timeToStart: "4-8 months",
+    bestFor: "Nurses, clinical professionals, those wanting MCO contracts and multi-payer revenue streams"
   }
 };
 
@@ -156,7 +196,9 @@ export function ProviderTypeQuiz() {
       afl: 0,
       agency: 0,
       groupHome: 0,
-      icf: 0
+      icf: 0,
+      youthHousing: 0,
+      homeHealth: 0
     };
 
     questions.forEach(question => {
