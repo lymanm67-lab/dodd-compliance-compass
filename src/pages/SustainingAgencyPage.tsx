@@ -680,6 +680,9 @@ Remember: an honest self-assessment is your first line of defense against compli
             )}
           </Card>
 
+          {/* Getting & Retaining Clients - Revenue Foundation */}
+          <ClientAcquisitionSection mode="sustaining" />
+
           {/* Timeline Cycles */}
           {SUSTAINING_CYCLES.map((cycle, index) => {
             const isMonthly = cycle.id === "monthly";
@@ -902,10 +905,7 @@ Remember: an honest self-assessment is your first line of defense against compli
             </div>
           </CollapsiblePageSection>
 
-          {/* 6. GROW: Client Retention */}
-          <ClientAcquisitionSection mode="sustaining" />
-
-          {/* 7. GROW: Networking & Memberships Section */}
+          {/* Professional Networking & Memberships Section */}
           <CollapsiblePageSection
             title="Professional Networking & Memberships"
             description="Build relationships with key organizations in the DD community"
