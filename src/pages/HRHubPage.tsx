@@ -122,6 +122,27 @@ const MAIN_CATEGORIES = [
       { icon: UserMinus, label: "Termination", color: "text-pink-400" }
     ]
   }
+  ,
+  {
+    id: "engagement",
+    label: "Staff Engagement",
+    shortLabel: "Engagement",
+    description: "Recognition, retention, and career progression strategies",
+    icon: TrendingUp,
+    color: "text-rose-400",
+    bgColor: "bg-rose-500/10",
+    borderColor: "border-rose-500/50",
+    gradientFrom: "from-rose-500/20",
+    gradientTo: "to-pink-500/10",
+    badgeBg: "bg-rose-500/20",
+    badgeText: "text-rose-300",
+    topics: ["staff-engagement"],
+    highlights: [
+      { icon: Sparkles, label: "Recognition", color: "text-rose-400" },
+      { icon: TrendingUp, label: "Retention", color: "text-pink-400" },
+      { icon: Users, label: "Career Growth", color: "text-fuchsia-400" }
+    ]
+  }
 ];
 
 // HR Resources sub-tabs with colors
@@ -515,7 +536,7 @@ export default function HRHubPage() {
 
         {/* Main Content Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full grid-cols-4 mb-4 h-auto bg-muted/50 p-1">
+          <TabsList className="grid w-full grid-cols-5 mb-4 h-auto bg-muted/50 p-1">
             {MAIN_CATEGORIES.map((category) => (
               <TabsTrigger 
                 key={category.id} 
@@ -525,7 +546,8 @@ export default function HRHubPage() {
                   "data-[state=active]:shadow-md",
                   category.id === "hiring" && "data-[state=active]:bg-emerald-500/20 data-[state=active]:text-emerald-300",
                   category.id === "performance" && "data-[state=active]:bg-blue-500/20 data-[state=active]:text-blue-300",
-                  category.id === "policies" && "data-[state=active]:bg-violet-500/20 data-[state=active]:text-violet-300"
+                  category.id === "policies" && "data-[state=active]:bg-violet-500/20 data-[state=active]:text-violet-300",
+                  category.id === "engagement" && "data-[state=active]:bg-rose-500/20 data-[state=active]:text-rose-300"
                 )}
               >
                 <category.icon className={cn("w-4 h-4", category.color)} />
