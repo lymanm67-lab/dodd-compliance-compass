@@ -10,7 +10,8 @@ import {
   BookOpen,
   ChevronRight,
   Lock,
-  Sparkles
+  Sparkles,
+  FolderArchive
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -48,6 +49,12 @@ const TOPIC_CATEGORIES = [
     label: "Policies & Procedures",
     topics: ["hr-policies", "sop-creation", "termination"],
     icon: <Shield className="w-4 h-4" />
+  },
+  {
+    id: "records",
+    label: "Records & Files",
+    topics: ["file-management"],
+    icon: <FolderArchive className="w-4 h-4" />
   }
 ];
 
@@ -154,7 +161,7 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
 
       {/* Category Tabs */}
       <Tabs value={activeCategory} onValueChange={setActiveCategory} className="w-full">
-        <TabsList className="grid w-full grid-cols-3 mb-4">
+        <TabsList className="grid w-full grid-cols-4 mb-4">
           {TOPIC_CATEGORIES.map((category) => (
             <TabsTrigger
               key={category.id}

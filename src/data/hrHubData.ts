@@ -777,6 +777,110 @@ export const HR_HUB_TOPICS: HRTopic[] = [
     ],
     requiredForms: ["90-Day New Hire Evaluation (IPAD)", "Annual Employee Evaluation (IPAD)", "Self-Evaluation Form"],
     ttsScript: "Employee evaluations should be fair, documented, and free from bias. The IPAD framework by Dr. Lyman Montgomery provides a systematic approach to assessing performance across key competencies like cooperation, attendance, initiative, dependability, and attitude. Watch out for common evaluation errors: Leniency Error gives everyone high ratings to avoid conflict. Recency Error overweights recent events. The Halo and Horns Effects let single traits distort overall ratings. Central Tendency clusters everyone in the middle. Document throughout the year, rate each competency separately with evidence, and give employees meaningful feedback they can act on."
+  },
+  {
+    id: "file-management",
+    title: "File Management & Record Retention",
+    icon: "FolderArchive",
+    description: "Comprehensive guide to organizing, storing, and retaining personnel, background, investigation, and operational records per DODD, OAC, and federal requirements",
+    keyPrinciples: [
+      "Different record types have different retention requirements—know the rules for each",
+      "Personnel files should be separated from background check and investigation files",
+      "HIPAA and confidentiality rules apply to records containing protected health information",
+      "Electronic records must be backed up and protected with the same rigor as paper files",
+      "Destruction of records must follow secure procedures and be documented",
+      "Retention periods continue after employee separation or individual discharge"
+    ],
+    scenarios: [
+      {
+        id: "fm-1",
+        title: "Audit Request for Former Employee Records",
+        situation: "A DODD surveyor requests the personnel file for an employee who left 5 years ago. Your office manager says she 'cleaned out old files' last year to make room. The records were destroyed after only 4 years.",
+        correctApproach: "Implement a formal records retention schedule immediately. Personnel records must be retained for at least 7 years after separation per Ohio statute of limitations and federal requirements. Create a retention calendar, train staff on destruction procedures, and never destroy records without written authorization from leadership following the retention schedule.",
+        incorrectApproach: "Destroying records simply because the employee left or because storage space is limited, without following a documented retention schedule.",
+        outcome: "The agency received a citation for failure to maintain required records. They implemented a comprehensive retention policy with annual audits and never faced this issue again.",
+        keyTakeaway: "Never destroy records without a documented retention schedule. When in doubt, keep records longer—storage is cheaper than compliance penalties."
+      },
+      {
+        id: "fm-2",
+        title: "Background Check File Organization",
+        situation: "During a compliance review, the auditor asks to see background check documentation. Your staff member pulls files from personnel folders, desk drawers, and an email folder. Some checks can't be located at all.",
+        correctApproach: "Maintain background check records in a centralized, secure location separate from general personnel files. Create a tracking spreadsheet with check dates, results, and renewal dates. Store physical documents in locked cabinets with limited access. For electronic records, use a secure folder with restricted permissions.",
+        incorrectApproach: "Keeping background checks scattered across multiple locations, mixed with other personnel documents, or relying on memory for tracking renewal dates.",
+        outcome: "After reorganizing, the agency created a dedicated locked cabinet for background materials and a master tracking spreadsheet. Audits now take minutes instead of hours.",
+        keyTakeaway: "Background check records require secure, centralized storage with tracking systems for renewal dates. Accessibility for auditors shouldn't compromise confidentiality."
+      },
+      {
+        id: "fm-3",
+        title: "Investigation File Confidentiality Breach",
+        situation: "An employee is being investigated for workplace misconduct. While the supervisor is at lunch, another staff member sees the investigation file open on the desk and reads the allegations. The accused employee finds out others know details of the complaint.",
+        correctApproach: "Investigation files must be stored separately from personnel files with strict access controls. Only individuals with a legitimate need to know should access investigation materials. Use locked storage, password-protected electronic files, and never leave sensitive documents unattended. Document who accesses investigation files and when.",
+        incorrectApproach: "Keeping investigation documents in regular personnel files, leaving them on desks, or sharing details with staff who aren't directly involved in the investigation.",
+        outcome: "The confidentiality breach undermined the investigation's integrity and created potential retaliation claims. The agency implemented strict chain of custody procedures for all investigation files.",
+        keyTakeaway: "Investigation files require the highest level of confidentiality. Breaches compromise investigations and create legal liability. Control access rigorously."
+      },
+      {
+        id: "fm-4",
+        title: "Tax Record Retention After Business Sale",
+        situation: "Your agency was sold 4 years ago. The previous owner asks if they can destroy all the old tax and payroll records since the business transferred to new ownership. The IRS audits are the new owner's problem now, right?",
+        correctApproach: "Tax and payroll records must be retained for a minimum of 7 years (some recommend 10) regardless of business ownership changes. The sale agreement should specify who retains historical records. Former owners may still have liability for the periods they operated. Consult with a CPA and attorney before destroying any tax-related documents.",
+        incorrectApproach: "Assuming business sale transfers all record-keeping responsibility, or destroying tax records simply because the business changed hands.",
+        outcome: "When the IRS audited the previous owner for the period before the sale, having retained records allowed proper documentation of compliance. The sale agreement was updated to clarify retention responsibilities.",
+        keyTakeaway: "Tax and payroll records should be retained 7-10 years minimum. Business transitions don't eliminate historical retention obligations."
+      },
+      {
+        id: "fm-5",
+        title: "Individual Record Request After Discharge",
+        situation: "A former individual's guardian calls requesting all records for their family member who transferred to another provider 2 years ago. They need documentation for a legal matter. How long must you retain these records?",
+        correctApproach: "Individual records (clinical, service documentation, ISPs) must be retained for 7 years after discharge for adults, and until age 25 (or 7 years after discharge, whichever is longer) for minors. Respond to the request within the timeframe required by HIPAA (30 days). Provide records through proper authorization and release procedures.",
+        incorrectApproach: "Destroying individual records shortly after discharge, or refusing to provide records because the individual no longer receives services.",
+        outcome: "The agency had retained all records as required and provided complete documentation within 30 days. The guardian successfully used the records for their legal proceeding.",
+        keyTakeaway: "Individual service records must be retained 7+ years after discharge. Records belong to individuals—provide them when properly requested."
+      },
+      {
+        id: "fm-6",
+        title: "Electronic Records Backup Failure",
+        situation: "Your agency's computer crashes and you discover the 'automatic backup' hasn't actually been running for 6 months. EVV records, progress notes, and billing documentation are potentially lost. The IT person says some data might be recoverable—for $8,000.",
+        correctApproach: "Implement a documented backup system with regular verification that backups are actually occurring. Use the 3-2-1 rule: 3 copies of data, on 2 different media types, with 1 stored offsite or in the cloud. Test backup restoration quarterly. Electronic records require the same protection as paper records.",
+        incorrectApproach: "Assuming automatic backups are working without verification, or relying on a single backup location that could fail simultaneously with primary systems.",
+        outcome: "After paying for data recovery, the agency implemented cloud backup with daily verification emails and quarterly restoration tests. They never experienced data loss again.",
+        keyTakeaway: "Backup systems only work if you verify them regularly. Electronic records require tested, redundant backup procedures."
+      }
+    ],
+    bestPractices: [
+      "Create a written records retention policy with specific timelines for each record type",
+      "Use a retention calendar to track when records become eligible for destruction",
+      "Separate personnel files from background checks and investigation files",
+      "Store confidential records in locked cabinets or password-protected systems",
+      "Document all record destruction with dates, types, and authorization",
+      "Train staff on proper record handling and confidentiality requirements",
+      "Implement regular audits to ensure compliance with retention schedules",
+      "Back up electronic records with tested recovery procedures"
+    ],
+    pitfalls: [
+      {
+        title: "Premature Destruction",
+        description: "Destroying records before retention periods expire, often due to space constraints or lack of awareness.",
+        prevention: "Create a retention calendar. Never destroy records without checking the schedule and obtaining written authorization."
+      },
+      {
+        title: "Commingled Files",
+        description: "Mixing different record types (personnel, background, investigation) in the same files compromises confidentiality.",
+        prevention: "Maintain separate filing systems for each record category with appropriate access controls."
+      },
+      {
+        title: "Unverified Backups",
+        description: "Assuming electronic backups are working without regular testing, leading to data loss.",
+        prevention: "Test backup restoration quarterly. Verify backup completion daily. Use redundant systems."
+      },
+      {
+        title: "Informal Destruction",
+        description: "Throwing away records without proper documentation or secure destruction methods.",
+        prevention: "Shred or professionally destroy all confidential records. Document what was destroyed and when."
+      }
+    ],
+    requiredForms: ["Records Retention Schedule", "Record Destruction Authorization Form", "File Access Log", "Backup Verification Checklist"],
+    ttsScript: "Proper file management protects your agency, your employees, and the individuals you serve. Different records have different retention requirements. Personnel files must be kept 7 years after separation. Background check records require secure, centralized storage. Investigation files need strict confidentiality controls. Tax and payroll records should be retained 7-10 years. Individual service records stay 7 years after discharge. Always use a documented retention schedule, never destroy records without authorization, and back up electronic records with tested recovery procedures."
   }
 ];
 
@@ -844,6 +948,19 @@ export const HR_QUICK_REFERENCE: Array<{ title: string; items: string[]; note?: 
       "Ongoing: Monitor for Rapback alerts",
       "Per policy: Renewal background checks"
     ]
+  },
+  {
+    title: "Record Retention Requirements",
+    items: [
+      "Personnel Files: 7 years after separation",
+      "Background Checks: 7 years (store separately)",
+      "Investigation Files: 7 years (confidential storage)",
+      "Tax/Payroll: 7-10 years minimum",
+      "Individual Records: 7 years after discharge",
+      "Training Records: Duration of employment + 5 years",
+      "I-9 Forms: 3 years after hire OR 1 year after termination (whichever is later)"
+    ],
+    note: "These are minimum requirements. When in doubt, retain longer. Consult your attorney for specific situations. Electronic records require the same retention periods as paper records."
   }
 ];
 
