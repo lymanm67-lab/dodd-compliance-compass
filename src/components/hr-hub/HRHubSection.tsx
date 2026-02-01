@@ -171,11 +171,39 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
 
       {/* Record Retention Requirements - Dedicated Card */}
       {HR_QUICK_REFERENCE.filter(g => g.title === "Record Retention Requirements").map((guide, idx) => (
-        <Card key={idx} className="bg-gradient-to-r from-amber-500/5 to-orange-500/5 border-amber-500/20">
+        <Card key={idx} className="bg-gradient-to-r from-teal-500/5 to-cyan-500/5 border-teal-500/20">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm flex items-center gap-2">
-              <FolderArchive className="w-4 h-4 text-amber-600" />
+              <FolderArchive className="w-4 h-4 text-teal-600" />
               {guide.title}
+              {guide.references && guide.references.length > 0 && (
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 ml-1">
+                        <Info className="w-3.5 h-3.5 text-teal-600" />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="right" className="max-w-xs bg-popover border">
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-medium text-foreground">References</p>
+                        {guide.references.map((ref, refIdx) => (
+                          <a
+                            key={refIdx}
+                            href={ref.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-teal-600 transition-colors"
+                          >
+                            <ExternalLink className="w-3 h-3 shrink-0" />
+                            <span>{ref.label}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              )}
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0 space-y-3">
@@ -186,7 +214,7 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
                 
                 return (
                   <li key={itemIdx} className="text-sm text-foreground flex items-start gap-2">
-                    <span className="text-amber-600 font-bold shrink-0 min-w-[20px]">{itemIdx + 1}.</span>
+                    <span className="text-teal-600 font-bold shrink-0 min-w-[20px]">{itemIdx + 1}.</span>
                     <span className="font-medium">{text}</span>
                   </li>
                 );
@@ -194,30 +222,6 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
             </ol>
             {guide.note && (
               <p className="text-[10px] text-muted-foreground/80 italic border-t border-border/50 pt-2">{guide.note}</p>
-            )}
-            {guide.references && guide.references.length > 0 && (
-              <Collapsible>
-                <CollapsibleTrigger className="flex items-center gap-2 text-xs text-amber-600 hover:text-amber-700 transition-colors pt-2 border-t border-border/50 w-full">
-                  <ChevronDown className="w-4 h-4 transition-transform duration-200 [[data-state=open]>&]:rotate-180" />
-                  <span className="font-medium">View References ({guide.references.length})</span>
-                </CollapsibleTrigger>
-                <CollapsibleContent className="pt-3">
-                  <div className="space-y-1.5 pl-6">
-                    {guide.references.map((ref, refIdx) => (
-                      <a
-                        key={refIdx}
-                        href={ref.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-amber-600 transition-colors"
-                      >
-                        <ExternalLink className="w-3 h-3 shrink-0" />
-                        <span>{ref.label}</span>
-                      </a>
-                    ))}
-                  </div>
-                </CollapsibleContent>
-              </Collapsible>
             )}
           </CardContent>
         </Card>
