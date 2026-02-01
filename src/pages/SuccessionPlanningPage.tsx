@@ -20,7 +20,9 @@ import {
   TrendingUp,
   UserCheck,
   Briefcase,
-  Lock
+  Lock,
+  ClipboardCheck,
+  GraduationCap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -37,6 +39,9 @@ import { useDemo } from "@/contexts/DemoContext";
 import { useLifecycleProgress, updateStreakOnActivity, syncStreakToDatabase } from "@/hooks/useLifecycleProgress";
 import { useAuth } from "@/hooks/useAuth";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { SuccessionAssessment } from "@/components/succession/SuccessionAssessment";
+import { SuccessionScenarios } from "@/components/succession/SuccessionScenarios";
+import { SuccessionForms } from "@/components/succession/SuccessionForms";
 
 interface TimelinePhase {
   id: string;
@@ -187,7 +192,7 @@ export default function SuccessionPlanningPage() {
   const { user } = useAuth();
   const { loadProgress, saveProgress, isAuthenticated } = useLifecycleProgress("succession-checklist");
 
-  const [activeTab, setActiveTab] = useState("succession");
+  const [activeTab, setActiveTab] = useState("assessment");
   const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
   const [isLoadingChecklist, setIsLoadingChecklist] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -323,7 +328,15 @@ export default function SuccessionPlanningPage() {
         {/* Main Content */}
         <div className="container max-w-6xl mx-auto px-4 py-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-3 max-w-lg">
+            <TabsList className="grid w-full grid-cols-6 max-w-3xl">
+              <TabsTrigger value="assessment" className="gap-2">
+                <ClipboardCheck className="w-4 h-4" />
+                <span className="hidden sm:inline">Assessment</span>
+              </TabsTrigger>
+              <TabsTrigger value="scenarios" className="gap-2">
+                <GraduationCap className="w-4 h-4" />
+                <span className="hidden sm:inline">Scenarios</span>
+              </TabsTrigger>
               <TabsTrigger value="succession" className="gap-2">
                 <UserCheck className="w-4 h-4" />
                 <span className="hidden sm:inline">Succession</span>
@@ -336,7 +349,35 @@ export default function SuccessionPlanningPage() {
                 <Building2 className="w-4 h-4" />
                 <span className="hidden sm:inline">Closing</span>
               </TabsTrigger>
+              <TabsTrigger value="forms" className="gap-2">
+                <FileText className="w-4 h-4" />
+                <span className="hidden sm:inline">Forms</span>
+              </TabsTrigger>
             </TabsList>
+            
+            {/* Assessment Tab */}
+            <TabsContent value="assessment" className="space-y-6">
+              <Card className="bg-muted/30">
+                <CardContent className="p-4">
+                  <p className="text-sm">
+                    Take the <strong>Succession Readiness Assessment</strong> to evaluate where your agency stands and identify areas needing attention before transition.
+                  </p>
+                </CardContent>
+              </Card>
+              <SuccessionAssessment />
+            </TabsContent>
+
+            {/* Scenarios Tab */}
+            <TabsContent value="scenarios" className="space-y-6">
+              <Card className="bg-muted/30">
+                <CardContent className="p-4">
+                  <p className="text-sm">
+                    Practice <strong>real-world succession scenarios</strong> to test your decision-making skills. Earn points for correct answers and celebrate when you master each category!
+                  </p>
+                </CardContent>
+              </Card>
+              <SuccessionScenarios isDemo={isDemo} />
+            </TabsContent>
 
             {/* Succession/Closing Timeline */}
             <TabsContent value="succession" className="space-y-6">
@@ -717,6 +758,18 @@ export default function SuccessionPlanningPage() {
                   </Card>
                 </motion.div>
               ))}
+            </TabsContent>
+
+            {/* Forms & Templates Tab */}
+            <TabsContent value="forms" className="space-y-6">
+              <Card className="bg-muted/30">
+                <CardContent className="p-4">
+                  <p className="text-sm">
+                    Access <strong>ready-to-use forms, checklists, and templates</strong> for succession planning. Toggle Demo Mode to see examples with sample data.
+                  </p>
+                </CardContent>
+              </Card>
+              <SuccessionForms />
             </TabsContent>
           </Tabs>
         </div>
