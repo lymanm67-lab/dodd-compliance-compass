@@ -6,6 +6,7 @@ import { speakText } from "@/lib/speechUtils";
 import { motion } from "framer-motion";
 import { IncidentData } from "./IncidentStepContent";
 import { MUICategory } from "./IncidentCategorySelector";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface IncidentReportActionsProps {
   incidentData: IncidentData;
@@ -204,28 +205,56 @@ export function IncidentReportActions({
     <Card>
       <CardContent className="pt-4">
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" onClick={handleSpeakGuidance} className="flex-1 sm:flex-none">
-            <Volume2 className="h-4 w-4 sm:mr-1.5" />
-            <span className="hidden sm:inline">Audio</span>
-          </Button>
-          <Button 
-            id="save-draft"
-            variant="outline" 
-            size="sm" 
-            onClick={handleSaveDraft} 
-            className="flex-1 sm:flex-none transition-all duration-300"
-          >
-            <Save className="h-4 w-4 sm:mr-1.5" />
-            <span className="hidden sm:inline">Save Draft</span>
-          </Button>
-          <Button variant="outline" size="sm" onClick={handlePrintReport} className="flex-1 sm:flex-none">
-            <Printer className="h-4 w-4 sm:mr-1.5" />
-            <span className="hidden sm:inline">Print</span>
-          </Button>
-          <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
-            <Download className="h-4 w-4 sm:mr-1.5" />
-            <span className="hidden sm:inline">Export</span>
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="outline" size="sm" onClick={handleSpeakGuidance} className="flex-1 sm:flex-none">
+                <Volume2 className="h-4 w-4 sm:mr-1.5" />
+                <span className="hidden sm:inline">Audio</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Listen to step guidance</p>
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                id="save-draft"
+                variant="outline" 
+                size="sm" 
+                onClick={handleSaveDraft} 
+                className="flex-1 sm:flex-none transition-all duration-300"
+              >
+                <Save className="h-4 w-4 sm:mr-1.5" />
+                <span className="hidden sm:inline">Save Draft</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Save draft locally</p>
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="outline" size="sm" onClick={handlePrintReport} className="flex-1 sm:flex-none">
+                <Printer className="h-4 w-4 sm:mr-1.5" />
+                <span className="hidden sm:inline">Print</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Print incident report</p>
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
+                <Download className="h-4 w-4 sm:mr-1.5" />
+                <span className="hidden sm:inline">Export</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Export as PDF</p>
+            </TooltipContent>
+          </Tooltip>
         </div>
       </CardContent>
     </Card>
