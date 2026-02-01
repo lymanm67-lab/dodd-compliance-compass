@@ -326,10 +326,17 @@ export function IncidentReportingTTSGuide() {
                 <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as ContentTab)}>
                   <TabsList className="grid grid-cols-4 mb-4">
                     {(["overview", "scenarios", "pitfalls", "tools"] as ContentTab[]).map((tab) => (
-                      <TabsTrigger key={tab} value={tab} className="gap-1 text-xs sm:text-sm">
-                        {getTabIcon(tab)}
-                        <span className="hidden sm:inline">{getTabLabel(tab)}</span>
-                      </TabsTrigger>
+                      <Tooltip key={tab}>
+                        <TooltipTrigger asChild>
+                          <TabsTrigger value={tab} className="gap-1 text-xs sm:text-sm">
+                            {getTabIcon(tab)}
+                            <span className="hidden sm:inline">{getTabLabel(tab)}</span>
+                          </TabsTrigger>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>{getTabLabel(tab)}</p>
+                        </TooltipContent>
+                      </Tooltip>
                     ))}
                   </TabsList>
 
