@@ -1237,29 +1237,25 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
   return (
     <Card className="border-2 border-primary/20">
       <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
+        <div className="flex items-start justify-between gap-4">
           <button 
             onClick={toggleSectionCollapse}
-            className="flex items-center gap-3 text-left hover:opacity-80 transition-opacity"
+            className="flex items-center gap-3 text-left hover:opacity-80 transition-opacity flex-1"
           >
             <div className="p-2 rounded-lg bg-primary/10">
               <Users className="h-5 w-5 text-primary" />
             </div>
-            <div>
+            <div className="flex-1">
               <CardTitle className="flex items-center gap-1 sm:gap-2 text-base sm:text-lg md:text-xl flex-wrap">
                 <span className="whitespace-nowrap">{title}</span>
                 <Badge variant="secondary" className="text-[10px] sm:text-xs hidden sm:inline-flex">Essential</Badge>
-                <ChevronDown className={cn(
-                  "h-6 w-6 sm:h-5 sm:w-5 text-muted-foreground transition-transform shrink-0",
-                  !isSectionCollapsed && "rotate-180"
-                )} />
               </CardTitle>
               {!isSectionCollapsed && (
                 <CardDescription className="mt-1">{description}</CardDescription>
               )}
             </div>
           </button>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 shrink-0">
             <Button
               variant="ghost"
               size="sm"
@@ -1272,6 +1268,15 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                 <Volume2 className="h-4 w-4" />
               )}
             </Button>
+            <button
+              onClick={toggleSectionCollapse}
+              className="p-2 hover:bg-muted/50 rounded-lg transition-colors"
+            >
+              <ChevronDown className={cn(
+                "w-5 h-5 md:w-6 md:h-6 text-muted-foreground transition-transform",
+                !isSectionCollapsed && "rotate-180"
+              )} />
+            </button>
           </div>
         </div>
         {/* Consultation Link - Always visible */}
