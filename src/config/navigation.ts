@@ -104,14 +104,14 @@ export const navCategories: NavCategory[] = [
   },
   {
     label: "Agency Lifecycle",
-    icon: Rocket,
+    icon: Building2,
     iconColor: "text-pink-400",
     items: [
       { href: "/start-agency", label: "Starting", icon: Rocket, iconColor: "text-pink-400" },
       { href: "/sustaining-agency", label: "Sustaining", icon: BarChart3, iconColor: "text-teal-400" },
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional" },
       { href: "/succession-planning", label: "Succession", icon: Heart, iconColor: "text-rose-400", tier: "professional" },
-      { href: "/leadership", label: "Leadership", icon: Users, iconColor: "text-indigo-400" },
+      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
     ],
   },
   {
