@@ -17,7 +17,9 @@ import {
   Shield,
   RefreshCw,
   Send,
-  Settings2
+  Settings2,
+  Plus,
+  PenLine
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -133,6 +135,24 @@ interface SavedConnection {
   autoSync: boolean;
   autoSubmit: boolean;
   lastSync?: string;
+  customName?: string;
+  customType?: "clearinghouse" | "mco" | "ehr";
+  customDescription?: string;
+  customWebsite?: string;
+}
+
+interface ManualAPIForm {
+  name: string;
+  type: "clearinghouse" | "mco" | "ehr";
+  description: string;
+  website: string;
+  apiEndpoint: string;
+  authType: "api_key" | "oauth" | "basic";
+  apiKey: string;
+  username: string;
+  password: string;
+  clientId: string;
+  clientSecret: string;
 }
 
 export function BillingAPIConnect() {
@@ -142,6 +162,20 @@ export function BillingAPIConnect() {
   const [savedConnections, setSavedConnections] = useState<SavedConnection[]>([]);
   const [expandedConnection, setExpandedConnection] = useState<string | null>(null);
   const [isTestingConnection, setIsTestingConnection] = useState(false);
+  const [showManualForm, setShowManualForm] = useState(false);
+  const [manualForm, setManualForm] = useState<ManualAPIForm>({
+    name: "",
+    type: "clearinghouse",
+    description: "",
+    website: "",
+    apiEndpoint: "",
+    authType: "api_key",
+    apiKey: "",
+    username: "",
+    password: "",
+    clientId: "",
+    clientSecret: "",
+  });
 
   const selectedAPIConfig = AVAILABLE_APIS.find(api => api.id === selectedAPI);
 
@@ -149,8 +183,22 @@ export function BillingAPIConnect() {
     setCredentials(prev => ({ ...prev, [key]: value }));
   };
 
+  const handleManualFormChange = (key: keyof ManualAPIForm, value: string) => {
+    setManualForm(prev => ({ ...prev, [key]: value }));
+  };
+
+  const handleSelectChange = (value: string) => {
+    if (value === "manual") {
+      setShowManualForm(true);
+      setSelectedAPI("");
+    } else {
+      setShowManualForm(false);
+      setSelectedAPI(value);
+    }
+  };
+
   const handleTestConnection = async () => {
-    if (!selectedAPIConfig) return;
+    if (!selectedAPIConfig && !showManualForm) return;
 
     setIsTestingConnection(true);
     
@@ -158,9 +206,10 @@ export function BillingAPIConnect() {
     await new Promise(resolve => setTimeout(resolve, 1500));
     
     setIsTestingConnection(false);
+    const connectionName = showManualForm ? manualForm.name : selectedAPIConfig?.name;
     toast({
       title: "Connection Test",
-      description: `Successfully connected to ${selectedAPIConfig.name}. Ready to sync.`,
+      description: `Successfully connected to ${connectionName}. Ready to sync.`,
     });
   };
 
@@ -197,6 +246,101 @@ export function BillingAPIConnect() {
     toast({
       title: "Connection Saved",
       description: `${selectedAPIConfig.name} has been connected successfully.`,
+    });
+  };
+
+  const handleSaveManualConnection = () => {
+    if (!manualForm.name.trim()) {
+      toast({
+        title: "Name Required",
+        description: "Please enter a name for this API connection.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!manualForm.apiEndpoint.trim()) {
+      toast({
+        title: "API Endpoint Required",
+        description: "Please enter the API endpoint URL.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const customCredentials: Record<string, string> = {
+      apiEndpoint: manualForm.apiEndpoint,
+      authType: manualForm.authType,
+    };
+
+    if (manualForm.authType === "api_key") {
+      if (!manualForm.apiKey.trim()) {
+        toast({
+          title: "API Key Required",
+          description: "Please enter your API key.",
+          variant: "destructive",
+        });
+        return;
+      }
+      customCredentials.apiKey = manualForm.apiKey;
+    } else if (manualForm.authType === "basic") {
+      if (!manualForm.username.trim() || !manualForm.password.trim()) {
+        toast({
+          title: "Credentials Required",
+          description: "Please enter your username and password.",
+          variant: "destructive",
+        });
+        return;
+      }
+      customCredentials.username = manualForm.username;
+      customCredentials.password = manualForm.password;
+    } else if (manualForm.authType === "oauth") {
+      if (!manualForm.clientId.trim() || !manualForm.clientSecret.trim()) {
+        toast({
+          title: "OAuth Credentials Required",
+          description: "Please enter your Client ID and Client Secret.",
+          variant: "destructive",
+        });
+        return;
+      }
+      customCredentials.clientId = manualForm.clientId;
+      customCredentials.clientSecret = manualForm.clientSecret;
+    }
+
+    const customId = `custom_${Date.now()}`;
+    const newConnection: SavedConnection = {
+      apiId: customId,
+      credentials: customCredentials,
+      isConnected: true,
+      autoSync: false,
+      autoSubmit: false,
+      lastSync: new Date().toISOString(),
+      customName: manualForm.name,
+      customType: manualForm.type,
+      customDescription: manualForm.description,
+      customWebsite: manualForm.website,
+    };
+
+    setSavedConnections(prev => [...prev, newConnection]);
+
+    setManualForm({
+      name: "",
+      type: "clearinghouse",
+      description: "",
+      website: "",
+      apiEndpoint: "",
+      authType: "api_key",
+      apiKey: "",
+      username: "",
+      password: "",
+      clientId: "",
+      clientSecret: "",
+    });
+    setShowManualForm(false);
+
+    toast({
+      title: "Custom Connection Saved",
+      description: `${manualForm.name} has been connected successfully.`,
     });
   };
 
@@ -238,7 +382,7 @@ export function BillingAPIConnect() {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label>Select Service</Label>
-            <Select value={selectedAPI} onValueChange={setSelectedAPI}>
+            <Select value={showManualForm ? "manual" : selectedAPI} onValueChange={handleSelectChange}>
               <SelectTrigger className="bg-background">
                 <SelectValue placeholder="Choose a clearinghouse or MCO portal..." />
               </SelectTrigger>
@@ -269,6 +413,15 @@ export function BillingAPIConnect() {
                     </div>
                   </SelectItem>
                 ))}
+                <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground border-t mt-1 pt-2">
+                  Custom
+                </div>
+                <SelectItem value="manual">
+                  <div className="flex items-center gap-2">
+                    <Plus className="h-4 w-4" />
+                    <span>Add Custom API Manually</span>
+                  </div>
+                </SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -330,6 +483,195 @@ export function BillingAPIConnect() {
               </div>
             </div>
           )}
+
+          {/* Manual Entry Form */}
+          {showManualForm && (
+            <div className="space-y-4 pt-4 border-t">
+              <div className="flex items-center gap-2">
+                <PenLine className="h-5 w-5 text-primary" />
+                <h4 className="font-medium">Add Custom API Connection</h4>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Manually configure an API connection for a service not listed above
+              </p>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="custom-name">Service Name *</Label>
+                  <Input
+                    id="custom-name"
+                    placeholder="e.g., My Clearinghouse"
+                    value={manualForm.name}
+                    onChange={(e) => handleManualFormChange("name", e.target.value)}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="custom-type">Service Type</Label>
+                  <Select value={manualForm.type} onValueChange={(v) => handleManualFormChange("type", v)}>
+                    <SelectTrigger id="custom-type" className="bg-background">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background border shadow-lg z-50">
+                      <SelectItem value="clearinghouse">Clearinghouse</SelectItem>
+                      <SelectItem value="mco">MCO Portal</SelectItem>
+                      <SelectItem value="ehr">EHR System</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2 sm:col-span-2">
+                  <Label htmlFor="custom-description">Description (Optional)</Label>
+                  <Input
+                    id="custom-description"
+                    placeholder="Brief description of this service"
+                    value={manualForm.description}
+                    onChange={(e) => handleManualFormChange("description", e.target.value)}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="custom-website">Portal Website (Optional)</Label>
+                  <Input
+                    id="custom-website"
+                    placeholder="https://..."
+                    value={manualForm.website}
+                    onChange={(e) => handleManualFormChange("website", e.target.value)}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="custom-endpoint">API Endpoint URL *</Label>
+                  <Input
+                    id="custom-endpoint"
+                    placeholder="https://api.example.com/v1"
+                    value={manualForm.apiEndpoint}
+                    onChange={(e) => handleManualFormChange("apiEndpoint", e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4 p-4 border rounded-lg bg-muted/20">
+                <div className="space-y-2">
+                  <Label>Authentication Type</Label>
+                  <Select value={manualForm.authType} onValueChange={(v) => handleManualFormChange("authType", v)}>
+                    <SelectTrigger className="bg-background">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background border shadow-lg z-50">
+                      <SelectItem value="api_key">API Key</SelectItem>
+                      <SelectItem value="basic">Basic Auth (Username/Password)</SelectItem>
+                      <SelectItem value="oauth">OAuth 2.0 (Client Credentials)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {manualForm.authType === "api_key" && (
+                  <div className="space-y-2">
+                    <Label htmlFor="custom-apikey">API Key *</Label>
+                    <Input
+                      id="custom-apikey"
+                      type="password"
+                      placeholder="Your API Key"
+                      value={manualForm.apiKey}
+                      onChange={(e) => handleManualFormChange("apiKey", e.target.value)}
+                    />
+                  </div>
+                )}
+
+                {manualForm.authType === "basic" && (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label htmlFor="custom-username">Username *</Label>
+                      <Input
+                        id="custom-username"
+                        placeholder="API Username"
+                        value={manualForm.username}
+                        onChange={(e) => handleManualFormChange("username", e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="custom-password">Password *</Label>
+                      <Input
+                        id="custom-password"
+                        type="password"
+                        placeholder="API Password"
+                        value={manualForm.password}
+                        onChange={(e) => handleManualFormChange("password", e.target.value)}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {manualForm.authType === "oauth" && (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label htmlFor="custom-clientid">Client ID *</Label>
+                      <Input
+                        id="custom-clientid"
+                        placeholder="OAuth Client ID"
+                        value={manualForm.clientId}
+                        onChange={(e) => handleManualFormChange("clientId", e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="custom-secret">Client Secret *</Label>
+                      <Input
+                        id="custom-secret"
+                        type="password"
+                        placeholder="OAuth Client Secret"
+                        value={manualForm.clientSecret}
+                        onChange={(e) => handleManualFormChange("clientSecret", e.target.value)}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg">
+                <Shield className="h-4 w-4 text-emerald-600" />
+                <span className="text-sm text-muted-foreground">
+                  Credentials are encrypted and stored securely
+                </span>
+              </div>
+
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setShowManualForm(false);
+                    setManualForm({
+                      name: "",
+                      type: "clearinghouse",
+                      description: "",
+                      website: "",
+                      apiEndpoint: "",
+                      authType: "api_key",
+                      apiKey: "",
+                      username: "",
+                      password: "",
+                      clientId: "",
+                      clientSecret: "",
+                    });
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={handleTestConnection}
+                  disabled={isTestingConnection || !manualForm.name || !manualForm.apiEndpoint}
+                >
+                  {isTestingConnection ? (
+                    <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="h-4 w-4 mr-2" />
+                  )}
+                  Test Connection
+                </Button>
+                <Button onClick={handleSaveManualConnection}>
+                  <Link2 className="h-4 w-4 mr-2" />
+                  Save & Connect
+                </Button>
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -348,7 +690,11 @@ export function BillingAPIConnect() {
           <CardContent className="space-y-3">
             {savedConnections.map(connection => {
               const apiConfig = getAPIConfig(connection.apiId);
-              if (!apiConfig) return null;
+              const isCustom = connection.apiId.startsWith("custom_");
+              const displayName = isCustom ? connection.customName : apiConfig?.name;
+              const displayType = isCustom ? connection.customType : apiConfig?.type;
+
+              if (!isCustom && !apiConfig) return null;
 
               return (
                 <Collapsible
@@ -362,9 +708,14 @@ export function BillingAPIConnect() {
                     <CollapsibleTrigger asChild>
                       <div className="flex items-center justify-between p-4 cursor-pointer hover:bg-muted/50">
                         <div className="flex items-center gap-3">
-                          <div className="h-2 w-2 rounded-full bg-green-500" />
+                          <div className="h-2 w-2 rounded-full bg-emerald-500" />
                           <div>
-                            <p className="font-medium">{apiConfig.name}</p>
+                            <div className="flex items-center gap-2">
+                              <p className="font-medium">{displayName}</p>
+                              {isCustom && (
+                                <Badge variant="outline" className="text-xs">Custom</Badge>
+                              )}
+                            </div>
                             <p className="text-xs text-muted-foreground">
                               Last synced: {connection.lastSync 
                                 ? new Date(connection.lastSync).toLocaleString() 
@@ -373,8 +724,8 @@ export function BillingAPIConnect() {
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Badge variant={apiConfig.type === "clearinghouse" ? "default" : "secondary"}>
-                            {apiConfig.type === "clearinghouse" ? "Clearinghouse" : "MCO"}
+                          <Badge variant={displayType === "clearinghouse" ? "default" : displayType === "ehr" ? "secondary" : "secondary"}>
+                            {displayType === "clearinghouse" ? "Clearinghouse" : displayType === "ehr" ? "EHR" : "MCO"}
                           </Badge>
                           {expandedConnection === connection.apiId ? (
                             <ChevronUp className="h-4 w-4" />
@@ -386,6 +737,9 @@ export function BillingAPIConnect() {
                     </CollapsibleTrigger>
                     <CollapsibleContent>
                       <div className="px-4 pb-4 space-y-4 border-t pt-4">
+                        {isCustom && connection.customDescription && (
+                          <p className="text-sm text-muted-foreground">{connection.customDescription}</p>
+                        )}
                         <div className="grid gap-4 sm:grid-cols-2">
                           <div className="flex items-center justify-between p-3 bg-muted/30 rounded-lg">
                             <div className="space-y-0.5">
@@ -413,7 +767,7 @@ export function BillingAPIConnect() {
                           </div>
                         </div>
 
-                        <div className="flex gap-2">
+                        <div className="flex gap-2 flex-wrap">
                           <Button variant="outline" size="sm">
                             <RefreshCw className="h-4 w-4 mr-2" />
                             Sync Now
@@ -422,6 +776,14 @@ export function BillingAPIConnect() {
                             <Send className="h-4 w-4 mr-2" />
                             Submit Pending
                           </Button>
+                          {isCustom && connection.customWebsite && (
+                            <Button variant="outline" size="sm" asChild>
+                              <a href={connection.customWebsite} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="h-4 w-4 mr-2" />
+                                Portal
+                              </a>
+                            </Button>
+                          )}
                           <Button
                             variant="ghost"
                             size="sm"
