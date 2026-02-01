@@ -112,6 +112,7 @@ export const navCategories: NavCategory[] = [
       { href: "/billing", label: "Billing", icon: DollarSign, iconColor: "text-emerald-400", tier: "professional" },
       { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional" },
       { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth" },
+      { href: "/industry-analytics", label: "Industry Analytics", icon: Stethoscope, iconColor: "text-indigo-400", tier: "growth" },
     ],
   },
   // 7. Sustaining & Growth
