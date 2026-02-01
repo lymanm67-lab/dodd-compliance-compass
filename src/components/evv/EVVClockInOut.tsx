@@ -234,6 +234,7 @@ export function EVVClockInOut() {
   };
 
   const serviceTypes = [
+    // DD Waiver Services
     "Homemaker/Personal Care",
     "Adult Day Services",
     "Residential Habilitation",
@@ -241,7 +242,15 @@ export function EVVClockInOut() {
     "Respite Care",
     "Supported Employment",
     "Remote Support",
-    "Community Integration"
+    "Community Integration",
+    // Home Health Services (MCO/HCBS)
+    "G0299 - Skilled Nursing (RN)",
+    "G0300 - Skilled Nursing (LPN)",
+    "T1019 - Personal Care Services",
+    "T1021 - Home Health Aide",
+    "97110 - Physical Therapy",
+    "97530 - Occupational Therapy",
+    "92507 - Speech Therapy"
   ];
 
   const selectedClientData = clients.find(c => c.id === selectedClient);
