@@ -535,82 +535,89 @@ Remember: an honest self-assessment is your first line of defense against compli
           {/* Quick Assessment */}
           <Card className={isCompleted && !isRetaking ? "border-green-500/30" : ""}>
             <CardHeader className="pb-3">
-              <div className="flex flex-col gap-3">
-                <div className="flex items-start justify-between gap-2">
-                  <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
-                    <ClipboardCheck className="w-4 h-4 sm:w-5 sm:h-5 text-primary shrink-0" />
-                    <span className="leading-tight">
-                      <span className="sm:hidden">Assessment</span>
-                      <span className="hidden sm:inline">Operations Readiness Assessment</span>
-                    </span>
-                  </CardTitle>
-                  {isCompleted && !isRetaking && savedResult && (
-                    <div className="flex items-center gap-1 sm:gap-2 flex-wrap shrink-0">
-                      <Badge className="bg-green-500 text-white gap-1 text-[10px] sm:text-xs">
-                        <CheckCircle2 className="w-3 h-3" />
-                        <span className="hidden sm:inline">Done:</span> {savedResult.score}%
-                      </Badge>
-                      <Badge variant="secondary" className="bg-amber-500/20 text-amber-600 border-amber-500/30 text-[10px] sm:text-xs">
-                        +250 pts
-                      </Badge>
-                    </div>
-                  )}
-                </div>
-                <div className="flex items-center gap-2 sm:gap-2 flex-wrap justify-start">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={speakAssessmentGuidance}
-                        className="gap-1 text-xs px-2 sm:px-3"
-                      >
-                        {isAssessmentTTSSpeaking ? (
-                          <>
-                            <VolumeX className="w-4 h-4" />
-                            <span className="hidden sm:inline">Stop</span>
-                          </>
-                        ) : (
-                          <>
-                            <Volume2 className="w-4 h-4" />
-                            <span className="hidden sm:inline">Instructions</span>
-                          </>
-                        )}
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>Listen to assessment instructions and how to use the report</TooltipContent>
-                  </Tooltip>
-                  {isCompleted && !isRetaking && (
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex flex-col gap-3 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                      <ClipboardCheck className="w-4 h-4 sm:w-5 sm:h-5 text-primary shrink-0" />
+                      <span className="leading-tight">
+                        <span className="sm:hidden">Assessment</span>
+                        <span className="hidden sm:inline">Operations Readiness Assessment</span>
+                      </span>
+                    </CardTitle>
+                    {isCompleted && !isRetaking && savedResult && (
+                      <div className="flex items-center gap-1 sm:gap-2 flex-wrap shrink-0">
+                        <Badge className="bg-green-500 text-white gap-1 text-[10px] sm:text-xs">
+                          <CheckCircle2 className="w-3 h-3" />
+                          <span className="hidden sm:inline">Done:</span> {savedResult.score}%
+                        </Badge>
+                        <Badge variant="secondary" className="bg-amber-500/20 text-amber-600 border-amber-500/30 text-[10px] sm:text-xs">
+                          +250 pts
+                        </Badge>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2 flex-wrap justify-start">
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Button
                           variant="outline"
                           size="sm"
-                          onClick={() => {
-                            setIsRetaking(true);
-                            setAssessmentAnswers({});
-                            setShowAssessment(true);
-                          }}
+                          onClick={speakAssessmentGuidance}
                           className="gap-1 text-xs px-2 sm:px-3"
                         >
-                          <RotateCcw className="w-4 h-4" />
-                          <span className="hidden sm:inline">Retake</span>
+                          {isAssessmentTTSSpeaking ? (
+                            <>
+                              <VolumeX className="w-4 h-4" />
+                              <span className="hidden sm:inline">Stop</span>
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 className="w-4 h-4" />
+                              <span className="hidden sm:inline">Instructions</span>
+                            </>
+                          )}
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent>Retake assessment</TooltipContent>
+                      <TooltipContent>Listen to assessment instructions and how to use the report</TooltipContent>
                     </Tooltip>
-                  )}
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setShowAssessment(!showAssessment)}
-                    className="gap-1 text-xs px-2 sm:px-3"
-                  >
-                    <span className="hidden sm:inline">{showAssessment ? "Hide" : isCompleted && !isRetaking ? "View Results" : "Take Assessment"}</span>
-                    <span className="sm:hidden">{showAssessment ? "Hide" : isCompleted && !isRetaking ? "View" : "Start"}</span>
-                    <ChevronDown className={cn("w-4 h-4 transition-transform", showAssessment && "rotate-180")} />
-                  </Button>
+                    {isCompleted && !isRetaking && (
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setIsRetaking(true);
+                              setAssessmentAnswers({});
+                              setShowAssessment(true);
+                            }}
+                            className="gap-1 text-xs px-2 sm:px-3"
+                          >
+                            <RotateCcw className="w-4 h-4" />
+                            <span className="hidden sm:inline">Retake</span>
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>Retake assessment</TooltipContent>
+                      </Tooltip>
+                    )}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowAssessment(!showAssessment)}
+                      className="gap-1 text-xs px-2 sm:px-3"
+                    >
+                      <span className="hidden sm:inline">{showAssessment ? "Hide" : isCompleted && !isRetaking ? "View Results" : "Take Assessment"}</span>
+                      <span className="sm:hidden">{showAssessment ? "Hide" : isCompleted && !isRetaking ? "View" : "Start"}</span>
+                    </Button>
+                  </div>
                 </div>
+                <button
+                  onClick={() => setShowAssessment(!showAssessment)}
+                  className="shrink-0 p-2 hover:bg-muted/50 rounded-lg transition-colors"
+                >
+                  <ChevronDown className={cn("w-5 h-5 md:w-6 md:h-6 text-muted-foreground transition-transform", showAssessment && "rotate-180")} />
+                </button>
               </div>
               <p className="text-xs sm:text-sm text-muted-foreground mt-2">
                 {isCompleted && !isRetaking 
