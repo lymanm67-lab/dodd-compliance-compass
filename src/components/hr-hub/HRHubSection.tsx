@@ -171,17 +171,17 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
 
       {/* Record Retention Requirements - Dedicated Card */}
       {HR_QUICK_REFERENCE.filter(g => g.title === "Record Retention Requirements").map((guide, idx) => (
-        <Card key={idx} className="bg-gradient-to-r from-teal-500/5 to-cyan-500/5 border-teal-500/20">
+        <Card key={idx} className="bg-gradient-to-r from-amber-500/5 to-orange-500/5 border-amber-500/20">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm flex items-center gap-2">
-              <FolderArchive className="w-4 h-4 text-teal-600" />
+              <FolderArchive className="w-4 h-4 text-amber-600" />
               {guide.title}
               {guide.references && guide.references.length > 0 && (
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button variant="ghost" size="sm" className="h-6 w-6 p-0 ml-1">
-                        <Info className="w-3.5 h-3.5 text-teal-600" />
+                        <Info className="w-3.5 h-3.5 text-amber-600" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="right" className="max-w-xs bg-popover border">
@@ -193,7 +193,7 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
                             href={ref.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-teal-600 transition-colors"
+                            className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-amber-600 transition-colors"
                           >
                             <ExternalLink className="w-3 h-3 shrink-0" />
                             <span>{ref.label}</span>
@@ -214,7 +214,7 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
                 
                 return (
                   <li key={itemIdx} className="text-sm text-foreground flex items-start gap-2">
-                    <span className="text-teal-600 font-bold shrink-0 min-w-[20px]">{itemIdx + 1}.</span>
+                    <span className="text-amber-600 font-bold shrink-0 min-w-[20px]">{itemIdx + 1}.</span>
                     <span className="font-medium">{text}</span>
                   </li>
                 );
