@@ -332,10 +332,10 @@ export function CycleScenariosPanel({ cycleId, data }: CycleScenariosProps) {
                           <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
                           <div className="flex-1">
                             <p className="font-medium text-sm">{pitfall.title}</p>
-                            <p className="text-xs text-muted-foreground mt-1">{pitfall.description}</p>
+                            <p className="text-xs text-foreground mt-1">{pitfall.description}</p>
                             <p className="text-xs mt-1.5 flex items-start gap-1">
                               <span className="text-emerald-600 font-medium shrink-0">Prevention:</span>
-                              <span className="text-muted-foreground">{pitfall.prevention}</span>
+                              <span className="text-foreground">{pitfall.prevention}</span>
                             </p>
                           </div>
                         </div>

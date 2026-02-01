@@ -1440,13 +1440,13 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                                         <div className="ml-6 space-y-2">
                                           <div className="flex items-start gap-2">
                                             <AlertTriangle className="h-3 w-3 text-amber-500 shrink-0 mt-0.5" />
-                                            <span className="text-xs text-muted-foreground">
+                                            <span className="text-xs text-foreground">
                                               <strong>Consequence:</strong> {pitfall.consequence}
                                             </span>
                                           </div>
                                           <div className="flex items-start gap-2">
                                             <CheckCircle2 className="h-3 w-3 text-emerald-500 shrink-0 mt-0.5" />
-                                            <span className="text-xs text-muted-foreground">
+                                            <span className="text-xs text-foreground">
                                               <strong>Solution:</strong> {pitfall.solution}
                                             </span>
                                           </div>
