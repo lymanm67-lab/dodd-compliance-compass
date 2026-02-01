@@ -98,14 +98,14 @@ export default function DODDResourcesPage() {
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 max-w-md">
-            <TabsTrigger value="updates" className="gap-2">
-              <Bell className="h-4 w-4" />
-              Rule Updates
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full max-w-md sm:grid sm:grid-cols-2">
+            <TabsTrigger value="updates" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[90px] gap-1">
+              <Bell className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Updates
             </TabsTrigger>
-            <TabsTrigger value="forms" className="gap-2">
-              <FileCheck className="h-4 w-4" />
-              Forms & Checklists
+            <TabsTrigger value="forms" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[90px] gap-1">
+              <FileCheck className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Forms
             </TabsTrigger>
           </TabsList>
 

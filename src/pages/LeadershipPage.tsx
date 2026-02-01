@@ -137,13 +137,13 @@ export default function LeadershipPage() {
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 max-w-md">
-            <TabsTrigger value="mindset" className="gap-2">
-              <Brain className="h-4 w-4" />
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full max-w-md sm:grid sm:grid-cols-2">
+            <TabsTrigger value="mindset" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[90px] gap-1">
+              <Brain className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Mindset
             </TabsTrigger>
-            <TabsTrigger value="selfcare" className="gap-2">
-              <Heart className="h-4 w-4" />
+            <TabsTrigger value="selfcare" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[90px] gap-1">
+              <Heart className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Self-Care
             </TabsTrigger>
           </TabsList>

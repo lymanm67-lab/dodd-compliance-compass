@@ -416,9 +416,9 @@ export default function ScaleEffectBlueprintPage() {
         <section className="py-16">
           <div className="container mx-auto px-4">
             <Tabs value={selectedDomain} onValueChange={setSelectedDomain} className="w-full">
-              <TabsList className="grid grid-cols-5 mb-8 w-full max-w-2xl mx-auto">
+              <TabsList className="flex flex-wrap h-auto gap-1 w-full max-w-2xl mx-auto mb-8 sm:grid sm:grid-cols-5">
                 {domains.map(domain => (
-                  <TabsTrigger key={domain.id} value={domain.id} className="text-xs md:text-sm">
+                  <TabsTrigger key={domain.id} value={domain.id} className="text-[10px] sm:text-xs md:text-sm px-2 py-1.5 flex-1 min-w-[55px]">
                     {domain.scaleKey}
                   </TabsTrigger>
                 ))}

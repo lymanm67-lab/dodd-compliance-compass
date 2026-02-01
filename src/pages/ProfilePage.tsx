@@ -128,21 +128,21 @@ export default function ProfilePage() {
           </div>
 
           <Tabs defaultValue="profile" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
-              <TabsTrigger value="profile" className="gap-2">
-                <User className="h-4 w-4" />
+            <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-4 lg:w-auto lg:inline-grid">
+              <TabsTrigger value="profile" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+                <User className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Profile</span>
               </TabsTrigger>
-              <TabsTrigger value="notifications" className="gap-2">
-                <Bell className="h-4 w-4" />
-                <span className="hidden sm:inline">Notifications</span>
+              <TabsTrigger value="notifications" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+                <Bell className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Notifs</span>
               </TabsTrigger>
-              <TabsTrigger value="preferences" className="gap-2">
-                <Palette className="h-4 w-4" />
-                <span className="hidden sm:inline">Preferences</span>
+              <TabsTrigger value="preferences" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+                <Palette className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Prefs</span>
               </TabsTrigger>
-              <TabsTrigger value="security" className="gap-2">
-                <Shield className="h-4 w-4" />
+              <TabsTrigger value="security" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+                <Shield className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Security</span>
               </TabsTrigger>
             </TabsList>

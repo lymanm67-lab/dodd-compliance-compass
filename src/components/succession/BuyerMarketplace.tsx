@@ -144,9 +144,9 @@ export function BuyerMarketplace() {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="buyers" className="space-y-4">
-          <TabsList className="grid grid-cols-2 w-full">
-            <TabsTrigger value="buyers">Active Buyers</TabsTrigger>
-            <TabsTrigger value="brokers">M&A Brokers</TabsTrigger>
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-2">
+            <TabsTrigger value="buyers" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[80px]">Buyers</TabsTrigger>
+            <TabsTrigger value="brokers" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[80px]">M&A Brokers</TabsTrigger>
           </TabsList>
 
           <TabsContent value="buyers" className="space-y-4">

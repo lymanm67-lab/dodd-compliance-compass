@@ -489,11 +489,11 @@ export default function SuccessionPlanningPage() {
         {/* Main Content */}
         <div className="container max-w-6xl mx-auto px-4 py-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-6 max-w-3xl">
+            <TabsList className="flex flex-wrap h-auto gap-1 w-full max-w-3xl sm:grid sm:grid-cols-6">
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <TabsTrigger value="assessment" className="gap-2">
-                    <ClipboardCheck className="w-4 h-4" />
+                  <TabsTrigger value="assessment" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
+                    <ClipboardCheck className="w-3 h-3 sm:w-4 sm:h-4" />
                     <span className="hidden sm:inline">Assessment</span>
                   </TabsTrigger>
                 </TooltipTrigger>
@@ -501,8 +501,8 @@ export default function SuccessionPlanningPage() {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <TabsTrigger value="scenarios" className="gap-2">
-                    <GraduationCap className="w-4 h-4" />
+                  <TabsTrigger value="scenarios" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
+                    <GraduationCap className="w-3 h-3 sm:w-4 sm:h-4" />
                     <span className="hidden sm:inline">Scenarios</span>
                   </TabsTrigger>
                 </TooltipTrigger>
@@ -510,8 +510,8 @@ export default function SuccessionPlanningPage() {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <TabsTrigger value="succession" className="gap-2">
-                    <UserCheck className="w-4 h-4" />
+                  <TabsTrigger value="succession" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
+                    <UserCheck className="w-3 h-3 sm:w-4 sm:h-4" />
                     <span className="hidden sm:inline">Succession</span>
                   </TabsTrigger>
                 </TooltipTrigger>
@@ -519,8 +519,8 @@ export default function SuccessionPlanningPage() {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <TabsTrigger value="selling" className="gap-2">
-                    <DollarSign className="w-4 h-4" />
+                  <TabsTrigger value="selling" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
+                    <DollarSign className="w-3 h-3 sm:w-4 sm:h-4" />
                     <span className="hidden sm:inline">Selling</span>
                   </TabsTrigger>
                 </TooltipTrigger>
@@ -528,8 +528,8 @@ export default function SuccessionPlanningPage() {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <TabsTrigger value="closing" className="gap-2">
-                    <Building2 className="w-4 h-4" />
+                  <TabsTrigger value="closing" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
+                    <Building2 className="w-3 h-3 sm:w-4 sm:h-4" />
                     <span className="hidden sm:inline">Closing</span>
                   </TabsTrigger>
                 </TooltipTrigger>
@@ -537,8 +537,8 @@ export default function SuccessionPlanningPage() {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <TabsTrigger value="forms" className="gap-2">
-                    <FileText className="w-4 h-4" />
+                  <TabsTrigger value="forms" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
+                    <FileText className="w-3 h-3 sm:w-4 sm:h-4" />
                     <span className="hidden sm:inline">Forms</span>
                   </TabsTrigger>
                 </TooltipTrigger>

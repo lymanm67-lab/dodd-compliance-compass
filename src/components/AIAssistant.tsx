@@ -313,16 +313,16 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
       </CardHeader>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col overflow-hidden">
-        <TabsList className="grid w-full grid-cols-3 rounded-none border-b flex-shrink-0">
-          <TabsTrigger value="chat" className="gap-1 text-xs">
+        <TabsList className="flex flex-wrap h-auto gap-1 w-full rounded-none border-b flex-shrink-0 sm:grid sm:grid-cols-3">
+          <TabsTrigger value="chat" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
             <MessageCircle className="h-3 w-3" />
             Chat
           </TabsTrigger>
-          <TabsTrigger value="recommendations" className="gap-1 text-xs">
+          <TabsTrigger value="recommendations" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
             <Lightbulb className="h-3 w-3" />
             Insights
           </TabsTrigger>
-          <TabsTrigger value="report" className="gap-1 text-xs">
+          <TabsTrigger value="report" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
             <FileText className="h-3 w-3" />
             Report
           </TabsTrigger>

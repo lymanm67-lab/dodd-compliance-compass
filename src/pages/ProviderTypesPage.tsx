@@ -737,13 +737,13 @@ export default function ProviderTypesPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-12">
-          <TabsList className="grid w-full grid-cols-6 max-w-4xl mx-auto">
-            <TabsTrigger value="provider-types">Provider Types</TabsTrigger>
-            <TabsTrigger value="youth-housing">Youth Housing</TabsTrigger>
-            <TabsTrigger value="funding-details">Funding Details</TabsTrigger>
-            <TabsTrigger value="funding">MCO Sources</TabsTrigger>
-            <TabsTrigger value="mco-tracker">MCO Tracker</TabsTrigger>
-            <TabsTrigger value="comparison">Comparison</TabsTrigger>
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full max-w-4xl mx-auto sm:grid sm:grid-cols-6">
+            <TabsTrigger value="provider-types" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Types</TabsTrigger>
+            <TabsTrigger value="youth-housing" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Youth</TabsTrigger>
+            <TabsTrigger value="funding-details" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Details</TabsTrigger>
+            <TabsTrigger value="funding" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">MCO</TabsTrigger>
+            <TabsTrigger value="mco-tracker" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Tracker</TabsTrigger>
+            <TabsTrigger value="comparison" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Compare</TabsTrigger>
           </TabsList>
 
           {/* Youth Housing Tab */}

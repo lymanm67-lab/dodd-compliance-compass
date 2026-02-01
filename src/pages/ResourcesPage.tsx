@@ -426,30 +426,30 @@ export default function ResourcesPage() {
 
           {/* Main Content Tabs */}
           <Tabs defaultValue="county-boards" className="mb-10">
-            <TabsList className="grid w-full grid-cols-6 bg-muted/50 p-1">
-              <TabsTrigger value="county-boards" className="gap-2 data-[state=active]:bg-blue-500/20 data-[state=active]:text-blue-400">
-                <Building2 className="h-4 w-4" />
-                <span className="hidden sm:inline">County Boards</span>
+            <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-6 bg-muted/50 p-1">
+              <TabsTrigger value="county-boards" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-blue-500/20 data-[state=active]:text-blue-400">
+                <Building2 className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Boards</span>
               </TabsTrigger>
-              <TabsTrigger value="parents" className="gap-2 data-[state=active]:bg-rose-500/20 data-[state=active]:text-rose-400">
-                <HandHeart className="h-4 w-4" />
+              <TabsTrigger value="parents" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-rose-500/20 data-[state=active]:text-rose-400">
+                <HandHeart className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Parents</span>
               </TabsTrigger>
-              <TabsTrigger value="programs" className="gap-2 data-[state=active]:bg-emerald-500/20 data-[state=active]:text-emerald-400">
-                <BarChart3 className="h-4 w-4" />
+              <TabsTrigger value="programs" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-emerald-500/20 data-[state=active]:text-emerald-400">
+                <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Programs</span>
               </TabsTrigger>
-              <TabsTrigger value="rules" className="gap-2 data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-400">
-                <Scale className="h-4 w-4" />
-                <span className="hidden sm:inline">OAC Rules</span>
+              <TabsTrigger value="rules" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-400">
+                <Scale className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Rules</span>
               </TabsTrigger>
-              <TabsTrigger value="training" className="gap-2 data-[state=active]:bg-purple-500/20 data-[state=active]:text-purple-400">
-                <GraduationCap className="h-4 w-4" />
+              <TabsTrigger value="training" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-purple-500/20 data-[state=active]:text-purple-400">
+                <GraduationCap className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Training</span>
               </TabsTrigger>
-              <TabsTrigger value="checklists" className="gap-2 data-[state=active]:bg-cyan-500/20 data-[state=active]:text-cyan-400">
-                <ClipboardList className="h-4 w-4" />
-                <span className="hidden sm:inline">Checklists</span>
+              <TabsTrigger value="checklists" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-cyan-500/20 data-[state=active]:text-cyan-400">
+                <ClipboardList className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Lists</span>
               </TabsTrigger>
             </TabsList>
 

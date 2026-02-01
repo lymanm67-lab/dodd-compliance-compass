@@ -120,10 +120,10 @@ export function StaffRetentionDashboard() {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="metrics" className="space-y-4">
-          <TabsList className="grid grid-cols-3 w-full">
-            <TabsTrigger value="metrics">Metrics</TabsTrigger>
-            <TabsTrigger value="cost">Cost Calculator</TabsTrigger>
-            <TabsTrigger value="strategies">Strategies</TabsTrigger>
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-3">
+            <TabsTrigger value="metrics" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Metrics</TabsTrigger>
+            <TabsTrigger value="cost" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Cost Calc</TabsTrigger>
+            <TabsTrigger value="strategies" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Strategies</TabsTrigger>
           </TabsList>
 
           <TabsContent value="metrics" className="space-y-4">

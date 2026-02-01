@@ -38,22 +38,22 @@ export default function BillingPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
-            <TabsTrigger value="dashboard" className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4" />
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-4 lg:w-auto lg:inline-grid">
+            <TabsTrigger value="dashboard" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
+              <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Dashboard
             </TabsTrigger>
-            <TabsTrigger value="claims" className="flex items-center gap-2">
-              <FileText className="h-4 w-4" />
+            <TabsTrigger value="claims" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
+              <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Claims
             </TabsTrigger>
-            <TabsTrigger value="mco" className="flex items-center gap-2">
-              <Building2 className="h-4 w-4" />
-              MCO Contracts
+            <TabsTrigger value="mco" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
+              <Building2 className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              MCO
             </TabsTrigger>
-            <TabsTrigger value="remittances" className="flex items-center gap-2">
-              <CreditCard className="h-4 w-4" />
-              Remittances
+            <TabsTrigger value="remittances" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px] gap-1">
+              <CreditCard className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Remit
             </TabsTrigger>
           </TabsList>
 
