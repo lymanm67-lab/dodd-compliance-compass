@@ -39,6 +39,7 @@ export function ValuationCalculator() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [multiplierExplanationOpen, setMultiplierExplanationOpen] = useState(false);
   const [ebitdaExplanationOpen, setEbitdaExplanationOpen] = useState(false);
+  const [maExplanationOpen, setMaExplanationOpen] = useState(false);
   const [benchmarksOpen, setBenchmarksOpen] = useState(false);
 
   const ebitda = inputs.annualRevenue * (inputs.ebitdaMargin / 100);
@@ -273,6 +274,86 @@ export function ValuationCalculator() {
           </div>
         </Collapsible>
 
+        {/* What is M&A? - Educational Collapsible */}
+        <Collapsible open={maExplanationOpen} onOpenChange={setMaExplanationOpen}>
+          <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg overflow-hidden">
+            <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-amber-500/20 transition-colors">
+              <div className="flex items-center gap-2">
+                <Building className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                <h4 className="font-semibold text-foreground">What is M&A? (Mergers & Acquisitions)</h4>
+              </div>
+              <ChevronDown className={cn(
+                "w-5 h-5 text-muted-foreground transition-transform duration-200",
+                maExplanationOpen && "rotate-180"
+              )} />
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <AnimatePresence>
+                {maExplanationOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="px-4 pb-4 space-y-4"
+                  >
+                    <div className="bg-background/50 rounded-md p-4">
+                      <p className="text-sm text-muted-foreground mb-3">
+                        <strong className="text-foreground">M&A</strong> stands for <em>Mergers & Acquisitions</em>—the 
+                        process of buying, selling, or combining businesses.
+                      </p>
+                      
+                      <div className="bg-muted/50 p-3 rounded-md mb-3">
+                        <p className="text-sm font-medium text-primary">
+                          💡 In plain terms: M&A = "How businesses change hands"
+                        </p>
+                      </div>
+
+                      <h5 className="font-medium text-sm mb-2">Two Parts to M&A:</h5>
+                      <div className="space-y-2 mb-3">
+                        <div className="bg-muted/30 p-2 rounded-md">
+                          <p className="text-sm">
+                            <strong className="text-foreground">Merger:</strong> Two companies combine to form one 
+                            (like two agencies joining forces)
+                          </p>
+                        </div>
+                        <div className="bg-muted/30 p-2 rounded-md">
+                          <p className="text-sm">
+                            <strong className="text-foreground">Acquisition:</strong> One company buys another 
+                            (like a larger provider purchasing your agency)
+                          </p>
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-muted-foreground">
+                        When you hear "M&A data" or "M&A market," it refers to information about business sales—what 
+                        similar agencies sold for, how deals were structured, and what buyers paid.
+                      </p>
+                    </div>
+
+                    <div className="bg-background/50 rounded-md p-4">
+                      <h5 className="font-medium text-sm mb-2">Why M&A Matters for Your Exit:</h5>
+                      <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+                        <li><strong>Comparable Sales:</strong> M&A data shows what similar DD agencies sold for</li>
+                        <li><strong>Valuation Benchmarks:</strong> Industry multipliers come from M&A transactions</li>
+                        <li><strong>Buyer Types:</strong> M&A can involve private buyers, larger providers, or investment groups</li>
+                        <li><strong>Deal Structure:</strong> M&A professionals help negotiate payment terms, transitions, and protections</li>
+                      </ul>
+                    </div>
+
+                    <div className="bg-amber-500/10 border border-amber-500/30 rounded-md p-3">
+                      <p className="text-sm text-muted-foreground">
+                        <strong className="text-amber-700 dark:text-amber-400">DD Agency Context:</strong> Most DD agency 
+                        "exits" are <strong>acquisitions</strong>—a larger provider or investor buys your agency. Mergers 
+                        (combining with another agency as equals) are less common but can be a good option for similar-sized providers.
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </CollapsibleContent>
+          </div>
+        </Collapsible>
+
         {/* Real Estate Toggle */}
         <div className="space-y-3 p-4 bg-muted/30 rounded-lg">
           <div className="flex items-center gap-3">
@@ -450,7 +531,8 @@ export function ValuationCalculator() {
                     <div className="bg-background/50 rounded-md p-4">
                       <h5 className="font-medium text-sm mb-2 text-foreground">Where Do These Ranges Come From?</h5>
                       <p className="text-sm text-muted-foreground mb-3">
-                        These ranges are based on <strong>small healthcare/social service business M&A data</strong>:
+                        These ranges are based on <strong>M&A (Mergers & Acquisitions) data</strong> from small 
+                        healthcare and social service business sales:
                       </p>
                       <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside mb-3">
                         <li>Generic small businesses typically trade at <strong>1.5x-3x</strong> EBITDA</li>
