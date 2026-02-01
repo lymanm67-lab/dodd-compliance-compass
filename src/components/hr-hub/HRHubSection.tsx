@@ -13,7 +13,8 @@ import {
   Lock,
   Sparkles,
   FolderArchive,
-  ExternalLink
+  ExternalLink,
+  Info
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { HRTopicCard } from "./HRTopicCard";
 import { HR_HUB_TOPICS, HR_DEMO_SCENARIOS, HR_QUICK_REFERENCE } from "@/data/hrHubData";
 import { cn } from "@/lib/utils";
@@ -174,16 +176,44 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
             <CardTitle className="text-sm flex items-center gap-2">
               <FolderArchive className="w-4 h-4 text-amber-600" />
               {guide.title}
+              {guide.references && guide.references.length > 0 && (
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button variant="ghost" size="icon" className="h-5 w-5 ml-1">
+                        <Info className="w-3.5 h-3.5 text-amber-600" />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="w-72 p-3 bg-popover border border-border shadow-lg z-50">
+                      <p className="text-xs font-semibold mb-2">References</p>
+                      <div className="space-y-1.5">
+                        {guide.references.map((ref, refIdx) => (
+                          <a
+                            key={refIdx}
+                            href={ref.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-amber-600 transition-colors"
+                          >
+                            <ExternalLink className="w-3 h-3 shrink-0" />
+                            <span>{ref.label}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              )}
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0 space-y-3">
-            <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+            <ol className="space-y-1.5">
               {guide.items.map((item, itemIdx) => {
                 const isObject = typeof item === 'object';
                 const text = isObject ? item.text : item;
                 
                 return (
-                  <li key={itemIdx} className="text-xs text-muted-foreground flex items-start gap-2">
+                  <li key={itemIdx} className="text-sm text-muted-foreground flex items-start gap-2">
                     <span className="text-amber-600 font-semibold shrink-0">{itemIdx + 1}.</span>
                     <span>{text}</span>
                   </li>
@@ -192,28 +222,6 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
             </ol>
             {guide.note && (
               <p className="text-[10px] text-muted-foreground/80 italic border-t border-border/50 pt-2">{guide.note}</p>
-            )}
-            {guide.references && guide.references.length > 0 && (
-              <Collapsible>
-                <CollapsibleTrigger className="flex items-center gap-1.5 text-xs text-amber-600 hover:text-amber-700 transition-colors group">
-                  <ChevronRight className="w-3.5 h-3.5 transition-transform group-data-[state=open]:rotate-90" />
-                  <span className="font-medium">References ({guide.references.length})</span>
-                </CollapsibleTrigger>
-                <CollapsibleContent className="pt-2 pl-5 space-y-1.5 animate-accordion-down">
-                  {guide.references.map((ref, refIdx) => (
-                    <a
-                      key={refIdx}
-                      href={ref.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-amber-600 transition-colors"
-                    >
-                      <ExternalLink className="w-3 h-3 shrink-0" />
-                      <span>{ref.label}</span>
-                    </a>
-                  ))}
-                </CollapsibleContent>
-              </Collapsible>
             )}
           </CardContent>
         </Card>
