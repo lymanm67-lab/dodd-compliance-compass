@@ -71,59 +71,195 @@ const CATEGORY_INFO = {
   }
 };
 
-// Demo data for populated form examples
+// Demo data for populated form examples - ALL 17 FORMS
 const DEMO_FORM_DATA: Record<string, Record<string, string>> = {
-  "written-warning": {
-    "[Agency Name]": "Sunrise Care Services LLC",
-    "[Employee Name]": "Marcus Johnson",
-    "[Employee Title]": "Direct Support Professional",
-    "[Department]": "Residential Services",
-    "[Supervisor Name]": "Sarah Williams",
-    "[Date]": "January 15, 2026",
-    "[Previous verbal warning date, if applicable]": "December 20, 2025",
-    "[Detailed description of the issue or incident]": "Employee arrived 45 minutes late for scheduled shift on January 12, 2026, without prior notification. This resulted in inadequate coverage for morning medication administration.",
-    "[Reference specific company policies violated]": "Attendance Policy Section 4.2 - Employees must notify supervisor at least 2 hours before shift if they will be late or absent.",
-    "[Describe impact on team, clients, or operations]": "Morning medications were delayed by 30 minutes for 3 individuals. Co-worker had to extend their shift, incurring overtime.",
-    "[Specific actions employee must take]": "1. Arrive on time for all scheduled shifts. 2. Call supervisor immediately if any delay is anticipated. 3. Set multiple alarms as backup.",
-    "[Measurable goals]": "Zero unexcused tardiness for the next 90 days. 100% compliance with notification requirements.",
-    "[Date by which improvement must be shown]": "April 15, 2026",
-    "[Describe potential disciplinary action if no improvement]": "Further attendance violations may result in a Final Written Warning or termination of employment."
+  // ===== HIRING & ONBOARDING FORMS =====
+  "form-job-application": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Full Legal Name: _________________________________________________": "Full Legal Name: Johnson____________Marcus____________Anthony___________",
+    "Address: ________________________________________________________": "Address: 1425 Maple Grove Drive___Columbus_____OH____43215",
+    "Phone: (Primary) ___________________ (Alternate) _________________": "Phone: (Primary) (614) 555-0198___ (Alternate) (614) 555-0199",
+    "Email Address: __________________________________________________": "Email Address: marcus.johnson@email.com_________________________",
+    "Position(s) Applied For: ________________________________________": "Position(s) Applied For: Direct Support Professional____________",
+    "Date Available to Start: ________________________________________": "Date Available to Start: February 15, 2026_______________________",
+    "Desired Pay Rate: $____________": "Desired Pay Rate: $18.50_______",
+    "□ Full-time  □ Part-time  □ Either": "☑ Full-time  □ Part-time  □ Either"
   },
-  "pip-template": {
-    "[Agency Name]": "Sunrise Care Services LLC",
-    "[Employee Name]": "Jennifer Adams",
-    "[Employee Title]": "Program Coordinator",
-    "[Department]": "Day Services",
-    "[Supervisor Name]": "Michael Torres",
-    "[Date]": "January 20, 2026",
-    "[Specific performance areas]": "Documentation accuracy and timeliness; Communication with families; Meeting attendance",
-    "[Current performance level]": "Documentation submitted late 60% of the time. Three family complaints regarding lack of communication. Missed 4 of last 10 team meetings.",
-    "[Expected performance level]": "All documentation submitted within 24 hours. Weekly family updates minimum. 100% meeting attendance unless pre-approved absence.",
-    "[Root causes identified]": "Time management challenges; Unclear prioritization; Inadequate calendar management system",
-    "[Resources/support to be provided]": "Time management training on February 1. Weekly 1:1 meetings with supervisor. Access to scheduling software.",
-    "[Week 1-2 goals]": "Create daily task list. Set up documentation reminders. Establish family contact schedule.",
-    "[Week 3-4 goals]": "Achieve 80% on-time documentation. Complete all scheduled family contacts. Attend all meetings.",
-    "[Week 5-6 goals]": "Achieve 95% on-time documentation. Receive zero family complaints. Proactively communicate barriers.",
-    "[End of PIP goals]": "Sustain 100% compliance with documentation deadlines. Demonstrate consistent family communication. Full meeting attendance.",
-    "[Review dates]": "February 3, February 17, March 3, March 17, 2026",
-    "[Duration]": "60 days",
-    "[End date]": "March 20, 2026"
+  "form-interview-scorecard": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Candidate Name: _________________________________________________": "Candidate Name: Marcus Anthony Johnson____________________________",
+    "Position: _______________________________________________________": "Position: Direct Support Professional____________________________",
+    "Interviewer(s): _________________________________________________": "Interviewer(s): Sarah Williams, HR Director_______________________",
+    "Date: _________________ Time: ____________ Location: ____________": "Date: January 28, 2026 Time: 2:00 PM Location: Main Office",
+    "COMPASSION & EMPATHY                                        [ ]/5": "COMPASSION & EMPATHY                                        [4]/5",
+    "COMMUNICATION SKILLS                                        [ ]/5": "COMMUNICATION SKILLS                                        [4]/5",
+    "RELIABILITY & COMMITMENT                                    [ ]/5": "RELIABILITY & COMMITMENT                                    [5]/5",
+    "PROBLEM-SOLVING                                             [ ]/5": "PROBLEM-SOLVING                                             [4]/5",
+    "CULTURAL COMPETENCE                                         [ ]/5": "CULTURAL COMPETENCE                                         [4]/5",
+    "PROFESSIONALISM                                             [ ]/5": "PROFESSIONALISM                                             [5]/5",
+    "TEAMWORK                                                    [ ]/5": "TEAMWORK                                                    [4]/5",
+    "TOTAL SCORE: [ ]/35": "TOTAL SCORE: [30]/35"
   },
-  "pre-disciplinary-notice": {
+  "form-new-hire-checklist": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Employee Name: _________________________________________________": "Employee Name: Marcus Anthony Johnson____________________________",
+    "Position: ____________________ Department: ______________________": "Position: DSP_________________ Department: Residential Services__",
+    "Start Date: ___________________ Supervisor: _____________________": "Start Date: February 15, 2026____ Supervisor: Sarah Williams_____",
+    "HR Representative: _____________________________________________": "HR Representative: Amanda Foster_________________________________",
+    "□ Conditional offer letter signed                    Date: ________": "☑ Conditional offer letter signed                    Date: Feb 1, 2026",
+    "□ BCI fingerprint submission completed              Date: ________": "☑ BCI fingerprint submission completed              Date: Feb 3, 2026",
+    "□ FBI fingerprint submission completed              Date: ________": "☑ FBI fingerprint submission completed              Date: Feb 3, 2026",
+    "□ Background check results received - CLEARED       Date: ________": "☑ Background check results received - CLEARED       Date: Feb 10, 2026"
+  },
+  "form-reference-check": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Candidate Name: ________________________________________________": "Candidate Name: Marcus Anthony Johnson____________________________",
+    "Position Applied For: __________________________________________": "Position Applied For: Direct Support Professional________________",
+    "Reference Check Conducted By: __________________________________": "Reference Check Conducted By: Amanda Foster, HR Coordinator______",
+    "Date: _________________ Time: ____________": "Date: February 5, 2026 Time: 10:30 AM",
+    "Reference Name: ________________________________________________": "Reference Name: Patricia Henderson________________________________",
+    "Title/Position: ________________________________________________": "Title/Position: Program Director__________________________________",
+    "Organization: _________________________________________________": "Organization: Community Care Services____________________________",
+    "Relationship to Candidate: ____________________________________": "Relationship to Candidate: Former Direct Supervisor______________",
+    "How long have you known the candidate? _________________________": "How long have you known the candidate? 3 years___________________"
+  },
+  
+  // ===== PERFORMANCE MANAGEMENT FORMS =====
+  "form-dsp-performance-review": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Employee Name: _________________________________________________": "Employee Name: Jennifer Adams_____________________________________",
+    "Job Title: _____________________________________________________": "Job Title: Direct Support Professional___________________________",
+    "Department/Program: ____________________________________________": "Department/Program: Day Services__________________________________",
+    "Supervisor: ____________________________________________________": "Supervisor: Michael Torres________________________________________",
+    "Review Period: ____________ to ____________": "Review Period: Jan 1, 2025____ to Dec 31, 2025____",
+    "Date of Review: ________________________________________________": "Date of Review: January 20, 2026__________________________________",
+    "PERSON-CENTERED SUPPORT                                    [ ]/5": "PERSON-CENTERED SUPPORT                                    [4]/5",
+    "COMMUNICATION                                              [ ]/5": "COMMUNICATION                                              [4]/5",
+    "DOCUMENTATION                                              [ ]/5": "DOCUMENTATION                                              [3]/5",
+    "RELIABILITY                                                [ ]/5": "RELIABILITY                                                [5]/5",
+    "TOTAL SCORE: [ ]/65": "TOTAL SCORE: [52]/65"
+  },
+  "form-pip": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
     "[Agency Name]": "Sunrise Care Services LLC",
-    "[Employee Name]": "David Chen",
-    "[Employee Title]": "Residential Aide",
-    "[Department]": "Group Home A",
-    "[Date]": "January 18, 2026",
-    "[Meeting Date]": "January 22, 2026",
-    "[Meeting Time]": "2:00 PM",
-    "[Meeting Location]": "Administrative Office - Conference Room B",
-    "[Brief description of allegation]": "Alleged failure to complete required safety checks and falsification of documentation on January 15, 2026.",
-    "[Relevant policies]": "Safety Protocol Policy 3.1; Documentation Integrity Policy 5.4",
-    "[Union Representative Name/Contact, if applicable]": "N/A - Non-union position",
-    "[HR Contact Name]": "Amanda Foster",
-    "[HR Phone]": "(614) 555-0147",
-    "[HR Email]": "hr@sunrisecare.com"
+    "Employee Name: _________________________________________________": "Employee Name: Jennifer Adams_____________________________________",
+    "Job Title: _____________________________________________________": "Job Title: Program Coordinator____________________________________",
+    "Department/Program: ____________________________________________": "Department/Program: Day Services__________________________________",
+    "Supervisor: ____________________________________________________": "Supervisor: Michael Torres________________________________________",
+    "Date PIP Issued: _______________________________________________": "Date PIP Issued: January 20, 2026_________________________________",
+    "PIP Duration: _____________ weeks (typically 30, 60, or 90 days)": "PIP Duration: 60___________ weeks (typically 30, 60, or 90 days)",
+    "PIP End Date: __________________________________________________": "PIP End Date: March 20, 2026______________________________________"
+  },
+  "form-written-warning": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "[Agency Name]": "Sunrise Care Services LLC",
+    "Employee Name: _________________________________________________": "Employee Name: Marcus Johnson_____________________________________",
+    "Job Title: _____________________________________________________": "Job Title: Direct Support Professional___________________________",
+    "Department/Program: ____________________________________________": "Department/Program: Residential Services__________________________",
+    "Supervisor: ____________________________________________________": "Supervisor: Sarah Williams________________________________________",
+    "Date of Warning: _______________________________________________": "Date of Warning: January 15, 2026_________________________________",
+    "□ 1st Written Warning  □ 2nd Written Warning  □ Final Written Warning": "☑ 1st Written Warning  □ 2nd Written Warning  □ Final Written Warning",
+    "□ Attendance  □ Performance  □ Policy Violation  □ Conduct  □ Other": "☑ Attendance  □ Performance  □ Policy Violation  □ Conduct  □ Other"
+  },
+  "form-pre-disciplinary-notice": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "[Agency Name]": "Sunrise Care Services LLC",
+    "Employee Name: _________________________________________________": "Employee Name: David Chen_________________________________________",
+    "Job Title: _____________________________________________________": "Job Title: Residential Aide_______________________________________",
+    "Department/Program: ____________________________________________": "Department/Program: Group Home A__________________________________",
+    "Date of This Notice: ___________________________________________": "Date of This Notice: January 18, 2026_____________________________",
+    "Date of Pre-Disciplinary Meeting: ______________________________": "Date of Pre-Disciplinary Meeting: January 22, 2026________________",
+    "Time: __________________________": "Time: 2:00 PM________________",
+    "Location: ______________________________________________________": "Location: Administrative Office - Conference Room B_______________"
+  },
+  "form-investigation-documentation": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Investigation Number: ___________________________________________": "Investigation Number: INV-2026-001________________________________",
+    "Date Investigation Opened: ______________________________________": "Date Investigation Opened: January 10, 2026_______________________",
+    "Investigator Name: ______________________________________________": "Investigator Name: Amanda Foster, HR Director____________________",
+    "Allegation Type: ________________________________________________": "Allegation Type: Policy Violation - Documentation Falsification__",
+    "Complainant Name: _______________________________________________": "Complainant Name: Shift Supervisor Report_________________________",
+    "Respondent Name: ________________________________________________": "Respondent Name: David Chen_______________________________________"
+  },
+  "form-witness-statement": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Investigation Number: ___________________________________________": "Investigation Number: INV-2026-001________________________________",
+    "Witness Name: ___________________________________________________": "Witness Name: Maria Rodriguez_____________________________________",
+    "Position/Title: _________________________________________________": "Position/Title: Senior DSP________________________________________",
+    "Department/Program: _____________________________________________": "Department/Program: Group Home A__________________________________",
+    "Date of Statement: ______________________________________________": "Date of Statement: January 12, 2026_______________________________",
+    "Statement Taken By: _____________________________________________": "Statement Taken By: Amanda Foster, HR Director____________________"
+  },
+  "form-investigation-findings": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Investigation Number: __________________________________________": "Investigation Number: INV-2026-001________________________________",
+    "Case Title: ____________________________________________________": "Case Title: Documentation Integrity Violation - D. Chen__________",
+    "Date Investigation Completed: __________________________________": "Date Investigation Completed: January 20, 2026____________________",
+    "Investigator: __________________________________________________": "Investigator: Amanda Foster, HR Director__________________________",
+    "Complainant Name: ______________________________________________": "Complainant Name: Internal Audit Finding__________________________",
+    "Respondent Name: _______________________________________________": "Respondent Name: David Chen_______________________________________"
+  },
+  "form-90-day-evaluation": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Employee Name: _________________________________________________": "Employee Name: Marcus Johnson_____________________________________",
+    "Job Title: _____________________________________________________": "Job Title: Direct Support Professional___________________________",
+    "Department/Program: ____________________________________________": "Department/Program: Residential Services__________________________",
+    "Supervisor: ____________________________________________________": "Supervisor: Sarah Williams________________________________________",
+    "Date of Hire: __________________________________________________": "Date of Hire: February 15, 2026___________________________________",
+    "90-Day Review Date: ____________________________________________": "90-Day Review Date: May 15, 2026__________________________________",
+    "COOPERATION                                                 SCORE: [ ]": "COOPERATION                                                 SCORE: [4]",
+    "ATTENDANCE & PUNCTUALITY                                    SCORE: [ ]": "ATTENDANCE & PUNCTUALITY                                    SCORE: [4]",
+    "INITIATIVE                                                  SCORE: [ ]": "INITIATIVE                                                  SCORE: [3]",
+    "DEPENDABILITY                                               SCORE: [ ]": "DEPENDABILITY                                               SCORE: [4]",
+    "ATTITUDE                                                    SCORE: [ ]": "ATTITUDE                                                    SCORE: [4]",
+    "Total Score (sum of 10 competencies): _________ / 40": "Total Score (sum of 10 competencies): ____36____ / 40"
+  },
+  "form-annual-evaluation": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Employee Name: _________________________________________________": "Employee Name: Jennifer Adams_____________________________________",
+    "Job Title: _____________________________________________________": "Job Title: Program Coordinator____________________________________",
+    "Department: ____________________________________________________": "Department: Day Services__________________________________________",
+    "Supervisor: ____________________________________________________": "Supervisor: Michael Torres________________________________________",
+    "Review Period: ___________________ to ___________________": "Review Period: Jan 1, 2025_________ to Dec 31, 2025____________",
+    "Date of Evaluation: ____________________________________________": "Date of Evaluation: January 25, 2026______________________________",
+    "Years in Position: _____________ Years with Agency: _____________": "Years in Position: 3______________ Years with Agency: 5__________",
+    "JOB KNOWLEDGE                                               SCORE: [ ]": "JOB KNOWLEDGE                                               SCORE: [4]",
+    "QUALITY OF WORK                                             SCORE: [ ]": "QUALITY OF WORK                                             SCORE: [4]",
+    "PRODUCTIVITY                                                SCORE: [ ]": "PRODUCTIVITY                                                SCORE: [4]",
+    "COMMUNICATION                                               SCORE: [ ]": "COMMUNICATION                                               SCORE: [4]",
+    "Total Score (sum of 10 core competencies): _________ / 50": "Total Score (sum of 10 core competencies): ____42____ / 50"
+  },
+  
+  // ===== POLICY & PROCEDURES FORMS =====
+  "form-policy-acknowledgment": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Employee Name: _________________________________________________": "Employee Name: Marcus Johnson_____________________________________",
+    "Job Title: _____________________________________________________": "Job Title: Direct Support Professional___________________________",
+    "Department: ____________________________________________________": "Department: Residential Services__________________________________",
+    "Date of Hire: __________________________________________________": "Date of Hire: February 15, 2026___________________________________",
+    "Date of Acknowledgment: ________________________________________": "Date of Acknowledgment: February 15, 2026_________________________"
+  },
+  "form-policy-template": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Policy Title: __________________________________________________": "Policy Title: Attendance and Punctuality Policy___________________",
+    "Policy Number: _________________ Effective Date: ________________": "Policy Number: HR-ATT-001_______ Effective Date: January 1, 2026__",
+    "Department: □ Agency-Wide  □ Specific: _________________________": "Department: ☑ Agency-Wide  □ Specific: _________________________",
+    "Approval Authority: ____________________________________________": "Approval Authority: Executive Director____________________________"
+  },
+  "form-policy-review-checklist": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Reviewer Name: _________________________________________________": "Reviewer Name: Amanda Foster, HR Director_________________________",
+    "Review Period: _________________________________________________": "Review Period: Annual Policy Review - January 2026________________",
+    "Date of Review: ________________________________________________": "Date of Review: January 15, 2026__________________________________"
+  },
+  "form-policy-exception-request": {
+    "[AGENCY NAME]": "Sunrise Care Services LLC",
+    "Date of Request: _______________________________________________": "Date of Request: January 20, 2026_________________________________",
+    "Requestor Name: ________________________________________________": "Requestor Name: Michael Torres____________________________________",
+    "Position/Title: ________________________________________________": "Position/Title: Day Services Manager______________________________",
+    "Department/Program: ____________________________________________": "Department/Program: Day Services__________________________________",
+    "Supervisor Name: _______________________________________________": "Supervisor Name: Sarah Williams, Director of Operations__________",
+    "Policy Name/Number: ____________________________________________": "Policy Name/Number: Overtime Policy - HR-OT-002___________________"
   }
 };
 
