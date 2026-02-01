@@ -52,7 +52,17 @@ import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 
-const INSTRUCTIONS_TEXT = `Welcome to the Agency Lifecycle Starting guide. This comprehensive tool helps you launch your Ohio developmental disabilities agency step by step. Work through each of the six modules: Foundation and Planning, Legal and Business Structure, DODD Certification, Medicaid Enrollment, Operations Setup, and Staffing and Training. Check off each step as you complete it, and add notes to track your progress. Use the Quick Tools section below to estimate startup costs and find the right provider type for your goals. Your progress is saved automatically, and you can generate a PDF report anytime.`;
+const INSTRUCTIONS_TEXT = `Welcome to the Agency Lifecycle Starting guide. This page follows a natural business journey: Plan, Fund, Execute, Grow, and Track.
+
+Start by using the Quick Tools to take the Provider Type Quiz and estimate your startup costs. This helps you choose the right agency model for your goals.
+
+Next, explore Agency Funding Scenarios to understand your capital requirements, then use the Startup Tools to connect with loan providers and track your County Board application.
+
+The Startup Modules section contains your step-by-step execution guide covering Foundation and Planning, Legal Structure, DODD Certification, Medicaid Enrollment, Operations Setup, and Staffing. Check off each step and add notes as you progress.
+
+Once operational, the Client Acquisition and Networking sections help you build referral relationships and grow your business.
+
+Track your overall progress with badges and achievements at the bottom. Your progress saves automatically.`;
 
 interface Module {
   id: string;
