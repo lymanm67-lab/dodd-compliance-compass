@@ -175,32 +175,7 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
           <CardHeader className="pb-3">
             <CardTitle className="text-sm flex items-center gap-2">
               <FolderArchive className="w-4 h-4 text-amber-600" />
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <span className="cursor-help">{guide.title}</span>
-                  </TooltipTrigger>
-                  {guide.references && guide.references.length > 0 && (
-                    <TooltipContent side="bottom" className="w-72 p-3 bg-popover border border-border shadow-lg z-50">
-                      <p className="text-xs font-semibold mb-2">References</p>
-                      <div className="space-y-1.5">
-                        {guide.references.map((ref, refIdx) => (
-                          <a
-                            key={refIdx}
-                            href={ref.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-amber-600 transition-colors"
-                          >
-                            <ExternalLink className="w-3 h-3 shrink-0" />
-                            <span>{ref.label}</span>
-                          </a>
-                        ))}
-                      </div>
-                    </TooltipContent>
-                  )}
-                </Tooltip>
-              </TooltipProvider>
+              {guide.title}
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0 space-y-3">
@@ -219,6 +194,30 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
             </ol>
             {guide.note && (
               <p className="text-[10px] text-muted-foreground/80 italic border-t border-border/50 pt-2">{guide.note}</p>
+            )}
+            {guide.references && guide.references.length > 0 && (
+              <Collapsible>
+                <CollapsibleTrigger className="flex items-center gap-2 text-xs text-amber-600 hover:text-amber-700 transition-colors pt-2 border-t border-border/50 w-full">
+                  <ChevronDown className="w-4 h-4 transition-transform duration-200 [[data-state=open]>&]:rotate-180" />
+                  <span className="font-medium">View References ({guide.references.length})</span>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pt-3">
+                  <div className="space-y-1.5 pl-6">
+                    {guide.references.map((ref, refIdx) => (
+                      <a
+                        key={refIdx}
+                        href={ref.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-amber-600 transition-colors"
+                      >
+                        <ExternalLink className="w-3 h-3 shrink-0" />
+                        <span>{ref.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
             )}
           </CardContent>
         </Card>
