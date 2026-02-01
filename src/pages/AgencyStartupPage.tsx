@@ -670,10 +670,17 @@ export default function AgencyStartupPage() {
         {/* Client Acquisition Section */}
         <ClientAcquisitionSection mode="starting" />
 
-        <div className="grid lg:grid-cols-4 gap-8">
-          {/* Module Navigation */}
-          <div className="lg:col-span-1 space-y-2">
-            <h2 className="text-sm font-semibold text-muted-foreground mb-4">MODULES</h2>
+        <CollapsiblePageSection
+          title="Startup Modules"
+          description="Step-by-step guides for launching your Ohio DD agency"
+          icon={<ClipboardList className="w-5 h-5 text-primary" />}
+          defaultOpen={true}
+        >
+          <div className="px-4 md:px-8">
+            <div className="grid lg:grid-cols-4 gap-8">
+              {/* Module Navigation */}
+              <div className="lg:col-span-1 space-y-2">
+                <h2 className="text-sm font-semibold text-muted-foreground mb-4">MODULES</h2>
             {AGENCY_MODULES.map((module, index) => {
               const Icon = module.icon;
               const moduleProgress = getModuleProgress(module.id);
@@ -891,7 +898,9 @@ export default function AgencyStartupPage() {
               </Card>
             )}
           </div>
-        </div>
+            </div>
+          </div>
+        </CollapsiblePageSection>
 
         {/* Startup Tools Section */}
         <CollapsiblePageSection
