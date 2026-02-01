@@ -1,12 +1,14 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Volume2, VolumeX, Pause, Play, Loader2, Calculator, ChevronDown, ChevronUp, AlertTriangle, Lightbulb, Target } from "lucide-react";
+import { Volume2, VolumeX, Pause, Play, Loader2, Calculator, ChevronDown, ChevronUp, AlertTriangle, Lightbulb, Target, FlaskConical } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useDemo } from "@/contexts/DemoContext";
+import { Badge } from "@/components/ui/badge";
 
 const INSTRUCTIONS_TEXT = `
 Welcome to Startup Tools! This section helps you secure financing and track your County Board application—two critical steps in launching your agency.
@@ -74,11 +76,37 @@ const PITFALLS = [
   },
 ];
 
+// Demo-specific enhanced data
+const DEMO_LOAN_PROGRESS = {
+  applicationStatus: "Pre-Approved",
+  lender: "Ohio Small Business Finance",
+  amount: "$125,000",
+  rate: "7.5% APR",
+  nextStep: "Final documentation review scheduled for next week",
+  timeline: "Expected closing: 15 days",
+};
+
+const DEMO_COUNTY_BOARD_STATUS = {
+  county: "Franklin County",
+  applicationDate: "November 15, 2024",
+  status: "Under Review",
+  assignedContact: "Jennifer Martinez, Provider Relations",
+  phone: "(614) 555-0147",
+  nextMilestone: "Site visit scheduled December 8, 2024",
+  requiredDocuments: [
+    { name: "Business Plan", status: "Submitted" },
+    { name: "Proof of Insurance", status: "Submitted" },
+    { name: "Background Checks", status: "Pending - 2 staff" },
+    { name: "Training Certificates", status: "In Progress" },
+  ],
+};
+
 export function StartupToolsTTSInstructions() {
+  const { isDemoMode } = useDemo();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(isDemoMode); // Auto-expand in demo mode
   const [activeTab, setActiveTab] = useState("overview");
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
@@ -174,16 +202,24 @@ export function StartupToolsTTSInstructions() {
       transition={{ duration: 0.3 }}
       className="mb-6"
     >
-      <Card className="bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border-emerald-500/30">
+      <Card className={`bg-gradient-to-r ${isDemoMode ? 'from-emerald-500/20 to-teal-500/20 border-emerald-500/50 shadow-lg shadow-emerald-500/10' : 'from-emerald-500/10 to-teal-500/10 border-emerald-500/30'}`}>
         <CardContent className="py-4">
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                <div className={`w-10 h-10 rounded-full ${isDemoMode ? 'bg-emerald-500/30' : 'bg-emerald-500/20'} flex items-center justify-center flex-shrink-0`}>
                   <Calculator className="h-5 w-5 text-emerald-600" />
                 </div>
                 <div>
-                  <p className="font-medium text-foreground text-sm">Startup Tools Audio Guide</p>
+                  <div className="flex items-center gap-2">
+                    <p className="font-medium text-foreground text-sm">Startup Tools Audio Guide</p>
+                    {isDemoMode && (
+                      <Badge variant="outline" className="border-emerald-500/50 bg-emerald-500/10 text-emerald-600 text-[10px] px-1.5 py-0 gap-1">
+                        <FlaskConical className="h-2.5 w-2.5" />
+                        Demo
+                      </Badge>
+                    )}
+                  </div>
                   <p className="text-xs text-muted-foreground">
                     Learn about financing and County Board applications
                   </p>
@@ -240,11 +276,17 @@ export function StartupToolsTTSInstructions() {
                       className="mt-3"
                     >
                       <Tabs value={activeTab} onValueChange={setActiveTab}>
-                        <TabsList className="grid w-full grid-cols-4 mb-4">
+                        <TabsList className={`grid w-full ${isDemoMode ? 'grid-cols-5' : 'grid-cols-4'} mb-4`}>
                           <TabsTrigger value="overview" className="text-xs">Overview</TabsTrigger>
                           <TabsTrigger value="scenarios" className="text-xs">Scenarios</TabsTrigger>
                           <TabsTrigger value="examples" className="text-xs">Examples</TabsTrigger>
                           <TabsTrigger value="pitfalls" className="text-xs">Pitfalls</TabsTrigger>
+                          {isDemoMode && (
+                            <TabsTrigger value="demo-status" className="text-xs text-emerald-600">
+                              <FlaskConical className="h-3 w-3 mr-1" />
+                              Status
+                            </TabsTrigger>
+                          )}
                         </TabsList>
 
                         <TabsContent value="overview" className="space-y-3">
@@ -330,6 +372,92 @@ export function StartupToolsTTSInstructions() {
                             Listen to Pitfalls
                           </Button>
                         </TabsContent>
+
+                        {isDemoMode && (
+                          <TabsContent value="demo-status" className="space-y-4">
+                            <div className="p-3 bg-emerald-500/10 rounded-lg border border-emerald-500/30">
+                              <div className="flex items-center gap-2 mb-3">
+                                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                                <h4 className="font-medium text-sm text-emerald-700 dark:text-emerald-300">Demo: Loan Application Progress</h4>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2 text-xs">
+                                <div>
+                                  <span className="text-muted-foreground">Status:</span>
+                                  <span className="ml-2 font-medium text-emerald-600">{DEMO_LOAN_PROGRESS.applicationStatus}</span>
+                                </div>
+                                <div>
+                                  <span className="text-muted-foreground">Lender:</span>
+                                  <span className="ml-2 font-medium">{DEMO_LOAN_PROGRESS.lender}</span>
+                                </div>
+                                <div>
+                                  <span className="text-muted-foreground">Amount:</span>
+                                  <span className="ml-2 font-medium">{DEMO_LOAN_PROGRESS.amount}</span>
+                                </div>
+                                <div>
+                                  <span className="text-muted-foreground">Rate:</span>
+                                  <span className="ml-2 font-medium">{DEMO_LOAN_PROGRESS.rate}</span>
+                                </div>
+                              </div>
+                              <div className="mt-2 text-xs">
+                                <span className="text-muted-foreground">Next Step:</span>
+                                <span className="ml-2">{DEMO_LOAN_PROGRESS.nextStep}</span>
+                              </div>
+                              <div className="mt-1 text-xs text-amber-600">
+                                <span className="font-medium">{DEMO_LOAN_PROGRESS.timeline}</span>
+                              </div>
+                            </div>
+
+                            <div className="p-3 bg-blue-500/10 rounded-lg border border-blue-500/30">
+                              <div className="flex items-center gap-2 mb-3">
+                                <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                                <h4 className="font-medium text-sm text-blue-700 dark:text-blue-300">Demo: County Board Application</h4>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2 text-xs">
+                                <div>
+                                  <span className="text-muted-foreground">County:</span>
+                                  <span className="ml-2 font-medium">{DEMO_COUNTY_BOARD_STATUS.county}</span>
+                                </div>
+                                <div>
+                                  <span className="text-muted-foreground">Status:</span>
+                                  <span className="ml-2 font-medium text-blue-600">{DEMO_COUNTY_BOARD_STATUS.status}</span>
+                                </div>
+                                <div>
+                                  <span className="text-muted-foreground">Submitted:</span>
+                                  <span className="ml-2">{DEMO_COUNTY_BOARD_STATUS.applicationDate}</span>
+                                </div>
+                                <div>
+                                  <span className="text-muted-foreground">Contact:</span>
+                                  <span className="ml-2">{DEMO_COUNTY_BOARD_STATUS.assignedContact}</span>
+                                </div>
+                              </div>
+                              <div className="mt-2 text-xs text-amber-600">
+                                <span className="font-medium">Next: {DEMO_COUNTY_BOARD_STATUS.nextMilestone}</span>
+                              </div>
+                              <div className="mt-3">
+                                <p className="text-xs text-muted-foreground mb-2">Required Documents:</p>
+                                <div className="space-y-1">
+                                  {DEMO_COUNTY_BOARD_STATUS.requiredDocuments.map((doc, i) => (
+                                    <div key={i} className="flex items-center justify-between text-xs">
+                                      <span>{doc.name}</span>
+                                      <Badge 
+                                        variant="outline" 
+                                        className={`text-[10px] ${
+                                          doc.status === 'Submitted' 
+                                            ? 'border-emerald-500/50 text-emerald-600' 
+                                            : doc.status === 'Pending - 2 staff'
+                                            ? 'border-amber-500/50 text-amber-600'
+                                            : 'border-blue-500/50 text-blue-600'
+                                        }`}
+                                      >
+                                        {doc.status}
+                                      </Badge>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </TabsContent>
+                        )}
                       </Tabs>
                     </motion.div>
                   )}
