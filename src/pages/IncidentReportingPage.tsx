@@ -1,11 +1,12 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { AlertTriangle, Shield, Clock, FileText, Phone, Users } from "lucide-react";
+import { AlertTriangle, Shield, Clock, FileText, Phone } from "lucide-react";
 import { IncidentReportingWorkflow } from "@/components/compliance/IncidentReportingWorkflow";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useSubscription } from "@/hooks/useSubscription";
 import { AppHeader } from "@/components/AppHeader";
+import { IncidentReportingTTSGuide } from "@/components/incident/IncidentReportingTTSGuide";
 
 export default function IncidentReportingPage() {
   const { hasFeatureAccess } = useSubscription();
@@ -86,6 +87,11 @@ export default function IncidentReportingPage() {
               <strong>County Board within 24 hours</strong> for critical incidents.
             </AlertDescription>
           </Alert>
+
+          {/* TTS Guide */}
+          <div className="mt-4">
+            <IncidentReportingTTSGuide />
+          </div>
         </section>
 
         {/* Main Content */}
