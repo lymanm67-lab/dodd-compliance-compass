@@ -13,13 +13,13 @@ const logStep = (step: string, details?: any) => {
   console.log(`[CREATE-CHECKOUT] ${step}${detailsStr}`);
 };
 
-// Price IDs for each tier (monthly) - Updated 2026-02-01 with competitive pricing
+// Price IDs for each tier (monthly) - Updated 2026-02-01 with premium pricing
 const PRICE_IDS = {
-  starter: "price_1SvfSfLMtnFcNpvTZx36PLFv",
-  growth: "price_1SvfSgLMtnFcNpvTLvO0EEL8",
-  professional: "price_1Sw6q9LMtnFcNpvTvpQPrKET", // $129/mo
-  agency: "price_1SvfSiLMtnFcNpvTtWMQ6Qkr",
-  enterprise: "price_1Sw6qALMtnFcNpvTrWLDuVqQ", // $449/mo
+  starter: "price_1Sw79BLMtnFcNpvT1Ip1epQp",       // $79/mo (solo providers <5 clients)
+  growth: "price_1Sw79DLMtnFcNpvTdgOxAfWX",       // $149/mo (small agencies 5-15 clients)
+  professional: "price_1Sw79ELMtnFcNpvTs3triul6", // $249/mo (mid-size 15-50 clients)
+  agency: "price_1Sw79FLMtnFcNpvTmeLYSCgo",       // $349/mo (large 50-100 clients)
+  enterprise: "price_1Sw79GLMtnFcNpvTWOjmuf1i",   // $599/mo (multi-location 100+ clients)
 };
 
 // Tiers eligible for 15-day free trial (Growth and above)
