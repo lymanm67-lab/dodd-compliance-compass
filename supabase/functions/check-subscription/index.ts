@@ -12,12 +12,17 @@ const logStep = (step: string, details?: any) => {
   console.log(`[CHECK-SUBSCRIPTION] ${step}${detailsStr}`);
 };
 
-// Product IDs mapped to tiers (updated 2026-02-01 with competitive pricing)
+// Product IDs mapped to tiers (updated 2026-02-01 with premium pricing)
 const PRODUCT_TO_TIER: Record<string, string> = {
-  // New competitive pricing products (2026-02-01)
+  // Premium pricing products (2026-02-01) - Competitive market positioning
+  "prod_TtuzgkiAs7dbsT": "starter",      // $79/mo
+  "prod_Ttuzg0lDI7GT1U": "growth",       // $149/mo
+  "prod_Ttuz97s8A71kvr": "professional", // $249/mo
+  "prod_TtuzvbfFz1Iz31": "agency",       // $349/mo
+  "prod_Ttuz2zxsEgti30": "enterprise",   // $599/mo
+  // Previous pricing (for existing subscribers - grandfathered)
   "prod_TtufZWIIbkIvNP": "professional", // $129/mo
   "prod_TtufnUAJ1BIizj": "enterprise",   // $449/mo
-  // Current products
   "prod_TtSNcQNtCgFXdn": "starter",
   "prod_TtSNDlYCpD6CZd": "growth",
   "prod_TtSNThJ6X42EC5": "professional", // Legacy $99

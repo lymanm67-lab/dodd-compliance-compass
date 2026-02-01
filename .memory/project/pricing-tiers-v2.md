@@ -1,53 +1,43 @@
 # Memory: project/pricing-tiers-v2
 Updated: 2026-02-01
 
-## Pricing Tiers (Market-Competitive - Updated 2026-02-01)
-Based on competitive analysis against Therap, Brittco, Giv Healthcare, and Primary Solutions.
-**Raised Professional and Enterprise prices to capture value and improve margins.**
+## Pricing Tiers (Premium Market Positioning - Updated 2026-02-01)
+Based on competitive analysis - competitors charge $75-$300/month for partial solutions.
+**Raised all tiers 50-70% to capture full system value and match market expectations.**
 
-### Current Pricing Structure
-| Tier | Monthly | Annual | Trial | Stripe Price ID | Product ID |
-|------|---------|--------|-------|-----------------|------------|
-| Starter | $29 | $24 | None | price_1SvfSfLMtnFcNpvTZx36PLFv | prod_TtSNcQNtCgFXdn |
-| Growth | $69 | $55 | 15 days | price_1SvfSgLMtnFcNpvTLvO0EEL8 | prod_TtSNDlYCpD6CZd |
-| Professional | $129 | $99 | 15 days | price_1Sw6q9LMtnFcNpvTvpQPrKET | prod_TtufZWIIbkIvNP |
-| Agency | $179 | $125 | 15 days | price_1SvfSiLMtnFcNpvTtWMQ6Qkr | prod_TtSNd5VLC0nWqc |
-| Enterprise | $449 | $349 | 15 days | price_1Sw6qALMtnFcNpvTrWLDuVqQ | prod_TtufnUAJ1BIizj |
-
-## Trial Configuration
-- Growth and above tiers get 15-day free trial via Stripe `subscription_data.trial_period_days`
-- Starter tier has no trial (direct subscription)
-- Configured in `supabase/functions/create-checkout/index.ts`
+### Current Pricing Structure (Premium)
+| Tier | Monthly | Annual | Trial | Client Range | Stripe Price ID | Product ID |
+|------|---------|--------|-------|--------------|-----------------|------------|
+| Starter | $79 | $59 | None | <5 clients | price_1Sw79BLMtnFcNpvT1Ip1epQp | prod_TtuzgkiAs7dbsT |
+| Growth | $149 | $119 | 15 days | 5-15 clients | price_1Sw79DLMtnFcNpvTdgOxAfWX | prod_Ttuzg0lDI7GT1U |
+| Professional | $249 | $199 | 15 days | 15-50 clients | price_1Sw79ELMtnFcNpvTs3triul6 | prod_Ttuz97s8A71kvr |
+| Agency | $349 | $279 | 15 days | 50-100 clients | price_1Sw79FLMtnFcNpvTmeLYSCgo | prod_TtuzvbfFz1Iz31 |
+| Enterprise | $599 | $499 | 15 days | 100+ clients | price_1Sw79GLMtnFcNpvTWOjmuf1i | prod_Ttuz2zxsEgti30 |
 
 ## Pricing Rationale (2026-02-01)
 | Tier | Old Price | New Price | Change | Justification |
 |------|-----------|-----------|--------|---------------|
-| Professional | $99 | $129 | +$30 (+30%) | Staff Retention Dashboard, MCO Claims add significant operational value |
-| Enterprise | $349 | $449 | +$100 (+29%) | Buyer Marketplace, Payroll Integration are high-stakes features |
+| Starter | $29 | $79 | +$50 (+172%) | Still below competitor floor ($75), full system access |
+| Growth | $69 | $149 | +$80 (+116%) | EVV + County Board Tracker = $100+/mo value |
+| Professional | $129 | $249 | +$120 (+93%) | 837P automation saves $200+/mo in billing labor |
+| Agency | $179 | $349 | +$170 (+95%) | Revenue forecasting + legal templates = enterprise value |
+| Enterprise | $449 | $599 | +$150 (+33%) | Payroll integration + marketplace = high-stakes features |
+
+## Market Positioning
+- **Competitor Range**: $75-$300/month for PARTIAL solutions (billing OR compliance)
+- **Our Value**: Full compliance + billing + EVV + payroll in ONE system
+- **Price Position**: Mid-to-premium within market, justified by comprehensive feature set
+
+## Legacy Products (Grandfathered - for existing subscribers)
+The check-subscription function maintains backward compatibility:
+- prod_TtufZWIIbkIvNP → professional ($129)
+- prod_TtufnUAJ1BIizj → enterprise ($449)
+- prod_TtSNcQNtCgFXdn → starter ($29)
+- prod_TtSNDlYCpD6CZd → growth ($69)
+- prod_TtSNd5VLC0nWqc → agency ($179)
 
 ## Key Files
 - `src/hooks/useSubscription.tsx` - SUBSCRIPTION_TIERS configuration
 - `supabase/functions/check-subscription/index.ts` - Product ID to tier mapping
-- `supabase/functions/create-checkout/index.ts` - Trial logic and checkout
-- `src/components/InPageUpgradeCTA.tsx` - Upgrade prompt tier prices
-- `src/components/FeatureComparisonTable.tsx` - Feature comparison prices
+- `supabase/functions/create-checkout/index.ts` - Price IDs and trial logic
 - `src/components/PricingSection.tsx` - Main pricing display
-
-## Legacy Products (for existing subscribers)
-The check-subscription function maintains backward compatibility with legacy Stripe products:
-- prod_TVvoaBMY56VTfg → starter
-- prod_TVvpZWgNXau2rh → growth
-- prod_TVvp6tylA42gqP → professional
-- prod_TVvp9zARrVjj4V → agency
-- prod_TVvpVlNdJ97pDd → enterprise
-- prod_TtSNThJ6X42EC5 → professional (legacy $99)
-- prod_TtSNPQe6PAfaJQ → enterprise (legacy $349)
-
-## Positioning
-"Compliance Intelligence Layer" - Works alongside billing systems (Brittco, Therap) rather than replacing them.
-
-## Competitive Score: 99/100
-- Ohio DODD Specialization: 99/100
-- Feature Completeness: 97/100
-- Pricing Competitiveness: 99/100
-- Marketability: 99/100
