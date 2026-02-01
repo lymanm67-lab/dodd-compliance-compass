@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Progress } from "@/components/ui/progress";
+import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import {
   Building2,
   Home,
@@ -330,17 +331,13 @@ const FUNDING_SCENARIOS: FundingScenario[] = [
 
 export function AgencyFundingScenarios() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <DollarSign className="h-5 w-5 text-green-600" />
-          Required Funding by Agency Type
-        </CardTitle>
-        <CardDescription>
-          Real-world startup costs and scenarios for different Ohio DD provider models
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+    <CollapsiblePageSection
+      title="Required Funding by Agency Type"
+      description="Real-world startup costs and scenarios for different Ohio DD provider models"
+      icon={<DollarSign className="h-5 w-5 text-green-600" />}
+      defaultOpen={false}
+    >
+      <div className="px-4 md:px-8">
         <Tabs defaultValue="icf">
           <TabsList className="grid w-full grid-cols-6 h-auto">
             {FUNDING_SCENARIOS.map((scenario) => {
@@ -500,7 +497,7 @@ export function AgencyFundingScenarios() {
             );
           })}
         </Tabs>
-      </CardContent>
-    </Card>
+      </div>
+    </CollapsiblePageSection>
   );
 }
