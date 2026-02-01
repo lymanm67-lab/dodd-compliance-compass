@@ -16,6 +16,7 @@ import { TextToSpeech } from "@/components/TextToSpeech";
 import { RapbackARCSGuide } from "@/components/RapbackARCSGuide";
 import { MoneyManagerServices } from "@/components/MoneyManagerServices";
 import { BuckeyeHCBSTraining } from "@/components/BuckeyeHCBSTraining";
+import { HomeHealthScenarios } from "@/components/HomeHealthScenarios";
 import {
   Home,
   Building2,
@@ -932,6 +933,13 @@ export default function ProviderTypesPage() {
                             </li>
                           ))}
                         </ul>
+                      </div>
+                    )}
+
+                    {/* Home Health Training Hub - Scenarios, Pitfalls, Tools */}
+                    {type.id === "home-healthcare" && (
+                      <div className="mt-8 pt-6 border-t">
+                        <HomeHealthScenarios />
                       </div>
                     )}
                   </AccordionContent>
