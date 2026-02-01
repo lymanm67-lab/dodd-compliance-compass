@@ -33,7 +33,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     // Sustaining Page - Free (Assessment + Daily/Weekly)
     "sustaining_assessment", "sustaining_daily_weekly",
     // Agency Types - Free (basic info only)
-    "agency_types_basic"
+    "agency_types_basic",
+    // NEW: Loan Provider Integration (free lead magnet)
+    "loan_provider_integration"
   ],
   starter: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -44,7 +46,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     // Sustaining Page - Starter (+ Monthly)
     "sustaining_assessment", "sustaining_daily_weekly", "sustaining_monthly",
     // Agency Types - Starter
-    "agency_types_basic"
+    "agency_types_basic",
+    // NEW: Loan Provider Integration
+    "loan_provider_integration"
   ],
   growth: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -59,7 +63,11 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "sustaining_assessment", "sustaining_daily_weekly", "sustaining_monthly",
     "sustaining_quarterly_annual", "sustaining_weekly_huddle", "sustaining_reminder_setup",
     // Agency Types with Lifecycle - Growth
-    "agency_types_lifecycle", "youth_housing_lifecycle"
+    "agency_types_lifecycle", "youth_housing_lifecycle",
+    // NEW: Growth tier features
+    "loan_provider_integration",
+    "county_board_tracker",
+    "mobile_clock_in"
   ],
   professional: [
     "snapshot_unlimited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -76,7 +84,13 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "sustaining_quarterly_annual", "sustaining_weekly_huddle", "sustaining_reminder_setup",
     "sustaining_audit_scenarios", "sustaining_hr_hub_basic", "sustaining_pdf_export",
     // Agency Types with Full Lifecycle - Professional
-    "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced"
+    "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced",
+    // NEW: Professional tier features
+    "loan_provider_integration",
+    "county_board_tracker",
+    "mobile_clock_in",
+    "staff_retention_dashboard",
+    "mco_claim_submission"
   ],
   agency: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -96,7 +110,16 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "sustaining_audit_scenarios", "sustaining_hr_hub_basic", "sustaining_hr_hub_full",
     "sustaining_pdf_export", "sustaining_networking", "sustaining_assessment_history",
     // Agency Types with Full Lifecycle & Advanced - Agency
-    "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced", "youth_housing_full"
+    "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced", "youth_housing_full",
+    // NEW: Agency tier features
+    "loan_provider_integration",
+    "county_board_tracker",
+    "mobile_clock_in",
+    "staff_retention_dashboard",
+    "mco_claim_submission",
+    "revenue_forecasting",
+    "legal_document_templates",
+    "family_portal"
   ],
   enterprise: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -117,7 +140,18 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "sustaining_audit_scenarios", "sustaining_hr_hub_basic", "sustaining_hr_hub_full",
     "sustaining_pdf_export", "sustaining_networking", "sustaining_assessment_history",
     // Agency Types with Full Lifecycle & All Features - Enterprise
-    "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced", "youth_housing_full"
+    "agency_types_lifecycle", "youth_housing_lifecycle", "youth_housing_advanced", "youth_housing_full",
+    // NEW: Enterprise tier features (ALL features)
+    "loan_provider_integration",
+    "county_board_tracker",
+    "mobile_clock_in",
+    "staff_retention_dashboard",
+    "mco_claim_submission",
+    "revenue_forecasting",
+    "legal_document_templates",
+    "family_portal",
+    "buyer_marketplace",
+    "payroll_integration"
   ],
 };
 

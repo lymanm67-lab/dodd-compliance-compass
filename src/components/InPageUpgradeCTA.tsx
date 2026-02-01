@@ -5,7 +5,7 @@ import { Crown, Sparkles, ArrowRight, Lock } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 
 interface InPageUpgradeCTAProps {
-  requiredTier: "growth" | "professional" | "agency";
+  requiredTier: "growth" | "professional" | "agency" | "enterprise";
   featureName: string;
   featureDescription?: string;
   variant?: "banner" | "card" | "inline";
@@ -33,6 +33,13 @@ const tierConfig = {
     bgColor: "bg-purple-50 dark:bg-purple-950/30",
     borderColor: "border-purple-200 dark:border-purple-800",
     price: "$179/mo",
+  },
+  enterprise: {
+    name: "Enterprise",
+    color: "from-emerald-500 to-teal-600",
+    bgColor: "bg-emerald-50 dark:bg-emerald-950/30",
+    borderColor: "border-emerald-200 dark:border-emerald-800",
+    price: "$349/mo",
   },
 };
 
@@ -120,7 +127,7 @@ export function InPageUpgradeCTA({
 }
 
 // Simpler version for within feature cards
-export function UpgradeBadge({ tier }: { tier: "growth" | "professional" | "agency" }) {
+export function UpgradeBadge({ tier }: { tier: "growth" | "professional" | "agency" | "enterprise" }) {
   const config = tierConfig[tier];
   return (
     <Link 
