@@ -26,7 +26,7 @@ import {
 import { useSubscription } from "@/hooks/useSubscription";
 import { FeatureGate } from "@/components/FeatureGate";
 
-type ProviderType = "group-home" | "icf" | "afl" | "independent" | "agency" | "youth-housing";
+type ProviderType = "group-home" | "icf" | "afl" | "independent" | "agency" | "youth-housing" | "home-health";
 
 interface CostBreakdown {
   category: string;
@@ -247,6 +247,45 @@ const PROVIDER_COSTS: Record<ProviderType, CostBreakdown[]> = {
         { name: "Youth Support Funds", min: 1000, max: 5000, notes: "Emergency assistance for youth" },
       ]
     }
+  ],
+  "home-health": [
+    {
+      category: "ODH Licensing",
+      items: [
+        { name: "ODH HHA Application Fees", min: 2000, max: 5000 },
+        { name: "Medicare/Medicaid Certification", min: 5000, max: 15000 },
+        { name: "Accreditation (CHAP/ACHC)", min: 3000, max: 8000, notes: "Optional but recommended" },
+        { name: "Legal & Consulting Fees", min: 5000, max: 20000 },
+      ]
+    },
+    {
+      category: "Office & Technology",
+      items: [
+        { name: "Office Space Setup", min: 3000, max: 10000 },
+        { name: "EVV System Implementation", min: 2000, max: 8000 },
+        { name: "EMR/Billing Software", min: 3000, max: 12000 },
+        { name: "Medical Supplies & Equipment", min: 2000, max: 8000 },
+      ]
+    },
+    {
+      category: "MCO Credentialing",
+      items: [
+        { name: "CAQH Registration", min: 200, max: 500 },
+        { name: "MCO Credentialing (per payer)", min: 500, max: 2000, notes: "Buckeye, Molina, CareSource" },
+        { name: "NPI Registration", min: 0, max: 200 },
+        { name: "Provider Manual Training", min: 500, max: 2000 },
+      ]
+    },
+    {
+      category: "Insurance & Operations",
+      items: [
+        { name: "Professional Liability", min: 8000, max: 25000, notes: "Annual premium" },
+        { name: "General Liability", min: 3000, max: 8000 },
+        { name: "Workers Compensation", min: 5000, max: 15000 },
+        { name: "3-Month Payroll Reserve", min: 30000, max: 80000, notes: "RN, aides, admin" },
+        { name: "Working Capital", min: 20000, max: 50000 },
+      ]
+    }
   ]
 };
 
@@ -257,6 +296,7 @@ const PROVIDER_INFO: Record<ProviderType, { name: string; icon: any; timeToStart
   "independent": { name: "Independent Provider", icon: User, timeToStart: "1-2 months", revenueRange: "$15-$30/hour" },
   "agency": { name: "Agency Provider", icon: Building, timeToStart: "3-6 months", revenueRange: "$100K-$5M+/year" },
   "youth-housing": { name: "Youth Housing Provider", icon: Heart, timeToStart: "3-6 months", revenueRange: "$2K-$4K/youth/mo" },
+  "home-health": { name: "Home Health & Home Care", icon: Heart, timeToStart: "4-8 months", revenueRange: "$50-$150/visit" },
 };
 
 export function StartupCostCalculator() {
