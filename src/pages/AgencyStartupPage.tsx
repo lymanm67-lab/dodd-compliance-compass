@@ -17,6 +17,7 @@ import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingRes
 import { ClientAcquisitionSection } from "@/components/agency-lifecycle/ClientAcquisitionSection";
 import { LoanProviderIntegration } from "@/components/agency-lifecycle/LoanProviderIntegration";
 import { CountyBoardTracker } from "@/components/agency-lifecycle/CountyBoardTracker";
+import { StartupToolsTTSInstructions } from "@/components/agency-lifecycle/StartupToolsTTSInstructions";
 import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { 
@@ -669,9 +670,12 @@ export default function AgencyStartupPage() {
           icon={<Calculator className="w-5 h-5 text-primary" />}
           defaultOpen={true}
         >
-          <div className="px-4 md:px-8 grid md:grid-cols-2 gap-6">
-            <LoanProviderIntegration />
-            <CountyBoardTracker />
+          <div className="px-4 md:px-8 space-y-6">
+            <StartupToolsTTSInstructions />
+            <div className="grid md:grid-cols-2 gap-6">
+              <LoanProviderIntegration />
+              <CountyBoardTracker />
+            </div>
           </div>
         </CollapsiblePageSection>
 
