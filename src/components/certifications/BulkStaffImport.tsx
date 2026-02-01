@@ -222,9 +222,9 @@ export function BulkStaffImport({ onImportComplete }: BulkStaffImportProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-1.5 whitespace-nowrap">
-          <Upload className="h-4 w-4 shrink-0" />
-          <span className="hidden sm:inline">Import Staff</span>
+        <Button variant="outline" size="sm" className="gap-1 whitespace-nowrap text-xs h-8 px-2">
+          <Upload className="h-3.5 w-3.5 shrink-0" />
+          <span className="hidden sm:inline">Staff</span>
           <span className="sm:hidden">Staff</span>
         </Button>
       </DialogTrigger>
