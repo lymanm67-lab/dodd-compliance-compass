@@ -175,15 +175,12 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
           <CardHeader className="pb-3">
             <CardTitle className="text-sm flex items-center gap-2">
               <FolderArchive className="w-4 h-4 text-amber-600" />
-              {guide.title}
-              {guide.references && guide.references.length > 0 && (
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-5 w-5 ml-1">
-                        <Info className="w-3.5 h-3.5 text-amber-600" />
-                      </Button>
-                    </TooltipTrigger>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <span className="cursor-help">{guide.title}</span>
+                  </TooltipTrigger>
+                  {guide.references && guide.references.length > 0 && (
                     <TooltipContent side="bottom" className="w-72 p-3 bg-popover border border-border shadow-lg z-50">
                       <p className="text-xs font-semibold mb-2">References</p>
                       <div className="space-y-1.5">
@@ -201,9 +198,9 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
                         ))}
                       </div>
                     </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-              )}
+                  )}
+                </Tooltip>
+              </TooltipProvider>
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0 space-y-3">
