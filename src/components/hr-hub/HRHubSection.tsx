@@ -235,7 +235,7 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
 
       {/* Category Tabs */}
       <Tabs value={activeCategory} onValueChange={setActiveCategory} className="w-full">
-        <TabsList className="flex flex-wrap h-auto gap-1 w-full mb-4 sm:grid sm:grid-cols-4">
+        <TabsList className="flex flex-wrap h-auto gap-1 w-full mb-4 sm:grid sm:grid-cols-5">
           {TOPIC_CATEGORIES.map((category) => (
             <TabsTrigger
               key={category.id}
