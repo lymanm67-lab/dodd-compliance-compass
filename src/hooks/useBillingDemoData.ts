@@ -1,0 +1,419 @@
+import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+
+const DEMO_CLAIMS = [
+  {
+    claim_number: "DEMO-CLM-2024-001",
+    service_code: "T2021",
+    service_description: "Day Habilitation - Adult",
+    service_date_start: "2024-01-15",
+    service_date_end: "2024-01-15",
+    units: 8,
+    unit_rate: 18.75,
+    billed_amount: 150.00,
+    paid_amount: 150.00,
+    status: "paid",
+    mco_name: "CareSource",
+    payer_type: "mco",
+    submission_date: "2024-01-20",
+    payment_date: "2024-02-05",
+  },
+  {
+    claim_number: "DEMO-CLM-2024-002",
+    service_code: "T2017",
+    service_description: "Residential Habilitation - HPC",
+    service_date_start: "2024-01-16",
+    service_date_end: "2024-01-16",
+    units: 24,
+    unit_rate: 12.50,
+    billed_amount: 300.00,
+    paid_amount: 300.00,
+    status: "paid",
+    mco_name: "Buckeye Health Plan",
+    payer_type: "mco",
+    submission_date: "2024-01-21",
+    payment_date: "2024-02-10",
+  },
+  {
+    claim_number: "DEMO-CLM-2024-003",
+    service_code: "T2021",
+    service_description: "Day Habilitation - Adult",
+    service_date_start: "2024-01-17",
+    service_date_end: "2024-01-17",
+    units: 6,
+    unit_rate: 18.75,
+    billed_amount: 112.50,
+    paid_amount: null,
+    status: "pending",
+    mco_name: "Molina Healthcare",
+    payer_type: "mco",
+    submission_date: "2024-01-22",
+    payment_date: null,
+  },
+  {
+    claim_number: "DEMO-CLM-2024-004",
+    service_code: "T2025",
+    service_description: "Supported Employment - Individual",
+    service_date_start: "2024-01-18",
+    service_date_end: "2024-01-18",
+    units: 4,
+    unit_rate: 22.00,
+    billed_amount: 88.00,
+    paid_amount: 88.00,
+    status: "paid",
+    mco_name: "UnitedHealthcare",
+    payer_type: "mco",
+    submission_date: "2024-01-23",
+    payment_date: "2024-02-08",
+  },
+  {
+    claim_number: "DEMO-CLM-2024-005",
+    service_code: "T2017",
+    service_description: "Residential Habilitation - HPC",
+    service_date_start: "2024-01-19",
+    service_date_end: "2024-01-19",
+    units: 24,
+    unit_rate: 12.50,
+    billed_amount: 300.00,
+    paid_amount: 0,
+    status: "denied",
+    mco_name: "CareSource",
+    payer_type: "mco",
+    submission_date: "2024-01-24",
+    payment_date: null,
+    denial_code: "CO-4",
+    denial_reason: "Missing prior authorization",
+  },
+  {
+    claim_number: "DEMO-CLM-2024-006",
+    service_code: "T1019",
+    service_description: "Personal Care - Level 1",
+    service_date_start: "2024-01-20",
+    service_date_end: "2024-01-20",
+    units: 4,
+    unit_rate: 16.25,
+    billed_amount: 65.00,
+    paid_amount: 65.00,
+    status: "paid",
+    mco_name: "Buckeye Health Plan",
+    payer_type: "mco",
+    submission_date: "2024-01-25",
+    payment_date: "2024-02-12",
+  },
+  {
+    claim_number: "DEMO-CLM-2024-007",
+    service_code: "T2021",
+    service_description: "Day Habilitation - Adult",
+    service_date_start: "2024-01-22",
+    service_date_end: "2024-01-22",
+    units: 8,
+    unit_rate: 18.75,
+    billed_amount: 150.00,
+    paid_amount: null,
+    status: "submitted",
+    mco_name: "Molina Healthcare",
+    payer_type: "mco",
+    submission_date: "2024-01-27",
+    payment_date: null,
+  },
+  {
+    claim_number: "DEMO-CLM-2024-008",
+    service_code: "T2017",
+    service_description: "Residential Habilitation - HPC",
+    service_date_start: "2024-01-23",
+    service_date_end: "2024-01-23",
+    units: 24,
+    unit_rate: 12.50,
+    billed_amount: 300.00,
+    paid_amount: 275.00,
+    adjustment_amount: 25.00,
+    status: "paid",
+    mco_name: "UnitedHealthcare",
+    payer_type: "mco",
+    submission_date: "2024-01-28",
+    payment_date: "2024-02-15",
+    notes: "Adjustment for duplicate billing",
+  },
+  {
+    claim_number: "DEMO-CLM-2024-009",
+    service_code: "T2025",
+    service_description: "Supported Employment - Group",
+    service_date_start: "2024-01-24",
+    service_date_end: "2024-01-24",
+    units: 6,
+    unit_rate: 15.00,
+    billed_amount: 90.00,
+    paid_amount: null,
+    status: "pending",
+    mco_name: "CareSource",
+    payer_type: "mco",
+    submission_date: "2024-01-29",
+    payment_date: null,
+  },
+  {
+    claim_number: "DEMO-CLM-2024-010",
+    service_code: "T1019",
+    service_description: "Personal Care - Level 2",
+    service_date_start: "2024-01-25",
+    service_date_end: "2024-01-25",
+    units: 6,
+    unit_rate: 19.50,
+    billed_amount: 117.00,
+    paid_amount: 117.00,
+    status: "paid",
+    mco_name: "Buckeye Health Plan",
+    payer_type: "mco",
+    submission_date: "2024-01-30",
+    payment_date: "2024-02-18",
+  },
+];
+
+const DEMO_MCO_CONTRACTS = [
+  {
+    mco_name: "CareSource",
+    contract_number: "DEMO-CS-2024-001",
+    provider_id: "1234567890",
+    npi: "1234567890",
+    effective_date: "2024-01-01",
+    termination_date: "2024-12-31",
+    status: "active",
+    contact_name: "Provider Relations",
+    contact_phone: "(800) 488-0134",
+    contact_email: "provider@caresource.com",
+    portal_url: "https://providerportal.caresource.com",
+    rates: { T2021: 18.75, T2017: 12.50, T2025: 22.00, T1019: 16.25 },
+  },
+  {
+    mco_name: "Buckeye Health Plan",
+    contract_number: "DEMO-BHP-2024-001",
+    provider_id: "9876543210",
+    npi: "1234567890",
+    effective_date: "2024-01-01",
+    termination_date: "2024-12-31",
+    status: "active",
+    contact_name: "Provider Services",
+    contact_phone: "(866) 246-4358",
+    contact_email: "providers@buckeyehealthplan.com",
+    portal_url: "https://www.buckeyehealthplan.com/providers",
+    rates: { T2021: 18.50, T2017: 12.75, T2025: 21.50, T1019: 16.50 },
+  },
+  {
+    mco_name: "Molina Healthcare",
+    contract_number: "DEMO-MH-2024-001",
+    provider_id: "5555555555",
+    npi: "1234567890",
+    effective_date: "2024-01-01",
+    termination_date: "2024-12-31",
+    status: "active",
+    contact_name: "Provider Network",
+    contact_phone: "(855) 322-4079",
+    contact_email: "ohproviderrelations@molinahealthcare.com",
+    portal_url: "https://provider.molinahealthcare.com",
+    rates: { T2021: 18.25, T2017: 12.25, T2025: 21.00, T1019: 16.00 },
+  },
+  {
+    mco_name: "UnitedHealthcare",
+    contract_number: "DEMO-UHC-2024-001",
+    provider_id: "1111111111",
+    npi: "1234567890",
+    effective_date: "2024-01-01",
+    termination_date: "2024-12-31",
+    status: "active",
+    contact_name: "Provider Advocate",
+    contact_phone: "(877) 842-3210",
+    contact_email: "uhccp_providerservices@uhc.com",
+    portal_url: "https://www.uhcprovider.com",
+    rates: { T2021: 19.00, T2017: 13.00, T2025: 22.50, T1019: 17.00 },
+  },
+];
+
+const DEMO_REMITTANCES = [
+  {
+    payer_name: "CareSource",
+    remittance_number: "DEMO-REM-2024-001",
+    payment_date: "2024-02-05",
+    payment_amount: 365.00,
+    payment_method: "eft",
+    eft_trace_number: "EFT123456789",
+    claims_paid: 2,
+    claims_denied: 1,
+    claims_adjusted: 0,
+  },
+  {
+    payer_name: "Buckeye Health Plan",
+    remittance_number: "DEMO-REM-2024-002",
+    payment_date: "2024-02-12",
+    payment_amount: 482.00,
+    payment_method: "eft",
+    eft_trace_number: "EFT987654321",
+    claims_paid: 3,
+    claims_denied: 0,
+    claims_adjusted: 0,
+  },
+  {
+    payer_name: "UnitedHealthcare",
+    remittance_number: "DEMO-REM-2024-003",
+    payment_date: "2024-02-15",
+    payment_amount: 363.00,
+    payment_method: "eft",
+    eft_trace_number: "EFT456789123",
+    claims_paid: 2,
+    claims_denied: 0,
+    claims_adjusted: 1,
+  },
+];
+
+export function useBillingDemoData() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+  const [isDemoActive, setIsDemoActive] = useState(false);
+
+  const loadDemoData = async () => {
+    if (!user) {
+      toast({
+        title: "Authentication Required",
+        description: "Please log in to load demo data.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      // Insert demo claims
+      const claimsToInsert = DEMO_CLAIMS.map(claim => ({
+        ...claim,
+        user_id: user.id,
+        claim_number: `demo-${claim.claim_number}`,
+      }));
+
+      const { error: claimsError } = await supabase
+        .from("billing_claims")
+        .insert(claimsToInsert);
+
+      if (claimsError) throw claimsError;
+
+      // Insert demo MCO contracts
+      const contractsToInsert = DEMO_MCO_CONTRACTS.map(contract => ({
+        ...contract,
+        user_id: user.id,
+        contract_number: `demo-${contract.contract_number}`,
+      }));
+
+      const { error: contractsError } = await supabase
+        .from("billing_mco_contracts")
+        .insert(contractsToInsert);
+
+      if (contractsError) throw contractsError;
+
+      // Insert demo remittances
+      const remittancesToInsert = DEMO_REMITTANCES.map(remittance => ({
+        ...remittance,
+        user_id: user.id,
+        remittance_number: `demo-${remittance.remittance_number}`,
+      }));
+
+      const { error: remittancesError } = await supabase
+        .from("billing_remittances")
+        .insert(remittancesToInsert);
+
+      if (remittancesError) throw remittancesError;
+
+      setIsDemoActive(true);
+      toast({
+        title: "Demo Data Loaded",
+        description: "Sample billing data has been added. Refresh to see the changes.",
+      });
+
+      // Reload the page to show demo data
+      window.location.reload();
+    } catch (error) {
+      console.error("Error loading demo data:", error);
+      toast({
+        title: "Error",
+        description: "Failed to load demo data. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const clearDemoData = async () => {
+    if (!user) return;
+
+    setIsLoading(true);
+    try {
+      // Delete demo claims (those with demo- prefix)
+      const { error: claimsError } = await supabase
+        .from("billing_claims")
+        .delete()
+        .eq("user_id", user.id)
+        .like("claim_number", "demo-%");
+
+      if (claimsError) throw claimsError;
+
+      // Delete demo MCO contracts
+      const { error: contractsError } = await supabase
+        .from("billing_mco_contracts")
+        .delete()
+        .eq("user_id", user.id)
+        .like("contract_number", "demo-%");
+
+      if (contractsError) throw contractsError;
+
+      // Delete demo remittances
+      const { error: remittancesError } = await supabase
+        .from("billing_remittances")
+        .delete()
+        .eq("user_id", user.id)
+        .like("remittance_number", "demo-%");
+
+      if (remittancesError) throw remittancesError;
+
+      setIsDemoActive(false);
+      toast({
+        title: "Demo Data Cleared",
+        description: "All sample billing data has been removed.",
+      });
+
+      // Reload the page to reflect changes
+      window.location.reload();
+    } catch (error) {
+      console.error("Error clearing demo data:", error);
+      toast({
+        title: "Error",
+        description: "Failed to clear demo data. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const checkDemoDataExists = async () => {
+    if (!user) return false;
+
+    const { data } = await supabase
+      .from("billing_claims")
+      .select("id")
+      .eq("user_id", user.id)
+      .like("claim_number", "demo-%")
+      .limit(1);
+
+    const exists = data && data.length > 0;
+    setIsDemoActive(exists);
+    return exists;
+  };
+
+  return {
+    isLoading,
+    isDemoActive,
+    loadDemoData,
+    clearDemoData,
+    checkDemoDataExists,
+  };
+}

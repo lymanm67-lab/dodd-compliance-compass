@@ -8,6 +8,7 @@ import { ClaimsManager } from "@/components/billing/ClaimsManager";
 import { MCOManager } from "@/components/billing/MCOManager";
 import { RemittanceTracker } from "@/components/billing/RemittanceTracker";
 import { BillingAPIConnect } from "@/components/billing/BillingAPIConnect";
+import { BillingDemoBanner } from "@/components/billing/BillingDemoBanner";
 import { useAuth } from "@/hooks/useAuth";
 import { Navigate } from "react-router-dom";
 
@@ -27,7 +28,7 @@ export default function BillingPage() {
     <div className="min-h-screen bg-background">
       <AppHeader />
       <main className="container mx-auto px-4 py-8">
-        <div className="mb-8">
+        <div className="mb-6">
           <div className="flex items-center gap-3 mb-2">
             <DollarSign className="h-8 w-8 text-primary" />
             <h1 className="text-3xl font-bold">Billing Management</h1>
@@ -37,6 +38,9 @@ export default function BillingPage() {
             Claims tracking, MCO contract management, and remittance reconciliation for Ohio Medicaid
           </p>
         </div>
+
+        {/* Demo Mode Banner */}
+        <BillingDemoBanner />
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-5 lg:w-auto lg:inline-grid">
