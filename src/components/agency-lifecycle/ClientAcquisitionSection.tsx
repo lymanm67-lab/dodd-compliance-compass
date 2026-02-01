@@ -55,7 +55,7 @@ const downloadAsPDF = (title: string, content: string) => {
     </body>
     </html>
   `;
-  openPrintableContent(htmlContent, title);
+  openPrintableContent(htmlContent, { title });
 };
 
 // Helper functions to generate TTS text for each content type
@@ -734,7 +734,7 @@ For SSAs: "We'd love to be a resource for your caseload. May I follow up with yo
 For families: "We'd be honored to support your family. Can I schedule a time to learn more about [individual's name]'s needs?"
 
 CLOSING:
-"Thank you again for being here. Please enjoy refreshments, take a tour, and don't hesitate to ask questions. Here's my card—I'd love to stay in touch."\`
+"Thank you again for being here. Please enjoy refreshments, take a tour, and don't hesitate to ask questions. Here's my card—I'd love to stay in touch."`
       }
     ]
   },
@@ -753,9 +753,9 @@ CLOSING:
       "Use survey data to improve services continuously"
     ],
     examples: [
-      "\\"Our pre-service survey asks families what success looks like for them—we reference this throughout services to stay aligned.\\"",
-      "\\"We compare pre and post surveys at the annual ISP meeting to show measurable progress.\\"",
-      "\\"Sharing our aggregated satisfaction data with the County Board helped us get on their preferred provider list.\\""
+      "\"Our pre-service survey asks families what success looks like for them—we reference this throughout services to stay aligned.\"",
+      "\"We compare pre and post surveys at the annual ISP meeting to show measurable progress.\"",
+      "\"Sharing our aggregated satisfaction data with the County Board helped us get on their preferred provider list.\""
     ],
     pitfalls: [
       {
