@@ -368,6 +368,63 @@ export function BillingAPIConnect() {
 
   return (
     <div className="space-y-6">
+      {/* Quick Links to External Portals */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <ExternalLink className="h-5 w-5 text-primary" />
+            Quick Links to Provider Portals
+          </CardTitle>
+          <CardDescription>
+            Direct links to clearinghouse and MCO provider portals for registration and API key setup
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div>
+              <h4 className="text-sm font-medium text-muted-foreground mb-3">Clearinghouses</h4>
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {AVAILABLE_APIS.filter(api => api.type === "clearinghouse").map(api => (
+                  <a
+                    key={api.id}
+                    href={api.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3 rounded-lg border bg-card hover:bg-accent transition-colors group"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Link2 className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
+                      <span className="text-sm font-medium">{api.name}</span>
+                    </div>
+                    <ExternalLink className="h-3 w-3 text-muted-foreground group-hover:text-primary" />
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h4 className="text-sm font-medium text-muted-foreground mb-3">Ohio MCO Provider Portals</h4>
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {AVAILABLE_APIS.filter(api => api.type === "mco").map(api => (
+                  <a
+                    key={api.id}
+                    href={api.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3 rounded-lg border bg-card hover:bg-accent transition-colors group"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Link2 className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
+                      <span className="text-sm font-medium">{api.name}</span>
+                    </div>
+                    <ExternalLink className="h-3 w-3 text-muted-foreground group-hover:text-primary" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Add New Connection */}
       <Card>
         <CardHeader>
