@@ -1,0 +1,159 @@
+import { motion } from "framer-motion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { 
+  Shield, 
+  Star, 
+  CalendarCheck,
+  ArrowRight,
+  Play,
+  CheckCircle2,
+  FileCheck,
+  Users,
+  ClipboardCheck,
+  AlertTriangle
+} from "lucide-react";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.5 }
+  }
+};
+
+export function AuditReadyHero() {
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 via-background to-background py-12 md:py-20 lg:py-28">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div 
+          className="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
+          animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div 
+          className="absolute -bottom-40 -left-40 w-96 h-96 bg-accent/10 rounded-full blur-3xl"
+          animate={{ scale: [1.2, 1, 1.2], opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </div>
+      
+      <div className="container relative z-10 px-4">
+        <motion.div 
+          className="max-w-4xl mx-auto text-center"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          {/* Trust Badge */}
+          <motion.div variants={itemVariants}>
+            <Badge 
+              variant="secondary" 
+              className="inline-flex items-center gap-2 bg-traffic-green/10 border border-traffic-green/30 text-traffic-green px-4 py-2 text-sm mb-6"
+            >
+              <Shield className="w-4 h-4" />
+              <span className="font-medium">Audit-Ready Operating System for Ohio DODD Providers</span>
+            </Badge>
+          </motion.div>
+          
+          {/* Main Headline */}
+          <motion.h1 
+            variants={itemVariants}
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground mb-6 leading-tight"
+          >
+            Be audit-ready{" "}
+            <span className="text-gradient-gold">all year</span>,
+            <br className="hidden sm:block" />
+            not just audit week.
+          </motion.h1>
+          
+          {/* Subheadline */}
+          <motion.p 
+            variants={itemVariants}
+            className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed"
+          >
+            From daily monitoring to audit readiness, COMPASS keeps your agency compliant and sustainable.
+          </motion.p>
+
+          {/* Emotional Appeal Box */}
+          <motion.div 
+            variants={itemVariants}
+            className="bg-card border border-border rounded-xl p-6 md:p-8 mb-10 max-w-3xl mx-auto text-left"
+          >
+            <h2 className="text-xl md:text-2xl font-semibold text-foreground mb-4 flex items-center gap-2">
+              <CalendarCheck className="h-6 w-6 text-traffic-green" />
+              Imagine what it would feel like to pass your next audit with minor to no citations.
+            </h2>
+            <ul className="space-y-3 text-muted-foreground">
+              <li className="flex items-start gap-3">
+                <CheckCircle2 className="h-5 w-5 text-traffic-green mt-0.5 shrink-0" />
+                <span>No last-minute scramble.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle2 className="h-5 w-5 text-traffic-green mt-0.5 shrink-0" />
+                <span>No hunting through inboxes.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle2 className="h-5 w-5 text-traffic-green mt-0.5 shrink-0" />
+                <span>No sinking feeling that something got missed.</span>
+              </li>
+            </ul>
+            <p className="mt-6 text-foreground font-medium">
+              COMPASS turns daily compliance work into organized proof, so audit week becomes <span className="text-traffic-green">confirmation, not chaos</span>. It supports quality care and a clear path for staff growth, because strong documentation should reflect strong service—not stress.
+            </p>
+          </motion.div>
+
+          {/* CTAs */}
+          <motion.div 
+            variants={itemVariants}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10"
+          >
+            <Link to="/consultation">
+              <Button size="lg" className="h-14 px-8 text-lg gap-2 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg">
+                <CalendarCheck className="h-5 w-5" />
+                Book a Demo
+                <ArrowRight className="h-5 w-5" />
+              </Button>
+            </Link>
+            <Link to="/mock-audit">
+              <Button size="lg" variant="outline" className="h-14 px-8 text-lg gap-2">
+                <Play className="h-5 w-5" />
+                See What Audit-Ready Looks Like
+              </Button>
+            </Link>
+          </motion.div>
+
+          {/* Quick Stats */}
+          <motion.div 
+            variants={itemVariants}
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto"
+          >
+            {[
+              { icon: Shield, value: "500+", label: "Agencies Trust Us" },
+              { icon: FileCheck, value: "98%", label: "Audit Success Rate" },
+              { icon: Users, value: "10k+", label: "Staff Tracked" },
+              { icon: ClipboardCheck, value: "24/7", label: "Compliance Monitoring" }
+            ].map((stat, idx) => (
+              <div key={idx} className="bg-card/50 border border-border/50 rounded-lg p-4 text-center">
+                <stat.icon className="h-6 w-6 mx-auto mb-2 text-primary" />
+                <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+                <p className="text-xs text-muted-foreground">{stat.label}</p>
+              </div>
+            ))}
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
