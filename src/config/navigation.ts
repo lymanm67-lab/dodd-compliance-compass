@@ -112,7 +112,6 @@ export const navCategories: NavCategory[] = [
       { href: "/billing", label: "Billing", icon: DollarSign, iconColor: "text-emerald-400", tier: "professional" },
       { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional" },
       { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth" },
-      { href: "/industry-analytics", label: "Industry Analytics", icon: Stethoscope, iconColor: "text-indigo-400", tier: "growth" },
     ],
   },
   // 7. Sustaining & Growth
@@ -129,6 +128,7 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-amber-400",
     items: [
       { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400" },
+      { href: "/industry-analytics", label: "Industry Analytics", icon: Stethoscope, iconColor: "text-indigo-400", tier: "growth" },
       { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth" },
       { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency" },
       { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "professional" },
