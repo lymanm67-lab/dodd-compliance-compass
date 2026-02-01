@@ -23,6 +23,15 @@ import { WelcomeModal } from "@/components/WelcomeModal";
 import { SnapshotLeadCaptureCTA } from "@/components/SnapshotLeadCaptureCTA";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
+import {
+  AuditReadyHero,
+  WhyAuditsFail,
+  WhatIsCompass,
+  CompassFeatures,
+  HowItWorks,
+  WhoIsItFor,
+  ClosingCTA
+} from "@/components/landing";
 import { 
   Loader2, 
   Mail, 
@@ -41,7 +50,8 @@ import {
   Sparkles, 
   CheckCircle2,
   Clock,
-  Quote
+  Quote,
+  CalendarCheck
 } from "lucide-react";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
@@ -63,11 +73,11 @@ const itemVariants = {
   }
 };
 
-// Hero copy variants for A/B testing
+// Hero copy variants for A/B testing - now focused on audit readiness
 const heroVariants = {
   control: {
-    headline: { line1: "Transform Your", line2: "Compliance Game" },
-    subheadline: "Join hundreds of Ohio DODD providers who've simplified their compliance workflow.",
+    headline: { line1: "Be audit-ready", line2: "all year, not just audit week" },
+    subheadline: "From daily monitoring to audit readiness, COMPASS keeps your agency compliant and sustainable.",
   },
   urgency: {
     headline: { line1: "Your Next Survey", line2: "Could Be Tomorrow" },
@@ -316,36 +326,36 @@ export default function AuthPage() {
   }
 
   const quickStats = [
-    { icon: Zap, value: "5 min", label: "Quick setup" },
-    { icon: Users, value: "500+", label: "Agencies trust us" },
-    { icon: TrendingUp, value: "98%", label: "Satisfaction rate" },
-    { icon: Clock, value: "10+", label: "Hours saved weekly" }
+    { icon: Shield, value: "500+", label: "Agencies trust us" },
+    { icon: CheckCircle2, value: "98%", label: "Audit success rate" },
+    { icon: Users, value: "10k+", label: "Staff tracked" },
+    { icon: Clock, value: "24/7", label: "Compliance monitoring" }
   ];
 
   const features = [
     {
       icon: Shield,
-      title: "Stay Audit-Ready",
-      description: "Real-time compliance monitoring keeps you prepared 24/7",
+      title: "Build Proof Daily",
+      description: "Track policies, acknowledgements, and evidence as work happens",
       color: "from-traffic-green to-green-400"
     },
     {
       icon: CheckCircle2,
-      title: "Clear Guidance",
-      description: "Plain language recommendations—no jargon, just action",
+      title: "Keep Staff Clean",
+      description: "Training matrix with due dates, reminders, and clear visibility",
       color: "from-primary to-blue-400"
     },
     {
       icon: Sparkles,
-      title: "SCALE Framework",
-      description: "Our proven methodology for compliance excellence",
+      title: "Close Gaps Right",
+      description: "Corrective action plans with owners, timelines, and closure evidence",
       color: "from-accent to-primary"
     }
   ];
   const homeFaqs = [
-    { question: "What is the SCALE Effect framework?", answer: "SCALE stands for Structure, Compliance, Accountability, Leadership, and Excellence - five key domains for Ohio DODD agency compliance." },
+    { question: "What is COMPASS?", answer: "COMPASS is your audit-readiness operating system—Compliance Oversight, Monitoring, Procedures, Accountability, Staff Success. It helps you run compliance like a routine, not a rescue mission." },
     { question: "How does the Compliance Snapshot work?", answer: "Our free assessment evaluates your agency across 5 compliance domains and provides a traffic-light status with actionable recommendations." },
-    { question: "Is my data secure?", answer: "Yes, all data is encrypted and stored securely. We follow industry best practices for data protection." },
+    { question: "Why do audits go sideways?", answer: "Most citations don't come from one big mistake—they come from small gaps that pile up: missing acknowledgements, scattered training proof, thin closure evidence. COMPASS helps you catch those gaps early." },
   ];
 
   return (
@@ -398,14 +408,10 @@ export default function AuthPage() {
               <motion.div variants={itemVariants}>
                 <Badge 
                   variant="secondary" 
-                  className="inline-flex items-center gap-1.5 sm:gap-2 bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm mb-4 sm:mb-6"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 bg-traffic-green/20 border border-traffic-green/30 text-primary-foreground px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm mb-4 sm:mb-6"
                 >
-                  <div className="flex items-center gap-0.5">
-                    {[1,2,3,4,5].map((i) => (
-                      <Star key={i} className="w-2.5 sm:w-3 h-2.5 sm:h-3 fill-accent text-accent" />
-                    ))}
-                  </div>
-                  <span className="font-medium">Trusted by 500+ Agencies</span>
+                  <Shield className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-traffic-green" />
+                  <span className="font-medium">Audit-Ready Operating System for Ohio DODD Providers</span>
                 </Badge>
               </motion.div>
               
@@ -774,60 +780,20 @@ export default function AuthPage() {
           </div>
         </section>
 
-        {/* Feature Cards Section */}
-        <section className="py-10 sm:py-16 md:py-24 bg-background">
-          <div className="container px-3 sm:px-4">
-            <motion.div 
-              className="text-center mb-8 sm:mb-12"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <Badge variant="outline" className="mb-3 sm:mb-4 px-3 sm:px-4 py-1">
-                <Sparkles className="w-3 h-3 mr-1.5 sm:mr-2" />
-                Why Join Us
-              </Badge>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-foreground mb-3 sm:mb-4">
-                What You'll Get
-              </h2>
-              <p className="text-sm sm:text-lg text-muted-foreground max-w-xl mx-auto px-2 sm:px-0">
-                Everything you need to stay compliant and stress-free
-              </p>
-            </motion.div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 max-w-5xl mx-auto">
-              {features.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <Card className="relative overflow-hidden group hover:shadow-xl transition-all duration-300 border-border/50 h-full">
-                    <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.color}`} />
-                    <CardContent className="pt-6 sm:pt-8 pb-4 sm:pb-6 px-4 sm:px-6 text-center">
-                      <motion.div 
-                        className={`w-12 sm:w-14 h-12 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-3 sm:mb-5 shadow-lg`}
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        transition={{ type: "spring", stiffness: 400 }}
-                      >
-                        <item.icon className="w-6 sm:w-7 h-6 sm:h-7 text-white" />
-                      </motion.div>
-                      <h3 className="text-lg sm:text-xl font-display font-semibold text-foreground mb-2 sm:mb-3">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                        {item.description}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* NEW: Why Audits Fail Section */}
+        <WhyAuditsFail />
+
+        {/* NEW: What is COMPASS Section */}
+        <WhatIsCompass />
+
+        {/* NEW: COMPASS Features Section */}
+        <CompassFeatures />
+
+        {/* NEW: How It Works Section */}
+        <HowItWorks />
+
+        {/* NEW: Who Is It For Section */}
+        <WhoIsItFor />
 
         {/* Free Tools Section */}
         <FreeToolsSection />
@@ -841,8 +807,12 @@ export default function AuthPage() {
         {/* FAQ Section */}
         <FAQSection />
 
+        {/* NEW: Closing CTA Section */}
+        <ClosingCTA />
+
 
         {/* Bottom CTA Buttons */}
+        {/* Bottom Quick Links */}
         <section className="py-8 sm:py-12 bg-muted/30 border-t border-border">
           <div className="container px-3 sm:px-4">
             <motion.div 
@@ -852,42 +822,40 @@ export default function AuthPage() {
               viewport={{ once: true }}
             >
               <h3 className="text-xl sm:text-2xl font-display font-bold text-foreground mb-2">
-                Explore Before You Sign Up
+                Ready to Get Started?
               </h3>
               <p className="text-sm sm:text-base text-muted-foreground">
-                Try our free tools or see what premium features can do for you
+                Choose your path to audit readiness
               </p>
             </motion.div>
             
             <motion.div 
-              className="flex flex-col items-center justify-center gap-3 sm:gap-4"
+              className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <Link to="/snapshot" className="w-full sm:w-auto">
-                <Button size="lg" className="gap-2 w-full sm:min-w-[200px]">
-                  <Play className="w-4 h-4" />
-                  Start Free Snapshot
+              <Link to="/consultation" className="w-full sm:w-auto">
+                <Button size="lg" className="gap-2 w-full sm:min-w-[200px] bg-accent hover:bg-accent/90">
+                  <CalendarCheck className="w-4 h-4" />
+                  Book a Demo
                 </Button>
               </Link>
               
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
-                <Link to="/user-guide" className="w-full sm:w-auto">
-                  <Button size="lg" variant="outline" className="gap-2 w-full sm:min-w-[200px]">
-                    <Sparkles className="w-4 h-4" />
-                    Free Features Tour
-                  </Button>
-                </Link>
-                
-                <Link to="/pricing" className="w-full sm:w-auto">
-                  <Button size="lg" variant="secondary" className="gap-2 w-full sm:min-w-[200px]">
-                    <TrendingUp className="w-4 h-4" />
-                    See Pro Features
-                  </Button>
-                </Link>
-              </div>
+              <Link to="/mock-audit" className="w-full sm:w-auto">
+                <Button size="lg" variant="outline" className="gap-2 w-full sm:min-w-[200px]">
+                  <Play className="w-4 h-4" />
+                  Try Mock Audit
+                </Button>
+              </Link>
+              
+              <Link to="/pricing" className="w-full sm:w-auto">
+                <Button size="lg" variant="secondary" className="gap-2 w-full sm:min-w-[200px]">
+                  <TrendingUp className="w-4 h-4" />
+                  View Pricing
+                </Button>
+              </Link>
             </motion.div>
           </div>
         </section>
