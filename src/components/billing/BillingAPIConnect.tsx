@@ -22,6 +22,7 @@ import {
   PenLine
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { BillingAPITTSInstructions } from "./BillingAPITTSInstructions";
 
 interface APIConnection {
   id: string;
@@ -368,6 +369,9 @@ export function BillingAPIConnect() {
 
   return (
     <div className="space-y-6">
+      {/* TTS Instructions */}
+      <BillingAPITTSInstructions />
+
       {/* Quick Links to External Portals */}
       <Card>
         <CardHeader>
