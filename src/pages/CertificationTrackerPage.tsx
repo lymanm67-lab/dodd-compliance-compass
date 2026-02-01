@@ -508,7 +508,7 @@ export default function CertificationTrackerPage() {
                     <CardTitle className="text-lg">Quick Actions</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="flex flex-wrap gap-3">
+                    <div className="flex gap-2 overflow-x-auto pb-1">
                       <BulkStaffImport onImportComplete={fetchData} />
                       <BulkCertificationImport 
                         staffMembers={staff.map(s => ({ id: s.id, first_name: s.first_name, last_name: s.last_name }))}
