@@ -23,6 +23,12 @@ export interface HRScenario {
   outcome: string;
   keyTakeaway: string;
   exampleSOP?: ExampleSOP;
+  quizOptions?: {
+    correct: string;
+    incorrect: string;
+    correctHint?: string;
+    incorrectHint?: string;
+  };
 }
 
 export interface ExampleSOP {
@@ -62,7 +68,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Explain that Ohio law prohibits unsupervised contact with individuals until background checks clear. Offer paid orientation activities like policy review, online training modules, or administrative tasks that don't involve individual contact.",
         incorrectApproach: "Allowing the new hire to shadow 'just to observe' or have any contact with individuals served before background clearance.",
         outcome: "The candidate completed 16 hours of online training while waiting. When their background cleared 3 days later, they were already ahead on required certifications.",
-        keyTakeaway: "Never compromise on background check timing—use the waiting period productively for non-contact training."
+        keyTakeaway: "Never compromise on background check timing—use the waiting period productively for non-contact training.",
+        quizOptions: {
+          correct: "Assign paid orientation tasks like policy review and online training until background clears",
+          incorrect: "Allow supervised shadowing since they'll be with experienced staff at all times",
+          correctHint: "No individual contact until clearance",
+          incorrectHint: "Ohio law makes no exception for supervised contact"
+        }
       },
       {
         id: "bg-2",
@@ -71,7 +83,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Schedule a private meeting with the employee immediately. Approach with facts, not accusations. Review whether this impacts their ability to perform job duties (especially if they transport individuals). Document the conversation and any action taken.",
         incorrectApproach: "Ignoring the notification, waiting to see if the employee discloses it, or immediately terminating without investigation.",
         outcome: "The employee disclosed the situation when asked. Since they didn't transport individuals and it was a first offense, they were placed on a performance improvement plan with a requirement to report all court proceedings.",
-        keyTakeaway: "Rapback alerts require prompt, documented response—but investigation before termination protects both the agency and the employee."
+        keyTakeaway: "Rapback alerts require prompt, documented response—but investigation before termination protects both the agency and the employee.",
+        quizOptions: {
+          correct: "Meet privately with the employee to discuss, assess job impact, and document the conversation",
+          incorrect: "Wait to see if they disclose it themselves before taking any action",
+          correctHint: "Prompt response protects the agency",
+          incorrectHint: "Delayed response increases liability"
+        }
       }
     ],
     bestPractices: [
@@ -116,7 +134,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Develop relationships with local nursing programs, community colleges, and workforce development agencies. Create an 'always accepting applications' culture. Host quarterly open houses. Build a database of previous applicants who weren't selected but showed promise.",
         incorrectApproach: "Only posting positions when there's an immediate vacancy and relying solely on online job boards.",
         outcome: "After implementing proactive recruiting, average time-to-fill dropped from 6 weeks to 2 weeks. The agency maintained a pool of 10-15 pre-screened candidates at all times.",
-        keyTakeaway: "Recruiting is a continuous process, not an event. Build relationships before you need them."
+        keyTakeaway: "Recruiting is a continuous process, not an event. Build relationships before you need them.",
+        quizOptions: {
+          correct: "Partner with schools and workforce agencies, maintain ongoing applications, host quarterly open houses",
+          incorrect: "Post positions only when vacancies occur and rely on major job boards",
+          correctHint: "Proactive recruiting reduces time-to-fill",
+          incorrectHint: "Reactive recruiting leads to desperate hiring"
+        }
       },
       {
         id: "rec-2",
@@ -125,7 +149,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Partner with community organizations, places of worship, and cultural centers in underrepresented communities. Translate job postings into relevant languages. Feature diverse staff in recruitment materials. Examine whether requirements inadvertently screen out qualified candidates.",
         incorrectApproach: "Continuing to post in the same places and hoping different candidates will apply.",
         outcome: "Within one year, workforce diversity increased by 35%. Individual and family satisfaction scores improved, and staff reported better cultural understanding across the team.",
-        keyTakeaway: "Intentional outreach to diverse communities strengthens your workforce and improves care quality."
+        keyTakeaway: "Intentional outreach to diverse communities strengthens your workforce and improves care quality.",
+        quizOptions: {
+          correct: "Partner with cultural organizations, translate postings, and review requirements for unintended barriers",
+          incorrect: "Keep posting in the same places and hope for different applicants over time",
+          correctHint: "Intentional outreach yields results",
+          incorrectHint: "Same approach = same results"
+        }
       }
     ],
     bestPractices: [
@@ -169,7 +199,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Ask: 'Tell me about a specific time when you de-escalated a challenging situation. What was happening, what did you do, and what was the result?' Follow up with probing questions: 'What would you do differently if it happened again?'",
         incorrectApproach: "Asking hypothetical questions like 'What would you do if someone became aggressive?' or accepting vague answers like 'I stay calm.'",
         outcome: "The behavioral question revealed the candidate had experience with crisis intervention training and could articulate specific techniques they'd used successfully.",
-        keyTakeaway: "Past behavior is the best predictor of future behavior. Always ask for specific examples."
+        keyTakeaway: "Past behavior is the best predictor of future behavior. Always ask for specific examples.",
+        quizOptions: {
+          correct: "Ask for a specific past example: 'Tell me about a time you de-escalated a challenging situation'",
+          incorrect: "Ask a hypothetical: 'What would you do if someone became aggressive?'",
+          correctHint: "Past behavior predicts future behavior",
+          incorrectHint: "Hypotheticals yield rehearsed answers"
+        }
       },
       {
         id: "int-2",
@@ -178,7 +214,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Ask all candidates the same question: 'This position requires flexibility with scheduling, including some weekends and holidays. Are you able to meet that requirement?' Focus on job requirements, not personal beliefs.",
         incorrectApproach: "Asking about their religious practices, what holidays they observe, or making assumptions about availability based on appearance.",
         outcome: "The candidate confirmed they could meet scheduling requirements. The interview remained legally compliant and professionally respectful.",
-        keyTakeaway: "Focus on job requirements, not personal characteristics. Ask the same questions of all candidates."
+        keyTakeaway: "Focus on job requirements, not personal characteristics. Ask the same questions of all candidates.",
+        quizOptions: {
+          correct: "Ask about ability to meet scheduling requirements without mentioning religion",
+          incorrect: "Ask which religious holidays they observe to plan coverage",
+          correctHint: "Focus on job requirements only",
+          incorrectHint: "Religion is a protected class"
+        }
       },
       {
         id: "int-3",
@@ -187,7 +229,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Focus on job requirements: 'This position requires proficiency with electronic documentation systems and ability to assist with transfers and positioning. Tell me about your experience with these tasks.' Ask about skills and abilities, not age.",
         incorrectApproach: "Asking 'How much longer do you plan to work?' or 'Do you think you can keep up with younger staff?' or commenting 'You'd be working with people half your age.'",
         outcome: "The candidate demonstrated strong technology skills from their current role and described physical capabilities that exceeded requirements. Age assumptions would have caused you to miss an excellent hire.",
-        keyTakeaway: "Never make assumptions about capability based on age. Focus on whether they can perform the essential functions of the job."
+        keyTakeaway: "Never make assumptions about capability based on age. Focus on whether they can perform the essential functions of the job.",
+        quizOptions: {
+          correct: "Ask about their experience with electronic documentation and physical job duties",
+          incorrect: "Ask how much longer they plan to work before retirement",
+          correctHint: "Assess skills, not assumptions",
+          incorrectHint: "Age-related questions violate ADEA"
+        }
       },
       {
         id: "int-4",
@@ -196,7 +244,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Ask: 'This position may require occasional overtime or schedule changes with short notice. Are you able to meet those requirements?' This addresses the legitimate concern without inquiring about family status.",
         incorrectApproach: "Asking 'Do you have children?' or 'Who will watch your kids when you work evenings?' or 'Are you planning to have more children?' or 'Is your husband supportive of you working these hours?'",
         outcome: "The candidate confirmed flexibility without any discussion of family status. Her personal arrangements are not your business as long as she can meet job requirements.",
-        keyTakeaway: "Questions about children, pregnancy plans, marital status, or childcare arrangements are discriminatory. Focus only on whether the candidate can meet scheduling requirements."
+        keyTakeaway: "Questions about children, pregnancy plans, marital status, or childcare arrangements are discriminatory. Focus only on whether the candidate can meet scheduling requirements.",
+        quizOptions: {
+          correct: "Ask if they can meet overtime and schedule change requirements",
+          incorrect: "Ask who will watch their children during evening shifts",
+          correctHint: "Focus on the job requirement",
+          incorrectHint: "Family status is protected"
+        }
       },
       {
         id: "int-5",
@@ -205,7 +259,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Ask all candidates the same question: 'This position requires assisting individuals with transfers, positioning, and mobility. Can you perform these functions with or without reasonable accommodation?' Let the candidate identify what they can do.",
         incorrectApproach: "Asking 'What's wrong with you?' or 'How did you end up in a wheelchair?' or 'I don't see how you could do this job' or assuming they can't perform duties without asking.",
         outcome: "The candidate explained they had successfully performed similar duties at their previous employer using adaptive equipment. They provided references who confirmed their excellent performance.",
-        keyTakeaway: "Never assume a person with a visible disability cannot perform job functions. Ask if they can perform essential functions with or without accommodation—let them tell you what they can do."
+        keyTakeaway: "Never assume a person with a visible disability cannot perform job functions. Ask if they can perform essential functions with or without accommodation—let them tell you what they can do.",
+        quizOptions: {
+          correct: "Ask if they can perform essential functions with or without reasonable accommodation",
+          incorrect: "Express concern about how they could possibly do transfers from a wheelchair",
+          correctHint: "Let the candidate explain their capabilities",
+          incorrectHint: "Never assume based on disability"
+        }
       },
       {
         id: "int-6",
@@ -214,7 +274,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Ask: 'This position requires clear communication with individuals served, families, and team members. Tell me about a time when you had to communicate complex information to someone. How did you ensure they understood?' Assess communication skills through behavioral questions.",
         incorrectApproach: "Asking 'Where are you from originally?' or 'Is English your first language?' or 'How long have you been in this country?' or commenting 'Your accent might be hard for our clients to understand.'",
         outcome: "The candidate's communication skills were excellent—they demonstrated patience and clarity in explaining complex concepts during the interview itself. Their diverse background was an asset for serving a diverse population.",
-        keyTakeaway: "Having an accent is not a job disqualifier. Assess actual communication ability through the interview itself and behavioral questions, not assumptions based on national origin."
+        keyTakeaway: "Having an accent is not a job disqualifier. Assess actual communication ability through the interview itself and behavioral questions, not assumptions based on national origin.",
+        quizOptions: {
+          correct: "Ask a behavioral question about communicating complex information to others",
+          incorrect: "Ask where they're from originally to understand their background",
+          correctHint: "Assess actual communication skills",
+          incorrectHint: "National origin questions are illegal"
+        }
       }
     ],
     bestPractices: [
@@ -271,7 +337,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Interview both parties separately using the same structured questions. Ask for specific details: exact words used, date, time, location, what happened immediately before and after. Look for corroborating evidence: text messages, schedule records, anyone who saw them together that day. Assess credibility based on specificity, consistency, and demeanor.",
         incorrectApproach: "Concluding 'we can't prove anything' without thorough investigation, or assuming one party is lying based on personal impressions.",
         outcome: "Investigation revealed the accused had made similar comments to another employee who hadn't reported. The pattern supported the complainant's account, leading to corrective action.",
-        keyTakeaway: "Most investigations don't have smoking-gun evidence. Thorough investigation often reveals patterns that support conclusions."
+        keyTakeaway: "Most investigations don't have smoking-gun evidence. Thorough investigation often reveals patterns that support conclusions.",
+        quizOptions: {
+          correct: "Interview both parties separately, gather specific details, and look for corroborating evidence",
+          incorrect: "Conclude you can't prove anything since there are no witnesses",
+          correctHint: "Patterns often emerge from thorough investigation",
+          incorrectHint: "Giving up without investigating creates liability"
+        }
       },
       {
         id: "inv-2",
@@ -280,7 +352,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Investigate the allegation regardless of anonymity. Review timecard records, compare to schedules, interview the supervisor and employee separately about their documentation practices. Document your investigation process thoroughly.",
         incorrectApproach: "Dismissing anonymous complaints as 'probably just a disgruntled employee' or confronting the supervisor with the anonymous letter.",
         outcome: "Timecard review revealed discrepancies between scheduled hours and hours paid. The supervisor admitted to 'rounding up' for the employee. Both received corrective action.",
-        keyTakeaway: "Anonymous complaints deserve investigation. The allegation's validity matters more than who made it."
+        keyTakeaway: "Anonymous complaints deserve investigation. The allegation's validity matters more than who made it.",
+        quizOptions: {
+          correct: "Review timecard records, compare to schedules, and interview parties separately",
+          incorrect: "Dismiss it as a disgruntled employee complaint since it's anonymous",
+          correctHint: "Validity matters, not the source",
+          incorrectHint: "Ignoring allegations increases risk"
+        }
       }
     ],
     bestPractices: [
@@ -325,7 +403,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Schedule a pre-disciplinary meeting. State the facts: 'Our records show you were late on [dates]. Before I make any decisions, I want to hear your perspective. Is there anything you'd like to share?' Listen fully before responding. Consider mitigating factors. Then issue appropriate discipline with clear expectations.",
         incorrectApproach: "Leaving a written warning on the employee's desk without discussion, or ambushing them with discipline without opportunity to respond.",
         outcome: "The employee explained they'd started caring for an elderly parent and were struggling with the morning routine. Together, you adjusted their schedule to start 30 minutes later, solving the problem without formal discipline.",
-        keyTakeaway: "Due process means hearing the employee's side before deciding. Sometimes the 'problem' has a reasonable solution."
+        keyTakeaway: "Due process means hearing the employee's side before deciding. Sometimes the 'problem' has a reasonable solution.",
+        quizOptions: {
+          correct: "Schedule a meeting to present facts and hear the employee's perspective before deciding",
+          incorrect: "Leave the written warning on their desk to avoid an uncomfortable conversation",
+          correctHint: "Due process requires hearing their side",
+          incorrectHint: "No opportunity to respond violates fairness"
+        }
       },
       {
         id: "dp-2",
@@ -334,7 +418,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Review the previous situation thoroughly. Understand why different action was taken. If truly inconsistent, either adjust your planned action to match precedent OR document clear reasons why this situation is different (such as policy changes or additional factors).",
         incorrectApproach: "Proceeding with termination while ignoring the inconsistency, creating potential discrimination claims.",
         outcome: "Review revealed the previous employee had documented FMLA-qualifying absences. Your current employee had no such documentation. The situations were legitimately different, and you documented this distinction before proceeding.",
-        keyTakeaway: "Consistency doesn't mean identical treatment—it means similar situations get similar outcomes. Document why situations differ."
+        keyTakeaway: "Consistency doesn't mean identical treatment—it means similar situations get similar outcomes. Document why situations differ.",
+        quizOptions: {
+          correct: "Review the previous case and document why the situations are different before proceeding",
+          incorrect: "Proceed with termination since the policy is clear about no-call, no-shows",
+          correctHint: "Inconsistency creates discrimination claims",
+          incorrectHint: "Ignoring precedent exposes the agency"
+        }
       }
     ],
     bestPractices: [
@@ -379,7 +469,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Coach the supervisor to rewrite with specifics: 'On March 15, during the team meeting, employee interrupted three colleagues, said \"that's a stupid idea\" when the scheduling change was discussed, and left the meeting 10 minutes early without explanation. This behavior disrupted the meeting and discouraged other staff from sharing ideas.'",
         incorrectApproach: "Approving the vague write-up because you know the employee is difficult, or requiring so much documentation that supervisors stop documenting at all.",
         outcome: "The revised documentation was specific, factual, and defensible. The employee couldn't argue with specific behaviors and dates, and understood exactly what needed to change.",
-        keyTakeaway: "Good documentation answers: What happened? When? What was the impact? What needs to change?"
+        keyTakeaway: "Good documentation answers: What happened? When? What was the impact? What needs to change?",
+        quizOptions: {
+          correct: "Coach the supervisor to rewrite with specific dates, behaviors, and impact",
+          incorrect: "Approve it since you know the employee is difficult and the supervisor is right",
+          correctHint: "Specifics make documentation defensible",
+          incorrectHint: "Vague documentation fails in legal proceedings"
+        }
       },
       {
         id: "doc-2",
@@ -388,7 +484,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Document the pattern with specifics: 'Since January 1, you have called off on [list dates]. While each absence was approved, the cumulative effect has resulted in [specific impacts: overtime costs, coverage gaps, delayed services]. This pattern is concerning and we need to discuss how to improve attendance reliability.'",
         incorrectApproach: "Ignoring the pattern because each absence was individually excused, or disciplining for absences that were legitimately approved.",
         outcome: "The attendance conversation revealed the employee was struggling with a chronic health condition. Together, you explored FMLA and schedule accommodations that improved attendance while supporting the employee.",
-        keyTakeaway: "You can address patterns even when individual incidents were excused. Focus on the impact and work toward solutions."
+        keyTakeaway: "You can address patterns even when individual incidents were excused. Focus on the impact and work toward solutions.",
+        quizOptions: {
+          correct: "Document the pattern with dates and specific operational impacts, then discuss solutions",
+          incorrect: "Ignore it since each absence was individually approved and excused",
+          correctHint: "Patterns matter even when individual incidents are excused",
+          incorrectHint: "Cumulative impact still affects operations"
+        }
       }
     ],
     bestPractices: [
@@ -433,7 +535,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Acknowledge the concern. Review the policy against current regulations and actual practice. If updates are needed, revise the policy through proper channels. Communicate changes to all staff. In the meantime, clarify what current expectations are.",
         incorrectApproach: "Rigidly enforcing outdated policy language or ignoring policies that aren't followed anyway.",
         outcome: "Policy review revealed several provisions that contradicted current DODD requirements. The agency updated 12 policies and implemented annual review cycles.",
-        keyTakeaway: "Policies should be living documents. Regular review prevents compliance gaps and employee confusion."
+        keyTakeaway: "Policies should be living documents. Regular review prevents compliance gaps and employee confusion.",
+        quizOptions: {
+          correct: "Review the policy against current regulations and revise if needed through proper channels",
+          incorrect: "Rigidly enforce the existing policy language since that's what was approved",
+          correctHint: "Policies must reflect current law and practice",
+          incorrectHint: "Outdated policies create compliance gaps"
+        }
       },
       {
         id: "pol-2",
@@ -442,7 +550,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Consider whether accommodations are legally required (FMLA, ADA). If not legally required, evaluate whether an exception creates operational problems or unfairness. Document your decision and reasoning either way. If you grant an exception, be prepared to grant similar exceptions in similar situations.",
         incorrectApproach: "Automatically granting the exception because the employee is valued, or automatically denying it because 'policy is policy.'",
         outcome: "The situation qualified for FMLA protection, which the employee hadn't realized. Proper leave was arranged, protecting both the employee's job and the agency's compliance.",
-        keyTakeaway: "Policy exceptions should be thoughtful, documented, and consistently applied. Sometimes 'exceptions' reveal gaps in policy."
+        keyTakeaway: "Policy exceptions should be thoughtful, documented, and consistently applied. Sometimes 'exceptions' reveal gaps in policy.",
+        quizOptions: {
+          correct: "First check if FMLA or ADA applies, then evaluate the request with documented reasoning",
+          incorrect: "Grant the exception since they're a high performer and you want to keep them",
+          correctHint: "Check legal requirements first",
+          incorrectHint: "Favoritism creates precedent problems"
+        }
       }
     ],
     bestPractices: [
@@ -488,6 +602,12 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         incorrectApproach: "Assuming institutional knowledge will somehow transfer naturally or waiting until after they leave to figure out processes.",
         outcome: "Twenty-three detailed care procedures were documented, including specific preferences and techniques for each individual. New staff could provide consistent care even without the retiring employee.",
         keyTakeaway: "Capture institutional knowledge proactively. When someone says 'only I know how to do this,' that's a risk, not a feature.",
+        quizOptions: {
+          correct: "Document processes step-by-step with the retiring employee and have them train successors",
+          incorrect: "Assume knowledge will transfer naturally during their remaining shifts",
+          correctHint: "Proactive capture prevents service disruption",
+          incorrectHint: "Institutional knowledge doesn't transfer automatically"
+        },
         exampleSOP: {
           title: "Knowledge Transfer & Succession Planning SOP",
           purpose: "To ensure critical institutional knowledge is documented and transferred before key personnel departures, preventing service disruption and maintaining care quality.",
@@ -540,6 +660,12 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         incorrectApproach: "Disciplining staff for not following the SOP without understanding why they aren't, or accepting the non-compliance as 'just how things are.'",
         outcome: "The medication storage location was reorganized to match the SOP steps. Staff compliance improved immediately because the procedure now made sense in their environment.",
         keyTakeaway: "If people consistently don't follow an SOP, the problem is often the SOP, not the people. Investigate before disciplining.",
+        quizOptions: {
+          correct: "Review the SOP with frontline staff to understand the gap and fix the process or setup",
+          incorrect: "Discipline staff for not following the documented procedure",
+          correctHint: "Non-compliance often signals process problems",
+          incorrectHint: "Punishing without investigating misses root cause"
+        },
         exampleSOP: {
           title: "Medication Administration SOP",
           purpose: "To ensure safe, accurate, and compliant administration of medications to individuals served, following the Six Rights of Medication Administration.",
@@ -631,7 +757,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Prepare thoroughly: have documentation ready, know your talking points, have final paperwork prepared. Be direct: 'We've discussed your performance issues several times, and unfortunately, we haven't seen the improvement we need. Today is your last day.' Allow them to respond briefly, but don't argue or relitigate past decisions. Treat them with dignity throughout.",
         incorrectApproach: "Being vague about the reason, over-explaining to justify the decision, allowing the meeting to become an argument, or handling the termination in a way that humiliates the employee.",
         outcome: "The termination meeting lasted 15 minutes. The employee was upset but understood the decision wasn't a surprise. They were allowed to say goodbye to colleagues and left with their dignity intact.",
-        keyTakeaway: "Termination is hard but doesn't have to be brutal. Be direct, be brief, be human."
+        keyTakeaway: "Termination is hard but doesn't have to be brutal. Be direct, be brief, be human.",
+        quizOptions: {
+          correct: "Prepare documentation, be direct about the decision, allow brief response, treat with dignity",
+          incorrect: "Over-explain the reasoning to justify the decision and avoid conflict",
+          correctHint: "Direct and prepared = professional",
+          incorrectHint: "Over-explaining invites arguments"
+        }
       },
       {
         id: "term-2",
@@ -640,7 +772,13 @@ export const HR_HUB_TOPICS: HRTopic[] = [
         correctApproach: "Consider accepting the resignation. This often results in a cleaner ending—the employee saves face, and you achieve your goal. However, if there are serious conduct issues or you need them out immediately, you can accept the resignation effective immediately.",
         incorrectApproach: "Rejecting the resignation to 'fire them anyway,' or keeping them for two weeks when there are serious performance or conduct concerns.",
         outcome: "The resignation was accepted effective immediately with two weeks' pay in lieu of notice. The employee departed gracefully, and both parties avoided a contentious termination.",
-        keyTakeaway: "Sometimes the best termination is a resignation. Focus on the outcome, not on 'winning.'"
+        keyTakeaway: "Sometimes the best termination is a resignation. Focus on the outcome, not on 'winning.'",
+        quizOptions: {
+          correct: "Accept the resignation - you achieve your goal and the employee saves face",
+          incorrect: "Reject the resignation so you can fire them and put it on their record",
+          correctHint: "Focus on outcome, not 'winning'",
+          incorrectHint: "Ego-driven decisions create unnecessary conflict"
+        }
       }
     ],
     bestPractices: [
