@@ -16,6 +16,8 @@ import { AgencyFundingScenarios } from "@/components/AgencyFundingScenarios";
 import { LifecycleGamification } from "@/components/agency-lifecycle/LifecycleGamification";
 import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingResources";
 import { ClientAcquisitionSection } from "@/components/agency-lifecycle/ClientAcquisitionSection";
+import { LoanProviderIntegration } from "@/components/agency-lifecycle/LoanProviderIntegration";
+import { CountyBoardTracker } from "@/components/agency-lifecycle/CountyBoardTracker";
 import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { 
@@ -890,6 +892,19 @@ export default function AgencyStartupPage() {
             )}
           </div>
         </div>
+
+        {/* Startup Tools Section */}
+        <CollapsiblePageSection
+          title="Startup Tools"
+          description="Financing options and county board application tracking"
+          icon={<Calculator className="w-5 h-5" />}
+          defaultOpen={true}
+        >
+          <div className="px-4 md:px-8 grid md:grid-cols-2 gap-6">
+            <LoanProviderIntegration />
+            <CountyBoardTracker />
+          </div>
+        </CollapsiblePageSection>
 
         {/* Professional Networking & Memberships */}
         <CollapsiblePageSection
