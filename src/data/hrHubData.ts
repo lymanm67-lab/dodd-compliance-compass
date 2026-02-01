@@ -925,7 +925,7 @@ export interface QuickReferenceItem {
   referenceUrl?: string;
 }
 
-export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickReferenceItem)[]; note?: string; references?: { label: string; url: string }[] }> = [
+export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickReferenceItem)[]; note?: string; references?: { label: string; url: string }[]; collapsible?: boolean }> = [
   {
     title: "Investigation Timeline",
     items: [
@@ -956,6 +956,29 @@ export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickRe
     ]
   },
   {
+    title: "New Hire Checklist",
+    items: [
+      "Offer letter signed & returned",
+      "Background check cleared (BCI/FBI)",
+      "I-9 completed within 3 business days",
+      "W-4 and state tax forms completed",
+      "Direct deposit authorization",
+      "Emergency contact information",
+      "Orientation training scheduled"
+    ]
+  },
+  {
+    title: "Exit Interview Essentials",
+    items: [
+      "Conduct interview during notice period",
+      "Ask about reasons for leaving",
+      "Collect feedback on supervision",
+      "Document improvement suggestions",
+      "Review final pay & benefits",
+      "Collect company property & keys"
+    ]
+  },
+  {
     title: "Record Retention Requirements",
     items: [
       { text: "Personnel Files: 7 years after separation", reference: "OAC 5123-2-08", referenceUrl: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08" },
@@ -971,7 +994,8 @@ export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickRe
       { label: "OAC 5123-2-08 (Provider Requirements)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08" },
       { label: "OAC 5123-2-02 (Background Checks)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02" },
       { label: "OAC 5123-17-02 (MUI Investigations)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" }
-    ]
+    ],
+    collapsible: true
   }
 ];
 
