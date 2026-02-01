@@ -207,15 +207,15 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0 space-y-3">
-            <ol className="space-y-1.5">
+            <ol className="space-y-2">
               {guide.items.map((item, itemIdx) => {
                 const isObject = typeof item === 'object';
                 const text = isObject ? item.text : item;
                 
                 return (
-                  <li key={itemIdx} className="text-sm text-muted-foreground flex items-start gap-2">
-                    <span className="text-amber-600 font-semibold shrink-0">{itemIdx + 1}.</span>
-                    <span>{text}</span>
+                  <li key={itemIdx} className="text-sm text-foreground flex items-start gap-2">
+                    <span className="text-amber-600 font-bold shrink-0 min-w-[20px]">{itemIdx + 1}.</span>
+                    <span className="font-medium">{text}</span>
                   </li>
                 );
               })}
