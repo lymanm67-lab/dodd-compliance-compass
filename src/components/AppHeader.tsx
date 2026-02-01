@@ -95,12 +95,19 @@ export function AppHeader() {
       <div className="flex h-12 sm:h-14 items-center px-3 sm:px-4 gap-2 sm:gap-4">
         {/* Hamburger Menu */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="shrink-0 h-8 w-8 sm:h-9 sm:w-9">
-              <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
-              <span className="sr-only">Toggle menu</span>
-            </Button>
-          </SheetTrigger>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="shrink-0 h-8 w-8 sm:h-9 sm:w-9">
+                  <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <span className="sr-only">Toggle menu</span>
+                </Button>
+              </SheetTrigger>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              <p>Menu</p>
+            </TooltipContent>
+          </Tooltip>
           <SheetContent side="left" className="w-[280px] sm:w-[350px] p-0 overflow-y-auto">
             <SheetHeader className="p-3 sm:p-4 border-b border-border">
               <SheetTitle className="flex items-center gap-2 text-base sm:text-lg">

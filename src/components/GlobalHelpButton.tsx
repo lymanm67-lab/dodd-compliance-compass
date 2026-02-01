@@ -7,6 +7,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useNavigate } from "react-router-dom";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoQuickTour } from "@/components/DemoQuickTour";
@@ -54,20 +59,27 @@ export function GlobalHelpButton() {
   return (
     <>
       <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="outline"
-            size="icon"
-            className={cn(
-              "fixed bottom-20 right-4 z-40 h-12 w-12 rounded-full shadow-lg",
-              "bg-primary text-primary-foreground hover:bg-primary/90",
-              "border-2 border-primary-foreground/20"
-            )}
-          >
-            <HelpCircle className="h-6 w-6" />
-            <span className="sr-only">Help</span>
-          </Button>
-        </DropdownMenuTrigger>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                className={cn(
+                  "fixed bottom-20 right-4 z-40 h-12 w-12 rounded-full shadow-lg",
+                  "bg-primary text-primary-foreground hover:bg-primary/90",
+                  "border-2 border-primary-foreground/20"
+                )}
+              >
+                <HelpCircle className="h-6 w-6" />
+                <span className="sr-only">Help</span>
+              </Button>
+            </DropdownMenuTrigger>
+          </TooltipTrigger>
+          <TooltipContent side="left">
+            <p>Help & Support</p>
+          </TooltipContent>
+        </Tooltip>
         <DropdownMenuContent align="end" className="w-56" side="top">
           <DropdownMenuItem onClick={handleStartTour} className="gap-2 cursor-pointer">
             <Map className="h-4 w-4 text-primary" />
