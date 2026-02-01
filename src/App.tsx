@@ -106,6 +106,7 @@ import ProviderTypesPage from "./pages/ProviderTypesPage";
 import AdLandingPage from "./pages/AdLandingPage";
 import EmailPreferencesPage from "./pages/EmailPreferencesPage";
 import ProfilePage from "./pages/ProfilePage";
+import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 // Consolidated pages
 import DDServicesPage from "./pages/DDServicesPage";
 import DODDResourcesPage from "./pages/DODDResourcesPage";
@@ -219,6 +220,7 @@ function AnimatedRoutes() {
             <Route path="/leader-clarity" element={<LeaderClarityPage />} />
             <Route path="/report" element={<ComplianceReportPage />} />
             <Route path="/analytics" element={<ProgressAnalyticsPage />} />
+            <Route path="/industry-analytics" element={<AnalyticsDashboard />} />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/teams" element={<TeamsPage />} />
             <Route path="/calendar" element={<ComplianceCalendarPage />} />

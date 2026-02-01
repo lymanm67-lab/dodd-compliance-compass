@@ -488,6 +488,51 @@ export type Database = {
         }
         Relationships: []
       }
+      churn_predictions: {
+        Row: {
+          created_at: string | null
+          days_since_activity: number | null
+          engagement_score: number | null
+          expires_at: string | null
+          id: string
+          last_login_at: string | null
+          predicted_at: string | null
+          recommended_actions: Json | null
+          risk_factors: Json | null
+          risk_level: string
+          risk_score: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          days_since_activity?: number | null
+          engagement_score?: number | null
+          expires_at?: string | null
+          id?: string
+          last_login_at?: string | null
+          predicted_at?: string | null
+          recommended_actions?: Json | null
+          risk_factors?: Json | null
+          risk_level?: string
+          risk_score: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          days_since_activity?: number | null
+          engagement_score?: number | null
+          expires_at?: string | null
+          id?: string
+          last_login_at?: string | null
+          predicted_at?: string | null
+          recommended_actions?: Json | null
+          risk_factors?: Json | null
+          risk_level?: string
+          risk_score?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       compliance_events: {
         Row: {
           created_at: string
@@ -965,6 +1010,135 @@ export type Database = {
           target_volume?: number
           updated_at?: string
           warmup_day?: number
+        }
+        Relationships: []
+      }
+      dsp_compensation_benchmarks: {
+        Row: {
+          avg_hourly_wage: number
+          avg_turnover_rate: number | null
+          benchmark_type: string
+          computed_at: string | null
+          county: string | null
+          created_at: string | null
+          health_insurance_pct: number | null
+          id: string
+          max_hourly_wage: number
+          median_hourly_wage: number
+          min_hourly_wage: number
+          percentile_25: number | null
+          percentile_75: number | null
+          period_end: string | null
+          period_start: string | null
+          pto_pct: number | null
+          region: string
+          retirement_pct: number | null
+          sample_size: number
+        }
+        Insert: {
+          avg_hourly_wage: number
+          avg_turnover_rate?: number | null
+          benchmark_type?: string
+          computed_at?: string | null
+          county?: string | null
+          created_at?: string | null
+          health_insurance_pct?: number | null
+          id?: string
+          max_hourly_wage: number
+          median_hourly_wage: number
+          min_hourly_wage: number
+          percentile_25?: number | null
+          percentile_75?: number | null
+          period_end?: string | null
+          period_start?: string | null
+          pto_pct?: number | null
+          region: string
+          retirement_pct?: number | null
+          sample_size?: number
+        }
+        Update: {
+          avg_hourly_wage?: number
+          avg_turnover_rate?: number | null
+          benchmark_type?: string
+          computed_at?: string | null
+          county?: string | null
+          created_at?: string | null
+          health_insurance_pct?: number | null
+          id?: string
+          max_hourly_wage?: number
+          median_hourly_wage?: number
+          min_hourly_wage?: number
+          percentile_25?: number | null
+          percentile_75?: number | null
+          period_end?: string | null
+          period_start?: string | null
+          pto_pct?: number | null
+          region?: string
+          retirement_pct?: number | null
+          sample_size?: number
+        }
+        Relationships: []
+      }
+      dsp_compensation_surveys: {
+        Row: {
+          agency_id: string | null
+          benefits_offered: Json | null
+          county: string
+          created_at: string | null
+          health_insurance: boolean | null
+          hourly_wage_avg: number
+          hourly_wage_max: number
+          hourly_wage_min: number
+          id: string
+          paid_time_off: boolean | null
+          region: string
+          retirement_plan: boolean | null
+          staff_count: number | null
+          submitted_at: string | null
+          turnover_rate: number | null
+          updated_at: string | null
+          user_id: string | null
+          years_in_operation: number | null
+        }
+        Insert: {
+          agency_id?: string | null
+          benefits_offered?: Json | null
+          county: string
+          created_at?: string | null
+          health_insurance?: boolean | null
+          hourly_wage_avg: number
+          hourly_wage_max: number
+          hourly_wage_min: number
+          id?: string
+          paid_time_off?: boolean | null
+          region: string
+          retirement_plan?: boolean | null
+          staff_count?: number | null
+          submitted_at?: string | null
+          turnover_rate?: number | null
+          updated_at?: string | null
+          user_id?: string | null
+          years_in_operation?: number | null
+        }
+        Update: {
+          agency_id?: string | null
+          benefits_offered?: Json | null
+          county?: string
+          created_at?: string | null
+          health_insurance?: boolean | null
+          hourly_wage_avg?: number
+          hourly_wage_max?: number
+          hourly_wage_min?: number
+          id?: string
+          paid_time_off?: boolean | null
+          region?: string
+          retirement_plan?: boolean | null
+          staff_count?: number | null
+          submitted_at?: string | null
+          turnover_rate?: number | null
+          updated_at?: string | null
+          user_id?: string | null
+          years_in_operation?: number | null
         }
         Relationships: []
       }
@@ -2238,6 +2412,48 @@ export type Database = {
         }
         Relationships: []
       }
+      peer_benchmarks: {
+        Row: {
+          comparison_period: string | null
+          computed_at: string | null
+          created_at: string | null
+          id: string
+          metric_name: string
+          peer_avg: number
+          peer_median: number | null
+          percentile_rank: number | null
+          sample_size: number | null
+          user_id: string
+          user_value: number
+        }
+        Insert: {
+          comparison_period?: string | null
+          computed_at?: string | null
+          created_at?: string | null
+          id?: string
+          metric_name: string
+          peer_avg: number
+          peer_median?: number | null
+          percentile_rank?: number | null
+          sample_size?: number | null
+          user_id: string
+          user_value: number
+        }
+        Update: {
+          comparison_period?: string | null
+          computed_at?: string | null
+          created_at?: string | null
+          id?: string
+          metric_name?: string
+          peer_avg?: number
+          peer_median?: number | null
+          percentile_rank?: number | null
+          sample_size?: number | null
+          user_id?: string
+          user_value?: number
+        }
+        Relationships: []
+      }
       poc_templates: {
         Row: {
           citation_description: string | null
@@ -2283,6 +2499,54 @@ export type Database = {
           updated_at?: string
           user_id?: string
           verification_method?: string | null
+        }
+        Relationships: []
+      }
+      provider_health_scores: {
+        Row: {
+          billing_score: number | null
+          compliance_score: number | null
+          created_at: string | null
+          documentation_score: number | null
+          id: string
+          overall_score: number
+          percentile_rank: number | null
+          recommendations: Json | null
+          score_date: string
+          staff_retention_score: number | null
+          training_score: number | null
+          trend: string | null
+          user_id: string
+        }
+        Insert: {
+          billing_score?: number | null
+          compliance_score?: number | null
+          created_at?: string | null
+          documentation_score?: number | null
+          id?: string
+          overall_score: number
+          percentile_rank?: number | null
+          recommendations?: Json | null
+          score_date?: string
+          staff_retention_score?: number | null
+          training_score?: number | null
+          trend?: string | null
+          user_id: string
+        }
+        Update: {
+          billing_score?: number | null
+          compliance_score?: number | null
+          created_at?: string | null
+          documentation_score?: number | null
+          id?: string
+          overall_score?: number
+          percentile_rank?: number | null
+          recommendations?: Json | null
+          score_date?: string
+          staff_retention_score?: number | null
+          training_score?: number | null
+          trend?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -2342,6 +2606,51 @@ export type Database = {
           redeemed_at?: string
           reward_id?: string
           reward_name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      roi_calculations: {
+        Row: {
+          audit_prep_savings: number | null
+          calculated_at: string | null
+          calculation_inputs: Json | null
+          compliance_savings: number | null
+          created_at: string | null
+          denial_reduction_savings: number | null
+          id: string
+          roi_multiple: number | null
+          time_saved_hours: number | null
+          total_roi: number | null
+          training_cost_savings: number | null
+          user_id: string
+        }
+        Insert: {
+          audit_prep_savings?: number | null
+          calculated_at?: string | null
+          calculation_inputs?: Json | null
+          compliance_savings?: number | null
+          created_at?: string | null
+          denial_reduction_savings?: number | null
+          id?: string
+          roi_multiple?: number | null
+          time_saved_hours?: number | null
+          total_roi?: number | null
+          training_cost_savings?: number | null
+          user_id: string
+        }
+        Update: {
+          audit_prep_savings?: number | null
+          calculated_at?: string | null
+          calculation_inputs?: Json | null
+          compliance_savings?: number | null
+          created_at?: string | null
+          denial_reduction_savings?: number | null
+          id?: string
+          roi_multiple?: number | null
+          time_saved_hours?: number | null
+          total_roi?: number | null
+          training_cost_savings?: number | null
           user_id?: string
         }
         Relationships: []

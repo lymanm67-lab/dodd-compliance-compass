@@ -35,7 +35,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     // Agency Types - Free (basic info only)
     "agency_types_basic",
     // NEW: Loan Provider Integration (free lead magnet)
-    "loan_provider_integration"
+    "loan_provider_integration",
+    // NEW: DSP Survey submission (free - lead capture)
+    "dsp_survey_submit"
   ],
   starter: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -48,7 +50,8 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     // Agency Types - Starter
     "agency_types_basic",
     // NEW: Loan Provider Integration
-    "loan_provider_integration"
+    "loan_provider_integration",
+    "dsp_survey_submit"
   ],
   growth: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -67,7 +70,10 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     // NEW: Growth tier features
     "loan_provider_integration",
     "county_board_tracker",
-    "mobile_clock_in"
+    "mobile_clock_in",
+    // NEW: 99-score enablers (Growth tier)
+    "dsp_survey_submit", "dsp_compensation_basic",
+    "provider_health_score", "peer_benchmarking", "roi_calculator"
   ],
   professional: [
     "snapshot_unlimited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -90,7 +96,10 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "county_board_tracker",
     "mobile_clock_in",
     "staff_retention_dashboard",
-    "mco_claim_submission"
+    "mco_claim_submission",
+    // NEW: 99-score enablers (Professional tier - full analytics)
+    "dsp_survey_submit", "dsp_compensation_basic", "dsp_compensation_full",
+    "provider_health_score", "peer_benchmarking", "roi_calculator"
   ],
   agency: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -119,7 +128,10 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "mco_claim_submission",
     "revenue_forecasting",
     "legal_document_templates",
-    "family_portal"
+    "family_portal",
+    // NEW: 99-score enablers (Agency tier - full analytics)
+    "dsp_survey_submit", "dsp_compensation_basic", "dsp_compensation_full",
+    "provider_health_score", "peer_benchmarking", "roi_calculator"
   ],
   enterprise: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -151,7 +163,11 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "legal_document_templates",
     "family_portal",
     "buyer_marketplace",
-    "payroll_integration"
+    "payroll_integration",
+    // NEW: 99-score enablers (Enterprise tier - ALL analytics + churn)
+    "dsp_survey_submit", "dsp_compensation_basic", "dsp_compensation_full",
+    "provider_health_score", "peer_benchmarking", "roi_calculator",
+    "churn_prediction_alerts"
   ],
 };
 
