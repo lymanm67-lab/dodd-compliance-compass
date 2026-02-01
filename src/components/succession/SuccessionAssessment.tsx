@@ -149,15 +149,50 @@ export function SuccessionAssessment() {
     }
 
     try {
-      const { error } = await (supabase
+      // Check if record exists first to avoid race conditions
+      const { data: existing } = await (supabase
         .from("lifecycle_progress" as any)
-        .upsert({
-          user_id: user.id,
-          progress_type: "succession-assessment",
-          progress_data: result,
-        }, { onConflict: "user_id,progress_type" }) as any);
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("progress_type", "succession-assessment")
+        .maybeSingle() as any);
 
-      if (error) throw error;
+      if (existing?.id) {
+        // Update existing record
+        const { error } = await (supabase
+          .from("lifecycle_progress" as any)
+          .update({
+            progress_data: result,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", existing.id) as any);
+
+        if (error) throw error;
+      } else {
+        // Insert new record
+        const { error } = await (supabase
+          .from("lifecycle_progress" as any)
+          .insert({
+            user_id: user.id,
+            progress_type: "succession-assessment",
+            progress_data: result,
+            updated_at: new Date().toISOString(),
+          }) as any);
+
+        // Handle conflict by updating instead
+        if (error?.code === "23505") {
+          await (supabase
+            .from("lifecycle_progress" as any)
+            .update({
+              progress_data: result,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("user_id", user.id)
+            .eq("progress_type", "succession-assessment") as any);
+        } else if (error) {
+          throw error;
+        }
+      }
 
       setSavedResult(result);
       setShowResults(true);
