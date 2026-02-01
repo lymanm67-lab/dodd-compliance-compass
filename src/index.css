@@ -574,3 +574,147 @@ html, body, #root {
     @apply py-3 sm:py-4 md:py-6;
   }
 }
+
+/* ========================================
+   COLOR THEME PALETTES
+   ======================================== */
+
+/* Navy Blue Theme (Default) - Already defined in .dark */
+
+/* Ocean Teal Theme */
+.dark.theme-ocean {
+  --background: 195 50% 8%;
+  --card: 195 45% 11%;
+  --popover: 195 45% 11%;
+  --primary: 174 72% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 195 45% 13%;
+  --muted: 195 45% 13%;
+  --muted-foreground: 195 30% 55%;
+  --accent: 174 72% 40%;
+  --accent-foreground: 0 0% 100%;
+  --border: 195 40% 20%;
+  --input: 195 40% 20%;
+  --ring: 174 72% 40%;
+  --sidebar-background: 195 55% 6%;
+  --sidebar-primary: 174 72% 40%;
+  --sidebar-accent: 195 45% 13%;
+  --sidebar-border: 195 45% 16%;
+  --sidebar-ring: 174 72% 40%;
+  --gradient-hero: linear-gradient(135deg, hsl(195 50% 6%) 0%, hsl(195 50% 8%) 50%, hsl(195 45% 11%) 100%);
+}
+
+/* Forest Green Theme */
+.dark.theme-forest {
+  --background: 150 50% 6%;
+  --card: 150 45% 9%;
+  --popover: 150 45% 9%;
+  --primary: 142 71% 45%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 150 45% 11%;
+  --muted: 150 45% 11%;
+  --muted-foreground: 150 30% 55%;
+  --accent: 142 71% 45%;
+  --accent-foreground: 0 0% 100%;
+  --border: 150 40% 18%;
+  --input: 150 40% 18%;
+  --ring: 142 71% 45%;
+  --sidebar-background: 150 55% 4%;
+  --sidebar-primary: 142 71% 45%;
+  --sidebar-accent: 150 45% 11%;
+  --sidebar-border: 150 45% 14%;
+  --sidebar-ring: 142 71% 45%;
+  --gradient-hero: linear-gradient(135deg, hsl(150 50% 4%) 0%, hsl(150 50% 6%) 50%, hsl(150 45% 9%) 100%);
+}
+
+/* Slate Gray Theme */
+.dark.theme-slate {
+  --background: 220 20% 7%;
+  --card: 220 18% 10%;
+  --popover: 220 18% 10%;
+  --primary: 215 20% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 18% 12%;
+  --muted: 220 18% 12%;
+  --muted-foreground: 220 15% 55%;
+  --accent: 215 20% 50%;
+  --accent-foreground: 0 0% 100%;
+  --border: 220 16% 18%;
+  --input: 220 16% 18%;
+  --ring: 215 20% 50%;
+  --sidebar-background: 220 22% 5%;
+  --sidebar-primary: 215 20% 50%;
+  --sidebar-accent: 220 18% 12%;
+  --sidebar-border: 220 18% 15%;
+  --sidebar-ring: 215 20% 50%;
+  --gradient-hero: linear-gradient(135deg, hsl(220 20% 5%) 0%, hsl(220 20% 7%) 50%, hsl(220 18% 10%) 100%);
+}
+
+/* Plum Purple Theme */
+.dark.theme-plum {
+  --background: 280 50% 7%;
+  --card: 280 45% 10%;
+  --popover: 280 45% 10%;
+  --primary: 280 65% 60%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 280 45% 12%;
+  --muted: 280 45% 12%;
+  --muted-foreground: 280 30% 55%;
+  --accent: 280 65% 60%;
+  --accent-foreground: 0 0% 100%;
+  --border: 280 40% 18%;
+  --input: 280 40% 18%;
+  --ring: 280 65% 60%;
+  --sidebar-background: 280 55% 5%;
+  --sidebar-primary: 280 65% 60%;
+  --sidebar-accent: 280 45% 12%;
+  --sidebar-border: 280 45% 15%;
+  --sidebar-ring: 280 65% 60%;
+  --gradient-hero: linear-gradient(135deg, hsl(280 50% 5%) 0%, hsl(280 50% 7%) 50%, hsl(280 45% 10%) 100%);
+}
+
+/* Ember Orange Theme */
+.dark.theme-ember {
+  --background: 25 50% 6%;
+  --card: 25 45% 9%;
+  --popover: 25 45% 9%;
+  --primary: 24 95% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 25 45% 11%;
+  --muted: 25 45% 11%;
+  --muted-foreground: 25 30% 55%;
+  --accent: 24 95% 53%;
+  --accent-foreground: 0 0% 100%;
+  --border: 25 40% 18%;
+  --input: 25 40% 18%;
+  --ring: 24 95% 53%;
+  --sidebar-background: 25 55% 4%;
+  --sidebar-primary: 24 95% 53%;
+  --sidebar-accent: 25 45% 11%;
+  --sidebar-border: 25 45% 14%;
+  --sidebar-ring: 24 95% 53%;
+  --gradient-hero: linear-gradient(135deg, hsl(25 50% 4%) 0%, hsl(25 50% 6%) 50%, hsl(25 45% 9%) 100%);
+}
+
+/* Midnight Black Theme */
+.dark.theme-midnight {
+  --background: 240 10% 3%;
+  --card: 240 10% 5%;
+  --popover: 240 10% 5%;
+  --primary: 239 84% 67%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 10% 7%;
+  --muted: 240 10% 7%;
+  --muted-foreground: 240 8% 50%;
+  --accent: 239 84% 67%;
+  --accent-foreground: 0 0% 100%;
+  --border: 240 10% 12%;
+  --input: 240 10% 12%;
+  --ring: 239 84% 67%;
+  --sidebar-background: 240 12% 2%;
+  --sidebar-primary: 239 84% 67%;
+  --sidebar-accent: 240 10% 7%;
+  --sidebar-border: 240 10% 10%;
+  --sidebar-ring: 239 84% 67%;
+  --gradient-hero: linear-gradient(135deg, hsl(240 10% 2%) 0%, hsl(240 10% 3%) 50%, hsl(240 10% 5%) 100%);
+}
