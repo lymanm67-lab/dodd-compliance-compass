@@ -15,6 +15,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AgencyFundingScenarios } from "@/components/AgencyFundingScenarios";
 import { LifecycleGamification } from "@/components/agency-lifecycle/LifecycleGamification";
 import { NetworkingResources } from "@/components/agency-lifecycle/NetworkingResources";
+import { ClientAcquisitionSection } from "@/components/agency-lifecycle/ClientAcquisitionSection";
 import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { 
@@ -663,6 +664,9 @@ export default function AgencyStartupPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Client Acquisition Section */}
+        <ClientAcquisitionSection mode="starting" />
 
         <div className="grid lg:grid-cols-4 gap-8">
           {/* Module Navigation */}

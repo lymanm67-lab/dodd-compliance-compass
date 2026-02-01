@@ -38,6 +38,7 @@ import { CycleScenariosPanel } from "@/components/agency-lifecycle/CycleScenario
 import { AssessmentResultsReport } from "@/components/agency-lifecycle/AssessmentResultsReport";
 import { ComplianceReminderSetup } from "@/components/agency-lifecycle/ComplianceReminderSetup";
 import { PitstopMeetingAgenda } from "@/components/agency-lifecycle/PitstopMeetingAgenda";
+import { ClientAcquisitionSection } from "@/components/agency-lifecycle/ClientAcquisitionSection";
 
 import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
@@ -807,6 +808,9 @@ Remember: an honest self-assessment is your first line of defense against compli
             
             return <div key={cycle.id}>{cycleContent}</div>;
           })}
+
+          {/* Client Acquisition Section */}
+          <ClientAcquisitionSection mode="sustaining" />
 
           {/* Warning Indicators */}
           <Card className="border-yellow-500/30 bg-yellow-500/5">

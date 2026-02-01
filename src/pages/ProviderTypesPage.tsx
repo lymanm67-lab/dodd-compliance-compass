@@ -88,7 +88,14 @@ const providerTypes = [
     ],
     averageRevenue: "$8,000 - $15,000 per individual/month",
     startupCost: "$150,000 - $500,000+",
-    waivers: ["Individual Options (IO)", "Level One"]
+    waivers: ["Individual Options (IO)", "Level One"],
+    clientTips: [
+      "Work with County Boards on placement needs—they maintain waitlists",
+      "Specialize in high-need populations (behavioral, medical) for faster referrals",
+      "Build relationships with ICF facilities transitioning individuals to community",
+      "Partner with hospitals for discharge planning referrals",
+      "Maintain excellent survey results—SSAs check provider history"
+    ]
   },
   {
     id: "icf",
@@ -130,7 +137,14 @@ const providerTypes = [
     ],
     averageRevenue: "$12,000 - $25,000 per individual/month",
     startupCost: "$500,000 - $2,000,000+",
-    waivers: ["ICF Medicaid funding (not waiver-based)"]
+    waivers: ["ICF Medicaid funding (not waiver-based)"],
+    clientTips: [
+      "ICFs often have long-term residents—focus on quality care for retention",
+      "Build relationships with hospital systems for medical-complexity referrals",
+      "Connect with families seeking 24-hour nursing care options",
+      "Work with state agencies on crisis placement needs",
+      "Demonstrate Active Treatment outcomes to maintain referral relationships"
+    ]
   },
   {
     id: "afl",
@@ -172,7 +186,14 @@ const providerTypes = [
     ],
     averageRevenue: "$3,000 - $5,000 per individual/month",
     startupCost: "$5,000 - $20,000",
-    waivers: ["Individual Options (IO)", "Level One", "SELF"]
+    waivers: ["Individual Options (IO)", "Level One", "SELF"],
+    clientTips: [
+      "Families often prefer AFL for personalized, home-like settings",
+      "Attend SSA meetings to introduce yourself and your home environment",
+      "Consider specializing (e.g., female-only, sensory-friendly)",
+      "Ask current individual's family for referrals—word of mouth is powerful",
+      "Be flexible on compatibility visits—fit matters in AFL"
+    ]
   },
   {
     id: "independent-provider",
@@ -214,7 +235,14 @@ const providerTypes = [
     ],
     averageRevenue: "$2,000 - $6,000/month (varies by hours)",
     startupCost: "$500 - $2,000",
-    waivers: ["All Ohio DD waivers", "SELF-directed services"]
+    waivers: ["All Ohio DD waivers", "SELF-directed services"],
+    clientTips: [
+      "Register on DODD's provider directory—families search there",
+      "Network with other Independent Providers for overflow referrals",
+      "Target SELF waiver families who choose their own providers",
+      "Build relationships with SSAs—ask to be on their referral lists",
+      "Excellent reliability builds word-of-mouth referrals quickly"
+    ]
   },
   {
     id: "agency-provider",
@@ -256,7 +284,14 @@ const providerTypes = [
     ],
     averageRevenue: "$100,000 - $5,000,000+ annually",
     startupCost: "$25,000 - $100,000+",
-    waivers: ["Individual Options (IO)", "Level One", "SELF"]
+    waivers: ["Individual Options (IO)", "Level One", "SELF"],
+    clientTips: [
+      "Enroll with all MCOs to maximize referral sources",
+      "Offer services other agencies don't (nights, weekends, specialized)",
+      "Build strong SSA relationships across multiple counties",
+      "Contract with school districts for transition-age youth",
+      "Develop employer partnerships for Supported Employment referrals"
+    ]
   },
   {
     id: "youth-housing",
@@ -299,7 +334,15 @@ const providerTypes = [
     ],
     averageRevenue: "$2,500 - $5,000 per youth/month",
     startupCost: "$141,000 - $314,000",
-    waivers: ["Bridges", "ILOH", "OHTF", "County Board Funding"]
+    waivers: ["Bridges", "ILOH", "OHTF", "County Board Funding"],
+    clientTips: [
+      "Build strong PCSA (Children Services) relationships in each county",
+      "Connect with Bridges program coordinators for direct referrals",
+      "Partner with school districts for transition planning referrals",
+      "Attend foster care Independent Living events to network",
+      "Work with County Boards on dual-eligible youth (DD + foster care)",
+      "Develop relationships with juvenile courts for OHTF referrals"
+    ]
   }
 ];
 
@@ -814,6 +857,24 @@ export default function ProviderTypesPage() {
                         </div>
                       </div>
                     </div>
+
+                    {/* Client Acquisition Tips */}
+                    {type.clientTips && type.clientTips.length > 0 && (
+                      <div className="mt-6 p-4 rounded-lg border-2 border-primary/20 bg-primary/5">
+                        <h4 className="font-semibold flex items-center gap-2 mb-3 text-primary">
+                          <Users className="h-4 w-4" />
+                          Getting Clients: Tips for {type.name}
+                        </h4>
+                        <ul className="space-y-2">
+                          {type.clientTips.map((tip, i) => (
+                            <li key={i} className="flex items-start gap-2 text-sm">
+                              <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                              <span>{tip}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </AccordionContent>
                 </AccordionItem>
               ))}
