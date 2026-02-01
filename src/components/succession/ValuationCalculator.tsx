@@ -38,6 +38,8 @@ export function ValuationCalculator() {
   const [selectedMultiplier, setSelectedMultiplier] = useState<keyof typeof MULTIPLIER_RANGES>("medium");
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [multiplierExplanationOpen, setMultiplierExplanationOpen] = useState(false);
+  const [ebitdaExplanationOpen, setEbitdaExplanationOpen] = useState(false);
+  const [benchmarksOpen, setBenchmarksOpen] = useState(false);
 
   const ebitda = inputs.annualRevenue * (inputs.ebitdaMargin / 100);
   const multiplierRange = MULTIPLIER_RANGES[selectedMultiplier];
@@ -187,6 +189,90 @@ export function ValuationCalculator() {
           <p className="text-xs text-muted-foreground">Calculated EBITDA: {formatCurrency(ebitda)}</p>
         </div>
 
+        {/* What is EBITDA? - Educational Collapsible */}
+        <Collapsible open={ebitdaExplanationOpen} onOpenChange={setEbitdaExplanationOpen}>
+          <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg overflow-hidden">
+            <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-blue-500/20 transition-colors">
+              <div className="flex items-center gap-2">
+                <DollarSign className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <h4 className="font-semibold text-foreground">What is EBITDA? (Plain English)</h4>
+              </div>
+              <ChevronDown className={cn(
+                "w-5 h-5 text-muted-foreground transition-transform duration-200",
+                ebitdaExplanationOpen && "rotate-180"
+              )} />
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <AnimatePresence>
+                {ebitdaExplanationOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="px-4 pb-4 space-y-4"
+                  >
+                    <div className="bg-background/50 rounded-md p-4">
+                      <p className="text-sm text-muted-foreground mb-3">
+                        <strong className="text-foreground">EBITDA</strong> stands for <em>Earnings Before Interest, Taxes, Depreciation, and Amortization</em>. 
+                        But here's the simple version:
+                      </p>
+                      
+                      <div className="bg-muted/50 p-3 rounded-md mb-3">
+                        <p className="text-sm font-medium text-primary">
+                          💡 EBITDA = "How much cash does this business actually generate?"
+                        </p>
+                      </div>
+
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Think of it as your agency's <strong>true operating profit</strong>—the money left over after paying 
+                        staff, rent, supplies, and day-to-day expenses, but <em>before</em> accounting tricks like 
+                        depreciation or one-time tax situations.
+                      </p>
+
+                      <h5 className="font-medium text-sm mb-2">Why Buyers Care About EBITDA:</h5>
+                      <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+                        <li>It shows what <strong>they</strong> would pocket if they bought your agency</li>
+                        <li>It removes your personal financing decisions (loans, tax strategies)</li>
+                        <li>It's the universal language for comparing businesses</li>
+                      </ul>
+                    </div>
+
+                    <div className="bg-background/50 rounded-md p-4">
+                      <h5 className="font-medium text-sm mb-2">Quick Example:</h5>
+                      <div className="text-sm space-y-1">
+                        <div className="flex justify-between text-muted-foreground">
+                          <span>Your agency bills:</span>
+                          <span className="text-foreground font-medium">$600,000/year</span>
+                        </div>
+                        <div className="flex justify-between text-muted-foreground">
+                          <span>You pay staff, rent, supplies:</span>
+                          <span className="text-foreground">-$510,000</span>
+                        </div>
+                        <div className="flex justify-between border-t pt-1 mt-1">
+                          <span className="font-medium">EBITDA (what's left):</span>
+                          <span className="text-primary font-bold">$90,000</span>
+                        </div>
+                        <div className="flex justify-between text-muted-foreground text-xs">
+                          <span>EBITDA Margin:</span>
+                          <span>15% ($90K ÷ $600K)</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-green-500/10 border border-green-500/30 rounded-md p-3">
+                      <p className="text-sm text-muted-foreground">
+                        <strong className="text-green-700 dark:text-green-400">DD Agency Typical Range:</strong> Most Ohio DD agencies 
+                        operate at <strong>10-25% EBITDA margins</strong>. Medicaid reimbursement rates and staffing costs are 
+                        the biggest factors affecting your margin.
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </CollapsibleContent>
+          </div>
+        </Collapsible>
+
         {/* Real Estate Toggle */}
         <div className="space-y-3 p-4 bg-muted/30 rounded-lg">
           <div className="flex items-center gap-3">
@@ -323,6 +409,135 @@ export function ValuationCalculator() {
             ))}
           </div>
         </div>
+
+        {/* Learn More: Industry Benchmarks - Collapsible */}
+        <Collapsible open={benchmarksOpen} onOpenChange={setBenchmarksOpen}>
+          <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg overflow-hidden">
+            <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-purple-500/20 transition-colors">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                <h4 className="font-semibold text-foreground">Learn More: Industry Benchmarks & Multiplier Ranges</h4>
+              </div>
+              <ChevronDown className={cn(
+                "w-5 h-5 text-muted-foreground transition-transform duration-200",
+                benchmarksOpen && "rotate-180"
+              )} />
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <AnimatePresence>
+                {benchmarksOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="px-4 pb-4 space-y-4"
+                  >
+                    {/* What Multipliers Mean */}
+                    <div className="bg-background/50 rounded-md p-4">
+                      <h5 className="font-medium text-sm mb-2 text-foreground">What Does a Multiplier Actually Mean?</h5>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        The multiplier tells you <strong>how many years of earnings</strong> a buyer is willing to pay upfront for your agency.
+                      </p>
+                      <div className="bg-muted/50 p-3 rounded-md">
+                        <p className="text-sm">
+                          <strong className="text-primary">Example:</strong> A <strong>3x multiplier</strong> means 
+                          "I'll pay you 3 years worth of your current earnings to buy your business today."
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Where Ranges Come From */}
+                    <div className="bg-background/50 rounded-md p-4">
+                      <h5 className="font-medium text-sm mb-2 text-foreground">Where Do These Ranges Come From?</h5>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        These ranges are based on <strong>small healthcare/social service business M&A data</strong>:
+                      </p>
+                      <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside mb-3">
+                        <li>Generic small businesses typically trade at <strong>1.5x-3x</strong> EBITDA</li>
+                        <li>Healthcare services with Medicaid revenue: <strong>2.5x-4x</strong></li>
+                        <li>Premium DD agencies (waitlists, diverse services): <strong>4x-5x+</strong></li>
+                      </ul>
+                      <p className="text-xs text-muted-foreground italic">
+                        DD agencies benefit from stable Medicaid reimbursement, which provides predictable revenue that buyers value.
+                      </p>
+                    </div>
+
+                    {/* Buyer Psychology Table */}
+                    <div className="bg-background/50 rounded-md p-4">
+                      <h5 className="font-medium text-sm mb-3 text-foreground">🧠 What Buyers Are Thinking at Each Level</h5>
+                      <div className="space-y-3">
+                        <div className="border border-red-500/30 bg-red-500/5 rounded-md p-3">
+                          <div className="flex items-center justify-between mb-1">
+                            <Badge variant="outline" className="text-red-600 border-red-500/50">1.5x - 2.0x</Badge>
+                            <span className="text-xs text-muted-foreground">Below Average</span>
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            <strong className="text-foreground">"High risk.</strong> I need to recoup my investment in ~2 years 
+                            because this agency might not survive much longer without major changes."
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-1 italic">
+                            Red flags: Compliance citations, key-person dependency, declining referrals, staff turnover &gt;40%
+                          </p>
+                        </div>
+
+                        <div className="border border-yellow-500/30 bg-yellow-500/5 rounded-md p-3">
+                          <div className="flex items-center justify-between mb-1">
+                            <Badge variant="outline" className="text-yellow-600 border-yellow-500/50">2.0x - 3.0x</Badge>
+                            <span className="text-xs text-muted-foreground">Average</span>
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            <strong className="text-foreground">"Standard acquisition risk.</strong> This is a typical small 
+                            business—nothing special, but nothing alarming either."
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-1 italic">
+                            Characteristics: Meets basic compliance, moderate retention (60-75%), short track record (2-5 years)
+                          </p>
+                        </div>
+
+                        <div className="border border-blue-500/30 bg-blue-500/5 rounded-md p-3">
+                          <div className="flex items-center justify-between mb-1">
+                            <Badge variant="outline" className="text-blue-600 border-blue-500/50">3.0x - 4.0x</Badge>
+                            <span className="text-xs text-muted-foreground">Above Average</span>
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            <strong className="text-foreground">"Lower risk.</strong> I'm confident this business will continue 
+                            generating revenue after I take over. Systems are in place."
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-1 italic">
+                            Strengths: Clean compliance (90%+), good retention (75-85%), 5+ year history, multiple MCO contracts
+                          </p>
+                        </div>
+
+                        <div className="border border-green-500/30 bg-green-500/5 rounded-md p-3">
+                          <div className="flex items-center justify-between mb-1">
+                            <Badge variant="outline" className="text-green-600 border-green-500/50">4.0x - 5.0x</Badge>
+                            <span className="text-xs text-muted-foreground">Premium</span>
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            <strong className="text-foreground">"Premium asset.</strong> This business will likely 
+                            <em> grow</em> after I buy it. I'm paying extra for that potential."
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-1 italic">
+                            Elite indicators: Waitlists, 95%+ compliance, 85%+ retention, brand recognition, diversified revenue
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Key Insight */}
+                    <div className="bg-primary/10 border border-primary/30 rounded-md p-3">
+                      <p className="text-sm text-muted-foreground">
+                        <strong className="text-primary">💡 The Bottom Line:</strong> The multiplier floor (1.5x) represents 
+                        "liquidation value plus some goodwill." The ceiling (5x) reflects the <strong>stable, predictable 
+                        Medicaid revenue</strong> that DD agencies enjoy compared to private-pay businesses.
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </CollapsibleContent>
+          </div>
+        </Collapsible>
 
         {/* Complete Scenario Example - Collapsible */}
         <Collapsible>
