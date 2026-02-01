@@ -683,155 +683,153 @@ Remember: an honest self-assessment is your first line of defense against compli
           {/* Getting & Retaining Clients - Revenue Foundation */}
           <ClientAcquisitionSection mode="sustaining" />
 
-          {/* Timeline Cycles Section Header */}
-          <div className="space-y-2 pt-4">
-            <h2 className="text-xl font-bold flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-primary" />
-              Timeline Cycles
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Daily, Weekly, Monthly, Quarterly, and Annual operational cycles to keep your agency running smoothly
-            </p>
-          </div>
-
-          {/* Timeline Cycles */}
-          {SUSTAINING_CYCLES.map((cycle, index) => {
-            const isMonthly = cycle.id === "monthly";
-            const isQuarterlyAnnual = ["quarterly", "annual"].includes(cycle.id);
-            const isLocked = (isMonthly && !hasMonthly) || (isQuarterlyAnnual && !hasQuarterlyAnnual);
-            const requiredTier = isMonthly ? "Starter+" : "Growth+";
-            const featureKey = isMonthly ? "sustaining_monthly" : "sustaining_quarterly_annual";
-            
-            const cycleContent = (
-              <CollapsiblePageSection
-                key={cycle.id}
-                title={cycle.title}
-                description={cycle.description}
-                icon={cycle.icon}
-                defaultOpen={index === 0}
-                headerExtra={
-                  <>
-                    {isLocked && (
-                      <Badge variant="secondary" className="text-xs gap-1 mr-2">
-                        <Lock className="w-3 h-3" />
-                        {requiredTier}
-                      </Badge>
-                    )}
-                    {getProgress(cycle) === 100 ? (
-                      <Badge className="bg-green-500 text-white gap-1">
-                        <CheckCircle2 className="w-3 h-3" />
-                        Done
-                      </Badge>
+          {/* Timeline Cycles Section */}
+          <CollapsiblePageSection
+            title="Timeline Cycles"
+            description="Daily, Weekly, Monthly, Quarterly, and Annual operational cycles to keep your agency running smoothly"
+            icon={<Calendar className="w-5 h-5 text-primary" />}
+            defaultOpen={false}
+          >
+            <div className="px-4 md:px-8 space-y-4">
+              {SUSTAINING_CYCLES.map((cycle, index) => {
+                const isMonthly = cycle.id === "monthly";
+                const isQuarterlyAnnual = ["quarterly", "annual"].includes(cycle.id);
+                const isLocked = (isMonthly && !hasMonthly) || (isQuarterlyAnnual && !hasQuarterlyAnnual);
+                const requiredTier = isMonthly ? "Starter+" : "Growth+";
+                const featureKey = isMonthly ? "sustaining_monthly" : "sustaining_quarterly_annual";
+                
+                const cycleContent = (
+                  <CollapsiblePageSection
+                    key={cycle.id}
+                    title={cycle.title}
+                    description={cycle.description}
+                    icon={cycle.icon}
+                    defaultOpen={index === 0}
+                    headerExtra={
+                      <>
+                        {isLocked && (
+                          <Badge variant="secondary" className="text-xs gap-1 mr-2">
+                            <Lock className="w-3 h-3" />
+                            {requiredTier}
+                          </Badge>
+                        )}
+                        {getProgress(cycle) === 100 ? (
+                          <Badge className="bg-green-500 text-white gap-1">
+                            <CheckCircle2 className="w-3 h-3" />
+                            Done
+                          </Badge>
+                        ) : (
+                          <Badge variant="secondary">{getProgress(cycle)}%</Badge>
+                        )}
+                      </>
+                    }
+                  >
+                    {isLocked ? (
+                      <div className="px-4 md:px-8">
+                        <FeatureGate feature={featureKey} showUpgradePrompt={true}>
+                          <div />
+                        </FeatureGate>
+                      </div>
                     ) : (
-                      <Badge variant="secondary">{getProgress(cycle)}%</Badge>
-                    )}
-                  </>
-                }
-              >
-                {isLocked ? (
-                  <div className="px-4 md:px-8">
-                    <FeatureGate feature={featureKey} showUpgradePrompt={true}>
-                      <div />
-                    </FeatureGate>
-                  </div>
-                ) : (
-                  <div className="px-4 md:px-8 space-y-4">
-                    {/* Audio Guide */}
-                    <div className="flex items-center gap-2">
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => speakCycleGuidance(cycle)}
-                            className="gap-2"
-                          >
-                            {isSpeaking && currentAudio === cycle.id ? (
-                              <>
-                                <VolumeX className="w-4 h-4" />
-                                Stop
-                              </>
-                            ) : (
-                              <>
-                                <Volume2 className="w-4 h-4" />
-                                Listen to Guidance
-                              </>
-                            )}
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>Audio guidance for this section</TooltipContent>
-                      </Tooltip>
-                    </div>
+                      <div className="px-4 md:px-8 space-y-4">
+                        {/* Audio Guide */}
+                        <div className="flex items-center gap-2">
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => speakCycleGuidance(cycle)}
+                                className="gap-2"
+                              >
+                                {isSpeaking && currentAudio === cycle.id ? (
+                                  <>
+                                    <VolumeX className="w-4 h-4" />
+                                    Stop
+                                  </>
+                                ) : (
+                                  <>
+                                    <Volume2 className="w-4 h-4" />
+                                    Listen to Guidance
+                                  </>
+                                )}
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>Audio guidance for this section</TooltipContent>
+                          </Tooltip>
+                        </div>
 
-                    {/* Scenarios & Key Points Panel */}
-                    {CYCLE_SCENARIOS_DATA[cycle.id] && (
-                      <CycleScenariosPanel 
-                        cycleId={cycle.id} 
-                        data={CYCLE_SCENARIOS_DATA[cycle.id]} 
-                      />
-                    )}
-
-                    {/* Pitstop Meeting Agenda - Weekly Only - Growth+ */}
-                    {cycle.id === "weekly" && (
-                      <FeatureGate feature="sustaining_weekly_huddle" showUpgradePrompt={true}>
-                        <PitstopMeetingAgenda />
-                      </FeatureGate>
-                    )}
-
-                    {/* Checklist */}
-                    <div className="grid gap-3">
-                      {cycle.checklist.map((item) => (
-                        <motion.div
-                          key={item.id}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          className={cn(
-                            "flex items-start gap-3 p-3 rounded-lg border transition-colors",
-                            completedItems.has(item.id) 
-                              ? "bg-emerald-500/10 border-emerald-500/30" 
-                              : "bg-card border-border hover:bg-muted/50"
-                          )}
-                        >
-                          <Checkbox
-                            id={item.id}
-                            checked={completedItems.has(item.id)}
-                            onCheckedChange={() => toggleItem(item.id)}
-                            className="mt-0.5"
+                        {/* Scenarios & Key Points Panel */}
+                        {CYCLE_SCENARIOS_DATA[cycle.id] && (
+                          <CycleScenariosPanel 
+                            cycleId={cycle.id} 
+                            data={CYCLE_SCENARIOS_DATA[cycle.id]} 
                           />
-                          <div className="flex-1 min-w-0">
-                            <label
-                              htmlFor={item.id}
+                        )}
+
+                        {/* Pitstop Meeting Agenda - Weekly Only - Growth+ */}
+                        {cycle.id === "weekly" && (
+                          <FeatureGate feature="sustaining_weekly_huddle" showUpgradePrompt={true}>
+                            <PitstopMeetingAgenda />
+                          </FeatureGate>
+                        )}
+
+                        {/* Checklist */}
+                        <div className="grid gap-3">
+                          {cycle.checklist.map((item) => (
+                            <motion.div
+                              key={item.id}
+                              initial={{ opacity: 0, x: -10 }}
+                              animate={{ opacity: 1, x: 0 }}
                               className={cn(
-                                "font-medium cursor-pointer flex items-center gap-2",
-                                completedItems.has(item.id) && "line-through text-muted-foreground"
+                                "flex items-start gap-3 p-3 rounded-lg border transition-colors",
+                                completedItems.has(item.id) 
+                                  ? "bg-emerald-500/10 border-emerald-500/30" 
+                                  : "bg-card border-border hover:bg-muted/50"
                               )}
                             >
-                              {item.label}
-                              {item.critical && (
-                                <Badge variant="destructive" className="text-xs">Critical</Badge>
+                              <Checkbox
+                                id={item.id}
+                                checked={completedItems.has(item.id)}
+                                onCheckedChange={() => toggleItem(item.id)}
+                                className="mt-0.5"
+                              />
+                              <div className="flex-1 min-w-0">
+                                <label
+                                  htmlFor={item.id}
+                                  className={cn(
+                                    "font-medium cursor-pointer flex items-center gap-2",
+                                    completedItems.has(item.id) && "line-through text-muted-foreground"
+                                  )}
+                                >
+                                  {item.label}
+                                  {item.critical && (
+                                    <Badge variant="destructive" className="text-xs">Critical</Badge>
+                                  )}
+                                </label>
+                                {item.description && (
+                                  <p className="text-sm text-muted-foreground mt-0.5">
+                                    {item.description}
+                                  </p>
+                                )}
+                              </div>
+                              {completedItems.has(item.id) ? (
+                                <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                              ) : (
+                                <Circle className="w-5 h-5 text-muted-foreground/30 shrink-0" />
                               )}
-                            </label>
-                            {item.description && (
-                              <p className="text-sm text-muted-foreground mt-0.5">
-                                {item.description}
-                              </p>
-                            )}
-                          </div>
-                          {completedItems.has(item.id) ? (
-                            <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                          ) : (
-                            <Circle className="w-5 h-5 text-muted-foreground/30 shrink-0" />
-                          )}
-                        </motion.div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </CollapsiblePageSection>
-            );
-            
-            return <div key={cycle.id}>{cycleContent}</div>;
-          })}
+                            </motion.div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </CollapsiblePageSection>
+                );
+                
+                return <div key={cycle.id}>{cycleContent}</div>;
+              })}
+            </div>
+          </CollapsiblePageSection>
 
           {/* 4. PREPARE: Warning Indicators */}
           <Card className="border-yellow-500/30 bg-yellow-500/5">
