@@ -145,7 +145,7 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
         </CardHeader>
         <CardContent className="pt-0">
           <div className="grid md:grid-cols-3 gap-4">
-            {HR_QUICK_REFERENCE.map((guide, idx) => (
+            {HR_QUICK_REFERENCE.filter(g => g.title !== "Record Retention Requirements").map((guide, idx) => (
               <div key={idx} className="space-y-2">
                 <h5 className="text-xs font-semibold text-primary">{guide.title}</h5>
                 <ol className="space-y-1">
@@ -161,36 +161,63 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
                     );
                   })}
                 </ol>
-                {guide.note && (
-                  <p className="text-[10px] text-muted-foreground/80 italic mt-2">{guide.note}</p>
-                )}
-                {guide.references && guide.references.length > 0 && (
-                  <Collapsible className="mt-2">
-                    <CollapsibleTrigger className="flex items-center gap-1 text-[10px] text-primary hover:underline group">
-                      <ChevronRight className="w-3 h-3 transition-transform group-data-[state=open]:rotate-90" />
-                      <span>References ({guide.references.length})</span>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent className="pt-1.5 pl-4 space-y-1">
-                      {guide.references.map((ref, refIdx) => (
-                        <a
-                          key={refIdx}
-                          href={ref.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          <ExternalLink className="w-2.5 h-2.5 shrink-0" />
-                          <span>{ref.label}</span>
-                        </a>
-                      ))}
-                    </CollapsibleContent>
-                  </Collapsible>
-                )}
               </div>
             ))}
           </div>
         </CardContent>
       </Card>
+
+      {/* Record Retention Requirements - Dedicated Card */}
+      {HR_QUICK_REFERENCE.filter(g => g.title === "Record Retention Requirements").map((guide, idx) => (
+        <Card key={idx} className="bg-gradient-to-r from-amber-500/5 to-orange-500/5 border-amber-500/20">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm flex items-center gap-2">
+              <FolderArchive className="w-4 h-4 text-amber-600" />
+              {guide.title}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-0 space-y-3">
+            <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
+              {guide.items.map((item, itemIdx) => {
+                const isObject = typeof item === 'object';
+                const text = isObject ? item.text : item;
+                
+                return (
+                  <li key={itemIdx} className="text-xs text-muted-foreground flex items-start gap-2">
+                    <span className="text-amber-600 font-semibold shrink-0">{itemIdx + 1}.</span>
+                    <span>{text}</span>
+                  </li>
+                );
+              })}
+            </ol>
+            {guide.note && (
+              <p className="text-[10px] text-muted-foreground/80 italic border-t border-border/50 pt-2">{guide.note}</p>
+            )}
+            {guide.references && guide.references.length > 0 && (
+              <Collapsible>
+                <CollapsibleTrigger className="flex items-center gap-1.5 text-xs text-amber-600 hover:text-amber-700 transition-colors group">
+                  <ChevronRight className="w-3.5 h-3.5 transition-transform group-data-[state=open]:rotate-90" />
+                  <span className="font-medium">References ({guide.references.length})</span>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pt-2 pl-5 space-y-1.5 animate-accordion-down">
+                  {guide.references.map((ref, refIdx) => (
+                    <a
+                      key={refIdx}
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-amber-600 transition-colors"
+                    >
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                      <span>{ref.label}</span>
+                    </a>
+                  ))}
+                </CollapsibleContent>
+              </Collapsible>
+            )}
+          </CardContent>
+        </Card>
+      ))}
 
       {/* Category Tabs */}
       <Tabs value={activeCategory} onValueChange={setActiveCategory} className="w-full">
