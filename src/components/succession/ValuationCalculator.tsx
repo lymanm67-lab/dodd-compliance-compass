@@ -555,66 +555,187 @@ export function ValuationCalculator() {
                   <h5 className="font-semibold text-primary mb-2">🏢 Meet "Sunrise Supported Living"</h5>
                   <p className="text-sm text-muted-foreground">
                     A 12-year-old Ohio agency serving 45 individuals across residential and day services. 
-                    Owner Sarah is planning retirement in 3 years.
+                    Owner Sarah is planning retirement in 3 years. Let's walk through her valuation step-by-step.
                   </p>
                 </div>
 
+                {/* Step 1: EBITDA Calculation - Enhanced */}
                 <div className="space-y-3">
                   <h5 className="font-medium flex items-center gap-2">
                     <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
-                    Gather Financial Data
+                    Calculate EBITDA (Her "True Profit")
                   </h5>
-                  <div className="ml-8 bg-muted/30 rounded-md p-3 space-y-1 text-sm">
-                    <div className="flex justify-between"><span>Annual Revenue:</span><strong>$1,200,000</strong></div>
-                    <div className="flex justify-between"><span>Operating Expenses:</span><span>$1,020,000</span></div>
-                    <div className="flex justify-between border-t pt-1 mt-1"><span>EBITDA:</span><strong>$180,000</strong></div>
-                    <div className="flex justify-between text-muted-foreground"><span>EBITDA Margin:</span><span>15%</span></div>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <h5 className="font-medium flex items-center gap-2">
-                    <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
-                    Assess Agency Quality
-                  </h5>
-                  <div className="ml-8 bg-muted/30 rounded-md p-3 text-sm space-y-2">
-                    <p className="text-muted-foreground">Sarah evaluates her agency:</p>
-                    <ul className="space-y-1">
-                      <li className="flex items-center gap-2">✅ Zero compliance citations in 3 years</li>
-                      <li className="flex items-center gap-2">✅ 85% staff retention rate</li>
-                      <li className="flex items-center gap-2">✅ 5-year contracts with 2 MCOs</li>
-                      <li className="flex items-center gap-2">⚠️ Revenue concentration: 60% from one MCO</li>
-                    </ul>
-                    <div className="bg-background p-2 rounded mt-2">
-                      <strong>Rating: Above Average</strong> → <Badge variant="secondary">3.0x - 4.0x Multiplier</Badge>
+                  <div className="ml-8 space-y-3">
+                    <div className="bg-blue-500/10 border border-blue-500/30 rounded-md p-3 text-sm">
+                      <p className="text-muted-foreground mb-2">
+                        <strong className="text-foreground">Remember:</strong> EBITDA answers "How much cash does this business actually generate?" 
+                        It's what a buyer would pocket after paying all operating costs.
+                      </p>
+                    </div>
+                    
+                    <div className="bg-muted/30 rounded-md p-3 space-y-2 text-sm">
+                      <p className="font-medium text-foreground mb-2">Sarah's Annual Financials:</p>
+                      <div className="space-y-1">
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Total Medicaid/MCO Revenue:</span>
+                          <strong>$1,200,000</strong>
+                        </div>
+                        <div className="pl-4 text-xs text-muted-foreground border-l-2 border-muted space-y-1">
+                          <div className="flex justify-between"><span>− Staff wages & benefits:</span><span>$780,000</span></div>
+                          <div className="flex justify-between"><span>− Rent/utilities:</span><span>$96,000</span></div>
+                          <div className="flex justify-between"><span>− Insurance:</span><span>$48,000</span></div>
+                          <div className="flex justify-between"><span>− Supplies, training, admin:</span><span>$96,000</span></div>
+                        </div>
+                        <div className="flex justify-between border-t pt-2 mt-2">
+                          <span className="text-muted-foreground">Total Operating Expenses:</span>
+                          <span>$1,020,000</span>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-background p-3 rounded-md mt-3 border border-primary/20">
+                        <div className="flex justify-between items-center">
+                          <span className="font-medium">EBITDA (Revenue − Expenses):</span>
+                          <strong className="text-primary text-lg">$180,000</strong>
+                        </div>
+                        <div className="flex justify-between text-xs text-muted-foreground mt-1">
+                          <span>EBITDA Margin:</span>
+                          <span>$180K ÷ $1.2M = <strong>15%</strong></span>
+                        </div>
+                      </div>
+                      
+                      <p className="text-xs text-muted-foreground italic mt-2">
+                        💡 Sarah's 15% margin is typical for Ohio DD agencies. Higher margins (20-25%) indicate 
+                        better efficiency; lower margins (&lt;10%) may concern buyers.
+                      </p>
                     </div>
                   </div>
                 </div>
 
+                {/* Step 2: Agency Quality Scorecard - Enhanced */}
+                <div className="space-y-3">
+                  <h5 className="font-medium flex items-center gap-2">
+                    <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
+                    Score Agency Quality (Benchmark Scorecard)
+                  </h5>
+                  <div className="ml-8 space-y-3">
+                    <div className="bg-purple-500/10 border border-purple-500/30 rounded-md p-3 text-sm">
+                      <p className="text-muted-foreground">
+                        <strong className="text-foreground">How ratings work:</strong> Buyers evaluate 4 key factors against 
+                        industry benchmarks. Meeting 3-4 benchmarks = "Above Average." Exceeding all = "Premium."
+                      </p>
+                    </div>
+                    
+                    <div className="bg-muted/30 rounded-md p-3 text-sm">
+                      <p className="font-medium text-foreground mb-3">Sarah's Agency Scorecard:</p>
+                      
+                      {/* Scorecard Table */}
+                      <div className="space-y-2">
+                        <div className="grid grid-cols-[1fr,auto,auto,auto] gap-2 text-xs font-medium text-muted-foreground border-b pb-2">
+                          <span>Factor</span>
+                          <span className="text-center">Benchmark</span>
+                          <span className="text-center">Sarah's</span>
+                          <span className="text-center">Result</span>
+                        </div>
+                        
+                        <div className="grid grid-cols-[1fr,auto,auto,auto] gap-2 items-center text-sm">
+                          <span>Compliance History</span>
+                          <span className="text-center text-xs text-muted-foreground">≥90%</span>
+                          <span className="text-center font-medium">100%</span>
+                          <span className="text-center">✅</span>
+                        </div>
+                        <p className="text-xs text-muted-foreground pl-2 -mt-1">Zero citations in 3 years</p>
+                        
+                        <div className="grid grid-cols-[1fr,auto,auto,auto] gap-2 items-center text-sm">
+                          <span>Staff Retention</span>
+                          <span className="text-center text-xs text-muted-foreground">≥75%</span>
+                          <span className="text-center font-medium">85%</span>
+                          <span className="text-center">✅</span>
+                        </div>
+                        <p className="text-xs text-muted-foreground pl-2 -mt-1">Above industry average</p>
+                        
+                        <div className="grid grid-cols-[1fr,auto,auto,auto] gap-2 items-center text-sm">
+                          <span>Operating History</span>
+                          <span className="text-center text-xs text-muted-foreground">≥5 yrs</span>
+                          <span className="text-center font-medium">12 yrs</span>
+                          <span className="text-center">✅</span>
+                        </div>
+                        <p className="text-xs text-muted-foreground pl-2 -mt-1">Well-established agency</p>
+                        
+                        <div className="grid grid-cols-[1fr,auto,auto,auto] gap-2 items-center text-sm">
+                          <span>Revenue Diversification</span>
+                          <span className="text-center text-xs text-muted-foreground">No single MCO &gt;50%</span>
+                          <span className="text-center font-medium text-amber-600">60%</span>
+                          <span className="text-center">⚠️</span>
+                        </div>
+                        <p className="text-xs text-muted-foreground pl-2 -mt-1">One MCO = 60% of revenue (concentration risk)</p>
+                      </div>
+                      
+                      {/* Scorecard Result */}
+                      <div className="bg-blue-500/10 border border-blue-500/30 p-3 rounded-md mt-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="text-xs text-muted-foreground">Benchmarks Met: <strong className="text-foreground">3 of 4</strong></p>
+                            <p className="font-medium text-foreground mt-1">Rating: Above Average</p>
+                          </div>
+                          <Badge className="bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-500/50">
+                            3.0x - 4.0x Multiplier
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-2">
+                          Sarah meets 3 benchmarks solidly but MCO concentration prevents "Premium" status. 
+                          A buyer sees this as "good but not exceptional."
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Step 3: Real Estate */}
                 <div className="space-y-3">
                   <h5 className="font-medium flex items-center gap-2">
                     <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span>
                     Add Real Estate Value
                   </h5>
                   <div className="ml-8 bg-muted/30 rounded-md p-3 text-sm space-y-1">
-                    <p className="text-muted-foreground">Agency owns 2 group homes:</p>
+                    <p className="text-muted-foreground mb-2">Agency owns 2 group homes (valued separately from business):</p>
                     <div className="flex justify-between"><span>Home 1 (4-bed, purchased 2015):</span><strong>$185,000</strong></div>
                     <div className="flex justify-between"><span>Home 2 (4-bed, purchased 2018):</span><strong>$215,000</strong></div>
                     <div className="flex justify-between border-t pt-1 mt-1"><span>Total Real Estate:</span><strong>$400,000</strong></div>
                   </div>
                 </div>
 
+                {/* Step 4: Final Calculation */}
                 <div className="space-y-3">
                   <h5 className="font-medium flex items-center gap-2">
                     <span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">4</span>
-                    Calculate Valuation
+                    Calculate Total Valuation
                   </h5>
                   <div className="ml-8 bg-gradient-to-br from-primary/10 to-accent/10 rounded-md p-4 text-sm space-y-2 border border-primary/20">
-                    <div className="font-mono space-y-1 text-muted-foreground">
-                      <div>EBITDA = $1,200,000 × 15% = <strong className="text-foreground">$180,000</strong></div>
-                      <div className="pt-2 border-t">Low Estimate: $180,000 × 3.0 = <strong className="text-foreground">$540,000</strong></div>
-                      <div>High Estimate: $180,000 × 4.0 = <strong className="text-foreground">$720,000</strong></div>
-                      <div className="pt-2 border-t">Add Real Estate: + <strong className="text-foreground">$400,000</strong></div>
+                    <div className="space-y-2 text-muted-foreground">
+                      <div className="flex justify-between">
+                        <span>EBITDA:</span>
+                        <strong className="text-foreground">$180,000</strong>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Multiplier Range (Above Average):</span>
+                        <strong className="text-foreground">3.0x - 4.0x</strong>
+                      </div>
+                      <div className="border-t pt-2 space-y-1">
+                        <div className="flex justify-between">
+                          <span>Low: $180K × 3.0 =</span>
+                          <strong className="text-foreground">$540,000</strong>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>High: $180K × 4.0 =</span>
+                          <strong className="text-foreground">$720,000</strong>
+                        </div>
+                      </div>
+                      <div className="border-t pt-2">
+                        <div className="flex justify-between">
+                          <span>+ Real Estate:</span>
+                          <strong className="text-foreground">$400,000</strong>
+                        </div>
+                      </div>
                     </div>
                     <div className="bg-primary/20 p-3 rounded-md mt-3">
                       <p className="text-xs text-muted-foreground mb-1">Total Agency Value Range:</p>
@@ -623,12 +744,31 @@ export function ValuationCalculator() {
                   </div>
                 </div>
 
+                {/* Key Takeaway */}
                 <div className="bg-amber-500/10 border border-amber-500/30 rounded-md p-3 text-sm">
                   <p className="font-medium text-amber-700 dark:text-amber-400 mb-1">💡 Key Takeaway</p>
                   <p className="text-muted-foreground">
                     Sarah's agency value is heavily influenced by her <strong>quality rating</strong>. 
-                    If she improves MCO diversification (reducing the "Above Average" to "Premium"), 
-                    her multiplier could increase to 4.0x-5.0x, boosting business value by <strong>$180,000+</strong>.
+                    If she diversifies revenue (reducing MCO concentration below 50%), she could achieve "Premium" status 
+                    with a 4.0x-5.0x multiplier—potentially adding <strong>$180,000+</strong> to her business value.
+                  </p>
+                </div>
+
+                {/* What-If Comparison */}
+                <div className="bg-green-500/10 border border-green-500/30 rounded-md p-3 text-sm">
+                  <p className="font-medium text-green-700 dark:text-green-400 mb-2">📈 What If Sarah Reaches "Premium"?</p>
+                  <div className="grid grid-cols-2 gap-4 text-muted-foreground">
+                    <div>
+                      <p className="text-xs mb-1">Current (Above Average):</p>
+                      <p className="font-medium text-foreground">$540K - $720K business value</p>
+                    </div>
+                    <div>
+                      <p className="text-xs mb-1">Premium (4.0x-5.0x):</p>
+                      <p className="font-medium text-green-700 dark:text-green-400">$720K - $900K business value</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-2 italic">
+                    Same EBITDA, different rating = $180K+ difference. Quality improvements pay off at sale time.
                   </p>
                 </div>
               </div>
