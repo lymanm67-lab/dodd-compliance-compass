@@ -12,9 +12,15 @@ import {
   EyeOff,
   Maximize2,
   Minimize2,
+  Play,
+  ExternalLink,
+  ArrowLeft,
+  Monitor,
 } from "lucide-react";
 import { SALES_DECK_SLIDES } from "./sales/SalesDeckSlides";
 import { cn } from "@/lib/utils";
+
+const APP_URL = "https://dodd-compliance-compass.lovable.app";
 
 interface DemoPresenterOverlayProps {
   isOpen: boolean;
@@ -25,12 +31,17 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showNotes, setShowNotes] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showLiveDemo, setShowLiveDemo] = useState(false);
+
+  const currentSlideData = SALES_DECK_SLIDES[currentSlide];
 
   const goToNextSlide = useCallback(() => {
+    setShowLiveDemo(false);
     setCurrentSlide((prev) => Math.min(prev + 1, SALES_DECK_SLIDES.length - 1));
   }, []);
 
   const goToPrevSlide = useCallback(() => {
+    setShowLiveDemo(false);
     setCurrentSlide((prev) => Math.max(prev - 1, 0));
   }, []);
 
@@ -44,9 +55,22 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
     }
   }, []);
 
+  const openFullDemo = useCallback(() => {
+    if (currentSlideData.demoRoute) {
+      window.open(APP_URL + currentSlideData.demoRoute, "_blank", "noopener,noreferrer");
+    }
+  }, [currentSlideData.demoRoute]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
+
+      // Handle escape from live demo first
+      if (showLiveDemo && e.key === "Escape") {
+        e.preventDefault();
+        setShowLiveDemo(false);
+        return;
+      }
       
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
@@ -64,12 +88,14 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
         setShowNotes((prev) => !prev);
       } else if (e.key === "f" || e.key === "F") {
         toggleFullscreen();
+      } else if ((e.key === "d" || e.key === "D") && currentSlideData.demoRoute) {
+        setShowLiveDemo((prev) => !prev);
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, goToNextSlide, goToPrevSlide, onClose, isFullscreen, toggleFullscreen]);
+  }, [isOpen, goToNextSlide, goToPrevSlide, onClose, isFullscreen, toggleFullscreen, showLiveDemo, currentSlideData.demoRoute]);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -81,7 +107,6 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
 
   if (!isOpen) return null;
 
-  const currentSlideData = SALES_DECK_SLIDES[currentSlide];
   const sections = [...new Set(SALES_DECK_SLIDES.map((s) => s.section))];
   const currentSectionIndex = sections.indexOf(currentSlideData.section);
 
@@ -97,6 +122,12 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
           <span className="text-sm text-muted-foreground">
             Slide {currentSlide + 1} of {SALES_DECK_SLIDES.length}
           </span>
+          {showLiveDemo && currentSlideData.demoRoute && (
+            <Badge variant="default" className="gap-1 bg-primary">
+              <Monitor className="h-3 w-3" />
+              Live Demo
+            </Badge>
+          )}
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -121,63 +152,144 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
 
       {/* Main Content */}
       <div className="flex-1 flex overflow-hidden">
-        {/* Slide Display */}
+        {/* Slide Display / Live Demo */}
         <div className={cn("flex-1 flex flex-col p-4", showNotes && "lg:pr-0")}>
-          <div
-            className="flex-1 relative rounded-lg overflow-hidden shadow-2xl"
-            style={{ background: currentSlideData.bgGradient }}
-          >
-            <div className="absolute top-4 left-6 text-sm font-bold text-white/80">
-              FDC Compass
+          
+          {/* Live Demo Mode */}
+          {showLiveDemo && currentSlideData.demoRoute ? (
+            <div className="flex-1 flex flex-col gap-3">
+              {/* Demo Header */}
+              <div className="flex items-center justify-between bg-muted/50 rounded-lg p-3 border shrink-0">
+                <div className="flex items-center gap-3">
+                  <Monitor className="h-5 w-5 text-primary" />
+                  <div>
+                    <h3 className="font-semibold text-sm">Live App Preview</h3>
+                    <p className="text-xs text-muted-foreground">{APP_URL}{currentSlideData.demoRoute}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={openFullDemo}
+                    className="gap-2"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    Open Full Demo
+                  </Button>
+                  <Button
+                    variant="default"
+                    size="sm"
+                    onClick={() => setShowLiveDemo(false)}
+                    className="gap-2"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    Return to Presentation
+                  </Button>
+                </div>
+              </div>
+              
+              {/* Iframe Container */}
+              <div className="flex-1 relative rounded-lg overflow-hidden border bg-muted/30 shadow-2xl">
+                <iframe
+                  src={APP_URL + currentSlideData.demoRoute}
+                  className="w-full h-full border-0"
+                  title={`Live demo: ${currentSlideData.title}`}
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
+                />
+              </div>
             </div>
-            <div className="absolute top-4 right-6 text-xs px-2 py-1 bg-white/15 rounded-full text-white/90">
-              {currentSlideData.section}
-            </div>
-            <div className="absolute bottom-4 right-6 text-sm text-white/60">
-              {currentSlide + 1} / {SALES_DECK_SLIDES.length}
-            </div>
-
-            <div className="p-8 md:p-12 lg:p-16 h-full flex flex-col justify-center">
-              <h1 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 leading-tight">
-                {currentSlideData.title}
-              </h1>
-              {currentSlideData.subtitle && (
-                <h2 className="text-lg md:text-xl lg:text-2xl text-white/90 mb-6">
-                  {currentSlideData.subtitle}
-                </h2>
+          ) : (
+            /* Standard Slide View */
+            <div
+              className="flex-1 relative rounded-lg overflow-hidden shadow-2xl"
+              style={{ background: currentSlideData.bgGradient }}
+            >
+              {/* Background image */}
+              {currentSlideData.imageUrl && currentSlideData.imagePosition === 'background' && (
+                <img 
+                  src={currentSlideData.imageUrl} 
+                  alt="" 
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
               )}
+              
+              <div className="absolute top-4 left-6 text-sm font-bold text-white/80 z-10">
+                FDC Compass
+              </div>
+              <div className="absolute top-4 right-6 text-xs px-2 py-1 bg-white/15 rounded-full text-white/90 z-10">
+                {currentSlideData.section}
+              </div>
+              <div className="absolute bottom-4 right-6 text-sm text-white/60 z-10">
+                {currentSlide + 1} / {SALES_DECK_SLIDES.length}
+              </div>
 
-              {currentSlideData.bulletPoints && (
-                <ul className="space-y-2 text-white text-sm md:text-base lg:text-lg">
-                  {currentSlideData.bulletPoints.map((point, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="text-white/80 shrink-0">✓</span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <div className="p-8 md:p-12 lg:p-16 h-full flex flex-col justify-center relative z-10">
+                <h1 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 leading-tight">
+                  {currentSlideData.title}
+                </h1>
+                {currentSlideData.subtitle && (
+                  <h2 className="text-lg md:text-xl lg:text-2xl text-white/90 mb-6">
+                    {currentSlideData.subtitle}
+                  </h2>
+                )}
 
-              {currentSlideData.keyStats && (
-                <div className="flex gap-8 mt-6">
-                  {currentSlideData.keyStats.map((stat, i) => (
-                    <div key={i} className="text-center">
-                      <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">
-                        {stat.value}
+                {currentSlideData.bulletPoints && (
+                  <ul className="space-y-2 text-white text-sm md:text-base lg:text-lg">
+                    {currentSlideData.bulletPoints.map((point, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <span className="text-white/80 shrink-0">✓</span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {currentSlideData.keyStats && (
+                  <div className="flex gap-8 mt-6">
+                    {currentSlideData.keyStats.map((stat, i) => (
+                      <div key={i} className="text-center">
+                        <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">
+                          {stat.value}
+                        </div>
+                        <div className="text-xs md:text-sm text-white/80">{stat.label}</div>
                       </div>
-                      <div className="text-xs md:text-sm text-white/80">{stat.label}</div>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
 
-              {currentSlideData.ctaText && (
-                <div className="mt-6 inline-block px-5 py-3 bg-white/15 rounded-lg text-white text-sm md:text-base">
-                  {currentSlideData.ctaText}
-                </div>
-              )}
+                {currentSlideData.ctaText && (
+                  <div className="mt-6 inline-block px-5 py-3 bg-white/15 rounded-lg text-white text-sm md:text-base">
+                    {currentSlideData.ctaText}
+                  </div>
+                )}
+
+                {/* Live Demo Button */}
+                {currentSlideData.demoRoute && (
+                  <div className="mt-6 flex items-center gap-3">
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      onClick={() => setShowLiveDemo(true)}
+                      className="gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
+                    >
+                      <Play className="h-5 w-5" />
+                      Show Live Demo (D)
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      onClick={openFullDemo}
+                      className="gap-2 bg-transparent hover:bg-white/20 text-white border-white/30"
+                    >
+                      <ExternalLink className="h-5 w-5" />
+                      Open Full Page
+                    </Button>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Navigation */}
           <div className="flex items-center justify-between pt-4">
@@ -239,6 +351,14 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
                   </li>
                 ))}
               </ul>
+              {currentSlideData.demoRoute && (
+                <div className="mt-4 p-3 bg-primary/10 rounded-lg border border-primary/20">
+                  <p className="text-xs font-medium text-primary mb-1">💡 Live Demo Available</p>
+                  <p className="text-xs text-muted-foreground">
+                    Press <kbd className="px-1 py-0.5 bg-muted rounded text-[10px]">D</kbd> to show the live app preview for this feature.
+                  </p>
+                </div>
+              )}
             </ScrollArea>
           </div>
         )}
@@ -250,14 +370,19 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
           {SALES_DECK_SLIDES.map((slide, i) => (
             <button
               key={i}
-              onClick={() => setCurrentSlide(i)}
+              onClick={() => {
+                setShowLiveDemo(false);
+                setCurrentSlide(i);
+              }}
               className={cn(
                 "w-3 h-3 rounded-full transition-all shrink-0",
                 i === currentSlide
                   ? "bg-primary scale-125"
-                  : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                  : slide.demoRoute
+                    ? "bg-primary/40 hover:bg-primary/60"
+                    : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
               )}
-              title={slide.title}
+              title={slide.demoRoute ? `${slide.title} (has live demo)` : slide.title}
             />
           ))}
         </div>
