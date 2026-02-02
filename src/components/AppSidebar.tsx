@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { navCategories, getTierBadgeColor, getTierLabel, type FeatureTier } from "@/config/navigation";
+import { navCategories, getTierBadgeColor, getTierLabel, type FeatureTier, type NavCategory } from "@/config/navigation";
 import { 
   ChevronDown,
   CheckCircle2,
@@ -18,6 +18,7 @@ import {
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
+import { usePresentation } from "@/contexts/PresentationContext";
 import { useSubscription, SubscriptionTier } from "@/hooks/useSubscription";
 import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
 import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
@@ -62,11 +63,34 @@ export function AppSidebar() {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { isDemoMode, toggleDemoMode } = useDemo();
+  const { isPresentationMode, isPageVisibleInPresentation } = usePresentation();
   const { tier } = useSubscription();
   const { showUpgradePrompt } = useUpgradePrompt();
   const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
   const { state } = useSidebar();
   const isCollapsed = state === "collapsed";
+
+  // Filter navigation categories based on presentation mode
+  const filteredCategories = navCategories.map(category => {
+    // For direct link categories
+    if (category.href) {
+      return isPageVisibleInPresentation(category.href) ? category : null;
+    }
+    
+    // For categories with items, filter the items
+    if (category.items) {
+      const filteredItems = category.items.filter(item => 
+        isPageVisibleInPresentation(item.href)
+      );
+      
+      // Only include category if it has visible items
+      return filteredItems.length > 0 
+        ? { ...category, items: filteredItems } 
+        : null;
+    }
+    
+    return category;
+  }).filter(Boolean) as NavCategory[];
 
   const handleLockedFeatureClick = (e: React.MouseEvent, featureName: string, requiredTier: FeatureTier) => {
     e.preventDefault();
@@ -102,7 +126,7 @@ export function AppSidebar() {
 
       {/* Main navigation content */}
       <SidebarContent>
-        {navCategories.map((category) => {
+        {filteredCategories.map((category) => {
           // Direct links (Home, Get Started)
           if (category.href) {
             const isActive = location.pathname === category.href;
