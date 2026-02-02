@@ -365,7 +365,7 @@ const barrierToBridge = [
 export default function LeaderClarityPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared } = useDemo();
   const [entries, setEntries] = useLocalStorage<ClarityEntry[]>("leaderClarityEntries", []);
   const [profile, setProfile] = useLocalStorage<LeaderProfile>("leaderProfile", {
     role: "",
@@ -628,9 +628,9 @@ export default function LeaderClarityPage() {
     });
   };
 
-  // Auto-load demo data when demo mode is enabled
+  // Auto-load demo data when demo mode is enabled and not cleared
   useEffect(() => {
-    if (isDemoMode) {
+    if (isDemoMode && !demoDataCleared) {
       // Check if data is already loaded to avoid re-loading
       const hasJournalData = journalEntries.length > 0;
       const hasSelfCareData = entries.length > 0;
@@ -645,7 +645,7 @@ export default function LeaderClarityPage() {
         setBridgeResponses(demoBridgeResponses);
       }
     }
-  }, [isDemoMode]);
+  }, [isDemoMode, demoDataCleared]);
 
   const updateBridgeResponse = (key: string, field: "barrier" | "action", value: string) => {
     setBridgeResponses(prev => ({
@@ -1119,7 +1119,8 @@ export default function LeaderClarityPage() {
             {isDemoMode && (
               <div className="mt-4">
                 <DemoDataIndicator 
-                  label="Viewing sample leader clarity & self-care data" 
+                  label="Viewing sample leader clarity & self-care data"
+                  clearedLabel="Demo mode active — Load sample data to explore"
                 />
               </div>
             )}

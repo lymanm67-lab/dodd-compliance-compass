@@ -73,7 +73,7 @@ const roleColors = {
 
 export default function TeamsPage() {
   const { user } = useAuth();
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared } = useDemo();
   const { settings } = useDemoSettings();
   const { 
     teams, 
@@ -88,8 +88,8 @@ export default function TeamsPage() {
     refresh
   } = useTeams();
   
-  // Use demo data when in demo mode
-  const shouldUseDemoData = isDemoMode && realMembers.length === 0;
+  // Use demo data when in demo mode and not cleared
+  const shouldUseDemoData = isDemoMode && !demoDataCleared && realMembers.length === 0;
   const members = shouldUseDemoData ? demoTeamMembers.map(m => ({
     ...m,
     user_id: m.id,
@@ -202,8 +202,9 @@ export default function TeamsPage() {
       <div className="container py-8 px-4">
         {/* Demo Data Indicator */}
         <DemoDataIndicator 
-          show={shouldUseDemoData} 
-          label="Viewing sample team data" 
+          show={isDemoMode} 
+          label="Viewing sample team data"
+          clearedLabel="Demo mode active — Load sample team to explore"
           className="mb-6"
         />
 

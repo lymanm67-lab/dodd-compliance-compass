@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/contexts/DemoContext";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 interface DemoDataBadgeProps {
   className?: string;
@@ -58,27 +59,35 @@ export function DemoDataBadge({ className, variant = "default" }: DemoDataBadgeP
 interface DemoDataIndicatorProps {
   show?: boolean;
   label?: string;
+  clearedLabel?: string;
   className?: string;
   showGlow?: boolean;
-  onLoadDemo?: () => void;
-  onClearData?: () => void;
   showActions?: boolean;
-  isLoaded?: boolean;
 }
 
 export function DemoDataIndicator({ 
   show = true, 
   label = "Viewing sample demo data", 
+  clearedLabel = "Demo mode active — data cleared",
   className,
   showGlow = false,
-  onLoadDemo,
-  onClearData,
-  showActions = false,
-  isLoaded = true,
+  showActions = true,
 }: DemoDataIndicatorProps) {
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared, refreshDemoData, clearDemoDataState } = useDemo();
   
   if (!isDemoMode || !show) return null;
+
+  const handleLoadDemo = () => {
+    refreshDemoData();
+    toast.success("Demo data loaded!");
+  };
+
+  const handleClearData = () => {
+    clearDemoDataState();
+    toast.success("Demo data cleared!");
+  };
+
+  const displayLabel = demoDataCleared ? clearedLabel : label;
   
   return (
     <div className={cn(
@@ -91,35 +100,40 @@ export function DemoDataIndicator({
           "h-4 w-4 text-emerald-500",
           showGlow && "animate-spin"
         )} />
-        <span className="text-emerald-700 dark:text-emerald-300">{label}</span>
+        <span className="text-emerald-700 dark:text-emerald-300">{displayLabel}</span>
       </div>
       
       {showActions && (
         <div className="flex items-center gap-2">
-          {!isLoaded && onLoadDemo && (
+          {demoDataCleared ? (
             <Button
               variant="ghost"
               size="sm"
-              onClick={onLoadDemo}
+              onClick={handleLoadDemo}
               className="h-7 px-2 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 gap-1"
             >
               <RotateCcw className="h-3 w-3" />
               Load Demo
             </Button>
-          )}
-          {isLoaded && onClearData && (
+          ) : (
             <Button
               variant="ghost"
               size="sm"
-              onClick={onClearData}
+              onClick={handleClearData}
               className="h-7 px-2 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 gap-1"
             >
               <Trash2 className="h-3 w-3" />
-              Clear Data
+              Clear
             </Button>
           )}
         </div>
       )}
     </div>
   );
+}
+
+// Hook to check if demo data should be shown (considering cleared state)
+export function useDemoDataVisible() {
+  const { isDemoMode, demoDataCleared } = useDemo();
+  return isDemoMode && !demoDataCleared;
 }
