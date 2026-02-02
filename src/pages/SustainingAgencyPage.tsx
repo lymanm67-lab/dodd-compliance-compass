@@ -20,7 +20,8 @@ import {
   Award,
   Lock,
   Handshake,
-  RotateCcw
+  RotateCcw,
+  Wallet
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -44,6 +45,7 @@ import { MobileClockInPlaceholder } from "@/components/agency-lifecycle/MobileCl
 import { MCOClaimSubmissionPlaceholder } from "@/components/agency-lifecycle/MCOClaimSubmissionPlaceholder";
 import { FamilyPortalPlaceholder } from "@/components/agency-lifecycle/FamilyPortalPlaceholder";
 import { PayrollIntegrationPlaceholder } from "@/components/agency-lifecycle/PayrollIntegrationPlaceholder";
+import { FinancialStewardshipSustaining } from "@/components/agency-lifecycle/FinancialStewardshipSustaining";
 
 import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
@@ -682,6 +684,18 @@ Remember: an honest self-assessment is your first line of defense against compli
 
           {/* Getting & Retaining Clients - Revenue Foundation */}
           <ClientAcquisitionSection mode="sustaining" />
+
+          {/* Financial Stewardship - Ongoing Management */}
+          <CollapsiblePageSection
+            title="Financial Stewardship"
+            description="Monitor cash flow, margins, and financial health metrics"
+            icon={<Wallet className="w-5 h-5 text-emerald-500" />}
+            defaultOpen={false}
+          >
+            <div className="px-4 md:px-8">
+              <FinancialStewardshipSustaining />
+            </div>
+          </CollapsiblePageSection>
 
           {/* Timeline Cycles Section */}
           <CollapsiblePageSection

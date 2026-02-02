@@ -19,6 +19,7 @@ import { LoanProviderIntegration } from "@/components/agency-lifecycle/LoanProvi
 import { CountyBoardTracker } from "@/components/agency-lifecycle/CountyBoardTracker";
 import { StartupToolsTTSInstructions } from "@/components/agency-lifecycle/StartupToolsTTSInstructions";
 import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
+import { FinancialStewardshipStarting } from "@/components/agency-lifecycle/FinancialStewardshipStarting";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { 
   BookOpen, 
@@ -41,7 +42,8 @@ import {
   Handshake,
   Volume2,
   VolumeX,
-  Info
+  Info,
+  PiggyBank
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess } from "@/components/FeatureGate";
@@ -676,6 +678,18 @@ export default function AgencyStartupPage() {
               <LoanProviderIntegration />
               <CountyBoardTracker />
             </div>
+          </div>
+        </CollapsiblePageSection>
+
+        {/* 3.5. Financial Stewardship - Planning Phase */}
+        <CollapsiblePageSection
+          title="Financial Stewardship"
+          description="Plan your capital needs and understand cash flow before launching"
+          icon={<PiggyBank className="w-5 h-5 text-emerald-500" />}
+          defaultOpen={false}
+        >
+          <div className="px-4 md:px-8">
+            <FinancialStewardshipStarting />
           </div>
         </CollapsiblePageSection>
 
