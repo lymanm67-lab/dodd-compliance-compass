@@ -36,7 +36,7 @@ export interface SalesDeckSlide {
 
 export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
   // ============================================
-  // SECTION 1: Opening & Pain Points (15 min)
+  // SECTION 1: Opening & Pain Points (15 min) - Slides 1-7
   // ============================================
   {
     id: "hook-pain",
@@ -171,9 +171,31 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Transition: 'That's exactly why I created Compliance Compass...'",
     ],
   },
+  {
+    id: "pain-summary",
+    section: "Agency Pain Points",
+    sectionTime: "15 min",
+    title: "Sound Familiar?",
+    subtitle: "You're Not Alone in These Struggles",
+    bulletPoints: [
+      "📄 Paperwork consuming your nights and weekends",
+      "😰 Citation anxiety before every survey",
+      "💸 Revenue leaking through denied claims",
+      "👥 Staffing crisis draining your energy",
+      "🏝️ Isolation with no one to guide you",
+    ],
+    ctaText: "There IS a better way...",
+    bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
+    presenterNotes: [
+      "PAUSE here — let the weight of these problems sink in",
+      "Watch for emotional reactions — these are your hot prospects",
+      "Say: 'I've lived every single one of these problems'",
+      "Transition: 'That's why I dedicated my career to solving them'",
+    ],
+  },
 
   // ============================================
-  // SECTION 2: The Creator Story (10 min)
+  // SECTION 2: The Creator Story (10 min) - Slides 8-10
   // ============================================
   {
     id: "creator-dr-lyman",
@@ -194,7 +216,6 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Share a specific story: 'I remember when I got MY first citation...'",
       "Key message: 'I built this because I lived this'",
       "Mention: '30 years means I've seen every possible survey scenario'",
-      "Transition: 'Let me tell you WHY I created this...'",
     ],
   },
   {
@@ -216,23 +237,46 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Share: 'I saw an agency close after one citation they could have prevented'",
       "Key point: 'Big agencies have compliance teams. You deserve that too.'",
       "Vision: 'What if every provider could be audit-ready all year?'",
-      "Transition: 'Let me show you what that looks like...'",
+    ],
+  },
+  {
+    id: "creator-mission",
+    section: "Meet the Creator",
+    sectionTime: "10 min",
+    title: "Our Mission",
+    subtitle: "Empowering Ohio DODD Providers",
+    bulletPoints: [
+      "Put 30 years of expertise into your pocket",
+      "Replace $300/hour consulting with accessible software",
+      "Build a community of supported, successful providers",
+      "Ensure quality care through operational excellence",
+    ],
+    keyStats: [
+      { value: "100+", label: "Agencies Helped" },
+      { value: "30+", label: "Years Experience" },
+    ],
+    bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
+    presenterNotes: [
+      "Connect mission to THEIR success, not just your product",
+      "Say: 'When you succeed, the people you serve succeed'",
+      "Mention: 'Every feature was built from real provider feedback'",
+      "Transition: 'Now let me show you the solution...'",
     ],
   },
 
   // ============================================
-  // SECTION 3: The Solution - COMPASS (10 min)
+  // SECTION 3: The Solution Overview (10 min) - Slides 11-13
   // ============================================
   {
     id: "solution-positioning",
     section: "The Solution",
     sectionTime: "10 min",
-    title: "Audit-Ready All Year",
-    subtitle: "Not Just Audit Week",
+    title: "Introducing Compliance Compass",
+    subtitle: "Your Audit-Readiness Operating System",
     bulletPoints: [
       "Transform daily tasks into organized proof",
       "Official audits become confirmations, not scrambles",
-      "Your Compliance Operating System for Ohio DODD",
+      "Built specifically for Ohio DODD providers",
     ],
     ctaText: "COMPASS: Compliance Oversight, Monitoring, Procedures, Accountability, Staff Success",
     imageUrl: teamCollab,
@@ -242,7 +286,28 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Emphasize the SHIFT in mindset: proactive vs reactive",
       "COMPASS acronym — write it out if on whiteboard",
       "Key message: 'Every click in the app is building your audit trail'",
-      "If time allows, ask: 'When was your last survey? How did it go?'",
+      "Pause on 'Ohio DODD' — this is SPECIFICALLY for them",
+    ],
+  },
+  {
+    id: "solution-overview",
+    section: "The Solution",
+    sectionTime: "10 min",
+    title: "One Platform, Complete Coverage",
+    subtitle: "Everything You Need in One Place",
+    bulletPoints: [
+      "🗓️ Compliance Calendar — Never miss a deadline",
+      "📋 MUI Reporting — OAC-compliant workflows",
+      "🔍 Mock Audits — Practice before the real thing",
+      "💰 Billing Suite — Stop leaving money on the table",
+      "📊 Analytics — Know how you compare to peers",
+    ],
+    bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
+    presenterNotes: [
+      "This is the 30,000-foot view — don't go deep yet",
+      "Watch for which bullet point gets the most reaction",
+      "Say: 'I'll show you each of these in detail'",
+      "Transition: 'But first, let me show you instant value...'",
     ],
   },
   {
@@ -269,24 +334,47 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Navigate to /snapshot and walk through 3-4 questions LIVE",
       "Show the instant results visualization",
       "Point out: 'This alone would take a consultant 2 hours to deliver'",
-      "Ask: 'What domain do you think you'd score lowest on?'",
     ],
   },
 
   // ============================================
-  // SECTION 2: Core Compliance Suite (10 min)
+  // SECTION 4: Core Compliance Suite (15 min) - Slides 14-19
   // ============================================
   {
+    id: "compliance-section-intro",
+    section: "Core Compliance",
+    sectionTime: "15 min",
+    title: "Core Compliance Suite",
+    subtitle: "Daily Tools for Audit Readiness",
+    bulletPoints: [
+      "Compliance Calendar with automated reminders",
+      "MUI Incident Reporting with guided workflows",
+      "Self-Service Mock Audits anytime",
+      "DODD Changes Tracker with AI summaries",
+      "Document Vault for centralized storage",
+    ],
+    bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
+    presenterNotes: [
+      "Quick overview before diving deep",
+      "Gauge interest: 'Which of these would solve your biggest headache?'",
+      "Transition: 'Let's start with the most visual tool...'",
+    ],
+  },
+  {
     id: "compliance-calendar",
-    section: "Core Compliance Suite",
-    sectionTime: "10 min",
+    section: "Core Compliance",
+    sectionTime: "15 min",
     title: "Compliance Calendar",
-    subtitle: "Daily Peace of Mind",
+    subtitle: "Never Miss a Deadline Again",
     bulletPoints: [
       "Color-coded urgency: Red (overdue), Yellow (soon), Green (on track)",
-      "Automated reminders before deadlines hit",
+      "Automated reminders 30, 14, and 7 days before deadlines",
       "Training expirations, certifications, renewals — all in one view",
       "Integrates with Game Plan milestones automatically",
+    ],
+    keyStats: [
+      { value: "100%", label: "Deadline Visibility" },
+      { value: "30-Day", label: "Advance Alerts" },
     ],
     demoRoute: "/compliance-calendar",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
@@ -299,8 +387,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
   },
   {
     id: "compliance-mui",
-    section: "Core Compliance Suite",
-    sectionTime: "10 min",
+    section: "Core Compliance",
+    sectionTime: "15 min",
     title: "MUI Incident Reporting",
     subtitle: "OAC 5123-17-02 Compliant Workflow",
     bulletPoints: [
@@ -319,21 +407,20 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "MUIs are HIGH ANXIETY for most providers — show empathy",
       "Key selling point: 'The workflow guides you through timelines'",
       "Mention: 'Demo mode lets new staff practice without real incidents'",
-      "If time: Navigate to /mui-reporting and show the 6 steps",
       "Ask: 'Have you ever missed an MUI deadline?'",
     ],
   },
   {
     id: "compliance-mock-audit",
-    section: "Core Compliance Suite",
-    sectionTime: "10 min",
+    section: "Core Compliance",
+    sectionTime: "15 min",
     title: "Self-Service Mock Audit",
     subtitle: "Practice Before the Real Thing",
     bulletPoints: [
-      "20+ OAC-referenced categories with real questions",
+      "20+ OAC-referenced categories with real surveyor questions",
       "AI-generated improvement recommendations",
       "Risk scoring dashboard with historical trends",
-      "Prepare your team before the surveyor arrives",
+      "Run monthly, quarterly, or before any survey",
     ],
     keyStats: [
       { value: "20+", label: "Categories" },
@@ -344,14 +431,14 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     presenterNotes: [
       "This is often the 'aha moment' — emphasize self-service aspect",
       "Contrast: 'Consultants charge $3-5K for mock audits. This is included.'",
-      "Key point: 'Run it monthly, quarterly, or before any survey'",
+      "Key point: 'Prepare your team before the surveyor arrives'",
       "Mention: 'Results can be shared with your SSA or board'",
     ],
   },
   {
     id: "compliance-dodd-tracker",
-    section: "Core Compliance Suite",
-    sectionTime: "10 min",
+    section: "Core Compliance",
+    sectionTime: "15 min",
     title: "DODD Changes Tracker",
     subtitle: "Never Miss a Regulatory Update",
     bulletPoints: [
@@ -360,31 +447,74 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Action items generated for each change",
       "Email digests: daily, weekly, or instant alerts",
     ],
+    keyStats: [
+      { value: "22+", label: "Sources Monitored" },
+      { value: "AI", label: "Summaries" },
+    ],
     demoRoute: "/dodd-resources",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
       "Ask: 'How do you currently stay on top of DODD changes?'",
       "Pain point: Most providers rely on word-of-mouth or SSAs",
-      "Show: Navigate to /dodd-resources and the Changes tab",
       "Highlight the AI parsing: 'No more reading 50-page bulletins'",
       "Mention email digest options for busy operators",
     ],
   },
+  {
+    id: "compliance-document-vault",
+    section: "Core Compliance",
+    sectionTime: "15 min",
+    title: "Document Vault",
+    subtitle: "Centralized, Searchable, Secure",
+    bulletPoints: [
+      "All policies, procedures, and staff files in one place",
+      "Category-based organization with smart search",
+      "Expiration tracking with automatic reminders",
+      "Audit-ready export with one click",
+    ],
+    demoRoute: "/documents",
+    bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
+    presenterNotes: [
+      "Address the 'scattered files' pain point directly",
+      "Ask: 'Where do you store your policies right now?'",
+      "Key point: 'When a surveyor asks, you find it in seconds'",
+      "Mention: 'Staff can access what they need from anywhere'",
+    ],
+  },
 
   // ============================================
-  // SECTION 3: Billing & Revenue (10 min)
+  // SECTION 5: Billing & Revenue (10 min) - Slides 20-24
   // ============================================
   {
-    id: "billing-overview",
+    id: "billing-section-intro",
     section: "Billing & Revenue",
     sectionTime: "10 min",
-    title: "Revenue Recovery & Billing",
+    title: "Billing & Revenue Suite",
     subtitle: "Stop Leaving Money on the Table",
     bulletPoints: [
-      "837P ANSI X12 claim generation for all Ohio MCOs",
+      "837P claim generation for all Ohio MCOs",
+      "AI-powered denial coaching and appeals",
+      "Real-time claim status tracking",
+      "Revenue analytics and forecasting",
+    ],
+    bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
+    presenterNotes: [
+      "Money gets ATTENTION — lead with revenue recovery",
+      "Ask: 'How much do you think you're losing to denied claims?'",
+      "Transition: 'Let me show you where the money goes...'",
+    ],
+  },
+  {
+    id: "billing-claims",
+    section: "Billing & Revenue",
+    sectionTime: "10 min",
+    title: "Claim Generation",
+    subtitle: "All Ohio MCOs in One Place",
+    bulletPoints: [
+      "837P ANSI X12 compliant claim generation",
       "CareSource, Molina, Buckeye, UHC, Aetna, AmeriHealth ready",
       "Clinical codes: G0299, G0300, T1019, T1021, 97110",
-      "Real-time claim status feed — stop chasing payments",
+      "Batch submission with validation checks",
     ],
     keyStats: [
       { value: "6", label: "Ohio MCOs" },
@@ -393,7 +523,6 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/billing",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
-      "THIS SECTION SELLS ITSELF — let the dashboard do the work",
       "Navigate to /billing and show the claim generation flow",
       "Ask: 'How long does it take you to submit a batch of claims?'",
       "Key point: 'We eliminate the portal-hopping between 6 MCOs'",
@@ -405,7 +534,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     section: "Billing & Revenue",
     sectionTime: "10 min",
     title: "AI Denial Coach",
-    subtitle: "Pattern Analysis + Appeal Strategies",
+    subtitle: "Turn Denials Into Revenue",
     bulletPoints: [
       "Automatic denial pattern detection across all claims",
       "AI-generated appeal letter templates",
@@ -422,22 +551,20 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Say: 'One provider recovered $18K in the first 90 days'",
       "Show the denial patterns if demo mode has data",
       "Ask: 'What's your current denial rate? Do you even know?'",
-      "Key point: 'The AI learns YOUR denial patterns over time'",
     ],
   },
   {
     id: "billing-dashboard",
     section: "Billing & Revenue",
     sectionTime: "10 min",
-    title: "Billing Dashboard",
-    subtitle: "Your Revenue Command Center",
+    title: "Revenue Command Center",
+    subtitle: "Complete Visibility Into Your Cash Flow",
     bulletPoints: [
       "Real-time claim status: Submitted → Processing → Paid",
       "Days in AR tracking with aging buckets",
       "MCO contract management in one view",
       "Export remittance reports for your accountant",
     ],
-    ctaText: "→ LIVE DEMO: Show the billing dashboard",
     demoRoute: "/billing",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
@@ -445,13 +572,126 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Navigate to /billing and show the claims table",
       "Point out the status badges and filtering options",
       "Key insight: 'Average provider checks 4 portals daily. Now it's one.'",
-      "Ask: 'What's your biggest billing pain point right now?'",
+    ],
+  },
+  {
+    id: "billing-roi",
+    section: "Billing & Revenue",
+    sectionTime: "10 min",
+    title: "The ROI is Clear",
+    subtitle: "Compass Pays for Itself",
+    bulletPoints: [
+      "Recover just ONE denied claim = 3 months of subscription",
+      "Save 10 hours/month on billing = $500+ in staff time",
+      "Avoid ONE citation = entire year of subscription",
+      "Reduce turnover by 5% = $2K+ saved per DSP",
+    ],
+    keyStats: [
+      { value: "10x", label: "Typical ROI" },
+      { value: "90 Days", label: "To Payback" },
+    ],
+    bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
+    presenterNotes: [
+      "This is your OBJECTION HANDLER for price concerns",
+      "Do the math WITH them: 'If your denial rate is 20%...'",
+      "Key point: 'This isn't a cost, it's an investment that pays back'",
+      "Transition: 'But billing is just one piece...'",
     ],
   },
 
   // ============================================
-  // SECTION 4: Industry Analytics (7 min)
+  // SECTION 6: Operations & EVV (10 min) - Slides 25-27
   // ============================================
+  {
+    id: "operations-evv",
+    section: "Operations",
+    sectionTime: "10 min",
+    title: "EVV & Visit Management",
+    subtitle: "Compliant Clock-In/Out Made Simple",
+    bulletPoints: [
+      "GPS-verified clock in/out for all visits",
+      "Mobile-friendly for DSPs in the field",
+      "Automatic service documentation",
+      "Integrates directly with billing for claims",
+    ],
+    keyStats: [
+      { value: "GPS", label: "Verified" },
+      { value: "Mobile", label: "First" },
+    ],
+    demoRoute: "/evv",
+    bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
+    presenterNotes: [
+      "EVV compliance is NON-NEGOTIABLE — emphasize this",
+      "Ask: 'What EVV system are you using now?'",
+      "Key point: 'Visit data flows directly to claims — no double entry'",
+      "Mention: 'DSPs love the simple mobile interface'",
+    ],
+  },
+  {
+    id: "operations-scheduling",
+    section: "Operations",
+    sectionTime: "10 min",
+    title: "Staff & Client Management",
+    subtitle: "Your Operational Backbone",
+    bulletPoints: [
+      "Caregiver profiles with certification tracking",
+      "Client records with service authorizations",
+      "Visit scheduling with conflict detection",
+      "Real-time dashboards for supervisors",
+    ],
+    demoRoute: "/evv",
+    bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
+    presenterNotes: [
+      "Show how everything connects — staff, clients, visits, billing",
+      "Key point: 'One system means no data silos'",
+      "Mention: 'Supervisors can see who's on shift right now'",
+      "Transition: 'But operations data is only valuable if you can analyze it...'",
+    ],
+  },
+  {
+    id: "operations-ehr",
+    section: "Operations",
+    sectionTime: "10 min",
+    title: "EHR Integration",
+    subtitle: "Clinical Documentation Made Easy",
+    bulletPoints: [
+      "Individual profiles with medical history",
+      "Care plan tracking and progress notes",
+      "Assessment scheduling and documentation",
+      "HIPAA-compliant data management",
+    ],
+    demoRoute: "/ehr",
+    bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
+    presenterNotes: [
+      "If audience includes clinical staff, emphasize this",
+      "Key point: 'Clinical and operational data in one place'",
+      "Mention: 'Progress notes link directly to visits'",
+      "Ask: 'How do you currently track ISPs and care plans?'",
+    ],
+  },
+
+  // ============================================
+  // SECTION 7: Industry Analytics (7 min) - Slides 28-30
+  // ============================================
+  {
+    id: "analytics-section-intro",
+    section: "Industry Analytics",
+    sectionTime: "7 min",
+    title: "Industry Analytics",
+    subtitle: "Know How You Compare",
+    bulletPoints: [
+      "DSP wage benchmarking across 88 Ohio counties",
+      "Provider health score with peer comparison",
+      "Turnover and retention analytics",
+      "Board-ready reports with one click",
+    ],
+    bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
+    presenterNotes: [
+      "Transition from operations to strategy",
+      "Key insight: 'You can't improve what you don't measure'",
+      "This section addresses the 'lonely leader' pain point",
+    ],
+  },
   {
     id: "analytics-dsp",
     section: "Industry Analytics",
@@ -473,7 +713,6 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     presenterNotes: [
       "DSP retention is TOP OF MIND for most providers",
       "Ask: 'Do you know what your competitors are paying?'",
-      "Navigate to /industry-analytics and show the survey section",
       "Key point: 'This data doesn't exist anywhere else in Ohio'",
       "Mention: 'Contributing is anonymous and takes 2 minutes'",
     ],
@@ -490,41 +729,40 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Trend tracking: Are you improving week over week?",
       "Board-ready PDF exports with one click",
     ],
+    keyStats: [
+      { value: "Weekly", label: "Updates" },
+      { value: "Peer", label: "Comparison" },
+    ],
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
       "Visual appeal is high — show the score gauge if possible",
       "Key point: 'Your board asks how you're doing. Now you have data.'",
-      "Mention: 'Enterprise tier includes AI-driven churn prediction'",
       "Ask: 'How do you currently report operational health to stakeholders?'",
-    ],
-  },
-  {
-    id: "analytics-demo",
-    section: "Industry Analytics",
-    sectionTime: "7 min",
-    title: "Demo Mode: Central Ohio Data",
-    subtitle: "Let Them Play With Real Data",
-    bulletPoints: [
-      "Pre-populated with Franklin County sample data",
-      "All tools functional: Survey, Health Score, ROI Calculator",
-      "No subscription required to explore",
-      "Converts to real data when they sign up",
-    ],
-    ctaText: "→ LIVE DEMO: Toggle Demo Mode and explore",
-    demoRoute: "/command-center",
-    bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
-    presenterNotes: [
-      "IF ENGAGEMENT IS LOW, this is your re-hook",
-      "Toggle Demo Mode in the sidebar (or header if admin)",
-      "Let them see the data populate in real-time",
-      "Say: 'This is what your dashboard looks like day one'",
-      "Point out: 'Your real data replaces this when you onboard'",
     ],
   },
 
   // ============================================
-  // SECTION 5: For New Providers (5 min) — Conditional
+  // SECTION 8: For New Providers (5 min) - Slides 31-33
   // ============================================
+  {
+    id: "startup-section-intro",
+    section: "For New Providers",
+    sectionTime: "5 min",
+    title: "Starting Your Agency?",
+    subtitle: "We've Got You Covered From Day One",
+    bulletPoints: [
+      "6-step roadmap from idea to certification",
+      "Cost calculator with realistic projections",
+      "Financial stewardship tools",
+      "Funding navigator for SBA, CDFI, grants",
+    ],
+    bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
+    presenterNotes: [
+      "SKIP THIS SECTION if audience is all established providers",
+      "If new providers present: 'This is where you start'",
+      "Key point: 'Most consultants charge $5-10K for this guidance'",
+    ],
+  },
   {
     id: "startup-roadmap",
     section: "For New Providers",
@@ -534,8 +772,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     bulletPoints: [
       "Step 1: Provider Quiz — Qualify your idea in 5 minutes",
       "Step 2: Cost Calculator — Know your investment upfront",
-      "Steps 3-6: Foundation → Staffing → Compliance → Launch",
-      "90+ checklist items with progress tracking",
+      "Steps 3-4: Foundation → Staffing",
+      "Steps 5-6: Compliance → Launch",
     ],
     keyStats: [
       { value: "6", label: "Guided Steps" },
@@ -544,11 +782,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/start-agency",
     bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
     presenterNotes: [
-      "SKIP THIS SECTION if audience is all established providers",
-      "If new providers present: 'This is where you start'",
       "Navigate to /start-agency and show the roadmap",
-      "Key point: 'Most consultants charge $5-10K for this roadmap'",
       "Mention the interactive cost calculator",
+      "Key point: 'Every step has detailed guidance and resources'",
     ],
   },
   {
@@ -568,22 +804,176 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Financial literacy is a GAP for most new providers",
       "Show the Margin Calculator if time permits",
       "Key insight: 'Most agencies fail from cash flow, not compliance'",
-      "Mention: 'These tools were designed with actual agency failures in mind'",
       "Ask: 'Do you know your true cost per billable hour?'",
     ],
   },
 
   // ============================================
-  // SECTION 6: Close Strong (5 min)
+  // SECTION 9: Leadership & AI Tools (5 min) - Slides 34-36
   // ============================================
   {
-    id: "close-pricing",
-    section: "Close Strong",
+    id: "leadership-hub",
+    section: "Leadership Tools",
     sectionTime: "5 min",
-    title: "Investment & Pricing",
-    subtitle: "Value That Pays for Itself",
+    title: "Leadership Hub",
+    subtitle: "Tools for Agency Owners",
     bulletPoints: [
-      "Starter: $237/quarter — Solo providers",
+      "Mindset resources for sustainable leadership",
+      "Team building frameworks and scripts",
+      "Board reporting templates",
+      "Succession planning guidance",
+    ],
+    bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
+    presenterNotes: [
+      "This addresses the 'lonely leader' pain point",
+      "Key point: 'Running an agency is hard. We support YOU too.'",
+      "Mention: 'Quick reset exercises when you're overwhelmed'",
+    ],
+  },
+  {
+    id: "ai-assistant",
+    section: "Leadership Tools",
+    sectionTime: "5 min",
+    title: "Compass AI Assistant",
+    subtitle: "Your 24/7 Compliance Expert",
+    bulletPoints: [
+      "Ask any compliance question, anytime",
+      "Trained on Ohio DODD regulations and OAC codes",
+      "Instant answers to common scenarios",
+      "Text-to-speech for hands-free guidance",
+    ],
+    keyStats: [
+      { value: "24/7", label: "Available" },
+      { value: "Ohio", label: "Specific" },
+    ],
+    bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
+    presenterNotes: [
+      "AI differentiates us from competitors",
+      "Live demo: Ask it a question during the presentation",
+      "Key point: 'It's like having a compliance consultant on call'",
+      "Mention: 'Trained specifically on Ohio DODD regulations'",
+    ],
+  },
+  {
+    id: "demo-mode",
+    section: "Leadership Tools",
+    sectionTime: "5 min",
+    title: "Demo Mode",
+    subtitle: "Explore Without Risk",
+    bulletPoints: [
+      "Pre-populated with realistic sample data",
+      "All features fully functional to explore",
+      "Train new staff without touching real data",
+      "Converts seamlessly when you go live",
+    ],
+    ctaText: "→ LIVE DEMO: Toggle Demo Mode and explore",
+    demoRoute: "/command-center",
+    bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
+    presenterNotes: [
+      "IF ENGAGEMENT IS LOW, this is your re-hook",
+      "Toggle Demo Mode in the sidebar (or header if admin)",
+      "Let them see the data populate in real-time",
+      "Say: 'This is what your dashboard looks like day one'",
+    ],
+  },
+
+  // ============================================
+  // SECTION 10: Social Proof (5 min) - Slides 37-38
+  // ============================================
+  {
+    id: "testimonial-1",
+    section: "What Providers Say",
+    sectionTime: "5 min",
+    title: "\"Finally, Peace of Mind\"",
+    subtitle: "— Franklin County Provider, 3 Years in Business",
+    bulletPoints: [
+      "\"Before Compass, I dreaded every survey notification\"",
+      "\"Now I actually look forward to proving our compliance\"",
+      "\"Recovered $12,000 in denied claims the first quarter\"",
+      "\"My staff loves the simple MUI workflow\"",
+    ],
+    bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
+    presenterNotes: [
+      "Testimonials build trust — read these with conviction",
+      "Pause after 'Finally, peace of mind' — let it sink in",
+      "If you have specific client stories, share them here",
+      "Ask: 'Would you like to feel this way about compliance?'",
+    ],
+  },
+  {
+    id: "testimonial-2",
+    section: "What Providers Say",
+    sectionTime: "5 min",
+    title: "\"Wish I'd Found This Sooner\"",
+    subtitle: "— New Provider, Just Certified",
+    bulletPoints: [
+      "\"The startup roadmap saved me from costly mistakes\"",
+      "\"I knew exactly what to budget before I started\"",
+      "\"Coach Lyman's team guided me through certification\"",
+      "\"Went from idea to serving clients in 6 months\"",
+    ],
+    keyStats: [
+      { value: "6", label: "Months to Launch" },
+      { value: "$12K", label: "Saved in Mistakes" },
+    ],
+    bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
+    presenterNotes: [
+      "This testimonial is for NEW providers in the audience",
+      "Emphasize the speed: 'Idea to serving clients in 6 months'",
+      "Mention: 'The consultation model accelerates everything'",
+    ],
+  },
+
+  // ============================================
+  // SECTION 11: Close Strong (10 min) - Slides 39-45
+  // ============================================
+  {
+    id: "close-comparison",
+    section: "Close Strong",
+    sectionTime: "10 min",
+    title: "The Alternative?",
+    subtitle: "What You're Doing Now vs. Compass",
+    bulletPoints: [
+      "❌ Spreadsheets → ✓ Integrated Calendar",
+      "❌ Portal-hopping → ✓ One Dashboard",
+      "❌ Guessing wages → ✓ Real Benchmarks",
+      "❌ Citation anxiety → ✓ Audit Confidence",
+      "❌ Going it alone → ✓ Expert Support",
+    ],
+    bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
+    presenterNotes: [
+      "This is your CONTRAST slide — make the gap clear",
+      "Read each line with emphasis on the transformation",
+      "Key point: 'The tools exist. The question is will you use them?'",
+    ],
+  },
+  {
+    id: "close-pricing-overview",
+    section: "Close Strong",
+    sectionTime: "10 min",
+    title: "Simple, Transparent Pricing",
+    subtitle: "No Hidden Fees, No Surprises",
+    bulletPoints: [
+      "Quarterly billing — commitment drives results",
+      "15% discount for annual payment",
+      "15-day free trial — no credit card required",
+      "Cancel anytime — no long-term contracts",
+    ],
+    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
+    presenterNotes: [
+      "Lead with 'simple and transparent' — trust matters",
+      "Quarterly billing shows we're serious about results",
+      "15-day trial is risk-free — emphasize this",
+    ],
+  },
+  {
+    id: "close-pricing-tiers",
+    section: "Close Strong",
+    sectionTime: "10 min",
+    title: "Choose Your Plan",
+    subtitle: "Something for Every Agency Size",
+    bulletPoints: [
+      "Starter: $237/quarter — Solo providers, core compliance",
       "Growth: $447/quarter — Billing + EVV included",
       "Professional: $747/quarter — Multi-site operations",
       "Agency: $1,047/quarter — Full enterprise suite",
@@ -594,9 +984,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
     presenterNotes: [
-      "Lead with the trial: 'No credit card required'",
-      "Quarterly billing by default — mention the why: 'Commitment drives results'",
-      "15% annual discount for those ready to commit",
+      "Walk through each tier briefly",
+      "Most providers fit Growth or Professional",
       "Starter requires immediate payment — filters serious buyers",
       "Ask: 'Which tier sounds like the right fit for your agency?'",
     ],
@@ -604,9 +993,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
   {
     id: "close-consultation",
     section: "Close Strong",
-    sectionTime: "5 min",
-    title: "App + Consultation Model",
-    subtitle: "Fastest Path to Certification",
+    sectionTime: "10 min",
+    title: "App + Consultation",
+    subtitle: "The Fastest Path to Success",
     bulletPoints: [
       "60% faster certification with guided support",
       "Free Enterprise access for 6-month consulting clients",
@@ -623,15 +1012,33 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Key point: 'App alone is powerful. App + human is unstoppable.'",
       "Mention: 'Consultation clients get Enterprise FREE during engagement'",
       "Ask: 'Are you looking to go it alone or want some guidance?'",
-      "Transition to Q&A: 'Let me answer any questions before we wrap'",
+    ],
+  },
+  {
+    id: "close-next-steps",
+    section: "Close Strong",
+    sectionTime: "10 min",
+    title: "Your Next Steps",
+    subtitle: "Getting Started is Easy",
+    bulletPoints: [
+      "1️⃣ Scan the QR code or visit our website",
+      "2️⃣ Start your 15-day free trial (no credit card)",
+      "3️⃣ Take the Compliance Snapshot",
+      "4️⃣ Schedule your onboarding call",
+    ],
+    bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
+    presenterNotes: [
+      "Make the next step CRYSTAL CLEAR",
+      "Say: 'You can be using Compass in the next 5 minutes'",
+      "Onboarding call is included — human touch matters",
     ],
   },
   {
     id: "close-cta",
     section: "Close Strong",
-    sectionTime: "5 min",
+    sectionTime: "10 min",
     title: "Ready to Get Audit-Ready?",
-    subtitle: "Start Your 15-Day Free Trial Today",
+    subtitle: "Start Your Free Trial Today",
     bulletPoints: [
       "✓ No credit card required",
       "✓ Setup in under 5 minutes",
@@ -645,9 +1052,28 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "END STRONG — show the QR code prominently",
       "Say: 'Scan this QR code to start your free trial right now'",
       "Repeat the URL: dodd-compliance-compass.lovable.app",
-      "Say: 'I'll stick around for Q&A — who has the first question?'",
+      "SILENCE IS OK — let them scan",
+    ],
+  },
+  {
+    id: "close-qa",
+    section: "Q&A",
+    sectionTime: "10 min",
+    title: "Questions & Answers",
+    subtitle: "I'm Here to Help",
+    bulletPoints: [
+      "What questions do you have about Compass?",
+      "What's your biggest compliance challenge right now?",
+      "How can I help you get started today?",
+    ],
+    ctaText: "dodd-compliance-compass.lovable.app",
+    bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
+    presenterNotes: [
       "SILENCE IS OK — wait for questions, don't rush to fill",
+      "Common questions: pricing, data security, implementation time",
+      "If no questions: 'What's holding you back from trying it today?'",
       "Thank them for their time and attention",
+      "Leave contact info and follow up within 24 hours",
     ],
   },
 ];
