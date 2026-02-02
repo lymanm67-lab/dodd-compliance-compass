@@ -32,7 +32,10 @@ import {
   HowItWorks,
   WhoIsItFor,
   ClosingCTA,
-  DSPSurveyPromo
+  DSPSurveyPromo,
+  SecurityPrivacyBlock,
+  SnapshotPreview,
+  ObjectionFAQ
 } from "@/components/landing";
 import { 
   Loader2, 
@@ -794,6 +797,9 @@ export default function AuthPage() {
         {/* NEW: How It Works Section */}
         <HowItWorks />
 
+        {/* NEW: Tangible Snapshot Preview */}
+        <SnapshotPreview />
+
         {/* NEW: Who Is It For Section */}
         <WhoIsItFor />
 
@@ -816,8 +822,14 @@ export default function AuthPage() {
         {/* DSP Survey Lead Generation */}
         <DSPSurveyPromo />
 
-        {/* FAQ Section */}
+        {/* NEW: Objection-Handling FAQ */}
+        <ObjectionFAQ />
+
+        {/* Original FAQ Section */}
         <FAQSection />
+
+        {/* NEW: Security & Privacy Block */}
+        <SecurityPrivacyBlock />
 
         {/* NEW: Closing CTA Section */}
         <ClosingCTA />

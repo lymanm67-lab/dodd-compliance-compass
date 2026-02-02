@@ -6,3 +6,6 @@ export { HowItWorks } from "./HowItWorks";
 export { WhoIsItFor } from "./WhoIsItFor";
 export { ClosingCTA } from "./ClosingCTA";
 export { DSPSurveyPromo } from "./DSPSurveyPromo";
+export { SecurityPrivacyBlock } from "./SecurityPrivacyBlock";
+export { SnapshotPreview } from "./SnapshotPreview";
+export { ObjectionFAQ } from "./ObjectionFAQ";
