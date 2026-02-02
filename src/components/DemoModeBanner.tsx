@@ -96,15 +96,17 @@ export function DemoModeBanner() {
   return (
     <>
       <div className="bg-emerald-600 text-white px-3 py-1.5">
-        <div className="container flex items-center justify-center gap-1.5 text-sm font-medium">
+        <div className="container flex items-center justify-center gap-2 text-sm font-medium">
           <FlaskConical className="h-3.5 w-3.5 flex-shrink-0" />
-          <span className="font-semibold text-xs">Demo</span>
+          <span className="font-semibold text-xs">Demo Mode Active</span>
           {scenario && (
             <Badge variant="outline" className="text-[9px] h-4 px-1.5 bg-emerald-700/30 border-emerald-400/40 text-emerald-100">
               {getScenarioName()}
             </Badge>
           )}
           <DemoProgressBadge className="bg-emerald-700/30 border-emerald-400/40 text-emerald-100 h-4 text-[9px]" />
+          
+          <div className="h-3 w-px bg-emerald-400/40" />
           
           <div className="h-3 w-px bg-emerald-400/40 mx-1" />
           
@@ -116,24 +118,26 @@ export function DemoModeBanner() {
                 size="sm"
                 onClick={handleRefresh}
                 disabled={isRefreshing}
-                className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+                className="h-6 px-2 text-white hover:bg-emerald-700 gap-1"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+                <span className="text-xs hidden sm:inline">Reload</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">Reload demo data</TooltipContent>
           </Tooltip>
 
-          {/* Clear Data */}
+          {/* Clear Data - Always visible */}
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={handleClearData}
-                className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+                className="h-6 px-2 text-white hover:bg-emerald-700 gap-1"
               >
                 <Trash2 className="h-3.5 w-3.5" />
+                <span className="text-xs hidden sm:inline">Clear</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">Clear demo data</TooltipContent>
