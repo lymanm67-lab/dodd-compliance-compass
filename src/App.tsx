@@ -114,6 +114,12 @@ import ActivityLogPage from "./pages/ActivityLogPage";
 import LeadershipPage from "./pages/LeadershipPage";
 import NotificationsPage from "./pages/NotificationsPage";
 
+// SEO Landing Pages
+import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
+import DODDComplianceSoftwarePage from "./pages/seo/DODDComplianceSoftwarePage";
+import DSPWageBenchmarksPage from "./pages/seo/DSPWageBenchmarksPage";
+import PlanOfCorrectionTemplatePage from "./pages/seo/PlanOfCorrectionTemplatePage";
+
 const queryClient = new QueryClient();
 
 // Component to handle smart routing based on auth state
@@ -150,6 +156,10 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
     '/admin/auth',
     '/admin/reset-password',
     '/verify',
+    '/ohio-dodd-audit-checklist',
+    '/dodd-compliance-software',
+    '/dsp-wages-ohio',
+    '/plan-of-correction-template',
   ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
@@ -328,6 +338,12 @@ function AnimatedRoutes() {
             <Route path="/ad-lander" element={<AdLandingPage />} />
             <Route path="/webinar" element={<WebinarPage />} />
             <Route path="/email-preferences" element={<EmailPreferencesPage />} />
+            
+            {/* SEO Landing Pages */}
+            <Route path="/ohio-dodd-audit-checklist" element={<OhioDODDAuditChecklistPage />} />
+            <Route path="/dodd-compliance-software" element={<DODDComplianceSoftwarePage />} />
+            <Route path="/dsp-wages-ohio" element={<DSPWageBenchmarksPage />} />
+            <Route path="/plan-of-correction-template" element={<PlanOfCorrectionTemplatePage />} />
             
             {/* Legal pages */}
             <Route path="/terms" element={<TermsPage />} />

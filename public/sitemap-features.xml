@@ -52,6 +52,32 @@
     <priority>0.9</priority>
   </url>
   
+  <!-- SEO Landing Pages - High Priority for Organic Search -->
+  <url>
+    <loc>https://focusdrivencompliance.com/ohio-dodd-audit-checklist</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://focusdrivencompliance.com/dodd-compliance-software</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://focusdrivencompliance.com/dsp-wages-ohio</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://focusdrivencompliance.com/plan-of-correction-template</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  
   <!-- Home Health & Home Care Operations -->
   <url>
     <loc>https://focusdrivencompliance.com/provider-types</loc>
