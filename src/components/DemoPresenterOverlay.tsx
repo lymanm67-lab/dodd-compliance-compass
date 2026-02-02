@@ -16,9 +16,13 @@ import {
   ExternalLink,
   ArrowLeft,
   Monitor,
+  Download,
+  FileText,
 } from "lucide-react";
 import { SALES_DECK_SLIDES } from "./sales/SalesDeckSlides";
 import { cn } from "@/lib/utils";
+import { downloadPresentation, openPresentation, SlideContent } from "@/lib/pptxExportUtils";
+import { toast } from "sonner";
 
 const APP_URL = "https://dodd-compliance-compass.lovable.app";
 
@@ -32,8 +36,61 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
   const [showNotes, setShowNotes] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showLiveDemo, setShowLiveDemo] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const currentSlideData = SALES_DECK_SLIDES[currentSlide];
+
+  const handleDownloadPresentation = async () => {
+    setIsDownloading(true);
+    try {
+      const slides: SlideContent[] = SALES_DECK_SLIDES.map((slide, index) => ({
+        title: slide.title,
+        description: slide.subtitle || slide.presenterNotes[0] || '',
+        steps: slide.bulletPoints,
+        tips: slide.presenterNotes.slice(1, 4),
+        slideType: index >= 1 && index <= 10 ? 'image' as const : index >= 12 && index <= 35 ? 'iframe' as const : 'default' as const,
+        iframeUrl: slide.demoRoute ? `${APP_URL}${slide.demoRoute}` : undefined
+      }));
+
+      await downloadPresentation({
+        title: "FDC-Sales-Deck",
+        subtitle: "Surviving the DODD Review — Without Costly Citations or Burnout",
+        slides,
+        onError: (error) => toast.error(error)
+      });
+      toast.success("Presentation downloaded!");
+    } catch (error) {
+      toast.error("Failed to download presentation");
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  const handleOpenPresentation = async () => {
+    setIsDownloading(true);
+    try {
+      const slides: SlideContent[] = SALES_DECK_SLIDES.map((slide, index) => ({
+        title: slide.title,
+        description: slide.subtitle || slide.presenterNotes[0] || '',
+        steps: slide.bulletPoints,
+        tips: slide.presenterNotes.slice(1, 4),
+        slideType: index >= 1 && index <= 10 ? 'image' as const : index >= 12 && index <= 35 ? 'iframe' as const : 'default' as const,
+        iframeUrl: slide.demoRoute ? `${APP_URL}${slide.demoRoute}` : undefined
+      }));
+
+      await openPresentation({
+        title: "FDC-Sales-Deck",
+        subtitle: "Live Demo Presentation",
+        slides,
+        onError: (error) => toast.error(error)
+      });
+      toast.success("Presentation opened in new window!");
+    } catch (error) {
+      toast.error("Failed to open presentation");
+    } finally {
+      setIsDownloading(false);
+    }
+  };
 
   const goToNextSlide = useCallback(() => {
     setShowLiveDemo(false);
@@ -130,6 +187,27 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
           )}
         </div>
         <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleDownloadPresentation}
+            disabled={isDownloading}
+            className="gap-1"
+          >
+            <Download className="h-4 w-4" />
+            <span className="hidden sm:inline">Download</span>
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleOpenPresentation}
+            disabled={isDownloading}
+            className="gap-1"
+          >
+            <FileText className="h-4 w-4" />
+            <span className="hidden sm:inline">Print View</span>
+          </Button>
+          <div className="h-4 w-px bg-border mx-1" />
           <Button
             variant={showNotes ? "secondary" : "ghost"}
             size="sm"
