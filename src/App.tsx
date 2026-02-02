@@ -119,6 +119,7 @@ import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
 import DODDComplianceSoftwarePage from "./pages/seo/DODDComplianceSoftwarePage";
 import DSPWageBenchmarksPage from "./pages/seo/DSPWageBenchmarksPage";
 import PlanOfCorrectionTemplatePage from "./pages/seo/PlanOfCorrectionTemplatePage";
+import OhioDODDBillingSoftwarePage from "./pages/seo/OhioDODDBillingSoftwarePage";
 
 const queryClient = new QueryClient();
 
@@ -160,6 +161,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
     '/dodd-compliance-software',
     '/dsp-wages-ohio',
     '/plan-of-correction-template',
+    '/ohio-dodd-billing-software',
   ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
@@ -344,6 +346,7 @@ function AnimatedRoutes() {
             <Route path="/dodd-compliance-software" element={<DODDComplianceSoftwarePage />} />
             <Route path="/dsp-wages-ohio" element={<DSPWageBenchmarksPage />} />
             <Route path="/plan-of-correction-template" element={<PlanOfCorrectionTemplatePage />} />
+            <Route path="/ohio-dodd-billing-software" element={<OhioDODDBillingSoftwarePage />} />
             
             {/* Legal pages */}
             <Route path="/terms" element={<TermsPage />} />
