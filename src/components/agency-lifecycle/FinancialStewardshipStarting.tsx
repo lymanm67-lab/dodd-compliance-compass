@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   DollarSign,
@@ -12,6 +12,8 @@ import {
   ChevronDown,
   Volume2,
   VolumeX,
+  Square,
+  CheckSquare,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -39,19 +41,61 @@ interface ReserveEstimate {
   startupCosts: number;
 }
 
+const CHECKLIST_STORAGE_KEY = "financial-stewardship-starting-checklist";
+
+const PLANNING_CHECKLIST = [
+  "Calculate 4-6 months operating expenses as reserve",
+  "Research unit rates for your planned services",
+  "Understand MCO payment timelines in your county",
+  "Factor employer payroll taxes into labor costs",
+  "Plan for insurance premiums (often paid quarterly)",
+  "Budget for initial training and certification costs",
+  "Account for background check fees per employee",
+  "Reserve funds for unexpected delays in credentialing",
+];
+
 export function FinancialStewardshipStarting() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
+  const [isChecklistOpen, setIsChecklistOpen] = useState(true);
+  const [completedItems, setCompletedItems] = useState<string[]>([]);
   const [estimates, setEstimates] = useState<ReserveEstimate>({
     monthlyPayroll: 15000,
     monthlyOverhead: 5000,
     startupCosts: 10000,
   });
 
+  // Load checklist state from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+    if (saved) {
+      try {
+        setCompletedItems(JSON.parse(saved));
+      } catch (e) {
+        console.error("Failed to parse checklist state", e);
+      }
+    }
+  }, []);
+
+  // Save checklist state to localStorage
+  useEffect(() => {
+    localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(completedItems));
+  }, [completedItems]);
+
+  const toggleChecklistItem = (item: string) => {
+    setCompletedItems(prev => 
+      prev.includes(item) 
+        ? prev.filter(i => i !== item)
+        : [...prev, item]
+    );
+  };
+
   const monthsToReserve = 4;
   const totalReserve = 
     (estimates.monthlyPayroll + estimates.monthlyOverhead) * monthsToReserve + 
     estimates.startupCosts;
+  
+  const checklistProgress = Math.round((completedItems.length / PLANNING_CHECKLIST.length) * 100);
 
   const handleSpeak = () => {
     if (isSpeaking) {
@@ -85,17 +129,6 @@ export function FinancialStewardshipStarting() {
       description: "Forgetting employer taxes add 15-20% to labor costs",
       severity: "medium",
     },
-  ];
-
-  const planningChecklist = [
-    "Calculate 4-6 months operating expenses as reserve",
-    "Research unit rates for your planned services",
-    "Understand MCO payment timelines in your county",
-    "Factor employer payroll taxes into labor costs",
-    "Plan for insurance premiums (often paid quarterly)",
-    "Budget for initial training and certification costs",
-    "Account for background check fees per employee",
-    "Reserve funds for unexpected delays in credentialing",
   ];
 
   return (
@@ -313,25 +346,98 @@ export function FinancialStewardshipStarting() {
         </CardContent>
       </Card>
 
-      {/* Planning Checklist */}
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-            Pre-Launch Financial Checklist
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ul className="space-y-2">
-            {planningChecklist.map((item, index) => (
-              <li key={index} className="flex items-start gap-2 text-sm">
-                <span className="text-primary mt-0.5">•</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
+      {/* Planning Checklist - Interactive & Collapsible */}
+      <Collapsible open={isChecklistOpen} onOpenChange={setIsChecklistOpen}>
+        <Card>
+          <CollapsibleTrigger asChild>
+            <CardHeader className="cursor-pointer hover:bg-muted/50 transition-colors pb-3">
+              <CardTitle className="text-base flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                  Pre-Launch Financial Checklist
+                  {checklistProgress === 100 && (
+                    <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/30">
+                      Complete!
+                    </Badge>
+                  )}
+                </span>
+                <div className="flex items-center gap-3">
+                  <span className="text-sm font-normal text-muted-foreground">
+                    {completedItems.length}/{PLANNING_CHECKLIST.length}
+                  </span>
+                  <ChevronDown className={cn(
+                    "w-4 h-4 transition-transform",
+                    isChecklistOpen && "rotate-180"
+                  )} />
+                </div>
+              </CardTitle>
+              <CardDescription>
+                Track your financial preparation progress
+              </CardDescription>
+            </CardHeader>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <CardContent className="space-y-4">
+              {/* Progress Bar */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span>Progress</span>
+                  <span>{checklistProgress}%</span>
+                </div>
+                <Progress value={checklistProgress} className="h-2" />
+              </div>
+
+              {/* Checklist Items */}
+              <ul className="space-y-2">
+                {PLANNING_CHECKLIST.map((item, index) => {
+                  const isCompleted = completedItems.includes(item);
+                  return (
+                    <motion.li
+                      key={index}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      onClick={() => toggleChecklistItem(item)}
+                      className={cn(
+                        "flex items-start gap-3 text-sm p-3 rounded-lg border cursor-pointer transition-all",
+                        isCompleted 
+                          ? "bg-emerald-500/5 border-emerald-500/30" 
+                          : "hover:bg-muted/50 border-border"
+                      )}
+                    >
+                      <div className="mt-0.5">
+                        {isCompleted ? (
+                          <CheckSquare className="w-4 h-4 text-emerald-500" />
+                        ) : (
+                          <Square className="w-4 h-4 text-muted-foreground" />
+                        )}
+                      </div>
+                      <span className={cn(
+                        "flex-1",
+                        isCompleted && "line-through text-muted-foreground"
+                      )}>
+                        {item}
+                      </span>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+
+              {/* Clear Progress Button */}
+              {completedItems.length > 0 && (
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setCompletedItems([])}
+                  className="text-muted-foreground"
+                >
+                  Reset Checklist
+                </Button>
+              )}
+            </CardContent>
+          </CollapsibleContent>
+        </Card>
+      </Collapsible>
     </div>
   );
 }
