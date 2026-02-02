@@ -1,4 +1,4 @@
-// App router v1.1.22 - Cache bust for stale page fix
+// App router v1.1.23 - Cache bust for sidebar toggle
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
