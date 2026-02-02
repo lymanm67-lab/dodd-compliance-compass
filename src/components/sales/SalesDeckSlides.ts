@@ -1,12 +1,13 @@
 /**
  * Sales deck slide definitions for the slideshow export
- * Based on 40-minute presentation structure
+ * Based on 90-minute presentation structure
  */
 
 // Import slide images
 import billingPreview from "@/assets/slides/billing-preview.jpg";
 import teamCollab from "@/assets/slides/team-collab.jpg";
 import workspaceSetup from "@/assets/slides/workspace-setup.jpg";
+import doddReviewHero from "@/assets/slides/dodd-review-hero.png";
 
 export interface SalesDeckSlide {
   id: string;
@@ -31,20 +32,17 @@ export interface SalesDeckSlide {
 
 export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
   // ============================================
-  // SECTION 1: Opening Hook (5 min)
+  // SECTION 1: Introduction (10 min)
   // ============================================
   {
     id: "hook-pain",
-    section: "Introduction",
-    sectionTime: "5 min",
+    section: "",
+    sectionTime: "10 min",
     title: "Surviving the DODD Review",
     subtitle: "Without Costly Citations or Burnout",
-    keyStats: [
-      { value: "40+", label: "Hours Avg Prep Time" },
-      { value: "⚠️", label: "Citations at Risk" },
-      { value: "$5K+", label: "Lost Productivity" },
-    ],
     ctaText: "Stop Citations Before It's Too Late!",
+    imageUrl: doddReviewHero,
+    imagePosition: "background",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "PAUSE for 3-5 seconds after the title — let it sink in",
