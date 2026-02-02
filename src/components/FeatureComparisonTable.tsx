@@ -48,7 +48,7 @@ const FEATURES: Feature[] = [
   { name: "MUI Investigation Tools", description: "Full incident management", free: false, growth: false, professional: true, agency: true, enterprise: true, category: "advanced" },
   
   // Team Features (Enterprise)
-  { name: "Team Management", description: "Manage multiple users", free: false, growth: false, professional: false, agency: false, enterprise: true, category: "team" },
+  { name: "Team Management", description: "Manage multiple users", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "team" },
   { name: "Command Dashboard", description: "Multi-agency oversight", free: false, growth: false, professional: false, agency: false, enterprise: true, category: "team" },
   { name: "Progress Analytics", description: "Advanced reporting", free: false, growth: false, professional: false, agency: false, enterprise: true, category: "team" },
   { name: "Priority Support", description: "24/7 dedicated support", free: false, growth: false, professional: false, agency: false, enterprise: true, category: "team" },
