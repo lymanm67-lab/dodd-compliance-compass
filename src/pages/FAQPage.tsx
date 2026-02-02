@@ -35,7 +35,7 @@ const generalFAQs = [
   },
   {
     question: "Can multiple staff members access the system?",
-    answer: "Yes. Team features allow you to invite staff with role-based permissions. Administrators see everything, while direct support staff see only what they need for their role."
+    answer: "Yes! Team Management is available on Agency and Enterprise tiers. You can invite staff with role-based permissions—Administrators see everything, Members can edit, and Viewers have read-only access. Each team member gets their own login while your agency maintains a single source of compliance truth."
   },
   {
     question: "How often is the compliance information updated?",
