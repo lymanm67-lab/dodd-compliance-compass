@@ -43,7 +43,8 @@ export const seoMaintenanceChecklist = {
     { path: "/dodd-compliance-software", target: "DODD compliance software", status: "live" },
     { path: "/dsp-wages-ohio", target: "DSP wages Ohio", status: "live" },
     { path: "/plan-of-correction-template", target: "POC template", status: "live" },
-    { path: "/ohio-dodd-billing-software", target: "DODD billing software", status: "live" }
+    { path: "/ohio-dodd-billing-software", target: "DODD billing software", status: "live" },
+    { path: "/ohio-evv-compliance", target: "EVV compliance Ohio", status: "live" }
   ],
   
   quarterlyTasks: [

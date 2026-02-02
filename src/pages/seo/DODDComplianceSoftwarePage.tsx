@@ -1,7 +1,7 @@
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, Zap, Shield, BarChart3, Users, Clock, ArrowRight, Star } from "lucide-react";
+import { CheckCircle2, Zap, Shield, BarChart3, Users, Clock, ArrowRight, Star, FileText, DollarSign, Target } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const softwareFAQs = [
@@ -158,8 +158,58 @@ export default function DODDComplianceSoftwarePage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* Related Resources - Internal Links */}
       <section className="py-16 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Explore Our Compliance Tools
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Compliance Compass offers a complete suite of tools for Ohio DD providers
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            <Link to="/ohio-dodd-audit-checklist" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Target className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Audit Checklist</h3>
+                  <p className="text-sm text-muted-foreground">Complete preparation guide for Ohio DD provider audits</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/plan-of-correction-template" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <FileText className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">POC Generator</h3>
+                  <p className="text-sm text-muted-foreground">Create compliant Plans of Correction in minutes</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/ohio-evv-compliance" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Clock className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">EVV Compliance</h3>
+                  <p className="text-sm text-muted-foreground">Electronic visit verification for Ohio providers</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/ohio-dodd-billing-software" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <DollarSign className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Billing Software</h3>
+                  <p className="text-sm text-muted-foreground">MCO claims integrated with compliance tracking</p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Frequently Asked Questions
@@ -180,7 +230,7 @@ export default function DODDComplianceSoftwarePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16">
+      <section className="py-16 bg-primary/5">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">
             Ready to Simplify DODD Compliance?
@@ -188,11 +238,18 @@ export default function DODDComplianceSoftwarePage() {
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Join hundreds of Ohio DD providers who trust Compliance Compass for their compliance needs.
           </p>
-          <Button size="lg" asChild>
-            <Link to="/?signup=true">
-              Get Started Free <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" asChild>
+              <Link to="/?signup=true">
+                Get Started Free <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link to="/dsp-wages-ohio">
+                View DSP Wage Data
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>
