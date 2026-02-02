@@ -3,21 +3,21 @@
  * Based on 90-minute presentation structure
  */
 
-// Import slide images
+// Import slide images - photorealistic with proper subject positioning
 import billingPreview from "@/assets/slides/billing-preview.jpg";
-import teamCollab from "@/assets/slides/team-collab.jpg";
+import teamCollab from "@/assets/slides/team-collab-new.jpg";
 import workspaceSetup from "@/assets/slides/workspace-setup.jpg";
 import doddReviewHero from "@/assets/slides/dodd-review-hero.png";
-import paperworkMountain from "@/assets/slides/paperwork-mountain.jpg";
-import citationAnxiety from "@/assets/slides/citation-anxiety.jpg";
-import revenueLeak from "@/assets/slides/revenue-leak.jpg";
+import paperworkMountain from "@/assets/slides/paperwork-mountain-new.jpg";
+import citationAnxiety from "@/assets/slides/citation-anxiety-new.jpg";
+import revenueLeak from "@/assets/slides/revenue-leak-new.jpg";
 import staffingBurnout from "@/assets/slides/staffing-burnout-new.jpg";
 import lonelyLeader from "@/assets/slides/lonely-leader-new.jpg";
 import drLymanPortrait from "@/assets/slides/dr-lyman-portrait.jpg";
-import complianceDashboard from "@/assets/slides/compliance-dashboard.jpg";
-import teamSuccess from "@/assets/slides/team-success.jpg";
-import qualityCare from "@/assets/slides/quality-care.jpg";
-import calendarApp from "@/assets/slides/calendar-app.jpg";
+import complianceDashboard from "@/assets/slides/compliance-dashboard-new.jpg";
+import teamSuccess from "@/assets/slides/team-success-new.jpg";
+import qualityCare from "@/assets/slides/quality-care-new.jpg";
+import calendarApp from "@/assets/slides/calendar-app-new.jpg";
 
 export interface SalesDeckSlide {
   id: string;
@@ -82,7 +82,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "40%", label: "Admin Time" },
     ],
     imageUrl: paperworkMountain,
-    imagePosition: "left",
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #991b1b 0%, #b91c1c 50%, #dc2626 100%)",
     presenterNotes: [
       "ASK: 'How many hours do you spend each week on paperwork?'",
@@ -108,7 +108,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "72hr", label: "Notice Window" },
     ],
     imageUrl: citationAnxiety,
-    imagePosition: "right",
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%)",
     presenterNotes: [
       "This is EMOTIONAL — give space for frustration",
@@ -134,7 +134,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "23%", label: "Denial Rate" },
     ],
     imageUrl: revenueLeak,
-    imagePosition: "left",
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #92400e 0%, #b45309 50%, #d97706 100%)",
     presenterNotes: [
       "Money gets attention — pause after the $18K stat",
@@ -278,7 +278,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "30+", label: "Years Experience" },
     ],
     imageUrl: qualityCare,
-    imagePosition: "right",
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
       "Connect mission to THEIR success, not just your product",
@@ -304,7 +304,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     ctaText: "COMPASS: Compliance Oversight, Monitoring, Procedures, Accountability, Staff Success",
     imageUrl: teamCollab,
-    imagePosition: "right",
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "Emphasize the SHIFT in mindset: proactive vs reactive",
@@ -327,7 +327,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "📊 Analytics — Know how you compare to peers",
     ],
     imageUrl: complianceDashboard,
-    imagePosition: "right",
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
     presenterNotes: [
       "This is the 30,000-foot view — don't go deep yet",
@@ -403,7 +403,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "30-Day", label: "Advance Alerts" },
     ],
     imageUrl: calendarApp,
-    imagePosition: "left",
+    imagePosition: "right",
     demoRoute: "/compliance-calendar",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
