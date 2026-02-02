@@ -1,5 +1,6 @@
-import { FlaskConical, Sparkles } from "lucide-react";
+import { FlaskConical, Sparkles, RotateCcw, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { useDemo } from "@/contexts/DemoContext";
 import { cn } from "@/lib/utils";
 
@@ -59,13 +60,21 @@ interface DemoDataIndicatorProps {
   label?: string;
   className?: string;
   showGlow?: boolean;
+  onLoadDemo?: () => void;
+  onClearData?: () => void;
+  showActions?: boolean;
+  isLoaded?: boolean;
 }
 
 export function DemoDataIndicator({ 
   show = true, 
   label = "Viewing sample demo data", 
   className,
-  showGlow = false 
+  showGlow = false,
+  onLoadDemo,
+  onClearData,
+  showActions = false,
+  isLoaded = true,
 }: DemoDataIndicatorProps) {
   const { isDemoMode } = useDemo();
   
@@ -73,15 +82,44 @@ export function DemoDataIndicator({
   
   return (
     <div className={cn(
-      "flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-sm transition-all duration-500",
+      "flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-sm transition-all duration-500",
       showGlow && "animate-demo-glow shadow-[0_0_20px_rgba(16,185,129,0.3)]",
       className
     )}>
-      <Sparkles className={cn(
-        "h-4 w-4 text-emerald-500",
-        showGlow && "animate-spin"
-      )} />
-      <span className="text-emerald-700 dark:text-emerald-300">{label}</span>
+      <div className="flex items-center gap-2">
+        <Sparkles className={cn(
+          "h-4 w-4 text-emerald-500",
+          showGlow && "animate-spin"
+        )} />
+        <span className="text-emerald-700 dark:text-emerald-300">{label}</span>
+      </div>
+      
+      {showActions && (
+        <div className="flex items-center gap-2">
+          {!isLoaded && onLoadDemo && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onLoadDemo}
+              className="h-7 px-2 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 gap-1"
+            >
+              <RotateCcw className="h-3 w-3" />
+              Load Demo
+            </Button>
+          )}
+          {isLoaded && onClearData && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onClearData}
+              className="h-7 px-2 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 gap-1"
+            >
+              <Trash2 className="h-3 w-3" />
+              Clear Data
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   );
 }
