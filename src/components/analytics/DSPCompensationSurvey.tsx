@@ -189,7 +189,7 @@ export function DSPCompensationSurvey() {
       setActiveTab("report");
       setSubmitted(true);
       setSelectedRegion("central");
-      setSelectedCounty("");
+      setSelectedCounty("all");
       setFormData(prev => ({
         ...prev,
         county: "Franklin",
@@ -215,7 +215,7 @@ export function DSPCompensationSurvey() {
         .select("*")
         .order("computed_at", { ascending: false });
       
-      if (selectedCounty) {
+      if (selectedCounty && selectedCounty !== "all") {
         query = query.eq("county", selectedCounty);
       } else if (selectedRegion) {
         query = query.eq("region", selectedRegion).is("county", null);
@@ -521,7 +521,7 @@ export function DSPCompensationSurvey() {
               <div className="space-y-4">
                 {/* Region Selector */}
                 <div className="flex gap-4">
-                  <Select value={selectedRegion} onValueChange={(v) => { setSelectedRegion(v); setSelectedCounty(""); }}>
+                  <Select value={selectedRegion} onValueChange={(v) => { setSelectedRegion(v); setSelectedCounty("all"); }}>
                     <SelectTrigger className="w-[200px]">
                       <SelectValue placeholder="Select region" />
                     </SelectTrigger>
@@ -537,7 +537,7 @@ export function DSPCompensationSurvey() {
                         <SelectValue placeholder="All counties" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">All {OHIO_REGIONS.find(r => r.value === selectedRegion)?.label}</SelectItem>
+                        <SelectItem value="all">All {OHIO_REGIONS.find(r => r.value === selectedRegion)?.label}</SelectItem>
                         {OHIO_REGIONS.find(r => r.value === selectedRegion)?.counties.map(c => (
                           <SelectItem key={c} value={c}>{c} County</SelectItem>
                         ))}
@@ -554,7 +554,7 @@ export function DSPCompensationSurvey() {
                     <div className="border rounded-lg p-4 bg-gradient-to-r from-green-500/10 to-emerald-500/10">
                       <h4 className="font-medium mb-3 flex items-center gap-2">
                         <DollarSign className="h-5 w-5 text-green-600" />
-                        Hourly Wage Benchmarks - {selectedCounty || OHIO_REGIONS.find(r => r.value === selectedRegion)?.label}
+                        Hourly Wage Benchmarks - {(selectedCounty && selectedCounty !== "all") ? selectedCounty : OHIO_REGIONS.find(r => r.value === selectedRegion)?.label}
                       </h4>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                         <div className="text-center">
