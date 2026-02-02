@@ -173,6 +173,16 @@ export const pagesSEO = {
     description: "Complete guide to Ohio developmental disabilities provider types including Group Homes, ICFs, Independent Providers, AFLs, Home Health & Home Care, and MCO funding sources.",
     keywords: "Ohio DD providers, group homes, ICF, independent provider, AFL, home health, home care, Buckeye, Molina, CareSource, MCO funding, DODD provider, HCBS",
   },
+  homeHealth: {
+    title: "Ohio Home Health & Home Care Compliance | HCBS Provider Guide",
+    description: "Complete Ohio Home Health and Home Care compliance guide. ODH licensure, MCO credentialing (Buckeye, Molina, CareSource, UHC, Aetna), EVV requirements, T1019/T1021 billing codes, and HCBS waiver services.",
+    keywords: "Ohio home health agency, Ohio home care compliance, ODH home health license, HCBS home care, Ohio HHA certification, home health aide Ohio, skilled nursing Ohio, personal care services Ohio, Buckeye home health, Molina home care, CareSource HCBS, MCO home health credentialing, EVV Ohio home health, T1019 billing, T1021 service code, G0299 home health, G0300 skilled nursing, Ohio home health startup, home health agency Ohio requirements, DODD home health, private duty nursing Ohio, home health billing Ohio, Ohio Medicaid home care, home health EVV compliance, home care agency license Ohio",
+  },
+  buckeyeHCBS: {
+    title: "Buckeye Health Plan HCBS Training | Ohio Provider Certification",
+    description: "Comprehensive Buckeye Health Plan HCBS training for Ohio providers. Learn service codes, EVV requirements, claim submission, prior authorization, and compliance best practices.",
+    keywords: "Buckeye Health Plan HCBS, Buckeye provider training, Buckeye Medicaid Ohio, HCBS Buckeye certification, Buckeye EVV, Buckeye claims billing, Buckeye prior authorization, Buckeye home health, Buckeye personal care, Ohio MCO training",
+  },
 };
 
 // Helper component for common page SEO patterns
