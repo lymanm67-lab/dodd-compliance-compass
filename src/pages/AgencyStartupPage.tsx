@@ -56,17 +56,21 @@ import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 
-const INSTRUCTIONS_TEXT = `Welcome to the Agency Lifecycle Starting guide. This page follows a natural business journey: Plan, Fund, Execute, Grow, and Track.
+const INSTRUCTIONS_TEXT = `Welcome to the Start Your Agency guide. This page follows a natural 6-step journey: Assess, Plan, Fund, and Grow.
 
-Start by using the Quick Tools to take the Provider Type Quiz and estimate your startup costs. This helps you choose the right agency model for your goals.
+Step 1: Assess Your Options. Use the Quick Tools to take the Provider Type Quiz, estimate startup costs, and explore specialized programs like Youth Housing.
 
-Next, explore Agency Funding Scenarios to understand your capital requirements, then use the Startup Tools to connect with loan providers and track your County Board application.
+Step 2: Understand the Journey. Review the Startup Modules covering Foundation and Planning, Legal Structure, DODD Certification, Medicaid Enrollment, Operations Setup, and Staffing. Check off each step and add notes as you progress.
 
-The Startup Modules section contains your step-by-step execution guide covering Foundation and Planning, Legal Structure, DODD Certification, Medicaid Enrollment, Operations Setup, and Staffing. Check off each step and add notes as you progress.
+Step 3: Plan Your Finances. Use the Financial Stewardship section to understand cash flow gaps, build reserves, and learn about payment cycles before launching.
 
-Once operational, the Client Acquisition and Networking sections help you build referral relationships and grow your business.
+Step 4: Secure Funding. Explore funding scenarios, connect with loan providers, and track your County Board application.
 
-Track your overall progress with badges and achievements at the bottom. Your progress saves automatically.`;
+Step 5: Get Clients. Learn client acquisition strategies including open houses, referral networks, and pre and post service surveys.
+
+Step 6: Build Your Network. Connect with professional organizations and industry associations for long-term success.
+
+Your progress saves automatically.`;
 
 interface Module {
   id: string;
@@ -582,15 +586,15 @@ export default function AgencyStartupPage() {
           </Card>
         )}
 
-        {/* 1. PLAN: Quick Tools for Decision Making */}
+        {/* ===== PHASE 1: ASSESS - Choose Your Path ===== */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
-              Quick Tools
+              Step 1: Assess Your Options
             </CardTitle>
             <CardDescription>
-              Essential resources to help you plan and launch your agency
+              Determine which provider model aligns with your goals and estimate startup costs
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -664,42 +668,9 @@ export default function AgencyStartupPage() {
           </CardContent>
         </Card>
 
-        {/* 2. FUND: Understanding Capital Requirements */}
-        <AgencyFundingScenarios />
-
-        {/* 3. FUND: Financing & Application Tools */}
+        {/* ===== PHASE 2: PLAN - Understand the Journey ===== */}
         <CollapsiblePageSection
-          title="Startup Tools"
-          description="Financing options and county board application tracking"
-          icon={<Calculator className="w-5 h-5 text-primary" />}
-          defaultOpen={true}
-        >
-          <div className="px-4 md:px-8 space-y-6">
-            <StartupToolsTTSInstructions />
-            <div className="grid md:grid-cols-2 gap-6">
-              <LoanProviderIntegration />
-              <CountyBoardTracker />
-            </div>
-          </div>
-        </CollapsiblePageSection>
-
-        {/* 3.5. Financial Stewardship - Planning Phase */}
-        <CollapsiblePageSection
-          title="Financial Stewardship"
-          description="Plan your capital needs and understand cash flow before launching"
-          icon={<PiggyBank className="w-5 h-5 text-emerald-500" />}
-          defaultOpen={false}
-        >
-          <div className="px-4 md:px-8 space-y-6">
-            <FinancialStewardshipStarting />
-            <FinancialSavingsPlanCalculator />
-            <AlternativeFundingStrategies />
-          </div>
-        </CollapsiblePageSection>
-
-        {/* 4. EXECUTE: Step-by-Step Modules */}
-        <CollapsiblePageSection
-          title="Startup Modules"
+          title="Step 2: Understand the Startup Journey"
           description="Step-by-step guides for launching your Ohio DD agency"
           icon={<ClipboardList className="w-5 h-5 text-primary" />}
           defaultOpen={true}
@@ -930,12 +901,45 @@ export default function AgencyStartupPage() {
           </div>
         </CollapsiblePageSection>
 
-        {/* 5. GROW: Client Acquisition */}
+        {/* ===== PHASE 3: FUND - Secure Your Capital ===== */}
+        <CollapsiblePageSection
+          title="Step 3: Plan Your Finances"
+          description="Understand cash flow and plan your capital needs before launching"
+          icon={<PiggyBank className="w-5 h-5 text-emerald-500" />}
+          defaultOpen={false}
+        >
+          <div className="px-4 md:px-8 space-y-6">
+            <FinancialStewardshipStarting />
+            <FinancialSavingsPlanCalculator />
+            <AlternativeFundingStrategies />
+          </div>
+        </CollapsiblePageSection>
+
+        {/* Funding Scenarios */}
+        <AgencyFundingScenarios />
+
+        {/* Startup Tools - Loan Providers & County Board */}
+        <CollapsiblePageSection
+          title="Step 4: Secure Funding & Apply"
+          description="Connect with loan providers and track your County Board application"
+          icon={<Calculator className="w-5 h-5 text-primary" />}
+          defaultOpen={false}
+        >
+          <div className="px-4 md:px-8 space-y-6">
+            <StartupToolsTTSInstructions />
+            <div className="grid md:grid-cols-2 gap-6">
+              <LoanProviderIntegration />
+              <CountyBoardTracker />
+            </div>
+          </div>
+        </CollapsiblePageSection>
+
+        {/* ===== PHASE 4: GROW - Build Your Business ===== */}
         <ClientAcquisitionSection mode="starting" />
 
-        {/* 6. GROW: Professional Networking & Memberships */}
+        {/* Professional Networking & Memberships */}
         <CollapsiblePageSection
-          title="Professional Networking & Memberships"
+          title="Step 6: Build Professional Network"
           description="Build relationships with key organizations for agency success"
           icon={<Handshake className="w-5 h-5 text-primary" />}
           defaultOpen={false}
