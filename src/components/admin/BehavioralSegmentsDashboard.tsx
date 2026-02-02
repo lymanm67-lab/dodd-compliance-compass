@@ -97,25 +97,16 @@ export default function BehavioralSegmentsDashboard() {
     setIsLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("behavioral-segmentation", {
-        body: {},
+        body: { analyze: true },
       });
 
-      // Add analyze parameter via URL
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/behavioral-segmentation?analyze=true`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-          },
-        }
-      );
+      if (error) {
+        throw error;
+      }
 
-      if (response.ok) {
-        const result = await response.json();
-        setSegments(result.segments);
-        setDetails(result.details);
+      if (data) {
+        setSegments(data.segments);
+        setDetails(data.details);
       }
     } catch (error) {
       console.error("Error fetching segments:", error);
@@ -128,27 +119,21 @@ export default function BehavioralSegmentsDashboard() {
   const runSegmentation = async () => {
     setIsSending(true);
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/behavioral-segmentation`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-          },
-        }
-      );
+      const { data, error } = await supabase.functions.invoke("behavioral-segmentation", {
+        body: { sendEmails: true },
+      });
 
-      if (response.ok) {
-        const result = await response.json();
+      if (error) {
+        throw error;
+      }
+
+      if (data) {
         setLastProcessed({
-          sent: result.results?.sent || 0,
-          errors: result.results?.errors || 0,
+          sent: data.results?.sent || 0,
+          errors: data.results?.errors || 0,
         });
-        toast.success(`Sent ${result.results?.sent || 0} behavioral emails`);
+        toast.success(`Sent ${data.results?.sent || 0} behavioral emails`);
         await fetchSegments();
-      } else {
-        throw new Error("Failed to run segmentation");
       }
     } catch (error) {
       console.error("Error running segmentation:", error);
