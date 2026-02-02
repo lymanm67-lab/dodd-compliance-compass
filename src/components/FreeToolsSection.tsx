@@ -13,7 +13,9 @@ import {
   ArrowRight,
   CheckCircle2,
   Sparkles,
-  Map
+  Map,
+  BarChart3,
+  TrendingUp
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { StartFreeFeaturesTourButton } from "@/components/FreeFeaturesTour";
@@ -60,6 +62,14 @@ const freeTools = [
     description: "Stay updated on regulatory changes",
     href: "/dodd-changes",
     highlight: "Basic access"
+  },
+  {
+    icon: BarChart3,
+    title: "Industry Analytics",
+    description: "DSP wage benchmarks, peer comparisons & market insights",
+    href: "/industry-analytics",
+    highlight: "Demo Mode",
+    featured: true
   }
 ];
 
@@ -113,18 +123,40 @@ export function FreeToolsSection() {
           {freeTools.map((tool) => (
             <motion.div key={tool.title} variants={itemVariants}>
               <Link to={tool.href}>
-                <Card className="h-full transition-all hover:shadow-lg hover:border-traffic-green/50 group cursor-pointer bg-card">
+                <Card className={`h-full transition-all hover:shadow-lg group cursor-pointer bg-card ${
+                  (tool as any).featured 
+                    ? "border-2 border-accent/50 hover:border-accent ring-2 ring-accent/20" 
+                    : "hover:border-traffic-green/50"
+                }`}>
                   <CardContent className="p-5">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-xl bg-traffic-green/10 text-traffic-green group-hover:bg-traffic-green group-hover:text-white transition-colors">
+                      <div className={`p-3 rounded-xl transition-colors ${
+                        (tool as any).featured 
+                          ? "bg-accent/10 text-accent group-hover:bg-accent group-hover:text-white"
+                          : "bg-traffic-green/10 text-traffic-green group-hover:bg-traffic-green group-hover:text-white"
+                      }`}>
                         <tool.icon className="h-5 w-5" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-foreground group-hover:text-traffic-green transition-colors">
+                        <div className="flex items-center gap-2 mb-1 flex-wrap">
+                          <h3 className={`font-semibold transition-colors ${
+                            (tool as any).featured 
+                              ? "text-foreground group-hover:text-accent"
+                              : "text-foreground group-hover:text-traffic-green"
+                          }`}>
                             {tool.title}
                           </h3>
-                          <Badge variant="outline" className="text-xs text-traffic-green border-traffic-green/30 shrink-0">
+                          {(tool as any).featured && (
+                            <Badge className="text-xs bg-accent/10 text-accent border-accent/30 shrink-0">
+                              <TrendingUp className="h-3 w-3 mr-1" />
+                              New
+                            </Badge>
+                          )}
+                          <Badge variant="outline" className={`text-xs shrink-0 ${
+                            (tool as any).featured 
+                              ? "text-accent border-accent/30"
+                              : "text-traffic-green border-traffic-green/30"
+                          }`}>
                             {tool.highlight}
                           </Badge>
                         </div>
@@ -132,7 +164,11 @@ export function FreeToolsSection() {
                           {tool.description}
                         </p>
                       </div>
-                      <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-traffic-green group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+                      <ArrowRight className={`h-4 w-4 group-hover:translate-x-1 transition-all shrink-0 mt-1 ${
+                        (tool as any).featured 
+                          ? "text-muted-foreground group-hover:text-accent"
+                          : "text-muted-foreground group-hover:text-traffic-green"
+                      }`} />
                     </div>
                   </CardContent>
                 </Card>

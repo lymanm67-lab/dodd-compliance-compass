@@ -31,7 +31,8 @@ import {
   CompassFeatures,
   HowItWorks,
   WhoIsItFor,
-  ClosingCTA
+  ClosingCTA,
+  DSPSurveyPromo
 } from "@/components/landing";
 import { 
   Loader2, 
@@ -811,6 +812,9 @@ export default function AuthPage() {
 
         {/* Combined Social Proof + Benefits Section */}
         <CombinedSocialProof />
+
+        {/* DSP Survey Lead Generation */}
+        <DSPSurveyPromo />
 
         {/* FAQ Section */}
         <FAQSection />

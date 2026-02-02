@@ -5,3 +5,4 @@ export { CompassFeatures } from "./CompassFeatures";
 export { HowItWorks } from "./HowItWorks";
 export { WhoIsItFor } from "./WhoIsItFor";
 export { ClosingCTA } from "./ClosingCTA";
+export { DSPSurveyPromo } from "./DSPSurveyPromo";
