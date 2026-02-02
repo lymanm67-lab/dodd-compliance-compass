@@ -70,7 +70,7 @@ function hasAccessToTier(userTier: SubscriptionTier, requiredTier?: FeatureTier)
 
 export function AppHeader() {
   const location = useLocation();
-  const { user, signOut } = useAuth();
+  const { user, signOut, isAdmin } = useAuth();
   const { isDemoMode, toggleDemoMode } = useDemo();
   const { isPresentationMode, togglePresentationMode } = usePresentation();
   const { tier } = useSubscription();
@@ -228,23 +228,27 @@ export function AppHeader() {
                   <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
                 </button>
 
-                {/* Presentation Mode Toggle */}
-                <button
-                  onClick={togglePresentationMode}
-                  className={cn(
-                    "flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
-                    isPresentationMode ? "bg-primary/20 text-primary" : "hover:bg-accent/50"
-                  )}
-                >
-                  <Eye className="h-4 w-4" />
-                  <span>{isPresentationMode ? "Presenting" : "Presentation Mode"}</span>
-                </button>
+                {/* Presentation Mode Toggle - Admin Only */}
+                {isAdmin && (
+                  <button
+                    onClick={togglePresentationMode}
+                    className={cn(
+                      "flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
+                      isPresentationMode ? "bg-primary/20 text-primary" : "hover:bg-accent/50"
+                    )}
+                  >
+                    <Eye className="h-4 w-4" />
+                    <span>{isPresentationMode ? "Presenting" : "Presentation Mode"}</span>
+                  </button>
+                )}
 
-                {/* Sales Deck Generator */}
-                <div className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors">
-                  <Presentation className="h-4 w-4" />
-                  <SalesDeckGenerator />
-                </div>
+                {/* Sales Deck Generator - Admin Only */}
+                {isAdmin && (
+                  <div className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors">
+                    <Presentation className="h-4 w-4" />
+                    <SalesDeckGenerator />
+                  </div>
+                )}
 
                 {/* Theme Toggle */}
                 <div className="flex items-center justify-between px-3 py-2">
@@ -376,36 +380,40 @@ export function AppHeader() {
               <p>Refresh App</p>
             </TooltipContent>
           </Tooltip>
-          {/* Presentation Mode Toggle */}
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className={cn(
-                  "h-8 w-8 sm:h-9 sm:w-9",
-                  isPresentationMode && "bg-primary/20 text-primary"
-                )}
-                onClick={togglePresentationMode}
-              >
-                <Eye className="h-4 w-4 sm:h-5 sm:w-5" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>{isPresentationMode ? "Exit Presentation" : "Presentation Mode"}</p>
-            </TooltipContent>
-          </Tooltip>
-          {/* Sales Deck Generator */}
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <div>
-                <SalesDeckGenerator iconOnly />
-              </div>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Sales Deck</p>
-            </TooltipContent>
-          </Tooltip>
+          {/* Presentation Mode Toggle - Admin Only */}
+          {isAdmin && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className={cn(
+                    "h-8 w-8 sm:h-9 sm:w-9",
+                    isPresentationMode && "bg-primary/20 text-primary"
+                  )}
+                  onClick={togglePresentationMode}
+                >
+                  <Eye className="h-4 w-4 sm:h-5 sm:w-5" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>{isPresentationMode ? "Exit Presentation" : "Presentation Mode"}</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
+          {/* Sales Deck Generator - Admin Only */}
+          {isAdmin && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div>
+                  <SalesDeckGenerator iconOnly />
+                </div>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Sales Deck</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
           {/* Consultation Icon */}
           <Tooltip>
             <TooltipTrigger asChild>
