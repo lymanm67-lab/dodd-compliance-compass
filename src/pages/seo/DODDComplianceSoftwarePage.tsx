@@ -1,0 +1,200 @@
+import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CheckCircle2, Zap, Shield, BarChart3, Users, Clock, ArrowRight, Star } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const softwareFAQs = [
+  {
+    question: "What is DODD compliance software?",
+    answer: "DODD compliance software helps Ohio developmental disabilities providers manage regulatory requirements, track staff certifications, document incidents, and prepare for audits. Compliance Compass is purpose-built for Ohio DODD providers with features like automated reminders, mock audits, and Plan of Correction generators."
+  },
+  {
+    question: "How much does DODD compliance software cost?",
+    answer: "DODD compliance software typically ranges from $50-500/month depending on features and agency size. Compliance Compass offers a free tier with essential tools, Growth plans starting at $29/month, and Professional plans with full features at $79/month. Enterprise pricing is available for large agencies."
+  },
+  {
+    question: "What features should I look for in DD compliance software?",
+    answer: "Essential features for DD compliance software include: certification tracking with expiration alerts, incident reporting workflows, document management, mock audit tools, staff training tracking, EVV integration, and Plan of Correction generation. Ohio-specific features like OAC rule references are crucial."
+  },
+  {
+    question: "Is Compliance Compass better than spreadsheets for tracking compliance?",
+    answer: "Yes. While spreadsheets work for small agencies, they lack automated reminders, audit trails, real-time dashboards, and collaboration features. Compliance Compass provides automatic expiration alerts, generates audit-ready reports instantly, and eliminates the risk of human error in manual tracking."
+  },
+  {
+    question: "Can Compliance Compass integrate with our existing systems?",
+    answer: "Compliance Compass integrates with common DD provider systems including EVV platforms, HR systems, and document storage. Our API allows custom integrations, and we support data import from spreadsheets. Contact us for specific integration requirements."
+  }
+];
+
+const features = [
+  { icon: Shield, title: "Mock Audit Tool", description: "Simulate DODD audits before they happen" },
+  { icon: Clock, title: "Certification Tracking", description: "Never miss an expiration date again" },
+  { icon: BarChart3, title: "Compliance Dashboard", description: "Real-time compliance score visibility" },
+  { icon: Users, title: "Staff Training Matrix", description: "Track all training requirements" },
+  { icon: Zap, title: "POC Generator", description: "Create Plans of Correction in minutes" },
+  { icon: Star, title: "Industry Benchmarks", description: "Compare your agency to peers" }
+];
+
+export default function DODDComplianceSoftwarePage() {
+  return (
+    <div className="min-h-screen bg-background">
+      <SEOHead
+        title="DODD Compliance Software for Ohio DD Providers | Compliance Compass"
+        description="Purpose-built compliance software for Ohio DODD providers. Track certifications, manage incidents, prepare for audits, and stay compliant year-round. Free trial available."
+        keywords="DODD compliance software, Ohio DD compliance, developmental disabilities software, DODD provider software, Ohio compliance management"
+        url="/dodd-compliance-software"
+      />
+      <FAQSchema faqs={softwareFAQs} />
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "/" },
+        { name: "DODD Compliance Software", url: "/dodd-compliance-software" }
+      ]} />
+
+      {/* Hero Section */}
+      <section className="relative py-16 md:py-24 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-cyan-500/10" />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+              #1 Rated for Ohio DODD Providers
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+              DODD Compliance Software That Actually Works
+            </h1>
+            <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+              Stop juggling spreadsheets. Compliance Compass is the audit-readiness operating system built specifically for Ohio developmental disabilities providers.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" asChild>
+                <Link to="/?signup=true">
+                  Start Free Trial <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <Link to="/pricing">
+                  View Pricing
+                </Link>
+              </Button>
+            </div>
+            <p className="mt-4 text-sm text-muted-foreground">
+              No credit card required • Free tier available forever
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Grid */}
+      <section className="py-16 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Everything You Need for DODD Compliance
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Built by compliance experts who understand Ohio DD provider challenges
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {features.map((feature, index) => (
+              <Card key={index} className="bg-card border-border hover:border-primary/50 transition-colors">
+                <CardHeader>
+                  <feature.icon className="h-10 w-10 text-primary mb-2" />
+                  <CardTitle>{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Section */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12">
+            Why Choose Compliance Compass?
+          </h2>
+          <div className="max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-8">
+              <Card className="bg-muted/50 border-destructive/30">
+                <CardHeader>
+                  <CardTitle className="text-destructive">Without Compliance Software</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {[
+                    "Scrambling before every audit",
+                    "Missing certification expirations",
+                    "Hours spent on manual documentation",
+                    "No visibility into compliance gaps",
+                    "Reactive incident management"
+                  ].map((item, i) => (
+                    <p key={i} className="flex items-center gap-2 text-muted-foreground">
+                      <span className="text-destructive">✗</span> {item}
+                    </p>
+                  ))}
+                </CardContent>
+              </Card>
+              <Card className="bg-primary/5 border-primary/30">
+                <CardHeader>
+                  <CardTitle className="text-primary">With Compliance Compass</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {[
+                    "Audit-ready 365 days a year",
+                    "Automated expiration reminders",
+                    "Generate reports in seconds",
+                    "Real-time compliance dashboard",
+                    "Proactive incident workflows"
+                  ].map((item, i) => (
+                    <p key={i} className="flex items-center gap-2">
+                      <CheckCircle2 className="h-5 w-5 text-emerald-500" /> {item}
+                    </p>
+                  ))}
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-16 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12">
+            Frequently Asked Questions
+          </h2>
+          <div className="max-w-3xl mx-auto space-y-6">
+            {softwareFAQs.map((faq, index) => (
+              <Card key={index} className="bg-card">
+                <CardHeader>
+                  <CardTitle className="text-lg">{faq.question}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{faq.answer}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-4">
+            Ready to Simplify DODD Compliance?
+          </h2>
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Join hundreds of Ohio DD providers who trust Compliance Compass for their compliance needs.
+          </p>
+          <Button size="lg" asChild>
+            <Link to="/?signup=true">
+              Get Started Free <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
+}
