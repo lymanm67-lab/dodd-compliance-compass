@@ -8,11 +8,23 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Presentation, Download, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { 
+  Presentation, 
+  Download, 
+  ChevronLeft, 
+  ChevronRight, 
+  Maximize2,
+  StickyNote,
+  Clock,
+  Eye,
+  EyeOff
+} from "lucide-react";
 import { SALES_DECK_SLIDES, type SalesDeckSlide } from "./SalesDeckSlides";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface SalesDeckGeneratorProps {
   iconOnly?: boolean;
@@ -22,6 +34,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const [isOpen, setIsOpen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showNotes, setShowNotes] = useState(true);
 
   const goToNextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % SALES_DECK_SLIDES.length);
@@ -40,17 +53,22 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       goToPrevSlide();
     } else if (e.key === "Escape") {
       setIsFullscreen(false);
+    } else if (e.key === "n" || e.key === "N") {
+      setShowNotes(prev => !prev);
     }
   };
 
   const exportToPDF = () => {
-    const htmlContent = generateSlideshowHTML();
+    // PDF export excludes presenter notes
+    const htmlContent = generateSlideshowHTML(false);
     openPrintableContent(htmlContent, { title: "FDC Compass Sales Deck" });
-    toast.success("Sales deck opened for printing/saving as PDF");
+    toast.success("Sales deck opened for printing/saving as PDF (notes excluded)");
   };
 
-  const generateSlideshowHTML = (): string => {
-    const slidesHTML = SALES_DECK_SLIDES.map((slide, index) => generateSlideHTML(slide, index + 1)).join("");
+  const generateSlideshowHTML = (includeNotes: boolean = false): string => {
+    const slidesHTML = SALES_DECK_SLIDES.map((slide, index) => 
+      generateSlideHTML(slide, index + 1, includeNotes)
+    ).join("");
     
     return `
       <!DOCTYPE html>
@@ -82,6 +100,16 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
             font-size: 14px;
             color: rgba(255,255,255,0.6);
           }
+          .section-badge {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 12px;
+            padding: 4px 12px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            color: rgba(255,255,255,0.9);
+          }
           .logo {
             position: absolute;
             top: 20px;
@@ -91,26 +119,27 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
             color: rgba(255,255,255,0.8);
           }
           h1 {
-            font-size: 52px;
+            font-size: 48px;
             font-weight: 800;
             color: white;
             margin-bottom: 16px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.1;
           }
           h2 {
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 500;
             color: rgba(255,255,255,0.9);
-            margin-bottom: 40px;
+            margin-bottom: 36px;
           }
           .bullet-list {
             list-style: none;
             padding: 0;
           }
           .bullet-list li {
-            font-size: 24px;
+            font-size: 22px;
             color: white;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             padding-left: 32px;
             position: relative;
           }
@@ -122,28 +151,28 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
           }
           .stats-row {
             display: flex;
-            gap: 60px;
-            margin-top: 40px;
+            gap: 48px;
+            margin-top: 36px;
           }
           .stat {
             text-align: center;
           }
           .stat-value {
-            font-size: 56px;
+            font-size: 52px;
             font-weight: 800;
             color: white;
           }
           .stat-label {
-            font-size: 18px;
+            font-size: 16px;
             color: rgba(255,255,255,0.8);
-            margin-top: 8px;
+            margin-top: 6px;
           }
           .cta {
-            margin-top: 40px;
-            padding: 20px 40px;
+            margin-top: 36px;
+            padding: 18px 36px;
             background: rgba(255,255,255,0.15);
             border-radius: 12px;
-            font-size: 22px;
+            font-size: 20px;
             color: white;
             display: inline-block;
           }
@@ -159,10 +188,11 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
     `;
   };
 
-  const generateSlideHTML = (slide: SalesDeckSlide, slideNumber: number): string => {
+  const generateSlideHTML = (slide: SalesDeckSlide, slideNumber: number, includeNotes: boolean): string => {
     return `
       <div class="slide" style="background: ${slide.bgGradient};">
         <div class="logo">FDC Compass</div>
+        <div class="section-badge">${slide.section} (${slide.sectionTime})</div>
         <div class="slide-number">${slideNumber} / ${SALES_DECK_SLIDES.length}</div>
         <h1>${slide.title}</h1>
         ${slide.subtitle ? `<h2>${slide.subtitle}</h2>` : ""}
@@ -188,6 +218,10 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
 
   const currentSlideData = SALES_DECK_SLIDES[currentSlide];
 
+  // Group slides by section for the section indicator
+  const sections = [...new Set(SALES_DECK_SLIDES.map(s => s.section))];
+  const currentSectionIndex = sections.indexOf(currentSlideData.section);
+
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
@@ -204,15 +238,30 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       </DialogTrigger>
       <DialogContent 
         className={cn(
-          "max-w-5xl",
+          "max-w-6xl",
           isFullscreen && "fixed inset-0 max-w-none rounded-none"
         )}
         onKeyDown={handleKeyDown}
       >
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between">
-            <span>Sales Deck Preview</span>
             <div className="flex items-center gap-2">
+              <span>Sales Deck</span>
+              <Badge variant="outline" className="text-xs">
+                <Clock className="h-3 w-3 mr-1" />
+                {currentSlideData.section} ({currentSlideData.sectionTime})
+              </Badge>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button
+                variant={showNotes ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => setShowNotes(!showNotes)}
+                className="gap-1"
+              >
+                {showNotes ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                <span className="hidden sm:inline">Notes</span>
+              </Button>
               <Button
                 variant="ghost"
                 size="icon"
@@ -222,72 +271,119 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
               </Button>
               <Button variant="outline" size="sm" className="gap-2" onClick={exportToPDF}>
                 <Download className="h-4 w-4" />
-                Export PDF
+                <span className="hidden sm:inline">Export PDF</span>
               </Button>
             </div>
           </DialogTitle>
           <DialogDescription>
-            Use arrow keys or buttons to navigate. Export to share with prospects.
+            Use arrow keys to navigate. Press N to toggle notes. Ctrl+F for fullscreen.
           </DialogDescription>
         </DialogHeader>
 
-        {/* Slide Preview */}
-        <div 
-          className="relative aspect-video rounded-lg overflow-hidden"
-          style={{ background: currentSlideData.bgGradient }}
-          tabIndex={0}
-        >
-          <div className="absolute top-4 left-6 text-sm font-bold text-white/80">
-            FDC Compass
-          </div>
-          <div className="absolute bottom-4 right-6 text-sm text-white/60">
-            {currentSlide + 1} / {SALES_DECK_SLIDES.length}
-          </div>
+        <div className={cn("flex gap-4", showNotes && "flex-col lg:flex-row")}>
+          {/* Slide Preview */}
+          <div className="flex-1">
+            <div 
+              className="relative aspect-video rounded-lg overflow-hidden"
+              style={{ background: currentSlideData.bgGradient }}
+              tabIndex={0}
+            >
+              <div className="absolute top-4 left-6 text-sm font-bold text-white/80">
+                FDC Compass
+              </div>
+              <div className="absolute top-4 right-6 text-xs px-2 py-1 bg-white/15 rounded-full text-white/90">
+                {currentSlideData.section}
+              </div>
+              <div className="absolute bottom-4 right-6 text-sm text-white/60">
+                {currentSlide + 1} / {SALES_DECK_SLIDES.length}
+              </div>
 
-          <div className="p-8 md:p-12 h-full flex flex-col justify-center">
-            <h1 className="text-2xl md:text-4xl font-bold text-white mb-2">
-              {currentSlideData.title}
-            </h1>
-            {currentSlideData.subtitle && (
-              <h2 className="text-lg md:text-xl text-white/90 mb-6">
-                {currentSlideData.subtitle}
-              </h2>
-            )}
-            
-            {currentSlideData.bulletPoints && (
-              <ul className="space-y-2 text-white text-sm md:text-base">
-                {currentSlideData.bulletPoints.map((point, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <span className="text-white/80">✓</span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+              <div className="p-6 md:p-10 h-full flex flex-col justify-center">
+                <h1 className="text-xl md:text-3xl lg:text-4xl font-bold text-white mb-2 leading-tight">
+                  {currentSlideData.title}
+                </h1>
+                {currentSlideData.subtitle && (
+                  <h2 className="text-base md:text-lg lg:text-xl text-white/90 mb-4">
+                    {currentSlideData.subtitle}
+                  </h2>
+                )}
+                
+                {currentSlideData.bulletPoints && (
+                  <ul className="space-y-1.5 text-white text-xs md:text-sm lg:text-base">
+                    {currentSlideData.bulletPoints.map((point, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-white/80">✓</span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
-            {currentSlideData.keyStats && (
-              <div className="flex gap-8 mt-6">
-                {currentSlideData.keyStats.map((stat, i) => (
-                  <div key={i} className="text-center">
-                    <div className="text-3xl md:text-4xl font-bold text-white">
-                      {stat.value}
-                    </div>
-                    <div className="text-sm text-white/80">{stat.label}</div>
+                {currentSlideData.keyStats && (
+                  <div className="flex gap-6 mt-4">
+                    {currentSlideData.keyStats.map((stat, i) => (
+                      <div key={i} className="text-center">
+                        <div className="text-2xl md:text-3xl font-bold text-white">
+                          {stat.value}
+                        </div>
+                        <div className="text-xs text-white/80">{stat.label}</div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
+                )}
 
-            {currentSlideData.ctaText && (
-              <div className="mt-6 inline-block px-6 py-3 bg-white/15 rounded-lg text-white text-sm md:text-base">
-                {currentSlideData.ctaText}
+                {currentSlideData.ctaText && (
+                  <div className="mt-4 inline-block px-4 py-2 bg-white/15 rounded-lg text-white text-xs md:text-sm">
+                    {currentSlideData.ctaText}
+                  </div>
+                )}
               </div>
-            )}
+            </div>
           </div>
+
+          {/* Presenter Notes Panel */}
+          {showNotes && (
+            <div className="lg:w-80 bg-muted/50 rounded-lg p-4 border">
+              <div className="flex items-center gap-2 mb-3">
+                <StickyNote className="h-4 w-4 text-muted-foreground" />
+                <span className="font-medium text-sm">Presenter Notes</span>
+                <Badge variant="outline" className="text-[10px] ml-auto">
+                  Hidden from audience
+                </Badge>
+              </div>
+              <ScrollArea className="h-48 lg:h-64">
+                <ul className="space-y-2 text-sm">
+                  {currentSlideData.presenterNotes.map((note, i) => (
+                    <li key={i} className="flex items-start gap-2 text-muted-foreground">
+                      <span className="text-primary font-bold shrink-0">•</span>
+                      <span>{note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </ScrollArea>
+            </div>
+          )}
+        </div>
+
+        {/* Section Progress */}
+        <div className="flex items-center gap-1 justify-center py-2">
+          {sections.map((section, i) => (
+            <div
+              key={section}
+              className={cn(
+                "px-2 py-1 text-xs rounded-full transition-colors",
+                i === currentSectionIndex 
+                  ? "bg-primary text-primary-foreground" 
+                  : "bg-muted text-muted-foreground"
+              )}
+            >
+              {section}
+            </div>
+          ))}
         </div>
 
         {/* Navigation */}
-        <div className="flex items-center justify-between pt-4">
+        <div className="flex items-center justify-between pt-2">
           <Button
             variant="outline"
             onClick={goToPrevSlide}
@@ -298,8 +394,8 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
           </Button>
 
           {/* Slide indicators */}
-          <div className="flex gap-2">
-            {SALES_DECK_SLIDES.map((_, i) => (
+          <div className="flex gap-1.5 flex-wrap justify-center max-w-md">
+            {SALES_DECK_SLIDES.map((slide, i) => (
               <button
                 key={i}
                 onClick={() => setCurrentSlide(i)}
@@ -307,6 +403,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   "w-2 h-2 rounded-full transition-colors",
                   i === currentSlide ? "bg-primary" : "bg-muted hover:bg-muted-foreground/50"
                 )}
+                title={slide.title}
               />
             ))}
           </div>
