@@ -221,11 +221,17 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       </div>
     ` : "";
 
-    const imageHTML = slide.imageUrl ? `
-      <div style="position: absolute; ${slide.imagePosition === 'left' ? 'left: 40px; top: 50%; transform: translateY(-50%);' : 'right: 40px; top: 50%; transform: translateY(-50%);'}">
-        <img src="${slide.imageUrl}" alt="" style="max-width: 300px; max-height: 300px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+    const imageHTML = slide.imageUrl && slide.imagePosition !== 'background' ? `
+      <div style="position: absolute; ${slide.imagePosition === 'left' ? 'left: 40px;' : 'right: 40px;'} top: 50%; transform: translateY(-50%); z-index: 10;">
+        <img src="${slide.imageUrl}" alt="" style="max-width: 300px; max-height: 350px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); object-fit: cover;" />
       </div>
     ` : "";
+    
+    const contentMargin = slide.imageUrl && slide.imagePosition === 'left' 
+      ? 'margin-left: 360px;' 
+      : slide.imageUrl && slide.imagePosition === 'right' 
+        ? 'margin-right: 360px;' 
+        : '';
 
     return `
       <div class="slide" style="background: ${slide.bgGradient};">
@@ -233,6 +239,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         <div class="section-badge">${slide.section} (${slide.sectionTime})</div>
         <div class="slide-number">${slideNumber} / ${SALES_DECK_SLIDES.length}</div>
         ${imageHTML}
+        <div style="${contentMargin}">
         <h1>${slide.title}</h1>
         ${slide.subtitle ? `<h2>${slide.subtitle}</h2>` : ""}
         ${slide.bulletPoints ? `
@@ -252,6 +259,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         ` : ""}
         ${slide.ctaText ? `<div class="cta">${slide.ctaText}</div>` : ""}
         ${qrCodeHTML}
+        </div>
       </div>
     `;
   };
@@ -395,7 +403,33 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                 {currentSlide + 1} / {SALES_DECK_SLIDES.length}
               </div>
 
-              <div className="p-6 md:p-10 h-full flex flex-col justify-center">
+              {/* Side image - left position */}
+              {currentSlideData.imageUrl && currentSlideData.imagePosition === 'left' && (
+                <div className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10">
+                  <img 
+                    src={currentSlideData.imageUrl} 
+                    alt="" 
+                    className="max-w-[120px] md:max-w-[200px] lg:max-w-[280px] max-h-[150px] md:max-h-[250px] lg:max-h-[320px] rounded-xl shadow-2xl object-cover"
+                  />
+                </div>
+              )}
+
+              {/* Side image - right position */}
+              {currentSlideData.imageUrl && currentSlideData.imagePosition === 'right' && (
+                <div className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10">
+                  <img 
+                    src={currentSlideData.imageUrl} 
+                    alt="" 
+                    className="max-w-[120px] md:max-w-[200px] lg:max-w-[280px] max-h-[150px] md:max-h-[250px] lg:max-h-[320px] rounded-xl shadow-2xl object-cover"
+                  />
+                </div>
+              )}
+
+              <div className={cn(
+                "p-6 md:p-10 h-full flex flex-col justify-center",
+                currentSlideData.imageUrl && currentSlideData.imagePosition === 'left' && "ml-[140px] md:ml-[220px] lg:ml-[320px]",
+                currentSlideData.imageUrl && currentSlideData.imagePosition === 'right' && "mr-[140px] md:mr-[220px] lg:mr-[320px]"
+              )}>
                 <h1 className="text-xl md:text-3xl lg:text-4xl font-bold text-white mb-2 leading-tight">
                   {currentSlideData.title}
                 </h1>
