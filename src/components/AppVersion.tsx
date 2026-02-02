@@ -8,8 +8,8 @@ import {
 } from "@/components/ui/tooltip";
 
 // App version - update this when releasing new versions
-export const APP_VERSION = "1.2.0";
-export const BUILD_DATE = "2026-01-24";
+export const APP_VERSION = "1.5.2";
+export const BUILD_DATE = "2026-02-02";
 
 interface AppVersionProps {
   variant?: "badge" | "text" | "tooltip";

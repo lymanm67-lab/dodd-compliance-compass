@@ -31,6 +31,40 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.5.2",
+    date: "2026-02-02",
+    time: "3:30 PM",
+    changes: [
+      { type: "feature", description: "Added FAQ page with comprehensive Q&A sections (general, billing, technical)" },
+      { type: "feature", description: "Added Coach Lyman backlinks to FAQ page and sidebar footer" },
+      { type: "improvement", description: "FAQ page added to Help section in sidebar navigation" },
+    ]
+  },
+  {
+    version: "1.5.1",
+    date: "2026-02-02",
+    time: "2:00 PM",
+    changes: [
+      { type: "feature", description: "Enhanced landing page with Snapshot Preview showing score, gaps, and next steps" },
+      { type: "feature", description: "Added Security & Privacy block with encryption and SOC 2 compliance info" },
+      { type: "feature", description: "Added Objection FAQ section addressing time, training, and audit concerns" },
+      { type: "improvement", description: "Improved SEO crawlability with expanded noscript content for search bots" },
+      { type: "improvement", description: "Updated hero messaging to lead with audit readiness outcomes" },
+    ]
+  },
+  {
+    version: "1.5.0",
+    date: "2026-02-02",
+    time: "12:30 PM",
+    changes: [
+      { type: "feature", description: "Added AI Denial Coach widget with pattern analysis and recovery recommendations" },
+      { type: "feature", description: "Added Ohio DD Service Code Reference with searchable quick-lookup" },
+      { type: "feature", description: "Added MCO Processing Tips accordion for all 6 Ohio MCOs" },
+      { type: "feature", description: "Added Real-time Claim Feed with live status updates via Supabase realtime" },
+      { type: "improvement", description: "Billing Dashboard now includes Quick Tools Grid for faster workflows" },
+    ]
+  },
+  {
     version: "1.4.6",
     date: "2026-01-31",
     time: "4:45 PM",
