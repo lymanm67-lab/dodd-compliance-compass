@@ -12,7 +12,8 @@ import {
   LogOut,
   FlaskConical,
   Eye,
-  Calendar
+  Calendar,
+  ExternalLink
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -276,6 +277,21 @@ export function AppSidebar() {
               <div className="cursor-pointer">
                 <ConsultationForm sidebarMode />
               </div>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          {/* Coach Lyman Backlink */}
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip="Coach Lyman Consulting">
+              <a 
+                href="https://coachlyman.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <ExternalLink className="h-4 w-4" />
+                <span>Coach Lyman</span>
+              </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
