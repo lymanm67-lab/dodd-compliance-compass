@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDemo } from "@/contexts/DemoContext";
-import { FlaskConical, X, Share2, Check, RefreshCw, Map, AlertTriangle } from "lucide-react";
+import { FlaskConical, X, Share2, Check, RefreshCw, Map, AlertTriangle, Presentation } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DemoSettingsPanel } from "./DemoSettingsPanel";
 import { DemoDataCustomizer } from "./DemoDataCustomizer";
@@ -8,6 +8,7 @@ import { useDemoScenarioState } from "@/hooks/useDemoScenarioState";
 import { DemoProgressBadge } from "./DemoProgressBadge";
 import { DemoQuickTour } from "./DemoQuickTour";
 import { DemoModeTooltip } from "./DemoModeTooltip";
+import { DemoPresenterOverlay } from "./DemoPresenterOverlay";
 import { toast } from "sonner";
 import { Badge } from "./ui/badge";
 import { useTourProgress } from "./TourProgressBar";
@@ -30,6 +31,7 @@ export function DemoModeBanner() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [showQuickTour, setShowQuickTour] = useState(false);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
+  const [showPresenter, setShowPresenter] = useState(false);
   const { startTour, isActive: isTourActive } = useTourProgress();
   const navigate = useNavigate();
 
@@ -100,6 +102,17 @@ export function DemoModeBanner() {
           >
             <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
             Refresh
+          </Button>
+
+          {/* Presenter Mode */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowPresenter(true)}
+            className="h-6 px-2 text-white hover:bg-emerald-700 gap-1"
+          >
+            <Presentation className="h-3 w-3" />
+            Present
           </Button>
 
           {/* Start/Continue Tour */}
@@ -177,6 +190,12 @@ export function DemoModeBanner() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Presenter Mode Overlay */}
+      <DemoPresenterOverlay 
+        isOpen={showPresenter} 
+        onClose={() => setShowPresenter(false)} 
+      />
     </>
   );
 }
