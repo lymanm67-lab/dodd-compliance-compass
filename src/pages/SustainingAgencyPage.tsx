@@ -682,10 +682,7 @@ Remember: an honest self-assessment is your first line of defense against compli
             )}
           </Card>
 
-          {/* Getting & Retaining Clients - Revenue Foundation */}
-          <ClientAcquisitionSection mode="sustaining" />
-
-          {/* Financial Stewardship - Ongoing Management */}
+          {/* Financial Stewardship - Ongoing Management (before clients - financial health enables sustainable growth) */}
           <CollapsiblePageSection
             title="Financial Stewardship"
             description="Monitor cash flow, margins, and financial health metrics"
@@ -696,6 +693,9 @@ Remember: an honest self-assessment is your first line of defense against compli
               <FinancialStewardshipSustaining />
             </div>
           </CollapsiblePageSection>
+
+          {/* Getting & Retaining Clients - Revenue Foundation */}
+          <ClientAcquisitionSection mode="sustaining" />
 
           {/* Timeline Cycles Section */}
           <CollapsiblePageSection
