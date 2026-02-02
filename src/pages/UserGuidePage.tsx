@@ -1082,13 +1082,36 @@ export default function UserGuidePage() {
 
   const handleDownloadPresentation = async () => {
     setShowPresentationDialog(false);
-    const slides: SlideContent[] = guideCategories.flatMap(cat => 
-      cat.items.map(item => ({
-        title: `${cat.label}: ${item.title}`,
-        description: item.description,
-        steps: item.steps,
-        tips: item.tips
-      }))
+    const previewBaseUrl = "https://dodd-compliance-compass.lovable.app";
+    
+    // Define route mappings for iframe previews (slides 13-36)
+    const iframeRoutes = [
+      "/evv", "/evv/visits", "/evv/clients", "/evv/caregivers",
+      "/billing", "/billing/claims", "/billing/remittances",
+      "/ehr", "/ehr/individuals", "/ehr/care-plans",
+      "/compliance", "/compliance/events", "/compliance/documents",
+      "/staff", "/staff/certifications", "/staff/training",
+      "/dodd-changes", "/game-plan", "/provider-type-quiz",
+      "/startup-cost-calculator", "/youth-housing-hub", "/idea-evaluator",
+      "/user-guide"
+    ];
+    
+    const slides: SlideContent[] = guideCategories.flatMap((cat, catIndex) => 
+      cat.items.map((item, itemIndex) => {
+        const globalIndex = guideCategories.slice(0, catIndex).reduce((acc, c) => acc + c.items.length, 0) + itemIndex;
+        const slideNum = globalIndex + 1; // 1-indexed
+        
+        return {
+          title: `${cat.label}: ${item.title}`,
+          description: item.description,
+          steps: item.steps,
+          tips: item.tips,
+          slideType: slideNum >= 2 && slideNum <= 11 ? 'image' as const : slideNum >= 13 && slideNum <= 36 ? 'iframe' as const : 'default' as const,
+          iframeUrl: slideNum >= 13 && slideNum <= 36 && iframeRoutes[slideNum - 13] 
+            ? `${previewBaseUrl}${iframeRoutes[slideNum - 13]}`
+            : undefined
+        };
+      })
     );
     
     await downloadPresentation({
@@ -1102,13 +1125,36 @@ export default function UserGuidePage() {
 
   const handleLaunchSlideshow = async () => {
     setShowPresentationDialog(false);
-    const slides: SlideContent[] = guideCategories.flatMap(cat => 
-      cat.items.map(item => ({
-        title: `${cat.label}: ${item.title}`,
-        description: item.description,
-        steps: item.steps,
-        tips: item.tips
-      }))
+    const previewBaseUrl = "https://dodd-compliance-compass.lovable.app";
+    
+    // Define route mappings for iframe previews (slides 13-36)
+    const iframeRoutes = [
+      "/evv", "/evv/visits", "/evv/clients", "/evv/caregivers",
+      "/billing", "/billing/claims", "/billing/remittances",
+      "/ehr", "/ehr/individuals", "/ehr/care-plans",
+      "/compliance", "/compliance/events", "/compliance/documents",
+      "/staff", "/staff/certifications", "/staff/training",
+      "/dodd-changes", "/game-plan", "/provider-type-quiz",
+      "/startup-cost-calculator", "/youth-housing-hub", "/idea-evaluator",
+      "/user-guide"
+    ];
+    
+    const slides: SlideContent[] = guideCategories.flatMap((cat, catIndex) => 
+      cat.items.map((item, itemIndex) => {
+        const globalIndex = guideCategories.slice(0, catIndex).reduce((acc, c) => acc + c.items.length, 0) + itemIndex;
+        const slideNum = globalIndex + 1; // 1-indexed
+        
+        return {
+          title: `${cat.label}: ${item.title}`,
+          description: item.description,
+          steps: item.steps,
+          tips: item.tips,
+          slideType: slideNum >= 2 && slideNum <= 11 ? 'image' as const : slideNum >= 13 && slideNum <= 36 ? 'iframe' as const : 'default' as const,
+          iframeUrl: slideNum >= 13 && slideNum <= 36 && iframeRoutes[slideNum - 13] 
+            ? `${previewBaseUrl}${iframeRoutes[slideNum - 13]}`
+            : undefined
+        };
+      })
     );
     
     await openPresentation({
