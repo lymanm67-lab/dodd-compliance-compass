@@ -36,12 +36,12 @@ export interface SalesDeckSlide {
 
 export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
   // ============================================
-  // SECTION 1: Introduction (10 min)
+  // SECTION 1: Opening & Pain Points (15 min)
   // ============================================
   {
     id: "hook-pain",
     section: "",
-    sectionTime: "10 min",
+    sectionTime: "15 min",
     title: "Surviving the DODD Review",
     subtitle: "Without Costly Citations or Burnout",
     hideTitle: true,
@@ -51,14 +51,182 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     presenterNotes: [
       "PAUSE for 3-5 seconds after the title — let it sink in",
       "Watch for head nods and knowing looks — these are your engaged prospects",
-      "Follow up: 'What if citations could be prevented, not just responded to?'",
-      "Transition: 'That's exactly why we built Compliance Compass'",
+      "Ask: 'How many of you have lost sleep before a survey?'",
+      "Transition: 'Let's talk about the real challenges you face every day'",
     ],
   },
   {
-    id: "hook-positioning",
-    section: "Opening Hook",
-    sectionTime: "5 min",
+    id: "pain-paperwork-mountain",
+    section: "Agency Pain Points",
+    sectionTime: "15 min",
+    title: "The Paperwork Mountain",
+    subtitle: "Drowning in Documentation",
+    bulletPoints: [
+      "Hours spent hunting for expired certifications",
+      "Multiple spreadsheets tracking different deadlines",
+      "Staff files scattered across drives and filing cabinets",
+      "Panic mode when surveyors ask for documentation",
+    ],
+    keyStats: [
+      { value: "15+", label: "Hours/Month Lost" },
+      { value: "40%", label: "Admin Time" },
+    ],
+    bgGradient: "linear-gradient(135deg, #991b1b 0%, #b91c1c 50%, #dc2626 100%)",
+    presenterNotes: [
+      "ASK: 'How many hours do you spend each week on paperwork?'",
+      "Let them share war stories — this builds rapport",
+      "Validate: 'Every agency we talk to says the same thing'",
+      "Key insight: Most citations are DOCUMENTATION failures, not care failures",
+    ],
+  },
+  {
+    id: "pain-citation-anxiety",
+    section: "Agency Pain Points",
+    sectionTime: "15 min",
+    title: "The Citation Fear",
+    subtitle: "Living in Constant Anxiety",
+    bulletPoints: [
+      "Surprise surveys with no warning",
+      "One missed deadline = major citation",
+      "Staff turnover means institutional knowledge lost",
+      "Regulatory changes you didn't know about",
+    ],
+    keyStats: [
+      { value: "$5K+", label: "Avg Citation Cost" },
+      { value: "72hr", label: "Notice Window" },
+    ],
+    bgGradient: "linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%)",
+    presenterNotes: [
+      "This is EMOTIONAL — give space for frustration",
+      "Ask: 'What keeps you up at night about compliance?'",
+      "Share: 'One provider told us they considered closing after back-to-back citations'",
+      "Validate: 'The fear is real, and it doesn't have to be this way'",
+    ],
+  },
+  {
+    id: "pain-billing-chaos",
+    section: "Agency Pain Points",
+    sectionTime: "15 min",
+    title: "The Revenue Leak",
+    subtitle: "Money Left on the Table",
+    bulletPoints: [
+      "Denied claims piling up with no time to appeal",
+      "6 different MCO portals to check daily",
+      "No visibility into what's owed vs what's been paid",
+      "Cash flow gaps threatening payroll",
+    ],
+    keyStats: [
+      { value: "$18K", label: "Avg Annual Loss" },
+      { value: "23%", label: "Denial Rate" },
+    ],
+    bgGradient: "linear-gradient(135deg, #92400e 0%, #b45309 50%, #d97706 100%)",
+    presenterNotes: [
+      "Money gets attention — pause after the $18K stat",
+      "Ask: 'Do you know your current denial rate?'",
+      "Key point: 'Most agencies don't appeal because it takes too long'",
+      "Insight: 'Every denied claim is YOUR money that someone else is keeping'",
+    ],
+  },
+  {
+    id: "pain-staffing-burnout",
+    section: "Agency Pain Points",
+    sectionTime: "15 min",
+    title: "The Staffing Crisis",
+    subtitle: "Turnover is Killing Your Agency",
+    bulletPoints: [
+      "DSPs leaving for $0.50/hour more at the competition",
+      "No idea what competitors are actually paying",
+      "Training investment walking out the door",
+      "You're doing everything yourself because you can't keep staff",
+    ],
+    keyStats: [
+      { value: "45%", label: "Industry Turnover" },
+      { value: "$4K", label: "Cost per Hire" },
+    ],
+    bgGradient: "linear-gradient(135deg, #6b21a8 0%, #7c3aed 50%, #8b5cf6 100%)",
+    presenterNotes: [
+      "DSP retention is UNIVERSAL — everyone nods here",
+      "Ask: 'What's your current turnover rate?'",
+      "Insight: 'The hidden cost is YOUR burnout from filling gaps'",
+      "Transition: 'What if you could see exactly what others are paying?'",
+    ],
+  },
+  {
+    id: "pain-isolation",
+    section: "Agency Pain Points",
+    sectionTime: "15 min",
+    title: "The Lonely Leader",
+    subtitle: "Running an Agency Alone",
+    bulletPoints: [
+      "No peer network to ask 'How do you handle this?'",
+      "Consultants charge $300/hour for basic questions",
+      "SSAs too busy to provide real guidance",
+      "Making decisions in the dark with no benchmarks",
+    ],
+    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
+    presenterNotes: [
+      "This is PERSONAL — you're speaking to their isolation",
+      "Ask: 'Who do you call when you have a compliance question?'",
+      "Share: 'Most providers tell us they feel completely alone'",
+      "Transition: 'That's exactly why I created Compliance Compass...'",
+    ],
+  },
+
+  // ============================================
+  // SECTION 2: The Creator Story (10 min)
+  // ============================================
+  {
+    id: "creator-dr-lyman",
+    section: "Meet the Creator",
+    sectionTime: "10 min",
+    title: "Dr. Lyman Montgomery",
+    subtitle: "Founder, Compliance Compass",
+    bulletPoints: [
+      "30+ years in developmental disabilities field",
+      "Former agency owner who faced the same challenges",
+      "DODD compliance consultant to 100+ Ohio agencies",
+      "Educator, advocate, and provider ally",
+    ],
+    ctaText: "Coach Lyman — Your Partner in Compliance",
+    bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
+    presenterNotes: [
+      "This is YOUR credibility slide — speak with authority",
+      "Share a specific story: 'I remember when I got MY first citation...'",
+      "Key message: 'I built this because I lived this'",
+      "Mention: '30 years means I've seen every possible survey scenario'",
+      "Transition: 'Let me tell you WHY I created this...'",
+    ],
+  },
+  {
+    id: "creator-why-i-built-this",
+    section: "Meet the Creator",
+    sectionTime: "10 min",
+    title: "Why I Created Compliance Compass",
+    subtitle: "From Frustration to Innovation",
+    bulletPoints: [
+      "Watched good providers close due to preventable citations",
+      "Saw agencies paying $50K+ for consultant knowledge I could systematize",
+      "Believed technology could democratize compliance expertise",
+      "Wanted every Ohio provider to have enterprise-level tools",
+    ],
+    ctaText: "Making Audit-Readiness Accessible to Every Provider",
+    bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
+    presenterNotes: [
+      "This is EMOTIONAL — speak from the heart",
+      "Share: 'I saw an agency close after one citation they could have prevented'",
+      "Key point: 'Big agencies have compliance teams. You deserve that too.'",
+      "Vision: 'What if every provider could be audit-ready all year?'",
+      "Transition: 'Let me show you what that looks like...'",
+    ],
+  },
+
+  // ============================================
+  // SECTION 3: The Solution - COMPASS (10 min)
+  // ============================================
+  {
+    id: "solution-positioning",
+    section: "The Solution",
+    sectionTime: "10 min",
     title: "Audit-Ready All Year",
     subtitle: "Not Just Audit Week",
     bulletPoints: [
@@ -78,9 +246,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
   {
-    id: "hook-demo-snapshot",
-    section: "Opening Hook",
-    sectionTime: "5 min",
+    id: "solution-demo-snapshot",
+    section: "The Solution",
+    sectionTime: "10 min",
     title: "Compliance Snapshot (SCALE)",
     subtitle: "Instant Value in 2 Minutes",
     bulletPoints: [
