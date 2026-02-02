@@ -72,6 +72,7 @@ import OnboardingPage from "./pages/OnboardingPage";
 import ComplianceCalendarPage from "./pages/ComplianceCalendarPage";
 import DemoTrainingPage from "./pages/DemoTrainingPage";
 import { DemoProvider } from "./contexts/DemoContext";
+import { PresentationProvider } from "./contexts/PresentationContext";
 import { DemoUrlHandler } from "./components/DemoUrlHandler";
 import { DemoAutoEnablePrompt } from "./components/DemoAutoEnable";
 import { KeyboardShortcutsDialog } from "./components/DemoKeyboardShortcuts";
@@ -394,12 +395,14 @@ const App = () => (
                   <UpgradePromptProvider>
                     <AgencyAuthProvider>
                       <DemoProvider>
-                        <DemoUrlHandler />
-                        <DemoAutoEnablePrompt />
-                        <KeyboardShortcutsDialog />
-                        <UpdatePrompt />
-                        <AnimatedRoutes />
-                        <CompassAICoach />
+                        <PresentationProvider>
+                          <DemoUrlHandler />
+                          <DemoAutoEnablePrompt />
+                          <KeyboardShortcutsDialog />
+                          <UpdatePrompt />
+                          <AnimatedRoutes />
+                          <CompassAICoach />
+                        </PresentationProvider>
                       </DemoProvider>
                     </AgencyAuthProvider>
                   </UpgradePromptProvider>

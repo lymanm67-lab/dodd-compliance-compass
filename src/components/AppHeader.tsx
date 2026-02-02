@@ -15,11 +15,14 @@ import {
   FlaskConical,
   X,
   PlayCircle,
-  RefreshCw
+  RefreshCw,
+  Eye,
+  Presentation
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-app-logo.png";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
+import { usePresentation } from "@/contexts/PresentationContext";
 import { useSubscription, SubscriptionTier } from "@/hooks/useSubscription";
 import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
 import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
@@ -27,6 +30,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
+import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -68,6 +72,7 @@ export function AppHeader() {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { isDemoMode, toggleDemoMode } = useDemo();
+  const { isPresentationMode, togglePresentationMode } = usePresentation();
   const { tier } = useSubscription();
   const { showUpgradePrompt } = useUpgradePrompt();
   const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
@@ -216,12 +221,30 @@ export function AppHeader() {
                   onClick={toggleDemoMode}
                   className={cn(
                     "flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
-                    isDemoMode ? "bg-emerald-600/20 text-emerald-400" : "hover:bg-accent/50"
+                    isDemoMode ? "bg-accent/30 text-accent" : "hover:bg-accent/50"
                   )}
                 >
                   <FlaskConical className="h-4 w-4" />
                   <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
                 </button>
+
+                {/* Presentation Mode Toggle */}
+                <button
+                  onClick={togglePresentationMode}
+                  className={cn(
+                    "flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
+                    isPresentationMode ? "bg-primary/20 text-primary" : "hover:bg-accent/50"
+                  )}
+                >
+                  <Eye className="h-4 w-4" />
+                  <span>{isPresentationMode ? "Presenting" : "Presentation Mode"}</span>
+                </button>
+
+                {/* Sales Deck Generator */}
+                <div className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors">
+                  <Presentation className="h-4 w-4" />
+                  <SalesDeckGenerator />
+                </div>
 
                 {/* Theme Toggle */}
                 <div className="flex items-center justify-between px-3 py-2">
@@ -351,6 +374,36 @@ export function AppHeader() {
             </TooltipTrigger>
             <TooltipContent>
               <p>Refresh App</p>
+            </TooltipContent>
+          </Tooltip>
+          {/* Presentation Mode Toggle */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className={cn(
+                  "h-8 w-8 sm:h-9 sm:w-9",
+                  isPresentationMode && "bg-primary/20 text-primary"
+                )}
+                onClick={togglePresentationMode}
+              >
+                <Eye className="h-4 w-4 sm:h-5 sm:w-5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>{isPresentationMode ? "Exit Presentation" : "Presentation Mode"}</p>
+            </TooltipContent>
+          </Tooltip>
+          {/* Sales Deck Generator */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div>
+                <SalesDeckGenerator iconOnly />
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Sales Deck</p>
             </TooltipContent>
           </Tooltip>
           {/* Consultation Icon */}
