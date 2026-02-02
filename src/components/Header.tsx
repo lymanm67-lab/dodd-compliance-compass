@@ -22,7 +22,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { useSubscription, SUBSCRIPTION_TIERS, SubscriptionTier } from "@/hooks/useSubscription";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { DemoModeBanner } from "@/components/DemoModeBanner";
+
 import { UpgradeButton } from "@/components/UpgradeHoverCard";
 import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
 import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
@@ -492,7 +492,7 @@ export function Header() {
           </nav>
         </div>
       )}
-      <DemoModeBanner />
+      
     </header>
   );
 }
