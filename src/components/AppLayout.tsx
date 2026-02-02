@@ -4,6 +4,7 @@ import { AppSidebar } from "@/components/AppSidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { DateTimeDisplay } from "@/components/DateTimeDisplay";
 import { PresentationModeBanner } from "@/components/PresentationModeBanner";
+import { DemoModeBanner } from "@/components/DemoModeBanner";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -20,6 +21,9 @@ export function AppLayout({ children }: AppLayoutProps) {
         
         {/* Main content area */}
         <div className="flex-1 flex flex-col min-w-0">
+          {/* Demo Mode Banner - shown when demo mode is active */}
+          <DemoModeBanner />
+          
           {/* Presentation Mode Banner */}
           <PresentationModeBanner />
           
