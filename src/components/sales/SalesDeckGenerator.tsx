@@ -308,13 +308,24 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
               style={{ background: currentSlideData.bgGradient }}
               tabIndex={0}
             >
-              <div className="absolute top-4 left-6 text-sm font-bold text-white/80">
+              {/* Background image */}
+              {currentSlideData.imageUrl && currentSlideData.imagePosition === 'background' && (
+                <img 
+                  src={currentSlideData.imageUrl} 
+                  alt="" 
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              )}
+              
+              <div className="absolute top-4 left-6 text-sm font-bold text-white/80 z-10">
                 FDC Compass
               </div>
-              <div className="absolute top-4 right-6 text-xs px-2 py-1 bg-white/15 rounded-full text-white/90">
-                {currentSlideData.section}
-              </div>
-              <div className="absolute bottom-4 right-6 text-sm text-white/60">
+              {currentSlideData.section && (
+                <div className="absolute top-4 right-6 text-xs px-2 py-1 bg-white/15 rounded-full text-white/90 z-10">
+                  {currentSlideData.section}
+                </div>
+              )}
+              <div className="absolute bottom-4 right-6 text-sm text-white/60 z-10">
                 {currentSlide + 1} / {SALES_DECK_SLIDES.length}
               </div>
 
@@ -378,10 +389,10 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   </div>
                 )}
 
-                {/* Optional slide image */}
-                {currentSlideData.imageUrl && (
+                {/* Optional slide image (non-background) */}
+                {currentSlideData.imageUrl && currentSlideData.imagePosition !== 'background' && (
                   <div className={cn(
-                    "absolute",
+                    "absolute z-10",
                     currentSlideData.imagePosition === 'right' && "right-4 top-1/2 -translate-y-1/2",
                     currentSlideData.imagePosition === 'left' && "left-4 top-1/2 -translate-y-1/2",
                     currentSlideData.imagePosition === 'bottom' && "bottom-16 left-1/2 -translate-x-1/2"
