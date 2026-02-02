@@ -3,73 +3,91 @@
   <!-- Core Features -->
   <url>
     <loc>https://focusdrivencompliance.com/site-prep</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/game-plan</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/training</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/calendar</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/leader-clarity</loc>
-    <lastmod>2025-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://focusdrivencompliance.com/journal</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/certifications</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/teams</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  
+  <!-- Industry Analytics & DSP Survey - Data Moat -->
+  <url>
+    <loc>https://focusdrivencompliance.com/industry-analytics</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- Home Health & Home Care Operations -->
+  <url>
+    <loc>https://focusdrivencompliance.com/provider-types</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://focusdrivencompliance.com/decisions</loc>
-    <lastmod>2025-11-30</lastmod>
+    <loc>https://focusdrivencompliance.com/evv</loc>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://focusdrivencompliance.com/logs</loc>
-    <lastmod>2025-11-30</lastmod>
+    <loc>https://focusdrivencompliance.com/billing</loc>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://focusdrivencompliance.com/hr-hub</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Other Features -->
   <url>
     <loc>https://focusdrivencompliance.com/analytics</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusdrivencompliance.com/report</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
