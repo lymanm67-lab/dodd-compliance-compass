@@ -358,8 +358,7 @@ export default function AgencyStartupPage() {
   const [activeModule, setActiveModule] = useState<string>("foundation");
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [isSpeakingInstructions, setIsSpeakingInstructions] = useState(false);
-  const [demoDataLoaded, setDemoDataLoaded] = useState(true);
-  const { isDemoMode, refreshDemoData } = useDemo();
+  const { isDemoMode, demoDataCleared, refreshDemoData } = useDemo();
   const { settings } = useDemoSettings();
 
   const handleToggleInstructions = () => {
@@ -395,21 +394,9 @@ export default function AgencyStartupPage() {
     enabled: !!user,
   });
 
-  // Use demo data when in demo mode and demo data is loaded
-  const progress = isDemoMode && settings.showAgencyStartup && demoDataLoaded
-    ? demoAgencyStartupProgress 
-    : dbProgress;
-
-  const handleLoadDemoData = () => {
-    setDemoDataLoaded(true);
-    refreshDemoData();
-    toast.success("Demo data loaded!");
-  };
-
-  const handleClearDemoData = () => {
-    setDemoDataLoaded(false);
-    toast.success("Demo data cleared! Your progress tracking is now empty.");
-  };
+  // Use demo data when in demo mode and data not cleared
+  const showDemoData = isDemoMode && settings.showAgencyStartup && !demoDataCleared;
+  const progress = showDemoData ? demoAgencyStartupProgress : dbProgress;
 
   // Save progress mutation
   const saveProgress = useMutation({
@@ -518,12 +505,9 @@ export default function AgencyStartupPage() {
         {/* Demo Data Indicator with Actions */}
         <DemoDataIndicator 
           show={isDemoMode && settings.showAgencyStartup} 
-          label={demoDataLoaded ? "Viewing sample agency startup progress" : "Demo mode active - Load sample data to explore"}
+          label="Viewing sample agency startup progress"
+          clearedLabel="Demo mode active — Load sample data to explore"
           className="mb-0"
-          showActions={true}
-          isLoaded={demoDataLoaded}
-          onLoadDemo={handleLoadDemoData}
-          onClearData={handleClearDemoData}
         />
         
         {/* Header */}

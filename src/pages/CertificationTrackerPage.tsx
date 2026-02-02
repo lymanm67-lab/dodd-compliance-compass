@@ -71,8 +71,9 @@ interface Certification {
 export default function CertificationTrackerPage() {
   const navigate = useNavigate();
   const { user, loading: authLoading, signOut } = useAgencyAuth();
-  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared, enableDemoMode, disableDemoMode } = useDemo();
   const { settings } = useDemoSettings();
+  const showDemoData = isDemoMode && settings.showCertifications && !demoDataCleared;
   
   const [loading, setLoading] = useState(true);
   const [showDemoGlow, setShowDemoGlow] = useState(false);
@@ -108,7 +109,7 @@ export default function CertificationTrackerPage() {
   // Use demo data when in demo mode and showCertifications is enabled
   // Always prefer demo data in demo mode, regardless of real data
   const staff = useMemo(() => {
-    if (isDemoMode && settings.showCertifications) {
+    if (showDemoData) {
       return demoStaffMembers.map(s => ({
         id: s.id,
         user_id: "demo-user",
@@ -123,21 +124,21 @@ export default function CertificationTrackerPage() {
       })) as StaffMember[];
     }
     return realStaff;
-  }, [isDemoMode, settings.showCertifications, realStaff, demoDataKey]);
+  }, [showDemoData, realStaff, demoDataKey]);
 
   const certificationTypes = useMemo(() => {
-    if (isDemoMode && settings.showCertifications) {
+    if (showDemoData) {
       return demoCertificationTypes as CertificationType[];
     }
     return realCertificationTypes;
-  }, [isDemoMode, settings.showCertifications, realCertificationTypes, demoDataKey]);
+  }, [showDemoData, realCertificationTypes, demoDataKey]);
 
   const certifications = useMemo(() => {
-    if (isDemoMode && settings.showCertifications) {
+    if (showDemoData) {
       return demoStaffCertifications as Certification[];
     }
     return realCertifications;
-  }, [isDemoMode, settings.showCertifications, realCertifications, demoDataKey]);
+  }, [showDemoData, realCertifications, demoDataKey]);
 
   useEffect(() => {
     if (!authLoading && !user && !isDemoMode) {
@@ -457,7 +458,8 @@ export default function CertificationTrackerPage() {
           {/* Demo Data Indicator */}
           <DemoDataIndicator 
             show={isDemoMode && settings.showCertifications} 
-            label="Viewing sample staff certifications (7 staff, 24 certifications with expired, expiring, and current statuses)" 
+            label="Viewing sample staff certifications (7 staff, 24 certifications)"
+            clearedLabel="Demo mode active — Load sample certifications to explore"
             className="mb-4"
           />
 

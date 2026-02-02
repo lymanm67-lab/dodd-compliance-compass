@@ -31,7 +31,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoStaffOnboarding, DemoNewHire } from "@/lib/demoDataSeeder";
-import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { DemoDataBadge, DemoDataIndicator } from "@/components/DemoDataBadge";
 import { StaffOnboardingTTSInstructions } from "@/components/StaffOnboardingTTSInstructions";
 import { PageTourHeader } from "@/components/PageTourHeader";
 
@@ -95,7 +95,7 @@ const defaultTasks: Omit<OnboardingTask, "id" | "completed" | "completedDate" | 
 ];
 
 export default function StaffOnboardingPage() {
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared } = useDemo();
   const [savedNewHires, setSavedNewHires] = useLocalStorage<NewHire[]>("onboarding-new-hires", []);
   const [showAddForm, setShowAddForm] = useState(false);
   const [uploadingTaskId, setUploadingTaskId] = useState<string | null>(null);
@@ -108,9 +108,10 @@ export default function StaffOnboardingPage() {
     startDate: ""
   });
 
-  // Use demo data when in demo mode, otherwise use saved data
-  const newHires: NewHire[] = isDemoMode ? (demoStaffOnboarding as NewHire[]) : savedNewHires;
-  const setNewHires = isDemoMode 
+  // Use demo data when in demo mode and not cleared, otherwise use saved data
+  const showDemoData = isDemoMode && !demoDataCleared;
+  const newHires: NewHire[] = showDemoData ? (demoStaffOnboarding as NewHire[]) : savedNewHires;
+  const setNewHires = showDemoData 
     ? () => toast({ title: "Demo Mode", description: "Changes are not saved in demo mode." })
     : setSavedNewHires;
 
@@ -351,8 +352,16 @@ export default function StaffOnboardingPage() {
           </Button>
         </div>
 
+        {/* Demo Data Indicator */}
+        <DemoDataIndicator 
+          show={isDemoMode}
+          label="Viewing sample onboarding checklists"
+          clearedLabel="Demo mode active — Load sample data to explore"
+          className="mb-6"
+        />
+
         {/* Demo Mode Info */}
-        {isDemoMode && (
+        {showDemoData && (
           <Card className="mb-6 border-accent/50 bg-accent/5">
             <CardContent className="py-4">
               <div className="flex items-center gap-3">

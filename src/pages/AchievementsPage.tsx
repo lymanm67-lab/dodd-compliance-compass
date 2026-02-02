@@ -46,7 +46,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 export default function AchievementsPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared } = useDemo();
   const { courses: realCourses, loading, totalPoints: trainingPoints, badges: trainingBadges } = useTrainingCourses();
   const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
   
@@ -54,19 +54,20 @@ export default function AchievementsPage() {
   const { points: userPoints, isLoading: pointsLoading } = useUserPoints();
   const { achievements, isLoading: achievementsLoading } = useUserAchievements();
 
-  // Use demo data when in demo mode
-  const courses = isDemoMode ? demoTrainingAchievements.courses : realCourses;
+  // Use demo data when in demo mode and not cleared
+  const showDemoData = isDemoMode && !demoDataCleared;
+  const courses = showDemoData ? demoTrainingAchievements.courses : realCourses;
   
   // Combine training points with database points
-  const totalPoints = isDemoMode 
+  const totalPoints = showDemoData 
     ? demoTrainingAchievements.totalPoints 
     : trainingPoints + userPoints.total_points;
   
   // Combine training badges with database achievements
-  const badges = isDemoMode ? demoTrainingAchievements.badges : trainingBadges;
+  const badges = showDemoData ? demoTrainingAchievements.badges : trainingBadges;
   
   // Get Started counts as a milestone (demo mode always shows as completed)
-  const getStartedComplete = isDemoMode || isGetStartedCompleted;
+  const getStartedComplete = showDemoData || isGetStartedCompleted;
 
   // Allow demo mode to bypass auth requirement
   if (!user && !isDemoMode) {
@@ -180,7 +181,7 @@ export default function AchievementsPage() {
                 <Trophy className="w-4 h-4" />
                 Your Achievements
               </Badge>
-              {isDemoMode && <DemoDataIndicator />}
+              {isDemoMode && <DemoDataIndicator label="Viewing sample achievements" clearedLabel="Demo mode active" showActions={false} />}
             </div>
             <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-purple-400 via-pink-400 to-amber-400 bg-clip-text text-transparent">
               Training Achievements

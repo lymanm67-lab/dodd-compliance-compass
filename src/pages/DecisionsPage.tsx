@@ -53,12 +53,12 @@ const ratingOptions: { value: RiskRating | CapacityRating; label: string }[] = [
 ];
 
 export default function DecisionsPage() {
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared } = useDemo();
   const { settings } = useDemoSettings();
   const [storedEvaluations, setSavedEvaluations] = useLocalStorage<IdeaEvaluationResult[]>("ideaEvaluations", []);
   
-  // Use demo data when demo mode is active and no stored data
-  const shouldUseDemoData = isDemoMode && storedEvaluations.length === 0;
+  // Use demo data when demo mode is active, not cleared, and no stored data
+  const shouldUseDemoData = isDemoMode && !demoDataCleared && storedEvaluations.length === 0;
   const savedEvaluations = shouldUseDemoData ? demoDecisionEvaluations : storedEvaluations;
   
   const [step, setStep] = useState(1);
@@ -221,8 +221,9 @@ export default function DecisionsPage() {
         <div className="container mx-auto max-w-3xl">
           {/* Demo Data Indicator */}
           <DemoDataIndicator 
-            show={shouldUseDemoData} 
-            label="Viewing sample decision evaluations" 
+            show={isDemoMode} 
+            label="Viewing sample decision evaluations"
+            clearedLabel="Demo mode active — Load sample evaluations to explore"
             className="mb-6"
           />
           

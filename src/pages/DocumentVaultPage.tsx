@@ -77,16 +77,17 @@ const categoryConfig = {
 
 export default function DocumentVaultPage() {
   const [storedDocuments, setStoredDocuments] = useLocalStorage<Document[]>("documentVault", []);
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared } = useDemo();
   const { settings } = useDemoSettings();
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState("all");
   const [showUpload, setShowUpload] = useState(false);
   const [selectedDoc, setSelectedDoc] = useState<Document | null>(null);
   
-  // Use demo data if in demo mode (always show demo data in demo mode)
-  const documents = isDemoMode && settings.showDocuments ? demoDocuments : storedDocuments;
-  const setDocuments = isDemoMode 
+  // Use demo data if in demo mode and not cleared
+  const showDemoData = isDemoMode && settings.showDocuments && !demoDataCleared;
+  const documents = showDemoData ? demoDocuments : storedDocuments;
+  const setDocuments = showDemoData 
     ? () => toast({ title: "Demo Mode", description: "Changes are not saved in demo mode." })
     : setStoredDocuments;
   

@@ -116,8 +116,9 @@ const STORAGE_KEY = "snapshot-progress";
 
 export default function SnapshotPage() {
   const { user } = useAuth();
-  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared, enableDemoMode, disableDemoMode } = useDemo();
   const { settings } = useDemoSettings();
+  const showDemoData = isDemoMode && !demoDataCleared;
   
   const [showDemoGlow, setShowDemoGlow] = useState(false);
   const [savedResults, setSavedResults] = useState<SavedResult[]>([]);
@@ -790,7 +791,8 @@ export default function SnapshotPage() {
             {/* Demo Indicator */}
             <DemoDataIndicator 
               show={true} 
-              label="Viewing sample snapshot results" 
+              label="Viewing sample snapshot results"
+              clearedLabel="Demo mode active — Load sample results to explore"
               className="mb-6"
             />
 

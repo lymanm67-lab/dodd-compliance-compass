@@ -69,7 +69,7 @@ const EVENT_TYPES = [
 
 export default function ComplianceCalendarPage() {
   const { user } = useAuth();
-  const { isDemoMode, demoData, enableDemoMode, disableDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared, demoData, enableDemoMode, disableDemoMode } = useDemo();
   const { settings } = useDemoSettings();
   const { scenario, calendarEvents: scenarioEvents, getScenarioName } = useDemoScenarioState();
   const {
@@ -114,9 +114,9 @@ export default function ComplianceCalendarPage() {
     }
   };
 
-  // Use demo data when demo mode is enabled (regardless of auth status)
+  // Use demo data when demo mode is enabled and not cleared
   const isAuthenticated = !!user;
-  const showDemoEvents = isDemoMode && settings.showCalendarEvents;
+  const showDemoEvents = isDemoMode && settings.showCalendarEvents && !demoDataCleared;
   
   // Merge default demo events with scenario-specific events
   const allDemoEvents = showDemoEvents 
@@ -266,11 +266,12 @@ export default function ComplianceCalendarPage() {
         
         {/* Demo Data Indicator */}
         <DemoDataIndicator 
-          show={showDemoEvents && upcomingEvents.length === 0} 
+          show={isDemoMode && settings.showCalendarEvents} 
           label={scenario 
             ? `Viewing ${getScenarioName()} scenario calendar events (${allDemoEvents.length} events)` 
-            : `Viewing sample calendar events and deadlines (${allDemoEvents.length} events)`
-          } 
+            : `Viewing sample calendar events (${allDemoEvents.length} events)`
+          }
+          clearedLabel="Demo mode active — Load sample calendar events"
           className="mb-0"
         />
         
