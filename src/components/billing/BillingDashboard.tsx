@@ -1,9 +1,13 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { DollarSign, FileText, CheckCircle2, AlertTriangle, TrendingUp, Clock } from "lucide-react";
+import { DollarSign, CheckCircle2, AlertTriangle, TrendingUp, Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { ServiceCodeReference } from "./ServiceCodeReference";
+import { MCOProcessingTips } from "./MCOProcessingTips";
+import { RealTimeClaimFeed } from "./RealTimeClaimFeed";
+import { AIDenialCoachWidget } from "./AIDenialCoachWidget";
 
 interface BillingStats {
   totalClaims: number;
@@ -131,6 +135,14 @@ export function BillingDashboard() {
             <p className="text-xs text-muted-foreground">Of billed amount</p>
           </CardContent>
         </Card>
+      </div>
+
+      {/* Quick Tools Grid */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <AIDenialCoachWidget />
+        <ServiceCodeReference />
+        <MCOProcessingTips />
+        <RealTimeClaimFeed />
       </div>
 
       {/* Denials Alert */}
