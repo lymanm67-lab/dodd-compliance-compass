@@ -1,19 +1,41 @@
 import { ReactNode } from "react";
 import { AppHeader } from "@/components/AppHeader";
 import { AppSidebar } from "@/components/AppSidebar";
-import { SidebarProvider } from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { DateTimeDisplay } from "@/components/DateTimeDisplay";
 import { PresentationModeBanner } from "@/components/PresentationModeBanner";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
+import { cn } from "@/lib/utils";
 
 interface AppLayoutProps {
   children: ReactNode;
+}
+
+function SidebarToggleButton() {
+  const { state } = useSidebar();
+  const isCollapsed = state === "collapsed";
+
+  return (
+    <div
+      className={cn(
+        "fixed left-0 top-1/2 -translate-y-1/2 z-50 transition-opacity duration-200 hidden md:block",
+        isCollapsed ? "opacity-100" : "opacity-0 pointer-events-none"
+      )}
+    >
+      <SidebarTrigger 
+        className="h-10 w-6 rounded-l-none rounded-r-md bg-sidebar border border-l-0 border-sidebar-border hover:bg-sidebar-accent shadow-md"
+      />
+    </div>
+  );
 }
 
 export function AppLayout({ children }: AppLayoutProps) {
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-background">
+        {/* Floating sidebar toggle when collapsed */}
+        <SidebarToggleButton />
+        
         {/* Sidebar - hidden on mobile, visible on tablet+ */}
         <div className="hidden md:block">
           <AppSidebar />
