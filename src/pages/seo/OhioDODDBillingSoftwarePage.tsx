@@ -3,6 +3,20 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2, DollarSign, Zap, Shield, Clock, ArrowRight, FileText, Building2, TrendingUp, AlertTriangle, Users, BarChart3, Target, BookOpen, Calculator, Settings, RefreshCw } from "lucide-react";
 import { Link } from "react-router-dom";
+import { QuickJumpTOC } from "@/components/seo/QuickJumpTOC";
+
+const billingTOCSections = [
+  { id: "comparison", label: "Why Compliance Compass" },
+  { id: "workflow", label: "Billing Workflow" },
+  { id: "features", label: "Billing Features" },
+  { id: "service-codes", label: "Service Codes" },
+  { id: "modifier-guide", label: "Modifier Guide" },
+  { id: "denial-prevention", label: "Denial Prevention" },
+  { id: "clean-claim", label: "Clean Claim Checklist" },
+  { id: "mcos", label: "Supported MCOs" },
+  { id: "related-resources", label: "Related Resources" },
+  { id: "faqs", label: "FAQs" },
+];
 
 const billingFAQs = [
   {
@@ -191,8 +205,15 @@ export default function OhioDODDBillingSoftwarePage() {
         </div>
       </section>
 
+      {/* Quick Jump TOC */}
+      <div className="container mx-auto px-4 py-6">
+        <div className="max-w-xs">
+          <QuickJumpTOC sections={billingTOCSections} title="Quick Jump" />
+        </div>
+      </div>
+
       {/* Why Different Section */}
-      <section className="py-16">
+      <section id="comparison" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Why Compliance Compass vs. Billing-Only Software?
@@ -248,7 +269,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Billing Workflow - Expanded */}
-      <section className="py-16 bg-muted/30">
+      <section id="workflow" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             End-to-End Billing Workflow
@@ -280,7 +301,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Feature Grid */}
-      <section className="py-16">
+      <section id="features" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Complete Ohio DODD Billing Features
@@ -312,7 +333,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Service Code Reference - Expanded */}
-      <section className="py-16 bg-muted/30">
+      <section id="service-codes" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Ohio DD Service Code Reference
@@ -351,7 +372,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Modifier Guide - NEW SECTION */}
-      <section className="py-16">
+      <section id="modifier-guide" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Ohio DD Billing Modifier Guide
@@ -385,7 +406,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Denial Prevention - Expanded */}
-      <section className="py-16 bg-muted/30">
+      <section id="denial-prevention" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Top Claim Denial Reasons & Prevention Strategies
@@ -424,7 +445,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Clean Claim Checklist - NEW SECTION */}
-      <section className="py-16">
+      <section id="clean-claim" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Clean Claim Submission Checklist
@@ -456,7 +477,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* MCO Support - Expanded */}
-      <section className="py-16 bg-muted/30">
+      <section id="mcos" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             All Ohio MCOs Supported
@@ -522,7 +543,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Related Resources - Internal Links */}
-      <section className="py-16 bg-muted/30">
+      <section id="related-resources" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Related DODD Provider Resources
@@ -572,7 +593,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16">
+      <section id="faqs" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Frequently Asked Questions
