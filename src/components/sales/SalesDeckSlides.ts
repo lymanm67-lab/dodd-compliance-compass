@@ -3,6 +3,11 @@
  * Based on 40-minute presentation structure
  */
 
+// Import slide images
+import billingPreview from "@/assets/slides/billing-preview.jpg";
+import teamCollab from "@/assets/slides/team-collab.jpg";
+import workspaceSetup from "@/assets/slides/workspace-setup.jpg";
+
 export interface SalesDeckSlide {
   id: string;
   section: string;
@@ -14,6 +19,12 @@ export interface SalesDeckSlide {
   ctaText?: string;
   bgGradient: string;
   icon?: string;
+  /** Optional image URL for the slide */
+  imageUrl?: string;
+  /** Image position: 'right', 'left', 'background', 'bottom' */
+  imagePosition?: 'right' | 'left' | 'background' | 'bottom';
+  /** Show QR code linking to the app */
+  showQRCode?: boolean;
   /** Presenter-only notes and talking points (hidden from audience) */
   presenterNotes: string[];
 }
@@ -53,6 +64,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Your Compliance Operating System for Ohio DODD",
     ],
     ctaText: "COMPASS: Compliance Oversight, Monitoring, Procedures, Accountability, Staff Success",
+    imageUrl: teamCollab,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "Emphasize the SHIFT in mindset: proactive vs reactive",
@@ -201,6 +214,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "6", label: "Ohio MCOs" },
       { value: "837P", label: "ANSI Ready" },
     ],
+    imageUrl: billingPreview,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
       "THIS SECTION SELLS ITSELF — let the dashboard do the work",
@@ -348,6 +363,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "6", label: "Guided Steps" },
       { value: "90+", label: "Checklist Items" },
     ],
+    imageUrl: workspaceSetup,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
     presenterNotes: [
       "SKIP THIS SECTION if audience is all established providers",
@@ -444,14 +461,15 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "✓ Dedicated onboarding support",
       "✓ Cancel anytime — no contracts",
     ],
-    ctaText: "dodd-compliance-compass.lovable.app",
+    ctaText: "Scan to Get Started",
+    showQRCode: true,
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
-      "END STRONG — repeat the URL twice",
-      "If in-person: Have QR code ready on your phone",
+      "END STRONG — show the QR code prominently",
+      "Say: 'Scan this QR code to start your free trial right now'",
+      "Repeat the URL: dodd-compliance-compass.lovable.app",
       "Say: 'I'll stick around for Q&A — who has the first question?'",
       "SILENCE IS OK — wait for questions, don't rush to fill",
-      "Backup: 'What's one thing you'd want to explore further?'",
       "Thank them for their time and attention",
     ],
   },
