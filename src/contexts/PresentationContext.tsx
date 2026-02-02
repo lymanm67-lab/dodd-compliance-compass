@@ -1,5 +1,18 @@
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react";
 
+// Pre-defined pages to show during presentations (curated demo flow)
+export const PRESENTATION_PAGES = [
+  "/command-center",        // Dashboard overview
+  "/snapshot",              // Compliance Snapshot
+  "/start-agency",          // Agency startup journey
+  "/game-plan",             // Strategic planning
+  "/evv",                   // EVV System demo
+  "/billing",               // Billing demo
+  "/hr-hub",                // HR features
+  "/industry-analytics",    // Analytics showcase
+  "/achievements",          // Gamification
+];
+
 interface PresentationContextType {
   isPresentationMode: boolean;
   togglePresentationMode: () => void;
@@ -8,6 +21,8 @@ interface PresentationContextType {
   maskSensitiveData: (text: string, type?: 'name' | 'email' | 'phone' | 'id') => string;
   getMaskedName: (originalName: string) => string;
   getMaskedEmail: (originalEmail: string) => string;
+  isPageVisibleInPresentation: (path: string) => boolean;
+  presentationPages: string[];
 }
 
 const PresentationContext = createContext<PresentationContextType | undefined>(undefined);
@@ -120,6 +135,14 @@ export function PresentationProvider({ children }: { children: ReactNode }) {
     }
   }, [isPresentationMode, getMaskedName, getMaskedEmail]);
 
+  // Check if a page should be visible in presentation mode
+  const isPageVisibleInPresentation = useCallback((path: string): boolean => {
+    if (!isPresentationMode) return true;
+    // Handle hash routes (e.g., /provider-types#home-health)
+    const basePath = path.split('#')[0];
+    return PRESENTATION_PAGES.includes(basePath);
+  }, [isPresentationMode]);
+
   return (
     <PresentationContext.Provider
       value={{
@@ -130,6 +153,8 @@ export function PresentationProvider({ children }: { children: ReactNode }) {
         maskSensitiveData,
         getMaskedName,
         getMaskedEmail,
+        isPageVisibleInPresentation,
+        presentationPages: PRESENTATION_PAGES,
       }}
     >
       {children}
