@@ -4,15 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { 
   Shield, 
-  Star, 
   CalendarCheck,
   ArrowRight,
-  Play,
   CheckCircle2,
   FileCheck,
   Users,
-  ClipboardCheck,
-  AlertTriangle
+  ClipboardCheck
 } from "lucide-react";
 
 const containerVariants = {
@@ -63,7 +60,7 @@ export function AuditReadyHero() {
               className="inline-flex items-center gap-2 bg-traffic-green/10 border border-traffic-green/30 text-traffic-green px-4 py-2 text-sm mb-6"
             >
               <Shield className="w-4 h-4" />
-              <span className="font-medium">Audit-Ready Operating System for Ohio DODD Providers</span>
+              <span className="font-medium">Purpose-Built for Ohio DODD Providers</span>
             </Badge>
           </motion.div>
           
@@ -119,31 +116,31 @@ export function AuditReadyHero() {
             variants={itemVariants}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10"
           >
-            <Link to="/consultation">
-              <Button size="lg" className="h-14 px-8 text-lg gap-2 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg">
-                <CalendarCheck className="h-5 w-5" />
-                Book a Demo
+            <Link to="/snapshot">
+              <Button size="lg" className="h-14 px-8 text-lg gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg">
+                <ClipboardCheck className="h-5 w-5" />
+                Take the Compliance Snapshot
                 <ArrowRight className="h-5 w-5" />
               </Button>
             </Link>
-            <Link to="/mock-audit">
-              <Button size="lg" variant="outline" className="h-14 px-8 text-lg gap-2">
-                <Play className="h-5 w-5" />
-                See What Audit-Ready Looks Like
+            <Link to="/consultation">
+              <Button size="lg" variant="outline" className="h-14 px-8 text-lg gap-2 border-accent text-accent hover:bg-accent/10">
+                <CalendarCheck className="h-5 w-5" />
+                Book a Demo
               </Button>
             </Link>
           </motion.div>
 
-          {/* Quick Stats */}
+          {/* Quick Stats - Defensible Claims */}
           <motion.div 
             variants={itemVariants}
             className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto"
           >
             {[
-              { icon: Shield, value: "500+", label: "Agencies Trust Us" },
-              { icon: FileCheck, value: "98%", label: "Audit Success Rate" },
-              { icon: Users, value: "10k+", label: "Staff Tracked" },
-              { icon: ClipboardCheck, value: "24/7", label: "Compliance Monitoring" }
+              { icon: Shield, value: "500+", label: "Ohio Providers" },
+              { icon: FileCheck, value: "Minutes", label: "To Audit Packet" },
+              { icon: Users, value: "Role-Based", label: "Training Matrix" },
+              { icon: ClipboardCheck, value: "Daily", label: "Compliance Monitoring" }
             ].map((stat, idx) => (
               <div key={idx} className="bg-card/50 border border-border/50 rounded-lg p-4 text-center">
                 <stat.icon className="h-6 w-6 mx-auto mb-2 text-primary" />
