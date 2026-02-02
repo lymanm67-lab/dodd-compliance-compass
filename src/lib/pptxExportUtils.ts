@@ -545,6 +545,193 @@ export async function downloadPresentation(options: PresentationOptions): Promis
 }
 
 /**
+ * Download presentation as PowerPoint file
+ */
+export async function downloadPowerPoint(options: PresentationOptions): Promise<void> {
+  try {
+    const pptxgenjs = await import('pptxgenjs');
+    const pptx = new pptxgenjs.default();
+    
+    pptx.title = options.title;
+    pptx.author = PDF_BRANDING.companyName;
+    pptx.subject = options.subtitle || 'Presentation';
+    
+    // Cover slide
+    const coverSlide = pptx.addSlide();
+    coverSlide.addText(options.title, {
+      x: 0.5,
+      y: 2,
+      w: 9,
+      h: 1.5,
+      fontSize: 44,
+      bold: true,
+      color: 'FFFFFF',
+      align: 'center',
+    });
+    coverSlide.addText(options.subtitle || '', {
+      x: 0.5,
+      y: 3.5,
+      w: 9,
+      h: 0.8,
+      fontSize: 24,
+      color: 'FFFFFF',
+      align: 'center',
+    });
+    coverSlide.addText(`${PDF_BRANDING.companyName}\n${new Date().toLocaleDateString()}`, {
+      x: 0.5,
+      y: 4.5,
+      w: 9,
+      h: 0.8,
+      fontSize: 14,
+      color: 'FFFFFF',
+      align: 'center',
+    });
+    coverSlide.background = { color: '1a365d' };
+    
+    // Content slides
+    for (const slide of options.slides) {
+      const contentSlide = pptx.addSlide();
+      
+      // Title
+      contentSlide.addText(slide.title, {
+        x: 0.5,
+        y: 0.3,
+        w: 9,
+        h: 0.8,
+        fontSize: 28,
+        bold: true,
+        color: '1a365d',
+      });
+      
+      // Description
+      contentSlide.addText(slide.description, {
+        x: 0.5,
+        y: 1.2,
+        w: 9,
+        h: 0.8,
+        fontSize: 14,
+        color: '666666',
+      });
+      
+      // Steps/bullet points
+      if (slide.steps && slide.steps.length > 0) {
+        contentSlide.addText('Key Points:', {
+          x: 0.5,
+          y: 2.2,
+          w: 4,
+          h: 0.4,
+          fontSize: 14,
+          bold: true,
+          color: '1a365d',
+        });
+        
+        slide.steps.slice(0, 5).forEach((step, idx) => {
+          contentSlide.addText(`${idx + 1}. ${step}`, {
+            x: 0.5,
+            y: 2.7 + (idx * 0.4),
+            w: 4.5,
+            h: 0.4,
+            fontSize: 12,
+            color: '333333',
+          });
+        });
+      }
+      
+      // Tips
+      if (slide.tips && slide.tips.length > 0) {
+        contentSlide.addText('Pro Tips:', {
+          x: 5.2,
+          y: 2.2,
+          w: 4,
+          h: 0.4,
+          fontSize: 14,
+          bold: true,
+          color: 'B45309',
+        });
+        
+        slide.tips.slice(0, 3).forEach((tip, idx) => {
+          contentSlide.addText(`✓ ${tip}`, {
+            x: 5.2,
+            y: 2.7 + (idx * 0.5),
+            w: 4.3,
+            h: 0.5,
+            fontSize: 11,
+            color: '78350F',
+          });
+        });
+      }
+    }
+    
+    // End slide
+    const endSlide = pptx.addSlide();
+    endSlide.addText('Ready to Get Started?', {
+      x: 0.5,
+      y: 2,
+      w: 9,
+      h: 1,
+      fontSize: 36,
+      bold: true,
+      color: 'FFFFFF',
+      align: 'center',
+    });
+    endSlide.addText(PDF_BRANDING.website, {
+      x: 0.5,
+      y: 3.2,
+      w: 9,
+      h: 0.6,
+      fontSize: 18,
+      color: 'FFFFFF',
+      align: 'center',
+    });
+    endSlide.background = { color: '1a365d' };
+    
+    await pptx.writeFile({ fileName: `${options.title.replace(/\s+/g, '-').toLowerCase()}.pptx` });
+  } catch (error) {
+    console.error("PowerPoint generation failed:", error);
+    if (options.onError) {
+      options.onError("Failed to generate PowerPoint. Please try again.");
+    }
+  }
+}
+
+/**
+ * Download presentation as PDF (opens print dialog)
+ */
+export async function downloadPDF(options: PresentationOptions): Promise<void> {
+  try {
+    const html = await generatePresentationHTML(options);
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    
+    const printWindow = window.open(url, "_blank");
+    
+    if (!printWindow) {
+      if (options.onError) {
+        options.onError("Please allow popups to download PDF. Alternatively, use the Print View option.");
+      }
+      URL.revokeObjectURL(url);
+      return;
+    }
+    
+    printWindow.onload = () => {
+      setTimeout(() => {
+        printWindow.print();
+      }, 500);
+    };
+    
+    // Clean up after delay
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 60000);
+  } catch (error) {
+    console.error("PDF generation failed:", error);
+    if (options.onError) {
+      options.onError("Failed to generate PDF. Please try again.");
+    }
+  }
+}
+
+/**
  * Open presentation in new window (for viewing/printing)
  */
 export async function openPresentation(options: PresentationOptions): Promise<void> {
