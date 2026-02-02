@@ -10,6 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { navCategories, getTierLabel, type FeatureTier } from "@/config/navigation";
@@ -37,13 +39,15 @@ import {
   Sparkles,
   Presentation,
   ChevronRight,
+  ChevronDown,
   Check,
   Square,
   Pause,
   CheckCircle2,
   Monitor,
   Eye,
-  Layers
+  Layers,
+  Settings
 } from "lucide-react";
 import { toast } from "sonner";
 import { DemoQuickTour } from "@/components/DemoQuickTour";
@@ -721,6 +725,7 @@ export default function UserGuidePage() {
   const [completedItems, setCompletedItems] = useState<string[]>([]);
   const [showQuickTour, setShowQuickTour] = useState(false);
   const [showPresentationDialog, setShowPresentationDialog] = useState(false);
+  const [sampleDataExpanded, setSampleDataExpanded] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [currentSpeakingId, setCurrentSpeakingId] = useState<string | null>(null);
   const { isDemoMode, enableDemoMode } = useDemo();
@@ -1143,61 +1148,74 @@ export default function UserGuidePage() {
         <DemoQuickTour onClose={() => setShowQuickTour(false)} />
       )}
 
-      {/* Presentation Mode Dialog */}
-      <Dialog open={showPresentationDialog} onOpenChange={setShowPresentationDialog}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Monitor className="h-5 w-5 text-primary" />
-              Presentation Mode
-            </DialogTitle>
-            <DialogDescription>
+      {/* Presentation Mode Panel */}
+      <Sheet open={showPresentationDialog} onOpenChange={setShowPresentationDialog}>
+        <SheetContent side="right" className="w-[340px] sm:w-[400px]">
+          <SheetHeader className="space-y-1">
+            <div className="flex items-center justify-between">
+              <SheetTitle className="flex items-center gap-2">
+                <Monitor className="h-5 w-5 text-primary" />
+                Presentation Mode
+              </SheetTitle>
+              <Button variant="ghost" size="icon" className="h-8 w-8">
+                <Settings className="h-4 w-4" />
+              </Button>
+            </div>
+            <SheetDescription>
               Showing curated sample data for live demos. Personal information is hidden.
-            </DialogDescription>
-          </DialogHeader>
+            </SheetDescription>
+          </SheetHeader>
           
-          <div className="space-y-4 py-4">
-            {/* Status Indicators */}
-            <div className="bg-muted/50 rounded-lg p-4 space-y-3">
-              <p className="text-sm font-medium text-muted-foreground">Sample data is being displayed</p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="h-4 w-4 text-accent" />
+          <div className="space-y-4 py-6">
+            {/* Collapsible Status Section */}
+            <Collapsible open={sampleDataExpanded} onOpenChange={setSampleDataExpanded}>
+              <CollapsibleTrigger className="flex items-center justify-between w-full text-left">
+                <span className="text-sm font-medium text-primary">
+                  ◈ Sample data is being displayed
+                </span>
+                <ChevronDown className={cn(
+                  "h-4 w-4 transition-transform",
+                  sampleDataExpanded ? "" : "-rotate-90"
+                )} />
+              </CollapsibleTrigger>
+              <CollapsibleContent className="pt-3 space-y-2">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Check className="h-4 w-4 text-accent" />
                   <span>User names anonymized</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="h-4 w-4 text-accent" />
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Check className="h-4 w-4 text-accent" />
                   <span>Email addresses hidden</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="h-4 w-4 text-accent" />
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Check className="h-4 w-4 text-accent" />
                   <span>Curated testimonials shown</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="h-4 w-4 text-accent" />
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Check className="h-4 w-4 text-accent" />
                   <span>Polished statistics displayed</span>
                 </div>
-              </div>
-            </div>
+              </CollapsibleContent>
+            </Collapsible>
 
             {/* Action Buttons */}
-            <div className="flex flex-col gap-2">
-              <Button onClick={handleLaunchSlideshow} className="w-full gap-2">
+            <div className="flex flex-col gap-2 pt-4">
+              <Button onClick={handleLaunchSlideshow} className="w-full justify-start gap-2">
                 <Play className="h-4 w-4" />
                 Launch Sales Slideshow
               </Button>
-              <Button onClick={handleDownloadPresentation} variant="outline" className="w-full gap-2">
-                <Download className="h-4 w-4" />
+              <Button onClick={handleDownloadPresentation} variant="outline" className="w-full justify-start gap-2">
+                <Sparkles className="h-4 w-4" />
                 Generate Sales Deck PDF
               </Button>
-              <Button onClick={handleShowPitchSequence} variant="outline" className="w-full gap-2">
-                <Layers className="h-4 w-4" />
+              <Button onClick={handleShowPitchSequence} variant="outline" className="w-full justify-start gap-2">
+                <Play className="h-4 w-4" />
                 Show Pitch Sequence
               </Button>
             </div>
           </div>
-        </DialogContent>
-      </Dialog>
+        </SheetContent>
+      </Sheet>
 
       <div className="flex h-[calc(100vh-4rem)]">
         {/* Sidebar Navigation */}
