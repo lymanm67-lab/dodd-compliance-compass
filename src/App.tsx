@@ -1,4 +1,4 @@
-// App router v1.1.21 - Succession TTS and valuation factors dropdown
+// App router v1.1.22 - Cache bust for stale page fix
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
