@@ -35,7 +35,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
   // ============================================
   {
     id: "hook-pain",
-    section: "Opening Hook",
+    section: "Introduction",
     sectionTime: "5 min",
     title: "Surviving the DODD Review",
     subtitle: "Without Costly Citations or Burnout",
