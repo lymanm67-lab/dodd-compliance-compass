@@ -3,6 +3,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { AppSidebar } from "@/components/AppSidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { DateTimeDisplay } from "@/components/DateTimeDisplay";
+import { PresentationModeBanner } from "@/components/PresentationModeBanner";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -19,6 +20,9 @@ export function AppLayout({ children }: AppLayoutProps) {
         
         {/* Main content area */}
         <div className="flex-1 flex flex-col min-w-0">
+          {/* Presentation Mode Banner */}
+          <PresentationModeBanner />
+          
           {/* Mobile header only */}
           <div className="md:hidden">
             <AppHeader />
