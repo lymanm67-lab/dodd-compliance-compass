@@ -71,11 +71,13 @@ interface DemoData {
 interface DemoContextType {
   isDemoMode: boolean;
   demoLoading: boolean;
+  demoDataCleared: boolean;
   toggleDemoMode: () => void;
   enableDemoMode: () => void;
   disableDemoMode: () => void;
   demoData: DemoData;
   refreshDemoData: () => void;
+  clearDemoDataState: () => void;
 }
 
 // Demo POC templates for POC Helper page
@@ -1038,6 +1040,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     return localStorage.getItem("demo-mode") === "true";
   });
   const [demoLoading, setDemoLoading] = useState(false);
+  const [demoDataCleared, setDemoDataCleared] = useState(false);
 
   // Persist demo mode state
   useEffect(() => {
@@ -1113,10 +1116,15 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     // Force re-render by toggling state
     clearDemoData();
     seedDemoData();
+    setDemoDataCleared(false);
+  };
+
+  const clearDemoDataState = () => {
+    setDemoDataCleared(true);
   };
 
   return (
-    <DemoContext.Provider value={{ isDemoMode, demoLoading, toggleDemoMode, enableDemoMode, disableDemoMode, demoData, refreshDemoData }}>
+    <DemoContext.Provider value={{ isDemoMode, demoLoading, demoDataCleared, toggleDemoMode, enableDemoMode, disableDemoMode, demoData, refreshDemoData, clearDemoDataState }}>
       {demoLoading && <DemoLoadingSkeleton />}
       {children}
     </DemoContext.Provider>
