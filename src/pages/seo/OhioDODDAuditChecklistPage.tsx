@@ -3,6 +3,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2, FileCheck, Shield, Clock, ArrowRight, AlertTriangle, BookOpen, Calendar, FileText, Zap, Scale, Eye, Users, Clipboard } from "lucide-react";
 import { Link } from "react-router-dom";
+import { QuickJumpTOC } from "@/components/seo/QuickJumpTOC";
+
+const auditTOCSections = [
+  { id: "checklist-categories", label: "Audit Categories" },
+  { id: "oac-reference", label: "OAC Rules Guide" },
+  { id: "auditor-focus", label: "What Auditors Look For" },
+  { id: "audit-timeline", label: "Preparation Timeline" },
+  { id: "common-citations", label: "Common Citations" },
+  { id: "survival-guide", label: "Day-of Survival Guide" },
+  { id: "related-resources", label: "Related Resources" },
+  { id: "faqs", label: "FAQs" },
+];
 
 const auditFAQs = [
   {
@@ -247,8 +259,15 @@ export default function OhioDODDAuditChecklistPage() {
         </div>
       </section>
 
+      {/* Quick Jump TOC */}
+      <div className="container mx-auto px-4 py-6">
+        <div className="max-w-xs">
+          <QuickJumpTOC sections={auditTOCSections} title="Quick Jump" />
+        </div>
+      </div>
+
       {/* Checklist Categories */}
-      <section className="py-16">
+      <section id="checklist-categories" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Essential DODD Audit Categories
@@ -300,7 +319,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* OAC Reference Guide */}
-      <section className="py-16 bg-muted/30">
+      <section id="oac-reference" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Key OAC Rules for DODD Audits
@@ -342,7 +361,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* What Auditors Look For */}
-      <section className="py-16">
+      <section id="auditor-focus" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             What Auditors Look For (And What Triggers Citations)
@@ -378,7 +397,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* Audit Timeline */}
-      <section className="py-16 bg-muted/30">
+      <section id="audit-timeline" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             DODD Audit Preparation Timeline
@@ -412,7 +431,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* Common Citations - Expanded */}
-      <section className="py-16">
+      <section id="common-citations" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Top DODD Audit Citations & How to Prevent Them
@@ -451,7 +470,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* Day-of-Audit Tips */}
-      <section className="py-16 bg-muted/30">
+      <section id="survival-guide" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Day-of-Audit Survival Guide
@@ -556,7 +575,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* Related Resources - Internal Links */}
-      <section className="py-16 bg-muted/30">
+      <section id="related-resources" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Related DODD Compliance Resources
@@ -606,7 +625,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16">
+      <section id="faqs" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Frequently Asked Questions About DODD Audits
