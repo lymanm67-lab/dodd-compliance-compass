@@ -427,8 +427,8 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
 
               <div className={cn(
                 "p-6 md:p-10 h-full flex flex-col justify-center",
-                currentSlideData.imageUrl && currentSlideData.imagePosition === 'left' && "ml-[140px] md:ml-[220px] lg:ml-[320px]",
-                currentSlideData.imageUrl && currentSlideData.imagePosition === 'right' && "mr-[140px] md:mr-[220px] lg:mr-[320px]"
+                currentSlideData.imageUrl && currentSlideData.imagePosition === 'left' && "pl-[150px] md:pl-[240px] lg:pl-[340px]",
+                currentSlideData.imageUrl && currentSlideData.imagePosition === 'right' && "pr-[150px] md:pr-[240px] lg:pr-[340px] max-w-[calc(100%-120px)] md:max-w-[calc(100%-200px)] lg:max-w-[calc(100%-280px)]"
               )}>
                 <h1 className="text-xl md:text-3xl lg:text-4xl font-bold text-white mb-2 leading-tight">
                   {currentSlideData.title}
