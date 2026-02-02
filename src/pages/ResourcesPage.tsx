@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import DOMPurify from "dompurify";
 import { Button } from "@/components/ui/button";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ServiceSchema } from "@/components/seo/StructuredData";
@@ -954,8 +955,10 @@ export default function ResourcesPage() {
                             <div 
                               className="whitespace-pre-wrap text-sm max-h-96 overflow-y-auto"
                               dangerouslySetInnerHTML={{ 
-                                __html: content.content.substring(0, 2000) + 
-                                  (content.content.length > 2000 ? '...' : '') 
+                                __html: DOMPurify.sanitize(
+                                  content.content.substring(0, 2000) + 
+                                  (content.content.length > 2000 ? '...' : '')
+                                )
                               }}
                             />
                           </div>
