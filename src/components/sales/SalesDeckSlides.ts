@@ -12,7 +12,7 @@ import paperworkMountain from "@/assets/slides/paperwork-mountain.jpg";
 import citationAnxiety from "@/assets/slides/citation-anxiety.jpg";
 import revenueLeak from "@/assets/slides/revenue-leak.jpg";
 import staffingBurnout from "@/assets/slides/staffing-burnout-new.jpg";
-import lonelyLeader from "@/assets/slides/lonely-leader.jpg";
+import lonelyLeader from "@/assets/slides/lonely-leader-new.jpg";
 import drLymanPortrait from "@/assets/slides/dr-lyman-portrait.jpg";
 import complianceDashboard from "@/assets/slides/compliance-dashboard.jpg";
 import teamSuccess from "@/assets/slides/team-success.jpg";
@@ -182,7 +182,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Making decisions in the dark with no benchmarks",
     ],
     imageUrl: lonelyLeader,
-    imagePosition: "background",
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "This is PERSONAL — you're speaking to their isolation",
