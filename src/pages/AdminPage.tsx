@@ -20,6 +20,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ConsultingClientAdmin } from "@/components/ConsultingClientAdmin";
+import { SEOReviewAlert, SEOMaintenanceCard } from "@/components/admin/SEOReviewAlert";
 import { DODDChangesAdmin } from "@/components/admin/DODDChangesAdmin";
 import { TrainingVideosAdmin } from "@/components/admin/TrainingVideosAdmin";
 import { supabase } from "@/integrations/supabase/client";
@@ -292,6 +293,9 @@ export default function AdminPage() {
               </Button>
             </div>
           </div>
+
+          {/* SEO Review Alert */}
+          <SEOReviewAlert />
 
           {/* Stats Cards */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
