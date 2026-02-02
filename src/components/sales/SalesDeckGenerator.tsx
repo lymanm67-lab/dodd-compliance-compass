@@ -25,6 +25,9 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { QRCodeSVG } from "qrcode.react";
+
+const APP_URL = "https://dodd-compliance-compass.lovable.app";
 
 interface SalesDeckGeneratorProps {
   iconOnly?: boolean;
@@ -189,11 +192,27 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   };
 
   const generateSlideHTML = (slide: SalesDeckSlide, slideNumber: number, includeNotes: boolean): string => {
+    const qrCodeHTML = slide.showQRCode ? `
+      <div style="display: flex; flex-direction: column; align-items: center; margin-top: 24px;">
+        <div style="background: white; padding: 16px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(APP_URL)}" alt="QR Code" style="width: 150px; height: 150px;" />
+        </div>
+        <div style="margin-top: 12px; font-size: 14px; color: rgba(255,255,255,0.9);">dodd-compliance-compass.lovable.app</div>
+      </div>
+    ` : "";
+
+    const imageHTML = slide.imageUrl ? `
+      <div style="position: absolute; ${slide.imagePosition === 'left' ? 'left: 40px; top: 50%; transform: translateY(-50%);' : 'right: 40px; top: 50%; transform: translateY(-50%);'}">
+        <img src="${slide.imageUrl}" alt="" style="max-width: 300px; max-height: 300px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+      </div>
+    ` : "";
+
     return `
       <div class="slide" style="background: ${slide.bgGradient};">
         <div class="logo">FDC Compass</div>
         <div class="section-badge">${slide.section} (${slide.sectionTime})</div>
         <div class="slide-number">${slideNumber} / ${SALES_DECK_SLIDES.length}</div>
+        ${imageHTML}
         <h1>${slide.title}</h1>
         ${slide.subtitle ? `<h2>${slide.subtitle}</h2>` : ""}
         ${slide.bulletPoints ? `
@@ -212,6 +231,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
           </div>
         ` : ""}
         ${slide.ctaText ? `<div class="cta">${slide.ctaText}</div>` : ""}
+        ${qrCodeHTML}
       </div>
     `;
   };
@@ -332,9 +352,45 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   </div>
                 )}
 
-                {currentSlideData.ctaText && (
+                {currentSlideData.ctaText && !currentSlideData.showQRCode && (
                   <div className="mt-4 inline-block px-4 py-2 bg-white/15 rounded-lg text-white text-xs md:text-sm">
                     {currentSlideData.ctaText}
+                  </div>
+                )}
+
+                {/* QR Code for last slide */}
+                {currentSlideData.showQRCode && (
+                  <div className="mt-4 flex flex-col items-center">
+                    <div className="bg-white p-3 rounded-xl shadow-lg">
+                      <QRCodeSVG 
+                        value={APP_URL} 
+                        size={100}
+                        level="H"
+                        includeMargin={false}
+                      />
+                    </div>
+                    <p className="mt-2 text-white/90 text-xs md:text-sm font-medium">
+                      {currentSlideData.ctaText}
+                    </p>
+                    <p className="text-white/70 text-[10px] md:text-xs">
+                      dodd-compliance-compass.lovable.app
+                    </p>
+                  </div>
+                )}
+
+                {/* Optional slide image */}
+                {currentSlideData.imageUrl && (
+                  <div className={cn(
+                    "absolute",
+                    currentSlideData.imagePosition === 'right' && "right-4 top-1/2 -translate-y-1/2",
+                    currentSlideData.imagePosition === 'left' && "left-4 top-1/2 -translate-y-1/2",
+                    currentSlideData.imagePosition === 'bottom' && "bottom-16 left-1/2 -translate-x-1/2"
+                  )}>
+                    <img 
+                      src={currentSlideData.imageUrl} 
+                      alt="" 
+                      className="max-w-[150px] md:max-w-[200px] rounded-lg shadow-xl"
+                    />
                   </div>
                 )}
               </div>
