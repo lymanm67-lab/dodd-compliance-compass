@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/dialog";
 import { 
   Presentation, 
-  Download, 
   ChevronLeft, 
   ChevronRight, 
   Maximize2,
@@ -24,8 +23,8 @@ import {
   Monitor
 } from "lucide-react";
 import { SALES_DECK_SLIDES, type SalesDeckSlide } from "./SalesDeckSlides";
-import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { toast } from "sonner";
+import { SalesDeckExportMenu } from "./SalesDeckExportMenu";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -81,12 +80,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
     }
   };
 
-  const exportToPDF = () => {
-    // PDF export excludes presenter notes
-    const htmlContent = generateSlideshowHTML(false);
-    openPrintableContent(htmlContent, { title: "FDC Compass Sales Deck" });
-    toast.success("Sales deck opened for printing/saving as PDF (notes excluded)");
-  };
+  // Removed exportToPDF - now handled by SalesDeckExportMenu
 
   const generateSlideshowHTML = (includeNotes: boolean = false): string => {
     const slidesHTML = SALES_DECK_SLIDES.map((slide, index) => 
@@ -317,10 +311,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
               >
                 <Maximize2 className="h-4 w-4" />
               </Button>
-              <Button variant="outline" size="sm" className="gap-2" onClick={exportToPDF}>
-                <Download className="h-4 w-4" />
-                <span className="hidden sm:inline">Export PDF</span>
-              </Button>
+              <SalesDeckExportMenu />
             </div>
           </DialogTitle>
           <DialogDescription>
