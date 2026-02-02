@@ -1252,7 +1252,24 @@ export default function UserGuidePage() {
             className="max-w-4xl mx-auto p-6"
           >
             {/* Mobile Navigation */}
-            <div className="md:hidden mb-4">
+            <div className="md:hidden mb-4 space-y-3">
+              {/* Mobile Export Buttons */}
+              <div className="flex gap-2">
+                <Button onClick={handlePrint} variant="outline" size="sm" className="flex-1 gap-1">
+                  <Printer className="h-3.5 w-3.5" />
+                  Print
+                </Button>
+                <Button onClick={handleSavePDF} variant="outline" size="sm" className="flex-1 gap-1">
+                  <FileText className="h-3.5 w-3.5" />
+                  PDF
+                </Button>
+                <Button onClick={handleDownloadPresentation} variant="outline" size="sm" className="flex-1 gap-1">
+                  <Download className="h-3.5 w-3.5" />
+                  PPT
+                </Button>
+              </div>
+              
+              {/* Category Navigation */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2">
                 {guideCategories.map((cat) => (
                   <Button
