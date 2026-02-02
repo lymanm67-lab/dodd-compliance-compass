@@ -225,13 +225,17 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
               </div>
 
               <div className="p-8 md:p-12 lg:p-16 h-full flex flex-col justify-center relative z-10">
-                <h1 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 leading-tight">
-                  {currentSlideData.title}
-                </h1>
-                {currentSlideData.subtitle && (
-                  <h2 className="text-lg md:text-xl lg:text-2xl text-white/90 mb-6">
-                    {currentSlideData.subtitle}
-                  </h2>
+                {!currentSlideData.hideTitle && (
+                  <>
+                    <h1 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 leading-tight">
+                      {currentSlideData.title}
+                    </h1>
+                    {currentSlideData.subtitle && (
+                      <h2 className="text-lg md:text-xl lg:text-2xl text-white/90 mb-6">
+                        {currentSlideData.subtitle}
+                      </h2>
+                    )}
+                  </>
                 )}
 
                 {currentSlideData.bulletPoints && (
