@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   DollarSign,
@@ -19,6 +19,9 @@ import {
   Receipt,
   ArrowUpRight,
   ArrowDownRight,
+  Play,
+  Trash2,
+  Sparkles,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -32,6 +35,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { cn } from "@/lib/utils";
 import { useDemo } from "@/contexts/DemoContext";
+import { toast } from "sonner";
 
 const TTS_SCRIPT = `Financial Stewardship for established agencies focuses on maintaining healthy cash flow and maximizing your margin.
 
@@ -51,7 +55,16 @@ interface CashFlowMetrics {
   denialRate: number;
 }
 
-// Demo data
+// Default empty state
+const DEFAULT_METRICS: CashFlowMetrics = {
+  currentCash: 0,
+  monthlyExpenses: 0,
+  accountsReceivable: 0,
+  monthlyRevenue: 0,
+  denialRate: 0,
+};
+
+// Demo data - realistic Ohio agency scenario
 const DEMO_METRICS: CashFlowMetrics = {
   currentCash: 48000,
   monthlyExpenses: 32000,
@@ -60,18 +73,61 @@ const DEMO_METRICS: CashFlowMetrics = {
   denialRate: 4.2,
 };
 
+const STORAGE_KEY = "financial-stewardship-sustaining-metrics";
+
 export function FinancialStewardshipSustaining() {
-  const { isDemoMode } = useDemo();
+  const { isDemoMode: globalDemoMode } = useDemo();
+  const [localDemoMode, setLocalDemoMode] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const [metrics, setMetrics] = useState<CashFlowMetrics>(
-    isDemoMode ? DEMO_METRICS : {
-      currentCash: 30000,
-      monthlyExpenses: 25000,
-      accountsReceivable: 50000,
-      monthlyRevenue: 35000,
-      denialRate: 5,
+  const [metrics, setMetrics] = useState<CashFlowMetrics>(DEFAULT_METRICS);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Effective demo mode - either global or local
+  const isDemo = globalDemoMode || localDemoMode;
+
+  // Load saved metrics from localStorage on mount
+  useEffect(() => {
+    if (globalDemoMode) {
+      setMetrics(DEMO_METRICS);
+      setLocalDemoMode(true);
+    } else {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          setMetrics(parsed.metrics || DEFAULT_METRICS);
+          setLocalDemoMode(parsed.isDemo || false);
+        } catch {
+          setMetrics(DEFAULT_METRICS);
+        }
+      }
     }
-  );
+    setIsLoaded(true);
+  }, [globalDemoMode]);
+
+  // Save metrics to localStorage when changed
+  useEffect(() => {
+    if (isLoaded && !globalDemoMode) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ metrics, isDemo: localDemoMode }));
+    }
+  }, [metrics, localDemoMode, isLoaded, globalDemoMode]);
+
+  const loadDemoData = () => {
+    setMetrics(DEMO_METRICS);
+    setLocalDemoMode(true);
+    toast.success("Demo data loaded", {
+      description: "Showing sample Ohio agency financial data",
+    });
+  };
+
+  const clearData = () => {
+    setMetrics(DEFAULT_METRICS);
+    setLocalDemoMode(false);
+    localStorage.removeItem(STORAGE_KEY);
+    toast.success("Data cleared", {
+      description: "All financial metrics have been reset",
+    });
+  };
 
   const handleSpeak = () => {
     if (isSpeaking) {
@@ -152,8 +208,34 @@ export function FinancialStewardshipSustaining() {
 
   return (
     <div className="space-y-6">
+      {/* Demo Banner */}
+      {localDemoMode && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex items-center justify-between p-3 rounded-lg border border-primary/30 bg-primary/5"
+        >
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-primary" />
+            <span className="text-sm font-medium">Demo Mode Active</span>
+            <span className="text-xs text-muted-foreground">
+              – Showing sample Ohio agency data
+            </span>
+          </div>
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={clearData}
+            className="gap-1.5"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+            Clear Data
+          </Button>
+        </motion.div>
+      )}
+
       {/* Header with Audio */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h3 className="text-lg font-semibold flex items-center gap-2">
             <Wallet className="w-5 h-5 text-emerald-500" />
@@ -163,24 +245,37 @@ export function FinancialStewardshipSustaining() {
             Monitor and maintain your agency's financial stability
           </p>
         </div>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button variant="outline" size="sm" onClick={handleSpeak}>
-              {isSpeaking ? (
-                <>
-                  <VolumeX className="w-4 h-4 mr-2" />
-                  Stop
-                </>
-              ) : (
-                <>
-                  <Volume2 className="w-4 h-4 mr-2" />
-                  Listen
-                </>
-              )}
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>Audio guidance on financial management</TooltipContent>
-        </Tooltip>
+        <div className="flex items-center gap-2">
+          {!localDemoMode && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="outline" size="sm" onClick={loadDemoData} className="gap-1.5">
+                  <Play className="w-3.5 h-3.5" />
+                  Load Demo
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Load sample financial data to explore features</TooltipContent>
+            </Tooltip>
+          )}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="outline" size="sm" onClick={handleSpeak}>
+                {isSpeaking ? (
+                  <>
+                    <VolumeX className="w-4 h-4 mr-2" />
+                    Stop
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-4 h-4 mr-2" />
+                    Listen
+                  </>
+                )}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Audio guidance on financial management</TooltipContent>
+          </Tooltip>
+        </div>
       </div>
 
       {/* Key Metrics Cards */}
