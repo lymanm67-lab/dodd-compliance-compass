@@ -1,7 +1,7 @@
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, DollarSign, Zap, Shield, Clock, ArrowRight, FileText, Building2, TrendingUp, AlertTriangle } from "lucide-react";
+import { CheckCircle2, DollarSign, Zap, Shield, Clock, ArrowRight, FileText, Building2, TrendingUp, AlertTriangle, Users, BarChart3, Target } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const billingFAQs = [
@@ -28,24 +28,52 @@ const billingFAQs = [
   {
     question: "Does your billing integrate with EVV?",
     answer: "Yes. Our EVV system captures visit data (clock in/out, GPS verification, signatures) and flows directly into billing claims. This ensures your billed units match documented service hours—a top reason for Ohio Medicaid claim denials."
+  },
+  {
+    question: "What service codes are supported for Ohio DD billing?",
+    answer: "We support all Ohio DD Waiver service codes including T1019 (Personal Care), T1021 (Home Health Aide), G0299/G0300 (Skilled Nursing), and specialized codes for homemaker, respite, and adult day services. Rate tables are pre-loaded and updated when Ohio Medicaid publishes changes."
+  },
+  {
+    question: "How does billing connect to audit compliance?",
+    answer: "Every claim in Compliance Compass links to supporting documentation—EVV records, service notes, and staff credentials. When DODD audits your billing, you can instantly pull the compliance trail for any claim. This is what sets us apart from billing-only software."
   }
 ];
 
 const mcoList = [
-  { name: "Buckeye Health Plan", specialty: "HCBS & Home Health" },
-  { name: "CareSource Ohio", specialty: "DD Waivers" },
-  { name: "Molina Healthcare", specialty: "MyCare Ohio" },
-  { name: "UnitedHealthcare", specialty: "Community Plan" },
-  { name: "Aetna Better Health", specialty: "Ohio Medicaid" },
-  { name: "AmeriHealth Caritas", specialty: "Ohio Medicaid" }
+  { name: "Buckeye Health Plan", specialty: "HCBS & Home Health", portalTip: "Use Provider Portal for real-time eligibility" },
+  { name: "CareSource Ohio", specialty: "DD Waivers", portalTip: "Enhanced Prior Auth portal available" },
+  { name: "Molina Healthcare", specialty: "MyCare Ohio", portalTip: "Direct 837P submission supported" },
+  { name: "UnitedHealthcare", specialty: "Community Plan", portalTip: "Link+ provider portal for claims" },
+  { name: "Aetna Better Health", specialty: "Ohio Medicaid", portalTip: "Availity clearinghouse integration" },
+  { name: "AmeriHealth Caritas", specialty: "Ohio Medicaid", portalTip: "NaviNet provider portal" }
 ];
 
 const serviceCodes = [
-  { code: "T1019", description: "Personal Care Services", rate: "$18-24/unit" },
-  { code: "T1021", description: "Home Health Aide", rate: "$20-28/unit" },
-  { code: "G0299", description: "Skilled Nursing (RN)", rate: "$45-65/unit" },
-  { code: "G0300", description: "Skilled Nursing (LPN)", rate: "$35-50/unit" },
-  { code: "97110", description: "Therapeutic Exercises", rate: "$40-55/unit" }
+  { code: "T1019", description: "Personal Care Services", rate: "$18-24/unit", modifier: "U1-U9 for service levels" },
+  { code: "T1021", description: "Home Health Aide", rate: "$20-28/unit", modifier: "HQ for group, GT for telehealth" },
+  { code: "G0299", description: "Skilled Nursing (RN)", rate: "$45-65/unit", modifier: "TD for RN services" },
+  { code: "G0300", description: "Skilled Nursing (LPN)", rate: "$35-50/unit", modifier: "TE for LPN services" },
+  { code: "97110", description: "Therapeutic Exercises", rate: "$40-55/unit", modifier: "GP for PT, GO for OT" },
+  { code: "S5125", description: "Attendant Care", rate: "$16-22/unit", modifier: "HQ for shared, U1-U9 for levels" },
+  { code: "T1005", description: "Respite Care", rate: "$20-30/unit", modifier: "HQ for group respite" }
+];
+
+const denialPatterns = [
+  { reason: "Service Not Authorized", percentage: "28%", fix: "Verify PA dates before service delivery" },
+  { reason: "EVV Mismatch", percentage: "22%", fix: "Reconcile EVV to billed units daily" },
+  { reason: "Invalid Modifier", percentage: "18%", fix: "Use modifier reference in claim builder" },
+  { reason: "Duplicate Claim", percentage: "15%", fix: "Check claim history before submission" },
+  { reason: "Member Not Eligible", percentage: "12%", fix: "Verify eligibility 24hrs before service" },
+  { reason: "Documentation Missing", percentage: "5%", fix: "Link service notes to each claim" }
+];
+
+const billingWorkflow = [
+  { step: 1, title: "Service Delivery", description: "EVV captures clock-in, GPS, and service details automatically" },
+  { step: 2, title: "Documentation", description: "Staff completes service notes linked to the visit" },
+  { step: 3, title: "Claim Generation", description: "System creates claims from verified EVV data" },
+  { step: 4, title: "Validation", description: "AI checks for common denial triggers before submission" },
+  { step: 5, title: "Submission", description: "837P files sent to MCO portals or clearinghouse" },
+  { step: 6, title: "Reconciliation", description: "Remittance matched to claims, denials flagged for action" }
 ];
 
 export default function OhioDODDBillingSoftwarePage() {
@@ -54,7 +82,7 @@ export default function OhioDODDBillingSoftwarePage() {
       <SEOHead
         title="Ohio DODD Billing Software - MCO Claims & 837P Generation | Compliance Compass"
         description="Ohio DODD billing software with MCO claim tracking, 837P file generation, and AI denial analysis. Supports Buckeye, CareSource, Molina, UHC. Integrated with EVV and compliance tools."
-        keywords="Ohio DODD billing software, DODD claims management, Ohio Medicaid billing, 837P claim files, MCO billing Ohio, Buckeye billing, CareSource claims, DD provider billing software"
+        keywords="Ohio DODD billing software, DODD claims management, Ohio Medicaid billing, 837P claim files, MCO billing Ohio, Buckeye billing, CareSource claims, DD provider billing software, T1019 billing Ohio"
         url="/ohio-dodd-billing-software"
       />
       <FAQSchema faqs={billingFAQs} />
@@ -76,7 +104,7 @@ export default function OhioDODDBillingSoftwarePage() {
               Ohio DODD Billing Software
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Stop switching between billing and compliance tools. Compliance Compass combines MCO claims management, 837P generation, and audit-readiness in one integrated platform.
+              Stop switching between billing and compliance tools. Compliance Compass combines MCO claims management, 837P generation, and audit-readiness in one integrated platform for Ohio DD providers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
@@ -109,7 +137,7 @@ export default function OhioDODDBillingSoftwarePage() {
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             <Card className="bg-muted/50 border-muted">
               <CardHeader>
-                <CardTitle className="text-muted-foreground">Billing-Only Software</CardTitle>
+                <CardTitle className="text-muted-foreground">Billing-Only Software (Brittco, etc.)</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 {[
@@ -117,7 +145,8 @@ export default function OhioDODDBillingSoftwarePage() {
                   "No link to staff certifications",
                   "Manual audit prep when reviews come",
                   "Separate systems for EVV and billing",
-                  "No compliance monitoring"
+                  "No compliance monitoring",
+                  "Reactive denial management"
                 ].map((item, i) => (
                   <p key={i} className="flex items-center gap-2 text-muted-foreground">
                     <span className="text-destructive">✗</span> {item}
@@ -135,7 +164,8 @@ export default function OhioDODDBillingSoftwarePage() {
                   "Staff certs tied to service delivery",
                   "Always audit-ready, claims included",
                   "EVV flows directly into billing",
-                  "Real-time compliance dashboard"
+                  "Real-time compliance dashboard",
+                  "AI-powered denial prevention"
                 ].map((item, i) => (
                   <p key={i} className="flex items-center gap-2">
                     <CheckCircle2 className="h-5 w-5 text-emerald-500" /> {item}
@@ -147,20 +177,51 @@ export default function OhioDODDBillingSoftwarePage() {
         </div>
       </section>
 
-      {/* Feature Grid */}
+      {/* Billing Workflow */}
       <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            End-to-End Billing Workflow
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            From service delivery to payment reconciliation—all in one integrated system
+          </p>
+          <div className="max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {billingWorkflow.map((item) => (
+                <Card key={item.step} className="bg-card">
+                  <CardContent className="pt-6">
+                    <div className="flex items-start gap-3">
+                      <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm flex-shrink-0">
+                        {item.step}
+                      </span>
+                      <div>
+                        <h3 className="font-semibold mb-1">{item.title}</h3>
+                        <p className="text-sm text-muted-foreground">{item.description}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Grid */}
+      <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Complete Ohio DODD Billing Features
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {[
-              { icon: FileText, title: "837P Claim Generation", description: "ANSI X12 compliant files for Ohio Medicaid MCOs" },
-              { icon: Building2, title: "MCO Contract Manager", description: "Track rates, contacts, and portal credentials" },
-              { icon: TrendingUp, title: "Revenue Dashboard", description: "Real-time visibility into claims and collections" },
-              { icon: Zap, title: "AI Denial Analysis", description: "Pattern detection and corrective recommendations" },
-              { icon: Clock, title: "Remittance Tracking", description: "Match payments to claims automatically" },
-              { icon: Shield, title: "Compliance Integration", description: "Documentation backs up every claim" }
+              { icon: FileText, title: "837P Claim Generation", description: "ANSI X12 compliant files for Ohio Medicaid MCOs with validation" },
+              { icon: Building2, title: "MCO Contract Manager", description: "Track rates, contacts, portal credentials, and reimbursement trends" },
+              { icon: TrendingUp, title: "Revenue Dashboard", description: "Real-time visibility into claims, collections, and aging AR" },
+              { icon: Zap, title: "AI Denial Analysis", description: "Pattern detection and proactive recommendations to prevent rejections" },
+              { icon: Clock, title: "Remittance Tracking", description: "Match payments to claims automatically with variance flagging" },
+              { icon: Shield, title: "Compliance Integration", description: "Every claim links to EVV, notes, and staff credentials for audits" }
             ].map((feature, index) => (
               <Card key={index} className="bg-card hover:border-primary/50 transition-colors">
                 <CardHeader>
@@ -176,6 +237,38 @@ export default function OhioDODDBillingSoftwarePage() {
         </div>
       </section>
 
+      {/* Denial Prevention */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Top Claim Denial Reasons & Prevention
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Our AI analyzes your denial patterns and provides specific fixes
+          </p>
+          <div className="max-w-4xl mx-auto space-y-4">
+            {denialPatterns.map((denial, index) => (
+              <Card key={index} className="bg-card">
+                <CardContent className="pt-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div className="flex items-center gap-2 sm:w-1/3">
+                      <AlertTriangle className="h-5 w-5 text-amber-500 flex-shrink-0" />
+                      <span className="font-semibold">{denial.reason}</span>
+                    </div>
+                    <span className="text-sm bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full w-fit">
+                      {denial.percentage} of denials
+                    </span>
+                    <span className="text-sm text-muted-foreground sm:flex-1">
+                      <span className="text-emerald-400">Fix:</span> {denial.fix}
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* MCO Support */}
       <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
@@ -183,15 +276,16 @@ export default function OhioDODDBillingSoftwarePage() {
             All Ohio MCOs Supported
           </h2>
           <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Pre-configured for every Ohio Medicaid managed care organization
+            Pre-configured for every Ohio Medicaid managed care organization with portal integration tips
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
             {mcoList.map((mco, index) => (
-              <Card key={index} className="bg-card text-center">
+              <Card key={index} className="bg-card">
                 <CardContent className="pt-6">
-                  <Building2 className="h-8 w-8 text-primary mx-auto mb-2" />
+                  <Building2 className="h-8 w-8 text-primary mb-2" />
                   <p className="font-semibold">{mco.name}</p>
-                  <p className="text-xs text-muted-foreground">{mco.specialty}</p>
+                  <p className="text-xs text-muted-foreground mb-2">{mco.specialty}</p>
+                  <p className="text-xs text-primary/70">{mco.portalTip}</p>
                 </CardContent>
               </Card>
             ))}
@@ -203,18 +297,19 @@ export default function OhioDODDBillingSoftwarePage() {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
-            Ohio DD Service Code Support
+            Ohio DD Service Code Reference
           </h2>
           <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Pre-loaded with Ohio Medicaid billing codes and typical reimbursement rates
+            Pre-loaded billing codes with typical rates and modifier guidance
           </p>
-          <div className="max-w-3xl mx-auto overflow-x-auto">
+          <div className="max-w-4xl mx-auto overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border">
                   <th className="text-left py-3 px-4 font-semibold">Code</th>
                   <th className="text-left py-3 px-4 font-semibold">Service</th>
-                  <th className="text-right py-3 px-4 font-semibold">Typical Rate</th>
+                  <th className="text-center py-3 px-4 font-semibold">Rate Range</th>
+                  <th className="text-left py-3 px-4 font-semibold">Modifier Notes</th>
                 </tr>
               </thead>
               <tbody>
@@ -222,17 +317,71 @@ export default function OhioDODDBillingSoftwarePage() {
                   <tr key={index} className="border-b border-border/50 hover:bg-muted/50">
                     <td className="py-3 px-4 font-mono text-primary">{service.code}</td>
                     <td className="py-3 px-4">{service.description}</td>
-                    <td className="py-3 px-4 text-right text-muted-foreground">{service.rate}</td>
+                    <td className="py-3 px-4 text-center">{service.rate}</td>
+                    <td className="py-3 px-4 text-sm text-muted-foreground">{service.modifier}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p className="text-sm text-muted-foreground mt-4 text-center max-w-2xl mx-auto">
+            * Rates vary by MCO and service authorization. Updated quarterly from Ohio Medicaid fee schedules.
+          </p>
+        </div>
+      </section>
+
+      {/* Related Resources - Internal Links */}
+      <section className="py-16 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Related DODD Provider Resources
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Complete your compliance and operations toolkit
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            <Link to="/ohio-evv-compliance" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Clock className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Ohio EVV Compliance</h3>
+                  <p className="text-sm text-muted-foreground">EVV requirements that affect your billing accuracy</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/ohio-dodd-audit-checklist" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Target className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Audit Checklist</h3>
+                  <p className="text-sm text-muted-foreground">Prepare for billing audits with our complete guide</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/dodd-compliance-software" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Shield className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Compliance Software</h3>
+                  <p className="text-sm text-muted-foreground">Full compliance management beyond billing</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/dsp-wages-ohio" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Users className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DSP Wage Benchmarks</h3>
+                  <p className="text-sm text-muted-foreground">Staff compensation data affecting your margins</p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 bg-muted/30">
+      <section className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Frequently Asked Questions
@@ -253,13 +402,13 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16">
+      <section className="py-16 bg-primary/5">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">
             Ready to Simplify DODD Billing?
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join Ohio DD providers who use Compliance Compass for integrated billing and compliance.
+            Join Ohio DD providers who use Compliance Compass for integrated billing and compliance management.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild>

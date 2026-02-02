@@ -1,7 +1,7 @@
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { DollarSign, TrendingUp, Users, MapPin, ArrowRight, BarChart3 } from "lucide-react";
+import { DollarSign, TrendingUp, Users, MapPin, ArrowRight, BarChart3, Shield, Clock, FileText, Target } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const wageFAQs = [
@@ -164,8 +164,58 @@ export default function DSPWageBenchmarksPage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* Related Resources - Internal Links */}
       <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Related DODD Provider Resources
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Staffing is just one piece of running a successful DD agency
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            <Link to="/ohio-dodd-billing-software" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <DollarSign className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Billing Software</h3>
+                  <p className="text-sm text-muted-foreground">Staff costs affect margins—optimize your billing</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/ohio-dodd-audit-checklist" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Target className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Audit Checklist</h3>
+                  <p className="text-sm text-muted-foreground">Staff training is a top audit finding</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/dodd-compliance-software" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Shield className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Compliance Software</h3>
+                  <p className="text-sm text-muted-foreground">Track staff certifications automatically</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/ohio-evv-compliance" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Clock className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">EVV Compliance</h3>
+                  <p className="text-sm text-muted-foreground">Time tracking that feeds into billing</p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Frequently Asked Questions
@@ -194,11 +244,18 @@ export default function DSPWageBenchmarksPage() {
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Submit your anonymous compensation data and get access to detailed benchmarks for your region.
           </p>
-          <Button size="lg" asChild>
-            <Link to="/industry-analytics#dsp-survey">
-              Take the Survey <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" asChild>
+              <Link to="/industry-analytics#dsp-survey">
+                Take the Survey <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link to="/plan-of-correction-template">
+                POC Generator
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>

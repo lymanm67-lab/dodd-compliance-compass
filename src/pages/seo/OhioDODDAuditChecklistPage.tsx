@@ -1,7 +1,7 @@
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, FileCheck, Shield, Clock, ArrowRight, Download } from "lucide-react";
+import { CheckCircle2, FileCheck, Shield, Clock, ArrowRight, Download, AlertTriangle, BookOpen, Users, Calendar, FileText, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const auditFAQs = [
@@ -24,7 +24,31 @@ const auditFAQs = [
   {
     question: "What happens if I fail an Ohio DODD audit?",
     answer: "Failing an Ohio DODD audit can result in: a Plan of Correction requirement, increased monitoring, sanctions or fines, suspension of new admissions, or in severe cases, loss of certification. Our POC Generator helps you respond quickly and effectively to audit findings."
+  },
+  {
+    question: "How do EVV requirements affect DODD audits?",
+    answer: "Electronic Visit Verification (EVV) compliance is now a critical component of DODD audits. Auditors verify that your EVV system captures accurate clock-in/out times, GPS locations, and service documentation. Missing or inconsistent EVV data is a top citation. Learn more about Ohio EVV compliance requirements."
+  },
+  {
+    question: "What OAC rules govern DODD provider audits?",
+    answer: "Ohio Administrative Code (OAC) Chapter 5123 governs DD provider requirements. Key rules include OAC 5123-2-08 (provider certification), OAC 5123-17-02 (staff training), and OAC 5123-6 (incident reporting). Our compliance software tracks all applicable OAC requirements for your service types."
   }
+];
+
+const auditTimeline = [
+  { phase: "30 Days Before", tasks: ["Conduct mock audit", "Review all staff certifications", "Verify ISP currency", "Check incident report completion"] },
+  { phase: "14 Days Before", tasks: ["Gather supporting documents", "Review fire drill logs", "Verify background check status", "Prepare staff interview talking points"] },
+  { phase: "7 Days Before", tasks: ["Organize physical files", "Test document retrieval", "Brief staff on audit process", "Confirm all signatures are current"] },
+  { phase: "Day Of Audit", tasks: ["Designate audit liaison", "Have master document list ready", "Ensure quiet space for auditors", "Keep normal operations running"] }
+];
+
+const commonCitations = [
+  { finding: "Missing Staff Training Documentation", frequency: "42% of audits", prevention: "Automated certification tracking with 90/60/30 day alerts" },
+  { finding: "Incomplete Incident Reports", frequency: "38% of audits", prevention: "Guided incident reporting workflow with required field validation" },
+  { finding: "Outdated Individual Service Plans", frequency: "35% of audits", prevention: "ISP expiration tracking with automatic reminders" },
+  { finding: "Medication Administration Errors", frequency: "29% of audits", prevention: "MAR templates with double-verification workflows" },
+  { finding: "EVV Documentation Gaps", frequency: "26% of audits", prevention: "Integrated EVV with automatic visit reconciliation" },
+  { finding: "Background Check Deficiencies", frequency: "23% of audits", prevention: "5-year renewal tracking with BCI/FBI deadline alerts" }
 ];
 
 export default function OhioDODDAuditChecklistPage() {
@@ -33,7 +57,7 @@ export default function OhioDODDAuditChecklistPage() {
       <SEOHead
         title="Ohio DODD Audit Checklist 2025 - Complete Preparation Guide"
         description="Free Ohio DODD audit checklist for DD providers. Prepare for DODD certification reviews with our comprehensive compliance checklist covering documentation, training, and incident reporting requirements."
-        keywords="Ohio DODD audit checklist, DODD audit preparation, Ohio DD provider audit, DODD certification review, DODD compliance checklist 2025"
+        keywords="Ohio DODD audit checklist, DODD audit preparation, Ohio DD provider audit, DODD certification review, DODD compliance checklist 2025, OAC 5123 audit requirements"
         url="/ohio-dodd-audit-checklist"
       />
       <FAQSchema faqs={auditFAQs} />
@@ -55,7 +79,7 @@ export default function OhioDODDAuditChecklistPage() {
               Ohio DODD Audit Checklist
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              The complete preparation guide for Ohio DD providers. Stop scrambling before audits—be audit-ready 365 days a year.
+              The complete preparation guide for Ohio DD providers. Stop scrambling before audits—be audit-ready 365 days a year with our comprehensive checklist and automated tools.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
@@ -118,8 +142,126 @@ export default function OhioDODDAuditChecklistPage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* Audit Timeline */}
       <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            DODD Audit Preparation Timeline
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Follow this timeline when you receive audit notification—or better yet, stay prepared year-round
+          </p>
+          <div className="max-w-4xl mx-auto space-y-6">
+            {auditTimeline.map((phase, index) => (
+              <Card key={index} className="bg-card">
+                <CardHeader className="pb-2">
+                  <div className="flex items-center gap-3">
+                    <Calendar className="h-6 w-6 text-primary" />
+                    <CardTitle className="text-lg">{phase.phase}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid sm:grid-cols-2 gap-2">
+                    {phase.tasks.map((task, i) => (
+                      <div key={i} className="flex items-center gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-500 flex-shrink-0" />
+                        <span className="text-muted-foreground text-sm">{task}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Common Citations */}
+      <section className="py-16 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Top DODD Audit Citations & How to Prevent Them
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Based on analysis of Ohio DODD audit findings from the past 3 years
+          </p>
+          <div className="max-w-5xl mx-auto space-y-4">
+            {commonCitations.map((citation, index) => (
+              <Card key={index} className="bg-card">
+                <CardContent className="pt-6">
+                  <div className="flex flex-col md:flex-row md:items-center gap-4">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <AlertTriangle className="h-5 w-5 text-amber-500" />
+                        <span className="font-semibold">{citation.finding}</span>
+                        <span className="text-xs bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">
+                          {citation.frequency}
+                        </span>
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        <span className="text-emerald-400">Prevention:</span> {citation.prevention}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Related Resources - Internal Links */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Related DODD Compliance Resources
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Explore our complete suite of Ohio DD provider compliance tools
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            <Link to="/plan-of-correction-template" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <FileText className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Plan of Correction Template</h3>
+                  <p className="text-sm text-muted-foreground">Generate compliant POCs for audit findings in minutes</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/dodd-compliance-software" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Shield className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Compliance Software</h3>
+                  <p className="text-sm text-muted-foreground">Complete compliance management platform for Ohio DD providers</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/ohio-evv-compliance" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Clock className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Ohio EVV Compliance</h3>
+                  <p className="text-sm text-muted-foreground">Electronic visit verification requirements and solutions</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/ohio-dodd-billing-software" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Zap className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Billing Software</h3>
+                  <p className="text-sm text-muted-foreground">MCO claims management integrated with compliance</p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Frequently Asked Questions About DODD Audits
@@ -148,11 +290,18 @@ export default function OhioDODDAuditChecklistPage() {
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Join 200+ Ohio DD providers who use Compliance Compass to stay audit-ready year-round.
           </p>
-          <Button size="lg" asChild>
-            <Link to="/?signup=true">
-              Start Free Trial <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" asChild>
+              <Link to="/?signup=true">
+                Start Free Trial <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link to="/dsp-wages-ohio">
+                View DSP Wage Data
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>

@@ -1,7 +1,7 @@
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, CheckCircle2, Clock, AlertTriangle, ArrowRight, Zap } from "lucide-react";
+import { FileText, CheckCircle2, Clock, AlertTriangle, ArrowRight, Zap, Shield, DollarSign, Users, Target } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const pocFAQs = [
@@ -164,8 +164,58 @@ export default function PlanOfCorrectionTemplatePage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* Related Resources - Internal Links */}
       <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Related DODD Compliance Resources
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            POCs are reactive—use these tools to stay proactive
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            <Link to="/ohio-dodd-audit-checklist" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Target className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Audit Checklist</h3>
+                  <p className="text-sm text-muted-foreground">Prevent findings before they happen</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/dodd-compliance-software" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Shield className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Compliance Software</h3>
+                  <p className="text-sm text-muted-foreground">Stay audit-ready year-round</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/ohio-evv-compliance" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Clock className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">EVV Compliance</h3>
+                  <p className="text-sm text-muted-foreground">Avoid EVV-related audit findings</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/dsp-wages-ohio" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Users className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DSP Wage Data</h3>
+                  <p className="text-sm text-muted-foreground">Staff retention reduces compliance risk</p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Frequently Asked Questions
@@ -201,8 +251,8 @@ export default function PlanOfCorrectionTemplatePage() {
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <Link to="/consultation">
-                Get Expert Help
+              <Link to="/ohio-dodd-billing-software">
+                View Billing Software
               </Link>
             </Button>
           </div>
