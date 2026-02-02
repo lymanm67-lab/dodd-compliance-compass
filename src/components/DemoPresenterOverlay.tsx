@@ -3,6 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
   ChevronLeft,
   ChevronRight,
   X,
@@ -18,10 +24,12 @@ import {
   Monitor,
   Download,
   FileText,
+  FileSpreadsheet,
+  ChevronDown,
 } from "lucide-react";
 import { SALES_DECK_SLIDES } from "./sales/SalesDeckSlides";
 import { cn } from "@/lib/utils";
-import { downloadPresentation, openPresentation, SlideContent } from "@/lib/pptxExportUtils";
+import { downloadPowerPoint, downloadPDF, openPresentation, SlideContent } from "@/lib/pptxExportUtils";
 import { toast } from "sonner";
 
 const APP_URL = "https://dodd-compliance-compass.lovable.app";
@@ -40,27 +48,46 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
 
   const currentSlideData = SALES_DECK_SLIDES[currentSlide];
 
-  const handleDownloadPresentation = async () => {
+  const getSlides = (): SlideContent[] => {
+    return SALES_DECK_SLIDES.map((slide, index) => ({
+      title: slide.title,
+      description: slide.subtitle || slide.presenterNotes[0] || '',
+      steps: slide.bulletPoints,
+      tips: slide.presenterNotes.slice(1, 4),
+      slideType: index >= 1 && index <= 10 ? 'image' as const : index >= 12 && index <= 35 ? 'iframe' as const : 'default' as const,
+      iframeUrl: slide.demoRoute ? `${APP_URL}${slide.demoRoute}` : undefined
+    }));
+  };
+
+  const handleDownloadPowerPoint = async () => {
     setIsDownloading(true);
     try {
-      const slides: SlideContent[] = SALES_DECK_SLIDES.map((slide, index) => ({
-        title: slide.title,
-        description: slide.subtitle || slide.presenterNotes[0] || '',
-        steps: slide.bulletPoints,
-        tips: slide.presenterNotes.slice(1, 4),
-        slideType: index >= 1 && index <= 10 ? 'image' as const : index >= 12 && index <= 35 ? 'iframe' as const : 'default' as const,
-        iframeUrl: slide.demoRoute ? `${APP_URL}${slide.demoRoute}` : undefined
-      }));
-
-      await downloadPresentation({
+      await downloadPowerPoint({
         title: "FDC-Sales-Deck",
         subtitle: "Surviving the DODD Review — Without Costly Citations or Burnout",
-        slides,
+        slides: getSlides(),
         onError: (error) => toast.error(error)
       });
-      toast.success("Presentation downloaded!");
+      toast.success("PowerPoint downloaded!");
     } catch (error) {
-      toast.error("Failed to download presentation");
+      toast.error("Failed to download PowerPoint");
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  const handleDownloadPDF = async () => {
+    setIsDownloading(true);
+    try {
+      await downloadPDF({
+        title: "FDC-Sales-Deck",
+        subtitle: "Surviving the DODD Review — Without Costly Citations or Burnout",
+        slides: getSlides(),
+        onError: (error) => toast.error(error)
+      });
+      toast.success("PDF print dialog opened!");
+    } catch (error) {
+      toast.error("Failed to generate PDF");
     } finally {
       setIsDownloading(false);
     }
@@ -69,19 +96,10 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
   const handleOpenPresentation = async () => {
     setIsDownloading(true);
     try {
-      const slides: SlideContent[] = SALES_DECK_SLIDES.map((slide, index) => ({
-        title: slide.title,
-        description: slide.subtitle || slide.presenterNotes[0] || '',
-        steps: slide.bulletPoints,
-        tips: slide.presenterNotes.slice(1, 4),
-        slideType: index >= 1 && index <= 10 ? 'image' as const : index >= 12 && index <= 35 ? 'iframe' as const : 'default' as const,
-        iframeUrl: slide.demoRoute ? `${APP_URL}${slide.demoRoute}` : undefined
-      }));
-
       await openPresentation({
         title: "FDC-Sales-Deck",
         subtitle: "Live Demo Presentation",
-        slides,
+        slides: getSlides(),
         onError: (error) => toast.error(error)
       });
       toast.success("Presentation opened in new window!");
@@ -187,26 +205,34 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
           )}
         </div>
         <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleDownloadPresentation}
-            disabled={isDownloading}
-            className="gap-1"
-          >
-            <Download className="h-4 w-4" />
-            <span className="hidden sm:inline">Download</span>
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleOpenPresentation}
-            disabled={isDownloading}
-            className="gap-1"
-          >
-            <FileText className="h-4 w-4" />
-            <span className="hidden sm:inline">Print View</span>
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={isDownloading}
+                className="gap-1"
+              >
+                <Download className="h-4 w-4" />
+                <span className="hidden sm:inline">Download</span>
+                <ChevronDown className="h-3 w-3" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={handleDownloadPowerPoint} disabled={isDownloading}>
+                <FileSpreadsheet className="h-4 w-4 mr-2" />
+                PowerPoint (.pptx)
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleDownloadPDF} disabled={isDownloading}>
+                <FileText className="h-4 w-4 mr-2" />
+                PDF (Print Dialog)
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleOpenPresentation} disabled={isDownloading}>
+                <Eye className="h-4 w-4 mr-2" />
+                Print View (New Window)
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <div className="h-4 w-px bg-border mx-1" />
           <Button
             variant={showNotes ? "secondary" : "ghost"}
