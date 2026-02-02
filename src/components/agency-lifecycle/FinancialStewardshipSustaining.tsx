@@ -22,6 +22,7 @@ import {
   Play,
   Trash2,
   Sparkles,
+  HelpCircle,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -46,6 +47,20 @@ A healthy agency maintains at least 45 days of cash reserve. If you drop below 3
 Monitor your claim denial rate closely. Industry average is 5 to 10 percent, but high-performing agencies stay under 3 percent. Every denied claim delays revenue and costs time to rework.
 
 Understanding your unit economics is crucial. Know your fully-loaded cost per service hour including wages, overhead, and administrative time, then compare to your reimbursement rate. Target a net margin of 15 to 25 percent per billable hour.`;
+
+const CALCULATOR_TTS_SCRIPT = `Welcome to the Cash Flow Calculator. This tool helps you model different financial scenarios and understand when to take action.
+
+How to use this calculator: Start by entering your current cash balance. This is the money available in your operating accounts right now. Next, enter your monthly expenses including payroll, rent, utilities, insurance, and all recurring costs. Then enter your accounts receivable, which is the total amount owed to you by MCOs and county boards. Finally, input your monthly revenue and use the slider to set your current denial rate.
+
+Understanding the metrics: Days of Cash shows how long you can operate without new revenue. Green means you're healthy at 45 plus days. Yellow means caution at 30 to 45 days. Red means critical below 30 days, and you need immediate action.
+
+AR Days shows your average collection time. Compare this to MCO payment terms. If AR Days exceeds 60, you may have billing issues to address.
+
+Net Margin shows your profitability per dollar of revenue. Target 15 to 25 percent. Below 15 percent means you should review your cost structure.
+
+The Action Triggers tab shows specific steps to take when metrics fall into warning zones. Use this as your playbook for financial emergencies.
+
+Pro tip: Run scenarios monthly. What if revenue drops 20 percent? What if you add two new staff? Model these changes before they happen to stay prepared.`;
 
 interface CashFlowMetrics {
   currentCash: number;
@@ -79,6 +94,8 @@ export function FinancialStewardshipSustaining() {
   const { isDemoMode: globalDemoMode } = useDemo();
   const [localDemoMode, setLocalDemoMode] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isCalculatorTTSSpeaking, setIsCalculatorTTSSpeaking] = useState(false);
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [metrics, setMetrics] = useState<CashFlowMetrics>(DEFAULT_METRICS);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -137,6 +154,20 @@ export function FinancialStewardshipSustaining() {
       speakText(TTS_SCRIPT);
       setIsSpeaking(true);
       setTimeout(() => setIsSpeaking(false), 50000);
+    }
+  };
+
+  const handleCalculatorTTS = () => {
+    if (isCalculatorTTSSpeaking) {
+      stopSpeaking();
+      setIsCalculatorTTSSpeaking(false);
+    } else {
+      // Stop any other TTS first
+      stopSpeaking();
+      setIsSpeaking(false);
+      speakText(CALCULATOR_TTS_SCRIPT);
+      setIsCalculatorTTSSpeaking(true);
+      setTimeout(() => setIsCalculatorTTSSpeaking(false), 90000);
     }
   };
 
@@ -347,6 +378,114 @@ export function FinancialStewardshipSustaining() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Calculator Guide - Collapsible */}
+      <Collapsible open={isGuideOpen} onOpenChange={setIsGuideOpen}>
+        <Card className="border-primary/20">
+          <CollapsibleTrigger asChild>
+            <CardHeader className="cursor-pointer hover:bg-muted/50 transition-colors pb-3">
+              <CardTitle className="text-base flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <HelpCircle className="w-4 h-4 text-primary" />
+                  How to Use the Cash Flow Calculator
+                </span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleCalculatorTTS();
+                    }}
+                    className="gap-1.5"
+                  >
+                    {isCalculatorTTSSpeaking ? (
+                      <>
+                        <VolumeX className="w-3.5 h-3.5" />
+                        Stop
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-3.5 h-3.5" />
+                        Listen
+                      </>
+                    )}
+                  </Button>
+                  <ChevronDown className={cn(
+                    "w-4 h-4 transition-transform",
+                    isGuideOpen && "rotate-180"
+                  )} />
+                </div>
+              </CardTitle>
+            </CardHeader>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <CardContent className="pt-0 space-y-4">
+              <div className="grid md:grid-cols-2 gap-4">
+                {/* Getting Started */}
+                <div className="space-y-2">
+                  <h4 className="font-medium text-sm flex items-center gap-2">
+                    <span className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary">1</span>
+                    Enter Your Numbers
+                  </h4>
+                  <ul className="text-sm text-muted-foreground space-y-1 ml-7">
+                    <li>• <strong>Cash Balance:</strong> Money in operating accounts now</li>
+                    <li>• <strong>Monthly Expenses:</strong> All recurring costs (payroll, rent, etc.)</li>
+                    <li>• <strong>Accounts Receivable:</strong> Amounts owed by MCOs/County Boards</li>
+                    <li>• <strong>Monthly Revenue:</strong> Expected monthly income</li>
+                  </ul>
+                </div>
+
+                {/* Understanding Metrics */}
+                <div className="space-y-2">
+                  <h4 className="font-medium text-sm flex items-center gap-2">
+                    <span className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary">2</span>
+                    Understanding the Metrics
+                  </h4>
+                  <ul className="text-sm text-muted-foreground space-y-1 ml-7">
+                    <li>• <strong>Days of Cash:</strong> How long you can operate without revenue</li>
+                    <li>• <strong>AR Days:</strong> Average time to collect payments</li>
+                    <li>• <strong>Denial Rate:</strong> % of claims rejected (target &lt;5%)</li>
+                    <li>• <strong>Net Margin:</strong> Profit per dollar of revenue</li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Color Coding Explanation */}
+              <div className="p-3 rounded-lg bg-muted/50 border">
+                <h4 className="font-medium text-sm mb-2">Status Colors</h4>
+                <div className="flex flex-wrap gap-3 text-xs">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <span><strong>Green:</strong> Healthy (45+ days cash)</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-3 h-3 rounded-full bg-amber-500"></span>
+                    <span><strong>Yellow:</strong> Caution (30-45 days)</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-3 h-3 rounded-full bg-red-500"></span>
+                    <span><strong>Red:</strong> Critical (&lt;30 days)</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Pro Tips */}
+              <div className="p-3 rounded-lg border border-primary/20 bg-primary/5">
+                <h4 className="font-medium text-sm flex items-center gap-2 mb-2">
+                  <Info className="w-4 h-4 text-primary" />
+                  Pro Tips
+                </h4>
+                <ul className="text-sm text-muted-foreground space-y-1">
+                  <li>• Run scenarios monthly: "What if revenue drops 20%?"</li>
+                  <li>• Check the <strong>Action Triggers</strong> tab for specific steps when metrics fall into warning zones</li>
+                  <li>• Model changes before they happen (adding staff, new services) to stay prepared</li>
+                </ul>
+              </div>
+            </CardContent>
+          </CollapsibleContent>
+        </Card>
+      </Collapsible>
 
       {/* Interactive Calculator */}
       <Card>
