@@ -218,7 +218,7 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
                 <ChevronDown className="h-3 w-3" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
+            <DropdownMenuContent align="end" className="z-[101]">
               <DropdownMenuItem onClick={handleDownloadPowerPoint} disabled={isDownloading}>
                 <FileSpreadsheet className="h-4 w-4 mr-2" />
                 PowerPoint (.pptx)
