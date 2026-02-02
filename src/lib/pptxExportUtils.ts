@@ -9,9 +9,25 @@ export interface SlideContent {
   title: string;
   description: string;
   imageUrl?: string;
+  iframeUrl?: string;
   steps?: string[];
   tips?: string[];
+  slideType?: 'image' | 'iframe' | 'default';
 }
+
+// Photorealistic image prompts for slides 2-11
+export const SLIDE_IMAGE_PROMPTS: Record<number, string> = {
+  2: "Professional healthcare compliance officer reviewing documents on tablet, modern office, warm lighting, photorealistic",
+  3: "Home care worker visiting elderly patient in comfortable living room, compassionate care, photorealistic",
+  4: "Digital dashboard showing compliance metrics and analytics, modern interface, blue tones, photorealistic",
+  5: "Team meeting in healthcare agency office, diverse staff discussing care plans, photorealistic",
+  6: "Caregiver using mobile app for electronic visit verification check-in, modern smartphone, photorealistic",
+  7: "Filing cabinet with organized compliance documents transforming into digital cloud storage, photorealistic",
+  8: "Training session for direct support professionals, classroom setting, engaging presentation, photorealistic",
+  9: "Billing specialist reviewing claims on computer screen, healthcare billing office, photorealistic",
+  10: "Quality assurance team conducting audit review, professional setting, focused work, photorealistic",
+  11: "Happy family receiving home care services, warm welcoming atmosphere, photorealistic"
+};
 
 export interface PresentationOptions {
   title: string;
@@ -61,9 +77,11 @@ export async function generatePresentationHTML(options: PresentationOptions): Pr
 
   // Convert all images to base64 for reliable embedding
   const slidesWithImages = await Promise.all(
-    slides.map(async (slide) => ({
+    slides.map(async (slide, index) => ({
       ...slide,
-      imageBase64: slide.imageUrl ? await imageToBase64(slide.imageUrl) : null
+      imageBase64: slide.imageUrl ? await imageToBase64(slide.imageUrl) : null,
+      // Determine slide type based on index (1-indexed for display)
+      effectiveSlideType: slide.slideType || (index >= 1 && index <= 10 ? 'image' : index >= 12 && index <= 35 ? 'iframe' : 'default')
     }))
   );
 
@@ -165,6 +183,41 @@ export async function generatePresentationHTML(options: PresentationOptions): Pr
           max-height: 450px;
           border-radius: 12px;
           box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .iframe-container {
+          width: 100%;
+          position: relative;
+        }
+        
+        .iframe-badge {
+          position: absolute;
+          top: -12px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+          color: white;
+          padding: 6px 16px;
+          border-radius: 20px;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.5px;
+          box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+          z-index: 10;
+          animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.8; }
+        }
+        
+        .image-placeholder, .iframe-placeholder {
+          min-height: 300px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
         }
         
         .slide-text {
@@ -384,12 +437,34 @@ export async function generatePresentationHTML(options: PresentationOptions): Pr
           <div class="slide">
             <div class="slide-content">
               <div class="slide-image">
-                ${slide.imageBase64 
-                  ? `<img src="${slide.imageBase64}" alt="${slide.title}" />`
-                  : `<div style="padding: 60px; text-align: center; color: #999;">
-                       <div style="font-size: 48px; margin-bottom: 16px;">📸</div>
-                       <div>Screenshot</div>
+                ${slide.effectiveSlideType === 'iframe' && slide.iframeUrl
+                  ? `<div class="iframe-container">
+                       <div class="iframe-badge">🔴 LIVE PREVIEW</div>
+                       <iframe 
+                         src="${slide.iframeUrl}" 
+                         title="${slide.title}"
+                         style="width: 100%; height: 400px; border: none; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);"
+                         loading="lazy"
+                       ></iframe>
                      </div>`
+                  : slide.imageBase64 
+                    ? `<img src="${slide.imageBase64}" alt="${slide.title}" />`
+                    : slide.effectiveSlideType === 'image'
+                      ? `<div class="image-placeholder" style="padding: 40px; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white;">
+                           <div style="font-size: 48px; margin-bottom: 16px;">🖼️</div>
+                           <div style="font-size: 14px; opacity: 0.9;">Photorealistic Image</div>
+                           <div style="font-size: 12px; opacity: 0.7; margin-top: 8px;">Slide ${index + 1}</div>
+                         </div>`
+                      : slide.effectiveSlideType === 'iframe'
+                        ? `<div class="iframe-placeholder" style="padding: 40px; text-align: center; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border-radius: 12px; color: white;">
+                             <div style="font-size: 48px; margin-bottom: 16px;">📺</div>
+                             <div style="font-size: 14px; opacity: 0.9;">Live App Preview</div>
+                             <div style="font-size: 12px; opacity: 0.7; margin-top: 8px;">Interactive Demo</div>
+                           </div>`
+                        : `<div style="padding: 60px; text-align: center; color: #999;">
+                             <div style="font-size: 48px; margin-bottom: 16px;">📸</div>
+                             <div>Screenshot</div>
+                           </div>`
                 }
               </div>
               <div class="slide-text">
