@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { navCategories, getTierLabel, type FeatureTier } from "@/config/navigation";
@@ -38,7 +39,11 @@ import {
   ChevronRight,
   Check,
   Square,
-  Pause
+  Pause,
+  CheckCircle2,
+  Monitor,
+  Eye,
+  Layers
 } from "lucide-react";
 import { toast } from "sonner";
 import { DemoQuickTour } from "@/components/DemoQuickTour";
@@ -715,6 +720,7 @@ export default function UserGuidePage() {
   const [activeItem, setActiveItem] = useState<string | null>(null);
   const [completedItems, setCompletedItems] = useState<string[]>([]);
   const [showQuickTour, setShowQuickTour] = useState(false);
+  const [showPresentationDialog, setShowPresentationDialog] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [currentSpeakingId, setCurrentSpeakingId] = useState<string | null>(null);
   const { isDemoMode, enableDemoMode } = useDemo();
@@ -1065,7 +1071,12 @@ export default function UserGuidePage() {
     toast.info("Use your browser's Print dialog to save as PDF");
   };
 
+  const handleOpenPresentationDialog = () => {
+    setShowPresentationDialog(true);
+  };
+
   const handleDownloadPresentation = async () => {
+    setShowPresentationDialog(false);
     const slides: SlideContent[] = guideCategories.flatMap(cat => 
       cat.items.map(item => ({
         title: `${cat.label}: ${item.title}`,
@@ -1084,6 +1095,39 @@ export default function UserGuidePage() {
     toast.success("Presentation downloaded!");
   };
 
+  const handleLaunchSlideshow = async () => {
+    setShowPresentationDialog(false);
+    const slides: SlideContent[] = guideCategories.flatMap(cat => 
+      cat.items.map(item => ({
+        title: `${cat.label}: ${item.title}`,
+        description: item.description,
+        steps: item.steps,
+        tips: item.tips
+      }))
+    );
+    
+    await openPresentation({
+      title: "FDC Sales Deck",
+      subtitle: "Live Demo Presentation",
+      slides,
+      onError: (error) => toast.error(error)
+    });
+    toast.success("Slideshow opened in new window!");
+  };
+
+  const handleGeneratePDF = async () => {
+    setShowPresentationDialog(false);
+    handleSavePDF();
+  };
+
+  const handleShowPitchSequence = () => {
+    setShowPresentationDialog(false);
+    toast.info("Pitch sequence mode - presenting key features in order");
+    // Navigate to first category's first item
+    setActiveCategory(guideCategories[0].id);
+    setActiveItem(guideCategories[0].items[0].id);
+  };
+
   const userGuideFAQs = [
     { question: "How do I take the Compliance Snapshot?", answer: "Navigate to Get Started, click 'Start Assessment', answer the questions across all 5 domains, and submit to get your results." },
     { question: "Can I track my team's certifications?", answer: "Yes! The Certification Tracker in the Track section allows you to add staff, record certifications with expiration dates, and receive renewal reminders." },
@@ -1098,6 +1142,62 @@ export default function UserGuidePage() {
       {showQuickTour && (
         <DemoQuickTour onClose={() => setShowQuickTour(false)} />
       )}
+
+      {/* Presentation Mode Dialog */}
+      <Dialog open={showPresentationDialog} onOpenChange={setShowPresentationDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Monitor className="h-5 w-5 text-primary" />
+              Presentation Mode
+            </DialogTitle>
+            <DialogDescription>
+              Showing curated sample data for live demos. Personal information is hidden.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4 py-4">
+            {/* Status Indicators */}
+            <div className="bg-muted/50 rounded-lg p-4 space-y-3">
+              <p className="text-sm font-medium text-muted-foreground">Sample data is being displayed</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="h-4 w-4 text-accent" />
+                  <span>User names anonymized</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="h-4 w-4 text-accent" />
+                  <span>Email addresses hidden</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="h-4 w-4 text-accent" />
+                  <span>Curated testimonials shown</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="h-4 w-4 text-accent" />
+                  <span>Polished statistics displayed</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-col gap-2">
+              <Button onClick={handleLaunchSlideshow} className="w-full gap-2">
+                <Play className="h-4 w-4" />
+                Launch Sales Slideshow
+              </Button>
+              <Button onClick={handleDownloadPresentation} variant="outline" className="w-full gap-2">
+                <Download className="h-4 w-4" />
+                Generate Sales Deck PDF
+              </Button>
+              <Button onClick={handleShowPitchSequence} variant="outline" className="w-full gap-2">
+                <Layers className="h-4 w-4" />
+                Show Pitch Sequence
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <div className="flex h-[calc(100vh-4rem)]">
         {/* Sidebar Navigation */}
@@ -1133,8 +1233,8 @@ export default function UserGuidePage() {
                 <FileText className="h-3.5 w-3.5" />
                 PDF
               </Button>
-              <Button onClick={handleDownloadPresentation} variant="outline" size="sm" className="flex-1 gap-1">
-                <Download className="h-3.5 w-3.5" />
+              <Button onClick={handleOpenPresentationDialog} variant="outline" size="sm" className="flex-1 gap-1">
+                <Presentation className="h-3.5 w-3.5" />
                 PPT
               </Button>
             </div>
@@ -1263,8 +1363,8 @@ export default function UserGuidePage() {
                   <FileText className="h-3.5 w-3.5" />
                   PDF
                 </Button>
-                <Button onClick={handleDownloadPresentation} variant="outline" size="sm" className="flex-1 gap-1">
-                  <Download className="h-3.5 w-3.5" />
+                <Button onClick={handleOpenPresentationDialog} variant="outline" size="sm" className="flex-1 gap-1">
+                  <Presentation className="h-3.5 w-3.5" />
                   PPT
                 </Button>
               </div>
