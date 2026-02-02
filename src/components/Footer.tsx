@@ -180,6 +180,13 @@ export function Footer() {
             </div>
           </div>
           
+          {/* DODD Disclaimer */}
+          <div className="text-center mb-4">
+            <p className="text-xs text-muted-foreground/80 bg-muted/30 inline-block px-4 py-2 rounded-md">
+              Compliance Compass App is not affiliated with, endorsed by, or officially connected to the Ohio Department of Developmental Disabilities (DODD).
+            </p>
+          </div>
+
           {/* Copyright & Trademark Notice */}
           <div className="text-center space-y-2">
             <div className="flex items-center justify-center gap-2">

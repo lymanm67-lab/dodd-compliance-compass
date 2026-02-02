@@ -3,14 +3,14 @@ import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 // Pre-configured SEO for specific pages
 export const pagesSEO = {
   home: {
-    title: "#1 Ohio DODD Compliance Software | Compliance Compass App",
-    description: "Compliance Compass App - The #1 rated compliance platform for Ohio DODD agencies. Join 500+ providers using our tools to pass audits, track staff training & stay audit-ready 24/7.",
-    keywords: "Compliance Compass App, Ohio DODD compliance software, DD agency management, audit preparation app, staff training tracker, DODD certification software, Ohio compliance tool, best DODD software",
+    title: "Compliance Compass App | Ohio DODD Audit-Ready Operating System",
+    description: "Compliance Compass App - Purpose-built for Ohio DODD providers. From daily monitoring to audit readiness, COMPASS keeps your agency compliant. Join 500+ providers who pass audits with confidence.",
+    keywords: "Compliance Compass App, Ohio DODD compliance software, DD agency management, audit preparation app, staff training tracker, DODD certification software, Ohio compliance tool, audit-ready operating system",
   },
   // Paid traffic variant with conversion-focused copy
   homePaid: {
-    title: "Compliance Compass App | Free DODD Compliance Assessment",
-    description: "Compliance Compass App - Stop stressing about audits. Get instant compliance insights with our free 5-minute Snapshot. Used by 500+ Ohio DD agencies. No credit card required.",
+    title: "Compliance Compass App | Free Ohio DODD Compliance Assessment",
+    description: "Compliance Compass App - Stop stressing about audits. Get instant compliance insights with our free 5-minute Snapshot. Purpose-built for Ohio DD agencies. No credit card required.",
     keywords: "Compliance Compass App, Ohio DODD compliance tool, free compliance assessment, DD agency audit prep, audit preparation app, compliance checklist free",
   },
   snapshot: {
