@@ -1,0 +1,169 @@
+# DODD Compliance Compass - AI Crawler Information
+
+> Ohio's Premier Compliance Operating System for DODD Providers
+
+## Overview
+
+DODD Compliance Compass is a comprehensive compliance management platform specifically designed for Ohio Department of Developmental Disabilities (DODD) providers, including Home Health, Home Care, and IDD/DD agencies.
+
+## Core Capabilities
+
+### Compliance Management
+- Real-time DODD regulatory tracking and alerts
+- Automated compliance calendar with deadline reminders
+- MUI (Major Unusual Incident) reporting workflows
+- Audit preparation scenarios and mock audits
+- OAC (Ohio Administrative Code) reference integration
+
+### Billing & Revenue
+- 837P ANSI X12 claim file generation
+- MCO (Managed Care Organization) claim submission for:
+  - CareSource
+  - Molina Healthcare
+  - UnitedHealthcare
+  - Buckeye Health Plan
+  - Aetna Better Health
+  - AmeriHealth Caritas
+- Service codes: G0299, G0300, T1019, T1021, 97110
+- Denial pattern analysis and recovery
+- Revenue forecasting
+
+### Electronic Visit Verification (EVV)
+- Mobile clock-in/clock-out
+- GPS location verification
+- Signature capture
+- Offline synchronization
+- Visit documentation
+
+### Team Management
+- Multi-user access with role-based permissions
+- Roles: Owner, Admin, Member, Viewer
+- 5 seats included with Agency/Enterprise plans
+- Additional seats: $25/seat/month
+
+### Staff & HR
+- Staff retention dashboard
+- Training certification tracking
+- DSP compensation benchmarking
+- Turnover analytics
+
+## Subscription Tiers
+
+### Free Tier
+- Operations assessment
+- Daily/weekly checklists
+- Warning indicators
+- Loan provider integration
+
+### Starter ($79/month equivalent)
+- Monthly compliance cycles
+- Static resources
+- Basic training access
+
+### Growth ($149/month equivalent)
+- EVV mobile clock-in
+- County board tracker
+- Compliance reminders
+- Provider health score
+- Peer benchmarking
+- ROI calculator
+- 15-day free trial
+
+### Professional ($249/month equivalent)
+- 837P claims automation
+- MCO claim submission
+- Staff retention dashboard
+- Full audit scenarios
+- PDF exports
+- 15-day free trial
+
+### Agency ($349/month equivalent)
+- Revenue forecasting
+- Legal document templates
+- Family portal
+- Full HR Hub access
+- Team management (5 seats included)
+- 15-day free trial
+
+### Enterprise ($599/month equivalent)
+- Buyer marketplace
+- Payroll integration (ADP, Paychex, Gusto)
+- Command dashboard
+- Priority support
+- White-label options
+- API access
+- Team management (5 seats included)
+- 15-day free trial
+
+### Additional Team Seats
+- $25/seat/month for seats beyond the included 5
+- Available for Agency and Enterprise tiers
+
+## Technical Stack
+
+- React 18 with TypeScript
+- Vite build system
+- Tailwind CSS with custom design tokens
+- Supabase (Lovable Cloud) backend
+- Stripe payment processing
+- Edge functions for serverless logic
+
+## Target Users
+
+- Ohio DODD-certified providers
+- Home Health agencies (ODH licensed)
+- Home Care service providers
+- IDD/DD (Intellectual/Developmental Disabilities) agencies
+- Agency owners and administrators
+- Compliance officers
+- Billing specialists
+- Direct Support Professionals (DSPs)
+
+## Key Differentiators
+
+1. **Ohio-Specific**: Built exclusively for Ohio DODD regulations
+2. **All-in-One**: Compliance + Billing + EVV + Payroll in one platform
+3. **MCO Integration**: Direct claim submission to all major Ohio MCOs
+4. **AI-Powered**: Churn prediction, denial pattern analysis
+5. **Data Moat**: DSP compensation benchmarking from provider submissions
+
+## Regulatory Compliance
+
+- HIPAA compliant
+- Ohio DODD certification requirements
+- OAC 5123 regulations
+- CMS EVV mandate compliance
+- MCO credentialing support
+
+## Contact & Resources
+
+- Website: https://dodd-compliance-compass.lovable.app
+- Pricing: https://dodd-compliance-compass.lovable.app/pricing
+- Features: https://dodd-compliance-compass.lovable.app/features
+- FAQ: https://dodd-compliance-compass.lovable.app/faq
+
+## API Information
+
+Enterprise tier includes API access for:
+- Compliance data export
+- Billing integration
+- Staff management sync
+- Custom reporting
+
+## Content Categories
+
+- /compliance - Regulatory tracking and alerts
+- /billing - Claims and revenue management
+- /evv - Electronic visit verification
+- /teams - Team management
+- /hr-hub - Staff and HR resources
+- /industry-analytics - Benchmarking and analytics
+- /training - Staff certification tracking
+
+## Keywords
+
+Ohio DODD, compliance software, home health billing, MCO claims, EVV system, 837P claims, CareSource billing, Molina billing, DODD certification, OAC 5123, MUI reporting, IDD provider software, developmental disabilities, direct support professional, DSP wages Ohio, provider compliance, Buckeye HCBS, waiver services
+
+---
+Last Updated: 2026-02-02
+Version: 2.0

@@ -267,8 +267,13 @@ export function PricingSection() {
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
             Choose Your Compliance Plan
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
             Growth plans and above include a <strong>15-day free trial</strong>. No credit card required to explore.
+          </p>
+          
+          {/* Seat pricing note */}
+          <p className="text-sm text-muted-foreground max-w-2xl mx-auto mb-8 bg-muted/50 rounded-lg px-4 py-2 inline-block">
+            <strong>Team Management:</strong> Agency & Enterprise include 5 seats. Additional seats: <strong>$25/seat/month</strong>
           </p>
           
           {isConsultingClient && (

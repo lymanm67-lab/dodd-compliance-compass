@@ -50,10 +50,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTeams } from "@/hooks/useTeams";
+import { useTeamSeats } from "@/hooks/useTeamSeats";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo, demoTeamMembers, demoTeam } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { SeatLimitBanner } from "@/components/teams/SeatLimitBanner";
 
 const roleIcons = {
   owner: Crown,
@@ -102,6 +104,14 @@ export default function TeamsPage() {
   const [createTeamDialogOpen, setCreateTeamDialogOpen] = useState(false);
   const [newTeamName, setNewTeamName] = useState("");
 
+  // Seat management
+  const { 
+    seatStatus, 
+    isEligibleTier, 
+    loading: seatLoading, 
+    purchaseAdditionalSeats 
+  } = useTeamSeats(members.length);
+
   const isOwner = shouldUseDemoData ? true : currentTeam?.owner_id === user?.id;
 
   const teamStats = {
@@ -124,6 +134,13 @@ export default function TeamsPage() {
   const handleInvite = async () => {
     if (!inviteEmail || !currentTeam) {
       toast.error("Please enter an email address");
+      return;
+    }
+
+    // Check seat limit before inviting
+    if (isEligibleTier && seatStatus.isAtLimit) {
+      toast.error("You've reached your seat limit. Please purchase additional seats to invite more members.");
+      setInviteDialogOpen(false);
       return;
     }
 
@@ -188,6 +205,14 @@ export default function TeamsPage() {
           show={shouldUseDemoData} 
           label="Viewing sample team data" 
           className="mb-6"
+        />
+
+        {/* Seat Limit Banner */}
+        <SeatLimitBanner
+          seatStatus={seatStatus}
+          isEligibleTier={isEligibleTier}
+          loading={seatLoading}
+          onPurchaseSeats={purchaseAdditionalSeats}
         />
         
         {/* Header */}
