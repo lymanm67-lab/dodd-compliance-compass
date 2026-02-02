@@ -17,7 +17,11 @@ import {
   StickyNote,
   Clock,
   Eye,
-  EyeOff
+  EyeOff,
+  ExternalLink,
+  ArrowLeft,
+  Play,
+  Monitor
 } from "lucide-react";
 import { SALES_DECK_SLIDES, type SalesDeckSlide } from "./SalesDeckSlides";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
@@ -38,16 +42,24 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showNotes, setShowNotes] = useState(true);
+  const [showLiveDemo, setShowLiveDemo] = useState(false);
 
   const goToNextSlide = () => {
+    setShowLiveDemo(false);
     setCurrentSlide((prev) => (prev + 1) % SALES_DECK_SLIDES.length);
   };
 
   const goToPrevSlide = () => {
+    setShowLiveDemo(false);
     setCurrentSlide((prev) => (prev - 1 + SALES_DECK_SLIDES.length) % SALES_DECK_SLIDES.length);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (showLiveDemo && e.key === "Escape") {
+      e.preventDefault();
+      setShowLiveDemo(false);
+      return;
+    }
     if (e.key === "ArrowRight" || e.key === " ") {
       e.preventDefault();
       goToNextSlide();
@@ -58,6 +70,14 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       setIsFullscreen(false);
     } else if (e.key === "n" || e.key === "N") {
       setShowNotes(prev => !prev);
+    } else if ((e.key === "d" || e.key === "D") && currentSlideData.demoRoute) {
+      setShowLiveDemo(prev => !prev);
+    }
+  };
+
+  const openFullDemo = () => {
+    if (currentSlideData.demoRoute) {
+      window.open(APP_URL + currentSlideData.demoRoute, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -296,9 +316,55 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
             </div>
           </DialogTitle>
           <DialogDescription>
-            Use arrow keys to navigate. Press N to toggle notes. Ctrl+F for fullscreen.
+            Use arrow keys to navigate. Press N to toggle notes.{currentSlideData.demoRoute ? " Press D for live demo." : ""} Esc to exit.
           </DialogDescription>
         </DialogHeader>
+
+        {/* Live Demo Mode with iframe */}
+        {showLiveDemo && currentSlideData.demoRoute ? (
+          <div className="flex flex-col gap-4">
+            {/* Demo Header */}
+            <div className="flex items-center justify-between bg-muted/50 rounded-lg p-3 border">
+              <div className="flex items-center gap-3">
+                <Monitor className="h-5 w-5 text-primary" />
+                <div>
+                  <h3 className="font-semibold text-sm">Live App Preview</h3>
+                  <p className="text-xs text-muted-foreground">{APP_URL}{currentSlideData.demoRoute}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={openFullDemo}
+                  className="gap-2"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  Open Full Demo
+                </Button>
+                <Button
+                  variant="default"
+                  size="sm"
+                  onClick={() => setShowLiveDemo(false)}
+                  className="gap-2"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Return to Presentation
+                </Button>
+              </div>
+            </div>
+            
+            {/* Iframe Container */}
+            <div className="relative aspect-video rounded-lg overflow-hidden border bg-muted/30">
+              <iframe
+                src={APP_URL + currentSlideData.demoRoute}
+                className="w-full h-full border-0"
+                title={`Live demo: ${currentSlideData.title}`}
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
+              />
+            </div>
+          </div>
+        ) : (
 
         <div className={cn("flex gap-4", showNotes && "flex-col lg:flex-row")}>
           {/* Slide Preview */}
@@ -369,6 +435,30 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   </div>
                 )}
 
+                {/* Live Demo Button */}
+                {currentSlideData.demoRoute && (
+                  <div className="mt-4 flex items-center gap-3">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setShowLiveDemo(true)}
+                      className="gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
+                    >
+                      <Play className="h-4 w-4" />
+                      Show Live Demo
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={openFullDemo}
+                      className="gap-2 bg-transparent hover:bg-white/20 text-white border-white/30"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      Open Full Page
+                    </Button>
+                  </div>
+                )}
+
                 {/* QR Code for last slide */}
                 {currentSlideData.showQRCode && (
                   <div className="mt-4 flex flex-col items-center">
@@ -431,6 +521,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
             </div>
           )}
         </div>
+        )}
 
         {/* Section Progress */}
         <div className="flex items-center gap-1 justify-center py-2">
