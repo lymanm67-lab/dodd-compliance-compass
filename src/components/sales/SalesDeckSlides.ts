@@ -28,6 +28,8 @@ export interface SalesDeckSlide {
   showQRCode?: boolean;
   /** Route path for live app preview (e.g., "/snapshot") */
   demoRoute?: string;
+  /** Hide title/subtitle (useful when image contains the title) */
+  hideTitle?: boolean;
   /** Presenter-only notes and talking points (hidden from audience) */
   presenterNotes: string[];
 }
@@ -42,7 +44,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     sectionTime: "10 min",
     title: "Surviving the DODD Review",
     subtitle: "Without Costly Citations or Burnout",
-    ctaText: "Stop Citations Before It's Too Late!",
+    hideTitle: true,
     imageUrl: doddReviewHero,
     imagePosition: "background",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
