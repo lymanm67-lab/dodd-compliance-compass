@@ -26,6 +26,8 @@ export interface SalesDeckSlide {
   imagePosition?: 'right' | 'left' | 'background' | 'bottom';
   /** Show QR code linking to the app */
   showQRCode?: boolean;
+  /** Route path for live app preview (e.g., "/snapshot") */
+  demoRoute?: string;
   /** Presenter-only notes and talking points (hidden from audience) */
   presenterNotes: string[];
 }
@@ -90,6 +92,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "5", label: "Key Domains" },
     ],
     ctaText: "→ LIVE DEMO: Let's take the Snapshot together",
+    demoRoute: "/snapshot",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
       "THIS IS YOUR HOOK — spend time here if engagement is low",
@@ -115,6 +118,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Training expirations, certifications, renewals — all in one view",
       "Integrates with Game Plan milestones automatically",
     ],
+    demoRoute: "/compliance-calendar",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
       "Visual impact is key — show the red/yellow/green at a glance",
@@ -139,6 +143,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "6", label: "Step Workflow" },
       { value: "100%", label: "OAC Compliant" },
     ],
+    demoRoute: "/mui-reporting",
     bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
     presenterNotes: [
       "MUIs are HIGH ANXIETY for most providers — show empathy",
@@ -164,6 +169,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "20+", label: "Categories" },
       { value: "AI", label: "Recommendations" },
     ],
+    demoRoute: "/mock-audit",
     bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
     presenterNotes: [
       "This is often the 'aha moment' — emphasize self-service aspect",
@@ -184,6 +190,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Action items generated for each change",
       "Email digests: daily, weekly, or instant alerts",
     ],
+    demoRoute: "/dodd-resources",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
       "Ask: 'How do you currently stay on top of DODD changes?'",
@@ -213,8 +220,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "6", label: "Ohio MCOs" },
       { value: "837P", label: "ANSI Ready" },
     ],
-    imageUrl: billingPreview,
-    imagePosition: "right",
+    demoRoute: "/billing",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
       "THIS SECTION SELLS ITSELF — let the dashboard do the work",
@@ -262,6 +268,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Export remittance reports for your accountant",
     ],
     ctaText: "→ LIVE DEMO: Show the billing dashboard",
+    demoRoute: "/billing",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "If audience is billing-heavy, SPEND TIME HERE",
@@ -291,6 +298,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "88", label: "Counties" },
       { value: "5,000+", label: "Data Points" },
     ],
+    demoRoute: "/industry-analytics",
     bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
     presenterNotes: [
       "DSP retention is TOP OF MIND for most providers",
@@ -333,6 +341,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Converts to real data when they sign up",
     ],
     ctaText: "→ LIVE DEMO: Toggle Demo Mode and explore",
+    demoRoute: "/command-center",
     bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
     presenterNotes: [
       "IF ENGAGEMENT IS LOW, this is your re-hook",
@@ -362,8 +371,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "6", label: "Guided Steps" },
       { value: "90+", label: "Checklist Items" },
     ],
-    imageUrl: workspaceSetup,
-    imagePosition: "right",
+    demoRoute: "/start-agency",
     bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
     presenterNotes: [
       "SKIP THIS SECTION if audience is all established providers",
