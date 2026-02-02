@@ -8,6 +8,16 @@ import billingPreview from "@/assets/slides/billing-preview.jpg";
 import teamCollab from "@/assets/slides/team-collab.jpg";
 import workspaceSetup from "@/assets/slides/workspace-setup.jpg";
 import doddReviewHero from "@/assets/slides/dodd-review-hero.png";
+import paperworkMountain from "@/assets/slides/paperwork-mountain.jpg";
+import citationAnxiety from "@/assets/slides/citation-anxiety.jpg";
+import revenueLeak from "@/assets/slides/revenue-leak.jpg";
+import staffingBurnout from "@/assets/slides/staffing-burnout.jpg";
+import lonelyLeader from "@/assets/slides/lonely-leader.jpg";
+import drLymanPortrait from "@/assets/slides/dr-lyman-portrait.jpg";
+import complianceDashboard from "@/assets/slides/compliance-dashboard.jpg";
+import teamSuccess from "@/assets/slides/team-success.jpg";
+import qualityCare from "@/assets/slides/quality-care.jpg";
+import calendarApp from "@/assets/slides/calendar-app.jpg";
 
 export interface SalesDeckSlide {
   id: string;
@@ -71,6 +81,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "15+", label: "Hours/Month Lost" },
       { value: "40%", label: "Admin Time" },
     ],
+    imageUrl: paperworkMountain,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #991b1b 0%, #b91c1c 50%, #dc2626 100%)",
     presenterNotes: [
       "ASK: 'How many hours do you spend each week on paperwork?'",
@@ -95,6 +107,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "$5K+", label: "Avg Citation Cost" },
       { value: "72hr", label: "Notice Window" },
     ],
+    imageUrl: citationAnxiety,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%)",
     presenterNotes: [
       "This is EMOTIONAL — give space for frustration",
@@ -119,6 +133,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "$18K", label: "Avg Annual Loss" },
       { value: "23%", label: "Denial Rate" },
     ],
+    imageUrl: revenueLeak,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #92400e 0%, #b45309 50%, #d97706 100%)",
     presenterNotes: [
       "Money gets attention — pause after the $18K stat",
@@ -143,6 +159,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "45%", label: "Industry Turnover" },
       { value: "$4K", label: "Cost per Hire" },
     ],
+    imageUrl: staffingBurnout,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #6b21a8 0%, #7c3aed 50%, #8b5cf6 100%)",
     presenterNotes: [
       "DSP retention is UNIVERSAL — everyone nods here",
@@ -163,6 +181,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "SSAs too busy to provide real guidance",
       "Making decisions in the dark with no benchmarks",
     ],
+    imageUrl: lonelyLeader,
+    imagePosition: "background",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "This is PERSONAL — you're speaking to their isolation",
@@ -210,6 +230,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Educator, advocate, and provider ally",
     ],
     ctaText: "Coach Lyman — Your Partner in Compliance",
+    imageUrl: drLymanPortrait,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
       "This is YOUR credibility slide — speak with authority",
@@ -255,6 +277,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "100+", label: "Agencies Helped" },
       { value: "30+", label: "Years Experience" },
     ],
+    imageUrl: qualityCare,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
       "Connect mission to THEIR success, not just your product",
@@ -302,6 +326,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "💰 Billing Suite — Stop leaving money on the table",
       "📊 Analytics — Know how you compare to peers",
     ],
+    imageUrl: complianceDashboard,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
     presenterNotes: [
       "This is the 30,000-foot view — don't go deep yet",
@@ -376,6 +402,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "100%", label: "Deadline Visibility" },
       { value: "30-Day", label: "Advance Alerts" },
     ],
+    imageUrl: calendarApp,
+    imagePosition: "left",
     demoRoute: "/compliance-calendar",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
@@ -1047,6 +1075,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     ctaText: "Scan to Get Started",
     showQRCode: true,
+    imageUrl: teamSuccess,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "END STRONG — show the QR code prominently",
