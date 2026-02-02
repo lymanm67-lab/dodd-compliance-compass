@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDemo } from "@/contexts/DemoContext";
-import { FlaskConical, X, Share2, Check, RefreshCw, Map, AlertTriangle, Presentation } from "lucide-react";
+import { FlaskConical, X, Share2, Check, RefreshCw, Map, AlertTriangle, Presentation, Settings, Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DemoSettingsPanel } from "./DemoSettingsPanel";
 import { DemoDataCustomizer } from "./DemoDataCustomizer";
@@ -13,6 +13,11 @@ import { toast } from "sonner";
 import { Badge } from "./ui/badge";
 import { useTourProgress } from "./TourProgressBar";
 import { useNavigate } from "react-router-dom";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -79,79 +84,107 @@ export function DemoModeBanner() {
 
   return (
     <>
-      <div className="bg-emerald-600 text-white px-4 py-2">
-        <div className="container flex items-center justify-center gap-3 text-sm font-medium flex-wrap">
-          <FlaskConical className="h-4 w-4 flex-shrink-0" />
-          <span className="flex items-center gap-2">
-            <strong>Demo Mode</strong>
-            {scenario && (
-              <Badge variant="outline" className="text-[10px] bg-emerald-700/30 border-emerald-400/40 text-emerald-100">
-                {getScenarioName()}
-              </Badge>
-            )}
-          </span>
-          <DemoProgressBadge className="bg-emerald-700/30 border-emerald-400/40 text-emerald-100" />
+      <div className="bg-emerald-600 text-white px-3 py-1.5">
+        <div className="container flex items-center justify-center gap-1.5 text-sm font-medium">
+          <FlaskConical className="h-3.5 w-3.5 flex-shrink-0" />
+          <span className="font-semibold text-xs">Demo</span>
+          {scenario && (
+            <Badge variant="outline" className="text-[9px] h-4 px-1.5 bg-emerald-700/30 border-emerald-400/40 text-emerald-100">
+              {getScenarioName()}
+            </Badge>
+          )}
+          <DemoProgressBadge className="bg-emerald-700/30 border-emerald-400/40 text-emerald-100 h-4 text-[9px]" />
           
-          {/* Refresh Demo Data */}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleRefresh}
-            disabled={isRefreshing}
-            className="h-6 px-2 text-white hover:bg-emerald-700 gap-1"
-          >
-            <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
-            Refresh
-          </Button>
+          <div className="h-3 w-px bg-emerald-400/40 mx-1" />
+          
+          {/* Refresh */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleRefresh}
+                disabled={isRefreshing}
+                className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" className="text-xs">Refresh demo data</TooltipContent>
+          </Tooltip>
 
           {/* Presenter Mode */}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setShowPresenter(true)}
-            className="h-6 px-2 text-white hover:bg-emerald-700 gap-1"
-          >
-            <Presentation className="h-3 w-3" />
-            Present
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowPresenter(true)}
+                className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+              >
+                <Presentation className="h-3.5 w-3.5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" className="text-xs">Open presentation mode</TooltipContent>
+          </Tooltip>
 
-          {/* Start/Continue Tour */}
+          {/* Tour */}
           {!isTourActive && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleStartTour}
-              className="h-6 px-2 text-white hover:bg-emerald-700 gap-1"
-            >
-              <Map className="h-3 w-3" />
-              Tour
-            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleStartTour}
+                  className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+                >
+                  <Map className="h-3.5 w-3.5" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom" className="text-xs">Start guided tour</TooltipContent>
+            </Tooltip>
           )}
           
           {/* What am I seeing? tooltip */}
           <DemoModeTooltip />
 
+          {/* Data Customizer */}
           <DemoDataCustomizer />
+          
+          {/* Settings */}
           <DemoSettingsPanel />
           
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleShare}
-            className="h-6 px-2 text-white hover:bg-emerald-700 gap-1"
-          >
-            {copied ? <Check className="h-3 w-3" /> : <Share2 className="h-3 w-3" />}
-            {copied ? "Copied!" : "Share"}
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleExitClick}
-            className="h-6 px-2 text-white hover:bg-emerald-700"
-          >
-            <X className="h-3 w-3 mr-1" />
-            Exit
-          </Button>
+          {/* Share */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleShare}
+                className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+              >
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" className="text-xs">{copied ? "Copied!" : "Share demo link"}</TooltipContent>
+          </Tooltip>
+
+          <div className="h-3 w-px bg-emerald-400/40 mx-1" />
+
+          {/* Exit */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleExitClick}
+                className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+              >
+                <X className="h-3.5 w-3.5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" className="text-xs">Exit demo mode</TooltipContent>
+          </Tooltip>
         </div>
       </div>
       
