@@ -36,6 +36,14 @@ const generalFAQs = [
   {
     question: "Can multiple staff members access the system?",
     answer: "Yes. Team features allow you to invite staff with role-based permissions. Administrators see everything, while direct support staff see only what they need for their role."
+  },
+  {
+    question: "How often is the compliance information updated?",
+    answer: "Our DODD regulatory content is updated as soon as new rules, guidance, or policy changes are published. We monitor Ohio Administrative Code changes, DODD announcements, and provider alerts to ensure you always have current information."
+  },
+  {
+    question: "Can I track compliance for multiple locations or programs?",
+    answer: "Yes. The system supports multi-site agencies with separate tracking for each location while maintaining unified reporting. You can view compliance status by program, location, or across your entire organization."
   }
 ];
 
