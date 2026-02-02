@@ -11,7 +11,7 @@ import doddReviewHero from "@/assets/slides/dodd-review-hero.png";
 import paperworkMountain from "@/assets/slides/paperwork-mountain.jpg";
 import citationAnxiety from "@/assets/slides/citation-anxiety.jpg";
 import revenueLeak from "@/assets/slides/revenue-leak.jpg";
-import staffingBurnout from "@/assets/slides/staffing-burnout.jpg";
+import staffingBurnout from "@/assets/slides/staffing-burnout-new.jpg";
 import lonelyLeader from "@/assets/slides/lonely-leader.jpg";
 import drLymanPortrait from "@/assets/slides/dr-lyman-portrait.jpg";
 import complianceDashboard from "@/assets/slides/compliance-dashboard.jpg";
@@ -160,8 +160,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "$4K", label: "Cost per Hire" },
     ],
     imageUrl: staffingBurnout,
-    imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #6b21a8 0%, #7c3aed 50%, #8b5cf6 100%)",
+    imagePosition: "left",
+    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "DSP retention is UNIVERSAL — everyone nods here",
       "Ask: 'What's your current turnover rate?'",
