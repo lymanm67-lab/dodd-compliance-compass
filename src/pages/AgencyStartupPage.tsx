@@ -20,6 +20,8 @@ import { CountyBoardTracker } from "@/components/agency-lifecycle/CountyBoardTra
 import { StartupToolsTTSInstructions } from "@/components/agency-lifecycle/StartupToolsTTSInstructions";
 import { LifecycleReportPDF } from "@/components/agency-lifecycle/LifecycleReportPDF";
 import { FinancialStewardshipStarting } from "@/components/agency-lifecycle/FinancialStewardshipStarting";
+import { FinancialSavingsPlanCalculator } from "@/components/agency-lifecycle/FinancialSavingsPlanCalculator";
+import { AlternativeFundingStrategies } from "@/components/agency-lifecycle/AlternativeFundingStrategies";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { 
   BookOpen, 
@@ -688,8 +690,10 @@ export default function AgencyStartupPage() {
           icon={<PiggyBank className="w-5 h-5 text-emerald-500" />}
           defaultOpen={false}
         >
-          <div className="px-4 md:px-8">
+          <div className="px-4 md:px-8 space-y-6">
             <FinancialStewardshipStarting />
+            <FinancialSavingsPlanCalculator />
+            <AlternativeFundingStrategies />
           </div>
         </CollapsiblePageSection>
 
