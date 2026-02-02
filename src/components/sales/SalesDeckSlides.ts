@@ -4,20 +4,50 @@
  */
 
 // Import slide images - photorealistic with proper subject positioning
-import billingPreview from "@/assets/slides/billing-preview.jpg";
-import teamCollab from "@/assets/slides/team-collab-new.jpg";
-import workspaceSetup from "@/assets/slides/workspace-setup.jpg";
 import doddReviewHero from "@/assets/slides/dodd-review-hero.png";
 import paperworkMountain from "@/assets/slides/paperwork-mountain-new.jpg";
 import citationAnxiety from "@/assets/slides/citation-anxiety-new.jpg";
 import revenueLeak from "@/assets/slides/revenue-leak-new.jpg";
 import staffingBurnout from "@/assets/slides/staffing-burnout-new.jpg";
 import lonelyLeader from "@/assets/slides/lonely-leader-new.jpg";
+import painSummary from "@/assets/slides/pain-summary.jpg";
 import drLymanPortrait from "@/assets/slides/dr-lyman-portrait.jpg";
-import complianceDashboard from "@/assets/slides/compliance-dashboard-new.jpg";
-import teamSuccess from "@/assets/slides/team-success-new.jpg";
+import whyBuiltThis from "@/assets/slides/why-built-this.jpg";
 import qualityCare from "@/assets/slides/quality-care-new.jpg";
+import teamCollab from "@/assets/slides/team-collab-new.jpg";
+import complianceDashboard from "@/assets/slides/compliance-dashboard-new.jpg";
+import snapshotDemo from "@/assets/slides/snapshot-demo.jpg";
+import complianceSuite from "@/assets/slides/compliance-suite.jpg";
 import calendarApp from "@/assets/slides/calendar-app-new.jpg";
+import muiReporting from "@/assets/slides/mui-reporting.jpg";
+import mockAudit from "@/assets/slides/mock-audit.jpg";
+import doddTracker from "@/assets/slides/dodd-tracker.jpg";
+import documentVault from "@/assets/slides/document-vault.jpg";
+import billingIntro from "@/assets/slides/billing-intro.jpg";
+import billingClaims from "@/assets/slides/billing-claims.jpg";
+import denialCoach from "@/assets/slides/denial-coach.jpg";
+import billingDashboard from "@/assets/slides/billing-dashboard.jpg";
+import billingRoi from "@/assets/slides/billing-roi.jpg";
+import evvMobile from "@/assets/slides/evv-mobile.jpg";
+import operationsScheduling from "@/assets/slides/operations-scheduling.jpg";
+import ehrIntegration from "@/assets/slides/ehr-integration.jpg";
+import analyticsIntro from "@/assets/slides/analytics-intro.jpg";
+import dspBenchmarking from "@/assets/slides/dsp-benchmarking.jpg";
+import healthScore from "@/assets/slides/health-score.jpg";
+import startupIntro from "@/assets/slides/startup-intro.jpg";
+import startupRoadmap from "@/assets/slides/startup-roadmap.jpg";
+import startupFinancial from "@/assets/slides/startup-financial.jpg";
+import leadershipHub from "@/assets/slides/leadership-hub.jpg";
+import aiAssistant from "@/assets/slides/ai-assistant.jpg";
+import demoMode from "@/assets/slides/demo-mode.jpg";
+import testimonial1 from "@/assets/slides/testimonial-1.jpg";
+import testimonial2 from "@/assets/slides/testimonial-2.jpg";
+import closeComparison from "@/assets/slides/close-comparison.jpg";
+import closePricing from "@/assets/slides/close-pricing.jpg";
+import closeConsultation from "@/assets/slides/close-consultation.jpg";
+import closeNextSteps from "@/assets/slides/close-next-steps.jpg";
+import teamSuccess from "@/assets/slides/team-success-new.jpg";
+import closeQa from "@/assets/slides/close-qa.jpg";
 
 export interface SalesDeckSlide {
   id: string;
@@ -30,24 +60,16 @@ export interface SalesDeckSlide {
   ctaText?: string;
   bgGradient: string;
   icon?: string;
-  /** Optional image URL for the slide */
   imageUrl?: string;
-  /** Image position: 'right', 'left', 'background', 'bottom' */
   imagePosition?: 'right' | 'left' | 'background' | 'bottom';
-  /** Show QR code linking to the app */
   showQRCode?: boolean;
-  /** Route path for live app preview (e.g., "/snapshot") */
   demoRoute?: string;
-  /** Hide title/subtitle (useful when image contains the title) */
   hideTitle?: boolean;
-  /** Presenter-only notes and talking points (hidden from audience) */
   presenterNotes: string[];
 }
 
 export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
-  // ============================================
   // SECTION 1: Opening & Pain Points (15 min) - Slides 1-7
-  // ============================================
   {
     id: "hook-pain",
     section: "",
@@ -205,6 +227,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "🏝️ Isolation with no one to guide you",
     ],
     ctaText: "There IS a better way...",
+    imageUrl: painSummary,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
     presenterNotes: [
       "PAUSE here — let the weight of these problems sink in",
@@ -214,9 +238,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // ============================================
   // SECTION 2: The Creator Story (10 min) - Slides 8-10
-  // ============================================
   {
     id: "creator-dr-lyman",
     section: "Meet the Creator",
@@ -253,6 +275,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Wanted every Ohio provider to have enterprise-level tools",
     ],
     ctaText: "Making Audit-Readiness Accessible to Every Provider",
+    imageUrl: whyBuiltThis,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
       "This is EMOTIONAL — speak from the heart",
@@ -288,9 +312,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // ============================================
   // SECTION 3: The Solution Overview (10 min) - Slides 11-13
-  // ============================================
   {
     id: "solution-positioning",
     section: "The Solution",
@@ -354,6 +376,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     ctaText: "→ LIVE DEMO: Let's take the Snapshot together",
     demoRoute: "/snapshot",
+    imageUrl: snapshotDemo,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
       "THIS IS YOUR HOOK — spend time here if engagement is low",
@@ -363,9 +387,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // ============================================
   // SECTION 4: Core Compliance Suite (15 min) - Slides 14-19
-  // ============================================
   {
     id: "compliance-section-intro",
     section: "Core Compliance",
@@ -379,6 +401,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "DODD Changes Tracker with AI summaries",
       "Document Vault for centralized storage",
     ],
+    imageUrl: complianceSuite,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
       "Quick overview before diving deep",
@@ -430,6 +454,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "100%", label: "OAC Compliant" },
     ],
     demoRoute: "/mui-reporting",
+    imageUrl: muiReporting,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
     presenterNotes: [
       "MUIs are HIGH ANXIETY for most providers — show empathy",
@@ -455,6 +481,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "AI", label: "Recommendations" },
     ],
     demoRoute: "/mock-audit",
+    imageUrl: mockAudit,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
     presenterNotes: [
       "This is often the 'aha moment' — emphasize self-service aspect",
@@ -480,6 +508,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "AI", label: "Summaries" },
     ],
     demoRoute: "/dodd-resources",
+    imageUrl: doddTracker,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
       "Ask: 'How do you currently stay on top of DODD changes?'",
@@ -501,6 +531,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Audit-ready export with one click",
     ],
     demoRoute: "/documents",
+    imageUrl: documentVault,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
     presenterNotes: [
       "Address the 'scattered files' pain point directly",
@@ -510,9 +542,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // ============================================
   // SECTION 5: Billing & Revenue (10 min) - Slides 20-24
-  // ============================================
   {
     id: "billing-section-intro",
     section: "Billing & Revenue",
@@ -525,6 +555,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Real-time claim status tracking",
       "Revenue analytics and forecasting",
     ],
+    imageUrl: billingIntro,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
       "Money gets ATTENTION — lead with revenue recovery",
@@ -549,6 +581,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "837P", label: "ANSI Ready" },
     ],
     demoRoute: "/billing",
+    imageUrl: billingClaims,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
       "Navigate to /billing and show the claim generation flow",
@@ -573,6 +607,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "85%", label: "Appeal Success" },
       { value: "$15K+", label: "Avg Recovery/Year" },
     ],
+    imageUrl: denialCoach,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
     presenterNotes: [
       "Money recovery is emotional — use specific examples",
@@ -594,6 +630,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Export remittance reports for your accountant",
     ],
     demoRoute: "/billing",
+    imageUrl: billingDashboard,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "If audience is billing-heavy, SPEND TIME HERE",
@@ -618,6 +656,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "10x", label: "Typical ROI" },
       { value: "90 Days", label: "To Payback" },
     ],
+    imageUrl: billingRoi,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
     presenterNotes: [
       "This is your OBJECTION HANDLER for price concerns",
@@ -627,9 +667,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // ============================================
   // SECTION 6: Operations & EVV (10 min) - Slides 25-27
-  // ============================================
   {
     id: "operations-evv",
     section: "Operations",
@@ -647,6 +685,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "Mobile", label: "First" },
     ],
     demoRoute: "/evv",
+    imageUrl: evvMobile,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
     presenterNotes: [
       "EVV compliance is NON-NEGOTIABLE — emphasize this",
@@ -668,6 +708,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Real-time dashboards for supervisors",
     ],
     demoRoute: "/evv",
+    imageUrl: operationsScheduling,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
       "Show how everything connects — staff, clients, visits, billing",
@@ -689,6 +731,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "HIPAA-compliant data management",
     ],
     demoRoute: "/ehr",
+    imageUrl: ehrIntegration,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
       "If audience includes clinical staff, emphasize this",
@@ -698,9 +742,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // ============================================
   // SECTION 7: Industry Analytics (7 min) - Slides 28-30
-  // ============================================
   {
     id: "analytics-section-intro",
     section: "Industry Analytics",
@@ -713,6 +755,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Turnover and retention analytics",
       "Board-ready reports with one click",
     ],
+    imageUrl: analyticsIntro,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
     presenterNotes: [
       "Transition from operations to strategy",
@@ -737,6 +781,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "5,000+", label: "Data Points" },
     ],
     demoRoute: "/industry-analytics",
+    imageUrl: dspBenchmarking,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
     presenterNotes: [
       "DSP retention is TOP OF MIND for most providers",
@@ -761,6 +807,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "Weekly", label: "Updates" },
       { value: "Peer", label: "Comparison" },
     ],
+    imageUrl: healthScore,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
       "Visual appeal is high — show the score gauge if possible",
@@ -769,9 +817,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // ============================================
   // SECTION 8: For New Providers (5 min) - Slides 31-33
-  // ============================================
   {
     id: "startup-section-intro",
     section: "For New Providers",
@@ -784,6 +830,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Financial stewardship tools",
       "Funding navigator for SBA, CDFI, grants",
     ],
+    imageUrl: startupIntro,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
     presenterNotes: [
       "SKIP THIS SECTION if audience is all established providers",
@@ -808,6 +856,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "90+", label: "Checklist Items" },
     ],
     demoRoute: "/start-agency",
+    imageUrl: startupRoadmap,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
     presenterNotes: [
       "Navigate to /start-agency and show the roadmap",
@@ -827,6 +877,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Funding Navigator: SBA, CDFI, County Board grants",
       "Pre-Launch Checklist with progress persistence",
     ],
+    imageUrl: startupFinancial,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
       "Financial literacy is a GAP for most new providers",
@@ -836,9 +888,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // ============================================
   // SECTION 9: Leadership & AI Tools (5 min) - Slides 34-36
-  // ============================================
   {
     id: "leadership-hub",
     section: "Leadership Tools",
@@ -851,6 +901,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Board reporting templates",
       "Succession planning guidance",
     ],
+    imageUrl: leadershipHub,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
     presenterNotes: [
       "This addresses the 'lonely leader' pain point",
@@ -874,6 +926,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "24/7", label: "Available" },
       { value: "Ohio", label: "Specific" },
     ],
+    imageUrl: aiAssistant,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
     presenterNotes: [
       "AI differentiates us from competitors",
@@ -896,6 +950,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     ctaText: "→ LIVE DEMO: Toggle Demo Mode and explore",
     demoRoute: "/command-center",
+    imageUrl: demoMode,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
     presenterNotes: [
       "IF ENGAGEMENT IS LOW, this is your re-hook",
@@ -905,9 +961,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // ============================================
   // SECTION 10: Social Proof (5 min) - Slides 37-38
-  // ============================================
   {
     id: "testimonial-1",
     section: "What Providers Say",
@@ -920,6 +974,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "\"Recovered $12,000 in denied claims the first quarter\"",
       "\"My staff loves the simple MUI workflow\"",
     ],
+    imageUrl: testimonial1,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
       "Testimonials build trust — read these with conviction",
@@ -944,6 +1000,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "6", label: "Months to Launch" },
       { value: "$12K", label: "Saved in Mistakes" },
     ],
+    imageUrl: testimonial2,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
       "This testimonial is for NEW providers in the audience",
@@ -952,9 +1010,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // ============================================
   // SECTION 11: Close Strong (10 min) - Slides 39-45
-  // ============================================
   {
     id: "close-comparison",
     section: "Close Strong",
@@ -968,6 +1024,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "❌ Citation anxiety → ✓ Audit Confidence",
       "❌ Going it alone → ✓ Expert Support",
     ],
+    imageUrl: closeComparison,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
     presenterNotes: [
       "This is your CONTRAST slide — make the gap clear",
@@ -987,6 +1045,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "15-day free trial — no credit card required",
       "Cancel anytime — no long-term contracts",
     ],
+    imageUrl: closePricing,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "Lead with 'simple and transparent' — trust matters",
@@ -1010,6 +1070,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "15-Day", label: "Free Trial" },
       { value: "15%", label: "Annual Discount" },
     ],
+    imageUrl: closePricing,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
     presenterNotes: [
       "Walk through each tier briefly",
@@ -1034,6 +1096,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "60%", label: "Faster Cert" },
       { value: "Free", label: "Enterprise Tier" },
     ],
+    imageUrl: closeConsultation,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
     presenterNotes: [
       "This is your UPSELL for serious buyers",
@@ -1054,6 +1118,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "3️⃣ Take the Compliance Snapshot",
       "4️⃣ Schedule your onboarding call",
     ],
+    imageUrl: closeNextSteps,
+    imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
     presenterNotes: [
       "Make the next step CRYSTAL CLEAR",
@@ -1097,6 +1163,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "How can I help you get started today?",
     ],
     ctaText: "dodd-compliance-compass.lovable.app",
+    imageUrl: closeQa,
+    imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
       "SILENCE IS OK — wait for questions, don't rush to fill",
