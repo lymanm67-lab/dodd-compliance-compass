@@ -113,6 +113,7 @@ import DODDResourcesPage from "./pages/DODDResourcesPage";
 import ActivityLogPage from "./pages/ActivityLogPage";
 import LeadershipPage from "./pages/LeadershipPage";
 import NotificationsPage from "./pages/NotificationsPage";
+import FAQPage from "./pages/FAQPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -336,6 +337,7 @@ function AnimatedRoutes() {
             <Route path="/dodd-forms" element={<DODDFormsPage />} />
             <Route path="/changelog" element={<ChangelogPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />
+            <Route path="/faq" element={<FAQPage />} />
             <Route path="/provider-types" element={<ProviderTypesPage />} />
             <Route path="/ad-lander" element={<AdLandingPage />} />
             <Route path="/webinar" element={<WebinarPage />} />
