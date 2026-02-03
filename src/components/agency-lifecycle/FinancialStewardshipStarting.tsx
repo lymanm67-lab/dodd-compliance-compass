@@ -34,6 +34,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { cn } from "@/lib/utils";
 import { useProviderSelection, ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+import { PROVIDER_PITFALLS, PROVIDER_CHECKLISTS } from "@/data/providerSpecificFinancialData";
 
 const TTS_SCRIPT = `Financial Stewardship is critical for new agency owners. Many agencies fail not from lack of clients, but from cash flow problems.
 
@@ -804,6 +805,17 @@ export function FinancialStewardshipStarting() {
     ? PROVIDER_SCENARIOS[selectedProvider].ttsScript
     : "Let me walk you through three real-world financial scenarios that new Ohio agency owners commonly face. Scenario one: The Careful Planner saved diligently before launching with adequate reserves. Scenario two: The Under-Funded Launch started with minimal savings and faced cash flow crisis. Scenario three: The Over-Extended Borrower took on too much debt too quickly. The lesson? Start lean, save more than you think you need, and understand that the 60 to 90 day payment cycle is the biggest financial challenge.";
 
+  // Get provider-specific pitfalls and checklist
+  const currentPitfalls = selectedProvider && PROVIDER_PITFALLS[selectedProvider]
+    ? PROVIDER_PITFALLS[selectedProvider].pitfalls
+    : ENHANCED_PITFALLS;
+  const currentPitfallsTTS = selectedProvider && PROVIDER_PITFALLS[selectedProvider]
+    ? PROVIDER_PITFALLS[selectedProvider].ttsScript
+    : PITFALLS_TTS;
+  const currentChecklist = selectedProvider && PROVIDER_CHECKLISTS[selectedProvider]
+    ? PROVIDER_CHECKLISTS[selectedProvider]
+    : PLANNING_CHECKLIST;
+
   // Load checklist state from localStorage
   useEffect(() => {
     const saved = localStorage.getItem(CHECKLIST_STORAGE_KEY);
@@ -834,7 +846,7 @@ export function FinancialStewardshipStarting() {
     (estimates.monthlyPayroll + estimates.monthlyOverhead) * monthsToReserve + 
     estimates.startupCosts;
   
-  const checklistProgress = Math.round((completedItems.length / PLANNING_CHECKLIST.length) * 100);
+  const checklistProgress = Math.round((completedItems.length / currentChecklist.length) * 100);
 
   // Margin calculator logic
   const employerTaxAmount = marginCalculator.dspWage * (marginCalculator.employerTaxRate / 100);
@@ -878,7 +890,7 @@ export function FinancialStewardshipStarting() {
       stopSpeaking();
       setIsSpeaking(false);
       setIsScenariosTTSSpeaking(false);
-      speakText(PITFALLS_TTS);
+      speakText(currentPitfallsTTS);
       setIsPitfallsTTSSpeaking(true);
       setTimeout(() => setIsPitfallsTTSSpeaking(false), 120000);
     }
@@ -1139,8 +1151,13 @@ export function FinancialStewardshipStarting() {
                 <span className="flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-destructive" />
                   Common Financial Pitfalls
+                  {providerInfo && (
+                    <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                      {providerInfo.shortLabel}
+                    </Badge>
+                  )}
                   <Badge variant="destructive" className="text-xs">
-                    {ENHANCED_PITFALLS.filter(p => p.severity === "critical").length} Critical
+                    {currentPitfalls.filter(p => p.severity === "critical").length} Critical
                   </Badge>
                 </span>
                 <div className="flex items-center gap-2">
@@ -1168,11 +1185,27 @@ export function FinancialStewardshipStarting() {
               <CardDescription>
                 Avoid these mistakes that sink new agencies
               </CardDescription>
+              <CardDescription>
+                {providerInfo 
+                  ? `Financial pitfalls specific to ${providerInfo.shortLabel} providers`
+                  : "Avoid these mistakes that sink new agencies"
+                }
+              </CardDescription>
             </CardHeader>
           </CollapsibleTrigger>
           <CollapsibleContent>
             <CardContent className="space-y-3">
-              {ENHANCED_PITFALLS.map((pitfall) => {
+              {providerInfo && (
+                <div className="p-3 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
+                  <p className="text-sm text-black flex items-center gap-2">
+                    <providerInfo.icon className="w-4 h-4" />
+                    <span>
+                      These pitfalls are tailored for <strong>{providerInfo.shortLabel}</strong> providers.
+                    </span>
+                  </p>
+                </div>
+              )}
+              {currentPitfalls.map((pitfall) => {
                 const isSelected = selectedPitfall === pitfall.id;
                 return (
                   <motion.div
@@ -1221,19 +1254,12 @@ export function FinancialStewardshipStarting() {
                                 <p className="text-xs font-medium text-destructive mb-1">Impact</p>
                                 <p className="text-xs text-muted-foreground">{pitfall.impact}</p>
                               </div>
-                              <div className="p-3 bg-muted/50 rounded-lg">
-                                <p className="text-xs font-medium mb-1 flex items-center gap-1">
-                                  <FileText className="w-3 h-3" />
-                                  Real Example
-                                </p>
-                                <p className="text-xs text-muted-foreground">{pitfall.example}</p>
-                              </div>
                               <div className="p-3 bg-primary/5 rounded-lg border border-primary/20">
                                 <p className="text-xs font-medium text-primary mb-1 flex items-center gap-1">
                                   <CheckCircle2 className="w-3 h-3" />
-                                  Solution
+                                  How to Avoid
                                 </p>
-                                <p className="text-xs text-muted-foreground">{pitfall.solution}</p>
+                                <p className="text-xs text-muted-foreground">{pitfall.avoidance}</p>
                               </div>
                             </div>
                           </motion.div>
@@ -1464,7 +1490,7 @@ export function FinancialStewardshipStarting() {
                 </span>
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-normal text-muted-foreground">
-                    {completedItems.length}/{PLANNING_CHECKLIST.length}
+                    {completedItems.length}/{currentChecklist.length}
                   </span>
                   <ChevronDown className={cn(
                     "w-4 h-4 transition-transform",
@@ -1489,8 +1515,18 @@ export function FinancialStewardshipStarting() {
               </div>
 
               {/* Checklist Items */}
+              {providerInfo && (
+                <div className="p-3 rounded-lg border-2 border-blue-300 mb-4" style={{ backgroundColor: '#bfdbfe' }}>
+                  <p className="text-sm text-black flex items-center gap-2">
+                    <providerInfo.icon className="w-4 h-4" />
+                    <span>
+                      Checklist tailored for <strong>{providerInfo.shortLabel}</strong> providers.
+                    </span>
+                  </p>
+                </div>
+              )}
               <ul className="space-y-2">
-                {PLANNING_CHECKLIST.map((item, index) => {
+                {currentChecklist.map((item, index) => {
                   const isCompleted = completedItems.includes(item);
                   return (
                     <motion.li
