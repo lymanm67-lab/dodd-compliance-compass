@@ -761,11 +761,11 @@ export default function AgencyStartupPage() {
             {selectedProvider && providerGuidance && selectedProviderInfo && (
               <Alert className={`border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
                 <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color}`} />
-                <AlertTitle className={`${selectedProviderInfo.color} font-semibold`}>
+                <AlertTitle className="text-foreground font-semibold">
                   {selectedProviderInfo.label} Startup Guide
                 </AlertTitle>
                 <AlertDescription className="mt-2 space-y-2">
-                  <p className="text-sm">
+                  <p className="text-sm text-foreground/80">
                     These modules are tailored with {selectedProviderInfo.shortLabel}-specific guidance. 
                     Look for the highlighted tips in each module for requirements unique to your provider type.
                   </p>
