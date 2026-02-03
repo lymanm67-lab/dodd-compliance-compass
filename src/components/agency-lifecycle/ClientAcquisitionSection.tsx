@@ -38,6 +38,7 @@ import { toast } from "sonner";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { cn } from "@/lib/utils";
 import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
+import { PROVIDER_CLIENT_STRATEGIES } from "@/data/providerSpecificClientData";
 
 const downloadAsPDF = (title: string, content: string) => {
   const htmlContent = `
@@ -1971,6 +1972,44 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                   </p>
                 </div>
               </div>
+
+              {/* Provider-Specific Client Strategies */}
+              {selectedProvider && PROVIDER_CLIENT_STRATEGIES[selectedProvider] && (
+                <div className={cn("p-4 rounded-lg border-2", providerInfo?.bgColor, providerInfo?.borderColor)}>
+                  <div className="flex items-center gap-2 mb-3">
+                    {providerInfo && (
+                      <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                        {providerInfo.shortLabel}
+                      </Badge>
+                    )}
+                    <span className="text-sm font-medium">Client Acquisition Tips</span>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Primary Sources</p>
+                      <ul className="space-y-1">
+                        {PROVIDER_CLIENT_STRATEGIES[selectedProvider].primarySources.map((source, i) => (
+                          <li key={i} className="text-sm flex items-start gap-2">
+                            <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-1" />
+                            {source}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Key Relationships</p>
+                      <ul className="space-y-1">
+                        {PROVIDER_CLIENT_STRATEGIES[selectedProvider].keyRelationships.map((rel, i) => (
+                          <li key={i} className="text-sm flex items-start gap-2">
+                            <Handshake className="w-3 h-3 text-primary shrink-0 mt-1" />
+                            {rel}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Strategy Cards */}
               <div className="grid gap-3">

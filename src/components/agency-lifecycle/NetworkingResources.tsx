@@ -15,12 +15,14 @@ import {
   GraduationCap,
   Calendar,
   Star,
-  Check
+  Check,
+  Target
 } from "lucide-react";
 import { useFavoriteCountyBoards } from "@/hooks/useFavoriteCountyBoards";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
+import { PROVIDER_NETWORKING_ORGS } from "@/data/providerSpecificClientData";
 
 interface Organization {
   id: string;
@@ -281,8 +283,14 @@ export function NetworkingResources() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="professional" className="gap-1">
+        <TabsList className="grid w-full grid-cols-5">
+          {selectedProvider && (
+            <TabsTrigger value="provider-specific" className="gap-1">
+              <Target className="w-4 h-4 hidden sm:block" />
+              For You
+            </TabsTrigger>
+          )}
+          <TabsTrigger value="professional" className={cn("gap-1", !selectedProvider && "col-span-1")}>
             <Users className="w-4 h-4 hidden sm:block" />
             Professional
           </TabsTrigger>
@@ -296,9 +304,58 @@ export function NetworkingResources() {
           </TabsTrigger>
           <TabsTrigger value="county" className="gap-1">
             <Building2 className="w-4 h-4 hidden sm:block" />
-            County Boards
+            County
           </TabsTrigger>
         </TabsList>
+
+        {/* Provider-Specific Organizations */}
+        {selectedProvider && PROVIDER_NETWORKING_ORGS[selectedProvider] && (
+          <TabsContent value="provider-specific" className="mt-4">
+            <Card className={cn(providerInfo?.bgColor, "border-2", providerInfo?.borderColor)}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  {providerInfo && (
+                    <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                      {providerInfo.shortLabel}
+                    </Badge>
+                  )}
+                  Recommended Organizations
+                </CardTitle>
+                <CardDescription>
+                  Key organizations and resources specifically for {providerInfo?.shortLabel || "your provider type"}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid gap-3">
+                  {PROVIDER_NETWORKING_ORGS[selectedProvider].map((org) => (
+                    <div 
+                      key={org.name}
+                      className="p-4 rounded-lg border bg-background hover:shadow-sm transition-shadow"
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-semibold text-sm">{org.name}</h4>
+                          <p className="text-sm text-muted-foreground mt-1">{org.description}</p>
+                          <p className="text-xs mt-2">
+                            <span className="font-medium text-primary">Why relevant:</span> {org.relevance}
+                          </p>
+                        </div>
+                        {org.website && (
+                          <Button asChild variant="outline" size="sm" className="shrink-0 gap-1">
+                            <a href={org.website} target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="w-3 h-3" />
+                              Visit
+                            </a>
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        )}
 
         <TabsContent value="professional" className="mt-4">
           <div className="grid gap-4 md:grid-cols-2">

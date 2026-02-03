@@ -49,6 +49,8 @@ import { FinancialStewardshipSustaining } from "@/components/agency-lifecycle/Fi
 
 import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
 import { getAssessmentQuestionsForProvider } from "@/data/providerSpecificAssessment";
+import { getTimelineCyclesForProvider, TimelineCycle as ProviderTimelineCycle } from "@/data/providerSpecificTimelineCycles";
+import { PROVIDER_PITFALLS } from "@/data/providerSpecificFinancialData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -296,6 +298,17 @@ export default function SustainingAgencyPage() {
   // Get provider-specific assessment questions
   const assessmentQuestions = useMemo(() => {
     return getAssessmentQuestionsForProvider(selectedProvider);
+  }, [selectedProvider]);
+
+  // Get provider-specific timeline cycles
+  const providerTimelineCycles = useMemo(() => {
+    return getTimelineCyclesForProvider(selectedProvider);
+  }, [selectedProvider]);
+
+  // Get provider-specific pitfalls
+  const providerPitfalls = useMemo(() => {
+    if (!selectedProvider) return null;
+    return PROVIDER_PITFALLS[selectedProvider] || null;
   }, [selectedProvider]);
   
   const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
@@ -740,6 +753,11 @@ Remember: an honest self-assessment is your first line of defense against compli
                 const requiredTier = isMonthly ? "Starter+" : "Growth+";
                 const featureKey = isMonthly ? "sustaining_monthly" : "sustaining_quarterly_annual";
                 
+                // Get provider-specific tasks for this cycle frequency
+                const providerCycle = providerTimelineCycles.find(
+                  (pc) => pc.frequency === cycle.id
+                );
+                
                 const cycleContent = (
                   <CollapsiblePageSection
                     key={cycle.id}
@@ -756,7 +774,7 @@ Remember: an honest self-assessment is your first line of defense against compli
                           </Badge>
                         )}
                         {getProgress(cycle) === 100 ? (
-                          <Badge className="bg-green-500 text-white gap-1">
+                          <Badge className="bg-emerald-500 text-white gap-1">
                             <CheckCircle2 className="w-3 h-3" />
                             Done
                           </Badge>
@@ -774,6 +792,44 @@ Remember: an honest self-assessment is your first line of defense against compli
                       </div>
                     ) : (
                       <div className="px-4 md:px-8 space-y-4">
+                        {/* Provider-Specific Tasks */}
+                        {providerCycle && providerInfo && (
+                          <div className={cn("p-4 rounded-lg border-2", providerInfo.bgColor, `border-${providerInfo.color.replace('text-', '')}/30`)}>
+                            <div className="flex items-center gap-2 mb-3">
+                              <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                                {providerInfo.shortLabel}
+                              </Badge>
+                              <span className="text-sm font-medium">Key {providerCycle.label} Tasks</span>
+                            </div>
+                            <div className="grid gap-2">
+                              {providerCycle.tasks.map((task) => (
+                                <div 
+                                  key={task.id}
+                                  className="flex items-start gap-2 text-sm"
+                                >
+                                  {task.isCompliance ? (
+                                    <Shield className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                                  ) : (
+                                    <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                                  )}
+                                  <div>
+                                    <span className="font-medium">{task.task}</span>
+                                    {task.isCompliance && (
+                                      <Badge variant="outline" className="ml-2 text-[10px] border-amber-500 text-amber-600">
+                                        Compliance
+                                      </Badge>
+                                    )}
+                                    <p className="text-muted-foreground text-xs">{task.description}</p>
+                                    {task.tip && (
+                                      <p className="text-xs text-primary mt-1">💡 {task.tip}</p>
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
                         {/* Audio Guide */}
                         <div className="flex items-center gap-2">
                           <Tooltip>
@@ -816,52 +872,55 @@ Remember: an honest self-assessment is your first line of defense against compli
                           </FeatureGate>
                         )}
 
-                        {/* Checklist */}
-                        <div className="grid gap-3">
-                          {cycle.checklist.map((item) => (
-                            <motion.div
-                              key={item.id}
-                              initial={{ opacity: 0, x: -10 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              className={cn(
-                                "flex items-start gap-3 p-3 rounded-lg border transition-colors",
-                                completedItems.has(item.id) 
-                                  ? "bg-emerald-500/10 border-emerald-500/30" 
-                                  : "bg-card border-border hover:bg-muted/50"
-                              )}
-                            >
-                              <Checkbox
-                                id={item.id}
-                                checked={completedItems.has(item.id)}
-                                onCheckedChange={() => toggleItem(item.id)}
-                                className="mt-0.5"
-                              />
-                              <div className="flex-1 min-w-0">
-                                <label
-                                  htmlFor={item.id}
-                                  className={cn(
-                                    "font-medium cursor-pointer flex items-center gap-2",
-                                    completedItems.has(item.id) && "line-through text-muted-foreground"
-                                  )}
-                                >
-                                  {item.label}
-                                  {item.critical && (
-                                    <Badge variant="destructive" className="text-xs">Critical</Badge>
-                                  )}
-                                </label>
-                                {item.description && (
-                                  <p className="text-sm text-muted-foreground mt-0.5">
-                                    {item.description}
-                                  </p>
+                        {/* General Checklist */}
+                        <div className="space-y-2">
+                          <p className="text-sm font-medium text-muted-foreground">General Checklist</p>
+                          <div className="grid gap-3">
+                            {cycle.checklist.map((item) => (
+                              <motion.div
+                                key={item.id}
+                                initial={{ opacity: 0, x: -10 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                className={cn(
+                                  "flex items-start gap-3 p-3 rounded-lg border transition-colors",
+                                  completedItems.has(item.id) 
+                                    ? "bg-emerald-500/10 border-emerald-500/30" 
+                                    : "bg-card border-border hover:bg-muted/50"
                                 )}
-                              </div>
-                              {completedItems.has(item.id) ? (
-                                <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                              ) : (
-                                <Circle className="w-5 h-5 text-muted-foreground/30 shrink-0" />
-                              )}
-                            </motion.div>
-                          ))}
+                              >
+                                <Checkbox
+                                  id={item.id}
+                                  checked={completedItems.has(item.id)}
+                                  onCheckedChange={() => toggleItem(item.id)}
+                                  className="mt-0.5"
+                                />
+                                <div className="flex-1 min-w-0">
+                                  <label
+                                    htmlFor={item.id}
+                                    className={cn(
+                                      "font-medium cursor-pointer flex items-center gap-2",
+                                      completedItems.has(item.id) && "line-through text-muted-foreground"
+                                    )}
+                                  >
+                                    {item.label}
+                                    {item.critical && (
+                                      <Badge variant="destructive" className="text-xs">Critical</Badge>
+                                    )}
+                                  </label>
+                                  {item.description && (
+                                    <p className="text-sm text-muted-foreground mt-0.5">
+                                      {item.description}
+                                    </p>
+                                  )}
+                                </div>
+                                {completedItems.has(item.id) ? (
+                                  <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                                ) : (
+                                  <Circle className="w-5 h-5 text-muted-foreground/30 shrink-0" />
+                                )}
+                              </motion.div>
+                            ))}
+                          </div>
                         </div>
                       </div>
                     )}
@@ -873,10 +932,10 @@ Remember: an honest self-assessment is your first line of defense against compli
             </div>
           </CollapsiblePageSection>
 
-          {/* 4. PREPARE: Warning Indicators */}
-          <Card className="border-yellow-500/30 bg-yellow-500/5">
+          {/* 4. PREPARE: Warning Indicators - Provider-Specific Pitfalls */}
+          <Card className="border-amber-500/30 bg-amber-500/5">
             <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 text-yellow-600 flex-wrap">
+              <CardTitle className="flex items-center gap-2 text-amber-600 flex-wrap">
                 <AlertTriangle className="w-5 h-5" />
                 Common Pitfalls to Avoid
                 {providerInfo && (
@@ -887,27 +946,63 @@ Remember: an honest self-assessment is your first line of defense against compli
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <ul className="space-y-2 text-sm">
-                <li className="flex items-start gap-2">
-                  <span className="text-yellow-500">•</span>
-                  <span>Letting training certifications lapse - set reminders 60 days before expiration</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-yellow-500">•</span>
-                  <span>Documentation backlogs - same-day documentation prevents compliance gaps</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-yellow-500">•</span>
-                  <span>MUI reporting delays - must report within required timeframes</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-yellow-500">•</span>
-                  <span>Billing submission delays - late submissions risk payment denials</span>
-                </li>
-              </ul>
+              {providerPitfalls ? (
+                <div className="space-y-3">
+                  {providerPitfalls.pitfalls.map((pitfall) => (
+                    <div 
+                      key={pitfall.id}
+                      className={cn(
+                        "p-3 rounded-lg border",
+                        pitfall.severity === "critical" && "border-red-500/30 bg-red-500/5",
+                        pitfall.severity === "high" && "border-amber-500/30 bg-amber-500/5",
+                        pitfall.severity === "medium" && "border-yellow-500/30 bg-yellow-500/5"
+                      )}
+                    >
+                      <div className="flex items-start justify-between gap-2 mb-1">
+                        <span className="font-medium text-sm">{pitfall.title}</span>
+                        <Badge 
+                          variant="outline" 
+                          className={cn(
+                            "text-xs shrink-0",
+                            pitfall.severity === "critical" && "border-red-500 text-red-600",
+                            pitfall.severity === "high" && "border-amber-500 text-amber-600",
+                            pitfall.severity === "medium" && "border-yellow-500 text-yellow-600"
+                          )}
+                        >
+                          {pitfall.severity}
+                        </Badge>
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-2">{pitfall.description}</p>
+                      <div className="text-xs space-y-1">
+                        <p><span className="font-medium text-red-600">Impact:</span> {pitfall.impact}</p>
+                        <p><span className="font-medium text-emerald-600">Avoid:</span> {pitfall.avoidance}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <ul className="space-y-2 text-sm">
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-500">•</span>
+                    <span>Letting training certifications lapse - set reminders 60 days before expiration</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-500">•</span>
+                    <span>Documentation backlogs - same-day documentation prevents compliance gaps</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-500">•</span>
+                    <span>MUI reporting delays - must report within required timeframes</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-500">•</span>
+                    <span>Billing submission delays - late submissions risk payment denials</span>
+                  </li>
+                </ul>
+              )}
               
               {/* Reminder Setup Link - Growth+ */}
-              <div className="pt-2 border-t border-yellow-500/20">
+              <div className="pt-2 border-t border-amber-500/20">
                 <p className="text-sm text-muted-foreground mb-2">
                   Avoid these pitfalls with proactive deadline management:
                 </p>
