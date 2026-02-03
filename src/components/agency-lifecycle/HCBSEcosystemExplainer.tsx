@@ -1,47 +1,30 @@
 import { useState } from "react";
 import { 
-  Home, Building, Heart, User, Briefcase, Shield, Stethoscope, Car, Sun, Wallet,
-  ChevronDown, ChevronUp, Info, Network, Play, Pause, Square, Rocket, RefreshCw, LogOut
+  ChevronDown, ChevronUp, Info, Network, Play, Pause, Square, Rocket, RefreshCw, LogOut, Heart
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { createNaturalUtterance, addNaturalPauses, stopSpeaking } from "@/lib/speechUtils";
+import { PROVIDER_TYPE_CONFIG, PROVIDER_CATEGORIES, getProvidersByCategory } from "@/constants/providerTypes";
 
-const PROVIDER_ECOSYSTEM = [
-  {
-    category: "Core DD Residential",
-    color: "hsl(221,83%,53%)",
-    description: "Primary DODD-certified residential services",
-    providers: [
-      { id: "group-home", name: "Group Homes", icon: Home, short: "Residential care for 4-8 individuals" },
-      { id: "icf", name: "ICF", icon: Building, short: "Intensive medical/behavioral care" },
-      { id: "shared-living", name: "Shared Living", icon: Heart, short: "Family-based host home care" },
-    ]
-  },
-  {
-    category: "DD Support Services",
-    color: "hsl(280,65%,60%)",
-    description: "Non-residential DODD support",
-    providers: [
-      { id: "independent", name: "Independent Provider", icon: User, short: "Direct 1:1 community support" },
-      { id: "agency", name: "Agency Provider", icon: Briefcase, short: "Community employment & day services" },
-      { id: "youth-housing", name: "Youth Housing (QRTP)", icon: Shield, short: "Transition-age youth residential" },
-    ]
-  },
-  {
-    category: "Complementary HCBS",
-    color: "hsl(45,93%,47%)",
-    description: "Services that support DD individuals but operate under different funding/licensing",
-    providers: [
-      { id: "home-health", name: "Home Health", icon: Stethoscope, short: "Skilled nursing & therapy in home" },
-      { id: "medical-transport", name: "Medical Transport (NEMT)", icon: Car, short: "Medicaid transportation to appointments" },
-      { id: "adult-day", name: "Adult Day Services", icon: Sun, short: "Structured daytime programming" },
-      { id: "money-manager", name: "Money Manager", icon: Wallet, short: "Rep Payee & financial support" },
-    ]
-  }
-];
+// Build ecosystem data from centralized constants
+const PROVIDER_ECOSYSTEM = Object.entries(PROVIDER_CATEGORIES).map(([key, category]) => ({
+  category: category.label,
+  color: category.hsl,
+  description: category.description,
+  providers: category.providers.map(id => {
+    const config = PROVIDER_TYPE_CONFIG[id];
+    return {
+      id,
+      name: config.shortLabel,
+      icon: config.icon,
+      short: config.ttsDescription.split('.')[0],
+      hsl: config.hsl,
+    };
+  }),
+}));
 
 const TTS_CONTENT = `
 How These 10 Services Support the DD Ecosystem, and Why This App is Essential.
@@ -196,7 +179,7 @@ export function HCBSEcosystemExplainer() {
                       >
                         <provider.icon 
                           className="h-3 w-3 shrink-0" 
-                          style={{ color: category.color }} 
+                          style={{ color: provider.hsl }} 
                         />
                         <span className="truncate max-w-[80px] sm:max-w-none">{provider.name}</span>
                       </div>
