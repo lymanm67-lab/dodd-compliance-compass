@@ -191,7 +191,7 @@ export default function DemoTrainingPage() {
       description: "Provider types with Starting, Sustaining, Succession guides",
       icon: Building2,
       route: "/provider-types",
-      demoCount: 7, // 7 provider types including Home Health
+      demoCount: 10, // 10 provider types including Home Health, NEMT, ADS, Money Manager
     },
   ];
 
