@@ -89,7 +89,7 @@ export function LoanProviderIntegration() {
           <Badge variant="secondary" className="ml-2 bg-green-100 text-green-700">Free Tool</Badge>
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          Find the right funding source for your I/DD agency startup costs
+          Find the right funding source for your HCBS provider startup costs
         </p>
       </CardHeader>
       <CardContent className="space-y-6">

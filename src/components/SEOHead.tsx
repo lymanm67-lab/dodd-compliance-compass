@@ -24,7 +24,7 @@ const DEFAULT_DESCRIPTION = "Comprehensive compliance platform for Ohio HCBS pro
 export function SEOHead({
   title,
   description = DEFAULT_DESCRIPTION,
-  keywords = "Ohio DODD, compliance, audit, DD agency, developmental disabilities",
+  keywords = "Ohio HCBS, compliance, audit, DODD, home health, provider agency, developmental disabilities",
   image = DEFAULT_IMAGE,
   url = "",
   type = "website",
