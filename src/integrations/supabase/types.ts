@@ -1953,6 +1953,48 @@ export type Database = {
           },
         ]
       }
+      expansion_reminders: {
+        Row: {
+          created_at: string
+          email_enabled: boolean | null
+          id: string
+          last_reminder_sent: string | null
+          launch_date: string | null
+          next_reminder_at: string | null
+          notes: string | null
+          reminder_days: number[] | null
+          state_code: string
+          state_name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email_enabled?: boolean | null
+          id?: string
+          last_reminder_sent?: string | null
+          launch_date?: string | null
+          next_reminder_at?: string | null
+          notes?: string | null
+          reminder_days?: number[] | null
+          state_code: string
+          state_name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email_enabled?: boolean | null
+          id?: string
+          last_reminder_sent?: string | null
+          launch_date?: string | null
+          next_reminder_at?: string | null
+          notes?: string | null
+          reminder_days?: number[] | null
+          state_code?: string
+          state_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       faq_submissions: {
         Row: {
           admin_notes: string | null
