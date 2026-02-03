@@ -58,7 +58,9 @@ Sustaining Your Agency: Master compliance, optimize billing, retain clients, and
 
 Exiting with Legacy: When it's time to transition, our succession planning tools help you value your business, find qualified buyers, and protect the individuals you serve.
 
-Whether you're launching a DODD-certified residential program or a complementary HCBS service, this app guides you through every stage of your agency's lifecycle.
+Real World Example: Sarah lives in a Group Home, receives skilled nursing from a Home Health provider, attends an Adult Day program for vocational training, uses non-emergency medical transportation for doctor visits, and has a Money Manager as her Representative Payee. Five different providers work together to support her independence.
+
+The Bottom Line: Whether you're launching a DODD-certified residential program or a complementary HCBS service, this app guides you through every stage—from your first licensing application to your final handoff. You're never alone in building, running, or transitioning your agency.
 `;
 
 export function HCBSEcosystemExplainer() {
