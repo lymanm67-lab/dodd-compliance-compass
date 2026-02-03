@@ -2053,7 +2053,7 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                       <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Primary Sources</p>
                       <ul className="space-y-1">
                         {PROVIDER_CLIENT_STRATEGIES[selectedProvider].primarySources.map((source, i) => (
-                          <li key={i} className="text-sm flex items-start gap-2">
+                          <li key={i} className="text-sm flex items-start gap-2 text-black">
                             <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-1" />
                             {source}
                           </li>
@@ -2064,7 +2064,7 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                       <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Key Relationships</p>
                       <ul className="space-y-1">
                         {PROVIDER_CLIENT_STRATEGIES[selectedProvider].keyRelationships.map((rel, i) => (
-                          <li key={i} className="text-sm flex items-start gap-2">
+                          <li key={i} className="text-sm flex items-start gap-2 text-black">
                             <Handshake className="w-3 h-3 text-primary shrink-0 mt-1" />
                             {rel}
                           </li>
