@@ -7,23 +7,23 @@ import { Link } from "react-router-dom";
 const softwareFAQs = [
   {
     question: "What is DODD compliance software?",
-    answer: "DODD compliance software helps Ohio developmental disabilities providers manage regulatory requirements, track staff certifications, document incidents, and prepare for audits. Compliance Compass is purpose-built for Ohio DODD providers with features like automated reminders, mock audits, and Plan of Correction generators."
+    answer: "DODD compliance software helps Ohio developmental disabilities providers manage regulatory requirements, track staff certifications, document incidents, and prepare for audits. FocusOS is purpose-built for Ohio DODD providers with features like automated reminders, mock audits, and Plan of Correction generators."
   },
   {
     question: "How much does DODD compliance software cost?",
-    answer: "DODD compliance software typically ranges from $50-500/month depending on features and agency size. Compliance Compass offers a free tier with essential tools, Growth plans starting at $29/month, and Professional plans with full features at $79/month. Enterprise pricing is available for large agencies."
+    answer: "DODD compliance software typically ranges from $50-500/month depending on features and agency size. FocusOS offers a free tier with essential tools, Growth plans starting at $29/month, and Professional plans with full features at $79/month. Enterprise pricing is available for large agencies."
   },
   {
     question: "What features should I look for in DD compliance software?",
     answer: "Essential features for DD compliance software include: certification tracking with expiration alerts, incident reporting workflows, document management, mock audit tools, staff training tracking, EVV integration, and Plan of Correction generation. Ohio-specific features like OAC rule references are crucial."
   },
   {
-    question: "Is Compliance Compass better than spreadsheets for tracking compliance?",
-    answer: "Yes. While spreadsheets work for small agencies, they lack automated reminders, audit trails, real-time dashboards, and collaboration features. Compliance Compass provides automatic expiration alerts, generates audit-ready reports instantly, and eliminates the risk of human error in manual tracking."
+    question: "Is FocusOS better than spreadsheets for tracking compliance?",
+    answer: "Yes. While spreadsheets work for small agencies, they lack automated reminders, audit trails, real-time dashboards, and collaboration features. FocusOS provides automatic expiration alerts, generates audit-ready reports instantly, and eliminates the risk of human error in manual tracking."
   },
   {
-    question: "Can Compliance Compass integrate with our existing systems?",
-    answer: "Compliance Compass integrates with common DD provider systems including EVV platforms, HR systems, and document storage. Our API allows custom integrations, and we support data import from spreadsheets. Contact us for specific integration requirements."
+    question: "Can FocusOS integrate with our existing systems?",
+    answer: "FocusOS integrates with common DD provider systems including EVV platforms, HR systems, and document storage. Our API allows custom integrations, and we support data import from spreadsheets. Contact us for specific integration requirements."
   }
 ];
 
@@ -40,7 +40,7 @@ export default function DODDComplianceSoftwarePage() {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="DODD Compliance Software for Ohio DD Providers | Compliance Compass"
+        title="DODD Compliance Software for Ohio DD Providers | FocusOS"
         description="Purpose-built compliance software for Ohio DODD providers. Track certifications, manage incidents, prepare for audits, and stay compliant year-round. Free trial available."
         keywords="DODD compliance software, Ohio DD compliance, developmental disabilities software, DODD provider software, Ohio compliance management"
         url="/dodd-compliance-software"
@@ -63,7 +63,7 @@ export default function DODDComplianceSoftwarePage() {
               DODD Compliance Software That Actually Works
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Stop juggling spreadsheets. Compliance Compass is the audit-readiness operating system built specifically for Ohio developmental disabilities providers.
+              Stop juggling spreadsheets. FocusOS is the audit-readiness operating system built specifically for Ohio developmental disabilities providers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
@@ -113,7 +113,7 @@ export default function DODDComplianceSoftwarePage() {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
-            Why Choose Compliance Compass?
+            Why Choose FocusOS?
           </h2>
           <div className="max-w-4xl mx-auto">
             <div className="grid md:grid-cols-2 gap-8">
@@ -137,7 +137,7 @@ export default function DODDComplianceSoftwarePage() {
               </Card>
               <Card className="bg-primary/5 border-primary/30">
                 <CardHeader>
-                  <CardTitle className="text-primary">With Compliance Compass</CardTitle>
+                  <CardTitle className="text-primary">With FocusOS</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {[
@@ -165,7 +165,7 @@ export default function DODDComplianceSoftwarePage() {
             Explore Our Compliance Tools
           </h2>
           <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Compliance Compass offers a complete suite of tools for Ohio DD providers
+            FocusOS offers a complete suite of tools for Ohio DD providers
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             <Link to="/ohio-dodd-audit-checklist" className="group">
@@ -236,7 +236,7 @@ export default function DODDComplianceSoftwarePage() {
             Ready to Simplify DODD Compliance?
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join hundreds of Ohio DD providers who trust Compliance Compass for their compliance needs.
+            Join hundreds of Ohio DD providers who trust FocusOS for their compliance needs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild>

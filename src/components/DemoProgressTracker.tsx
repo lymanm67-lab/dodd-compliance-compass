@@ -324,7 +324,7 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
                 Demo Progress Tracker
               </DialogTitle>
               <DialogDescription>
-                Explore all features to see the full power of Compliance Compass
+                Explore all features to see the full power of FocusOS
               </DialogDescription>
             </DialogHeader>
 
@@ -418,7 +418,7 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
                 🎉 Tour Complete! 🎉
               </DialogTitle>
               <DialogDescription className="text-base">
-                You've explored all {DEMO_FEATURES.length} features of Compliance Compass!
+                You've explored all {DEMO_FEATURES.length} features of FocusOS!
               </DialogDescription>
             </DialogHeader>
             
@@ -534,7 +534,7 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
             Demo Progress Tracker
           </DialogTitle>
           <DialogDescription>
-            Explore all features to see the full power of Compliance Compass
+            Explore all features to see the full power of FocusOS
           </DialogDescription>
         </DialogHeader>
 
@@ -674,7 +674,7 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
               🎉 Tour Complete! 🎉
             </DialogTitle>
             <DialogDescription className="text-base">
-              You've explored all {DEMO_FEATURES.length} features of Compliance Compass!
+              You've explored all {DEMO_FEATURES.length} features of FocusOS!
             </DialogDescription>
           </DialogHeader>
           

@@ -8,7 +8,7 @@ import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 import { useDemo } from "@/contexts/DemoContext";
 
 const INSTRUCTIONS_TEXT = `
-Welcome to the Compliance Compass Demo! This app helps Ohio DODD provider agencies stay audit-ready.
+Welcome to the FocusOS Demo! This app helps Ohio DODD provider agencies stay audit-ready.
 
 Here's what you can explore:
 

@@ -19,7 +19,7 @@ const auditTOCSections = [
 const auditFAQs = [
   {
     question: "What documents do I need for an Ohio DODD audit?",
-    answer: "Ohio DODD audits typically require: Staff training records and certifications, Individual Service Plans (ISPs), incident reports and MUI documentation, medication administration records, financial records, background check documentation, and policies & procedures manuals. Compliance Compass helps you organize all these documents year-round."
+    answer: "Ohio DODD audits typically require: Staff training records and certifications, Individual Service Plans (ISPs), incident reports and MUI documentation, medication administration records, financial records, background check documentation, and policies & procedures manuals. FocusOS helps you organize all these documents year-round."
   },
   {
     question: "How often does Ohio DODD conduct provider audits?",
@@ -31,7 +31,7 @@ const auditFAQs = [
   },
   {
     question: "How can I prepare for a surprise DODD audit?",
-    answer: "Prepare for surprise DODD audits by: maintaining real-time documentation, conducting monthly self-audits using our Mock Audit tool, keeping staff certifications current with automated reminders, organizing documents in a searchable vault, and using compliance checklists daily. Compliance Compass transforms audit prep into daily habits."
+    answer: "Prepare for surprise DODD audits by: maintaining real-time documentation, conducting monthly self-audits using our Mock Audit tool, keeping staff certifications current with automated reminders, organizing documents in a searchable vault, and using compliance checklists daily. FocusOS transforms audit prep into daily habits."
   },
   {
     question: "What happens if I fail an Ohio DODD audit?",
@@ -51,7 +51,7 @@ const auditFAQs = [
   },
   {
     question: "Can DODD audit my billing claims?",
-    answer: "Yes. DODD audits often include billing verification, especially for Waiver services. Auditors cross-reference billed units against EVV records, service notes, and staff schedules. Mismatches between documentation and claims are a major citation area. Compliance Compass links every claim to supporting documentation."
+    answer: "Yes. DODD audits often include billing verification, especially for Waiver services. Auditors cross-reference billed units against EVV records, service notes, and staff schedules. Mismatches between documentation and claims are a major citation area. FocusOS links every claim to supporting documentation."
   }
 ];
 

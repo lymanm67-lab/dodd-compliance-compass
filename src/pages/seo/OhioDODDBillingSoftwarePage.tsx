@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { QuickJumpTOC } from "@/components/seo/QuickJumpTOC";
 
 const billingTOCSections = [
-  { id: "comparison", label: "Why Compliance Compass" },
+  { id: "comparison", label: "Why FocusOS" },
   { id: "workflow", label: "Billing Workflow" },
   { id: "features", label: "Billing Features" },
   { id: "service-codes", label: "Service Codes" },
@@ -24,8 +24,8 @@ const billingFAQs = [
     answer: "DODD billing software helps Ohio developmental disabilities providers submit claims, track reimbursements, and manage MCO contracts. It supports Ohio Medicaid billing codes like T1019, T1021, and generates 837P ANSI X12 claim files for electronic submission to MCOs like Buckeye, CareSource, Molina, and UHC."
   },
   {
-    question: "How does Compliance Compass compare to Brittco for DODD billing?",
-    answer: "While Brittco focuses primarily on billing, Compliance Compass integrates billing with compliance—giving you claims tracking, 837P file generation, AND audit preparation, staff certification tracking, and mock audits in one platform. We're the only solution combining billing with complete compliance management."
+    question: "How does FocusOS compare to Brittco for DODD billing?",
+    answer: "While Brittco focuses primarily on billing, FocusOS integrates billing with compliance—giving you claims tracking, 837P file generation, AND audit preparation, staff certification tracking, and mock audits in one platform. We're the only solution combining billing with complete compliance management."
   },
   {
     question: "What MCOs does your billing software support?",
@@ -33,7 +33,7 @@ const billingFAQs = [
   },
   {
     question: "Can I generate 837P claim files for Ohio Medicaid?",
-    answer: "Yes. Compliance Compass generates ANSI X12 837P claim files compliant with Ohio Medicaid requirements. Our automation tool supports batch claim creation, service code validation, and direct submission to MCO portals or clearinghouses."
+    answer: "Yes. FocusOS generates ANSI X12 837P claim files compliant with Ohio Medicaid requirements. Our automation tool supports batch claim creation, service code validation, and direct submission to MCO portals or clearinghouses."
   },
   {
     question: "How do you help reduce claim denials?",
@@ -49,7 +49,7 @@ const billingFAQs = [
   },
   {
     question: "How does billing connect to audit compliance?",
-    answer: "Every claim in Compliance Compass links to supporting documentation—EVV records, service notes, and staff credentials. When DODD audits your billing, you can instantly pull the compliance trail for any claim. This is what sets us apart from billing-only software."
+    answer: "Every claim in FocusOS links to supporting documentation—EVV records, service notes, and staff credentials. When DODD audits your billing, you can instantly pull the compliance trail for any claim. This is what sets us apart from billing-only software."
   },
   {
     question: "What is the timely filing deadline for Ohio Medicaid claims?",
@@ -136,7 +136,7 @@ export default function OhioDODDBillingSoftwarePage() {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Ohio DODD Billing Software - MCO Claims & 837P Generation | Compliance Compass"
+        title="Ohio DODD Billing Software - MCO Claims & 837P Generation | FocusOS"
         description="Ohio DODD billing software with MCO claim tracking, 837P file generation, and AI denial analysis. Supports Buckeye, CareSource, Molina, UHC. Integrated with EVV and compliance tools."
         keywords="Ohio DODD billing software, DODD claims management, Ohio Medicaid billing, 837P claim files, MCO billing Ohio, Buckeye billing, CareSource claims, DD provider billing software, T1019 billing Ohio"
         url="/ohio-dodd-billing-software"
@@ -160,7 +160,7 @@ export default function OhioDODDBillingSoftwarePage() {
               Ohio DODD Billing Software
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Stop switching between billing and compliance tools. Compliance Compass combines MCO claims management, 837P generation, and audit-readiness in one integrated platform built specifically for Ohio DD providers.
+              Stop switching between billing and compliance tools. FocusOS combines MCO claims management, 837P generation, and audit-readiness in one integrated platform built specifically for Ohio DD providers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
@@ -216,7 +216,7 @@ export default function OhioDODDBillingSoftwarePage() {
       <section id="comparison" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
-            Why Compliance Compass vs. Billing-Only Software?
+            Why FocusOS vs. Billing-Only Software?
           </h2>
           <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
             Most billing software stops at claims. We connect your billing to compliance documentation for audit-proof revenue cycle management.
@@ -245,7 +245,7 @@ export default function OhioDODDBillingSoftwarePage() {
             </Card>
             <Card className="bg-primary/5 border-primary/30">
               <CardHeader>
-                <CardTitle className="text-primary">Compliance Compass</CardTitle>
+                <CardTitle className="text-primary">FocusOS</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 {[
@@ -620,7 +620,7 @@ export default function OhioDODDBillingSoftwarePage() {
             Ready to Simplify DODD Billing?
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join Ohio DD providers who use Compliance Compass for integrated billing and compliance management. Stop losing revenue to preventable denials.
+            Join Ohio DD providers who use FocusOS for integrated billing and compliance management. Stop losing revenue to preventable denials.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild>

@@ -185,7 +185,7 @@ export function IncidentReportActions({
         </div>
         
         <div class="footer">
-          <p>This report was generated using the DODD Compliance Compass MUI Incident Reporting Workflow.</p>
+          <p>This report was generated using the FocusOS MUI Incident Reporting Workflow.</p>
           <p>Retain this document and submit to the County Board as required by OAC 5123-17-02.</p>
         </div>
       </body>

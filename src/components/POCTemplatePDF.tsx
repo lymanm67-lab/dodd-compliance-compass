@@ -14,7 +14,7 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>Plan of Correction Template - Compliance Compass</title>
+          <title>Plan of Correction Template - FocusOS</title>
           <style>
             @page {
               size: letter;
@@ -250,7 +250,7 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
               <img src="${fdcLogo}" class="logo" alt="FDC Logo" />
               <div class="company-info">
                 <h1>Focused Driven Compliance Advisors, LLC</h1>
-                <p>Compliance Compass App</p>
+                <p>FocusOS</p>
               </div>
             </div>
             <div class="doc-title">
@@ -532,7 +532,7 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
           </div>
 
           <div class="footer">
-            <span class="footer-brand">Focused Driven Compliance Advisors, LLC | Compliance Compass App</span>
+            <span class="footer-brand">Focused Driven Compliance Advisors, LLC | FocusOS</span>
             <span>Generated: ${new Date().toLocaleDateString()}</span>
           </div>
         </body>

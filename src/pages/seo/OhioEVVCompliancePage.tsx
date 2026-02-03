@@ -15,11 +15,11 @@ const evvFAQs = [
   },
   {
     question: "What EVV systems are approved for Ohio DODD providers?",
-    answer: "Ohio allows providers to use the state's aggregator system (Sandata) or select an alternative EVV vendor that meets state requirements. Compliance Compass integrates with both options and provides a built-in EVV solution that captures all required data points while connecting to your billing and compliance workflows."
+    answer: "Ohio allows providers to use the state's aggregator system (Sandata) or select an alternative EVV vendor that meets state requirements. FocusOS integrates with both options and provides a built-in EVV solution that captures all required data points while connecting to your billing and compliance workflows."
   },
   {
     question: "What happens if EVV data doesn't match my billing claims?",
-    answer: "EVV-to-billing mismatches are a top reason for Ohio Medicaid claim denials. If your billed units don't match EVV-documented service hours, claims will be rejected or flagged for audit. Compliance Compass automatically reconciles EVV data to claims before submission, preventing costly denials."
+    answer: "EVV-to-billing mismatches are a top reason for Ohio Medicaid claim denials. If your billed units don't match EVV-documented service hours, claims will be rejected or flagged for audit. FocusOS automatically reconciles EVV data to claims before submission, preventing costly denials."
   },
   {
     question: "How do I handle EVV exceptions and manual entries?",
@@ -27,7 +27,7 @@ const evvFAQs = [
   },
   {
     question: "Can caregivers use their personal phones for EVV?",
-    answer: "Yes, Ohio allows mobile EVV using smartphones with GPS capability. Compliance Compass offers a mobile app for caregivers that captures clock-in/out with GPS verification, supports offline mode for rural areas with poor connectivity, and syncs automatically when connection is restored."
+    answer: "Yes, Ohio allows mobile EVV using smartphones with GPS capability. FocusOS offers a mobile app for caregivers that captures clock-in/out with GPS verification, supports offline mode for rural areas with poor connectivity, and syncs automatically when connection is restored."
   },
   {
     question: "How does EVV affect DODD audits?",
@@ -233,11 +233,11 @@ export default function OhioEVVCompliancePage() {
         </div>
       </section>
 
-      {/* Compliance Compass EVV */}
+      {/* FocusOS EVV */}
       <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
-            Compliance Compass EVV Solution
+            FocusOS EVV Solution
           </h2>
           <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
             Purpose-built for Ohio DD providers with full compliance integration
@@ -343,7 +343,7 @@ export default function OhioEVVCompliancePage() {
             Ready to Simplify EVV Compliance?
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join Ohio DD providers who use Compliance Compass for integrated EVV, billing, and compliance management.
+            Join Ohio DD providers who use FocusOS for integrated EVV, billing, and compliance management.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild>
