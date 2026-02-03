@@ -61,6 +61,7 @@ import { useLifecycleProgress, updateStreakOnActivity, syncStreakToDatabase } fr
 import { useAuth } from "@/hooks/useAuth";
 import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
 import { ProviderSelector } from "@/components/agency-lifecycle/ProviderSelector";
+import { HCBSEcosystemExplainer } from "@/components/agency-lifecycle/HCBSEcosystemExplainer";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface ChecklistItem {
@@ -559,6 +560,9 @@ Remember: an honest self-assessment is your first line of defense against compli
         <div className="container max-w-6xl mx-auto px-4 py-8 space-y-6">
           {/* Provider Type Filter */}
           <ProviderSelector />
+          
+          {/* HCBS Ecosystem Explainer */}
+          <HCBSEcosystemExplainer />
           
           {/* Quick Assessment */}
           <Card className={isCompleted && !isRetaking ? "border-green-500/30" : ""}>
