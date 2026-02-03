@@ -18,6 +18,7 @@ import {
   GraduationCap,
   Car,
   Sun,
+  Wallet,
 } from "lucide-react";
 
 interface FundingScenario {
@@ -480,6 +481,57 @@ const FUNDING_SCENARIOS: FundingScenario[] = [
       "Transportation plan if provided",
     ],
   },
+  {
+    id: "money-manager",
+    type: "Money Manager",
+    name: "Money Manager / Representative Payee",
+    icon: Wallet,
+    description: "Financial management services for individuals with DD including Representative Payee, ABLE accounts, and benefits coordination.",
+    startupCosts: [
+      { category: "SSA Representative Payee Registration", amount: "$0", note: "Free to apply" },
+      { category: "Surety Bond", amount: "$300-$1,000", note: "Required, amount varies" },
+      { category: "Liability Insurance", amount: "$500-$1,500/yr", note: "E&O coverage recommended" },
+      { category: "Accounting Software", amount: "$300-$600/yr", note: "QuickBooks or similar" },
+      { category: "Business Formation (LLC)", amount: "$99-$200", note: "Ohio filing fees" },
+      { category: "Background Checks", amount: "$50-$100", note: "Initial screening" },
+      { category: "Office Equipment/Setup", amount: "$500-$1,500", note: "Computer, printer, secure filing" },
+      { category: "Professional Development", amount: "$200-$500", note: "Training and certifications" },
+    ],
+    totalStartup: "$1,900-$5,400",
+    monthlyOperating: "$200-$800",
+    revenueTimeline: "2-4 weeks after SSA approval",
+    breakEvenMonths: 2,
+    scenario: {
+      title: "Growing Representative Payee Practice",
+      description: "Part-time financial manager serving individuals with DD, managing SSI/SSDI benefits and ABLE accounts.",
+      individuals: 15,
+      monthlyRevenue: "$1,125-$1,500",
+      yearOneProjection: "$13,500-$18,000",
+    },
+    pros: [
+      "Very low startup costs",
+      "Can operate part-time initially",
+      "Steady recurring monthly income",
+      "Minimal regulatory complexity vs. other provider types",
+      "Can combine with other services",
+      "High demand as family caregivers age",
+    ],
+    cons: [
+      "Low per-client revenue ($75-$100/month)",
+      "Requires meticulous record-keeping",
+      "SSA audits require detailed documentation",
+      "Fiduciary liability exposure",
+      "Scale requires significant volume",
+    ],
+    requirements: [
+      "SSA Representative Payee certification",
+      "Surety bond (amount based on volume)",
+      "Background check cleared",
+      "Separate bank accounts for each client",
+      "Annual SSA accounting reports",
+      "Liability insurance recommended",
+    ],
+  },
 ];
 
 export function AgencyFundingScenarios() {
@@ -505,6 +557,7 @@ export function AgencyFundingScenarios() {
                 'home-health': 'text-red-500',
                 'medical-transportation': 'text-amber-500',
                 'adult-day': 'text-yellow-500',
+                'money-manager': 'text-emerald-500',
               };
               const iconColor = iconColorMap[scenario.id] || 'text-primary';
               return (
