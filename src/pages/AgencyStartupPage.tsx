@@ -57,21 +57,23 @@ import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { ProviderSelector } from "@/components/agency-lifecycle/ProviderSelector";
 
-const INSTRUCTIONS_TEXT = `Welcome to the Start Your Agency guide. This page follows a natural 6-step journey: Assess, Plan, Fund, and Grow.
+const INSTRUCTIONS_TEXT = `Welcome to Ohio's most comprehensive guide for starting a DD or healthcare agency. This platform supports 10 distinct provider types including Group Homes, ICFs, Shared Living, Independent Providers, Agency Providers, Home Health, Youth Housing, Money Managers, Medical Transportation, and Adult Day Services.
 
-Step 1: Assess Your Options. Use the Quick Tools to take the Provider Type Quiz, estimate startup costs, and explore specialized programs like Youth Housing.
+Use the Provider Type Filter at the top to focus the entire guide on your specific agency type. All steps, resources, and requirements will adapt to show only what's relevant to you.
 
-Step 2: Understand the Journey. Review the Startup Modules covering Foundation and Planning, Legal Structure, DODD Certification, Medicaid Enrollment, Operations Setup, and Staffing. Check off each step and add notes as you progress.
+Step 1: Assess Your Options. Take the Provider Type Quiz, estimate startup costs with our calculator, and explore specialized programs.
 
-Step 3: Plan Your Finances. Use the Financial Stewardship section to understand cash flow gaps, build reserves, and learn about payment cycles before launching.
+Step 2: Understand the Journey. Six detailed modules cover Foundation and Planning, Legal Structure, DODD Certification, Medicaid Enrollment, Operations Setup, and Staffing. Check off steps and add notes as you progress.
 
-Step 4: Secure Funding. Explore funding scenarios, connect with loan providers, and track your County Board application.
+Step 3: Plan Your Finances. Understand cash flow gaps, build emergency reserves, and learn about Medicaid payment cycles before launching.
 
-Step 5: Get Clients. Learn client acquisition strategies including open houses, referral networks, and pre and post service surveys.
+Step 4: Secure Funding. Explore realistic funding scenarios, connect with mission-aligned lenders, and track County Board applications.
 
-Step 6: Build Your Network. Connect with professional organizations and industry associations for long-term success.
+Step 5: Get Clients. Master client acquisition through open houses, referral networks, and satisfaction surveys.
 
-Your progress saves automatically.`;
+Step 6: Build Your Network. Connect with professional organizations for ongoing support.
+
+Your progress saves automatically. Generate PDF reports anytime to share with partners or lenders.`;
 
 interface Module {
   id: string;
@@ -563,7 +565,7 @@ export default function AgencyStartupPage() {
             </Button>
           </AlertTitle>
           <AlertDescription className="text-muted-foreground">
-            Work through each of the six modules to launch your Ohio DD agency. Check off steps as you complete them, add notes, and track your progress. Use the Quick Tools below for cost estimation and provider type guidance. Generate a PDF report anytime.
+            This comprehensive guide covers <strong>10 provider types</strong> including Group Homes, ICFs, Shared Living, Home Health, Youth Housing, Money Managers, Medical Transportation, and Adult Day Services. Use the <strong>Provider Type Filter</strong> below to focus all content on your specific agency type. Work through six modules, check off steps, add notes, and generate PDF reports for lenders or partners.
           </AlertDescription>
         </Alert>
 

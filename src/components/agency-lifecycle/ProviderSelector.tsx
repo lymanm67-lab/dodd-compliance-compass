@@ -118,6 +118,7 @@ export function ProviderSelector({ className, compact = false }: ProviderSelecto
           {PROVIDER_TYPES.map((provider) => {
             const isSelected = selectedProvider === provider.id;
             const isVisible = !selectedProvider || isSelected || showAllContent;
+            const IconComponent = provider.icon;
             
             return (
               <motion.div
@@ -135,12 +136,13 @@ export function ProviderSelector({ className, compact = false }: ProviderSelecto
                   onClick={() => handleSelect(provider.id)}
                   className={cn(
                     "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
-                    "border-2 hover:shadow-md",
+                    "border-2 hover:shadow-md flex items-center gap-1.5",
                     isSelected
                       ? cn(provider.bgColor, provider.color, provider.borderColor, "shadow-md")
                       : "bg-muted/50 text-muted-foreground border-transparent hover:border-muted-foreground/30"
                   )}
                 >
+                  <IconComponent className={cn("w-4 h-4", isSelected ? provider.color : "")} />
                   {provider.shortLabel}
                 </button>
               </motion.div>
