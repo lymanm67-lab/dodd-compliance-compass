@@ -65,7 +65,7 @@ const billingFAQs = [
 const technicalFAQs = [
   {
     question: "Can I access this on my phone?",
-    answer: "Yes. The Compliance Compass is fully responsive and works on phones, tablets, and desktop computers. There's also a PWA (Progressive Web App) option for adding it to your home screen."
+    answer: "Yes. FocusOS is fully responsive and works on phones, tablets, and desktop computers. There's also a PWA (Progressive Web App) option for adding it to your home screen."
   },
   {
     question: "What happens if I cancel my subscription?",

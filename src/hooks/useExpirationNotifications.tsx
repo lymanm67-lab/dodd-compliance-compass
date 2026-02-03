@@ -53,7 +53,7 @@ export function useExpirationNotifications() {
         toast.success("Notifications enabled! You'll receive alerts for expiring certifications.");
         
         // Show a test notification
-        new Notification("Compliance Compass", {
+        new Notification("FocusOS", {
           body: "You'll now receive alerts for expiring certifications and training",
           icon: "/pwa-192x192.png",
           tag: "test-notification",

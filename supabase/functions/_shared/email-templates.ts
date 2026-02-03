@@ -1,4 +1,4 @@
-// Shared email templates for Compliance Compass App
+// Shared email templates for FocusOS™
 
 export const emailStyles = {
   container: `
@@ -126,13 +126,13 @@ function getEmailWrapper(content: string): string {
   <div style="${emailStyles.container}">
     <div style="${emailStyles.card}">
       <div style="${emailStyles.header}">
-        <img src="${baseUrl}/favicon.png" alt="Compliance Compass App" style="${emailStyles.logo}" />
+        <img src="${baseUrl}/favicon.png" alt="FocusOS™" style="${emailStyles.logo}" />
         <p style="${emailStyles.tagline}">We SERVE — Stewardship • Excellence • Respect • Vision • Empowerment</p>
       </div>
       ${content}
     </div>
     <div style="${emailStyles.footer}">
-      <p>© ${new Date().getFullYear()} Compliance Compass App. All rights reserved.</p>
+      <p>© ${new Date().getFullYear()} FocusOS™. All rights reserved.</p>
       <p>
         <a href="${baseUrl}" style="${emailStyles.footerLink}">Visit our app</a> • 
         <a href="https://focuseddrivencompliance.com" style="${emailStyles.footerLink}">Our Services</a>
@@ -147,7 +147,7 @@ function getEmailWrapper(content: string): string {
 // Welcome & Onboarding Email
 export function getWelcomeEmail(firstName: string, agencyName: string): { subject: string; html: string } {
   const content = `
-    <h1 style="${emailStyles.title}">Welcome to Compliance Compass App, ${firstName}!</h1>
+    <h1 style="${emailStyles.title}">Welcome to FocusOS™, ${firstName}!</h1>
     <p style="${emailStyles.subtitle}">Your journey to audit-ready compliance starts now</p>
     
     <div style="${emailStyles.content}">
@@ -176,7 +176,7 @@ export function getWelcomeEmail(firstName: string, agencyName: string): { subjec
   `;
   
   return {
-    subject: `Welcome to Compliance Compass App, ${firstName}!`,
+    subject: `Welcome to FocusOS™, ${firstName}!`,
     html: getEmailWrapper(content),
   };
 }
@@ -360,10 +360,10 @@ export function getIWillReminderEmail(
 export function getOnboardingFollowUpEmail(firstName: string): { subject: string; html: string } {
   const content = `
     <h1 style="${emailStyles.title}">How's It Going, ${firstName}?</h1>
-    <p style="${emailStyles.subtitle}">Let's make sure you're getting the most out of Compliance Compass</p>
+    <p style="${emailStyles.subtitle}">Let's make sure you're getting the most out of FocusOS</p>
     
     <div style="${emailStyles.content}">
-      <p>It's been a few days since you joined Compliance Compass App, and we wanted to check in!</p>
+      <p>It's been a few days since you joined FocusOS™, and we wanted to check in!</p>
       
       <div style="${emailStyles.alertSuccess}">
         <strong>💡 Quick Tip:</strong> Start with the Compliance Snapshot to identify your agency's strengths and areas for improvement.
@@ -482,7 +482,7 @@ export function getNewDODDContentEmail(
         </a>
       </div>
       
-      <p>Stay ahead of regulatory changes with Compliance Compass App!</p>
+      <p>Stay ahead of regulatory changes with FocusOS™!</p>
     </div>
   `;
   

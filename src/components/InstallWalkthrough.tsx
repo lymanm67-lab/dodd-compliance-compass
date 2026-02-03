@@ -161,7 +161,7 @@ const iosSteps: WalkthroughStep[] = [
             <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mb-3 shadow-lg">
               <Smartphone className="h-8 w-8 text-white" />
             </div>
-            <p className="text-sm font-medium text-center">Compliance Compass</p>
+            <p className="text-sm font-medium text-center">FocusOS</p>
             <p className="text-[10px] text-gray-500 text-center mt-1">dodd-compliance-compass.lovable.app</p>
           </div>
           <div className="p-4 bg-white border-t">
@@ -332,7 +332,7 @@ const androidSteps: WalkthroughStep[] = [
                 </div>
                 <div>
                   <p className="text-sm font-medium">Install app?</p>
-                  <p className="text-[10px] text-gray-500">Compliance Compass</p>
+                  <p className="text-[10px] text-gray-500">FocusOS</p>
                 </div>
               </div>
               <p className="text-[10px] text-gray-500 mb-4">

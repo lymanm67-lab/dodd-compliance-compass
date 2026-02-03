@@ -57,7 +57,7 @@ const DEFAULT_TEMPLATES: EmailTemplate[] = [
     </a>
   </p>
   <p style="color: #666;">It takes just 5 minutes and requires no signup.</p>
-  <p>Best,<br>The Compliance Compass Team</p>
+  <p>Best,<br>The FocusOS Team</p>
 </div>`,
   },
   {
@@ -85,7 +85,7 @@ const DEFAULT_TEMPLATES: EmailTemplate[] = [
     </a>
   </p>
   <p style="color: #666;">No strings attached. Just actionable insights.</p>
-  <p>Best,<br>The Compliance Compass Team</p>
+  <p>Best,<br>The FocusOS Team</p>
 </div>`,
   },
   {
@@ -111,7 +111,7 @@ const DEFAULT_TEMPLATES: EmailTemplate[] = [
       Finish Your Snapshot →
     </a>
   </p>
-  <p>Best,<br>The Compliance Compass Team</p>
+  <p>Best,<br>The FocusOS Team</p>
 </div>`,
   },
   {
@@ -135,7 +135,7 @@ const DEFAULT_TEMPLATES: EmailTemplate[] = [
     </a>
   </p>
   <p>If not, no worries at all. Wishing you the best with your agency!</p>
-  <p>Best,<br>The Compliance Compass Team</p>
+  <p>Best,<br>The FocusOS Team</p>
 </div>`,
   },
 ];
@@ -428,7 +428,7 @@ export default function EmailTemplateEditor() {
                     <div className="bg-gray-100 p-3 border-b text-sm">
                       <div className="flex items-center gap-2 text-gray-600">
                         <span className="font-medium text-gray-800">From:</span>
-                        Compliance Compass &lt;notifications@focuseddrivencompliance.com&gt;
+                        FocusOS &lt;notifications@focuseddrivencompliance.com&gt;
                       </div>
                       <div className="flex items-center gap-2 text-gray-600">
                         <span className="font-medium text-gray-800">To:</span>

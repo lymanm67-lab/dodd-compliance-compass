@@ -71,7 +71,7 @@ const statusProgress: Record<string, number> = {
 const defaultTrademarks: TrademarkEntry[] = [
   {
     id: "tm-1",
-    name: "Compliance Compass App™",
+    name: "FocusOS™",
     type: "trademark",
     status: "registered",
     filingDate: "2024-01-15",

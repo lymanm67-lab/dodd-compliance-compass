@@ -383,7 +383,7 @@ export default function ComplianceReportPage() {
                   <img src={fdcLogo} alt="FDC Logo" className="w-14 h-auto" />
                   <div>
                     <h1 className="text-lg font-bold text-[#1e3a5f]">Focused Driven Compliance Advisors, LLC</h1>
-                    <p className="text-sm text-[#f59e0b] font-semibold">Compliance Compass App</p>
+                    <p className="text-sm text-[#f59e0b] font-semibold">FocusOS™</p>
                   </div>
                 </div>
                 <div className="text-right text-sm">
@@ -601,7 +601,7 @@ export default function ComplianceReportPage() {
             {/* Print Footer */}
             <div className="hidden print:block mt-6 pt-4 border-t-2 border-[#1e3a5f]">
               <div className="flex justify-between items-center text-sm">
-                <span className="text-[#1e3a5f] font-semibold">Focused Driven Compliance Advisors, LLC | Compliance Compass App</span>
+                <span className="text-[#1e3a5f] font-semibold">Focused Driven Compliance Advisors, LLC | FocusOS™</span>
                 <span className="text-gray-500">Generated: {format(new Date(), "MMMM d, yyyy")}</span>
               </div>
               <p className="text-center text-xs text-gray-400 mt-2">www.focusdrivencompliance.com • Part of the CoachLyman Family</p>

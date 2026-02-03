@@ -26,7 +26,7 @@ export default function AnalyticsDashboard() {
   return (
     <>
       <Helmet>
-        <title>Analytics Dashboard | DODD Compliance Compass</title>
+        <title>Analytics Dashboard | FocusOS</title>
         <meta name="description" content="DSP compensation benchmarks, provider health scores, peer rankings, and ROI calculator for Ohio I/DD agencies." />
       </Helmet>
 

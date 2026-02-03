@@ -50,10 +50,10 @@ export function SalesDeckExportMenu({ className }: SalesDeckExportMenuProps) {
       const pptx = new pptxgen();
       
       // Set presentation properties
-      pptx.author = "FDC Compliance Compass";
+      pptx.author = "FocusOS™";
       pptx.title = "Surviving the DODD Review — Without Costly Citations or Burnout";
       pptx.subject = "Sales Presentation";
-      pptx.company = "FDC Compliance Compass";
+      pptx.company = "FocusOS™";
       
       // Define theme colors
       const themeColors = {
@@ -239,7 +239,7 @@ export function SalesDeckExportMenu({ className }: SalesDeckExportMenuProps) {
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>FDC Compliance Compass - Sales Deck</title>
+        <title>FocusOS™ - Sales Deck</title>
         <style>
           @page { size: landscape; margin: 0; }
           * { box-sizing: border-box; margin: 0; padding: 0; }

@@ -269,7 +269,7 @@ export function UpdatePrompt() {
               <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-foreground text-sm">Update Available</h3>
                 <p className="text-xs text-muted-foreground mt-1">
-                  A new version of Compliance Compass is ready. Refresh to get the latest features and fixes.
+                  A new version of FocusOS is ready. Refresh to get the latest features and fixes.
                 </p>
                 <div className="flex gap-2 mt-3">
                   <Button size="sm" onClick={handleUpdate} className="gap-1">

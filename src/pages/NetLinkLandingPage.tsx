@@ -41,7 +41,7 @@ export default function NetLinkLandingPage() {
   return (
     <>
       <SEOHead
-        title="FocusOS Connect - Professional Networking for Ohio DD Providers | Compliance Compass"
+        title="FocusOS Connect - Professional Networking for Ohio DD Providers | FocusOS"
         description="Exchange business cards instantly via QR code at conferences and events. Build your professional network of Ohio DD providers, connect with peers, and grow your agency relationships."
         keywords="networking, QR code, business cards, DD providers, Ohio conferences, OACB, professional networking, FocusOS"
       />

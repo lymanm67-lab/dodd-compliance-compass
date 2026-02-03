@@ -117,7 +117,7 @@ export function MarketingPlanOverview() {
             Marketing Funnel Strategy
           </CardTitle>
           <CardDescription>
-            Complete marketing plan for DODD Compliance Compass
+            Complete marketing plan for FocusOS™
           </CardDescription>
         </CardHeader>
         <CardContent>

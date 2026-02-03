@@ -24,7 +24,7 @@ First, Conference Efficiency. Scan a QR code in 2 seconds versus typing contact 
 
 Second, Reciprocal Networking. When you scan someone, they're prompted to share their card back automatically. It's professional courtesy built into the workflow.
 
-Third, Member Directory. Connect with other Compliance Compass users in your region. Find peers facing the same challenges, share solutions, and build your support network.
+Third, Member Directory. Connect with other FocusOS users in your region. Find peers facing the same challenges, share solutions, and build your support network.
 
 To use FocusOS Connect: Start by creating your digital business card with your title, agency, and contact info. At events, show your QR code for others to scan, or scan theirs. Your contacts sync automatically to your account. Build your professional network one connection at a time.`;
 

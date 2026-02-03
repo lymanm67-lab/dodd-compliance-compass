@@ -93,7 +93,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>FDC Compliance Compass - Sales Deck</title>
+        <title>FocusOS™ - Sales Deck</title>
         <style>
           @page { size: landscape; margin: 0; }
           * { box-sizing: border-box; margin: 0; padding: 0; }
