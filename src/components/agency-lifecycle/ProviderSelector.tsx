@@ -4,6 +4,11 @@ import { X, Filter, ChevronDown, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { 
+  HoverCard, 
+  HoverCardContent, 
+  HoverCardTrigger 
+} from "@/components/ui/hover-card";
+import { 
   useProviderSelection, 
   PROVIDER_TYPES, 
   ProviderTypeId 
@@ -132,19 +137,43 @@ export function ProviderSelector({ className, compact = false }: ProviderSelecto
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.2 }}
               >
-                <button
-                  onClick={() => handleSelect(provider.id)}
-                  className={cn(
-                    "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
-                    "border-2 hover:shadow-md flex items-center gap-1.5",
-                    isSelected
-                      ? cn(provider.bgColor, provider.color, provider.borderColor, "shadow-md")
-                      : "bg-muted/50 text-muted-foreground border-transparent hover:border-muted-foreground/30"
-                  )}
-                >
-                  <IconComponent className={cn("w-4 h-4", isSelected ? provider.color : "")} />
-                  {provider.shortLabel}
-                </button>
+                <HoverCard openDelay={100} closeDelay={100}>
+                  <HoverCardTrigger asChild>
+                    <button
+                      onClick={() => handleSelect(provider.id)}
+                      className={cn(
+                        "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
+                        "border-2 hover:shadow-md flex items-center gap-1.5",
+                        isSelected
+                          ? cn(provider.bgColor, provider.color, provider.borderColor, "shadow-md")
+                          : "bg-muted/50 text-muted-foreground border-transparent hover:border-muted-foreground/30"
+                      )}
+                    >
+                      <IconComponent className={cn("w-4 h-4", isSelected ? provider.color : "")} />
+                      {provider.shortLabel}
+                    </button>
+                  </HoverCardTrigger>
+                  <HoverCardContent side="bottom" align="center" className="w-80 p-0 overflow-hidden">
+                    <div className={cn("p-3 border-b", provider.bgColor, provider.borderColor)}>
+                      <div className="flex items-center gap-2">
+                        <div className={cn("w-8 h-8 rounded-full flex items-center justify-center", provider.bgColor)}>
+                          <IconComponent className={cn("w-4 h-4", provider.color)} />
+                        </div>
+                        <span className={cn("font-display font-semibold", provider.color)}>
+                          {provider.label}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-3">
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {provider.ttsDescription}
+                      </p>
+                      <p className="text-xs text-muted-foreground/70 mt-2 italic">
+                        Click to filter content for this provider type
+                      </p>
+                    </div>
+                  </HoverCardContent>
+                </HoverCard>
               </motion.div>
             );
           })}
