@@ -461,6 +461,57 @@ export type Database = {
         }
         Relationships: []
       }
+      business_cards: {
+        Row: {
+          bio: string | null
+          company: string | null
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          is_public: boolean | null
+          linkedin_url: string | null
+          phone: string | null
+          title: string | null
+          twitter_handle: string | null
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          bio?: string | null
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          is_public?: boolean | null
+          linkedin_url?: string | null
+          phone?: string | null
+          title?: string | null
+          twitter_handle?: string | null
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          bio?: string | null
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          is_public?: boolean | null
+          linkedin_url?: string | null
+          phone?: string | null
+          title?: string | null
+          twitter_handle?: string | null
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
       certification_types: {
         Row: {
           created_at: string
@@ -2340,6 +2391,39 @@ export type Database = {
         }
         Relationships: []
       }
+      member_connections: {
+        Row: {
+          connected_at: string | null
+          created_at: string
+          id: string
+          message: string | null
+          recipient_id: string
+          requester_id: string
+          status: Database["public"]["Enums"]["connection_status"]
+          updated_at: string
+        }
+        Insert: {
+          connected_at?: string | null
+          created_at?: string
+          id?: string
+          message?: string | null
+          recipient_id: string
+          requester_id: string
+          status?: Database["public"]["Enums"]["connection_status"]
+          updated_at?: string
+        }
+        Update: {
+          connected_at?: string | null
+          created_at?: string
+          id?: string
+          message?: string | null
+          recipient_id?: string
+          requester_id?: string
+          status?: Database["public"]["Enums"]["connection_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           created_at: string
@@ -2694,6 +2778,63 @@ export type Database = {
           total_roi?: number | null
           training_cost_savings?: number | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      scanned_contacts: {
+        Row: {
+          company: string | null
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          linkedin_url: string | null
+          notes: string | null
+          phone: string | null
+          scanned_at: string
+          source_type: string
+          source_user_id: string | null
+          title: string | null
+          twitter_handle: string | null
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          linkedin_url?: string | null
+          notes?: string | null
+          phone?: string | null
+          scanned_at?: string
+          source_type?: string
+          source_user_id?: string | null
+          title?: string | null
+          twitter_handle?: string | null
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          linkedin_url?: string | null
+          notes?: string | null
+          phone?: string | null
+          scanned_at?: string
+          source_type?: string
+          source_user_id?: string | null
+          title?: string | null
+          twitter_handle?: string | null
+          updated_at?: string
+          user_id?: string
+          website?: string | null
         }
         Relationships: []
       }
@@ -4056,6 +4197,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user"
+      connection_status: "pending" | "accepted" | "declined"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -4184,6 +4326,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
+      connection_status: ["pending", "accepted", "declined"],
     },
   },
 } as const
