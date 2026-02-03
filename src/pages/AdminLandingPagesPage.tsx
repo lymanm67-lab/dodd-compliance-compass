@@ -32,7 +32,7 @@ interface LandingPageInfo {
 const LANDING_PAGES: LandingPageInfo[] = [
   {
     id: "adult-day",
-    path: "/provider/ads",
+    path: "/provider/adult-day",
     title: "Adult Day Services Compliance Management",
     metaDescription: "Adult day program compliance tools. Activity documentation, staffing ratios, and health monitoring.",
     keywords: ["adult day services", "ADS", "day program", "activity documentation"],
@@ -40,7 +40,7 @@ const LANDING_PAGES: LandingPageInfo[] = [
   },
   {
     id: "agency-nonmed",
-    path: "/provider/agency",
+    path: "/provider/agency-nonmed",
     title: "Ohio DD Agency Provider Compliance Tools",
     metaDescription: "DODD certification, staff training tracking, and compliance management for Ohio DD agency providers.",
     keywords: ["DD agency", "DODD certification", "provider compliance", "Ohio DD"],
@@ -80,7 +80,7 @@ const LANDING_PAGES: LandingPageInfo[] = [
   },
   {
     id: "medical-transport",
-    path: "/provider/nemt",
+    path: "/provider/medical-transportation",
     title: "Ohio NEMT Provider Compliance Tools",
     metaDescription: "Medical transportation compliance. Vehicle inspections, driver certifications, and Medicaid billing.",
     keywords: ["NEMT", "medical transportation", "Medicaid transport", "Ohio NEMT"],
