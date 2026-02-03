@@ -1,12 +1,13 @@
 // Shared PDF branding for Focused Driven Compliance, LLC
 import fdcLogo from "@/assets/fdc-logo.png";
-import fccaLogo from "@/assets/fcca-logo.png";
+import focusOSLogo from "@/assets/focusos-logo.png";
 
 export const PDF_BRANDING = {
   companyName: "Focused Driven Compliance, LLC",
-  appName: "Focused Compliance Compass App™",
-  appNameShort: "FCCA™",
-  appNameFull: "Focused Compliance Compass App (FCCA)™",
+  appName: "FocusOS™",
+  appNameShort: "FocusOS™",
+  appNameFull: "FocusOS — The Compliance Operating System",
+  appTagline: "The Compliance Operating System for Ohio HCBS Providers",
   appNameLegacy: "Compliance Compass App™", // Keep for backward compatibility
   website: "www.focusdrivencompliance.com",
   primaryColor: "#1e3a5f",
@@ -15,7 +16,7 @@ export const PDF_BRANDING = {
   yellowColor: "#eab308",
   redColor: "#ef4444",
   logo: fdcLogo,
-  appLogo: fccaLogo, // New app-specific logo
+  appLogo: focusOSLogo, // FocusOS app logo
   // Proprietary Frameworks
   frameworks: {
     iCant: "I CAN'T™ Barrier Assessment Framework",
@@ -25,7 +26,7 @@ export const PDF_BRANDING = {
     serve: "SERVE™ Values Framework",
   },
   // Legal notices
-  trademarkNotice: "FCCA (Focused Compliance Compass App)™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks of Focused Driven Compliance, LLC.",
+  trademarkNotice: "FocusOS™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks of Focused Driven Compliance, LLC.",
   copyrightNotice: `© ${new Date().getFullYear()} Focused Driven Compliance, LLC. All rights reserved.`,
   proprietaryNotice: "This application contains proprietary methodologies and intellectual property protected under applicable laws. Unauthorized reproduction, distribution, or use is strictly prohibited.",
   // Watermark settings

@@ -34,7 +34,7 @@ import { PROVIDER_QUALIFICATIONS, getProviderById } from "@/data/providerQualifi
 import { cn } from "@/lib/utils";
 import { Footer } from "@/components/Footer";
 import { MultiStateExpansion } from "@/components/MultiStateExpansion";
-import fccaLogo from "@/assets/fcca-logo.png";
+import focusOSLogo from "@/assets/focusos-logo.png";
 
 // Provider type metadata for SEO
 const PROVIDER_SEO_DATA: Record<string, { 
@@ -203,8 +203,8 @@ export default function ProviderTypeLandingPage() {
           <div className="flex flex-col md:flex-row items-start gap-6 mb-8">
             <div className="flex items-center gap-4">
               <img 
-                src={fccaLogo} 
-                alt="Focused Compliance Compass App" 
+                src={focusOSLogo} 
+                alt="FocusOS" 
                 className="w-20 h-20 md:w-24 md:h-24 rounded-xl shadow-lg"
               />
               <div className={cn("p-4 rounded-xl bg-primary/10")}>
@@ -217,7 +217,7 @@ export default function ProviderTypeLandingPage() {
                 {seoData.h1}
               </h1>
               <p className="text-sm text-primary font-medium">
-                Powered by FCCA — Focused Compliance Compass App™
+                Powered by FocusOS™ — The Compliance Operating System
               </p>
             </div>
           </div>
@@ -284,17 +284,17 @@ export default function ProviderTypeLandingPage() {
                       <div className="p-2 rounded-full bg-yellow-100 dark:bg-yellow-900/30">
                         <Sparkles className="h-6 w-6 text-yellow-600" />
                       </div>
-                      <h3 className="font-bold text-yellow-700 dark:text-yellow-400">Discover FCCA</h3>
+                      <h3 className="font-bold text-yellow-700 dark:text-yellow-400">Discover FocusOS</h3>
                     </div>
                     <div className="flex justify-center mb-4">
                       <img 
-                        src={fccaLogo} 
-                        alt="FCCA Logo" 
+                        src={focusOSLogo} 
+                        alt="FocusOS Logo" 
                         className="w-16 h-16 rounded-lg shadow-md"
                       />
                     </div>
                     <p className="text-sm text-yellow-700/80 dark:text-yellow-300/80 text-center mb-3">
-                      The <strong>Focused Compliance Compass App</strong> transforms how {provider.type} providers manage compliance.
+                      <strong>FocusOS</strong> transforms how {provider.type} providers manage compliance — your operating system for audit-readiness.
                     </p>
                     <div className="text-center">
                       <ArrowRight className="h-8 w-8 text-yellow-500 mx-auto animate-pulse" />
@@ -343,12 +343,12 @@ export default function ProviderTypeLandingPage() {
             <div className="mt-8 text-center">
               <Button size="lg" asChild className="shadow-lg">
                 <Link to="/">
-                  Start Your Transformation with FCCA
+                  Start Your Transformation with FocusOS
                   <ArrowRight className="h-5 w-5 ml-2" />
                 </Link>
               </Button>
               <p className="text-xs text-muted-foreground mt-2">
-                Join thousands of Ohio providers who've made the switch
+                Join thousands of Ohio providers running on FocusOS
               </p>
             </div>
           </div>
@@ -526,13 +526,13 @@ export default function ProviderTypeLandingPage() {
             <Card className="bg-primary/5 border-primary/30">
               <CardContent className="p-6 text-center">
                 <img 
-                  src={fccaLogo} 
-                  alt="FCCA Logo" 
+                  src={focusOSLogo} 
+                  alt="FocusOS Logo" 
                   className="w-16 h-16 mx-auto mb-4 rounded-lg shadow-md"
                 />
                 <h3 className="font-semibold mb-2">Ready to Transform Your Compliance?</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Use the <strong>Focused Compliance Compass App</strong> to track your certification progress and stay audit-ready—always.
+                  Use <strong>FocusOS</strong> to track your certification progress and stay audit-ready—always.
                 </p>
                 <Button className="w-full" asChild>
                   <Link to="/">
