@@ -56,6 +56,76 @@ import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { ProviderSelector } from "@/components/agency-lifecycle/ProviderSelector";
+import { useProviderSelection, PROVIDER_TYPES, ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+
+// Provider-specific guidance for Step 2 modules
+const PROVIDER_SPECIFIC_GUIDANCE: Record<ProviderTypeId, {
+  certificationNote: string;
+  medicaidNote: string;
+  operationsNote: string;
+  staffingNote: string;
+}> = {
+  "icf": {
+    certificationNote: "ICF certification requires federal CMS approval in addition to state licensing. Expect a longer timeline (6-12 months) and prepare for Life Safety Code surveys.",
+    medicaidNote: "ICF billing uses a per-diem rate structure. You'll need to understand cost reporting requirements and prepare for annual Medicaid cost settlements.",
+    operationsNote: "ICFs require 24/7 nursing coverage, medical records systems, and active treatment documentation. Plan for higher staffing ratios.",
+    staffingNote: "ICF staffing includes licensed nurses (RN/LPN), QIDPs, and direct support professionals. Plan for clinical supervision structures.",
+  },
+  "group-home": {
+    certificationNote: "Group Home certification through DODD focuses on person-centered planning and community integration. Residential licenses vary by county.",
+    medicaidNote: "Bill through the Individual Options waiver. Understand shared living billing differences and ensure EVV compliance for all services.",
+    operationsNote: "Group Homes serve up to 8 individuals. Plan for home-like environments, community activities, and person-centered documentation.",
+    staffingNote: "DSPs are your core workforce. Focus on trauma-informed care training and building a stable team with competitive wages.",
+  },
+  "shared-living": {
+    certificationNote: "Shared Living (formerly AFL) certification requires caregiver home assessments and ongoing monitoring. Caregivers become an extension of your agency.",
+    medicaidNote: "Shared Living uses daily rates. Understand the payment structure differences from hourly services and caregiver compensation models.",
+    operationsNote: "Your role is recruiting, training, and supporting host families. Develop strong caregiver matching and monitoring processes.",
+    staffingNote: "Focus on recruiting quality host families and providing ongoing support. Your administrative team oversees multiple placements.",
+  },
+  "independent": {
+    certificationNote: "Independent Providers have streamlined certification but must self-manage all compliance. You're responsible for your own training and documentation.",
+    medicaidNote: "Bill directly through Medicaid or through a Fiscal Intermediary (FI). Understand self-employment tax implications.",
+    operationsNote: "You'll need systems for scheduling, documentation, and compliance tracking without agency support structure.",
+    staffingNote: "As an independent provider, you ARE the staff. Focus on your own training, certifications, and professional development.",
+  },
+  "agency-nonmed": {
+    certificationNote: "Agency certification covers homemaker/personal care, supported employment, and community integration services. Each service type has specific requirements.",
+    medicaidNote: "Enroll with MCOs for waiver services. Understand rate differences between Individual Options and Level One waivers.",
+    operationsNote: "Build robust scheduling, EVV compliance, and quality assurance systems. Plan for community-based service delivery.",
+    staffingNote: "Recruit, train, and retain DSPs. Competitive wages, good supervision, and career pathways reduce turnover.",
+  },
+  "home-health": {
+    certificationNote: "Home Health requires Ohio Department of Health (ODH) licensure in addition to any DD certifications. Skilled nursing adds clinical oversight requirements.",
+    medicaidNote: "Home Health billing differs from waiver services. Understand Medicare vs Medicaid requirements and prior authorization processes.",
+    operationsNote: "Clinical documentation, physician orders, and care coordination are central. Plan for supervisory visit requirements.",
+    staffingNote: "You'll need RNs, LPNs, and possibly therapists. Clinical supervision structures and on-call systems are essential.",
+  },
+  "youth-housing": {
+    certificationNote: "QRTP certification requires trauma-informed care, family integration services, and Joint Commission or CARF accreditation. This is one of the most complex certifications.",
+    medicaidNote: "Youth services may bill through multiple funding streams including PCSA contracts, Medicaid, and Title IV-E. Understand each payer's requirements.",
+    operationsNote: "24/7 therapeutic environments require robust crisis protocols, family engagement systems, and educational coordination.",
+    staffingNote: "Licensed clinicians, trained youth specialists, and strong supervision. Expect higher staffing ratios and specialized training requirements.",
+  },
+  "money-manager": {
+    certificationNote: "Money Manager certification requires bonding, background checks, and specialized training in fiduciary responsibilities under OAC 5123.",
+    medicaidNote: "Money Management bills through waiver services. Understand documentation requirements for financial transactions and representative payee rules.",
+    operationsNote: "Financial record-keeping, budget development, and fraud prevention systems are your core operations. Plan for auditable processes.",
+    staffingNote: "Staff need training in financial management, exploitation prevention, and working with individuals on budgeting skills.",
+  },
+  "medical-transport": {
+    certificationNote: "NEMT requires PUCO registration, vehicle inspections, and driver certifications. Each MCO may have additional credentialing requirements.",
+    medicaidNote: "Contract with MCOs (CareSource, Molina, etc.) for transportation services. Understand trip verification, no-show policies, and rate structures.",
+    operationsNote: "Dispatch systems, GPS tracking, vehicle maintenance, and driver scheduling are operational priorities. Plan for accessible vehicles.",
+    staffingNote: "Drivers need background checks, defensive driving training, and possibly passenger assistance certifications. Build reliable backup systems.",
+  },
+  "adult-day": {
+    certificationNote: "Adult Day certification under OAC 5123-2-14 requires program space, activity plans, and staffing ratio compliance. Fire marshal approval is essential.",
+    medicaidNote: "Bill through waiver services with daily or hourly rates. Understand attendance documentation and transportation billing if offered.",
+    operationsNote: "Programming, activity documentation, health monitoring, and meal service are core operations. Plan for structured daily schedules.",
+    staffingNote: "Activity coordinators, direct support staff, and possibly nursing support depending on participant needs. Plan for group facilitation skills.",
+  },
+};
 
 const INSTRUCTIONS_TEXT = `Welcome to Ohio's most comprehensive guide for starting a DD or healthcare agency. This platform supports 10 distinct provider types including Group Homes, ICFs, Shared Living, Independent Providers, Agency Providers, Home Health, Youth Housing, Money Managers, Medical Transportation, and Adult Day Services.
 
@@ -363,6 +433,11 @@ export default function AgencyStartupPage() {
   const [isSpeakingInstructions, setIsSpeakingInstructions] = useState(false);
   const { isDemoMode, demoDataCleared, refreshDemoData } = useDemo();
   const { settings } = useDemoSettings();
+  const { selectedProvider, getProviderInfo } = useProviderSelection();
+  
+  // Get provider-specific guidance when a provider is selected
+  const providerGuidance = selectedProvider ? PROVIDER_SPECIFIC_GUIDANCE[selectedProvider] : null;
+  const selectedProviderInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
 
   const handleToggleInstructions = () => {
     if (isSpeakingInstructions) {
@@ -681,7 +756,35 @@ export default function AgencyStartupPage() {
           icon={<ClipboardList className="w-5 h-5 text-primary" />}
           defaultOpen={true}
         >
-          <div className="px-4 md:px-8">
+          <div className="px-4 md:px-8 space-y-6">
+            {/* Provider-Specific Guidance Banner */}
+            {selectedProvider && providerGuidance && selectedProviderInfo && (
+              <Alert className={`border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color}`} />
+                <AlertTitle className={`${selectedProviderInfo.color} font-semibold`}>
+                  {selectedProviderInfo.label} Startup Guide
+                </AlertTitle>
+                <AlertDescription className="mt-2 space-y-2">
+                  <p className="text-sm">
+                    These modules are tailored with {selectedProviderInfo.shortLabel}-specific guidance. 
+                    Look for the highlighted tips in each module for requirements unique to your provider type.
+                  </p>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      const text = `${selectedProviderInfo.label} startup guidance. ${providerGuidance.certificationNote} ${providerGuidance.medicaidNote} ${providerGuidance.operationsNote} ${providerGuidance.staffingNote}`;
+                      speakText(text);
+                    }}
+                    className="gap-1"
+                  >
+                    <Volume2 className="h-4 w-4" />
+                    Listen to {selectedProviderInfo.shortLabel} Overview
+                  </Button>
+                </AlertDescription>
+              </Alert>
+            )}
+
             <div className="grid lg:grid-cols-4 gap-8">
               {/* Module Navigation */}
               <div className="lg:col-span-1 space-y-2">
@@ -810,6 +913,64 @@ export default function AgencyStartupPage() {
                                     ))}
                                   </ul>
                                 </div>
+                              )}
+
+                              {/* Provider-Specific Guidance */}
+                              {selectedProvider && providerGuidance && selectedProviderInfo && (
+                                <>
+                                  {currentModule.id === "certification" && (
+                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                      <div className="flex items-start gap-3">
+                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
+                                        <div>
+                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
+                                            {selectedProviderInfo.shortLabel} Certification Note
+                                          </div>
+                                          <p className="text-sm text-muted-foreground">{providerGuidance.certificationNote}</p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
+                                  {currentModule.id === "medicaid" && (
+                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                      <div className="flex items-start gap-3">
+                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
+                                        <div>
+                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
+                                            {selectedProviderInfo.shortLabel} Billing Note
+                                          </div>
+                                          <p className="text-sm text-muted-foreground">{providerGuidance.medicaidNote}</p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
+                                  {currentModule.id === "operations" && (
+                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                      <div className="flex items-start gap-3">
+                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
+                                        <div>
+                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
+                                            {selectedProviderInfo.shortLabel} Operations Note
+                                          </div>
+                                          <p className="text-sm text-muted-foreground">{providerGuidance.operationsNote}</p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
+                                  {currentModule.id === "staffing" && (
+                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                      <div className="flex items-start gap-3">
+                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
+                                        <div>
+                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
+                                            {selectedProviderInfo.shortLabel} Staffing Note
+                                          </div>
+                                          <p className="text-sm text-muted-foreground">{providerGuidance.staffingNote}</p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
+                                </>
                               )}
 
                               {step.resources && step.resources.length > 0 && !isPreviewMode && (
