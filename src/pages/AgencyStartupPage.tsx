@@ -759,7 +759,7 @@ export default function AgencyStartupPage() {
           <div className="px-4 md:px-8 space-y-6">
             {/* Provider-Specific Guidance Banner */}
             {selectedProvider && providerGuidance && selectedProviderInfo && (
-              <Alert className={`border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor} [&>svg]:!text-primary`}>
+              <Alert className={`border-2 ${selectedProviderInfo.borderColor} bg-slate-100 [&>svg]:!text-primary`}>
                 <selectedProviderInfo.icon className="h-5 w-5" />
                 <AlertTitle className="text-primary font-semibold">
                   {selectedProviderInfo.label} Startup Guide
