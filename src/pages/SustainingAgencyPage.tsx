@@ -48,6 +48,7 @@ import { PayrollIntegrationPlaceholder } from "@/components/agency-lifecycle/Pay
 import { FinancialStewardshipSustaining } from "@/components/agency-lifecycle/FinancialStewardshipSustaining";
 
 import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
+import { getAssessmentQuestionsForProvider } from "@/data/providerSpecificAssessment";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -292,6 +293,11 @@ export default function SustainingAgencyPage() {
   const { savedResult, isLoading: isLoadingAssessment, isSaving, saveResult, clearResult, isCompleted } = useOperationsAssessment();
   const { loadProgress, saveProgress, isAuthenticated } = useLifecycleProgress("sustaining-checklist");
   
+  // Get provider-specific assessment questions
+  const assessmentQuestions = useMemo(() => {
+    return getAssessmentQuestionsForProvider(selectedProvider);
+  }, [selectedProvider]);
+  
   const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
   const [isLoadingChecklist, setIsLoadingChecklist] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -439,7 +445,7 @@ Remember: an honest self-assessment is your first line of defense against compli
 
   const calculateAssessmentScore = () => {
     const totalScore = Object.values(assessmentAnswers).reduce((a, b) => a + b, 0);
-    const maxScore = ASSESSMENT_QUESTIONS.length * 3;
+    const maxScore = assessmentQuestions.length * 3;
     return Math.round((totalScore / maxScore) * 100);
   };
 
@@ -517,7 +523,7 @@ Remember: an honest self-assessment is your first line of defense against compli
                     totalPoints={Object.values(cycleProgress).reduce((sum, val) => sum + val * 15, 0)}
                     currentMilestone="Operations Progress"
                     streakDays={parseInt(localStorage.getItem("lifecycle-streak") || "0")}
-                    assessmentScore={Object.keys(assessmentAnswers).length === ASSESSMENT_QUESTIONS.length ? calculateAssessmentScore() : undefined}
+                    assessmentScore={Object.keys(assessmentAnswers).length === assessmentQuestions.length ? calculateAssessmentScore() : undefined}
                   />
                 ) : (
                   <Tooltip>
@@ -648,7 +654,7 @@ Remember: an honest self-assessment is your first line of defense against compli
                   </div>
                 ) : (
                   <>
-                    {ASSESSMENT_QUESTIONS.map((q, idx) => (
+                    {assessmentQuestions.map((q, idx) => (
                       <div key={q.id} className="space-y-3">
                         <p className="font-medium">
                           {idx + 1}. {q.question}
@@ -669,9 +675,9 @@ Remember: an honest self-assessment is your first line of defense against compli
                       </div>
                     ))}
 
-                    {Object.keys(assessmentAnswers).length === ASSESSMENT_QUESTIONS.length && (
+                    {Object.keys(assessmentAnswers).length === assessmentQuestions.length && (
                       <AssessmentResultsReport
-                        questions={ASSESSMENT_QUESTIONS}
+                        questions={assessmentQuestions}
                         answers={assessmentAnswers}
                         score={calculateAssessmentScore()}
                         grade={getAssessmentGrade(calculateAssessmentScore())}
