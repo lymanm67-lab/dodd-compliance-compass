@@ -170,8 +170,8 @@ export const pagesSEO = {
   },
   providerTypes: {
     title: "Ohio DD Provider Types & Funding Sources",
-    description: "Complete guide to Ohio developmental disabilities provider types including Group Homes, ICFs, Independent Providers, AFLs, Home Health & Home Care, and MCO funding sources.",
-    keywords: "Ohio DD providers, group homes, ICF, independent provider, AFL, home health, home care, Buckeye, Molina, CareSource, MCO funding, DODD provider, HCBS",
+    description: "Complete guide to Ohio developmental disabilities provider types including Group Homes, ICFs, Independent Providers, Shared Living, Home Health & Home Care, and MCO funding sources.",
+    keywords: "Ohio DD providers, group homes, ICF, independent provider, shared living, home health, home care, Buckeye, Molina, CareSource, MCO funding, DODD provider, HCBS",
   },
   homeHealth: {
     title: "Ohio Home Health & Home Care Compliance | HCBS Provider Guide",

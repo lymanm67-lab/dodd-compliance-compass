@@ -9,7 +9,7 @@ interface ProviderComparisonPDFProps {
     feature: string;
     groupHome: string;
     icf: string;
-    afl: string;
+    sharedLiving: string;
     independent: string;
     agency: string;
   }[];
@@ -162,7 +162,7 @@ export function ProviderComparisonPDF({ providerComparison, fundingTypesData }: 
                 <div class="stat">Scalability: <span class="value">Limited</span></div>
               </div>
               <div class="provider-card">
-                <h4>AFL</h4>
+                <h4>Shared Living</h4>
                 <div class="stat">Startup: <span class="value">$5K-$20K</span></div>
                 <div class="stat">Time: <span class="value">2-4 months</span></div>
                 <div class="stat">Scalability: <span class="value">Limited</span></div>
@@ -188,7 +188,7 @@ export function ProviderComparisonPDF({ providerComparison, fundingTypesData }: 
                   <th>Feature</th>
                   <th>Group Home</th>
                   <th>ICF</th>
-                  <th>AFL</th>
+                  <th>Shared Living</th>
                   <th>Independent</th>
                   <th>Agency</th>
                 </tr>
@@ -199,7 +199,7 @@ export function ProviderComparisonPDF({ providerComparison, fundingTypesData }: 
                     <td>${row.feature}</td>
                     <td>${row.groupHome}</td>
                     <td>${row.icf}</td>
-                    <td>${row.afl}</td>
+                    <td>${row.sharedLiving}</td>
                     <td>${row.independent}</td>
                     <td>${row.agency}</td>
                   </tr>
