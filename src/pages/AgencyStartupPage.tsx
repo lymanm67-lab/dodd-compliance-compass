@@ -756,9 +756,9 @@ export default function AgencyStartupPage() {
         </Card>
 
         {/* Specialized Programs Section */}
-        <Card className="border-teal-200 bg-teal-50/30">
+        <Card className="border-primary/30 bg-primary/5">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-teal-700">
+            <CardTitle className="flex items-center gap-2 text-primary">
               <Home className="h-5 w-5" />
               Specialized Programs
             </CardTitle>
