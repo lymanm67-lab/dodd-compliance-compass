@@ -43,7 +43,8 @@ import {
   BarChart3,
   TrendingUp,
   Filter,
-  Globe
+  Globe,
+  FileText
 } from "lucide-react";
 
 interface Lead {
@@ -458,6 +459,21 @@ export default function AdminPage() {
                     <div>
                       <p className="font-semibold">Multi-State Expansion</p>
                       <p className="text-xs text-muted-foreground">Manage state rollout & waitlists</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/admin/landing-pages">
+              <Card className="hover:border-primary/50 transition-colors cursor-pointer border-purple-500/30">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center">
+                      <FileText className="h-5 w-5 text-purple-400" />
+                    </div>
+                    <div>
+                      <p className="font-semibold">SEO Landing Pages</p>
+                      <p className="text-xs text-muted-foreground">Provider-specific pages & keywords</p>
                     </div>
                   </div>
                 </CardContent>
