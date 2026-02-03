@@ -179,7 +179,7 @@ export function ServiceSchema({
     },
     audience: {
       "@type": "Audience",
-      audienceType: "Ohio DODD Agency Providers",
+      audienceType: "Ohio HCBS Providers",
     },
   };
 

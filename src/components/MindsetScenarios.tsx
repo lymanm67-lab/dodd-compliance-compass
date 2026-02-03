@@ -182,7 +182,7 @@ export function MindsetScenarios() {
           Transformation Scenarios
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          See the I CAN'T → I WILL framework in action with real situations DD agency leaders face every day.
+          See the I CAN'T → I WILL framework in action with real situations HCBS agency leaders face every day.
         </p>
       </div>
 

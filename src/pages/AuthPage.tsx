@@ -459,7 +459,7 @@ export default function AuthPage() {
                 className="text-xs sm:text-base md:text-lg lg:text-xl text-primary-foreground/80 mb-6 sm:mb-10 max-w-2xl mx-auto leading-relaxed px-2 sm:px-0"
               >
                 {isPaidTraffic 
-                  ? "Get instant compliance insights in 5 minutes. See where your Ohio DODD agency stands — free, no signup required."
+                  ? "Get instant compliance insights in 5 minutes. See where your Ohio HCBS agency stands — free, no signup required."
                   : (heroVariants[heroVariant as keyof typeof heroVariants] || heroVariants.control).subheadline
                 }
               </motion.p>
