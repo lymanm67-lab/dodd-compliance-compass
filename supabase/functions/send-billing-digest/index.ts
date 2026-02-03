@@ -137,7 +137,7 @@ function generateDigestEmail(metrics: MetricSettings, isTest: boolean): string {
           ${isTest ? '<p style="background: #f59e0b; color: #1e3a5f; padding: 4px 12px; border-radius: 4px; display: inline-block; font-size: 12px; font-weight: 600; margin: 0 0 12px 0;">TEST DIGEST</p>' : ''}
           <h1 style="color: white; margin: 0 0 8px 0; font-size: 24px;">📊 Your Billing Digest</h1>
           <p style="color: #94a3b8; margin: 0; font-size: 14px;">
-            Compliance Compass App™ | ${new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+            FocusOS™ | ${new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
           </p>
         </div>
         
@@ -157,7 +157,7 @@ function generateDigestEmail(metrics: MetricSettings, isTest: boolean): string {
         <!-- Footer -->
         <div style="padding: 20px; background: #1e3a5f; text-align: center;">
           <p style="color: #94a3b8; margin: 0 0 8px 0; font-size: 12px;">
-            Focused Driven Compliance Advisors, LLC | Compliance Compass App™
+            Focused Driven Compliance Advisors, LLC | FocusOS™
           </p>
           <p style="color: #64748b; margin: 0; font-size: 10px;">
             You're receiving this digest based on your notification preferences.
@@ -185,7 +185,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const subject = isTest 
-      ? "🧪 Test Billing Digest - Compliance Compass"
+      ? "🧪 Test Billing Digest - FocusOS"
       : `📊 Your ${new Date().toLocaleDateString("en-US", { weekday: "long" })} Billing Digest`;
 
     const emailResponse = await fetch("https://api.resend.com/emails", {
@@ -195,7 +195,7 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Compliance Compass <noreply@focusdrivencompliance.com>",
+        from: "FocusOS™ <noreply@focuseddrivencompliance.com>",
         to: [email],
         subject,
         html: generateDigestEmail(includeMetrics, isTest || false),

@@ -118,7 +118,7 @@ const handler = async (req: Request): Promise<Response> => {
                 "Authorization": `Bearer ${RESEND_API_KEY}`,
               },
               body: JSON.stringify({
-                from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+                from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
                 to: adminEmails,
                 subject: `🗺️ State Expansion Reminder: ${reminder.state_name} - ${daysLeft} days until launch`,
                 html: `

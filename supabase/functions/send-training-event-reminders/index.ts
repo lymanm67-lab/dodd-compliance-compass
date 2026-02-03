@@ -182,7 +182,7 @@ serve(async (req) => {
             
             <div style="background: #f9fafb; padding: 16px 24px; text-align: center; border-top: 1px solid #e5e7eb;">
               <p style="margin: 0; font-size: 12px; color: #9ca3af;">
-                Focused Driven Compliance | DODD Compliance Compass<br>
+                Focused Driven Compliance | FocusOS™<br>
                 <a href="https://dodd.ohio.gov/training" style="color: #6b7280;">View full training calendar on DODD website</a>
               </p>
             </div>
@@ -205,7 +205,7 @@ serve(async (req) => {
             "Authorization": `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
-            from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+            from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
             to: [email],
             subject: `📅 ${events.length} DODD Training Event${events.length > 1 ? 's' : ''} Coming Up`,
             html: emailHtml,

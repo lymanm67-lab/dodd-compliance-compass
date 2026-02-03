@@ -48,7 +48,7 @@ const handler = async (req: Request): Promise<Response> => {
     );
 
     const emailResponse = await resend.emails.send({
-      from: "Compliance Compass App <onboarding@resend.dev>",
+      from: "FocusOS™ <onboarding@resend.dev>",
       to: [email],
       subject: emailContent.subject,
       html: emailContent.html,

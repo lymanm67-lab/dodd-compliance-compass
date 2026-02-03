@@ -202,11 +202,11 @@ const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_t
             </a>
           </p>
           <p style="color: #666;">It takes just 5 minutes and requires no signup.</p>
-          <p>Best,<br>The Compliance Compass Team</p>
+          <p>Best,<br>The FocusOS Team</p>
           ${footerHtml}
         </div>
       `,
-      text: `Hey ${firstName},\n\nYou signed up for our free compliance resources, but haven't taken your 5-minute Compliance Snapshot yet.\n\nThis quick assessment will show you your current compliance score, specific gaps, and actionable fixes.\n\nTake your free snapshot: ${snapshotLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `Hey ${firstName},\n\nYou signed up for our free compliance resources, but haven't taken your 5-minute Compliance Snapshot yet.\n\nThis quick assessment will show you your current compliance score, specific gaps, and actionable fixes.\n\nTake your free snapshot: ${snapshotLink}\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     value_content: {
       html: `
@@ -226,11 +226,11 @@ const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_t
               Check Your Compliance Score →
             </a>
           </p>
-          <p>Best,<br>The Compliance Compass Team</p>
+          <p>Best,<br>The FocusOS Team</p>
           ${footerHtml}
         </div>
       `,
-      text: `3 Compliance Gaps Most Agencies Miss\n\nHey ${firstName},\n\nAfter working with hundreds of Ohio DODD agencies, we've identified the three most common compliance blind spots:\n\n1. Outdated Training Records\n2. Missing Documentation\n3. Policy Inconsistencies\n\nWant to know if these affect your agency?\n\nCheck your score: ${snapshotLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `3 Compliance Gaps Most Agencies Miss\n\nHey ${firstName},\n\nAfter working with hundreds of Ohio DODD agencies, we've identified the three most common compliance blind spots:\n\n1. Outdated Training Records\n2. Missing Documentation\n3. Policy Inconsistencies\n\nWant to know if these affect your agency?\n\nCheck your score: ${snapshotLink}\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     final_reminder: {
       html: `
@@ -247,11 +247,11 @@ const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_t
             </a>
           </p>
           <p style="color: #666;">No signup required. No credit card. Just actionable insights.</p>
-          <p>All the best,<br>The Compliance Compass Team</p>
+          <p>All the best,<br>The FocusOS Team</p>
           ${footerHtml}
         </div>
       `,
-      text: `Last Chance: Your Free Assessment\n\nHey ${firstName},\n\nThis is my last email about our free Compliance Snapshot.\n\n500+ Ohio agencies have used this assessment to identify and fix compliance gaps before surveyors found them.\n\nTake the assessment: ${snapshotLink}\n\nNo signup required. No credit card. Just actionable insights.\n\nAll the best,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `Last Chance: Your Free Assessment\n\nHey ${firstName},\n\nThis is my last email about our free Compliance Snapshot.\n\n500+ Ohio agencies have used this assessment to identify and fix compliance gaps before surveyors found them.\n\nTake the assessment: ${snapshotLink}\n\nNo signup required. No credit card. Just actionable insights.\n\nAll the best,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     post_snapshot_value: {
       html: `
@@ -271,11 +271,11 @@ const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_t
               Create Your Free Account →
             </a>
           </p>
-          <p>Best,<br>The Compliance Compass Team</p>
+          <p>Best,<br>The FocusOS Team</p>
           ${footerHtml}
         </div>
       `,
-      text: `Your Next Steps After the Snapshot\n\nHey ${firstName},\n\nThanks for completing your Compliance Snapshot! Now let's turn those insights into action.\n\nHere's what successful agencies do next:\n1. Create a free account to save your results\n2. Use our 90-Day Game Plan to prioritize fixes\n3. Track progress with our compliance calendar\n\nCreate your free account: ${authLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `Your Next Steps After the Snapshot\n\nHey ${firstName},\n\nThanks for completing your Compliance Snapshot! Now let's turn those insights into action.\n\nHere's what successful agencies do next:\n1. Create a free account to save your results\n2. Use our 90-Day Game Plan to prioritize fixes\n3. Track progress with our compliance calendar\n\nCreate your free account: ${authLink}\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     free_tools_intro: {
       html: `
@@ -295,11 +295,11 @@ const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_t
               Access Free Tools →
             </a>
           </p>
-          <p>Best,<br>The Compliance Compass Team</p>
+          <p>Best,<br>The FocusOS Team</p>
           ${footerHtml}
         </div>
       `,
-      text: `Free Tools to Fix Your Top Gaps\n\nHey ${firstName},\n\nBased on your Snapshot results, here are free tools that can help:\n\n- Training Matrix - Track all staff certifications\n- DODD Forms Library - Quick access to required forms\n- Compliance Calendar - Never miss a deadline\n\nAll included in our free tier.\n\nAccess free tools: ${authLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `Free Tools to Fix Your Top Gaps\n\nHey ${firstName},\n\nBased on your Snapshot results, here are free tools that can help:\n\n- Training Matrix - Track all staff certifications\n- DODD Forms Library - Quick access to required forms\n- Compliance Calendar - Never miss a deadline\n\nAll included in our free tier.\n\nAccess free tools: ${authLink}\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     social_proof: {
       html: `
@@ -318,11 +318,11 @@ const getEmailTemplate = (template: string, lead: FollowUpLead & { unsubscribe_t
               Start Your Free Account →
             </a>
           </p>
-          <p>Best,<br>The Compliance Compass Team</p>
+          <p>Best,<br>The FocusOS Team</p>
           ${footerHtml}
         </div>
       `,
-      text: `Join 500+ Agencies Who Pass DODD Audits\n\nHey ${firstName},\n\nHere's what other agency directors are saying:\n\n"This platform saved us 10+ hours weekly on compliance tracking. Our last survey was citation-free!" — Sarah M., Agency Director\n\nReady to join them?\n\nStart your free account: ${authLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `Join 500+ Agencies Who Pass DODD Audits\n\nHey ${firstName},\n\nHere's what other agency directors are saying:\n\n"This platform saved us 10+ hours weekly on compliance tracking. Our last survey was citation-free!" — Sarah M., Agency Director\n\nReady to join them?\n\nStart your free account: ${authLink}\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
   };
 
@@ -337,7 +337,7 @@ async function sendEmail(to: string, subject: string, html: string, text: string
       Authorization: `Bearer ${RESEND_API_KEY}`,
     },
     body: JSON.stringify({
-      from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+      from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
       to: [to],
       subject,
       html,

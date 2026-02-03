@@ -72,7 +72,7 @@ serve(async (req) => {
 
       try {
         const emailResponse = await resend.emails.send({
-          from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+          from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
           to: [userEmail],
           subject: `⏰ Site Visit Reminder: ${daysUntil} day${daysUntil !== 1 ? 's' : ''} away!`,
           html: `
@@ -115,14 +115,14 @@ serve(async (req) => {
                     <div class="checklist-item">☐ Brief staff on survey procedures</div>
                   </div>
 
-                  <p>Take a few moments to complete your Site Visit Prep checklist in Compliance Compass to ensure you're fully prepared.</p>
+                  <p>Take a few moments to complete your Site Visit Prep checklist in FocusOS to ensure you're fully prepared.</p>
                   
                   <p style="text-align: center;">
                     <a href="https://compliancecompass.app/site-prep" class="cta">Review Your Checklist →</a>
                   </p>
                 </div>
                 <div class="footer">
-                  <p>© 2025 Compliance Compass App • Part of the CoachLyman Family</p>
+                  <p>© 2025 FocusOS™ • Part of the CoachLyman Family</p>
                   <p>We SERVE — Stewardship • Excellence • Respect • Vision • Empowerment</p>
                 </div>
               </div>

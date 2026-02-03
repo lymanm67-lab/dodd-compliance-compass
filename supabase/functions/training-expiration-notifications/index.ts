@@ -192,7 +192,7 @@ serve(async (req) => {
               </p>
             </div>
             <div class="footer">
-              <p>DODD Compliance Compass</p>
+              <p>FocusOS™</p>
               <p>This is an automated notification from your compliance management system.</p>
             </div>
           </div>
