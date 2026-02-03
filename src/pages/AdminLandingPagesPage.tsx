@@ -31,12 +31,12 @@ interface LandingPageInfo {
 
 const LANDING_PAGES: LandingPageInfo[] = [
   {
-    id: "home-health",
-    path: "/provider/home-health",
-    title: "Ohio Home Health Agency Compliance Software",
-    metaDescription: "Complete compliance management for Ohio home health agencies. ODH licensing, MCO credentialing, EVV, and billing tools.",
-    keywords: ["Ohio home health", "ODH license", "MCO credentialing", "EVV compliance"],
-    priority: 0.95
+    id: "adult-day",
+    path: "/provider/ads",
+    title: "Adult Day Services Compliance Management",
+    metaDescription: "Adult day program compliance tools. Activity documentation, staffing ratios, and health monitoring.",
+    keywords: ["adult day services", "ADS", "day program", "activity documentation"],
+    priority: 0.85
   },
   {
     id: "agency-nonmed",
@@ -44,6 +44,22 @@ const LANDING_PAGES: LandingPageInfo[] = [
     title: "Ohio DD Agency Provider Compliance Tools",
     metaDescription: "DODD certification, staff training tracking, and compliance management for Ohio DD agency providers.",
     keywords: ["DD agency", "DODD certification", "provider compliance", "Ohio DD"],
+    priority: 0.95
+  },
+  {
+    id: "group-home",
+    path: "/provider/group-home",
+    title: "Ohio Group Home Compliance Software",
+    metaDescription: "Compliance management for Ohio group homes. Staff scheduling, medication administration, and DODD requirements.",
+    keywords: ["group home", "Ohio group home", "DODD compliance", "residential services"],
+    priority: 0.9
+  },
+  {
+    id: "home-health",
+    path: "/provider/home-health",
+    title: "Ohio Home Health Agency Compliance Software",
+    metaDescription: "Complete compliance management for Ohio home health agencies. ODH licensing, MCO credentialing, EVV, and billing tools.",
+    keywords: ["Ohio home health", "ODH license", "MCO credentialing", "EVV compliance"],
     priority: 0.95
   },
   {
@@ -55,35 +71,11 @@ const LANDING_PAGES: LandingPageInfo[] = [
     priority: 0.9
   },
   {
-    id: "group-home",
-    path: "/provider/group-home",
-    title: "Ohio Group Home Compliance Software",
-    metaDescription: "Compliance management for Ohio group homes. Staff scheduling, medication administration, and DODD requirements.",
-    keywords: ["group home", "Ohio group home", "DODD compliance", "residential services"],
-    priority: 0.9
-  },
-  {
-    id: "shared-living",
-    path: "/provider/shared-living",
-    title: "Shared Living Provider Compliance Tools",
-    metaDescription: "Host home and shared living compliance management. Provider agreements, monitoring, and documentation.",
-    keywords: ["shared living", "host home", "family living", "provider compliance"],
-    priority: 0.85
-  },
-  {
     id: "independent",
     path: "/provider/independent",
     title: "Independent Provider Compliance Management",
     metaDescription: "Solo provider compliance tools. Self-employment tax guidance, documentation, and billing management.",
     keywords: ["independent provider", "solo DSP", "self-employed", "DD provider"],
-    priority: 0.85
-  },
-  {
-    id: "youth-housing",
-    path: "/provider/youth-housing",
-    title: "Youth Housing Provider Compliance Software",
-    metaDescription: "PCSA partnerships, youth transitions, and compliance management for Ohio youth housing providers.",
-    keywords: ["youth housing", "PCSA", "foster care", "transition services"],
     priority: 0.85
   },
   {
@@ -95,20 +87,28 @@ const LANDING_PAGES: LandingPageInfo[] = [
     priority: 0.9
   },
   {
-    id: "adult-day",
-    path: "/provider/ads",
-    title: "Adult Day Services Compliance Management",
-    metaDescription: "Adult day program compliance tools. Activity documentation, staffing ratios, and health monitoring.",
-    keywords: ["adult day services", "ADS", "day program", "activity documentation"],
-    priority: 0.85
-  },
-  {
     id: "money-manager",
     path: "/provider/money-manager",
     title: "Money Manager Provider Compliance Software",
     metaDescription: "Financial representative compliance tools. Account management, reporting, and fiduciary documentation.",
     keywords: ["money manager", "representative payee", "financial services", "fiduciary"],
     priority: 0.8
+  },
+  {
+    id: "shared-living",
+    path: "/provider/shared-living",
+    title: "Shared Living Provider Compliance Tools",
+    metaDescription: "Host home and shared living compliance management. Provider agreements, monitoring, and documentation.",
+    keywords: ["shared living", "host home", "family living", "provider compliance"],
+    priority: 0.85
+  },
+  {
+    id: "youth-housing",
+    path: "/provider/youth-housing",
+    title: "Youth Housing Provider Compliance Software",
+    metaDescription: "PCSA partnerships, youth transitions, and compliance management for Ohio youth housing providers.",
+    keywords: ["youth housing", "PCSA", "foster care", "transition services"],
+    priority: 0.85
   }
 ];
 
