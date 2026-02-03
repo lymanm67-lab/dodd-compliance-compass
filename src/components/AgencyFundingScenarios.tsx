@@ -495,13 +495,25 @@ export function AgencyFundingScenarios() {
           <TabsList className="flex flex-wrap h-auto gap-1.5 w-full justify-start">
             {FUNDING_SCENARIOS.map((scenario) => {
               const IconComponent = scenario.icon;
+              const iconColorMap: Record<string, string> = {
+                'icf': 'text-green-500',
+                'group-home': 'text-blue-500',
+                'shared-living': 'text-orange-500',
+                'independent': 'text-purple-500',
+                'agency': 'text-pink-500',
+                'youth-housing': 'text-teal-500',
+                'home-health': 'text-red-500',
+                'medical-transportation': 'text-amber-500',
+                'adult-day': 'text-yellow-500',
+              };
+              const iconColor = iconColorMap[scenario.id] || 'text-primary';
               return (
                 <TabsTrigger 
                   key={scenario.id} 
                   value={scenario.id} 
                   className="text-[9px] sm:text-[10px] md:text-xs px-2 py-1.5 flex items-center gap-1 whitespace-nowrap"
                 >
-                  <IconComponent className="h-3 w-3 shrink-0" />
+                  <IconComponent className={`h-3 w-3 shrink-0 ${iconColor}`} />
                   <span className="truncate max-w-[60px] sm:max-w-none">{scenario.type}</span>
                 </TabsTrigger>
               );
