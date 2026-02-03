@@ -1017,16 +1017,16 @@ export default function AgencyStartupPage() {
                 <CardContent>
                   {/* Provider Definition - shown in Foundation module before steps */}
                   {currentModule.id === "foundation" && selectedProvider && selectedProviderInfo && (
-                    <div className={`mb-6 p-5 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                    <div className="mb-6 p-5 rounded-lg border-2 border-amber-600 bg-amber-400">
                       <div className="flex items-start gap-4">
-                        <div className={`p-3 rounded-xl ${selectedProviderInfo.bgColor} border ${selectedProviderInfo.borderColor}`}>
-                          <selectedProviderInfo.icon className={`h-6 w-6 ${selectedProviderInfo.color}`} />
+                        <div className="p-3 rounded-xl bg-amber-500 border border-amber-600">
+                          <selectedProviderInfo.icon className="h-6 w-6 text-black" />
                         </div>
                         <div className="flex-1">
-                          <h3 className={`font-semibold text-lg ${selectedProviderInfo.color} mb-2`}>
+                          <h3 className="font-semibold text-lg text-black mb-2">
                             What is {selectedProviderInfo.label}?
                           </h3>
-                          <p className="text-sm text-foreground leading-relaxed">
+                          <p className="text-sm text-black leading-relaxed">
                             {selectedProviderInfo.ttsDescription}
                           </p>
                         </div>
