@@ -56,7 +56,7 @@ const DEMO_FEATURES: DemoFeature[] = [
   {
     id: "dashboard",
     name: "Dashboard",
-    description: "Your compliance command center",
+    description: "Your FocusOS command center",
     path: "/dashboard",
     icon: <BarChart3 className="h-4 w-4" />,
     category: "core",

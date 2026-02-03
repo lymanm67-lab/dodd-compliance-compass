@@ -32,7 +32,7 @@ export interface TutorialVideo {
 //    - Call-to-action: Start your own snapshot
 //
 // 2. DASHBOARD (2 min)
-//    - Intro: Your compliance command center
+//    - Intro: Your FocusOS command center
 //    - Tour: Key metrics cards (Snapshot score, Site Prep progress)
 //    - Tour: Quick actions panel
 //    - Tour: Upcoming deadlines widget

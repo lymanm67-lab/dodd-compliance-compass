@@ -154,7 +154,7 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
     ],
   },
   "/command-center": {
-    featureName: "Command Center",
+    featureName: "FocusOS Command Center",
     targets: [
       {
         selector: "[data-tour='command-metrics']",

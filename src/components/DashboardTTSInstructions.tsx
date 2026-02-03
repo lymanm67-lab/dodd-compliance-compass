@@ -8,7 +8,7 @@ import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 import { useDemo } from "@/contexts/DemoContext";
 
 const DASHBOARD_INSTRUCTIONS_TEXT = `
-Welcome to the Compliance Command Center! This is your central hub for managing all compliance activities.
+Welcome to the FocusOS Command Center! This is your central hub for managing all compliance activities.
 
 Here's what you'll find:
 
