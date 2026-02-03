@@ -60,6 +60,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
+import fdcLogoGold from "@/assets/fdc-logo-compass-gold.png";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -420,8 +421,13 @@ export default function AuthPage() {
                 </Badge>
               </motion.div>
               
-              {/* App Name */}
-              <motion.div variants={itemVariants} className="mb-3 sm:mb-4">
+              {/* Logo & App Name */}
+              <motion.div variants={itemVariants} className="mb-3 sm:mb-4 flex flex-col items-center gap-3">
+                <img 
+                  src={fdcLogoGold} 
+                  alt="FDC Compliance Compass Logo" 
+                  className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain"
+                />
                 <h2 className="text-xs sm:text-base md:text-lg lg:text-xl font-semibold text-accent tracking-wide">
                   FDC Compliance Compass™
                 </h2>
@@ -511,6 +517,13 @@ export default function AuthPage() {
                   ) : (
                     <Tabs value={activeTab} onValueChange={setActiveTab}>
                       <CardHeader className="pb-4">
+                        <div className="flex justify-center mb-4">
+                          <img 
+                            src={fdcLogoGold} 
+                            alt="FDC Compliance Compass" 
+                            className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
+                          />
+                        </div>
                         <TabsList className="grid w-full grid-cols-2">
                           <TabsTrigger value="login">Login</TabsTrigger>
                           <TabsTrigger value="signup">Sign Up</TabsTrigger>
