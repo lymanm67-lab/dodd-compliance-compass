@@ -1959,13 +1959,13 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
           >
             <CardContent className="space-y-4 pt-0">
               {/* Key Message */}
-              <div className="flex items-start gap-3 p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                <Lightbulb className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
+                <Lightbulb className="h-5 w-5 text-black shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-medium text-sm text-amber-700 dark:text-amber-400">
+                  <p className="font-medium text-sm text-black">
                     Remember: Clients are the Lifeblood of Your Agency
                   </p>
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <p className="text-sm text-black mt-1">
                     {mode === "starting" 
                       ? "Start building relationships before you're certified—SSAs need to know you exist before they can refer."
                       : "A strong retention rate (90%+) is more valuable than constantly chasing new referrals."}
