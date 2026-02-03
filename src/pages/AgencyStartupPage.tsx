@@ -55,6 +55,7 @@ import { useDemo, demoAgencyStartupProgress } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
+import { ProviderSelector } from "@/components/agency-lifecycle/ProviderSelector";
 
 const INSTRUCTIONS_TEXT = `Welcome to the Start Your Agency guide. This page follows a natural 6-step journey: Assess, Plan, Fund, and Grow.
 
@@ -565,6 +566,9 @@ export default function AgencyStartupPage() {
             Work through each of the six modules to launch your Ohio DD agency. Check off steps as you complete them, add notes, and track your progress. Use the Quick Tools below for cost estimation and provider type guidance. Generate a PDF report anytime.
           </AlertDescription>
         </Alert>
+
+        {/* Provider Type Filter */}
+        <ProviderSelector />
 
         {/* Preview Banner */}
         {isPreviewMode && (
