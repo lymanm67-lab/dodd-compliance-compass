@@ -15,7 +15,7 @@ import {
   Calendar,
   ExternalLink
 } from "lucide-react";
-import fdcLogo from "@/assets/fdc-app-logo.png";
+import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { usePresentation } from "@/contexts/PresentationContext";
@@ -111,12 +111,12 @@ export function AppSidebar() {
           <Link to="/" className="flex items-center gap-2 group flex-1 min-w-0">
             <img 
               src={fdcLogo} 
-              alt="FDC" 
+              alt="FocusOS" 
               className="h-8 w-8 object-contain flex-shrink-0"
             />
             {!isCollapsed && (
               <span className="font-display font-bold text-sidebar-foreground truncate">
-                FDC Compass
+                FocusOS
               </span>
             )}
           </Link>

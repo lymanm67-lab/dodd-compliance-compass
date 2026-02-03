@@ -19,7 +19,7 @@ import {
   Eye,
   Presentation
 } from "lucide-react";
-import fdcLogo from "@/assets/fdc-app-logo.png";
+import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { usePresentation } from "@/contexts/PresentationContext";
@@ -116,8 +116,8 @@ export function AppHeader() {
           <SheetContent side="left" className="w-[280px] sm:w-[350px] p-0 overflow-y-auto">
             <SheetHeader className="p-3 sm:p-4 border-b border-border">
               <SheetTitle className="flex items-center gap-2 text-base sm:text-lg">
-                <img src={fdcLogo} alt="FDC" className="h-7 w-7 sm:h-8 sm:w-8 object-contain" />
-                <span className="font-display font-bold">FDC Compass</span>
+                <img src={fdcLogo} alt="FocusOS" className="h-7 w-7 sm:h-8 sm:w-8 object-contain" />
+                <span className="font-display font-bold">FocusOS</span>
               </SheetTitle>
             </SheetHeader>
             
@@ -315,9 +315,9 @@ export function AppHeader() {
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-1.5 sm:gap-2">
-          <img src={fdcLogo} alt="FDC" className="h-6 w-6 sm:h-7 sm:w-7 object-contain" />
+          <img src={fdcLogo} alt="FocusOS" className="h-6 w-6 sm:h-7 sm:w-7 object-contain" />
           <span className="font-display font-bold text-sm sm:text-base text-foreground hidden sm:inline">
-            FDC Compass
+            FocusOS
           </span>
         </Link>
 
