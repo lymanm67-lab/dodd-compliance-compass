@@ -63,7 +63,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
       
       await completeOnboarding(metadata);
       localStorage.setItem("agency-settings", JSON.stringify(formData));
-      toast.success("Welcome to Compliance Compass App!");
+      toast.success("Welcome to FocusOS!");
       onComplete();
     }
   };
@@ -87,8 +87,8 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
               <Shield className="w-8 h-8 text-primary" />
             </div>
           </div>
-          <CardTitle className="text-2xl font-display">Welcome to Compliance Compass App</CardTitle>
-          <CardDescription>Let's set up your compliance command center</CardDescription>
+          <CardTitle className="text-2xl font-display">Welcome to FocusOS</CardTitle>
+          <CardDescription>Let's set up your compliance operating system</CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-6">

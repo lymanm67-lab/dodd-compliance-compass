@@ -18,10 +18,10 @@ export function Footer() {
               />
             </div>
             <p className="text-sm font-semibold text-foreground mb-1">
-              Focused Driven Compliance Compass App™
+              FocusOS™
             </p>
             <p className="text-sm text-accent font-medium mb-2">
-              The Compliance Operating System for Ohio DODD Providers
+              The Compliance Operating System for Ohio HCBS Providers
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed mb-3">
               Helping Ohio DODD agencies stay audit-ready without the guesswork.
@@ -159,7 +159,7 @@ export function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-4">
             <div className="text-center md:text-left">
               <p className="text-sm text-foreground font-medium">
-                Compliance Compass App™
+                FocusOS™
               </p>
               <p className="text-xs text-muted-foreground">
                 Created by Focused Driven Compliance Advisors, LLC
@@ -183,7 +183,7 @@ export function Footer() {
           {/* DODD Disclaimer */}
           <div className="text-center mb-4">
             <p className="text-xs text-muted-foreground/80 bg-muted/30 inline-block px-4 py-2 rounded-md">
-              Compliance Compass App is not affiliated with, endorsed by, or officially connected to the Ohio Department of Developmental Disabilities (DODD).
+              FocusOS is not affiliated with, endorsed by, or officially connected to the Ohio Department of Developmental Disabilities (DODD).
             </p>
           </div>
 
@@ -196,7 +196,7 @@ export function Footer() {
               <AppVersion variant="badge" />
             </div>
             <p className="text-[10px] text-muted-foreground/70 max-w-3xl mx-auto leading-relaxed">
-              Compliance Compass App™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks 
+              FocusOS™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks 
               of Focused Driven Compliance Advisors, LLC. This application contains proprietary methodologies and 
               intellectual property protected under applicable laws. Unauthorized reproduction, distribution, or use 
               is strictly prohibited.

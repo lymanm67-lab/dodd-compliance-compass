@@ -98,7 +98,7 @@ const milestoneConfigs: Record<MilestoneType, MilestoneConfig> = {
   site_prep_complete: {
     icon: Award,
     title: "Site Prep Complete!",
-    message: "100% ready for my site visit! Completed all preparation items with the Compliance Compass App.",
+    message: "100% ready for my site visit! Completed all preparation items with FocusOS.",
     hashtags: ["AuditReady", "SitePrep", "ComplianceExcellence"],
     color: "text-teal-500",
     bgGradient: "from-teal-500/20 to-cyan-500/20",
@@ -135,10 +135,10 @@ export function TransformationMilestoneShare({
   
   const config = milestoneConfigs[milestone];
   const Icon = config.icon;
-  const appUrl = "https://compliancecompassapp.com";
+  const appUrl = "https://focusdrivencompliance.com";
   const shareMessage = customMessage || config.message;
   const hashtagString = config.hashtags.map(tag => `#${tag}`).join(" ");
-  const fullMessage = `${config.emoji} ${shareMessage}\n\n${hashtagString}\n\nTry the Compliance Compass App: ${appUrl}`;
+  const fullMessage = `${config.emoji} ${shareMessage}\n\n${hashtagString}\n\nTry FocusOS: ${appUrl}`;
 
   const triggerConfetti = () => {
     if (showConfetti) {

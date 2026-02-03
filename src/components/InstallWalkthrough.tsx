@@ -177,7 +177,7 @@ const iosSteps: WalkthroughStep[] = [
     id: "ios-5",
     title: "Installation Complete!",
     description: "The app is now on your home screen. Tap the icon to open it anytime.",
-    voiceText: "Congratulations! The app has been installed successfully. You can now find the Compliance Compass app icon on your home screen. Tap it anytime to open the app directly, just like any other app on your phone. Enjoy using the app!",
+    voiceText: "Congratulations! The app has been installed successfully. You can now find the FocusOS app icon on your home screen. Tap it anytime to open the app directly, just like any other app on your phone. Enjoy using the app!",
     icon: CheckCircle2,
     illustration: (
       <div className="relative w-48 h-80 mx-auto bg-gradient-to-b from-gray-800 to-gray-900 rounded-[2.5rem] p-2 shadow-2xl">
@@ -358,7 +358,7 @@ const androidSteps: WalkthroughStep[] = [
     id: "android-5",
     title: "Installation Complete!",
     description: "The app is now on your home screen. Tap the icon to open it anytime.",
-    voiceText: "Congratulations! The app has been installed successfully. You can now find the Compliance Compass app icon on your home screen or in your app drawer. Tap it anytime to open the app directly, just like any other app. Enjoy!",
+    voiceText: "Congratulations! The app has been installed successfully. You can now find the FocusOS app icon on your home screen or in your app drawer. Tap it anytime to open the app directly, just like any other app. Enjoy!",
     icon: CheckCircle2,
     illustration: (
       <div className="relative w-48 h-80 mx-auto bg-gradient-to-b from-gray-800 to-gray-900 rounded-[2rem] p-2 shadow-2xl">

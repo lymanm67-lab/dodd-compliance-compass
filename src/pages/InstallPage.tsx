@@ -443,7 +443,7 @@ export default function InstallPage() {
       {/* Footer */}
       <footer className="p-6 text-center">
         <p className="text-sm text-primary-foreground/50">
-          © {new Date().getFullYear()} Compliance Compass App
+          © {new Date().getFullYear()} FocusOS
         </p>
       </footer>
 
