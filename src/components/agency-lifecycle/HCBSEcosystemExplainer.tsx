@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { 
   Home, Building, Heart, User, Briefcase, Shield, Stethoscope, Car, Sun, Wallet,
-  ChevronDown, ChevronUp, Info, Network
+  ChevronDown, ChevronUp, Info, Network, Play, Pause, Square, Rocket, RefreshCw, LogOut
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { createNaturalUtterance, addNaturalPauses, stopSpeaking } from "@/lib/speechUtils";
 
 const PROVIDER_ECOSYSTEM = [
   {
@@ -42,8 +43,64 @@ const PROVIDER_ECOSYSTEM = [
   }
 ];
 
+const TTS_CONTENT = `
+How These 10 Services Support the DD Ecosystem, and Why This App is Essential.
+
+Individuals with developmental disabilities often need multiple services. A person in a Group Home may also need Home Health nursing, non-emergency medical transportation for appointments, Adult Day programming, and a Money Manager for their benefits. These 10 provider types form a comprehensive support ecosystem.
+
+The three service categories include: Core DD Residential services like Group Homes, ICFs, and Shared Living. DD Support Services including Independent Providers, Agency Providers, and Youth Housing. And Complementary HCBS services such as Home Health, Medical Transport, Adult Day Services, and Money Management.
+
+Why This App is Your Essential Guide:
+
+Starting Your Agency: Navigate licensing requirements, calculate startup costs, identify funding sources, and build your client base from day one. Our step-by-step guidance helps you avoid costly mistakes.
+
+Sustaining Your Agency: Master compliance, optimize billing, retain clients, and manage financial health. From daily operations to annual audits, we keep you on track.
+
+Exiting with Legacy: When it's time to transition, our succession planning tools help you value your business, find qualified buyers, and protect the individuals you serve.
+
+Whether you're launching a DODD-certified residential program or a complementary HCBS service, this app guides you through every stage of your agency's lifecycle.
+`;
+
 export function HCBSEcosystemExplainer() {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const handlePlay = () => {
+    if (isPaused && window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+      setIsPaused(false);
+      setIsSpeaking(true);
+    } else {
+      stopSpeaking();
+      const utterance = createNaturalUtterance(addNaturalPauses(TTS_CONTENT));
+      utterance.onend = () => {
+        setIsSpeaking(false);
+        setIsPaused(false);
+      };
+      utterance.onerror = () => {
+        setIsSpeaking(false);
+        setIsPaused(false);
+      };
+      window.speechSynthesis.speak(utterance);
+      setIsSpeaking(true);
+      setIsPaused(false);
+    }
+  };
+
+  const handlePause = () => {
+    if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+      window.speechSynthesis.pause();
+      setIsPaused(true);
+      setIsSpeaking(false);
+    }
+  };
+
+  const handleStop = () => {
+    stopSpeaking();
+    setIsSpeaking(false);
+    setIsPaused(false);
+  };
 
   return (
     <Card className="border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-accent/5">
@@ -57,9 +114,9 @@ export function HCBSEcosystemExplainer() {
               <Network className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h3 className="font-semibold text-sm sm:text-base">How These 10 Services Support the DD Ecosystem</h3>
+              <h3 className="font-semibold text-sm sm:text-base">The DD Ecosystem & Your Agency Lifecycle</h3>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Understanding how DODD, Medicaid HCBS, and complementary services work together
+                How 10 services work together—and how this app guides you from startup to succession
               </p>
             </div>
           </div>
@@ -70,6 +127,43 @@ export function HCBSEcosystemExplainer() {
 
         {isExpanded && (
           <div className="mt-4 space-y-4">
+            {/* TTS Controls */}
+            <div className="flex items-center gap-2 p-2 rounded-lg bg-muted/50 border">
+              <span className="text-xs text-muted-foreground mr-2">Listen:</span>
+              <Button
+                variant={isSpeaking ? "default" : "outline"}
+                size="icon"
+                className="h-8 w-8"
+                onClick={handlePlay}
+                disabled={isSpeaking}
+              >
+                <Play className="h-4 w-4" />
+              </Button>
+              <Button
+                variant={isPaused ? "default" : "outline"}
+                size="icon"
+                className="h-8 w-8"
+                onClick={handlePause}
+                disabled={!isSpeaking}
+              >
+                <Pause className="h-4 w-4" />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-8 w-8"
+                onClick={handleStop}
+                disabled={!isSpeaking && !isPaused}
+              >
+                <Square className="h-4 w-4" />
+              </Button>
+              {(isSpeaking || isPaused) && (
+                <span className="text-xs text-muted-foreground ml-2">
+                  {isSpeaking ? "Playing..." : "Paused"}
+                </span>
+              )}
+            </div>
+
             {/* Quick Summary */}
             <div className="p-3 rounded-lg bg-muted/50 border">
               <div className="flex items-start gap-2">
@@ -110,10 +204,53 @@ export function HCBSEcosystemExplainer() {
               ))}
             </div>
 
+            {/* Why This App Section */}
+            <div className="p-4 rounded-lg border-2 border-primary/30 bg-primary/5">
+              <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
+                <Network className="h-4 w-4 text-primary" />
+                Why This App is Your Essential Guide
+              </h4>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="p-3 rounded-lg bg-background border">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="p-1.5 rounded-full bg-green-100 dark:bg-green-900/30">
+                      <Rocket className="h-3.5 w-3.5 text-green-600 dark:text-green-400" />
+                    </div>
+                    <span className="font-medium text-sm">Starting</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Navigate licensing, calculate startup costs, identify funding, and build your client base from day one.
+                  </p>
+                </div>
+                <div className="p-3 rounded-lg bg-background border">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="p-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30">
+                      <RefreshCw className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                    </div>
+                    <span className="font-medium text-sm">Sustaining</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Master compliance, optimize billing, retain clients, and manage financial health through every operational cycle.
+                  </p>
+                </div>
+                <div className="p-3 rounded-lg bg-background border">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="p-1.5 rounded-full bg-purple-100 dark:bg-purple-900/30">
+                      <LogOut className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
+                    </div>
+                    <span className="font-medium text-sm">Succession</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Value your business, find qualified buyers, and protect the individuals you serve when it's time to transition.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             {/* Connection Examples */}
-            <div className="p-3 rounded-lg border-2 border-dashed border-primary/30 bg-primary/5">
+            <div className="p-3 rounded-lg border-2 border-dashed border-accent/50 bg-accent/5">
               <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                <Heart className="h-4 w-4 text-primary" />
+                <Heart className="h-4 w-4 text-accent-foreground" />
                 Real-World Example
               </h4>
               <p className="text-xs text-muted-foreground">
@@ -130,7 +267,7 @@ export function HCBSEcosystemExplainer() {
             <div className="flex items-start gap-2 text-xs text-muted-foreground">
               <CheckMark className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
               <span>
-                <strong className="text-foreground">Why this matters:</strong> Whether you're starting a DODD-certified residential program or a complementary HCBS service, you're part of a larger support network. Understanding these connections helps with referrals, partnerships, and comprehensive person-centered care.
+                <strong className="text-foreground">The Bottom Line:</strong> Whether you're launching a DODD-certified residential program or a complementary HCBS service, this app guides you through every stage—from your first licensing application to your final handoff. You're never alone in building, running, or transitioning your agency.
               </span>
             </div>
           </div>
