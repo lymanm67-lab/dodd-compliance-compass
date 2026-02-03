@@ -2039,14 +2039,14 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
 
               {/* Provider-Specific Client Strategies */}
               {selectedProvider && PROVIDER_CLIENT_STRATEGIES[selectedProvider] && (
-                <div className={cn("p-4 rounded-lg border-2", providerInfo?.bgColor, providerInfo?.borderColor)}>
+                <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                   <div className="flex items-center gap-2 mb-3">
                     {providerInfo && (
                       <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
                         {providerInfo.shortLabel}
                       </Badge>
                     )}
-                    <span className="text-sm font-medium">Client Acquisition Tips</span>
+                    <span className="text-sm font-medium text-black">Client Acquisition Tips</span>
                   </div>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
