@@ -48,7 +48,8 @@ import {
   PiggyBank,
   Pause,
   Play,
-  Square
+  Square,
+  Heart
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess } from "@/components/FeatureGate";
@@ -729,21 +730,87 @@ export default function AgencyStartupPage() {
                 </CardContent>
               </Card>
 
-              {/* Youth Housing */}
+              {/* Explore Provider Types */}
               <Card className="border-2 border-dashed hover:border-primary/50 transition-colors">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-xl bg-cyan-500/10">
-                      <Home className="h-6 w-6 text-cyan-500" />
+                    <div className="p-3 rounded-xl bg-blue-500/10">
+                      <Building2 className="h-6 w-6 text-blue-500" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-semibold mb-1">Youth Housing Hub</h3>
+                      <h3 className="font-semibold mb-1">Explore Provider Types</h3>
                       <p className="text-sm text-muted-foreground mb-3">
-                        Resources for serving aging-out youth programs
+                        Compare 10 HCBS provider models and their requirements
                       </p>
                       <Button asChild size="sm" variant="outline">
+                        <Link to="/provider-types">
+                          View All Types <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Specialized Programs Section */}
+        <Card className="border-teal-200 bg-teal-50/30">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-teal-700">
+              <Home className="h-5 w-5" />
+              Specialized Programs
+            </CardTitle>
+            <CardDescription>
+              Dedicated resources for specialized provider tracks with unique certification paths
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-2 gap-4">
+              {/* Youth Housing Hub */}
+              <Card className="border-2 border-teal-300 hover:border-teal-500 transition-colors bg-white">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 rounded-xl bg-teal-500/10">
+                      <Home className="h-6 w-6 text-teal-500" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h3 className="font-semibold">Youth Housing Hub (QRTP)</h3>
+                        <Badge variant="outline" className="text-xs border-teal-300 text-teal-700">Specialized</Badge>
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Comprehensive resources for serving aging-out youth (18-21) including Bridges, ILOH, OHTF, and PASSPORT pathways
+                      </p>
+                      <Button asChild size="sm" className="bg-teal-600 hover:bg-teal-700">
                         <Link to="/provider-types#youth-housing">
-                          Explore <ArrowRight className="ml-2 h-4 w-4" />
+                          Explore Youth Housing <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Home Health Training Hub */}
+              <Card className="border-2 border-red-300 hover:border-red-500 transition-colors bg-white">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 rounded-xl bg-red-500/10">
+                      <Heart className="h-6 w-6 text-red-500" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h3 className="font-semibold">Home Health Training Hub</h3>
+                        <Badge variant="outline" className="text-xs border-red-300 text-red-700">Clinical</Badge>
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        ODH licensing, MCO credentialing, skilled nursing requirements, and Buckeye Health Plan training
+                      </p>
+                      <Button asChild size="sm" className="bg-red-600 hover:bg-red-700">
+                        <Link to="/provider-types#home-health">
+                          Explore Home Health <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
                       </Button>
                     </div>
