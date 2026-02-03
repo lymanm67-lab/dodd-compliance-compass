@@ -60,7 +60,7 @@ export function AuditReadyHero() {
               className="inline-flex items-center gap-2 bg-traffic-green/10 border border-traffic-green/30 text-traffic-green px-4 py-2 text-sm mb-6"
             >
               <Shield className="w-4 h-4" />
-              <span className="font-medium">Purpose-Built for Ohio DODD Providers</span>
+              <span className="font-medium">Purpose-Built for Ohio HCBS Providers</span>
             </Badge>
           </motion.div>
           

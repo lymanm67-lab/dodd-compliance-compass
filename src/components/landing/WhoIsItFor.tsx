@@ -6,7 +6,10 @@ import {
   UserCog,
   CheckCircle2,
   Users,
-  Stethoscope
+  Stethoscope,
+  Car,
+  Sun,
+  Wallet
 } from "lucide-react";
 
 const containerVariants = {
@@ -29,17 +32,31 @@ const itemVariants = {
 const audiences = [
   {
     icon: Building2,
-    title: "Agency owners and executive directors",
-    benefit: "who want fewer surprises",
+    title: "DD Agency owners & executive directors",
+    benefit: "who want fewer audit surprises",
     color: "text-blue-500",
     bgColor: "bg-blue-500/10"
   },
   {
-    icon: Settings,
-    title: "Directors of operations",
-    benefit: "who need one system that keeps everyone aligned",
-    color: "text-purple-500",
-    bgColor: "bg-purple-500/10"
+    icon: Stethoscope,
+    title: "Home Health & Home Care agencies",
+    benefit: "who need MCO billing and EVV compliance",
+    color: "text-rose-500",
+    bgColor: "bg-rose-500/10"
+  },
+  {
+    icon: Car,
+    title: "Medical Transportation (NEMT) providers",
+    benefit: "who need trip documentation and Medicaid compliance",
+    color: "text-amber-600",
+    bgColor: "bg-amber-500/10"
+  },
+  {
+    icon: Sun,
+    title: "Adult Day Services programs",
+    benefit: "who need attendance tracking and activity documentation",
+    color: "text-yellow-500",
+    bgColor: "bg-yellow-500/10"
   },
   {
     icon: Shield,
@@ -49,18 +66,11 @@ const audiences = [
     bgColor: "bg-traffic-green/10"
   },
   {
-    icon: UserCog,
-    title: "HR and training coordinators",
-    benefit: "who need proof fast and clean",
-    color: "text-amber-500",
-    bgColor: "bg-amber-500/10"
-  },
-  {
-    icon: Stethoscope,
-    title: "Home health and home care agencies",
-    benefit: "who want MCO billing and EVV compliance",
-    color: "text-rose-500",
-    bgColor: "bg-rose-500/10"
+    icon: Wallet,
+    title: "Money Managers & Rep Payees",
+    benefit: "who need financial documentation and reporting",
+    color: "text-emerald-500",
+    bgColor: "bg-emerald-500/10"
   }
 ];
 
