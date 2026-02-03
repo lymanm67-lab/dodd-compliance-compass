@@ -18,7 +18,7 @@ interface SEOHeadProps {
 
 const BASE_URL = "https://focusdrivencompliance.com";
 const DEFAULT_IMAGE = "/og-image.png";
-const SITE_NAME = "Compliance Compass App™";
+const SITE_NAME = "FocusOS™";
 const DEFAULT_DESCRIPTION = "Comprehensive compliance platform for Ohio HCBS providers — DD agencies, Home Health, Medical Transportation, Adult Day Services & more. Stay audit-ready 24/7 with AI-powered compliance tools.";
 
 export function SEOHead({

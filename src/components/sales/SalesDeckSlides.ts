@@ -210,7 +210,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "This is PERSONAL — you're speaking to their isolation",
       "Ask: 'Who do you call when you have a compliance question?'",
       "Share: 'Most providers tell us they feel completely alone'",
-      "Transition: 'That's exactly why I created Compliance Compass...'",
+      "Transition: 'That's exactly why I created FocusOS...'",
     ],
   },
   {
@@ -244,7 +244,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     section: "Meet the Creator",
     sectionTime: "10 min",
     title: "Dr. Lyman Montgomery",
-    subtitle: "Founder, Compliance Compass",
+    subtitle: "Founder, FocusOS",
     bulletPoints: [
       "30+ years in developmental disabilities field",
       "Former agency owner who faced the same challenges",
@@ -266,7 +266,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     id: "creator-why-i-built-this",
     section: "Meet the Creator",
     sectionTime: "10 min",
-    title: "Why I Created Compliance Compass",
+    title: "Why I Created FocusOS",
     subtitle: "From Frustration to Innovation",
     bulletPoints: [
       "Watched good providers close due to preventable citations",
@@ -317,14 +317,14 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     id: "solution-positioning",
     section: "The Solution",
     sectionTime: "10 min",
-    title: "Introducing Compliance Compass",
+    title: "Introducing FocusOS",
     subtitle: "Your Audit-Readiness Operating System",
     bulletPoints: [
       "Transform daily tasks into organized proof",
       "Official audits become confirmations, not scrambles",
       "Built specifically for Ohio DODD providers",
     ],
-    ctaText: "COMPASS: Compliance Oversight, Monitoring, Procedures, Accountability, Staff Success",
+    ctaText: "FOCUS: Focused Oversight, Compliance Understanding, Staff Success",
     imageUrl: teamCollab,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",

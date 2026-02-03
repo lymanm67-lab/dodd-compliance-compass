@@ -3,15 +3,15 @@ import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 // Pre-configured SEO for specific pages
 export const pagesSEO = {
   home: {
-    title: "Compliance Compass App | Ohio DODD Audit-Ready Operating System",
+    title: "FocusOS | Ohio DODD Audit-Ready Operating System",
     description: "FocusOS - Purpose-built for Ohio DODD providers. From daily monitoring to audit readiness, FocusOS keeps your agency compliant. Join 500+ providers who pass audits with confidence.",
-    keywords: "Compliance Compass App, Ohio DODD compliance software, DD agency management, audit preparation app, staff training tracker, DODD certification software, Ohio compliance tool, audit-ready operating system",
+    keywords: "FocusOS, Ohio DODD compliance software, DD agency management, audit preparation app, staff training tracker, DODD certification software, Ohio compliance tool, audit-ready operating system",
   },
   // Paid traffic variant with conversion-focused copy
   homePaid: {
-    title: "Compliance Compass App | Free Ohio DODD Compliance Assessment",
-    description: "Compliance Compass App - Stop stressing about audits. Get instant compliance insights with our free 5-minute Snapshot. Purpose-built for Ohio DD agencies. No credit card required.",
-    keywords: "Compliance Compass App, Ohio DODD compliance tool, free compliance assessment, DD agency audit prep, audit preparation app, compliance checklist free",
+    title: "FocusOS | Free Ohio DODD Compliance Assessment",
+    description: "FocusOS - Stop stressing about audits. Get instant compliance insights with our free 5-minute Snapshot. Purpose-built for Ohio DD agencies. No credit card required.",
+    keywords: "FocusOS, Ohio DODD compliance tool, free compliance assessment, DD agency audit prep, audit preparation app, compliance checklist free",
   },
   snapshot: {
     title: "Free Compliance Snapshot Assessment",
@@ -145,7 +145,7 @@ export const pagesSEO = {
   },
   userGuide: {
     title: "User Guide",
-    description: "Learn how to use all features of the Compliance Compass app with our comprehensive user guide.",
+    description: "Learn how to use all features of FocusOS with our comprehensive user guide.",
     keywords: "user guide, help documentation, app tutorial, feature guide",
   },
   caseStudies: {
