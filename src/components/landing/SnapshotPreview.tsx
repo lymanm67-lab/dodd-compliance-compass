@@ -72,7 +72,7 @@ export function SnapshotPreview() {
               See What You'll Get
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Your Compliance Snapshot Results
+              Your FocusOS Snapshot Results
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               In just 5 minutes, get a complete picture of your compliance readiness with 
