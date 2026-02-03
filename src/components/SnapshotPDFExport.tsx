@@ -204,7 +204,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
       <!DOCTYPE html>
       <html>
       <head>
-        <title>Compliance Snapshot Results</title>
+        <title>FocusOS Snapshot Results</title>
         <style>
           * {
             margin: 0;
@@ -548,7 +548,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             </div>
           </div>
           <div class="header-right">
-            <h2>Compliance Snapshot Report</h2>
+            <h2>FocusOS Snapshot Report</h2>
             <p>Generated on ${formattedDate}</p>
           </div>
         </div>
@@ -632,7 +632,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
       await new Promise(resolve => setTimeout(resolve, 100));
       
       openPrintableContent(htmlContent, {
-        title: "Compliance Snapshot Report",
+        title: "FocusOS Snapshot Report",
         onError: (error) => {
           console.error("Print error:", error);
           toast.error("Failed to open print dialog. Please try the Preview option instead.");
@@ -667,7 +667,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
           <DialogContent className="max-w-5xl h-[90vh] flex flex-col p-0">
             <DialogHeader className="px-6 py-4 border-b flex-shrink-0">
               <div className="flex items-center justify-between">
-                <DialogTitle>Compliance Snapshot Report Preview</DialogTitle>
+                <DialogTitle>FocusOS Snapshot Report Preview</DialogTitle>
                 <div className="flex items-center gap-2">
                   <Button onClick={handlePrintFromPreview} size="sm" className="gap-2">
                     <Printer className="h-4 w-4" />

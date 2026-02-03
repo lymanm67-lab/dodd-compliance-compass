@@ -185,7 +185,7 @@ export default function HowItWorksPage() {
                 Ready to See Where You Stand?
               </h2>
               <p className="text-primary-foreground/80 mb-6">
-                Take the free Compliance Snapshot and get personalized recommendations in 5 minutes.
+                Take the free FocusOS Snapshot and get personalized recommendations in 5 minutes.
               </p>
               <Link to="/snapshot">
                 <Button variant="hero" size="lg" className="group">

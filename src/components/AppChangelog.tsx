@@ -64,9 +64,9 @@ const CHANGELOG: ChangelogEntry[] = [
     date: "2026-01-31",
     time: "3:25 PM",
     changes: [
-      { type: "improvement", description: "Removed voice input from Compass Assistant for streamlined text-only interaction" },
+      { type: "improvement", description: "Removed voice input from FocusOS Assistant for streamlined text-only interaction" },
       { type: "improvement", description: "AI assistant responses now display with proper paragraph spacing" },
-      { type: "fix", description: "Fixed floating Compass button overlapping with Compliance Assistant panel" },
+      { type: "fix", description: "Fixed floating FocusOS button overlapping with Compliance Assistant panel" },
       { type: "improvement", description: "Moved read aloud icon to start of AI responses for easier access" },
     ]
   },

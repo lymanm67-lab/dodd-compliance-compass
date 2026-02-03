@@ -458,7 +458,7 @@ export default function CommandDashboard() {
                   <div>
                     <CardTitle className="text-xl flex items-center gap-2">
                       <Shield className="h-5 w-5 text-accent" />
-                      Your Compliance Snapshot
+                      Your FocusOS Snapshot
                     </CardTitle>
                     {formattedSnapshotDate && (
                       <p className="text-sm text-muted-foreground mt-1">

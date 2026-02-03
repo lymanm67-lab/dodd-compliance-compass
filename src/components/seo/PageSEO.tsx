@@ -14,7 +14,7 @@ export const pagesSEO = {
     keywords: "FocusOS, Ohio DODD compliance tool, free compliance assessment, DD agency audit prep, audit preparation app, compliance checklist free",
   },
   snapshot: {
-    title: "Free Compliance Snapshot Assessment",
+    title: "Free FocusOS Snapshot Assessment",
     description: "Get a free, no-pressure compliance assessment for your Ohio DODD agency. Identify gaps across 5 key domains with our SCALE Effect framework.",
     keywords: "compliance assessment, DODD audit, compliance checklist, Ohio DD agency, free compliance tool",
   },

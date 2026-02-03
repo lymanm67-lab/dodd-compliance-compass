@@ -35,7 +35,7 @@ const plans = [
 ];
 
 const comparisonFeatures = [
-  { name: "Compliance Snapshot", snapshot: true, pro: true, enterprise: true },
+  { name: "FocusOS Snapshot", snapshot: true, pro: true, enterprise: true },
   { name: "Traffic Light Dashboard", snapshot: true, pro: true, enterprise: true },
   { name: "I-Will Tracker", snapshot: true, pro: true, enterprise: true },
   { name: "AI Idea Evaluator", snapshot: false, pro: true, enterprise: true },

@@ -24,7 +24,7 @@ export interface TutorialVideo {
 // VIDEO CONTENT OUTLINES (suggested content for each tutorial):
 //
 // 1. SNAPSHOT (2-3 min)
-//    - Intro: What is the Compliance Snapshot & why it matters
+//    - Intro: What is the FocusOS Snapshot & why it matters
 //    - Demo: Click through each domain tab (Rights, Health & Safety, etc.)
 //    - Demo: Show traffic light rating system (Green/Yellow/Red)
 //    - Demo: Complete a sample assessment
@@ -80,11 +80,11 @@ export interface TutorialVideo {
 export const tutorialVideos: Record<string, TutorialVideo> = {
   snapshot: {
     id: "snapshot",
-    title: "How to Use Compliance Snapshot",
+    title: "How to Use FocusOS Snapshot",
     description: "Learn how to complete a quick 5-minute self-assessment of your agency's compliance status.",
     youtubeId: "REPLACE_WITH_SNAPSHOT_VIDEO_ID", // Replace with actual video ID
     duration: "2:30",
-    feature: "Compliance Snapshot"
+    feature: "FocusOS Snapshot"
   },
   dashboard: {
     id: "dashboard",

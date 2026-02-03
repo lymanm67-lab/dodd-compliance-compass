@@ -229,7 +229,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
 
     return `
       <div class="slide" style="background: ${slide.bgGradient};">
-        <div class="logo">FDC Compass</div>
+        <div class="logo">FocusOS</div>
         <div class="section-badge">${slide.section} (${slide.sectionTime})</div>
         <div class="slide-number">${slideNumber} / ${SALES_DECK_SLIDES.length}</div>
         ${imageHTML}
@@ -383,7 +383,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
               )}
               
               <div className="absolute top-4 left-6 text-sm font-bold text-white/80 z-10">
-                FDC Compass
+                FocusOS
               </div>
               {currentSlideData.section && (
                 <div className="absolute top-4 right-6 text-xs px-2 py-1 bg-white/15 rounded-full text-white/90 z-10">

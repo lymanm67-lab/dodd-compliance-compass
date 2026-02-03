@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 
 const INSTRUCTIONS_TEXT = `
-Welcome to the Compliance Snapshot Assessment. This streamlined 20-question survey takes just 5 to 7 minutes to complete.
+Welcome to the FocusOS Snapshot Assessment. This streamlined 20-question survey takes just 5 to 7 minutes to complete.
 
 You'll evaluate your agency across five SCALE domains: Structure, Compliance, Accountability, Leadership, and Excellence. Each domain has 4 focused questions.
 

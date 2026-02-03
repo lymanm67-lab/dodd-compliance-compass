@@ -119,7 +119,7 @@ export function AuditReadyHero() {
             <Link to="/snapshot">
               <Button size="lg" className="h-14 px-8 text-lg gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg">
                 <ClipboardCheck className="h-5 w-5" />
-                Take the Compliance Snapshot
+                Take the FocusOS Snapshot
                 <ArrowRight className="h-5 w-5" />
               </Button>
             </Link>

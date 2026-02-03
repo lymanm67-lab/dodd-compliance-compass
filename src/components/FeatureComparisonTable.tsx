@@ -19,7 +19,7 @@ interface Feature {
 
 const FEATURES: Feature[] = [
   // Core Features
-  { name: "Compliance Snapshot", description: "Assess your compliance status", free: "2/year", growth: "5/year", professional: "Unlimited", agency: "Unlimited", enterprise: "Unlimited", category: "core" },
+  { name: "FocusOS Snapshot", description: "Assess your compliance status", free: "2/year", growth: "5/year", professional: "Unlimited", agency: "Unlimited", enterprise: "Unlimited", category: "core" },
   { name: "Traffic Light Dashboard", description: "Visual compliance status", free: true, growth: true, professional: true, agency: true, enterprise: true, category: "core" },
   { name: "Basic Training Content", description: "Compliance training basics", free: true, growth: true, professional: true, agency: true, enterprise: true, category: "core" },
   

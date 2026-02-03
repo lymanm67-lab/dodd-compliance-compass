@@ -61,7 +61,7 @@ export const navCategories: NavCategory[] = [
     icon: Camera,
     iconColor: "text-emerald-400",
     items: [
-      { href: "/snapshot", label: "Compliance Snapshot", icon: Camera, iconColor: "text-emerald-400" },
+      { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400" },
       { href: "/onboarding", label: "Onboarding", icon: UserPlus, iconColor: "text-green-400" },
       { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
     ],
