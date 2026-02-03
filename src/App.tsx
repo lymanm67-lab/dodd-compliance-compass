@@ -15,7 +15,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
-import { CompassAICoach } from "@/components/CompassAICoach";
+import { FocusOSAICoach } from "@/components/FocusOSAICoach";
 import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
@@ -427,7 +427,7 @@ const App = () => (
                             <KeyboardShortcutsDialog />
                             <UpdatePrompt />
                             <AnimatedRoutes />
-                            <CompassAICoach />
+                            <FocusOSAICoach />
                           </PresentationProvider>
                         </ProviderSelectionProvider>
                       </DemoProvider>

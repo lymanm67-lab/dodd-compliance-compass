@@ -21,7 +21,7 @@ const SUGGESTED_QUESTIONS = [
   "How often should I update ISPs?",
 ];
 
-export function CompassAICoach() {
+export function FocusOSAICoach() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -61,8 +61,8 @@ export function CompassAICoach() {
       };
       setMessages(prev => [...prev, assistantMessage]);
     } catch (err) {
-      console.error("Compass AI error:", err);
-      toast.error("Compass is temporarily unavailable. Please try again.");
+      console.error("FocusOS AI error:", err);
+      toast.error("FocusOS is temporarily unavailable. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -115,7 +115,7 @@ export function CompassAICoach() {
                       <Bot className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                      <CardTitle className="text-base">Ask Compass</CardTitle>
+                      <CardTitle className="text-base">Ask FocusOS</CardTitle>
                       <p className="text-xs text-muted-foreground">24/7 AI Compliance Coach</p>
                     </div>
                   </div>
@@ -135,7 +135,7 @@ export function CompassAICoach() {
                   {messages.length === 0 ? (
                     <div className="space-y-4">
                       <p className="text-sm text-muted-foreground text-center py-4">
-                        Hi! I'm Compass, your Ohio DODD compliance guide. Ask me anything about regulations, site visits, or training requirements.
+                        Hi! I'm FocusOS, your Ohio DODD compliance guide. Ask me anything about regulations, site visits, or training requirements.
                       </p>
                       <div className="space-y-2">
                         <p className="text-xs font-medium text-muted-foreground">Suggested questions:</p>

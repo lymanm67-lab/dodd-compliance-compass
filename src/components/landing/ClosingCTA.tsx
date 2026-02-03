@@ -57,7 +57,7 @@ export function ClosingCTA() {
               Start running a system built for audit readiness.
             </p>
             <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Book a demo and see how COMPASS builds proof day by day, supports quality care, and keeps your team on a clear path for growth.
+              Book a demo and see how FocusOS builds proof day by day, supports quality care, and keeps your team on a clear path for growth.
             </p>
             
             {/* Benefits Row */}

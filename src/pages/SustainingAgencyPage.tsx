@@ -491,7 +491,7 @@ Remember: an honest self-assessment is your first line of defense against compli
   return (
     <>
       <Helmet>
-        <title>Sustaining Your Agency | Compliance Compass</title>
+        <title>Sustaining Your Agency | FocusOS</title>
         <meta name="description" content="Operational timelines and checklists for running a successful DD agency in Ohio" />
       </Helmet>
 

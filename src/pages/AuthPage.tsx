@@ -27,8 +27,8 @@ import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChec
 import {
   AuditReadyHero,
   WhyAuditsFail,
-  WhatIsCompass,
-  CompassFeatures,
+  WhatIsFocusOS,
+  FocusOSFeatures,
   HowItWorks,
   WhoIsItFor,
   ClosingCTA,
@@ -520,7 +520,7 @@ export default function AuthPage() {
                         <div className="flex justify-center mb-4">
                           <img 
                             src={fdcLogoGold} 
-                            alt="FDC Compliance Compass" 
+                            alt="FocusOS Logo" 
                             className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
                           />
                         </div>
@@ -801,11 +801,11 @@ export default function AuthPage() {
         {/* NEW: Why Audits Fail Section */}
         <WhyAuditsFail />
 
-        {/* NEW: What is COMPASS Section */}
-        <WhatIsCompass />
+        {/* NEW: What is FOCUS Section */}
+        <WhatIsFocusOS />
 
-        {/* NEW: COMPASS Features Section */}
-        <CompassFeatures />
+        {/* NEW: FocusOS Features Section */}
+        <FocusOSFeatures />
 
         {/* NEW: How It Works Section */}
         <HowItWorks />
