@@ -27,7 +27,7 @@ interface Feature {
 }
 
 const features: Feature[] = [
-  { id: "snapshot", name: "Compliance Snapshot", description: "Quick assessment of compliance status", included: "snapshot", icon: Shield },
+  { id: "snapshot", name: "FocusOS Snapshot", description: "Quick assessment of compliance status", included: "snapshot", icon: Shield },
   { id: "dashboard", name: "Traffic Light Dashboard", description: "Visual compliance overview", included: "snapshot", icon: TrendingUp },
   { id: "iwill", name: "I-Will Tracker", description: "Commitment tracking", included: "snapshot", icon: CheckCircle },
   { id: "ai", name: "AI Idea Evaluator", description: "AI-powered risk assessment", included: "pro", icon: Sparkles },

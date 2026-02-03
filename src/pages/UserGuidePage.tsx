@@ -186,9 +186,9 @@ const guideCategories: GuideCategory[] = [
         id: "get-started",
         title: "Get Started",
         href: "/snapshot",
-        description: "Take the Compliance Snapshot assessment to evaluate your facility across 5 key domains using our SCALE methodology.",
-        ttsScript: "The Get Started section helps you take your first compliance snapshot. Complete a self-assessment across 5 domains: Structure, Compliance, Accountability, Leadership, and Excellence. Answer honestly for the most accurate results. You'll receive a personalized report with recommendations.",
-        videoNarration: "Welcome to the Get Started page, your first step toward compliance success. This page guides you through taking the Compliance Snapshot assessment. You'll evaluate your facility across five key domains using our SCALE methodology: Structure, Compliance, Accountability, Leadership, and Excellence. Watch as we walk through the assessment process. Answer each question honestly for the most accurate results. The progress bar shows how far you've come. Once complete, you'll receive a personalized compliance report with specific recommendations for improvement. This snapshot becomes your baseline for tracking progress over time.",
+        description: "Take the FocusOS Snapshot assessment to evaluate your facility across 5 key domains using our SCALE methodology.",
+        ttsScript: "The Get Started section helps you take your first FocusOS Snapshot. Complete a self-assessment across 5 domains: Structure, Compliance, Accountability, Leadership, and Excellence. Answer honestly for the most accurate results. You'll receive a personalized report with recommendations.",
+        videoNarration: "Welcome to the Get Started page, your first step toward compliance success. This page guides you through taking the FocusOS Snapshot assessment. You'll evaluate your facility across five key domains using our SCALE methodology: Structure, Compliance, Accountability, Leadership, and Excellence. Watch as we walk through the assessment process. Answer each question honestly for the most accurate results. The progress bar shows how far you've come. Once complete, you'll receive a personalized compliance report with specific recommendations for improvement. This snapshot becomes your baseline for tracking progress over time.",
         screenshot: snapshotImg,
         video: getStartedVideo,
         steps: [
@@ -1208,7 +1208,7 @@ export default function UserGuidePage() {
   };
 
   const userGuideFAQs = [
-    { question: "How do I take the Compliance Snapshot?", answer: "Navigate to Get Started, click 'Start Assessment', answer the questions across all 5 domains, and submit to get your results." },
+    { question: "How do I take the FocusOS Snapshot?", answer: "Navigate to Get Started, click 'Start Assessment', answer the questions across all 5 domains, and submit to get your results." },
     { question: "Can I track my team's certifications?", answer: "Yes! The Certification Tracker in the Track section allows you to add staff, record certifications with expiration dates, and receive renewal reminders." },
     { question: "How does the Site Prep Checklist work?", answer: "The Site Prep Checklist in the Prepare section guides you through preparing for regulatory inspections. Click items to mark them complete and track your overall progress." },
   ];

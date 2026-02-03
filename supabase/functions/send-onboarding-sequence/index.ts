@@ -59,7 +59,7 @@ function getDay2FreeFeaturesEmail(firstName: string): { subject: string; html: s
       <p>Did you know you already have access to powerful compliance tools — completely free? Here's what's waiting for you:</p>
       
       <div style="${emailStyles.featureCard}">
-        <strong style="color: #166534;">✅ Compliance Snapshot</strong>
+        <strong style="color: #166534;">✅ FocusOS Snapshot</strong>
         <p style="margin: 8px 0 0 0; font-size: 14px;">Get a quick traffic-light assessment of your agency's compliance status across 10 key domains.</p>
       </div>
       
@@ -93,7 +93,7 @@ function getDay2FreeFeaturesEmail(firstName: string): { subject: string; html: s
       </div>
       
       <div style="${emailStyles.alertInfo}">
-        <strong>💡 Pro Tip:</strong> Start with the Compliance Snapshot — it takes just 5 minutes and gives you a clear picture of where you stand!
+        <strong>💡 Pro Tip:</strong> Start with the FocusOS Snapshot — it takes just 5 minutes and gives you a clear picture of where you stand!
       </div>
     </div>
   `;
@@ -148,18 +148,18 @@ const handler = async (req: Request): Promise<Response> => {
               <p>It's been a few days since you joined — we wanted to check in!</p>
               
               <div style="${emailStyles.alertSuccess}">
-                <strong>💡 Quick Tip:</strong> The Compliance Snapshot takes just 5 minutes and shows you exactly where to focus.
+                <strong>💡 Quick Tip:</strong> The FocusOS Snapshot takes just 5 minutes and shows you exactly where to focus.
               </div>
               
               <h3 style="color: #1a365d;">Have You Tried These Yet?</h3>
               <ul style="${emailStyles.list}">
-                <li style="${emailStyles.listItem}"><strong>Compliance Snapshot</strong> – Quick compliance assessment</li>
+                <li style="${emailStyles.listItem}"><strong>FocusOS Snapshot</strong> – Quick compliance assessment</li>
                 <li style="${emailStyles.listItem}"><strong>MUI Guide</strong> – Major Unusual Incident reporting</li>
-                <li style="${emailStyles.listItem}"><strong>Install the App</strong> – Access FDC on mobile</li>
+                <li style="${emailStyles.listItem}"><strong>Install the App</strong> – Access FocusOS on mobile</li>
               </ul>
               
               <div style="text-align: center;">
-                <a href="${baseUrl}/snapshot" style="${emailStyles.button}">Take Compliance Snapshot</a>
+                <a href="${baseUrl}/snapshot" style="${emailStyles.button}">Take FocusOS Snapshot</a>
               </div>
             </div>
           `),

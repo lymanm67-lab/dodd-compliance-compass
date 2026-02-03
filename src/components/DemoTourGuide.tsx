@@ -86,7 +86,7 @@ const tourSteps: TourStep[] = [
   },
   {
     id: "snapshot",
-    title: "Compliance Snapshot",
+    title: "FocusOS Snapshot",
     description: "Take a quick assessment to see where your agency stands. The traffic light indicators show areas that need attention.",
     icon: <Target className="h-6 w-6" />,
     route: "/snapshot",

@@ -25,7 +25,7 @@ interface FeatureTourProps {
 const tourSteps = [
   {
     id: 1,
-    title: "Compliance Snapshot",
+    title: "FocusOS Snapshot",
     description: "Start with a quick assessment to understand your compliance status across 5 key domains. It takes just 5 minutes and gives you a clear roadmap.",
     icon: ClipboardCheck,
     color: "text-primary",

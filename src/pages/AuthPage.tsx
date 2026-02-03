@@ -359,16 +359,16 @@ export default function AuthPage() {
     }
   ];
   const homeFaqs = [
-    { question: "What is COMPASS?", answer: "COMPASS is your audit-readiness operating system—Compliance Oversight, Monitoring, Procedures, Accountability, Staff Success. It helps you run compliance like a routine, not a rescue mission." },
-    { question: "How does the Compliance Snapshot work?", answer: "Our free assessment evaluates your agency across 5 compliance domains and provides a traffic-light status with actionable recommendations." },
-    { question: "Why do audits go sideways?", answer: "Most citations don't come from one big mistake—they come from small gaps that pile up: missing acknowledgements, scattered training proof, thin closure evidence. COMPASS helps you catch those gaps early." },
+    { question: "What is FOCUS?", answer: "FOCUS is your audit-readiness operating system—Focused Oversight, Compliance Understanding, Staff Success. It helps you run compliance like a routine, not a rescue mission." },
+    { question: "How does the FocusOS Snapshot work?", answer: "Our free assessment evaluates your agency across 5 compliance domains and provides a traffic-light status with actionable recommendations." },
+    { question: "Why do audits go sideways?", answer: "Most citations don't come from one big mistake—they come from small gaps that pile up: missing acknowledgements, scattered training proof, thin closure evidence. FocusOS helps you catch those gaps early." },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
       <PageSEOConfig page="home" isPaidTraffic={isPaidTraffic} />
       <ProductSchema 
-        name="Compliance Compass App" 
+        name="FocusOS™" 
         description="Stay audit-ready without the guesswork. The complete compliance management platform for Ohio DODD provider agencies."
       />
       <FAQSchema faqs={homeFaqs} />
@@ -425,7 +425,7 @@ export default function AuthPage() {
               <motion.div variants={itemVariants} className="mb-3 sm:mb-4 flex flex-col items-center gap-3">
                 <img 
                   src={fdcLogoGold} 
-                  alt="FDC Compliance Compass Logo" 
+                  alt="FocusOS Logo" 
                   className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain"
                 />
                 <h2 className="text-xs sm:text-base md:text-lg lg:text-xl font-semibold text-accent tracking-wide">

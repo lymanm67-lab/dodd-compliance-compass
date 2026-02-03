@@ -23,7 +23,7 @@ import { StartFreeFeaturesTourButton } from "@/components/FreeFeaturesTour";
 const freeTools = [
   {
     icon: Camera,
-    title: "Compliance Snapshot",
+    title: "FocusOS Snapshot",
     description: "Free self-assessment with traffic light dashboard",
     href: "/snapshot",
     highlight: "2 per year"

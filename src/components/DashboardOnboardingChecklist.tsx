@@ -31,7 +31,7 @@ interface ChecklistItem {
 const checklistItems: ChecklistItem[] = [
   {
     id: "snapshot",
-    title: "Take Compliance Snapshot",
+    title: "Take FocusOS Snapshot",
     description: "5-minute assessment of your compliance status",
     icon: Camera,
     link: "/snapshot",

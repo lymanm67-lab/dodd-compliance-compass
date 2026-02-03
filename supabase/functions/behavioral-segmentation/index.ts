@@ -122,7 +122,7 @@ const getSegmentEmailContent = (
       html: `
         <div style="font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto;">
           <h1 style="color: #1a1a2e;">Hey ${firstName},</h1>
-          <p>I noticed you opened my last email but didn't get a chance to check out the Compliance Snapshot.</p>
+          <p>I noticed you opened my last email but didn't get a chance to check out the FocusOS Snapshot.</p>
           <p>Totally get it — busy days happen!</p>
           <p>Here's what makes the Snapshot worth 5 minutes:</p>
           <ul style="line-height: 1.8;">
@@ -141,7 +141,7 @@ const getSegmentEmailContent = (
           ${footerHtml}
         </div>
       `,
-      text: `Hey ${firstName},\n\nI noticed you opened my last email but didn't get a chance to check out the Compliance Snapshot.\n\nHere's what makes it worth 5 minutes:\n- Instant score across 5 compliance domains\n- Zero signup required\n- Personalized tips you can implement today\n\nGet your score: ${snapshotLink}\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `Hey ${firstName},\n\nI noticed you opened my last email but didn't get a chance to check out the FocusOS Snapshot.\n\nHere's what makes it worth 5 minutes:\n- Instant score across 5 compliance domains\n- Zero signup required\n- Personalized tips you can implement today\n\nGet your score: ${snapshotLink}\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     clicked_not_converted: {
       html: `

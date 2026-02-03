@@ -57,7 +57,7 @@ export default function SmartRecommendations({
       recs.push({
         id: "snapshot",
         priority: "high",
-        title: "Complete Your Compliance Snapshot",
+        title: "Complete Your FocusOS Snapshot",
         description: "Get a baseline assessment of your current compliance status",
         action: "Start Snapshot",
         href: "/snapshot",

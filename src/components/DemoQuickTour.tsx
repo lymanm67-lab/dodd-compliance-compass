@@ -46,7 +46,7 @@ interface QuickTourStep {
 const quickTourSteps: QuickTourStep[] = [
   { 
     id: "snapshot", 
-    title: "Compliance Snapshot", 
+    title: "FocusOS Snapshot", 
     route: "/snapshot", 
     demoDataCount: 5, 
     quickTip: "5-minute self-assessment", 

@@ -149,7 +149,7 @@ export function DemoCompletionCelebration({
 
           <div className="text-sm text-muted-foreground">
             <p className="font-medium text-foreground mb-1">What's Next?</p>
-            <p>Ready to see how your agency really stacks up? Take a real compliance snapshot!</p>
+            <p>Ready to see how your agency really stacks up? Take a real FocusOS Snapshot!</p>
           </div>
         </div>
 
