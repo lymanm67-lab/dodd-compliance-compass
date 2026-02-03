@@ -123,6 +123,7 @@ import DSPWageBenchmarksPage from "./pages/seo/DSPWageBenchmarksPage";
 import PlanOfCorrectionTemplatePage from "./pages/seo/PlanOfCorrectionTemplatePage";
 import OhioDODDBillingSoftwarePage from "./pages/seo/OhioDODDBillingSoftwarePage";
 import OhioEVVCompliancePage from "./pages/seo/OhioEVVCompliancePage";
+import ProviderTypeLandingPage from "./pages/ProviderTypeLandingPage";
 
 const queryClient = new QueryClient();
 
@@ -353,6 +354,7 @@ function AnimatedRoutes() {
             <Route path="/plan-of-correction-template" element={<PlanOfCorrectionTemplatePage />} />
             <Route path="/ohio-dodd-billing-software" element={<OhioDODDBillingSoftwarePage />} />
             <Route path="/ohio-evv-compliance" element={<OhioEVVCompliancePage />} />
+            <Route path="/provider/:providerType" element={<ProviderTypeLandingPage />} />
             
             {/* Legal pages */}
             <Route path="/terms" element={<TermsPage />} />
