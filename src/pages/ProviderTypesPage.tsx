@@ -898,61 +898,59 @@ export default function ProviderTypesPage() {
         <div className="text-center mb-12">
           <Badge className="mb-4 bg-primary/10 text-primary border-primary/30">Provider Guide</Badge>
           <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-            Ohio DD Provider Types & Funding
+            Ohio HCBS Provider Types & Funding
           </h1>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Comprehensive guide to becoming a developmental disabilities provider in Ohio—from 
+            Comprehensive guide to becoming an HCBS provider in Ohio—from 
             Group Homes and ICFs to Independent Providers and Home Health & Home Care—plus essential 
             information on MCO funding sources like Buckeye, Molina, and CareSource.
           </p>
           <div className="flex justify-center mt-4">
             <TextToSpeech 
-              text="Ohio DD Provider Types and Funding Guide. This comprehensive guide covers becoming a developmental disabilities provider in Ohio, including Group Homes, ICFs, Shared Living, Independent Providers, Agency Providers, Youth Housing, Home Health & Home Care, Medical Transportation, Adult Day Services, and Money Manager services. Learn about startup costs, requirements, funding sources, and MCO enrollment."
+              text="Ohio HCBS Provider Types and Funding Guide. This comprehensive guide covers becoming a Home and Community-Based Services provider in Ohio, including Group Homes, ICFs, Shared Living, Independent Providers, Agency Providers, Youth Housing, Home Health & Home Care, Medical Transportation, Adult Day Services, and Money Manager services. Learn about startup costs, requirements, funding sources, and MCO enrollment."
               variant="button"
               label="Listen to Overview"
             />
           </div>
         </div>
 
-        {/* Quick Navigation - Provider Type Pills (All 10 on one line) */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {providerTypes.map((type, index) => {
-            const colorData = [
-              { border: "hsl(221,83%,53%)", bg: "hsl(221,83%,53%)" },   // Group Home - Blue
-              { border: "hsl(142,71%,45%)", bg: "hsl(142,71%,45%)" },   // ICF - Green
-              { border: "hsl(24,95%,53%)", bg: "hsl(24,95%,53%)" },     // Shared Living - Orange
-              { border: "hsl(280,65%,60%)", bg: "hsl(280,65%,60%)" },   // Independent - Purple
-              { border: "hsl(340,75%,55%)", bg: "hsl(340,75%,55%)" },   // Agency - Pink
-              { border: "hsl(174,72%,40%)", bg: "hsl(174,72%,40%)" },   // Youth Housing - Teal
-              { border: "hsl(350,80%,50%)", bg: "hsl(350,80%,50%)" },   // Home Health - Red
-              { border: "hsl(45,93%,47%)", bg: "hsl(45,93%,47%)" },     // Medical Transport - Amber
-              { border: "hsl(48,96%,53%)", bg: "hsl(48,96%,53%)" },     // Adult Day - Yellow
-              { border: "hsl(160,60%,40%)", bg: "hsl(160,60%,40%)" }    // Money Manager - Teal-green
-            ];
-            const shortNames = [
-              "Group Home", "ICF", "Shared Living", "Independent", "Agency", 
-              "Youth Housing", "Home Health", "NEMT", "Adult Day", "Money Mgr"
-            ];
-            const color = colorData[index] || colorData[0];
-            return (
-              <button 
-                key={type.id}
-                type="button"
-                onClick={() => handleProviderCardClick(type.id)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 hover:shadow-md hover:scale-105 transition-all group cursor-pointer whitespace-nowrap"
-                style={{ 
-                  borderColor: `${color.border}66`,
-                  backgroundColor: `${color.bg}1a`
-                }}
-              >
-                <type.icon 
-                  className="h-4 w-4 shrink-0 group-hover:scale-110 transition-transform" 
-                  style={{ color: color.bg }} 
-                />
-                <span className="text-xs font-medium" style={{ color: color.bg }}>{shortNames[index]}</span>
-              </button>
-            );
-          })}
+        {/* Quick Navigation - Provider Type Pills (Matching ProviderSelector layout) */}
+        <div className="flex justify-center mb-12">
+          <div className="inline-flex flex-wrap h-auto gap-1.5 items-center justify-center rounded-md bg-muted p-1.5">
+            {providerTypes.map((type, index) => {
+              const colorData = [
+                "hsl(221,83%,53%)",   // Group Home - Blue
+                "hsl(142,71%,45%)",   // ICF - Green
+                "hsl(24,95%,53%)",    // Shared Living - Orange
+                "hsl(280,65%,60%)",   // Independent - Purple
+                "hsl(340,75%,55%)",   // Agency - Pink
+                "hsl(174,72%,40%)",   // Youth Housing - Teal
+                "hsl(350,80%,50%)",   // Home Health - Red
+                "hsl(45,93%,47%)",    // Medical Transport - Amber
+                "hsl(48,96%,53%)",    // Adult Day - Yellow
+                "hsl(160,60%,40%)"    // Money Manager - Teal-green
+              ];
+              const shortNames = [
+                "Group Home", "ICF", "Shared Living", "Independent", "Agency", 
+                "Youth Housing", "Home Health", "NEMT", "Adult Day", "Money Mgr"
+              ];
+              const color = colorData[index] || colorData[0];
+              return (
+                <button 
+                  key={type.id}
+                  type="button"
+                  onClick={() => handleProviderCardClick(type.id)}
+                  className="text-[9px] sm:text-[10px] md:text-xs px-2 py-1.5 flex items-center gap-1 whitespace-nowrap rounded-sm transition-all duration-200 hover:bg-background hover:shadow-sm text-muted-foreground hover:text-foreground"
+                >
+                  <type.icon 
+                    className="h-3 w-3 shrink-0" 
+                    style={{ color }} 
+                  />
+                  <span className="truncate max-w-[60px] sm:max-w-none">{shortNames[index]}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Provider Type Quiz */}
