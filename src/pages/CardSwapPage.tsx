@@ -16,9 +16,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 
-const TTS_INTRO = `NetLink is your professional networking powerhouse for the Ohio DD provider community. 
+const TTS_INTRO = `FocusOS Connect is your professional networking powerhouse for the Ohio DD provider community. 
 At conferences, training events, and networking meetings, you'll exchange contact information instantly via QR codes 
-instead of fumbling with paper business cards. Here's why NetLink matters: 
+instead of fumbling with paper business cards. Here's why FocusOS Connect matters: 
 
 First, Conference Efficiency. Scan a QR code in 2 seconds versus typing contact info manually. You'll collect 10 times more connections at your next OACB conference.
 
@@ -26,7 +26,7 @@ Second, Reciprocal Networking. When you scan someone, they're prompted to share 
 
 Third, Member Directory. Connect with other Compliance Compass users in your region. Find peers facing the same challenges, share solutions, and build your support network.
 
-To use NetLink: Start by creating your digital business card with your title, agency, and contact info. At events, show your QR code for others to scan, or scan theirs. Your contacts sync automatically to your account. Build your professional network one connection at a time.`;
+To use FocusOS Connect: Start by creating your digital business card with your title, agency, and contact info. At events, show your QR code for others to scan, or scan theirs. Your contacts sync automatically to your account. Build your professional network one connection at a time.`;
 
 export default function CardSwapPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -80,7 +80,7 @@ export default function CardSwapPage() {
   return (
     <>
       <SEOHead
-        title="NetLink - Professional Networking for DD Providers"
+        title="FocusOS Connect - Professional Networking for DD Providers"
         description="Create and share your digital business card via QR code. Connect with Ohio DD providers and build your professional network instantly."
       />
       
@@ -90,7 +90,7 @@ export default function CardSwapPage() {
             <div>
               <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
                 <Network className="h-7 w-7 text-pink-500" />
-                NetLink
+                FocusOS Connect
                 <span className="text-sm font-normal text-muted-foreground ml-2 hidden sm:inline">
                   Professional Networking
                 </span>

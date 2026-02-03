@@ -20,7 +20,7 @@ import {
 import { useState } from "react";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 
-const TTS_LANDING = `NetLink transforms how Ohio DD providers network at conferences and events. 
+const TTS_LANDING = `FocusOS Connect transforms how Ohio DD providers network at conferences and events. 
 Stop fumbling with paper business cards. Exchange contact information in seconds with QR codes. 
 Build your professional network of fellow providers, SSAs, and industry partners. 
 Start your free trial today and experience the power of instant professional networking.`;
@@ -41,9 +41,9 @@ export default function NetLinkLandingPage() {
   return (
     <>
       <SEOHead
-        title="NetLink - Professional Networking for Ohio DD Providers | Compliance Compass"
+        title="FocusOS Connect - Professional Networking for Ohio DD Providers | Compliance Compass"
         description="Exchange business cards instantly via QR code at conferences and events. Build your professional network of Ohio DD providers, connect with peers, and grow your agency relationships."
-        keywords="networking, QR code, business cards, DD providers, Ohio conferences, OACB, professional networking"
+        keywords="networking, QR code, business cards, DD providers, Ohio conferences, OACB, professional networking, FocusOS"
       />
 
       <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
@@ -56,7 +56,7 @@ export default function NetLinkLandingPage() {
             </Badge>
             
             <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
-              NetLink
+              FocusOS Connect
             </h1>
             
             <p className="text-xl md:text-2xl text-muted-foreground mb-4">
@@ -71,7 +71,7 @@ export default function NetLinkLandingPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
               <Link to="/card-swap">
                 <Button size="lg" className="gap-2 text-lg px-8">
-                  Try NetLink Free
+                  Try FocusOS Connect Free
                   <ArrowRight className="h-5 w-5" />
                 </Button>
               </Link>
@@ -154,7 +154,7 @@ export default function NetLinkLandingPage() {
         {/* Solution Section */}
         <section className="container mx-auto px-4 py-16">
           <div className="max-w-4xl mx-auto text-center mb-12">
-            <Badge variant="outline" className="mb-4">The NetLink Solution</Badge>
+            <Badge variant="outline" className="mb-4">The FocusOS Connect Solution</Badge>
             <h2 className="text-3xl font-bold mb-4">Professional Networking Made Effortless</h2>
             <p className="text-lg text-muted-foreground">
               One scan. Instant connection. Lasting relationship.
