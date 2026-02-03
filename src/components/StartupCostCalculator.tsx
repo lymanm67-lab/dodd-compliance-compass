@@ -26,7 +26,7 @@ import {
 import { useSubscription } from "@/hooks/useSubscription";
 import { FeatureGate } from "@/components/FeatureGate";
 
-type ProviderType = "group-home" | "icf" | "afl" | "independent" | "agency" | "youth-housing" | "home-health";
+type ProviderType = "group-home" | "icf" | "shared-living" | "independent" | "agency" | "youth-housing" | "home-health" | "medical-transport" | "adult-day" | "money-manager";
 
 interface CostBreakdown {
   category: string;
@@ -107,7 +107,7 @@ const PROVIDER_COSTS: Record<ProviderType, CostBreakdown[]> = {
       ]
     }
   ],
-  "afl": [
+  "shared-living": [
     {
       category: "Home Preparation",
       items: [
@@ -286,17 +286,142 @@ const PROVIDER_COSTS: Record<ProviderType, CostBreakdown[]> = {
         { name: "Working Capital", min: 20000, max: 50000 },
       ]
     }
+  ],
+  "medical-transport": [
+    {
+      category: "Business Formation & Licensing",
+      items: [
+        { name: "LLC Registration", min: 99, max: 500 },
+        { name: "PUCO Authority (if applicable)", min: 500, max: 2000, notes: "For-hire carriers" },
+        { name: "ODM Provider Enrollment", min: 200, max: 1000 },
+        { name: "MCO Broker Credentialing", min: 500, max: 2000, notes: "MTM, Modivcare contracts" },
+        { name: "Legal/Consulting Fees", min: 1000, max: 5000 },
+      ]
+    },
+    {
+      category: "Vehicle & Equipment",
+      items: [
+        { name: "Wheelchair Accessible Vehicle", min: 25000, max: 60000, notes: "Used or new" },
+        { name: "Standard Vehicle (sedan/SUV)", min: 10000, max: 30000 },
+        { name: "Vehicle Modifications", min: 2000, max: 10000, notes: "Lift, ramp, tie-downs" },
+        { name: "GPS/Dispatch System", min: 500, max: 3000 },
+        { name: "First Aid/Safety Equipment", min: 300, max: 800 },
+      ]
+    },
+    {
+      category: "Insurance",
+      items: [
+        { name: "Commercial Auto Insurance", min: 5000, max: 15000, notes: "Per vehicle annually" },
+        { name: "General Liability", min: 2000, max: 5000 },
+        { name: "Workers Compensation", min: 2000, max: 8000 },
+      ]
+    },
+    {
+      category: "Operating Capital",
+      items: [
+        { name: "3-Month Driver Payroll", min: 10000, max: 30000 },
+        { name: "Fuel Reserve", min: 2000, max: 5000 },
+        { name: "Maintenance Reserve", min: 1000, max: 3000 },
+        { name: "Working Capital", min: 5000, max: 15000 },
+      ]
+    }
+  ],
+  "adult-day": [
+    {
+      category: "Facility Setup",
+      items: [
+        { name: "Lease Deposit (6 months)", min: 6000, max: 24000, notes: "Commercial space" },
+        { name: "Renovations & ADA Compliance", min: 10000, max: 50000 },
+        { name: "Furniture & Equipment", min: 5000, max: 20000 },
+        { name: "Kitchen/Food Service Setup", min: 3000, max: 10000 },
+        { name: "Activity Supplies & Materials", min: 1000, max: 5000 },
+      ]
+    },
+    {
+      category: "Licensing & Certification",
+      items: [
+        { name: "DODD Certification Fees", min: 500, max: 2000 },
+        { name: "Fire Inspection & Permits", min: 500, max: 2000 },
+        { name: "Health Department Permits", min: 200, max: 1000, notes: "Food service" },
+        { name: "Policy/Procedure Development", min: 1000, max: 5000 },
+      ]
+    },
+    {
+      category: "Transportation",
+      items: [
+        { name: "Accessible Van/Bus", min: 20000, max: 50000, notes: "If providing transport" },
+        { name: "Vehicle Modifications", min: 2000, max: 8000 },
+        { name: "Commercial Auto Insurance", min: 3000, max: 10000 },
+      ]
+    },
+    {
+      category: "Operating Capital",
+      items: [
+        { name: "3-Month Staff Payroll", min: 20000, max: 60000 },
+        { name: "Food & Supplies Reserve", min: 3000, max: 9000 },
+        { name: "Insurance Package", min: 5000, max: 15000 },
+        { name: "Working Capital", min: 10000, max: 30000 },
+      ]
+    }
+  ],
+  "money-manager": [
+    {
+      category: "Business Setup",
+      items: [
+        { name: "LLC Registration", min: 99, max: 250 },
+        { name: "SSA Organizational Payee Application", min: 0, max: 500 },
+        { name: "Legal Consultation", min: 500, max: 2000, notes: "Fiduciary responsibilities" },
+        { name: "Accounting Software", min: 200, max: 1000 },
+      ]
+    },
+    {
+      category: "Bonding & Insurance",
+      items: [
+        { name: "Surety Bond", min: 1000, max: 5000, notes: "Required for Rep Payee" },
+        { name: "Professional Liability Insurance", min: 1000, max: 3000 },
+        { name: "Errors & Omissions Insurance", min: 500, max: 2000 },
+      ]
+    },
+    {
+      category: "Office & Technology",
+      items: [
+        { name: "Office Setup (can be home-based)", min: 500, max: 3000 },
+        { name: "Computer & Software", min: 800, max: 2000 },
+        { name: "Secure Filing System", min: 200, max: 800 },
+        { name: "Accounting/Tracking Systems", min: 300, max: 1500 },
+      ]
+    },
+    {
+      category: "Training & Certification",
+      items: [
+        { name: "Background Checks", min: 75, max: 150 },
+        { name: "Financial Management Training", min: 100, max: 500 },
+        { name: "DODD Provider Certification", min: 0, max: 500, notes: "If billing DD services" },
+      ]
+    },
+    {
+      category: "Operating Reserve",
+      items: [
+        { name: "3-Month Operating Capital", min: 2000, max: 8000 },
+        { name: "Emergency Fund", min: 1000, max: 3000 },
+      ]
+    }
   ]
 };
+
+import { Car, Sun, Wallet } from "lucide-react";
 
 const PROVIDER_INFO: Record<ProviderType, { name: string; icon: any; timeToStart: string; revenueRange: string }> = {
   "group-home": { name: "Group Home", icon: Home, timeToStart: "6-12 months", revenueRange: "$8K-$15K/person/mo" },
   "icf": { name: "ICF/IID Facility", icon: Building2, timeToStart: "12-24 months", revenueRange: "$12K-$25K/person/mo" },
-  "afl": { name: "Adult Foster Living", icon: Heart, timeToStart: "2-4 months", revenueRange: "$3K-$5K/person/mo" },
+  "shared-living": { name: "Shared Living", icon: Heart, timeToStart: "2-4 months", revenueRange: "$3K-$5K/person/mo" },
   "independent": { name: "Independent Provider", icon: User, timeToStart: "1-2 months", revenueRange: "$15-$30/hour" },
   "agency": { name: "Agency Provider", icon: Building, timeToStart: "3-6 months", revenueRange: "$100K-$5M+/year" },
   "youth-housing": { name: "Youth Housing Provider", icon: Heart, timeToStart: "3-6 months", revenueRange: "$2K-$4K/youth/mo" },
   "home-health": { name: "Home Health & Home Care", icon: Heart, timeToStart: "4-8 months", revenueRange: "$50-$150/visit" },
+  "medical-transport": { name: "Medical Transportation (NEMT)", icon: Car, timeToStart: "2-4 months", revenueRange: "$2-$4/mile" },
+  "adult-day": { name: "Adult Day Services", icon: Sun, timeToStart: "4-8 months", revenueRange: "$75-$120/day" },
+  "money-manager": { name: "Money Manager", icon: Wallet, timeToStart: "1-3 months", revenueRange: "$50-$150/beneficiary/mo" },
 };
 
 export function StartupCostCalculator() {
