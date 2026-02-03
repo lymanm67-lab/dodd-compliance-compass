@@ -168,10 +168,10 @@ serve(async (req: Request): Promise<Response> => {
                 </div>
               ` : ""}
               
-              <p>Log in to your Compliance Compass dashboard to view full details and take action.</p>
+              <p>Log in to your FocusOS dashboard to view full details and take action.</p>
             </div>
             <div class="footer">
-              <p>This notification was sent from Compliance Compass Youth Referral Tracker</p>
+              <p>This notification was sent from FocusOS Youth Referral Tracker</p>
               <p>You can manage your notification preferences in your dashboard settings.</p>
             </div>
           </div>
@@ -214,7 +214,7 @@ serve(async (req: Request): Promise<Response> => {
               <p>A new referral has been added to your Youth Referral Tracker. Please review and take action.</p>
             </div>
             <div class="footer">
-              <p>This notification was sent from Compliance Compass Youth Referral Tracker</p>
+              <p>This notification was sent from FocusOS Youth Referral Tracker</p>
             </div>
           </div>
         </body>
@@ -264,7 +264,7 @@ serve(async (req: Request): Promise<Response> => {
               </ul>
             </div>
             <div class="footer">
-              <p>This notification was sent from Compliance Compass Youth Referral Tracker</p>
+              <p>This notification was sent from FocusOS Youth Referral Tracker</p>
             </div>
           </div>
         </body>
@@ -274,7 +274,7 @@ serve(async (req: Request): Promise<Response> => {
 
     // Send email
     const emailResponse = await resend.emails.send({
-      from: "Compliance Compass <noreply@resend.dev>",
+      from: "FocusOS <noreply@resend.dev>",
       to: [userEmail],
       subject,
       html: htmlContent,

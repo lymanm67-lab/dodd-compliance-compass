@@ -34,7 +34,7 @@ const EMAIL_TEMPLATES = {
           </a>
         </p>
         <p style="color: #666;">It takes just 5 minutes and requires no signup.</p>
-        <p>Best,<br>The Compliance Compass Team</p>
+        <p>Best,<br>The FocusOS Team</p>
       </div>
     `,
   },
@@ -63,7 +63,7 @@ const EMAIL_TEMPLATES = {
             Check Your Compliance Score →
           </a>
         </p>
-        <p>Best,<br>The Compliance Compass Team</p>
+        <p>Best,<br>The FocusOS Team</p>
       </div>
     `,
   },
@@ -89,7 +89,7 @@ const EMAIL_TEMPLATES = {
           </a>
         </p>
         <p style="color: #666;">No signup required. No credit card. Just actionable insights.</p>
-        <p>All the best,<br>The Compliance Compass Team</p>
+        <p>All the best,<br>The FocusOS Team</p>
       </div>
     `,
   },
@@ -117,7 +117,7 @@ const EMAIL_TEMPLATES = {
             Create Your Free Account →
           </a>
         </p>
-        <p>Best,<br>The Compliance Compass Team</p>
+        <p>Best,<br>The FocusOS Team</p>
       </div>
     `,
   },
@@ -145,7 +145,7 @@ const EMAIL_TEMPLATES = {
             Access Free Tools →
           </a>
         </p>
-        <p>Best,<br>The Compliance Compass Team</p>
+        <p>Best,<br>The FocusOS Team</p>
       </div>
     `,
   },
@@ -172,7 +172,7 @@ const EMAIL_TEMPLATES = {
             Start Your Free Account →
           </a>
         </p>
-        <p>Best,<br>The Compliance Compass Team</p>
+        <p>Best,<br>The FocusOS Team</p>
       </div>
     `,
   },
@@ -205,7 +205,7 @@ const BEHAVIORAL_TEMPLATES = {
           </a>
         </p>
         <p style="color: #666;">No strings attached. Just actionable insights.</p>
-        <p>Best,<br>The Compliance Compass Team</p>
+        <p>Best,<br>The FocusOS Team</p>
       </div>
     `,
   },
@@ -234,7 +234,7 @@ const BEHAVIORAL_TEMPLATES = {
           </a>
         </p>
         <p style="color: #666;">Or just reply to this email — I'd love to hear what's on your mind.</p>
-        <p>Best,<br>The Compliance Compass Team</p>
+        <p>Best,<br>The FocusOS Team</p>
       </div>
     `,
   },
@@ -262,7 +262,7 @@ const BEHAVIORAL_TEMPLATES = {
           </a>
         </p>
         <p style="color: #666;">If I don't hear from you, I'll stop emailing. Thanks for your time either way!</p>
-        <p>Best,<br>The Compliance Compass Team</p>
+        <p>Best,<br>The FocusOS Team</p>
       </div>
     `,
   },

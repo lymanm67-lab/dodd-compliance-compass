@@ -23,7 +23,7 @@ export function TermsPage() {
             <CardContent className="prose prose-sm dark:prose-invert max-w-none pt-6">
               <h2>1. Acceptance of Terms</h2>
               <p>
-                By accessing or using the Compliance Compass App™ ("the App"), you agree to be bound by these 
+                By accessing or using FocusOS™ ("the App"), you agree to be bound by these 
                 Terms of Use. If you do not agree to these terms, please do not use the App.
               </p>
 
@@ -37,7 +37,7 @@ export function TermsPage() {
                 The following are trademarks of Focused Driven Compliance Advisors, LLC:
               </p>
               <ul>
-                <li>Compliance Compass App™</li>
+                <li>FocusOS™</li>
                 <li>I CAN'T™ Barrier Assessment Framework</li>
                 <li>I WILL™ Action Framework</li>
                 <li>Bridge to Action™ Methodology</li>
@@ -128,7 +128,7 @@ export function PrivacyPage() {
             <CardContent className="prose prose-sm dark:prose-invert max-w-none pt-6">
               <h2>1. Information We Collect</h2>
               <p>
-                Compliance Compass App™ collects information that you provide directly to us, including:
+                FocusOS™ collects information that you provide directly to us, including:
               </p>
               <ul>
                 <li>Account information (name, email address)</li>
@@ -212,7 +212,7 @@ export function DisclaimerPage() {
             <CardContent className="prose prose-sm dark:prose-invert max-w-none pt-6">
               <h2>Professional Disclaimer</h2>
               <p>
-                The information provided by the Compliance Compass App™ is for general informational 
+                The information provided by FocusOS™ is for general informational 
                 and educational purposes only. It is not intended to be and should not be construed as 
                 legal, regulatory, or professional compliance advice.
               </p>
@@ -270,7 +270,7 @@ export function DisclaimerPage() {
 
               <div className="mt-8 p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg">
                 <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
-                  By using the Compliance Compass App™, you acknowledge that you have read, understood, 
+                  By using FocusOS™, you acknowledge that you have read, understood, 
                   and agree to this disclaimer.
                 </p>
               </div>

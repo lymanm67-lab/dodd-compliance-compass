@@ -25,8 +25,8 @@ interface ShareDialogProps {
 
 export function ShareDialog({ 
   url = typeof window !== "undefined" ? window.location.href : "",
-  title = "Compliance Compass App",
-  description = "Stay audit-ready with the Compliance Compass App. Check out this powerful tool for Ohio DODD agencies!",
+  title = "FocusOS™",
+  description = "Stay audit-ready with FocusOS™. Check out this powerful tool for Ohio DODD agencies!",
   trigger
 }: ShareDialogProps) {
   const [copied, setCopied] = useState(false);

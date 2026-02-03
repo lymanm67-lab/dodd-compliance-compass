@@ -102,7 +102,7 @@ export const ACHIEVEMENT_DEFINITIONS = {
   // Special achievements
   early_adopter: {
     name: "Early Adopter",
-    description: "One of the first users of Compliance Compass",
+    description: "One of the first users of FocusOS",
     category: "special" as const,
     points: 100,
     icon: "Sparkles",

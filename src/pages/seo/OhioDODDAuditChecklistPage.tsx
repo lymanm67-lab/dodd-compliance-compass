@@ -652,7 +652,7 @@ export default function OhioDODDAuditChecklistPage() {
             Stop Stressing About DODD Audits
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join 200+ Ohio DD providers who use Compliance Compass to stay audit-ready year-round. Our automated tracking, mock audit tools, and expert guidance transform audit prep from panic to routine.
+            Join 200+ Ohio DD providers who use FocusOS to stay audit-ready year-round. Our automated tracking, mock audit tools, and expert guidance transform audit prep from panic to routine.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild>

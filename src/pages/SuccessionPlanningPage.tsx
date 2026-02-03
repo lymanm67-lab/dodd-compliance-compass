@@ -453,7 +453,7 @@ export default function SuccessionPlanningPage() {
   return (
     <>
       <Helmet>
-        <title>Succession Planning | Compliance Compass</title>
+        <title>Succession Planning | FocusOS</title>
         <meta name="description" content="Plan your agency exit strategy - succession, sale, or closure guidance for Ohio DD providers" />
       </Helmet>
 

@@ -8,7 +8,7 @@ export const PDF_BRANDING = {
   appNameShort: "FocusOS™",
   appNameFull: "FocusOS — The Compliance Operating System",
   appTagline: "The Compliance Operating System for Ohio HCBS Providers",
-  appNameLegacy: "Compliance Compass App™", // Keep for backward compatibility
+  appNameLegacy: "FocusOS™", // Keep for backward compatibility
   website: "www.focusdrivencompliance.com",
   primaryColor: "#1e3a5f",
   accentColor: "#f59e0b",
