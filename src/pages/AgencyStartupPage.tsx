@@ -23,6 +23,7 @@ import { FinancialStewardshipStarting } from "@/components/agency-lifecycle/Fina
 import { FinancialSavingsPlanCalculator } from "@/components/agency-lifecycle/FinancialSavingsPlanCalculator";
 import { AlternativeFundingStrategies } from "@/components/agency-lifecycle/AlternativeFundingStrategies";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
+import { MultiStateExpansion } from "@/components/MultiStateExpansion";
 import { 
   BookOpen, 
   Building2, 
@@ -1560,6 +1561,11 @@ export default function AgencyStartupPage() {
             <NetworkingResources />
           </div>
         </CollapsiblePageSection>
+
+        {/* Multi-State Expansion */}
+        <div className="mt-8">
+          <MultiStateExpansion />
+        </div>
       </div>
     </Layout>
   );
