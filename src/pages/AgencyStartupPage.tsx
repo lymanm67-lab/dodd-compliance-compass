@@ -1026,7 +1026,7 @@ export default function AgencyStartupPage() {
                           <h3 className={`font-semibold text-lg ${selectedProviderInfo.color} mb-2`}>
                             What is {selectedProviderInfo.label}?
                           </h3>
-                          <p className="text-sm text-muted-foreground leading-relaxed">
+                          <p className="text-sm text-foreground leading-relaxed">
                             {selectedProviderInfo.ttsDescription}
                           </p>
                         </div>
