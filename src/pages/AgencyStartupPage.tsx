@@ -769,21 +769,21 @@ export default function AgencyStartupPage() {
           <CardContent>
             <div className="grid md:grid-cols-2 gap-4">
               {/* Youth Housing Hub */}
-              <Card className="border-2 border-teal-300 hover:border-teal-500 transition-colors bg-white">
+              <Card className="border-2 border-slate-700 hover:border-slate-500 transition-colors bg-slate-800">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-xl bg-teal-500/10">
-                      <Home className="h-6 w-6 text-teal-500" />
+                    <div className="p-3 rounded-xl bg-teal-500/20">
+                      <Home className="h-6 w-6 text-teal-400" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold">Youth Housing Hub (QRTP)</h3>
-                        <Badge variant="outline" className="text-xs border-teal-300 text-teal-700">Specialized</Badge>
+                        <h3 className="font-semibold text-white">Youth Housing Hub (QRTP)</h3>
+                        <Badge variant="outline" className="text-xs border-teal-400 text-teal-400">Specialized</Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground mb-3">
+                      <p className="text-sm text-slate-300 mb-3">
                         Comprehensive resources for serving aging-out youth (18-21) including Bridges, ILOH, OHTF, and PASSPORT pathways
                       </p>
-                      <Button asChild size="sm" className="bg-teal-600 hover:bg-teal-700">
+                      <Button asChild size="sm" className="bg-teal-600 hover:bg-teal-500 text-white">
                         <Link to="/provider-types#youth-housing">
                           Explore Youth Housing <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
@@ -794,21 +794,21 @@ export default function AgencyStartupPage() {
               </Card>
 
               {/* Home Health Training Hub */}
-              <Card className="border-2 border-red-300 hover:border-red-500 transition-colors bg-white">
+              <Card className="border-2 border-slate-700 hover:border-slate-500 transition-colors bg-slate-800">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-xl bg-red-500/10">
-                      <Heart className="h-6 w-6 text-red-500" />
+                    <div className="p-3 rounded-xl bg-red-500/20">
+                      <Heart className="h-6 w-6 text-red-400" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold">Home Health Training Hub</h3>
-                        <Badge variant="outline" className="text-xs border-red-300 text-red-700">Clinical</Badge>
+                        <h3 className="font-semibold text-white">Home Health Training Hub</h3>
+                        <Badge variant="outline" className="text-xs border-red-400 text-red-400">Clinical</Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground mb-3">
+                      <p className="text-sm text-slate-300 mb-3">
                         ODH licensing, MCO credentialing, skilled nursing requirements, and Buckeye Health Plan training
                       </p>
-                      <Button asChild size="sm" className="bg-red-600 hover:bg-red-700">
+                      <Button asChild size="sm" className="bg-red-600 hover:bg-red-500 text-white">
                         <Link to="/provider-types#home-health">
                           Explore Home Health <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
