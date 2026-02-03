@@ -914,39 +914,42 @@ export default function ProviderTypesPage() {
           </div>
         </div>
 
-        {/* Quick Navigation - Provider Type Cards with Colors */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-12">
+        {/* Quick Navigation - Provider Type Pills (All 10 on one line) */}
+        <div className="flex flex-wrap justify-center gap-2 mb-12">
           {providerTypes.map((type, index) => {
-            const colorClasses = [
-              "border-[hsl(221,83%,53%)]/40 bg-[hsl(221,83%,53%)]/10 hover:bg-[hsl(221,83%,53%)]/20",
-              "border-[hsl(142,71%,45%)]/40 bg-[hsl(142,71%,45%)]/10 hover:bg-[hsl(142,71%,45%)]/20",
-              "border-[hsl(24,95%,53%)]/40 bg-[hsl(24,95%,53%)]/10 hover:bg-[hsl(24,95%,53%)]/20",
-              "border-[hsl(280,65%,60%)]/40 bg-[hsl(280,65%,60%)]/10 hover:bg-[hsl(280,65%,60%)]/20",
-              "border-[hsl(340,75%,55%)]/40 bg-[hsl(340,75%,55%)]/10 hover:bg-[hsl(340,75%,55%)]/20",
-              "border-[hsl(174,72%,40%)]/40 bg-[hsl(174,72%,40%)]/10 hover:bg-[hsl(174,72%,40%)]/20",
-              "border-[hsl(350,80%,50%)]/40 bg-[hsl(350,80%,50%)]/10 hover:bg-[hsl(350,80%,50%)]/20"
+            const colorData = [
+              { border: "hsl(221,83%,53%)", bg: "hsl(221,83%,53%)" },   // Group Home - Blue
+              { border: "hsl(142,71%,45%)", bg: "hsl(142,71%,45%)" },   // ICF - Green
+              { border: "hsl(24,95%,53%)", bg: "hsl(24,95%,53%)" },     // Shared Living - Orange
+              { border: "hsl(280,65%,60%)", bg: "hsl(280,65%,60%)" },   // Independent - Purple
+              { border: "hsl(340,75%,55%)", bg: "hsl(340,75%,55%)" },   // Agency - Pink
+              { border: "hsl(174,72%,40%)", bg: "hsl(174,72%,40%)" },   // Youth Housing - Teal
+              { border: "hsl(350,80%,50%)", bg: "hsl(350,80%,50%)" },   // Home Health - Red
+              { border: "hsl(45,93%,47%)", bg: "hsl(45,93%,47%)" },     // Medical Transport - Amber
+              { border: "hsl(48,96%,53%)", bg: "hsl(48,96%,53%)" },     // Adult Day - Yellow
+              { border: "hsl(160,60%,40%)", bg: "hsl(160,60%,40%)" }    // Money Manager - Teal-green
             ];
-            const iconColors = [
-              "hsl(221,83%,53%)",
-              "hsl(142,71%,45%)",
-              "hsl(24,95%,53%)",
-              "hsl(280,65%,60%)",
-              "hsl(340,75%,55%)",
-              "hsl(174,72%,40%)",
-              "hsl(350,80%,50%)"
+            const shortNames = [
+              "Group Home", "ICF", "Shared Living", "Independent", "Agency", 
+              "Youth Housing", "Home Health", "NEMT", "Adult Day", "Money Mgr"
             ];
+            const color = colorData[index] || colorData[0];
             return (
               <button 
                 key={type.id}
                 type="button"
                 onClick={() => handleProviderCardClick(type.id)}
-                className={`flex flex-col items-center p-3 rounded-xl border-2 ${colorClasses[index]} hover:shadow-lg hover:scale-105 transition-all group cursor-pointer`}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 hover:shadow-md hover:scale-105 transition-all group cursor-pointer whitespace-nowrap"
+                style={{ 
+                  borderColor: `${color.border}66`,
+                  backgroundColor: `${color.bg}1a`
+                }}
               >
                 <type.icon 
-                  className="h-7 w-7 mb-2 group-hover:scale-110 transition-transform" 
-                  style={{ color: iconColors[index] }} 
+                  className="h-4 w-4 shrink-0 group-hover:scale-110 transition-transform" 
+                  style={{ color: color.bg }} 
                 />
-                <span className="text-xs font-medium text-center leading-tight">{type.name}</span>
+                <span className="text-xs font-medium" style={{ color: color.bg }}>{shortNames[index]}</span>
               </button>
             );
           })}
