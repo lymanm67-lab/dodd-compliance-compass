@@ -56,6 +56,7 @@ import { useDemo } from "@/contexts/DemoContext";
 import { useOperationsAssessment } from "@/hooks/useOperationsAssessment";
 import { useLifecycleProgress, updateStreakOnActivity, syncStreakToDatabase } from "@/hooks/useLifecycleProgress";
 import { useAuth } from "@/hooks/useAuth";
+import { ProviderSelector } from "@/components/agency-lifecycle/ProviderSelector";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface ChecklistItem {
@@ -534,6 +535,9 @@ Remember: an honest self-assessment is your first line of defense against compli
 
         {/* Main Content */}
         <div className="container max-w-6xl mx-auto px-4 py-8 space-y-6">
+          {/* Provider Type Filter */}
+          <ProviderSelector />
+          
           {/* Quick Assessment */}
           <Card className={isCompleted && !isRetaking ? "border-green-500/30" : ""}>
             <CardHeader className="pb-3">
