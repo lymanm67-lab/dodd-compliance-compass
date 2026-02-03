@@ -4,7 +4,7 @@ import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 export const pagesSEO = {
   home: {
     title: "Compliance Compass App | Ohio DODD Audit-Ready Operating System",
-    description: "Compliance Compass App - Purpose-built for Ohio DODD providers. From daily monitoring to audit readiness, COMPASS keeps your agency compliant. Join 500+ providers who pass audits with confidence.",
+    description: "FocusOS - Purpose-built for Ohio DODD providers. From daily monitoring to audit readiness, FocusOS keeps your agency compliant. Join 500+ providers who pass audits with confidence.",
     keywords: "Compliance Compass App, Ohio DODD compliance software, DD agency management, audit preparation app, staff training tracker, DODD certification software, Ohio compliance tool, audit-ready operating system",
   },
   // Paid traffic variant with conversion-focused copy
