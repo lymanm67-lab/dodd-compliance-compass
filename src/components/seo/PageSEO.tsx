@@ -109,9 +109,9 @@ export const pagesSEO = {
     keywords: "team management, staff management, agency collaboration, team roles",
   },
   agencyStartup: {
-    title: "Agency Startup Guide",
-    description: "Step-by-step guide to starting your Ohio DODD agency with compliance built in from day one.",
-    keywords: "start agency, DODD startup, new agency guide, compliance setup",
+    title: "Agency Startup Guide | Ohio HCBS Provider",
+    description: "Step-by-step guide to starting your Ohio HCBS provider agency — DD, Home Health, NEMT, Adult Day Services. Compliance built in from day one.",
+    keywords: "start agency, DODD startup, HCBS provider, home health startup, new agency guide, compliance setup, Ohio provider",
   },
   trainingVideos: {
     title: "Training Video Library",

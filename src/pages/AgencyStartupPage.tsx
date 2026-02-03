@@ -579,8 +579,8 @@ export default function AgencyStartupPage() {
     <Layout>
       <PageSEOConfig page="agencyStartup" />
       <HowToSchema 
-        name="How to Start an Ohio DODD Agency"
-        description="Step-by-step guide to launching your developmental disabilities agency in Ohio"
+        name="How to Start an Ohio HCBS Provider Agency"
+        description="Step-by-step guide to launching your DD, Home Health, or HCBS provider agency in Ohio"
         steps={startupSteps}
         totalTime="P6M"
       />
@@ -601,7 +601,7 @@ export default function AgencyStartupPage() {
               <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight whitespace-nowrap">Start Your Agency</h1>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Guide to launching your DD agency in Ohio
+              Guide to launching your HCBS provider agency in Ohio
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -757,7 +757,7 @@ export default function AgencyStartupPage() {
         {/* ===== PHASE 2: PLAN - Understand the Journey ===== */}
         <CollapsiblePageSection
           title="Step 2: Understand the Startup Journey"
-          description="Step-by-step guides for launching your Ohio DD agency"
+          description="Step-by-step guides for launching your Ohio HCBS provider agency"
           icon={<ClipboardList className="w-5 h-5 text-primary" />}
           defaultOpen={true}
         >
