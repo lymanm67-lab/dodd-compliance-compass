@@ -12,6 +12,10 @@ interface ProviderComparisonPDFProps {
     sharedLiving: string;
     independent: string;
     agency: string;
+    youthHousing?: string;
+    homeHealth?: string;
+    medTransport?: string;
+    adultDay?: string;
   }[];
   fundingTypesData?: {
     fundingType: string;
@@ -148,7 +152,7 @@ export function ProviderComparisonPDF({ providerComparison, fundingTypesData }: 
             </p>
 
             <div class="section-title">Provider Type Quick Overview</div>
-            <div class="provider-overview">
+            <div class="provider-overview" style="grid-template-columns: repeat(5, 1fr);">
               <div class="provider-card">
                 <h4>Group Home</h4>
                 <div class="stat">Startup: <span class="value">$150K-$500K+</span></div>
@@ -180,6 +184,32 @@ export function ProviderComparisonPDF({ providerComparison, fundingTypesData }: 
                 <div class="stat">Scalability: <span class="value">High</span></div>
               </div>
             </div>
+            <div class="provider-overview" style="grid-template-columns: repeat(4, 1fr); margin-top: 10px;">
+              <div class="provider-card">
+                <h4>Youth Housing</h4>
+                <div class="stat">Startup: <span class="value">$141K-$314K</span></div>
+                <div class="stat">Time: <span class="value">4-8 months</span></div>
+                <div class="stat">Scalability: <span class="value">Moderate-High</span></div>
+              </div>
+              <div class="provider-card">
+                <h4>Home Health</h4>
+                <div class="stat">Startup: <span class="value">$15K-$200K</span></div>
+                <div class="stat">Time: <span class="value">4-8 months</span></div>
+                <div class="stat">Scalability: <span class="value">High</span></div>
+              </div>
+              <div class="provider-card">
+                <h4>Med Transport</h4>
+                <div class="stat">Startup: <span class="value">$25K-$75K</span></div>
+                <div class="stat">Time: <span class="value">2-4 months</span></div>
+                <div class="stat">Scalability: <span class="value">High</span></div>
+              </div>
+              <div class="provider-card">
+                <h4>Adult Day</h4>
+                <div class="stat">Startup: <span class="value">$75K-$200K</span></div>
+                <div class="stat">Time: <span class="value">4-8 months</span></div>
+                <div class="stat">Scalability: <span class="value">Moderate-High</span></div>
+              </div>
+            </div>
 
             <div class="section-title">Detailed Provider Comparison</div>
             <table class="comparison-table">
@@ -191,6 +221,10 @@ export function ProviderComparisonPDF({ providerComparison, fundingTypesData }: 
                   <th>Shared Living</th>
                   <th>Independent</th>
                   <th>Agency</th>
+                  <th>Youth Housing</th>
+                  <th>Home Health</th>
+                  <th>Med Transport</th>
+                  <th>Adult Day</th>
                 </tr>
               </thead>
               <tbody>
@@ -202,6 +236,10 @@ export function ProviderComparisonPDF({ providerComparison, fundingTypesData }: 
                     <td>${row.sharedLiving}</td>
                     <td>${row.independent}</td>
                     <td>${row.agency}</td>
+                    <td>${row.youthHousing || '-'}</td>
+                    <td>${row.homeHealth || '-'}</td>
+                    <td>${row.medTransport || '-'}</td>
+                    <td>${row.adultDay || '-'}</td>
                   </tr>
                 `).join('')}
               </tbody>

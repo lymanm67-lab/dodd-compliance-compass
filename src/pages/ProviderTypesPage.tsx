@@ -47,7 +47,9 @@ import {
   Info,
   Table,
   Volume2,
-  Stethoscope
+  Stethoscope,
+  Car,
+  Sun
 } from "lucide-react";
 
 // Provider Types Data with distinct colors
@@ -401,6 +403,115 @@ const providerTypes = [
       "Partner with DD providers for specialized nursing needs",
       "Get certified for OhioRISE for behavioral health-related referrals"
     ]
+  },
+  {
+    id: "medical-transportation",
+    name: "Medical Transportation",
+    icon: Car,
+    shortDescription: "Non-Emergency Medical Transportation (NEMT) services for Medicaid members",
+    color: "hsl(200,80%,45%)",
+    bgColor: "bg-[hsl(200,80%,45%)]/10",
+    borderColor: "border-[hsl(200,80%,45%)]/40",
+    headerBg: "bg-[hsl(200,80%,45%)]",
+    overview: "Medical Transportation providers offer Non-Emergency Medical Transportation (NEMT) services to Medicaid members who need rides to medical appointments, day programs, and waiver services. Ohio contracts with transportation brokers (like ModivCare and MTM) who then subcontract with local providers. This service is critical for ensuring individuals can access healthcare and DD services.",
+    requirements: [
+      "PUCO (Public Utilities Commission of Ohio) certification for for-hire vehicles",
+      "Commercial auto insurance ($1M+ liability recommended)",
+      "Vehicle inspections and safety compliance",
+      "Driver background checks (BCI/FBI)",
+      "CPR/First Aid certification for drivers",
+      "Wheelchair accessible vehicles (WAV) for certain contracts",
+      "Broker credentialing (ModivCare, MTM, LogistiCare)"
+    ],
+    services: [
+      "Non-Emergency Medical Transportation (NEMT)",
+      "Ambulatory transportation (walk-on passengers)",
+      "Wheelchair accessible transportation",
+      "Stretcher transportation",
+      "Day program transportation",
+      "Dialysis and recurring appointment transport",
+      "Mental health appointment transport"
+    ],
+    pros: [
+      "Steady demand—Medicaid guarantees transportation benefit",
+      "Multiple revenue streams (brokers, MCOs, private pay)",
+      "Can start with 1-2 vehicles and scale",
+      "Lower startup costs than residential services",
+      "Consistent recurring trips (dialysis, day programs)"
+    ],
+    cons: [
+      "Tight margins on broker rates ($15-25/trip)",
+      "High vehicle maintenance and fuel costs",
+      "No-shows affect profitability",
+      "Insurance costs significant",
+      "Broker payment delays (30-60 days)"
+    ],
+    averageRevenue: "$15-$45/trip (ambulatory); $35-$75/trip (wheelchair)",
+    startupCost: "$25,000 - $75,000 (1-3 vehicles)",
+    waivers: ["Medicaid NEMT", "MCO Transportation", "Waiver Transportation"],
+    clientTips: [
+      "Credential with ALL major brokers—ModivCare, MTM, LogistiCare",
+      "Specialize in wheelchair transport—higher rates, less competition",
+      "Build relationships with dialysis centers for recurring contracts",
+      "Contract directly with DD day programs for dedicated routes",
+      "Offer stretcher service—premium rates with fewer competitors",
+      "Maintain impeccable on-time performance—brokers track metrics"
+    ]
+  },
+  {
+    id: "adult-day-services",
+    name: "Adult Day Services",
+    icon: Sun,
+    shortDescription: "Community-based day programs providing supervision, activities, and skill building",
+    color: "hsl(270,60%,55%)",
+    bgColor: "bg-[hsl(270,60%,55%)]/10",
+    borderColor: "border-[hsl(270,60%,55%)]/40",
+    headerBg: "bg-[hsl(270,60%,55%)]",
+    overview: "Adult Day Services (ADS) provide structured daytime programs for adults with developmental disabilities, offering supervision, therapeutic activities, skill-building, and community integration. Programs may include Adult Day Support (non-medical) or Adult Day Health (medical/nursing component). These services allow individuals to engage in meaningful activities while giving caregivers respite.",
+    requirements: [
+      "DODD certification as Adult Day Services provider",
+      "Licensed facility meeting fire, safety, and ADA codes",
+      "Program director with required DODD training",
+      "Staff-to-participant ratios (typically 1:6 to 1:8)",
+      "Activity programming and documentation",
+      "Transportation plan for participants",
+      "RN oversight for Adult Day Health (medical) programs"
+    ],
+    services: [
+      "Adult Day Support (non-medical)",
+      "Adult Day Health (medical/nursing component)",
+      "Vocational Habilitation",
+      "Community Integration Activities",
+      "Social and Recreational Programming",
+      "Life Skills Training",
+      "Personal Care Assistance",
+      "Meals and Nutrition Services"
+    ],
+    pros: [
+      "Predictable daily attendance and revenue",
+      "Can serve 20-50+ individuals per day",
+      "Multiple funding streams (waivers, MCOs, private)",
+      "Lower staffing costs than 24/7 residential",
+      "Strong community demand as alternative to sheltered workshops"
+    ],
+    cons: [
+      "Facility costs (rent, utilities, maintenance)",
+      "Transportation is often expected/required",
+      "Staff recruitment for daytime hours",
+      "Attendance fluctuations affect revenue",
+      "Programming requirements are detailed"
+    ],
+    averageRevenue: "$75-$150/person/day (ADS); $100-$200/day (ADH with nursing)",
+    startupCost: "$75,000 - $200,000",
+    waivers: ["Individual Options (IO)", "Level One", "SELF", "MCO Day Services"],
+    clientTips: [
+      "Location is key—choose areas with accessible public transit",
+      "Offer transportation—many families need this included",
+      "Specialize in a niche (art therapy, employment prep, medical needs)",
+      "Build SSA relationships for ISP referrals to your program",
+      "Partner with residential providers who need day programming",
+      "Offer extended hours (6am-6pm) for working family caregivers"
+    ]
   }
 ];
 
@@ -562,13 +673,13 @@ const fundingSources = [
 
 // Comparison data for provider types
 const providerComparison = [
-  { feature: "Startup Cost", groupHome: "$150K-$500K+", icf: "$500K-$2M+", sharedLiving: "$5K-$20K", independent: "$500-$2K", agency: "$25K-$100K+", youthHousing: "$141K-$314K", homeHealth: "$15K-$200K" },
-  { feature: "Avg Revenue/Individual", groupHome: "$8K-$15K/mo", icf: "$12K-$25K/mo", sharedLiving: "$3K-$5K/mo", independent: "$15-$30/hr", agency: "Varies by service", youthHousing: "$2.5K-$5K/mo", homeHealth: "$50-$150/visit" },
-  { feature: "Licensing Complexity", groupHome: "High", icf: "Very High", sharedLiving: "Moderate", independent: "Low", agency: "Moderate-High", youthHousing: "Moderate", homeHealth: "High (ODH)" },
-  { feature: "Staffing Required", groupHome: "24/7 team", icf: "24/7 + nursing", sharedLiving: "1 caregiver", independent: "Self only", agency: "Multiple DSPs", youthHousing: "Case managers + on-call", homeHealth: "RN + aides" },
-  { feature: "Regulatory Oversight", groupHome: "DODD", icf: "ODH + Federal", sharedLiving: "DODD", independent: "DODD", agency: "DODD", youthHousing: "ODJFS/DODD", homeHealth: "ODH + MCOs" },
-  { feature: "Time to Start", groupHome: "6-12 months", icf: "12-24 months", sharedLiving: "2-4 months", independent: "1-2 months", agency: "3-6 months", youthHousing: "4-8 months", homeHealth: "4-8 months" },
-  { feature: "Scalability", groupHome: "Moderate", icf: "Limited", sharedLiving: "Limited", independent: "Limited", agency: "High", youthHousing: "Moderate-High", homeHealth: "High" },
+  { feature: "Startup Cost", groupHome: "$150K-$500K+", icf: "$500K-$2M+", sharedLiving: "$5K-$20K", independent: "$500-$2K", agency: "$25K-$100K+", youthHousing: "$141K-$314K", homeHealth: "$15K-$200K", medTransport: "$25K-$75K", adultDay: "$75K-$200K" },
+  { feature: "Avg Revenue/Individual", groupHome: "$8K-$15K/mo", icf: "$12K-$25K/mo", sharedLiving: "$3K-$5K/mo", independent: "$15-$30/hr", agency: "Varies by service", youthHousing: "$2.5K-$5K/mo", homeHealth: "$50-$150/visit", medTransport: "$15-$75/trip", adultDay: "$75-$200/day" },
+  { feature: "Licensing Complexity", groupHome: "High", icf: "Very High", sharedLiving: "Moderate", independent: "Low", agency: "Moderate-High", youthHousing: "Moderate", homeHealth: "High (ODH)", medTransport: "Moderate (PUCO)", adultDay: "Moderate-High" },
+  { feature: "Staffing Required", groupHome: "24/7 team", icf: "24/7 + nursing", sharedLiving: "1 caregiver", independent: "Self only", agency: "Multiple DSPs", youthHousing: "Case managers + on-call", homeHealth: "RN + aides", medTransport: "Drivers", adultDay: "DSPs + Program Dir" },
+  { feature: "Regulatory Oversight", groupHome: "DODD", icf: "ODH + Federal", sharedLiving: "DODD", independent: "DODD", agency: "DODD", youthHousing: "ODJFS/DODD", homeHealth: "ODH + MCOs", medTransport: "PUCO + Brokers", adultDay: "DODD" },
+  { feature: "Time to Start", groupHome: "6-12 months", icf: "12-24 months", sharedLiving: "2-4 months", independent: "1-2 months", agency: "3-6 months", youthHousing: "4-8 months", homeHealth: "4-8 months", medTransport: "2-4 months", adultDay: "4-8 months" },
+  { feature: "Scalability", groupHome: "Moderate", icf: "Limited", sharedLiving: "Limited", independent: "Limited", agency: "High", youthHousing: "Moderate-High", homeHealth: "High", medTransport: "High", adultDay: "Moderate-High" },
 ];
 
 // Detailed Funding Types Data
@@ -1424,6 +1535,8 @@ export default function ProviderTypesPage() {
                         <th className="text-center py-3 px-2 font-semibold">Independent</th>
                         <th className="text-center py-3 px-2 font-semibold">Agency</th>
                         <th className="text-center py-3 px-2 font-semibold text-[hsl(174,72%,40%)]">Youth Housing</th>
+                        <th className="text-center py-3 px-2 font-semibold text-[hsl(200,80%,45%)]">Med Transport</th>
+                        <th className="text-center py-3 px-2 font-semibold text-[hsl(270,60%,55%)]">Adult Day</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1436,6 +1549,8 @@ export default function ProviderTypesPage() {
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.independent}</td>
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.agency}</td>
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.youthHousing}</td>
+                          <td className="py-3 px-2 text-center text-muted-foreground">{row.medTransport}</td>
+                          <td className="py-3 px-2 text-center text-muted-foreground">{row.adultDay}</td>
                         </tr>
                       ))}
                     </tbody>
