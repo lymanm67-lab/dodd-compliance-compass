@@ -118,7 +118,7 @@ export function ProviderSelector({ className, compact = false }: ProviderSelecto
         )}
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="inline-flex flex-wrap h-auto gap-1.5 items-center justify-start rounded-md bg-muted p-1">
         <AnimatePresence mode="popLayout">
           {PROVIDER_TYPES.map((provider) => {
             const isSelected = selectedProvider === provider.id;
@@ -142,15 +142,15 @@ export function ProviderSelector({ className, compact = false }: ProviderSelecto
                     <button
                       onClick={() => handleSelect(provider.id)}
                       className={cn(
-                        "px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200",
-                        "border hover:shadow-sm flex items-center gap-1.5",
+                        "text-[9px] sm:text-[10px] md:text-xs px-2 py-1.5 flex items-center gap-1 whitespace-nowrap",
+                        "rounded-sm transition-all duration-200",
                         isSelected
-                          ? cn(provider.bgColor, provider.color, provider.borderColor, "shadow-sm")
-                          : "bg-muted/50 text-muted-foreground border-border hover:bg-muted"
+                          ? "bg-background text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
                       )}
                     >
-                      <IconComponent className={cn("w-4 h-4", isSelected ? provider.color : "")} />
-                      {provider.shortLabel}
+                      <IconComponent className={cn("h-3 w-3 shrink-0", provider.color)} />
+                      <span className="truncate max-w-[60px] sm:max-w-none">{provider.shortLabel}</span>
                     </button>
                   </HoverCardTrigger>
                   <HoverCardContent side="bottom" align="center" className="w-80 p-0 overflow-hidden">
