@@ -770,13 +770,13 @@ export default function AgencyStartupPage() {
                     Look for the highlighted tips in each module for requirements unique to your provider type.
                   </p>
                   <Button
-                    variant="ghost"
+                    variant="outline"
                     size="sm"
                     onClick={() => {
                       const text = `${selectedProviderInfo.label} startup guidance. ${providerGuidance.certificationNote} ${providerGuidance.medicaidNote} ${providerGuidance.operationsNote} ${providerGuidance.staffingNote}`;
                       speakText(text);
                     }}
-                    className="gap-1"
+                    className="gap-1 bg-background/80 text-foreground hover:bg-background"
                   >
                     <Volume2 className="h-4 w-4" />
                     Listen to {selectedProviderInfo.shortLabel} Overview
