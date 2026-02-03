@@ -459,9 +459,53 @@ export default function AgencyStartupPage() {
   const [isSpeakingInstructions, setIsSpeakingInstructions] = useState(false);
   const [isSpeakingOverview, setIsSpeakingOverview] = useState(false);
   const [isOverviewPaused, setIsOverviewPaused] = useState(false);
+  const [speakingModule, setSpeakingModule] = useState<string | null>(null);
+  const [isModulePaused, setIsModulePaused] = useState(false);
   const { isDemoMode, demoDataCleared, refreshDemoData } = useDemo();
   const { settings } = useDemoSettings();
   const { selectedProvider, getProviderInfo } = useProviderSelection();
+
+  // Handle module TTS
+  const handleModuleTTS = (moduleId: string, text: string) => {
+    if (speakingModule === moduleId) {
+      // Already speaking this module - stop it
+      stopSpeaking();
+      setSpeakingModule(null);
+      setIsModulePaused(false);
+    } else {
+      // Start speaking new module
+      stopSpeaking();
+      speakText(text);
+      setSpeakingModule(moduleId);
+      setIsModulePaused(false);
+      // Set up end handler
+      if (window.speechSynthesis) {
+        const checkEnd = setInterval(() => {
+          if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+            setSpeakingModule(null);
+            setIsModulePaused(false);
+            clearInterval(checkEnd);
+          }
+        }, 100);
+      }
+    }
+  };
+
+  const handleModulePause = () => {
+    if (isModulePaused) {
+      window.speechSynthesis?.resume();
+      setIsModulePaused(false);
+    } else {
+      window.speechSynthesis?.pause();
+      setIsModulePaused(true);
+    }
+  };
+
+  const handleModuleStop = () => {
+    stopSpeaking();
+    setSpeakingModule(null);
+    setIsModulePaused(false);
+  };
   
   // Get provider-specific guidance when a provider is selected
   const providerGuidance = selectedProvider ? PROVIDER_SPECIFIC_GUIDANCE[selectedProvider] : null;
@@ -1095,9 +1139,42 @@ export default function AgencyStartupPage() {
                                     <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
                                         <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
-                                        <div>
-                                          <div className="text-sm font-semibold text-black mb-1">
-                                            {selectedProviderInfo.shortLabel} Foundation Note
+                                        <div className="flex-1">
+                                          <div className="flex items-center justify-between mb-1">
+                                            <div className="text-sm font-semibold text-black">
+                                              {selectedProviderInfo.shortLabel} Foundation Note
+                                            </div>
+                                            <div className="flex items-center gap-1">
+                                              {speakingModule !== "foundation" ? (
+                                                <Button
+                                                  variant="ghost"
+                                                  size="sm"
+                                                  onClick={() => handleModuleTTS("foundation", `${selectedProviderInfo.shortLabel} Foundation Note. ${providerGuidance.foundationNote}`)}
+                                                  className="h-7 w-7 p-0"
+                                                >
+                                                  <Play className="h-4 w-4" />
+                                                </Button>
+                                              ) : (
+                                                <>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModulePause}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    {isModulePaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+                                                  </Button>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModuleStop}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    <Square className="h-4 w-4" />
+                                                  </Button>
+                                                </>
+                                              )}
+                                            </div>
                                           </div>
                                           <p className="text-sm text-black">{providerGuidance.foundationNote}</p>
                                         </div>
@@ -1105,66 +1182,231 @@ export default function AgencyStartupPage() {
                                     </div>
                                   )}
                                   {currentModule.id === "legal" && (
-                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                    <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
-                                        <div>
-                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
-                                            {selectedProviderInfo.shortLabel} Legal Note
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <div className="flex-1">
+                                          <div className="flex items-center justify-between mb-1">
+                                            <div className="text-sm font-semibold text-black">
+                                              {selectedProviderInfo.shortLabel} Legal Note
+                                            </div>
+                                            <div className="flex items-center gap-1">
+                                              {speakingModule !== "legal" ? (
+                                                <Button
+                                                  variant="ghost"
+                                                  size="sm"
+                                                  onClick={() => handleModuleTTS("legal", `${selectedProviderInfo.shortLabel} Legal Note. ${providerGuidance.legalNote}`)}
+                                                  className="h-7 w-7 p-0"
+                                                >
+                                                  <Play className="h-4 w-4" />
+                                                </Button>
+                                              ) : (
+                                                <>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModulePause}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    {isModulePaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+                                                  </Button>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModuleStop}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    <Square className="h-4 w-4" />
+                                                  </Button>
+                                                </>
+                                              )}
+                                            </div>
                                           </div>
-                                          <p className="text-sm text-muted-foreground">{providerGuidance.legalNote}</p>
+                                          <p className="text-sm text-black">{providerGuidance.legalNote}</p>
                                         </div>
                                       </div>
                                     </div>
                                   )}
                                   {currentModule.id === "certification" && (
-                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                    <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
-                                        <div>
-                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
-                                            {selectedProviderInfo.shortLabel} Certification Note
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <div className="flex-1">
+                                          <div className="flex items-center justify-between mb-1">
+                                            <div className="text-sm font-semibold text-black">
+                                              {selectedProviderInfo.shortLabel} Certification Note
+                                            </div>
+                                            <div className="flex items-center gap-1">
+                                              {speakingModule !== "certification" ? (
+                                                <Button
+                                                  variant="ghost"
+                                                  size="sm"
+                                                  onClick={() => handleModuleTTS("certification", `${selectedProviderInfo.shortLabel} Certification Note. ${providerGuidance.certificationNote}`)}
+                                                  className="h-7 w-7 p-0"
+                                                >
+                                                  <Play className="h-4 w-4" />
+                                                </Button>
+                                              ) : (
+                                                <>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModulePause}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    {isModulePaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+                                                  </Button>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModuleStop}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    <Square className="h-4 w-4" />
+                                                  </Button>
+                                                </>
+                                              )}
+                                            </div>
                                           </div>
-                                          <p className="text-sm text-muted-foreground">{providerGuidance.certificationNote}</p>
+                                          <p className="text-sm text-black">{providerGuidance.certificationNote}</p>
                                         </div>
                                       </div>
                                     </div>
                                   )}
                                   {currentModule.id === "medicaid" && (
-                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                    <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
-                                        <div>
-                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
-                                            {selectedProviderInfo.shortLabel} Billing Note
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <div className="flex-1">
+                                          <div className="flex items-center justify-between mb-1">
+                                            <div className="text-sm font-semibold text-black">
+                                              {selectedProviderInfo.shortLabel} Billing Note
+                                            </div>
+                                            <div className="flex items-center gap-1">
+                                              {speakingModule !== "medicaid" ? (
+                                                <Button
+                                                  variant="ghost"
+                                                  size="sm"
+                                                  onClick={() => handleModuleTTS("medicaid", `${selectedProviderInfo.shortLabel} Billing Note. ${providerGuidance.medicaidNote}`)}
+                                                  className="h-7 w-7 p-0"
+                                                >
+                                                  <Play className="h-4 w-4" />
+                                                </Button>
+                                              ) : (
+                                                <>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModulePause}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    {isModulePaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+                                                  </Button>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModuleStop}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    <Square className="h-4 w-4" />
+                                                  </Button>
+                                                </>
+                                              )}
+                                            </div>
                                           </div>
-                                          <p className="text-sm text-muted-foreground">{providerGuidance.medicaidNote}</p>
+                                          <p className="text-sm text-black">{providerGuidance.medicaidNote}</p>
                                         </div>
                                       </div>
                                     </div>
                                   )}
                                   {currentModule.id === "operations" && (
-                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                    <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
-                                        <div>
-                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
-                                            {selectedProviderInfo.shortLabel} Operations Note
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <div className="flex-1">
+                                          <div className="flex items-center justify-between mb-1">
+                                            <div className="text-sm font-semibold text-black">
+                                              {selectedProviderInfo.shortLabel} Operations Note
+                                            </div>
+                                            <div className="flex items-center gap-1">
+                                              {speakingModule !== "operations" ? (
+                                                <Button
+                                                  variant="ghost"
+                                                  size="sm"
+                                                  onClick={() => handleModuleTTS("operations", `${selectedProviderInfo.shortLabel} Operations Note. ${providerGuidance.operationsNote}`)}
+                                                  className="h-7 w-7 p-0"
+                                                >
+                                                  <Play className="h-4 w-4" />
+                                                </Button>
+                                              ) : (
+                                                <>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModulePause}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    {isModulePaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+                                                  </Button>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModuleStop}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    <Square className="h-4 w-4" />
+                                                  </Button>
+                                                </>
+                                              )}
+                                            </div>
                                           </div>
-                                          <p className="text-sm text-muted-foreground">{providerGuidance.operationsNote}</p>
+                                          <p className="text-sm text-black">{providerGuidance.operationsNote}</p>
                                         </div>
                                       </div>
                                     </div>
                                   )}
                                   {currentModule.id === "staffing" && (
-                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                    <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
-                                        <div>
-                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
-                                            {selectedProviderInfo.shortLabel} Staffing Note
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <div className="flex-1">
+                                          <div className="flex items-center justify-between mb-1">
+                                            <div className="text-sm font-semibold text-black">
+                                              {selectedProviderInfo.shortLabel} Staffing Note
+                                            </div>
+                                            <div className="flex items-center gap-1">
+                                              {speakingModule !== "staffing" ? (
+                                                <Button
+                                                  variant="ghost"
+                                                  size="sm"
+                                                  onClick={() => handleModuleTTS("staffing", `${selectedProviderInfo.shortLabel} Staffing Note. ${providerGuidance.staffingNote}`)}
+                                                  className="h-7 w-7 p-0"
+                                                >
+                                                  <Play className="h-4 w-4" />
+                                                </Button>
+                                              ) : (
+                                                <>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModulePause}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    {isModulePaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+                                                  </Button>
+                                                  <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={handleModuleStop}
+                                                    className="h-7 w-7 p-0"
+                                                  >
+                                                    <Square className="h-4 w-4" />
+                                                  </Button>
+                                                </>
+                                              )}
+                                            </div>
                                           </div>
-                                          <p className="text-sm text-muted-foreground">{providerGuidance.staffingNote}</p>
+                                          <p className="text-sm text-black">{providerGuidance.staffingNote}</p>
                                         </div>
                                       </div>
                                     </div>
