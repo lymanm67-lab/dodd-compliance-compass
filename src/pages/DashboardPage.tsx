@@ -165,7 +165,7 @@ export default function DashboardPage() {
                 <Shield className="h-10 w-10 text-primary" />
               </div>
               <h1 className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3">
-                Welcome to Your Compliance Command Center
+                Welcome to Your FocusOS Command Center
               </h1>
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 Get started by taking a compliance snapshot or explore the features below
@@ -295,7 +295,7 @@ export default function DashboardPage() {
                       </div>
                       <div className="flex-1">
                         <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2">
-                          Billing Command Center
+                          FocusOS Billing Center
                           <Badge className="bg-green-500/20 text-green-700 text-xs">Pro</Badge>
                         </h3>
                         <p className="text-sm text-muted-foreground mb-2">

@@ -136,7 +136,7 @@ const guideCategories: GuideCategory[] = [
         id: "dashboard",
         title: "Dashboard",
         href: "/command-center",
-        description: "Your central command center for monitoring compliance status, viewing risk levels, and accessing quick actions.",
+        description: "Your FocusOS Command Center for monitoring compliance status, viewing risk levels, and accessing quick actions.",
         ttsScript: "The Dashboard is your central command center. Here you can view your overall compliance risk level at a glance, check the review countdown timer, monitor site prep and training status, and access quick action buttons to navigate to specific tools. Check your dashboard daily to stay on top of important deadlines.",
         videoNarration: "Welcome to the FDC Compliance Hub home page. This is your central dashboard where everything begins. At the top, you'll see the navigation bar with all major sections. The main area displays your compliance status at a glance. You can quickly access the Compliance Snapshot to assess your facility, view your preparation checklists, and track training progress. Notice the quick action buttons that take you directly to the most important tools. The sidebar shows real-time updates and upcoming deadlines. Use this page as your daily starting point to stay on top of all compliance requirements.",
         screenshot: dashboardImg,

@@ -364,7 +364,7 @@ export default function CommandDashboard() {
             <div className="text-center sm:text-left">
               <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2">
                 <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
-                  Compliance Command Center
+                  FocusOS Command Center
                 </h1>
                 <RestartTooltipsButton pageId="dashboard" />
               </div>
