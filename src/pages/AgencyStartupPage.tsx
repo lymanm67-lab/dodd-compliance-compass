@@ -1017,9 +1017,9 @@ export default function AgencyStartupPage() {
                 <CardContent>
                   {/* Provider Definition - shown in Foundation module before steps */}
                   {currentModule.id === "foundation" && selectedProvider && selectedProviderInfo && (
-                    <div className="mb-6 p-5 rounded-lg border-2 border-amber-600 bg-amber-400">
+                    <div className="mb-6 p-5 rounded-lg border-2 border-blue-300 bg-blue-100">
                       <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-xl bg-amber-500 border border-amber-600">
+                        <div className="p-3 rounded-xl bg-blue-200 border border-blue-300">
                           <selectedProviderInfo.icon className="h-6 w-6 text-black" />
                         </div>
                         <div className="flex-1">
@@ -1092,14 +1092,14 @@ export default function AgencyStartupPage() {
                               {selectedProvider && providerGuidance && selectedProviderInfo && (
                                 <>
                                   {currentModule.id === "foundation" && (
-                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                    <div className="p-4 rounded-lg border-2 border-blue-300 bg-blue-100">
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
                                         <div>
-                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
+                                          <div className="text-sm font-semibold text-black mb-1">
                                             {selectedProviderInfo.shortLabel} Foundation Note
                                           </div>
-                                          <p className="text-sm text-muted-foreground">{providerGuidance.foundationNote}</p>
+                                          <p className="text-sm text-black">{providerGuidance.foundationNote}</p>
                                         </div>
                                       </div>
                                     </div>
