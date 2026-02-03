@@ -6,7 +6,11 @@ import { Button } from "@/components/ui/button";
 
 const generalFAQs = [
   {
-    question: "How much time does it take to use the Compliance Compass?",
+    question: "What does FocusOS mean?",
+    answer: "FocusOS™ stands for Focused Driven Compliance Operating System. The 'Focus' comes from our parent company, Focused Driven Compliance, LLC, and 'OS' represents Operating System. Just like your computer's operating system runs everything seamlessly behind the scenes, FocusOS orchestrates your compliance tasks, documentation, training, and audit readiness into one unified workflow. It's designed to be your compliance autopilot — keeping you audit-ready year-round, not just audit week."
+  },
+  {
+    question: "How much time does it take to use FocusOS?",
     answer: "Most providers spend 15-30 minutes per week maintaining compliance documentation. The system is designed to fit into your existing workflow, not replace it. Initial setup takes about an hour, and after that, small daily updates keep you audit-ready year-round."
   },
   {
@@ -77,8 +81,8 @@ export default function FAQPage() {
   return (
     <>
       <Helmet>
-        <title>FAQ | DODD Compliance Compass</title>
-        <meta name="description" content="Frequently asked questions about the DODD Compliance Compass - answers about setup, training, audits, security, and more." />
+        <title>FAQ | FocusOS™ - The Compliance Operating System</title>
+        <meta name="description" content="Frequently asked questions about FocusOS™ - answers about the app name, setup, training, audits, security, and more for Ohio HCBS providers." />
       </Helmet>
       
       <div className="container max-w-4xl py-8 space-y-8">
@@ -88,7 +92,7 @@ export default function FAQPage() {
             <h1 className="text-3xl font-bold">Frequently Asked Questions</h1>
           </div>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Find answers to common questions about the DODD Compliance Compass. 
+            Find answers to common questions about FocusOS™ — The Compliance Operating System. 
             Can't find what you're looking for? Contact us for personalized support.
           </p>
         </div>

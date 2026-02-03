@@ -126,11 +126,39 @@ import appTrainingGuideVideo from "/videos/app-training-guide.mp4";
 // Full guide data matching sidebar navigation
 const guideCategories: GuideCategory[] = [
   {
+    id: "about-focusos",
+    label: "About FocusOS",
+    icon: <Sparkles className="h-5 w-5" />,
+    description: "Learn about FocusOS™ — the Compliance Operating System built by Focused Driven Compliance, LLC for Ohio HCBS providers.",
+    ttsScript: "Welcome to FocusOS, the Compliance Operating System. FocusOS stands for Focused Driven Compliance Operating System. Just like your computer's operating system manages everything behind the scenes, FocusOS orchestrates your compliance tasks, documentation, training, and audit readiness into one seamless workflow. Built specifically for Ohio HCBS providers, FocusOS transforms scattered compliance activities into a unified system you can trust.",
+    items: [
+      {
+        id: "what-is-focusos",
+        title: "What is FocusOS?",
+        href: "/user-guide",
+        description: "FocusOS™ stands for Focused Driven Compliance Operating System — your all-in-one platform for managing Ohio HCBS provider compliance.",
+        ttsScript: "FocusOS is your Compliance Operating System. The name combines 'Focus' from Focused Driven Compliance with 'OS' for Operating System. Just as a computer's operating system runs everything seamlessly behind the scenes, FocusOS orchestrates all your compliance activities into one unified workflow. From audit prep to staff training to documentation management, FocusOS keeps everything running smoothly so you can focus on what matters most: serving your clients.",
+        steps: [
+          "FocusOS = Focused Driven Compliance + Operating System",
+          "Built specifically for Ohio HCBS providers",
+          "Transforms compliance from scattered tasks to unified workflow",
+          "Includes proprietary frameworks: I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™",
+          "Designed to keep you audit-ready year-round, not just audit week"
+        ],
+        tips: [
+          "Think of FocusOS as your compliance autopilot",
+          "Use the SCALE methodology for structured assessments",
+          "Leverage the I WILL™ framework to turn barriers into action plans"
+        ]
+      }
+    ]
+  },
+  {
     id: "home",
     label: "Home",
     icon: <Home className="h-5 w-5" />,
-    description: "Your starting point for the FDC Compliance Hub. Access the main landing page with quick links to all features.",
-    ttsScript: "Welcome to the Home section. This is your starting point for navigating the FDC Compliance Hub. From here, you can access all the main features and get an overview of what the platform offers.",
+    description: "Your starting point for the FocusOS Compliance Hub. Access the main landing page with quick links to all features.",
+    ttsScript: "Welcome to the Home section. This is your starting point for navigating the FocusOS Compliance Hub. From here, you can access all the main features and get an overview of what the platform offers.",
     items: [
       {
         id: "dashboard",

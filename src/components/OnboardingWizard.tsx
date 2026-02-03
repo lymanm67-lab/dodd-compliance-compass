@@ -87,8 +87,11 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
               <Shield className="w-8 h-8 text-primary" />
             </div>
           </div>
-          <CardTitle className="text-2xl font-display">Welcome to FocusOS</CardTitle>
-          <CardDescription>Let's set up your compliance operating system</CardDescription>
+          <CardTitle className="text-2xl font-display">Welcome to FocusOS™</CardTitle>
+          <CardDescription className="space-y-1">
+            <span className="block">The Compliance Operating System for Ohio HCBS Providers</span>
+            <span className="block text-xs text-muted-foreground/80">by Focused Driven Compliance, LLC</span>
+          </CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-6">
