@@ -492,13 +492,17 @@ export function AgencyFundingScenarios() {
     >
       <div className="px-4 md:px-8">
         <Tabs defaultValue="icf">
-          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
+          <TabsList className="flex flex-wrap h-auto gap-1.5 w-full justify-start">
             {FUNDING_SCENARIOS.map((scenario) => {
               const IconComponent = scenario.icon;
               return (
-                <TabsTrigger key={scenario.id} value={scenario.id} className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] flex flex-col gap-1">
-                  <IconComponent className="h-3 w-3 sm:h-4 sm:w-4" />
-                  <span className="hidden sm:inline">{scenario.type}</span>
+                <TabsTrigger 
+                  key={scenario.id} 
+                  value={scenario.id} 
+                  className="text-[9px] sm:text-[10px] md:text-xs px-2 py-1.5 flex items-center gap-1 whitespace-nowrap"
+                >
+                  <IconComponent className="h-3 w-3 shrink-0" />
+                  <span className="truncate max-w-[60px] sm:max-w-none">{scenario.type}</span>
                 </TabsTrigger>
               );
             })}
