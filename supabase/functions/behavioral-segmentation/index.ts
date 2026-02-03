@@ -137,11 +137,11 @@ const getSegmentEmailContent = (
             </a>
           </p>
           <p style="color: #666;">No strings attached. Just actionable insights.</p>
-          <p>Best,<br>The Compliance Compass Team</p>
+          <p>Best,<br>The FocusOS Team</p>
           ${footerHtml}
         </div>
       `,
-      text: `Hey ${firstName},\n\nI noticed you opened my last email but didn't get a chance to check out the Compliance Snapshot.\n\nHere's what makes it worth 5 minutes:\n- Instant score across 5 compliance domains\n- Zero signup required\n- Personalized tips you can implement today\n\nGet your score: ${snapshotLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `Hey ${firstName},\n\nI noticed you opened my last email but didn't get a chance to check out the Compliance Snapshot.\n\nHere's what makes it worth 5 minutes:\n- Instant score across 5 compliance domains\n- Zero signup required\n- Personalized tips you can implement today\n\nGet your score: ${snapshotLink}\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     clicked_not_converted: {
       html: `
@@ -162,18 +162,17 @@ const getSegmentEmailContent = (
             </a>
           </p>
           <p style="color: #666;">Or just reply to this email — I'd love to hear what's on your mind.</p>
-          <p>Best,<br>The Compliance Compass Team</p>
+          <p>Best,<br>The FocusOS Team</p>
           ${footerHtml}
         </div>
       `,
-      text: `Hey ${firstName},\n\nI saw you checked out our compliance tools — that's awesome!\n\nI'm curious: what's holding you back from signing up?\n\nIf it's any of these, I want you to know:\n- "Is it really free?" — Yes! No credit card required\n- "Will it take too long?" — 5 minutes to set up\n- "Is it DODD-specific?" — Built by Ohio experts\n\nStart free: ${authLink}\n\nOr just reply to this email — I'd love to hear what's on your mind.\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `Hey ${firstName},\n\nI saw you checked out our compliance tools — that's awesome!\n\nI'm curious: what's holding you back from signing up?\n\nIf it's any of these, I want you to know:\n- "Is it really free?" — Yes! No credit card required\n- "Will it take too long?" — 5 minutes to set up\n- "Is it DODD-specific?" — Built by Ohio experts\n\nStart free: ${authLink}\n\nOr just reply to this email — I'd love to hear what's on your mind.\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     engaged_not_active: {
       html: `
         <div style="font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto;">
           <h1 style="color: #1a1a2e;">We miss you, ${firstName}!</h1>
-          <p>It's been a while since you logged into Compliance Compass.</p>
-          <p><strong>Here's what's new since you left:</strong></p>
+          <p>It's been a while since you logged into FocusOS.</p>
           <ul style="line-height: 1.8;">
             <li>🆕 Updated DODD regulation tracker with real-time alerts</li>
             <li>📋 New template library for common compliance docs</li>
@@ -185,11 +184,11 @@ const getSegmentEmailContent = (
               See What's New →
             </a>
           </p>
-          <p>Best,<br>The Compliance Compass Team</p>
+          <p>Best,<br>The FocusOS Team</p>
           ${footerHtml}
         </div>
       `,
-      text: `We miss you, ${firstName}!\n\nIt's been a while since you logged in. Here's what's new:\n\n- Updated DODD regulation tracker\n- New template library\n- Enhanced dashboard with trends\n\nSee what's new: ${authLink}\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `We miss you, ${firstName}!\n\nIt's been a while since you logged in. Here's what's new:\n\n- Updated DODD regulation tracker\n- New template library\n- Enhanced dashboard with trends\n\nSee what's new: ${authLink}\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
     cold_lead: {
       html: `
@@ -210,11 +209,11 @@ const getSegmentEmailContent = (
             </a>
           </p>
           <p style="color: #666;">If I don't hear from you, I'll stop emailing. Thanks for your time either way!</p>
-          <p>Best,<br>The Compliance Compass Team</p>
+          <p>Best,<br>The FocusOS Team</p>
           ${footerHtml}
         </div>
       `,
-      text: `Should I close your file, ${firstName}?\n\nI've sent a few emails but haven't heard back. No worries if it's not the right time.\n\nIf you still want to get a free compliance score and access DODD resources, click here: ${snapshotLink}\n\nIf I don't hear from you, I'll stop emailing.\n\nBest,\nThe Compliance Compass Team\n\nManage preferences: ${unsubscribeLink}`,
+      text: `Should I close your file, ${firstName}?\n\nI've sent a few emails but haven't heard back. No worries if it's not the right time.\n\nIf you still want to get a free compliance score and access DODD resources, click here: ${snapshotLink}\n\nIf I don't hear from you, I'll stop emailing.\n\nBest,\nThe FocusOS Team\n\nManage preferences: ${unsubscribeLink}`,
     },
   };
 
@@ -229,7 +228,7 @@ async function sendEmail(to: string, subject: string, html: string, text: string
       Authorization: `Bearer ${RESEND_API_KEY}`,
     },
     body: JSON.stringify({
-      from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+      from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
       to: [to],
       subject,
       html,

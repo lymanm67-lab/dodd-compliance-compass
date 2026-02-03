@@ -150,7 +150,7 @@ serve(async (req) => {
 
       try {
         await resend.emails.send({
-          from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+          from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
           to: [userData.email],
           subject: `Weekly Training Alert: ${userData.expirations.length} item(s) need attention`,
           html: emailHtml,

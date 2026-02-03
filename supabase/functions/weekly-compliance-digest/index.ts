@@ -313,10 +313,9 @@ serve(async (req) => {
                 </div>
               </div>
 
-              <!-- Footer -->
               <div style="background: #f9fafb; padding: 16px 24px; text-align: center; border-top: 1px solid #e5e7eb;">
                 <p style="margin: 0; font-size: 12px; color: #9ca3af;">
-                  Focused Driven Compliance | DODD Compliance Compass<br>
+                  Focused Driven Compliance | FocusOS™<br>
                   <a href="https://dodd-compliance-compass.lovable.app/settings" style="color: #6b7280;">Manage notification preferences</a>
                 </p>
               </div>
@@ -336,7 +335,7 @@ serve(async (req) => {
               "Authorization": `Bearer ${resendApiKey}`,
             },
             body: JSON.stringify({
-              from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+              from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
               to: [userEmail],
               subject: `📊 Weekly Compliance Digest: ${certs.length} Expiring Certs, ${complianceEvents?.length || 0} Deadlines`,
               html: emailHtml,

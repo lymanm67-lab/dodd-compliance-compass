@@ -34,7 +34,7 @@ const handler = async (req: Request): Promise<Response> => {
       {
         user_id: userId,
         type: "onboarding",
-        title: "Welcome to Compliance Compass!",
+        title: "Welcome to FocusOS!",
         message: `Welcome ${firstName}! Your compliance journey begins.`,
         scheduled_for: now.toISOString(),
         metadata: { email_type: "welcome", email, firstName, agencyName, day: 1 },

@@ -41,7 +41,7 @@ function getEmailWrapper(content: string): string {
       ${content}
     </div>
     <div style="${emailStyles.footer}">
-      <p>© ${new Date().getFullYear()} Compliance Compass App. All rights reserved.</p>
+      <p>© ${new Date().getFullYear()} FocusOS™. All rights reserved.</p>
       <p><a href="${baseUrl}" style="color: #1a365d; text-decoration: none;">Visit App</a></p>
     </div>
   </div>
@@ -142,7 +142,7 @@ const handler = async (req: Request): Promise<Response> => {
           subject: `${firstName}, how's your compliance journey going?`,
           html: getEmailWrapper(`
             <h1 style="${emailStyles.title}">How's It Going, ${firstName}?</h1>
-            <p style="${emailStyles.subtitle}">Quick check-in from Compliance Compass</p>
+            <p style="${emailStyles.subtitle}">Quick check-in from FocusOS</p>
             
             <div style="${emailStyles.content}">
               <p>It's been a few days since you joined — we wanted to check in!</p>
@@ -175,7 +175,7 @@ const handler = async (req: Request): Promise<Response> => {
 
       try {
         await resend.emails.send({
-          from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+          from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
           to: [email],
           subject: emailContent.subject,
           html: emailContent.html,

@@ -110,7 +110,7 @@ function generateEmailContent(events: BillingEvent[], digestType: string): strin
         <div style="background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); padding: 30px; text-align: center;">
           <h1 style="color: white; margin: 0 0 8px 0; font-size: 24px;">${digestTitle}</h1>
           <p style="color: #94a3b8; margin: 0; font-size: 14px;">
-            Compliance Compass App™ | ${new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+            FocusOS™ | ${new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
           </p>
         </div>
         
@@ -137,7 +137,7 @@ function generateEmailContent(events: BillingEvent[], digestType: string): strin
         <!-- Footer -->
         <div style="padding: 20px; background: #1e3a5f; text-align: center;">
           <p style="color: #94a3b8; margin: 0 0 8px 0; font-size: 12px;">
-            Focused Driven Compliance Advisors, LLC | Compliance Compass App™
+            Focused Driven Compliance Advisors, LLC | FocusOS™
           </p>
           <p style="color: #64748b; margin: 0; font-size: 10px;">
             You're receiving this email because you enabled billing calendar alerts.
@@ -179,7 +179,7 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+        from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
         to: [email],
         subject,
         html: generateEmailContent(events, digestType),

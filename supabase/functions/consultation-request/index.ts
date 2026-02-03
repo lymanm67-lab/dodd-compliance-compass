@@ -184,7 +184,7 @@ serve(async (req) => {
         <div style="max-width: 600px; margin: 0 auto;">
           <div style="background: #1a365d; color: white; padding: 20px; text-align: center;">
             <h1 style="margin: 0; font-size: 24px;">New Consultation Request</h1>
-            <p style="margin: 8px 0 0 0; color: #d69e2e;">Compliance Compass App</p>
+            <p style="margin: 8px 0 0 0; color: #d69e2e;">FocusOS™</p>
           </div>
           
           <div style="padding: 20px; background: #f9fafb;">
@@ -284,7 +284,7 @@ serve(async (req) => {
       <body style="padding: 20px;">
         <div style="max-width: 600px; margin: 0 auto;">
           <div style="background: #1a365d; color: white; padding: 20px; text-align: center;">
-            <h1 style="margin: 0; font-size: 24px;">Compliance Compass App</h1>
+            <h1 style="margin: 0; font-size: 24px;">FocusOS™</h1>
             <p style="margin: 8px 0 0 0; color: #d69e2e;">Consultation Request Received</p>
           </div>
           
@@ -311,7 +311,7 @@ serve(async (req) => {
           </div>
           
           <div style="background: #f3f4f6; padding: 16px; text-align: center; font-size: 12px; color: #666;">
-            <p style="margin: 0;">© ${new Date().getFullYear()} Compliance Compass App</p>
+            <p style="margin: 0;">© ${new Date().getFullYear()} FocusOS™</p>
           </div>
         </div>
       </body>
@@ -321,13 +321,13 @@ serve(async (req) => {
     // Send both emails
     await Promise.all([
       resend.emails.send({
-        from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+        from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
         to: ["info@focuseddriven.com"],
         subject: `🆕 Consultation Request: ${safeName} - ${safePrimaryNeed || 'General Inquiry'}`,
         html: adminEmailHtml,
       }),
       resend.emails.send({
-        from: "Compliance Compass <notifications@focuseddrivencompliance.com>",
+        from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
         to: [email],
         subject: "We received your consultation request",
         html: userEmailHtml,
