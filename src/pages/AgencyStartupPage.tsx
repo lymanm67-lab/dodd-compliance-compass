@@ -45,7 +45,10 @@ import {
   Volume2,
   VolumeX,
   Info,
-  PiggyBank
+  PiggyBank,
+  Pause,
+  Play,
+  Square
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess } from "@/components/FeatureGate";
@@ -431,6 +434,8 @@ export default function AgencyStartupPage() {
   const [activeModule, setActiveModule] = useState<string>("foundation");
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [isSpeakingInstructions, setIsSpeakingInstructions] = useState(false);
+  const [isSpeakingOverview, setIsSpeakingOverview] = useState(false);
+  const [isOverviewPaused, setIsOverviewPaused] = useState(false);
   const { isDemoMode, demoDataCleared, refreshDemoData } = useDemo();
   const { settings } = useDemoSettings();
   const { selectedProvider, getProviderInfo } = useProviderSelection();
@@ -772,18 +777,76 @@ export default function AgencyStartupPage() {
                     These modules are tailored with {selectedProviderInfo.shortLabel}-specific guidance. 
                     Look for the highlighted tips in each module for requirements unique to your provider type.
                   </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      const text = `${selectedProviderInfo.label} startup guidance. ${providerGuidance.certificationNote} ${providerGuidance.medicaidNote} ${providerGuidance.operationsNote} ${providerGuidance.staffingNote}`;
-                      speakText(text);
-                    }}
-                    className="gap-1 bg-background/80 text-foreground hover:bg-background"
-                  >
-                    <Volume2 className="h-4 w-4" />
-                    Listen to {selectedProviderInfo.shortLabel} Overview
-                  </Button>
+                  <div className="flex gap-2 flex-wrap">
+                    {!isSpeakingOverview ? (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          const text = `${selectedProviderInfo.label} startup guidance. ${providerGuidance.certificationNote} ${providerGuidance.medicaidNote} ${providerGuidance.operationsNote} ${providerGuidance.staffingNote}`;
+                          speakText(text);
+                          setIsSpeakingOverview(true);
+                          setIsOverviewPaused(false);
+                          // Set up end handler
+                          if (window.speechSynthesis) {
+                            const checkEnd = setInterval(() => {
+                              if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+                                setIsSpeakingOverview(false);
+                                setIsOverviewPaused(false);
+                                clearInterval(checkEnd);
+                              }
+                            }, 100);
+                          }
+                        }}
+                        className="gap-1 bg-background/80 text-foreground hover:bg-background"
+                      >
+                        <Play className="h-4 w-4" />
+                        Listen to {selectedProviderInfo.shortLabel} Overview
+                      </Button>
+                    ) : (
+                      <>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            if (isOverviewPaused) {
+                              window.speechSynthesis?.resume();
+                              setIsOverviewPaused(false);
+                            } else {
+                              window.speechSynthesis?.pause();
+                              setIsOverviewPaused(true);
+                            }
+                          }}
+                          className="gap-1 bg-background/80 text-foreground hover:bg-background"
+                        >
+                          {isOverviewPaused ? (
+                            <>
+                              <Play className="h-4 w-4" />
+                              Resume
+                            </>
+                          ) : (
+                            <>
+                              <Pause className="h-4 w-4" />
+                              Pause
+                            </>
+                          )}
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            stopSpeaking();
+                            setIsSpeakingOverview(false);
+                            setIsOverviewPaused(false);
+                          }}
+                          className="gap-1 bg-background/80 text-foreground hover:bg-background"
+                        >
+                          <Square className="h-4 w-4" />
+                          Stop
+                        </Button>
+                      </>
+                    )}
+                  </div>
                 </AlertDescription>
               </Alert>
             )}
