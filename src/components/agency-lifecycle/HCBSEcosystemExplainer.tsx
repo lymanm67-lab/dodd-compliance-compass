@@ -80,8 +80,8 @@ export function HCBSEcosystemExplainer() {
               </div>
             </div>
 
-            {/* Service Categories */}
-            <div className="space-y-3">
+            {/* Service Categories - Matching ProviderSelector pill layout */}
+            <div className="space-y-4">
               {PROVIDER_ECOSYSTEM.map((category) => (
                 <div key={category.category} className="space-y-2">
                   <div className="flex items-center gap-2">
@@ -90,22 +90,19 @@ export function HCBSEcosystemExplainer() {
                       style={{ backgroundColor: category.color }}
                     />
                     <h4 className="font-medium text-sm">{category.category}</h4>
-                    <span className="text-xs text-muted-foreground">— {category.description}</span>
+                    <span className="text-xs text-muted-foreground hidden sm:inline">— {category.description}</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pl-5">
+                  <div className="inline-flex flex-wrap gap-1.5 items-center justify-start rounded-md bg-muted p-1 ml-5">
                     {category.providers.map((provider) => (
                       <div 
                         key={provider.id}
-                        className="flex items-center gap-2 p-2 rounded-lg border bg-card text-xs"
+                        className="text-[9px] sm:text-[10px] md:text-xs px-2 py-1.5 flex items-center gap-1 whitespace-nowrap rounded-sm bg-background shadow-sm"
                       >
                         <provider.icon 
-                          className="h-4 w-4 shrink-0" 
+                          className="h-3 w-3 shrink-0" 
                           style={{ color: category.color }} 
                         />
-                        <div className="min-w-0">
-                          <span className="font-medium block truncate">{provider.name}</span>
-                          <span className="text-muted-foreground text-[10px] block truncate">{provider.short}</span>
-                        </div>
+                        <span className="truncate max-w-[80px] sm:max-w-none">{provider.name}</span>
                       </div>
                     ))}
                   </div>
