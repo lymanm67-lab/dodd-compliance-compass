@@ -512,6 +512,61 @@ const providerTypes = [
       "Partner with residential providers who need day programming",
       "Offer extended hours (6am-6pm) for working family caregivers"
     ]
+  },
+  {
+    id: "money-manager",
+    name: "Money Manager Services",
+    icon: Wallet,
+    shortDescription: "Financial management services including Representative Payee and budget support for individuals",
+    color: "hsl(160,60%,40%)",
+    bgColor: "bg-[hsl(160,60%,40%)]/10",
+    borderColor: "border-[hsl(160,60%,40%)]/40",
+    headerBg: "bg-[hsl(160,60%,40%)]",
+    overview: "Money Manager Services help individuals with developmental disabilities and other vulnerable populations manage their finances. Services include Representative Payee (managing Social Security benefits on someone's behalf), ABLE Account management, budgeting assistance, bill pay services, and financial literacy education. These services ensure individuals' financial security while promoting independence.",
+    requirements: [
+      "SSA Representative Payee designation (for Rep Payee services)",
+      "Surety bond ($50,000+ typically required by SSA)",
+      "Fidelity insurance/crime coverage",
+      "Accounting/bookkeeping systems for each beneficiary",
+      "Annual SSA accounting report compliance",
+      "Background checks for all staff handling funds",
+      "Professional liability insurance"
+    ],
+    services: [
+      "Representative Payee Services",
+      "ABLE Account Management (STABLE)",
+      "Budgeting and Financial Planning",
+      "Bill Pay Services",
+      "Financial Literacy Training",
+      "Benefits Coordination",
+      "Emergency Funds Management",
+      "Tax Preparation Assistance"
+    ],
+    pros: [
+      "Steady monthly income from management fees",
+      "Low overhead—can operate from home office",
+      "Critical service with high demand",
+      "Builds long-term relationships with individuals/families",
+      "Can combine with other DD services"
+    ],
+    cons: [
+      "SSA limits on fee collection ($47-$96/month typical)",
+      "Strict fiduciary responsibility and liability",
+      "Annual accounting requirements to SSA",
+      "Beneficiary complaints go to SSA",
+      "Surety bond requirements can be challenging"
+    ],
+    averageRevenue: "$47-$96/beneficiary/month (SSA fees); varies for non-SSA services",
+    startupCost: "$10,000 - $30,000",
+    waivers: ["SSA Representative Payee Program", "County Board Contracts", "Private Pay"],
+    clientTips: [
+      "Build relationships with SSAs—they often need Rep Payee referrals",
+      "Partner with residential providers who need financial management for residents",
+      "Contact County Boards about contracts for money management services",
+      "Specialize in ABLE Account management—growing need with STABLE program",
+      "Offer financial literacy workshops to build referral pipeline",
+      "Connect with guardians and families seeking trustworthy financial support"
+    ]
   }
 ];
 
