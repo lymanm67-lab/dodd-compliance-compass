@@ -133,6 +133,7 @@ export const navCategories: NavCategory[] = [
       { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400" },
       { href: "/industry-analytics", label: "Industry Analytics", icon: Stethoscope, iconColor: "text-indigo-400" },
       { href: "/industry-analytics#dsp-survey", label: "DSP Survey", icon: Users, iconColor: "text-green-400" },
+      { href: "/card-swap", label: "NetLink", icon: Users, iconColor: "text-pink-400", tier: "growth" },
       { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth" },
       { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency" },
       { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "agency" },

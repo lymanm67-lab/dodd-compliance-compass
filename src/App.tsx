@@ -119,6 +119,7 @@ import LeadershipPage from "./pages/LeadershipPage";
 import NotificationsPage from "./pages/NotificationsPage";
 import FAQPage from "./pages/FAQPage";
 import CardSwapPage from "./pages/CardSwapPage";
+import NetLinkLandingPage from "./pages/NetLinkLandingPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -363,6 +364,7 @@ function AnimatedRoutes() {
             <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/card-swap" element={<CardSwapPage />} />
+            <Route path="/netlink" element={<NetLinkLandingPage />} />
             <Route path="/provider-types" element={<ProviderTypesPage />} />
             <Route path="/ad-lander" element={<AdLandingPage />} />
             <Route path="/webinar" element={<WebinarPage />} />

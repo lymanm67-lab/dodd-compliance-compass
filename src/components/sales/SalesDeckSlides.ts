@@ -817,6 +817,58 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
+  // SECTION 8a: NetLink Professional Networking (3 min) - Slides 31a-31b
+  {
+    id: "netlink-intro",
+    section: "Professional Networking",
+    sectionTime: "3 min",
+    title: "NetLink: Conference Networking",
+    subtitle: "Exchange Business Cards Instantly",
+    bulletPoints: [
+      "Digital business card with QR code sharing",
+      "Scan contacts in 2 seconds at conferences",
+      "Reciprocal exchange — they get prompted to share back",
+      "Build your professional network of Ohio providers",
+    ],
+    keyStats: [
+      { value: "2 sec", label: "Per Contact" },
+      { value: "10x", label: "More Connections" },
+    ],
+    demoRoute: "/card-swap",
+    imageUrl: teamCollab,
+    imagePosition: "right",
+    bgGradient: "linear-gradient(135deg, #db2777 0%, #ec4899 50%, #f472b6 100%)",
+    presenterNotes: [
+      "PERFECT for OACB conferences and training events",
+      "Ask: 'How many business cards did you collect at your last conference?'",
+      "Key point: 'Paper cards get lost. Digital contacts sync instantly.'",
+      "Show the QR code feature live if time permits",
+    ],
+  },
+  {
+    id: "netlink-network",
+    section: "Professional Networking",
+    sectionTime: "3 min",
+    title: "Member Network",
+    subtitle: "Connect With Fellow Providers",
+    bulletPoints: [
+      "Find other Compass users in your region",
+      "Send connection requests directly in the app",
+      "Build a support network of peers facing similar challenges",
+      "Share best practices with fellow Ohio DD providers",
+    ],
+    ctaText: "Stop running your agency alone",
+    imageUrl: teamSuccess,
+    imagePosition: "left",
+    bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
+    presenterNotes: [
+      "Addresses the ISOLATION pain point from earlier",
+      "Key point: 'You're not alone — connect with your peers'",
+      "Mention: 'Available on Growth plan and above'",
+      "Transition: 'Now let's look at tools for NEW providers...'",
+    ],
+  },
+
   // SECTION 8: For New Providers (5 min) - Slides 31-33
   {
     id: "startup-section-intro",

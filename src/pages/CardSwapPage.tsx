@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   BusinessCardForm, 
@@ -9,34 +9,106 @@ import {
   MemberNetwork 
 } from "@/components/card-swap";
 import { useAuth } from "@/hooks/useAuth";
-import { QrCode, ScanLine, Users, Network, CreditCard } from "lucide-react";
+import { useTierAccess, FeatureGate } from "@/components/FeatureGate";
+import { QrCode, ScanLine, Users, Network, CreditCard, Volume2, Lock, Sparkles } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { speakText, stopSpeaking } from "@/lib/speechUtils";
+
+const TTS_INTRO = `NetLink is your professional networking powerhouse for the Ohio DD provider community. 
+At conferences, training events, and networking meetings, you'll exchange contact information instantly via QR codes 
+instead of fumbling with paper business cards. Here's why NetLink matters: 
+
+First, Conference Efficiency. Scan a QR code in 2 seconds versus typing contact info manually. You'll collect 10 times more connections at your next OACB conference.
+
+Second, Reciprocal Networking. When you scan someone, they're prompted to share their card back automatically. It's professional courtesy built into the workflow.
+
+Third, Member Directory. Connect with other Compliance Compass users in your region. Find peers facing the same challenges, share solutions, and build your support network.
+
+To use NetLink: Start by creating your digital business card with your title, agency, and contact info. At events, show your QR code for others to scan, or scan theirs. Your contacts sync automatically to your account. Build your professional network one connection at a time.`;
 
 export default function CardSwapPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useAuth();
+  const hasGrowthAccess = useTierAccess("growth");
   const activeTab = searchParams.get("tab") || "scan";
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const handleTabChange = (value: string) => {
     setSearchParams({ tab: value });
   };
 
+  const handleTTSToggle = () => {
+    if (isSpeaking) {
+      stopSpeaking();
+      setIsSpeaking(false);
+    } else {
+      speakText(TTS_INTRO);
+      setIsSpeaking(true);
+    }
+  };
+
+  // Tier-gated upgrade prompt component
+  const UpgradePrompt = ({ feature }: { feature: string }) => (
+    <Card className="border-dashed border-2 border-primary/25 bg-gradient-to-br from-primary/5 to-primary/10">
+      <CardHeader className="text-center">
+        <div className="mx-auto mb-4 p-4 rounded-full bg-primary/10">
+          <Lock className="h-8 w-8 text-primary" />
+        </div>
+        <CardTitle className="text-xl">Unlock {feature} with Growth Plan</CardTitle>
+        <CardDescription className="text-base">
+          Upgrade to Growth ($69/month) to create digital cards, save contacts, and build your professional network.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="text-center space-y-4">
+        <div className="flex flex-wrap justify-center gap-2 text-sm text-muted-foreground">
+          <span className="px-3 py-1 bg-muted rounded-full">✓ Digital Business Card</span>
+          <span className="px-3 py-1 bg-muted rounded-full">✓ Unlimited Contacts</span>
+          <span className="px-3 py-1 bg-muted rounded-full">✓ Member Network</span>
+        </div>
+        <Link to="/pricing">
+          <Button size="lg" className="gap-2">
+            <Sparkles className="h-4 w-4" />
+            View Plans
+          </Button>
+        </Link>
+      </CardContent>
+    </Card>
+  );
+
   return (
     <>
       <SEOHead
-        title="Card Swap - Digital Business Card Exchange"
-        description="Create and share your digital business card via QR code. Scan contacts and build your professional network."
+        title="NetLink - Professional Networking for DD Providers"
+        description="Create and share your digital business card via QR code. Connect with Ohio DD providers and build your professional network instantly."
       />
       
       <div className="container mx-auto py-6 px-4 max-w-4xl">
         <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
-            <CreditCard className="h-7 w-7 text-primary" />
-            Card Swap
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Exchange contact information instantly with QR codes
-          </p>
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
+                <Network className="h-7 w-7 text-pink-500" />
+                NetLink
+                <span className="text-sm font-normal text-muted-foreground ml-2 hidden sm:inline">
+                  Professional Networking
+                </span>
+              </h1>
+              <p className="text-muted-foreground mt-1">
+                Exchange contact information instantly with QR codes at conferences and events
+              </p>
+            </div>
+            <Button
+              variant={isSpeaking ? "default" : "outline"}
+              size="sm"
+              onClick={handleTTSToggle}
+              className="gap-2 shrink-0"
+            >
+              <Volume2 className={`h-4 w-4 ${isSpeaking ? "animate-pulse" : ""}`} />
+              <span className="hidden sm:inline">{isSpeaking ? "Stop" : "Listen"}</span>
+            </Button>
+          </div>
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange}>
@@ -48,81 +120,85 @@ export default function CardSwapPage() {
             <TabsTrigger value="card" className="gap-2">
               <QrCode className="h-4 w-4" />
               <span className="hidden sm:inline">My Card</span>
+              {!hasGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
             </TabsTrigger>
             <TabsTrigger value="contacts" className="gap-2">
               <Users className="h-4 w-4" />
               <span className="hidden sm:inline">Contacts</span>
+              {!hasGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
             </TabsTrigger>
             <TabsTrigger value="network" className="gap-2">
               <Network className="h-4 w-4" />
               <span className="hidden sm:inline">Network</span>
+              {!hasGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
             </TabsTrigger>
           </TabsList>
 
+          {/* Scanning is FREE for all users */}
           <TabsContent value="scan" className="space-y-6">
             <QRScanner />
           </TabsContent>
 
+          {/* Card Creation requires Growth tier */}
           <TabsContent value="card" className="space-y-6">
-            {user ? (
-              <div className="grid gap-6 lg:grid-cols-2">
-                <BusinessCardForm />
-                <BusinessCardQR />
-              </div>
-            ) : (
+            {!user ? (
               <div className="text-center py-12">
                 <QrCode className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
                 <h2 className="text-xl font-semibold mb-2">Sign in to create your card</h2>
                 <p className="text-muted-foreground mb-4">
                   Create a digital business card to share via QR code
                 </p>
-                <a 
-                  href="/auth" 
-                  className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-primary-foreground hover:bg-primary/90"
-                >
-                  Sign In
-                </a>
+                <Link to="/">
+                  <Button size="lg">Sign In</Button>
+                </Link>
               </div>
+            ) : hasGrowthAccess ? (
+              <div className="grid gap-6 lg:grid-cols-2">
+                <BusinessCardForm />
+                <BusinessCardQR />
+              </div>
+            ) : (
+              <UpgradePrompt feature="Digital Business Card" />
             )}
           </TabsContent>
 
+          {/* Contacts requires Growth tier */}
           <TabsContent value="contacts" className="space-y-6">
-            {user ? (
-              <ScannedContactsList />
-            ) : (
+            {!user ? (
               <div className="text-center py-12">
                 <Users className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
                 <h2 className="text-xl font-semibold mb-2">Sign in to view contacts</h2>
                 <p className="text-muted-foreground mb-4">
                   Save and manage your scanned contacts
                 </p>
-                <a 
-                  href="/auth" 
-                  className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-primary-foreground hover:bg-primary/90"
-                >
-                  Sign In
-                </a>
+                <Link to="/">
+                  <Button size="lg">Sign In</Button>
+                </Link>
               </div>
+            ) : hasGrowthAccess ? (
+              <ScannedContactsList />
+            ) : (
+              <UpgradePrompt feature="Contact Management" />
             )}
           </TabsContent>
 
+          {/* Network requires Growth tier */}
           <TabsContent value="network" className="space-y-6">
-            {user ? (
-              <MemberNetwork />
-            ) : (
+            {!user ? (
               <div className="text-center py-12">
                 <Network className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
                 <h2 className="text-xl font-semibold mb-2">Sign in to access your network</h2>
                 <p className="text-muted-foreground mb-4">
-                  Connect with other app users and build your professional network
+                  Connect with other providers and build your professional network
                 </p>
-                <a 
-                  href="/auth" 
-                  className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-primary-foreground hover:bg-primary/90"
-                >
-                  Sign In
-                </a>
+                <Link to="/">
+                  <Button size="lg">Sign In</Button>
+                </Link>
               </div>
+            ) : hasGrowthAccess ? (
+              <MemberNetwork />
+            ) : (
+              <UpgradePrompt feature="Member Network" />
             )}
           </TabsContent>
         </Tabs>

@@ -68,6 +68,12 @@ const FEATURE_TIER_MAP: Record<string, SubscriptionTier> = {
   sustaining_networking: "agency",
   sustaining_assessment_history: "agency",
   
+  // NetLink (Card Swap) features - Growth+ tier
+  netlink_card_creation: "growth",
+  netlink_contacts: "growth",
+  netlink_network: "growth",
+  netlink_scanning: "free", // Basic scanning is free
+  
   // Enterprise features ($349)
   teams: "enterprise",
   command_dashboard: "enterprise",
