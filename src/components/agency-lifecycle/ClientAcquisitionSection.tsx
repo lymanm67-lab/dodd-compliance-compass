@@ -37,6 +37,7 @@ import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { toast } from "sonner";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { cn } from "@/lib/utils";
+import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
 
 const downloadAsPDF = (title: string, content: string) => {
   const htmlContent = `
@@ -1833,6 +1834,8 @@ const TTS_SCRIPTS = {
 };
 
 export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps) {
+  const { getProviderInfo, selectedProvider } = useProviderSelection();
+  const providerInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
   const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [selectedTab, setSelectedTab] = useState<Record<string, string>>({});
@@ -1896,6 +1899,11 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
             <div className="flex-1">
               <CardTitle className="flex items-center gap-1 sm:gap-2 text-base sm:text-lg md:text-xl flex-wrap">
                 <span className="whitespace-nowrap">{title}</span>
+                {providerInfo && (
+                  <Badge variant="outline" className={cn("text-[10px] sm:text-xs", providerInfo.color, providerInfo.bgColor)}>
+                    {providerInfo.shortLabel}
+                  </Badge>
+                )}
                 <Badge variant="secondary" className="text-[10px] sm:text-xs hidden sm:inline-flex">Essential</Badge>
               </CardTitle>
               {!isSectionCollapsed && (

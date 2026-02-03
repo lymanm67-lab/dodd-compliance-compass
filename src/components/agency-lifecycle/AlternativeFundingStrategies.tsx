@@ -26,6 +26,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { cn } from "@/lib/utils";
+import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
 
 const TTS_SCRIPT = `Alternative Funding Strategies can help you launch your agency without depleting personal savings.
 
@@ -244,6 +245,8 @@ const pitfalls = [
 ];
 
 export function AlternativeFundingStrategies() {
+  const { getProviderInfo, selectedProvider } = useProviderSelection();
+  const providerInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -269,7 +272,14 @@ export function AlternativeFundingStrategies() {
                   <Lightbulb className="w-5 h-5 text-amber-500" />
                 </div>
                 <div>
-                  <CardTitle className="text-base">Alternative Funding Strategies</CardTitle>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <CardTitle className="text-base">Alternative Funding Strategies</CardTitle>
+                    {providerInfo && (
+                      <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                        {providerInfo.shortLabel}
+                      </Badge>
+                    )}
+                  </div>
                   <CardDescription>Explore options beyond traditional savings</CardDescription>
                 </div>
               </div>
