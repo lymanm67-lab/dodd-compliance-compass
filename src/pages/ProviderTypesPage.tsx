@@ -852,7 +852,7 @@ export default function ProviderTypesPage() {
           </p>
           <div className="flex justify-center mt-4">
             <TextToSpeech 
-              text="Ohio DD Provider Types and Funding Guide. This comprehensive guide covers becoming a developmental disabilities provider in Ohio, including Group Homes, ICFs, Adult Foster Living, Independent Providers, Agency Providers, Youth Housing, and Home Health & Home Care. Learn about startup costs, requirements, funding sources, and MCO enrollment."
+              text="Ohio DD Provider Types and Funding Guide. This comprehensive guide covers becoming a developmental disabilities provider in Ohio, including Group Homes, ICFs, Shared Living, Independent Providers, Agency Providers, Youth Housing, Home Health & Home Care, Medical Transportation, Adult Day Services, and Money Manager services. Learn about startup costs, requirements, funding sources, and MCO enrollment."
               variant="button"
               label="Listen to Overview"
             />
@@ -1584,7 +1584,7 @@ export default function ProviderTypesPage() {
                         <Heart className="h-4 w-4 text-primary" />
                       </div>
                       <div>
-                        <h4 className="font-semibold">Choose AFL if:</h4>
+                        <h4 className="font-semibold">Choose Shared Living if:</h4>
                         <p className="text-sm text-muted-foreground">
                           You want to provide care in your own home, prefer a family-like setting, 
                           and don't need high revenue volume.

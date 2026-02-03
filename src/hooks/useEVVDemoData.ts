@@ -171,12 +171,19 @@ const DEMO_CAREGIVERS = [
 // Generate visits for the past week
 const generateDemoVisits = () => {
   const visits = [];
-  // DD Waiver Services
+  // DD Waiver Services (Shared Living, Group Home, Independent, Agency)
   const ddServiceTypes = [
     "Homemaker/Personal Care", 
-    "Adult Day Services", 
+    "Shared Living Daily Rate", 
     "Residential Habilitation", 
     "Supported Employment"
+  ];
+  // Adult Day Services
+  const adsServiceTypes = [
+    "Adult Day - Full Day",
+    "Adult Day - Half Day",
+    "Adult Day - Community Integration",
+    "Adult Day - Vocational Training"
   ];
   // Home Health Services
   const hhServiceTypes = [
@@ -186,25 +193,82 @@ const generateDemoVisits = () => {
     "T1021 - Home Health Aide",
     "97110 - Physical Therapy"
   ];
-  const allServiceTypes = [...ddServiceTypes, ...hhServiceTypes];
+  // Medical Transportation (NEMT)
+  const nemtServiceTypes = [
+    "NEMT - Medical Appointment",
+    "NEMT - Day Program Transport",
+    "NEMT - Wheelchair Transport",
+    "NEMT - Stretcher Transport"
+  ];
+  // Money Manager Services
+  const mmServiceTypes = [
+    "Money Manager - Monthly Review",
+    "Money Manager - Bill Pay",
+    "Money Manager - Budget Planning"
+  ];
+  
   const statuses = ["completed", "completed", "completed", "in_progress", "scheduled"];
   const verificationStatuses = ["verified", "verified", "verified", "pending", "pending"];
   
   const today = new Date();
   
-  // Generate 20 visits (mix of DD and Home Health)
-  for (let i = 0; i < 20; i++) {
-    const daysAgo = Math.floor(i / 4);
+  // Generate 30 visits (mix of all service types)
+  for (let i = 0; i < 30; i++) {
+    const daysAgo = Math.floor(i / 5);
     const visitDate = new Date(today);
     visitDate.setDate(visitDate.getDate() - daysAgo);
     
-    const startHour = 8 + (i % 4) * 2;
+    const startHour = 7 + (i % 5) * 2;
     const scheduledStart = new Date(visitDate);
     scheduledStart.setHours(startHour, 0, 0, 0);
     
-    // Home health visits are typically shorter (1-2 hours)
-    const isHomeHealth = i >= 12;
-    const visitDuration = isHomeHealth ? 1 + (i % 2) : 4;
+    // Determine service category
+    let serviceCategory: "dd" | "ads" | "hh" | "nemt" | "mm";
+    if (i < 8) serviceCategory = "dd";
+    else if (i < 14) serviceCategory = "ads";
+    else if (i < 20) serviceCategory = "hh";
+    else if (i < 26) serviceCategory = "nemt";
+    else serviceCategory = "mm";
+    
+    // Duration varies by service type
+    let visitDuration: number;
+    let serviceType: string;
+    let tasks: string[];
+    let visitNoteText: string;
+    
+    switch (serviceCategory) {
+      case "dd":
+        visitDuration = 4;
+        serviceType = ddServiceTypes[i % ddServiceTypes.length];
+        tasks = ["Personal hygiene assistance", "Meal preparation", "Community outing", "Documentation"];
+        visitNoteText = "DD service visit completed successfully. Individual was in good spirits and participated in all planned activities.";
+        break;
+      case "ads":
+        visitDuration = 6;
+        serviceType = adsServiceTypes[(i - 8) % adsServiceTypes.length];
+        tasks = ["Morning activities", "Socialization program", "Lunch assistance", "Afternoon programming", "Documentation"];
+        visitNoteText = "Adult Day Services completed. Participant engaged in all scheduled activities including socialization and skill-building exercises.";
+        break;
+      case "hh":
+        visitDuration = 1 + (i % 2);
+        serviceType = hhServiceTypes[(i - 14) % hhServiceTypes.length];
+        tasks = ["Vital signs check", "Wound care", "Medication management", "Patient education", "Documentation"];
+        visitNoteText = "Home health visit completed. Patient stable, vitals within normal limits. Plan of care followed.";
+        break;
+      case "nemt":
+        visitDuration = 1;
+        serviceType = nemtServiceTypes[(i - 20) % nemtServiceTypes.length];
+        tasks = ["Vehicle inspection", "Patient pickup", "Safe transport", "Drop-off confirmation", "Trip documentation"];
+        visitNoteText = "NEMT transport completed. Patient transported safely with no incidents. Mileage and time documented.";
+        break;
+      case "mm":
+        visitDuration = 2;
+        serviceType = mmServiceTypes[(i - 26) % mmServiceTypes.length];
+        tasks = ["Account review", "Bill payment processing", "Budget reconciliation", "Financial documentation"];
+        visitNoteText = "Money Manager session completed. All bills processed, budget reviewed with individual, and financial records updated.";
+        break;
+    }
+    
     const scheduledEnd = new Date(scheduledStart);
     scheduledEnd.setHours(startHour + visitDuration, 0, 0, 0);
     
@@ -217,18 +281,11 @@ const generateDemoVisits = () => {
     const actualClockIn = isCompleted ? new Date(scheduledStart.getTime() + clockInVariance * 60000) : null;
     const actualClockOut = isCompleted ? new Date(scheduledEnd.getTime() + clockOutVariance * 60000) : null;
     
-    // Select service type based on visit index
-    const serviceType = isHomeHealth 
-      ? hhServiceTypes[(i - 12) % hhServiceTypes.length]
-      : ddServiceTypes[i % ddServiceTypes.length];
-    
-    // Home health tasks vs DD tasks
-    const hhTasks = ["Vital signs check", "Wound care", "Medication management", "Patient education", "Documentation"];
-    const ddTasks = ["Personal hygiene assistance", "Meal preparation", "Community outing", "Documentation"];
-    const tasks = isHomeHealth ? hhTasks : ddTasks;
-    
-    // Assign appropriate caregiver (indices 0-2 DD, 3-6 Home Health)
-    const caregiverIndex = isHomeHealth ? 3 + ((i - 12) % 4) : i % 3;
+    // Assign appropriate caregiver based on service category
+    let caregiverIndex: number;
+    if (serviceCategory === "dd" || serviceCategory === "ads") caregiverIndex = i % 3;
+    else if (serviceCategory === "hh") caregiverIndex = 3 + ((i - 14) % 4);
+    else caregiverIndex = i % 3; // NEMT & MM use general staff
     
     visits.push({
       service_type: serviceType,
@@ -246,11 +303,7 @@ const generateDemoVisits = () => {
       verification_status: verificationStatuses[i % verificationStatuses.length],
       billing_status: isCompleted ? "ready" : "pending",
       tasks_completed: isCompleted ? tasks.slice(0, 3 + (i % 2)) : [],
-      visit_notes: isCompleted 
-        ? isHomeHealth 
-          ? `Home health visit completed. Patient stable, vitals within normal limits. Plan of care followed.`
-          : `Demo visit completed successfully. Individual was in good spirits and participated in all planned activities.`
-        : null,
+      visit_notes: isCompleted ? visitNoteText : null,
       client_index: i % DEMO_CLIENTS.length,
       caregiver_index: caregiverIndex,
     });
@@ -338,7 +391,7 @@ export function useEVVDemoData() {
       setIsDemoActive(true);
       toast({
         title: "Demo Data Loaded",
-        description: "Sample EVV data (5 clients, 7 staff incl. RN/LPN/PT, 20 visits with DD & Home Health services) has been added.",
+        description: "Sample EVV data (5 clients, 7 staff, 30 visits incl. DD, Adult Day, Home Health, NEMT & Money Manager services) has been added.",
       });
 
       window.location.reload();

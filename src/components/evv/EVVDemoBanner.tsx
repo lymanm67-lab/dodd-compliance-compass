@@ -44,11 +44,11 @@ export function EVVDemoBanner() {
                 </span>
                 <span className="flex items-center gap-1">
                   <UserCheck className="h-3 w-3" />
-                  5 Demo Caregivers
+                  7 Demo Caregivers
                 </span>
                 <span className="flex items-center gap-1">
                   <Calendar className="h-3 w-3" />
-                  15 Demo Visits
+                  30 Demo Visits
                 </span>
               </div>
             )}
