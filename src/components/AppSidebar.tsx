@@ -167,7 +167,7 @@ export function AppSidebar() {
           const isActive = isActiveCategory(category.items);
 
           return (
-            <Collapsible key={category.label} defaultOpen={isActive} className="group/collapsible">
+            <Collapsible key={category.label} defaultOpen={false} className="group/collapsible">
               <SidebarGroup className="py-0">
                 <SidebarGroupLabel asChild className="px-2">
                   <CollapsibleTrigger className="flex w-full items-center gap-2 hover:bg-sidebar-accent rounded-md transition-colors">
