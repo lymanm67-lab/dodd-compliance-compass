@@ -64,66 +64,88 @@ import { useProviderSelection, PROVIDER_TYPES, ProviderTypeId } from "@/contexts
 
 // Provider-specific guidance for Step 2 modules
 const PROVIDER_SPECIFIC_GUIDANCE: Record<ProviderTypeId, {
+  foundationNote: string;
+  legalNote: string;
   certificationNote: string;
   medicaidNote: string;
   operationsNote: string;
   staffingNote: string;
 }> = {
   "icf": {
+    foundationNote: "ICFs serve individuals with intensive medical and behavioral needs. Your vision should emphasize clinical care, active treatment, and medical oversight capabilities.",
+    legalNote: "Consider incorporating as a healthcare entity. ICFs require specific liability coverage and may need additional medical malpractice insurance.",
     certificationNote: "ICF certification requires federal CMS approval in addition to state licensing. Expect a longer timeline (6-12 months) and prepare for Life Safety Code surveys.",
     medicaidNote: "ICF billing uses a per-diem rate structure. You'll need to understand cost reporting requirements and prepare for annual Medicaid cost settlements.",
     operationsNote: "ICFs require 24/7 nursing coverage, medical records systems, and active treatment documentation. Plan for higher staffing ratios.",
     staffingNote: "ICF staffing includes licensed nurses (RN/LPN), QIDPs, and direct support professionals. Plan for clinical supervision structures.",
   },
   "group-home": {
+    foundationNote: "Group Homes focus on community integration and person-centered living. Research neighborhood zoning requirements and community acceptance strategies.",
+    legalNote: "Residential licensing varies by county. Ensure your entity structure allows for property ownership or long-term leasing of residential facilities.",
     certificationNote: "Group Home certification through DODD focuses on person-centered planning and community integration. Residential licenses vary by county.",
     medicaidNote: "Bill through the Individual Options waiver. Understand shared living billing differences and ensure EVV compliance for all services.",
     operationsNote: "Group Homes serve up to 8 individuals. Plan for home-like environments, community activities, and person-centered documentation.",
     staffingNote: "DSPs are your core workforce. Focus on trauma-informed care training and building a stable team with competitive wages.",
   },
   "shared-living": {
+    foundationNote: "Shared Living (formerly AFL) matches individuals with host families. Your vision should focus on family recruitment, matching processes, and ongoing caregiver support.",
+    legalNote: "Structure your entity to manage multiple caregiver relationships. Consider liability for services delivered in caregiver homes you don't own.",
     certificationNote: "Shared Living (formerly AFL) certification requires caregiver home assessments and ongoing monitoring. Caregivers become an extension of your agency.",
     medicaidNote: "Shared Living uses daily rates. Understand the payment structure differences from hourly services and caregiver compensation models.",
     operationsNote: "Your role is recruiting, training, and supporting host families. Develop strong caregiver matching and monitoring processes.",
     staffingNote: "Focus on recruiting quality host families and providing ongoing support. Your administrative team oversees multiple placements.",
   },
   "independent": {
+    foundationNote: "As an Independent Provider, you deliver services directly without agency infrastructure. Focus on your niche expertise and the populations you serve best.",
+    legalNote: "Consider sole proprietorship vs LLC for liability protection. Understand self-employment tax obligations and personal asset protection.",
     certificationNote: "Independent Providers have streamlined certification but must self-manage all compliance. You're responsible for your own training and documentation.",
     medicaidNote: "Bill directly through Medicaid or through a Fiscal Intermediary (FI). Understand self-employment tax implications.",
     operationsNote: "You'll need systems for scheduling, documentation, and compliance tracking without agency support structure.",
     staffingNote: "As an independent provider, you ARE the staff. Focus on your own training, certifications, and professional development.",
   },
   "agency-nonmed": {
+    foundationNote: "Non-medical agencies provide homemaker, personal care, and community integration services. Research local demand for specific waiver services.",
+    legalNote: "Standard LLC or corporation structure works well. Ensure your entity can handle payroll, workers' comp, and employee benefits administration.",
     certificationNote: "Agency certification covers homemaker/personal care, supported employment, and community integration services. Each service type has specific requirements.",
     medicaidNote: "Enroll with MCOs for waiver services. Understand rate differences between Individual Options and Level One waivers.",
     operationsNote: "Build robust scheduling, EVV compliance, and quality assurance systems. Plan for community-based service delivery.",
     staffingNote: "Recruit, train, and retain DSPs. Competitive wages, good supervision, and career pathways reduce turnover.",
   },
   "home-health": {
+    foundationNote: "Home Health combines clinical skilled nursing with personal care. Research ODH licensing requirements and decide which clinical services you'll offer.",
+    legalNote: "Healthcare-specific entity requirements apply. Professional liability insurance for clinical staff is essential. Consider HIPAA compliance structures.",
     certificationNote: "Home Health requires Ohio Department of Health (ODH) licensure in addition to any DD certifications. Skilled nursing adds clinical oversight requirements.",
     medicaidNote: "Home Health billing differs from waiver services. Understand Medicare vs Medicaid requirements and prior authorization processes.",
     operationsNote: "Clinical documentation, physician orders, and care coordination are central. Plan for supervisory visit requirements.",
     staffingNote: "You'll need RNs, LPNs, and possibly therapists. Clinical supervision structures and on-call systems are essential.",
   },
   "youth-housing": {
+    foundationNote: "QRTPs serve youth aging out of foster care with intensive therapeutic needs. Build relationships with PCSAs early and understand Title IV-E requirements.",
+    legalNote: "Non-profit structure may be advantageous for youth services funding. Plan for multiple contract relationships with child welfare agencies.",
     certificationNote: "QRTP certification requires trauma-informed care, family integration services, and Joint Commission or CARF accreditation. This is one of the most complex certifications.",
     medicaidNote: "Youth services may bill through multiple funding streams including PCSA contracts, Medicaid, and Title IV-E. Understand each payer's requirements.",
     operationsNote: "24/7 therapeutic environments require robust crisis protocols, family engagement systems, and educational coordination.",
     staffingNote: "Licensed clinicians, trained youth specialists, and strong supervision. Expect higher staffing ratios and specialized training requirements.",
   },
   "money-manager": {
+    foundationNote: "Money Managers help individuals manage finances and prevent exploitation. Your vision should emphasize fiduciary responsibility and financial literacy education.",
+    legalNote: "Bonding requirements are essential. Structure your entity to demonstrate financial trustworthiness and maintain clear separation of client funds.",
     certificationNote: "Money Manager certification requires bonding, background checks, and specialized training in fiduciary responsibilities under OAC 5123.",
     medicaidNote: "Money Management bills through waiver services. Understand documentation requirements for financial transactions and representative payee rules.",
     operationsNote: "Financial record-keeping, budget development, and fraud prevention systems are your core operations. Plan for auditable processes.",
     staffingNote: "Staff need training in financial management, exploitation prevention, and working with individuals on budgeting skills.",
   },
   "medical-transport": {
+    foundationNote: "NEMT providers transport Medicaid members to appointments and programs. Research MCO contract requirements and vehicle accessibility standards.",
+    legalNote: "PUCO registration required. Commercial auto insurance with appropriate passenger liability limits. Consider fleet management entity structures.",
     certificationNote: "NEMT requires PUCO registration, vehicle inspections, and driver certifications. Each MCO may have additional credentialing requirements.",
     medicaidNote: "Contract with MCOs (CareSource, Molina, etc.) for transportation services. Understand trip verification, no-show policies, and rate structures.",
     operationsNote: "Dispatch systems, GPS tracking, vehicle maintenance, and driver scheduling are operational priorities. Plan for accessible vehicles.",
     staffingNote: "Drivers need background checks, defensive driving training, and possibly passenger assistance certifications. Build reliable backup systems.",
   },
   "adult-day": {
+    foundationNote: "Adult Day Services provide structured daytime programming, socialization, and skill-building. Research facility requirements, zoning, and local demand.",
+    legalNote: "Facility lease or ownership considerations are critical. Fire marshal approval, ADA compliance, and commercial liability insurance are required.",
     certificationNote: "Adult Day certification under OAC 5123-2-14 requires program space, activity plans, and staffing ratio compliance. Fire marshal approval is essential.",
     medicaidNote: "Bill through waiver services with daily or hourly rates. Understand attendance documentation and transportation billing if offered.",
     operationsNote: "Programming, activity documentation, health monitoring, and meal service are core operations. Plan for structured daily schedules.",
@@ -1051,6 +1073,32 @@ export default function AgencyStartupPage() {
                               {/* Provider-Specific Guidance */}
                               {selectedProvider && providerGuidance && selectedProviderInfo && (
                                 <>
+                                  {currentModule.id === "foundation" && (
+                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                      <div className="flex items-start gap-3">
+                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
+                                        <div>
+                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
+                                            {selectedProviderInfo.shortLabel} Foundation Note
+                                          </div>
+                                          <p className="text-sm text-muted-foreground">{providerGuidance.foundationNote}</p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
+                                  {currentModule.id === "legal" && (
+                                    <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                                      <div className="flex items-start gap-3">
+                                        <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color} shrink-0 mt-0.5`} />
+                                        <div>
+                                          <div className={`text-sm font-semibold ${selectedProviderInfo.color} mb-1`}>
+                                            {selectedProviderInfo.shortLabel} Legal Note
+                                          </div>
+                                          <p className="text-sm text-muted-foreground">{providerGuidance.legalNote}</p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
                                   {currentModule.id === "certification" && (
                                     <div className={`p-4 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
                                       <div className="flex items-start gap-3">
