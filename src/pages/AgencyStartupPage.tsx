@@ -1015,6 +1015,24 @@ export default function AgencyStartupPage() {
                   )}
                 </CardHeader>
                 <CardContent>
+                  {/* Provider Definition - shown in Foundation module before steps */}
+                  {currentModule.id === "foundation" && selectedProvider && selectedProviderInfo && (
+                    <div className={`mb-6 p-5 rounded-lg border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
+                      <div className="flex items-start gap-4">
+                        <div className={`p-3 rounded-xl ${selectedProviderInfo.bgColor} border ${selectedProviderInfo.borderColor}`}>
+                          <selectedProviderInfo.icon className={`h-6 w-6 ${selectedProviderInfo.color}`} />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className={`font-semibold text-lg ${selectedProviderInfo.color} mb-2`}>
+                            What is {selectedProviderInfo.label}?
+                          </h3>
+                          <p className="text-sm text-muted-foreground leading-relaxed">
+                            {selectedProviderInfo.ttsDescription}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   <Accordion type="single" collapsible className="space-y-4">
                     {currentModule.steps.map((step, index) => {
                       const isCompleted = isStepCompleted(currentModule.id, step.id);
