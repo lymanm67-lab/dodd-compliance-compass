@@ -142,11 +142,11 @@ export function ProviderSelector({ className, compact = false }: ProviderSelecto
                     <button
                       onClick={() => handleSelect(provider.id)}
                       className={cn(
-                        "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200",
-                        "border-2 hover:shadow-md flex items-center gap-1.5",
+                        "px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200",
+                        "border hover:shadow-sm flex items-center gap-1.5",
                         isSelected
-                          ? cn(provider.bgColor, provider.color, provider.borderColor, "shadow-md")
-                          : "bg-muted/50 text-muted-foreground border-transparent hover:border-muted-foreground/30"
+                          ? cn(provider.bgColor, provider.color, provider.borderColor, "shadow-sm")
+                          : "bg-muted/50 text-muted-foreground border-border hover:bg-muted"
                       )}
                     >
                       <IconComponent className={cn("w-4 h-4", isSelected ? provider.color : "")} />
