@@ -88,6 +88,7 @@ import AdminLeadsPage from "./pages/AdminLeadsPage";
 import AdminABTestingPage from "./pages/AdminABTestingPage";
 import AdminFunnelDashboard from "./pages/AdminFunnelDashboard";
 import AdminEmailAnalyticsPage from "./pages/AdminEmailAnalyticsPage";
+import AdminMultiStatePage from "./pages/AdminMultiStatePage";
 import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import WebinarPage from "./pages/WebinarPage";
@@ -319,6 +320,14 @@ function AnimatedRoutes() {
               element={
                 <ProtectedAdminRoute>
                   <AdminEmailAnalyticsPage />
+                </ProtectedAdminRoute>
+              } 
+            />
+            <Route 
+              path="/admin/multi-state" 
+              element={
+                <ProtectedAdminRoute>
+                  <AdminMultiStatePage />
                 </ProtectedAdminRoute>
               } 
             />

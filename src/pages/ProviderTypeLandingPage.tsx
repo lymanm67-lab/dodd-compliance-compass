@@ -26,6 +26,7 @@ import {
 import { PROVIDER_QUALIFICATIONS, getProviderById } from "@/data/providerQualificationsData";
 import { cn } from "@/lib/utils";
 import { Footer } from "@/components/Footer";
+import { MultiStateExpansion } from "@/components/MultiStateExpansion";
 
 // Provider type metadata for SEO
 const PROVIDER_SEO_DATA: Record<string, { 
@@ -523,6 +524,11 @@ export default function ProviderTypeLandingPage() {
               </AccordionContent>
             </AccordionItem>
           </Accordion>
+        </div>
+
+        {/* Multi-State Expansion */}
+        <div className="mt-12">
+          <MultiStateExpansion />
         </div>
       </main>
 
