@@ -760,7 +760,7 @@ export default function AgencyStartupPage() {
             {/* Provider-Specific Guidance Banner */}
             {selectedProvider && providerGuidance && selectedProviderInfo && (
               <Alert className={`border-2 ${selectedProviderInfo.borderColor} ${selectedProviderInfo.bgColor}`}>
-                <selectedProviderInfo.icon className={`h-5 w-5 ${selectedProviderInfo.color}`} />
+                <selectedProviderInfo.icon className="h-5 w-5 text-primary" />
                 <AlertTitle className="text-primary font-semibold">
                   {selectedProviderInfo.label} Startup Guide
                 </AlertTitle>
