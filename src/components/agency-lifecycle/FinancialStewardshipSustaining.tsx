@@ -37,6 +37,7 @@ import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { cn } from "@/lib/utils";
 import { useDemo } from "@/contexts/DemoContext";
 import { toast } from "sonner";
+import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
 
 const TTS_SCRIPT = `Financial Stewardship for established agencies focuses on maintaining healthy cash flow and maximizing your margin.
 
@@ -92,6 +93,8 @@ const STORAGE_KEY = "financial-stewardship-sustaining-metrics";
 
 export function FinancialStewardshipSustaining() {
   const { isDemoMode: globalDemoMode } = useDemo();
+  const { selectedProvider, getProviderInfo } = useProviderSelection();
+  const providerInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
   const [localDemoMode, setLocalDemoMode] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isCalculatorTTSSpeaking, setIsCalculatorTTSSpeaking] = useState(false);
@@ -268,10 +271,17 @@ export function FinancialStewardshipSustaining() {
       {/* Header with Audio */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h3 className="text-lg font-semibold flex items-center gap-2">
-            <Wallet className="w-5 h-5 text-emerald-500" />
-            Financial Health Dashboard
-          </h3>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-lg font-semibold flex items-center gap-2">
+              <Wallet className="w-5 h-5 text-emerald-500" />
+              Financial Health Dashboard
+            </h3>
+            {providerInfo && (
+              <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                {providerInfo.shortLabel}
+              </Badge>
+            )}
+          </div>
           <p className="text-sm text-muted-foreground">
             Monitor and maintain your agency's financial stability
           </p>

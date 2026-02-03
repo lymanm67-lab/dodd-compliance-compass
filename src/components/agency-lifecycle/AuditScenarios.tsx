@@ -26,6 +26,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
 
 interface AuditQuestion {
   id: string;
@@ -254,6 +255,8 @@ interface AuditScenariosProps {
 }
 
 export function AuditScenarios({ isDemo = false }: AuditScenariosProps) {
+  const { selectedProvider, getProviderInfo } = useProviderSelection();
+  const providerInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
   const [activeScenario, setActiveScenario] = useState<string>("average");
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [currentAudio, setCurrentAudio] = useState<string | null>(null);
@@ -316,6 +319,26 @@ export function AuditScenarios({ isDemo = false }: AuditScenariosProps) {
 
   return (
     <div className="space-y-6">
+      {/* Header with Provider Badge */}
+      <div className="flex items-center gap-3">
+        <div className="p-2 rounded-lg bg-amber-500/10">
+          <Shield className="w-5 h-5 text-amber-500" />
+        </div>
+        <div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="font-semibold">Audit Preparation Scenarios</h3>
+            {providerInfo && (
+              <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                {providerInfo.shortLabel}
+              </Badge>
+            )}
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Learn from real-world audit outcomes and practice responses
+          </p>
+        </div>
+      </div>
+
       {/* Scenario Selector */}
       <Tabs value={activeScenario} onValueChange={setActiveScenario}>
         <TabsList className="grid w-full grid-cols-3">

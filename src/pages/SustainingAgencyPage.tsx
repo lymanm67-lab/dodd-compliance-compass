@@ -56,6 +56,7 @@ import { useDemo } from "@/contexts/DemoContext";
 import { useOperationsAssessment } from "@/hooks/useOperationsAssessment";
 import { useLifecycleProgress, updateStreakOnActivity, syncStreakToDatabase } from "@/hooks/useLifecycleProgress";
 import { useAuth } from "@/hooks/useAuth";
+import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
 import { ProviderSelector } from "@/components/agency-lifecycle/ProviderSelector";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 
@@ -286,6 +287,8 @@ export default function SustainingAgencyPage() {
   const { hasFeatureAccess, tier } = useSubscription();
   const { isDemoMode: isDemo } = useDemo();
   const { user } = useAuth();
+  const { selectedProvider, getProviderInfo } = useProviderSelection();
+  const providerInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
   const { savedResult, isLoading: isLoadingAssessment, isSaving, saveResult, clearResult, isCompleted } = useOperationsAssessment();
   const { loadProgress, saveProgress, isAuthenticated } = useLifecycleProgress("sustaining-checklist");
   
@@ -544,12 +547,17 @@ Remember: an honest self-assessment is your first line of defense against compli
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-3 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                    <CardTitle className="flex items-center gap-2 text-base sm:text-lg flex-wrap">
                       <ClipboardCheck className="w-4 h-4 sm:w-5 sm:h-5 text-primary shrink-0" />
                       <span className="leading-tight">
                         <span className="sm:hidden">Assessment</span>
                         <span className="hidden sm:inline">Operations Readiness Assessment</span>
                       </span>
+                      {providerInfo && (
+                        <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                          {providerInfo.shortLabel}
+                        </Badge>
+                      )}
                     </CardTitle>
                     {isCompleted && !isRetaking && savedResult && (
                       <div className="flex items-center gap-1 sm:gap-2 flex-wrap shrink-0">
@@ -692,6 +700,11 @@ Remember: an honest self-assessment is your first line of defense against compli
             description="Monitor cash flow, margins, and financial health metrics"
             icon={<Wallet className="w-5 h-5 text-emerald-500" />}
             defaultOpen={false}
+            headerExtra={providerInfo && (
+              <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                {providerInfo.shortLabel}
+              </Badge>
+            )}
           >
             <div className="px-4 md:px-8">
               <FinancialStewardshipSustaining />
@@ -707,6 +720,11 @@ Remember: an honest self-assessment is your first line of defense against compli
             description="Daily, Weekly, Monthly, Quarterly, and Annual operational cycles to keep your agency running smoothly"
             icon={<Calendar className="w-5 h-5 text-primary" />}
             defaultOpen={false}
+            headerExtra={providerInfo && (
+              <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                {providerInfo.shortLabel}
+              </Badge>
+            )}
           >
             <div className="px-4 md:px-8 space-y-4">
               {SUSTAINING_CYCLES.map((cycle, index) => {
@@ -852,9 +870,14 @@ Remember: an honest self-assessment is your first line of defense against compli
           {/* 4. PREPARE: Warning Indicators */}
           <Card className="border-yellow-500/30 bg-yellow-500/5">
             <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 text-yellow-600">
+              <CardTitle className="flex items-center gap-2 text-yellow-600 flex-wrap">
                 <AlertTriangle className="w-5 h-5" />
                 Common Pitfalls to Avoid
+                {providerInfo && (
+                  <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                    {providerInfo.shortLabel}
+                  </Badge>
+                )}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -896,12 +919,19 @@ Remember: an honest self-assessment is your first line of defense against compli
             icon={<Shield className="w-5 h-5" />}
             defaultOpen={false}
             headerExtra={
-              !hasAuditScenarios && (
-                <Badge variant="secondary" className="text-xs gap-1">
-                  <Lock className="w-3 h-3" />
-                  Pro+
-                </Badge>
-              )
+              <div className="flex items-center gap-2">
+                {providerInfo && (
+                  <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                    {providerInfo.shortLabel}
+                  </Badge>
+                )}
+                {!hasAuditScenarios && (
+                  <Badge variant="secondary" className="text-xs gap-1">
+                    <Lock className="w-3 h-3" />
+                    Pro+
+                  </Badge>
+                )}
+              </div>
             }
           >
             <div className="px-4 md:px-8">
@@ -917,6 +947,11 @@ Remember: an honest self-assessment is your first line of defense against compli
             description="Advanced tools for staff, billing, and family engagement"
             icon={<Users className="w-5 h-5" />}
             defaultOpen={false}
+            headerExtra={providerInfo && (
+              <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                {providerInfo.shortLabel}
+              </Badge>
+            )}
           >
             <div className="px-4 md:px-8 space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
@@ -938,6 +973,11 @@ Remember: an honest self-assessment is your first line of defense against compli
             description="Build relationships with key organizations in the DD community"
             icon={<Handshake className="w-5 h-5 text-primary" />}
             defaultOpen={false}
+            headerExtra={providerInfo && (
+              <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                {providerInfo.shortLabel}
+              </Badge>
+            )}
           >
             <div className="px-4 md:px-8">
               <NetworkingResources />
