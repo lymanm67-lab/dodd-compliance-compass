@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Users, TrendingUp, Shield, Copy, Check, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Users, TrendingUp, Shield, Copy, Check, ThumbsUp, ThumbsDown, Video, ExternalLink } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
 interface PitstopQuestion {
@@ -74,13 +75,15 @@ const FOCUS_COLORS = {
 
 export function PitstopMeetingAgenda() {
   const [copied, setCopied] = useState(false);
+  const [meetingLink, setMeetingLink] = useState("");
 
   const copyAgenda = () => {
     const agendaText = PITSTOP_QUESTIONS.map((q, i) => 
       `${i + 1}. ${q.question}\n   Purpose: ${q.purpose}\n   ✓ Good: "${q.exampleGood}"\n   ✗ Avoid: "${q.exampleBad}"`
     ).join("\n\n");
     
-    const fullText = `WEEKLY HUDDLE AGENDA\n${"=".repeat(20)}\n\n${agendaText}\n\n---\nTip: Keep huddles to 15-30 minutes. Encourage specific responses—avoid one-word answers like "good," "fine," or "okay."`;
+    const meetingSection = meetingLink ? `\nMeeting Link: ${meetingLink}\n` : "";
+    const fullText = `WEEKLY HUDDLE AGENDA\n${"=".repeat(20)}${meetingSection}\n\n${agendaText}\n\n---\nTip: Keep huddles to 15-30 minutes. Encourage specific responses—avoid one-word answers like "good," "fine," or "okay."`;
     
     navigator.clipboard.writeText(fullText);
     setCopied(true);
@@ -88,6 +91,21 @@ export function PitstopMeetingAgenda() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleJoinMeeting = () => {
+    if (!meetingLink) {
+      toast.error("Please enter a meeting link first");
+      return;
+    }
+    
+    // Ensure the link has a protocol
+    let url = meetingLink.trim();
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = 'https://' + url;
+    }
+    
+    window.open(url, '_blank', 'noopener,noreferrer');
+    toast.success("Opening meeting...");
+  };
   return (
     <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
       <CardHeader className="pb-3">
@@ -109,6 +127,34 @@ export function PitstopMeetingAgenda() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Meeting Link Section */}
+        <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 space-y-2">
+          <div className="flex items-center gap-2 text-sm font-medium text-primary">
+            <Video className="w-4 h-4" />
+            Meeting Link
+          </div>
+          <div className="flex gap-2">
+            <Input
+              placeholder="Paste Zoom, Teams, or Google Meet link..."
+              value={meetingLink}
+              onChange={(e) => setMeetingLink(e.target.value)}
+              className="flex-1 text-sm"
+            />
+            <Button 
+              size="sm" 
+              onClick={handleJoinMeeting}
+              disabled={!meetingLink.trim()}
+              className="gap-1.5 shrink-0"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              Join
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Add your Zoom, Teams, or Meet link for one-click access during huddles
+          </p>
+        </div>
+
         {PITSTOP_QUESTIONS.map((item, index) => (
           <div
             key={item.id}
