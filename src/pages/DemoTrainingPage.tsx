@@ -822,12 +822,12 @@ export default function DemoTrainingPage() {
                     </CardContent>
                   </Card>
 
-                  {/* AFL */}
+                  {/* Shared Living */}
                   <Card className="border-[hsl(24,95%,53%)]/40 bg-[hsl(24,95%,53%)]/5 hover:shadow-lg transition-all">
                     <CardHeader className="pb-2">
                       <CardTitle className="flex items-center gap-2 text-base">
                         <Home className="h-4 w-4 text-[hsl(24,95%,53%)]" />
-                        Adult Family Living
+                        Shared Living
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">

@@ -150,22 +150,22 @@ const providerTypes = [
     ]
   },
   {
-    id: "afl",
-    name: "Adult Foster Living (AFL)",
+    id: "shared-living",
+    name: "Shared Living",
     icon: Heart,
     shortDescription: "Family-style living where individuals live in a caregiver's home",
     color: "hsl(24,95%,53%)",
     bgColor: "bg-[hsl(24,95%,53%)]/10",
     borderColor: "border-[hsl(24,95%,53%)]/40",
     headerBg: "bg-[hsl(24,95%,53%)]",
-    overview: "Adult Foster Living (AFL), also called Adult Family Living, places individuals with developmental disabilities in the home of a trained caregiver. The caregiver provides a family-like environment with personal care, supervision, and support services.",
+    overview: "Shared Living, also called Adult Family Living, places individuals with developmental disabilities in the home of a trained caregiver. The caregiver provides a family-like environment with personal care, supervision, and support services.",
     requirements: [
-      "AFL provider certification from DODD",
+      "Shared Living provider certification from DODD",
       "Home study and background checks",
       "40-hour pre-service training",
       "Annual training requirements",
       "Safe, accessible living space",
-      "No more than 2 AFL individuals per home (typically)"
+      "No more than 2 individuals per home (typically)"
     ],
     services: [
       "Personal care assistance",
@@ -191,11 +191,11 @@ const providerTypes = [
     startupCost: "$5,000 - $20,000",
     waivers: ["Individual Options (IO)", "Level One", "SELF"],
     clientTips: [
-      "Families often prefer AFL for personalized, home-like settings",
+      "Families often prefer Shared Living for personalized, home-like settings",
       "Attend SSA meetings to introduce yourself and your home environment",
       "Consider specializing (e.g., female-only, sensory-friendly)",
       "Ask current individual's family for referrals—word of mouth is powerful",
-      "Be flexible on compatibility visits—fit matters in AFL"
+      "Be flexible on compatibility visits—fit matters in Shared Living"
     ]
   },
   {
@@ -562,13 +562,13 @@ const fundingSources = [
 
 // Comparison data for provider types
 const providerComparison = [
-  { feature: "Startup Cost", groupHome: "$150K-$500K+", icf: "$500K-$2M+", afl: "$5K-$20K", independent: "$500-$2K", agency: "$25K-$100K+", youthHousing: "$141K-$314K", homeHealth: "$15K-$200K" },
-  { feature: "Avg Revenue/Individual", groupHome: "$8K-$15K/mo", icf: "$12K-$25K/mo", afl: "$3K-$5K/mo", independent: "$15-$30/hr", agency: "Varies by service", youthHousing: "$2.5K-$5K/mo", homeHealth: "$50-$150/visit" },
-  { feature: "Licensing Complexity", groupHome: "High", icf: "Very High", afl: "Moderate", independent: "Low", agency: "Moderate-High", youthHousing: "Moderate", homeHealth: "High (ODH)" },
-  { feature: "Staffing Required", groupHome: "24/7 team", icf: "24/7 + nursing", afl: "1 caregiver", independent: "Self only", agency: "Multiple DSPs", youthHousing: "Case managers + on-call", homeHealth: "RN + aides" },
-  { feature: "Regulatory Oversight", groupHome: "DODD", icf: "ODH + Federal", afl: "DODD", independent: "DODD", agency: "DODD", youthHousing: "ODJFS/DODD", homeHealth: "ODH + MCOs" },
-  { feature: "Time to Start", groupHome: "6-12 months", icf: "12-24 months", afl: "2-4 months", independent: "1-2 months", agency: "3-6 months", youthHousing: "4-8 months", homeHealth: "4-8 months" },
-  { feature: "Scalability", groupHome: "Moderate", icf: "Limited", afl: "Limited", independent: "Limited", agency: "High", youthHousing: "Moderate-High", homeHealth: "High" },
+  { feature: "Startup Cost", groupHome: "$150K-$500K+", icf: "$500K-$2M+", sharedLiving: "$5K-$20K", independent: "$500-$2K", agency: "$25K-$100K+", youthHousing: "$141K-$314K", homeHealth: "$15K-$200K" },
+  { feature: "Avg Revenue/Individual", groupHome: "$8K-$15K/mo", icf: "$12K-$25K/mo", sharedLiving: "$3K-$5K/mo", independent: "$15-$30/hr", agency: "Varies by service", youthHousing: "$2.5K-$5K/mo", homeHealth: "$50-$150/visit" },
+  { feature: "Licensing Complexity", groupHome: "High", icf: "Very High", sharedLiving: "Moderate", independent: "Low", agency: "Moderate-High", youthHousing: "Moderate", homeHealth: "High (ODH)" },
+  { feature: "Staffing Required", groupHome: "24/7 team", icf: "24/7 + nursing", sharedLiving: "1 caregiver", independent: "Self only", agency: "Multiple DSPs", youthHousing: "Case managers + on-call", homeHealth: "RN + aides" },
+  { feature: "Regulatory Oversight", groupHome: "DODD", icf: "ODH + Federal", sharedLiving: "DODD", independent: "DODD", agency: "DODD", youthHousing: "ODJFS/DODD", homeHealth: "ODH + MCOs" },
+  { feature: "Time to Start", groupHome: "6-12 months", icf: "12-24 months", sharedLiving: "2-4 months", independent: "1-2 months", agency: "3-6 months", youthHousing: "4-8 months", homeHealth: "4-8 months" },
+  { feature: "Scalability", groupHome: "Moderate", icf: "Limited", sharedLiving: "Limited", independent: "Limited", agency: "High", youthHousing: "Moderate-High", homeHealth: "High" },
 ];
 
 // Detailed Funding Types Data
@@ -1420,7 +1420,7 @@ export default function ProviderTypesPage() {
                         <th className="text-left py-3 px-2 font-semibold">Feature</th>
                         <th className="text-center py-3 px-2 font-semibold">Group Home</th>
                         <th className="text-center py-3 px-2 font-semibold">ICF</th>
-                        <th className="text-center py-3 px-2 font-semibold">AFL</th>
+                        <th className="text-center py-3 px-2 font-semibold">Shared Living</th>
                         <th className="text-center py-3 px-2 font-semibold">Independent</th>
                         <th className="text-center py-3 px-2 font-semibold">Agency</th>
                         <th className="text-center py-3 px-2 font-semibold text-[hsl(174,72%,40%)]">Youth Housing</th>
@@ -1432,7 +1432,7 @@ export default function ProviderTypesPage() {
                           <td className="py-3 px-2 font-medium">{row.feature}</td>
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.groupHome}</td>
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.icf}</td>
-                          <td className="py-3 px-2 text-center text-muted-foreground">{row.afl}</td>
+                          <td className="py-3 px-2 text-center text-muted-foreground">{row.sharedLiving}</td>
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.independent}</td>
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.agency}</td>
                           <td className="py-3 px-2 text-center text-muted-foreground">{row.youthHousing}</td>
