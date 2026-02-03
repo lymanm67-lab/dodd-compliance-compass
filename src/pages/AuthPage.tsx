@@ -429,7 +429,7 @@ export default function AuthPage() {
                   className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain"
                 />
                 <h2 className="text-xs sm:text-base md:text-lg lg:text-xl font-semibold text-accent tracking-wide">
-                  FDC Compliance Compass™
+                  FocusOS™
                 </h2>
               </motion.div>
               
