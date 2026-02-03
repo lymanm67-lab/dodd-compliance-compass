@@ -80,7 +80,7 @@ export function AuditReadyHero() {
             variants={itemVariants}
             className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed"
           >
-            From daily monitoring to audit readiness, COMPASS keeps your agency compliant and sustainable.
+            From daily monitoring to audit readiness, FocusOS keeps your agency compliant and sustainable.
           </motion.p>
 
           {/* Emotional Appeal Box */}

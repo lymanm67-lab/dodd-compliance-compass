@@ -83,7 +83,7 @@ const itemVariants = {
 const heroVariants = {
   control: {
     headline: { line1: "Be audit-ready", line2: "all year, not just audit week" },
-    subheadline: "From daily monitoring to audit readiness, COMPASS keeps your agency compliant and sustainable.",
+    subheadline: "From daily monitoring to audit readiness, FocusOS keeps your agency compliant and sustainable.",
   },
   urgency: {
     headline: { line1: "Your Next Survey", line2: "Could Be Tomorrow" },
