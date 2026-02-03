@@ -31,7 +31,7 @@ const generalFAQs = [
   },
   {
     question: "How is this different from using spreadsheets?",
-    answer: "Spreadsheets don't remind you when certifications expire, don't track compliance domains automatically, and can't generate audit-ready reports. The Compass provides automated alerts, real-time compliance scoring, and structured documentation that surveyors expect to see."
+    answer: "Spreadsheets don't remind you when certifications expire, don't track compliance domains automatically, and can't generate audit-ready reports. FocusOS provides automated alerts, real-time compliance scoring, and structured documentation that surveyors expect to see."
   },
   {
     question: "What if I'm just starting my agency?",

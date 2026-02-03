@@ -39,37 +39,37 @@ const objectionFaqs = [
   {
     icon: Clock,
     question: "I don't have time for another system. How long does setup take?",
-    answer: "Most agencies are up and running in under an hour. The Compliance Snapshot takes just 5 minutes, and you can import existing training records with a CSV. We designed COMPASS to save time, not add work—our average user reports saving 10+ hours per week on compliance tracking.",
+    answer: "Most agencies are up and running in under an hour. The FocusOS Snapshot takes just 5 minutes, and you can import existing training records with a CSV. We designed FocusOS to save time, not add work—our average user reports saving 10+ hours per week on compliance tracking.",
     category: "time"
   },
   {
     icon: GraduationCap,
     question: "My staff struggles with new technology. Is this easy to use?",
-    answer: "COMPASS was built for busy care providers, not tech experts. The interface uses plain language, visual status indicators (green/yellow/red), and step-by-step guidance. Staff members typically need less than 15 minutes to learn their workflows. Plus, we offer free training videos and live support.",
+    answer: "FocusOS was built for busy care providers, not tech experts. The interface uses plain language, visual status indicators (green/yellow/red), and step-by-step guidance. Staff members typically need less than 15 minutes to learn their workflows. Plus, we offer free training videos and live support.",
     category: "training"
   },
   {
     icon: ShieldAlert,
     question: "What if the system finds problems? Will that hurt us in an audit?",
-    answer: "Self-identifying gaps is actually a strength—surveyors want to see proactive compliance. COMPASS findings are internal and confidential. When you fix issues before a survey, you demonstrate continuous quality improvement. That's what DODD wants to see.",
+    answer: "Self-identifying gaps is actually a strength—surveyors want to see proactive compliance. FocusOS findings are internal and confidential. When you fix issues before a survey, you demonstrate continuous quality improvement. That's what DODD wants to see.",
     category: "audit"
   },
   {
     icon: Users,
-    question: "We have high turnover. How does COMPASS handle staff changes?",
-    answer: "Staff turnover is exactly why you need COMPASS. Our onboarding workflows ensure new hires complete all requirements before they start. When someone leaves, their training history stays documented. Role-based requirements automatically apply to new staff—no manual tracking needed.",
+    question: "We have high turnover. How does FocusOS handle staff changes?",
+    answer: "Staff turnover is exactly why you need FocusOS. Our onboarding workflows ensure new hires complete all requirements before they start. When someone leaves, their training history stays documented. Role-based requirements automatically apply to new staff—no manual tracking needed.",
     category: "turnover"
   },
   {
     icon: DollarSign,
     question: "Is this worth the investment for a small agency?",
-    answer: "Small agencies often benefit most because you likely don't have a dedicated compliance officer. COMPASS gives you the structure of a compliance department without the overhead. Consider the cost of one citation vs. annual access. Most users see ROI within the first month through time savings alone.",
+    answer: "Small agencies often benefit most because you likely don't have a dedicated compliance officer. FocusOS gives you the structure of a compliance department without the overhead. Consider the cost of one citation vs. annual access. Most users see ROI within the first month through time savings alone.",
     category: "cost"
   },
   {
     icon: Sparkles,
     question: "How is this different from the spreadsheets we already use?",
-    answer: "Spreadsheets can't send automatic reminders, link evidence to specific requirements, or generate audit-ready reports. They also create version control nightmares. COMPASS maintains a single source of truth with automatic alerts, built-in audit checklists, and instant export capabilities.",
+    answer: "Spreadsheets can't send automatic reminders, link evidence to specific requirements, or generate audit-ready reports. They also create version control nightmares. FocusOS maintains a single source of truth with automatic alerts, built-in audit checklists, and instant export capabilities.",
     category: "comparison"
   }
 ];
