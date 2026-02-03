@@ -2,17 +2,12 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Lightbulb,
-  Users,
-  Building,
-  Landmark,
-  HandCoins,
   AlertTriangle,
   CheckCircle2,
   XCircle,
   ChevronDown,
   Volume2,
   VolumeX,
-  ExternalLink,
   Info,
   TrendingUp,
   Shield,
@@ -27,8 +22,17 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { cn } from "@/lib/utils";
 import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
+import { PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
+import { 
+  getFundingOptionsForProvider, 
+  getScenariosForProvider, 
+  getPitfallsForProvider 
+} from "@/constants/providerFundingData";
 
-const TTS_SCRIPT = `Alternative Funding Strategies can help you launch your agency without depleting personal savings.
+// Generate TTS script based on selected provider
+function generateTTSScript(providerLabel: string | null): string {
+  const providerText = providerLabel ? ` for ${providerLabel} providers` : "";
+  return `Alternative Funding Strategies${providerText} can help you launch your agency without depleting personal savings.
 
 Traditional bank loans often require 2 years of business history, which new agencies don't have. However, several alternative options exist.
 
@@ -36,226 +40,30 @@ SBA Microloans offer up to 50,000 dollars with favorable terms for new businesse
 
 Family and friends financing can work, but always formalize agreements in writing. This protects relationships and clarifies expectations.
 
-Crowdfunding through platforms like Kiva or community fundraising can generate startup capital, though amounts are typically smaller.
-
-Some agencies use a phased launch approach, starting with fewer clients and staff to minimize initial capital needs, then scaling as revenue flows in.
+${providerLabel ? `For ${providerLabel} specifically, there may be industry-specific financing options and pitfalls to consider.` : ""}
 
 Each funding source has trade-offs. Consider interest rates, repayment terms, and relationship impacts before committing. The scenarios section provides real-world examples of how Ohio providers have successfully funded their startups.`;
-
-interface FundingOption {
-  name: string;
-  icon: React.ElementType;
-  description: string;
-  pros: string[];
-  cons: string[];
-  typicalAmount: string;
-  timeline: string;
-  requirements: string[];
-  bestFor: string;
 }
-
-const fundingOptions: FundingOption[] = [
-  {
-    name: "SBA Microloans",
-    icon: Landmark,
-    description: "Small business loans through SBA-approved intermediaries, designed for new businesses",
-    pros: [
-      "Lower interest rates (8-13%)",
-      "Longer repayment terms (up to 6 years)",
-      "Technical assistance included",
-      "Build business credit history"
-    ],
-    cons: [
-      "Application process takes 30-90 days",
-      "Requires business plan",
-      "Personal guarantee required",
-      "May need collateral"
-    ],
-    typicalAmount: "$5,000 - $50,000",
-    timeline: "1-3 months",
-    requirements: ["Business plan", "Personal credit 620+", "Collateral may be needed"],
-    bestFor: "New owners with good credit wanting structured financing"
-  },
-  {
-    name: "CDFI Loans",
-    icon: Building,
-    description: "Community Development Financial Institutions focus on underserved communities and new entrepreneurs",
-    pros: [
-      "More flexible credit requirements",
-      "Mission-driven lenders",
-      "Often provide business coaching",
-      "May accept alternative credit history"
-    ],
-    cons: [
-      "Higher rates than SBA (10-18%)",
-      "Smaller loan amounts typically",
-      "Geographic restrictions",
-      "Limited availability"
-    ],
-    typicalAmount: "$2,500 - $100,000",
-    timeline: "2-8 weeks",
-    requirements: ["Business plan", "Personal credit 580+", "Community impact focus"],
-    bestFor: "First-time entrepreneurs or those with limited credit history"
-  },
-  {
-    name: "Friends & Family",
-    icon: Users,
-    description: "Private loans from personal network with flexible terms",
-    pros: [
-      "Flexible repayment terms",
-      "Potentially lower/no interest",
-      "Faster access to funds",
-      "No credit check required"
-    ],
-    cons: [
-      "Risk to personal relationships",
-      "May create family tension",
-      "Informal agreements cause disputes",
-      "Limited amounts typically"
-    ],
-    typicalAmount: "$1,000 - $50,000",
-    timeline: "Immediate - 2 weeks",
-    requirements: ["Written agreement essential", "Clear repayment schedule", "Interest rate (even if 0%)"],
-    bestFor: "Those with supportive network and willingness to formalize agreements"
-  },
-  {
-    name: "Business Credit Cards",
-    icon: HandCoins,
-    description: "Revolving credit for short-term expenses and building business credit",
-    pros: [
-      "Quick approval process",
-      "Builds business credit",
-      "Rewards and cashback",
-      "Flexible usage"
-    ],
-    cons: [
-      "High interest rates (15-25%)",
-      "Can lead to debt spiral",
-      "Personal guarantee required",
-      "Lower limits initially"
-    ],
-    typicalAmount: "$5,000 - $25,000",
-    timeline: "1-2 weeks",
-    requirements: ["Personal credit 670+", "Personal guarantee", "Business registration"],
-    bestFor: "Short-term expenses with quick payoff plan"
-  },
-];
-
-interface Scenario {
-  title: string;
-  situation: string;
-  approach: string;
-  outcome: string;
-  lessons: string[];
-  fundingMix: { source: string; amount: number; percentage: number }[];
-}
-
-const scenarios: Scenario[] = [
-  {
-    title: "The Careful Planner",
-    situation: "Maria worked as a DSP for 8 years before deciding to open her own agency. She had $15,000 saved and good credit (720).",
-    approach: "She continued working part-time while saving for 12 months, applied for an SBA Microloan, and secured a small CDFI loan for equipment.",
-    outcome: "Launched with $82,000 in total capital: $35,000 savings, $35,000 SBA loan, $12,000 CDFI loan. Reached profitability in month 8.",
-    lessons: [
-      "Maintained income during planning phase",
-      "Diversified funding sources",
-      "Built relationships with lenders before needing money",
-      "Had 6 months operating reserve"
-    ],
-    fundingMix: [
-      { source: "Personal Savings", amount: 35000, percentage: 43 },
-      { source: "SBA Microloan", amount: 35000, percentage: 43 },
-      { source: "CDFI Loan", amount: 12000, percentage: 14 },
-    ]
-  },
-  {
-    title: "The Community Builder",
-    situation: "James wanted to start an agency serving his rural county. Limited savings ($8,000) but strong community connections.",
-    approach: "Combined personal savings with family investment ($20,000 from siblings), a Kiva loan ($15,000), and a county economic development grant ($10,000).",
-    outcome: "Launched with $53,000. Started with 3 clients and 2 staff. Broke even in month 10.",
-    lessons: [
-      "Family loan had clear written terms",
-      "County grants require applications 6+ months ahead",
-      "Started small and scaled intentionally",
-      "Community support opened doors to referrals"
-    ],
-    fundingMix: [
-      { source: "Personal Savings", amount: 8000, percentage: 15 },
-      { source: "Family Investment", amount: 20000, percentage: 38 },
-      { source: "Kiva Loan", amount: 15000, percentage: 28 },
-      { source: "County Grant", amount: 10000, percentage: 19 },
-    ]
-  },
-  {
-    title: "The Phased Launch",
-    situation: "Denise had good credit but limited savings ($5,000). She couldn't wait to save more due to family circumstances.",
-    approach: "Obtained a business credit card ($15,000 limit), small CDFI loan ($20,000), and launched with minimal staff. She also worked as a caregiver herself initially.",
-    outcome: "Launched with $40,000. Higher risk but reached break-even in month 6 by keeping overhead extremely low.",
-    lessons: [
-      "Owner worked in caregiving role initially",
-      "Paid off credit card aggressively",
-      "Took on clients slowly to match cash flow",
-      "Refinanced CDFI loan after 12 months at better rate"
-    ],
-    fundingMix: [
-      { source: "Personal Savings", amount: 5000, percentage: 12 },
-      { source: "Business Credit Card", amount: 15000, percentage: 38 },
-      { source: "CDFI Loan", amount: 20000, percentage: 50 },
-    ]
-  },
-];
-
-const pitfalls = [
-  {
-    title: "Taking on Too Much Debt",
-    description: "High debt payments can cripple cash flow during the 60-90 day payment gap",
-    severity: "critical",
-    avoidance: "Keep total debt service under 20% of projected monthly revenue"
-  },
-  {
-    title: "Informal Family Agreements",
-    description: "Verbal agreements lead to misunderstandings and damaged relationships",
-    severity: "high",
-    avoidance: "Always use written promissory notes, even with family"
-  },
-  {
-    title: "Credit Card Dependency",
-    description: "High-interest revolving debt that compounds quickly",
-    severity: "high",
-    avoidance: "Use cards only for short-term needs with clear payoff plan"
-  },
-  {
-    title: "Underestimating Startup Costs",
-    description: "Running out of capital before revenue stabilizes",
-    severity: "critical",
-    avoidance: "Add 20-30% buffer to all cost estimates"
-  },
-  {
-    title: "Ignoring Personal Credit Impact",
-    description: "Business struggles affecting personal credit score and finances",
-    severity: "medium",
-    avoidance: "Separate business and personal finances from day one"
-  },
-  {
-    title: "Not Having Emergency Reserve",
-    description: "One unexpected expense derails the entire operation",
-    severity: "high",
-    avoidance: "Maintain 2+ months of expenses as untouchable reserve"
-  },
-];
 
 export function AlternativeFundingStrategies() {
   const { getProviderInfo, selectedProvider } = useProviderSelection();
   const providerInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
+  const providerConfig = selectedProvider ? PROVIDER_TYPE_CONFIG[selectedProvider] : null;
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+
+  // Get provider-specific data
+  const fundingOptions = getFundingOptionsForProvider(selectedProvider);
+  const scenarios = getScenariosForProvider(selectedProvider);
+  const pitfalls = getPitfallsForProvider(selectedProvider);
 
   const handleSpeak = () => {
     if (isSpeaking) {
       stopSpeaking();
       setIsSpeaking(false);
     } else {
-      speakText(TTS_SCRIPT);
+      const ttsScript = generateTTSScript(providerConfig?.label || null);
+      speakText(ttsScript);
       setIsSpeaking(true);
       setTimeout(() => setIsSpeaking(false), 60000);
     }
