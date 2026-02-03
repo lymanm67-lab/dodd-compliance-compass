@@ -100,7 +100,7 @@ export function WhyAuditsFail() {
             className="bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/20 rounded-xl p-8 text-center"
           >
             <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-4">
-              COMPASS helps you catch those gaps early
+              FocusOS helps you catch those gaps early
             </h3>
             <div className="grid md:grid-cols-3 gap-6 mt-6">
               <div className="flex flex-col items-center gap-2">
