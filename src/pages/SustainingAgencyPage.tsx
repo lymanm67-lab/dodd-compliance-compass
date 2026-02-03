@@ -46,6 +46,7 @@ import { MCOClaimSubmissionPlaceholder } from "@/components/agency-lifecycle/MCO
 import { FamilyPortalPlaceholder } from "@/components/agency-lifecycle/FamilyPortalPlaceholder";
 import { PayrollIntegrationPlaceholder } from "@/components/agency-lifecycle/PayrollIntegrationPlaceholder";
 import { FinancialStewardshipSustaining } from "@/components/agency-lifecycle/FinancialStewardshipSustaining";
+import { getDemoChecklistForProvider, getDemoAssessmentForProvider } from "@/data/providerSpecificDemoData";
 
 import { CYCLE_SCENARIOS_DATA } from "@/data/sustainingCycleScenariosData";
 import { getAssessmentQuestionsForProvider } from "@/data/providerSpecificAssessment";
@@ -265,27 +266,7 @@ const ASSESSMENT_QUESTIONS = [
   },
 ];
 
-// Demo data for pre-populated checklist
-const DEMO_COMPLETED_ITEMS = [
-  "daily-1", "daily-2", "daily-5",
-  "weekly-1", "weekly-2", "weekly-5",
-  "monthly-1", "monthly-3", "monthly-5",
-  "quarterly-1", "quarterly-5",
-  "annual-2", "annual-3", "annual-7"
-];
-
-const DEMO_ASSESSMENT_ANSWERS = {
-  q1: 2,
-  q2: 3,
-  q3: 2,
-  q4: 2,
-  q5: 3,
-  q6: 2,
-  q7: 2,
-  q8: 1,
-  q9: 2,
-  q10: 2
-};
+// Demo data is now provider-specific - imported from providerSpecificDemoData.ts
 
 export default function SustainingAgencyPage() {
   const { hasFeatureAccess, tier } = useSubscription();
@@ -363,11 +344,15 @@ Remember: an honest self-assessment is your first line of defense against compli
     }
   }, [savedResult, isRetaking]);
 
+  // Get provider-specific demo data
+  const demoChecklistItems = useMemo(() => getDemoChecklistForProvider(selectedProvider), [selectedProvider]);
+  const demoAssessmentAnswers = useMemo(() => getDemoAssessmentForProvider(selectedProvider), [selectedProvider]);
+
   // Load checklist from database or localStorage on mount
   useEffect(() => {
     if (isDemo) {
-      setCompletedItems(new Set(DEMO_COMPLETED_ITEMS));
-      setAssessmentAnswers(DEMO_ASSESSMENT_ANSWERS);
+      setCompletedItems(new Set(demoChecklistItems));
+      setAssessmentAnswers(demoAssessmentAnswers);
       setShowAssessment(true);
       setIsLoadingChecklist(false);
     } else {
@@ -378,7 +363,15 @@ Remember: an honest self-assessment is your first line of defense against compli
         setIsLoadingChecklist(false);
       });
     }
-  }, [isDemo, loadProgress]);
+  }, [isDemo, loadProgress, demoChecklistItems, demoAssessmentAnswers]);
+
+  // Update demo data when provider changes in demo mode
+  useEffect(() => {
+    if (isDemo && selectedProvider) {
+      setCompletedItems(new Set(demoChecklistItems));
+      setAssessmentAnswers(demoAssessmentAnswers);
+    }
+  }, [selectedProvider, isDemo, demoChecklistItems, demoAssessmentAnswers]);
 
   // Save checklist to database and localStorage when changed
   useEffect(() => {

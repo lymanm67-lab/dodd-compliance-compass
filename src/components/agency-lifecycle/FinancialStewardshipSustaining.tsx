@@ -38,6 +38,7 @@ import { cn } from "@/lib/utils";
 import { useDemo } from "@/contexts/DemoContext";
 import { toast } from "sonner";
 import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
+import { getDemoMetricsForProvider } from "@/data/providerSpecificDemoData";
 
 const TTS_SCRIPT = `Financial Stewardship for established agencies focuses on maintaining healthy cash flow and maximizing your margin.
 
@@ -80,15 +81,6 @@ const DEFAULT_METRICS: CashFlowMetrics = {
   denialRate: 0,
 };
 
-// Demo data - realistic Ohio agency scenario
-const DEMO_METRICS: CashFlowMetrics = {
-  currentCash: 48000,
-  monthlyExpenses: 32000,
-  accountsReceivable: 67000,
-  monthlyRevenue: 45000,
-  denialRate: 4.2,
-};
-
 const STORAGE_KEY = "financial-stewardship-sustaining-metrics";
 
 export function FinancialStewardshipSustaining() {
@@ -105,10 +97,13 @@ export function FinancialStewardshipSustaining() {
   // Effective demo mode - either global or local
   const isDemo = globalDemoMode || localDemoMode;
 
+  // Get provider-specific demo metrics
+  const providerDemoData = getDemoMetricsForProvider(selectedProvider);
+
   // Load saved metrics from localStorage on mount
   useEffect(() => {
     if (globalDemoMode) {
-      setMetrics(DEMO_METRICS);
+      setMetrics(providerDemoData);
       setLocalDemoMode(true);
     } else {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -123,7 +118,14 @@ export function FinancialStewardshipSustaining() {
       }
     }
     setIsLoaded(true);
-  }, [globalDemoMode]);
+  }, [globalDemoMode, providerDemoData]);
+
+  // Update demo metrics when provider changes
+  useEffect(() => {
+    if (localDemoMode) {
+      setMetrics(providerDemoData);
+    }
+  }, [selectedProvider, localDemoMode, providerDemoData]);
 
   // Save metrics to localStorage when changed
   useEffect(() => {
@@ -133,10 +135,12 @@ export function FinancialStewardshipSustaining() {
   }, [metrics, localDemoMode, isLoaded, globalDemoMode]);
 
   const loadDemoData = () => {
-    setMetrics(DEMO_METRICS);
+    setMetrics(providerDemoData);
     setLocalDemoMode(true);
     toast.success("Demo data loaded", {
-      description: "Showing sample Ohio agency financial data",
+      description: providerInfo 
+        ? `Showing ${providerInfo.shortLabel} financial scenario` 
+        : "Showing sample Ohio agency financial data",
     });
   };
 
@@ -252,8 +256,13 @@ export function FinancialStewardshipSustaining() {
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" />
             <span className="text-sm font-medium">Demo Mode Active</span>
+            {providerInfo && (
+              <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                {providerInfo.shortLabel}
+              </Badge>
+            )}
             <span className="text-xs text-muted-foreground">
-              – Showing sample Ohio agency data
+              – {providerDemoData.description}
             </span>
           </div>
           <Button 
