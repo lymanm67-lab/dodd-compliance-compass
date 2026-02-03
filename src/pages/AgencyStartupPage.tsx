@@ -761,7 +761,7 @@ export default function AgencyStartupPage() {
             {selectedProvider && providerGuidance && selectedProviderInfo && (
               <Alert 
                 className={`border-2 ${selectedProviderInfo.borderColor} [&>svg]:!text-primary`}
-                style={{ backgroundColor: '#dbeafe' }}
+                style={{ backgroundColor: '#bfdbfe' }}
               >
                 <selectedProviderInfo.icon className="h-5 w-5" />
                 <AlertTitle className="text-primary font-semibold">
