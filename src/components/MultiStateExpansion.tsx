@@ -11,62 +11,17 @@ import {
   Star,
   Globe,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  TrendingUp
 } from "lucide-react";
 import { toast } from "sonner";
-
-interface StateInfo {
-  code: string;
-  name: string;
-  status: "active" | "coming_soon" | "planned";
-  features?: string[];
-  launchDate?: string;
-  waitlistCount?: number;
-}
-
-const STATES: StateInfo[] = [
-  {
-    code: "OH",
-    name: "Ohio",
-    status: "active",
-    features: ["DODD Compliance", "EVV Integration", "MCO Billing", "Staff Certifications"]
-  },
-  {
-    code: "PA",
-    name: "Pennsylvania",
-    status: "coming_soon",
-    launchDate: "Q2 2026",
-    waitlistCount: 47
-  },
-  {
-    code: "IN",
-    name: "Indiana",
-    status: "coming_soon",
-    launchDate: "Q3 2026",
-    waitlistCount: 32
-  },
-  {
-    code: "MI",
-    name: "Michigan",
-    status: "coming_soon",
-    launchDate: "Q3 2026",
-    waitlistCount: 28
-  },
-  {
-    code: "KY",
-    name: "Kentucky",
-    status: "planned",
-    launchDate: "Q4 2026",
-    waitlistCount: 19
-  },
-  {
-    code: "WV",
-    name: "West Virginia",
-    status: "planned",
-    launchDate: "2027",
-    waitlistCount: 12
-  }
-];
+import { 
+  STATES_LIST, 
+  getActiveStates, 
+  getComingSoonStates, 
+  getPlannedStates,
+  StateConfig 
+} from "@/constants/stateConfigs";
 
 export function MultiStateExpansion() {
   const [selectedState, setSelectedState] = useState<string | null>(null);
@@ -85,17 +40,27 @@ export function MultiStateExpansion() {
     }
 
     setJoinedWaitlist([...joinedWaitlist, stateCode]);
-    toast.success(`You've been added to the ${STATES.find(s => s.code === stateCode)?.name} waitlist!`);
+    toast.success(`You've been added to the ${STATES_LIST.find(s => s.code === stateCode)?.name} waitlist!`);
     setEmail("");
     setSelectedState(null);
   };
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status: string, similarity?: number) => {
     switch (status) {
       case "active":
         return <Badge className="bg-primary">Active</Badge>;
       case "coming_soon":
-        return <Badge variant="secondary" className="bg-amber-500/20 text-amber-600">Coming Soon</Badge>;
+        return (
+          <div className="flex items-center gap-2">
+            <Badge variant="secondary" className="bg-amber-500/20 text-amber-600">Coming Soon</Badge>
+            {similarity && (
+              <Badge variant="outline" className="text-xs">
+                <TrendingUp className="h-3 w-3 mr-1" />
+                {similarity}% Similar
+              </Badge>
+            )}
+          </div>
+        );
       case "planned":
         return <Badge variant="outline">Planned</Badge>;
       default:
@@ -103,9 +68,9 @@ export function MultiStateExpansion() {
     }
   };
 
-  const activeStates = STATES.filter(s => s.status === "active");
-  const comingSoonStates = STATES.filter(s => s.status === "coming_soon");
-  const plannedStates = STATES.filter(s => s.status === "planned");
+  const activeStates = getActiveStates();
+  const comingSoonStates = getComingSoonStates();
+  const plannedStates = getPlannedStates();
 
   return (
     <div className="space-y-6">
@@ -176,17 +141,19 @@ export function MultiStateExpansion() {
             Coming Soon
           </CardTitle>
           <CardDescription>
-            Join the waitlist to get early access and help shape features for your state
+            States with similar regulatory requirements to Ohio. Join the waitlist for early access.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid md:grid-cols-2 gap-4">
-            {comingSoonStates.map((state) => (
+            {comingSoonStates
+              .sort((a, b) => (b.similarityToOhio || 0) - (a.similarityToOhio || 0))
+              .map((state) => (
               <div 
                 key={state.code}
                 className="p-4 rounded-lg border hover:border-primary/50 transition-colors"
               >
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center">
                       <span className="font-bold text-amber-600">{state.code}</span>
@@ -196,7 +163,13 @@ export function MultiStateExpansion() {
                       <p className="text-xs text-muted-foreground">Launch: {state.launchDate}</p>
                     </div>
                   </div>
-                  {getStatusBadge(state.status)}
+                  {getStatusBadge(state.status, state.similarityToOhio)}
+                </div>
+                
+                {/* Regulatory Info */}
+                <div className="mb-3 p-2 bg-muted/50 rounded text-xs">
+                  <span className="font-medium">{state.regulatoryAcronym}</span>
+                  <span className="text-muted-foreground"> • {state.adminCodePrefix}</span>
                 </div>
 
                 {selectedState === state.code ? (
