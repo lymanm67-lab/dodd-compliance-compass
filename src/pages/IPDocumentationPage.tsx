@@ -21,12 +21,12 @@ const currentYear = new Date().getFullYear();
 
 const intellectualPropertyItems = [
   {
-    name: "Compliance Compass App™",
+    name: "FocusOS™",
     type: "Trademark",
     status: "Active",
     registrationNumber: "Pending Registration",
     category: "Software Application",
-    description: "The primary application name and brand identity for the compliance management platform.",
+    description: "The primary application name and brand identity for the compliance operating system platform.",
     protectionScope: "United States",
     filingDate: "2024",
   },
@@ -84,7 +84,7 @@ const intellectualPropertyItems = [
 
 const copyrightedMaterials = [
   {
-    title: "Compliance Compass App Software",
+    title: "FocusOS Software",
     type: "Software",
     year: currentYear,
     description: "All source code, user interfaces, and functionality",

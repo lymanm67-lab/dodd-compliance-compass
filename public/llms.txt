@@ -1,10 +1,10 @@
-# DODD Compliance Compass - AI Crawler Information
+# FocusOS - AI Crawler Information
 
-> Ohio's Premier Compliance Operating System for DODD Providers
+> The Compliance Operating System for Ohio HCBS Providers
 
 ## Overview
 
-DODD Compliance Compass is a comprehensive compliance management platform specifically designed for Ohio Department of Developmental Disabilities (DODD) providers, including Home Health, Home Care, and IDD/DD agencies.
+FocusOS is a comprehensive compliance operating system specifically designed for Ohio Home & Community-Based Services (HCBS) providers, including DODD agencies, Home Health, Home Care, and IDD/DD agencies.
 
 ## Core Capabilities
 

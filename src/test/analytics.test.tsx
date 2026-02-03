@@ -178,10 +178,10 @@ describe('SEO Components', () => {
   describe('Meta Tag Generation', () => {
     it('generates correct page title', () => {
       const pageTitle = 'Compliance Snapshot';
-      const siteName = 'Compliance Compass App™';
+      const siteName = 'FocusOS™';
       const fullTitle = `${pageTitle} | ${siteName}`;
 
-      expect(fullTitle).toBe('Compliance Snapshot | Compliance Compass App™');
+      expect(fullTitle).toBe('Compliance Snapshot | FocusOS™');
       expect(fullTitle.length).toBeLessThan(60); // SEO best practice
     });
 
