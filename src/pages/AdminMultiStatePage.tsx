@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 import { 
   Table, 
   TableBody, 
@@ -20,7 +22,11 @@ import {
   Calendar,
   Users,
   TrendingUp,
-  ExternalLink
+  ExternalLink,
+  Bell,
+  Mail,
+  RefreshCw,
+  Loader2
 } from "lucide-react";
 import { 
   STATE_CONFIGS, 
@@ -30,13 +36,108 @@ import {
   getPlannedStates,
   type StateConfig 
 } from "@/constants/stateConfigs";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+
+interface ReminderSetting {
+  id?: string;
+  state_code: string;
+  state_name: string;
+  launch_date: string | null;
+  reminder_days: number[];
+  email_enabled: boolean;
+  last_reminder_sent: string | null;
+}
 
 export default function AdminMultiStatePage() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [reminderSettings, setReminderSettings] = useState<Record<string, ReminderSetting>>({});
+  const [loadingReminders, setLoadingReminders] = useState(true);
+  const [savingState, setSavingState] = useState<string | null>(null);
+  const [testingReminders, setTestingReminders] = useState(false);
   
   const activeStates = getActiveStates();
   const comingSoonStates = getComingSoonStates();
   const plannedStates = getPlannedStates();
+
+  // Load existing reminder settings
+  useEffect(() => {
+    loadReminderSettings();
+  }, []);
+
+  const loadReminderSettings = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("expansion_reminders")
+        .select("*");
+      
+      if (error) throw error;
+      
+      const settings: Record<string, ReminderSetting> = {};
+      (data || []).forEach((item: any) => {
+        settings[item.state_code] = item;
+      });
+      setReminderSettings(settings);
+    } catch (err) {
+      console.error("Error loading reminder settings:", err);
+    } finally {
+      setLoadingReminders(false);
+    }
+  };
+
+  const toggleEmailReminder = async (state: StateConfig) => {
+    setSavingState(state.code);
+    const existing = reminderSettings[state.code];
+    const newEnabled = !existing?.email_enabled;
+    
+    try {
+      if (existing?.id) {
+        // Update existing
+        const { error } = await supabase
+          .from("expansion_reminders")
+          .update({ email_enabled: newEnabled })
+          .eq("id", existing.id);
+        
+        if (error) throw error;
+      } else {
+        // Create new
+        const { error } = await supabase
+          .from("expansion_reminders")
+          .insert({
+            state_code: state.code,
+            state_name: state.name,
+            launch_date: state.launchDate || null,
+            email_enabled: newEnabled,
+            reminder_days: [30, 14, 7],
+          });
+        
+        if (error) throw error;
+      }
+      
+      toast.success(`Email reminders ${newEnabled ? 'enabled' : 'disabled'} for ${state.name}`);
+      await loadReminderSettings();
+    } catch (err: any) {
+      toast.error(`Failed to update: ${err.message}`);
+    } finally {
+      setSavingState(null);
+    }
+  };
+
+  const testReminders = async () => {
+    setTestingReminders(true);
+    try {
+      const response = await supabase.functions.invoke("expansion-reminders");
+      if (response.error) throw response.error;
+      
+      toast.success(`Processed ${response.data?.processed || 0} reminders`);
+      console.log("Reminder results:", response.data);
+      await loadReminderSettings();
+    } catch (err: any) {
+      toast.error(`Test failed: ${err.message}`);
+    } finally {
+      setTestingReminders(false);
+    }
+  };
 
   const filteredStates = STATES_LIST.filter(state =>
     state.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -46,9 +147,9 @@ export default function AdminMultiStatePage() {
   const getStatusBadge = (status: StateConfig["status"]) => {
     switch (status) {
       case "active":
-        return <Badge className="bg-green-500 text-white">Active</Badge>;
+        return <Badge className="bg-emerald-600 text-white">Active</Badge>;
       case "coming_soon":
-        return <Badge className="bg-amber-500 text-white">Coming Soon</Badge>;
+        return <Badge className="bg-amber-600 text-white">Coming Soon</Badge>;
       case "planned":
         return <Badge variant="secondary">Planned</Badge>;
       case "researching":
@@ -138,6 +239,70 @@ export default function AdminMultiStatePage() {
           </Card>
         </div>
 
+        {/* Reminder Settings */}
+        <Card className="mb-6 border-primary/30">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Bell className="h-5 w-5 text-primary" />
+                <div>
+                  <CardTitle>Expansion Reminders</CardTitle>
+                  <CardDescription>
+                    Get email notifications when state launches are approaching
+                  </CardDescription>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={testReminders}
+                disabled={testingReminders}
+                className="gap-2"
+              >
+                {testingReminders ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <RefreshCw className="h-4 w-4" />
+                )}
+                Test Reminders
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <p className="text-sm text-muted-foreground">
+                Email reminders will be sent at 30, 14, and 7 days before launch dates.
+              </p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {STATES_LIST.filter(s => s.status === "coming_soon" || s.status === "planned").map(state => (
+                  <div 
+                    key={state.code} 
+                    className="flex items-center justify-between p-3 border rounded-lg bg-muted/30"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Mail className="h-4 w-4 text-muted-foreground" />
+                      <div>
+                        <p className="text-sm font-medium">{state.name}</p>
+                        <p className="text-xs text-muted-foreground">{state.launchDate || "TBD"}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {savingState === state.code && (
+                        <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+                      )}
+                      <Switch
+                        checked={reminderSettings[state.code]?.email_enabled || false}
+                        onCheckedChange={() => toggleEmailReminder(state)}
+                        disabled={savingState === state.code || loadingReminders}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Search */}
         <Card className="mb-6">
           <CardContent className="pt-6">
@@ -170,6 +335,7 @@ export default function AdminMultiStatePage() {
                     <TableHead className="text-center">Similarity</TableHead>
                     <TableHead>Waitlist</TableHead>
                     <TableHead>Launch Date</TableHead>
+                    <TableHead className="text-center">Reminders</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -212,6 +378,22 @@ export default function AdminMultiStatePage() {
                           <span className="text-sm">{state.launchDate}</span>
                         ) : (
                           <span className="text-muted-foreground">TBD</span>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-center">
+                        {state.status !== "active" && (
+                          <div className="flex items-center justify-center">
+                            {reminderSettings[state.code]?.email_enabled ? (
+                              <Badge variant="default" className="gap-1">
+                                <Bell className="h-3 w-3" />
+                                On
+                              </Badge>
+                            ) : (
+                              <Badge variant="outline" className="text-muted-foreground">
+                                Off
+                              </Badge>
+                            )}
+                          </div>
                         )}
                       </TableCell>
                     </TableRow>
