@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import fdcLogo from "@/assets/fdc-logo.png";
+import fccaLogo from "@/assets/fcca-logo.png";
 import { PDF_BRANDING } from "@/lib/pdfBranding";
 import { Shield, Award, Sparkles } from "lucide-react";
 
@@ -142,11 +142,11 @@ export function TrademarkSplashScreen({ onComplete, duration = 1500 }: Trademark
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                   className="absolute inset-0 w-32 h-32 rounded-2xl bg-accent/20 blur-xl"
                 />
-                <div className="relative w-32 h-32 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/20 shadow-2xl">
+                <div className="relative w-32 h-32 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/20 shadow-2xl overflow-hidden">
                   <motion.img 
-                    src={fdcLogo} 
-                    alt="FDC Logo" 
-                    className="w-20 h-20 object-contain"
+                    src={fccaLogo} 
+                    alt="FCCA Logo" 
+                    className="w-28 h-28 object-cover rounded-xl"
                     animate={{ scale: [1, 1.05, 1] }}
                     transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                   />

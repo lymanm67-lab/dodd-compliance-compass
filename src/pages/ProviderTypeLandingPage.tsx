@@ -21,12 +21,20 @@ import {
   Heart,
   Car,
   Sun,
-  Wallet
+  Wallet,
+  XCircle,
+  Clock,
+  Frown,
+  Smile,
+  Sparkles,
+  Shield,
+  TrendingUp
 } from "lucide-react";
 import { PROVIDER_QUALIFICATIONS, getProviderById } from "@/data/providerQualificationsData";
 import { cn } from "@/lib/utils";
 import { Footer } from "@/components/Footer";
 import { MultiStateExpansion } from "@/components/MultiStateExpansion";
+import fccaLogo from "@/assets/fcca-logo.png";
 
 // Provider type metadata for SEO
 const PROVIDER_SEO_DATA: Record<string, { 
@@ -190,22 +198,160 @@ export default function ProviderTypeLandingPage() {
           <span className="text-foreground">{provider.name}</span>
         </nav>
 
-        {/* Hero Section */}
+        {/* Hero Section with Logo */}
         <div className="mb-12">
-          <div className="flex items-start gap-4 mb-6">
-            <div className={cn("p-4 rounded-xl bg-primary/10")}>
-              <IconComponent className={cn("h-10 w-10", provider.color)} />
+          <div className="flex flex-col md:flex-row items-start gap-6 mb-8">
+            <div className="flex items-center gap-4">
+              <img 
+                src={fccaLogo} 
+                alt="Focused Compliance Compass App" 
+                className="w-20 h-20 md:w-24 md:h-24 rounded-xl shadow-lg"
+              />
+              <div className={cn("p-4 rounded-xl bg-primary/10")}>
+                <IconComponent className={cn("h-10 w-10", provider.color)} />
+              </div>
             </div>
-            <div>
+            <div className="flex-1">
               <Badge variant="secondary" className="mb-2">{provider.type}</Badge>
-              <h1 className="text-3xl md:text-4xl font-bold text-foreground">
+              <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
                 {seoData.h1}
               </h1>
+              <p className="text-sm text-primary font-medium">
+                Powered by FCCA — Focused Compliance Compass App™
+              </p>
             </div>
           </div>
           <p className="text-lg text-muted-foreground max-w-3xl">
             {seoData.intro}
           </p>
+        </div>
+
+        {/* Pain to Joy Story Section */}
+        <div className="mb-16 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-red-500/5 via-yellow-500/5 to-green-500/5 rounded-3xl" />
+          <div className="relative p-8 md:p-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-2">
+              Your Journey from Chaos to Confidence
+            </h2>
+            <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
+              Every successful {provider.type} provider started exactly where you are now
+            </p>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {/* Pain Section */}
+              <div className="relative">
+                <div className="absolute -top-3 left-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                  BEFORE
+                </div>
+                <Card className="border-red-200 dark:border-red-900/50 bg-red-50/50 dark:bg-red-950/20 h-full">
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2 rounded-full bg-red-100 dark:bg-red-900/30">
+                        <Frown className="h-6 w-6 text-red-500" />
+                      </div>
+                      <h3 className="font-bold text-red-700 dark:text-red-400">The Compliance Nightmare</h3>
+                    </div>
+                    <ul className="space-y-3">
+                      <li className="flex items-start gap-2 text-sm text-red-700/80 dark:text-red-300/80">
+                        <XCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                        <span>Paperwork scattered across folders, emails, and sticky notes</span>
+                      </li>
+                      <li className="flex items-start gap-2 text-sm text-red-700/80 dark:text-red-300/80">
+                        <XCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                        <span>Sleepless nights before audits, scrambling to find documents</span>
+                      </li>
+                      <li className="flex items-start gap-2 text-sm text-red-700/80 dark:text-red-300/80">
+                        <Clock className="h-4 w-4 shrink-0 mt-0.5" />
+                        <span>Missed deadlines leading to citations and penalties</span>
+                      </li>
+                      <li className="flex items-start gap-2 text-sm text-red-700/80 dark:text-red-300/80">
+                        <XCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                        <span>Constant fear of "what am I forgetting?"</span>
+                      </li>
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Transformation Section */}
+              <div className="relative">
+                <div className="absolute -top-3 left-4 bg-yellow-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                  THE SHIFT
+                </div>
+                <Card className="border-yellow-200 dark:border-yellow-900/50 bg-yellow-50/50 dark:bg-yellow-950/20 h-full">
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2 rounded-full bg-yellow-100 dark:bg-yellow-900/30">
+                        <Sparkles className="h-6 w-6 text-yellow-600" />
+                      </div>
+                      <h3 className="font-bold text-yellow-700 dark:text-yellow-400">Discover FCCA</h3>
+                    </div>
+                    <div className="flex justify-center mb-4">
+                      <img 
+                        src={fccaLogo} 
+                        alt="FCCA Logo" 
+                        className="w-16 h-16 rounded-lg shadow-md"
+                      />
+                    </div>
+                    <p className="text-sm text-yellow-700/80 dark:text-yellow-300/80 text-center mb-3">
+                      The <strong>Focused Compliance Compass App</strong> transforms how {provider.type} providers manage compliance.
+                    </p>
+                    <div className="text-center">
+                      <ArrowRight className="h-8 w-8 text-yellow-500 mx-auto animate-pulse" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Joy Section */}
+              <div className="relative">
+                <div className="absolute -top-3 left-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                  AFTER
+                </div>
+                <Card className="border-green-200 dark:border-green-900/50 bg-green-50/50 dark:bg-green-950/20 h-full">
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2 rounded-full bg-green-100 dark:bg-green-900/30">
+                        <Smile className="h-6 w-6 text-green-500" />
+                      </div>
+                      <h3 className="font-bold text-green-700 dark:text-green-400">Compliance Confidence</h3>
+                    </div>
+                    <ul className="space-y-3">
+                      <li className="flex items-start gap-2 text-sm text-green-700/80 dark:text-green-300/80">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+                        <span>Everything organized in one dashboard, always accessible</span>
+                      </li>
+                      <li className="flex items-start gap-2 text-sm text-green-700/80 dark:text-green-300/80">
+                        <Shield className="h-4 w-4 shrink-0 mt-0.5" />
+                        <span>Walk into audits with confidence and complete documentation</span>
+                      </li>
+                      <li className="flex items-start gap-2 text-sm text-green-700/80 dark:text-green-300/80">
+                        <TrendingUp className="h-4 w-4 shrink-0 mt-0.5" />
+                        <span>Proactive reminders mean zero missed deadlines</span>
+                      </li>
+                      <li className="flex items-start gap-2 text-sm text-green-700/80 dark:text-green-300/80">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+                        <span>Peace of mind knowing you're always audit-ready</span>
+                      </li>
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            {/* CTA under story */}
+            <div className="mt-8 text-center">
+              <Button size="lg" asChild className="shadow-lg">
+                <Link to="/">
+                  Start Your Transformation with FCCA
+                  <ArrowRight className="h-5 w-5 ml-2" />
+                </Link>
+              </Button>
+              <p className="text-xs text-muted-foreground mt-2">
+                Join thousands of Ohio providers who've made the switch
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Quick Stats */}
@@ -376,12 +522,17 @@ export default function ProviderTypeLandingPage() {
 
           {/* Right Column - Sidebar */}
           <div className="space-y-6">
-            {/* CTA Card */}
+            {/* CTA Card with Logo */}
             <Card className="bg-primary/5 border-primary/30">
               <CardContent className="p-6 text-center">
-                <h3 className="font-semibold mb-2">Ready to Get Started?</h3>
+                <img 
+                  src={fccaLogo} 
+                  alt="FCCA Logo" 
+                  className="w-16 h-16 mx-auto mb-4 rounded-lg shadow-md"
+                />
+                <h3 className="font-semibold mb-2">Ready to Transform Your Compliance?</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Use Compliance Compass to track your certification progress and stay audit-ready.
+                  Use the <strong>Focused Compliance Compass App</strong> to track your certification progress and stay audit-ready—always.
                 </p>
                 <Button className="w-full" asChild>
                   <Link to="/">

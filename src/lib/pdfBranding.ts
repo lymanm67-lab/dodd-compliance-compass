@@ -1,10 +1,13 @@
 // Shared PDF branding for Focused Driven Compliance, LLC
 import fdcLogo from "@/assets/fdc-logo.png";
+import fccaLogo from "@/assets/fcca-logo.png";
 
 export const PDF_BRANDING = {
   companyName: "Focused Driven Compliance, LLC",
-  appName: "Compliance Compass App™",
-  appNameShort: "Compliance Compass™",
+  appName: "Focused Compliance Compass App™",
+  appNameShort: "FCCA™",
+  appNameFull: "Focused Compliance Compass App (FCCA)™",
+  appNameLegacy: "Compliance Compass App™", // Keep for backward compatibility
   website: "www.focusdrivencompliance.com",
   primaryColor: "#1e3a5f",
   accentColor: "#f59e0b",
@@ -12,6 +15,7 @@ export const PDF_BRANDING = {
   yellowColor: "#eab308",
   redColor: "#ef4444",
   logo: fdcLogo,
+  appLogo: fccaLogo, // New app-specific logo
   // Proprietary Frameworks
   frameworks: {
     iCant: "I CAN'T™ Barrier Assessment Framework",
@@ -21,7 +25,7 @@ export const PDF_BRANDING = {
     serve: "SERVE™ Values Framework",
   },
   // Legal notices
-  trademarkNotice: "Compliance Compass App™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks of Focused Driven Compliance, LLC.",
+  trademarkNotice: "FCCA (Focused Compliance Compass App)™, I CAN'T™, I WILL™, Bridge to Action™, SCALE Effect™, and SERVE™ are trademarks of Focused Driven Compliance, LLC.",
   copyrightNotice: `© ${new Date().getFullYear()} Focused Driven Compliance, LLC. All rights reserved.`,
   proprietaryNotice: "This application contains proprietary methodologies and intellectual property protected under applicable laws. Unauthorized reproduction, distribution, or use is strictly prohibited.",
   // Watermark settings
