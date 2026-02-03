@@ -16,6 +16,8 @@ import {
   TrendingUp,
   Briefcase,
   GraduationCap,
+  Car,
+  Sun,
 } from "lucide-react";
 
 interface FundingScenario {
@@ -377,6 +379,107 @@ const FUNDING_SCENARIOS: FundingScenario[] = [
       "Background checks all staff",
     ],
   },
+  {
+    id: "medical-transportation",
+    type: "Med Transport",
+    name: "Medical Transportation (NEMT)",
+    icon: Car,
+    description: "Non-Emergency Medical Transportation services for Medicaid members through broker networks. Lower startup costs with steady demand.",
+    startupCosts: [
+      { category: "PUCO Certification", amount: "$2,000 - $5,000" },
+      { category: "Commercial Auto Insurance", amount: "$8,000 - $20,000/year", note: "$1M+ liability" },
+      { category: "Vehicles (1-3)", amount: "$15,000 - $45,000", note: "Used wheelchair-accessible" },
+      { category: "Vehicle Modifications", amount: "$3,000 - $10,000", note: "Lifts, tie-downs" },
+      { category: "Broker Credentialing", amount: "$500 - $1,500", note: "ModivCare, MTM, LogistiCare" },
+      { category: "Driver Training & Certification", amount: "$1,000 - $3,000" },
+      { category: "GPS/Dispatch System", amount: "$1,500 - $4,000" },
+      { category: "Working Capital (3 months)", amount: "$10,000 - $25,000" },
+    ],
+    totalStartup: "$41,000 - $113,500",
+    monthlyOperating: "$8,000 - $20,000",
+    revenueTimeline: "2-4 months to first payment",
+    breakEvenMonths: 6,
+    scenario: {
+      title: "NEMT Provider in Columbus",
+      description: "Marcus started with 2 wheelchair-accessible vans, credentialing with ModivCare and MTM. Focusing on dialysis runs and day program transport, he completed 400 trips/month by month 6 at an average of $35/trip.",
+      individuals: 80,
+      monthlyRevenue: "$14,000",
+      yearOneProjection: "$168,000 revenue, +$32,000 net",
+    },
+    pros: [
+      "Lower startup costs than residential",
+      "Steady demand from Medicaid benefit",
+      "Scalable with additional vehicles",
+      "Recurring trips (dialysis, day programs)",
+      "Can add stretcher/wheelchair premium services",
+    ],
+    cons: [
+      "Tight margins on broker rates",
+      "High vehicle maintenance costs",
+      "No-shows reduce profitability",
+      "Payment delays (30-60 days)",
+      "Insurance costs significant",
+    ],
+    requirements: [
+      "PUCO for-hire vehicle certification",
+      "Commercial auto insurance ($1M+ recommended)",
+      "Vehicle safety inspections",
+      "Driver BCI/FBI background checks",
+      "CPR/First Aid certification for drivers",
+      "Broker credentialing (ModivCare, MTM)",
+    ],
+  },
+  {
+    id: "adult-day",
+    type: "Adult Day",
+    name: "Adult Day Services Program",
+    icon: Sun,
+    description: "Community-based day programs providing supervision, activities, and skill building. Predictable revenue with economies of scale.",
+    startupCosts: [
+      { category: "Facility Lease/Purchase", amount: "$30,000 - $80,000", note: "Or $2,000-$5,000/mo lease" },
+      { category: "Facility Renovations", amount: "$20,000 - $60,000", note: "ADA, fire safety" },
+      { category: "Program Equipment & Supplies", amount: "$10,000 - $25,000" },
+      { category: "Kitchen/Food Service Setup", amount: "$8,000 - $20,000" },
+      { category: "Vehicle (accessible)", amount: "$35,000 - $55,000", note: "If providing transport" },
+      { category: "DODD Certification", amount: "$5,000 - $12,000" },
+      { category: "Initial Staffing (90 days)", amount: "$45,000 - $90,000" },
+      { category: "Insurance (annual)", amount: "$10,000 - $25,000" },
+      { category: "Working Capital (6 months)", amount: "$50,000 - $100,000" },
+    ],
+    totalStartup: "$213,000 - $467,000",
+    monthlyOperating: "$30,000 - $65,000",
+    revenueTimeline: "3-5 months to first payment",
+    breakEvenMonths: 14,
+    scenario: {
+      title: "Adult Day Program in Youngstown",
+      description: "Lisa converted a former daycare facility into an Adult Day Services program. With capacity for 30 participants and an average daily rate of $85, she reached 75% occupancy (22 daily attendees) by month 8.",
+      individuals: 22,
+      monthlyRevenue: "$37,400",
+      yearOneProjection: "$448,800 revenue, +$42,000 net",
+    },
+    pros: [
+      "Predictable daily attendance revenue",
+      "Lower staffing costs than 24/7 programs",
+      "Strong demand as workshop alternatives",
+      "Multiple funding streams possible",
+      "Can serve 20-50+ participants at scale",
+    ],
+    cons: [
+      "Significant facility investment",
+      "Transportation often expected",
+      "Daytime staff recruitment challenges",
+      "Weather/illness affects attendance",
+      "Programming requires ongoing creativity",
+    ],
+    requirements: [
+      "DODD Adult Day Services certification",
+      "Licensed facility (fire, safety, ADA)",
+      "Program director with DODD training",
+      "Staff-to-participant ratios (1:6 to 1:8)",
+      "Activity programming documentation",
+      "Transportation plan if provided",
+    ],
+  },
 ];
 
 export function AgencyFundingScenarios() {
@@ -389,7 +492,7 @@ export function AgencyFundingScenarios() {
     >
       <div className="px-4 md:px-8">
         <Tabs defaultValue="icf">
-          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-6">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
             {FUNDING_SCENARIOS.map((scenario) => {
               const IconComponent = scenario.icon;
               return (

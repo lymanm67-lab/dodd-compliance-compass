@@ -113,6 +113,8 @@ export const navCategories: NavCategory[] = [
       { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional" },
       { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth" },
       { href: "/provider-types#home-health", label: "Home Health", icon: Stethoscope, iconColor: "text-red-400", tier: "growth" },
+      { href: "/provider-types#medical-transportation", label: "Med Transport", icon: Compass, iconColor: "text-sky-400", tier: "growth" },
+      { href: "/provider-types#adult-day-services", label: "Adult Day", icon: Calendar, iconColor: "text-violet-400", tier: "growth" },
     ],
   },
   // 7. Sustaining & Growth
