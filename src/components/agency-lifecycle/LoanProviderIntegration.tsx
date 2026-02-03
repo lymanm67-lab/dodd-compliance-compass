@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 import { DollarSign, Building2, Calculator, ExternalLink, Landmark, TrendingUp } from "lucide-react";
+import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
+import { cn } from "@/lib/utils";
 
 interface LoanProvider {
   name: string;
@@ -65,6 +67,8 @@ const LOAN_PROVIDERS: LoanProvider[] = [
 ];
 
 export function LoanProviderIntegration() {
+  const { getProviderInfo, selectedProvider } = useProviderSelection();
+  const providerInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
   const [startupCost, setStartupCost] = useState<number>(75000);
   const [selectedTerm, setSelectedTerm] = useState<number>(10);
 
@@ -83,9 +87,14 @@ export function LoanProviderIntegration() {
   return (
     <Card className="border-green-500/20 bg-gradient-to-br from-green-500/5 to-emerald-500/5">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
+        <CardTitle className="flex items-center gap-2 text-lg flex-wrap">
           <Landmark className="h-5 w-5 text-green-600" />
           Funding & Loan Provider Matching
+          {providerInfo && (
+            <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+              {providerInfo.shortLabel}
+            </Badge>
+          )}
           <Badge variant="secondary" className="ml-2 bg-green-100 text-green-700">Free Tool</Badge>
         </CardTitle>
         <p className="text-sm text-muted-foreground">

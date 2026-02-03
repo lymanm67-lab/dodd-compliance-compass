@@ -20,6 +20,7 @@ import {
 import { useFavoriteCountyBoards } from "@/hooks/useFavoriteCountyBoards";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
 
 interface Organization {
   id: string;
@@ -202,6 +203,8 @@ const COUNTY_BOARDS = [
 export function NetworkingResources() {
   const [activeTab, setActiveTab] = useState("professional");
   const { favorites, toggleFavorite, isFavorite } = useFavoriteCountyBoards();
+  const { getProviderInfo, selectedProvider } = useProviderSelection();
+  const providerInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
 
   const renderOrgCard = (org: Organization) => (
     <motion.div
@@ -263,7 +266,14 @@ export function NetworkingResources() {
           <Handshake className="w-5 h-5 text-primary" />
         </div>
         <div>
-          <h3 className="font-semibold">Professional Networking & Memberships</h3>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="font-semibold">Professional Networking & Memberships</h3>
+            {providerInfo && (
+              <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                {providerInfo.shortLabel}
+              </Badge>
+            )}
+          </div>
           <p className="text-sm text-muted-foreground">
             Build relationships with key organizations in the DD community
           </p>

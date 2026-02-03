@@ -25,6 +25,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
+import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
 import { cn } from "@/lib/utils";
 
 const TTS_SCRIPT = `The 6 to 12 Month Savings Plan helps you build the financial foundation needed before launching your agency.
@@ -62,6 +63,8 @@ export function FinancialSavingsPlanCalculator() {
   const [currentSavings, setCurrentSavings] = useState(5000);
   const [monthlySavingsCapacity, setMonthlySavingsCapacity] = useState(3000);
   const [goals, setGoals] = useState<SavingsGoal>(DEFAULT_COSTS);
+  const { getProviderInfo, selectedProvider } = useProviderSelection();
+  const providerInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
 
   const totalNeeded = Object.values(goals).reduce((sum, val) => sum + val, 0);
   const remaining = Math.max(0, totalNeeded - currentSavings);
@@ -107,7 +110,14 @@ export function FinancialSavingsPlanCalculator() {
                   <Calendar className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <CardTitle className="text-base">6-12 Month Savings Plan</CardTitle>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <CardTitle className="text-base">6-12 Month Savings Plan</CardTitle>
+                    {providerInfo && (
+                      <Badge variant="outline" className={cn("text-xs", providerInfo.color, providerInfo.bgColor)}>
+                        {providerInfo.shortLabel}
+                      </Badge>
+                    )}
+                  </div>
                   <CardDescription>Build your launch fund with a personalized roadmap</CardDescription>
                 </div>
               </div>
