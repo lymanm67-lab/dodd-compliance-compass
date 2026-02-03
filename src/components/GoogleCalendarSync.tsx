@@ -46,7 +46,7 @@ export function GoogleCalendarSync({ events, calendarName = "Compliance Events" 
     const icsLines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//DODD Compliance Compass//Calendar Export//EN",
+      "PRODID:-//FocusOS//Calendar Export//EN",
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH",
       `X-WR-CALNAME:${calendarName}`,

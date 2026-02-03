@@ -6,7 +6,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 interface ComparisonFeature {
   feature: string;
-  complianceCompass: boolean | string;
+  focusOS: boolean | string;
   enterprisePlatforms: boolean | string;
   regionalSoftware: boolean | string;
   traditionalConsultants: boolean | string;
@@ -16,84 +16,84 @@ interface ComparisonFeature {
 const comparisonData: ComparisonFeature[] = [
   {
     feature: "Ohio DODD-Specific Content",
-    complianceCompass: true,
+    focusOS: true,
     enterprisePlatforms: "Generic",
     regionalSoftware: true,
     traditionalConsultants: true,
   },
   {
     feature: "24/7 AI Compliance Coach",
-    complianceCompass: true,
+    focusOS: true,
     enterprisePlatforms: false,
     regionalSoftware: false,
     traditionalConsultants: false,
   },
   {
     feature: "Self-Service Mock Audit",
-    complianceCompass: true,
+    focusOS: true,
     enterprisePlatforms: false,
     regionalSoftware: false,
     traditionalConsultants: "Manual",
   },
   {
     feature: "AI-Powered POC Generator",
-    complianceCompass: true,
+    focusOS: true,
     enterprisePlatforms: false,
     regionalSoftware: false,
     traditionalConsultants: "Manual",
   },
   {
     feature: "Real-Time DODD Updates",
-    complianceCompass: true,
+    focusOS: true,
     enterprisePlatforms: "Delayed",
     regionalSoftware: "Limited",
     traditionalConsultants: "Limited",
   },
   {
     feature: "Staff Training Tracking",
-    complianceCompass: true,
+    focusOS: true,
     enterprisePlatforms: true,
     regionalSoftware: true,
     traditionalConsultants: "Manual",
   },
   {
     feature: "Site Visit Prep Checklist",
-    complianceCompass: true,
+    focusOS: true,
     enterprisePlatforms: false,
     regionalSoftware: "Basic",
     traditionalConsultants: true,
   },
   {
     feature: "Agency Lifecycle Support",
-    complianceCompass: true,
+    focusOS: true,
     enterprisePlatforms: false,
     regionalSoftware: false,
     traditionalConsultants: true,
   },
   {
     feature: "SCALE Effect Framework",
-    complianceCompass: true,
+    focusOS: true,
     enterprisePlatforms: false,
     regionalSoftware: false,
     traditionalConsultants: false,
   },
   {
     feature: "DRIVEN POC Framework",
-    complianceCompass: true,
+    focusOS: true,
     enterprisePlatforms: false,
     regionalSoftware: false,
     traditionalConsultants: false,
   },
   {
     feature: "EVV Integration",
-    complianceCompass: "Coming Soon",
+    focusOS: "Coming Soon",
     enterprisePlatforms: true,
     regionalSoftware: true,
     traditionalConsultants: false,
   },
   {
     feature: "Cost (Monthly)",
-    complianceCompass: "From $0",
+    focusOS: "From $0",
     enterprisePlatforms: "$500+",
     regionalSoftware: "$200+",
     traditionalConsultants: "$2,000+",
@@ -130,7 +130,7 @@ export function CompetitiveComparison() {
   const rankings = [
     {
       rank: 1,
-      title: "Compliance Compass App",
+      title: "FocusOS",
       score: "99/100",
       icon: Trophy,
       color: "text-accent",
@@ -182,10 +182,10 @@ export function CompetitiveComparison() {
             Competitive Analysis
           </Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            How Does <span className="text-primary">Compliance Compass App</span> Compare?
+            How Does <span className="text-primary">FocusOS</span> Compare?
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            See why Ohio DODD agencies choose Compliance Compass App over traditional solutions
+            See why Ohio DODD agencies choose FocusOS over traditional solutions
           </p>
         </motion.div>
 
@@ -238,7 +238,7 @@ export function CompetitiveComparison() {
                     <th className="text-center p-4 font-medium">
                       <div className="flex flex-col items-center">
                         <Trophy className="h-4 w-4 text-accent mb-1" />
-                        <span className="text-primary">Compliance Compass</span>
+                        <span className="text-primary">FocusOS</span>
                       </div>
                     </th>
                     <th className="text-center p-4 font-medium">
@@ -275,7 +275,7 @@ export function CompetitiveComparison() {
                     <tr key={row.feature} className={index % 2 === 0 ? 'bg-muted/20' : ''}>
                       <td className="p-4 font-medium">{row.feature}</td>
                       <td className="p-4 text-center">
-                        <div className="flex justify-center">{renderValue(row.complianceCompass)}</div>
+                        <div className="flex justify-center">{renderValue(row.focusOS)}</div>
                       </td>
                       <td className="p-4 text-center">
                         <div className="flex justify-center">{renderValue(row.enterprisePlatforms)}</div>

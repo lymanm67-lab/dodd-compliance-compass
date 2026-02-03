@@ -262,12 +262,12 @@ const getExpirationStatus = (date?: string) => {
             </CardContent>
           </Card>
 
-          {/* Compass AI Prompts Section */}
+          {/* FocusOS AI Prompts Section */}
           <Card className="mb-6 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
             <CardContent className="py-4">
               <div className="flex items-center gap-2 mb-3">
                 <MessageSquare className="h-5 w-5 text-primary" />
-                <span className="font-medium text-foreground">Ask Compass</span>
+                <span className="font-medium text-foreground">Ask FocusOS</span>
                 <span className="text-sm text-muted-foreground">— Your compliance document assistant</span>
               </div>
               <div className="flex flex-wrap gap-2">

@@ -37,7 +37,7 @@ export default function POCGeneratorPage() {
                   <span className="font-semibold">AI-Powered</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Compass AI generates professional POC language
+                  FocusOS AI generates professional POC language
                 </p>
               </CardContent>
             </Card>

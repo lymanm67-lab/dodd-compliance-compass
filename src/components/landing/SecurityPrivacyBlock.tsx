@@ -86,7 +86,7 @@ export function SecurityPrivacyBlock() {
                   </motion.div>
                   
                   <motion.p variants={itemVariants} className="text-muted-foreground mb-6">
-                    COMPASS is built with security-first architecture. Your compliance data stays protected with 
+                    FocusOS is built with security-first architecture. Your compliance data stays protected with 
                     industry-leading encryption and privacy controls.
                   </motion.p>
 

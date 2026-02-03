@@ -34,7 +34,7 @@ const pillars = [
   { letter: "S", word: "Staff Success", icon: Award, color: "bg-rose-500" },
 ];
 
-export function WhatIsCompass() {
+export function WhatIsFocusOS() {
   return (
     <section className="py-16 md:py-24 bg-background">
       <div className="container px-4">

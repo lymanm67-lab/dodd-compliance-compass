@@ -206,7 +206,7 @@ export default function NetLinkLandingPage() {
                 <CardTitle className="text-lg">Member Network</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                Connect with other Compass users. Find providers in your region. Build your support network.
+                Connect with other FocusOS users. Find providers in your region. Build your support network.
               </CardContent>
             </Card>
           </div>

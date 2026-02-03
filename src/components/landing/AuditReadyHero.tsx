@@ -107,7 +107,7 @@ export function AuditReadyHero() {
               </li>
             </ul>
             <p className="mt-6 text-foreground font-medium">
-              COMPASS turns daily compliance work into organized proof, so audit week becomes <span className="text-traffic-green">confirmation, not chaos</span>. It supports quality care and a clear path for staff growth, because strong documentation should reflect strong service—not stress.
+              FocusOS turns daily compliance work into organized proof, so audit week becomes <span className="text-traffic-green">confirmation, not chaos</span>. It supports quality care and a clear path for staff growth, because strong documentation should reflect strong service—not stress.
             </p>
           </motion.div>
 

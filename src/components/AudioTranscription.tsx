@@ -282,7 +282,7 @@ export function AudioTranscription({ onTranscript, className, showCard = true }:
       onTranscript?.(data.text);
       toast({
         title: "Transcription Complete",
-        description: "Your audio has been converted to text. You can edit or polish it with Compass.",
+        description: "Your audio has been converted to text. You can edit or polish it with FocusOS.",
       });
     } catch (error: any) {
       console.error("Transcription error:", error);
@@ -299,7 +299,7 @@ export function AudioTranscription({ onTranscript, className, showCard = true }:
     }
   };
 
-  const polishWithCompass = async () => {
+  const polishWithFocusOS = async () => {
     if (!transcript.trim()) return;
     
     setIsPolishing(true);
@@ -324,14 +324,14 @@ ${transcript}`,
         onTranscript?.(data.response);
         toast({
           title: "Text Polished",
-          description: "Grammar and spelling have been corrected by Compass.",
+          description: "Grammar and spelling have been corrected by FocusOS.",
         });
       }
     } catch (error: any) {
       console.error("Polish error:", error);
       toast({
         title: "Polish Failed",
-        description: "Could not connect to Compass. Please try again.",
+        description: "Could not connect to FocusOS. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -473,7 +473,7 @@ ${transcript}`,
               <Button 
                 variant="secondary" 
                 size="sm" 
-                onClick={polishWithCompass}
+                onClick={polishWithFocusOS}
                 disabled={isPolishing}
                 className="gap-1 bg-gradient-to-r from-primary/20 to-accent/20 hover:from-primary/30 hover:to-accent/30"
               >

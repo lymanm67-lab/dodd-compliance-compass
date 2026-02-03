@@ -330,7 +330,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
       "Emphasize the SHIFT in mindset: proactive vs reactive",
-      "COMPASS acronym — write it out if on whiteboard",
+      "FOCUS acronym — write it out if on whiteboard",
       "Key message: 'Every click in the app is building your audit trail'",
       "Pause on 'Ohio DODD' — this is SPECIFICALLY for them",
     ],
@@ -645,7 +645,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     section: "Billing & Revenue",
     sectionTime: "10 min",
     title: "The ROI is Clear",
-    subtitle: "Compass Pays for Itself",
+    subtitle: "FocusOS Pays for Itself",
     bulletPoints: [
       "Recover just ONE denied claim = 3 months of subscription",
       "Save 10 hours/month on billing = $500+ in staff time",
@@ -966,7 +966,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     id: "ai-assistant",
     section: "Leadership Tools",
     sectionTime: "5 min",
-    title: "Compass AI Assistant",
+    title: "FocusOS AI Assistant",
     subtitle: "Your 24/7 Compliance Expert",
     bulletPoints: [
       "Ask any compliance question, anytime",
