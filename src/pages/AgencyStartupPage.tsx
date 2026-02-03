@@ -60,6 +60,7 @@ import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { ProviderSelector } from "@/components/agency-lifecycle/ProviderSelector";
+import { HCBSEcosystemExplainer } from "@/components/agency-lifecycle/HCBSEcosystemExplainer";
 import { useProviderSelection, PROVIDER_TYPES, ProviderTypeId } from "@/contexts/ProviderSelectionContext";
 
 // Provider-specific guidance for Step 2 modules
@@ -718,6 +719,9 @@ export default function AgencyStartupPage() {
 
         {/* Provider Type Filter */}
         <ProviderSelector />
+        
+        {/* HCBS Ecosystem Explainer */}
+        <HCBSEcosystemExplainer />
 
         {/* Preview Banner */}
         {isPreviewMode && (
