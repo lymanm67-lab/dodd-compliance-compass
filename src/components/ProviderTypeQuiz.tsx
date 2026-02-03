@@ -18,7 +18,9 @@ import {
   Trophy,
   Sparkles,
   Users,
-  Stethoscope
+  Stethoscope,
+  Car,
+  Sun
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -37,80 +39,90 @@ const questions: QuizQuestion[] = [
     id: "capital",
     question: "How much startup capital do you have available?",
     options: [
-      { value: "minimal", label: "Under $5,000", scores: { independent: 3, sharedLiving: 2, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0 } },
-      { value: "modest", label: "$5,000 - $25,000", scores: { independent: 2, sharedLiving: 3, agency: 2, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 2 } },
-      { value: "moderate", label: "$25,000 - $150,000", scores: { independent: 1, sharedLiving: 1, agency: 3, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 3 } },
-      { value: "significant", label: "$150,000+", scores: { independent: 0, sharedLiving: 0, agency: 2, groupHome: 3, icf: 2, youthHousing: 3, homeHealth: 2 } },
+      { value: "minimal", label: "Under $5,000", scores: { independent: 3, sharedLiving: 2, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0, medTransport: 0, adultDay: 0 } },
+      { value: "modest", label: "$5,000 - $25,000", scores: { independent: 2, sharedLiving: 3, agency: 2, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 2, medTransport: 2, adultDay: 0 } },
+      { value: "moderate", label: "$25,000 - $150,000", scores: { independent: 1, sharedLiving: 1, agency: 3, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 3, medTransport: 3, adultDay: 2 } },
+      { value: "significant", label: "$150,000+", scores: { independent: 0, sharedLiving: 0, agency: 2, groupHome: 3, icf: 2, youthHousing: 3, homeHealth: 2, medTransport: 2, adultDay: 3 } },
     ]
   },
   {
     id: "experience",
     question: "What is your experience level with DD or healthcare services?",
     options: [
-      { value: "none", label: "New to the field", scores: { independent: 3, sharedLiving: 2, agency: 1, groupHome: 0, icf: 0, youthHousing: 1, homeHealth: 0 } },
-      { value: "some", label: "1-3 years as DSP/CNA", scores: { independent: 2, sharedLiving: 3, agency: 2, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 2 } },
-      { value: "experienced", label: "3-5 years in DD/Healthcare", scores: { independent: 1, sharedLiving: 2, agency: 3, groupHome: 2, icf: 1, youthHousing: 2, homeHealth: 3 } },
-      { value: "expert", label: "5+ years management/clinical", scores: { independent: 0, sharedLiving: 1, agency: 2, groupHome: 3, icf: 3, youthHousing: 3, homeHealth: 3 } },
+      { value: "none", label: "New to the field", scores: { independent: 3, sharedLiving: 2, agency: 1, groupHome: 0, icf: 0, youthHousing: 1, homeHealth: 0, medTransport: 2, adultDay: 0 } },
+      { value: "some", label: "1-3 years as DSP/CNA", scores: { independent: 2, sharedLiving: 3, agency: 2, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 2, medTransport: 2, adultDay: 2 } },
+      { value: "experienced", label: "3-5 years in DD/Healthcare", scores: { independent: 1, sharedLiving: 2, agency: 3, groupHome: 2, icf: 1, youthHousing: 2, homeHealth: 3, medTransport: 2, adultDay: 3 } },
+      { value: "expert", label: "5+ years management/clinical", scores: { independent: 0, sharedLiving: 1, agency: 2, groupHome: 3, icf: 3, youthHousing: 3, homeHealth: 3, medTransport: 1, adultDay: 3 } },
     ]
   },
   {
     id: "scale",
     question: "How many individuals do you want to serve?",
     options: [
-      { value: "few", label: "1-2 individuals", scores: { independent: 3, sharedLiving: 3, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0 } },
-      { value: "several", label: "3-10 individuals", scores: { independent: 1, sharedLiving: 1, agency: 3, groupHome: 2, icf: 0, youthHousing: 2, homeHealth: 2 } },
-      { value: "many", label: "10-50 individuals", scores: { independent: 0, sharedLiving: 0, agency: 3, groupHome: 3, icf: 2, youthHousing: 3, homeHealth: 3 } },
-      { value: "large", label: "50+ individuals", scores: { independent: 0, sharedLiving: 0, agency: 2, groupHome: 2, icf: 3, youthHousing: 2, homeHealth: 3 } },
+      { value: "few", label: "1-2 individuals", scores: { independent: 3, sharedLiving: 3, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0, medTransport: 0, adultDay: 0 } },
+      { value: "several", label: "3-10 individuals", scores: { independent: 1, sharedLiving: 1, agency: 3, groupHome: 2, icf: 0, youthHousing: 2, homeHealth: 2, medTransport: 2, adultDay: 1 } },
+      { value: "many", label: "10-50 individuals", scores: { independent: 0, sharedLiving: 0, agency: 3, groupHome: 3, icf: 2, youthHousing: 3, homeHealth: 3, medTransport: 3, adultDay: 3 } },
+      { value: "large", label: "50+ individuals", scores: { independent: 0, sharedLiving: 0, agency: 2, groupHome: 2, icf: 3, youthHousing: 2, homeHealth: 3, medTransport: 3, adultDay: 3 } },
     ]
   },
   {
     id: "time",
     question: "How quickly do you want to start?",
     options: [
-      { value: "asap", label: "Within 1-2 months", scores: { independent: 3, sharedLiving: 2, agency: 1, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0 } },
-      { value: "soon", label: "2-6 months", scores: { independent: 2, sharedLiving: 3, agency: 2, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 2 } },
-      { value: "planning", label: "6-12 months", scores: { independent: 1, sharedLiving: 1, agency: 2, groupHome: 3, icf: 1, youthHousing: 3, homeHealth: 3 } },
-      { value: "longterm", label: "1+ year planning", scores: { independent: 0, sharedLiving: 0, agency: 1, groupHome: 2, icf: 3, youthHousing: 2, homeHealth: 2 } },
+      { value: "asap", label: "Within 1-2 months", scores: { independent: 3, sharedLiving: 2, agency: 1, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0, medTransport: 2, adultDay: 0 } },
+      { value: "soon", label: "2-6 months", scores: { independent: 2, sharedLiving: 3, agency: 2, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 2, medTransport: 3, adultDay: 2 } },
+      { value: "planning", label: "6-12 months", scores: { independent: 1, sharedLiving: 1, agency: 2, groupHome: 3, icf: 1, youthHousing: 3, homeHealth: 3, medTransport: 1, adultDay: 3 } },
+      { value: "longterm", label: "1+ year planning", scores: { independent: 0, sharedLiving: 0, agency: 1, groupHome: 2, icf: 3, youthHousing: 2, homeHealth: 2, medTransport: 0, adultDay: 2 } },
     ]
   },
   {
     id: "lifestyle",
     question: "What work-life balance are you looking for?",
     options: [
-      { value: "flexible", label: "Flexible, part-time work", scores: { independent: 3, sharedLiving: 1, agency: 1, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 1 } },
-      { value: "fulltime", label: "Standard full-time", scores: { independent: 2, sharedLiving: 2, agency: 3, groupHome: 1, icf: 1, youthHousing: 2, homeHealth: 3 } },
-      { value: "committed", label: "Very committed, long hours", scores: { independent: 1, sharedLiving: 3, agency: 2, groupHome: 2, icf: 2, youthHousing: 3, homeHealth: 2 } },
-      { value: "allIn", label: "All-in, live-in possible", scores: { independent: 0, sharedLiving: 3, agency: 1, groupHome: 3, icf: 2, youthHousing: 2, homeHealth: 1 } },
+      { value: "flexible", label: "Flexible, part-time work", scores: { independent: 3, sharedLiving: 1, agency: 1, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 1, medTransport: 2, adultDay: 0 } },
+      { value: "fulltime", label: "Standard full-time", scores: { independent: 2, sharedLiving: 2, agency: 3, groupHome: 1, icf: 1, youthHousing: 2, homeHealth: 3, medTransport: 3, adultDay: 3 } },
+      { value: "committed", label: "Very committed, long hours", scores: { independent: 1, sharedLiving: 3, agency: 2, groupHome: 2, icf: 2, youthHousing: 3, homeHealth: 2, medTransport: 2, adultDay: 2 } },
+      { value: "allIn", label: "All-in, live-in possible", scores: { independent: 0, sharedLiving: 3, agency: 1, groupHome: 3, icf: 2, youthHousing: 2, homeHealth: 1, medTransport: 0, adultDay: 1 } },
     ]
   },
   {
     id: "housing",
     question: "Do you want to provide residential services?",
     options: [
-      { value: "no", label: "No, non-residential/in-home only", scores: { independent: 3, sharedLiving: 0, agency: 3, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 3 } },
-      { value: "myHome", label: "Yes, in my own home", scores: { independent: 0, sharedLiving: 3, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0 } },
-      { value: "separate", label: "Yes, in a separate facility", scores: { independent: 0, sharedLiving: 0, agency: 1, groupHome: 3, icf: 3, youthHousing: 3, homeHealth: 0 } },
-      { value: "maybe", label: "Maybe in the future", scores: { independent: 2, sharedLiving: 2, agency: 2, groupHome: 1, icf: 1, youthHousing: 2, homeHealth: 2 } },
+      { value: "no", label: "No, non-residential/in-home only", scores: { independent: 3, sharedLiving: 0, agency: 3, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 3, medTransport: 3, adultDay: 3 } },
+      { value: "myHome", label: "Yes, in my own home", scores: { independent: 0, sharedLiving: 3, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0, medTransport: 0, adultDay: 0 } },
+      { value: "separate", label: "Yes, in a separate facility", scores: { independent: 0, sharedLiving: 0, agency: 1, groupHome: 3, icf: 3, youthHousing: 3, homeHealth: 0, medTransport: 0, adultDay: 0 } },
+      { value: "maybe", label: "Maybe in the future", scores: { independent: 2, sharedLiving: 2, agency: 2, groupHome: 1, icf: 1, youthHousing: 2, homeHealth: 2, medTransport: 2, adultDay: 2 } },
     ]
   },
   {
     id: "population",
     question: "Which population are you most interested in serving?",
     options: [
-      { value: "dd", label: "Adults with developmental disabilities", scores: { independent: 3, sharedLiving: 3, agency: 3, groupHome: 3, icf: 3, youthHousing: 0, homeHealth: 1 } },
-      { value: "youth", label: "Youth aging out of foster care", scores: { independent: 0, sharedLiving: 1, agency: 2, groupHome: 1, icf: 0, youthHousing: 3, homeHealth: 0 } },
-      { value: "aging", label: "Seniors/Aging population", scores: { independent: 1, sharedLiving: 1, agency: 2, groupHome: 1, icf: 1, youthHousing: 0, homeHealth: 3 } },
-      { value: "multiple", label: "Multiple populations", scores: { independent: 1, sharedLiving: 1, agency: 3, groupHome: 2, icf: 2, youthHousing: 2, homeHealth: 3 } },
+      { value: "dd", label: "Adults with developmental disabilities", scores: { independent: 3, sharedLiving: 3, agency: 3, groupHome: 3, icf: 3, youthHousing: 0, homeHealth: 1, medTransport: 2, adultDay: 3 } },
+      { value: "youth", label: "Youth aging out of foster care", scores: { independent: 0, sharedLiving: 1, agency: 2, groupHome: 1, icf: 0, youthHousing: 3, homeHealth: 0, medTransport: 1, adultDay: 1 } },
+      { value: "aging", label: "Seniors/Aging population", scores: { independent: 1, sharedLiving: 1, agency: 2, groupHome: 1, icf: 1, youthHousing: 0, homeHealth: 3, medTransport: 3, adultDay: 2 } },
+      { value: "multiple", label: "Multiple populations", scores: { independent: 1, sharedLiving: 1, agency: 3, groupHome: 2, icf: 2, youthHousing: 2, homeHealth: 3, medTransport: 3, adultDay: 3 } },
     ]
   },
   {
     id: "clinical",
     question: "Do you have clinical/nursing credentials or want to offer skilled services?",
     options: [
-      { value: "no", label: "No clinical background", scores: { independent: 3, sharedLiving: 3, agency: 2, groupHome: 2, icf: 0, youthHousing: 3, homeHealth: 0 } },
-      { value: "cna", label: "CNA/STNA certified", scores: { independent: 2, sharedLiving: 2, agency: 3, groupHome: 2, icf: 1, youthHousing: 2, homeHealth: 2 } },
-      { value: "nurse", label: "RN/LPN licensed", scores: { independent: 1, sharedLiving: 1, agency: 2, groupHome: 2, icf: 3, youthHousing: 1, homeHealth: 3 } },
-      { value: "hire", label: "Plan to hire clinical staff", scores: { independent: 0, sharedLiving: 0, agency: 3, groupHome: 2, icf: 3, youthHousing: 1, homeHealth: 3 } },
+      { value: "no", label: "No clinical background", scores: { independent: 3, sharedLiving: 3, agency: 2, groupHome: 2, icf: 0, youthHousing: 3, homeHealth: 0, medTransport: 3, adultDay: 2 } },
+      { value: "cna", label: "CNA/STNA certified", scores: { independent: 2, sharedLiving: 2, agency: 3, groupHome: 2, icf: 1, youthHousing: 2, homeHealth: 2, medTransport: 2, adultDay: 2 } },
+      { value: "nurse", label: "RN/LPN licensed", scores: { independent: 1, sharedLiving: 1, agency: 2, groupHome: 2, icf: 3, youthHousing: 1, homeHealth: 3, medTransport: 1, adultDay: 3 } },
+      { value: "hire", label: "Plan to hire clinical staff", scores: { independent: 0, sharedLiving: 0, agency: 3, groupHome: 2, icf: 3, youthHousing: 1, homeHealth: 3, medTransport: 0, adultDay: 3 } },
+    ]
+  },
+  {
+    id: "serviceType",
+    question: "What type of service delivery interests you most?",
+    options: [
+      { value: "direct", label: "Direct personal care and support", scores: { independent: 3, sharedLiving: 3, agency: 2, groupHome: 2, icf: 2, youthHousing: 2, homeHealth: 3, medTransport: 0, adultDay: 2 } },
+      { value: "transportation", label: "Transportation and mobility services", scores: { independent: 0, sharedLiving: 0, agency: 1, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0, medTransport: 3, adultDay: 0 } },
+      { value: "programming", label: "Day programming and activities", scores: { independent: 0, sharedLiving: 0, agency: 2, groupHome: 1, icf: 1, youthHousing: 1, homeHealth: 0, medTransport: 0, adultDay: 3 } },
+      { value: "variety", label: "Variety of service types", scores: { independent: 1, sharedLiving: 1, agency: 3, groupHome: 2, icf: 2, youthHousing: 2, homeHealth: 2, medTransport: 1, adultDay: 2 } },
     ]
   },
 ];
@@ -178,6 +190,24 @@ const providerResults = {
     startupCost: "$15,000 - $200,000",
     timeToStart: "4-8 months",
     bestFor: "Nurses, clinical professionals, those wanting MCO contracts and multi-payer revenue streams"
+  },
+  medTransport: {
+    name: "Medical Transportation",
+    icon: Car,
+    color: "bg-[hsl(200,80%,45%)]",
+    description: "Provide Non-Emergency Medical Transportation (NEMT) services to Medicaid members needing rides to appointments and day programs.",
+    startupCost: "$25,000 - $75,000",
+    timeToStart: "2-4 months",
+    bestFor: "Drivers, logistics-minded entrepreneurs, those wanting recurring route contracts"
+  },
+  adultDay: {
+    name: "Adult Day Services",
+    icon: Sun,
+    color: "bg-[hsl(270,60%,55%)]",
+    description: "Operate community-based day programs providing supervision, activities, and skill building for adults with disabilities.",
+    startupCost: "$75,000 - $200,000",
+    timeToStart: "4-8 months",
+    bestFor: "Activity coordinators, program developers, those wanting daytime-only operations"
   }
 };
 
@@ -198,7 +228,9 @@ export function ProviderTypeQuiz() {
       groupHome: 0,
       icf: 0,
       youthHousing: 0,
-      homeHealth: 0
+      homeHealth: 0,
+      medTransport: 0,
+      adultDay: 0
     };
 
     questions.forEach(question => {
@@ -313,7 +345,9 @@ export function ProviderTypeQuiz() {
                                    results[0].provider === "sharedLiving" ? "shared-living" :
                                    results[0].provider === "icf" ? "icf" :
                                    results[0].provider === "independent" ? "independent-provider" :
-                                   results[0].provider === "agency" ? "agency-provider" : "group-home";
+                                   results[0].provider === "agency" ? "agency-provider" :
+                                   results[0].provider === "medTransport" ? "medical-transportation" :
+                                   results[0].provider === "adultDay" ? "adult-day-services" : "group-home";
                 const element = document.getElementById(providerId);
                 if (element) {
                   element.scrollIntoView({ behavior: 'smooth', block: 'start' });
