@@ -324,7 +324,7 @@ function AnimatedRoutes() {
               } 
             />
             <Route 
-              path="/admin/multi-state" 
+              path="/admin/expansion" 
               element={
                 <ProtectedAdminRoute>
                   <AdminMultiStatePage />

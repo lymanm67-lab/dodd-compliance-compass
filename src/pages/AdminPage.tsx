@@ -448,7 +448,7 @@ export default function AdminPage() {
                 </CardContent>
               </Card>
             </Link>
-            <Link to="/admin/multi-state">
+            <Link to="/admin/expansion">
               <Card className="hover:border-primary/50 transition-colors cursor-pointer border-sky-500/30">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
