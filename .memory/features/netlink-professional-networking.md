@@ -1,8 +1,8 @@
-# Memory: features/netlink-professional-networking
+# Memory: features/focusos-connect-professional-networking
 Updated: 2026-02-03
 
 ## Overview
-'NetLink' is the branded professional networking feature (formerly 'Card Swap') enabling Ohio DD providers to exchange digital business cards via QR codes at conferences, training events, and industry meetings.
+'FocusOS Connect' is the branded professional networking feature (formerly 'Card Swap' / 'NetLink') enabling Ohio DD providers to exchange digital business cards via QR codes at conferences, training events, and industry meetings.
 
 ## Tier Gating
 - **Free tier**: QR code scanning only (can capture contacts)
@@ -12,12 +12,12 @@ Updated: 2026-02-03
 
 ### CardSwapPage (`src/pages/CardSwapPage.tsx`)
 - Main interface with 4 tabs: Scan, My Card, Contacts, Network
-- TTS integration with NetLink overview narration
+- TTS integration with FocusOS Connect overview narration
 - Tier-gated tabs show lock icons for non-Growth users
 - `UpgradePrompt` component for upselling Growth plan
 
-### NetLinkLandingPage (`src/pages/NetLinkLandingPage.tsx`)
-- Dedicated SEO landing page at `/netlink`
+### FocusOSConnectLandingPage (`src/pages/NetLinkLandingPage.tsx`)
+- Dedicated SEO landing page at `/netlink` (route kept for backward compatibility)
 - TTS "Listen to Overview" button
 - Problem/solution structure highlighting conference networking pain points
 - CTA driving users to `/card-swap`
@@ -31,17 +31,17 @@ Updated: 2026-02-03
 - `MemberNetwork`: Connect with other Compass users
 
 ## TTS Integration
-Both CardSwapPage and NetLinkLandingPage include TTS narration using `src/lib/speechUtils.ts`:
-- **CardSwapPage TTS**: Explains why NetLink matters (conference efficiency, reciprocal networking, member directory) with usage instructions
+Both CardSwapPage and landing page include TTS narration using `src/lib/speechUtils.ts`:
+- **CardSwapPage TTS**: Explains why FocusOS Connect matters (conference efficiency, reciprocal networking, member directory) with usage instructions
 - **Landing Page TTS**: Overview of the value proposition
 
 ## Navigation
-- Added to sidebar under "Track" category as "NetLink" with pink icon
-- Route: `/card-swap` (main app), `/netlink` (landing page)
+- Added to sidebar under "Track" category as "FocusOS Connect" with pink icon
+- Route: `/card-swap` (main app), `/netlink` (landing page, backward compatible)
 
 ## Sales Deck
-Two new slides added to `SalesDeckSlides.ts`:
-1. **NetLink: Conference Networking** - Feature introduction with stats
+Two slides in `SalesDeckSlides.ts`:
+1. **FocusOS Connect: Conference Networking** - Feature introduction with stats
 2. **Member Network** - Addresses isolation pain point
 
 ## Database Tables

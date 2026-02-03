@@ -817,12 +817,12 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 8a: NetLink Professional Networking (3 min) - Slides 31a-31b
+  // SECTION 8a: FocusOS Connect Professional Networking (3 min) - Slides 31a-31b
   {
-    id: "netlink-intro",
+    id: "focusos-connect-intro",
     section: "Professional Networking",
     sectionTime: "3 min",
-    title: "NetLink: Conference Networking",
+    title: "FocusOS Connect: Conference Networking",
     subtitle: "Exchange Business Cards Instantly",
     bulletPoints: [
       "Digital business card with QR code sharing",
@@ -846,7 +846,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
   {
-    id: "netlink-network",
+    id: "focusos-connect-network",
     section: "Professional Networking",
     sectionTime: "3 min",
     title: "Member Network",
