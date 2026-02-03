@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -37,8 +37,13 @@ import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { toast } from "sonner";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { cn } from "@/lib/utils";
-import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
+import { useProviderSelection, ProviderTypeId } from "@/contexts/ProviderSelectionContext";
 import { PROVIDER_CLIENT_STRATEGIES } from "@/data/providerSpecificClientData";
+import { 
+  PROVIDER_CLIENT_ACQUISITION_DATA, 
+  isOpenHouseApplicable, 
+  getOpenHouseAlternativeTitle 
+} from "@/data/providerSpecificClientAcquisitionData";
 
 const downloadAsPDF = (title: string, content: string) => {
   const htmlContent = `
@@ -1834,6 +1839,17 @@ const TTS_SCRIPTS = {
   sustaining: `Getting and retaining clients is critical for sustaining your agency. Focus on client satisfaction through regular surveys and prompt issue resolution. Implement retention best practices like consistent staffing and adapting to changing needs. Cultivate referrals by maintaining SSA and MCO relationships and sharing success stories. Market your established agency through your website and community presence. Manage your waitlist strategically to plan for growth. Finally, host open house events to showcase your agency and build community connections.`
 };
 
+// Map strategy IDs to provider data keys
+const STRATEGY_TO_PROVIDER_KEY: Record<string, keyof typeof PROVIDER_CLIENT_ACQUISITION_DATA[ProviderTypeId]> = {
+  "ssa-relationships": "ssaRelationships",
+  "county-boards": "countyBoards",
+  "referral-networks": "referralNetworks",
+  "open-house-starting": "openHouse",
+  "open-house-sustaining": "openHouse",
+  "client-surveys-starting": "surveys",
+  "client-surveys-sustaining": "surveys",
+};
+
 export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps) {
   const { getProviderInfo, selectedProvider } = useProviderSelection();
   const providerInfo = selectedProvider ? getProviderInfo(selectedProvider) : null;
@@ -1842,11 +1858,59 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
   const [selectedTab, setSelectedTab] = useState<Record<string, string>>({});
   const [isSectionCollapsed, setIsSectionCollapsed] = useState(false);
 
-  const strategies = mode === "starting" ? STARTING_STRATEGIES : SUSTAINING_STRATEGIES;
+  const baseStrategies = mode === "starting" ? STARTING_STRATEGIES : SUSTAINING_STRATEGIES;
   const title = mode === "starting" ? "Building Your Client Base" : "Getting & Retaining Clients";
   const description = mode === "starting" 
     ? "Clients are the lifeblood of your agency—build your referral network from day one"
     : "Strategies to grow your client base and maintain strong relationships";
+
+  // Merge provider-specific data with generic strategies
+  const strategies = useMemo(() => {
+    if (!selectedProvider) return baseStrategies;
+    
+    const providerData = PROVIDER_CLIENT_ACQUISITION_DATA[selectedProvider];
+    if (!providerData) return baseStrategies;
+
+    return baseStrategies.map(strategy => {
+      const providerKey = STRATEGY_TO_PROVIDER_KEY[strategy.id];
+      if (!providerKey) return strategy;
+
+      const providerOverrides = providerData[providerKey];
+      if (!providerOverrides) return strategy;
+
+      // Special handling for open house - check if applicable
+      if (providerKey === "openHouse" && "applicable" in providerOverrides) {
+        const openHouseData = providerOverrides as { 
+          applicable: boolean; 
+          alternativeTitle?: string;
+          tips?: string[];
+          examples?: string[];
+          pitfalls?: { mistake: string; consequence: string; solution: string }[];
+          scenarios?: { situation: string; response: string; outcome: string }[];
+        };
+        
+        if (!openHouseData.applicable) {
+          return {
+            ...strategy,
+            title: openHouseData.alternativeTitle || strategy.title,
+            tips: openHouseData.tips || strategy.tips,
+            examples: openHouseData.examples || strategy.examples,
+            pitfalls: openHouseData.pitfalls || strategy.pitfalls,
+            scenarios: openHouseData.scenarios || strategy.scenarios,
+          };
+        }
+      }
+
+      // Merge provider-specific overrides with generic data
+      return {
+        ...strategy,
+        tips: (providerOverrides as any).tips || strategy.tips,
+        examples: (providerOverrides as any).examples || strategy.examples,
+        pitfalls: (providerOverrides as any).pitfalls || strategy.pitfalls,
+        scenarios: (providerOverrides as any).scenarios || strategy.scenarios,
+      };
+    });
+  }, [selectedProvider, baseStrategies]);
 
   const toggleCard = (id: string) => {
     setExpandedCards(prev => {
