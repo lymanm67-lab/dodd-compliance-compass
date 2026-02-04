@@ -625,11 +625,22 @@ export default function MUIReportingPage() {
         )}
 
         <Tabs defaultValue="categories" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
-            <TabsTrigger value="categories">MUI Categories</TabsTrigger>
-            <TabsTrigger value="unusual">Unusual Incidents</TabsTrigger>
-            <TabsTrigger value="investigation">Investigation Steps</TabsTrigger>
-            <TabsTrigger value="resources">Resources</TabsTrigger>
+          <TabsList className="h-auto flex flex-wrap sm:inline-flex sm:flex-nowrap w-full sm:w-auto gap-1 p-1">
+            <TabsTrigger value="categories" className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
+              <span className="sm:hidden">MUI</span>
+              <span className="hidden sm:inline">MUI Categories</span>
+            </TabsTrigger>
+            <TabsTrigger value="unusual" className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
+              <span className="sm:hidden">Unusual</span>
+              <span className="hidden sm:inline">Unusual Incidents</span>
+            </TabsTrigger>
+            <TabsTrigger value="investigation" className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
+              <span className="sm:hidden">Steps</span>
+              <span className="hidden sm:inline">Investigation Steps</span>
+            </TabsTrigger>
+            <TabsTrigger value="resources" className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
+              Resources
+            </TabsTrigger>
           </TabsList>
 
           {/* MUI Categories Tab */}
