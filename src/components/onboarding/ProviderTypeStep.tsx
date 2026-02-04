@@ -116,12 +116,8 @@ export function ProviderTypeStep({ selectedType, onSelect }: ProviderTypeStepPro
       </div>
 
       {selectedType && (
-        <div className={cn(
-          "mt-4 p-3 rounded-lg border",
-          PROVIDER_TYPE_CONFIG[selectedType].bgColor,
-          PROVIDER_TYPE_CONFIG[selectedType].borderColor
-        )}>
-          <p className="text-sm">
+        <div className="mt-4 p-3 rounded-lg border bg-blue-100 border-blue-300">
+          <p className="text-sm text-blue-900">
             <span className="font-medium">Great choice!</span>{" "}
             {PROVIDER_TYPE_CONFIG[selectedType].ttsDescription}
           </p>
