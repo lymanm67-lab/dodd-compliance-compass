@@ -162,51 +162,51 @@ export function ModuleContent({
             exit={{ opacity: 0, x: -20 }}
           >
             <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <BookOpen className="w-5 h-5 text-primary" />
-                    <Badge variant="secondary">Module {moduleIndex + 1}</Badge>
+              <CardHeader className="p-3 sm:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-primary flex-shrink-0" />
+                    <Badge variant="secondary" className="text-[10px] sm:text-xs">Module {moduleIndex + 1}</Badge>
                     {module.completed && (
-                      <CheckCircle2 className="w-5 h-5 text-traffic-green" />
+                      <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-traffic-green flex-shrink-0" />
                     )}
                   </div>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={handleSpeak}
-                    className="gap-2"
+                    className="gap-1.5 text-xs sm:text-sm self-start sm:self-auto"
                   >
                     {isSpeaking ? (
                       <>
-                        <VolumeX className="w-4 h-4 text-primary" />
-                        Stop
+                        <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary flex-shrink-0" />
+                        <span className="hidden sm:inline">Stop</span>
                       </>
                     ) : (
                       <>
-                        <Volume2 className="w-4 h-4 text-primary" />
-                        Listen
+                        <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary flex-shrink-0" />
+                        <span className="hidden sm:inline">Listen</span>
                       </>
                     )}
                   </Button>
                 </div>
-                <CardTitle className="text-2xl">{module.title}</CardTitle>
-                <CardDescription>{module.description}</CardDescription>
+                <CardTitle className="text-lg sm:text-xl md:text-2xl line-clamp-2">{module.title}</CardTitle>
+                <CardDescription className="text-xs sm:text-sm line-clamp-2">{module.description}</CardDescription>
               </CardHeader>
 
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4 sm:space-y-6 p-3 sm:p-6 pt-0 sm:pt-0">
                 {/* Module Content */}
                 <div className="prose prose-sm max-w-none dark:prose-invert">
-                  <p className="text-foreground leading-relaxed">{module.content}</p>
+                  <p className="text-sm sm:text-base text-foreground leading-relaxed">{module.content}</p>
                 </div>
 
                 {/* Key Points */}
-                <div className="bg-muted/50 rounded-lg p-4 space-y-2">
-                  <h4 className="font-semibold flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-primary" />
+                <div className="bg-muted/50 rounded-lg p-3 sm:p-4 space-y-2">
+                  <h4 className="font-semibold flex items-center gap-2 text-sm sm:text-base">
+                    <AlertCircle className="w-4 h-4 text-primary flex-shrink-0" />
                     Key Takeaways
                   </h4>
-                  <ul className="text-sm space-y-1 text-muted-foreground">
+                  <ul className="text-xs sm:text-sm space-y-1 text-muted-foreground">
                     <li>• Understanding this concept is critical for compliance</li>
                     <li>• Apply these principles in your daily practice</li>
                     <li>• Document your implementation of these guidelines</li>
@@ -215,17 +215,19 @@ export function ModuleContent({
 
                 {/* Case Study Preview */}
                 {caseStudy && !module.completed && (
-                  <div className="bg-accent/10 border border-accent/20 rounded-lg p-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <FileQuestion className="w-5 h-5 text-accent" />
-                      <h4 className="font-semibold">Case Study Available</h4>
-                      <Badge variant="secondary" className="ml-auto gap-1">
-                        <Star className="w-3 h-3" />
-                        +{caseStudy.points_value} bonus points
+                  <div className="bg-accent/10 border border-accent/20 rounded-lg p-3 sm:p-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
+                      <div className="flex items-center gap-2">
+                        <FileQuestion className="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0" />
+                        <h4 className="font-semibold text-sm sm:text-base">Case Study</h4>
+                      </div>
+                      <Badge variant="secondary" className="text-[10px] sm:text-xs gap-1 self-start sm:ml-auto">
+                        <Star className="w-3 h-3 flex-shrink-0" />
+                        +{caseStudy.points_value} pts
                       </Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground">
-                      Complete the case study to test your knowledge and earn bonus points!
+                    <p className="text-xs sm:text-sm text-muted-foreground">
+                      Complete to test knowledge and earn bonus points!
                     </p>
                   </div>
                 )}
@@ -356,45 +358,45 @@ function CaseStudyView({
 
   return (
     <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between mb-2">
+      <CardHeader className="p-3 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
           <div className="flex items-center gap-2">
-            <FileQuestion className="w-5 h-5 text-accent" />
-            <Badge className="bg-accent text-accent-foreground">Case Study</Badge>
+            <FileQuestion className="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0" />
+            <Badge className="bg-accent text-accent-foreground text-[10px] sm:text-xs">Case Study</Badge>
           </div>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
               onClick={handleSpeak}
-              className="gap-2"
+              className="gap-1.5 text-xs sm:text-sm"
             >
               {isSpeaking ? (
                 <>
-                  <VolumeX className="w-4 h-4 text-accent" />
-                  Stop
+                  <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent flex-shrink-0" />
+                  <span className="hidden sm:inline">Stop</span>
                 </>
               ) : (
                 <>
-                  <Volume2 className="w-4 h-4 text-accent" />
-                  Listen
+                  <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent flex-shrink-0" />
+                  <span className="hidden sm:inline">Listen</span>
                 </>
               )}
             </Button>
-            <Badge variant="outline" className="gap-1">
-              <Star className="w-3 h-3" />
-              {caseStudy.points_value} points
+            <Badge variant="outline" className="gap-1 text-[10px] sm:text-xs">
+              <Star className="w-3 h-3 flex-shrink-0" />
+              {caseStudy.points_value} <span className="hidden sm:inline">points</span><span className="sm:hidden">pts</span>
             </Badge>
           </div>
         </div>
-        <CardTitle>{caseStudy.title}</CardTitle>
+        <CardTitle className="text-lg sm:text-xl md:text-2xl line-clamp-2">{caseStudy.title}</CardTitle>
       </CardHeader>
 
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-4 sm:space-y-6 p-3 sm:p-6 pt-0 sm:pt-0">
         {/* Scenario */}
-        <div className="bg-muted/50 rounded-lg p-4">
-          <h4 className="font-semibold mb-2">📋 Scenario</h4>
-          <p className="text-sm leading-relaxed">{caseStudy.scenario}</p>
+        <div className="bg-muted/50 rounded-lg p-3 sm:p-4">
+          <h4 className="font-semibold mb-2 text-sm sm:text-base">📋 Scenario</h4>
+          <p className="text-xs sm:text-sm leading-relaxed">{caseStudy.scenario}</p>
         </div>
 
         {/* Result Banner */}
