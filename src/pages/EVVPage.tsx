@@ -37,14 +37,14 @@ export default function EVVPage() {
     <div className="min-h-screen bg-background">
       <AppHeader />
       <main className="container mx-auto px-4 py-8">
-        <div className="mb-6">
-          <div className="flex items-center gap-3 mb-2">
-            <Clock className="h-8 w-8 text-primary" />
-            <h1 className="text-3xl font-bold">Electronic Visit Verification (EVV)</h1>
-            <Badge variant="default" className="bg-emerald-500">Active</Badge>
+        <div className="mb-6 text-center sm:text-left">
+          <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">
+            <Clock className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">EVV System</h1>
+            <Badge variant="default" className="bg-emerald-500 text-xs sm:text-sm">Active</Badge>
           </div>
-          <p className="text-muted-foreground">
-            GPS-verified clock-in/out, visit tracking, and compliance reporting for Ohio DODD services
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            GPS clock-in/out and compliance reporting
           </p>
         </div>
 

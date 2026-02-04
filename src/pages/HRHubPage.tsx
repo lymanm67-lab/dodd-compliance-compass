@@ -379,20 +379,20 @@ export default function HRHubPage() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-500/20 via-blue-500/10 to-pink-500/20 p-6 border border-purple-500/20"
+          className="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-500/20 via-blue-500/10 to-pink-500/20 p-4 sm:p-6 border border-purple-500/20"
         >
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-500/10 via-transparent to-transparent pointer-events-none" />
-          <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/25">
-                <Briefcase className="w-7 h-7 text-white" />
+          <div className="relative flex flex-col items-center sm:flex-row sm:items-center justify-between gap-4 text-center sm:text-left">
+            <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/25">
+                <Briefcase className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent whitespace-nowrap">
                   HR Hub
                 </h1>
-                <p className="text-muted-foreground mt-1">
-                  Employee relations best practices for DD agencies
+                <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                  Employee relations for DD agencies
                 </p>
               </div>
             </div>
@@ -414,7 +414,7 @@ export default function HRHubPage() {
               ) : (
                 <Volume2 className="h-4 w-4 text-purple-400" />
               )}
-              {isLoadingTTS ? "Loading..." : isSpeaking ? "Stop Audio" : "Overview"}
+              <span className="hidden sm:inline">{isLoadingTTS ? "Loading..." : isSpeaking ? "Stop Audio" : "Overview"}</span>
             </Button>
           </div>
         </motion.div>

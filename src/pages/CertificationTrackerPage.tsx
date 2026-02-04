@@ -464,14 +464,14 @@ export default function CertificationTrackerPage() {
           />
 
           {/* Page Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3 text-center sm:text-left">
             <div className="min-w-0 flex-1">
-              <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground flex items-center gap-2 sm:gap-3">
-                <Shield className="h-6 w-6 sm:h-8 sm:w-8 text-accent flex-shrink-0" />
-                <span className="truncate">Staff Certification Tracker</span>
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center justify-center sm:justify-start gap-2 sm:gap-3">
+                <Shield className="h-5 w-5 sm:h-6 sm:w-6 md:h-8 md:w-8 text-accent flex-shrink-0" />
+                <span className="whitespace-nowrap">Certification Tracker</span>
               </h1>
-              <p className="text-sm text-muted-foreground mt-1 truncate">
-                Track and manage your team&apos;s certifications
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                Track staff certifications
               </p>
             </div>
             <CertificationReportPDF

@@ -33,14 +33,14 @@ export default function BillingPage() {
     <div className="min-h-screen bg-background">
       <AppHeader />
       <main className="container mx-auto px-4 py-8">
-        <div className="mb-6">
-          <div className="flex items-center gap-3 mb-2">
-            <DollarSign className="h-8 w-8 text-primary" />
-            <h1 className="text-3xl font-bold">Billing Management</h1>
-            <Badge variant="default" className="bg-blue-500">Pro Feature</Badge>
+        <div className="mb-6 text-center sm:text-left">
+          <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">
+            <DollarSign className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Billing Management</h1>
+            <Badge variant="default" className="bg-blue-500 text-xs sm:text-sm">Pro</Badge>
           </div>
-          <p className="text-muted-foreground">
-            Claims tracking, MCO contract management, and remittance reconciliation for Ohio Medicaid
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Claims, MCO contracts, and remittance reconciliation
           </p>
         </div>
 
