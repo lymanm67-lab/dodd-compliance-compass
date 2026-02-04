@@ -45,13 +45,17 @@ import {
   AlertTriangle,
   Flame,
   Brain,
+  ArrowLeft,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 const COLORS = ["hsl(142, 70%, 45%)", "hsl(43, 96%, 56%)", "hsl(0, 72%, 51%)", "hsl(220, 60%, 20%)"];
 
 export default function ProgressAnalyticsPage() {
   const { isDemoMode } = useDemo();
   const { settings } = useDemoSettings();
+  const navigate = useNavigate();
   
   // Load data from localStorage
   const [storedSitePrepData] = useLocalStorage<any[]>("sitePrep-checklist", []);
@@ -179,15 +183,26 @@ export default function ProgressAnalyticsPage() {
       <PageSEOConfig page="progressAnalytics" />
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Header */}
-        <div className="mb-8 text-center sm:text-left">
-          <Badge className="mb-2 bg-accent text-accent-foreground">Analytics</Badge>
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center justify-center sm:justify-start gap-2 whitespace-nowrap">
-            <TrendingUp className="h-6 w-6 sm:h-8 sm:w-8 text-gold shrink-0" />
-            Progress Analytics
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-            Track your compliance journey
-          </p>
+        <div className="mb-8">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate(-1)}
+            className="mb-3 -ml-2 text-muted-foreground hover:text-foreground sm:hidden"
+          >
+            <ArrowLeft className="h-4 w-4 mr-1" />
+            Back
+          </Button>
+          <div className="text-center sm:text-left">
+            <Badge className="mb-2 bg-accent text-accent-foreground">Analytics</Badge>
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center justify-center sm:justify-start gap-2 whitespace-nowrap">
+              <TrendingUp className="h-6 w-6 sm:h-8 sm:w-8 text-gold shrink-0" />
+              Progress Analytics
+            </h1>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              Track your compliance journey
+            </p>
+          </div>
         </div>
 
         {/* Overall Score Card */}
