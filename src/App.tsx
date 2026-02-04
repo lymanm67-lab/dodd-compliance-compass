@@ -67,6 +67,7 @@ import BillingPage from "./pages/BillingPage";
 import EHRPage from "./pages/EHRPage";
 import ExpenseTrackerPage from "./pages/ExpenseTrackerPage";
 import ReceiptScanningLandingPage from "./pages/ReceiptScanningLandingPage";
+import ClientAcquisitionPage from "./pages/ClientAcquisition";
 
 import NotFound from "./pages/NotFound";
 import TeamsPage from "./pages/TeamsPage";
@@ -394,6 +395,7 @@ function AnimatedRoutes() {
             <Route path="/ohio-evv-compliance" element={<OhioEVVCompliancePage />} />
             <Route path="/provider/:providerType" element={<ProviderTypeLandingPage />} />
             <Route path="/expenses" element={<ExpenseTrackerPage />} />
+            <Route path="/client-acquisition" element={<ClientAcquisitionPage />} />
             <Route path="/receipt-scanning" element={<ReceiptScanningLandingPage />} />
             <Route path="/roadmap" element={<PlatformRoadmapPage />} />
             

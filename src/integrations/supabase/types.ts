@@ -3164,6 +3164,63 @@ export type Database = {
         }
         Relationships: []
       }
+      provider_capacity_listings: {
+        Row: {
+          availability_end: string | null
+          availability_start: string | null
+          capacity_available: number
+          contact_email: string | null
+          contact_phone: string | null
+          county: string | null
+          created_at: string
+          description: string | null
+          id: string
+          provider_type: string
+          region: string | null
+          requirements: string | null
+          service_type: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          availability_end?: string | null
+          availability_start?: string | null
+          capacity_available?: number
+          contact_email?: string | null
+          contact_phone?: string | null
+          county?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          provider_type: string
+          region?: string | null
+          requirements?: string | null
+          service_type: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          availability_end?: string | null
+          availability_start?: string | null
+          capacity_available?: number
+          contact_email?: string | null
+          contact_phone?: string | null
+          county?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          provider_type?: string
+          region?: string | null
+          requirements?: string | null
+          service_type?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       provider_health_scores: {
         Row: {
           billing_score: number | null
@@ -3208,6 +3265,66 @@ export type Database = {
           staff_retention_score?: number | null
           training_score?: number | null
           trend?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      referral_requests: {
+        Row: {
+          capacity_needed: number
+          contact_email: string | null
+          contact_name: string | null
+          contact_phone: string | null
+          county: string
+          county_board_name: string
+          created_at: string
+          id: string
+          message: string | null
+          provider_type: string
+          responded_at: string | null
+          response_notes: string | null
+          service_types: string[]
+          status: string
+          updated_at: string
+          urgency: string | null
+          user_id: string
+        }
+        Insert: {
+          capacity_needed?: number
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          county: string
+          county_board_name: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          provider_type: string
+          responded_at?: string | null
+          response_notes?: string | null
+          service_types?: string[]
+          status?: string
+          updated_at?: string
+          urgency?: string | null
+          user_id: string
+        }
+        Update: {
+          capacity_needed?: number
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          county?: string
+          county_board_name?: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          provider_type?: string
+          responded_at?: string | null
+          response_notes?: string | null
+          service_types?: string[]
+          status?: string
+          updated_at?: string
+          urgency?: string | null
           user_id?: string
         }
         Relationships: []
@@ -3457,6 +3574,74 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      service_interest_leads: {
+        Row: {
+          capacity_listing_id: string | null
+          contact_email: string | null
+          contact_name: string
+          contact_phone: string | null
+          county: string | null
+          created_at: string
+          followed_up_at: string | null
+          id: string
+          message: string | null
+          notes: string | null
+          provider_user_id: string
+          relationship_to_individual: string | null
+          service_type_needed: string | null
+          status: string
+          updated_at: string
+          urgency: string | null
+          user_id: string | null
+        }
+        Insert: {
+          capacity_listing_id?: string | null
+          contact_email?: string | null
+          contact_name: string
+          contact_phone?: string | null
+          county?: string | null
+          created_at?: string
+          followed_up_at?: string | null
+          id?: string
+          message?: string | null
+          notes?: string | null
+          provider_user_id: string
+          relationship_to_individual?: string | null
+          service_type_needed?: string | null
+          status?: string
+          updated_at?: string
+          urgency?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          capacity_listing_id?: string | null
+          contact_email?: string | null
+          contact_name?: string
+          contact_phone?: string | null
+          county?: string | null
+          created_at?: string
+          followed_up_at?: string | null
+          id?: string
+          message?: string | null
+          notes?: string | null
+          provider_user_id?: string
+          relationship_to_individual?: string | null
+          service_type_needed?: string | null
+          status?: string
+          updated_at?: string
+          urgency?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_interest_leads_capacity_listing_id_fkey"
+            columns: ["capacity_listing_id"]
+            isOneToOne: false
+            referencedRelation: "provider_capacity_listings"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       site_prep_progress: {
         Row: {
