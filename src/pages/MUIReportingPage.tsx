@@ -467,15 +467,17 @@ export default function MUIReportingPage() {
         {/* Header */}
         <div className="mb-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-3">
               <div className="p-2 sm:p-3 rounded-xl bg-destructive/10 flex-shrink-0">
                 <AlertTriangle className="h-6 w-6 sm:h-8 sm:w-8 text-destructive" />
               </div>
-              <div className="min-w-0">
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">MUI/UI Reporting</h1>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">MUI/UI Reporting</h1>
+                  <MUIPocketCard />
+                </div>
                 <p className="text-xs sm:text-sm text-muted-foreground">OAC 5123-17 Compliance</p>
               </div>
-              <MUIPocketCard />
             </div>
             
             {/* Demo Mode Toggle */}
