@@ -241,7 +241,7 @@ export default function MindsetJournalPage() {
           <div className="flex items-center gap-2">
             {isDemoMode ? (
               <>
-                <Sparkles className={`h-5 w-5 text-emerald-600 dark:text-emerald-400 ${showDemoGlow ? 'animate-spin' : ''}`} />
+                <FlaskConical className={`h-5 w-5 text-emerald-600 dark:text-emerald-400 ${showDemoGlow ? 'animate-spin' : ''}`} />
                 <span className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
                   {showDemoGlow ? 'Loading demo data...' : 'Demo Mode Active - Sample entries loaded'}
                 </span>

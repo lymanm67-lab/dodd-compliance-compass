@@ -1,4 +1,4 @@
-import { FlaskConical, Sparkles, X } from "lucide-react";
+import { FlaskConical, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/contexts/DemoContext";
 
@@ -33,7 +33,7 @@ export function AnalyticsDemoBanner() {
   return (
     <div className="mb-4 p-3 rounded-lg bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <Sparkles className="h-5 w-5 text-indigo-500" />
+        <FlaskConical className="h-5 w-5 text-indigo-500" />
         <div>
           <span className="font-medium text-indigo-700 dark:text-indigo-300">Try Demo Mode</span>
           <p className="text-xs text-muted-foreground">

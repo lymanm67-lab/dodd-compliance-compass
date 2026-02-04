@@ -36,6 +36,7 @@ import {
   Coffee,
   Sun,
   Moon,
+  FlaskConical,
   Sparkles,
   CheckCircle2,
   Clock,
@@ -1093,7 +1094,7 @@ export default function LeaderClarityPage() {
                   onClick={loadAllDemoData}
                   className="gap-1 text-xs sm:text-sm px-2 sm:px-3"
                 >
-                  <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <FlaskConical className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span className="hidden sm:inline">Load Demo</span>
                   <span className="sm:hidden">Demo</span>
                 </Button>
@@ -1406,7 +1407,7 @@ export default function LeaderClarityPage() {
                     </div>
                     <div className="flex gap-2">
                       <Button variant="outline" size="sm" onClick={loadDemoIcantData} className="text-xs">
-                        <Sparkles className="h-3 w-3 mr-1" />
+                        <FlaskConical className="h-3 w-3 mr-1" />
                         Load Demo Data
                       </Button>
                       <Button variant="ghost" size="sm" onClick={clearIcantData} className="text-xs text-muted-foreground">
@@ -1498,7 +1499,7 @@ export default function LeaderClarityPage() {
                     </div>
                     <div className="flex gap-2">
                       <Button variant="outline" size="sm" onClick={loadDemoBridgeData} className="text-xs">
-                        <Sparkles className="h-3 w-3 mr-1" />
+                        <FlaskConical className="h-3 w-3 mr-1" />
                         Load Demo Data
                       </Button>
                       <Button variant="ghost" size="sm" onClick={clearBridgeData} className="text-xs text-muted-foreground">
@@ -1715,7 +1716,7 @@ export default function LeaderClarityPage() {
                     </div>
                     <div className="flex gap-2">
                       <Button variant="outline" size="sm" onClick={loadDemoJournalData} className="text-xs">
-                        <Sparkles className="h-3 w-3 mr-1" />
+                        <FlaskConical className="h-3 w-3 mr-1" />
                         Load Demo
                       </Button>
                       <Button variant="ghost" size="sm" onClick={clearJournalData} className="text-xs text-muted-foreground">
@@ -2393,7 +2394,7 @@ export default function LeaderClarityPage() {
                     </div>
                     <div className="flex gap-2">
                       <Button variant="outline" size="sm" onClick={loadDemoSelfCareData} className="text-xs">
-                        <Sparkles className="h-3 w-3 mr-1" />
+                        <FlaskConical className="h-3 w-3 mr-1" />
                         Load Demo Data
                       </Button>
                       <Button variant="ghost" size="sm" onClick={clearSelfCareData} className="text-xs text-muted-foreground">
@@ -2418,7 +2419,7 @@ export default function LeaderClarityPage() {
                         <ArrowRight className="h-4 w-4 ml-2" />
                       </Button>
                       <Button variant="outline" onClick={loadDemoSelfCareData}>
-                        <Sparkles className="h-4 w-4 mr-2" />
+                        <FlaskConical className="h-4 w-4 mr-2" />
                         View Demo Data
                       </Button>
                     </div>
