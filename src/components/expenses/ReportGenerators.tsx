@@ -635,7 +635,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
         ))}
         
         {/* Data Source Indicator */}
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
           {isUsingDemoData[activeReport] ? (
             <Badge variant="outline" className="gap-1.5 border-amber-500/50 bg-amber-500/10 text-amber-600">
               <FlaskConical className="h-3 w-3" />
@@ -647,6 +647,20 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
               Real Data
             </Badge>
           )}
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-7 w-7 p-0"
+            onClick={() => {
+              const explanation = isUsingDemoData[activeReport]
+                ? "This report is currently showing demo data for illustration purposes. To see your real data, add billing claims through the Billing page, expenses through the Scan or Expenses tabs, and EVV visits through the EVV module. Once real records are detected, the indicator will switch to Real Data."
+                : "This report is displaying your actual data from the database. The numbers reflect your real billing claims, expenses, and operational records.";
+              speakText(explanation);
+              toast.info(isUsingDemoData[activeReport] ? "Explaining demo data..." : "Explaining real data...");
+            }}
+          >
+            <Volume2 className="h-4 w-4" />
+          </Button>
         </div>
       </div>
 
