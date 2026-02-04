@@ -23,11 +23,15 @@ import {
   Scale,
   AlertTriangle,
   ClipboardCheck,
-  Info
+  Info,
+  FlaskConical,
+  RefreshCw,
+  X
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Accordion,
@@ -48,6 +52,8 @@ import { HR_HUB_TOPICS, HR_QUICK_REFERENCE } from "@/data/hrHubData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useDemo } from "@/contexts/DemoContext";
+import { demoHRScenarios } from "@/data/demoComplianceData";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import {
@@ -182,9 +188,10 @@ export default function HRHubPage() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isLoadingTTS, setIsLoadingTTS] = useState(false);
   const { hasFeatureAccess, loading: subLoading } = useSubscription();
+  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
 
-  const hasBasicHR = hasFeatureAccess("sustaining_hr_hub_basic");
-  const hasFullHR = hasFeatureAccess("sustaining_hr_hub_full");
+  const hasBasicHR = hasFeatureAccess("sustaining_hr_hub_basic") || isDemoMode;
+  const hasFullHR = hasFeatureAccess("sustaining_hr_hub_full") || isDemoMode;
 
   // Stop speech on unmount and handle navigation events
   useEffect(() => {
@@ -397,27 +404,70 @@ export default function HRHubPage() {
               </div>
             </div>
 
-            <Button
-              onClick={handlePageTTS}
-              disabled={isLoadingTTS}
-              className={cn(
-                "gap-2 shrink-0",
-                isSpeaking 
-                  ? "bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600" 
-                  : "bg-muted/50 hover:bg-muted text-foreground border border-purple-500/30"
-              )}
-            >
-              {isLoadingTTS ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : isSpeaking ? (
-                <VolumeX className="h-4 w-4" />
-              ) : (
-                <Volume2 className="h-4 w-4 text-purple-400" />
-              )}
-              <span className="hidden sm:inline">{isLoadingTTS ? "Loading..." : isSpeaking ? "Stop Audio" : "Overview"}</span>
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                onClick={handlePageTTS}
+                disabled={isLoadingTTS}
+                className={cn(
+                  "gap-2 shrink-0",
+                  isSpeaking 
+                    ? "bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600" 
+                    : "bg-muted/50 hover:bg-muted text-foreground border border-purple-500/30"
+                )}
+              >
+                {isLoadingTTS ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : isSpeaking ? (
+                  <VolumeX className="h-4 w-4" />
+                ) : (
+                  <Volume2 className="h-4 w-4 text-purple-400" />
+                )}
+                <span className="hidden sm:inline">{isLoadingTTS ? "Loading..." : isSpeaking ? "Stop Audio" : "Overview"}</span>
+              </Button>
+              
+              {/* Demo Mode Toggle */}
+              <div className={cn(
+                "p-2 rounded-lg border flex items-center gap-2",
+                isDemoMode ? 'bg-gold/10 border-gold/30' : 'bg-muted/30 border-border'
+              )}>
+                <FlaskConical className={cn("h-4 w-4 flex-shrink-0", isDemoMode ? 'text-gold' : 'text-muted-foreground')} />
+                <span className="text-xs text-muted-foreground hidden sm:inline">Demo</span>
+                <Switch 
+                  checked={isDemoMode} 
+                  onCheckedChange={(enabled) => enabled ? enableDemoMode() : disableDemoMode()}
+                  className="data-[state=checked]:bg-gold"
+                />
+              </div>
+            </div>
           </div>
         </motion.div>
+
+        {/* Demo Mode Banner */}
+        {isDemoMode && (
+          <Card className="bg-gradient-to-r from-gold/10 to-amber-500/10 border-gold/30">
+            <CardContent className="py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <FlaskConical className="h-4 w-4 text-gold flex-shrink-0" />
+                  <span className="text-sm text-gold font-medium">
+                    <span className="sm:hidden">Demo: {demoHRScenarios.totalPoints} pts</span>
+                    <span className="hidden sm:inline">Demo Mode - {demoHRScenarios.completedScenarios.length} scenarios completed, {demoHRScenarios.totalPoints} points</span>
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
+                    <RefreshCw className="h-3 w-3 sm:mr-1" />
+                    <span className="hidden sm:inline">Refresh</span>
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={disableDemoMode}>
+                    <X className="h-3 w-3 sm:mr-1" />
+                    <span className="hidden sm:inline">Exit</span>
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Quick Reference Panel with Color Coding */}
         <Card className="bg-gradient-to-r from-slate-800/50 to-slate-900/30 border-cyan-500/20">
