@@ -9,7 +9,8 @@ import {
   TrendingUp,
   FileCheck,
   GraduationCap,
-  ClipboardCheck
+  ClipboardCheck,
+  ClipboardList
 } from "lucide-react";
 
 const containerVariants = {
@@ -96,6 +97,12 @@ export function ClosingCTA() {
               If your audit were scheduled 30 days from now, what would you want to feel most confident about?
             </p>
             <div className="flex flex-wrap justify-center gap-4">
+              <Link to="/paperwork-playbook">
+                <Button variant="outline" className="gap-2">
+                  <ClipboardList className="h-4 w-4" />
+                  Paperwork sequencing
+                </Button>
+              </Link>
               <Link to="/training">
                 <Button variant="outline" className="gap-2">
                   <GraduationCap className="h-4 w-4" />
