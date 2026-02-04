@@ -47,9 +47,10 @@ export function usePayrollConnections() {
       return data;
     },
     onSuccess: (data) => {
-      // Redirect to OAuth provider
+      // Open OAuth provider in new window (required because preview runs in iframe)
       if (data.authorization_url) {
-        window.location.href = data.authorization_url;
+        window.open(data.authorization_url, "_blank", "noopener,noreferrer");
+        toast.info("Complete the authorization in the new window, then return here");
       }
     },
     onError: (error: Error) => {
