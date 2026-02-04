@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,10 @@ import {
   Sparkles,
   Volume2,
   VolumeX,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Video,
+  VideoOff,
+  Circle
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -49,8 +52,93 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   
+  // Webcam state
+  const [isWebcamActive, setIsWebcamActive] = useState(false);
+  const [webcamError, setWebcamError] = useState<string | null>(null);
+  
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  // Cleanup webcam on unmount
+  useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach(track => track.stop());
+      }
+    };
+  }, []);
+
+  const startWebcam = async () => {
+    try {
+      setWebcamError(null);
+      const stream = await navigator.mediaDevices.getUserMedia({ 
+        video: { 
+          facingMode: "environment",
+          width: { ideal: 1920 },
+          height: { ideal: 1080 }
+        } 
+      });
+      
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play();
+      }
+      setIsWebcamActive(true);
+      
+      speakText("Webcam ready. Hold your receipt in front of the camera with good lighting, then click capture.");
+    } catch (error) {
+      console.error("Webcam error:", error);
+      setWebcamError("Could not access webcam. Please check permissions or use file upload instead.");
+      toast.error("Could not access webcam");
+    }
+  };
+
+  const stopWebcam = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => track.stop());
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setIsWebcamActive(false);
+  };
+
+  const captureFromWebcam = () => {
+    if (!videoRef.current || !canvasRef.current) return;
+
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    
+    // Set canvas size to video size
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    
+    // Draw the video frame to canvas
+    ctx.drawImage(video, 0, 0);
+    
+    // Convert to blob/file
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        toast.error("Failed to capture image");
+        return;
+      }
+      
+      const file = new File([blob], `receipt-${Date.now()}.jpg`, { type: "image/jpeg" });
+      setSelectedFile(file);
+      setPreviewUrl(canvas.toDataURL("image/jpeg"));
+      stopWebcam();
+      
+      toast.success("Receipt captured! Click 'Extract Receipt Data' to process.");
+    }, "image/jpeg", 0.95);
+  };
 
   const handleFileSelect = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -145,6 +233,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     setUploadProgress(0);
     stopSpeaking();
     setIsSpeaking(false);
+    stopWebcam();
     if (fileInputRef.current) fileInputRef.current.value = "";
     if (cameraInputRef.current) cameraInputRef.current.value = "";
   };
@@ -184,10 +273,13 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           </Badge>
         </CardTitle>
         <CardDescription>
-          Upload or capture a receipt for automatic data extraction
+          Capture with webcam, take a photo, or upload a receipt file
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Hidden canvas for webcam capture */}
+        <canvas ref={canvasRef} className="hidden" />
+        
         {/* Hidden file inputs */}
         <input
           ref={fileInputRef}
@@ -205,26 +297,99 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           className="hidden"
         />
 
-        {!selectedFile ? (
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Button
-              variant="outline"
-              className="flex-1 h-24 flex-col gap-2"
-              onClick={() => cameraInputRef.current?.click()}
-            >
-              <Camera className="h-8 w-8 text-primary" />
-              <span>Take Photo</span>
-            </Button>
-            <Button
-              variant="outline"
-              className="flex-1 h-24 flex-col gap-2"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <Upload className="h-8 w-8 text-primary" />
-              <span>Upload File</span>
-            </Button>
+        {/* Webcam View */}
+        {isWebcamActive && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="space-y-4"
+          >
+            <div className="relative bg-muted rounded-lg overflow-hidden">
+              <video
+                ref={videoRef}
+                autoPlay
+                playsInline
+                muted
+                className="w-full aspect-video object-cover"
+              />
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3">
+                <Button
+                  size="lg"
+                  onClick={captureFromWebcam}
+                  className="rounded-full h-16 w-16 p-0"
+                >
+                  <Circle className="h-8 w-8 fill-current" />
+                </Button>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="absolute top-2 right-2 bg-background/50"
+                onClick={stopWebcam}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+            <p className="text-sm text-muted-foreground text-center">
+              Hold the receipt flat, ensure good lighting, then click the capture button
+            </p>
+          </motion.div>
+        )}
+
+        {/* Webcam Error */}
+        {webcamError && (
+          <div className="flex items-start gap-2 p-3 bg-destructive/10 border border-destructive/30 rounded-md">
+            <AlertTriangle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+            <p className="text-sm text-destructive">{webcamError}</p>
           </div>
-        ) : (
+        )}
+
+        {!selectedFile && !isWebcamActive ? (
+          <div className="space-y-4">
+            {/* Desktop: Webcam capture option */}
+            <div className="flex flex-col gap-3">
+              <Button
+                variant="default"
+                className="w-full h-20 flex-col gap-2"
+                onClick={startWebcam}
+              >
+                <Video className="h-6 w-6" />
+                <span className="text-sm font-medium">Use Webcam to Capture Receipt</span>
+              </Button>
+              <p className="text-xs text-muted-foreground text-center">
+                Best for desktop — hold your paper receipt up to the webcam
+              </p>
+            </div>
+            
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">Or</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button
+                variant="outline"
+                className="flex-1 h-20 flex-col gap-2"
+                onClick={() => cameraInputRef.current?.click()}
+              >
+                <Camera className="h-6 w-6 text-primary" />
+                <span className="text-sm">Mobile Camera</span>
+              </Button>
+              <Button
+                variant="outline"
+                className="flex-1 h-20 flex-col gap-2"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Upload className="h-6 w-6 text-primary" />
+                <span className="text-sm">Upload File</span>
+              </Button>
+            </div>
+          </div>
+        ) : !isWebcamActive && selectedFile && (
           <AnimatePresence mode="wait">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
