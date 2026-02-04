@@ -462,19 +462,23 @@ export default function StaffOnboardingPage() {
                         <span>Start Date: {new Date(hire.startDate).toLocaleDateString()}</span>
                       </CardDescription>
                     </div>
-                    <div className="flex items-center gap-4">
-                      <div className="text-right">
-                        <div className="text-sm text-muted-foreground">Progress</div>
-                        <div className="font-semibold text-foreground">{getProgress(hire.tasks)}% Complete</div>
+                    <div className="flex items-center gap-2 sm:gap-4 flex-wrap">
+                      <div className="flex items-center gap-2 sm:gap-4">
+                        <div className="text-right">
+                          <div className="text-xs sm:text-sm text-muted-foreground">Progress</div>
+                          <div className="text-sm sm:text-base font-semibold text-foreground">{getProgress(hire.tasks)}%</div>
+                        </div>
+                        <Progress value={getProgress(hire.tasks)} className="w-20 sm:w-32" />
                       </div>
-                      <Progress value={getProgress(hire.tasks)} className="w-32" />
-                      <Button variant="outline" size="sm" onClick={() => exportChecklist(hire)} className="gap-2">
-                        <Download className="h-4 w-4" />
-                        Export
-                      </Button>
-                      <Button variant="ghost" size="sm" onClick={() => removeHire(hire.id)}>
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
+                      <div className="flex items-center gap-1">
+                        <Button variant="outline" size="sm" onClick={() => exportChecklist(hire)} className="gap-1 h-8 px-2 sm:px-3">
+                          <Download className="h-4 w-4 shrink-0" />
+                          <span className="hidden sm:inline">Export</span>
+                        </Button>
+                        <Button variant="ghost" size="sm" onClick={() => removeHire(hire.id)} className="h-8 w-8 p-0" disabled={isDemoMode}>
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 </CardHeader>
