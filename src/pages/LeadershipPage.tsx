@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { SEOHead } from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -12,7 +12,8 @@ import {
   ArrowRight,
   Sparkles,
   TrendingUp,
-  RefreshCw
+  RefreshCw,
+  FlaskConical
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -20,6 +21,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { QuickResetCards } from "@/components/leadership/QuickResetCard";
 import { LeadershipTTSInstructions } from "@/components/LeadershipTTSInstructions";
+import { LeadershipHubTTS } from "@/components/leadership/LeadershipHubTTS";
 import { useDemo } from "@/contexts/DemoContext";
 
 const IWILL_LETTERS = [
@@ -30,11 +32,27 @@ const IWILL_LETTERS = [
   { letter: "L", word: "Leverage", color: "from-amber-500 to-orange-600" },
 ];
 
+// Demo data for Leadership Hub
+const DEMO_ACTIVE_COMMITMENTS = [
+  { id: "demo-1", statement: "I WILL hold weekly 15-minute check-ins with each supervisor" },
+  { id: "demo-2", statement: "I WILL delegate daily scheduling to team leads" },
+];
+
+const DEMO_COMPLETED_COMMITMENTS = [
+  { id: "demo-3", statement: "I WILL establish morning self-care routine before work" },
+  { id: "demo-4", statement: "I WILL create boundaries around after-hours emails" },
+  { id: "demo-5", statement: "I WILL practice gratitude journaling 3x per week" },
+];
+
 export default function LeadershipPage() {
   const { user } = useAuth();
   const { isDemoMode } = useDemo();
-  const { activeCommitments, completedCommitments } = useIWillCommitments();
+  const { activeCommitments: realActiveCommitments, completedCommitments: realCompletedCommitments } = useIWillCommitments();
   const [activeTab, setActiveTab] = useState("mindset");
+
+  // Use demo data when in demo mode
+  const activeCommitments = isDemoMode ? DEMO_ACTIVE_COMMITMENTS : realActiveCommitments;
+  const completedCommitments = isDemoMode ? DEMO_COMPLETED_COMMITMENTS : realCompletedCommitments;
 
   const totalCommitments = activeCommitments.length + completedCommitments.length;
   const transformationProgress = totalCommitments > 0 
@@ -61,7 +79,15 @@ export default function LeadershipPage() {
                 <Heart className="h-8 w-8 text-white" />
               </div>
               <div>
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Leadership Hub</h1>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Leadership Hub</h1>
+                  {isDemoMode && (
+                    <Badge variant="outline" className="border-amber-500/50 text-amber-600 bg-amber-500/10">
+                      <FlaskConical className="h-3 w-3 mr-1" />
+                      Demo
+                    </Badge>
+                  )}
+                </div>
                 <p className="text-xs sm:text-sm text-muted-foreground">Mindset Transformation & Self-Care</p>
               </div>
             </div>
@@ -69,14 +95,22 @@ export default function LeadershipPage() {
               Transform from "I CAN'T" to "I WILL" with tools designed for agency leaders 
               who want to lead with clarity, compassion, and confidence.
             </p>
+            {isDemoMode && (
+              <p className="text-sm text-amber-600 mt-3">
+                📊 Viewing sample data with {completedCommitments.length} completed commitments ({transformationProgress}% progress)
+              </p>
+            )}
           </div>
         </motion.div>
+
+        {/* Leadership Hub TTS Audio Guide */}
+        <LeadershipHubTTS autoPlay={false} />
 
         {/* Demo Mode TTS Instructions */}
         <LeadershipTTSInstructions autoPlay={false} />
 
         {/* Progress Card */}
-        {user && totalCommitments > 0 && (
+        {(user || isDemoMode) && totalCommitments > 0 && (
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -88,7 +122,15 @@ export default function LeadershipPage() {
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-5 w-5 text-green-500" />
-                    <span className="font-semibold">Your Transformation Progress</span>
+                    <span className="font-semibold">
+                      {isDemoMode ? "Sample Transformation Progress" : "Your Transformation Progress"}
+                    </span>
+                    {isDemoMode && (
+                      <Badge variant="outline" className="text-[10px] border-amber-500/50 text-amber-600">
+                        <FlaskConical className="h-2.5 w-2.5 mr-1" />
+                        Demo
+                      </Badge>
+                    )}
                   </div>
                   <Badge className="bg-green-500 text-white">{transformationProgress}%</Badge>
                 </div>
