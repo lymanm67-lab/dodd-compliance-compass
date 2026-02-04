@@ -1056,12 +1056,14 @@ export default function DemoTrainingPage() {
                   </p>
                 </div>
               </div>
-              <div className="flex gap-3">
-                <Button variant="outline" onClick={() => navigate("/leader-clarity")} className="border-purple-500/30 hover:bg-purple-500/10">
-                  Start I WILL Tracker
+              <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
+                <Button variant="outline" onClick={() => navigate("/leader-clarity")} className="border-purple-500/30 hover:bg-purple-500/10 text-sm">
+                  <Target className="h-4 w-4 sm:mr-1" />
+                  <span className="hidden sm:inline">Start </span>I WILL
                 </Button>
-                <Button onClick={() => navigate("/calendar")} className="bg-gradient-to-r from-primary to-purple-500 hover:from-primary/90 hover:to-purple-500/90">
-                  Open Calendar
+                <Button onClick={() => navigate("/calendar")} className="bg-gradient-to-r from-primary to-purple-500 hover:from-primary/90 hover:to-purple-500/90 text-sm">
+                  <Calendar className="h-4 w-4 sm:mr-1" />
+                  <span className="hidden sm:inline">Open </span>Calendar
                 </Button>
               </div>
             </div>
