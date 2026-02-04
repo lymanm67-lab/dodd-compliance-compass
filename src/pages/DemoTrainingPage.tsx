@@ -576,12 +576,14 @@ export default function DemoTrainingPage() {
           {/* Certifications Demo Tab */}
           <TabsContent value="certifications" className="space-y-4">
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg sm:text-xl md:text-2xl">
+              <CardHeader className="space-y-2">
+                <p className="text-xs text-muted-foreground">Agency Types & Lifecycle</p>
+                <CardTitle className="flex items-center gap-2 text-base sm:text-lg md:text-xl">
                   <Award className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
-                  <span className="truncate">Sample Staff Certifications</span>
+                  <span className="sm:hidden">Staff Certs</span>
+                  <span className="hidden sm:inline">Sample Staff Certifications</span>
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-xs sm:text-sm">
                   Monitor expiring certifications and stay ahead of renewals
                 </CardDescription>
               </CardHeader>
