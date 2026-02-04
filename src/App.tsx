@@ -1,4 +1,4 @@
-// App router v1.1.37 - Fix demo results mobile overflow for pills and titles
+// App router v1.1.38 - Fix demo mode banner mobile sizing
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
