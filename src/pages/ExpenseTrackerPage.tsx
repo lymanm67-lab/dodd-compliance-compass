@@ -70,31 +70,31 @@ export default function ExpenseTrackerPage() {
     <div className="min-h-screen bg-background">
       <AppHeader />
       <main className="container mx-auto px-4 py-8">
-        <div className="mb-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-3">
-              <Receipt className="h-8 w-8 text-primary" />
-              <h1 className="text-3xl font-bold">Expense Tracker</h1>
+        <div className="mb-6 text-center sm:text-left">
+          <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 mb-2">
+            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+              <Receipt className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Expense Tracker</h1>
               {hasAIAccess ? (
-                <Badge variant="default" className="bg-gradient-to-r from-primary to-accent">
+                <Badge variant="default" className="bg-gradient-to-r from-primary to-accent text-xs sm:text-sm">
                   <Sparkles className="h-3 w-3 mr-1" />
-                  AI-Powered
+                  AI
                 </Badge>
               ) : (
-                <Badge variant="outline">
+                <Badge variant="outline" className="text-xs sm:text-sm">
                   Basic
                 </Badge>
               )}
             </div>
-            <Button variant="outline" size="sm" onClick={handleIntroSpeech}>
-              <Volume2 className="h-4 w-4 mr-2" />
-              {isSpeaking ? "Stop" : "Guide Me"}
+            <Button variant="outline" size="sm" onClick={handleIntroSpeech} className="flex-shrink-0">
+              <Volume2 className="h-4 w-4 sm:mr-2" />
+              <span className="hidden sm:inline">{isSpeaking ? "Stop" : "Guide Me"}</span>
             </Button>
           </div>
-          <p className="text-muted-foreground">
+          <p className="text-xs sm:text-sm text-muted-foreground">
             {hasAIAccess 
-              ? "Scan receipts, track expenses, and generate financial reports with AI assistance"
-              : "Track expenses manually • Upgrade to Growth for AI receipt scanning"}
+              ? "Scan receipts and generate financial reports"
+              : "Track expenses • Upgrade for AI scanning"}
           </p>
         </div>
 

@@ -27,14 +27,14 @@ export default function EHRPage() {
     <div className="min-h-screen bg-background">
       <AppHeader />
       <main className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <FileHeart className="h-8 w-8 text-primary" />
-            <h1 className="text-3xl font-bold">Electronic Health Records</h1>
-            <Badge variant="default" className="bg-purple-500">Enterprise</Badge>
+        <div className="mb-6 text-center sm:text-left">
+          <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">
+            <FileHeart className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Health Records (EHR)</h1>
+            <Badge variant="default" className="bg-purple-500 text-xs sm:text-sm">Enterprise</Badge>
           </div>
-          <p className="text-muted-foreground">
-            Individual profiles, care plans, progress notes, and assessments for DODD compliance
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Care plans, progress notes, and assessments
           </p>
         </div>
 
