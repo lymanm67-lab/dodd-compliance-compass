@@ -529,6 +529,23 @@ export function TaxEstimationPanel({
               )}
             </ul>
           </div>
+
+          {/* Disclaimer */}
+          <div className="bg-muted/50 border border-border rounded-lg p-4 mt-4">
+            <div className="flex gap-3">
+              <AlertTriangle className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
+              <div className="text-xs text-muted-foreground">
+                <p className="font-medium mb-1">Disclaimer</p>
+                <p>
+                  The tax estimates provided here are for <strong>educational and planning purposes only</strong>. 
+                  These calculations are based on simplified assumptions and may not reflect your actual tax liability. 
+                  Tax laws are complex and vary by jurisdiction. <strong>Always consult with a qualified tax professional 
+                  or CPA</strong> for personalized tax advice, accurate calculations, and filing requirements specific 
+                  to your situation.
+                </p>
+              </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </div>
