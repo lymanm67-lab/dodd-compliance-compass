@@ -13,6 +13,7 @@ import { IWillTTSInstructions } from "@/components/IWillTTSInstructions";
 import { MindsetFrameworkTTS } from "@/components/MindsetFrameworkTTS";
 import { SelfAssessmentTTS } from "@/components/SelfAssessmentTTS";
 import { PageTourHeader } from "@/components/PageTourHeader";
+import { FloAICoach } from "@/components/FloAICoach";
 import { FlaskConical } from "lucide-react";
 import {
   CircleOff, 
@@ -658,6 +659,9 @@ export default function MindsetFrameworkPage() {
             </Link>
           </div>
         </div>
+
+        {/* FLO AI Coach - Focused Leadership Outcomes */}
+        <FloAICoach />
       </div>
     </Layout>
   );
