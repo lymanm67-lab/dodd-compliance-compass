@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,8 +10,10 @@ import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { IWillTTSInstructions } from "@/components/IWillTTSInstructions";
+import { MindsetFrameworkTTS } from "@/components/MindsetFrameworkTTS";
 import { PageTourHeader } from "@/components/PageTourHeader";
-import { 
+import { FlaskConical } from "lucide-react";
+import {
   CircleOff, 
   Target, 
   Clock, 
@@ -123,10 +125,34 @@ const iwillItems = [
   }
 ];
 
+// Demo data for transformation progress
+const DEMO_ACTIVE_COMMITMENTS = [
+  { id: "demo-1", statement: "I WILL implement weekly documentation audits to catch issues before surveys" },
+  { id: "demo-2", statement: "I WILL create a mentorship program for new DSPs within 30 days" },
+];
+
+const DEMO_COMPLETED_COMMITMENTS = [
+  { id: "demo-3", statement: "I WILL update our incident reporting policy to align with new DODD requirements" },
+  { id: "demo-4", statement: "I WILL schedule quarterly mock audits for all service locations" },
+  { id: "demo-5", statement: "I WILL delegate daily operations to supervisors to focus on compliance strategy" },
+];
+
 export default function MindsetFrameworkPage() {
   const { user } = useAuth();
-  const { activeCommitments, completedCommitments } = useIWillCommitments();
+  const { activeCommitments: realActiveCommitments, completedCommitments: realCompletedCommitments } = useIWillCommitments();
   const [showTracker, setShowTracker] = useState(false);
+  const { isDemoMode } = useDemo();
+
+  // Use demo data when in demo mode
+  const activeCommitments = isDemoMode ? DEMO_ACTIVE_COMMITMENTS : realActiveCommitments;
+  const completedCommitments = isDemoMode ? DEMO_COMPLETED_COMMITMENTS : realCompletedCommitments;
+
+  // Auto-expand tracker in demo mode
+  useEffect(() => {
+    if (isDemoMode) {
+      setShowTracker(true);
+    }
+  }, [isDemoMode]);
   
   // Calculate transformation progress
   const totalCommitments = activeCommitments.length + completedCommitments.length;
@@ -152,7 +178,6 @@ export default function MindsetFrameworkPage() {
   };
 
   const shareableMilestone = getShareableMilestone();
-  const { isDemoMode } = useDemo();
   
   return (
     <Layout>
@@ -160,12 +185,23 @@ export default function MindsetFrameworkPage() {
         {/* Navigation Header */}
         <PageTourHeader routePath="/mindset" />
         
-        {/* TTS Instructions for Demo Mode */}
+        {/* TTS Instructions for Demo Mode - Framework Overview */}
+        <MindsetFrameworkTTS autoPlay={isDemoMode} />
+        
+        {/* TTS Instructions for I WILL Tracker */}
         <IWillTTSInstructions />
         
         {/* Header */}
         <div className="text-center mb-12">
-          <Badge className="mb-4 bg-accent text-accent-foreground">Leadership Framework</Badge>
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <Badge className="bg-accent text-accent-foreground">Leadership Framework</Badge>
+            {isDemoMode && (
+              <Badge variant="outline" className="border-amber-500/50 text-amber-600 bg-amber-500/10">
+                <FlaskConical className="h-3 w-3 mr-1" />
+                Demo Mode
+              </Badge>
+            )}
+          </div>
           <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
             From <span className="text-destructive">I CAN'T</span> to{" "}
             <span className="text-[hsl(var(--traffic-green))]">I WILL</span>
@@ -174,6 +210,11 @@ export default function MindsetFrameworkPage() {
             A mindset transformation framework for DODD agency leaders who are ready to break 
             free from stuck patterns and build a culture of compliance excellence.
           </p>
+          {isDemoMode && (
+            <p className="text-sm text-amber-600 mt-3">
+              📊 Viewing sample transformation data with {completedCommitments.length} completed commitments
+            </p>
+          )}
         </div>
 
         {/* The Problem */}
@@ -359,17 +400,19 @@ export default function MindsetFrameworkPage() {
                   </CardDescription>
                 </div>
               </div>
-              {user && totalCommitments > 0 && (
+              {(user || isDemoMode) && totalCommitments > 0 && (
                 <div className="text-right hidden sm:block">
                   <div className="text-3xl font-bold text-[hsl(var(--traffic-green))]">{transformationProgress}%</div>
-                  <div className="text-xs text-muted-foreground">Transformation</div>
+                  <div className="text-xs text-muted-foreground">
+                    {isDemoMode ? "Demo Progress" : "Transformation"}
+                  </div>
                 </div>
               )}
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
             {/* Progress Visualization */}
-            {user && totalCommitments > 0 && (
+            {(user || isDemoMode) && totalCommitments > 0 && (
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">I CAN'T → I WILL Progress</span>
@@ -396,7 +439,7 @@ export default function MindsetFrameworkPage() {
                 </div>
                 
                 {/* Share Achievement Button */}
-                {shareableMilestone && (
+                {shareableMilestone && !isDemoMode && (
                   <div className="pt-2">
                     <TransformationMilestoneShare 
                       milestone={shareableMilestone}
@@ -411,6 +454,16 @@ export default function MindsetFrameworkPage() {
                         </Button>
                       }
                     />
+                  </div>
+                )}
+
+                {/* Demo mode message */}
+                {isDemoMode && (
+                  <div className="pt-2 text-center">
+                    <p className="text-xs text-amber-600 bg-amber-50 dark:bg-amber-950/30 rounded-lg py-2 px-3">
+                      <FlaskConical className="h-3 w-3 inline mr-1" />
+                      Sample progress data shown. Sign in to track your real transformation!
+                    </p>
                   </div>
                 )}
               </div>
@@ -444,7 +497,7 @@ export default function MindsetFrameworkPage() {
             </div>
 
             {/* Quick Start for Non-Users */}
-            {!user && !showTracker && (
+            {!user && !showTracker && !isDemoMode && (
               <div className="text-center py-4 bg-muted/50 rounded-lg">
                 <p className="text-sm text-muted-foreground mb-2">
                   Sign in to track your transformation from I CAN'T to I WILL
