@@ -35,8 +35,13 @@ import {
   Heart,
   Building2,
   HandHeart,
-  Home
+  Home,
+  Bell,
+  FileCheck,
+  Calendar,
+  Download
 } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface DODDContent {
   id: string;
@@ -163,6 +168,24 @@ const quickLinks = [
   { title: "Training & Development", url: "https://dodd.ohio.gov/providers-and-agencies/training-development", icon: GraduationCap },
   { title: "Ohio Administrative Code 5123", url: "https://codes.ohio.gov/ohio-administrative-code/chapter-5123", icon: BookOpen },
   { title: "MUI/UI Information", url: "https://dodd.ohio.gov/providers-and-agencies/major-unusual-incidents", icon: AlertCircle },
+];
+
+// DODD Portal Quick Links (from consolidated page)
+const doddPortalLinks = [
+  { name: "DODD Forms Portal", url: "https://dodd.ohio.gov/forms-and-rules", icon: FileCheck },
+  { name: "Provider Certification", url: "https://dodd.ohio.gov/providers/provider-certification", icon: Download },
+  { name: "Incident Tracking", url: "https://dodd.ohio.gov/about-us/incident-tracking", icon: AlertCircle },
+  { name: "Training Calendar", url: "https://dodd.ohio.gov/providers/training", icon: Calendar },
+];
+
+// Form categories for Forms tab
+const formCategories = [
+  { name: "Certification", count: 3, color: "bg-blue-500" },
+  { name: "Incidents", count: 3, color: "bg-red-500" },
+  { name: "ISP", count: 3, color: "bg-green-500" },
+  { name: "Staffing", count: 3, color: "bg-purple-500" },
+  { name: "Rights", count: 3, color: "bg-amber-500" },
+  { name: "Billing", count: 2, color: "bg-emerald-500" },
 ];
 
 // Parents As Caregivers Resources
@@ -328,8 +351,8 @@ export default function ResourcesPage() {
     <div className="min-h-screen flex flex-col bg-background">
       <PageSEOConfig page="resources" />
       <ServiceSchema 
-        name="Ohio DODD Compliance Resources" 
-        description="Comprehensive compliance resources, OAC rules, training requirements, and official guidance for Ohio DODD provider agencies."
+        name="DODD Resources Hub" 
+        description="Ohio DODD regulatory updates, official forms, OAC rules, training resources, and compliance tools for provider agencies."
         serviceType="Compliance Resources"
       />
       <FAQSchema faqs={resourceFaqs} />
@@ -345,11 +368,11 @@ export default function ResourcesPage() {
                 <span className="text-sm font-medium text-primary">Official Compliance Library</span>
               </div>
               <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-                Ohio DODD Compliance Resources
+                DODD Resources Hub
               </h1>
               <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
-                Comprehensive resources for Ohio DODD provider compliance including OAC rules, 
-                training requirements, and official guidance.
+                Your central hub for Ohio DODD regulatory updates, official forms, OAC rules, 
+                training resources, and compliance tools.
               </p>
               <div className="flex items-center justify-center gap-4 flex-wrap">
                 <Button
@@ -426,15 +449,19 @@ export default function ResourcesPage() {
           </div>
 
           {/* Main Content Tabs */}
-          <Tabs defaultValue="county-boards" className="mb-10">
-            <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-6 bg-muted/50 p-1">
+          <Tabs defaultValue="updates" className="mb-10">
+            <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-4 lg:grid-cols-8 bg-muted/50 p-1">
+              <TabsTrigger value="updates" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-teal-500/20 data-[state=active]:text-teal-400">
+                <Bell className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Updates</span>
+              </TabsTrigger>
+              <TabsTrigger value="forms" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-orange-500/20 data-[state=active]:text-orange-400">
+                <FileCheck className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Forms</span>
+              </TabsTrigger>
               <TabsTrigger value="county-boards" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-blue-500/20 data-[state=active]:text-blue-400">
                 <Building2 className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Boards</span>
-              </TabsTrigger>
-              <TabsTrigger value="parents" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-rose-500/20 data-[state=active]:text-rose-400">
-                <HandHeart className="h-3 w-3 sm:h-4 sm:w-4" />
-                <span className="hidden sm:inline">Parents</span>
               </TabsTrigger>
               <TabsTrigger value="programs" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-emerald-500/20 data-[state=active]:text-emerald-400">
                 <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4" />
@@ -448,11 +475,141 @@ export default function ResourcesPage() {
                 <GraduationCap className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Training</span>
               </TabsTrigger>
+              <TabsTrigger value="parents" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-rose-500/20 data-[state=active]:text-rose-400">
+                <HandHeart className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Parents</span>
+              </TabsTrigger>
               <TabsTrigger value="checklists" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1 data-[state=active]:bg-cyan-500/20 data-[state=active]:text-cyan-400">
                 <ClipboardList className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Lists</span>
               </TabsTrigger>
             </TabsList>
+
+          {/* Updates Tab - Regulatory Dashboard */}
+          <TabsContent value="updates" className="mt-6">
+            <Card className="mb-6 border-teal-500/30 bg-gradient-to-br from-teal-500/10 to-teal-600/5">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-teal-400">
+                  <Bell className="h-5 w-5" />
+                  Regulatory Updates Dashboard
+                </CardTitle>
+                <CardDescription>
+                  Track DODD rule changes, amendments, and compliance deadlines
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                  <div className="text-center p-4 rounded-lg bg-blue-500/10">
+                    <div className="text-2xl font-bold text-blue-600">0</div>
+                    <div className="text-sm text-muted-foreground">Upcoming</div>
+                  </div>
+                  <div className="text-center p-4 rounded-lg bg-green-500/10">
+                    <div className="text-2xl font-bold text-green-600">0</div>
+                    <div className="text-sm text-muted-foreground">Effective</div>
+                  </div>
+                  <div className="text-center p-4 rounded-lg bg-amber-500/10">
+                    <div className="text-2xl font-bold text-amber-600">0</div>
+                    <div className="text-sm text-muted-foreground">High Priority</div>
+                  </div>
+                  <div className="text-center p-4 rounded-lg bg-muted">
+                    <div className="text-2xl font-bold">0</div>
+                    <div className="text-sm text-muted-foreground">Total</div>
+                  </div>
+                </div>
+
+                <Button asChild className="w-full">
+                  <Link to="/dodd-changes">
+                    View All Updates <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* DODD Portal Quick Links */}
+            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <ExternalLink className="h-5 w-5 text-teal-400" />
+              DODD Portal Quick Links
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {doddPortalLinks.map((link, idx) => {
+                const Icon = link.icon;
+                return (
+                  <motion.a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.05 }}
+                    className="block"
+                  >
+                    <Card className="hover:shadow-lg hover:border-teal-500/30 transition-all cursor-pointer h-full">
+                      <CardContent className="pt-4 pb-4 flex items-center gap-3">
+                        <Icon className="h-5 w-5 text-teal-400 flex-shrink-0" />
+                        <span className="text-sm font-medium">{link.name}</span>
+                        <ExternalLink className="h-3 w-3 text-muted-foreground ml-auto" />
+                      </CardContent>
+                    </Card>
+                  </motion.a>
+                );
+              })}
+            </div>
+          </TabsContent>
+
+          {/* Forms Tab */}
+          <TabsContent value="forms" className="mt-6">
+            <Card className="mb-6 border-orange-500/30 bg-gradient-to-br from-orange-500/10 to-orange-600/5">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-orange-400">
+                  <FileCheck className="h-5 w-5" />
+                  Forms & Templates Library
+                </CardTitle>
+                <CardDescription>
+                  Official DODD forms and compliance checklists organized by category
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mb-6">
+              {formCategories.map((category, idx) => (
+                <motion.div
+                  key={category.name}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: idx * 0.05 }}
+                >
+                  <Card className="hover:shadow-lg transition-all cursor-pointer">
+                    <CardContent className="pt-6">
+                      <div className="flex items-center gap-4">
+                        <div className={`w-3 h-12 rounded-full ${category.color}`} />
+                        <div>
+                          <h3 className="font-semibold">{category.name}</h3>
+                          <p className="text-sm text-muted-foreground">{category.count} forms</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+
+            <Card className="bg-primary/5 border-primary/20">
+              <CardContent className="pt-6">
+                <div className="flex items-center justify-between flex-wrap gap-4">
+                  <div className="flex items-center gap-3">
+                    <FileCheck className="h-5 w-5 text-primary" />
+                    <span className="font-medium">Access all forms & checklists</span>
+                  </div>
+                  <Button asChild variant="outline">
+                    <Link to="/dodd-forms">
+                      Full Forms Library <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
           {/* County Boards Directory Tab */}
           <TabsContent value="county-boards" className="mt-6">

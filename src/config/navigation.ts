@@ -78,8 +78,7 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
       { href: "/dd-services", label: "DD Services", icon: BookOpen, iconColor: "text-indigo-400" },
-      { href: "/resources", label: "Compliance Resources", icon: Building2, iconColor: "text-blue-400" },
-      { href: "/dodd-resources", label: "DODD Resources", icon: Bell, iconColor: "text-teal-400" },
+      { href: "/resources", label: "DODD Resources", icon: Building2, iconColor: "text-blue-400" },
       { href: "/mui-reporting", label: "MUI Guide", icon: AlertTriangle, iconColor: "text-amber-500" },
     ],
   },

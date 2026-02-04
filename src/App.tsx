@@ -116,7 +116,6 @@ import ProfilePage from "./pages/ProfilePage";
 import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 // Consolidated pages
 import DDServicesPage from "./pages/DDServicesPage";
-import DODDResourcesPage from "./pages/DODDResourcesPage";
 import ActivityLogPage from "./pages/ActivityLogPage";
 import LeadershipPage from "./pages/LeadershipPage";
 import NotificationsPage from "./pages/NotificationsPage";
@@ -277,7 +276,7 @@ function AnimatedRoutes() {
             
             {/* Consolidated pages */}
             <Route path="/dd-services" element={<DDServicesPage />} />
-            <Route path="/dodd-resources" element={<DODDResourcesPage />} />
+            <Route path="/dodd-resources" element={<Navigate to="/resources" replace />} />
             <Route path="/activity-log" element={<ActivityLogPage />} />
             <Route path="/leadership" element={<LeadershipPage />} />
             

@@ -432,10 +432,10 @@ const guideCategories: GuideCategory[] = [
       {
         id: "dodd-resources",
         title: "DODD Resources",
-        href: "/dodd-resources",
+        href: "/resources",
         description: "Stay updated on DODD rule changes, guidance documents, and regulatory updates.",
-        ttsScript: "The DODD Resources section keeps you informed about regulatory changes. Browse recent rule updates, download official guidance documents, and subscribe to alerts for areas that affect your operation.",
-        videoNarration: "The DODD Resources page keeps you informed about regulatory changes and updates. Recent rule changes appear at the top with impact levels indicated by color coding: red for high impact, yellow for moderate, and blue for informational. Click any update to read the full details and action items. Use the filter options to focus on specific areas that affect your operation. You can download official guidance documents directly from this page. Subscribe to alerts to receive notifications when new updates are posted. Check this section weekly to stay ahead of compliance requirements.",
+        ttsScript: "The DODD Resources Hub keeps you informed about regulatory changes. Browse recent rule updates, download official guidance documents, and subscribe to alerts for areas that affect your operation.",
+        videoNarration: "The DODD Resources Hub keeps you informed about regulatory changes and updates. Recent rule changes appear at the top with impact levels indicated by color coding: red for high impact, yellow for moderate, and blue for informational. Click any update to read the full details and action items. Use the filter options to focus on specific areas that affect your operation. You can download official guidance documents directly from this page. Subscribe to alerts to receive notifications when new updates are posted. Check this section weekly to stay ahead of compliance requirements.",
         video: doddResourcesVideo,
         steps: [
           "Browse recent rule changes",

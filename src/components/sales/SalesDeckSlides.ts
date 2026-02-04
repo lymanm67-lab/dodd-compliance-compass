@@ -507,7 +507,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "22+", label: "Sources Monitored" },
       { value: "AI", label: "Summaries" },
     ],
-    demoRoute: "/dodd-resources",
+    demoRoute: "/resources",
     imageUrl: doddTracker,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
