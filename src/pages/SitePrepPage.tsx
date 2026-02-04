@@ -402,9 +402,9 @@ export default function SitePrepPage() {
             <CardContent className="py-4">
               <div className="flex items-start gap-3">
                 <MousePointerClick className="h-5 w-5 text-gold flex-shrink-0 mt-0.5" />
-                <div className="space-y-4 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
+                <div className="space-y-4 flex-1 min-w-0">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                    <div className="min-w-0 flex-1">
                       <p className="font-semibold text-foreground mb-2">How to Use This Checklist</p>
                       <p className="text-sm text-muted-foreground mb-3">
                         <strong>Click the circle icon</strong> on any item to cycle through statuses:
@@ -413,7 +413,8 @@ export default function SitePrepPage() {
                     <TextToSpeech 
                       text="How to Use This Checklist. Click the circle icon on any item to cycle through statuses: Not Started, In Progress, and Done. For example, the first click on an item like Policy manual is current turns it yellow, meaning In Progress. The second click on the same item turns it green, meaning Done. The third click resets it back to gray, meaning Not Started. You can also click the gear icon on any item to add due dates, assign staff members, or add notes. Set your site visit date above to see a countdown and get email reminders as your date approaches."
                       variant="button"
-                      label="Listen to Guide"
+                      label="Listen"
+                      className="flex-shrink-0"
                     />
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm">
@@ -437,12 +438,12 @@ export default function SitePrepPage() {
                   </div>
                   
                   {/* Example walkthrough */}
-                  <div className="p-3 bg-background/50 rounded-lg border border-border/50">
-                    <p className="text-sm font-medium text-foreground mb-2">Example:</p>
-                    <ol className="text-sm text-muted-foreground space-y-1 list-decimal list-inside">
-                      <li><strong>First click</strong> on "Policy manual is current" → turns <span className="text-traffic-yellow font-medium">yellow (In Progress)</span></li>
-                      <li><strong>Second click</strong> on the same item → turns <span className="text-traffic-green font-medium">green (Done)</span></li>
-                      <li><strong>Third click</strong> resets it back to gray (Not Started)</li>
+                  <div className="p-2 sm:p-3 bg-background/50 rounded-lg border border-border/50">
+                    <p className="text-xs sm:text-sm font-medium text-foreground mb-2">Example:</p>
+                    <ol className="text-xs sm:text-sm text-muted-foreground space-y-1.5 list-decimal list-inside">
+                      <li className="leading-relaxed"><strong>First click</strong> on "Policy manual is current" → turns <span className="text-traffic-yellow font-medium whitespace-nowrap">yellow (In Progress)</span></li>
+                      <li className="leading-relaxed"><strong>Second click</strong> on the same item → turns <span className="text-traffic-green font-medium whitespace-nowrap">green (Done)</span></li>
+                      <li className="leading-relaxed"><strong>Third click</strong> resets it back to <span className="whitespace-nowrap">gray (Not Started)</span></li>
                     </ol>
                   </div>
 
@@ -520,17 +521,18 @@ export default function SitePrepPage() {
           {stats.percentage >= 50 && stats.percentage < 100 && (
             <Card className="mb-6 border-primary/30 bg-primary/5">
               <CardContent className="py-4">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <CalendarDays className="h-6 w-6 text-primary" />
-                    <div>
-                      <p className="font-semibold text-foreground">Ready to level up?</p>
-                      <p className="text-sm text-muted-foreground">Start your 90-Day Game Plan for mental & procedural prep</p>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <CalendarDays className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0" />
+                    <div className="min-w-0">
+                      <p className="font-semibold text-foreground text-sm sm:text-base">Ready to level up?</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground">Start your 90-Day Game Plan</p>
                     </div>
                   </div>
-                  <Button variant="outline" asChild>
+                  <Button variant="outline" size="sm" asChild className="flex-shrink-0 w-full sm:w-auto">
                     <Link to="/game-plan">
-                      View Game Plan
+                      <span className="sm:hidden">Game Plan</span>
+                      <span className="hidden sm:inline">View Game Plan</span>
                       <ArrowRight className="h-4 w-4 ml-2" />
                     </Link>
                   </Button>
