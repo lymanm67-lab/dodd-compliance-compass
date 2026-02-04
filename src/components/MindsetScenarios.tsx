@@ -18,6 +18,7 @@ import {
   TrendingUp
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MindsetScenariosTTS } from "./MindsetScenariosTTS";
 
 interface TransformationScenario {
   id: string;
@@ -185,6 +186,9 @@ export function MindsetScenarios() {
           See the I CAN'T → I WILL framework in action with real situations HCBS agency leaders face every day.
         </p>
       </div>
+
+      {/* TTS Guide */}
+      <MindsetScenariosTTS />
 
       {/* Category Filter */}
       <div className="bg-muted/30 rounded-xl p-3 sm:p-4">
