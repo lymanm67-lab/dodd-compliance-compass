@@ -4,11 +4,14 @@ import { SEOHead } from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Progress } from "@/components/ui/progress";
 import { MUIPocketCard } from "@/components/MUIPocketCard";
+import { useDemo } from "@/contexts/DemoContext";
+import { demoMUIIncidents } from "@/data/demoComplianceData";
 import { 
   AlertTriangle, 
   Clock, 
@@ -25,7 +28,10 @@ import {
   ExternalLink,
   Download,
   Printer,
-  Info
+  Info,
+  FlaskConical,
+  RefreshCw,
+  X
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -422,6 +428,7 @@ const QUICK_CONTACTS = [
 
 export default function MUIReportingPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
@@ -459,16 +466,59 @@ export default function MUIReportingPage() {
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="p-3 rounded-xl bg-destructive/10">
-              <AlertTriangle className="h-8 w-8 text-destructive" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 sm:p-3 rounded-xl bg-destructive/10">
+                <AlertTriangle className="h-6 w-6 sm:h-8 sm:w-8 text-destructive" />
+              </div>
+              <div>
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">MUI/UI Reporting</h1>
+                <p className="text-xs sm:text-sm text-muted-foreground">OAC 5123-17 Compliance</p>
+              </div>
+              <MUIPocketCard />
             </div>
-            <div>
-              <h1 className="text-lg sm:text-2xl md:text-3xl font-bold whitespace-nowrap">MUI/UI Reporting</h1>
-              <p className="text-xs sm:text-sm text-muted-foreground">OAC 5123-17 Compliance</p>
+            
+            {/* Demo Mode Toggle */}
+            <div className={cn(
+              "p-2 sm:p-3 rounded-lg border flex items-center gap-2",
+              isDemoMode ? 'bg-gold/10 border-gold/30' : 'bg-muted/30 border-border'
+            )}>
+              <FlaskConical className={cn("h-4 w-4 flex-shrink-0", isDemoMode ? 'text-gold' : 'text-muted-foreground')} />
+              <span className="text-xs text-muted-foreground hidden sm:inline">Demo</span>
+              <Switch 
+                checked={isDemoMode} 
+                onCheckedChange={(enabled) => enabled ? enableDemoMode() : disableDemoMode()}
+                className="data-[state=checked]:bg-gold"
+              />
             </div>
-            <MUIPocketCard />
           </div>
+
+          {/* Demo Mode Banner */}
+          {isDemoMode && (
+            <Card className="mb-4 bg-gradient-to-r from-gold/10 to-amber-500/10 border-gold/30">
+              <CardContent className="py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <FlaskConical className="h-4 w-4 text-gold flex-shrink-0" />
+                    <span className="text-sm text-gold font-medium">
+                      <span className="sm:hidden">Demo: {demoMUIIncidents.length} incidents</span>
+                      <span className="hidden sm:inline">Demo Mode - {demoMUIIncidents.length} sample incident reports loaded</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
+                      <RefreshCw className="h-3 w-3 sm:mr-1" />
+                      <span className="hidden sm:inline">Refresh</span>
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={disableDemoMode}>
+                      <X className="h-3 w-3 sm:mr-1" />
+                      <span className="hidden sm:inline">Exit</span>
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
           
           <Alert className="bg-destructive/5 border-destructive/30">
             <Phone className="h-4 w-4" />

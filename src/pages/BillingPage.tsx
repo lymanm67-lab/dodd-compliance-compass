@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
@@ -14,18 +15,22 @@ import { PayrollIntegration } from "@/components/billing/PayrollIntegration";
 import { ReceiptUploader } from "@/components/expenses/ReceiptUploader";
 import { FinancialReports } from "@/components/expenses/FinancialReports";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
 import { Navigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { demoBillingData } from "@/data/demoComplianceData";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
+  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
   const [activeTab, setActiveTab] = useState("dashboard");
 
   if (loading) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  if (!user) {
+  if (!user && !isDemoMode) {
     return <Navigate to="/auth" replace />;
   }
 
@@ -44,8 +49,64 @@ export default function BillingPage() {
           </p>
         </div>
 
-        {/* Demo Mode Banner */}
-        <BillingDemoBanner />
+        {/* Demo Mode Toggle */}
+        <div className={`p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+          isDemoMode ? 'bg-gold/10 border-gold/30' : 'bg-muted/30 border-border'
+        }`}>
+          <div className="flex items-center gap-2 min-w-0">
+            <FlaskConical className={`h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0 ${isDemoMode ? 'text-gold' : 'text-muted-foreground'}`} />
+            <span className={`text-xs sm:text-sm truncate ${isDemoMode ? 'font-medium text-gold' : 'text-muted-foreground'}`}>
+              {isDemoMode ? (
+                <>
+                  <span className="sm:hidden">Demo Active</span>
+                  <span className="hidden sm:inline">Demo Mode - {demoBillingData.claims.length} sample claims</span>
+                </>
+              ) : (
+                <>
+                  <span className="sm:hidden">Try demo mode</span>
+                  <span className="hidden sm:inline">Enable demo mode to explore billing features</span>
+                </>
+              )}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-muted-foreground">Demo</span>
+            <Switch 
+              checked={isDemoMode} 
+              onCheckedChange={(enabled) => enabled ? enableDemoMode() : disableDemoMode()}
+              className="data-[state=checked]:bg-gold"
+            />
+          </div>
+        </div>
+
+        {/* Demo Mode Banner with Actions */}
+        {isDemoMode && (
+          <Card className="bg-gradient-to-r from-gold/10 to-amber-500/10 border-gold/30">
+            <CardContent className="py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <FlaskConical className="h-4 w-4 text-gold flex-shrink-0" />
+                  <span className="text-sm text-gold font-medium truncate">
+                    Sample billing data loaded
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
+                    <RefreshCw className="h-3 w-3 sm:mr-1" />
+                    <span className="hidden sm:inline">Refresh</span>
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={disableDemoMode}>
+                    <X className="h-3 w-3 sm:mr-1" />
+                    <span className="hidden sm:inline">Exit</span>
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Legacy Demo Banner - kept for backward compatibility */}
+        {!isDemoMode && <BillingDemoBanner />}
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="flex flex-wrap h-auto gap-1 w-full lg:w-auto lg:inline-grid lg:grid-cols-8">
