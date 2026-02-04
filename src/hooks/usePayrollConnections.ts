@@ -49,8 +49,14 @@ export function usePayrollConnections() {
     onSuccess: (data) => {
       // Open OAuth provider in new window (required because preview runs in iframe)
       if (data.authorization_url) {
-        window.open(data.authorization_url, "_blank", "noopener,noreferrer");
-        toast.info("Complete the authorization in the new window, then return here");
+        const popup = window.open(data.authorization_url, "_blank", "noopener,noreferrer,width=600,height=700");
+        if (!popup || popup.closed || typeof popup.closed === 'undefined') {
+          // Popup was blocked - copy URL and show message
+          navigator.clipboard.writeText(data.authorization_url).catch(() => {});
+          toast.info("Popup blocked. The authorization URL has been copied to your clipboard. Paste it in a new browser tab.", { duration: 15000 });
+        } else {
+          toast.info("Complete the authorization in the new window, then return here");
+        }
       }
     },
     onError: (error: Error) => {
