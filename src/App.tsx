@@ -1,4 +1,4 @@
-// App router v1.1.40 - Demo walkthrough shows actual questions with traffic lights
+// App router v1.1.41 - Fix reload loops on tab visibility and auth
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";

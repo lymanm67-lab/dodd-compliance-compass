@@ -102,19 +102,12 @@ export function useCacheManager(options: {
       window.addEventListener(event, resetIdleTimer, { passive: true });
     });
 
-    // Also reset on visibility change (user returns to tab)
+    // On visibility change, just reset the timer - don't force refresh
+    // This prevents jarring refreshes when users switch tabs
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
-        const idleTime = Date.now() - lastActivityRef.current;
-        // If idle for more than the timeout while tab was hidden, refresh
-        if (idleTime >= idleTimeoutMs) {
-          console.log("[CacheManager] Tab became visible after idle period, refreshing...");
-          invalidateAppCache().then(() => {
-            softRefresh();
-          });
-        } else {
-          resetIdleTimer();
-        }
+        // Just reset the timer, don't auto-refresh
+        resetIdleTimer();
       }
     };
 
