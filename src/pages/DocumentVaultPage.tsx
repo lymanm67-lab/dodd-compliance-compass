@@ -263,13 +263,13 @@ const getExpirationStatus = (date?: string) => {
             </CardContent>
           </Card>
 
-          {/* FocusOS AI Prompts Section */}
+          {/* FLO AI Prompts Section */}
           <Card className="mb-6 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
             <CardContent className="py-4">
               <div className="flex items-center gap-2 mb-3">
                 <MessageSquare className="h-5 w-5 text-primary" />
-                <span className="font-medium text-foreground">Ask FocusOS</span>
-                <span className="text-sm text-muted-foreground">— Your compliance document assistant</span>
+                <span className="font-medium text-foreground">Ask FLO</span>
+                <span className="text-sm text-muted-foreground">— Focused Leadership Outcomes</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {[
