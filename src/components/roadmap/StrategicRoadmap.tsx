@@ -37,12 +37,11 @@ const roadmapItems: RoadmapItem[] = [
   {
     id: "odjfs-integration",
     title: "ODJFS/ODH Home Health Integration",
-    description: "Complete Ohio Department of Health licensure tracking and ODM billing integration",
-    status: "in-progress",
-    progress: 40,
+    description: "ODH licensure tracking, MCO credentialing, and ODJFS compliance calendar",
+    status: "completed",
+    progress: 100,
     impact: "+2 competitive points",
-    icon: <Building2 className="h-5 w-5" />,
-    eta: "Q2 2026"
+    icon: <Building2 className="h-5 w-5" />
   },
   {
     id: "payroll-integration",
@@ -104,7 +103,7 @@ export default function StrategicRoadmap() {
     return acc + (match ? parseInt(match[1]) : 0);
   }, 0);
   
-  const currentScore = 92;
+  const currentScore = 94; // Updated: ODH/ODJFS integration complete (+2)
   const projectedScore = currentScore + totalPoints;
 
   return (

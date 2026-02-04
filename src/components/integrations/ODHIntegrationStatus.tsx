@@ -9,10 +9,9 @@ import {
   CreditCard,
   Clock,
   CheckCircle2,
-  ArrowRight,
-  Bell
+  ArrowRight
 } from "lucide-react";
-import { toast } from "sonner";
+import { Link } from "react-router-dom";
 
 interface IntegrationModule {
   id: string;
@@ -21,6 +20,7 @@ interface IntegrationModule {
   status: "live" | "beta" | "development" | "planned";
   progress: number;
   icon: React.ReactNode;
+  href: string;
 }
 
 const odhModules: IntegrationModule[] = [
@@ -28,9 +28,10 @@ const odhModules: IntegrationModule[] = [
     id: "licensure-tracking",
     name: "ODH Licensure Tracking",
     description: "Track home health licensure status, renewals, and compliance requirements",
-    status: "beta",
-    progress: 85,
-    icon: <FileCheck className="h-5 w-5" />
+    status: "live",
+    progress: 100,
+    icon: <FileCheck className="h-5 w-5" />,
+    href: "/odh-licensure"
   },
   {
     id: "mco-credentialing",
@@ -38,7 +39,17 @@ const odhModules: IntegrationModule[] = [
     description: "Monitor credentialing progress with Buckeye, CareSource, Molina, and more",
     status: "live",
     progress: 100,
-    icon: <Users className="h-5 w-5" />
+    icon: <Users className="h-5 w-5" />,
+    href: "/mco-credentialing"
+  },
+  {
+    id: "odjfs-compliance",
+    name: "ODJFS Compliance Calendar",
+    description: "Automated reminders for ODJFS, ODH, and ODM reporting deadlines",
+    status: "live",
+    progress: 100,
+    icon: <Clock className="h-5 w-5" />,
+    href: "/odjfs-compliance"
   },
   {
     id: "odm-billing",
@@ -46,15 +57,8 @@ const odhModules: IntegrationModule[] = [
     description: "Direct claim submission and remittance tracking with Ohio Medicaid",
     status: "development",
     progress: 45,
-    icon: <CreditCard className="h-5 w-5" />
-  },
-  {
-    id: "odjfs-compliance",
-    name: "ODJFS Compliance Calendar",
-    description: "Automated reminders for ODJFS reporting deadlines and requirements",
-    status: "planned",
-    progress: 15,
-    icon: <Clock className="h-5 w-5" />
+    icon: <CreditCard className="h-5 w-5" />,
+    href: "/billing"
   }
 ];
 
@@ -68,10 +72,6 @@ const statusConfig = {
 export default function ODHIntegrationStatus() {
   const liveCount = odhModules.filter(m => m.status === "live" || m.status === "beta").length;
   const overallProgress = Math.round(odhModules.reduce((acc, m) => acc + m.progress, 0) / odhModules.length);
-
-  const handleNotifyMe = () => {
-    toast.success("You'll be notified when new ODH/ODJFS features launch!");
-  };
 
   return (
     <Card>
@@ -105,9 +105,10 @@ export default function ODHIntegrationStatus() {
             const config = statusConfig[module.status];
             
             return (
-              <div
+              <Link
                 key={module.id}
-                className="flex items-start gap-4 p-4 rounded-lg border bg-card"
+                to={module.href}
+                className="flex items-start gap-4 p-4 rounded-lg border bg-card hover:bg-muted/50 transition-colors"
               >
                 <div className={`p-2 rounded-lg ${config.color}`}>
                   {module.icon}
@@ -120,30 +121,21 @@ export default function ODHIntegrationStatus() {
                     </Badge>
                   </div>
                   <p className="text-sm text-muted-foreground mb-2">{module.description}</p>
-                  <div className="flex items-center gap-4">
-                    <Progress value={module.progress} className="flex-1 h-1.5" />
-                    <span className="text-xs text-muted-foreground">{module.progress}%</span>
-                  </div>
+                  {module.status !== "live" && (
+                    <div className="flex items-center gap-4">
+                      <Progress value={module.progress} className="flex-1 h-1.5" />
+                      <span className="text-xs text-muted-foreground">{module.progress}%</span>
+                    </div>
+                  )}
                 </div>
-                {module.status === "live" && (
+                {module.status === "live" ? (
                   <CheckCircle2 className="h-5 w-5 text-green-600 shrink-0" />
+                ) : (
+                  <ArrowRight className="h-5 w-5 text-muted-foreground shrink-0" />
                 )}
-              </div>
+              </Link>
             );
           })}
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-3 pt-2">
-          <Button className="flex-1" onClick={handleNotifyMe}>
-            <Bell className="h-4 w-4 mr-2" />
-            Get Launch Updates
-          </Button>
-          <Button variant="outline" className="flex-1" asChild>
-            <a href="/provider/home-health">
-              Home Health Resources
-              <ArrowRight className="h-4 w-4 ml-2" />
-            </a>
-          </Button>
         </div>
       </CardContent>
     </Card>
