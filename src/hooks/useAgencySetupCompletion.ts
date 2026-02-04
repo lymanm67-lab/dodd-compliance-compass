@@ -8,15 +8,7 @@ export function useAgencySetupCompletion() {
   const [isLoading, setIsLoading] = useState(true);
 
   const checkCompletion = useCallback(async () => {
-    // First check localStorage (works for both authenticated and anonymous users)
-    const localComplete = localStorage.getItem("onboarding-complete");
-    if (localComplete === "true") {
-      setIsCompleted(true);
-      setIsLoading(false);
-      return;
-    }
-
-    // For authenticated users, also check database
+    // For authenticated users, check database first (source of truth)
     if (user) {
       try {
         const { data, error } = await supabase
@@ -29,10 +21,26 @@ export function useAgencySetupCompletion() {
         if (!error && data && data.length > 0) {
           setIsCompleted(true);
           localStorage.setItem("onboarding-complete", "true");
+          setIsLoading(false);
+          return;
+        } else {
+          // No completed profiles in DB - clear stale localStorage
+          localStorage.removeItem("onboarding-complete");
+          setIsCompleted(false);
+          setIsLoading(false);
+          return;
         }
       } catch (err) {
         console.error("Error checking agency setup completion:", err);
       }
+    }
+
+    // For non-authenticated users, fallback to localStorage
+    const localComplete = localStorage.getItem("onboarding-complete");
+    if (localComplete === "true") {
+      setIsCompleted(true);
+    } else {
+      setIsCompleted(false);
     }
 
     setIsLoading(false);
