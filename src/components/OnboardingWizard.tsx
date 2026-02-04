@@ -104,6 +104,7 @@ export function OnboardingWizard({ onComplete, isRetake = false, editingProfileI
   const { completeOnboarding } = useOnboardingProgress();
   const { createProfile, profiles, updateProfile } = useAgencyProfiles();
   const [demoMode, setDemoMode] = useState(false);
+  const [demoCompleted, setDemoCompleted] = useState(false);
   const [ttsPlaying, setTtsPlaying] = useState(false);
   const [ttsPaused, setTtsPaused] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
@@ -294,7 +295,10 @@ export function OnboardingWizard({ onComplete, isRetake = false, editingProfileI
       reminderDays: "30",
     });
     setDemoMode(false);
-    toast.info("Demo data cleared. Start fresh!");
+    setDemoCompleted(false);
+    setCurrentStep(0);
+    setSelectedProviderType(null);
+    toast.info("Demo ended. Start your real setup!");
   };
 
   // Get dynamic steps based on provider type
@@ -320,25 +324,10 @@ export function OnboardingWizard({ onComplete, isRetake = false, editingProfileI
 
     // Last step (review) - complete setup
     if (isOnReviewStep) {
-      // Demo mode - don't save anything, just show completion message
+      // Demo mode - don't save anything, show demo completion screen
       if (demoMode) {
-        speakText("Demo complete! You've seen how the agency setup works with sample data. To actually set up your agency, exit demo mode and complete the wizard with your real information.");
-        
-        toast.info("Demo Preview Complete!", {
-          description: "This was a preview only. Start a real setup to save your agency profile.",
-          duration: 6000,
-        });
-        
-        // Clear demo mode and reset wizard
-        stopSpeaking();
-        setDemoMode(false);
-        setFormData({
-          enableEmailNotifications: true,
-          enablePushNotifications: true,
-          reminderDays: "30",
-        });
-        setCurrentStep(0);
-        setSelectedProviderType(null);
+        speakText("Demo complete! You've seen how the agency setup works with sample data. To actually set up your agency, click 'End Demo & Start Setup' below.");
+        setDemoCompleted(true);
         return;
       }
 
@@ -541,9 +530,75 @@ export function OnboardingWizard({ onComplete, isRetake = false, editingProfileI
       <div className="absolute bottom-32 left-20 w-3 h-3 bg-emerald-500/40 rounded-full animate-bounce" style={{ animationDelay: '1s' }} />
       <div className="absolute top-1/3 right-1/4 w-2 h-2 bg-amber-500/40 rounded-full animate-bounce" style={{ animationDelay: '1.5s' }} />
 
-      <Card className="w-full max-w-2xl relative z-10 border-primary/20 shadow-2xl shadow-primary/10 backdrop-blur-sm bg-card/95">
-        {/* Gradient top border */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-emerald-500 to-amber-500 rounded-t-lg" />
+      {/* Demo Completion Screen */}
+      {demoCompleted ? (
+        <Card className="w-full max-w-lg relative z-10 border-amber-300 shadow-2xl shadow-amber-500/20 backdrop-blur-sm bg-card/95">
+          {/* Amber gradient top border for demo */}
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 rounded-t-lg" />
+          
+          <CardHeader className="text-center pb-4 pt-6">
+            <div className="flex justify-center mb-4">
+              <div className="w-20 h-20 rounded-2xl flex items-center justify-center bg-gradient-to-br from-amber-100 to-amber-200 relative">
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-300/30 to-transparent blur-xl" />
+                <FlaskConical className="w-10 h-10 text-amber-600 relative z-10" />
+              </div>
+            </div>
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <Badge className="bg-amber-100 text-amber-800 border-amber-300">
+                <FlaskConical className="w-3 h-3 mr-1" />
+                Demo Mode
+              </Badge>
+            </div>
+            <CardTitle className="text-2xl font-display text-amber-800">
+              Demo Preview Complete!
+            </CardTitle>
+            <CardDescription className="text-amber-700">
+              You've explored how the agency setup works with sample data.
+              No data was saved—this was a preview only.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent className="space-y-6 pb-6">
+            <div className="p-4 rounded-lg bg-amber-50 border border-amber-200">
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                <div className="text-sm text-amber-800">
+                  <p className="font-medium mb-1">What you explored:</p>
+                  <ul className="list-disc list-inside space-y-1 text-amber-700">
+                    <li>Provider-specific setup steps</li>
+                    <li>Sample configuration data</li>
+                    <li>Review and confirmation workflow</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <Button 
+                onClick={clearDemoData}
+                className="w-full gap-2 bg-gradient-to-r from-primary to-emerald-600 hover:from-primary/90 hover:to-emerald-600/90 shadow-lg"
+              >
+                <ArrowRight className="w-4 h-4" />
+                End Demo & Start Real Setup
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={() => {
+                  setDemoCompleted(false);
+                  setCurrentStep(0);
+                }}
+                className="w-full gap-2 border-amber-300 text-amber-700 hover:bg-amber-50"
+              >
+                <RotateCcw className="w-4 h-4" />
+                Review Demo Again
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      ) : (
+        <Card className="w-full max-w-2xl relative z-10 border-primary/20 shadow-2xl shadow-primary/10 backdrop-blur-sm bg-card/95">
+          {/* Gradient top border */}
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-emerald-500 to-amber-500 rounded-t-lg" />
         
         {/* Demo Mode Banner */}
         {demoMode ? (
@@ -714,6 +769,7 @@ export function OnboardingWizard({ onComplete, isRetake = false, editingProfileI
           </div>
         </CardContent>
       </Card>
+      )}
     </div>
   );
 }
