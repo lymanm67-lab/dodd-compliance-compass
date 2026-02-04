@@ -1,4 +1,4 @@
-// App router v1.1.34 - Update Dashboard→Command Center, enhance demo completion cards
+// App router v1.1.35 - Add Snapshot demo walkthrough with TTS narration
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
