@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { supabase } from "@/integrations/supabase/client";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
@@ -841,19 +842,26 @@ export default function SnapshotPage() {
                     </p>
                   </div>
                 </div>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  onClick={() => {
-                    disableDemoMode();
-                    setShowDemoResults(false);
-                  }}
-                  className="border-amber-500/50 hover:bg-amber-500/10 text-[10px] sm:text-sm h-7 sm:h-9 px-2 sm:px-3 flex-shrink-0"
-                >
-                  <X className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  <span className="hidden xs:inline">End Demo</span>
-                  <span className="xs:hidden">End</span>
-                </Button>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="outline" 
+                        size="icon"
+                        onClick={() => {
+                          disableDemoMode();
+                          setShowDemoResults(false);
+                        }}
+                        className="border-amber-500/50 hover:bg-amber-500/10 h-7 w-7 sm:h-8 sm:w-8 flex-shrink-0"
+                      >
+                        <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>End Demo</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
               </div>
             </div>
 
