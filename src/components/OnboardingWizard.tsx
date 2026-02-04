@@ -18,6 +18,7 @@ import {
   Plus,
   ClipboardCheck
 } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { getDemoDataForProvider } from "@/constants/onboardingDemoData";
 import { speakText, stopSpeaking, pauseSpeaking, resumeSpeaking } from "@/lib/speechUtils";
@@ -514,20 +515,23 @@ export function OnboardingWizard({ onComplete, isRetake = false }: OnboardingWiz
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <FlaskConical className="w-5 h-5 text-amber-600" />
-                <span className="text-sm font-medium text-amber-800">Demo Mode Active</span>
+                <span className="text-sm font-medium text-amber-800">Demo Mode</span>
                 <Badge variant="outline" className="bg-amber-200 text-amber-800 border-amber-400 text-xs">
-                  Sample Data
+                  Active
                 </Badge>
               </div>
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                onClick={clearDemoData}
-                className="h-7 gap-1.5 text-amber-700 hover:text-amber-900 hover:bg-amber-200"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                Clear
-              </Button>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-amber-700">End Demo</span>
+                <Switch 
+                  checked={demoMode}
+                  onCheckedChange={(checked) => {
+                    if (!checked) {
+                      clearDemoData();
+                    }
+                  }}
+                  className="data-[state=checked]:bg-amber-500"
+                />
+              </div>
             </div>
             
             {/* TTS Audio Controls */}
