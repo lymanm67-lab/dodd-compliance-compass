@@ -34,24 +34,34 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
+import { ReceiptDetailDialog } from "./ReceiptDetailDialog";
 
 interface ExpenseReceipt {
   id: string;
   vendor_name: string | null;
   total_amount: number | null;
+  amount: number | null;
+  tax_amount: number | null;
   receipt_date: string | null;
   status: string | null;
   category_id: string | null;
   file_path: string;
+  file_name: string | null;
   created_at: string | null;
   user_verified: boolean | null;
+  verified_at: string | null;
   confidence_score: number | null;
+  payment_method: string | null;
+  user_notes: string | null;
+  raw_extracted_data: any;
 }
 
 export function ExpenseList() {
   const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [selectedReceipt, setSelectedReceipt] = useState<ExpenseReceipt | null>(null);
+  const [detailDialogOpen, setDetailDialogOpen] = useState(false);
 
   const { data: receipts, isLoading, refetch } = useQuery({
     queryKey: ["expense-receipts", user?.id],
@@ -235,7 +245,15 @@ export function ExpenseList() {
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
-                    <Button variant="ghost" size="icon" title="View details">
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      title="View details"
+                      onClick={() => {
+                        setSelectedReceipt(receipt);
+                        setDetailDialogOpen(true);
+                      }}
+                    >
                       <Eye className="h-4 w-4" />
                     </Button>
                     <Button 
@@ -253,6 +271,13 @@ export function ExpenseList() {
           </TableBody>
         </Table>
       </Card>
+
+      <ReceiptDetailDialog
+        receipt={selectedReceipt}
+        open={detailDialogOpen}
+        onOpenChange={setDetailDialogOpen}
+        onVerified={refetch}
+      />
     </div>
   );
 }
