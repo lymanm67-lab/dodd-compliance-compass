@@ -143,17 +143,19 @@ export function DemoAnalyticsDashboard({ className }: DemoAnalyticsDashboardProp
           </div>
 
           {/* Status Badges */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {summary?.completedTour && (
-              <Badge variant="secondary" className="gap-1">
-                <CheckCircle2 className="h-3 w-3" />
-                Tour Completed
+              <Badge variant="secondary" className="gap-1 text-xs whitespace-nowrap flex-shrink-0">
+                <CheckCircle2 className="h-3 w-3 flex-shrink-0" />
+                <span className="hidden sm:inline">Tour Completed</span>
+                <span className="sm:hidden">Tour</span>
               </Badge>
             )}
             {summary?.feedbackSubmitted && (
-              <Badge variant="secondary" className="gap-1">
-                <MessageSquare className="h-3 w-3" />
-                Feedback Submitted
+              <Badge variant="secondary" className="gap-1 text-xs whitespace-nowrap flex-shrink-0">
+                <MessageSquare className="h-3 w-3 flex-shrink-0" />
+                <span className="hidden sm:inline">Feedback Submitted</span>
+                <span className="sm:hidden">Feedback</span>
               </Badge>
             )}
           </div>
@@ -166,13 +168,24 @@ export function DemoAnalyticsDashboard({ className }: DemoAnalyticsDashboardProp
             <div className="flex flex-wrap gap-1">
               {ALL_FEATURES.map((feature) => {
                 const visited = summary?.featuresVisited.includes(feature);
+                // Shorten feature names for mobile
+                const shortName = feature === "Compliance Calendar" ? "Calendar" 
+                  : feature === "Certification Tracker" ? "Certs"
+                  : feature === "Compliance Snapshot" ? "Snapshot"
+                  : feature === "DODD Updates" ? "Updates"
+                  : feature === "Training Library" ? "Training"
+                  : feature === "Game Plan" ? "Plan"
+                  : feature === "POC Helper" ? "POC"
+                  : feature === "Site Prep" ? "Prep"
+                  : feature;
                 return (
                   <Badge
                     key={feature}
                     variant={visited ? "default" : "outline"}
-                    className="text-xs"
+                    className="text-xs whitespace-nowrap flex-shrink-0"
                   >
-                    {feature}
+                    <span className="hidden sm:inline">{feature}</span>
+                    <span className="sm:hidden">{shortName}</span>
                   </Badge>
                 );
               })}

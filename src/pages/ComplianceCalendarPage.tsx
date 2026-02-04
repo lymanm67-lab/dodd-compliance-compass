@@ -502,10 +502,10 @@ export default function ComplianceCalendarPage() {
                     {displayUrgentEvents.map((event) => (
                       <div
                         key={event.id}
-                        className="flex items-center justify-between p-2 rounded bg-background"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between p-2 rounded bg-background gap-1 sm:gap-2"
                       >
-                        <span className="font-medium">{event.title}</span>
-                        <Badge variant="destructive">{getDaysUntil(event.event_date)}</Badge>
+                        <span className="font-medium min-w-0 truncate">{event.title}</span>
+                        <Badge variant="destructive" className="whitespace-nowrap flex-shrink-0 text-xs w-fit">{getDaysUntil(event.event_date)}</Badge>
                       </div>
                     ))}
                   </div>
@@ -573,34 +573,34 @@ export default function ComplianceCalendarPage() {
                           key={event.id}
                           data-demo={allUpcomingEvents.indexOf(event) === 0 ? "calendar-event" : undefined}
                           className={cn(
-                            "flex items-center justify-between p-4 rounded-lg border",
+                            "flex flex-col sm:flex-row sm:items-center justify-between p-3 sm:p-4 rounded-lg border gap-2 sm:gap-4",
                             isIWill && "bg-purple-500/5 border-purple-500/30"
                           )}
                         >
-                          <div className="flex items-center gap-4">
+                          <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                             <div
                               className={cn(
-                                "h-10 w-10 rounded-full flex items-center justify-center",
+                                "h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center flex-shrink-0",
                                 isIWill ? "bg-purple-500/10" : "bg-muted"
                               )}
                             >
-                              <IconComponent className={cn("h-5 w-5", typeInfo.color)} />
+                              <IconComponent className={cn("h-4 w-4 sm:h-5 sm:w-5", typeInfo.color)} />
                             </div>
-                            <div>
-                              <p className="font-medium line-clamp-1">{event.title}</p>
-                              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <span>{format(parseISO(event.event_date), "MMM d, yyyy")}</span>
+                            <div className="min-w-0 flex-1">
+                              <p className="font-medium truncate text-sm sm:text-base">{event.title}</p>
+                              <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-muted-foreground">
+                                <span className="whitespace-nowrap">{format(parseISO(event.event_date), "MMM d, yyyy")}</span>
                                 {event.description && (
                                   <>
-                                    <span>•</span>
-                                    <span className="line-clamp-1">{event.description}</span>
+                                    <span className="hidden sm:inline">•</span>
+                                    <span className="hidden sm:inline truncate">{event.description}</span>
                                   </>
                                 )}
                               </div>
                             </div>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <Badge variant="outline" className={getUrgencyColor(event.event_date)}>
+                          <div className="flex items-center gap-2 flex-shrink-0 pl-12 sm:pl-0">
+                            <Badge variant="outline" className={cn(getUrgencyColor(event.event_date), "whitespace-nowrap text-xs flex-shrink-0")}>
                               {getDaysUntil(event.event_date)}
                             </Badge>
                             {!isIWill && isAuthenticated && (
