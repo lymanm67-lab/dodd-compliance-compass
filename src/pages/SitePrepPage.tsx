@@ -637,12 +637,19 @@ export default function SitePrepPage() {
           {/* Tabs */}
           <Tabs value={activeTab} onValueChange={setActiveTab}>
             <div className="mb-4 overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
-              <TabsList className="h-auto inline-flex w-max sm:w-auto gap-1 p-1">
-                <TabsTrigger value="all" className="text-xs sm:text-sm px-3 whitespace-nowrap">
+              <TabsList className="h-auto inline-flex w-max sm:w-auto gap-4 bg-transparent p-0">
+                <TabsTrigger 
+                  value="all" 
+                  className="text-xs sm:text-sm px-0 whitespace-nowrap bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none text-muted-foreground data-[state=active]:text-foreground"
+                >
                   All
                 </TabsTrigger>
                 {complianceDomains.map(domain => (
-                  <TabsTrigger key={domain.id} value={domain.id} className="text-xs sm:text-sm px-3 whitespace-nowrap">
+                  <TabsTrigger 
+                    key={domain.id} 
+                    value={domain.id} 
+                    className="text-xs sm:text-sm px-0 whitespace-nowrap bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none text-muted-foreground data-[state=active]:text-foreground"
+                  >
                     {domain.name.split(' ')[0]}
                   </TabsTrigger>
                 ))}
