@@ -347,12 +347,12 @@ export default function DemoTrainingPage() {
             {/* Quick Stats */}
             {isDemoMode && (
             <Card className="border-2 border-purple-500/20 bg-gradient-to-br from-primary/5 via-purple-500/5 to-accent/5">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-purple-400" />
+                <CardHeader className="text-center sm:text-left">
+                  <CardTitle className="flex items-center justify-center sm:justify-start gap-2 text-base sm:text-lg md:text-xl">
+                    <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-purple-400 flex-shrink-0" />
                     Demo Statistics
                   </CardTitle>
-                  <CardDescription>
+                  <CardDescription className="text-xs sm:text-sm">
                     Sample data overview showing what a typical agency might track
                   </CardDescription>
                 </CardHeader>
@@ -394,15 +394,15 @@ export default function DemoTrainingPage() {
           {/* I WILL Demo Tab */}
           <TabsContent value="commitments" className="space-y-4">
             <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between flex-wrap gap-4">
-                  <div>
-                    <CardTitle className="flex items-center gap-2">
-                      <Target className="h-5 w-5 text-primary" />
-                      Sample I WILL Commitments
+              <CardHeader className="text-center sm:text-left">
+                <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4">
+                  <div className="text-center sm:text-left">
+                    <CardTitle className="flex items-center justify-center sm:justify-start gap-2 text-base sm:text-lg md:text-xl">
+                      <Target className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
+                      I WILL Commitments
                     </CardTitle>
-                    <CardDescription>
-                      These examples show how leaders track their compliance commitments
+                    <CardDescription className="text-xs sm:text-sm">
+                      Examples showing how leaders track compliance commitments
                     </CardDescription>
                   </div>
                   <Button
@@ -640,12 +640,12 @@ export default function DemoTrainingPage() {
           <TabsContent value="agency-types" className="space-y-6">
             {/* Provider Types Overview */}
             <Card className="border-2 border-teal-500/30 bg-gradient-to-br from-teal-500/5 to-cyan-500/5">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Building2 className="h-5 w-5 text-teal-500" />
-                  DD Provider Types with Agency Lifecycle
+              <CardHeader className="text-center sm:text-left">
+                <CardTitle className="flex items-center justify-center sm:justify-start gap-2 text-base sm:text-lg md:text-xl">
+                  <Building2 className="h-4 w-4 sm:h-5 sm:w-5 text-teal-500 flex-shrink-0" />
+                  Provider Types & Lifecycle
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-xs sm:text-sm">
                   Learn how the Agency Lifecycle framework applies to each provider type
                 </CardDescription>
               </CardHeader>
