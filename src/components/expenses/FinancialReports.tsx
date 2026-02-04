@@ -266,18 +266,48 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="summary" className="space-y-4">
-          <TabsList className="flex-wrap h-auto gap-1">
-            <TabsTrigger value="summary">Summary</TabsTrigger>
-            <TabsTrigger value="pl">P&L</TabsTrigger>
-            <TabsTrigger value="cashflow">Cash Flow</TabsTrigger>
-            <TabsTrigger value="expenses">Expenses</TabsTrigger>
-            <TabsTrigger value="taxes" className="gap-1">
-              <Calculator className="h-3 w-3" />
+          <TabsList className="bg-transparent h-auto p-0 flex flex-wrap gap-2">
+            <TabsTrigger 
+              value="summary" 
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+            >
+              <PieChart className="h-4 w-4 text-blue-500" />
+              Summary
+            </TabsTrigger>
+            <TabsTrigger 
+              value="pl"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+            >
+              <TrendingUp className="h-4 w-4 text-green-500" />
+              P&L
+            </TabsTrigger>
+            <TabsTrigger 
+              value="cashflow"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+            >
+              <DollarSign className="h-4 w-4 text-amber-500" />
+              Cash Flow
+            </TabsTrigger>
+            <TabsTrigger 
+              value="expenses"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+            >
+              <BarChart3 className="h-4 w-4 text-red-500" />
+              Expenses
+            </TabsTrigger>
+            <TabsTrigger 
+              value="taxes"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+            >
+              <Calculator className="h-4 w-4 text-purple-500" />
               Taxes
             </TabsTrigger>
-            <TabsTrigger value="advanced" className="gap-1">
-              <GraduationCap className="h-3 w-3" />
-              Advanced Reports
+            <TabsTrigger 
+              value="advanced"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+            >
+              <GraduationCap className="h-4 w-4 text-teal-500" />
+              Advanced
             </TabsTrigger>
           </TabsList>
 
