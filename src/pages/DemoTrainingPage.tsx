@@ -541,9 +541,9 @@ export default function DemoTrainingPage() {
                             </p>
                           </div>
                         </div>
-                        <div className="text-right">
+                        <div className="text-right shrink-0">
                           <p className={cn(
-                            "font-medium",
+                            "font-medium text-sm",
                             isOverdue && "text-traffic-red",
                             isUrgent && "text-traffic-yellow",
                             isCompliant && "text-traffic-green"
@@ -553,16 +553,16 @@ export default function DemoTrainingPage() {
                           <Badge
                             variant="outline"
                             className={cn(
-                              "text-xs",
+                              "text-xs whitespace-nowrap",
                               isOverdue && "border-traffic-red/50 bg-traffic-red/10 text-traffic-red",
                               isUrgent && "border-traffic-yellow/50 bg-traffic-yellow/10 text-traffic-yellow",
                               isCompliant && "border-traffic-green/50 bg-traffic-green/10 text-traffic-green"
                             )}
                           >
-                            {isOverdue ? `${Math.abs(daysUntil)} days overdue` : 
+                            {isOverdue ? `${Math.abs(daysUntil)}d late` : 
                              daysUntil === 0 ? "Today" : 
-                             isUrgent ? `${daysUntil} days - Upcoming` : 
-                             `${daysUntil} days`}
+                             isUrgent ? `${daysUntil}d soon` : 
+                             `${daysUntil}d`}
                           </Badge>
                         </div>
                       </div>
