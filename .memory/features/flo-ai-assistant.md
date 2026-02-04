@@ -2,16 +2,21 @@
 Updated: 2026-02-04
 
 ## Overview
-'FLO' (Focused Leadership Outcomes) is the AI coach for the I WILL commitment builder on the Mindset Framework page. It replaces the previous voice input functionality with an AI-powered assistant that helps users craft meaningful leadership commitments.
+'FLO' (Focused Leadership Outcomes) is the application's 24/7 AI compliance coach, providing specialized guidance across all modules. It replaces the previous 'Compass' branding. FLO is integrated as a global assistant and specifically supports the 'Idea Checker', 'Mock Audit', 'POC Generator', and 'Mindset Framework' with context-aware analysis and professional drafting based on Ohio-specific regulatory frameworks.
 
 ## Components
 
+### FloGlobalCoach (`src/components/FloGlobalCoach.tsx`)
+- Floating chat widget with animated open/close states
+- Positioned at `bottom-24 right-6` to avoid overlapping with other UI elements
+- Features suggested questions for quick compliance queries
+- Integrates with `compliance-ai` Edge Function for AI responses
+- Branded as "Ask FLO - Focused Leadership Outcomes"
+
 ### FloAICoach (`src/components/FloAICoach.tsx`)
-- Floating chat widget positioned at `bottom-24 right-6`
-- Emerald/teal gradient theme to differentiate from main Compass assistant
-- Integrates with `compliance-ai` Edge Function with I WILL framework context
-- Features quick prompts for Intent, Why, Implementation, and Resources
-- Text-to-speech integration for AI responses
+- Specialized FLO instance for the Mindset Framework page
+- Emerald/teal gradient theme to differentiate within the leadership section
+- Features quick prompts for I WILL commitment building
 
 ### IWillCommitmentTTS (`src/components/IWillCommitmentTTS.tsx`)
 - TTS narration component for the I WILL Commitment form
@@ -19,16 +24,31 @@ Updated: 2026-02-04
 - Emerald-themed UI with collapsible transcript
 - Displays Demo badge when in Demo Mode
 
+### ICantCycleTTS (`src/components/ICantCycleTTS.tsx`)
+- TTS narration for the I CAN'T Cycle section
+- Explains each letter: Inaction, Cost Focus, Authority Seeking, Not Needed, Trust Issues
+- Destructive (red) themed UI matching the section design
+- Collapsible transcript with mobile-responsive controls
+
+### IWillFrameworkTTS (`src/components/IWillFrameworkTTS.tsx`)
+- TTS narration for the I WILL Framework section
+- Explains each letter: Intention, Worthiness, Integrity, Learning, Leverage
+- Green themed UI matching the section design
+- Collapsible transcript with mobile-responsive controls
+
 ## Integration Points
 
 ### IWillTracker (`src/components/IWillTracker.tsx`)
-- Removed VoiceRecorder component
-- Added "Ask FLO" buttons next to each I WILL step field
+- "Ask FLO" buttons next to each I WILL step field
 - Each button opens FLO with a context-specific prompt
-- Added IWillCommitmentTTS at top of form
+- IWillCommitmentTTS at top of form
 
 ### MindsetFrameworkPage (`src/pages/MindsetFrameworkPage.tsx`)
-- FloAICoach component added to provide AI assistance
+- FloAICoach component for AI assistance
+- MindsetFrameworkTTS for overview narration
+- ICantCycleTTS in the I CAN'T Cycle card
+- IWillFrameworkTTS in the I WILL Framework card
+- SelfAssessmentTTS for self-reflection section
 - Custom event `open-flo-assistant` with optional `{ prompt }` detail
 
 ## Event System
@@ -41,5 +61,7 @@ Updated: 2026-02-04
 
 ## Naming Convention
 - FLO = Focused Leadership Outcomes
+- All "Ask FocusOS" and "Compass" references updated to "Ask FLO"
+- Tagline: "Focused Leadership Outcomes"
 - Positioned as a specialized leadership coach for commitment building
-- Distinct from Compass (general compliance assistant)
+- Distinct branding with emerald/teal theme for leadership sections
