@@ -5,6 +5,11 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useDemo } from "@/contexts/DemoContext";
 
 export function DemoModeTooltip() {
@@ -15,13 +20,18 @@ export function DemoModeTooltip() {
   return (
     <HoverCard openDelay={200}>
       <HoverCardTrigger asChild>
-        <Button
-          size="sm"
-          className="gap-1.5 h-6 px-2 bg-white/20 text-white border border-white/30 hover:bg-white/30"
-        >
-          <HelpCircle className="h-3 w-3" />
-          What's this?
-        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              size="sm"
+              className="gap-1.5 h-6 px-1.5 sm:px-2 bg-white/20 text-white border border-white/30 hover:bg-white/30"
+            >
+              <HelpCircle className="h-3 w-3" />
+              <span className="hidden sm:inline text-xs">What's this?</span>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" className="sm:hidden text-xs">What's this?</TooltipContent>
+        </Tooltip>
       </HoverCardTrigger>
       <HoverCardContent className="w-80" side="bottom" align="start">
         <div className="space-y-3">

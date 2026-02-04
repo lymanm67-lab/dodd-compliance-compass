@@ -21,6 +21,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { 
   Pencil, 
   Save, 
@@ -211,15 +216,20 @@ export function DemoDataCustomizer() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button 
-          size="sm" 
-          className="gap-1.5 h-6 px-2 bg-white/20 text-white border border-white/30 hover:bg-white/30"
-        >
-          <Pencil className="h-3 w-3" />
-          Customize
-        </Button>
-      </DialogTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DialogTrigger asChild>
+            <Button 
+              size="sm" 
+              className="gap-1.5 h-6 px-1.5 sm:px-2 bg-white/20 text-white border border-white/30 hover:bg-white/30"
+            >
+              <Pencil className="h-3 w-3" />
+              <span className="hidden sm:inline text-xs">Customize</span>
+            </Button>
+          </DialogTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" className="sm:hidden text-xs">Customize demo data</TooltipContent>
+      </Tooltip>
       <DialogContent className="max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
