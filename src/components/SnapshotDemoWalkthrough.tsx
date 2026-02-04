@@ -215,21 +215,14 @@ export function SnapshotDemoWalkthrough({ onComplete, onEndDemo }: SnapshotDemoW
     <div className="space-y-6">
       {/* Demo Mode Header */}
       <Card className="bg-amber-500/10 border-amber-500/30">
-        <CardContent className="py-3 sm:py-4 px-3 sm:px-6">
-          <div className="flex items-center justify-between gap-2 sm:gap-4">
-            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
-                <FlaskConical className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1 sm:gap-2">
-                  <p className="font-medium text-foreground text-sm sm:text-base whitespace-nowrap">Demo Walkthrough</p>
-                  <Badge className="bg-amber-500 text-white text-[10px] sm:text-xs px-1.5 sm:px-2 flex-shrink-0">Active</Badge>
-                </div>
-                <p className="text-[10px] sm:text-xs text-muted-foreground truncate">
-                  Step {currentStep + 1}/{totalSteps} — Listen to learn
-                </p>
-              </div>
+        <CardContent className="py-2 sm:py-3 px-3 sm:px-6">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <p className="font-medium text-foreground text-xs sm:text-sm whitespace-nowrap">Demo Walkthrough</p>
+              <Badge className="bg-amber-500 text-white text-[9px] sm:text-[10px] px-1 sm:px-1.5 flex-shrink-0">Active</Badge>
+              <span className="text-[9px] sm:text-[10px] text-muted-foreground hidden xs:inline">
+                Step {currentStep + 1}/{totalSteps}
+              </span>
             </div>
             <TooltipProvider>
               <Tooltip>
@@ -238,9 +231,9 @@ export function SnapshotDemoWalkthrough({ onComplete, onEndDemo }: SnapshotDemoW
                     variant="outline"
                     size="icon"
                     onClick={handleEndDemo}
-                    className="border-amber-500/50 hover:bg-amber-500/10 h-7 w-7 sm:h-8 sm:w-8 flex-shrink-0"
+                    className="border-amber-500/50 hover:bg-amber-500/10 h-6 w-6 sm:h-7 sm:w-7 flex-shrink-0"
                   >
-                    <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    <X className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
