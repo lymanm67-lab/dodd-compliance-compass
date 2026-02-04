@@ -603,28 +603,6 @@ export default function SitePrepPage() {
             </CardContent>
           </Card>
 
-          {/* Domain Progress */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
-            {domainStats.map(domain => {
-              const Icon = domainIcons[domain.id] || Shield;
-              return (
-                <Card 
-                  key={domain.id}
-                  className={cn(
-                    "cursor-pointer transition-all hover:shadow-md",
-                    activeTab === domain.id && "ring-2 ring-gold"
-                  )}
-                  onClick={() => setActiveTab(activeTab === domain.id ? "all" : domain.id)}
-                >
-                  <CardContent className="p-3 text-center">
-                    <Icon className="h-5 w-5 mx-auto mb-1 text-navy" />
-                    <p className="text-xs font-medium truncate">{domain.name}</p>
-                    <p className="text-lg font-bold text-foreground">{domain.percentage}%</p>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
 
           {/* Status Filter Dropdown for Mobile */}
           <div className="flex flex-col sm:flex-row gap-3 mb-4" data-demo="filter-domain">
