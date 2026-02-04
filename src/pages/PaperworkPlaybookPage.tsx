@@ -6,18 +6,22 @@ import {
   Clock, 
   AlertTriangle,
   ArrowRight,
-  Filter,
-  Volume2
+  Filter
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { PaperworkWorkflow } from "@/components/paperwork-playbook/PaperworkWorkflow";
-import { PaperworkTTSInstructions } from "@/components/paperwork-playbook/PaperworkTTSInstructions";
-import { PaperworkPhaseChecklist } from "@/components/paperwork-playbook/PaperworkPhaseChecklist";
-import { PaperworkDependencyMap } from "@/components/paperwork-playbook/PaperworkDependencyMap";
+import { 
+  PaperworkWorkflow,
+  PaperworkTTSInstructions,
+  PaperworkPhaseChecklist,
+  PaperworkDependencyMap,
+  PlaybookDemoBanner,
+  PlaybookPitfalls,
+  PlaybookToolFrequency,
+  GroupCoachingSignup,
+  type DemoScenarioData
+} from "@/components/paperwork-playbook";
 import { useDemo } from "@/contexts/DemoContext";
 
 const PROVIDER_TYPES = [
@@ -37,7 +41,17 @@ const PROVIDER_TYPES = [
 export default function PaperworkPlaybookPage() {
   const [selectedProvider, setSelectedProvider] = useState("all");
   const [activePhase, setActivePhase] = useState("pre-launch");
+  const [demoScenario, setDemoScenario] = useState<DemoScenarioData | null>(null);
   const { isDemoMode } = useDemo();
+
+  // When demo scenario changes, update filters to match
+  const handleScenarioChange = (scenario: DemoScenarioData | null) => {
+    setDemoScenario(scenario);
+    if (scenario) {
+      setSelectedProvider(scenario.providerType);
+      setActivePhase(scenario.phase);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
@@ -63,6 +77,12 @@ export default function PaperworkPlaybookPage() {
           {/* TTS Instructions */}
           <PaperworkTTSInstructions />
         </motion.div>
+
+        {/* Demo Banner with Scenario Selector */}
+        <PlaybookDemoBanner 
+          onScenarioChange={handleScenarioChange}
+          selectedScenario={demoScenario}
+        />
 
         {/* Provider Filter */}
         <motion.div
@@ -90,6 +110,11 @@ export default function PaperworkPlaybookPage() {
                     ))}
                   </SelectContent>
                 </Select>
+                {isDemoMode && demoScenario && (
+                  <span className="text-xs text-muted-foreground">
+                    Demo: {demoScenario.county} County scenario
+                  </span>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -133,6 +158,7 @@ export default function PaperworkPlaybookPage() {
             <PaperworkPhaseChecklist 
               phase="pre-launch" 
               providerType={selectedProvider}
+              demoScenario={demoScenario}
             />
           </TabsContent>
 
@@ -140,6 +166,7 @@ export default function PaperworkPlaybookPage() {
             <PaperworkPhaseChecklist 
               phase="day-1-30" 
               providerType={selectedProvider}
+              demoScenario={demoScenario}
             />
           </TabsContent>
 
@@ -147,6 +174,7 @@ export default function PaperworkPlaybookPage() {
             <PaperworkPhaseChecklist 
               phase="ongoing" 
               providerType={selectedProvider}
+              demoScenario={demoScenario}
             />
           </TabsContent>
 
@@ -154,6 +182,7 @@ export default function PaperworkPlaybookPage() {
             <PaperworkPhaseChecklist 
               phase="audit-ready" 
               providerType={selectedProvider}
+              demoScenario={demoScenario}
             />
           </TabsContent>
         </Tabs>
@@ -166,6 +195,36 @@ export default function PaperworkPlaybookPage() {
           className="mt-8"
         >
           <PaperworkDependencyMap providerType={selectedProvider} />
+        </motion.div>
+
+        {/* Common Pitfalls Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="mt-8"
+        >
+          <PlaybookPitfalls />
+        </motion.div>
+
+        {/* Tool Frequency Guide */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+          className="mt-8"
+        >
+          <PlaybookToolFrequency />
+        </motion.div>
+
+        {/* Group Coaching Signup */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7 }}
+          className="mt-8"
+        >
+          <GroupCoachingSignup />
         </motion.div>
       </div>
     </div>
