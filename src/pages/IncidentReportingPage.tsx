@@ -18,20 +18,22 @@ export default function IncidentReportingPage() {
       <main className="container px-4 py-6 max-w-7xl mx-auto">
         {/* Header */}
         <section className="mb-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 text-center sm:text-left">
             <div>
-              <div className="flex items-center gap-2 flex-wrap mb-2">
+              <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap mb-2">
                 <Badge variant="outline" className="gap-1 text-xs">
                   <Shield className="h-3 w-3" />
-                  Compliance Tool
+                  <span className="hidden sm:inline">Compliance Tool</span>
+                  <span className="sm:hidden">Tool</span>
                 </Badge>
                 <Badge className="bg-orange-500 text-white text-xs">OAC 5123-17-02</Badge>
               </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
-                MUI Incident Reporting
+              <h1 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-foreground flex items-center justify-center sm:justify-start gap-2">
+                <AlertTriangle className="h-6 w-6 sm:h-8 sm:w-8 text-orange-500 flex-shrink-0" />
+                MUI Reporting
               </h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Step-by-step workflow for Major Unusual Incidents per Ohio DODD requirements
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                Step-by-step MUI workflow per Ohio DODD
               </p>
             </div>
           </div>

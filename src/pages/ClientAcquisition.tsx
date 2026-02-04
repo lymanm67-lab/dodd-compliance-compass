@@ -15,10 +15,10 @@ export default function ClientAcquisition() {
         animate={{ opacity: 1, y: 0 }}
         className="space-y-6"
       >
-        <div>
-          <h1 className="text-2xl font-bold">Client Acquisition</h1>
-          <p className="text-muted-foreground">
-            Post openings, request referrals from County Boards, and manage incoming leads
+        <div className="text-center sm:text-left">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Client Acquisition</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Post openings, request referrals, and manage leads
           </p>
         </div>
 

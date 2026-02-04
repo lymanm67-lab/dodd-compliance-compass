@@ -1062,8 +1062,8 @@ export default function LeaderClarityPage() {
         <div className="container mx-auto max-w-6xl">
           {/* Header with Back Button and Tour */}
           <div className="mb-8">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
-              <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 text-center sm:text-left">
+              <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-3">
                 <Button 
                   variant="outline" 
                   size="sm"
@@ -1073,15 +1073,15 @@ export default function LeaderClarityPage() {
                   <ArrowLeft className="h-4 w-4 mr-1" />
                   Back
                 </Button>
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                  <Heart className="h-6 w-6 text-white" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0">
+                  <Heart className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
-                    Leader Clarity & Self-Care
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
+                    Leader Clarity
                   </h1>
                   <p className="text-xs sm:text-sm text-muted-foreground">
-                    For Leadership Teams
+                    Self-care for leadership teams
                   </p>
                 </div>
               </div>

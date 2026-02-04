@@ -204,11 +204,14 @@ export default function DODDChangesPage() {
       <PageSEOConfig page="doddChanges" />
       <div className="container py-8 space-y-8">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 text-center sm:text-left">
           <div>
-            <h1 className="text-lg sm:text-2xl md:text-3xl font-bold tracking-tight whitespace-nowrap">DODD Changes</h1>
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight flex items-center justify-center sm:justify-start gap-2">
+              <FileText className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
+              DODD Changes
+            </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-              Regulatory updates and compliance requirements
+              Regulatory updates and requirements
             </p>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 self-start md:self-center">

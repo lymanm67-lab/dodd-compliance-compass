@@ -161,14 +161,14 @@ export default function DashboardPage() {
 
             {/* Welcome Section */}
             <div className="text-center mb-10">
-              <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
-                <Shield className="h-10 w-10 text-primary" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                <Shield className="h-8 w-8 sm:h-10 sm:w-10 text-primary" />
               </div>
-              <h1 className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3">
-                Welcome to Your FocusOS Command Center
+              <h1 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-2 sm:mb-3">
+                FocusOS Command Center
               </h1>
-              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                Get started by taking a compliance snapshot or explore the features below
+              <p className="text-xs sm:text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
+                Take a compliance snapshot or explore features
               </p>
             </div>
 

@@ -1030,8 +1030,9 @@ export default function SnapshotPage() {
 
             {/* Results Header */}
             <div className="text-center mb-8">
-              <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2 whitespace-nowrap">
-                Your Compliance Snapshot Results
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2 flex items-center justify-center gap-2">
+                <ClipboardCheck className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
+                <span>Snapshot Results</span>
               </h1>
               <p className="text-xs sm:text-sm text-muted-foreground">
                 {viewingResult 
