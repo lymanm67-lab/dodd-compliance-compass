@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Label } from "@/components/ui/label";
 import { 
   Building2, Shield, Users, Crown, Star, ArrowRight, RotateCcw, 
@@ -230,16 +231,23 @@ export function SnapshotDemoWalkthrough({ onComplete, onEndDemo }: SnapshotDemoW
                 </p>
               </div>
             </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleEndDemo}
-              className="border-amber-500/50 hover:bg-amber-500/10 text-xs sm:text-sm h-8 sm:h-9 px-2 sm:px-3 flex-shrink-0"
-            >
-              <X className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-              <span className="hidden xs:inline">End Demo</span>
-              <span className="xs:hidden">End</span>
-            </Button>
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={handleEndDemo}
+                    className="border-amber-500/50 hover:bg-amber-500/10 h-7 w-7 sm:h-8 sm:w-8 flex-shrink-0"
+                  >
+                    <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>End Demo</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
         </CardContent>
       </Card>
