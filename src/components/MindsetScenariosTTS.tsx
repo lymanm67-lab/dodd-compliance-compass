@@ -116,56 +116,62 @@ export function MindsetScenariosTTS() {
       <Card className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border-amber-500/30">
         <CardContent className="py-4">
           <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
-                  <Lightbulb className="h-5 w-5 text-amber-600" />
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                  <Lightbulb className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600" />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="font-medium text-foreground text-sm">Transformation Scenarios Guide</p>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                    <p className="font-medium text-foreground text-xs sm:text-sm truncate">
+                      <span className="hidden sm:inline">Transformation Scenarios Guide</span>
+                      <span className="sm:hidden">Scenarios Guide</span>
+                    </p>
                     {isDemoMode && (
-                      <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-amber-500/50 text-amber-600">
-                        <FlaskConical className="h-2.5 w-2.5 mr-1" />
-                        Demo
+                      <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-amber-500/50 text-amber-600 flex-shrink-0">
+                        <FlaskConical className="h-2.5 w-2.5 sm:mr-1" />
+                        <span className="hidden sm:inline">Demo</span>
                       </Badge>
                     )}
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    Learn how to use real-world examples for transformation
+                  <p className="text-[10px] sm:text-xs text-muted-foreground truncate">
+                    <span className="hidden sm:inline">Learn how to use real-world examples for transformation</span>
+                    <span className="sm:hidden">Real-world transformation examples</span>
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
                 {isPlaying && (
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={stop}
-                    className="h-8 w-8 p-0"
+                    className="h-7 w-7 sm:h-8 sm:w-8 p-0"
                   >
-                    <VolumeX className="h-4 w-4" />
+                    <VolumeX className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </Button>
                 )}
                 <Button
                   onClick={speak}
                   disabled={isLoading}
                   size="sm"
-                  className={`gap-2 bg-amber-600 hover:bg-amber-700 text-white`}
+                  className="gap-1.5 sm:gap-2 bg-amber-600 hover:bg-amber-700 text-white h-7 sm:h-8 px-2 sm:px-3 text-xs sm:text-sm"
                 >
                   {isLoading ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 animate-spin" />
                   ) : isPlaying ? (
                     isPaused ? (
-                      <Play className="h-4 w-4" />
+                      <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     ) : (
-                      <Pause className="h-4 w-4" />
+                      <Pause className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     )
                   ) : (
-                    <Volume2 className="h-4 w-4 animate-pulse" />
+                    <Volume2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 animate-pulse" />
                   )}
-                  {isLoading ? "Loading..." : isPlaying ? (isPaused ? "Resume" : "Pause") : "Listen"}
+                  <span className="hidden sm:inline">
+                    {isLoading ? "Loading..." : isPlaying ? (isPaused ? "Resume" : "Pause") : "Listen"}
+                  </span>
                 </Button>
               </div>
             </div>
