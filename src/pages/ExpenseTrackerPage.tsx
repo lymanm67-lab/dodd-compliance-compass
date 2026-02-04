@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import { 
   Receipt, 
   FolderOpen, 
@@ -8,7 +9,8 @@ import {
   TrendingUp,
   Sparkles,
   Volume2,
-  Lock
+  Lock,
+  FlaskConical
 } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { ReceiptUploader } from "@/components/expenses/ReceiptUploader";
@@ -19,8 +21,13 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { Navigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
+import { DemoModeBanner } from "@/components/DemoModeBanner";
+import { useDemo } from "@/contexts/DemoContext";
+import { demoExpenses, demoExpenseSummary, demoExpenseCategories } from "@/data/demoExpenseData";
+import { toast } from "sonner";
 
 export default function ExpenseTrackerPage() {
   const { user, loading } = useAuth();
@@ -28,18 +35,29 @@ export default function ExpenseTrackerPage() {
   const [activeTab, setActiveTab] = useState("scan");
   const [providerType] = useState("general");
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
+
+  const handleDemoToggle = (enabled: boolean) => {
+    if (enabled) {
+      enableDemoMode();
+      toast.success("Demo mode activated with sample expense data");
+    } else {
+      disableDemoMode();
+    }
+  };
 
   // Feature access checks
   const hasBasicAccess = hasFeatureAccess("expense_tracker_basic");
-  const hasAIAccess = hasFeatureAccess("expense_tracker_ai");
-  const hasReportsAccess = hasFeatureAccess("expense_tracker_reports");
-  const hasExportsAccess = hasFeatureAccess("expense_tracker_exports");
+  const hasAIAccess = hasFeatureAccess("expense_tracker_ai") || isDemoMode;
+  const hasReportsAccess = hasFeatureAccess("expense_tracker_reports") || isDemoMode;
+  const hasExportsAccess = hasFeatureAccess("expense_tracker_exports") || isDemoMode;
 
   if (loading) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  if (!user) {
+  // Allow access in demo mode without auth
+  if (!user && !isDemoMode) {
     return <Navigate to="/auth" replace />;
   }
 
@@ -69,7 +87,41 @@ export default function ExpenseTrackerPage() {
   return (
     <div className="min-h-screen bg-background">
       <AppHeader />
+      
+      {/* Demo Mode Banner */}
+      {isDemoMode && <DemoModeBanner />}
+      
       <main className="container mx-auto px-4 py-8">
+        {/* Demo Summary Card */}
+        {isDemoMode && (
+          <Card className="mb-6 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border-emerald-500/30">
+            <CardContent className="pt-4">
+              <div className="flex items-center gap-2 mb-3">
+                <Badge className="bg-emerald-500 text-white">Demo Data</Badge>
+                <span className="text-sm text-muted-foreground">Sample expense records loaded</span>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div>
+                  <p className="text-muted-foreground">Total Expenses</p>
+                  <p className="font-semibold text-lg">${demoExpenseSummary.totalExpenses.toFixed(2)}</p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground">Verified</p>
+                  <p className="font-semibold text-emerald-600">${demoExpenseSummary.verifiedExpenses.toFixed(2)}</p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground">Pending</p>
+                  <p className="font-semibold text-amber-600">${demoExpenseSummary.pendingExpenses.toFixed(2)}</p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground">Budget Used</p>
+                  <p className="font-semibold">{demoExpenseSummary.budgetUsed}%</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         <div className="mb-6 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 mb-2">
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
@@ -86,10 +138,24 @@ export default function ExpenseTrackerPage() {
                 </Badge>
               )}
             </div>
-            <Button variant="outline" size="sm" onClick={handleIntroSpeech} className="flex-shrink-0">
-              <Volume2 className="h-4 w-4 sm:mr-2" />
-              <span className="hidden sm:inline">{isSpeaking ? "Stop" : "Guide Me"}</span>
-            </Button>
+            <div className="flex items-center gap-2">
+              {/* Demo Mode Toggle */}
+              {!isDemoMode && (
+                <div className="flex items-center gap-2 p-2 rounded-lg border bg-muted/30">
+                  <FlaskConical className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-xs text-muted-foreground hidden sm:inline">Demo</span>
+                  <Switch 
+                    checked={isDemoMode} 
+                    onCheckedChange={handleDemoToggle}
+                    className="data-[state=checked]:bg-emerald-500"
+                  />
+                </div>
+              )}
+              <Button variant="outline" size="sm" onClick={handleIntroSpeech} className="flex-shrink-0">
+                <Volume2 className="h-4 w-4 sm:mr-2" />
+                <span className="hidden sm:inline">{isSpeaking ? "Stop" : "Guide Me"}</span>
+              </Button>
+            </div>
           </div>
           <p className="text-xs sm:text-sm text-muted-foreground">
             {hasAIAccess 
