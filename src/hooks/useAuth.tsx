@@ -46,21 +46,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(newSession?.user ?? null);
         
         const newUserId = newSession?.user?.id ?? null;
-        const wasLoggedOut = !previousUserIdRef.current;
-        const isNewLogin = event === "SIGNED_IN" && wasLoggedOut && newUserId;
         
-        // Only reload on genuine fresh login (was logged out, now logged in)
-        // Use sessionStorage to prevent reload loops
-        const reloadKey = `auth_reload_${newUserId}`;
-        if (isNewLogin && !sessionStorage.getItem(reloadKey)) {
-          console.log("[Auth] Fresh login detected, forcing hard reload...");
-          sessionStorage.setItem(reloadKey, "true");
-          import("./useCacheManager").then(({ invalidateAppCache }) => {
-            invalidateAppCache().then(() => {
-              window.location.replace(window.location.pathname);
-            });
-          });
-        }
+        // Update ref for next comparison
+        previousUserIdRef.current = newUserId;
         
         previousUserIdRef.current = newUserId;
         
