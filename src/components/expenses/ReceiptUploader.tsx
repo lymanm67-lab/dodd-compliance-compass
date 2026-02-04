@@ -76,6 +76,11 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     try {
       setWebcamError(null);
       setIsWebcamLoading(true);
+      // Show the video element first so it's available in the DOM
+      setIsWebcamActive(true);
+      
+      // Small delay to ensure video element is rendered
+      await new Promise(resolve => setTimeout(resolve, 100));
       
       const stream = await navigator.mediaDevices.getUserMedia({ 
         video: { 
@@ -93,16 +98,24 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
         // Wait for video to be ready with dimensions
         await new Promise<void>((resolve, reject) => {
           const video = videoRef.current!;
+          const timeout = setTimeout(() => {
+            cleanup();
+            reject(new Error('Video initialization timeout'));
+          }, 10000);
           
-          const onLoadedMetadata = () => {
+          const cleanup = () => {
+            clearTimeout(timeout);
             video.removeEventListener('loadedmetadata', onLoadedMetadata);
             video.removeEventListener('error', onError);
+          };
+          
+          const onLoadedMetadata = () => {
+            cleanup();
             resolve();
           };
           
           const onError = () => {
-            video.removeEventListener('loadedmetadata', onLoadedMetadata);
-            video.removeEventListener('error', onError);
+            cleanup();
             reject(new Error('Video failed to load'));
           };
           
@@ -110,25 +123,25 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           video.addEventListener('error', onError);
           
           // If already loaded, resolve immediately
-          if (video.readyState >= 1) {
-            video.removeEventListener('loadedmetadata', onLoadedMetadata);
-            video.removeEventListener('error', onError);
+          if (video.readyState >= 1 && video.videoWidth > 0) {
+            cleanup();
             resolve();
           }
         });
         
         await videoRef.current.play();
+      } else {
+        throw new Error('Video element not available');
       }
       
-      setIsWebcamActive(true);
       setIsWebcamLoading(false);
-      
       speakText("Webcam ready. Hold your receipt in front of the camera with good lighting, then click capture.");
     } catch (error) {
       console.error("Webcam error:", error);
       setWebcamError("Could not access webcam. Please check permissions or use file upload instead.");
       toast.error("Could not access webcam");
       setIsWebcamLoading(false);
+      setIsWebcamActive(false);
       
       // Clean up any partial stream
       if (streamRef.current) {
@@ -351,8 +364,8 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           className="hidden"
         />
 
-        {/* Webcam View */}
-        {isWebcamActive && (
+        {/* Webcam View - always render when active or loading so video element exists */}
+        {(isWebcamActive || isWebcamLoading) && (
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -364,17 +377,28 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                 autoPlay
                 playsInline
                 muted
-                className="w-full aspect-video object-cover"
+                className={`w-full aspect-video object-cover ${isWebcamLoading ? 'opacity-0' : 'opacity-100'}`}
               />
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3">
-                <Button
-                  size="lg"
-                  onClick={captureFromWebcam}
-                  className="rounded-full h-16 w-16 p-0"
-                >
-                  <Circle className="h-8 w-8 fill-current" />
-                </Button>
-              </div>
+              {/* Loading overlay */}
+              {isWebcamLoading && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted">
+                  <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+                  <p className="font-medium">Starting webcam...</p>
+                  <p className="text-sm text-muted-foreground">Please allow camera access if prompted</p>
+                </div>
+              )}
+              {/* Capture button - only show when ready */}
+              {!isWebcamLoading && (
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3">
+                  <Button
+                    size="lg"
+                    onClick={captureFromWebcam}
+                    className="rounded-full h-16 w-16 p-0"
+                  >
+                    <Circle className="h-8 w-8 fill-current" />
+                  </Button>
+                </div>
+              )}
               <Button
                 variant="ghost"
                 size="icon"
@@ -384,30 +408,11 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                 <X className="h-4 w-4" />
               </Button>
             </div>
-            <p className="text-sm text-muted-foreground text-center">
-              Hold the receipt flat, ensure good lighting, then click the capture button
-            </p>
-          </motion.div>
-        )}
-
-        {/* Webcam Loading State */}
-        {isWebcamLoading && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="flex flex-col items-center justify-center py-12 space-y-4"
-          >
-            <div className="relative">
-              <Loader2 className="h-12 w-12 animate-spin text-primary" />
-              <Video className="h-5 w-5 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary" />
-            </div>
-            <div className="text-center space-y-1">
-              <p className="font-medium">Starting webcam...</p>
-              <p className="text-sm text-muted-foreground">Please allow camera access if prompted</p>
-            </div>
-            <Button variant="outline" size="sm" onClick={stopWebcam}>
-              Cancel
-            </Button>
+            {!isWebcamLoading && (
+              <p className="text-sm text-muted-foreground text-center">
+                Hold the receipt flat, ensure good lighting, then click the capture button
+              </p>
+            )}
           </motion.div>
         )}
 
