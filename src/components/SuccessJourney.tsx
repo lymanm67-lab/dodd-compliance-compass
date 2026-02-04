@@ -233,7 +233,7 @@ export function SuccessJourney({
 
   if (variant === "compact") {
     return (
-      <div className="flex items-center gap-2 overflow-x-auto pb-2">
+      <div className="flex items-center gap-4 overflow-x-auto pb-2">
         {journeySteps.map((step, index) => {
           const stepComplete = isComplete(step.id);
           const isActive = index === activeStepIndex;
@@ -245,14 +245,14 @@ export function SuccessJourney({
               key={step.id}
               to={step.href}
               className={cn(
-                "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap",
+                "flex items-center gap-1.5 px-0 py-1 text-xs font-medium transition-all whitespace-nowrap border-b-2",
                 isActive
-                  ? "bg-primary text-primary-foreground"
+                  ? "border-primary text-foreground"
                   : stepComplete
-                  ? "bg-muted/60 text-muted-foreground line-through"
+                  ? "border-transparent text-muted-foreground line-through"
                   : isNext
-                  ? "bg-accent text-accent-foreground ring-2 ring-accent ring-offset-1"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80"
+                  ? "border-accent text-accent-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
               {stepComplete ? (
