@@ -225,16 +225,16 @@ export default function DemoTrainingPage() {
                 <ArrowLeft className="h-4 w-4 mr-1" />
                 Back
               </Button>
-              <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2 rounded-xl bg-white/20 backdrop-blur-sm">
-                    <GraduationCap className="h-8 w-8 text-white" />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 sm:gap-3 mb-2">
+                  <div className="p-2 rounded-xl bg-white/20 backdrop-blur-sm shrink-0">
+                    <GraduationCap className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
                   </div>
-                  <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white whitespace-nowrap">
+                  <h1 className="text-lg sm:text-2xl md:text-3xl font-bold text-white truncate">
                     App Training Demo
                   </h1>
                 </div>
-                <p className="text-primary-foreground/80">
+                <p className="text-sm sm:text-base text-primary-foreground/80 line-clamp-2">
                   Learn how to use the FDC Compliance Toolkit with sample data
                 </p>
               </div>
@@ -321,15 +321,13 @@ export default function DemoTrainingPage() {
                     onClick={() => navigate(feature.route)}
                   >
                     <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center justify-between text-lg">
-                        <span className="flex items-center gap-2">
-                          <div className="p-2 rounded-lg bg-background/50 backdrop-blur-sm">
-                            <IconComponent className="h-5 w-5 text-foreground" />
-                          </div>
-                          <span className="text-foreground">{feature.title}</span>
-                        </span>
+                      <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                        <div className="p-2 rounded-lg bg-background/50 backdrop-blur-sm shrink-0">
+                          <IconComponent className="h-4 w-4 sm:h-5 sm:w-5 text-foreground" />
+                        </div>
+                        <span className="text-foreground truncate flex-1 min-w-0">{feature.title}</span>
                         {feature.demoCount && isDemoMode && (
-                          <Badge className="bg-purple-500 text-white">{feature.demoCount} demo</Badge>
+                          <Badge className="bg-purple-500 text-white shrink-0 text-xs">{feature.demoCount}</Badge>
                         )}
                       </CardTitle>
                     </CardHeader>
