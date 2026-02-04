@@ -23,25 +23,46 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
-  const hasInitializedRef = useRef(false);
+  const previousUserIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    // Set up auth state listener FIRST
+    // Get initial session first
+    supabase.auth.getSession().then(({ data: { session: initialSession } }) => {
+      setSession(initialSession);
+      setUser(initialSession?.user ?? null);
+      previousUserIdRef.current = initialSession?.user?.id ?? null;
+      
+      if (initialSession?.user) {
+        checkAdminRole(initialSession.user.id);
+      } else {
+        setLoading(false);
+      }
+    });
+
+    // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, newSession) => {
         setSession(newSession);
         setUser(newSession?.user ?? null);
         
-        // Force hard reload on fresh login to ensure no stale content
-        if (event === "SIGNED_IN" && hasInitializedRef.current) {
+        const newUserId = newSession?.user?.id ?? null;
+        const wasLoggedOut = !previousUserIdRef.current;
+        const isNewLogin = event === "SIGNED_IN" && wasLoggedOut && newUserId;
+        
+        // Only reload on genuine fresh login (was logged out, now logged in)
+        // Use sessionStorage to prevent reload loops
+        const reloadKey = `auth_reload_${newUserId}`;
+        if (isNewLogin && !sessionStorage.getItem(reloadKey)) {
           console.log("[Auth] Fresh login detected, forcing hard reload...");
+          sessionStorage.setItem(reloadKey, "true");
           import("./useCacheManager").then(({ invalidateAppCache }) => {
             invalidateAppCache().then(() => {
-              // Hard reload to ensure fresh content from server
               window.location.replace(window.location.pathname);
             });
           });
         }
+        
+        previousUserIdRef.current = newUserId;
         
         // Defer admin check to prevent deadlock
         if (newSession?.user) {
@@ -54,20 +75,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       }
     );
-
-    // THEN check for existing session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      // Mark as initialized AFTER initial session check
-      hasInitializedRef.current = true;
-      
-      if (session?.user) {
-        checkAdminRole(session.user.id);
-      } else {
-        setLoading(false);
-      }
-    });
 
     return () => subscription.unsubscribe();
   }, []);
