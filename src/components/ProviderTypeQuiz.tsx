@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -20,13 +20,21 @@ import {
   Users,
   Stethoscope,
   Car,
-  Sun
+  Sun,
+  Volume2,
+  VolumeX,
+  FlaskConical,
+  Pause,
+  Play
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useDemo } from "@/contexts/DemoContext";
+import { createNaturalUtterance, waitForVoices, stopSpeaking } from "@/lib/speechUtils";
 
 interface QuizQuestion {
   id: string;
   question: string;
+  ttsNarration: string;
   options: {
     value: string;
     label: string;
@@ -34,10 +42,24 @@ interface QuizQuestion {
   }[];
 }
 
+// Demo answers that will result in Agency Provider recommendation
+const DEMO_ANSWERS: Record<string, string> = {
+  capital: "moderate",
+  experience: "experienced",
+  scale: "several",
+  time: "soon",
+  lifestyle: "fulltime",
+  housing: "no",
+  population: "dd",
+  clinical: "cna",
+  serviceType: "variety",
+};
+
 const questions: QuizQuestion[] = [
   {
     id: "capital",
     question: "How much startup capital do you have available?",
+    ttsNarration: "Let's start with your available resources. How much startup capital do you have? This includes savings, loans, or investments you can access. Your answer helps us match you with provider types that fit your budget. Options range from under five thousand dollars for minimal investment models, up to one hundred fifty thousand or more for larger operations like group homes or facilities.",
     options: [
       { value: "minimal", label: "Under $5,000", scores: { independent: 3, sharedLiving: 2, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0, medTransport: 0, adultDay: 0 } },
       { value: "modest", label: "$5,000 - $25,000", scores: { independent: 2, sharedLiving: 3, agency: 2, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 2, medTransport: 2, adultDay: 0 } },
@@ -48,6 +70,7 @@ const questions: QuizQuestion[] = [
   {
     id: "experience",
     question: "What is your experience level with DD or healthcare services?",
+    ttsNarration: "Now let's talk about your background. What's your experience level with developmental disabilities or healthcare services? This helps us gauge which provider types match your expertise. Whether you're new to the field or have years of management experience, there's a path that fits your journey.",
     options: [
       { value: "none", label: "New to the field", scores: { independent: 3, sharedLiving: 2, agency: 1, groupHome: 0, icf: 0, youthHousing: 1, homeHealth: 0, medTransport: 2, adultDay: 0 } },
       { value: "some", label: "1-3 years as DSP/CNA", scores: { independent: 2, sharedLiving: 3, agency: 2, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 2, medTransport: 2, adultDay: 2 } },
@@ -58,6 +81,7 @@ const questions: QuizQuestion[] = [
   {
     id: "scale",
     question: "How many individuals do you want to serve?",
+    ttsNarration: "Think about your goals for impact. How many individuals do you envision serving? Some providers prefer intimate settings serving just one or two people, while others want to build organizations serving dozens. Your answer shapes which business models align with your vision.",
     options: [
       { value: "few", label: "1-2 individuals", scores: { independent: 3, sharedLiving: 3, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0, medTransport: 0, adultDay: 0 } },
       { value: "several", label: "3-10 individuals", scores: { independent: 1, sharedLiving: 1, agency: 3, groupHome: 2, icf: 0, youthHousing: 2, homeHealth: 2, medTransport: 2, adultDay: 1 } },
@@ -68,6 +92,7 @@ const questions: QuizQuestion[] = [
   {
     id: "time",
     question: "How quickly do you want to start?",
+    ttsNarration: "Timing matters in this industry. How quickly do you want to start serving individuals? Some provider types like Independent Provider can launch in one to two months, while others like Group Homes or ICFs require six months to a year or more of planning and certification.",
     options: [
       { value: "asap", label: "Within 1-2 months", scores: { independent: 3, sharedLiving: 2, agency: 1, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0, medTransport: 2, adultDay: 0 } },
       { value: "soon", label: "2-6 months", scores: { independent: 2, sharedLiving: 3, agency: 2, groupHome: 1, icf: 0, youthHousing: 2, homeHealth: 2, medTransport: 3, adultDay: 2 } },
@@ -78,6 +103,7 @@ const questions: QuizQuestion[] = [
   {
     id: "lifestyle",
     question: "What work-life balance are you looking for?",
+    ttsNarration: "Let's consider your lifestyle preferences. What work-life balance are you looking for? This is important because different provider models require different levels of commitment. Shared Living providers often live with the individuals they serve, while Agency providers can maintain more traditional work hours.",
     options: [
       { value: "flexible", label: "Flexible, part-time work", scores: { independent: 3, sharedLiving: 1, agency: 1, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 1, medTransport: 2, adultDay: 0 } },
       { value: "fulltime", label: "Standard full-time", scores: { independent: 2, sharedLiving: 2, agency: 3, groupHome: 1, icf: 1, youthHousing: 2, homeHealth: 3, medTransport: 3, adultDay: 3 } },
@@ -88,6 +114,7 @@ const questions: QuizQuestion[] = [
   {
     id: "housing",
     question: "Do you want to provide residential services?",
+    ttsNarration: "Here's a key decision point. Do you want to provide residential services? This determines whether you'll operate a home-based model, run a separate facility, or focus on non-residential services like day programs, transportation, or in-home care.",
     options: [
       { value: "no", label: "No, non-residential/in-home only", scores: { independent: 3, sharedLiving: 0, agency: 3, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 3, medTransport: 3, adultDay: 3 } },
       { value: "myHome", label: "Yes, in my own home", scores: { independent: 0, sharedLiving: 3, agency: 0, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0, medTransport: 0, adultDay: 0 } },
@@ -98,6 +125,7 @@ const questions: QuizQuestion[] = [
   {
     id: "population",
     question: "Which population are you most interested in serving?",
+    ttsNarration: "Who do you feel called to serve? Different provider types specialize in different populations. Adults with developmental disabilities, youth aging out of foster care, seniors, or perhaps you want flexibility to serve multiple populations. Your passion should drive this choice.",
     options: [
       { value: "dd", label: "Adults with developmental disabilities", scores: { independent: 3, sharedLiving: 3, agency: 3, groupHome: 3, icf: 3, youthHousing: 0, homeHealth: 1, medTransport: 2, adultDay: 3 } },
       { value: "youth", label: "Youth aging out of foster care", scores: { independent: 0, sharedLiving: 1, agency: 2, groupHome: 1, icf: 0, youthHousing: 3, homeHealth: 0, medTransport: 1, adultDay: 1 } },
@@ -108,6 +136,7 @@ const questions: QuizQuestion[] = [
   {
     id: "clinical",
     question: "Do you have clinical/nursing credentials or want to offer skilled services?",
+    ttsNarration: "Let's assess your clinical capabilities. Do you have nursing credentials or plan to hire clinical staff? Some provider types like Home Health and ICFs require nursing oversight, while others like Independent Provider or Shared Living don't require clinical backgrounds.",
     options: [
       { value: "no", label: "No clinical background", scores: { independent: 3, sharedLiving: 3, agency: 2, groupHome: 2, icf: 0, youthHousing: 3, homeHealth: 0, medTransport: 3, adultDay: 2 } },
       { value: "cna", label: "CNA/STNA certified", scores: { independent: 2, sharedLiving: 2, agency: 3, groupHome: 2, icf: 1, youthHousing: 2, homeHealth: 2, medTransport: 2, adultDay: 2 } },
@@ -118,6 +147,7 @@ const questions: QuizQuestion[] = [
   {
     id: "serviceType",
     question: "What type of service delivery interests you most?",
+    ttsNarration: "Finally, what type of service delivery excites you most? Direct personal care and support, transportation services, day programming and activities, or perhaps a variety of service types? This helps pinpoint your ideal provider model. Select the option that resonates with your vision.",
     options: [
       { value: "direct", label: "Direct personal care and support", scores: { independent: 3, sharedLiving: 3, agency: 2, groupHome: 2, icf: 2, youthHousing: 2, homeHealth: 3, medTransport: 0, adultDay: 2 } },
       { value: "transportation", label: "Transportation and mobility services", scores: { independent: 0, sharedLiving: 0, agency: 1, groupHome: 0, icf: 0, youthHousing: 0, homeHealth: 0, medTransport: 3, adultDay: 0 } },
@@ -212,9 +242,99 @@ const providerResults = {
 };
 
 export function ProviderTypeQuiz() {
+  const { isDemoMode } = useDemo();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showResults, setShowResults] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const hasAutoNarratedRef = useRef<Set<number>>(new Set());
+
+  // Load demo data when demo mode is enabled
+  useEffect(() => {
+    if (isDemoMode) {
+      setAnswers(DEMO_ANSWERS);
+      setCurrentQuestion(0);
+      setShowResults(false);
+      hasAutoNarratedRef.current.clear();
+    } else {
+      // Clear demo data when exiting demo mode
+      if (Object.keys(answers).length === Object.keys(DEMO_ANSWERS).length) {
+        setAnswers({});
+        setCurrentQuestion(0);
+        setShowResults(false);
+      }
+    }
+  }, [isDemoMode]);
+
+  // TTS narration functions
+  const speakNarration = useCallback(async (text: string) => {
+    if (!window.speechSynthesis) return;
+    
+    stopSpeaking();
+    await waitForVoices();
+    
+    const utterance = createNaturalUtterance(text);
+    utteranceRef.current = utterance;
+    
+    utterance.onstart = () => {
+      setIsPlaying(true);
+      setIsPaused(false);
+    };
+    utterance.onend = () => {
+      setIsPlaying(false);
+      setIsPaused(false);
+    };
+    utterance.onerror = () => {
+      setIsPlaying(false);
+      setIsPaused(false);
+    };
+    
+    window.speechSynthesis.speak(utterance);
+  }, []);
+
+  const toggleNarration = useCallback(() => {
+    if (isPlaying && !isPaused) {
+      window.speechSynthesis.pause();
+      setIsPaused(true);
+    } else if (isPaused) {
+      window.speechSynthesis.resume();
+      setIsPaused(false);
+    } else {
+      const currentQ = questions[currentQuestion];
+      if (currentQ) {
+        speakNarration(currentQ.ttsNarration);
+      }
+    }
+  }, [isPlaying, isPaused, currentQuestion, speakNarration]);
+
+  const stopNarration = useCallback(() => {
+    stopSpeaking();
+    setIsPlaying(false);
+    setIsPaused(false);
+  }, []);
+
+  // Auto-narrate in demo mode when question changes
+  useEffect(() => {
+    if (isDemoMode && !hasAutoNarratedRef.current.has(currentQuestion)) {
+      hasAutoNarratedRef.current.add(currentQuestion);
+      const timer = setTimeout(() => {
+        const currentQ = questions[currentQuestion];
+        if (currentQ) {
+          speakNarration(currentQ.ttsNarration);
+        }
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [isDemoMode, currentQuestion, speakNarration]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
 
   const handleAnswer = (questionId: string, value: string) => {
     setAnswers(prev => ({ ...prev, [questionId]: value }));
@@ -251,9 +371,11 @@ export function ProviderTypeQuiz() {
   };
 
   const resetQuiz = () => {
+    stopNarration();
     setCurrentQuestion(0);
-    setAnswers({});
+    setAnswers(isDemoMode ? DEMO_ANSWERS : {});
     setShowResults(false);
+    hasAutoNarratedRef.current.clear();
   };
 
   const progress = ((currentQuestion + 1) / questions.length) * 100;
@@ -266,8 +388,14 @@ export function ProviderTypeQuiz() {
     const TopIcon = topResult.icon;
 
     return (
-      <Card className="border-primary/20">
+      <Card className={cn("border-primary/20", isDemoMode && "border-gold/30")}>
         <CardHeader className="text-center">
+          {isDemoMode && (
+            <Badge variant="outline" className="w-fit mx-auto mb-2 bg-gold/10 text-gold border-gold/30 gap-1">
+              <FlaskConical className="h-3 w-3" />
+              Demo Results
+            </Badge>
+          )}
           <div className="mx-auto mb-4 w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
             <Trophy className="h-8 w-8 text-primary" />
           </div>
@@ -370,15 +498,56 @@ export function ProviderTypeQuiz() {
   }
 
   return (
-    <Card>
+    <Card className={cn(isDemoMode && "border-gold/30")}>
       <CardHeader>
-        <div className="flex items-center gap-2 mb-2">
-          <HelpCircle className="h-5 w-5 text-primary" />
-          <Badge variant="secondary">Quiz</Badge>
+        <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center gap-2">
+            <HelpCircle className="h-5 w-5 text-primary" />
+            <Badge variant="secondary">Quiz</Badge>
+            {isDemoMode && (
+              <Badge variant="outline" className="bg-gold/10 text-gold border-gold/30 gap-1">
+                <FlaskConical className="h-3 w-3" />
+                Demo
+              </Badge>
+            )}
+          </div>
+          {/* TTS Controls */}
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              className={cn(
+                "h-8 w-8",
+                isPlaying && !isPaused && "animate-pulse text-primary"
+              )}
+              onClick={toggleNarration}
+              title={isPlaying && !isPaused ? "Pause narration" : isPaused ? "Resume narration" : "Listen to question"}
+            >
+              {isPlaying && !isPaused ? (
+                <Pause className="h-4 w-4" />
+              ) : isPaused ? (
+                <Play className="h-4 w-4" />
+              ) : (
+                <Volume2 className="h-4 w-4" />
+              )}
+            </Button>
+            {(isPlaying || isPaused) && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8"
+                onClick={stopNarration}
+                title="Stop narration"
+              >
+                <VolumeX className="h-4 w-4" />
+              </Button>
+            )}
+          </div>
         </div>
         <CardTitle>Which Provider Type is Right for You?</CardTitle>
         <CardDescription>
           Answer {questions.length} quick questions to find your best match
+          {isDemoMode && " • Demo answers pre-filled"}
         </CardDescription>
         <div className="mt-4">
           <div className="flex items-center justify-between text-sm mb-2">
@@ -407,8 +576,8 @@ export function ProviderTypeQuiz() {
                 )}
                 onClick={() => handleAnswer(currentQ.id, option.value)}
               >
-                <RadioGroupItem value={option.value} id={option.value} />
-                <Label htmlFor={option.value} className="flex-1 cursor-pointer">
+                <RadioGroupItem value={option.value} id={`${currentQ.id}-${option.value}`} />
+                <Label htmlFor={`${currentQ.id}-${option.value}`} className="flex-1 cursor-pointer">
                   {option.label}
                 </Label>
               </div>
@@ -419,7 +588,10 @@ export function ProviderTypeQuiz() {
         <div className="flex gap-3">
           <Button 
             variant="outline" 
-            onClick={() => setCurrentQuestion(prev => prev - 1)}
+            onClick={() => {
+              stopNarration();
+              setCurrentQuestion(prev => prev - 1);
+            }}
             disabled={currentQuestion === 0}
             className="gap-2"
           >
@@ -428,7 +600,10 @@ export function ProviderTypeQuiz() {
           </Button>
           {currentQuestion < questions.length - 1 ? (
             <Button 
-              onClick={() => setCurrentQuestion(prev => prev + 1)}
+              onClick={() => {
+                stopNarration();
+                setCurrentQuestion(prev => prev + 1);
+              }}
               disabled={!canProceed}
               className="flex-1 gap-2"
             >
@@ -437,7 +612,10 @@ export function ProviderTypeQuiz() {
             </Button>
           ) : (
             <Button 
-              onClick={() => setShowResults(true)}
+              onClick={() => {
+                stopNarration();
+                setShowResults(true);
+              }}
               disabled={!canProceed}
               className="flex-1 gap-2"
             >
