@@ -23,6 +23,7 @@ import {
   Target,
   GraduationCap,
 } from "lucide-react";
+import fdcLogoGold from "@/assets/fdc-logo-gold.png";
 
 const WELCOME_MODAL_KEY = "welcome-modal-shown";
 const AUTO_TOUR_KEY = "auto-tour-started";
@@ -96,8 +97,8 @@ export function WelcomeModal() {
         <div className="space-y-4">
           <div className="flex items-center justify-center py-6">
             <div className="relative">
-              <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center animate-pulse">
-                <Rocket className="h-12 w-12 text-primary" />
+              <div className="w-28 h-28 rounded-full bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center shadow-lg">
+                <img src={fdcLogoGold} alt="FocusOS Logo" className="h-20 w-20 object-contain" />
               </div>
               <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gold flex items-center justify-center">
                 <Sparkles className="h-4 w-4 text-navy" />
