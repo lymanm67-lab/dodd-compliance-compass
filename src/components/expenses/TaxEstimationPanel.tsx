@@ -332,6 +332,17 @@ export function TaxEstimationPanel({
             </AnimatePresence>
           </div>
 
+          {/* Disclaimer on setup screen */}
+          <div className="bg-muted/50 border border-border rounded-lg p-3">
+            <div className="flex gap-2">
+              <AlertTriangle className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+              <p className="text-xs text-muted-foreground">
+                <strong>Disclaimer:</strong> Tax estimates are for educational purposes only. 
+                Consult a qualified tax professional for actual tax advice.
+              </p>
+            </div>
+          </div>
+
           <Button onClick={saveTaxSettings} className="w-full">
             Save Tax Settings
           </Button>
