@@ -11,6 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
 import { IWillTTSInstructions } from "@/components/IWillTTSInstructions";
 import { MindsetFrameworkTTS } from "@/components/MindsetFrameworkTTS";
+import { SelfAssessmentTTS } from "@/components/SelfAssessmentTTS";
 import { PageTourHeader } from "@/components/PageTourHeader";
 import { FlaskConical } from "lucide-react";
 import {
@@ -328,6 +329,9 @@ export default function MindsetFrameworkPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
+            {/* TTS Guide */}
+            <SelfAssessmentTTS />
+            
             <div className="grid md:grid-cols-2 gap-6">
               <div>
                 <h4 className="font-semibold text-foreground mb-3">Ask yourself:</h4>
