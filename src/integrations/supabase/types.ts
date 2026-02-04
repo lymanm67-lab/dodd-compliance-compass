@@ -2046,6 +2046,167 @@ export type Database = {
         }
         Relationships: []
       }
+      expense_categories: {
+        Row: {
+          audit_notes: string | null
+          created_at: string | null
+          description: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          parent_category_id: string | null
+          provider_type: string | null
+          sort_order: number | null
+          tax_deductible: boolean | null
+          tts_guidance: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          audit_notes?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          parent_category_id?: string | null
+          provider_type?: string | null
+          sort_order?: number | null
+          tax_deductible?: boolean | null
+          tts_guidance?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          audit_notes?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          parent_category_id?: string | null
+          provider_type?: string | null
+          sort_order?: number | null
+          tax_deductible?: boolean | null
+          tts_guidance?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "expense_categories_parent_category_id_fkey"
+            columns: ["parent_category_id"]
+            isOneToOne: false
+            referencedRelation: "expense_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      expense_receipts: {
+        Row: {
+          amount: number | null
+          category_id: string | null
+          client_id: string | null
+          confidence_score: number | null
+          created_at: string | null
+          extraction_model: string | null
+          file_name: string
+          file_path: string
+          file_size: number | null
+          file_type: string | null
+          id: string
+          is_billable: boolean | null
+          is_tax_deductible: boolean | null
+          payment_method: string | null
+          provider_type: string | null
+          raw_extracted_data: Json | null
+          receipt_date: string | null
+          status: string | null
+          subcategory: string | null
+          tax_amount: number | null
+          tax_year: number | null
+          total_amount: number | null
+          updated_at: string | null
+          user_id: string
+          user_notes: string | null
+          user_verified: boolean | null
+          vendor_name: string | null
+          verified_at: string | null
+        }
+        Insert: {
+          amount?: number | null
+          category_id?: string | null
+          client_id?: string | null
+          confidence_score?: number | null
+          created_at?: string | null
+          extraction_model?: string | null
+          file_name: string
+          file_path: string
+          file_size?: number | null
+          file_type?: string | null
+          id?: string
+          is_billable?: boolean | null
+          is_tax_deductible?: boolean | null
+          payment_method?: string | null
+          provider_type?: string | null
+          raw_extracted_data?: Json | null
+          receipt_date?: string | null
+          status?: string | null
+          subcategory?: string | null
+          tax_amount?: number | null
+          tax_year?: number | null
+          total_amount?: number | null
+          updated_at?: string | null
+          user_id: string
+          user_notes?: string | null
+          user_verified?: boolean | null
+          vendor_name?: string | null
+          verified_at?: string | null
+        }
+        Update: {
+          amount?: number | null
+          category_id?: string | null
+          client_id?: string | null
+          confidence_score?: number | null
+          created_at?: string | null
+          extraction_model?: string | null
+          file_name?: string
+          file_path?: string
+          file_size?: number | null
+          file_type?: string | null
+          id?: string
+          is_billable?: boolean | null
+          is_tax_deductible?: boolean | null
+          payment_method?: string | null
+          provider_type?: string | null
+          raw_extracted_data?: Json | null
+          receipt_date?: string | null
+          status?: string | null
+          subcategory?: string | null
+          tax_amount?: number | null
+          tax_year?: number | null
+          total_amount?: number | null
+          updated_at?: string | null
+          user_id?: string
+          user_notes?: string | null
+          user_verified?: boolean | null
+          vendor_name?: string | null
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "expense_receipts_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "expense_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "expense_receipts_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "evv_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       faq_submissions: {
         Row: {
           admin_notes: string | null
@@ -2079,6 +2240,42 @@ export type Database = {
           question?: string
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      financial_reports: {
+        Row: {
+          created_at: string | null
+          id: string
+          period_end: string
+          period_start: string
+          provider_type: string | null
+          report_data: Json
+          report_name: string
+          report_type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          period_end: string
+          period_start: string
+          provider_type?: string | null
+          report_data: Json
+          report_name: string
+          report_type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          period_end?: string
+          period_start?: string
+          provider_type?: string | null
+          report_data?: Json
+          report_name?: string
+          report_type?: string
+          user_id?: string
         }
         Relationships: []
       }
