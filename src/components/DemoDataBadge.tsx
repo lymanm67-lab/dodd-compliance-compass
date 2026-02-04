@@ -1,6 +1,7 @@
-import { FlaskConical, Sparkles, RotateCcw, Trash2 } from "lucide-react";
+import { FlaskConical, Sparkles, RotateCcw, Trash2, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { useDemo } from "@/contexts/DemoContext";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -18,7 +19,7 @@ export function DemoDataBadge({ className, variant = "default" }: DemoDataBadgeP
   if (variant === "inline") {
     return (
       <span className={cn(
-        "inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400",
+        "inline-flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400",
         className
       )}>
         <FlaskConical className="h-3 w-3" />
@@ -32,7 +33,7 @@ export function DemoDataBadge({ className, variant = "default" }: DemoDataBadgeP
       <Badge 
         variant="outline" 
         className={cn(
-          "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] px-1.5 py-0",
+          "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] px-1.5 py-0",
           className
         )}
       >
@@ -46,7 +47,7 @@ export function DemoDataBadge({ className, variant = "default" }: DemoDataBadgeP
     <Badge 
       variant="outline" 
       className={cn(
-        "border-emerald-500/50 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 gap-1",
+        "border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-400 gap-1",
         className
       )}
     >
@@ -63,6 +64,7 @@ interface DemoDataIndicatorProps {
   className?: string;
   showGlow?: boolean;
   showActions?: boolean;
+  showEndDemo?: boolean;
 }
 
 export function DemoDataIndicator({ 
@@ -72,8 +74,9 @@ export function DemoDataIndicator({
   className,
   showGlow = false,
   showActions = true,
+  showEndDemo = true,
 }: DemoDataIndicatorProps) {
-  const { isDemoMode, demoDataCleared, refreshDemoData, clearDemoDataState } = useDemo();
+  const { isDemoMode, demoDataCleared, refreshDemoData, clearDemoDataState, disableDemoMode } = useDemo();
   
   if (!isDemoMode || !show) return null;
 
@@ -87,47 +90,73 @@ export function DemoDataIndicator({
     toast.success("Demo data cleared!");
   };
 
+  const handleEndDemo = () => {
+    disableDemoMode();
+    toast.info("Demo mode ended. Your real data is now displayed.");
+  };
+
   const displayLabel = demoDataCleared ? clearedLabel : label;
   
   return (
     <div className={cn(
-      "flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-sm transition-all duration-500",
-      showGlow && "animate-demo-glow shadow-[0_0_20px_rgba(16,185,129,0.3)]",
+      "flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-sm transition-all duration-500",
+      showGlow && "animate-demo-glow shadow-[0_0_20px_rgba(245,158,11,0.3)]",
       className
     )}>
       <div className="flex items-center gap-2">
-        <Sparkles className={cn(
-          "h-4 w-4 text-emerald-500",
+        <FlaskConical className={cn(
+          "h-4 w-4 text-amber-500",
           showGlow && "animate-spin"
         )} />
-        <span className="text-emerald-700 dark:text-emerald-300">{displayLabel}</span>
+        <span className="text-amber-700 dark:text-amber-300 font-medium">Demo Mode</span>
+        <Badge variant="outline" className="bg-amber-200 text-amber-800 border-amber-400 text-xs">
+          Active
+        </Badge>
+        <span className="text-amber-600 dark:text-amber-400 text-xs hidden sm:inline">
+          — {displayLabel}
+        </span>
       </div>
       
-      {showActions && (
-        <div className="flex items-center gap-2">
-          {demoDataCleared ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleLoadDemo}
-              className="h-7 px-2 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 gap-1"
-            >
-              <RotateCcw className="h-3 w-3" />
-              Load Demo
-            </Button>
-          ) : (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleClearData}
-              className="h-7 px-2 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 gap-1"
-            >
-              <Trash2 className="h-3 w-3" />
-              Clear
-            </Button>
-          )}
-        </div>
-      )}
+      <div className="flex items-center gap-2">
+        {showActions && (
+          <>
+            {demoDataCleared ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleLoadDemo}
+                className="h-7 px-2 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 gap-1"
+              >
+                <RotateCcw className="h-3 w-3" />
+                <span className="hidden sm:inline">Load Demo</span>
+              </Button>
+            ) : (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleClearData}
+                className="h-7 px-2 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 gap-1"
+              >
+                <Trash2 className="h-3 w-3" />
+                <span className="hidden sm:inline">Clear</span>
+              </Button>
+            )}
+          </>
+        )}
+        
+        {showEndDemo && (
+          <div className="flex items-center gap-2 pl-2 border-l border-amber-400/30">
+            <span className="text-xs text-amber-700 dark:text-amber-300 hidden sm:inline">End Demo</span>
+            <Switch 
+              checked={true}
+              onCheckedChange={(checked) => {
+                if (!checked) handleEndDemo();
+              }}
+              className="data-[state=checked]:bg-amber-500"
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
