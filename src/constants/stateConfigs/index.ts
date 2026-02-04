@@ -19,20 +19,20 @@ export interface StateConfig {
   notes?: string;
 }
 
-// Import individual state configs
-import { ohioConfig } from "./ohio";
+// Import individual state configs (alphabetized)
 import { indianaConfig } from "./indiana";
-import { pennsylvaniaConfig } from "./pennsylvania";
-import { michiganConfig } from "./michigan";
 import { kentuckyConfig } from "./kentucky";
+import { michiganConfig } from "./michigan";
+import { ohioConfig } from "./ohio";
+import { pennsylvaniaConfig } from "./pennsylvania";
 import { westVirginiaConfig } from "./westVirginia";
 
 export const STATE_CONFIGS: Record<string, StateConfig> = {
-  OH: ohioConfig,
   IN: indianaConfig,
-  PA: pennsylvaniaConfig,
-  MI: michiganConfig,
   KY: kentuckyConfig,
+  MI: michiganConfig,
+  OH: ohioConfig,
+  PA: pennsylvaniaConfig,
   WV: westVirginiaConfig,
 };
 
@@ -42,4 +42,4 @@ export const getActiveStates = () => STATES_LIST.filter(s => s.status === "activ
 export const getComingSoonStates = () => STATES_LIST.filter(s => s.status === "coming_soon");
 export const getPlannedStates = () => STATES_LIST.filter(s => s.status === "planned" || s.status === "researching");
 
-export { ohioConfig, indianaConfig, pennsylvaniaConfig, michiganConfig, kentuckyConfig, westVirginiaConfig };
+export { indianaConfig, kentuckyConfig, michiganConfig, ohioConfig, pennsylvaniaConfig, westVirginiaConfig };
