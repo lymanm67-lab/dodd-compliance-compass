@@ -533,6 +533,97 @@ export default function MUIReportingPage() {
           </Alert>
         </div>
 
+        {/* Demo Incident Reports */}
+        {isDemoMode && (
+          <Card className="mb-6">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-primary" />
+                  <CardTitle className="text-lg">Sample Incident Reports</CardTitle>
+                </div>
+                <Badge variant="outline" className="bg-gold/10 text-gold border-gold/30">
+                  {demoMUIIncidents.length} Demo Reports
+                </Badge>
+              </div>
+              <CardDescription>
+                These sample incidents demonstrate how reports appear in your incident tracking system
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {demoMUIIncidents.map((incident) => {
+                  const categoryInfo = MUI_CATEGORIES.find(c => c.id === incident.category) || 
+                                       UI_CATEGORIES.find(c => c.id === incident.category);
+                  const Icon = categoryInfo?.icon || AlertTriangle;
+                  
+                  return (
+                    <div 
+                      key={incident.id}
+                      className="p-4 border rounded-lg hover:bg-muted/50 transition-colors"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+                        <div className={cn(
+                          "p-2 rounded-lg flex-shrink-0",
+                          incident.status === "closed" 
+                            ? "bg-green-500/10 text-green-600" 
+                            : incident.status === "under_investigation"
+                            ? "bg-orange-500/10 text-orange-600"
+                            : "bg-yellow-500/10 text-yellow-600"
+                        )}>
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
+                            <h4 className="font-semibold">{incident.title}</h4>
+                            <div className="flex flex-wrap gap-2">
+                              <Badge variant={
+                                incident.status === "closed" ? "default" :
+                                incident.status === "under_investigation" ? "secondary" : "outline"
+                              } className={cn(
+                                incident.status === "closed" && "bg-green-500",
+                                incident.status === "under_investigation" && "bg-orange-500"
+                              )}>
+                                {incident.status === "closed" ? "Closed" :
+                                 incident.status === "under_investigation" ? "Under Investigation" : "Pending Review"}
+                              </Badge>
+                              <Badge variant="outline" className="capitalize">
+                                {incident.category.replace(/_/g, " ")}
+                              </Badge>
+                            </div>
+                          </div>
+                          
+                          <p className="text-sm text-muted-foreground mb-3">{incident.summary}</p>
+                          
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-muted-foreground">
+                            <div className="flex items-center gap-1">
+                              <Clock className="h-3 w-3" />
+                              <span>{incident.date}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Users className="h-3 w-3" />
+                              <span>{incident.individual}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <FileText className="h-3 w-3" />
+                              <span>{incident.reportedBy}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <CheckCircle2 className="h-3 w-3 text-green-500" />
+                              <span className="text-green-600">{incident.reportingDeadline}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         <Tabs defaultValue="categories" className="space-y-6">
           <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
             <TabsTrigger value="categories">MUI Categories</TabsTrigger>
