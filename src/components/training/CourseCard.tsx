@@ -51,49 +51,50 @@ export function CourseCard({ course, onStart, onContinue }: CourseCardProps) {
       <Card className={`h-full flex flex-col transition-all hover:shadow-lg ${
         isCompleted ? "border-traffic-green/50 bg-traffic-green/5" : "border-border"
       }`}>
-        <CardHeader className="pb-3">
+        <CardHeader className="pb-3 p-3 sm:p-6 sm:pb-3">
           <div className="flex items-start justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="text-2xl">{categoryIcons[course.category as keyof typeof categoryIcons] || "📚"}</span>
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="text-lg sm:text-2xl">{categoryIcons[course.category as keyof typeof categoryIcons] || "📚"}</span>
               <Badge 
                 variant="outline" 
-                className={difficultyColors[course.difficulty_level as keyof typeof difficultyColors]}
+                className={`text-[10px] sm:text-xs ${difficultyColors[course.difficulty_level as keyof typeof difficultyColors]}`}
               >
                 {course.difficulty_level}
               </Badge>
             </div>
-            <div className="flex items-center gap-1 text-accent">
-              <Star className="w-4 h-4 fill-accent" />
-              <span className="font-bold">{course.points_value}</span>
-              <span className="text-xs text-muted-foreground">pts</span>
+            <div className="flex items-center gap-1 text-accent flex-shrink-0">
+              <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-accent" />
+              <span className="font-bold text-sm sm:text-base">{course.points_value}</span>
+              <span className="text-[10px] sm:text-xs text-muted-foreground">pts</span>
             </div>
           </div>
           
-          <CardTitle className="text-lg mt-3 flex items-center gap-2">
-            {course.title}
-            {isCompleted && <CheckCircle2 className="w-5 h-5 text-traffic-green" />}
+          <CardTitle className="text-sm sm:text-lg mt-2 sm:mt-3 flex items-center gap-2">
+            <span className="line-clamp-2">{course.title}</span>
+            {isCompleted && <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-traffic-green flex-shrink-0" />}
           </CardTitle>
           
-          <CardDescription className="text-sm line-clamp-2">
+          <CardDescription className="text-xs sm:text-sm line-clamp-2">
             {course.description}
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="flex-1 flex flex-col justify-end gap-4">
+        <CardContent className="flex-1 flex flex-col justify-end gap-3 sm:gap-4 p-3 sm:p-6 pt-0 sm:pt-0">
           {/* Course Stats */}
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[10px] sm:text-sm text-muted-foreground">
             <div className="flex items-center gap-1">
-              <Clock className="w-4 h-4" />
+              <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
               <span>{course.estimated_minutes} min</span>
             </div>
             <div className="flex items-center gap-1">
-              <BookOpen className="w-4 h-4" />
-              <span>{totalModules} modules</span>
+              <BookOpen className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span>{totalModules} <span className="hidden sm:inline">modules</span><span className="sm:hidden">mod</span></span>
             </div>
             {course.modules?.some(m => m.case_studies && m.case_studies.length > 0) && (
               <div className="flex items-center gap-1">
-                <GraduationCap className="w-4 h-4" />
-                <span>Case studies</span>
+                <GraduationCap className="w-3 h-3 sm:w-4 sm:h-4" />
+                <span className="hidden sm:inline">Case studies</span>
+                <span className="sm:hidden">Cases</span>
               </div>
             )}
           </div>

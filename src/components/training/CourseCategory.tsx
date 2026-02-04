@@ -74,26 +74,28 @@ export function CourseCategory({
     <Collapsible open={isOpen} onOpenChange={setIsOpen} className="mb-6">
       <Card className="overflow-hidden">
         <CollapsibleTrigger asChild>
-          <CardContent className="p-4 cursor-pointer hover:bg-muted/50 transition-colors">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="p-3 rounded-xl bg-primary/10 text-primary">
+          <CardContent className="p-3 sm:p-4 cursor-pointer hover:bg-muted/50 transition-colors">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
+                <div className="p-2 sm:p-3 rounded-xl bg-primary/10 text-primary flex-shrink-0">
                   {icon}
                 </div>
-                <div>
-                  <h3 className="text-lg font-semibold flex items-center gap-2">
-                    {title}
-                    <Badge variant="secondary" className="ml-2">
-                      {courses.length} {courses.length === 1 ? "Course" : "Courses"}
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-sm sm:text-lg font-semibold flex items-center gap-1 sm:gap-2 flex-wrap">
+                    <span className="truncate">{title}</span>
+                    <Badge variant="secondary" className="text-[10px] sm:text-xs flex-shrink-0">
+                      {courses.length}
+                      <span className="hidden sm:inline ml-1">{courses.length === 1 ? "Course" : "Courses"}</span>
                     </Badge>
                     {completedCourses > 0 && (
-                      <Badge variant="outline" className="gap-1 text-traffic-green border-traffic-green">
+                      <Badge variant="outline" className="gap-1 text-traffic-green border-traffic-green text-[10px] sm:text-xs flex-shrink-0">
                         <Award className="w-3 h-3" />
-                        {completedCourses} Completed
+                        <span className="hidden sm:inline">{completedCourses} Completed</span>
+                        <span className="sm:hidden">{completedCourses}</span>
                       </Badge>
                     )}
                   </h3>
-                  <p className="text-sm text-muted-foreground">{description}</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground line-clamp-1 sm:line-clamp-none">{description}</p>
                 </div>
               </div>
 
