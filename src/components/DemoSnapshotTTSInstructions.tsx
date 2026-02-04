@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Volume2, VolumeX, Pause, Play, Loader2, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
@@ -90,8 +91,8 @@ export function DemoSnapshotTTSInstructions() {
               <Sparkles className="h-3.5 w-3.5 sm:h-5 sm:w-5 text-amber-600" />
             </div>
             <div className="min-w-0">
-              <p className="font-medium text-foreground text-[11px] sm:text-sm">Demo Mode Preview</p>
-              <p className="text-[9px] sm:text-xs text-muted-foreground truncate">
+              <Badge className="bg-amber-500 text-white mb-0.5 text-[10px] sm:text-xs px-1.5 sm:px-2.5">Demo Mode Preview</Badge>
+              <p className="text-[10px] sm:text-sm text-muted-foreground truncate">
                 Listen to learn how Snapshot works
               </p>
             </div>
