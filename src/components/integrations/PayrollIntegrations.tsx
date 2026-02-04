@@ -25,7 +25,7 @@ const payrollProviders: PayrollProvider[] = [
     id: "quickbooks",
     name: "QuickBooks Payroll",
     logo: "📊",
-    status: "beta",
+    status: "coming-soon",
     description: "Sync employee hours, wages, and tax data directly",
     features: ["Time sync", "Wage export", "Tax reports"]
   },
