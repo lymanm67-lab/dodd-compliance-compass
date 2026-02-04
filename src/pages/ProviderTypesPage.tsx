@@ -2,6 +2,7 @@ import { Layout } from "@/components/Layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
@@ -17,6 +18,10 @@ import { RapbackARCSGuide } from "@/components/RapbackARCSGuide";
 import { MoneyManagerServices } from "@/components/MoneyManagerServices";
 import { BuckeyeHCBSTraining } from "@/components/BuckeyeHCBSTraining";
 import { HomeHealthScenarios } from "@/components/HomeHealthScenarios";
+import { DemoModeBanner } from "@/components/DemoModeBanner";
+import { useDemo } from "@/contexts/DemoContext";
+import { demoProviderProfile, demoMCOEnrollmentProgress, demoStartupCostScenario } from "@/data/demoProviderData";
+import { toast } from "sonner";
 import {
   Home,
   Building2,
@@ -49,7 +54,9 @@ import {
   Volume2,
   Stethoscope,
   Car,
-  Sun
+  Sun,
+  FlaskConical,
+  Sparkles
 } from "lucide-react";
 
 // Provider Types Data with distinct colors
@@ -862,6 +869,16 @@ import { useState } from "react";
 export default function ProviderTypesPage() {
   const [expandedProviders, setExpandedProviders] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState("provider-types");
+  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
+
+  const handleDemoToggle = (enabled: boolean) => {
+    if (enabled) {
+      enableDemoMode();
+      toast.success("Demo mode activated with sample provider profile");
+    } else {
+      disableDemoMode();
+    }
+  };
 
   const toggleAllProviders = () => {
     if (expandedProviders.length === providerTypes.length) {
@@ -894,9 +911,67 @@ export default function ProviderTypesPage() {
       <PageSEOConfig page="providerTypes" />
       
       <div className="container mx-auto px-4 py-8 max-w-7xl">
+        {/* Demo Mode Banner */}
+        {isDemoMode && <DemoModeBanner />}
+
+        {/* Demo Provider Profile Card */}
+        {isDemoMode && (
+          <Card className="mb-8 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border-emerald-500/30">
+            <CardContent className="pt-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-emerald-500/20">
+                    <Building className="h-6 w-6 text-emerald-600" />
+                  </div>
+                  <div>
+                    <Badge className="bg-emerald-500 text-white mb-1">Demo Profile</Badge>
+                    <h3 className="text-lg font-semibold">{demoProviderProfile.agencyName}</h3>
+                  </div>
+                </div>
+                <Badge variant="outline" className="bg-background">
+                  {demoProviderProfile.primaryWaiver}
+                </Badge>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div>
+                  <p className="text-muted-foreground">Staff</p>
+                  <p className="font-semibold">{demoProviderProfile.staffCount} employees</p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground">Individuals Served</p>
+                  <p className="font-semibold">{demoProviderProfile.individualsServed}</p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground">Counties</p>
+                  <p className="font-semibold">{demoProviderProfile.counties.join(", ")}</p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground">Annual Revenue</p>
+                  <p className="font-semibold text-emerald-600">{demoProviderProfile.annualRevenue}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Header */}
         <div className="text-center mb-12">
-          <Badge className="mb-4 bg-primary/10 text-primary border-primary/30">Provider Guide</Badge>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <Badge className="bg-primary/10 text-primary border-primary/30">Provider Guide</Badge>
+            
+            {/* Demo Mode Toggle */}
+            {!isDemoMode && (
+              <div className="flex items-center gap-2 p-2 rounded-lg border bg-muted/30">
+                <FlaskConical className="h-4 w-4 text-muted-foreground" />
+                <span className="text-xs text-muted-foreground hidden sm:inline">Demo</span>
+                <Switch 
+                  checked={isDemoMode} 
+                  onCheckedChange={handleDemoToggle}
+                  className="data-[state=checked]:bg-emerald-500"
+                />
+              </div>
+            )}
+          </div>
           <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
             Ohio HCBS Provider Types & Funding
           </h1>

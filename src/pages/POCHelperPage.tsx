@@ -48,8 +48,12 @@ import {
   CheckCircle2,
   Clock,
   Send,
+  FlaskConical,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Switch } from "@/components/ui/switch";
+import { DemoModeBanner } from "@/components/DemoModeBanner";
+import { toast as sonnerToast } from "sonner";
 import { format, parseISO } from "date-fns";
 
 interface POCTemplate {
@@ -129,8 +133,17 @@ export default function POCHelperPage() {
   const [showCreate, setShowCreate] = useState(false);
   const [editingPoc, setEditingPoc] = useState<POCTemplate | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
-  const { isDemoMode } = useDemo();
+  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
   const { settings } = useDemoSettings();
+
+  const handleDemoToggle = (enabled: boolean) => {
+    if (enabled) {
+      enableDemoMode();
+      sonnerToast.success("Demo mode activated with sample POC data");
+    } else {
+      disableDemoMode();
+    }
+  };
 
   // Use demo data when in demo mode and no stored data exists
   const pocs = isDemoMode && settings.showPOCs && storedPocs.length === 0 
@@ -340,6 +353,9 @@ ${poc.verificationMethod}
       />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
+          {/* Demo Mode Banner */}
+          {isDemoMode && <DemoModeBanner />}
+          
           {/* Navigation Header */}
           <PageTourHeader routePath="/poc" />
           
@@ -363,6 +379,19 @@ ${poc.verificationMethod}
                 Create and manage Plans of Correction
               </p>
             </div>
+            
+            {/* Demo Mode Toggle */}
+            {!isDemoMode && (
+              <div className="flex items-center gap-2 p-2 rounded-lg border bg-muted/30">
+                <FlaskConical className="h-4 w-4 text-muted-foreground" />
+                <span className="text-xs text-muted-foreground hidden sm:inline">Load Demo</span>
+                <Switch 
+                  checked={isDemoMode} 
+                  onCheckedChange={handleDemoToggle}
+                  className="data-[state=checked]:bg-emerald-500"
+                />
+              </div>
+            )}
           </div>
 
           {/* Generic Template for All Users */}

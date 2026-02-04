@@ -6,7 +6,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { TextToSpeech } from "@/components/TextToSpeech";
+import { DemoModeBanner } from "@/components/DemoModeBanner";
 import { 
   FileText, 
   DollarSign, 
@@ -22,11 +24,14 @@ import {
   Lightbulb,
   Users,
   Target,
-  CheckCircle2
+  CheckCircle2,
+  FlaskConical,
+  RefreshCw
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useDemo } from "@/contexts/DemoContext";
+import { toast } from "sonner";
 
 // Waiver summary data
 const WAIVER_SUMMARY = [
@@ -296,6 +301,16 @@ function DemoModeContent({ domain }: { domain: typeof LIFECOURSE_DOMAINS[0] }) {
 
 export default function DDServicesPage() {
   const [activeTab, setActiveTab] = useState("waivers");
+  const { isDemoMode, enableDemoMode, disableDemoMode, refreshDemoData } = useDemo();
+
+  const handleDemoToggle = (enabled: boolean) => {
+    if (enabled) {
+      enableDemoMode();
+      toast.success("Demo mode activated with sample individual data");
+    } else {
+      disableDemoMode();
+    }
+  };
 
   return (
     <Layout>
@@ -305,6 +320,9 @@ export default function DDServicesPage() {
       />
 
       <div className="container mx-auto px-4 py-8 max-w-6xl">
+        {/* Demo Mode Banner */}
+        {isDemoMode && <DemoModeBanner />}
+
         {/* Hero Header */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -312,14 +330,29 @@ export default function DDServicesPage() {
           className="mb-8"
         >
           <div className="bg-gradient-to-br from-primary/10 via-accent/5 to-emerald-500/10 rounded-2xl p-6 md:p-8 border border-primary/20">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 rounded-xl bg-primary/20">
-                <BookOpen className="h-8 w-8 text-primary" />
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+              <div className="flex items-center gap-3">
+                <div className="p-3 rounded-xl bg-primary/20">
+                  <BookOpen className="h-8 w-8 text-primary" />
+                </div>
+                <div>
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">DD Services Guide</h1>
+                  <p className="text-xs sm:text-sm text-muted-foreground">Waivers, Billables & LifeCourse</p>
+                </div>
               </div>
-              <div>
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">DD Services Guide</h1>
-                <p className="text-xs sm:text-sm text-muted-foreground">Waivers, Billables & LifeCourse</p>
-              </div>
+              
+              {/* Demo Mode Toggle */}
+              {!isDemoMode && (
+                <div className="flex items-center gap-2 p-2 rounded-lg border bg-muted/30">
+                  <FlaskConical className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-xs text-muted-foreground hidden sm:inline">Demo</span>
+                  <Switch 
+                    checked={isDemoMode} 
+                    onCheckedChange={handleDemoToggle}
+                    className="data-[state=checked]:bg-emerald-500"
+                  />
+                </div>
+              )}
             </div>
             <p className="text-muted-foreground max-w-2xl">
               Everything you need to understand Ohio's developmental disabilities service system, 
