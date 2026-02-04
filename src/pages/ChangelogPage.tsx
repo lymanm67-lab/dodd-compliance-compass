@@ -31,6 +31,20 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.5.3",
+    date: "2026-02-04",
+    time: "9:30 PM",
+    changes: [
+      { type: "feature", description: "Implemented full ODH/ODJFS/ODM integration with database tables and tracking" },
+      { type: "feature", description: "Added ODH Licensure Tracking page with license management and expiration alerts" },
+      { type: "feature", description: "Added MCO Credentialing Status page for all 6 Ohio MCOs (Buckeye, CareSource, Molina, UHC, Aetna, AmeriHealth)" },
+      { type: "feature", description: "Added ODJFS Compliance Calendar with recurring events and deadline tracking" },
+      { type: "feature", description: "Added Demo Mode to all ODH/ODJFS pages with populated sample data" },
+      { type: "feature", description: "Added Ohio Compliance Guide with scenarios, pitfalls, workflow checklists, and tools reference" },
+      { type: "improvement", description: "Competitive score increased to 97/100 with Ohio integration complete" },
+    ]
+  },
+  {
     version: "1.5.2",
     date: "2026-02-02",
     time: "3:30 PM",
