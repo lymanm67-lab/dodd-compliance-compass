@@ -649,10 +649,10 @@ export function AdvancedFinancialReports() {
       )}
 
       {/* Disclaimer */}
-      <div className="bg-muted/50 border border-border rounded-lg p-4">
+      <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-4">
         <div className="flex gap-3">
-          <AlertTriangle className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
-          <div className="text-xs text-muted-foreground">
+          <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <div className="text-xs text-amber-800 dark:text-amber-200">
             <p className="font-medium mb-1">Educational Content Disclaimer</p>
             <p>
               The benchmarks, scenarios, and guidance provided are for <strong>educational purposes only</strong> and 
