@@ -40,12 +40,23 @@ export function ProviderTypeStep({ selectedType, onSelect }: ProviderTypeStepPro
 
       <div className="space-y-6">
         {Object.entries(PROVIDER_CATEGORIES).map(([categoryId, category]) => (
-          <div key={categoryId} className="space-y-2">
-            <div className="flex items-center gap-2 mb-2">
-              <h4 className="text-sm font-medium text-muted-foreground">{category.label}</h4>
-              <span className="text-xs text-muted-foreground/70">— {category.description}</span>
+          <div key={categoryId} className="space-y-3">
+            <div className="flex items-center gap-2 mb-2 pb-2 border-b border-primary/10">
+              <div className={cn(
+                "w-2 h-2 rounded-full",
+                categoryId === 'residential' ? 'bg-blue-500' : 
+                categoryId === 'support' ? 'bg-emerald-500' : 'bg-amber-500'
+              )} />
+              <h4 className={cn(
+                "text-sm font-semibold",
+                categoryId === 'residential' ? 'text-blue-600' : 
+                categoryId === 'support' ? 'text-emerald-600' : 'text-amber-600'
+              )}>
+                {category.label}
+              </h4>
+              <span className="text-xs text-muted-foreground">— {category.description}</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {category.providers.map((providerId) => {
                 const config = PROVIDER_TYPE_CONFIG[providerId];
                 const Icon = config.icon;
@@ -56,33 +67,44 @@ export function ProviderTypeStep({ selectedType, onSelect }: ProviderTypeStepPro
                     key={providerId}
                     onClick={() => onSelect(providerId)}
                     className={cn(
-                      "flex items-center gap-3 p-3 rounded-lg border-2 transition-all text-left",
-                      "hover:shadow-md hover:scale-[1.02]",
+                      "flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left group",
+                      "hover:shadow-lg hover:scale-[1.02]",
                       isSelected
-                        ? `${config.borderColor} ${config.bgColor}`
-                        : "border-border hover:border-muted-foreground/30"
+                        ? `${config.borderColor} ${config.bgColor} shadow-md`
+                        : `${config.borderColor.replace('border-', 'border-').replace('-500', '-300').replace('-400', '-200')} hover:${config.borderColor} bg-card`
                     )}
                   >
                     <div className={cn(
-                      "w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0",
-                      isSelected ? config.bgColor : "bg-muted"
+                      "w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-all",
+                      isSelected 
+                        ? `${config.bgColor} shadow-inner` 
+                        : `${config.bgColor.replace('/20', '/10').replace('/30', '/15')} group-hover:${config.bgColor}`
                     )}>
-                      <Icon className={cn("w-5 h-5", isSelected ? config.color : "text-muted-foreground")} />
+                      <Icon className={cn(
+                        "w-6 h-6 transition-transform group-hover:scale-110",
+                        config.color
+                      )} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className={cn(
-                        "font-medium text-sm truncate",
-                        isSelected ? "text-foreground" : "text-foreground/80"
+                        "font-semibold text-sm truncate",
+                        isSelected ? config.color : "text-foreground"
                       )}>
                         {config.shortLabel}
                       </p>
                       <p className="text-xs text-muted-foreground truncate">
-                        {config.label !== config.shortLabel ? config.label : config.ttsDescription.slice(0, 50) + "..."}
+                        {config.label !== config.shortLabel ? config.label : config.ttsDescription.slice(0, 40) + "..."}
                       </p>
                     </div>
                     {isSelected && (
-                      <Badge variant="secondary" className={cn("flex-shrink-0", config.bgColor, config.color)}>
-                        Selected
+                      <Badge className={cn(
+                        "flex-shrink-0 font-medium",
+                        config.bgColor, 
+                        config.color,
+                        "border",
+                        config.borderColor
+                      )}>
+                        ✓
                       </Badge>
                     )}
                   </button>
