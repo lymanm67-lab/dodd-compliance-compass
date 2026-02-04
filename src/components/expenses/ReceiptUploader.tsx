@@ -54,6 +54,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
   
   // Webcam state
   const [isWebcamActive, setIsWebcamActive] = useState(false);
+  const [isWebcamLoading, setIsWebcamLoading] = useState(false);
   const [webcamError, setWebcamError] = useState<string | null>(null);
   
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -74,6 +75,8 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
   const startWebcam = async () => {
     try {
       setWebcamError(null);
+      setIsWebcamLoading(true);
+      
       const stream = await navigator.mediaDevices.getUserMedia({ 
         video: { 
           facingMode: "environment",
@@ -83,17 +86,55 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
       });
       
       streamRef.current = stream;
+      
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
+        
+        // Wait for video to be ready with dimensions
+        await new Promise<void>((resolve, reject) => {
+          const video = videoRef.current!;
+          
+          const onLoadedMetadata = () => {
+            video.removeEventListener('loadedmetadata', onLoadedMetadata);
+            video.removeEventListener('error', onError);
+            resolve();
+          };
+          
+          const onError = () => {
+            video.removeEventListener('loadedmetadata', onLoadedMetadata);
+            video.removeEventListener('error', onError);
+            reject(new Error('Video failed to load'));
+          };
+          
+          video.addEventListener('loadedmetadata', onLoadedMetadata);
+          video.addEventListener('error', onError);
+          
+          // If already loaded, resolve immediately
+          if (video.readyState >= 1) {
+            video.removeEventListener('loadedmetadata', onLoadedMetadata);
+            video.removeEventListener('error', onError);
+            resolve();
+          }
+        });
+        
         await videoRef.current.play();
       }
+      
       setIsWebcamActive(true);
+      setIsWebcamLoading(false);
       
       speakText("Webcam ready. Hold your receipt in front of the camera with good lighting, then click capture.");
     } catch (error) {
       console.error("Webcam error:", error);
       setWebcamError("Could not access webcam. Please check permissions or use file upload instead.");
       toast.error("Could not access webcam");
+      setIsWebcamLoading(false);
+      
+      // Clean up any partial stream
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach(track => track.stop());
+        streamRef.current = null;
+      }
     }
   };
 
@@ -106,6 +147,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
       videoRef.current.srcObject = null;
     }
     setIsWebcamActive(false);
+    setIsWebcamLoading(false);
   };
 
   const captureFromWebcam = () => {
@@ -348,6 +390,27 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           </motion.div>
         )}
 
+        {/* Webcam Loading State */}
+        {isWebcamLoading && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="flex flex-col items-center justify-center py-12 space-y-4"
+          >
+            <div className="relative">
+              <Loader2 className="h-12 w-12 animate-spin text-primary" />
+              <Video className="h-5 w-5 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary" />
+            </div>
+            <div className="text-center space-y-1">
+              <p className="font-medium">Starting webcam...</p>
+              <p className="text-sm text-muted-foreground">Please allow camera access if prompted</p>
+            </div>
+            <Button variant="outline" size="sm" onClick={stopWebcam}>
+              Cancel
+            </Button>
+          </motion.div>
+        )}
+
         {/* Webcam Error */}
         {webcamError && (
           <div className="flex items-start gap-2 p-3 bg-destructive/10 border border-destructive/30 rounded-md">
@@ -356,7 +419,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           </div>
         )}
 
-        {!selectedFile && !isWebcamActive ? (
+        {!selectedFile && !isWebcamActive && !isWebcamLoading ? (
           <div className="space-y-4">
             {/* Desktop: Webcam capture option */}
             <div className="flex flex-col gap-3">
