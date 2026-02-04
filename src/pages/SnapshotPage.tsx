@@ -59,6 +59,7 @@ import { SnapshotComparison } from "@/components/SnapshotComparison";
 import { SnapshotTTSInstructions } from "@/components/SnapshotTTSInstructions";
 import { DemoSnapshotTTSInstructions } from "@/components/DemoSnapshotTTSInstructions";
 import { ScaleFrameworkTTS } from "@/components/ScaleFrameworkTTS";
+import { SnapshotDemoWalkthrough } from "@/components/SnapshotDemoWalkthrough";
 import { QualifyingTTSInstructions } from "@/components/QualifyingTTSInstructions";
 import { Link, useNavigate } from "react-router-dom";
 import { PageTourHeader } from "@/components/PageTourHeader";
@@ -202,6 +203,7 @@ export default function SnapshotPage() {
   const [currentDomainIndex, setCurrentDomainIndex] = useState(savedProgress.currentDomainIndex);
   const [showResults, setShowResults] = useState(false);
   const [showDemoResults, setShowDemoResults] = useState(false);
+  const [showDemoWalkthrough, setShowDemoWalkthrough] = useState(false);
   const [showQualifyingQuestions, setShowQualifyingQuestions] = useState(false);
   const [qualifyingAnswers, setQualifyingAnswers] = useState<QualifyingAnswers>({
     workedWithConsultant: null,
@@ -282,11 +284,13 @@ export default function SnapshotPage() {
     }
   }, []);
 
-  // Auto-show demo results when demo mode is enabled
+  // Auto-show demo walkthrough when demo mode is enabled (not results directly)
   useEffect(() => {
     if (isDemoMode && settings.showSnapshot && !demoDataCleared) {
-      setShowDemoResults(true);
+      setShowDemoWalkthrough(true);
+      setShowDemoResults(false);
     } else if (!isDemoMode) {
+      setShowDemoWalkthrough(false);
       setShowDemoResults(false);
     }
   }, [isDemoMode, settings.showSnapshot, demoDataCleared]);
@@ -786,6 +790,31 @@ export default function SnapshotPage() {
     );
   }
 
+  // Demo Walkthrough View - Interactive guided demo with TTS
+  if (showDemoWalkthrough && isDemoMode && settings.showSnapshot) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <main className="flex-grow py-8 px-4">
+          <div className="container mx-auto max-w-4xl">
+            <SnapshotDemoWalkthrough
+              onComplete={(showResults) => {
+                setShowDemoWalkthrough(false);
+                if (showResults) {
+                  setShowDemoResults(true);
+                }
+              }}
+              onEndDemo={() => {
+                disableDemoMode();
+                setShowDemoWalkthrough(false);
+                setShowDemoResults(false);
+              }}
+            />
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   // Demo Results View - Show sample results when in demo mode
   if (showDemoResults && isDemoMode && settings.showSnapshot) {
     const demoResults = demoSnapshotResults as Record<string, TrafficLight>;
@@ -908,9 +937,12 @@ export default function SnapshotPage() {
                 <ArrowRight className="h-4 w-4" />
                 Take Real Snapshot
               </Button>
-              <Button variant="outline" onClick={() => setShowDemoResults(false)}>
+              <Button variant="outline" onClick={() => {
+                setShowDemoResults(false);
+                setShowDemoWalkthrough(true);
+              }}>
                 <RotateCcw className="h-4 w-4 mr-2" />
-                Retake Demo
+                Review Demo Walkthrough
               </Button>
               <Button 
                 variant="outline" 
