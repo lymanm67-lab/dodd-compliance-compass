@@ -33,7 +33,7 @@ const payrollProviders: PayrollProvider[] = [
     id: "gusto",
     name: "Gusto",
     logo: "💚",
-    status: "coming-soon",
+    status: "beta",
     description: "Modern payroll with benefits administration",
     features: ["Auto-sync", "Benefits data", "Compliance reports"]
   },
