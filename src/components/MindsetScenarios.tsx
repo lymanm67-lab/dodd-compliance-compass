@@ -187,26 +187,49 @@ export function MindsetScenarios() {
       </div>
 
       {/* Category Filter */}
-      <div className="flex flex-wrap justify-center gap-2">
-        <Button
-          variant={selectedCategory === "all" ? "default" : "outline"}
-          size="sm"
-          onClick={() => setSelectedCategory("all")}
-        >
-          All Scenarios
-        </Button>
-        {Object.entries(categoryLabels).map(([key, label]) => (
+      <div className="bg-muted/30 rounded-xl p-3 sm:p-4">
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
           <Button
-            key={key}
-            variant={selectedCategory === key ? "default" : "outline"}
+            variant={selectedCategory === "all" ? "default" : "ghost"}
             size="sm"
-            onClick={() => setSelectedCategory(key)}
-            className="gap-2"
+            onClick={() => setSelectedCategory("all")}
+            className={cn(
+              "h-8 px-3 text-xs sm:text-sm font-medium transition-all",
+              selectedCategory === "all" 
+                ? "shadow-sm" 
+                : "hover:bg-background/80"
+            )}
           >
-            <span className={cn("w-2 h-2 rounded-full", categoryColors[key as keyof typeof categoryColors])} />
-            {label}
+            All
           </Button>
-        ))}
+          <div className="hidden sm:block w-px h-6 bg-border self-center mx-1" />
+          {Object.entries(categoryLabels).map(([key, label]) => (
+            <Button
+              key={key}
+              variant={selectedCategory === key ? "default" : "ghost"}
+              size="sm"
+              onClick={() => setSelectedCategory(key)}
+              className={cn(
+                "h-8 px-2.5 sm:px-3 text-xs sm:text-sm gap-1.5 transition-all",
+                selectedCategory === key 
+                  ? "shadow-sm" 
+                  : "hover:bg-background/80"
+              )}
+            >
+              <span className={cn(
+                "w-2 h-2 rounded-full flex-shrink-0",
+                categoryColors[key as keyof typeof categoryColors]
+              )} />
+              <span className="hidden xs:inline sm:inline">{label}</span>
+              <span className="xs:hidden sm:hidden">
+                {key === "survey" ? "Surveys" : 
+                 key === "staffing" ? "Staff" : 
+                 key === "compliance" ? "Compliance" : 
+                 key === "financial" ? "Financial" : "Training"}
+              </span>
+            </Button>
+          ))}
+        </div>
       </div>
 
       {/* Scenarios Grid */}
