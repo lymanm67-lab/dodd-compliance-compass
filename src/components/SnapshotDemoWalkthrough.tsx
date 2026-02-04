@@ -224,23 +224,54 @@ export function SnapshotDemoWalkthrough({ onComplete, onEndDemo }: SnapshotDemoW
                 Step {currentStep + 1}/{totalSteps}
               </span>
             </div>
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={handleEndDemo}
-                    className="border-amber-500/50 hover:bg-amber-500/10 h-6 w-6 sm:h-7 sm:w-7 flex-shrink-0"
-                  >
-                    <X className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>End Demo</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
+            <div className="flex items-center gap-1.5">
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => {
+                        const script = isComplete 
+                          ? completionScript 
+                          : currentDomain ? domainTTSScripts[currentDomain.id] : "";
+                        if (script) speak(script);
+                      }}
+                      disabled={isLoading || isPlaying}
+                      className="border-amber-500/50 hover:bg-amber-500/10 h-6 w-6 sm:h-7 sm:w-7 flex-shrink-0"
+                    >
+                      {isLoading ? (
+                        <Loader2 className="h-3 w-3 sm:h-3.5 sm:w-3.5 animate-spin" />
+                      ) : isPlaying ? (
+                        <Volume2 className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-amber-600 animate-pulse" />
+                      ) : (
+                        <Volume2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                      )}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>{isPlaying ? "Playing..." : "Listen"}</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={handleEndDemo}
+                      className="border-amber-500/50 hover:bg-amber-500/10 h-6 w-6 sm:h-7 sm:w-7 flex-shrink-0"
+                    >
+                      <X className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>End Demo</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </div>
           </div>
         </CardContent>
       </Card>
