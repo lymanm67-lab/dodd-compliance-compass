@@ -237,19 +237,25 @@ export default function ComplianceCalendarPage() {
               : 'bg-gold/10 border-gold/30'
             : 'bg-muted/30 border-border'
         }`}>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             {isDemoMode ? (
               <>
-                <FlaskConical className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
-                <span className="text-sm font-medium text-gold">
-                  {showDemoGlow ? 'Loading demo data...' : `Demo Mode - ${allDemoEvents.length} sample events`}
+                <FlaskConical className={`h-4 w-4 sm:h-5 sm:w-5 text-gold flex-shrink-0 ${showDemoGlow ? 'animate-spin' : ''}`} />
+                <span className="text-xs sm:text-sm font-medium text-gold truncate">
+                  {showDemoGlow ? 'Loading...' : (
+                    <>
+                      <span className="sm:hidden">Demo - {allDemoEvents.length} events</span>
+                      <span className="hidden sm:inline">Demo Mode - {allDemoEvents.length} sample events</span>
+                    </>
+                  )}
                 </span>
               </>
             ) : (
               <>
-                <FlaskConical className="h-5 w-5 text-muted-foreground" />
-                <span className="text-sm text-muted-foreground">
-                  Enable demo mode to see sample calendar events
+                <FlaskConical className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground flex-shrink-0" />
+                <span className="text-xs sm:text-sm text-muted-foreground truncate">
+                  <span className="sm:hidden">Enable demo mode</span>
+                  <span className="hidden sm:inline">Enable demo mode to see sample calendar events</span>
                 </span>
               </>
             )}
