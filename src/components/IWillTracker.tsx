@@ -21,7 +21,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { IWillCommitmentTTS } from "@/components/IWillCommitmentTTS";
 import { useIWillCommitments, IWillCommitment } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
@@ -37,19 +37,20 @@ import {
   Trash2,
   TrendingUp,
   Award,
-  Mic,
+  MessageCircle,
   Save,
   Plus,
+  FlaskConical,
 } from "lucide-react";
 import { format, parseISO, differenceInDays, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
 
 const IWILL_STEPS = [
-  { key: "intent", letter: "I", word: "Intent", icon: Target, color: "from-blue-500 to-blue-600", placeholder: "What specific outcome do I want to achieve?" },
-  { key: "why", letter: "W", word: "Why", icon: Heart, color: "from-pink-500 to-rose-600", placeholder: "Why does this matter to me and my team?" },
-  { key: "implement", letter: "I", word: "Implement", icon: CheckCircle2, color: "from-green-500 to-emerald-600", placeholder: "What specific actions will I take?" },
-  { key: "learn", letter: "L", word: "Learn", icon: Brain, color: "from-purple-500 to-violet-600", placeholder: "What resources or support do I need?" },
-  { key: "launch", letter: "L", word: "Launch", icon: Sparkles, color: "from-amber-500 to-orange-600", placeholder: "When will I start? Set a date and first action." },
+  { key: "intent", letter: "I", word: "Intent", icon: Target, color: "from-blue-500 to-blue-600", placeholder: "What specific outcome do I want to achieve?", floPrompt: "Help me write a clear intent statement for improving compliance at my DODD agency." },
+  { key: "why", letter: "W", word: "Why", icon: Heart, color: "from-pink-500 to-rose-600", placeholder: "Why does this matter to me and my team?", floPrompt: "Help me articulate why this commitment matters to my team and individuals we serve." },
+  { key: "implement", letter: "I", word: "Implement", icon: CheckCircle2, color: "from-green-500 to-emerald-600", placeholder: "What specific actions will I take?", floPrompt: "What specific implementation steps should I take to achieve my goal?" },
+  { key: "learn", letter: "L", word: "Learn", icon: Brain, color: "from-purple-500 to-violet-600", placeholder: "What resources or support do I need?", floPrompt: "What learning resources and support would help me achieve this commitment?" },
+  { key: "launch", letter: "L", word: "Launch", icon: Sparkles, color: "from-amber-500 to-orange-600", placeholder: "When will I start? Set a date and first action.", floPrompt: "Help me set a launch date and define my first action step." },
 ] as const;
 
 interface IWillTrackerProps {
@@ -131,15 +132,10 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
     target_date: "",
     reminder_frequency: "weekly",
   });
-  const [activeVoiceField, setActiveVoiceField] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const handleVoiceTranscript = (field: string, text: string) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: prev[field] ? `${prev[field]} ${text}` : text,
-    }));
-    setActiveVoiceField(null);
+  const openFloWithPrompt = (prompt: string) => {
+    window.dispatchEvent(new CustomEvent('open-flo-assistant', { detail: { prompt } }));
   };
 
   const handleSave = async () => {
@@ -249,12 +245,21 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
             <CardTitle className="flex items-center gap-2">
               <Target className="h-5 w-5 text-primary" />
               New I WILL Commitment
+              {isDemoMode && (
+                <Badge variant="outline" className="border-amber-500/50 text-amber-600 bg-amber-500/10 text-xs ml-2">
+                  <FlaskConical className="h-3 w-3 mr-1" />
+                  Demo
+                </Badge>
+              )}
             </CardTitle>
             <CardDescription>
-              Use voice or text to capture your commitment
+              Use the I WILL framework to capture your commitment. Ask FLO for help!
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            {/* TTS Instructions */}
+            <IWillCommitmentTTS />
+            
             {IWILL_STEPS.map((step) => (
               <div key={step.key} className="space-y-2">
                 <div className="flex items-center justify-between">
@@ -268,19 +273,13 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => setActiveVoiceField(activeVoiceField === step.key ? null : step.key)}
-                    className={cn("gap-1", activeVoiceField === step.key && "text-primary")}
+                    onClick={() => openFloWithPrompt(step.floPrompt)}
+                    className="gap-1 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
                   >
-                    <Mic className="h-4 w-4" />
-                    Voice
+                    <MessageCircle className="h-4 w-4" />
+                    Ask FLO
                   </Button>
                 </div>
-                {activeVoiceField === step.key && (
-                  <VoiceRecorder
-                    onTranscript={(text) => handleVoiceTranscript(step.key, text)}
-                    className="mb-2"
-                  />
-                )}
                 <Textarea
                   value={formData[step.key] || ""}
                   onChange={(e) => setFormData((prev) => ({ ...prev, [step.key]: e.target.value }))}
