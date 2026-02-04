@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { 
   FileText, 
@@ -20,7 +20,8 @@ import {
   PlaybookPitfalls,
   PlaybookToolFrequency,
   GroupCoachingSignup,
-  type DemoScenarioData
+  type DemoScenarioData,
+  DEMO_SCENARIOS
 } from "@/components/paperwork-playbook";
 import { useDemo } from "@/contexts/DemoContext";
 
@@ -44,6 +45,22 @@ export default function PaperworkPlaybookPage() {
   const [demoScenario, setDemoScenario] = useState<DemoScenarioData | null>(null);
   const { isDemoMode } = useDemo();
 
+  // Auto-load demo scenario when global demo mode is enabled
+  useEffect(() => {
+    if (isDemoMode && !demoScenario) {
+      // Load the first demo scenario by default
+      const defaultScenario = DEMO_SCENARIOS[0];
+      setDemoScenario(defaultScenario);
+      setSelectedProvider(defaultScenario.providerType);
+      setActivePhase(defaultScenario.phase);
+    } else if (!isDemoMode && demoScenario) {
+      // Clear demo scenario when demo mode is disabled
+      setDemoScenario(null);
+      setSelectedProvider("all");
+      setActivePhase("pre-launch");
+    }
+  }, [isDemoMode, demoScenario]);
+
   // When demo scenario changes, update filters to match
   const handleScenarioChange = (scenario: DemoScenarioData | null) => {
     setDemoScenario(scenario);
@@ -53,9 +70,24 @@ export default function PaperworkPlaybookPage() {
     }
   };
 
+  // Handle demo refresh
+  const handleDemoRefresh = () => {
+    if (demoScenario) {
+      // Reset to the same scenario (triggers re-render of checklist)
+      setDemoScenario({ ...demoScenario });
+    } else if (isDemoMode) {
+      const defaultScenario = DEMO_SCENARIOS[0];
+      setDemoScenario(defaultScenario);
+      setSelectedProvider(defaultScenario.providerType);
+      setActivePhase(defaultScenario.phase);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
       <div className="container px-4 py-8 max-w-7xl mx-auto">
+        {/* Demo Mode Banner - handled globally in AppLayout */}
+
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -78,11 +110,51 @@ export default function PaperworkPlaybookPage() {
           <PaperworkTTSInstructions />
         </motion.div>
 
-        {/* Demo Banner with Scenario Selector */}
-        <PlaybookDemoBanner 
-          onScenarioChange={handleScenarioChange}
-          selectedScenario={demoScenario}
-        />
+        {/* Demo Scenario Selector (only show when NOT in global demo mode - it uses DemoModeBanner instead) */}
+        {!isDemoMode && (
+          <PlaybookDemoBanner 
+            onScenarioChange={handleScenarioChange}
+            selectedScenario={demoScenario}
+          />
+        )}
+        
+        {/* Scenario Switcher when in demo mode */}
+        {isDemoMode && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6"
+          >
+            <Card className="border-gold/30 bg-gold/5">
+              <CardContent className="py-4">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                  <div className="flex items-center gap-2 text-sm font-medium text-gold">
+                    <FileText className="h-4 w-4" />
+                    Demo Scenario:
+                  </div>
+                  <Select 
+                    value={demoScenario?.id || ""} 
+                    onValueChange={(id) => {
+                      const scenario = DEMO_SCENARIOS.find(s => s.id === id);
+                      if (scenario) handleScenarioChange(scenario);
+                    }}
+                  >
+                    <SelectTrigger className="w-full sm:w-[300px] border-gold/30">
+                      <SelectValue placeholder="Select a scenario..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {DEMO_SCENARIOS.map((scenario) => (
+                        <SelectItem key={scenario.id} value={scenario.id}>
+                          {scenario.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        )}
 
         {/* Provider Filter */}
         <motion.div
