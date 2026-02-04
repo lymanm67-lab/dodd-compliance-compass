@@ -53,7 +53,7 @@ export interface NavCategory {
 export const navCategories: NavCategory[] = [
   // 1. Home Base
   {
-    label: "Dashboard",
+    label: "Command Center",
     href: "/command-center",
     icon: Compass,
     iconColor: "text-sky-400",
