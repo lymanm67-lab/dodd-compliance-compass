@@ -120,6 +120,7 @@ import NotificationsPage from "./pages/NotificationsPage";
 import FAQPage from "./pages/FAQPage";
 import CardSwapPage from "./pages/CardSwapPage";
 import NetLinkLandingPage from "./pages/NetLinkLandingPage";
+import PaperworkPlaybookPage from "./pages/PaperworkPlaybookPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -251,6 +252,7 @@ function AnimatedRoutes() {
             <Route path="/start-agency" element={<AgencyStartupPage />} />
             <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
             <Route path="/hr-hub" element={<HRHubPage />} />
+            <Route path="/paperwork-playbook" element={<PaperworkPlaybookPage />} />
             <Route path="/succession-planning" element={<SuccessionPlanningPage />} />
             <Route path="/billable-services" element={<BillableServicesPage />} />
             <Route path="/mui-reporting" element={<MUIReportingPage />} />
