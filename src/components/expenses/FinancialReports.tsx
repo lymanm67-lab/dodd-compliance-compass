@@ -456,7 +456,7 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
           </TabsContent>
 
           <TabsContent value="advanced">
-            <AdvancedFinancialReports />
+            <AdvancedFinancialReports period={period} />
           </TabsContent>
         </Tabs>
       </CardContent>

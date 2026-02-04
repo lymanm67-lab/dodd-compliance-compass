@@ -22,9 +22,12 @@ import {
   Target,
   Lightbulb,
   XCircle,
-  BookOpen
+  BookOpen,
+  BarChart3,
+  GraduationCap
 } from "lucide-react";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
+import { ReportGenerators } from "./ReportGenerators";
 
 interface ReportEducation {
   id: string;
@@ -399,9 +402,10 @@ const FREQUENCY_CONFIG = {
   annually: { color: "bg-muted text-muted-foreground", label: "Annually" }
 };
 
-export function AdvancedFinancialReports() {
+export function AdvancedFinancialReports({ period = "month" }: { period?: string }) {
   const [activeReport, setActiveReport] = useState<string>("ar-aging");
   const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [mainTab, setMainTab] = useState<string>("generate");
 
   const handleSpeak = (report: ReportEducation) => {
     if (speakingId === report.id) {
@@ -422,8 +426,26 @@ export function AdvancedFinancialReports() {
 
   return (
     <div className="space-y-6">
-      {/* Report Review Schedule */}
-      <Card>
+      {/* Main Tabs: Generate vs Learn */}
+      <Tabs value={mainTab} onValueChange={setMainTab} className="space-y-4">
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="generate" className="gap-2">
+            <BarChart3 className="h-4 w-4" />
+            Generate Reports
+          </TabsTrigger>
+          <TabsTrigger value="learn" className="gap-2">
+            <GraduationCap className="h-4 w-4" />
+            Learn About Reports
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="generate">
+          <ReportGenerators period={period} />
+        </TabsContent>
+
+        <TabsContent value="learn" className="space-y-6">
+          {/* Report Review Schedule */}
+          <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             <Calendar className="h-4 w-4 text-primary" />
@@ -663,6 +685,8 @@ export function AdvancedFinancialReports() {
           </div>
         </div>
       </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
