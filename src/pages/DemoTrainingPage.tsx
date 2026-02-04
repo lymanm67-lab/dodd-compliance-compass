@@ -485,12 +485,12 @@ export default function DemoTrainingPage() {
           {/* Calendar Demo Tab */}
           <TabsContent value="calendar" className="space-y-4">
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-primary" />
-                  Sample Compliance Calendar
+              <CardHeader className="text-center sm:text-left">
+                <CardTitle className="flex items-center justify-center sm:justify-start gap-2 text-base sm:text-lg md:text-xl">
+                  <Calendar className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
+                  Compliance Calendar
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-xs sm:text-sm">
                   Track reviews, deadlines, certifications, and drills in one place
                 </CardDescription>
               </CardHeader>
