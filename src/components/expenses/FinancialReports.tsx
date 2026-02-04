@@ -19,13 +19,15 @@ import {
   AlertTriangle,
   CheckCircle2,
   Lock,
-  Calculator
+  Calculator,
+  GraduationCap
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { TaxEstimationPanel } from "./TaxEstimationPanel";
+import { AdvancedFinancialReports } from "./AdvancedFinancialReports";
 
 interface ReportData {
   revenue: number;
@@ -264,7 +266,7 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="summary" className="space-y-4">
-          <TabsList>
+          <TabsList className="flex-wrap h-auto gap-1">
             <TabsTrigger value="summary">Summary</TabsTrigger>
             <TabsTrigger value="pl">P&L</TabsTrigger>
             <TabsTrigger value="cashflow">Cash Flow</TabsTrigger>
@@ -272,6 +274,10 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
             <TabsTrigger value="taxes" className="gap-1">
               <Calculator className="h-3 w-3" />
               Taxes
+            </TabsTrigger>
+            <TabsTrigger value="advanced" className="gap-1">
+              <GraduationCap className="h-3 w-3" />
+              Advanced Reports
             </TabsTrigger>
           </TabsList>
 
@@ -447,6 +453,10 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
               expensesByCategory={reportData?.expensesByCategory || {}}
               period={period}
             />
+          </TabsContent>
+
+          <TabsContent value="advanced">
+            <AdvancedFinancialReports />
           </TabsContent>
         </Tabs>
       </CardContent>
