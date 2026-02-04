@@ -1,10 +1,9 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
-import { InteractiveHighlight } from "@/components/InteractiveHighlight";
+import { ArrowLeft, FlaskConical } from "lucide-react";
 import { ConsultationForm } from "@/components/ConsultationForm";
-import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { useDemo } from "@/contexts/DemoContext";
+import { cn } from "@/lib/utils";
 
 interface PageTourHeaderProps {
   /** The route path to get tour config for (e.g., "/calendar") */
@@ -15,19 +14,26 @@ interface PageTourHeaderProps {
   showConsultation?: boolean;
   /** Whether to hide the back button (useful for top-level pages like Command Center) */
   hideBackButton?: boolean;
+  /** Whether to show demo toggle button */
+  showDemoToggle?: boolean;
 }
 
 /**
  * A reusable header component that provides:
  * - A back button for navigation (can be hidden with hideBackButton)
- * - The "Show Me How" interactive tour button (if tour config exists for the route)
- * - Optional "Request Consultation" button (aligned with Show Me How)
+ * - Demo Mode toggle button (FlaskConical icon)
+ * - Optional "Request Consultation" button
  */
-export function PageTourHeader({ routePath, className = "", showConsultation = false, hideBackButton = false }: PageTourHeaderProps) {
+export function PageTourHeader({ 
+  routePath, 
+  className = "", 
+  showConsultation = false, 
+  hideBackButton = false,
+  showDemoToggle = true 
+}: PageTourHeaderProps) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { isDemoMode } = useDemo();
-  const tourConfig = getTourConfigForRoute(routePath);
+  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
 
   // In demo mode at root dashboard, use navigate to home instead of back
   const handleBack = () => {
@@ -42,9 +48,17 @@ export function PageTourHeader({ routePath, className = "", showConsultation = f
     }
   };
 
-  // If no back button and no tour config/consultation, don't render anything
-  const hasTourContent = tourConfig || showConsultation;
-  if (hideBackButton && !hasTourContent) {
+  const handleDemoToggle = () => {
+    if (isDemoMode) {
+      disableDemoMode();
+    } else {
+      enableDemoMode();
+    }
+  };
+
+  // If no back button and no content, don't render anything
+  const hasContent = showDemoToggle || showConsultation;
+  if (hideBackButton && !hasContent) {
     return null;
   }
 
@@ -64,13 +78,22 @@ export function PageTourHeader({ routePath, className = "", showConsultation = f
         <div /> 
       )}
       
-      {/* Right side: Tour button and optional Consultation button aligned */}
+      {/* Right side: Demo toggle and optional Consultation button */}
       <div className="flex items-center gap-1.5 sm:gap-2">
-        {tourConfig && (
-          <InteractiveHighlight 
-            targets={tourConfig.targets}
-            featureName={tourConfig.featureName}
-          />
+        {showDemoToggle && (
+          <Button
+            variant={isDemoMode ? "default" : "outline"}
+            size="sm"
+            onClick={handleDemoToggle}
+            className={cn(
+              "gap-1 sm:gap-1.5 text-xs sm:text-sm px-2 sm:px-3 h-8 sm:h-9",
+              isDemoMode && "bg-emerald-600 hover:bg-emerald-700"
+            )}
+          >
+            <FlaskConical className="h-3 w-3 sm:h-4 sm:w-4" />
+            <span className="sm:hidden">Demo</span>
+            <span className="hidden sm:inline">{isDemoMode ? "Exit Demo" : "Load Demo"}</span>
+          </Button>
         )}
         {showConsultation && <ConsultationForm />}
       </div>
