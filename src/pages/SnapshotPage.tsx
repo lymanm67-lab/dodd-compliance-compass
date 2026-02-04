@@ -1329,7 +1329,7 @@ export default function SnapshotPage() {
             <div className="flex items-center gap-2">
               {isDemoMode ? (
                 <>
-                  <Sparkles className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
+                  <FlaskConical className={`h-5 w-5 text-gold ${showDemoGlow ? 'animate-spin' : ''}`} />
                   <span className="text-sm font-medium text-gold">
                     {showDemoGlow ? 'Loading demo mode...' : 'Demo Mode Active - View sample results'}
                   </span>
