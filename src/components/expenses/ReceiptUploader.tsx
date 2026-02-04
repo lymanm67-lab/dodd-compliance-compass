@@ -25,6 +25,7 @@ import {
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
+import { useAuth } from "@/hooks/useAuth";
 
 interface ExtractedData {
   vendor_name: string;
@@ -45,9 +46,11 @@ interface ReceiptUploaderProps {
 }
 
 export function ReceiptUploader({ providerType = "general", onReceiptProcessed }: ReceiptUploaderProps) {
+  const { user } = useAuth();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [extractedData, setExtractedData] = useState<ExtractedData | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -303,6 +306,64 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     stopWebcam();
     if (fileInputRef.current) fileInputRef.current.value = "";
     if (cameraInputRef.current) cameraInputRef.current.value = "";
+  };
+
+  const saveReceipt = async () => {
+    if (!selectedFile || !extractedData || !user?.id) {
+      toast.error("Missing data to save receipt");
+      return;
+    }
+
+    setIsSaving(true);
+
+    try {
+      // Upload file to storage
+      const fileExt = selectedFile.name.split('.').pop();
+      const fileName = `${user.id}/${Date.now()}.${fileExt}`;
+      
+      const { error: uploadError } = await supabase.storage
+        .from("receipts")
+        .upload(fileName, selectedFile);
+
+      if (uploadError) throw uploadError;
+
+      // Save receipt data to database
+      const { error: insertError } = await supabase
+        .from("expense_receipts")
+        .insert({
+          user_id: user.id,
+          file_name: selectedFile.name,
+          file_path: fileName,
+          file_size: selectedFile.size,
+          file_type: selectedFile.type,
+          vendor_name: extractedData.vendor_name,
+          amount: extractedData.amount,
+          tax_amount: extractedData.tax_amount,
+          total_amount: extractedData.total_amount,
+          receipt_date: extractedData.receipt_date,
+          payment_method: extractedData.payment_method,
+          confidence_score: extractedData.confidence,
+          raw_extracted_data: JSON.parse(JSON.stringify(extractedData)),
+          provider_type: providerType,
+          status: "processed",
+        });
+
+      if (insertError) throw insertError;
+
+      toast.success("Receipt saved successfully!");
+      speakText("Receipt saved. You can view it in your Expenses tab.");
+      
+      if (onReceiptProcessed) {
+        onReceiptProcessed(extractedData, fileName);
+      }
+      
+      clearSelection();
+    } catch (error) {
+      console.error("Save error:", error);
+      toast.error(error instanceof Error ? error.message : "Failed to save receipt");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const toggleSpeech = () => {
@@ -605,12 +666,16 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                   )}
 
                   <div className="flex gap-2">
-                    <Button variant="outline" className="flex-1" onClick={clearSelection}>
+                    <Button variant="outline" className="flex-1" onClick={clearSelection} disabled={isSaving}>
                       Scan Another
                     </Button>
-                    <Button className="flex-1">
-                      <CheckCircle2 className="h-4 w-4 mr-2" />
-                      Save Receipt
+                    <Button className="flex-1" onClick={saveReceipt} disabled={isSaving}>
+                      {isSaving ? (
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      ) : (
+                        <CheckCircle2 className="h-4 w-4 mr-2" />
+                      )}
+                      {isSaving ? "Saving..." : "Save Receipt"}
                     </Button>
                   </div>
                 </motion.div>
