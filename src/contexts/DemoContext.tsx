@@ -458,10 +458,110 @@ export const demoTrainingAchievements = {
       sort_order: 1,
       created_at: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString(),
       modules: [
-        { id: "dm-1", course_id: "demo-course-1", title: "Person-Centered Practices", description: null, content: null, video_url: null, points_value: 25, sort_order: 1, completed: true },
-        { id: "dm-2", course_id: "demo-course-1", title: "Individual Rights & Dignity", description: null, content: null, video_url: null, points_value: 25, sort_order: 2, completed: true },
-        { id: "dm-3", course_id: "demo-course-1", title: "Communication Strategies", description: null, content: null, video_url: null, points_value: 25, sort_order: 3, completed: true },
-        { id: "dm-4", course_id: "demo-course-1", title: "Documentation Essentials", description: null, content: null, video_url: null, points_value: 25, sort_order: 4, completed: true },
+        { 
+          id: "dm-1", 
+          course_id: "demo-course-1", 
+          title: "Person-Centered Practices", 
+          description: "Learn to focus on what matters TO the individual, not just what matters FOR them.", 
+          content: "Person-centered practices are the foundation of quality direct support. This approach recognizes that each individual you support is a unique person with their own preferences, dreams, and life experiences. The key distinction is understanding what matters TO a person versus what matters FOR them. What matters TO someone includes their preferences, routines, and things that bring joy and meaning to their life, like having coffee every morning or watching their favorite TV show. What matters FOR someone includes health, safety, and wellbeing considerations. Effective DSPs balance both. For example, an individual may prefer sugary snacks (what matters TO them), but managing diabetes is important (what matters FOR them). Your role is to support choices while ensuring safety. Always ask yourself: Am I supporting this person to live the life THEY want? Person-centered thinking tools include one-page profiles, communication charts, and relationship maps. These tools help you learn about the person and share that knowledge with others on the team.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 1, 
+          completed: true,
+          case_studies: [
+            {
+              id: "cs-dm-1",
+              module_id: "dm-1",
+              title: "Supporting Michael's Morning Routine",
+              scenario: "Michael is a 35-year-old man who loves his independence. His morning routine includes making his own coffee, but he sometimes forgets to turn off the coffee maker. His guardian suggested purchasing an auto-shutoff coffee maker, but Michael said he doesn't want a new one because he likes his current maker that was a gift from his late grandmother. As his DSP, you want to support both his safety and his personal preferences.",
+              questions: [
+                { id: "q1-cs1", question: "What approach best demonstrates person-centered thinking?", options: ["Override his preference and buy the new coffee maker for safety", "Support him in using his grandmother's coffee maker with a visual reminder checklist", "Tell his guardian to make the decision since safety is most important", "Remove the coffee maker entirely to eliminate the risk"] },
+                { id: "q2-cs1", question: "What matters TO Michael in this scenario?", options: ["Having the safest appliances", "Using his grandmother's coffee maker", "Following his guardian's recommendations", "Drinking coffee quickly"] }
+              ],
+              correct_answers: { "q1-cs1": "Support him in using his grandmother's coffee maker with a visual reminder checklist", "q2-cs1": "Using his grandmother's coffee maker" },
+              points_value: 10,
+              sort_order: 1
+            }
+          ]
+        },
+        { 
+          id: "dm-2", 
+          course_id: "demo-course-1", 
+          title: "Individual Rights & Dignity", 
+          description: "Understanding and protecting the fundamental rights of every person you support.", 
+          content: "Every individual you support has fundamental rights that must be protected and respected at all times. These rights are not privileges that can be taken away; they are inherent to every person's dignity. Key rights include the right to privacy, meaning personal information should only be shared on a need-to-know basis with team members. The right to make choices, even choices that may seem unwise to others. The right to be treated with dignity and respect in all interactions. The right to be free from abuse, neglect, and exploitation. The right to participate in decisions about their own lives. As a DSP, you are a guardian of these rights. You must speak up if you see rights being violated, document concerns appropriately, and always model respectful interactions. Dignity means treating each person as a valued adult, using respectful language, asking permission before providing personal care, and supporting people to maintain their pride and self-esteem. Remember: the people you support are not patients or clients first; they are people first, deserving of the same respect you would want for yourself or your family members.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 2, 
+          completed: true,
+          case_studies: [
+            {
+              id: "cs-dm-2",
+              module_id: "dm-2",
+              title: "Protecting Lisa's Privacy",
+              scenario: "You're at a community outing with Lisa when you run into a former coworker who asks, 'Oh, is this one of your clients? What's wrong with her?' Lisa is standing right there and appears uncomfortable with the conversation.",
+              questions: [
+                { id: "q1-cs2", question: "What is the most appropriate response?", options: ["Explain Lisa's diagnosis so your former coworker understands", "Say 'This is my friend Lisa' and redirect the conversation", "Ignore the question and walk away immediately", "Ask Lisa if she wants you to explain her disability"] },
+                { id: "q2-cs2", question: "Which right is most directly at stake in this situation?", options: ["Right to community participation", "Right to privacy and confidentiality", "Right to make choices", "Right to vote"] }
+              ],
+              correct_answers: { "q1-cs2": "Say 'This is my friend Lisa' and redirect the conversation", "q2-cs2": "Right to privacy and confidentiality" },
+              points_value: 10,
+              sort_order: 1
+            }
+          ]
+        },
+        { 
+          id: "dm-3", 
+          course_id: "demo-course-1", 
+          title: "Communication Strategies", 
+          description: "Effective techniques for communicating with individuals of all abilities.", 
+          content: "Communication is at the heart of quality support. Every person communicates, even if not through traditional speech. Your job as a DSP is to learn each individual's unique communication style and adapt your approach accordingly. Some individuals use augmentative and alternative communication, or AAC, which includes picture boards, communication devices, sign language, or gestures. Others may communicate through behavior; for example, a person becoming agitated might be communicating discomfort, pain, or an unmet need. Active listening is crucial. This means giving your full attention, observing body language, asking clarifying questions, and reflecting back what you understand. Avoid talking over or for the person. Give them time to respond, which may be longer than you expect. When speaking, use clear, simple language appropriate to the individual's comprehension level. Avoid jargon, speak at a moderate pace, and check for understanding. Visual supports like schedules, social stories, and choice boards can enhance communication. Remember that communication is a two-way street. It's not just about being understood; it's about helping the individual you support be understood by others and express themselves fully.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 3, 
+          completed: true,
+          case_studies: [
+            {
+              id: "cs-dm-3",
+              module_id: "dm-3",
+              title: "Understanding David's Communication",
+              scenario: "David uses a communication device but it takes him 30-45 seconds to form a response. During a team meeting, other staff often finish his sentences or move on before he can respond. David has started participating less in meetings and seems frustrated.",
+              questions: [
+                { id: "q1-cs3", question: "What communication strategy should the team implement?", options: ["Speak for David to save time during meetings", "Wait patiently and allow David the time he needs to respond", "Only ask David yes/no questions to speed things up", "Have David submit his thoughts in writing before meetings"] },
+                { id: "q2-cs3", question: "David's reduced participation most likely indicates:", options: ["He doesn't have opinions to share", "He prefers others to speak for him", "He feels his voice isn't being valued", "His device is malfunctioning"] }
+              ],
+              correct_answers: { "q1-cs3": "Wait patiently and allow David the time he needs to respond", "q2-cs3": "He feels his voice isn't being valued" },
+              points_value: 10,
+              sort_order: 1
+            }
+          ]
+        },
+        { 
+          id: "dm-4", 
+          course_id: "demo-course-1", 
+          title: "Documentation Essentials", 
+          description: "Accurate documentation practices that support quality care and compliance.", 
+          content: "Documentation is a professional responsibility that directly impacts the quality of support provided. Good documentation serves multiple purposes: it communicates important information to other team members, creates a legal record of services provided, supports billing and reimbursement, and tracks progress toward individual goals. The golden rule of documentation is: if it wasn't documented, it didn't happen. This means every significant event, behavior, health concern, or service must be recorded accurately and promptly. Key principles include being objective and factual. Write what you observed, not your interpretation. Instead of writing 'John was angry,' write 'John raised his voice and slammed his hand on the table.' Be timely. Document as soon as possible after events while details are fresh. Be complete. Include who, what, when, where, and any follow-up actions taken. Use person-first language. Write 'individual with autism' not 'autistic individual.' Protect confidentiality. Only document what's necessary and keep records secure. Never falsify documentation, which is both unethical and illegal. Accurate documentation protects the individuals you support, protects you professionally, and ensures continuity of care across shifts and team members.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 4, 
+          completed: true,
+          case_studies: [
+            {
+              id: "cs-dm-4",
+              module_id: "dm-4",
+              title: "Documenting an Incident",
+              scenario: "During your shift, Sarah fell while walking in the hallway. She wasn't injured but was upset. You helped her up and she continued her day normally. At the end of your shift, you're documenting the incident. Your supervisor asks you to note that Sarah 'tripped over her own feet due to poor coordination.'",
+              questions: [
+                { id: "q1-cs4", question: "What should you document about why Sarah fell?", options: ["She tripped due to poor coordination as your supervisor suggested", "She fell for unknown reasons; you did not observe what caused the fall", "She was being careless and not paying attention", "Don't mention the fall since she wasn't injured"] },
+                { id: "q2-cs4", question: "Which documentation practice is most important here?", options: ["Following supervisor instructions exactly", "Being objective and documenting only what you observed", "Keeping the note brief to save time", "Emphasizing that no injury occurred"] }
+              ],
+              correct_answers: { "q1-cs4": "She fell for unknown reasons; you did not observe what caused the fall", "q2-cs4": "Being objective and documenting only what you observed" },
+              points_value: 10,
+              sort_order: 1
+            }
+          ]
+        },
       ],
       progress: {
         id: "dp-1",
@@ -486,10 +586,50 @@ export const demoTrainingAchievements = {
       sort_order: 2,
       created_at: new Date(Date.now() - 150 * 24 * 60 * 60 * 1000).toISOString(),
       modules: [
-        { id: "dm-5", course_id: "demo-course-2", title: "Medication Safety Fundamentals", description: null, content: null, video_url: null, points_value: 30, sort_order: 1, completed: true },
-        { id: "dm-6", course_id: "demo-course-2", title: "Administration Techniques", description: null, content: null, video_url: null, points_value: 40, sort_order: 2, completed: true },
-        { id: "dm-7", course_id: "demo-course-2", title: "Documentation & Reporting", description: null, content: null, video_url: null, points_value: 40, sort_order: 3, completed: true },
-        { id: "dm-8", course_id: "demo-course-2", title: "Error Prevention", description: null, content: null, video_url: null, points_value: 40, sort_order: 4, completed: true },
+        { 
+          id: "dm-5", 
+          course_id: "demo-course-2", 
+          title: "Medication Safety Fundamentals", 
+          description: "Core principles of safe medication handling and the Six Rights of medication administration.", 
+          content: "Medication safety is one of the most critical responsibilities of a Direct Support Professional. Errors in medication administration can cause serious harm or even death. This module covers the Six Rights of medication administration, which must be verified EVERY time you administer medication. Right Person: verify the individual's identity before every administration. Right Medication: check the label three times, comparing it to the Medication Administration Record or MAR. Right Dose: ensure the exact amount prescribed. Right Time: follow the prescribed schedule within the allowed timeframe. Right Route: oral, topical, injection, or other routes as prescribed. Right Documentation: record immediately after administration. Beyond the Six Rights, safe medication handling includes proper storage at required temperatures, checking expiration dates, never crushing or opening medications unless specifically allowed, and maintaining the chain of custody. Controlled substances require additional precautions including double-counting and witness signatures. Always report any concerns about medications immediately to your supervisor or the prescribing healthcare provider.", 
+          video_url: null, 
+          points_value: 30, 
+          sort_order: 1, 
+          completed: true 
+        },
+        { 
+          id: "dm-6", 
+          course_id: "demo-course-2", 
+          title: "Administration Techniques", 
+          description: "Proper techniques for oral, topical, and other medication administration routes.", 
+          content: "Different medication routes require different administration techniques. Oral medications are the most common and include tablets, capsules, and liquids. Always ensure the individual is alert and positioned upright to prevent choking. Offer water before and after to ease swallowing. Watch the individual swallow to confirm the medication was taken. For liquid medications, use proper measuring devices, never household spoons. Topical medications include creams, ointments, and patches. Wear gloves to protect yourself and prevent contamination. Apply to clean, dry skin as directed. For patches, rotate application sites and document where each patch is placed. Eye drops require proper technique: have the individual look up, pull down the lower eyelid, and place drops in the pocket without touching the eye. Wait five minutes between different eye medications. Ear drops should be administered with the individual lying on their side, pulling the ear gently to straighten the ear canal. Inhalers require proper coordination between pressing and breathing. Always observe for any adverse reactions during and after administration.", 
+          video_url: null, 
+          points_value: 40, 
+          sort_order: 2, 
+          completed: true 
+        },
+        { 
+          id: "dm-7", 
+          course_id: "demo-course-2", 
+          title: "Documentation & Reporting", 
+          description: "Accurate MAR documentation and proper reporting of medication concerns.", 
+          content: "The Medication Administration Record, or MAR, is a legal document that must be completed accurately and promptly. Document immediately after giving each medication, not before and never at the end of your shift for all medications. Initial the appropriate box, recording the exact time of administration. If a medication is not given, document the reason using standard codes: R for refused, H for held, O for out of medication. Never initial a medication that someone else administered. Report to your supervisor immediately if you notice any of the following: an individual refusing medications repeatedly, signs of adverse reactions like rashes, swelling, or behavior changes, medications that appear damaged or discolored, discrepancies between the MAR and available medications, or any medication errors. For controlled substances, count at each shift change with a witness and document any discrepancies immediately. Remember that good documentation protects the individual, protects you, and ensures continuity of care. If you make a documentation error, draw a single line through it, initial and date the correction, and write the correct information.", 
+          video_url: null, 
+          points_value: 40, 
+          sort_order: 3, 
+          completed: true 
+        },
+        { 
+          id: "dm-8", 
+          course_id: "demo-course-2", 
+          title: "Error Prevention", 
+          description: "Strategies to prevent medication errors and respond appropriately when they occur.", 
+          content: "Medication errors are preventable, and understanding common causes helps you avoid them. The most frequent causes of medication errors include distractions during administration, failure to verify the Six Rights, similar-looking or similar-sounding medications, unclear or illegible prescriptions, and inadequate training. To prevent errors, create a distraction-free environment during medication passes. If interrupted, start your verification process over from the beginning. Never rely on memory; always check the MAR. Use good lighting to read labels clearly. If something doesn't seem right, stop and verify before proceeding. If you do make or discover an error, take immediate action. Ensure the individual's safety first. Notify your supervisor immediately, regardless of the time. Document the error honestly and completely. Follow your agency's incident reporting procedures. Do not attempt to cover up errors, as this can delay necessary medical intervention and is grounds for termination. Learn from errors by participating in quality improvement discussions. Most errors result from system issues, not individual negligence. Your honest reporting helps prevent future errors and improves safety for everyone.", 
+          video_url: null, 
+          points_value: 40, 
+          sort_order: 4, 
+          completed: true 
+        },
       ],
       progress: {
         id: "dp-2",
@@ -514,9 +654,39 @@ export const demoTrainingAchievements = {
       sort_order: 3,
       created_at: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000).toISOString(),
       modules: [
-        { id: "dm-9", course_id: "demo-course-3", title: "Understanding Rights", description: null, content: null, video_url: null, points_value: 25, sort_order: 1, completed: true },
-        { id: "dm-10", course_id: "demo-course-3", title: "Promoting Dignity", description: null, content: null, video_url: null, points_value: 25, sort_order: 2, completed: true },
-        { id: "dm-11", course_id: "demo-course-3", title: "Advocacy & Self-Determination", description: null, content: null, video_url: null, points_value: 25, sort_order: 3, completed: true },
+        { 
+          id: "dm-9", 
+          course_id: "demo-course-3", 
+          title: "Understanding Rights", 
+          description: "The fundamental rights protected under Ohio law and DODD regulations.", 
+          content: "Individuals with developmental disabilities have the same fundamental rights as all citizens, plus specific protections under Ohio law. These rights cannot be taken away as punishment or for convenience. Key rights include the right to be treated with dignity and respect in all interactions. The right to privacy in personal matters, mail, phone calls, and living spaces. The right to make informed choices about daily life, including what to wear, eat, and how to spend free time. The right to manage personal finances or have assistance while maintaining control. The right to communicate freely with family, friends, and advocates. The right to be free from abuse, neglect, and exploitation in any form. The right to vote, marry, and have relationships. The right to access education, employment, and community participation. The right to participate in religious activities of their choosing. The right to file grievances without fear of retaliation. As a DSP, you are both a protector and advocate for these rights. You must recognize when rights are being limited and ensure any restrictions are properly documented with approval from the appropriate authority.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 1, 
+          completed: true 
+        },
+        { 
+          id: "dm-10", 
+          course_id: "demo-course-3", 
+          title: "Promoting Dignity", 
+          description: "Practical strategies for maintaining dignity in daily support activities.", 
+          content: "Dignity is about treating each person as a valued human being worthy of respect. In direct support, dignity must be actively promoted, especially during personal care and challenging situations. Always knock and wait for a response before entering someone's room or personal space. During personal care, explain what you're doing and why. Offer choices whenever possible, such as which shirt to wear or what order to complete tasks. Use age-appropriate language and tone; adults should be spoken to as adults regardless of their disability. Protect modesty by keeping curtains closed, using towels for coverage, and minimizing exposure. Never discuss an individual's personal information in public areas or with people who don't need to know. Avoid talking about someone as if they aren't present; include them in conversations about their own lives. Respect personal belongings and ask before touching or moving items. Support personal grooming so individuals look their best and feel good about themselves. When someone makes a choice you disagree with, respect their autonomy unless there's a genuine safety concern. Your attitude and behavior set the tone for how others treat the people you support.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 2, 
+          completed: true 
+        },
+        { 
+          id: "dm-11", 
+          course_id: "demo-course-3", 
+          title: "Advocacy & Self-Determination", 
+          description: "Supporting individuals to speak up for themselves and make their own decisions.", 
+          content: "Self-determination means having control over your own life and the supports you receive. As a DSP, your role is to support individuals in making their own choices and advocating for themselves. This requires a shift from doing things FOR people to doing things WITH them. Teach and support self-advocacy skills. Help individuals learn to express their preferences, ask questions, and speak up when something isn't right. This might involve practicing conversations, creating communication tools, or accompanying someone to meetings as a support, not a spokesperson. When someone cannot fully advocate for themselves, you become their voice. This means accurately representing their preferences, not your own opinions about what's best. Listen carefully to all forms of communication, including behavior, and ensure the person's perspective is heard. Support informed choice by providing accessible information about options. Don't overwhelm with too many choices, but don't limit options to what's easiest for staff either. Accept that people have the right to make decisions others might consider unwise, as long as they understand the consequences. Risk is a normal part of life. Your job is to support dignity of risk while maintaining reasonable safety, not to eliminate all possibility of negative outcomes.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 3, 
+          completed: true 
+        },
       ],
       progress: {
         id: "dp-3",
@@ -541,10 +711,50 @@ export const demoTrainingAchievements = {
       sort_order: 4,
       created_at: new Date(Date.now() - 100 * 24 * 60 * 60 * 1000).toISOString(),
       modules: [
-        { id: "dm-12", course_id: "demo-course-4", title: "Incident Categories", description: null, content: null, video_url: null, points_value: 20, sort_order: 1, completed: true },
-        { id: "dm-13", course_id: "demo-course-4", title: "Reporting Timelines", description: null, content: null, video_url: null, points_value: 20, sort_order: 2, completed: true },
-        { id: "dm-14", course_id: "demo-course-4", title: "Documentation Requirements", description: null, content: null, video_url: null, points_value: 20, sort_order: 3, completed: false },
-        { id: "dm-15", course_id: "demo-course-4", title: "Follow-up Procedures", description: null, content: null, video_url: null, points_value: 20, sort_order: 4, completed: false },
+        { 
+          id: "dm-12", 
+          course_id: "demo-course-4", 
+          title: "Incident Categories", 
+          description: "Understanding the different categories of incidents and their definitions.", 
+          content: "Ohio DODD categorizes incidents into several types that determine reporting requirements and response procedures. Major Unusual Incidents, or MUIs, are the most serious and include allegations of abuse, neglect, or exploitation; deaths; significant injuries requiring treatment beyond first aid; law enforcement involvement; missing persons; rights violations; and unapproved behavioral interventions. Unusual Incidents, or UIs, are less severe but still require documentation. These include falls without serious injury, minor medication errors, property damage, and behavioral incidents that don't rise to MUI level. Understanding these categories is essential because misclassifying an incident can delay necessary investigations and interventions. When in doubt, report at the higher level. It's better to over-report than to fail to report a serious incident. Every incident, regardless of category, requires immediate response to ensure the individual's safety, followed by proper documentation and notification. You are a mandated reporter, which means you are legally required to report suspected abuse, neglect, or exploitation. Failure to report is a crime and can result in termination and criminal charges.", 
+          video_url: null, 
+          points_value: 20, 
+          sort_order: 1, 
+          completed: true 
+        },
+        { 
+          id: "dm-13", 
+          course_id: "demo-course-4", 
+          title: "Reporting Timelines", 
+          description: "Critical timelines for reporting incidents to supervisors and DODD.", 
+          content: "Incident reporting has strict timelines that must be followed. For Major Unusual Incidents, you must immediately notify your supervisor and call 911 if there's a medical or safety emergency. MUIs must be reported to the County Board within 24 hours. The MUI must be entered into the DODD reporting system within three calendar days. For deaths, law enforcement involvement, or missing persons, notification must happen immediately, meaning within hours, not the next business day. Unusual Incidents must be documented by the end of your shift and reviewed by a supervisor within 24 hours. Your agency may have additional internal timelines that are stricter than state requirements. Know your agency's policies. Time starts from when the incident is discovered, not when it occurred. If you discover evidence of past abuse or neglect, report it immediately even if the incident happened long ago. Never wait to report because you're unsure or want to gather more information. Report what you know, when you know it. Delays in reporting are themselves reportable incidents and can result in citations against your agency. Document the exact times of discovery, notification, and reporting.", 
+          video_url: null, 
+          points_value: 20, 
+          sort_order: 2, 
+          completed: true 
+        },
+        { 
+          id: "dm-14", 
+          course_id: "demo-course-4", 
+          title: "Documentation Requirements", 
+          description: "Accurate and complete incident documentation for compliance and quality improvement.", 
+          content: "Proper incident documentation is critical for investigations, quality improvement, and legal protection. Your incident report should include the basic facts: who was involved, what happened, when and where it occurred, and who was notified. Be objective and factual. Describe what you observed without interpretation or assumptions. Write 'individual had a red mark on left forearm' not 'individual was bruised from being grabbed.' Include direct quotes when possible, using quotation marks. Document the timeline precisely, including when you discovered the incident, when you reported it, and to whom. Describe any immediate actions taken to ensure safety. List all witnesses and their contact information. Note any injuries and whether medical attention was provided or refused. If photos were taken, document this. Preserve any physical evidence and document how it was secured. Write legibly or type your report. Never alter documentation after the fact. If you need to add information, write a supplemental report with the current date. Your documentation may be used in investigations, court proceedings, or regulatory reviews. Accuracy and completeness protect everyone involved.", 
+          video_url: null, 
+          points_value: 20, 
+          sort_order: 3, 
+          completed: false 
+        },
+        { 
+          id: "dm-15", 
+          course_id: "demo-course-4", 
+          title: "Follow-up Procedures", 
+          description: "Understanding the investigation process and your role in follow-up activities.", 
+          content: "After an incident is reported, several follow-up activities occur, and you may be involved in various ways. The County Board conducts MUI investigations, which must be completed within 30 days for most incidents. You may be interviewed as part of this investigation. Answer questions honestly and completely. You have the right to have a support person present during interviews. Do not discuss the investigation with coworkers or others outside the investigation process. Cooperate fully but know your rights. Your agency will conduct internal reviews to identify contributing factors and prevent recurrence. Participate constructively in these reviews. The goal is improvement, not blame. Prevention plans may be developed and added to individual service plans. Implement these plans consistently and document your implementation. The individual who experienced the incident may need additional support, such as counseling or medical follow-up. Monitor for signs of trauma or changes in behavior. Family members and guardians have the right to be notified and involved in follow-up. Maintain appropriate confidentiality while ensuring proper parties are informed. Learn from every incident. Even when you weren't directly involved, reviewing incidents helps you provide safer, better support.", 
+          video_url: null, 
+          points_value: 20, 
+          sort_order: 4, 
+          completed: false 
+        },
       ],
       progress: {
         id: "dp-4",
@@ -569,10 +779,50 @@ export const demoTrainingAchievements = {
       sort_order: 5,
       created_at: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString(),
       modules: [
-        { id: "dm-16", course_id: "demo-course-5", title: "Emergency Response Basics", description: null, content: null, video_url: null, points_value: 25, sort_order: 1, completed: true },
-        { id: "dm-17", course_id: "demo-course-5", title: "CPR Techniques", description: null, content: null, video_url: null, points_value: 25, sort_order: 2, completed: false },
-        { id: "dm-18", course_id: "demo-course-5", title: "Wound Care & First Aid", description: null, content: null, video_url: null, points_value: 25, sort_order: 3, completed: false },
-        { id: "dm-19", course_id: "demo-course-5", title: "Emergency Scenarios", description: null, content: null, video_url: null, points_value: 25, sort_order: 4, completed: false },
+        { 
+          id: "dm-16", 
+          course_id: "demo-course-5", 
+          title: "Emergency Response Basics", 
+          description: "Scene assessment, calling for help, and initial response priorities.", 
+          content: "When an emergency occurs, your response in the first few minutes can make the difference between life and death. The first step is always scene safety. Before rushing to help, scan the environment for hazards like traffic, fire, electrical dangers, or aggressive individuals. You cannot help anyone if you become a victim yourself. Once the scene is safe, assess the situation. How many people are affected? What appears to have happened? This information will be critical when you call for help. Call 911 immediately for any life-threatening emergency. Put your phone on speaker so you can begin care while talking to dispatch. Provide your location, number of victims, and what you observe. Follow dispatcher instructions. For non-emergency medical situations, know your agency's protocol for contacting on-call nurses or emergency contacts. The primary assessment follows the ABC approach: Airway, Breathing, and Circulation. Check if the person is responsive by tapping their shoulder and asking loudly if they're okay. If unresponsive, check for breathing by looking at chest movement and listening for breath sounds. This entire assessment should take no more than ten seconds. Based on your findings, you'll either begin CPR, control bleeding, position for shock, or provide other appropriate first aid.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 1, 
+          completed: true 
+        },
+        { 
+          id: "dm-17", 
+          course_id: "demo-course-5", 
+          title: "CPR Techniques", 
+          description: "Hands-on CPR for adults, including AED use.", 
+          content: "Cardiopulmonary Resuscitation, or CPR, is performed when someone's heart has stopped beating. For adults, the current guidelines emphasize high-quality chest compressions. Position the person flat on their back on a firm surface. Kneel beside them. Place the heel of one hand on the center of the chest, between the nipples. Place your other hand on top, interlocking your fingers. Position yourself with shoulders directly over your hands, arms straight. Push hard and fast, compressing the chest at least two inches deep at a rate of 100 to 120 compressions per minute. Allow full chest recoil between compressions. If trained and willing, give rescue breaths. After 30 compressions, tilt the head back, lift the chin, pinch the nose, and give two breaths, watching for chest rise. Each breath should take about one second. Continue cycles of 30 compressions and 2 breaths. If an AED, or Automated External Defibrillator, is available, use it as soon as possible. Turn it on and follow the voice prompts. Apply pads to bare, dry skin, one on the upper right chest and one on the lower left side. The AED will analyze the heart rhythm and advise whether a shock is needed. Clear everyone from the person before delivering a shock. Resume CPR immediately after the shock. Continue until emergency services arrive or the person starts breathing normally.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 2, 
+          completed: false 
+        },
+        { 
+          id: "dm-18", 
+          course_id: "demo-course-5", 
+          title: "Wound Care & First Aid", 
+          description: "Treatment of cuts, burns, choking, and other common emergencies.", 
+          content: "Understanding basic wound care and first aid allows you to respond effectively to common injuries. For bleeding wounds, apply direct pressure with a clean cloth or bandage. Maintain pressure for at least ten minutes without peeking. If blood soaks through, add more material on top without removing the original dressing. Elevate the injured area above the heart if possible. For severe bleeding that won't stop, apply a tourniquet two to three inches above the wound if trained to do so. For burns, cool the burn immediately with cool, not cold, running water for at least ten minutes. Do not apply ice, butter, or other home remedies. Cover loosely with a sterile bandage. For chemical burns, flush continuously with water while removing contaminated clothing. For choking, if the person can cough forcefully, encourage them to keep coughing. If they cannot cough, speak, or breathe, stand behind them and give abdominal thrusts, also known as the Heimlich maneuver. Make a fist, place it just above the navel, and pull sharply inward and upward. Repeat until the object is expelled or the person becomes unresponsive. For suspected fractures, do not move the injured limb. Immobilize it in the position found. For seizures, protect the person from injury by clearing the area, do not restrain them or put anything in their mouth, time the seizure, and call 911 if it lasts more than five minutes.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 3, 
+          completed: false 
+        },
+        { 
+          id: "dm-19", 
+          course_id: "demo-course-5", 
+          title: "Emergency Scenarios", 
+          description: "Practice applying skills to realistic emergency situations.", 
+          content: "This module presents scenarios to help you apply your emergency response skills. Scenario one: You arrive at work and find an individual on the floor, unresponsive. What do you do first? Check scene safety, then check for responsiveness, then call 911 while beginning assessment. Scenario two: During dinner, an individual begins clutching their throat and cannot speak or cough. You recognize this as a complete airway obstruction. Perform abdominal thrusts until the obstruction is cleared or the person becomes unresponsive. If they become unresponsive, begin CPR, checking the mouth for visible objects before giving breaths. Scenario three: An individual falls and has a deep cut on their forearm that is bleeding heavily. Apply direct pressure with clean material, call for help, and maintain pressure while monitoring for signs of shock. Scenario four: You smell smoke and the fire alarm activates. Your priority is safe evacuation. Follow your agency's fire evacuation plan, assist individuals in your area to exit, close doors behind you, and do not use elevators. Account for all individuals at the designated meeting point. In every emergency, stay calm, follow your training, call for help early, and document thoroughly afterward. Regular practice of these scenarios helps ensure you can respond effectively when real emergencies occur. Remember, your calm, trained response provides reassurance to the individuals you support during frightening situations.", 
+          video_url: null, 
+          points_value: 25, 
+          sort_order: 4, 
+          completed: false 
+        },
       ],
       progress: {
         id: "dp-5",
