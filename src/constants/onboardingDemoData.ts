@@ -115,6 +115,8 @@ export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> =
     licenseNumber: "AG-2024-7890",
     npiNumber: "6677889900",
     employeeCount: "25",
+    caregiverCount: "25",
+    trackedCerts: ["CPR/First Aid", "DODD 40hr Training", "Medication Administration", "Background Check"],
     serviceTypes: ["homemaker", "respite", "supported-employment"],
     serviceCounties: ["Montgomery", "Greene", "Clark"],
     mcoEnrolled: ["Buckeye", "CareSource", "UnitedHealthcare"],
