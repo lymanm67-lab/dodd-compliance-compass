@@ -18,7 +18,6 @@ import {
   Clock,
   AlertTriangle,
   Sparkles,
-  Filter,
   CalendarDays,
   Building2,
   FileText,
@@ -26,6 +25,9 @@ import {
 } from "lucide-react";
 import { useODJFSCompliance, ODJFSComplianceEvent } from "@/hooks/useODJFSCompliance";
 import { format, differenceInDays, isAfter, isBefore, startOfDay } from "date-fns";
+import { ODHODJFSDemoBanner } from "@/components/compliance/ODHODJFSDemoBanner";
+import { ODHODJFSEducation } from "@/components/compliance/ODHODJFSEducation";
+import { DEMO_ODJFS_EVENTS } from "@/data/odhOdjfsDemoData";
 
 export default function ODJFSCompliancePage() {
   const { 
@@ -39,6 +41,7 @@ export default function ODJFSCompliancePage() {
     agencySources
   } = useODJFSCompliance();
   
+  const [isDemoMode, setIsDemoMode] = useState(false);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("all");
   const [formData, setFormData] = useState({
@@ -149,6 +152,15 @@ export default function ODJFSCompliancePage() {
       />
       
       <div className="container max-w-6xl py-6 space-y-6">
+        {/* Demo Mode Banner */}
+        <ODHODJFSDemoBanner
+          module="odjfs"
+          isDemoActive={isDemoMode}
+          onLoadDemo={() => setIsDemoMode(true)}
+          onClearDemo={() => setIsDemoMode(false)}
+          stats={isDemoMode ? { events: DEMO_ODJFS_EVENTS.length } : undefined}
+        />
+
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
