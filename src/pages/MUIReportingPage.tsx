@@ -471,27 +471,27 @@ export default function MUIReportingPage() {
               <div className="p-2 sm:p-3 rounded-xl bg-destructive/10 flex-shrink-0">
                 <AlertTriangle className="h-6 w-6 sm:h-8 sm:w-8 text-destructive" />
               </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">MUI/UI Reporting</h1>
-                  <MUIPocketCard />
-                </div>
+              <div className="min-w-0">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">MUI/UI Reporting</h1>
                 <p className="text-xs sm:text-sm text-muted-foreground">OAC 5123-17 Compliance</p>
               </div>
             </div>
             
-            {/* Demo Mode Toggle */}
-            <div className={cn(
-              "p-2 sm:p-3 rounded-lg border flex items-center gap-2",
-              isDemoMode ? 'bg-gold/10 border-gold/30' : 'bg-muted/30 border-border'
-            )}>
-              <FlaskConical className={cn("h-4 w-4 flex-shrink-0", isDemoMode ? 'text-gold' : 'text-muted-foreground')} />
-              <span className="text-xs text-muted-foreground hidden sm:inline">Demo</span>
-              <Switch 
-                checked={isDemoMode} 
-                onCheckedChange={(enabled) => enabled ? enableDemoMode() : disableDemoMode()}
-                className="data-[state=checked]:bg-gold"
-              />
+            {/* Pocket Card & Demo Mode Toggle */}
+            <div className="flex items-center gap-2">
+              <MUIPocketCard />
+              <div className={cn(
+                "p-2 sm:p-3 rounded-lg border flex items-center gap-2",
+                isDemoMode ? 'bg-gold/10 border-gold/30' : 'bg-muted/30 border-border'
+              )}>
+                <FlaskConical className={cn("h-4 w-4 flex-shrink-0", isDemoMode ? 'text-gold' : 'text-muted-foreground')} />
+                <span className="text-xs text-muted-foreground hidden sm:inline">Demo</span>
+                <Switch 
+                  checked={isDemoMode} 
+                  onCheckedChange={(enabled) => enabled ? enableDemoMode() : disableDemoMode()}
+                  className="data-[state=checked]:bg-gold"
+                />
+              </div>
             </div>
           </div>
 
