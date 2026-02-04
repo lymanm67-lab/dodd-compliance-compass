@@ -18,7 +18,9 @@ import {
   RefreshCw,
   Volume2,
   VolumeX,
-  Calculator
+  Calculator,
+  FlaskConical,
+  Database
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -89,6 +91,16 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
   const [loading, setLoading] = useState(false);
   const [speakingReport, setSpeakingReport] = useState<string | null>(null);
   
+  // Track whether each report is showing demo data
+  const [isUsingDemoData, setIsUsingDemoData] = useState<Record<string, boolean>>({
+    "ar-aging": true,
+    "budget": true,
+    "revenue-payer": true,
+    "payroll": true,
+    "cost-hour": true,
+    "denial": true
+  });
+  
   // Report data states
   const [arAgingData, setARAgingData] = useState<ARAgingData | null>(null);
   const [payerRevenueData, setPayerRevenueData] = useState<PayerRevenue[]>([]);
@@ -153,7 +165,21 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
       const total = current + days30 + days60 + days90Plus;
       const dso = total > 0 ? totalDays / total : 0;
 
-      setARAgingData({ current, days30, days60, days90Plus, total, dso });
+      if (claims && claims.length > 0) {
+        setARAgingData({ current, days30, days60, days90Plus, total, dso });
+        setIsUsingDemoData(prev => ({ ...prev, "ar-aging": false }));
+      } else {
+        // Use demo data if no real data
+        setARAgingData({
+          current: 45000,
+          days30: 12000,
+          days60: 5000,
+          days90Plus: 3000,
+          total: 65000,
+          dso: 38
+        });
+        setIsUsingDemoData(prev => ({ ...prev, "ar-aging": true }));
+      }
     } catch (error) {
       console.error("Error fetching AR aging:", error);
       // Use demo data if no real data
@@ -165,6 +191,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
         total: 65000,
         dso: 38
       });
+      setIsUsingDemoData(prev => ({ ...prev, "ar-aging": true }));
     } finally {
       setLoading(false);
     }
@@ -221,8 +248,10 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
           { payer: "Buckeye Health", revenue: 28000, claims: 42, avgPaymentDays: 45, denialRate: 12.5 },
           { payer: "Aetna Better Health", revenue: 15000, claims: 25, avgPaymentDays: 30, denialRate: 5.0 }
         ]);
+        setIsUsingDemoData(prev => ({ ...prev, "revenue-payer": true }));
       } else {
         setPayerRevenueData(payerData);
+        setIsUsingDemoData(prev => ({ ...prev, "revenue-payer": false }));
       }
     } catch (error) {
       console.error("Error fetching payer revenue:", error);
@@ -231,6 +260,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
         { payer: "Molina Healthcare", revenue: 62000, claims: 95, avgPaymentDays: 32, denialRate: 6.1 },
         { payer: "United Healthcare", revenue: 45000, claims: 68, avgPaymentDays: 35, denialRate: 8.3 }
       ]);
+      setIsUsingDemoData(prev => ({ ...prev, "revenue-payer": true }));
     } finally {
       setLoading(false);
     }
@@ -289,6 +319,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
           overtimePercent: 3.0,
           avgHourlyRate: 15
         });
+        setIsUsingDemoData(prev => ({ ...prev, "payroll": true }));
       } else {
         setPayrollData({
           totalPayroll: totalPayroll * 1.15, // Add payroll taxes
@@ -299,6 +330,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
           overtimePercent: totalHours > 0 ? (overtimeHours / totalHours) * 100 : 0,
           avgHourlyRate
         });
+        setIsUsingDemoData(prev => ({ ...prev, "payroll": false }));
       }
     } catch (error) {
       console.error("Error fetching payroll data:", error);
@@ -311,6 +343,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
         overtimePercent: 3.0,
         avgHourlyRate: 15
       });
+      setIsUsingDemoData(prev => ({ ...prev, "payroll": true }));
     } finally {
       setLoading(false);
     }
@@ -370,6 +403,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
           avgReimbursementRate: 26.50,
           marginPerHour: 6.50
         });
+        setIsUsingDemoData(prev => ({ ...prev, "cost-hour": true }));
       } else {
         const overhead = totalExpenses / billableHours;
         const costPerHour = (directLabor / billableHours) + overhead;
@@ -383,6 +417,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
           avgReimbursementRate: avgReimbursement,
           marginPerHour: avgReimbursement - costPerHour
         });
+        setIsUsingDemoData(prev => ({ ...prev, "cost-hour": false }));
       }
     } catch (error) {
       console.error("Error fetching cost per hour:", error);
@@ -395,6 +430,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
         avgReimbursementRate: 26.50,
         marginPerHour: 6.50
       });
+      setIsUsingDemoData(prev => ({ ...prev, "cost-hour": true }));
     } finally {
       setLoading(false);
     }
@@ -450,8 +486,10 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
           { payer: "United", totalClaims: 68, deniedClaims: 8, denialRate: 11.8, deniedAmount: 2400, topReasons: ["Prior Auth", "Service Not Covered", "Incorrect Code"] },
           { payer: "Buckeye", totalClaims: 42, deniedClaims: 5, denialRate: 11.9, deniedAmount: 1500, topReasons: ["Timely Filing", "Missing Documentation"] }
         ]);
+        setIsUsingDemoData(prev => ({ ...prev, "denial": true }));
       } else {
         setDenialData(denialResults);
+        setIsUsingDemoData(prev => ({ ...prev, "denial": false }));
       }
     } catch (error) {
       console.error("Error fetching denial data:", error);
@@ -459,6 +497,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
         { payer: "CareSource", totalClaims: 120, deniedClaims: 5, denialRate: 4.2, deniedAmount: 1250, topReasons: ["Missing Prior Auth"] },
         { payer: "Molina", totalClaims: 95, deniedClaims: 6, denialRate: 6.3, deniedAmount: 1800, topReasons: ["Eligibility"] }
       ]);
+      setIsUsingDemoData(prev => ({ ...prev, "denial": true }));
     } finally {
       setLoading(false);
     }
@@ -505,8 +544,10 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
           { category: "Training", budgeted: 1500, actual: 800, variance: 700, variancePercent: 46.7 },
           { category: "Supplies", budgeted: 2000, actual: 2200, variance: -200, variancePercent: -10.0 }
         ]);
+        setIsUsingDemoData(prev => ({ ...prev, "budget": true }));
       } else {
         setBudgetData(budgetResults);
+        setIsUsingDemoData(prev => ({ ...prev, "budget": false }));
       }
     } catch (error) {
       console.error("Error fetching budget data:", error);
@@ -514,6 +555,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
         { category: "Payroll", budgeted: 45000, actual: 42000, variance: 3000, variancePercent: 6.7 },
         { category: "Vehicle", budgeted: 3000, actual: 3800, variance: -800, variancePercent: -26.7 }
       ]);
+      setIsUsingDemoData(prev => ({ ...prev, "budget": true }));
     } finally {
       setLoading(false);
     }
@@ -574,7 +616,7 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
   return (
     <div className="space-y-4">
       {/* Report Selector */}
-      <div className="flex flex-wrap gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         {reports.map(report => (
           <button
             key={report.id}
@@ -591,6 +633,21 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
             {report.name}
           </button>
         ))}
+        
+        {/* Data Source Indicator */}
+        <div className="ml-auto">
+          {isUsingDemoData[activeReport] ? (
+            <Badge variant="outline" className="gap-1.5 border-amber-500/50 bg-amber-500/10 text-amber-600">
+              <FlaskConical className="h-3 w-3" />
+              Demo Data
+            </Badge>
+          ) : (
+            <Badge variant="outline" className="gap-1.5 border-emerald-500/50 bg-emerald-500/10 text-emerald-600">
+              <Database className="h-3 w-3" />
+              Real Data
+            </Badge>
+          )}
+        </div>
       </div>
 
       {loading ? (
