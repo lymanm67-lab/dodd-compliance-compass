@@ -95,20 +95,20 @@ export function DemoModeBanner() {
 
   return (
     <>
-      <div className="bg-emerald-600 text-white px-3 py-1.5">
-        <div className="container flex items-center justify-center gap-2 text-sm font-medium">
-          <FlaskConical className="h-3.5 w-3.5 flex-shrink-0" />
-          <span className="font-semibold text-xs">Demo Mode Active</span>
+      <div className="bg-emerald-600 text-white px-2 sm:px-3 py-1 sm:py-1.5">
+        <div className="container flex items-center justify-center gap-1 sm:gap-2 text-sm font-medium flex-wrap">
+          <FlaskConical className="h-3 w-3 sm:h-3.5 sm:w-3.5 flex-shrink-0" />
+          <span className="font-semibold text-[9px] sm:text-xs">Demo Mode Active</span>
           {scenario && (
-            <Badge variant="outline" className="text-[9px] h-4 px-1.5 bg-emerald-700/30 border-emerald-400/40 text-emerald-100">
+            <Badge variant="outline" className="text-[8px] sm:text-[9px] h-4 px-1 sm:px-1.5 bg-emerald-700/30 border-emerald-400/40 text-emerald-100">
               {getScenarioName()}
             </Badge>
           )}
-          <DemoProgressBadge className="bg-emerald-700/30 border-emerald-400/40 text-emerald-100 h-4 text-[9px]" />
+          <DemoProgressBadge className="bg-emerald-700/30 border-emerald-400/40 text-emerald-100 h-4 text-[8px] sm:text-[9px]" />
           
-          <div className="h-3 w-px bg-emerald-400/40" />
+          <div className="h-3 w-px bg-emerald-400/40 hidden sm:block" />
           
-          <div className="h-3 w-px bg-emerald-400/40 mx-1" />
+          <div className="h-3 w-px bg-emerald-400/40 mx-0.5 sm:mx-1 hidden sm:block" />
           
           {/* Refresh */}
           <Tooltip>
@@ -118,10 +118,10 @@ export function DemoModeBanner() {
                 size="sm"
                 onClick={handleRefresh}
                 disabled={isRefreshing}
-                className="h-6 px-2 text-white hover:bg-emerald-700 gap-1"
+                className="h-5 sm:h-7 px-1 sm:px-2 text-white hover:bg-emerald-700 gap-0.5 sm:gap-1"
               >
-                <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
-                <span className="text-xs hidden sm:inline">Reload</span>
+                <RefreshCw className={`h-3 w-3 sm:h-3.5 sm:w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+                <span className="text-[9px] sm:text-xs hidden sm:inline">Reload</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">Reload demo data</TooltipContent>
@@ -134,10 +134,10 @@ export function DemoModeBanner() {
                 variant="ghost"
                 size="sm"
                 onClick={handleClearData}
-                className="h-6 px-2 text-white hover:bg-emerald-700 gap-1"
+                className="h-5 sm:h-7 px-1 sm:px-2 text-white hover:bg-emerald-700 gap-0.5 sm:gap-1"
               >
-                <Trash2 className="h-3.5 w-3.5" />
-                <span className="text-xs hidden sm:inline">Clear</span>
+                <Trash2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                <span className="text-[9px] sm:text-xs hidden sm:inline">Clear</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">Clear demo data</TooltipContent>
@@ -150,9 +150,9 @@ export function DemoModeBanner() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowPresenter(true)}
-                className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+                className="h-5 w-5 sm:h-7 sm:w-7 p-0 text-white hover:bg-emerald-700"
               >
-                <Presentation className="h-3.5 w-3.5" />
+                <Presentation className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">Open presentation mode</TooltipContent>
@@ -166,9 +166,9 @@ export function DemoModeBanner() {
                   variant="ghost"
                   size="sm"
                   onClick={handleStartTour}
-                  className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+                  className="h-5 w-5 sm:h-7 sm:w-7 p-0 text-white hover:bg-emerald-700"
                 >
-                  <Map className="h-3.5 w-3.5" />
+                  <Map className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom" className="text-xs">Start guided tour</TooltipContent>
@@ -191,15 +191,15 @@ export function DemoModeBanner() {
                 variant="ghost"
                 size="sm"
                 onClick={handleShare}
-                className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+                className="h-5 w-5 sm:h-7 sm:w-7 p-0 text-white hover:bg-emerald-700"
               >
-                {copied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
+                {copied ? <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> : <Share2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />}
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">{copied ? "Copied!" : "Share demo link"}</TooltipContent>
           </Tooltip>
 
-          <div className="h-3 w-px bg-emerald-400/40 mx-1" />
+          <div className="h-3 w-px bg-emerald-400/40 mx-0.5 sm:mx-1" />
 
           {/* Exit */}
           <Tooltip>
@@ -208,9 +208,9 @@ export function DemoModeBanner() {
                 variant="ghost"
                 size="sm"
                 onClick={handleExitClick}
-                className="h-6 w-6 p-0 text-white hover:bg-emerald-700"
+                className="h-5 w-5 sm:h-7 sm:w-7 p-0 text-white hover:bg-emerald-700"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs">Exit demo mode</TooltipContent>
