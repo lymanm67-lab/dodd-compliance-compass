@@ -127,7 +127,7 @@ export default function PlatformRoadmapPage() {
           <CardContent>
             <div className="grid gap-4 sm:grid-cols-3 text-center">
               <div className="p-4 bg-muted/50 rounded-lg">
-                <div className="text-3xl font-bold text-primary mb-1">92</div>
+                <div className="text-3xl font-bold text-primary mb-1">94</div>
                 <div className="text-sm text-muted-foreground">Current Score</div>
               </div>
               <div className="p-4 bg-muted/50 rounded-lg">
@@ -135,14 +135,14 @@ export default function PlatformRoadmapPage() {
                 <div className="text-sm text-muted-foreground">Target Score</div>
               </div>
               <div className="p-4 bg-muted/50 rounded-lg">
-                <div className="text-3xl font-bold text-accent-foreground mb-1">+8</div>
+                <div className="text-3xl font-bold text-accent-foreground mb-1">+6</div>
                 <div className="text-sm text-muted-foreground">Points to Go</div>
               </div>
             </div>
             
             <div className="mt-4 p-3 bg-primary/10 rounded-lg border border-primary/20">
               <p className="text-sm text-foreground">
-                <strong>92/100</strong> = Near-massively superior. With native mobile (+3), ODH integration (+2), 
+                <strong>94/100</strong> = Near-massively superior. With native mobile (+3), 
                 payroll sync (+2), and county board portal (+1), FocusOS will achieve full competitive dominance.
               </p>
             </div>

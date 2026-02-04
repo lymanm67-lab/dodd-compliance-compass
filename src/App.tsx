@@ -125,6 +125,9 @@ import NetLinkLandingPage from "./pages/NetLinkLandingPage";
 import PaperworkPlaybookPage from "./pages/PaperworkPlaybookPage";
 import CoachingSuccessPage from "./pages/CoachingSuccessPage";
 import PlatformRoadmapPage from "./pages/PlatformRoadmapPage";
+import ODHLicensurePage from "./pages/ODHLicensurePage";
+import MCOCredentialingPage from "./pages/MCOCredentialingPage";
+import ODJFSCompliancePage from "./pages/ODJFSCompliancePage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -389,6 +392,11 @@ function AnimatedRoutes() {
             <Route path="/expenses" element={<ExpenseTrackerPage />} />
             <Route path="/receipt-scanning" element={<ReceiptScanningLandingPage />} />
             <Route path="/roadmap" element={<PlatformRoadmapPage />} />
+            
+            {/* ODH/ODJFS Integration */}
+            <Route path="/odh-licensure" element={<ODHLicensurePage />} />
+            <Route path="/mco-credentialing" element={<MCOCredentialingPage />} />
+            <Route path="/odjfs-compliance" element={<ODJFSCompliancePage />} />
             
             {/* Legal pages */}
             <Route path="/terms" element={<TermsPage />} />

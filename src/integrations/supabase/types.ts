@@ -264,24 +264,33 @@ export type Database = {
       billing_claims: {
         Row: {
           adjustment_amount: number | null
+          authorization_number: string | null
           billed_amount: number
           claim_number: string | null
           client_id: string | null
           created_at: string
           denial_code: string | null
           denial_reason: string | null
+          diagnosis_codes: string[] | null
+          edi_file_path: string | null
           id: string
           mco_name: string | null
           notes: string | null
           paid_amount: number | null
           payer_type: string | null
           payment_date: string | null
+          place_of_service: string | null
+          prior_auth_required: boolean | null
+          referring_provider_npi: string | null
+          remittance_file_path: string | null
           service_code: string
           service_date_end: string
           service_date_start: string
           service_description: string | null
           status: string | null
           submission_date: string | null
+          submitted_via: string | null
+          taxonomy_code: string | null
           unit_rate: number
           units: number
           updated_at: string
@@ -289,24 +298,33 @@ export type Database = {
         }
         Insert: {
           adjustment_amount?: number | null
+          authorization_number?: string | null
           billed_amount: number
           claim_number?: string | null
           client_id?: string | null
           created_at?: string
           denial_code?: string | null
           denial_reason?: string | null
+          diagnosis_codes?: string[] | null
+          edi_file_path?: string | null
           id?: string
           mco_name?: string | null
           notes?: string | null
           paid_amount?: number | null
           payer_type?: string | null
           payment_date?: string | null
+          place_of_service?: string | null
+          prior_auth_required?: boolean | null
+          referring_provider_npi?: string | null
+          remittance_file_path?: string | null
           service_code: string
           service_date_end: string
           service_date_start: string
           service_description?: string | null
           status?: string | null
           submission_date?: string | null
+          submitted_via?: string | null
+          taxonomy_code?: string | null
           unit_rate: number
           units: number
           updated_at?: string
@@ -314,24 +332,33 @@ export type Database = {
         }
         Update: {
           adjustment_amount?: number | null
+          authorization_number?: string | null
           billed_amount?: number
           claim_number?: string | null
           client_id?: string | null
           created_at?: string
           denial_code?: string | null
           denial_reason?: string | null
+          diagnosis_codes?: string[] | null
+          edi_file_path?: string | null
           id?: string
           mco_name?: string | null
           notes?: string | null
           paid_amount?: number | null
           payer_type?: string | null
           payment_date?: string | null
+          place_of_service?: string | null
+          prior_auth_required?: boolean | null
+          referring_provider_npi?: string | null
+          remittance_file_path?: string | null
           service_code?: string
           service_date_end?: string
           service_date_start?: string
           service_description?: string | null
           status?: string | null
           submission_date?: string | null
+          submitted_via?: string | null
+          taxonomy_code?: string | null
           unit_rate?: number
           units?: number
           updated_at?: string
@@ -2621,6 +2648,87 @@ export type Database = {
         }
         Relationships: []
       }
+      mco_credentialing: {
+        Row: {
+          application_date: string | null
+          application_status: string | null
+          approval_date: string | null
+          caqh_attested_date: string | null
+          caqh_id: string | null
+          contact_email: string | null
+          contact_name: string | null
+          contact_phone: string | null
+          contract_effective_date: string | null
+          contract_termination_date: string | null
+          created_at: string
+          expiration_date: string | null
+          id: string
+          mco_name: string
+          mco_provider_id: string | null
+          notes: string | null
+          npi: string | null
+          portal_url: string | null
+          portal_username: string | null
+          recredential_due_date: string | null
+          required_documents: Json | null
+          submitted_documents: Json | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          application_date?: string | null
+          application_status?: string | null
+          approval_date?: string | null
+          caqh_attested_date?: string | null
+          caqh_id?: string | null
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          contract_effective_date?: string | null
+          contract_termination_date?: string | null
+          created_at?: string
+          expiration_date?: string | null
+          id?: string
+          mco_name: string
+          mco_provider_id?: string | null
+          notes?: string | null
+          npi?: string | null
+          portal_url?: string | null
+          portal_username?: string | null
+          recredential_due_date?: string | null
+          required_documents?: Json | null
+          submitted_documents?: Json | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          application_date?: string | null
+          application_status?: string | null
+          approval_date?: string | null
+          caqh_attested_date?: string | null
+          caqh_id?: string | null
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          contract_effective_date?: string | null
+          contract_termination_date?: string | null
+          created_at?: string
+          expiration_date?: string | null
+          id?: string
+          mco_name?: string
+          mco_provider_id?: string | null
+          notes?: string | null
+          npi?: string | null
+          portal_url?: string | null
+          portal_username?: string | null
+          recredential_due_date?: string | null
+          required_documents?: Json | null
+          submitted_documents?: Json | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       member_connections: {
         Row: {
           connected_at: string | null
@@ -2689,6 +2797,126 @@ export type Database = {
           sent_at?: string | null
           title?: string
           type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      odh_licenses: {
+        Row: {
+          application_date: string | null
+          business_name: string
+          created_at: string
+          document_path: string | null
+          expiration_date: string | null
+          id: string
+          issue_date: string | null
+          last_inspection_date: string | null
+          license_number: string | null
+          license_status: string | null
+          license_type: string
+          next_inspection_due: string | null
+          notes: string | null
+          odh_portal_url: string | null
+          renewal_due_date: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          application_date?: string | null
+          business_name: string
+          created_at?: string
+          document_path?: string | null
+          expiration_date?: string | null
+          id?: string
+          issue_date?: string | null
+          last_inspection_date?: string | null
+          license_number?: string | null
+          license_status?: string | null
+          license_type: string
+          next_inspection_due?: string | null
+          notes?: string | null
+          odh_portal_url?: string | null
+          renewal_due_date?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          application_date?: string | null
+          business_name?: string
+          created_at?: string
+          document_path?: string | null
+          expiration_date?: string | null
+          id?: string
+          issue_date?: string | null
+          last_inspection_date?: string | null
+          license_number?: string | null
+          license_status?: string | null
+          license_type?: string
+          next_inspection_due?: string | null
+          notes?: string | null
+          odh_portal_url?: string | null
+          renewal_due_date?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      odjfs_compliance_events: {
+        Row: {
+          agency_source: string
+          completed_date: string | null
+          created_at: string
+          description: string | null
+          document_path: string | null
+          due_date: string
+          event_name: string
+          event_type: string
+          id: string
+          last_reminder_sent: string | null
+          notes: string | null
+          recurrence_pattern: string | null
+          related_url: string | null
+          reminder_days: number[] | null
+          status: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          agency_source: string
+          completed_date?: string | null
+          created_at?: string
+          description?: string | null
+          document_path?: string | null
+          due_date: string
+          event_name: string
+          event_type: string
+          id?: string
+          last_reminder_sent?: string | null
+          notes?: string | null
+          recurrence_pattern?: string | null
+          related_url?: string | null
+          reminder_days?: number[] | null
+          status?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          agency_source?: string
+          completed_date?: string | null
+          created_at?: string
+          description?: string | null
+          document_path?: string | null
+          due_date?: string
+          event_name?: string
+          event_type?: string
+          id?: string
+          last_reminder_sent?: string | null
+          notes?: string | null
+          recurrence_pattern?: string | null
+          related_url?: string | null
+          reminder_days?: number[] | null
+          status?: string | null
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
