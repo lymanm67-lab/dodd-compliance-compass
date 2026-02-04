@@ -9,6 +9,8 @@ export interface DemoOnboardingData {
 export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> = {
   "icf": {
     agencyName: "Sunrise Care ICF",
+    agencySize: "26-50",
+    role: "director",
     contactName: "Dr. Sarah Mitchell",
     contactEmail: "sarah@sunrisecare.com",
     contactPhone: "(614) 555-0123",
@@ -33,6 +35,8 @@ export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> =
   },
   "group-home": {
     agencyName: "Harmony Group Homes LLC",
+    agencySize: "11-25",
+    role: "owner",
     contactName: "Michael Johnson",
     contactEmail: "mjohnson@harmonygh.com",
     contactPhone: "(513) 555-0456",
@@ -54,6 +58,8 @@ export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> =
   },
   "shared-living": {
     agencyName: "Family First Shared Living",
+    agencySize: "1-10",
+    role: "owner",
     contactName: "Jennifer Adams",
     contactEmail: "jadams@familyfirst-sl.com",
     contactPhone: "(330) 555-0789",
@@ -76,6 +82,8 @@ export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> =
   },
   "independent": {
     agencyName: "Care Solutions Independent Services",
+    agencySize: "1-10",
+    role: "provider",
     contactName: "David Williams",
     contactEmail: "dwilliams@caresolutions.com",
     contactPhone: "(419) 555-0321",
@@ -98,6 +106,8 @@ export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> =
   },
   "agency-nonmed": {
     agencyName: "Supportive Pathways Agency",
+    agencySize: "26-50",
+    role: "director",
     contactName: "Lisa Martinez",
     contactEmail: "lmartinez@supportivepathways.com",
     contactPhone: "(937) 555-0654",
@@ -119,6 +129,8 @@ export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> =
   },
   "home-health": {
     agencyName: "Premier Home Health Services",
+    agencySize: "51-100",
+    role: "director",
     contactName: "Amanda Chen, RN",
     contactEmail: "achen@premierhh.com",
     contactPhone: "(216) 555-0987",
@@ -145,6 +157,8 @@ export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> =
   },
   "youth-housing": {
     agencyName: "New Horizons Youth Services",
+    agencySize: "26-50",
+    role: "director",
     contactName: "Dr. Kevin Thompson",
     contactEmail: "kthompson@newhorizons.org",
     contactPhone: "(614) 555-0147",
@@ -166,6 +180,8 @@ export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> =
   },
   "money-manager": {
     agencyName: "Trusted Financial Services",
+    agencySize: "1-10",
+    role: "owner",
     contactName: "Patricia Wilson, CFP",
     contactEmail: "pwilson@trustedfs.com",
     contactPhone: "(440) 555-0258",
@@ -186,6 +202,8 @@ export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> =
   },
   "medical-transport": {
     agencyName: "SafeRide NEMT Services",
+    agencySize: "11-25",
+    role: "owner",
     contactName: "Carlos Rodriguez",
     contactEmail: "crodriguez@saferide-nemt.com",
     contactPhone: "(513) 555-0369",
@@ -208,6 +226,8 @@ export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> =
   },
   "adult-day": {
     agencyName: "Sunshine Adult Day Center",
+    agencySize: "11-25",
+    role: "director",
     contactName: "Nancy Kim",
     contactEmail: "nkim@sunshineadc.com",
     contactPhone: "(937) 555-0471",
