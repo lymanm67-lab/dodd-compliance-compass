@@ -12,6 +12,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { Settings, FlaskConical, RefreshCw, RotateCcw, Sparkles, Lightbulb } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { toast } from "sonner";
@@ -119,15 +124,19 @@ export function DemoSettingsPanel() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button 
-          size="sm" 
-          className="gap-1.5 h-6 px-2 bg-white/20 text-white border border-white/30 hover:bg-white/30"
-        >
-          <Settings className="h-3 w-3" />
-          Settings
-        </Button>
-      </DialogTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DialogTrigger asChild>
+            <Button 
+              size="sm" 
+              className="h-6 w-6 p-0 bg-white/20 text-white border border-white/30 hover:bg-white/30"
+            >
+              <Settings className="h-3 w-3" />
+            </Button>
+          </DialogTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" className="text-xs">Demo Settings</TooltipContent>
+      </Tooltip>
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
