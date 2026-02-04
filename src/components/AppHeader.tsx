@@ -380,6 +380,25 @@ export function AppHeader() {
               <p>Refresh App</p>
             </TooltipContent>
           </Tooltip>
+          {/* Demo Mode Toggle */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className={cn(
+                  "h-8 w-8 sm:h-9 sm:w-9",
+                  isDemoMode && "bg-accent/20 text-accent"
+                )}
+                onClick={toggleDemoMode}
+              >
+                <FlaskConical className="h-4 w-4 sm:h-5 sm:w-5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>{isDemoMode ? "Exit Demo" : "Demo Mode"}</p>
+            </TooltipContent>
+          </Tooltip>
           {/* Presentation Mode Toggle - Admin Only */}
           {isAdmin && (
             <Tooltip>
