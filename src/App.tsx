@@ -1,4 +1,4 @@
-// App router v1.1.31 - Agency setup first + password autocomplete
+// App router v1.1.32 - Gold compass logo in splash
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
