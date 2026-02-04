@@ -151,6 +151,42 @@ export type Database = {
           },
         ]
       }
+      agency_profiles: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_primary: boolean | null
+          profile_name: string
+          provider_type: string
+          setup_completed: boolean | null
+          setup_data: Json | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_primary?: boolean | null
+          profile_name: string
+          provider_type: string
+          setup_completed?: boolean | null
+          setup_data?: Json | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_primary?: boolean | null
+          profile_name?: string
+          provider_type?: string
+          setup_completed?: boolean | null
+          setup_data?: Json | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       agency_startup_progress: {
         Row: {
           completed: boolean | null
@@ -1791,6 +1827,42 @@ export type Database = {
         }
         Relationships: []
       }
+      email_tracking_tokens: {
+        Row: {
+          campaign: string | null
+          created_at: string | null
+          email: string
+          expires_at: string
+          id: string
+          link_url: string | null
+          token: string
+          token_type: string
+          used_at: string | null
+        }
+        Insert: {
+          campaign?: string | null
+          created_at?: string | null
+          email: string
+          expires_at?: string
+          id?: string
+          link_url?: string | null
+          token: string
+          token_type: string
+          used_at?: string | null
+        }
+        Update: {
+          campaign?: string | null
+          created_at?: string | null
+          email?: string
+          expires_at?: string
+          id?: string
+          link_url?: string | null
+          token?: string
+          token_type?: string
+          used_at?: string | null
+        }
+        Relationships: []
+      }
       evaluated_ideas: {
         Row: {
           created_at: string
@@ -3266,6 +3338,33 @@ export type Database = {
           training_score?: number | null
           trend?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      rate_limits: {
+        Row: {
+          created_at: string | null
+          endpoint: string
+          id: string
+          identifier: string
+          request_count: number | null
+          window_start: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          endpoint: string
+          id?: string
+          identifier: string
+          request_count?: number | null
+          window_start?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          endpoint?: string
+          id?: string
+          identifier?: string
+          request_count?: number | null
+          window_start?: string | null
         }
         Relationships: []
       }

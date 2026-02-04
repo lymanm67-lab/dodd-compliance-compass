@@ -14,25 +14,51 @@ const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
 const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-// Simple in-memory rate limiting (resets on function cold start)
-const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+// Database-backed rate limiting
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
 const MAX_REQUESTS_PER_WINDOW = 5;
+const ENDPOINT = "consultation-request";
 
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const record = rateLimitMap.get(ip);
+async function isRateLimited(ip: string): Promise<boolean> {
+  const windowStart = new Date(Date.now() - RATE_LIMIT_WINDOW_MS).toISOString();
   
-  if (!record || now > record.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
-    return false;
+  // Count recent requests from this IP
+  const { data, error } = await supabase
+    .from("rate_limits")
+    .select("request_count")
+    .eq("identifier", ip)
+    .eq("endpoint", ENDPOINT)
+    .gte("window_start", windowStart)
+    .order("window_start", { ascending: false })
+    .limit(1);
+
+  if (error) {
+    console.error("Rate limit check error:", error);
+    return false; // Fail open to avoid blocking legitimate requests
   }
+
+  const currentCount = data?.[0]?.request_count || 0;
   
-  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
+  if (currentCount >= MAX_REQUESTS_PER_WINDOW) {
     return true;
   }
-  
-  record.count++;
+
+  // Upsert the rate limit record
+  const { error: upsertError } = await supabase
+    .from("rate_limits")
+    .upsert({
+      identifier: ip,
+      endpoint: ENDPOINT,
+      request_count: currentCount + 1,
+      window_start: new Date(Math.floor(Date.now() / RATE_LIMIT_WINDOW_MS) * RATE_LIMIT_WINDOW_MS).toISOString(),
+    }, {
+      onConflict: "identifier,endpoint,window_start"
+    });
+
+  if (upsertError) {
+    console.error("Rate limit update error:", upsertError);
+  }
+
   return false;
 }
 
@@ -61,6 +87,7 @@ interface ConsultationRequest {
   budgetRange?: string;
   message?: string;
   description?: string;
+  honeypot?: string; // Honeypot field for bot detection
 }
 
 serve(async (req) => {
@@ -69,12 +96,21 @@ serve(async (req) => {
   }
 
   try {
-    // Rate limiting check
-    const clientIP = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || 
-                     req.headers.get("x-real-ip") || 
-                     "unknown";
+    // Get client IP - validate x-forwarded-for to prevent spoofing
+    const forwardedFor = req.headers.get("x-forwarded-for");
+    const realIp = req.headers.get("x-real-ip");
+    let clientIP = "unknown";
     
-    if (isRateLimited(clientIP)) {
+    // Use the rightmost IP from x-forwarded-for (most reliable)
+    if (forwardedFor) {
+      const ips = forwardedFor.split(",").map(ip => ip.trim());
+      clientIP = ips[ips.length - 1] || ips[0] || "unknown";
+    } else if (realIp) {
+      clientIP = realIp;
+    }
+    
+    // Database-backed rate limiting
+    if (await isRateLimited(clientIP)) {
       console.log(`Rate limited IP: ${clientIP}`);
       return new Response(
         JSON.stringify({ error: "Too many requests. Please try again later." }),
@@ -82,6 +118,18 @@ serve(async (req) => {
           status: 429, 
           headers: { ...corsHeaders, "Content-Type": "application/json" } 
         }
+      );
+    }
+
+    const body: ConsultationRequest = await req.json();
+    
+    // Honeypot check - if filled, it's likely a bot
+    if (body.honeypot) {
+      console.log(`Honeypot triggered by IP: ${clientIP}`);
+      // Return success to not tip off bots, but don't process
+      return new Response(
+        JSON.stringify({ success: true, message: "Request received" }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
@@ -99,7 +147,7 @@ serve(async (req) => {
       budgetRange,
       message,
       description
-    }: ConsultationRequest = await req.json();
+    } = body;
 
     // Validate required fields
     if (!name || !email) {

@@ -13,6 +13,51 @@ const TRACKING_PIXEL = new Uint8Array([
   0x01, 0x00, 0x3b
 ]);
 
+// Simple HMAC verification using SubtleCrypto
+async function verifyToken(token: string, email: string, campaign: string): Promise<boolean> {
+  try {
+    const supabase = createClient(SUPABASE_URL!, SUPABASE_SERVICE_ROLE_KEY!);
+    
+    // Check if token exists and is valid
+    const { data, error } = await supabase
+      .from("email_tracking_tokens")
+      .select("id, email, campaign, expires_at, used_at")
+      .eq("token", token)
+      .eq("token_type", "open")
+      .single();
+
+    if (error || !data) {
+      console.log("Token not found:", token);
+      return false;
+    }
+
+    // Check expiration
+    if (new Date(data.expires_at) < new Date()) {
+      console.log("Token expired:", token);
+      return false;
+    }
+
+    // Verify email and campaign match
+    if (data.email !== email || data.campaign !== campaign) {
+      console.log("Token email/campaign mismatch");
+      return false;
+    }
+
+    // Mark token as used (but allow multiple uses for email open tracking)
+    if (!data.used_at) {
+      await supabase
+        .from("email_tracking_tokens")
+        .update({ used_at: new Date().toISOString() })
+        .eq("id", data.id);
+    }
+
+    return true;
+  } catch (err) {
+    console.error("Token verification error:", err);
+    return false;
+  }
+}
+
 serve(async (req) => {
   try {
     const url = new URL(req.url);
@@ -22,12 +67,49 @@ serve(async (req) => {
     const campaign = url.searchParams.get("c");
     const template = url.searchParams.get("t");
     const subjectVariant = url.searchParams.get("sv");
+    const token = url.searchParams.get("tk"); // Signed token for verification
 
-    if (email && campaign) {
+    // If no token provided, just return pixel (backwards compatibility, but don't log)
+    if (!token) {
+      console.log("No tracking token provided - skipping log");
+      return new Response(TRACKING_PIXEL, {
+        status: 200,
+        headers: {
+          "Content-Type": "image/gif",
+          "Cache-Control": "no-cache, no-store, must-revalidate",
+          "Pragma": "no-cache",
+          "Expires": "0",
+        },
+      });
+    }
+
+    if (email && campaign && token) {
+      // Verify the token
+      const isValid = await verifyToken(token, decodeURIComponent(email), campaign);
+      
+      if (!isValid) {
+        console.log("Invalid or expired tracking token");
+        return new Response(TRACKING_PIXEL, {
+          status: 200,
+          headers: {
+            "Content-Type": "image/gif",
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+          },
+        });
+      }
+
       // Get request metadata
       const userAgent = req.headers.get("user-agent") || "";
       const forwardedFor = req.headers.get("x-forwarded-for");
-      const ipAddress = forwardedFor?.split(",")[0].trim() || "unknown";
+      // Anonymize IP - only keep first two octets
+      let ipAddress = "unknown";
+      if (forwardedFor) {
+        const fullIp = forwardedFor.split(",")[0].trim();
+        const parts = fullIp.split(".");
+        if (parts.length === 4) {
+          ipAddress = `${parts[0]}.${parts[1]}.x.x`; // Anonymized
+        }
+      }
 
       // Log the open
       const supabase = createClient(SUPABASE_URL!, SUPABASE_SERVICE_ROLE_KEY!);

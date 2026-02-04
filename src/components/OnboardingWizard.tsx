@@ -14,15 +14,19 @@ import {
   FlaskConical,
   Pause,
   Square,
-  Volume2
+  Volume2,
+  Plus,
+  ClipboardCheck
 } from "lucide-react";
 import { toast } from "sonner";
 import { getDemoDataForProvider } from "@/constants/onboardingDemoData";
 import { speakText, stopSpeaking, pauseSpeaking, resumeSpeaking } from "@/lib/speechUtils";
 import { useOnboardingProgress } from "@/hooks/useOnboardingProgress";
+import { useAgencyProfiles } from "@/hooks/useAgencyProfiles";
 import { ProviderTypeId, PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
 import { getOnboardingSteps, OnboardingStepConfig } from "@/config/onboardingSteps";
 import { ProviderTypeStep } from "@/components/onboarding/ProviderTypeStep";
+import { OnboardingReviewStep } from "@/components/onboarding/OnboardingReviewStep";
 import {
   AgencyInfoStep,
   FacilitySetupStep,
@@ -56,6 +60,7 @@ import {
 
 interface OnboardingWizardProps {
   onComplete: () => void;
+  isRetake?: boolean;
 }
 
 // Map step IDs to their components
@@ -90,10 +95,12 @@ const STEP_COMPONENTS: Record<string, React.FC<any>> = {
   goals: GoalsStep,
 };
 
-export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
+export function OnboardingWizard({ onComplete, isRetake = false }: OnboardingWizardProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [selectedProviderType, setSelectedProviderType] = useState<ProviderTypeId | null>(null);
+  const [showReview, setShowReview] = useState(false);
   const { completeOnboarding } = useOnboardingProgress();
+  const { createProfile, profiles } = useAgencyProfiles();
   const [demoMode, setDemoMode] = useState(false);
   const [ttsPlaying, setTtsPlaying] = useState(false);
   const [ttsPaused, setTtsPaused] = useState(false);
@@ -145,6 +152,8 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
     compliance_calendar: "Set up your compliance calendar. Sample reminders are configured for surveys, inspections, and certification renewals.",
     notifications: "Configure notification preferences. I've enabled email notifications with sample reminder timing to help you stay on top of important compliance deadlines.",
     goals: "Finally, set your agency goals and priorities. The demo shows common objectives like becoming audit-ready and tracking your progress toward compliance milestones.",
+    // Review step
+    review: "Here is a summary of all your agency configuration. Review each section carefully. If you need to make changes, click the Edit button next to any section. When everything looks correct, click Complete Setup to finish. If you run multiple businesses like an Adult Day Service, Home Health, and Money Manager, you can add additional agency profiles after completing this setup. Each business gets its own profile with separate compliance tracking.",
   };
 
   // TTS narration for demo mode steps
@@ -270,8 +279,9 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
     ? getOnboardingSteps(selectedProviderType) 
     : [];
   
-  // Total steps = 1 (provider selection) + provider-specific steps
-  const totalSteps = 1 + providerSteps.length;
+  // Total steps = 1 (provider selection) + provider-specific steps + 1 (review)
+  const totalSteps = 1 + providerSteps.length + 1; // +1 for review step
+  const isOnReviewStep = currentStep === totalSteps - 1;
   const progress = ((currentStep + 1) / totalSteps) * 100;
 
   const handleNext = async () => {
@@ -285,23 +295,37 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
       return;
     }
 
-    // Last step
-    if (currentStep === totalSteps - 1) {
+    // Last step (review) - complete setup
+    if (isOnReviewStep) {
       // Save preferences to database and localStorage
       const metadata = {
         provider_type: selectedProviderType,
         ...formData,
       };
       
+      // Create agency profile
+      const profileName = formData.agencyName || `${PROVIDER_TYPE_CONFIG[selectedProviderType!]?.shortLabel} Agency`;
+      await createProfile(profileName, selectedProviderType!, formData, profiles.length === 0);
+      
       await completeOnboarding(metadata);
       localStorage.setItem("agency-settings", JSON.stringify({ ...formData, providerType: selectedProviderType }));
       localStorage.setItem("selected-provider-type", selectedProviderType!);
-      toast.success("Welcome to FocusOS!");
+      localStorage.setItem("onboarding-complete", "true");
+      
+      if (demoMode) {
+        speakText("Congratulations! Your agency setup is complete. You can now explore all the features of FocusOS. If you run multiple businesses, you can add additional agency profiles from the sidebar.");
+      }
+      
+      toast.success("Welcome to FocusOS!", {
+        description: profiles.length > 0 
+          ? "New agency profile created successfully!" 
+          : "Your agency is ready to go!",
+      });
       onComplete();
       return;
     }
 
-    // Move to next step
+    // Move to next step (including to review step)
     setCurrentStep(currentStep + 1);
   };
 
@@ -311,12 +335,19 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
     }
   };
 
+  // Navigate to specific step from review
+  const handleEditSection = (stepIndex: number) => {
+    setCurrentStep(stepIndex);
+  };
+
   const updateFormData = (field: string, value: any) => {
     setFormData({ ...formData, [field]: value });
   };
 
-  // Get current step config (after provider selection)
-  const currentStepConfig = currentStep > 0 ? providerSteps[currentStep - 1] : null;
+  // Get current step config (after provider selection, before review)
+  const currentStepConfig = currentStep > 0 && currentStep < totalSteps - 1 
+    ? providerSteps[currentStep - 1] 
+    : null;
   const providerConfig = selectedProviderType ? PROVIDER_TYPE_CONFIG[selectedProviderType] : null;
   
   // Render step content
@@ -327,6 +358,18 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
         <ProviderTypeStep 
           selectedType={selectedProviderType} 
           onSelect={setSelectedProviderType} 
+        />
+      );
+    }
+
+    // Review step (last step)
+    if (isOnReviewStep && selectedProviderType) {
+      return (
+        <OnboardingReviewStep
+          formData={formData}
+          providerType={selectedProviderType}
+          onEditSection={handleEditSection}
+          demoMode={demoMode}
         />
       );
     }
@@ -370,6 +413,15 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
         isActive: currentStep === index + 1,
         isComplete: currentStep > index + 1,
       });
+    });
+
+    // Review step
+    indicators.push({
+      id: "review",
+      title: "Review",
+      icon: ClipboardCheck,
+      isActive: isOnReviewStep,
+      isComplete: false, // Never complete until submitted
     });
 
     // Show max 5 indicators on mobile, all on desktop
