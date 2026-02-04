@@ -18,12 +18,14 @@ import {
   VolumeX,
   AlertTriangle,
   CheckCircle2,
-  Lock
+  Lock,
+  Calculator
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { toast } from "sonner";
+import { TaxEstimationPanel } from "./TaxEstimationPanel";
 
 interface ReportData {
   revenue: number;
@@ -267,6 +269,10 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
             <TabsTrigger value="pl">P&L</TabsTrigger>
             <TabsTrigger value="cashflow">Cash Flow</TabsTrigger>
             <TabsTrigger value="expenses">Expenses</TabsTrigger>
+            <TabsTrigger value="taxes" className="gap-1">
+              <Calculator className="h-3 w-3" />
+              Taxes
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="summary" className="space-y-4">
@@ -431,6 +437,16 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
                 )}
               </div>
             </div>
+          </TabsContent>
+
+          <TabsContent value="taxes">
+            <TaxEstimationPanel
+              revenue={reportData?.revenue || 0}
+              expenses={reportData?.expenses || 0}
+              netIncome={reportData?.netIncome || 0}
+              expensesByCategory={reportData?.expensesByCategory || {}}
+              period={period}
+            />
           </TabsContent>
         </Tabs>
       </CardContent>

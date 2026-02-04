@@ -4332,6 +4332,42 @@ export type Database = {
         }
         Relationships: []
       }
+      user_tax_settings: {
+        Row: {
+          created_at: string
+          estimated_tax_rate: number | null
+          fiscal_year_start: number | null
+          id: string
+          is_501c: boolean
+          organization_type: string | null
+          state: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          estimated_tax_rate?: number | null
+          fiscal_year_start?: number | null
+          id?: string
+          is_501c?: boolean
+          organization_type?: string | null
+          state?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          estimated_tax_rate?: number | null
+          fiscal_year_start?: number | null
+          id?: string
+          is_501c?: boolean
+          organization_type?: string | null
+          state?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_training_badges: {
         Row: {
           badge_name: string
