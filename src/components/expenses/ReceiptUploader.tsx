@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { useAuth } from "@/hooks/useAuth";
+import { CategoryManager } from "./CategoryManager";
 
 interface ExtractedData {
   vendor_name: string;
@@ -46,6 +47,8 @@ interface ExpenseCategory {
   id: string;
   name: string;
   provider_type: string | null;
+  description?: string | null;
+  tax_deductible?: boolean;
 }
 
 interface ReceiptUploaderProps {
@@ -77,16 +80,17 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
   const streamRef = useRef<MediaStream | null>(null);
 
   // Fetch categories on mount
+  const fetchCategories = async () => {
+    const { data } = await supabase
+      .from("expense_categories")
+      .select("id, name, provider_type, description, tax_deductible")
+      .or(`provider_type.eq.general,provider_type.eq.${providerType}`)
+      .eq("is_active", true)
+      .order("sort_order");
+    if (data) setCategories(data as ExpenseCategory[]);
+  };
+
   useEffect(() => {
-    const fetchCategories = async () => {
-      const { data } = await supabase
-        .from("expense_categories")
-        .select("id, name, provider_type")
-        .or(`provider_type.eq.general,provider_type.eq.${providerType}`)
-        .eq("is_active", true)
-        .order("sort_order");
-      if (data) setCategories(data);
-    };
     fetchCategories();
   }, [providerType]);
 
@@ -662,12 +666,22 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                         <SelectTrigger className="w-full">
                           <SelectValue placeholder={extractedData.category_suggestion || "Select category"} />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent className="bg-background border z-50">
                           {categories.map((cat) => (
                             <SelectItem key={cat.id} value={cat.id}>
                               {cat.name}
+                              {cat.tax_deductible && (
+                                <span className="ml-2 text-xs text-muted-foreground">(Tax Ded.)</span>
+                              )}
                             </SelectItem>
                           ))}
+                          <div className="border-t mt-1 pt-1">
+                            <CategoryManager
+                              categories={categories}
+                              onCategoriesChange={fetchCategories}
+                              providerType={providerType}
+                            />
+                          </div>
                         </SelectContent>
                       </Select>
                       {extractedData.category_suggestion && !selectedCategoryId && (
