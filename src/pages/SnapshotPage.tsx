@@ -860,39 +860,39 @@ export default function SnapshotPage() {
             <DemoSnapshotTTSInstructions />
 
             {/* Results Header */}
-            <div className="text-center mb-8">
-              <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2 whitespace-nowrap">
+            <div className="text-center mb-6 sm:mb-8">
+              <h1 className="text-base sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
                 Sample Compliance Snapshot Results
               </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground">
+              <p className="text-[10px] sm:text-sm text-muted-foreground">
                 Demo view showing sample results across all 5 SCALE domains
               </p>
             </div>
 
             {/* Summary Cards */}
-            <div className="grid grid-cols-3 gap-4 mb-8">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6 sm:mb-8">
               <Card className="text-center border-[hsl(var(--traffic-green))]/30 bg-[hsl(var(--traffic-green))]/5">
-                <CardContent className="pt-6">
-                  <div className="text-3xl font-bold text-[hsl(var(--traffic-green))]">{greenCount}</div>
-                  <p className="text-sm text-muted-foreground">Strong</p>
+                <CardContent className="pt-4 sm:pt-6 px-2 sm:px-4">
+                  <div className="text-xl sm:text-3xl font-bold text-[hsl(var(--traffic-green))]">{greenCount}</div>
+                  <p className="text-[10px] sm:text-sm text-muted-foreground">Strong</p>
                 </CardContent>
               </Card>
               <Card className="text-center border-[hsl(var(--traffic-yellow))]/30 bg-[hsl(var(--traffic-yellow))]/5">
-                <CardContent className="pt-6">
-                  <div className="text-3xl font-bold text-[hsl(var(--traffic-yellow))]">{yellowCount}</div>
-                  <p className="text-sm text-muted-foreground">Needs Attention</p>
+                <CardContent className="pt-4 sm:pt-6 px-2 sm:px-4">
+                  <div className="text-xl sm:text-3xl font-bold text-[hsl(var(--traffic-yellow))]">{yellowCount}</div>
+                  <p className="text-[10px] sm:text-sm text-muted-foreground leading-tight">Needs<br className="sm:hidden" /> Attention</p>
                 </CardContent>
               </Card>
               <Card className="text-center border-[hsl(var(--traffic-red))]/30 bg-[hsl(var(--traffic-red))]/5">
-                <CardContent className="pt-6">
-                  <div className="text-3xl font-bold text-[hsl(var(--traffic-red))]">{redCount}</div>
-                  <p className="text-sm text-muted-foreground">Critical</p>
+                <CardContent className="pt-4 sm:pt-6 px-2 sm:px-4">
+                  <div className="text-xl sm:text-3xl font-bold text-[hsl(var(--traffic-red))]">{redCount}</div>
+                  <p className="text-[10px] sm:text-sm text-muted-foreground">Critical</p>
                 </CardContent>
               </Card>
             </div>
 
             {/* Domain Results */}
-            <div className="space-y-4 mb-8">
+            <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
               {domains.map(domain => {
                 const status = demoResults[domain.id] || "red";
                 const DomainIcon = iconMap[domain.scaleKey] || Building2;
@@ -901,24 +901,24 @@ export default function SnapshotPage() {
                 return (
                   <Card key={domain.id} className="overflow-hidden">
                     <div className={`h-1 ${getStatusColor(status)}`} />
-                    <CardHeader className="pb-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                            <DomainIcon className="h-5 w-5 text-primary" />
+                    <CardHeader className="pb-2 px-3 sm:px-6 pt-3 sm:pt-6">
+                      <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <DomainIcon className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                           </div>
-                          <div>
-                            <CardTitle className="text-lg">{domain.title}</CardTitle>
-                            <CardDescription>{domain.scaleKey}</CardDescription>
+                          <div className="min-w-0">
+                            <CardTitle className="text-sm sm:text-lg truncate">{domain.title}</CardTitle>
+                            <CardDescription className="text-[10px] sm:text-sm">{domain.scaleKey}</CardDescription>
                           </div>
                         </div>
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getStatusBadgeClasses(status)}`}>
+                        <span className={`px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-sm font-medium border flex-shrink-0 self-start xs:self-auto ${getStatusBadgeClasses(status)}`}>
                           {getStatusLabel(status)}
                         </span>
                       </div>
                     </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground">{recommendation}</p>
+                    <CardContent className="px-3 sm:px-6 pb-3 sm:pb-6">
+                      <p className="text-xs sm:text-sm text-muted-foreground">{recommendation}</p>
                     </CardContent>
                   </Card>
                 );
@@ -926,41 +926,46 @@ export default function SnapshotPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+            <div className="flex flex-col gap-2 sm:gap-3 mb-6 sm:mb-8">
               <Button 
                 onClick={() => {
                   disableDemoMode();
                   setShowDemoResults(false);
                 }}
-                className="gap-2 bg-gradient-to-r from-primary to-emerald-600 hover:from-primary/90 hover:to-emerald-600/90"
+                className="w-full gap-2 bg-gradient-to-r from-primary to-emerald-600 hover:from-primary/90 hover:to-emerald-600/90 text-xs sm:text-sm h-9 sm:h-10"
               >
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
                 Take Real Snapshot
               </Button>
-              <Button variant="outline" onClick={() => {
-                setShowDemoResults(false);
-                setShowDemoWalkthrough(true);
-              }}>
-                <RotateCcw className="h-4 w-4 mr-2" />
-                Review Demo Walkthrough
-              </Button>
-              <Button 
-                variant="outline" 
-                onClick={() => {
-                  disableDemoMode();
-                  setShowDemoResults(false);
-                }}
-                className="border-amber-500/50 hover:bg-amber-500/10"
-              >
-                <X className="h-4 w-4 mr-2" />
-                End Demo
-              </Button>
-            </div>
-            <div className="flex justify-center mb-8">
-              <Button asChild variant="ghost" className="gap-2 text-muted-foreground">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                <Button 
+                  variant="outline" 
+                  onClick={() => {
+                    setShowDemoResults(false);
+                    setShowDemoWalkthrough(true);
+                  }}
+                  className="gap-1 sm:gap-2 text-[10px] sm:text-sm h-8 sm:h-10 px-2 sm:px-4"
+                >
+                  <RotateCcw className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
+                  <span className="truncate">Review Demo</span>
+                </Button>
+                <Button 
+                  variant="outline" 
+                  onClick={() => {
+                    disableDemoMode();
+                    setShowDemoResults(false);
+                  }}
+                  className="gap-1 sm:gap-2 border-amber-500/50 hover:bg-amber-500/10 text-[10px] sm:text-sm h-8 sm:h-10 px-2 sm:px-4"
+                >
+                  <X className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
+                  <span className="truncate">End Demo</span>
+                </Button>
+              </div>
+              <Button asChild variant="ghost" className="gap-2 text-muted-foreground text-xs sm:text-sm h-8 sm:h-10">
                 <Link to="/command-center">
-                  <Home className="h-4 w-4" />
-                  Go to Command Center
+                  <Home className="h-3 w-3 sm:h-4 sm:w-4" />
+                  <span className="hidden sm:inline">Go to Command Center</span>
+                  <span className="sm:hidden">Command Center</span>
                 </Link>
               </Button>
             </div>

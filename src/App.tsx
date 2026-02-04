@@ -1,4 +1,4 @@
-// App router v1.1.36 - Fix mobile responsiveness for pills and text
+// App router v1.1.37 - Fix demo results mobile overflow for pills and titles
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
