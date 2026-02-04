@@ -658,18 +658,18 @@ export default function SitePrepPage() {
 
           {/* Tabs */}
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="mb-4 h-auto flex flex-wrap sm:inline-flex sm:flex-nowrap w-full sm:w-auto gap-1 p-1">
-              <TabsTrigger value="all" className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
-                <span className="sm:hidden">All</span>
-                <span className="hidden sm:inline">All Items</span>
-              </TabsTrigger>
-              {complianceDomains.map(domain => (
-                <TabsTrigger key={domain.id} value={domain.id} className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
-                  <span className="sm:hidden">{domain.name.split(' ')[0]}</span>
-                  <span className="hidden sm:inline">{domain.name}</span>
+            <div className="mb-4 overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
+              <TabsList className="h-auto inline-flex w-max sm:w-auto gap-1 p-1">
+                <TabsTrigger value="all" className="text-xs sm:text-sm px-3 whitespace-nowrap">
+                  All
                 </TabsTrigger>
-              ))}
-            </TabsList>
+                {complianceDomains.map(domain => (
+                  <TabsTrigger key={domain.id} value={domain.id} className="text-xs sm:text-sm px-3 whitespace-nowrap">
+                    {domain.name.split(' ')[0]}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </div>
 
             <TabsContent value={activeTab}>
               <Card>
