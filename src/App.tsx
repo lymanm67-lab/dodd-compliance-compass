@@ -243,6 +243,7 @@ function AnimatedRoutes() {
             <Route path="/billing" element={<BillingPage />} />
             <Route path="/ehr" element={<EHRPage />} />
             <Route path="/staff-onboarding" element={<StaffOnboardingPage />} />
+            <Route path="/onboarding" element={<Navigate to="/staff-onboarding" replace />} />
             <Route path="/welcome" element={<OnboardingPage />} />
             <Route path="/videos" element={<TrainingVideoLibraryPage />} />
             <Route path="/training-courses" element={<TrainingCoursesPage />} />
