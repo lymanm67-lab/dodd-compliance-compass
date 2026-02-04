@@ -12,6 +12,8 @@ import { useDemo } from "@/contexts/DemoContext";
 import { IWillTTSInstructions } from "@/components/IWillTTSInstructions";
 import { MindsetFrameworkTTS } from "@/components/MindsetFrameworkTTS";
 import { SelfAssessmentTTS } from "@/components/SelfAssessmentTTS";
+import { ICantCycleTTS } from "@/components/ICantCycleTTS";
+import { IWillFrameworkTTS } from "@/components/IWillFrameworkTTS";
 import { PageTourHeader } from "@/components/PageTourHeader";
 import { FloAICoach } from "@/components/FloAICoach";
 import { FlaskConical } from "lucide-react";
@@ -226,12 +228,15 @@ export default function MindsetFrameworkPage() {
               <RefreshCw className="h-8 w-8 text-destructive" />
             </div>
             <CardTitle className="text-2xl text-destructive">The I CAN'T Cycle</CardTitle>
-            <CardDescription className="text-base max-w-2xl mx-auto">
+          <CardDescription className="text-base max-w-2xl mx-auto">
               In the I CAN'T cycle, you keep circling the same mountain—facing the same citations, 
               the same staffing struggles, the same compliance gaps year after year.
             </CardDescription>
           </CardHeader>
           <CardContent>
+            {/* TTS Guide for I CAN'T Cycle */}
+            <ICantCycleTTS />
+            
             <div className="grid md:grid-cols-5 gap-4">
               {icantItems.map((item, index) => (
                 <Card key={index} className="bg-card border-destructive/30 hover:shadow-lg transition-shadow">
@@ -287,6 +292,9 @@ export default function MindsetFrameworkPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            {/* TTS Guide for I WILL Framework */}
+            <IWillFrameworkTTS />
+            
             <div className="grid md:grid-cols-5 gap-4">
               {iwillItems.map((item, index) => (
                 <Card key={index} className="bg-card border-[hsl(var(--traffic-green))]/30 hover:shadow-lg transition-shadow">
