@@ -211,9 +211,10 @@ export function MUIPocketCard() {
   return (
     <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="gap-2">
-          <CreditCard className="h-4 w-4" />
-          MUI Pocket Card
+        <Button variant="outline" className="gap-2 text-xs sm:text-sm px-2 sm:px-4">
+          <CreditCard className="h-4 w-4 flex-shrink-0" />
+          <span className="hidden sm:inline">MUI Pocket Card</span>
+          <span className="sm:hidden">Pocket Card</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
