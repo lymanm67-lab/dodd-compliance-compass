@@ -62,6 +62,7 @@ import {
 interface OnboardingWizardProps {
   onComplete: () => void;
   isRetake?: boolean;
+  editingProfileId?: string | null;
 }
 
 // Map step IDs to their components
@@ -96,20 +97,41 @@ const STEP_COMPONENTS: Record<string, React.FC<any>> = {
   goals: GoalsStep,
 };
 
-export function OnboardingWizard({ onComplete, isRetake = false }: OnboardingWizardProps) {
+export function OnboardingWizard({ onComplete, isRetake = false, editingProfileId = null }: OnboardingWizardProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [selectedProviderType, setSelectedProviderType] = useState<ProviderTypeId | null>(null);
   const [showReview, setShowReview] = useState(false);
   const { completeOnboarding } = useOnboardingProgress();
-  const { createProfile, profiles } = useAgencyProfiles();
+  const { createProfile, profiles, updateProfile } = useAgencyProfiles();
   const [demoMode, setDemoMode] = useState(false);
   const [ttsPlaying, setTtsPlaying] = useState(false);
   const [ttsPaused, setTtsPaused] = useState(false);
+  const [isEditMode, setIsEditMode] = useState(false);
   const [formData, setFormData] = useState<Record<string, any>>({
     enableEmailNotifications: true,
     enablePushNotifications: true,
     reminderDays: "30",
   });
+
+  // Load existing profile data when editing
+  useEffect(() => {
+    if (editingProfileId && profiles.length > 0) {
+      const profileToEdit = profiles.find(p => p.id === editingProfileId);
+      if (profileToEdit) {
+        setIsEditMode(true);
+        setSelectedProviderType(profileToEdit.provider_type as ProviderTypeId);
+        // Load setup data from the profile
+        if (profileToEdit.setup_data) {
+          setFormData(prev => ({
+            ...prev,
+            ...(profileToEdit.setup_data as Record<string, any>),
+          }));
+        }
+        // Skip provider selection step, go to step 1
+        setCurrentStep(1);
+      }
+    }
+  }, [editingProfileId, profiles]);
 
   // Step-specific TTS narrations based on step ID
   const STEP_NARRATIONS: Record<string, string> = {
@@ -326,20 +348,34 @@ export function OnboardingWizard({ onComplete, isRetake = false }: OnboardingWiz
         ...formData,
       };
       
-      // Create agency profile
+      // Update existing profile or create new one
       const profileName = formData.agencyName || `${PROVIDER_TYPE_CONFIG[selectedProviderType!]?.shortLabel} Agency`;
-      await createProfile(profileName, selectedProviderType!, formData, profiles.length === 0);
+      
+      if (isEditMode && editingProfileId) {
+        // Update existing profile
+        await updateProfile(editingProfileId, {
+          profile_name: profileName,
+          setup_data: formData,
+          setup_completed: true,
+        });
+        toast.success("Profile Updated!", {
+          description: "Your agency profile has been updated successfully.",
+        });
+      } else {
+        // Create new profile
+        await createProfile(profileName, selectedProviderType!, formData, profiles.length === 0);
+        toast.success("Welcome to FocusOS!", {
+          description: profiles.length > 0 
+            ? "New agency profile created successfully!" 
+            : "Your agency is ready to go!",
+        });
+      }
       
       await completeOnboarding(metadata);
       localStorage.setItem("agency-settings", JSON.stringify({ ...formData, providerType: selectedProviderType }));
       localStorage.setItem("selected-provider-type", selectedProviderType!);
       localStorage.setItem("onboarding-complete", "true");
       
-      toast.success("Welcome to FocusOS!", {
-        description: profiles.length > 0 
-          ? "New agency profile created successfully!" 
-          : "Your agency is ready to go!",
-      });
       onComplete();
       return;
     }

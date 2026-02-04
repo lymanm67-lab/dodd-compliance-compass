@@ -62,17 +62,27 @@ export default function OnboardingPage() {
     // Clear the selected provider type to start fresh
     localStorage.removeItem("selected-provider-type");
     setIsRetake(false);
+    setEditingProfileId(null);
     setShowWizard(true);
     speakText("Starting a new agency profile. You can set up a different provider type while keeping your existing profiles.");
   };
 
   const handleRetake = () => {
     setIsRetake(true);
+    setEditingProfileId(null);
     setShowWizard(true);
     speakText("Retaking agency setup. Your previous answers will be cleared and you can start fresh.");
     // Clear previous setup data
     localStorage.removeItem("onboarding-complete");
     localStorage.removeItem("agency-settings");
+  };
+
+  const handleEditProfile = (profileId: string, providerType: string) => {
+    setEditingProfileId(profileId);
+    setIsRetake(false);
+    localStorage.setItem("selected-provider-type", providerType);
+    setShowWizard(true);
+    speakText("Editing your agency profile. Your existing answers will be loaded so you can make changes.");
   };
 
   const handleDeleteProfile = async (profileId: string) => {
@@ -105,7 +115,11 @@ export default function OnboardingPage() {
     return (
       <>
         <PageSEOConfig page="welcome" />
-        <OnboardingWizard onComplete={handleComplete} isRetake={isRetake} />
+        <OnboardingWizard 
+          onComplete={handleComplete} 
+          isRetake={isRetake} 
+          editingProfileId={editingProfileId}
+        />
       </>
     );
   }
@@ -190,10 +204,7 @@ export default function OnboardingPage() {
                         <Button
                           variant="outline"
                           size="sm"
-                          onClick={() => {
-                            // Navigate to a page where they can view/edit this profile's settings
-                            toast.info("Edit feature coming soon");
-                          }}
+                          onClick={() => handleEditProfile(profile.id, profile.provider_type)}
                           className="flex-1"
                         >
                           <Edit className="w-3 h-3 mr-1" />
