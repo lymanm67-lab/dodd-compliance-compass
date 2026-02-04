@@ -109,17 +109,29 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
   };
 
   const captureFromWebcam = () => {
-    if (!videoRef.current || !canvasRef.current) return;
+    if (!videoRef.current || !canvasRef.current) {
+      toast.error("Webcam not ready. Please try again.");
+      return;
+    }
 
     const video = videoRef.current;
     const canvas = canvasRef.current;
+    
+    // Ensure video has valid dimensions before capturing
+    if (!video.videoWidth || !video.videoHeight) {
+      toast.error("Video not ready yet. Please wait a moment and try again.");
+      return;
+    }
     
     // Set canvas size to video size
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) {
+      toast.error("Failed to initialize capture. Please try again.");
+      return;
+    }
     
     // Draw the video frame to canvas
     ctx.drawImage(video, 0, 0);
@@ -127,7 +139,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     // Convert to blob/file
     canvas.toBlob((blob) => {
       if (!blob) {
-        toast.error("Failed to capture image");
+        toast.error("Failed to capture image. Please ensure the webcam is working and try again.");
         return;
       }
       
