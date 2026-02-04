@@ -216,15 +216,15 @@ export function SnapshotDemoWalkthrough({ onComplete, onEndDemo }: SnapshotDemoW
       {/* Demo Mode Header */}
       <Card className="bg-amber-500/10 border-amber-500/30">
         <CardContent className="py-3 sm:py-4 px-3 sm:px-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
-            <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
                 <FlaskConical className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600" />
               </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-1 sm:gap-2">
-                  <p className="font-medium text-foreground text-sm sm:text-base">Demo Walkthrough</p>
-                  <Badge className="bg-amber-500 text-white text-[10px] sm:text-xs px-1.5 sm:px-2">Active</Badge>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1 sm:gap-2">
+                  <p className="font-medium text-foreground text-sm sm:text-base whitespace-nowrap">Demo Walkthrough</p>
+                  <Badge className="bg-amber-500 text-white text-[10px] sm:text-xs px-1.5 sm:px-2 flex-shrink-0">Active</Badge>
                 </div>
                 <p className="text-[10px] sm:text-xs text-muted-foreground truncate">
                   Step {currentStep + 1}/{totalSteps} — Listen to learn
