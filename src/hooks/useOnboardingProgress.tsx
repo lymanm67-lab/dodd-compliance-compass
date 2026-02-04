@@ -20,9 +20,10 @@ interface OnboardingProgressState {
   percentComplete: number;
 }
 
+// Default steps - actual steps vary by provider type but we need a fallback
 const DEFAULT_STEPS = [
-  { id: "agency_info", name: "Agency Info" },
-  { id: "team_setup", name: "Team Setup" },
+  { id: "provider_type", name: "Provider Type" },
+  { id: "agency_info", name: "Organization Info" },
   { id: "notifications", name: "Notifications" },
   { id: "goals", name: "Goals" },
 ];
