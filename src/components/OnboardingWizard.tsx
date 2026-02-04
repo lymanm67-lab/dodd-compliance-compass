@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -11,10 +11,14 @@ import {
   Sparkles,
   Play,
   RotateCcw,
-  FlaskConical
+  FlaskConical,
+  Pause,
+  Square,
+  Volume2
 } from "lucide-react";
 import { toast } from "sonner";
 import { getDemoDataForProvider } from "@/constants/onboardingDemoData";
+import { speakText, stopSpeaking, pauseSpeaking, resumeSpeaking } from "@/lib/speechUtils";
 import { useOnboardingProgress } from "@/hooks/useOnboardingProgress";
 import { ProviderTypeId, PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
 import { getOnboardingSteps, OnboardingStepConfig } from "@/config/onboardingSteps";
@@ -91,11 +95,91 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
   const [selectedProviderType, setSelectedProviderType] = useState<ProviderTypeId | null>(null);
   const { completeOnboarding } = useOnboardingProgress();
   const [demoMode, setDemoMode] = useState(false);
+  const [ttsPlaying, setTtsPlaying] = useState(false);
+  const [ttsPaused, setTtsPaused] = useState(false);
   const [formData, setFormData] = useState<Record<string, any>>({
     enableEmailNotifications: true,
     enablePushNotifications: true,
     reminderDays: "30",
   });
+
+  // TTS narration for demo mode steps
+  const getDemoNarration = useCallback((step: number, providerType: ProviderTypeId) => {
+    const providerName = PROVIDER_TYPE_CONFIG[providerType]?.shortLabel || "provider";
+    
+    const narrations: Record<number, string> = {
+      0: `Welcome to demo mode! I've selected ${providerName} as your provider type. This shows you what a fully configured agency looks like. Click Continue to explore each setup step with pre-filled sample data.`,
+      1: `This is the Agency Information step. Notice how I've filled in a sample agency name, contact details, and license information. In your real setup, you'll enter your actual business details here.`,
+      2: `Here you can see the service configuration options. The demo shows typical settings for a ${providerName} operation. You can adjust these based on your specific services.`,
+      3: `This step covers compliance and documentation requirements. Demo mode shows best practice configurations that help ensure you meet Ohio DODD requirements.`,
+      4: `The notification preferences are set to help you stay on top of important deadlines. You can customize how and when you receive compliance reminders.`,
+      5: `Finally, this is where you set your agency goals. The demo shows common objectives like improving compliance scores and growing your client base.`,
+    };
+    
+    return narrations[step] || `Step ${step + 1}: This section shows sample configuration for your ${providerName} agency. Review the pre-filled data to understand what information is needed.`;
+  }, []);
+
+  // Speak current step narration
+  const speakStepNarration = useCallback(() => {
+    if (!demoMode || !selectedProviderType) return;
+    
+    stopSpeaking();
+    const narration = getDemoNarration(currentStep, selectedProviderType);
+    
+    // Set up speech synthesis event handlers
+    const utterance = new SpeechSynthesisUtterance(narration);
+    utterance.onstart = () => {
+      setTtsPlaying(true);
+      setTtsPaused(false);
+    };
+    utterance.onend = () => {
+      setTtsPlaying(false);
+      setTtsPaused(false);
+    };
+    utterance.onerror = () => {
+      setTtsPlaying(false);
+      setTtsPaused(false);
+    };
+    
+    speakText(narration);
+    setTtsPlaying(true);
+  }, [demoMode, selectedProviderType, currentStep, getDemoNarration]);
+
+  // TTS Controls
+  const handleTTSPlayPause = useCallback(() => {
+    if (ttsPlaying && !ttsPaused) {
+      pauseSpeaking();
+      setTtsPaused(true);
+    } else if (ttsPaused) {
+      resumeSpeaking();
+      setTtsPaused(false);
+    } else {
+      speakStepNarration();
+    }
+  }, [ttsPlaying, ttsPaused, speakStepNarration]);
+
+  const handleTTSStop = useCallback(() => {
+    stopSpeaking();
+    setTtsPlaying(false);
+    setTtsPaused(false);
+  }, []);
+
+  // Auto-narrate when demo mode step changes
+  useEffect(() => {
+    if (demoMode && selectedProviderType) {
+      const timer = setTimeout(() => {
+        speakStepNarration();
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [currentStep, demoMode, selectedProviderType]);
+
+  // Stop TTS on unmount
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
 
   // Load demo data for selected provider type
   const loadDemoData = () => {
@@ -109,13 +193,22 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
       ...demoData,
     });
     setDemoMode(true);
-    toast.success("Demo data loaded! Explore the setup wizard with sample data.", {
+    
+    // Speak intro narration
+    const providerName = PROVIDER_TYPE_CONFIG[demoProviderType]?.shortLabel || "agency";
+    speakText(`Demo mode activated for ${providerName}. I'll guide you through each setup step with sample data. Use the audio controls to pause or stop narration at any time.`);
+    setTtsPlaying(true);
+    
+    toast.success("Demo data loaded! Audio guide enabled.", {
       icon: <FlaskConical className="w-4 h-4" />,
     });
   };
 
   // Clear demo data
   const clearDemoData = () => {
+    stopSpeaking();
+    setTtsPlaying(false);
+    setTtsPaused(false);
     setFormData({
       enableEmailNotifications: true,
       enablePushNotifications: true,
@@ -300,30 +393,71 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
         
         {/* Demo Mode Banner */}
         {demoMode ? (
-          <div className="mx-4 mt-4 p-3 rounded-lg bg-amber-100 border border-amber-300 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <FlaskConical className="w-5 h-5 text-amber-600" />
-              <span className="text-sm font-medium text-amber-800">Demo Mode Active</span>
-              <Badge variant="outline" className="bg-amber-200 text-amber-800 border-amber-400 text-xs">
-                Sample Data
-              </Badge>
+          <div className="mx-4 mt-4 p-3 rounded-lg bg-amber-100 border border-amber-300">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <FlaskConical className="w-5 h-5 text-amber-600" />
+                <span className="text-sm font-medium text-amber-800">Demo Mode Active</span>
+                <Badge variant="outline" className="bg-amber-200 text-amber-800 border-amber-400 text-xs">
+                  Sample Data
+                </Badge>
+              </div>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={clearDemoData}
+                className="h-7 gap-1.5 text-amber-700 hover:text-amber-900 hover:bg-amber-200"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Clear
+              </Button>
             </div>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              onClick={clearDemoData}
-              className="h-7 gap-1.5 text-amber-700 hover:text-amber-900 hover:bg-amber-200"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Clear
-            </Button>
+            
+            {/* TTS Audio Controls */}
+            <div className="flex items-center gap-2 mt-2 pt-2 border-t border-amber-300/50">
+              <Volume2 className="w-4 h-4 text-amber-600" />
+              <span className="text-xs text-amber-700 mr-2">Audio Guide:</span>
+              
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleTTSPlayPause}
+                className={`h-7 w-7 p-0 rounded-full ${
+                  ttsPlaying && !ttsPaused 
+                    ? 'bg-amber-500 text-white hover:bg-amber-600' 
+                    : 'bg-amber-200 text-amber-700 hover:bg-amber-300'
+                }`}
+                title={ttsPlaying && !ttsPaused ? "Pause" : ttsPaused ? "Resume" : "Play"}
+              >
+                {ttsPlaying && !ttsPaused ? (
+                  <Pause className="w-3.5 h-3.5" />
+                ) : (
+                  <Play className="w-3.5 h-3.5 ml-0.5" />
+                )}
+              </Button>
+              
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleTTSStop}
+                disabled={!ttsPlaying && !ttsPaused}
+                className="h-7 w-7 p-0 rounded-full bg-amber-200 text-amber-700 hover:bg-amber-300 disabled:opacity-40"
+                title="Stop"
+              >
+                <Square className="w-3 h-3" />
+              </Button>
+              
+              <span className="text-xs text-amber-600 ml-1">
+                {ttsPlaying && !ttsPaused ? "Playing..." : ttsPaused ? "Paused" : "Ready"}
+              </span>
+            </div>
           </div>
         ) : (
           <div className="mx-4 mt-4 p-3 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Play className="w-5 h-5 text-blue-600" />
+              <Volume2 className="w-5 h-5 text-blue-600" />
               <span className="text-sm text-blue-800">
-                <span className="font-medium">New here?</span> Try demo mode to explore with sample data
+                <span className="font-medium">New here?</span> Try demo mode with audio guide
               </span>
             </div>
             <Button 
