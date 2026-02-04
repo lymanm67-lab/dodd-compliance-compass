@@ -317,6 +317,7 @@ export default function AdminAuth() {
                     onChange={(e) => setEmail(e.target.value)}
                     className={`pl-10 ${errors.email ? "border-destructive" : ""}`}
                     disabled={submitting}
+                    autoComplete="email"
                   />
                 </div>
                 {errors.email && (
@@ -350,6 +351,7 @@ export default function AdminAuth() {
                     onChange={(e) => setPassword(e.target.value)}
                     className={`pl-10 ${errors.password ? "border-destructive" : ""}`}
                     disabled={submitting}
+                    autoComplete={isLogin ? "current-password" : "new-password"}
                   />
                 </div>
                 {errors.password && (

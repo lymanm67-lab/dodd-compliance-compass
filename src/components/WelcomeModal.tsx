@@ -128,17 +128,38 @@ export function WelcomeModal() {
         <div className="space-y-3">
           <Card 
             className="cursor-pointer border-2 hover:border-primary transition-colors group"
-            onClick={handleStartTour}
+            onClick={() => {
+              handleClose();
+              navigate("/welcome");
+            }}
           >
             <CardContent className="p-4 flex items-start gap-4">
               <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                <Map className="h-5 w-5 text-primary" />
+                <Rocket className="h-5 w-5 text-primary" />
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h4 className="font-semibold">Take the Guided Tour</h4>
+                  <h4 className="font-semibold">Set Up Your Agency</h4>
                   <Badge className="bg-accent text-accent-foreground text-xs">Recommended</Badge>
                 </div>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Configure your provider type for a personalized experience
+                </p>
+              </div>
+              <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="cursor-pointer border-2 hover:border-primary transition-colors group"
+            onClick={handleStartTour}
+          >
+            <CardContent className="p-4 flex items-start gap-4">
+              <div className="p-2 rounded-lg bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors">
+                <Map className="h-5 w-5 text-blue-600" />
+              </div>
+              <div className="flex-1">
+                <h4 className="font-semibold">Take the Guided Tour</h4>
                 <p className="text-sm text-muted-foreground mt-1">
                   Step-by-step walkthrough with demo data to see all features
                 </p>
@@ -212,15 +233,9 @@ export function WelcomeModal() {
             </>
           ) : (
             <div className="flex flex-col gap-2 w-full">
-              <Button onClick={handleStartTour} className="gap-2 w-full" disabled={autoStarting}>
-                {autoStarting ? (
-                  <>Loading Tour...</>
-                ) : (
-                  <>
-                    <Map className="h-4 w-4" />
-                    Start Guided Tour (Recommended)
-                  </>
-                )}
+              <Button onClick={() => { handleClose(); navigate("/welcome"); }} className="gap-2 w-full">
+                <Rocket className="h-4 w-4" />
+                Set Up Agency (Recommended)
               </Button>
               <Button variant="ghost" onClick={handleClose} className="w-full text-muted-foreground">
                 I'll explore on my own
