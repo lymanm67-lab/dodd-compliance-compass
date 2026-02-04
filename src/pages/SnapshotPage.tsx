@@ -898,14 +898,37 @@ export default function SnapshotPage() {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-              <Button variant="outline" onClick={() => setShowDemoResults(false)}>
-                <RotateCcw className="h-4 w-4 mr-2" />
+              <Button 
+                onClick={() => {
+                  disableDemoMode();
+                  setShowDemoResults(false);
+                }}
+                className="gap-2 bg-gradient-to-r from-primary to-emerald-600 hover:from-primary/90 hover:to-emerald-600/90"
+              >
+                <ArrowRight className="h-4 w-4" />
                 Take Real Snapshot
               </Button>
-              <Button asChild variant="outline">
-                <Link to="/">
-                  <Home className="h-4 w-4 mr-2" />
-                  Go to Dashboard
+              <Button variant="outline" onClick={() => setShowDemoResults(false)}>
+                <RotateCcw className="h-4 w-4 mr-2" />
+                Retake Demo
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => {
+                  disableDemoMode();
+                  setShowDemoResults(false);
+                }}
+                className="border-amber-500/50 hover:bg-amber-500/10"
+              >
+                <X className="h-4 w-4 mr-2" />
+                End Demo
+              </Button>
+            </div>
+            <div className="flex justify-center mb-8">
+              <Button asChild variant="ghost" className="gap-2 text-muted-foreground">
+                <Link to="/command-center">
+                  <Home className="h-4 w-4" />
+                  Go to Command Center
                 </Link>
               </Button>
             </div>
@@ -1121,9 +1144,9 @@ export default function SnapshotPage() {
                 Take Again
               </Button>
               <Button asChild variant="outline">
-                <Link to="/">
+                <Link to="/command-center">
                   <Home className="h-4 w-4 mr-2" />
-                  Go to Dashboard
+                  Go to Command Center
                 </Link>
               </Button>
             </div>

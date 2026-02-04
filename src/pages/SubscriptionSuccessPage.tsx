@@ -80,9 +80,9 @@ export default function SubscriptionSuccessPage() {
                       </p>
                       
                       <div className="flex flex-col gap-3">
-                        <Link to="/">
+                        <Link to="/command-center">
                           <Button className="w-full gap-2">
-                            Go to Dashboard
+                            Go to Command Center
                             <ArrowRight className="h-4 w-4" />
                           </Button>
                         </Link>

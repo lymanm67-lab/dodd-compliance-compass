@@ -26,7 +26,7 @@ export default function AnalyticsDashboard() {
   return (
     <>
       <Helmet>
-        <title>Analytics Dashboard | FocusOS</title>
+        <title>Industry Analytics | FocusOS</title>
         <meta name="description" content="DSP compensation benchmarks, provider health scores, peer rankings, and ROI calculator for Ohio I/DD agencies." />
       </Helmet>
 
@@ -36,7 +36,7 @@ export default function AnalyticsDashboard() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold">Analytics Dashboard</h1>
+            <h1 className="text-2xl font-bold">Industry Analytics</h1>
             <p className="text-muted-foreground">
               Industry benchmarks, health scores, and ROI insights
             </p>

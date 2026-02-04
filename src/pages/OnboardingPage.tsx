@@ -279,7 +279,7 @@ export default function OnboardingPage() {
               </CardContent>
             </Card>
 
-            {/* Go to Dashboard */}
+            {/* Go to Command Center */}
             <Card 
               className="cursor-pointer hover:shadow-lg transition-all bg-gradient-to-br from-primary/5 to-primary/10 group"
               onClick={handleGoToDashboard}
@@ -290,7 +290,7 @@ export default function OnboardingPage() {
                 </div>
                 <h3 className="font-semibold mb-1">Go to Command Center</h3>
                 <p className="text-sm text-muted-foreground">
-                  View your dashboard
+                  View your command center
                 </p>
                 <ArrowRight className="w-4 h-4 mt-2 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
               </CardContent>

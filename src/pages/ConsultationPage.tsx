@@ -233,8 +233,8 @@ export default function ConsultationPage() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild variant="outline">
-                <Link to="/">
-                  Return to Dashboard
+                <Link to="/command-center">
+                  Return to Command Center
                 </Link>
               </Button>
               <Button asChild>

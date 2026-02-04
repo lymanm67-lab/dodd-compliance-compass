@@ -368,7 +368,7 @@ export function DemoTourGuide({ onComplete }: DemoTourGuideProps) {
       description: "You can restart the tour anytime from Demo Settings.",
     });
     if (onComplete) onComplete();
-    navigate("/dashboard");
+    navigate("/command-center");
   };
 
   const toggleMinimize = () => {

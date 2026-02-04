@@ -90,9 +90,9 @@ export default function CoachingSuccessPage() {
                   Back to Playbook
                 </Button>
               </Link>
-              <Link to="/dashboard" className="flex-1">
+              <Link to="/command-center" className="flex-1">
                 <Button className="w-full">
-                  Go to Dashboard
+                  Go to Command Center
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </Link>
