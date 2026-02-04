@@ -298,6 +298,15 @@ export function OnboardingWizard({ onComplete, isRetake = false, editingProfileI
     setDemoCompleted(false);
     setCurrentStep(0);
     setSelectedProviderType(null);
+    
+    // Clear any stale completion flags if user has no real completed profiles
+    const hasRealCompletedProfiles = profiles.some(p => p.setup_completed && !p.profile_name?.includes('Demo'));
+    if (!hasRealCompletedProfiles) {
+      localStorage.removeItem("onboarding-complete");
+      localStorage.removeItem("agency-settings");
+      localStorage.removeItem("selected-provider-type");
+    }
+    
     toast.info("Demo ended. Start your real setup!");
   };
 
