@@ -911,9 +911,6 @@ export default function ProviderTypesPage() {
       <PageSEOConfig page="providerTypes" />
       
       <div className="container mx-auto px-4 py-8 max-w-7xl">
-        {/* Demo Mode Banner */}
-        {isDemoMode && <DemoModeBanner />}
-
         {/* Demo Provider Profile Card */}
         {isDemoMode && (
           <Card className="mb-8 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border-emerald-500/30">
