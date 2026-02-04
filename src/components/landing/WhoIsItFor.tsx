@@ -131,10 +131,11 @@ export function WhoIsItFor() {
                   <p>
                     FocusOS was created to be the system I wished I had when I started—a <strong className="text-foreground">
                     vertical ERP built specifically for HCBS providers</strong>, covering HR, Operations, Finance, 
-                    and Compliance in one integrated operating system.
+                    and Compliance in one integrated operating system. Including our <strong className="text-foreground">
+                    Paperwork Playbook</strong> that shows you exactly what to do first and why.
                   </p>
                 </div>
-                <div className="mt-6 flex items-center gap-4 pt-4 border-t border-primary/10">
+                <div className="mt-6 flex items-center gap-4 pt-4 border-t border-primary/10 flex-wrap">
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="h-4 w-4 text-traffic-green" />
                     <span className="text-foreground font-medium">Provider-tested workflows</span>
@@ -142,6 +143,10 @@ export function WhoIsItFor() {
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="h-4 w-4 text-traffic-green" />
                     <span className="text-foreground font-medium">Ohio DODD compliance built-in</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                    <span className="text-foreground font-medium">Paperwork Playbook included</span>
                   </div>
                 </div>
               </div>

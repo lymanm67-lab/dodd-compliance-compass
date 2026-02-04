@@ -49,16 +49,16 @@ export function WhatIsFocusOS() {
           <motion.div variants={itemVariants} className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 text-primary px-4 py-2 rounded-full text-sm font-medium mb-4">
               <Compass className="h-4 w-4" />
-              The System
+              Vertical ERP for HCBS
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               What FOCUS is
             </h2>
             <p className="text-xl text-foreground font-medium mb-2">
-              FOCUS is your audit-readiness operating system.
+              FOCUS is your <span className="text-primary">vertical ERP</span> — an audit-readiness operating system.
             </p>
             <p className="text-lg text-muted-foreground">
-              It helps you run compliance like a routine, not a rescue mission.
+              HR, Operations, Finance, and Compliance in one integrated platform built specifically for HCBS providers.
             </p>
           </motion.div>
 

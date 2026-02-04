@@ -11,7 +11,11 @@ import {
   CheckCircle2,
   FileSearch,
   Clock,
-  Target
+  Target,
+  Route,
+  Network,
+  ListChecks,
+  ClipboardList
 } from "lucide-react";
 
 const containerVariants = {
@@ -32,6 +36,16 @@ const itemVariants = {
 };
 
 const featureGroups = [
+  {
+    title: "Know what paperwork to do first",
+    icon: ClipboardList,
+    color: "from-amber-500 to-orange-500",
+    features: [
+      { icon: Route, text: "4-phase roadmap: Pre-Launch → Day 1-30 → Ongoing → Audit-Ready" },
+      { icon: Network, text: "Dependency mapping shows what must happen before what" },
+      { icon: ListChecks, text: "Provider-type filtering for your specific requirements" }
+    ]
+  },
   {
     title: "Build proof as work happens",
     icon: FileCheck,
@@ -86,7 +100,7 @@ export function FocusOSFeatures() {
           </motion.div>
 
           {/* Feature Groups */}
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {featureGroups.map((group, idx) => (
               <motion.div
                 key={idx}
