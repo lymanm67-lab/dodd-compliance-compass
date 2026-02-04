@@ -1,4 +1,4 @@
-// App router v1.1.41 - Fix reload loops on tab visibility and auth
+// App router v1.1.42 - Force preview rebuild
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
