@@ -456,24 +456,21 @@ export function AdvancedFinancialReports({ period = "month" }: { period?: string
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+          <div className="flex flex-wrap gap-1">
             {REPORT_EDUCATION.map((report) => (
               <button
                 key={report.id}
                 onClick={() => setActiveReport(report.id)}
-                className={`p-3 rounded-lg border text-left transition-all ${
+                className={`flex items-center gap-2 px-3 py-2 text-sm font-medium transition-all border-b-2 ${
                   activeReport === report.id 
-                    ? "border-primary bg-primary/5 ring-1 ring-primary" 
-                    : "hover:bg-muted/50"
+                    ? "border-primary text-primary" 
+                    : "border-transparent text-muted-foreground hover:text-foreground hover:border-muted"
                 }`}
               >
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-primary">{report.icon}</span>
-                </div>
-                <p className="text-xs font-medium truncate">{report.name}</p>
-                <Badge className={`text-xs mt-1 ${FREQUENCY_CONFIG[report.frequency].color}`}>
-                  {FREQUENCY_CONFIG[report.frequency].label}
-                </Badge>
+                <span className={activeReport === report.id ? "text-primary" : "text-muted-foreground"}>
+                  {report.icon}
+                </span>
+                <span className="whitespace-nowrap">{report.name}</span>
               </button>
             ))}
           </div>
