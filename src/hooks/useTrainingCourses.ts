@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo, demoTrainingAchievements } from "@/contexts/DemoContext";
 import { toast } from "@/hooks/use-toast";
 import confetti from "canvas-confetti";
 
@@ -71,14 +72,48 @@ export interface UserBadge {
   earned_at: string;
 }
 
+// Helper to map demo categories to page filter categories
+function mapDemoCategoryToPageCategory(demoCategory: string): string {
+  const mapping: Record<string, string> = {
+    "Core Training": "rights",
+    "Health & Safety": "safety",
+    "Compliance": "compliance",
+    "Documentation": "documentation",
+    "Employment": "employment",
+    "Technology": "technology",
+    "Empathy": "empathy",
+  };
+  return mapping[demoCategory] || "compliance";
+}
+
 export function useTrainingCourses() {
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
   const [courses, setCourses] = useState<TrainingCourse[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalPoints, setTotalPoints] = useState(0);
   const [badges, setBadges] = useState<UserBadge[]>([]);
 
   const fetchCourses = useCallback(async () => {
+    // If demo mode is active, use demo data
+    if (isDemoMode) {
+      setLoading(true);
+      // Transform demo data to match TrainingCourse structure with categories
+      const demoCourses = demoTrainingAchievements.courses.map((course) => ({
+        ...course,
+        is_refresher: course.category === "Compliance" || course.category === "Health & Safety",
+        disclaimer_text: course.category === "Compliance" || course.category === "Health & Safety" 
+          ? "This is a refresher course and does not replace official DODD-required training."
+          : null,
+        // Map demo categories to page categories
+        category: mapDemoCategoryToPageCategory(course.category),
+      }));
+      setCourses(demoCourses as TrainingCourse[]);
+      setBadges(demoTrainingAchievements.badges as UserBadge[]);
+      setTotalPoints(demoTrainingAchievements.totalPoints);
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
       
@@ -173,7 +208,7 @@ export function useTrainingCourses() {
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, [user, isDemoMode]);
 
   const startCourse = async (courseId: string) => {
     if (!user) {
