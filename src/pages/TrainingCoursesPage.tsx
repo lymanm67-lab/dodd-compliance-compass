@@ -6,6 +6,8 @@ import { PointsDisplay } from "@/components/training/PointsDisplay";
 import { RefresherDisclaimer } from "@/components/training/RefresherDisclaimer";
 import { useTrainingCourses, TrainingCourse } from "@/hooks/useTrainingCourses";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -25,7 +27,9 @@ import {
   Briefcase,
   Volume2,
   VolumeX,
-  Award
+  Award,
+  FlaskConical,
+  RefreshCw
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
@@ -40,6 +44,7 @@ const PAGE_TTS_INTRO = `Welcome to the Ohio Department of Developmental Disabili
 export default function TrainingCoursesPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { isDemoMode, toggleDemoMode } = useDemo();
   const {
     courses,
     loading,
@@ -49,17 +54,21 @@ export default function TrainingCoursesPage() {
     completeModule,
     submitCaseStudy,
     completeCourse,
+    refetch,
   } = useTrainingCourses();
 
   const [view, setView] = useState<ViewState>({ type: "courses" });
   const [isSpeakingIntro, setIsSpeakingIntro] = useState(false);
 
   const handleStartCourse = async (courseId: string) => {
-    if (!user) {
+    // In demo mode, allow browsing without sign-in
+    if (!user && !isDemoMode) {
       navigate("/?redirect=/training-courses");
       return;
     }
-    await startCourse(courseId);
+    if (!isDemoMode) {
+      await startCourse(courseId);
+    }
     setView({ type: "course", courseId });
   };
 
@@ -371,6 +380,7 @@ export default function TrainingCoursesPage() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-3"
             >
               <Button
                 variant="outline"
@@ -381,15 +391,29 @@ export default function TrainingCoursesPage() {
                 {isSpeakingIntro ? (
                   <>
                     <VolumeX className="w-5 h-5 text-primary" />
-                    Stop Reading
+                    <span className="hidden sm:inline">Stop Reading</span>
+                    <span className="sm:hidden">Stop</span>
                   </>
                 ) : (
                   <>
                     <Volume2 className="w-5 h-5 text-primary" />
-                    Listen to Instructions
+                    <span className="hidden sm:inline">Listen to Instructions</span>
+                    <span className="sm:hidden">Listen</span>
                   </>
                 )}
               </Button>
+              {!isDemoMode && (
+                <Button
+                  variant="outline"
+                  size="lg"
+                  onClick={toggleDemoMode}
+                  className="gap-2 border-purple-500/50 hover:bg-purple-500/10 text-purple-600"
+                >
+                  <FlaskConical className="w-5 h-5" />
+                  <span className="hidden sm:inline">Load Demo Data</span>
+                  <span className="sm:hidden">Demo</span>
+                </Button>
+              )}
             </motion.div>
           </div>
         </div>
@@ -397,11 +421,42 @@ export default function TrainingCoursesPage() {
 
       <div className="container py-8">
         <div className="max-w-6xl mx-auto">
+          {/* Demo Mode Banner */}
+          {isDemoMode && (
+            <Card className="mb-6 bg-gradient-to-r from-purple-500/10 to-accent/10 border-purple-500/30">
+              <CardContent className="py-4">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 text-center sm:text-left">
+                    <FlaskConical className="h-5 w-5 text-purple-500 flex-shrink-0" />
+                    <div className="min-w-0">
+                      <p className="font-medium text-sm sm:text-base truncate">Demo Mode Active</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground">
+                        <span className="hidden sm:inline">Exploring with sample courses and progress data</span>
+                        <span className="sm:hidden">Sample data loaded</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <DemoDataBadge />
+                    <Button variant="outline" size="sm" onClick={() => refetch()}>
+                      <RefreshCw className="h-4 w-4 sm:mr-1" />
+                      <span className="hidden sm:inline">Refresh</span>
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={toggleDemoMode} className="text-purple-500 border-purple-500/50">
+                      <FlaskConical className="h-4 w-4 sm:mr-1" />
+                      <span className="hidden sm:inline">Exit Demo</span>
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
           {/* Refresher Disclaimer */}
           <RefresherDisclaimer />
 
           {/* Stats Cards */}
-          {user && (
+          {(user || isDemoMode) && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
