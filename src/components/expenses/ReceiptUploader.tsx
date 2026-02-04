@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { 
   Camera, 
   Upload, 
@@ -20,7 +21,8 @@ import {
   Image as ImageIcon,
   Video,
   VideoOff,
-  Circle
+  Circle,
+  Folder
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -40,6 +42,12 @@ interface ExtractedData {
   notes?: string;
 }
 
+interface ExpenseCategory {
+  id: string;
+  name: string;
+  provider_type: string | null;
+}
+
 interface ReceiptUploaderProps {
   providerType?: string;
   onReceiptProcessed?: (data: ExtractedData, filePath: string) => void;
@@ -54,6 +62,8 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
   const [extractedData, setExtractedData] = useState<ExtractedData | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [categories, setCategories] = useState<ExpenseCategory[]>([]);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
   
   // Webcam state
   const [isWebcamActive, setIsWebcamActive] = useState(false);
@@ -65,6 +75,20 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+
+  // Fetch categories on mount
+  useEffect(() => {
+    const fetchCategories = async () => {
+      const { data } = await supabase
+        .from("expense_categories")
+        .select("id, name, provider_type")
+        .or(`provider_type.eq.general,provider_type.eq.${providerType}`)
+        .eq("is_active", true)
+        .order("sort_order");
+      if (data) setCategories(data);
+    };
+    fetchCategories();
+  }, [providerType]);
 
   // Cleanup webcam on unmount
   useEffect(() => {
@@ -301,6 +325,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     setPreviewUrl(null);
     setExtractedData(null);
     setUploadProgress(0);
+    setSelectedCategoryId(null);
     stopSpeaking();
     setIsSpeaking(false);
     stopWebcam();
@@ -345,6 +370,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           confidence_score: extractedData.confidence,
           raw_extracted_data: JSON.parse(JSON.stringify(extractedData)),
           provider_type: providerType,
+          category_id: selectedCategoryId,
           status: "processed",
         });
 
@@ -624,12 +650,32 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                         <p className="font-medium">{extractedData.receipt_date}</p>
                       </div>
                     )}
-                    {extractedData.category_suggestion && (
-                      <div className="space-y-1">
-                        <Label className="text-xs text-muted-foreground">Category</Label>
-                        <Badge variant="secondary">{extractedData.category_suggestion}</Badge>
-                      </div>
-                    )}
+                    <div className="space-y-1 col-span-2">
+                      <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                        <Folder className="h-3 w-3" />
+                        Category
+                      </Label>
+                      <Select 
+                        value={selectedCategoryId || ""} 
+                        onValueChange={setSelectedCategoryId}
+                      >
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder={extractedData.category_suggestion || "Select category"} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {categories.map((cat) => (
+                            <SelectItem key={cat.id} value={cat.id}>
+                              {cat.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      {extractedData.category_suggestion && !selectedCategoryId && (
+                        <p className="text-xs text-muted-foreground">
+                          AI suggested: {extractedData.category_suggestion}
+                        </p>
+                      )}
+                    </div>
                     {extractedData.payment_method && (
                       <div className="space-y-1">
                         <Label className="text-xs text-muted-foreground">Payment</Label>
