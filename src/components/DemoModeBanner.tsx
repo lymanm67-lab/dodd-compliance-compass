@@ -95,10 +95,9 @@ export function DemoModeBanner() {
 
   return (
     <>
-      <div className="bg-emerald-600 text-white px-3 py-1.5">
+    <div className="bg-emerald-600 text-white px-3 py-1.5">
         <div className="container flex items-center justify-center gap-2 text-sm font-medium">
-          <FlaskConical className="h-3.5 w-3.5 flex-shrink-0" />
-          <span className="font-semibold text-xs">Demo Mode Active</span>
+          <span className="font-semibold text-xs whitespace-nowrap">Demo Mode Active</span>
           {scenario && (
             <Badge variant="outline" className="text-[9px] h-4 px-1.5 bg-emerald-700/30 border-emerald-400/40 text-emerald-100">
               {getScenarioName()}
