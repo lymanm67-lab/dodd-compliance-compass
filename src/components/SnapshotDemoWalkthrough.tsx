@@ -3,10 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 import { 
   Building2, Shield, Users, Crown, Star, ArrowRight, RotateCcw, 
   Volume2, VolumeX, Pause, Play, Loader2, Sparkles, FlaskConical,
-  CheckCircle2, X, Home
+  CheckCircle2, X, Home, Circle, AlertCircle
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
@@ -23,27 +25,37 @@ const iconMap: Record<string, React.ElementType> = {
   Excellence: Star,
 };
 
+// Pre-populated demo answers for each question (matching demoSnapshotResults outcomes)
+const demoAnswers: Record<string, TrafficLight> = {
+  // Structure (overall: green) - mostly green
+  s1: "green", s2: "green", s3: "yellow", s4: "green",
+  // Compliance (overall: yellow) - mixed  
+  c1: "yellow", c2: "green", c3: "yellow", c4: "green",
+  // Accountability (overall: green) - mostly green
+  a1: "green", a2: "green", a3: "green", a4: "yellow",
+  // Leadership (overall: red) - more reds
+  l1: "red", l2: "yellow", l3: "red", l4: "yellow",
+  // Excellence (overall: yellow) - mixed
+  e1: "yellow", e2: "green", e3: "yellow", e4: "red",
+};
+
 // TTS scripts for each domain
 const domainTTSScripts: Record<string, string> = {
-  structure: `Structure is the foundation of your agency. This domain evaluates your business entity formation, 
-    provider certifications, physical location compliance, and organizational policies. 
-    In this demo, we'll show you sample questions and how answers translate to traffic-light indicators.
-    Green means compliant, yellow needs attention, and red requires immediate action.`,
+  structure: `Structure is the foundation of your agency. This domain evaluates your policies, organizational chart, job descriptions, and emergency procedures. 
+    Here you can see actual assessment questions with pre-populated traffic-light answers. 
+    Green means fully compliant and documented. Yellow indicates work in progress. Red means not in place.`,
   
-  compliance: `The Compliance domain assesses your regulatory adherence. This includes documentation practices, 
-    incident reporting procedures, rights protection policies, and service delivery standards.
-    Notice how each question relates directly to Ohio DODD requirements and HCBS regulations.`,
+  compliance: `The Compliance domain assesses your regulatory adherence. This includes certifications, incident reporting, background checks, and billing documentation.
+    Notice how each question has a traffic light answer showing your compliance status.`,
   
-  accountability: `Accountability focuses on your staff management and oversight systems. 
-    This domain covers background checks, training documentation, supervision protocols, and performance tracking.
-    Strong accountability systems protect both the individuals you serve and your agency.`,
+  accountability: `Accountability focuses on staff management and oversight. 
+    This domain covers performance reviews, supervision documentation, training tracking, and medication administration records.
+    Strong accountability systems protect both individuals and your agency.`,
   
-  leadership: `Leadership evaluates governance and strategic direction. This includes board composition, 
-    succession planning, quality improvement initiatives, and stakeholder communication.
-    Effective leadership is essential for sustainable compliance and growth.`,
+  leadership: `Leadership evaluates governance and strategic direction. This includes succession planning, mission and vision, communication structures, and leadership behavior.
+    As you can see, this demo shows some red areas that need immediate attention.`,
   
-  excellence: `Excellence is about going beyond minimum requirements. This domain examines person-centered practices, 
-    innovation in service delivery, community integration, and continuous improvement culture.
+  excellence: `Excellence is about going beyond minimum requirements. This domain examines outcome tracking, quality improvement, ISP reviews, and incident trending.
     Excellence distinguishes top-performing agencies and leads to better outcomes.`
 };
 
@@ -364,21 +376,94 @@ export function SnapshotDemoWalkthrough({ onComplete, onEndDemo }: SnapshotDemoW
                   <p className="text-muted-foreground text-xs sm:text-sm">{currentDomain.description}</p>
                 </div>
 
-                {/* Sample Questions Preview */}
+                {/* Questions with Traffic Light Selections */}
                 <div>
-                  <h4 className="font-medium mb-2 sm:mb-3 text-sm sm:text-base">Sample Questions</h4>
-                  <div className="space-y-2">
-                    {getQuestionsByDomain(currentDomain.id).slice(0, 3).map((q, idx) => (
-                      <div key={q.id} className="p-2 sm:p-3 rounded-lg bg-muted/30 border text-xs sm:text-sm">
-                        <span className="text-muted-foreground mr-2">{idx + 1}.</span>
-                        {q.text}
-                      </div>
-                    ))}
-                    {getQuestionsByDomain(currentDomain.id).length > 3 && (
-                      <p className="text-[10px] sm:text-xs text-muted-foreground text-center pt-2">
-                        + {getQuestionsByDomain(currentDomain.id).length - 3} more in actual assessment
-                      </p>
-                    )}
+                  <h4 className="font-medium mb-2 sm:mb-3 text-sm sm:text-base">Assessment Questions (Pre-populated)</h4>
+                  <div className="space-y-3">
+                    {getQuestionsByDomain(currentDomain.id).map((q, idx) => {
+                      const demoAnswer = demoAnswers[q.id];
+                      return (
+                        <div 
+                          key={q.id} 
+                          className={`p-3 sm:p-4 rounded-lg border transition-all ${
+                            demoAnswer 
+                              ? "bg-muted/30 border-border" 
+                              : "bg-card border-border/50"
+                          }`}
+                        >
+                          <div className="mb-3">
+                            <p className="font-medium text-foreground text-xs sm:text-sm mb-1">
+                              {idx + 1}. {q.text}
+                            </p>
+                            <p className="text-[10px] sm:text-xs text-muted-foreground">
+                              {q.hint}
+                            </p>
+                            {q.oacReference && (
+                              <p className="text-[9px] sm:text-[10px] text-muted-foreground/70 mt-1">
+                                Reference: {q.oacReference}
+                              </p>
+                            )}
+                          </div>
+                          
+                          <RadioGroup
+                            value={demoAnswer || ""}
+                            className="flex flex-col sm:flex-row gap-2 sm:gap-3"
+                            disabled
+                          >
+                            <div className="flex items-center space-x-1.5 sm:space-x-2">
+                              <RadioGroupItem 
+                                value="green" 
+                                id={`demo-${q.id}-green`}
+                                className="border-[hsl(var(--traffic-green))] text-[hsl(var(--traffic-green))] h-3.5 w-3.5 sm:h-4 sm:w-4"
+                                checked={demoAnswer === "green"}
+                              />
+                              <Label 
+                                htmlFor={`demo-${q.id}-green`}
+                                className="flex items-center gap-1 sm:gap-1.5 cursor-default text-[10px] sm:text-xs"
+                              >
+                                <CheckCircle2 className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[hsl(var(--traffic-green))]" />
+                                <span className="hidden xs:inline">In place</span>
+                                <span className="xs:hidden">✓</span>
+                              </Label>
+                            </div>
+                            
+                            <div className="flex items-center space-x-1.5 sm:space-x-2">
+                              <RadioGroupItem 
+                                value="yellow" 
+                                id={`demo-${q.id}-yellow`}
+                                className="border-[hsl(var(--traffic-yellow))] text-[hsl(var(--traffic-yellow))] h-3.5 w-3.5 sm:h-4 sm:w-4"
+                                checked={demoAnswer === "yellow"}
+                              />
+                              <Label 
+                                htmlFor={`demo-${q.id}-yellow`}
+                                className="flex items-center gap-1 sm:gap-1.5 cursor-default text-[10px] sm:text-xs"
+                              >
+                                <Circle className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[hsl(var(--traffic-yellow))]" />
+                                <span className="hidden xs:inline">In progress</span>
+                                <span className="xs:hidden">~</span>
+                              </Label>
+                            </div>
+                            
+                            <div className="flex items-center space-x-1.5 sm:space-x-2">
+                              <RadioGroupItem 
+                                value="red" 
+                                id={`demo-${q.id}-red`}
+                                className="border-[hsl(var(--traffic-red))] text-[hsl(var(--traffic-red))] h-3.5 w-3.5 sm:h-4 sm:w-4"
+                                checked={demoAnswer === "red"}
+                              />
+                              <Label 
+                                htmlFor={`demo-${q.id}-red`}
+                                className="flex items-center gap-1 sm:gap-1.5 cursor-default text-[10px] sm:text-xs"
+                              >
+                                <AlertCircle className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[hsl(var(--traffic-red))]" />
+                                <span className="hidden xs:inline">Not in place</span>
+                                <span className="xs:hidden">✗</span>
+                              </Label>
+                            </div>
+                          </RadioGroup>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </CardContent>
