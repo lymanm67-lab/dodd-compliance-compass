@@ -576,8 +576,8 @@ export default function DemoTrainingPage() {
           {/* Certifications Demo Tab */}
           <TabsContent value="certifications" className="space-y-4">
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base sm:text-lg md:text-xl">
+              <CardHeader className="text-center sm:text-left">
+                <CardTitle className="flex items-center justify-center sm:justify-start gap-2 text-base sm:text-lg md:text-xl">
                   <Award className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
                   Staff Certifications
                 </CardTitle>
