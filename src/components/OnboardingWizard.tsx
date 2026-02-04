@@ -109,7 +109,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
     
     const narrations: Record<number, string> = {
       0: `Welcome to demo mode! I've selected ${providerName} as your provider type. This shows you what a fully configured agency looks like. Click Continue to explore each setup step with pre-filled sample data.`,
-      1: `This is the Agency Information step. Notice how I've filled in a sample agency name, contact details, and license information. In your real setup, you'll enter your actual business details here.`,
+      1: `Tell us about your organization. I've filled in a sample organization name, selected an organization size, and set your role. These help personalize your compliance experience for your ${providerName} operation.`,
       2: `Here you can see the service configuration options. The demo shows typical settings for a ${providerName} operation. You can adjust these based on your specific services.`,
       3: `This step covers compliance and documentation requirements. Demo mode shows best practice configurations that help ensure you meet Ohio DODD requirements.`,
       4: `The notification preferences are set to help you stay on top of important deadlines. You can customize how and when you receive compliance reminders.`,
