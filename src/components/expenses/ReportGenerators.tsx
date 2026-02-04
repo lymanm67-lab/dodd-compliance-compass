@@ -563,12 +563,12 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
   };
 
   const reports = [
-    { id: "ar-aging", name: "AR Aging", icon: <Clock className="h-4 w-4" /> },
-    { id: "budget", name: "Budget vs Actual", icon: <Target className="h-4 w-4" /> },
-    { id: "revenue-payer", name: "Revenue by Payer", icon: <DollarSign className="h-4 w-4" /> },
-    { id: "payroll", name: "Payroll Analysis", icon: <Users className="h-4 w-4" /> },
-    { id: "cost-hour", name: "Cost Per Hour", icon: <Calculator className="h-4 w-4" /> },
-    { id: "denial", name: "Denial Rate", icon: <FileWarning className="h-4 w-4" /> }
+    { id: "ar-aging", name: "AR Aging", icon: <Clock className="h-4 w-4 text-blue-500" /> },
+    { id: "budget", name: "Budget vs Actual", icon: <Target className="h-4 w-4 text-green-500" /> },
+    { id: "revenue-payer", name: "Revenue by Payer", icon: <DollarSign className="h-4 w-4 text-emerald-500" /> },
+    { id: "payroll", name: "Payroll Analysis", icon: <Users className="h-4 w-4 text-purple-500" /> },
+    { id: "cost-hour", name: "Cost Per Hour", icon: <Calculator className="h-4 w-4 text-amber-500" /> },
+    { id: "denial", name: "Denial Rate", icon: <FileWarning className="h-4 w-4 text-red-500" /> }
   ];
 
   return (
