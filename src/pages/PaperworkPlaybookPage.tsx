@@ -16,6 +16,7 @@ import {
   PaperworkTTSInstructions,
   PaperworkPhaseChecklist,
   PaperworkDependencyMap,
+  PhaseTTSNarration,
   PlaybookDemoBanner,
   PlaybookPitfalls,
   PlaybookToolFrequency,
@@ -227,35 +228,55 @@ export default function PaperworkPlaybookPage() {
           </TabsList>
 
           <TabsContent value="pre-launch">
-            <PaperworkPhaseChecklist 
-              phase="pre-launch" 
-              providerType={selectedProvider}
-              demoScenario={demoScenario}
-            />
+            <div className="space-y-4">
+              <div className="flex justify-end">
+                <PhaseTTSNarration phase="pre-launch" />
+              </div>
+              <PaperworkPhaseChecklist 
+                phase="pre-launch" 
+                providerType={selectedProvider}
+                demoScenario={demoScenario}
+              />
+            </div>
           </TabsContent>
 
           <TabsContent value="day-1-30">
-            <PaperworkPhaseChecklist 
-              phase="day-1-30" 
-              providerType={selectedProvider}
-              demoScenario={demoScenario}
-            />
+            <div className="space-y-4">
+              <div className="flex justify-end">
+                <PhaseTTSNarration phase="day-1-30" />
+              </div>
+              <PaperworkPhaseChecklist 
+                phase="day-1-30" 
+                providerType={selectedProvider}
+                demoScenario={demoScenario}
+              />
+            </div>
           </TabsContent>
 
           <TabsContent value="ongoing">
-            <PaperworkPhaseChecklist 
-              phase="ongoing" 
-              providerType={selectedProvider}
-              demoScenario={demoScenario}
-            />
+            <div className="space-y-4">
+              <div className="flex justify-end">
+                <PhaseTTSNarration phase="ongoing" />
+              </div>
+              <PaperworkPhaseChecklist 
+                phase="ongoing" 
+                providerType={selectedProvider}
+                demoScenario={demoScenario}
+              />
+            </div>
           </TabsContent>
 
           <TabsContent value="audit-ready">
-            <PaperworkPhaseChecklist 
-              phase="audit-ready" 
-              providerType={selectedProvider}
-              demoScenario={demoScenario}
-            />
+            <div className="space-y-4">
+              <div className="flex justify-end">
+                <PhaseTTSNarration phase="audit-ready" />
+              </div>
+              <PaperworkPhaseChecklist 
+                phase="audit-ready" 
+                providerType={selectedProvider}
+                demoScenario={demoScenario}
+              />
+            </div>
           </TabsContent>
         </Tabs>
 
