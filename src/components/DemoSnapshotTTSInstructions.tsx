@@ -82,26 +82,26 @@ export function DemoSnapshotTTSInstructions() {
   }, []);
 
   return (
-    <Card className="bg-amber-500/10 border-amber-500/30 mb-6">
-      <CardContent className="py-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <div className="flex items-center gap-3 flex-1">
-            <div className="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
-              <Sparkles className="h-5 w-5 text-amber-600" />
+    <Card className="bg-amber-500/10 border-amber-500/30 mb-4 sm:mb-6">
+      <CardContent className="py-2 sm:py-4 px-2 sm:px-4">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+              <Sparkles className="h-3.5 w-3.5 sm:h-5 sm:w-5 text-amber-600" />
             </div>
-            <div>
-              <p className="font-medium text-foreground text-sm">Demo Mode Preview</p>
-              <p className="text-xs text-muted-foreground">
-                Listen to learn how the Snapshot tool works
+            <div className="min-w-0">
+              <p className="font-medium text-foreground text-[11px] sm:text-sm">Demo Mode Preview</p>
+              <p className="text-[9px] sm:text-xs text-muted-foreground truncate">
+                Listen to learn how Snapshot works
               </p>
             </div>
           </div>
           
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
             {isLoading ? (
-              <Button variant="outline" disabled size="sm" className="gap-2">
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Loading...
+              <Button variant="outline" disabled size="sm" className="gap-1 sm:gap-2 h-7 sm:h-9 px-2 sm:px-3 text-[10px] sm:text-sm">
+                <Loader2 className="h-3 w-3 sm:h-4 sm:w-4 animate-spin" />
+                <span className="hidden xs:inline">Loading...</span>
               </Button>
             ) : isPlaying ? (
               <>
@@ -109,27 +109,27 @@ export function DemoSnapshotTTSInstructions() {
                   variant="outline"
                   size="sm"
                   onClick={speak}
-                  className="gap-2"
+                  className="gap-1 sm:gap-2 h-7 sm:h-9 px-2 sm:px-3 text-[10px] sm:text-sm"
                 >
                   {isPaused ? (
                     <>
-                      <Play className="h-4 w-4" />
-                      Resume
+                      <Play className="h-3 w-3 sm:h-4 sm:w-4" />
+                      <span className="hidden xs:inline">Resume</span>
                     </>
                   ) : (
                     <>
-                      <Pause className="h-4 w-4" />
-                      Pause
+                      <Pause className="h-3 w-3 sm:h-4 sm:w-4" />
+                      <span className="hidden xs:inline">Pause</span>
                     </>
                   )}
                 </Button>
                 <Button
                   variant="destructive"
                   size="icon"
-                  className="h-8 w-8"
+                  className="h-7 w-7 sm:h-8 sm:w-8"
                   onClick={stop}
                 >
-                  <VolumeX className="h-4 w-4" />
+                  <VolumeX className="h-3 w-3 sm:h-4 sm:w-4" />
                 </Button>
               </>
             ) : (
@@ -137,9 +137,9 @@ export function DemoSnapshotTTSInstructions() {
                 variant="outline"
                 size="sm"
                 onClick={speak}
-                className="gap-2 border-amber-500/50 hover:bg-amber-500/10"
+                className="gap-1 sm:gap-2 border-amber-500/50 hover:bg-amber-500/10 h-7 sm:h-9 px-2 sm:px-3 text-[10px] sm:text-sm"
               >
-                <Volume2 className="h-4 w-4" />
+                <Volume2 className="h-3 w-3 sm:h-4 sm:w-4" />
                 Listen
               </Button>
             )}
@@ -148,6 +148,7 @@ export function DemoSnapshotTTSInstructions() {
               variant="ghost"
               size="sm"
               onClick={() => setIsExpanded(!isExpanded)}
+              className="h-7 sm:h-9 px-2 sm:px-3 text-[10px] sm:text-sm"
             >
               {isExpanded ? "Hide" : "Read"}
             </Button>
@@ -163,41 +164,41 @@ export function DemoSnapshotTTSInstructions() {
               transition={{ duration: 0.2 }}
               className="overflow-hidden"
             >
-              <div className="mt-4 pt-4 border-t border-amber-500/20">
+              <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-amber-500/20">
                 <div className="flex justify-between items-start mb-2">
-                  <p className="font-medium text-sm text-foreground">About Demo Mode</p>
+                  <p className="font-medium text-xs sm:text-sm text-foreground">About Demo Mode</p>
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-6 w-6"
+                    className="h-5 w-5 sm:h-6 sm:w-6"
                     onClick={() => setIsExpanded(false)}
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-3 w-3 sm:h-4 sm:w-4" />
                   </Button>
                 </div>
-                <div className="text-sm text-muted-foreground space-y-3">
+                <div className="text-[10px] sm:text-sm text-muted-foreground space-y-2 sm:space-y-3">
                   <p>
                     You're viewing <strong className="text-foreground">sample compliance results</strong> to see how the Snapshot tool works.
                   </p>
-                  <div className="space-y-2">
+                  <div className="space-y-1 sm:space-y-2">
                     <p className="font-medium text-foreground">Traffic light indicators:</p>
-                    <ul className="space-y-1 ml-4">
-                      <li className="flex items-center gap-2">
-                        <span className="w-3 h-3 rounded-full bg-[hsl(var(--traffic-green))]"></span>
+                    <ul className="space-y-1 ml-3 sm:ml-4">
+                      <li className="flex items-center gap-1.5 sm:gap-2">
+                        <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[hsl(var(--traffic-green))]"></span>
                         <strong>Green</strong> — Compliance strength
                       </li>
-                      <li className="flex items-center gap-2">
-                        <span className="w-3 h-3 rounded-full bg-[hsl(var(--traffic-yellow))]"></span>
+                      <li className="flex items-center gap-1.5 sm:gap-2">
+                        <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[hsl(var(--traffic-yellow))]"></span>
                         <strong>Yellow</strong> — Needs attention
                       </li>
-                      <li className="flex items-center gap-2">
-                        <span className="w-3 h-3 rounded-full bg-[hsl(var(--traffic-red))]"></span>
+                      <li className="flex items-center gap-1.5 sm:gap-2">
+                        <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[hsl(var(--traffic-red))]"></span>
                         <strong>Red</strong> — Critical focus area
                       </li>
                     </ul>
                   </div>
                   <p>
-                    Click <strong className="text-accent">"Take Real Snapshot"</strong> when you're ready to complete your own assessment.
+                    Click <strong className="text-accent">"Take Real Snapshot"</strong> when ready.
                   </p>
                 </div>
               </div>
