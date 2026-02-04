@@ -1,11 +1,13 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Volume2, Pause, Play, Square, ChevronDown, ChevronUp, ClipboardCheck } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Volume2, Pause, Play, Square, ChevronDown, ChevronUp, ClipboardCheck, FlaskConical, Loader2, VolumeX } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useDemo } from "@/contexts/DemoContext";
 import { toast } from "sonner";
-import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
+import { createNaturalUtterance, waitForVoices, stopSpeaking } from "@/lib/speechUtils";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 const SITE_PREP_INSTRUCTIONS_TEXT = `
 Welcome to Site Visit Preparation. This is your command center for getting audit-ready.
@@ -87,14 +89,14 @@ export function SitePrepTTSInstructions({ autoPlay = false }: SitePrepTTSInstruc
   }, [isPlaying, isPaused, autoPlay]);
 
   const stop = useCallback(() => {
-    window.speechSynthesis.cancel();
+    stopSpeaking();
     setIsPlaying(false);
     setIsPaused(false);
   }, []);
 
   useEffect(() => {
     return () => {
-      window.speechSynthesis.cancel();
+      stopSpeaking();
     };
   }, []);
 
@@ -114,109 +116,89 @@ export function SitePrepTTSInstructions({ autoPlay = false }: SitePrepTTSInstruc
     <motion.div
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: 0.2 }}
-      className="mb-6"
+      transition={{ duration: 0.3 }}
+      className="mb-4"
     >
-      <Card className="bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/50">
-        <CardContent className="py-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div className="flex items-center gap-3 flex-1">
-              <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center flex-shrink-0">
-                <ClipboardCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <div>
-                <p className="font-medium text-foreground text-sm">Site Visit Preparation Guide</p>
-                <p className="text-xs text-muted-foreground">
-                  Listen to learn how to use this checklist
-                </p>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setIsExpanded(!isExpanded)}
-                className="gap-1.5 text-xs"
-              >
-                {isExpanded ? (
-                  <>
-                    <ChevronUp className="h-3.5 w-3.5" />
-                    Hide Guide
-                  </>
-                ) : (
-                  <>
-                    <ChevronDown className="h-3.5 w-3.5" />
-                    Read Guide
-                  </>
-                )}
-              </Button>
-              
-              {isPlaying && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={stop}
-                  className="gap-1.5 text-xs"
-                >
-                  <Square className="h-3.5 w-3.5" />
-                  Stop
-                </Button>
-              )}
-              
-              <Button
-                variant={isPlaying ? "secondary" : "default"}
-                size="sm"
-                onClick={speak}
-                disabled={isLoading}
-                className="gap-1.5 text-xs"
-              >
-                {isLoading ? (
-                  <>
-                    <Volume2 className="h-3.5 w-3.5 animate-pulse" />
-                    Loading...
-                  </>
-                ) : isPlaying && !isPaused ? (
-                  <>
-                    <Pause className="h-3.5 w-3.5" />
-                    Pause
-                  </>
-                ) : isPaused ? (
-                  <>
-                    <Play className="h-3.5 w-3.5" />
-                    Resume
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="h-3.5 w-3.5" />
-                    Listen
-                  </>
-                )}
-              </Button>
-            </div>
-          </div>
-          
-          <AnimatePresence>
-            {isExpanded && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="overflow-hidden"
-              >
-                <div className="mt-4 pt-4 border-t border-emerald-200 dark:border-emerald-800/50">
-                  <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground">
-                    {SITE_PREP_INSTRUCTIONS_TEXT.trim().split('\n\n').map((paragraph, index) => (
-                      <p key={index} className="mb-2 last:mb-0 text-sm leading-relaxed">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
+      <Card className="bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border-emerald-500/30">
+        <CardContent className="py-3 sm:py-4">
+          <div className="flex flex-col gap-2 sm:gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                  <ClipboardCheck className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <p className="font-medium text-foreground text-xs sm:text-sm truncate">Site Visit Prep Guide</p>
+                    <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-emerald-500/50 text-emerald-600 dark:text-emerald-400 flex-shrink-0">
+                      <FlaskConical className="h-2.5 w-2.5 mr-1" />
+                      Demo
+                    </Badge>
+                  </div>
+                  <p className="text-[10px] sm:text-xs text-muted-foreground truncate">
+                    Learn how to use this checklist
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                {isPlaying && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={stop}
+                    className="h-7 w-7 sm:h-8 sm:w-8 p-0"
+                  >
+                    <VolumeX className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  </Button>
+                )}
+                <Button
+                  onClick={speak}
+                  disabled={isLoading}
+                  size="sm"
+                  className="gap-1.5 sm:gap-2 h-7 sm:h-8 px-2 sm:px-3 text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white"
+                >
+                  {isLoading ? (
+                    <Loader2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 animate-spin" />
+                  ) : isPlaying ? (
+                    isPaused ? (
+                      <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    ) : (
+                      <Pause className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    )
+                  ) : (
+                    <Volume2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 animate-pulse" />
+                  )}
+                  <span className="hidden sm:inline">
+                    {isLoading ? "Loading..." : isPlaying ? (isPaused ? "Resume" : "Pause") : "Listen"}
+                  </span>
+                </Button>
+              </div>
+            </div>
+
+            <Collapsible open={isExpanded} onOpenChange={setIsExpanded}>
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm" className="w-full justify-between text-xs text-muted-foreground hover:text-foreground h-7">
+                  {isExpanded ? "Hide transcript" : "Show transcript"}
+                  {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="mt-2 p-3 bg-background/50 rounded-lg text-xs sm:text-sm text-muted-foreground whitespace-pre-line max-h-60 overflow-y-auto"
+                    >
+                      {SITE_PREP_INSTRUCTIONS_TEXT.trim()}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </CollapsibleContent>
+            </Collapsible>
+          </div>
         </CardContent>
       </Card>
     </motion.div>

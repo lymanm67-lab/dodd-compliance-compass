@@ -416,20 +416,23 @@ export default function SitePrepPage() {
                       label="Listen to Guide"
                     />
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-muted/50 border border-border">
-                      <Circle className="h-4 w-4 text-muted-foreground" />
-                      <span>Not Started</span>
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm">
+                    <span className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded bg-muted/50 border border-border">
+                      <Circle className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground flex-shrink-0" />
+                      <span className="hidden sm:inline">Not Started</span>
+                      <span className="sm:hidden">○</span>
                     </span>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-yellow/10 border border-traffic-yellow/30">
-                      <Clock className="h-4 w-4 text-traffic-yellow" />
-                      <span>In Progress</span>
+                    <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground flex-shrink-0" />
+                    <span className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded bg-traffic-yellow/10 border border-traffic-yellow/30">
+                      <Clock className="h-3 w-3 sm:h-4 sm:w-4 text-traffic-yellow flex-shrink-0" />
+                      <span className="hidden sm:inline">In Progress</span>
+                      <span className="sm:hidden">...</span>
                     </span>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                    <span className="flex items-center gap-1.5 px-2 py-1 rounded bg-traffic-green/10 border border-traffic-green/30">
-                      <CheckCircle2 className="h-4 w-4 text-traffic-green" />
-                      <span>Done</span>
+                    <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground flex-shrink-0" />
+                    <span className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded bg-traffic-green/10 border border-traffic-green/30">
+                      <CheckCircle2 className="h-3 w-3 sm:h-4 sm:w-4 text-traffic-green flex-shrink-0" />
+                      <span className="hidden sm:inline">Done</span>
+                      <span className="sm:hidden">✓</span>
                     </span>
                   </div>
                   
@@ -444,10 +447,11 @@ export default function SitePrepPage() {
                   </div>
 
                   {/* Additional features */}
-                  <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
+                  <div className="flex flex-wrap gap-2 sm:gap-4 text-[10px] sm:text-xs text-muted-foreground">
                     <span className="flex items-center gap-1">
-                      <Settings2 className="h-3 w-3" />
-                      Click the gear icon to add due dates, assign staff, or add notes
+                      <Settings2 className="h-3 w-3 flex-shrink-0" />
+                      <span className="hidden sm:inline">Click the gear icon to add due dates, assign staff, or add notes</span>
+                      <span className="sm:hidden">Gear icon for details</span>
                     </span>
                   </div>
                 </div>
@@ -652,11 +656,15 @@ export default function SitePrepPage() {
 
           {/* Tabs */}
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="mb-4 flex-wrap h-auto">
-              <TabsTrigger value="all">All Items</TabsTrigger>
+            <TabsList className="mb-4 h-auto flex flex-wrap sm:inline-flex sm:flex-nowrap w-full sm:w-auto gap-1 p-1">
+              <TabsTrigger value="all" className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
+                <span className="sm:hidden">All</span>
+                <span className="hidden sm:inline">All Items</span>
+              </TabsTrigger>
               {complianceDomains.map(domain => (
-                <TabsTrigger key={domain.id} value={domain.id}>
-                  {domain.name}
+                <TabsTrigger key={domain.id} value={domain.id} className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
+                  <span className="sm:hidden">{domain.name.split(' ')[0]}</span>
+                  <span className="hidden sm:inline">{domain.name}</span>
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -689,7 +697,7 @@ export default function SitePrepPage() {
                             key={item.id}
                             data-demo={filteredItems.indexOf(item) === 0 ? "checklist-item" : undefined}
                             className={cn(
-                              "flex items-start gap-3 p-3 rounded-lg transition-all group",
+                              "flex items-start gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg transition-all group",
                               status === "done" ? "bg-traffic-green/10" :
                               status === "in_progress" ? "bg-traffic-yellow/10" :
                               "bg-muted/50 hover:bg-muted",
@@ -706,16 +714,17 @@ export default function SitePrepPage() {
                             </button>
                             
                             <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 flex-wrap">
+                              <div className="flex items-start gap-2 flex-wrap">
                                 <p className={cn(
-                                  "font-medium",
+                                  "font-medium text-sm sm:text-base leading-tight",
                                   status === "done" && "line-through text-muted-foreground"
                                 )}>
                                   {item.text}
                                 </p>
                                 {activeTab === "all" && domain && (
-                                  <Badge variant="secondary" className="text-xs">
-                                    {domain.name}
+                                  <Badge variant="secondary" className="text-[10px] sm:text-xs px-1.5 whitespace-nowrap flex-shrink-0">
+                                    <span className="sm:hidden">{domain.name.split(' ')[0]}</span>
+                                    <span className="hidden sm:inline">{domain.name}</span>
                                   </Badge>
                                 )}
                               </div>
@@ -754,18 +763,21 @@ export default function SitePrepPage() {
                               )}
                             </div>
                             
-                            <div className="flex items-center gap-2 flex-shrink-0">
-                              <Badge variant="outline" className={cn("text-xs", config.color)}>
-                                {config.label}
+                            <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                              <Badge variant="outline" className={cn("text-[10px] sm:text-xs px-1.5 sm:px-2 whitespace-nowrap", config.color)}>
+                                <span className="sm:hidden">
+                                  {status === "done" ? "✓" : status === "in_progress" ? "..." : "○"}
+                                </span>
+                                <span className="hidden sm:inline">{config.label}</span>
                               </Badge>
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
+                                className="h-6 w-6 sm:h-7 sm:w-7 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                                 onClick={(e) => openItemDialog(item, e)}
                                 title="Edit details"
                               >
-                                <Settings2 className="h-4 w-4" />
+                                <Settings2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                               </Button>
                             </div>
                           </div>
