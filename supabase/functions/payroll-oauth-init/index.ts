@@ -10,7 +10,7 @@ const corsHeaders = {
 const OAUTH_CONFIG: Record<string, { authUrl: string; scopes: string[] }> = {
   quickbooks: {
     authUrl: "https://appcenter.intuit.com/connect/oauth2",
-    scopes: ["com.intuit.quickbooks.payroll", "com.intuit.quickbooks.accounting"],
+    scopes: ["com.intuit.quickbooks.accounting"], // Payroll scope requires Intuit partner approval
   },
   gusto: {
     authUrl: "https://api.gusto.com/oauth/authorize",
