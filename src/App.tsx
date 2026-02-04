@@ -121,6 +121,7 @@ import FAQPage from "./pages/FAQPage";
 import CardSwapPage from "./pages/CardSwapPage";
 import NetLinkLandingPage from "./pages/NetLinkLandingPage";
 import PaperworkPlaybookPage from "./pages/PaperworkPlaybookPage";
+import CoachingSuccessPage from "./pages/CoachingSuccessPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -357,6 +358,7 @@ function AnimatedRoutes() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/subscription-success" element={<SubscriptionSuccessPage />} />
+            <Route path="/coaching-success" element={<CoachingSuccessPage />} />
             <Route path="/case-study/:id" element={<CaseStudyPage />} />
             <Route path="/user-guide" element={<UserGuidePage />} />
             <Route path="/consultation" element={<ConsultationPage />} />
