@@ -297,7 +297,29 @@ export function OnboardingWizard({ onComplete, isRetake = false }: OnboardingWiz
 
     // Last step (review) - complete setup
     if (isOnReviewStep) {
-      // Save preferences to database and localStorage
+      // Demo mode - don't save anything, just show completion message
+      if (demoMode) {
+        speakText("Demo complete! You've seen how the agency setup works with sample data. To actually set up your agency, exit demo mode and complete the wizard with your real information.");
+        
+        toast.info("Demo Preview Complete!", {
+          description: "This was a preview only. Start a real setup to save your agency profile.",
+          duration: 6000,
+        });
+        
+        // Clear demo mode and reset wizard
+        stopSpeaking();
+        setDemoMode(false);
+        setFormData({
+          enableEmailNotifications: true,
+          enablePushNotifications: true,
+          reminderDays: "30",
+        });
+        setCurrentStep(0);
+        setSelectedProviderType(null);
+        return;
+      }
+
+      // Real setup - save preferences to database and localStorage
       const metadata = {
         provider_type: selectedProviderType,
         ...formData,
@@ -311,10 +333,6 @@ export function OnboardingWizard({ onComplete, isRetake = false }: OnboardingWiz
       localStorage.setItem("agency-settings", JSON.stringify({ ...formData, providerType: selectedProviderType }));
       localStorage.setItem("selected-provider-type", selectedProviderType!);
       localStorage.setItem("onboarding-complete", "true");
-      
-      if (demoMode) {
-        speakText("Congratulations! Your agency setup is complete. You can now explore all the features of FocusOS. If you run multiple businesses, you can add additional agency profiles from the sidebar.");
-      }
       
       toast.success("Welcome to FocusOS!", {
         description: profiles.length > 0 
