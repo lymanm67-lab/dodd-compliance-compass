@@ -242,7 +242,8 @@ function AnimatedRoutes() {
             <Route path="/evv" element={<EVVPage />} />
             <Route path="/billing" element={<BillingPage />} />
             <Route path="/ehr" element={<EHRPage />} />
-            <Route path="/onboarding" element={<StaffOnboardingPage />} />
+            <Route path="/staff-onboarding" element={<StaffOnboardingPage />} />
+            <Route path="/welcome" element={<OnboardingPage />} />
             <Route path="/videos" element={<TrainingVideoLibraryPage />} />
             <Route path="/training-courses" element={<TrainingCoursesPage />} />
              {/* Accept trailing slashes/subpaths to avoid accidental 404s (e.g. /achievements/). */}
