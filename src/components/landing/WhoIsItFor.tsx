@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
 import { 
   Building2,
-  Settings,
   Shield,
-  UserCog,
   CheckCircle2,
   Users,
   Stethoscope,
   Car,
   Sun,
-  Wallet
+  Wallet,
+  Heart,
+  Quote
 } from "lucide-react";
 
 const containerVariants = {
@@ -79,7 +79,7 @@ export function WhoIsItFor() {
     <section className="py-16 md:py-24 bg-card/50">
       <div className="container px-4">
         <motion.div
-          className="max-w-4xl mx-auto"
+          className="max-w-5xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -94,6 +94,58 @@ export function WhoIsItFor() {
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               Who it is for
             </h2>
+          </motion.div>
+
+          {/* Built by a Provider Story */}
+          <motion.div 
+            variants={itemVariants}
+            className="mb-12 p-6 md:p-8 rounded-2xl bg-gradient-to-br from-primary/5 via-accent/5 to-primary/10 border border-primary/20"
+          >
+            <div className="flex flex-col md:flex-row items-start gap-6">
+              <div className="shrink-0">
+                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center">
+                  <Heart className="h-8 w-8 text-primary" />
+                </div>
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-3">
+                  <Quote className="h-5 w-5 text-primary/60" />
+                  <span className="text-sm font-medium text-primary">Why This OS Exists</span>
+                </div>
+                <h3 className="text-xl md:text-2xl font-bold text-foreground mb-4">
+                  Built by a Former HCBS Provider Who Learned These Lessons the Hard Way
+                </h3>
+                <div className="space-y-4 text-muted-foreground">
+                  <p>
+                    <strong className="text-foreground">I've been where you are.</strong> As a former agency owner, 
+                    I experienced firsthand the chaos of not knowing what paperwork to do first. The sleepless nights 
+                    before audits. The frustration of finding out a background check was missing—after I'd already 
+                    started serving individuals.
+                  </p>
+                  <p>
+                    Generic business software doesn't understand that a missed quarterly review can trigger a 
+                    survey finding. That documentation must connect to ISP goals. That EVV data needs to match 
+                    your billing claims. <strong className="text-foreground">HCBS compliance has rules that generic 
+                    tools simply weren't designed for.</strong>
+                  </p>
+                  <p>
+                    FocusOS was created to be the system I wished I had when I started—a <strong className="text-foreground">
+                    vertical ERP built specifically for HCBS providers</strong>, covering HR, Operations, Finance, 
+                    and Compliance in one integrated operating system.
+                  </p>
+                </div>
+                <div className="mt-6 flex items-center gap-4 pt-4 border-t border-primary/10">
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                    <span className="text-foreground font-medium">Provider-tested workflows</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                    <span className="text-foreground font-medium">Ohio DODD compliance built-in</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </motion.div>
 
           {/* Audience Grid */}
