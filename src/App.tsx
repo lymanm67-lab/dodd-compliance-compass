@@ -1,4 +1,4 @@
-// App router v1.1.29 - Hard reload on login
+// App router v1.1.30 - Force fresh preview build
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
