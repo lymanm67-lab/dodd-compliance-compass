@@ -128,3 +128,6 @@ verify_jwt = false
 
 [functions.expansion-reminders]
 verify_jwt = false
+
+[functions.parse-receipt]
+verify_jwt = false

@@ -1,0 +1,379 @@
+import { useState, useRef, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { 
+  Camera, 
+  Upload, 
+  X, 
+  Loader2, 
+  CheckCircle2, 
+  AlertTriangle,
+  Receipt,
+  Sparkles,
+  Volume2,
+  VolumeX,
+  Image as ImageIcon
+} from "lucide-react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { speakText, stopSpeaking } from "@/lib/speechUtils";
+
+interface ExtractedData {
+  vendor_name: string;
+  amount?: number;
+  tax_amount?: number;
+  total_amount: number;
+  receipt_date?: string;
+  payment_method?: string;
+  category_suggestion?: string;
+  line_items?: Array<{ description: string; quantity?: number; price?: number }>;
+  confidence: number;
+  notes?: string;
+}
+
+interface ReceiptUploaderProps {
+  providerType?: string;
+  onReceiptProcessed?: (data: ExtractedData, filePath: string) => void;
+}
+
+export function ReceiptUploader({ providerType = "general", onReceiptProcessed }: ReceiptUploaderProps) {
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [extractedData, setExtractedData] = useState<ExtractedData | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileSelect = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    // Validate file type
+    const validTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+    if (!validTypes.includes(file.type)) {
+      toast.error("Please upload a JPG, PNG, WebP, or PDF file");
+      return;
+    }
+
+    // Validate file size (10MB max)
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error("File size must be less than 10MB");
+      return;
+    }
+
+    setSelectedFile(file);
+    setExtractedData(null);
+
+    // Create preview for images
+    if (file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = (e) => setPreviewUrl(e.target?.result as string);
+      reader.readAsDataURL(file);
+    } else {
+      setPreviewUrl(null);
+    }
+  }, []);
+
+  const processReceipt = async () => {
+    if (!selectedFile) return;
+
+    setIsProcessing(true);
+    setUploadProgress(10);
+
+    try {
+      // Convert file to base64
+      const base64 = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target?.result as string);
+        reader.readAsDataURL(selectedFile);
+      });
+
+      setUploadProgress(30);
+
+      // Call AI parsing function
+      const { data, error } = await supabase.functions.invoke("parse-receipt", {
+        body: { imageBase64: base64, providerType }
+      });
+
+      setUploadProgress(70);
+
+      if (error) throw error;
+
+      if (data.success && data.data) {
+        setExtractedData(data.data);
+        setUploadProgress(100);
+
+        // Speak confirmation with category guidance
+        const confidence = Math.round(data.data.confidence * 100);
+        const guidance = `Receipt from ${data.data.vendor_name} detected. Total amount: $${data.data.total_amount}. 
+          Suggested category: ${data.data.category_suggestion}. 
+          Confidence: ${confidence} percent. 
+          ${confidence < 80 ? "Please review the extracted data for accuracy." : "Looking good! Verify and save when ready."}`;
+        
+        speakText(guidance);
+        setIsSpeaking(true);
+
+        toast.success("Receipt processed successfully!");
+        
+        if (onReceiptProcessed) {
+          onReceiptProcessed(data.data, ""); // File path will be set after upload
+        }
+      } else {
+        throw new Error(data.error || "Failed to extract receipt data");
+      }
+    } catch (error) {
+      console.error("Receipt processing error:", error);
+      toast.error(error instanceof Error ? error.message : "Failed to process receipt");
+      setUploadProgress(0);
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const clearSelection = () => {
+    setSelectedFile(null);
+    setPreviewUrl(null);
+    setExtractedData(null);
+    setUploadProgress(0);
+    stopSpeaking();
+    setIsSpeaking(false);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    if (cameraInputRef.current) cameraInputRef.current.value = "";
+  };
+
+  const toggleSpeech = () => {
+    if (isSpeaking) {
+      stopSpeaking();
+      setIsSpeaking(false);
+    } else if (extractedData) {
+      const guidance = `Receipt from ${extractedData.vendor_name}. Total: $${extractedData.total_amount}. Category: ${extractedData.category_suggestion}.`;
+      speakText(guidance);
+      setIsSpeaking(true);
+    }
+  };
+
+  const getConfidenceColor = (confidence: number) => {
+    if (confidence >= 0.85) return "text-traffic-green";
+    if (confidence >= 0.7) return "text-traffic-yellow";
+    return "text-traffic-red";
+  };
+
+  const getConfidenceBadge = (confidence: number) => {
+    if (confidence >= 0.85) return { variant: "default" as const, label: "High Confidence" };
+    if (confidence >= 0.7) return { variant: "secondary" as const, label: "Review Suggested" };
+    return { variant: "destructive" as const, label: "Manual Review Required" };
+  };
+
+  return (
+    <Card className="w-full">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Receipt className="h-5 w-5 text-primary" />
+          Receipt Scanner
+          <Badge variant="outline" className="ml-2">
+            <Sparkles className="h-3 w-3 mr-1" />
+            AI-Powered
+          </Badge>
+        </CardTitle>
+        <CardDescription>
+          Upload or capture a receipt for automatic data extraction
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Hidden file inputs */}
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,application/pdf"
+          onChange={handleFileSelect}
+          className="hidden"
+        />
+        <input
+          ref={cameraInputRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          onChange={handleFileSelect}
+          className="hidden"
+        />
+
+        {!selectedFile ? (
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Button
+              variant="outline"
+              className="flex-1 h-24 flex-col gap-2"
+              onClick={() => cameraInputRef.current?.click()}
+            >
+              <Camera className="h-8 w-8 text-primary" />
+              <span>Take Photo</span>
+            </Button>
+            <Button
+              variant="outline"
+              className="flex-1 h-24 flex-col gap-2"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <Upload className="h-8 w-8 text-primary" />
+              <span>Upload File</span>
+            </Button>
+          </div>
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="space-y-4"
+            >
+              {/* Preview Section */}
+              <div className="relative bg-muted rounded-lg p-4">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute top-2 right-2 z-10"
+                  onClick={clearSelection}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+                
+                {previewUrl ? (
+                  <img
+                    src={previewUrl}
+                    alt="Receipt preview"
+                    className="max-h-64 mx-auto rounded-md object-contain"
+                  />
+                ) : (
+                  <div className="flex items-center justify-center h-32 text-muted-foreground">
+                    <ImageIcon className="h-8 w-8 mr-2" />
+                    <span>{selectedFile.name}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Progress */}
+              {isProcessing && (
+                <div className="space-y-2">
+                  <Progress value={uploadProgress} className="h-2" />
+                  <p className="text-sm text-muted-foreground text-center">
+                    {uploadProgress < 30 && "Preparing image..."}
+                    {uploadProgress >= 30 && uploadProgress < 70 && "AI analyzing receipt..."}
+                    {uploadProgress >= 70 && "Finalizing extraction..."}
+                  </p>
+                </div>
+              )}
+
+              {/* Process Button */}
+              {!extractedData && !isProcessing && (
+                <Button
+                  className="w-full"
+                  size="lg"
+                  onClick={processReceipt}
+                >
+                  <Sparkles className="h-4 w-4 mr-2" />
+                  Extract Receipt Data
+                </Button>
+              )}
+
+              {/* Extracted Data Display */}
+              {extractedData && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="space-y-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className={`h-5 w-5 ${getConfidenceColor(extractedData.confidence)}`} />
+                      <span className="font-medium">Data Extracted</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge {...getConfidenceBadge(extractedData.confidence)}>
+                        {getConfidenceBadge(extractedData.confidence).label}
+                      </Badge>
+                      <Button variant="ghost" size="icon" onClick={toggleSpeech}>
+                        {isSpeaking ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1">
+                      <Label className="text-xs text-muted-foreground">Vendor</Label>
+                      <p className="font-medium">{extractedData.vendor_name}</p>
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs text-muted-foreground">Total</Label>
+                      <p className="font-medium text-lg">${extractedData.total_amount?.toFixed(2)}</p>
+                    </div>
+                    {extractedData.receipt_date && (
+                      <div className="space-y-1">
+                        <Label className="text-xs text-muted-foreground">Date</Label>
+                        <p className="font-medium">{extractedData.receipt_date}</p>
+                      </div>
+                    )}
+                    {extractedData.category_suggestion && (
+                      <div className="space-y-1">
+                        <Label className="text-xs text-muted-foreground">Category</Label>
+                        <Badge variant="secondary">{extractedData.category_suggestion}</Badge>
+                      </div>
+                    )}
+                    {extractedData.payment_method && (
+                      <div className="space-y-1">
+                        <Label className="text-xs text-muted-foreground">Payment</Label>
+                        <p className="font-medium capitalize">{extractedData.payment_method.replace("_", " ")}</p>
+                      </div>
+                    )}
+                    {extractedData.tax_amount !== undefined && extractedData.tax_amount > 0 && (
+                      <div className="space-y-1">
+                        <Label className="text-xs text-muted-foreground">Tax</Label>
+                        <p className="font-medium">${extractedData.tax_amount.toFixed(2)}</p>
+                      </div>
+                    )}
+                  </div>
+
+                  {extractedData.line_items && extractedData.line_items.length > 0 && (
+                    <div className="space-y-2">
+                      <Label className="text-xs text-muted-foreground">Line Items</Label>
+                      <div className="bg-muted rounded-md p-3 max-h-32 overflow-y-auto">
+                        {extractedData.line_items.map((item, idx) => (
+                          <div key={idx} className="flex justify-between text-sm py-1 border-b border-border/50 last:border-0">
+                            <span>{item.description}</span>
+                            {item.price && <span>${item.price.toFixed(2)}</span>}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {extractedData.notes && (
+                    <div className="flex items-start gap-2 p-3 bg-amber-500/10 border border-amber-500/30 rounded-md">
+                      <AlertTriangle className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
+                      <p className="text-sm text-amber-700 dark:text-amber-300">{extractedData.notes}</p>
+                    </div>
+                  )}
+
+                  <div className="flex gap-2">
+                    <Button variant="outline" className="flex-1" onClick={clearSelection}>
+                      Scan Another
+                    </Button>
+                    <Button className="flex-1">
+                      <CheckCircle2 className="h-4 w-4 mr-2" />
+                      Save Receipt
+                    </Button>
+                  </div>
+                </motion.div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

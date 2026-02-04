@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase } from "lucide-react";
+import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
@@ -11,8 +11,11 @@ import { BillingAPIConnect } from "@/components/billing/BillingAPIConnect";
 import { BillingDemoBanner } from "@/components/billing/BillingDemoBanner";
 import { MCOClaimsAutomation } from "@/components/billing/MCOClaimsAutomation";
 import { PayrollIntegration } from "@/components/billing/PayrollIntegration";
+import { ReceiptUploader } from "@/components/expenses/ReceiptUploader";
+import { FinancialReports } from "@/components/expenses/FinancialReports";
 import { useAuth } from "@/hooks/useAuth";
-import { Navigate } from "react-router-dom";
+import { Navigate, Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
@@ -45,10 +48,14 @@ export default function BillingPage() {
         <BillingDemoBanner />
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="flex flex-wrap h-auto gap-1 w-full lg:w-auto lg:inline-grid lg:grid-cols-7">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full lg:w-auto lg:inline-grid lg:grid-cols-8">
             <TabsTrigger value="dashboard" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
               <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Dashboard
+            </TabsTrigger>
+            <TabsTrigger value="expenses" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+              <Receipt className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Expenses
             </TabsTrigger>
             <TabsTrigger value="claims" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
               <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
@@ -78,6 +85,21 @@ export default function BillingPage() {
 
           <TabsContent value="dashboard">
             <BillingDashboard />
+          </TabsContent>
+
+          <TabsContent value="expenses">
+            <div className="grid lg:grid-cols-2 gap-6">
+              <ReceiptUploader providerType="general" />
+              <FinancialReports />
+            </div>
+            <div className="mt-4 text-center">
+              <Link to="/expenses">
+                <Button variant="outline">
+                  <Receipt className="h-4 w-4 mr-2" />
+                  Open Full Expense Tracker
+                </Button>
+              </Link>
+            </div>
           </TabsContent>
 
           <TabsContent value="claims">

@@ -15,7 +15,10 @@ import {
   Route,
   Network,
   ListChecks,
-  ClipboardList
+  ClipboardList,
+  Receipt,
+  Sparkles,
+  PieChart
 } from "lucide-react";
 
 const containerVariants = {
@@ -67,6 +70,17 @@ const featureGroups = [
     ]
   },
   {
+    title: "AI-Powered Expense Tracking",
+    icon: Receipt,
+    color: "from-accent to-primary",
+    link: "/receipt-scanning",
+    features: [
+      { icon: Sparkles, text: "Snap a receipt, AI extracts vendor, amount, date instantly" },
+      { icon: PieChart, text: "Provider-specific categories with tax guidance" },
+      { icon: FileText, text: "Generate P&L, Cash Flow reports in one click" }
+    ]
+  },
+  {
     title: "Close gaps the right way",
     icon: Target,
     color: "from-traffic-green to-emerald-500",
@@ -83,7 +97,7 @@ export function FocusOSFeatures() {
     <section className="py-16 md:py-24 bg-card/50">
       <div className="container px-4">
         <motion.div
-          className="max-w-5xl mx-auto"
+          className="max-w-6xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -100,7 +114,7 @@ export function FocusOSFeatures() {
           </motion.div>
 
           {/* Feature Groups */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {featureGroups.map((group, idx) => (
               <motion.div
                 key={idx}
@@ -113,7 +127,7 @@ export function FocusOSFeatures() {
                     <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
                       <group.icon className="h-5 w-5 text-white" />
                     </div>
-                    <h3 className="text-lg font-semibold text-white">{group.title}</h3>
+                    <h3 className="text-base font-semibold text-white leading-tight">{group.title}</h3>
                   </div>
                 </div>
                 

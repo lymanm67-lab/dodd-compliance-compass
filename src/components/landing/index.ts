@@ -4,6 +4,7 @@ export { DSPSurveyPromo } from "./DSPSurveyPromo";
 export { FocusOSFeatures } from "./FocusOSFeatures";
 export { HowItWorks } from "./HowItWorks";
 export { ObjectionFAQ } from "./ObjectionFAQ";
+export { ReceiptScanningHero } from "./ReceiptScanningHero";
 export { SecurityPrivacyBlock } from "./SecurityPrivacyBlock";
 export { SnapshotPreview } from "./SnapshotPreview";
 export { WhatIsFocusOS } from "./WhatIsFocusOS";

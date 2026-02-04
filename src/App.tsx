@@ -65,6 +65,8 @@ import POCGeneratorPage from "./pages/POCGeneratorPage";
 import EVVPage from "./pages/EVVPage";
 import BillingPage from "./pages/BillingPage";
 import EHRPage from "./pages/EHRPage";
+import ExpenseTrackerPage from "./pages/ExpenseTrackerPage";
+import ReceiptScanningLandingPage from "./pages/ReceiptScanningLandingPage";
 
 import NotFound from "./pages/NotFound";
 import TeamsPage from "./pages/TeamsPage";
@@ -174,6 +176,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
     '/plan-of-correction-template',
     '/ohio-dodd-billing-software',
     '/ohio-evv-compliance',
+    '/receipt-scanning',
   ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
@@ -382,6 +385,8 @@ function AnimatedRoutes() {
             <Route path="/ohio-dodd-billing-software" element={<OhioDODDBillingSoftwarePage />} />
             <Route path="/ohio-evv-compliance" element={<OhioEVVCompliancePage />} />
             <Route path="/provider/:providerType" element={<ProviderTypeLandingPage />} />
+            <Route path="/expenses" element={<ExpenseTrackerPage />} />
+            <Route path="/receipt-scanning" element={<ReceiptScanningLandingPage />} />
             
             {/* Legal pages */}
             <Route path="/terms" element={<TermsPage />} />
