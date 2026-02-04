@@ -2,14 +2,19 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
 import { 
   Shield, 
   ArrowRight, 
   ArrowLeft,
   CheckCircle2,
-  Sparkles
+  Sparkles,
+  Play,
+  RotateCcw,
+  FlaskConical
 } from "lucide-react";
 import { toast } from "sonner";
+import { getDemoDataForProvider } from "@/constants/onboardingDemoData";
 import { useOnboardingProgress } from "@/hooks/useOnboardingProgress";
 import { ProviderTypeId, PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
 import { getOnboardingSteps, OnboardingStepConfig } from "@/config/onboardingSteps";
@@ -85,11 +90,40 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [selectedProviderType, setSelectedProviderType] = useState<ProviderTypeId | null>(null);
   const { completeOnboarding } = useOnboardingProgress();
+  const [demoMode, setDemoMode] = useState(false);
   const [formData, setFormData] = useState<Record<string, any>>({
     enableEmailNotifications: true,
     enablePushNotifications: true,
     reminderDays: "30",
   });
+
+  // Load demo data for selected provider type
+  const loadDemoData = () => {
+    // Default to agency-nonmed for demo if none selected
+    const demoProviderType = selectedProviderType || "agency-nonmed";
+    const demoData = getDemoDataForProvider(demoProviderType);
+    
+    setSelectedProviderType(demoProviderType);
+    setFormData({
+      ...formData,
+      ...demoData,
+    });
+    setDemoMode(true);
+    toast.success("Demo data loaded! Explore the setup wizard with sample data.", {
+      icon: <FlaskConical className="w-4 h-4" />,
+    });
+  };
+
+  // Clear demo data
+  const clearDemoData = () => {
+    setFormData({
+      enableEmailNotifications: true,
+      enablePushNotifications: true,
+      reminderDays: "30",
+    });
+    setDemoMode(false);
+    toast.info("Demo data cleared. Start fresh!");
+  };
 
   // Get dynamic steps based on provider type
   const providerSteps = selectedProviderType 
@@ -264,7 +298,47 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
         {/* Gradient top border */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-emerald-500 to-amber-500 rounded-t-lg" />
         
-        <CardHeader className="text-center pb-2 pt-6">
+        {/* Demo Mode Banner */}
+        {demoMode ? (
+          <div className="mx-4 mt-4 p-3 rounded-lg bg-amber-100 border border-amber-300 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <FlaskConical className="w-5 h-5 text-amber-600" />
+              <span className="text-sm font-medium text-amber-800">Demo Mode Active</span>
+              <Badge variant="outline" className="bg-amber-200 text-amber-800 border-amber-400 text-xs">
+                Sample Data
+              </Badge>
+            </div>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={clearDemoData}
+              className="h-7 gap-1.5 text-amber-700 hover:text-amber-900 hover:bg-amber-200"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Clear
+            </Button>
+          </div>
+        ) : (
+          <div className="mx-4 mt-4 p-3 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <Play className="w-5 h-5 text-blue-600" />
+              <span className="text-sm text-blue-800">
+                <span className="font-medium">New here?</span> Try demo mode to explore with sample data
+              </span>
+            </div>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={loadDemoData}
+              className="h-7 gap-1.5 bg-blue-100 text-blue-700 border-blue-300 hover:bg-blue-200 hover:text-blue-800"
+            >
+              <FlaskConical className="w-3.5 h-3.5" />
+              Load Demo
+            </Button>
+          </div>
+        )}
+        
+        <CardHeader className="text-center pb-2 pt-4">
           <div className="flex justify-center mb-4">
             <div className={`w-20 h-20 rounded-2xl flex items-center justify-center relative ${
               providerConfig 
