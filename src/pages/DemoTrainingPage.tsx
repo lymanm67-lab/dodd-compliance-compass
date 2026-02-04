@@ -600,32 +600,32 @@ export default function DemoTrainingPage() {
                   {demoData.certifications.map((cert, index) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between p-3 rounded-lg border"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg border gap-2"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
                         <Award className={cn(
-                          "h-5 w-5",
+                          "h-5 w-5 flex-shrink-0",
                           cert.status === "valid" && "text-traffic-green",
                           cert.status === "expiring" && "text-traffic-yellow",
                           cert.status === "urgent" && "text-traffic-red"
                         )} />
-                        <div>
-                          <p className="font-medium">{cert.name}</p>
-                          <p className="text-sm text-muted-foreground">
+                        <div className="min-w-0">
+                          <p className="font-medium truncate">{cert.name}</p>
+                          <p className="text-sm text-muted-foreground truncate">
                             {cert.staff_name}
                           </p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm text-muted-foreground">
+                      <div className="flex items-center gap-2 flex-shrink-0 pl-8 sm:pl-0">
+                        <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
                           Expires: {format(parseISO(cert.expiration_date), "MMM d, yyyy")}
                         </span>
                         <Badge
                           variant="outline"
-                          className={getStatusColor(cert.status)}
+                          className={cn(getStatusColor(cert.status), "whitespace-nowrap text-xs")}
                         >
                           {cert.status === "valid" && "Valid"}
-                          {cert.status === "expiring" && "Expiring Soon"}
+                          {cert.status === "expiring" && "Expiring"}
                           {cert.status === "urgent" && "Urgent"}
                         </Badge>
                       </div>
