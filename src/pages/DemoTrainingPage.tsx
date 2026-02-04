@@ -577,9 +577,9 @@ export default function DemoTrainingPage() {
           <TabsContent value="certifications" className="space-y-4">
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Award className="h-5 w-5 text-primary" />
-                  Sample Staff Certifications
+                <CardTitle className="flex items-center gap-2 text-lg sm:text-xl md:text-2xl">
+                  <Award className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
+                  <span className="truncate">Sample Staff Certifications</span>
                 </CardTitle>
                 <CardDescription>
                   Monitor expiring certifications and stay ahead of renewals
