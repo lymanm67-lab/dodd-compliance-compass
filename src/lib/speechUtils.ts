@@ -162,3 +162,35 @@ export function stopSpeaking(): void {
     window.speechSynthesis.cancel();
   }
 }
+
+/**
+ * Pauses current speech
+ */
+export function pauseSpeaking(): void {
+  if (window.speechSynthesis) {
+    window.speechSynthesis.pause();
+  }
+}
+
+/**
+ * Resumes paused speech
+ */
+export function resumeSpeaking(): void {
+  if (window.speechSynthesis) {
+    window.speechSynthesis.resume();
+  }
+}
+
+/**
+ * Check if currently speaking
+ */
+export function isSpeaking(): boolean {
+  return window.speechSynthesis?.speaking || false;
+}
+
+/**
+ * Check if speech is paused
+ */
+export function isPaused(): boolean {
+  return window.speechSynthesis?.paused || false;
+}
