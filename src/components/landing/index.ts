@@ -1,11 +1,11 @@
 export { AuditReadyHero } from "./AuditReadyHero";
-export { WhyAuditsFail } from "./WhyAuditsFail";
-export { WhatIsFocusOS } from "./WhatIsFocusOS";
-export { FocusOSFeatures } from "./FocusOSFeatures";
-export { HowItWorks } from "./HowItWorks";
-export { WhoIsItFor } from "./WhoIsItFor";
 export { ClosingCTA } from "./ClosingCTA";
 export { DSPSurveyPromo } from "./DSPSurveyPromo";
+export { FocusOSFeatures } from "./FocusOSFeatures";
+export { HowItWorks } from "./HowItWorks";
+export { ObjectionFAQ } from "./ObjectionFAQ";
 export { SecurityPrivacyBlock } from "./SecurityPrivacyBlock";
 export { SnapshotPreview } from "./SnapshotPreview";
-export { ObjectionFAQ } from "./ObjectionFAQ";
+export { WhatIsFocusOS } from "./WhatIsFocusOS";
+export { WhoIsItFor } from "./WhoIsItFor";
+export { WhyAuditsFail } from "./WhyAuditsFail";
