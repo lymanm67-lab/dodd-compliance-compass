@@ -22,6 +22,9 @@ import {
 } from "lucide-react";
 import { useODHLicenses, ODHLicense } from "@/hooks/useODHLicenses";
 import { format, differenceInDays } from "date-fns";
+import { ODHODJFSDemoBanner } from "@/components/compliance/ODHODJFSDemoBanner";
+import { ODHODJFSEducation } from "@/components/compliance/ODHODJFSEducation";
+import { DEMO_ODH_LICENSES } from "@/data/odhOdjfsDemoData";
 
 const LICENSE_STATUSES = [
   { id: 'pending', label: 'Pending', color: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' },
@@ -33,6 +36,7 @@ const LICENSE_STATUSES = [
 
 export default function ODHLicensurePage() {
   const { licenses, isLoading, stats, addLicense, updateLicense, licenseTypes } = useODHLicenses();
+  const [isDemoMode, setIsDemoMode] = useState(false);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [formData, setFormData] = useState({
     license_type: '',
@@ -95,6 +99,15 @@ export default function ODHLicensurePage() {
       />
       
       <div className="container max-w-6xl py-6 space-y-6">
+        {/* Demo Mode Banner */}
+        <ODHODJFSDemoBanner
+          module="odh"
+          isDemoActive={isDemoMode}
+          onLoadDemo={() => setIsDemoMode(true)}
+          onClearDemo={() => setIsDemoMode(false)}
+          stats={isDemoMode ? { licenses: DEMO_ODH_LICENSES.length } : undefined}
+        />
+
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
@@ -231,63 +244,78 @@ export default function ODHLicensurePage() {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid gap-4 sm:grid-cols-4">
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-4">
-                <div className="p-2 rounded-lg bg-primary/10">
-                  <FileCheck className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{stats.total}</p>
-                  <p className="text-sm text-muted-foreground">Total Licenses</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+        {(() => {
+          const displayStats = isDemoMode ? {
+            total: DEMO_ODH_LICENSES.length,
+            active: DEMO_ODH_LICENSES.filter(l => l.license_status === 'active').length,
+            expiringSoon: DEMO_ODH_LICENSES.filter(l => {
+              if (!l.expiration_date) return false;
+              const daysUntil = differenceInDays(new Date(l.expiration_date), new Date());
+              return daysUntil <= 90 && daysUntil > 0;
+            }).length,
+            expired: DEMO_ODH_LICENSES.filter(l => l.license_status === 'expired').length,
+          } : stats;
           
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-4">
-                <div className="p-2 rounded-lg bg-green-100 dark:bg-green-900/30">
-                  <CheckCircle2 className="h-5 w-5 text-green-600" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{stats.active}</p>
-                  <p className="text-sm text-muted-foreground">Active</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-4">
-                <div className="p-2 rounded-lg bg-yellow-100 dark:bg-yellow-900/30">
-                  <Clock className="h-5 w-5 text-yellow-600" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{stats.expiringSoon}</p>
-                  <p className="text-sm text-muted-foreground">Expiring Soon</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-4">
-                <div className="p-2 rounded-lg bg-red-100 dark:bg-red-900/30">
-                  <AlertTriangle className="h-5 w-5 text-red-600" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{stats.expired}</p>
-                  <p className="text-sm text-muted-foreground">Expired</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+          return (
+            <div className="grid gap-4 sm:grid-cols-4">
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-4">
+                    <div className="p-2 rounded-lg bg-primary/10">
+                      <FileCheck className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold">{displayStats.total}</p>
+                      <p className="text-sm text-muted-foreground">Total Licenses</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-4">
+                    <div className="p-2 rounded-lg bg-green-100 dark:bg-green-900/30">
+                      <CheckCircle2 className="h-5 w-5 text-green-600" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold">{displayStats.active}</p>
+                      <p className="text-sm text-muted-foreground">Active</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-4">
+                    <div className="p-2 rounded-lg bg-yellow-100 dark:bg-yellow-900/30">
+                      <Clock className="h-5 w-5 text-yellow-600" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold">{displayStats.expiringSoon}</p>
+                      <p className="text-sm text-muted-foreground">Expiring Soon</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-4">
+                    <div className="p-2 rounded-lg bg-red-100 dark:bg-red-900/30">
+                      <AlertTriangle className="h-5 w-5 text-red-600" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold">{displayStats.expired}</p>
+                      <p className="text-sm text-muted-foreground">Expired</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          );
+        })()}
 
         {/* Licenses List */}
         <Card>
@@ -298,23 +326,32 @@ export default function ODHLicensurePage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {isLoading ? (
-              <div className="text-center py-8 text-muted-foreground">Loading...</div>
-            ) : licenses.length === 0 ? (
-              <div className="text-center py-12">
-                <FileCheck className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
-                <h3 className="font-medium mb-1">No licenses tracked yet</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Add your ODH home health licenses to track renewals and compliance
-                </p>
-                <Button onClick={() => setIsAddDialogOpen(true)}>
-                  <Plus className="h-4 w-4 mr-2" />
-                  Add Your First License
-                </Button>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {licenses.map((license) => {
+            {(() => {
+              const displayLicenses = isDemoMode ? DEMO_ODH_LICENSES as any[] : licenses;
+              
+              if (isLoading && !isDemoMode) {
+                return <div className="text-center py-8 text-muted-foreground">Loading...</div>;
+              }
+              
+              if (displayLicenses.length === 0) {
+                return (
+                  <div className="text-center py-12">
+                    <FileCheck className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
+                    <h3 className="font-medium mb-1">No licenses tracked yet</h3>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Add your ODH home health licenses to track renewals and compliance
+                    </p>
+                    <Button onClick={() => setIsAddDialogOpen(true)}>
+                      <Plus className="h-4 w-4 mr-2" />
+                      Add Your First License
+                    </Button>
+                  </div>
+                );
+              }
+              
+              return (
+                <div className="space-y-3">
+                  {displayLicenses.map((license) => {
                   const statusConfig = LICENSE_STATUSES.find(s => s.id === license.license_status);
                   const typeConfig = licenseTypes.find(t => t.id === license.license_type);
                   
@@ -366,7 +403,8 @@ export default function ODHLicensurePage() {
                   );
                 })}
               </div>
-            )}
+              );
+            })()}
           </CardContent>
         </Card>
 
@@ -431,6 +469,9 @@ export default function ODHLicensurePage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Education & Scenarios */}
+        <ODHODJFSEducation />
       </div>
     </AppLayout>
   );

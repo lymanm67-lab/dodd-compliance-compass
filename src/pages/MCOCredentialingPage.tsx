@@ -18,12 +18,14 @@ import {
   Clock,
   AlertTriangle,
   Phone,
-  Mail,
   Sparkles,
   RefreshCw
 } from "lucide-react";
 import { useMCOCredentialing, MCOCredential, OHIO_MCOS } from "@/hooks/useMCOCredentialing";
 import { format, differenceInDays } from "date-fns";
+import { ODHODJFSDemoBanner } from "@/components/compliance/ODHODJFSDemoBanner";
+import { ODHODJFSEducation } from "@/components/compliance/ODHODJFSEducation";
+import { DEMO_MCO_CREDENTIALS } from "@/data/odhOdjfsDemoData";
 
 export default function MCOCredentialingPage() {
   const { 
@@ -36,6 +38,7 @@ export default function MCOCredentialingPage() {
     statuses 
   } = useMCOCredentialing();
   
+  const [isDemoMode, setIsDemoMode] = useState(false);
   const [editingCredential, setEditingCredential] = useState<MCOCredential | null>(null);
   const [formData, setFormData] = useState({
     mco_provider_id: '',
@@ -115,6 +118,15 @@ export default function MCOCredentialingPage() {
       />
       
       <div className="container max-w-6xl py-6 space-y-6">
+        {/* Demo Mode Banner */}
+        <ODHODJFSDemoBanner
+          module="mco"
+          isDemoActive={isDemoMode}
+          onLoadDemo={() => setIsDemoMode(true)}
+          onClearDemo={() => setIsDemoMode(false)}
+          stats={isDemoMode ? { mcos: DEMO_MCO_CREDENTIALS.length } : undefined}
+        />
+
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
@@ -126,7 +138,7 @@ export default function MCOCredentialingPage() {
             </p>
           </div>
           
-          {credentials.length === 0 && (
+          {credentials.length === 0 && !isDemoMode && (
             <Button onClick={() => initializeAllMCOs.mutate()}>
               <Sparkles className="h-4 w-4 mr-2" />
               Initialize All MCOs
@@ -447,6 +459,9 @@ export default function MCOCredentialingPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        {/* Education & Scenarios */}
+        <ODHODJFSEducation />
       </div>
     </AppLayout>
   );
