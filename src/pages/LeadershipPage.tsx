@@ -19,6 +19,8 @@ import { motion } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
 import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { QuickResetCards } from "@/components/leadership/QuickResetCard";
+import { LeadershipTTSInstructions } from "@/components/LeadershipTTSInstructions";
+import { useDemo } from "@/contexts/DemoContext";
 
 const IWILL_LETTERS = [
   { letter: "I", word: "Intention", color: "from-blue-500 to-blue-600" },
@@ -30,6 +32,7 @@ const IWILL_LETTERS = [
 
 export default function LeadershipPage() {
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
   const { activeCommitments, completedCommitments } = useIWillCommitments();
   const [activeTab, setActiveTab] = useState("mindset");
 
@@ -68,6 +71,9 @@ export default function LeadershipPage() {
             </p>
           </div>
         </motion.div>
+
+        {/* Demo Mode TTS Instructions */}
+        <LeadershipTTSInstructions autoPlay={false} />
 
         {/* Progress Card */}
         {user && totalCommitments > 0 && (
