@@ -222,14 +222,13 @@ export function DemoDataCustomizer() {
           <DialogTrigger asChild>
             <Button 
               size="sm" 
-              className="gap-1.5 h-6 px-1.5 sm:px-2 bg-white/20 text-white border border-white/30 hover:bg-white/30"
+              className="h-6 w-6 p-0 bg-white/20 text-white border border-white/30 hover:bg-white/30"
             >
               <Settings className="h-3 w-3" />
-              <span className="hidden sm:inline text-xs">Settings</span>
             </Button>
           </DialogTrigger>
         </TooltipTrigger>
-        <TooltipContent side="bottom" className="sm:hidden text-xs">Settings</TooltipContent>
+        <TooltipContent side="bottom" className="text-xs">Customize</TooltipContent>
       </Tooltip>
       <DialogContent className="max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">
         <DialogHeader>
