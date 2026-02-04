@@ -438,6 +438,92 @@ export default function InstallPage() {
             <span className="text-xs">Desktop</span>
           </div>
         </motion.div>
+
+        {/* Native App Development Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55 }}
+          className="mt-12"
+        >
+          <Card className="bg-gradient-to-br from-purple-500/10 to-pink-500/10 border-purple-500/20">
+            <CardHeader className="text-center">
+              <Badge className="w-fit mx-auto mb-2 bg-purple-500/20 text-purple-300 border-purple-500/30">
+                Coming Q1 2026
+              </Badge>
+              <CardTitle className="text-xl flex items-center justify-center gap-2">
+                <Apple className="h-5 w-5" />
+                Native App (iOS & Android)
+              </CardTitle>
+              <CardDescription>
+                True native mobile app with full device capabilities
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="p-4 rounded-lg bg-background/50 border">
+                  <h4 className="font-semibold mb-2 flex items-center gap-2">
+                    <Apple className="h-4 w-4" />
+                    iOS Features
+                  </h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Face ID / Touch ID authentication</li>
+                    <li>• Push notifications</li>
+                    <li>• Offline EVV with GPS sync</li>
+                    <li>• Apple Watch companion app</li>
+                  </ul>
+                </div>
+                <div className="p-4 rounded-lg bg-background/50 border">
+                  <h4 className="font-semibold mb-2 flex items-center gap-2">
+                    <Chrome className="h-4 w-4" />
+                    Android Features
+                  </h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Biometric authentication</li>
+                    <li>• Background location tracking</li>
+                    <li>• Home screen widgets</li>
+                    <li>• NFC time clock support</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-lg border border-dashed border-muted-foreground/30">
+                <h4 className="font-semibold mb-3">For Developers: Build Native App</h4>
+                <div className="space-y-3 text-sm">
+                  <p className="text-muted-foreground">
+                    FocusOS uses Capacitor for native builds. To compile your own native app:
+                  </p>
+                  <div className="bg-muted/50 p-3 rounded font-mono text-xs overflow-x-auto">
+                    <div className="text-green-400"># Clone and setup</div>
+                    <div>git clone [your-repo]</div>
+                    <div>npm install</div>
+                    <div className="text-green-400 mt-2"># Add native platforms</div>
+                    <div>npx cap add ios</div>
+                    <div>npx cap add android</div>
+                    <div className="text-green-400 mt-2"># Build and sync</div>
+                    <div>npm run build</div>
+                    <div>npx cap sync</div>
+                    <div className="text-green-400 mt-2"># Open in IDE</div>
+                    <div>npx cap open ios   # Requires Xcode on Mac</div>
+                    <div>npx cap open android   # Requires Android Studio</div>
+                  </div>
+                  <p className="text-muted-foreground text-xs">
+                    <strong>Note:</strong> iOS builds require a Mac with Xcode. Android builds require Android Studio.
+                  </p>
+                </div>
+              </div>
+
+              <div className="text-center pt-2">
+                <Button variant="outline" size="sm" asChild>
+                  <a href="https://capacitorjs.com/docs" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2">
+                    <PlayCircle className="h-4 w-4" />
+                    Read Capacitor Docs
+                  </a>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
       </main>
 
       {/* Footer */}
