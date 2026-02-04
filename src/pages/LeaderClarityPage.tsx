@@ -1085,33 +1085,36 @@ export default function LeaderClarityPage() {
                 </div>
               </div>
               
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                 {/* Demo Data Buttons */}
                 <Button 
                   variant="outline" 
                   size="sm"
                   onClick={loadAllDemoData}
-                  className="gap-1.5"
+                  className="gap-1 text-xs sm:text-sm px-2 sm:px-3"
                 >
-                  <Sparkles className="h-4 w-4" />
-                  Load Demo Data
+                  <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <span className="hidden sm:inline">Load Demo</span>
+                  <span className="sm:hidden">Demo</span>
                 </Button>
                 <Button 
                   variant="ghost" 
                   size="sm"
                   onClick={clearAllData}
-                  className="text-muted-foreground"
+                  className="text-muted-foreground text-xs sm:text-sm px-2 sm:px-3"
                 >
-                  Clear All
+                  Clear
                 </Button>
                 
-                {/* Show Me How Button */}
-                {getTourConfigForRoute("/leader-clarity") && (
-                  <InteractiveHighlight 
-                    targets={getTourConfigForRoute("/leader-clarity")!.targets}
-                    featureName={getTourConfigForRoute("/leader-clarity")!.featureName}
-                  />
-                )}
+                {/* Show Me How Button - hidden on mobile */}
+                <div className="hidden sm:block">
+                  {getTourConfigForRoute("/leader-clarity") && (
+                    <InteractiveHighlight 
+                      targets={getTourConfigForRoute("/leader-clarity")!.targets}
+                      featureName={getTourConfigForRoute("/leader-clarity")!.featureName}
+                    />
+                  )}
+                </div>
               </div>
             </div>
             
@@ -1172,16 +1175,16 @@ export default function LeaderClarityPage() {
           )}
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <div data-tour="clarity-tabs">
-              <TabsList className="grid w-full grid-cols-8">
-                <TabsTrigger value="checkin">Check-In</TabsTrigger>
-                <TabsTrigger value="icant">I CAN'T</TabsTrigger>
-                <TabsTrigger value="bridge">Bridge</TabsTrigger>
-                <TabsTrigger value="iwill"><span data-tour="iwill-tab">I WILL</span></TabsTrigger>
-                <TabsTrigger value="journal">Journal</TabsTrigger>
-                <TabsTrigger value="selfcare"><span data-tour="selfcare-tab">Self-Care</span></TabsTrigger>
-                <TabsTrigger value="analytics"><span data-tour="analytics-tab">Analytics</span></TabsTrigger>
-                <TabsTrigger value="history">History</TabsTrigger>
+            <div data-tour="clarity-tabs" className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+              <TabsList className="inline-flex w-max sm:grid sm:w-full sm:grid-cols-8 gap-1">
+                <TabsTrigger value="checkin" className="text-xs sm:text-sm px-2 sm:px-3 whitespace-nowrap">Check-In</TabsTrigger>
+                <TabsTrigger value="icant" className="text-xs sm:text-sm px-2 sm:px-3 whitespace-nowrap">I CAN'T</TabsTrigger>
+                <TabsTrigger value="bridge" className="text-xs sm:text-sm px-2 sm:px-3 whitespace-nowrap">Bridge</TabsTrigger>
+                <TabsTrigger value="iwill" className="text-xs sm:text-sm px-2 sm:px-3 whitespace-nowrap"><span data-tour="iwill-tab">I WILL</span></TabsTrigger>
+                <TabsTrigger value="journal" className="text-xs sm:text-sm px-2 sm:px-3 whitespace-nowrap">Journal</TabsTrigger>
+                <TabsTrigger value="selfcare" className="text-xs sm:text-sm px-2 sm:px-3 whitespace-nowrap"><span data-tour="selfcare-tab">Self-Care</span></TabsTrigger>
+                <TabsTrigger value="analytics" className="text-xs sm:text-sm px-2 sm:px-3 whitespace-nowrap"><span data-tour="analytics-tab">Analytics</span></TabsTrigger>
+                <TabsTrigger value="history" className="text-xs sm:text-sm px-2 sm:px-3 whitespace-nowrap">History</TabsTrigger>
               </TabsList>
             </div>
 
