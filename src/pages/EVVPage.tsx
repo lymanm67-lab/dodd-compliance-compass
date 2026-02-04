@@ -15,9 +15,12 @@ import { useAuth } from "@/hooks/useAuth";
 import { Navigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
+import { EVVTTSInstructions } from "@/components/evv/EVVTTSInstructions";
+import { useDemo } from "@/contexts/DemoContext";
 
 export default function EVVPage() {
   const { user, loading } = useAuth();
+  const { isDemoMode } = useDemo();
   const [activeTab, setActiveTab] = useState("dashboard");
 
   if (loading) {
@@ -50,6 +53,9 @@ export default function EVVPage() {
 
         {/* Demo Mode Banner */}
         <EVVDemoBanner />
+
+        {/* Demo Mode TTS Instructions */}
+        <EVVTTSInstructions autoPlay={false} />
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="flex flex-wrap h-auto gap-1 w-full lg:w-auto lg:inline-grid lg:grid-cols-7">

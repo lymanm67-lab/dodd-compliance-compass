@@ -20,6 +20,7 @@ import { Navigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { demoBillingData } from "@/data/demoComplianceData";
+import { BillingTTSInstructions } from "@/components/billing/BillingTTSInstructions";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
@@ -48,6 +49,9 @@ export default function BillingPage() {
             Claims, MCO contracts, and remittance reconciliation
           </p>
         </div>
+
+        {/* Demo Mode TTS Instructions */}
+        <BillingTTSInstructions autoPlay={false} />
 
         {/* Demo Mode Toggle */}
         <div className={`p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${

@@ -28,6 +28,7 @@ import { DemoModeBanner } from "@/components/DemoModeBanner";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoExpenses, demoExpenseSummary, demoExpenseCategories } from "@/data/demoExpenseData";
 import { toast } from "sonner";
+import { ExpenseTrackerTTSInstructions } from "@/components/ExpenseTrackerTTSInstructions";
 
 export default function ExpenseTrackerPage() {
   const { user, loading } = useAuth();
@@ -92,6 +93,9 @@ export default function ExpenseTrackerPage() {
       {isDemoMode && <DemoModeBanner />}
       
       <main className="container mx-auto px-4 py-8">
+        {/* Demo Mode TTS Instructions */}
+        <ExpenseTrackerTTSInstructions autoPlay={false} />
+        
         {/* Demo Summary Card */}
         {isDemoMode && (
           <Card className="mb-6 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border-emerald-500/30">
