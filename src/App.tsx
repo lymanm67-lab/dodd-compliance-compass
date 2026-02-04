@@ -1,4 +1,4 @@
-// App router v1.1.39 - Fix Demo Mode Preview mobile sizing
+// App router v1.1.40 - Demo walkthrough shows actual questions with traffic lights
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
