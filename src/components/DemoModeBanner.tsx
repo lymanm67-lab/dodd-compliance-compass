@@ -85,8 +85,11 @@ export function DemoModeBanner() {
   return (
     <>
     <div className="bg-emerald-600 text-white px-3 py-1.5">
-        <div className="container flex items-center justify-center gap-2 text-sm font-medium">
-          <span className="font-semibold text-xs whitespace-nowrap">Demo Mode Active</span>
+      <div className="container flex items-center justify-center gap-2 text-sm font-medium">
+          <span className="font-semibold text-xs whitespace-nowrap">
+            <span className="sm:hidden">Demo</span>
+            <span className="hidden sm:inline">Demo Mode Active</span>
+          </span>
           {scenario && (
             <Badge variant="outline" className="text-[9px] h-4 px-1.5 bg-emerald-700/30 border-emerald-400/40 text-emerald-100">
               {getScenarioName()}
@@ -150,8 +153,10 @@ export function DemoModeBanner() {
           {/* Data Customizer */}
           <DemoDataCustomizer />
           
-          {/* Settings */}
-          <DemoSettingsPanel />
+          {/* Settings - hidden on mobile to reduce redundancy */}
+          <div className="hidden sm:block">
+            <DemoSettingsPanel />
+          </div>
           
           {/* Share */}
           <Tooltip>
