@@ -130,38 +130,38 @@ export function CertificationCard({
 
   return (
     <Card className={`transition-all hover:shadow-md ${config.border} ${status === "missing" ? "border-dashed" : ""}`}>
-      <CardContent className="p-4">
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-full ${config.bg} flex items-center justify-center`}>
-              <StatusIcon className={`h-5 w-5 ${config.color}`} />
+      <CardContent className="p-3 sm:p-4">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3 mb-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${config.bg} flex items-center justify-center flex-shrink-0`}>
+              <StatusIcon className={`h-4 w-4 sm:h-5 sm:w-5 ${config.color}`} />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-medium text-foreground">{certificationType.name}</span>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1 sm:gap-2">
+                <span className="font-medium text-foreground text-sm sm:text-base truncate">{certificationType.name}</span>
                 {certificationType.is_required && (
-                  <Badge variant="secondary" className="text-xs">Required</Badge>
+                  <Badge variant="secondary" className="text-xs whitespace-nowrap flex-shrink-0">Req</Badge>
                 )}
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground truncate">
                 {certificationType.description || `Valid for ${certificationType.validity_months} months`}
               </p>
             </div>
           </div>
           <Badge 
             variant="outline" 
-            className={`${config.color} ${config.border} ${config.bg}`}
+            className={`${config.color} ${config.border} ${config.bg} whitespace-nowrap flex-shrink-0 text-xs`}
           >
-            {config.label}
+            {status === "warning" ? "Expiring" : status === "critical" ? "30d" : config.label}
           </Badge>
         </div>
 
         {certification ? (
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-sm">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Calendar className="h-4 w-4" />
-                <span>Expires: {format(new Date(certification.expiration_date), "MMM d, yyyy")}</span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 text-sm">
+              <div className="flex items-center gap-2 text-muted-foreground min-w-0">
+                <Calendar className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
+                <span className="text-xs sm:text-sm whitespace-nowrap">Exp: {format(new Date(certification.expiration_date), "MMM d, yyyy")}</span>
               </div>
               <ExpirationCountdown 
                 expirationDate={certification.expiration_date}
@@ -170,17 +170,18 @@ export function CertificationCard({
             </div>
             
             {certification.certificate_number && (
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground truncate">
                 Cert #: {certification.certificate_number}
               </p>
             )}
             
             <div className="flex gap-2 mt-3">
-              <Button variant="outline" size="sm" onClick={onEdit} className="flex-1">
+              <Button variant="outline" size="sm" onClick={onEdit} className="flex-1 text-xs sm:text-sm">
                 <Edit className="h-3 w-3 mr-1" />
-                Update
+                <span className="hidden sm:inline">Update</span>
+                <span className="sm:hidden">Edit</span>
               </Button>
-              <Button variant="outline" size="sm" onClick={onDelete} className="text-destructive hover:text-destructive">
+              <Button variant="outline" size="sm" onClick={onDelete} className="text-destructive hover:text-destructive flex-shrink-0">
                 <Trash2 className="h-3 w-3" />
               </Button>
             </div>

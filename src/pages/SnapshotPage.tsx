@@ -1073,24 +1073,25 @@ export default function SnapshotPage() {
             <Card className="mb-6 border-2 border-traffic-green bg-gradient-to-r from-traffic-green/10 to-traffic-green/5">
               <CardContent className="py-6">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-full bg-traffic-green/20 flex items-center justify-center">
-                      <ClipboardCheck className="h-7 w-7 text-traffic-green" />
+                  <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-traffic-green/20 flex items-center justify-center flex-shrink-0">
+                      <ClipboardCheck className="h-6 w-6 sm:h-7 sm:w-7 text-traffic-green" />
                     </div>
-                    <div className="text-center sm:text-left">
-                      <Badge className="bg-traffic-green text-white mb-2">Recommended Next Step</Badge>
-                      <h3 className="font-display font-bold text-lg text-foreground">
+                    <div className="text-center sm:text-left min-w-0">
+                      <Badge className="bg-traffic-green text-white mb-2 text-xs whitespace-nowrap">Next Step</Badge>
+                      <h3 className="font-display font-bold text-base sm:text-lg text-foreground truncate">
                         Start Your Site Prep Checklist
                       </h3>
-                      <p className="text-sm text-muted-foreground">
-                        Get audit-ready with our step-by-step preparation guide
+                      <p className="text-xs sm:text-sm text-muted-foreground truncate">
+                        Get audit-ready with our step-by-step guide
                       </p>
                     </div>
                   </div>
-                  <Button asChild size="lg" className="bg-traffic-green hover:bg-traffic-green/90 text-white whitespace-nowrap">
+                  <Button asChild size="default" className="bg-traffic-green hover:bg-traffic-green/90 text-white whitespace-nowrap flex-shrink-0 text-sm sm:text-base">
                     <Link to="/site-prep">
-                      Start Site Prep
-                      <ArrowRight className="ml-2 h-5 w-5" />
+                      <span className="hidden sm:inline">Start Site Prep</span>
+                      <span className="sm:hidden">Start</span>
+                      <ArrowRight className="ml-1 sm:ml-2 h-4 w-4 sm:h-5 sm:w-5" />
                     </Link>
                   </Button>
                 </div>
@@ -1130,17 +1131,17 @@ export default function SnapshotPage() {
                   <Card key={domain.id} className="overflow-hidden">
                     <div className={`h-1 ${getStatusColor(status)}`} />
                     <CardHeader className="pb-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                            <DomainIcon className="h-5 w-5 text-primary" />
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <DomainIcon className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                           </div>
-                          <div>
-                            <CardTitle className="text-lg">{domain.title}</CardTitle>
-                            <CardDescription>{domain.scaleKey}</CardDescription>
+                          <div className="min-w-0">
+                            <CardTitle className="text-base sm:text-lg truncate">{domain.title}</CardTitle>
+                            <CardDescription className="text-xs sm:text-sm">{domain.scaleKey}</CardDescription>
                           </div>
                         </div>
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getStatusBadgeClasses(status)}`}>
+                        <span className={`px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-xs sm:text-sm font-medium border whitespace-nowrap flex-shrink-0 ${getStatusBadgeClasses(status)}`}>
                           {getStatusLabel(status)}
                         </span>
                       </div>
