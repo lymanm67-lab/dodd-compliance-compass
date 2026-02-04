@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   CheckCircle2, 
@@ -354,14 +354,43 @@ const PHASE_DATA: Record<string, { title: string; description: string; items: Ch
   }
 };
 
+interface DemoScenarioData {
+  id: string;
+  name: string;
+  providerType: string;
+  county: string;
+  phase: string;
+  description: string;
+  completedItems: string[];
+  inProgressItems: string[];
+}
+
 interface PaperworkPhaseChecklistProps {
   phase: string;
   providerType: string;
+  demoScenario?: DemoScenarioData | null;
 }
 
-export function PaperworkPhaseChecklist({ phase, providerType }: PaperworkPhaseChecklistProps) {
-  const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
+export function PaperworkPhaseChecklist({ phase, providerType, demoScenario }: PaperworkPhaseChecklistProps) {
+  // Initialize completed items from demo scenario if available
+  const getInitialCompleted = () => {
+    if (demoScenario) {
+      return new Set(demoScenario.completedItems);
+    }
+    return new Set<string>();
+  };
+
+  const [completedItems, setCompletedItems] = useState<Set<string>>(getInitialCompleted);
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
+
+  // Update completed items when demo scenario changes
+  useEffect(() => {
+    if (demoScenario) {
+      setCompletedItems(new Set(demoScenario.completedItems));
+    } else {
+      setCompletedItems(new Set());
+    }
+  }, [demoScenario]);
 
   const phaseData = PHASE_DATA[phase];
   if (!phaseData) return null;

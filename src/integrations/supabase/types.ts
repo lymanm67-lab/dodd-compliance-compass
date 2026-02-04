@@ -2100,6 +2100,39 @@ export type Database = {
         }
         Relationships: []
       }
+      group_coaching_signups: {
+        Row: {
+          created_at: string
+          current_phase: string | null
+          email: string
+          id: string
+          name: string | null
+          provider_type: string | null
+          source_page: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          current_phase?: string | null
+          email: string
+          id?: string
+          name?: string | null
+          provider_type?: string | null
+          source_page?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          current_phase?: string | null
+          email?: string
+          id?: string
+          name?: string | null
+          provider_type?: string | null
+          source_page?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       iwill_commitments: {
         Row: {
           created_at: string
