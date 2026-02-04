@@ -124,6 +124,7 @@ import CardSwapPage from "./pages/CardSwapPage";
 import NetLinkLandingPage from "./pages/NetLinkLandingPage";
 import PaperworkPlaybookPage from "./pages/PaperworkPlaybookPage";
 import CoachingSuccessPage from "./pages/CoachingSuccessPage";
+import PlatformRoadmapPage from "./pages/PlatformRoadmapPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -387,6 +388,7 @@ function AnimatedRoutes() {
             <Route path="/provider/:providerType" element={<ProviderTypeLandingPage />} />
             <Route path="/expenses" element={<ExpenseTrackerPage />} />
             <Route path="/receipt-scanning" element={<ReceiptScanningLandingPage />} />
+            <Route path="/roadmap" element={<PlatformRoadmapPage />} />
             
             {/* Legal pages */}
             <Route path="/terms" element={<TermsPage />} />
