@@ -246,24 +246,48 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-hero flex items-center justify-center p-4">
-      <Card className="w-full max-w-2xl">
-        <CardHeader className="text-center pb-2">
+    <div className="min-h-screen relative overflow-hidden flex items-center justify-center p-4">
+      {/* Animated gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/10" />
+      
+      {/* Decorative floating orbs */}
+      <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+      <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+      
+      {/* Decorative shapes */}
+      <div className="absolute top-10 right-20 w-4 h-4 bg-primary/40 rounded-full animate-bounce" style={{ animationDelay: '0.5s' }} />
+      <div className="absolute bottom-32 left-20 w-3 h-3 bg-emerald-500/40 rounded-full animate-bounce" style={{ animationDelay: '1s' }} />
+      <div className="absolute top-1/3 right-1/4 w-2 h-2 bg-amber-500/40 rounded-full animate-bounce" style={{ animationDelay: '1.5s' }} />
+
+      <Card className="w-full max-w-2xl relative z-10 border-primary/20 shadow-2xl shadow-primary/10 backdrop-blur-sm bg-card/95">
+        {/* Gradient top border */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-emerald-500 to-amber-500 rounded-t-lg" />
+        
+        <CardHeader className="text-center pb-2 pt-6">
           <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
+            <div className={`w-20 h-20 rounded-2xl flex items-center justify-center relative ${
+              providerConfig 
+                ? `bg-gradient-to-br ${providerConfig.bgColor}` 
+                : 'bg-gradient-to-br from-primary/20 to-primary/5'
+            }`}>
+              {/* Glow effect */}
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/30 to-transparent blur-xl" />
               {providerConfig ? (
-                <providerConfig.icon className={`w-8 h-8 ${providerConfig.color}`} />
+                <providerConfig.icon className={`w-10 h-10 ${providerConfig.color} relative z-10`} />
               ) : (
-                <Shield className="w-8 h-8 text-primary" />
+                <Shield className="w-10 h-10 text-primary relative z-10" />
               )}
             </div>
           </div>
-          <CardTitle className="text-2xl font-display">Welcome to FocusOS™</CardTitle>
-          <CardDescription className="space-y-1">
-            <span className="block">The Compliance Operating System for Ohio HCBS Providers</span>
+          <CardTitle className="text-3xl font-display bg-gradient-to-r from-primary via-emerald-600 to-primary bg-clip-text text-transparent">
+            Welcome to FocusOS™
+          </CardTitle>
+          <CardDescription className="space-y-2">
+            <span className="block text-base">The Compliance Operating System for Ohio HCBS Providers</span>
             {providerConfig && (
-              <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs ${providerConfig.bgColor} ${providerConfig.color} mt-2`}>
-                <providerConfig.icon className="w-3 h-3" />
+              <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium ${providerConfig.bgColor} ${providerConfig.color} mt-2 shadow-sm`}>
+                <providerConfig.icon className="w-4 h-4" />
                 {providerConfig.shortLabel}
               </span>
             )}
@@ -271,13 +295,20 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
         </CardHeader>
 
         <CardContent className="space-y-6">
-          {/* Progress */}
+          {/* Progress with gradient */}
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">Step {currentStep + 1} of {totalSteps}</span>
-              <span className="font-medium text-primary">{Math.round(progress)}% complete</span>
+              <span className="text-muted-foreground font-medium">Step {currentStep + 1} of {totalSteps}</span>
+              <span className="font-semibold bg-gradient-to-r from-primary to-emerald-600 bg-clip-text text-transparent">
+                {Math.round(progress)}% complete
+              </span>
             </div>
-            <Progress value={progress} className="h-2" />
+            <div className="h-3 bg-muted rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-gradient-to-r from-primary via-emerald-500 to-amber-500 rounded-full transition-all duration-500 ease-out"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
           </div>
 
           {/* Step indicators */}
@@ -289,19 +320,31 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
           </div>
 
           {/* Navigation */}
-          <div className="flex justify-between pt-4 border-t">
+          <div className="flex justify-between pt-4 border-t border-primary/10">
             <Button
               variant="outline"
               onClick={handleBack}
               disabled={currentStep === 0}
-              className="gap-2"
+              className="gap-2 border-primary/20 hover:bg-primary/5"
             >
               <ArrowLeft className="w-4 h-4" />
               Back
             </Button>
-            <Button onClick={handleNext} className="gap-2">
-              {currentStep === totalSteps - 1 ? "Complete Setup" : "Continue"}
-              <ArrowRight className="w-4 h-4" />
+            <Button 
+              onClick={handleNext} 
+              className="gap-2 bg-gradient-to-r from-primary to-emerald-600 hover:from-primary/90 hover:to-emerald-600/90 shadow-lg shadow-primary/25"
+            >
+              {currentStep === totalSteps - 1 ? (
+                <>
+                  <Sparkles className="w-4 h-4" />
+                  Complete Setup
+                </>
+              ) : (
+                <>
+                  Continue
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
             </Button>
           </div>
         </CardContent>
