@@ -100,31 +100,38 @@ export function useABTest(config: ABTestConfig): ABTestResult {
       
       // Record experiment participation (only if not already recorded in this session)
       const sessionKey = `ab_recorded_${experimentName}`;
-      if (!sessionStorage.getItem(sessionKey)) {
-        try {
-          const { data, error } = await supabase
-            .from("ab_experiments")
-            .insert({
-              experiment_name: experimentName,
-              variant: selectedVariant,
-              user_id: user?.id || null,
-              anonymous_id: anonymousId,
-              utm_source: utmParams.source,
-              utm_medium: utmParams.medium,
-              utm_campaign: utmParams.campaign,
-            })
-            .select("id")
-            .single();
-          
-          if (!error && data) {
-            setExperimentId(data.id);
-            sessionStorage.setItem(sessionKey, data.id);
-          }
-        } catch (err) {
-          console.error("Failed to record A/B experiment:", err);
+      const existingId = sessionStorage.getItem(sessionKey);
+      
+      if (existingId) {
+        setExperimentId(existingId);
+        return;
+      }
+      
+      // Mark as attempted immediately to prevent retry loops
+      sessionStorage.setItem(sessionKey, 'pending');
+      
+      try {
+        const { data, error } = await supabase
+          .from("ab_experiments")
+          .insert({
+            experiment_name: experimentName,
+            variant: selectedVariant,
+            user_id: user?.id || null,
+            anonymous_id: anonymousId,
+            utm_source: utmParams.source,
+            utm_medium: utmParams.medium,
+            utm_campaign: utmParams.campaign,
+          })
+          .select("id")
+          .single();
+        
+        if (!error && data) {
+          setExperimentId(data.id);
+          sessionStorage.setItem(sessionKey, data.id);
         }
-      } else {
-        setExperimentId(sessionStorage.getItem(sessionKey));
+      } catch (err) {
+        // Silently fail - A/B tracking is non-critical
+        console.warn("A/B experiment tracking unavailable");
       }
     };
     
