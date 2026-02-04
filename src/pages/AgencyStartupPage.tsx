@@ -663,14 +663,14 @@ export default function AgencyStartupPage() {
         />
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 text-center sm:text-left">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <Rocket className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight whitespace-nowrap">Start Your Agency</h1>
+            <div className="flex items-center justify-center sm:justify-start gap-2 mb-2">
+              <Rocket className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">Start Your Agency</h1>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Guide to launching your HCBS provider agency in Ohio
+              Guide to launching your HCBS provider agency
             </p>
           </div>
           <div className="flex items-center gap-4">

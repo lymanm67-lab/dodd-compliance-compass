@@ -229,7 +229,8 @@ const getExpirationStatus = (date?: string) => {
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 text-center sm:text-left">
             <div>
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center justify-center sm:justify-start gap-2">
+                <FolderOpen className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
                 Document Vault
               </h1>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1">
