@@ -13,7 +13,8 @@ import {
   FlaskConical,
   Eye,
   Calendar,
-  ExternalLink
+  ExternalLink,
+  Plus
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -22,10 +23,13 @@ import { usePresentation } from "@/contexts/PresentationContext";
 import { useSubscription, SubscriptionTier } from "@/hooks/useSubscription";
 import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
 import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
+import { useAgencySetupCompletion } from "@/hooks/useAgencySetupCompletion";
+import { useAgencyProfiles } from "@/hooks/useAgencyProfiles";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 import { ConsultationForm } from "@/components/ConsultationForm";
+import { AgencyProfileSwitcher } from "@/components/onboarding/AgencyProfileSwitcher";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import {
   Sidebar,
@@ -67,6 +71,8 @@ export function AppSidebar() {
   const { tier } = useSubscription();
   const { showUpgradePrompt } = useUpgradePrompt();
   const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
+  const { isCompleted: isAgencySetupCompleted } = useAgencySetupCompletion();
+  const { profiles, hasMultipleProfiles } = useAgencyProfiles();
   const { state } = useSidebar();
   const isCollapsed = state === "collapsed";
 
@@ -213,20 +219,28 @@ export function AppSidebar() {
                               tooltip={item.label}
                             >
                               <Link to={item.href}>
-                                <item.icon className={item.iconColor} />
+                                {/* Show checkmark for completed Agency Setup */}
+                                {item.href === "/welcome" && isAgencySetupCompleted ? (
+                                  <CheckCircle2 className="text-primary" />
+                                ) : (
+                                  <item.icon className={item.iconColor} />
+                                )}
                                 <span className="flex-1">{item.label}</span>
                                 {!isCollapsed && (
                                   <>
-                                    {item.tier && hasAccess && (
+                                    {item.href === "/welcome" && isAgencySetupCompleted ? (
+                                      <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-primary border-primary/30">
+                                        Done
+                                      </Badge>
+                                    ) : item.tier && hasAccess ? (
                                       <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0 h-4", getTierBadgeColor(item.tier))}>
                                         {getTierLabel(item.tier)}
                                       </Badge>
-                                    )}
-                                    {!item.tier && (
-                                      <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
+                                    ) : !item.tier ? (
+                                      <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-primary border-primary/30">
                                         Free
                                       </Badge>
-                                    )}
+                                    ) : null}
                                   </>
                                 )}
                               </Link>
