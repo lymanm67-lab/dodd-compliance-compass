@@ -48,12 +48,22 @@ Extract the following information:
 2. amount: Subtotal before tax (as number)
 3. tax_amount: Tax charged (as number, 0 if not shown)
 4. total_amount: Final total (as number)
-5. receipt_date: Date of purchase (YYYY-MM-DD format)
-6. payment_method: How it was paid (cash, credit_card, debit_card, check)
+5. receipt_date: Date of purchase/invoice (YYYY-MM-DD format)
+6. payment_method: How it was paid (cash, credit_card, debit_card, check, ach, unknown)
 7. category_suggestion: Best matching category from the relevant categories list
-8. line_items: Array of individual items if visible [{description, quantity, price}]
+8. line_items: Array of individual items if visible [{description, quantity, unit_price, total}]
 9. confidence: Your confidence in the extraction (0.0 to 1.0)
 10. notes: Any important details or potential issues with the receipt
+
+For invoices and bills, also extract:
+11. amount_due: The amount due/owed (as number)
+12. amount_paid: Amount already paid (as number, 0 if not shown)
+13. balance_due: Current balance or remaining balance (as number)
+14. due_date: Payment due date (YYYY-MM-DD format)
+15. account_number: Customer account number if shown
+16. invoice_number: Invoice or receipt number
+17. po_number: Purchase order number if shown
+18. payment_terms: Payment terms (e.g., "Net 30", "Due on receipt")
 
 Be conservative with confidence scores. If text is unclear or partially visible, lower the confidence.`;
 
@@ -72,7 +82,7 @@ Be conservative with confidence scores. If text is unclear or partially visible,
             content: [
               {
                 type: "text",
-                text: "Please extract all information from this receipt/invoice image. Return your response as a JSON object with the fields specified."
+                text: "Please extract all information from this receipt/invoice image. Return your response as a JSON object with the fields specified. Look for amount due, amount paid, balance, invoice numbers, and payment terms if this is a bill or invoice."
               },
               {
                 type: "image_url",
@@ -96,7 +106,15 @@ Be conservative with confidence scores. If text is unclear or partially visible,
                   amount: { type: "number", description: "Subtotal before tax" },
                   tax_amount: { type: "number", description: "Tax amount" },
                   total_amount: { type: "number", description: "Final total" },
+                  amount_due: { type: "number", description: "Amount due/owed on invoice" },
+                  amount_paid: { type: "number", description: "Amount already paid" },
+                  balance_due: { type: "number", description: "Current/remaining balance" },
                   receipt_date: { type: "string", description: "Date in YYYY-MM-DD format" },
+                  due_date: { type: "string", description: "Payment due date in YYYY-MM-DD format" },
+                  account_number: { type: "string", description: "Customer account number" },
+                  invoice_number: { type: "string", description: "Invoice or receipt number" },
+                  po_number: { type: "string", description: "Purchase order number" },
+                  payment_terms: { type: "string", description: "Payment terms (e.g., Net 30)" },
                   payment_method: { 
                     type: "string", 
                     enum: ["cash", "credit_card", "debit_card", "check", "ach", "unknown"],
@@ -110,7 +128,8 @@ Be conservative with confidence scores. If text is unclear or partially visible,
                       properties: {
                         description: { type: "string" },
                         quantity: { type: "number" },
-                        price: { type: "number" }
+                        unit_price: { type: "number" },
+                        total: { type: "number" }
                       }
                     },
                     description: "Individual line items if visible"

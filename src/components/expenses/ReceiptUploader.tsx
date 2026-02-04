@@ -38,9 +38,18 @@ interface ExtractedData {
   receipt_date?: string;
   payment_method?: string;
   category_suggestion?: string;
-  line_items?: Array<{ description: string; quantity?: number; price?: number }>;
+  line_items?: Array<{ description: string; quantity?: number; unit_price?: number; price?: number; total?: number }>;
   confidence: number;
   notes?: string;
+  // Extended invoice fields
+  amount_due?: number;
+  amount_paid?: number;
+  balance_due?: number;
+  due_date?: string;
+  account_number?: string;
+  invoice_number?: string;
+  po_number?: string;
+  payment_terms?: string;
 }
 
 interface ExpenseCategory {
@@ -376,6 +385,16 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           provider_type: providerType,
           category_id: selectedCategoryId,
           status: "processed",
+          // Extended invoice fields
+          amount_due: extractedData.amount_due,
+          amount_paid: extractedData.amount_paid,
+          balance_due: extractedData.balance_due,
+          due_date: extractedData.due_date,
+          account_number: extractedData.account_number,
+          invoice_number: extractedData.invoice_number,
+          po_number: extractedData.po_number,
+          payment_terms: extractedData.payment_terms,
+          line_items: extractedData.line_items ? JSON.parse(JSON.stringify(extractedData.line_items)) : null,
         });
 
       if (insertError) throw insertError;

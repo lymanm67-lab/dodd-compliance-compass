@@ -2128,20 +2128,29 @@ export type Database = {
       }
       expense_receipts: {
         Row: {
+          account_number: string | null
           amount: number | null
+          amount_due: number | null
+          amount_paid: number | null
+          balance_due: number | null
           category_id: string | null
           client_id: string | null
           confidence_score: number | null
           created_at: string | null
+          due_date: string | null
           extraction_model: string | null
           file_name: string
           file_path: string
           file_size: number | null
           file_type: string | null
           id: string
+          invoice_number: string | null
           is_billable: boolean | null
           is_tax_deductible: boolean | null
+          line_items: Json | null
           payment_method: string | null
+          payment_terms: string | null
+          po_number: string | null
           provider_type: string | null
           raw_extracted_data: Json | null
           receipt_date: string | null
@@ -2158,20 +2167,29 @@ export type Database = {
           verified_at: string | null
         }
         Insert: {
+          account_number?: string | null
           amount?: number | null
+          amount_due?: number | null
+          amount_paid?: number | null
+          balance_due?: number | null
           category_id?: string | null
           client_id?: string | null
           confidence_score?: number | null
           created_at?: string | null
+          due_date?: string | null
           extraction_model?: string | null
           file_name: string
           file_path: string
           file_size?: number | null
           file_type?: string | null
           id?: string
+          invoice_number?: string | null
           is_billable?: boolean | null
           is_tax_deductible?: boolean | null
+          line_items?: Json | null
           payment_method?: string | null
+          payment_terms?: string | null
+          po_number?: string | null
           provider_type?: string | null
           raw_extracted_data?: Json | null
           receipt_date?: string | null
@@ -2188,20 +2206,29 @@ export type Database = {
           verified_at?: string | null
         }
         Update: {
+          account_number?: string | null
           amount?: number | null
+          amount_due?: number | null
+          amount_paid?: number | null
+          balance_due?: number | null
           category_id?: string | null
           client_id?: string | null
           confidence_score?: number | null
           created_at?: string | null
+          due_date?: string | null
           extraction_model?: string | null
           file_name?: string
           file_path?: string
           file_size?: number | null
           file_type?: string | null
           id?: string
+          invoice_number?: string | null
           is_billable?: boolean | null
           is_tax_deductible?: boolean | null
+          line_items?: Json | null
           payment_method?: string | null
+          payment_terms?: string | null
+          po_number?: string | null
           provider_type?: string | null
           raw_extracted_data?: Json | null
           receipt_date?: string | null
