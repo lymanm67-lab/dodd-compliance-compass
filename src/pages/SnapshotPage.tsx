@@ -19,7 +19,7 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import { useAuth } from "@/hooks/useAuth";
 import { SavedSnapshotResults } from "@/components/SavedSnapshotResults";
-import { Loader2, Printer } from "lucide-react";
+import { Loader2, Printer, X } from "lucide-react";
 import confetti from "canvas-confetti";
 import { 
   domains, 
@@ -57,6 +57,7 @@ import { toast } from "sonner";
 import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SnapshotComparison } from "@/components/SnapshotComparison";
 import { SnapshotTTSInstructions } from "@/components/SnapshotTTSInstructions";
+import { DemoSnapshotTTSInstructions } from "@/components/DemoSnapshotTTSInstructions";
 import { ScaleFrameworkTTS } from "@/components/ScaleFrameworkTTS";
 import { QualifyingTTSInstructions } from "@/components/QualifyingTTSInstructions";
 import { Link, useNavigate } from "react-router-dom";
@@ -280,6 +281,15 @@ export default function SnapshotPage() {
       });
     }
   }, []);
+
+  // Auto-show demo results when demo mode is enabled
+  useEffect(() => {
+    if (isDemoMode && settings.showSnapshot && !demoDataCleared) {
+      setShowDemoResults(true);
+    } else if (!isDemoMode) {
+      setShowDemoResults(false);
+    }
+  }, [isDemoMode, settings.showSnapshot, demoDataCleared]);
 
   const currentDomain = domains[currentDomainIndex];
   const domainQuestions = useMemo(() => 
@@ -788,13 +798,37 @@ export default function SnapshotPage() {
       <div className="min-h-screen flex flex-col bg-background">
         <main className="flex-grow py-8 px-4">
           <div className="container mx-auto max-w-4xl">
-            {/* Demo Indicator */}
-            <DemoDataIndicator 
-              show={true} 
-              label="Viewing sample snapshot results"
-              clearedLabel="Demo mode active — Load sample results to explore"
-              className="mb-6"
-            />
+            {/* Demo Mode Banner with End Demo Button */}
+            <div className="mb-6 p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center">
+                    <Sparkles className="h-5 w-5 text-amber-600" />
+                  </div>
+                  <div>
+                    <Badge className="bg-amber-500 text-white mb-1">Demo Mode Active</Badge>
+                    <p className="text-sm text-muted-foreground">
+                      Viewing sample snapshot results
+                    </p>
+                  </div>
+                </div>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => {
+                    disableDemoMode();
+                    setShowDemoResults(false);
+                  }}
+                  className="border-amber-500/50 hover:bg-amber-500/10"
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  End Demo
+                </Button>
+              </div>
+            </div>
+
+            {/* TTS Instructions */}
+            <DemoSnapshotTTSInstructions />
 
             {/* Results Header */}
             <div className="text-center mb-8">

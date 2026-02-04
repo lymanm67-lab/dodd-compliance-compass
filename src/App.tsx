@@ -1,4 +1,4 @@
-// App router v1.1.32 - Gold compass logo in splash
+// App router v1.1.33 - Fix Snapshot demo mode with auto-show, TTS, end demo button
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";

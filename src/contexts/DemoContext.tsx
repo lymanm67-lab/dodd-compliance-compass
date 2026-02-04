@@ -247,12 +247,13 @@ export const demoStaffCertifications = [
 ];
 
 // Demo snapshot results for Dashboard
+// Demo snapshot results - uses correct domain IDs matching complianceContent.ts
 export const demoSnapshotResults = {
-  "org-structure": "green",
-  "compliance-docs": "yellow",
-  "staff-accountability": "green",
-  "leadership-practices": "yellow",
-  "quality-excellence": "red",
+  "structure": "green",
+  "compliance": "yellow",
+  "accountability": "green",
+  "leadership": "yellow",
+  "excellence": "red",
 };
 
 // Demo Game Plan progress - tasks completed across all phases
