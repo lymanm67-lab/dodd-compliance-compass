@@ -303,7 +303,7 @@ export default function ProfilePage() {
                           <SelectValue placeholder="Select default view" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="dashboard">Dashboard</SelectItem>
+                          <SelectItem value="command-center">Command Center</SelectItem>
                           <SelectItem value="calendar">Compliance Calendar</SelectItem>
                           <SelectItem value="training">Training Center</SelectItem>
                           <SelectItem value="documents">Document Vault</SelectItem>

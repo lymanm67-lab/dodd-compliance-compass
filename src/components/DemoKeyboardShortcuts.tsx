@@ -32,7 +32,7 @@ const DEFAULT_SETTINGS: ShortcutSettings = {
 
 const SHORTCUTS = [
   { keys: ["D"], description: "Toggle demo mode", action: "toggle-demo" },
-  { keys: ["1"], description: "Go to Dashboard", action: "nav-dashboard" },
+  { keys: ["1"], description: "Go to Command Center", action: "nav-dashboard" },
   { keys: ["2"], description: "Go to Compliance Calendar", action: "nav-calendar" },
   { keys: ["3"], description: "Go to Site Prep", action: "nav-siteprep" },
   { keys: ["4"], description: "Go to Certifications", action: "nav-certs" },
@@ -74,7 +74,7 @@ export function useDemoKeyboardShortcuts() {
             break;
           case "1":
             event.preventDefault();
-            navigate("/dashboard");
+            navigate("/command-center");
             break;
           case "2":
             event.preventDefault();

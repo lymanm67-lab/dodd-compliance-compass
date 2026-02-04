@@ -449,11 +449,11 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
                   <Button 
                     onClick={() => {
                       setShowCelebration(false);
-                      navigate("/dashboard");
+                      navigate("/command-center");
                     }} 
                     className="w-full gap-2"
                   >
-                    Go to Dashboard
+                    Go to Command Center
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                   <Button 
@@ -743,11 +743,11 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
                 <Button 
                   onClick={() => {
                     setShowCelebration(false);
-                    navigate("/dashboard");
+                    navigate("/command-center");
                   }} 
                   className="w-full gap-2"
                 >
-                  Go to Dashboard
+                  Go to Command Center
                   <ArrowRight className="h-4 w-4" />
                 </Button>
                 <Button 

@@ -802,8 +802,8 @@ export default function SitePrepPage() {
                   <div className="flex flex-col sm:flex-row gap-3">
                     <SitePrepPDFExport states={itemStates} />
                     <Button asChild>
-                      <Link to="/dashboard">
-                        Go to Dashboard
+                      <Link to="/command-center">
+                        Go to Command Center
                         <ArrowRight className="h-4 w-4 ml-2" />
                       </Link>
                     </Button>

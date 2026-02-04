@@ -86,7 +86,7 @@ export function WelcomeModal() {
     if (!isDemoMode) {
       enableDemoMode();
     }
-    navigate("/dashboard");
+    navigate("/command-center");
   };
 
   const steps = [

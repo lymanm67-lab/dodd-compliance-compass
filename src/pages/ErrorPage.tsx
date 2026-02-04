@@ -81,7 +81,7 @@ export default function ErrorPage() {
               </p>
               <div className="flex flex-wrap justify-center gap-2">
                 <Button variant="link" size="sm" asChild>
-                  <Link to="/dashboard">Dashboard</Link>
+                  <Link to="/command-center">Command Center</Link>
                 </Button>
                 <Button variant="link" size="sm" asChild>
                   <Link to="/training">Training</Link>
