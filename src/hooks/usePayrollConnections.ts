@@ -1,0 +1,123 @@
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+
+export type PayrollProvider = "quickbooks" | "gusto" | "adp" | "paychex";
+
+export interface PayrollConnection {
+  id: string;
+  user_id: string;
+  provider: PayrollProvider;
+  company_id: string | null;
+  company_name: string | null;
+  connected_at: string;
+  last_sync_at: string | null;
+  sync_enabled: boolean;
+  settings: Record<string, unknown>;
+}
+
+export function usePayrollConnections() {
+  const queryClient = useQueryClient();
+
+  const { data: connections, isLoading, error } = useQuery({
+    queryKey: ["payroll-connections"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("payroll_connections")
+        .select("*")
+        .order("connected_at", { ascending: false });
+
+      if (error) throw error;
+      return data as PayrollConnection[];
+    },
+  });
+
+  const initiateOAuth = useMutation({
+    mutationFn: async (provider: PayrollProvider) => {
+      const { data, error } = await supabase.functions.invoke("payroll-oauth-init", {
+        body: { provider },
+      });
+
+      if (error) throw error;
+      
+      if (data.setup_required) {
+        throw new Error(data.message);
+      }
+
+      return data;
+    },
+    onSuccess: (data) => {
+      // Redirect to OAuth provider
+      if (data.authorization_url) {
+        window.location.href = data.authorization_url;
+      }
+    },
+    onError: (error: Error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const disconnectProvider = useMutation({
+    mutationFn: async (provider: PayrollProvider) => {
+      const { error } = await supabase
+        .from("payroll_connections")
+        .delete()
+        .eq("provider", provider);
+
+      if (error) throw error;
+    },
+    onSuccess: (_, provider) => {
+      queryClient.invalidateQueries({ queryKey: ["payroll-connections"] });
+      toast.success(`${provider} disconnected successfully`);
+    },
+    onError: () => {
+      toast.error("Failed to disconnect provider");
+    },
+  });
+
+  const updateSyncSettings = useMutation({
+    mutationFn: async ({ 
+      provider, 
+      sync_enabled, 
+      settings 
+    }: { 
+      provider: PayrollProvider; 
+      sync_enabled?: boolean; 
+      settings?: Record<string, unknown>;
+    }) => {
+      const updates: Record<string, unknown> = {};
+      if (sync_enabled !== undefined) updates.sync_enabled = sync_enabled;
+      if (settings) updates.settings = settings;
+
+      const { error } = await supabase
+        .from("payroll_connections")
+        .update(updates)
+        .eq("provider", provider);
+
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["payroll-connections"] });
+      toast.success("Settings updated");
+    },
+  });
+
+  const isConnected = (provider: PayrollProvider) => {
+    return connections?.some((c) => c.provider === provider) ?? false;
+  };
+
+  const getConnection = (provider: PayrollProvider) => {
+    return connections?.find((c) => c.provider === provider);
+  };
+
+  return {
+    connections,
+    isLoading,
+    error,
+    initiateOAuth,
+    disconnectProvider,
+    updateSyncSettings,
+    isConnected,
+    getConnection,
+  };
+}
