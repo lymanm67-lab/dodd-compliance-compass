@@ -32,12 +32,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(newSession);
         setUser(newSession?.user ?? null);
         
-        // Only trigger cache invalidation on actual SIGNED_IN event (not initial session restore)
+        // Force hard reload on fresh login to ensure no stale content
         if (event === "SIGNED_IN" && hasInitializedRef.current) {
-          console.log("[Auth] Fresh login detected, invalidating cache...");
-          // Don't do a full refresh - just clear cache for next navigation
+          console.log("[Auth] Fresh login detected, forcing hard reload...");
           import("./useCacheManager").then(({ invalidateAppCache }) => {
-            invalidateAppCache();
+            invalidateAppCache().then(() => {
+              // Hard reload to ensure fresh content from server
+              window.location.replace(window.location.pathname);
+            });
           });
         }
         
