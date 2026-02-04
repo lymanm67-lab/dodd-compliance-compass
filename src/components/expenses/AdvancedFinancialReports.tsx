@@ -529,12 +529,42 @@ export function AdvancedFinancialReports({ period = "month" }: { period?: string
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="overview" className="space-y-4">
-                <TabsList className="grid w-full grid-cols-5">
-                  <TabsTrigger value="overview">Overview</TabsTrigger>
-                  <TabsTrigger value="howto">How to Use</TabsTrigger>
-                  <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
-                  <TabsTrigger value="benchmarks">Benchmarks</TabsTrigger>
-                  <TabsTrigger value="pitfalls">Pitfalls</TabsTrigger>
+                <TabsList className="bg-transparent h-auto p-0 flex flex-wrap gap-2">
+                  <TabsTrigger 
+                    value="overview"
+                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+                  >
+                    <Info className="h-4 w-4 text-blue-500" />
+                    Overview
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    value="howto"
+                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+                  >
+                    <BookOpen className="h-4 w-4 text-green-500" />
+                    How to Use
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    value="scenarios"
+                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+                  >
+                    <Lightbulb className="h-4 w-4 text-amber-500" />
+                    Scenarios
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    value="benchmarks"
+                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+                  >
+                    <BarChart3 className="h-4 w-4 text-purple-500" />
+                    Benchmarks
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    value="pitfalls"
+                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
+                  >
+                    <AlertTriangle className="h-4 w-4 text-red-500" />
+                    Pitfalls
+                  </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="overview" className="space-y-4">
