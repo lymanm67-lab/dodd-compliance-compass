@@ -54,6 +54,16 @@ interface ExpenseReceipt {
   payment_method: string | null;
   user_notes: string | null;
   raw_extracted_data: any;
+  // Extended invoice fields
+  amount_due?: number | null;
+  amount_paid?: number | null;
+  balance_due?: number | null;
+  due_date?: string | null;
+  account_number?: string | null;
+  invoice_number?: string | null;
+  po_number?: string | null;
+  payment_terms?: string | null;
+  line_items?: any[] | null;
 }
 
 export function ExpenseList() {
