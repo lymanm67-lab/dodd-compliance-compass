@@ -27,6 +27,7 @@ import {
   Stethoscope,
   ClipboardList,
   Receipt,
+  UserSearch,
   type LucideIcon,
 } from "lucide-react";
 
@@ -124,6 +125,7 @@ export const navCategories: NavCategory[] = [
       { href: "/provider-types#adult-day-services", label: "Adult Day", icon: Calendar, iconColor: "text-violet-400", tier: "growth" },
       { href: "/payroll-integrations", label: "Payroll Sync", icon: DollarSign, iconColor: "text-emerald-500", tier: "professional" },
       { href: "/county-board-portal", label: "County Boards", icon: Building2, iconColor: "text-indigo-500", tier: "agency" },
+      { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth" },
     ],
   },
   // 7. Sustaining & Growth
