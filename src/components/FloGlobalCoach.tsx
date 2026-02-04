@@ -21,7 +21,7 @@ const SUGGESTED_QUESTIONS = [
   "How often should I update ISPs?",
 ];
 
-export function FocusOSAICoach() {
+export function FloGlobalCoach() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -61,8 +61,8 @@ export function FocusOSAICoach() {
       };
       setMessages(prev => [...prev, assistantMessage]);
     } catch (err) {
-      console.error("FocusOS AI error:", err);
-      toast.error("FocusOS is temporarily unavailable. Please try again.");
+      console.error("FLO AI error:", err);
+      toast.error("FLO is temporarily unavailable. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -115,8 +115,8 @@ export function FocusOSAICoach() {
                       <Bot className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                      <CardTitle className="text-base">Ask FocusOS</CardTitle>
-                      <p className="text-xs text-muted-foreground">24/7 AI Compliance Coach</p>
+                      <CardTitle className="text-base">Ask FLO</CardTitle>
+                      <p className="text-xs text-muted-foreground">Focused Leadership Outcomes</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">

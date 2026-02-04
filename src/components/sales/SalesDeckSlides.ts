@@ -1068,8 +1068,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     id: "ai-assistant",
     section: "Leadership Tools",
     sectionTime: "5 min",
-    title: "FocusOS AI Assistant",
-    subtitle: "Your 24/7 Compliance Expert",
+    title: "FLO AI Assistant",
+    subtitle: "Focused Leadership Outcomes",
     bulletPoints: [
       "Ask any compliance question, anytime",
       "Trained on Ohio DODD regulations and OAC codes",

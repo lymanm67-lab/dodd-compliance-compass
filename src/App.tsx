@@ -15,7 +15,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
-import { FocusOSAICoach } from "@/components/FocusOSAICoach";
+import { FloGlobalCoach } from "@/components/FloGlobalCoach";
 import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
@@ -453,7 +453,7 @@ const App = () => (
                             <KeyboardShortcutsDialog />
                             <UpdatePrompt />
                             <AnimatedRoutes />
-                            <FocusOSAICoach />
+                            <FloGlobalCoach />
                           </PresentationProvider>
                         </ProviderSelectionProvider>
                       </DemoProvider>

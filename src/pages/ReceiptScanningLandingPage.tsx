@@ -67,7 +67,7 @@ export default function ReceiptScanningLandingPage() {
         <title>AI Receipt Scanner for HCBS Providers | FocusOS</title>
         <meta 
           name="description" 
-          content="Stop manually entering receipts. FocusOS AI scans, extracts, and categorizes expenses for Ohio HCBS agencies. Generate tax-ready P&L and Cash Flow reports instantly."
+          content="Stop manually entering receipts. FLO AI scans, extracts, and categorizes expenses for Ohio HCBS agencies. Generate tax-ready P&L and Cash Flow reports instantly."
         />
         <meta name="keywords" content="receipt scanner, expense tracking, HCBS accounting, Medicaid provider finances, healthcare expense management, AI receipt OCR" />
         <link rel="canonical" href="https://dodd-compliance-compass.lovable.app/receipt-scanning" />
