@@ -574,18 +574,22 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
   return (
     <div className="space-y-4">
       {/* Report Selector */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1">
         {reports.map(report => (
-          <Button
+          <button
             key={report.id}
-            variant={activeReport === report.id ? "default" : "outline"}
-            size="sm"
             onClick={() => setActiveReport(report.id)}
-            className="gap-2"
+            className={`flex items-center gap-2 px-3 py-2 text-sm font-medium transition-all border-b-2 ${
+              activeReport === report.id 
+                ? "border-primary text-primary" 
+                : "border-transparent text-muted-foreground hover:text-foreground hover:border-muted"
+            }`}
           >
-            {report.icon}
+            <span className={activeReport === report.id ? "text-primary" : "text-muted-foreground"}>
+              {report.icon}
+            </span>
             {report.name}
-          </Button>
+          </button>
         ))}
       </div>
 
