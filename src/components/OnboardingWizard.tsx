@@ -103,20 +103,67 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
     reminderDays: "30",
   });
 
+  // Step-specific TTS narrations based on step ID
+  const STEP_NARRATIONS: Record<string, string> = {
+    // Step 0 is provider selection (handled separately)
+    agency_info: "Tell us about your organization. I've filled in a sample organization name, selected an organization size, and set your role. These help personalize your compliance experience.",
+    // ICF steps
+    facility_setup: "Configure your facility details here. The demo shows sample bed capacity, facility type, and license information typical for an ICF operation.",
+    staffing_ratios: "Set up your staffing requirements. I've entered sample day, evening, and night shift staffing numbers along with RN and LPN availability settings.",
+    // Group Home steps
+    home_setup: "Configure your group home details. The demo shows sample home count, beds per home, and staffing configuration for residential operations.",
+    // Shared Living steps
+    host_family: "Enter host family information here. Sample data shows family count, individuals served, and background check requirements.",
+    backup_care: "Set up backup caregiver arrangements. The demo includes sample backup caregiver name and contact information for continuity of care.",
+    // Independent Provider steps
+    self_employment: "Configure your self-employment details. Sample data includes business type, EIN number, and insurance information.",
+    service_areas: "Define your service coverage area. The demo shows sample counties served and MCO enrollments for your service region.",
+    // Agency Provider steps
+    caregiver_credentialing: "Set up caregiver credential tracking. I've entered sample caregiver count and the required certifications to track including CPR, First Aid, DODD 40-hour Training, Medication Administration, and Background Checks.",
+    service_types: "Configure the services you provide. The demo shows sample service offerings like Homemaker Personal Care, Supported Employment, and Respite Care.",
+    staff_scheduling: "Set up staff scheduling preferences. Sample data includes shift pattern, staff count, and overtime tracking settings.",
+    // Home Health steps
+    mco_enrollment: "Configure your Managed Care Organization enrollments. The demo shows sample MCO partnerships and contract details.",
+    poc_documentation: "Set up Plan of Care documentation workflow. Sample settings show documentation frequency and electronic record preferences.",
+    // Youth Housing steps
+    pcsa_relationships: "Configure your county PCSA partnerships. The demo shows sample agency relationships and referral source configurations.",
+    referral_tracking: "Set up referral and placement tracking. Sample data includes referral sources and intake process settings.",
+    outcomes_setup: "Configure success metrics and outcomes tracking. The demo shows how to track program effectiveness and youth outcomes.",
+    // Money Manager steps
+    beneficiary_setup: "Set up beneficiary portfolio management. Sample data includes client count and service type configurations.",
+    billing_cycles: "Configure your billing workflow. The demo shows monthly billing cycle setup and software preferences.",
+    // NEMT steps
+    fleet_info: "Enter your fleet information. Sample data includes vehicle count, vehicle types, and driver count.",
+    routing_setup: "Configure service area and routing. The demo shows sample counties covered and routing software settings.",
+    medicaid_billing: "Set up Medicaid billing for trips. Sample configuration shows billing integration and trip verification methods.",
+    // Adult Day steps
+    program_setup: "Configure your program details. Sample data includes daily capacity, program hours, and program types offered.",
+    transportation_config: "Set up participant transportation. The demo shows vehicle count and transportation service settings.",
+    daily_programming: "Configure daily activity programming. Sample settings show meal provision and activity coordinator staffing.",
+    // Common steps
+    evv_setup: "Configure Electronic Visit Verification. The demo shows EVV enabled with a sample vendor selection for compliance tracking.",
+    compliance_calendar: "Set up your compliance calendar. Sample reminders are configured for surveys, inspections, and certification renewals.",
+    notifications: "Configure notification preferences. I've enabled email notifications with sample reminder timing to help you stay on top of important compliance deadlines.",
+    goals: "Finally, set your agency goals and priorities. The demo shows common objectives like becoming audit-ready and tracking your progress toward compliance milestones.",
+  };
+
   // TTS narration for demo mode steps
   const getDemoNarration = useCallback((step: number, providerType: ProviderTypeId) => {
     const providerName = PROVIDER_TYPE_CONFIG[providerType]?.shortLabel || "provider";
+    const steps = getOnboardingSteps(providerType);
     
-    const narrations: Record<number, string> = {
-      0: `Welcome to demo mode! I've selected ${providerName} as your provider type. This shows you what a fully configured agency looks like. Click Continue to explore each setup step with pre-filled sample data.`,
-      1: `Tell us about your organization. I've filled in a sample organization name, selected an organization size, and set your role. These help personalize your compliance experience for your ${providerName} operation.`,
-      2: `Here you can see the service configuration options. The demo shows typical settings for a ${providerName} operation. You can adjust these based on your specific services.`,
-      3: `This step covers compliance and documentation requirements. Demo mode shows best practice configurations that help ensure you meet Ohio DODD requirements.`,
-      4: `The notification preferences are set to help you stay on top of important deadlines. You can customize how and when you receive compliance reminders.`,
-      5: `Finally, this is where you set your agency goals. The demo shows common objectives like improving compliance scores and growing your client base.`,
-    };
+    // Step 0 is provider selection
+    if (step === 0) {
+      return `Welcome to demo mode! I've selected ${providerName} as your provider type. This shows you what a fully configured agency looks like. Click Continue to explore each setup step with pre-filled sample data.`;
+    }
     
-    return narrations[step] || `Step ${step + 1}: This section shows sample configuration for your ${providerName} agency. Review the pre-filled data to understand what information is needed.`;
+    // Get the actual step config for steps 1+
+    const stepConfig = steps[step - 1];
+    if (stepConfig && STEP_NARRATIONS[stepConfig.id]) {
+      return STEP_NARRATIONS[stepConfig.id];
+    }
+    
+    return `Step ${step + 1}: This section shows sample configuration for your ${providerName} agency. Review the pre-filled data to understand what information is needed.`;
   }, []);
 
   // Speak current step narration
