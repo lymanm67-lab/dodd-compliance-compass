@@ -1,37 +1,41 @@
-import { useState } from "react";
+import { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Progress } from "@/components/ui/progress";
+import { Switch } from "@/components/ui/switch";
 import { 
   CreditCard, 
   CheckCircle2, 
   Clock, 
   AlertCircle,
-  ExternalLink,
   Settings,
   Users,
   DollarSign,
   Calendar,
   FileText,
   Zap,
-  ArrowRight
+  Loader2,
+  Unplug,
+  RefreshCw
 } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
+import { usePayrollConnections, PayrollProvider } from "@/hooks/usePayrollConnections";
+import { format } from "date-fns";
 
-interface PayrollProvider {
-  id: string;
+interface ProviderConfig {
+  id: PayrollProvider;
   name: string;
   logo: string;
-  status: "connected" | "available" | "coming_soon";
+  status: "available" | "coming_soon";
   description: string;
   features: string[];
   setupTime: string;
   pricing?: string;
 }
 
-const PAYROLL_PROVIDERS: PayrollProvider[] = [
+const PAYROLL_PROVIDERS: ProviderConfig[] = [
   {
     id: "quickbooks",
     name: "QuickBooks Payroll",
@@ -128,35 +132,52 @@ const SYNC_WORKFLOW = [
 ];
 
 export default function PayrollIntegrationsPage() {
-  const [selectedProvider, setSelectedProvider] = useState<string | null>(null);
-  const [isConnecting, setIsConnecting] = useState(false);
-  const { toast } = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { 
+    connections, 
+    isLoading, 
+    initiateOAuth, 
+    disconnectProvider,
+    updateSyncSettings,
+    isConnected, 
+    getConnection 
+  } = usePayrollConnections();
 
-  const handleConnect = async (providerId: string) => {
-    setIsConnecting(true);
-    setSelectedProvider(providerId);
-    
-    // Simulate OAuth flow
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    toast({
-      title: "Connection Initiated",
-      description: "You'll be redirected to complete the authorization. This is a demo - in production, you'd be taken to the provider's OAuth page.",
-    });
-    
-    setIsConnecting(false);
+  // Handle OAuth callback notifications
+  useEffect(() => {
+    const connected = searchParams.get("connected");
+    const error = searchParams.get("error");
+
+    if (connected) {
+      toast.success(`Successfully connected to ${connected}!`);
+      setSearchParams({});
+    } else if (error) {
+      toast.error(`Connection failed: ${error}`);
+      setSearchParams({});
+    }
+  }, [searchParams, setSearchParams]);
+
+  const handleConnect = (providerId: PayrollProvider) => {
+    initiateOAuth.mutate(providerId);
   };
 
-  const getStatusBadge = (status: PayrollProvider["status"]) => {
-    switch (status) {
-      case "connected":
-        return <Badge className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Connected</Badge>;
-      case "available":
-        return <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">Available</Badge>;
-      case "coming_soon":
-        return <Badge variant="secondary">Coming Soon</Badge>;
+  const handleDisconnect = (providerId: PayrollProvider) => {
+    if (confirm(`Are you sure you want to disconnect ${providerId}? This will stop automatic time sync.`)) {
+      disconnectProvider.mutate(providerId);
     }
   };
+
+  const getStatusBadge = (provider: ProviderConfig) => {
+    if (isConnected(provider.id)) {
+      return <Badge className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Connected</Badge>;
+    }
+    if (provider.status === "available") {
+      return <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">Available</Badge>;
+    }
+    return <Badge variant="secondary">Coming Soon</Badge>;
+  };
+
+  const connectedCount = connections?.length || 0;
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6">
@@ -171,9 +192,14 @@ export default function PayrollIntegrationsPage() {
             Connect your payroll provider for automated time sync and processing
           </p>
         </div>
-        <Badge variant="outline" className="self-start md:self-auto">
-          +2 Competitive Points
-        </Badge>
+        <div className="flex items-center gap-2">
+          {connectedCount > 0 && (
+            <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20">
+              {connectedCount} Connected
+            </Badge>
+          )}
+          <Badge variant="outline">+2 Competitive Points</Badge>
+        </div>
       </div>
 
       {/* Benefits Banner */}
@@ -201,76 +227,114 @@ export default function PayrollIntegrationsPage() {
         </TabsList>
 
         <TabsContent value="providers" className="space-y-4">
-          <div className="grid md:grid-cols-2 gap-4">
-            {PAYROLL_PROVIDERS.map((provider) => (
-              <Card 
-                key={provider.id} 
-                className={`transition-all ${provider.status === "coming_soon" ? "opacity-60" : "hover:shadow-md"}`}
-              >
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3">
-                      <span className="text-3xl">{provider.logo}</span>
-                      <div>
-                        <CardTitle className="text-lg">{provider.name}</CardTitle>
-                        <CardDescription className="text-xs">
-                          Setup: ~{provider.setupTime}
-                        </CardDescription>
-                      </div>
-                    </div>
-                    {getStatusBadge(provider.status)}
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-sm text-muted-foreground">{provider.description}</p>
-                  
-                  <div className="space-y-2">
-                    <h4 className="text-xs font-semibold uppercase text-muted-foreground">Features</h4>
-                    <ul className="grid grid-cols-2 gap-1">
-                      {provider.features.map((feature, idx) => (
-                        <li key={idx} className="text-xs flex items-center gap-1">
-                          <CheckCircle2 className="h-3 w-3 text-green-500 shrink-0" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+          {isLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 gap-4">
+              {PAYROLL_PROVIDERS.map((provider) => {
+                const connection = getConnection(provider.id);
+                const connected = !!connection;
 
-                  {provider.pricing && (
-                    <p className="text-xs text-muted-foreground">
-                      <DollarSign className="h-3 w-3 inline" /> {provider.pricing}
-                    </p>
-                  )}
-
-                  <Button 
-                    className="w-full"
-                    variant={provider.status === "coming_soon" ? "secondary" : "default"}
-                    disabled={provider.status === "coming_soon" || (isConnecting && selectedProvider === provider.id)}
-                    onClick={() => handleConnect(provider.id)}
+                return (
+                  <Card 
+                    key={provider.id} 
+                    className={`transition-all ${
+                      connected 
+                        ? "border-green-500/50 bg-green-50/30 dark:bg-green-900/10" 
+                        : provider.status === "coming_soon" 
+                          ? "opacity-60" 
+                          : "hover:shadow-md"
+                    }`}
                   >
-                    {isConnecting && selectedProvider === provider.id ? (
-                      "Connecting..."
-                    ) : provider.status === "connected" ? (
-                      <>
-                        <Settings className="h-4 w-4 mr-2" />
-                        Manage Connection
-                      </>
-                    ) : provider.status === "coming_soon" ? (
-                      <>
-                        <Clock className="h-4 w-4 mr-2" />
-                        Coming Q2 2026
-                      </>
-                    ) : (
-                      <>
-                        <Zap className="h-4 w-4 mr-2" />
-                        Connect Now
-                      </>
-                    )}
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                    <CardHeader className="pb-3">
+                      <div className="flex items-start justify-between">
+                        <div className="flex items-center gap-3">
+                          <span className="text-3xl">{provider.logo}</span>
+                          <div>
+                            <CardTitle className="text-lg">{provider.name}</CardTitle>
+                            {connected && connection.connected_at ? (
+                              <CardDescription className="text-xs text-green-600 dark:text-green-400">
+                                Connected {format(new Date(connection.connected_at), "MMM d, yyyy")}
+                              </CardDescription>
+                            ) : (
+                              <CardDescription className="text-xs">
+                                Setup: ~{provider.setupTime}
+                              </CardDescription>
+                            )}
+                          </div>
+                        </div>
+                        {getStatusBadge(provider)}
+                      </div>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-sm text-muted-foreground">{provider.description}</p>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-xs font-semibold uppercase text-muted-foreground">Features</h4>
+                        <ul className="grid grid-cols-2 gap-1">
+                          {provider.features.map((feature, idx) => (
+                            <li key={idx} className="text-xs flex items-center gap-1">
+                              <CheckCircle2 className="h-3 w-3 text-green-500 shrink-0" />
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {provider.pricing && !connected && (
+                        <p className="text-xs text-muted-foreground">
+                          <DollarSign className="h-3 w-3 inline" /> {provider.pricing}
+                        </p>
+                      )}
+
+                      {connected ? (
+                        <div className="flex gap-2">
+                          <Button 
+                            variant="outline" 
+                            className="flex-1"
+                            onClick={() => handleDisconnect(provider.id)}
+                            disabled={disconnectProvider.isPending}
+                          >
+                            <Unplug className="h-4 w-4 mr-2" />
+                            Disconnect
+                          </Button>
+                          <Button variant="secondary" size="icon">
+                            <Settings className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <Button 
+                          className="w-full"
+                          variant={provider.status === "coming_soon" ? "secondary" : "default"}
+                          disabled={provider.status === "coming_soon" || initiateOAuth.isPending}
+                          onClick={() => handleConnect(provider.id)}
+                        >
+                          {initiateOAuth.isPending ? (
+                            <>
+                              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                              Connecting...
+                            </>
+                          ) : provider.status === "coming_soon" ? (
+                            <>
+                              <Clock className="h-4 w-4 mr-2" />
+                              Coming Q2 2026
+                            </>
+                          ) : (
+                            <>
+                              <Zap className="h-4 w-4 mr-2" />
+                              Connect Now
+                            </>
+                          )}
+                        </Button>
+                      )}
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="workflow" className="space-y-4">
@@ -357,7 +421,7 @@ export default function PayrollIntegrationsPage() {
                     <h4 className="font-medium">Auto-sync approved timesheets</h4>
                     <p className="text-sm text-muted-foreground">Automatically send approved hours to payroll</p>
                   </div>
-                  <Badge variant="outline">Enabled</Badge>
+                  <Switch defaultChecked disabled={connectedCount === 0} />
                 </div>
                 <div className="flex items-center justify-between p-4 rounded-lg border">
                   <div>
@@ -371,21 +435,46 @@ export default function PayrollIntegrationsPage() {
                     <h4 className="font-medium">Include overtime calculations</h4>
                     <p className="text-sm text-muted-foreground">Auto-calculate OT based on Ohio labor laws</p>
                   </div>
-                  <Badge variant="outline">Enabled</Badge>
+                  <Switch defaultChecked disabled={connectedCount === 0} />
                 </div>
               </div>
 
               <div className="pt-4 border-t">
                 <h4 className="font-medium mb-3">Connection Status</h4>
-                <div className="p-4 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800">
-                  <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200">
-                    <AlertCircle className="h-5 w-5" />
-                    <span className="font-medium">No payroll provider connected</span>
+                {connectedCount > 0 ? (
+                  <div className="space-y-3">
+                    {connections?.map((conn) => (
+                      <div key={conn.id} className="p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2 text-green-800 dark:text-green-200">
+                            <CheckCircle2 className="h-5 w-5" />
+                            <span className="font-medium capitalize">{conn.provider}</span>
+                          </div>
+                          {conn.last_sync_at && (
+                            <span className="text-xs text-green-600 dark:text-green-400">
+                              Last sync: {format(new Date(conn.last_sync_at), "MMM d, h:mm a")}
+                            </span>
+                          )}
+                        </div>
+                        {conn.company_name && (
+                          <p className="text-sm text-green-700 dark:text-green-300 mt-1">
+                            {conn.company_name}
+                          </p>
+                        )}
+                      </div>
+                    ))}
                   </div>
-                  <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
-                    Connect a provider above to enable automatic time sync and payroll processing.
-                  </p>
-                </div>
+                ) : (
+                  <div className="p-4 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800">
+                    <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200">
+                      <AlertCircle className="h-5 w-5" />
+                      <span className="font-medium">No payroll provider connected</span>
+                    </div>
+                    <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
+                      Connect a provider above to enable automatic time sync and payroll processing.
+                    </p>
+                  </div>
+                )}
               </div>
             </CardContent>
           </Card>
