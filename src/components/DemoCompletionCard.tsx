@@ -112,22 +112,22 @@ export function DemoCompletionCard({
       className="flex items-center justify-center"
     >
       <Card className="w-full max-w-2xl border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 shadow-xl">
-        <CardHeader className="text-center pb-2">
-          <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 rounded-full bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8 text-amber-600" />
+        <CardHeader className="text-center pb-2 px-4 sm:px-6">
+          <div className="flex justify-center mb-3 sm:mb-4">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center">
+              <CheckCircle2 className="w-6 h-6 sm:w-8 sm:h-8 text-amber-600" />
             </div>
           </div>
           <div className="flex justify-center mb-2">
-            <Badge className="bg-amber-500 text-white">
-              <FlaskConical className="w-3 h-3 mr-1" />
+            <Badge className="bg-amber-500 text-white text-[10px] sm:text-xs px-2 sm:px-2.5">
+              <FlaskConical className="w-2.5 h-2.5 sm:w-3 sm:h-3 mr-1" />
               Demo Mode
             </Badge>
           </div>
-          <CardTitle className="text-2xl font-display text-amber-800 dark:text-amber-200">
+          <CardTitle className="text-lg sm:text-2xl font-display text-amber-800 dark:text-amber-200">
             {title}
           </CardTitle>
-          <CardDescription className="text-amber-700 dark:text-amber-300">
+          <CardDescription className="text-amber-700 dark:text-amber-300 text-xs sm:text-sm">
             {description}
           </CardDescription>
         </CardHeader>
@@ -208,36 +208,37 @@ export function DemoCompletionCard({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2 sm:gap-3">
             <Button 
               onClick={onTakeReal}
-              className="w-full gap-2 bg-gradient-to-r from-primary to-emerald-600 hover:from-primary/90 hover:to-emerald-600/90 shadow-lg"
+              className="w-full gap-2 bg-gradient-to-r from-primary to-emerald-600 hover:from-primary/90 hover:to-emerald-600/90 shadow-lg text-xs sm:text-sm h-9 sm:h-10"
             >
-              <ArrowRight className="w-4 h-4" />
-              {takeRealLabel}
+              <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+              <span className="truncate">{takeRealLabel}</span>
             </Button>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3">
               <Button 
                 variant="outline"
                 onClick={onRetake}
-                className="gap-2 border-amber-300 text-amber-700 hover:bg-amber-50 dark:border-amber-600 dark:text-amber-300 dark:hover:bg-amber-900/30"
+                className="gap-1 sm:gap-2 border-amber-300 text-amber-700 hover:bg-amber-50 dark:border-amber-600 dark:text-amber-300 dark:hover:bg-amber-900/30 text-[10px] sm:text-sm h-8 sm:h-10 px-2 sm:px-4"
               >
-                <RotateCcw className="w-4 h-4" />
-                {retakeLabel}
+                <RotateCcw className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                <span className="truncate">{retakeLabel}</span>
               </Button>
               <Button 
                 variant="outline"
                 onClick={onEndDemo}
-                className="gap-2 border-amber-300 text-amber-700 hover:bg-amber-50 dark:border-amber-600 dark:text-amber-300 dark:hover:bg-amber-900/30"
+                className="gap-1 sm:gap-2 border-amber-300 text-amber-700 hover:bg-amber-50 dark:border-amber-600 dark:text-amber-300 dark:hover:bg-amber-900/30 text-[10px] sm:text-sm h-8 sm:h-10 px-2 sm:px-4"
               >
-                <FlaskConical className="w-4 h-4" />
-                {endDemoLabel}
+                <FlaskConical className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                <span className="truncate">{endDemoLabel}</span>
               </Button>
             </div>
-            <Button asChild variant="ghost" className="gap-2 text-muted-foreground">
+            <Button asChild variant="ghost" className="gap-2 text-muted-foreground text-xs sm:text-sm h-8 sm:h-10">
               <Link to="/command-center">
-                <Home className="w-4 h-4" />
-                Go to Command Center
+                <Home className="w-3 h-3 sm:w-4 sm:h-4" />
+                <span className="hidden sm:inline">Go to Command Center</span>
+                <span className="sm:hidden">Command Center</span>
               </Link>
             </Button>
           </div>
