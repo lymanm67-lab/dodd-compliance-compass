@@ -14,6 +14,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { ReceiptUploader } from "@/components/expenses/ReceiptUploader";
 import { ExpenseCategories } from "@/components/expenses/ExpenseCategories";
 import { FinancialReports } from "@/components/expenses/FinancialReports";
+import { ExpenseList } from "@/components/expenses/ExpenseList";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { Navigate, Link } from "react-router-dom";
@@ -194,11 +195,7 @@ export default function ExpenseTrackerPage() {
           </TabsContent>
 
           <TabsContent value="expenses">
-            <div className="text-center py-12 text-muted-foreground">
-              <TrendingUp className="h-12 w-12 mx-auto mb-4 opacity-50" />
-              <h3 className="text-lg font-medium mb-2">Expense List Coming Soon</h3>
-              <p>Your scanned receipts will appear here for review and management.</p>
-            </div>
+            <ExpenseList />
           </TabsContent>
 
           <TabsContent value="categories">
