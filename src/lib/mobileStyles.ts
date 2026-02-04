@@ -56,6 +56,16 @@ export const mobileHeader = {
   description: "text-xs sm:text-sm text-muted-foreground",
 };
 
+// Tab patterns - prevent tab overflow on mobile
+export const mobileTabs = {
+  /** TabsList: flex-wrap on mobile, inline-flex on desktop */
+  list: "h-auto flex flex-wrap sm:inline-flex sm:flex-nowrap w-full sm:w-auto gap-1 p-1",
+  /** TabsTrigger: responsive sizing with smaller text on mobile */
+  trigger: "flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3",
+  /** For scrollable tabs instead of wrapping */
+  listScrollable: "flex overflow-x-auto scrollbar-hide w-full sm:w-auto gap-1 p-1",
+};
+
 /**
  * Utility function to combine class names safely
  */
