@@ -17,7 +17,8 @@ import {
   Volume2,
   VolumeX,
   AlertTriangle,
-  CheckCircle2
+  CheckCircle2,
+  Lock
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -42,7 +43,11 @@ interface ReportData {
   };
 }
 
-export function FinancialReports() {
+interface FinancialReportsProps {
+  canExport?: boolean;
+}
+
+export function FinancialReports({ canExport = true }: FinancialReportsProps) {
   const { user } = useAuth();
   const [period, setPeriod] = useState("month");
   const [reportData, setReportData] = useState<ReportData | null>(null);
@@ -241,10 +246,17 @@ export function FinancialReports() {
             <Button variant="outline" size="icon" onClick={speakReport}>
               {isSpeaking ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
             </Button>
-            <Button variant="outline" onClick={exportReport}>
-              <Download className="h-4 w-4 mr-2" />
-              Export
-            </Button>
+            {canExport ? (
+              <Button variant="outline" onClick={exportReport}>
+                <Download className="h-4 w-4 mr-2" />
+                Export
+              </Button>
+            ) : (
+              <Button variant="outline" disabled className="opacity-60">
+                <Lock className="h-4 w-4 mr-2" />
+                Export (Pro)
+              </Button>
+            )}
           </div>
         </div>
       </CardHeader>

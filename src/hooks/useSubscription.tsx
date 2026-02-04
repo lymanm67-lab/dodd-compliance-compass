@@ -37,7 +37,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     // NEW: Loan Provider Integration (free lead magnet)
     "loan_provider_integration",
     // NEW: DSP Survey submission (free - lead capture)
-    "dsp_survey_submit"
+    "dsp_survey_submit",
+    // NEW: Expense Tracker - Basic (manual entry only, free lead magnet)
+    "expense_tracker_basic"
   ],
   starter: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -51,7 +53,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "agency_types_basic",
     // NEW: Loan Provider Integration
     "loan_provider_integration",
-    "dsp_survey_submit"
+    "dsp_survey_submit",
+    // NEW: Expense Tracker - Basic (manual entry)
+    "expense_tracker_basic"
   ],
   growth: [
     "snapshot_limited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -73,7 +77,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "mobile_clock_in",
     // NEW: 99-score enablers (Growth tier)
     "dsp_survey_submit", "dsp_compensation_basic",
-    "provider_health_score", "peer_benchmarking", "roi_calculator"
+    "provider_health_score", "peer_benchmarking", "roi_calculator",
+    // NEW: Expense Tracker - AI scan + reports (Growth)
+    "expense_tracker_basic", "expense_tracker_ai", "expense_tracker_reports"
   ],
   professional: [
     "snapshot_unlimited", "static_resources", "basic_training", "dodd_changes_basic",
@@ -99,7 +105,10 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "mco_claim_submission",
     // NEW: 99-score enablers (Professional tier - full analytics)
     "dsp_survey_submit", "dsp_compensation_basic", "dsp_compensation_full",
-    "provider_health_score", "peer_benchmarking", "roi_calculator"
+    "provider_health_score", "peer_benchmarking", "roi_calculator",
+    // NEW: Expense Tracker - Full (exports + billable tracking)
+    "expense_tracker_basic", "expense_tracker_ai", "expense_tracker_reports", 
+    "expense_tracker_exports", "expense_tracker_billable"
   ],
   agency: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -131,7 +140,10 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "family_portal",
     // NEW: 99-score enablers (Agency tier - full analytics)
     "dsp_survey_submit", "dsp_compensation_basic", "dsp_compensation_full",
-    "provider_health_score", "peer_benchmarking", "roi_calculator"
+    "provider_health_score", "peer_benchmarking", "roi_calculator",
+    // NEW: Expense Tracker - Full (Agency tier)
+    "expense_tracker_basic", "expense_tracker_ai", "expense_tracker_reports", 
+    "expense_tracker_exports", "expense_tracker_billable"
   ],
   enterprise: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -167,7 +179,10 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     // NEW: 99-score enablers (Enterprise tier - ALL analytics + churn)
     "dsp_survey_submit", "dsp_compensation_basic", "dsp_compensation_full",
     "provider_health_score", "peer_benchmarking", "roi_calculator",
-    "churn_prediction_alerts"
+    "churn_prediction_alerts",
+    // NEW: Expense Tracker - Full (Enterprise tier)
+    "expense_tracker_basic", "expense_tracker_ai", "expense_tracker_reports", 
+    "expense_tracker_exports", "expense_tracker_billable"
   ],
 };
 

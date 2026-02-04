@@ -113,7 +113,7 @@ export const navCategories: NavCategory[] = [
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional" },
       { href: "/evv", label: "EVV System", icon: Smartphone, iconColor: "text-green-400", tier: "growth" },
       { href: "/billing", label: "Billing", icon: DollarSign, iconColor: "text-emerald-400", tier: "professional" },
-      { href: "/expenses", label: "Expense Tracker", icon: Receipt, iconColor: "text-amber-400", tier: "growth" },
+      { href: "/expenses", label: "Expense Tracker", icon: Receipt, iconColor: "text-amber-400" },
       { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional" },
       { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth" },
       { href: "/provider-types#home-health", label: "Home Health", icon: Stethoscope, iconColor: "text-red-400", tier: "growth" },
