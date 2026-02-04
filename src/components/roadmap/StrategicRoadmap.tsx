@@ -29,7 +29,7 @@ const roadmapItems: RoadmapItem[] = [
     title: "Native Mobile App (iOS & Android)",
     description: "Full native app with offline sync, push notifications, and biometric login",
     status: "in-progress",
-    progress: 75,
+    progress: 85,
     impact: "+3 competitive points",
     icon: <Smartphone className="h-5 w-5" />,
     eta: "Q1 2026"
@@ -47,21 +47,21 @@ const roadmapItems: RoadmapItem[] = [
     id: "payroll-integration",
     title: "Payroll System Integrations",
     description: "Direct sync with ADP, Gusto, Paychex, and QuickBooks Payroll",
-    status: "planned",
-    progress: 15,
+    status: "in-progress",
+    progress: 75,
     impact: "+2 competitive points",
     icon: <CreditCard className="h-5 w-5" />,
-    eta: "Q2 2026"
+    eta: "Q1 2026"
   },
   {
     id: "county-board-b2b",
     title: "County Board Partnership Portal",
     description: "B2B2C channel with county board dashboards and provider directories",
-    status: "planned",
-    progress: 25,
+    status: "in-progress",
+    progress: 60,
     impact: "+1 competitive point",
     icon: <Users className="h-5 w-5" />,
-    eta: "Q3 2026"
+    eta: "Q2 2026"
   },
   {
     id: "ai-compliance-agent",
@@ -103,7 +103,7 @@ export default function StrategicRoadmap() {
     return acc + (match ? parseInt(match[1]) : 0);
   }, 0);
   
-  const currentScore = 94; // Updated: ODH/ODJFS integration complete (+2)
+  const currentScore = 97; // Updated: ODH/ODJFS integration complete (+3 from ODH licenses, MCO credentialing, compliance calendar)
   const projectedScore = currentScore + totalPoints;
 
   return (

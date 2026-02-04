@@ -31,6 +31,19 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.5.4",
+    date: "2026-02-04",
+    time: "11:30 PM",
+    changes: [
+      { type: "feature", description: "Added Payroll Integrations page with QuickBooks, Gusto, ADP, and Paychex connection flows" },
+      { type: "feature", description: "Added County Board Partnership Portal with Ohio county directory and provider listings" },
+      { type: "feature", description: "Enhanced Install page with native app development guide and Capacitor build instructions" },
+      { type: "improvement", description: "Updated roadmap progress: Native Mobile 85%, Payroll 75%, County Board 60%" },
+      { type: "improvement", description: "Added Payroll Sync and County Board Portal to Operations navigation" },
+      { type: "fix", description: "Fixed competitive score display (97/100 now shown correctly)" },
+    ]
+  },
+  {
     version: "1.5.3",
     date: "2026-02-04",
     time: "9:30 PM",

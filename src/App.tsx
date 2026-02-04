@@ -128,6 +128,8 @@ import PlatformRoadmapPage from "./pages/PlatformRoadmapPage";
 import ODHLicensurePage from "./pages/ODHLicensurePage";
 import MCOCredentialingPage from "./pages/MCOCredentialingPage";
 import ODJFSCompliancePage from "./pages/ODJFSCompliancePage";
+import PayrollIntegrationsPage from "./pages/PayrollIntegrationsPage";
+import CountyBoardPortalPage from "./pages/CountyBoardPortalPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -264,6 +266,8 @@ function AnimatedRoutes() {
             <Route path="/succession-planning" element={<SuccessionPlanningPage />} />
             <Route path="/billable-services" element={<BillableServicesPage />} />
             <Route path="/mui-reporting" element={<MUIReportingPage />} />
+            <Route path="/payroll-integrations" element={<PayrollIntegrationsPage />} />
+            <Route path="/county-board-portal" element={<CountyBoardPortalPage />} />
             <Route path="/incident-reporting" element={<IncidentReportingPage />} />
             <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
             <Route path="/lifecourse" element={<LifeCoursePage />} />
