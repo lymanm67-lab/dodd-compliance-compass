@@ -186,7 +186,7 @@ export function InteractiveHighlight({
         {!iconOnly && (
           <>
             <span className="hidden sm:inline">Show Me How</span>
-            <span className="sm:hidden">Tour</span>
+            <span className="sm:hidden">Demo</span>
           </>
         )}
       </Button>
