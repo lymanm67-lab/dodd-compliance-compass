@@ -1,4 +1,4 @@
-import { FlaskConical, Sparkles, RotateCcw, Trash2, X } from "lucide-react";
+import { FlaskConical, RotateCcw, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -99,25 +99,22 @@ export function DemoDataIndicator({
   
   return (
     <div className={cn(
-      "flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-sm transition-all duration-500",
+      "flex items-center justify-between gap-2 sm:gap-3 px-2 sm:px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-sm transition-all duration-500",
       showGlow && "animate-demo-glow shadow-[0_0_20px_rgba(245,158,11,0.3)]",
       className
     )}>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
         <FlaskConical className={cn(
-          "h-4 w-4 text-amber-500",
+          "h-4 w-4 text-amber-500 shrink-0",
           showGlow && "animate-spin"
         )} />
-        <span className="text-amber-700 dark:text-amber-300 font-medium">Demo Mode</span>
-        <Badge variant="outline" className="bg-amber-200 text-amber-800 border-amber-400 text-xs">
-          Active
-        </Badge>
-        <span className="text-amber-600 dark:text-amber-400 text-xs hidden sm:inline">
+        <span className="text-amber-700 dark:text-amber-300 font-medium text-xs sm:text-sm whitespace-nowrap">Demo</span>
+        <span className="text-amber-600 dark:text-amber-400 text-xs hidden md:inline truncate">
           — {displayLabel}
         </span>
       </div>
       
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1 sm:gap-2 shrink-0">
         {showActions && (
           <>
             {demoDataCleared ? (
@@ -125,17 +122,17 @@ export function DemoDataIndicator({
                 variant="ghost"
                 size="sm"
                 onClick={handleLoadDemo}
-                className="h-7 px-2 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 gap-1"
+                className="h-7 w-7 sm:w-auto p-0 sm:px-2 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 gap-1"
               >
                 <RotateCcw className="h-3 w-3" />
-                <span className="hidden sm:inline">Load Demo</span>
+                <span className="hidden sm:inline">Load</span>
               </Button>
             ) : (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={handleClearData}
-                className="h-7 px-2 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 gap-1"
+                className="h-7 w-7 sm:w-auto p-0 sm:px-2 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 gap-1"
               >
                 <Trash2 className="h-3 w-3" />
                 <span className="hidden sm:inline">Clear</span>
@@ -145,14 +142,14 @@ export function DemoDataIndicator({
         )}
         
         {showEndDemo && (
-          <div className="flex items-center gap-2 pl-2 border-l border-amber-400/30">
-            <span className="text-xs text-amber-700 dark:text-amber-300 hidden sm:inline">End Demo</span>
+          <div className="flex items-center gap-1 sm:gap-2 pl-1 sm:pl-2 border-l border-amber-400/30">
+            <span className="text-xs text-amber-700 dark:text-amber-300 hidden md:inline">End</span>
             <Switch 
               checked={true}
               onCheckedChange={(checked) => {
                 if (!checked) handleEndDemo();
               }}
-              className="data-[state=checked]:bg-amber-500"
+              className="data-[state=checked]:bg-amber-500 scale-90 sm:scale-100"
             />
           </div>
         )}

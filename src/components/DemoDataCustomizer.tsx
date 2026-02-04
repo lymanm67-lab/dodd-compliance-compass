@@ -252,21 +252,23 @@ export function DemoDataCustomizer() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 overflow-hidden flex flex-col">
-          <TabsList className="w-full justify-start">
-            <TabsTrigger value="commitments" className="gap-1">
-              <Target className="h-3.5 w-3.5" />
-              Commitments
+          <TabsList className="w-full justify-start overflow-x-auto">
+            <TabsTrigger value="commitments" className="gap-1 text-xs sm:text-sm px-2 sm:px-3">
+              <Target className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">Commitments</span>
+              <span className="sm:hidden">Goals</span>
             </TabsTrigger>
-            <TabsTrigger value="staff" className="gap-1">
-              <Users className="h-3.5 w-3.5" />
+            <TabsTrigger value="staff" className="gap-1 text-xs sm:text-sm px-2 sm:px-3">
+              <Users className="h-3.5 w-3.5 shrink-0" />
               Staff
             </TabsTrigger>
-            <TabsTrigger value="certifications" className="gap-1">
-              <Award className="h-3.5 w-3.5" />
-              Certifications
+            <TabsTrigger value="certifications" className="gap-1 text-xs sm:text-sm px-2 sm:px-3">
+              <Award className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">Certifications</span>
+              <span className="sm:hidden">Certs</span>
             </TabsTrigger>
-            <TabsTrigger value="events" className="gap-1">
-              <Calendar className="h-3.5 w-3.5" />
+            <TabsTrigger value="events" className="gap-1 text-xs sm:text-sm px-2 sm:px-3">
+              <Calendar className="h-3.5 w-3.5 shrink-0" />
               Events
             </TabsTrigger>
           </TabsList>
