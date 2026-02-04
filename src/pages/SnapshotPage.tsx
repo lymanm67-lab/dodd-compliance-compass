@@ -828,16 +828,16 @@ export default function SnapshotPage() {
         <main className="flex-grow py-8 px-4">
           <div className="container mx-auto max-w-4xl">
             {/* Demo Mode Banner with End Demo Button */}
-            <div className="mb-6 p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center">
-                    <Sparkles className="h-5 w-5 text-amber-600" />
+            <div className="mb-4 sm:mb-6 p-2 sm:p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+              <div className="flex items-center justify-between gap-2 sm:gap-4">
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                  <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                    <Sparkles className="h-3.5 w-3.5 sm:h-5 sm:w-5 text-amber-600" />
                   </div>
-                  <div>
-                    <Badge className="bg-amber-500 text-white mb-1">Demo Mode Active</Badge>
-                    <p className="text-sm text-muted-foreground">
-                      Viewing sample snapshot results
+                  <div className="min-w-0">
+                    <Badge className="bg-amber-500 text-white mb-0.5 text-[10px] sm:text-xs px-1.5 sm:px-2.5">Demo Mode Active</Badge>
+                    <p className="text-[10px] sm:text-sm text-muted-foreground truncate">
+                      Viewing sample results
                     </p>
                   </div>
                 </div>
@@ -848,10 +848,11 @@ export default function SnapshotPage() {
                     disableDemoMode();
                     setShowDemoResults(false);
                   }}
-                  className="border-amber-500/50 hover:bg-amber-500/10"
+                  className="border-amber-500/50 hover:bg-amber-500/10 text-[10px] sm:text-sm h-7 sm:h-9 px-2 sm:px-3 flex-shrink-0"
                 >
-                  <X className="h-4 w-4 mr-2" />
-                  End Demo
+                  <X className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden xs:inline">End Demo</span>
+                  <span className="xs:hidden">End</span>
                 </Button>
               </div>
             </div>
