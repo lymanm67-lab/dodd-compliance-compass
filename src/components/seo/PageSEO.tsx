@@ -98,10 +98,15 @@ export const pagesSEO = {
     description: "Evaluate your new agency initiatives with our AI-powered tool that assesses compliance risk, financial impact, and operational complexity.",
     keywords: "idea evaluator, AI compliance tool, initiative assessment, risk analysis",
   },
-  onboarding: {
+  staffOnboarding: {
     title: "Staff Onboarding Workflow",
     description: "Never miss a step when onboarding new staff. Track background checks, training requirements, and orientation tasks.",
     keywords: "staff onboarding, employee onboarding, HR workflow, new hire checklist",
+  },
+  welcome: {
+    title: "Agency Setup Wizard | FocusOS",
+    description: "Configure your Ohio HCBS provider agency with our guided setup wizard. Tailored workflows for ICF, Group Homes, Home Health, NEMT, and more.",
+    keywords: "agency setup, provider onboarding, HCBS configuration, compliance setup, Ohio provider",
   },
   teams: {
     title: "Team Management",

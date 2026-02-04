@@ -24,7 +24,7 @@ export default function OnboardingPage() {
 
   return (
     <>
-      <PageSEOConfig page="onboarding" />
+      <PageSEOConfig page="welcome" />
       <OnboardingWizard onComplete={handleComplete} />
     </>
   );
