@@ -17,7 +17,10 @@ import {
   GraduationCap,
   FileText,
   Calendar,
-  Wrench
+  Wrench,
+  Volume2,
+  VolumeX,
+  Info
 } from "lucide-react";
 import { 
   ODH_SCENARIOS, 
@@ -27,6 +30,7 @@ import {
   WORKFLOW_GUIDANCE,
   TOOLS_REFERENCE
 } from "@/data/odhOdjfsDemoData";
+import { speakText, stopSpeaking } from "@/lib/speechUtils";
 
 const iconMap: Record<string, React.ReactNode> = {
   FileCheck: <FileCheck className="h-4 w-4" />,
@@ -47,19 +51,55 @@ interface ScenarioCardProps {
     incorrectAction: string;
     outcome: string;
     pitfall: string;
+    ttsGuidance?: string;
   };
+  speakingId: string | null;
+  onSpeak: (id: string, text: string) => void;
+  onStopSpeaking: () => void;
 }
 
-function ScenarioCard({ scenario }: ScenarioCardProps) {
+function ScenarioCard({ scenario, speakingId, onSpeak, onStopSpeaking }: ScenarioCardProps) {
   const [showAnswer, setShowAnswer] = useState(false);
+  const isSpeaking = speakingId === scenario.id;
+
+  const handleSpeak = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (isSpeaking) {
+      onStopSpeaking();
+    } else if (scenario.ttsGuidance) {
+      onSpeak(scenario.id, scenario.ttsGuidance);
+    }
+  };
 
   return (
     <Card className="border-l-4 border-l-primary">
       <CardHeader className="pb-2">
-        <CardTitle className="text-base flex items-center gap-2">
-          <Lightbulb className="h-4 w-4 text-yellow-500" />
-          {scenario.title}
-        </CardTitle>
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-base flex items-center gap-2">
+            <Lightbulb className="h-4 w-4 text-yellow-500" />
+            {scenario.title}
+          </CardTitle>
+          {scenario.ttsGuidance && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleSpeak}
+              className={isSpeaking ? "text-primary" : ""}
+            >
+              {isSpeaking ? (
+                <>
+                  <VolumeX className="h-4 w-4 mr-1" />
+                  Stop
+                </>
+              ) : (
+                <>
+                  <Volume2 className="h-4 w-4 mr-1" />
+                  Listen
+                </>
+              )}
+            </Button>
+          )}
+        </div>
       </CardHeader>
       <CardContent className="space-y-3">
         <div>
@@ -109,6 +149,19 @@ function ScenarioCard({ scenario }: ScenarioCardProps) {
 }
 
 export function ODHODJFSEducation() {
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+
+  const handleSpeak = (id: string, text: string) => {
+    stopSpeaking();
+    speakText(text);
+    setSpeakingId(id);
+  };
+
+  const handleStopSpeaking = () => {
+    stopSpeaking();
+    setSpeakingId(null);
+  };
+
   return (
     <Card>
       <CardHeader>
@@ -121,6 +174,21 @@ export function ODHODJFSEducation() {
         </CardDescription>
       </CardHeader>
       <CardContent>
+        {/* TTS Instructions */}
+        <div className="mb-4 p-3 rounded-lg bg-primary/5 border border-primary/20">
+          <div className="flex items-start gap-3">
+            <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-medium">Audio Guidance Available</p>
+              <p className="text-xs text-muted-foreground">
+                Each scenario includes natural TTS narration. Click the <Volume2 className="h-3 w-3 inline" /> Listen button 
+                on any scenario card to hear detailed guidance on how to handle the situation, what actions to take, 
+                and common pitfalls to avoid.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <Tabs defaultValue="scenarios" className="w-full">
           <TabsList className="mb-4 flex-wrap h-auto">
             <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
@@ -136,11 +204,21 @@ export function ODHODJFSEducation() {
                   <div className="flex items-center gap-2">
                     <FileCheck className="h-4 w-4 text-green-600" />
                     ODH Licensure Scenarios
+                    <Badge variant="outline" className="ml-2 text-[10px]">
+                      <Volume2 className="h-3 w-3 mr-1" />
+                      TTS
+                    </Badge>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-2">
                   {ODH_SCENARIOS.map((scenario) => (
-                    <ScenarioCard key={scenario.id} scenario={scenario} />
+                    <ScenarioCard 
+                      key={scenario.id} 
+                      scenario={scenario}
+                      speakingId={speakingId}
+                      onSpeak={handleSpeak}
+                      onStopSpeaking={handleStopSpeaking}
+                    />
                   ))}
                 </AccordionContent>
               </AccordionItem>
@@ -150,11 +228,21 @@ export function ODHODJFSEducation() {
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 text-blue-600" />
                     MCO Credentialing Scenarios
+                    <Badge variant="outline" className="ml-2 text-[10px]">
+                      <Volume2 className="h-3 w-3 mr-1" />
+                      TTS
+                    </Badge>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-2">
                   {MCO_SCENARIOS.map((scenario) => (
-                    <ScenarioCard key={scenario.id} scenario={scenario} />
+                    <ScenarioCard 
+                      key={scenario.id} 
+                      scenario={scenario}
+                      speakingId={speakingId}
+                      onSpeak={handleSpeak}
+                      onStopSpeaking={handleStopSpeaking}
+                    />
                   ))}
                 </AccordionContent>
               </AccordionItem>
@@ -164,11 +252,21 @@ export function ODHODJFSEducation() {
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-purple-600" />
                     ODJFS Compliance Scenarios
+                    <Badge variant="outline" className="ml-2 text-[10px]">
+                      <Volume2 className="h-3 w-3 mr-1" />
+                      TTS
+                    </Badge>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-2">
                   {ODJFS_SCENARIOS.map((scenario) => (
-                    <ScenarioCard key={scenario.id} scenario={scenario} />
+                    <ScenarioCard 
+                      key={scenario.id} 
+                      scenario={scenario}
+                      speakingId={speakingId}
+                      onSpeak={handleSpeak}
+                      onStopSpeaking={handleStopSpeaking}
+                    />
                   ))}
                 </AccordionContent>
               </AccordionItem>

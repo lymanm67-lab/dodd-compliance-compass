@@ -193,6 +193,7 @@ export const ODH_SCENARIOS = [
     incorrectAction: "Waiting until you have clients lined up before starting the application process.",
     outcome: "Proper planning prevents delays. Starting early allows time for corrections if ODH requests additional information.",
     pitfall: "Many new agencies underestimate the timeline and lose their first clients to competitors.",
+    ttsGuidance: "When applying for a new home health agency license, timing is critical. The ODH application process takes 90 to 120 days, so you must submit your application at least 4 months before your planned launch date. Make sure your administrator meets Ohio's qualifications: a registered nurse with at least 2 years of home health experience. Don't wait until you have clients lined up. Many new agencies lose their first clients to competitors because they underestimated the timeline.",
   },
   {
     id: "scenario-2",
@@ -203,6 +204,7 @@ export const ODH_SCENARIOS = [
     incorrectAction: "Submitting a generic POC without specific corrective measures or timelines.",
     outcome: "A thorough POC shows ODH you understand the issues and have concrete steps to prevent recurrence.",
     pitfall: "Vague POCs lead to follow-up surveys and potential license suspension.",
+    ttsGuidance: "If your renewal survey reveals deficiencies, you have only 10 days to submit a Plan of Correction. This is not the time for vague responses. Review each deficiency carefully. Create specific corrective actions with realistic deadlines. Assign responsible staff members by name. Document everything you do to fix the issues. A thorough Plan of Correction shows ODH that you understand the problems and have concrete steps to prevent them from happening again. Generic plans lead to follow-up surveys and potential license suspension.",
   },
   {
     id: "scenario-3",
@@ -213,6 +215,7 @@ export const ODH_SCENARIOS = [
     incorrectAction: "Assuming your existing HHA license covers waiver services.",
     outcome: "Proper PASSPORT enrollment opens access to waiver population and diversifies revenue.",
     pitfall: "Providing PASSPORT services without proper certification results in claim denials and potential fraud investigation.",
+    ttsGuidance: "If you want to add Ohio PASSPORT waiver services, your existing home health license does not cover this. You need a separate PASSPORT certification, which is the HEA-0414 license. You must also enroll with your Area Agency on Aging and train your staff on PASSPORT-specific documentation requirements. Do not provide PASSPORT services without proper certification. This will result in claim denials and could trigger a fraud investigation. Proper enrollment opens access to the waiver population and helps diversify your revenue streams.",
   },
 ];
 
@@ -227,6 +230,7 @@ export const MCO_SCENARIOS = [
     incorrectAction: "Credentialing with MCOs one at a time sequentially.",
     outcome: "Parallel applications mean you can start seeing patients from multiple MCOs within 3-4 months rather than 12+ months.",
     pitfall: "Most new agencies only credential with 1-2 MCOs, missing 60% of potential patients.",
+    ttsGuidance: "When starting MCO credentialing, the key is to work in parallel, not sequentially. First, complete your CAQH ProView profile 100%. Then submit applications to all 6 Ohio MCOs at the same time. Each MCO takes 60 to 180 days, so if you apply one at a time, you could wait over a year. Track each application separately and respond to any requests within 48 hours. Most new agencies only credential with 1 or 2 MCOs, which means they're missing 60% of potential patients.",
   },
   {
     id: "mco-scenario-2",
@@ -237,6 +241,7 @@ export const MCO_SCENARIOS = [
     incorrectAction: "Assuming the lapse won't affect your credentialing status.",
     outcome: "Quick action prevents claims from being denied due to inactive credentialing.",
     pitfall: "Some MCOs auto-terminate providers with lapsed CAQH, requiring full re-credentialing (90+ days).",
+    ttsGuidance: "This is urgent. MCOs require CAQH attestation every 120 days. If you've gone 125 days without re-attesting, your profile has lapsed. Log into CAQH ProView immediately. Update any information that has changed, then complete the attestation. After that, contact each MCO's provider relations department to confirm your credentialing status is still active. Some MCOs will auto-terminate providers with lapsed CAQH profiles. If that happens, you'll need to go through full re-credentialing, which takes 90 or more days.",
   },
   {
     id: "mco-scenario-3",
@@ -247,6 +252,7 @@ export const MCO_SCENARIOS = [
     incorrectAction: "Waiting until closer to the expiration date to begin.",
     outcome: "Starting early ensures no gap in credentialing and uninterrupted claims payment.",
     pitfall: "Gaps in credentialing mean you can't bill for services during that period—even if services were provided.",
+    ttsGuidance: "With 60 days until your CareSource credentialing expires, you need to act now. Recredentialing can take 30 to 60 days to process. Submit your recredentialing application immediately. Make sure all your information is current: your address, staff roster, and list of services. Upload fresh copies of all credentials and licenses. Do not wait until closer to the expiration date. If there's any gap in your credentialing, you cannot bill for services during that time, even if you provided care to patients.",
   },
 ];
 
@@ -261,6 +267,7 @@ export const ODJFS_SCENARIOS = [
     incorrectAction: "Disputing the compliance rate without investigating root causes.",
     outcome: "Addressing EVV compliance quickly prevents payment recoupment and maintains your provider status.",
     pitfall: "Ohio can recoup payments for visits without compliant EVV data retroactively.",
+    ttsGuidance: "Receiving an EVV non-compliance notice is serious. Ohio requires a 90% compliance rate, and at 78%, you're at risk of claim denials and provider agreement termination. Don't dispute the rate without investigating first. Audit all visits with missing EVV data to find the root causes. Implement real-time monitoring so you catch issues immediately. Retrain staff on proper clock-in and clock-out procedures. Consider adding GPS verification for extra accountability. Ohio can recoup payments retroactively for visits without compliant EVV data, so fix this quickly.",
   },
   {
     id: "odjfs-scenario-2",
@@ -271,6 +278,7 @@ export const ODJFS_SCENARIOS = [
     incorrectAction: "Letting caregivers continue working while renewals are 'in process.'",
     outcome: "Proactive renewal prevents service disruption and maintains compliance.",
     pitfall: "DODD surveys specifically check background check dates. Expired checks result in immediate deficiency.",
+    ttsGuidance: "Ohio requires current background checks for all staff who have contact with individuals. If a background check expires, that caregiver cannot work with clients, period. Do not let caregivers continue working while renewals are in process. Start the RAPBACK renewal 60 days before expiration. Schedule BCI and FBI fingerprinting promptly. Track all expiration dates continuously. DODD surveyors specifically check background check dates, and expired checks result in an immediate deficiency citation.",
   },
   {
     id: "odjfs-scenario-3",
@@ -281,6 +289,7 @@ export const ODJFS_SCENARIOS = [
     incorrectAction: "Rushing the report at the last minute with incomplete data.",
     outcome: "Accurate cost reports ensure appropriate reimbursement and avoid audit triggers.",
     pitfall: "Inaccurate cost reports can trigger full financial audits and rate adjustments.",
+    ttsGuidance: "The annual ODJFS cost report directly affects your reimbursement rates. With 30 days until the deadline, start gathering your documentation now. You'll need all financial statements, payroll records, and expense documentation. Work closely with your accountant to ensure accuracy. Do not rush this report at the last minute with incomplete data. Inaccurate cost reports can trigger full financial audits, and any discrepancies may result in rate adjustments or repayment requirements.",
   },
 ];
 
