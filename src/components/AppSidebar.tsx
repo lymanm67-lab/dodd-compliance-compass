@@ -267,11 +267,11 @@ export function AppSidebar() {
                 <SidebarMenuButton
                   onClick={toggleDemoMode}
                   className={cn(
-                    isDemoMode && "bg-emerald-600/20 text-emerald-400"
+                    isDemoMode && "bg-orange-600/20 text-orange-400"
                   )}
                   tooltip={isDemoMode ? "Demo Mode Active" : "Enable Demo Mode"}
                 >
-                  <FlaskConical className="text-emerald-400" />
+                  <FlaskConical className="text-orange-400" />
                   <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
                 </SidebarMenuButton>
               </TooltipTrigger>
