@@ -32,7 +32,6 @@ import { TextToSpeech } from "@/components/TextToSpeech";
 import { POCHelperTTSInstructions } from "@/components/POCHelperTTSInstructions";
 import { PageTourHeader } from "@/components/PageTourHeader";
 import { useDemo, demoPOCTemplates } from "@/contexts/DemoContext";
-import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { HowToSchema } from "@/components/seo/StructuredData";
@@ -133,8 +132,7 @@ export default function POCHelperPage() {
   const [showCreate, setShowCreate] = useState(false);
   const [editingPoc, setEditingPoc] = useState<POCTemplate | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
-  const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
-  const { settings } = useDemoSettings();
+  const { isDemoMode, enableDemoMode, disableDemoMode, demoData } = useDemo();
 
   const handleDemoToggle = (enabled: boolean) => {
     if (enabled) {
@@ -145,9 +143,9 @@ export default function POCHelperPage() {
     }
   };
 
-  // Use demo data when in demo mode and no stored data exists
-  const pocs = isDemoMode && settings.showPOCs && storedPocs.length === 0 
-    ? demoPOCTemplates 
+  // Use demo data when in demo mode
+  const pocs = isDemoMode 
+    ? demoPOCTemplates
     : storedPocs;
   
   const setPocs = (updater: POCTemplate[] | ((prev: POCTemplate[]) => POCTemplate[])) => {
@@ -364,7 +362,7 @@ ${poc.verificationMethod}
           
           {/* Demo Data Indicator */}
           <DemoDataIndicator 
-            show={isDemoMode && settings.showPOCs && storedPocs.length === 0} 
+            show={isDemoMode} 
             label="Viewing sample plans of correction" 
             className="mb-4"
           />
