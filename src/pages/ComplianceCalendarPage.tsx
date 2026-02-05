@@ -52,6 +52,7 @@ import {
   Sparkles,
   ChevronDown,
   ChevronUp,
+  FlaskConical,
 } from "lucide-react";
 import { format, parseISO, differenceInDays, isToday, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -213,8 +214,28 @@ export default function ComplianceCalendarPage() {
         {/* Navigation & Tour Header */}
         <PageTourHeader routePath="/calendar" showDemoToggle={false} />
         
-        {/* Demo Mode TTS Instructions */}
+        {/* Demo Mode TTS Instructions - shows when demo mode is active */}
         <CalendarTTSInstructions autoPlay={false} />
+        
+        {/* Demo Mode Activation Tip - shows when demo mode is inactive */}
+        {!isDemoMode && (
+          <Card className="bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/50">
+            <CardContent className="py-4">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center flex-shrink-0">
+                  <FlaskConical className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+                </div>
+                <div>
+                  <p className="font-medium text-foreground text-sm">Try Demo Mode</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Click the <FlaskConical className="h-3 w-3 inline mx-0.5" /> flask icon in the header to activate Demo Mode. 
+                    You'll see sample compliance events, deadlines, and I WILL targets with audio narration to help you explore calendar features.
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
         
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
