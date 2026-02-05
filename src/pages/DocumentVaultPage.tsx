@@ -275,10 +275,6 @@ const getExpirationStatus = (date?: string) => {
             </CardContent>
           </Card>
 
-          {/* Signed HIPAA Acknowledgment */}
-          <div className="mb-6">
-            <HIPAAAcknowledgmentCard />
-          </div>
 
           {/* FLO AI Prompts Section */}
           <Card className="mb-6 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
@@ -338,6 +334,8 @@ const getExpirationStatus = (date?: string) => {
                 </Card>
               );
             })}
+            {/* HIPAA Acknowledgment as 12th card */}
+            <HIPAAAcknowledgmentCard />
           </div>
 
           {/* Search */}
