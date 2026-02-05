@@ -40,11 +40,12 @@ export function PageTourHeader({
     // Check if we're at a top-level dashboard route in demo mode
     if (isDemoMode && (location.pathname === "/dashboard" || location.pathname === "/command-center")) {
       navigate("/");
-    } else if (window.history.length > 1) {
+    } else if (window.history.length > 2) {
+      // history.length > 2 means there's a real previous page (1 = initial load, 2 = current)
       navigate(-1);
     } else {
-      // Fallback to home if no history
-      navigate("/");
+      // Fallback to command center if no meaningful history
+      navigate("/command-center");
     }
   };
 
