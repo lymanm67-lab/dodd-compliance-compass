@@ -130,7 +130,7 @@ export function DSPSurveyPromo() {
                 </div>
 
                 <div className="space-y-4">
-                  <Link to="/industry-analytics" className="block">
+                  <Link to="/industry-analytics?tab=survey" className="block">
                     <Button size="lg" className="w-full gap-2 bg-accent hover:bg-accent/90 text-accent-foreground h-14 text-lg">
                       <Sparkles className="h-5 w-5" />
                       Take the Survey
@@ -138,7 +138,7 @@ export function DSPSurveyPromo() {
                     </Button>
                   </Link>
                   
-                  <Link to="/industry-analytics" className="block">
+                  <Link to="/industry-analytics?tab=survey" className="block">
                     <Button size="lg" variant="outline" className="w-full gap-2 h-12">
                       <TrendingUp className="h-4 w-4" />
                       Preview Demo Data

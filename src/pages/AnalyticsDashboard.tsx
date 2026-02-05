@@ -5,7 +5,7 @@ import {
   Calculator, Bell, ArrowLeft
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { 
   DSPCompensationSurvey, 
   ProviderHealthScore, 
@@ -20,8 +20,15 @@ import { useDemo } from "@/contexts/DemoContext";
 
 export default function AnalyticsDashboard() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { isAdmin } = useAuth();
   const { isDemoMode } = useDemo();
+  
+  const activeTab = searchParams.get("tab") || "survey";
+  
+  const handleTabChange = (value: string) => {
+    setSearchParams({ tab: value });
+  };
 
   return (
     <>
@@ -49,7 +56,7 @@ export default function AnalyticsDashboard() {
         {/* Demo Banner */}
         <AnalyticsDemoBanner />
 
-        <Tabs defaultValue="survey" className="space-y-6">
+        <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
           <TabsList className="flex flex-wrap h-auto gap-1 p-1 w-full">
             <TabsTrigger value="survey" className="flex items-center gap-1.5 text-xs sm:text-sm flex-1 min-w-[100px]">
               <DollarSign className="h-4 w-4" />
