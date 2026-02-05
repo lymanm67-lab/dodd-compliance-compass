@@ -38,6 +38,7 @@ import { RoleBasedOnboardingWizard } from "@/components/onboarding/RoleBasedOnbo
 import { TodayDigestWidget } from "@/components/dashboard/TodayDigestWidget";
 import { PushNotificationPrefs } from "@/components/dashboard/PushNotificationPrefs";
 import { QuickStatsWidget } from "@/components/dashboard/QuickStatsWidget";
+import { MiniCalendarWidget } from "@/components/dashboard/MiniCalendarWidget";
 import { HowItWorksTTSBanner } from "@/components/dashboard/HowItWorksTTSBanner";
 import {
   SitePrepItemState,
@@ -473,7 +474,7 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
             {pushNotifVisible ? (
               <PushNotificationPrefs onVisibilityChange={setPushNotifVisible} />
             ) : (
-              <QuickStatsWidget />
+              <MiniCalendarWidget />
             )}
           </div>
 
