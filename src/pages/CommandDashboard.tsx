@@ -508,11 +508,11 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
           {snapshotResults && (
             <Card className="mb-6 border-2 border-accent/30" data-demo="snapshot-card">
               <CardHeader className="pb-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">
+                  <div className="min-w-0">
                     <CardTitle className="text-xl flex items-center gap-2">
-                      <Shield className="h-5 w-5 text-accent" />
-                      Your FocusOS Snapshot
+                      <Shield className="h-5 w-5 text-accent flex-shrink-0" />
+                      <span className="truncate">Your FocusOS Snapshot</span>
                     </CardTitle>
                     {formattedSnapshotDate && (
                       <p className="text-sm text-muted-foreground mt-1">
@@ -520,9 +520,9 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
                       </p>
                     )}
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5 shrink-0">
                     <SnapshotPDFExport results={snapshotResults} snapshotDate={snapshotDate} />
-                    <Button variant="outline" size="sm" className="gap-1.5 text-xs" asChild>
+                    <Button variant="outline" size="sm" className="h-8 px-2.5 gap-1 text-xs" asChild>
                       <Link to="/snapshot">
                         <RotateCcw className="h-3.5 w-3.5 flex-shrink-0" />
                         Retake
