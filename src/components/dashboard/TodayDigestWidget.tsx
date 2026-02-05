@@ -19,7 +19,7 @@ import {
   Check,
 } from "lucide-react";
 import { differenceInDays, parseISO, isToday, isTomorrow } from "date-fns";
-import { getOnboardingNudges } from "./digest/onboardingNudges";
+import { getOnboardingNudges, getCompletedNudgeIds } from "./digest/onboardingNudges";
 import { AddPriorityForm } from "./digest/AddPriorityForm";
 import { toast } from "sonner";
 
@@ -32,6 +32,7 @@ interface DigestItem {
   href?: string;
   dueDate?: string;
   isCustom?: boolean;
+  isCompleted?: boolean;
 }
 
 const urgencyConfig = {
@@ -223,20 +224,20 @@ export function TodayDigestWidget() {
         });
       });
 
-      // 6. If no real items, add onboarding nudges
-      if (digestItems.length === 0) {
-        const nudges = getOnboardingNudges(providerType);
-        nudges.forEach((nudge) => {
-          digestItems.push({
-            id: nudge.id,
-            type: "nudge",
-            title: nudge.title,
-            subtitle: nudge.subtitle,
-            urgency: nudge.urgency,
-            href: nudge.href,
-          });
+      // 6. Add onboarding nudges (with completion status)
+      const nudges = getOnboardingNudges(providerType);
+      const completedNudgeIds = await getCompletedNudgeIds(user.id);
+      nudges.forEach((nudge) => {
+        digestItems.push({
+          id: nudge.id,
+          type: "nudge",
+          title: nudge.title,
+          subtitle: completedNudgeIds.has(nudge.id) ? "Completed ✓" : nudge.subtitle,
+          urgency: completedNudgeIds.has(nudge.id) ? "info" : nudge.urgency,
+          href: nudge.href,
+          isCompleted: completedNudgeIds.has(nudge.id),
         });
-      }
+      });
     } catch (err) {
       console.error("Error loading digest:", err);
     }
@@ -248,6 +249,8 @@ export function TodayDigestWidget() {
   const criticalCount = visibleItems.filter((i) => i.urgency === "critical").length;
   const warningCount = visibleItems.filter((i) => i.urgency === "warning").length;
   const hasOnlyNudges = visibleItems.length > 0 && visibleItems.every((i) => i.type === "nudge");
+  // Sort: incomplete items first, completed last
+  const sortedItems = [...visibleItems].sort((a, b) => (a.isCompleted ? 1 : 0) - (b.isCompleted ? 1 : 0));
 
   return (
     <Card className="border-0 shadow-lg bg-gradient-to-br from-card to-card/80 overflow-hidden">
@@ -306,29 +309,35 @@ export function TodayDigestWidget() {
                 </p>
               </div>
             )}
-            {visibleItems.map((item) => {
+            {sortedItems.map((item) => {
               const config = urgencyConfig[item.urgency];
-              const Icon = item.type === "nudge" ? Lightbulb : config.icon;
-              const iconColor = item.type === "nudge" ? "text-amber-500" : config.iconColor;
+              const Icon = item.isCompleted ? CheckCircle2 : item.type === "nudge" ? Lightbulb : config.icon;
+              const iconColor = item.isCompleted ? "text-emerald-500" : item.type === "nudge" ? "text-amber-500" : config.iconColor;
 
               return (
                 <div
                   key={item.id}
                   className={cn(
                     "flex items-center gap-3 p-3 rounded-lg border transition-all hover:shadow-md overflow-hidden group",
-                    config.bg,
-                    config.border
+                    item.isCompleted ? "bg-muted/50 border-muted opacity-70" : config.bg,
+                    item.isCompleted ? "border-muted" : config.border
                   )}
                 >
                   <Link to={item.href || "#"} className="flex items-center gap-3 flex-1 min-w-0">
                     <Icon className={cn("h-4 w-4 flex-shrink-0", iconColor)} />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-foreground break-words">{item.title}</p>
+                      <p className={cn("text-sm font-medium text-foreground break-words", item.isCompleted && "line-through text-muted-foreground")}>{item.title}</p>
                       {item.subtitle && (
                         <p className="text-xs text-muted-foreground">{item.subtitle}</p>
                       )}
                     </div>
-                    <ArrowRight className="h-3 w-3 text-muted-foreground flex-shrink-0" />
+                    {item.isCompleted ? (
+                      <Badge variant="outline" className="border-emerald-500 text-emerald-500 text-[10px] flex-shrink-0">
+                        Done
+                      </Badge>
+                    ) : (
+                      <ArrowRight className="h-3 w-3 text-muted-foreground flex-shrink-0" />
+                    )}
                   </Link>
                   {item.isCustom ? (
                     <div className="flex items-center gap-0.5 flex-shrink-0">

@@ -1,4 +1,5 @@
 import type { ProviderTypeId } from "@/constants/providerTypes";
+import { supabase } from "@/integrations/supabase/client";
 
 export interface OnboardingNudge {
   id: string;
@@ -158,4 +159,69 @@ const PROVIDER_NUDGES: Partial<Record<ProviderTypeId, OnboardingNudge[]>> = {
 export function getOnboardingNudges(providerType: ProviderTypeId | null): OnboardingNudge[] {
   const specific = providerType ? PROVIDER_NUDGES[providerType] ?? [] : [];
   return [...specific, ...SHARED_NUDGES];
+}
+
+/** Check which nudge IDs the user has already completed */
+export async function getCompletedNudgeIds(userId: string): Promise<Set<string>> {
+  const completed = new Set<string>();
+
+  // Check if agency profile setup is done
+  const { data: profiles } = await supabase
+    .from("agency_profiles")
+    .select("setup_completed")
+    .eq("user_id", userId)
+    .eq("setup_completed", true)
+    .limit(1);
+
+  if (profiles && profiles.length > 0) {
+    completed.add("nudge-setup");
+  }
+
+  // Check if user has documents uploaded
+  const { count: docCount } = await supabase
+    .from("documents")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId);
+
+  if (docCount && docCount > 0) {
+    completed.add("nudge-documents");
+  }
+
+  // Check if user has compliance events (calendar reminders)
+  const { count: calCount } = await supabase
+    .from("compliance_events")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId);
+
+  if (calCount && calCount > 0) {
+    completed.add("nudge-calendar");
+  }
+
+  // Check EVV clients
+  const { count: evvCount } = await supabase
+    .from("evv_clients")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId);
+
+  if (evvCount && evvCount > 0) {
+    completed.add("nudge-icf-evv");
+    completed.add("nudge-gh-evv");
+    completed.add("nudge-sl-evv");
+    completed.add("nudge-ind-evv");
+    completed.add("nudge-hh-clients");
+    completed.add("nudge-mt-evv");
+    completed.add("nudge-ad-evv");
+  }
+
+  // Check caregivers
+  const { count: cgCount } = await supabase
+    .from("evv_caregivers")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId);
+
+  if (cgCount && cgCount > 0) {
+    completed.add("nudge-agency-staff");
+  }
+
+  return completed;
 }
