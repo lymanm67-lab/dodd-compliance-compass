@@ -520,11 +520,11 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
                       </p>
                     )}
                   </div>
-                  <div className="flex gap-1.5 shrink-0">
+                  <div className="flex gap-1.5 shrink-0 max-w-full">
                     <SnapshotPDFExport results={snapshotResults} snapshotDate={snapshotDate} />
-                    <Button variant="outline" size="sm" className="h-8 px-2.5 gap-1 text-xs" asChild>
+                    <Button variant="outline" size="sm" className="h-8 px-2 gap-1 text-xs whitespace-nowrap" asChild>
                       <Link to="/snapshot">
-                        <RotateCcw className="h-3.5 w-3.5 flex-shrink-0" />
+                        <RotateCcw className="h-3 w-3 flex-shrink-0" />
                         Retake
                       </Link>
                     </Button>
