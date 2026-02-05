@@ -23,12 +23,48 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.5.5",
+    date: "2026-02-05",
+    time: "1:05 PM",
+    changes: [
+      { type: "feature", description: "Added Demo Mode activation tips across key pages" },
+      { type: "improvement", description: "Improved Strategic Roadmap cards with responsive layout" },
+      { type: "fix", description: "Fixed text overflow on Strategic Roadmap milestone cards" },
+    ]
+  },
+  {
+    version: "1.5.4",
+    date: "2026-02-04",
+    time: "11:30 PM",
+    changes: [
+      { type: "feature", description: "Added Payroll Integrations and County Board Partnership Portal" },
+      { type: "improvement", description: "Updated roadmap progress for Native Mobile, Payroll, County Board" },
+    ]
+  },
+  {
+    version: "1.5.3",
+    date: "2026-02-04",
+    time: "9:30 PM",
+    changes: [
+      { type: "feature", description: "Full ODH/ODJFS/ODM integration with database tables and tracking" },
+      { type: "feature", description: "Added Ohio Compliance Guide with scenarios and workflow checklists" },
+    ]
+  },
+  {
+    version: "1.5.0",
+    date: "2026-02-02",
+    time: "12:30 PM",
+    changes: [
+      { type: "feature", description: "Added AI Denial Coach widget with pattern analysis" },
+      { type: "feature", description: "Added Ohio DD Service Code Reference with searchable quick-lookup" },
+    ]
+  },
+  {
     version: "1.4.6",
     date: "2026-01-31",
     time: "4:45 PM",
     changes: [
       { type: "feature", description: "Points and achievement badges now sync to database" },
-      { type: "feature", description: "Added user_points, user_achievements, and reward_redemptions tables" },
       { type: "improvement", description: "All gamification data persists across devices and logins" },
     ]
   },
