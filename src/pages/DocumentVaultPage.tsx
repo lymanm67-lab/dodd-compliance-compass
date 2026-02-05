@@ -46,6 +46,11 @@ import {
   Volume2,
   RefreshCw,
   Sparkles,
+  Award,
+  BookOpen,
+  BadgeCheck,
+  Briefcase,
+  BarChart3,
 } from "lucide-react";
 import { TextToSpeech } from "@/components/TextToSpeech";
 import { DocumentVaultTTSInstructions } from "@/components/DocumentVaultTTSInstructions";
@@ -58,7 +63,7 @@ import { format, parseISO, isPast, differenceInDays } from "date-fns";
 interface Document {
   id: string;
   title: string;
-  category: "policy" | "poc" | "certificate" | "monitoring" | "contract" | "other";
+  category: "policy" | "poc" | "certificate" | "monitoring" | "contract" | "degree" | "transcript" | "license" | "proposal" | "report" | "other";
   fileName: string;
   fileSize: number;
   description?: string;
@@ -70,9 +75,14 @@ interface Document {
 const categoryConfig = {
   policy: { label: "Policies", icon: Shield, color: "bg-blue-500" },
   poc: { label: "Plans of Correction", icon: AlertCircle, color: "bg-orange-500" },
-  certificate: { label: "Training Certificates", icon: GraduationCap, color: "bg-green-500" },
+  certificate: { label: "Certifications", icon: GraduationCap, color: "bg-green-500" },
   monitoring: { label: "Monitoring Forms", icon: ClipboardList, color: "bg-purple-500" },
   contract: { label: "Contracts", icon: FileText, color: "bg-teal-500" },
+  degree: { label: "Degrees & Diplomas", icon: Award, color: "bg-amber-500" },
+  transcript: { label: "Transcripts & CEUs", icon: BookOpen, color: "bg-indigo-500" },
+  license: { label: "Licenses & Credentials", icon: BadgeCheck, color: "bg-cyan-500" },
+  proposal: { label: "Proposals & Scopes", icon: Briefcase, color: "bg-rose-500" },
+  report: { label: "Reports & Assessments", icon: BarChart3, color: "bg-emerald-500" },
   other: { label: "Other Documents", icon: File, color: "bg-gray-500" },
 };
 
