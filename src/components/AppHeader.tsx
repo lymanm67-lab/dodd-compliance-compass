@@ -224,7 +224,7 @@ export function AppHeader() {
                     isDemoMode ? "bg-accent/30 text-accent" : "hover:bg-accent/50"
                   )}
                 >
-                  <FlaskConical className="h-4 w-4 text-emerald-400" />
+                  <FlaskConical className="h-4 w-4 text-orange-400" />
                   <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
                 </button>
 
