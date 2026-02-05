@@ -142,7 +142,7 @@ export function AppHeader() {
                         {showCompleted ? (
                           <CheckCircle2 className="h-4 w-4 text-traffic-green" />
                         ) : (
-                          <category.icon className="h-4 w-4" />
+                          <category.icon className={cn("h-4 w-4", category.iconColor)} />
                         )}
                         <span className="flex-1">{category.label}</span>
                         {showCompleted && (
@@ -161,7 +161,7 @@ export function AppHeader() {
                 return (
                   <Collapsible key={category.label} open={isGroupOpen} onOpenChange={() => toggleGroup(category.label)}>
                     <CollapsibleTrigger className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors">
-                      <category.icon className="h-4 w-4" />
+                      <category.icon className={cn("h-4 w-4", category.iconColor)} />
                       <span className="flex-1 text-left">{category.label}</span>
                       <ChevronDown className={cn("h-4 w-4 transition-transform", isGroupOpen && "rotate-180")} />
                     </CollapsibleTrigger>
@@ -177,7 +177,7 @@ export function AppHeader() {
                               onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
                               className="flex w-full items-center gap-3 px-3 py-2 rounded-md text-sm opacity-70 hover:bg-accent/30 transition-colors"
                             >
-                              <item.icon className="h-4 w-4" />
+                              <item.icon className={cn("h-4 w-4", item.iconColor)} />
                               <span className="flex-1 text-left">{item.label}</span>
                               <Lock className={cn("h-3 w-3", getTierBadgeColor(item.tier))} />
                             </button>
@@ -193,7 +193,7 @@ export function AppHeader() {
                                 isItemActive ? "bg-accent text-accent-foreground" : "hover:bg-accent/50"
                               )}
                             >
-                              <item.icon className="h-4 w-4" />
+                              <item.icon className={cn("h-4 w-4", item.iconColor)} />
                               <span className="flex-1">{item.label}</span>
                               {item.tier && hasAccess && (
                                 <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0 h-4", getTierBadgeColor(item.tier))}>
@@ -224,7 +224,7 @@ export function AppHeader() {
                     isDemoMode ? "bg-accent/30 text-accent" : "hover:bg-accent/50"
                   )}
                 >
-                  <FlaskConical className="h-4 w-4" />
+                  <FlaskConical className="h-4 w-4 text-emerald-400" />
                   <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
                 </button>
 
