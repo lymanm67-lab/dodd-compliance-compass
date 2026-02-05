@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -656,13 +657,17 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
 
   return (
     <>
-      <div className="flex gap-1 min-w-0">
+      <div className="flex gap-1.5">
         <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
           <DialogTrigger asChild>
-            <Button onClick={handleView} variant="outline" size="sm" className="h-8 px-2 gap-1 text-xs whitespace-nowrap">
-              <Eye className="h-3.5 w-3.5 flex-shrink-0" />
-              Preview
-            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button onClick={handleView} variant="outline" size="icon" className="h-8 w-8">
+                  <Eye className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Preview</TooltipContent>
+            </Tooltip>
           </DialogTrigger>
           <DialogContent className="max-w-5xl h-[90vh] flex flex-col p-0">
             <DialogHeader className="px-6 py-4 border-b flex-shrink-0">
@@ -686,14 +691,18 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             </div>
           </DialogContent>
         </Dialog>
-        <Button onClick={handlePrint} variant="default" size="sm" className="h-8 px-2 gap-1 text-xs whitespace-nowrap" disabled={isPrinting}>
-          {isPrinting ? (
-            <Loader2 className="h-3.5 w-3.5 flex-shrink-0 animate-spin" />
-          ) : (
-            <Printer className="h-3.5 w-3.5 flex-shrink-0" />
-          )}
-          {isPrinting ? "..." : "Print"}
-        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button onClick={handlePrint} variant="default" size="icon" className="h-8 w-8" disabled={isPrinting}>
+              {isPrinting ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Printer className="h-4 w-4" />
+              )}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{isPrinting ? "Printing..." : "Print"}</TooltipContent>
+        </Tooltip>
       </div>
     </>
   );
