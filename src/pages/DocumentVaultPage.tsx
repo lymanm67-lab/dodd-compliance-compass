@@ -271,7 +271,7 @@ const getExpirationStatus = (date?: string) => {
                 <span className="font-medium text-foreground">Ask FLO</span>
                 <span className="text-sm text-muted-foreground">— Focused Leadership Outcomes</span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 overflow-hidden">
                 {[
                   "What documents do I need for a DODD survey?",
                   "How long should I keep training certificates?",
@@ -282,14 +282,14 @@ const getExpirationStatus = (date?: string) => {
                     key={i}
                     variant="outline"
                     size="sm"
-                    className="gap-1.5 bg-background/80 hover:bg-primary/10 border-primary/30"
+                    className="gap-1.5 bg-background/80 hover:bg-primary/10 border-primary/30 max-w-full justify-start"
                     onClick={() => {
                       // Dispatch custom event to open AI assistant with this prompt
                       window.dispatchEvent(new CustomEvent('openAIAssistant', { detail: { prompt } }));
                     }}
                   >
-                    <Zap className="h-3 w-3 text-gold" />
-                    {prompt}
+                    <Zap className="h-3 w-3 text-gold flex-shrink-0" />
+                    <span className="truncate">{prompt}</span>
                   </Button>
                 ))}
               </div>
