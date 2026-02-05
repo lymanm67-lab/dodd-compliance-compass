@@ -201,9 +201,24 @@ export function ODHODJFSEducation() {
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="odh">
                 <AccordionTrigger className="text-sm font-medium">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-1">
                     <FileCheck className="h-4 w-4 text-green-600" />
                     ODH Licensure Scenarios
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="ml-auto h-6 px-2"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (speakingId === 'odh-intro') {
+                          handleStopSpeaking();
+                        } else {
+                          handleSpeak('odh-intro', 'ODH Licensure Scenarios cover the Ohio Department of Health licensing requirements. These scenarios help you understand how to maintain your HEA-0411 and HEA-0412 licenses, handle inspections, and respond to deficiency reports.');
+                        }
+                      }}
+                    >
+                      {speakingId === 'odh-intro' ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                    </Button>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-2">
@@ -221,9 +236,24 @@ export function ODHODJFSEducation() {
               
               <AccordionItem value="mco">
                 <AccordionTrigger className="text-sm font-medium">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-1">
                     <Users className="h-4 w-4 text-blue-600" />
                     MCO Credentialing Scenarios
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="ml-auto h-6 px-2"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (speakingId === 'mco-intro') {
+                          handleStopSpeaking();
+                        } else {
+                          handleSpeak('mco-intro', 'MCO Credentialing Scenarios address enrollment and credentialing with Ohio Medicaid Managed Care Organizations like Buckeye, CareSource, Molina, UnitedHealthcare, Aetna, and AmeriHealth. Learn how to handle recredentialing deadlines, CAQH attestations, and network participation requirements.');
+                        }
+                      }}
+                    >
+                      {speakingId === 'mco-intro' ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                    </Button>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-2">
@@ -241,9 +271,24 @@ export function ODHODJFSEducation() {
               
               <AccordionItem value="odjfs">
                 <AccordionTrigger className="text-sm font-medium">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-1">
                     <Calendar className="h-4 w-4 text-purple-600" />
                     ODJFS Compliance Scenarios
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="ml-auto h-6 px-2"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (speakingId === 'odjfs-intro') {
+                          handleStopSpeaking();
+                        } else {
+                          handleSpeak('odjfs-intro', 'ODJFS Compliance Scenarios focus on Ohio Department of Job and Family Services requirements. These include EVV compliance, provider certification renewals, incident reporting deadlines, and documentation standards for home and community-based services.');
+                        }
+                      }}
+                    >
+                      {speakingId === 'odjfs-intro' ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                    </Button>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-2">
