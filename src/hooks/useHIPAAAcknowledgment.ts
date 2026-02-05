@@ -7,6 +7,7 @@ const CURRENT_VERSION = "1.0";
 export function useHIPAAAcknowledgment() {
   const { user } = useAuth();
   const [hasAcknowledged, setHasAcknowledged] = useState<boolean | null>(null);
+  const [acknowledgmentData, setAcknowledgmentData] = useState<{ full_name: string; acknowledged_at: string; version: string } | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -20,13 +21,14 @@ export function useHIPAAAcknowledgment() {
     try {
       const { data, error } = await supabase
         .from("hipaa_acknowledgments")
-        .select("id")
+        .select("id, full_name, acknowledged_at, version")
         .eq("user_id", user.id)
         .eq("version", CURRENT_VERSION)
         .maybeSingle();
 
       if (error) throw error;
       setHasAcknowledged(!!data);
+      if (data) setAcknowledgmentData({ full_name: data.full_name, acknowledged_at: data.acknowledged_at, version: data.version });
     } catch (err) {
       console.error("Error checking HIPAA acknowledgment:", err);
       setHasAcknowledged(false);
@@ -64,6 +66,7 @@ export function useHIPAAAcknowledgment() {
 
   return {
     hasAcknowledged,
+    acknowledgmentData,
     isLoading,
     isSubmitting,
     submitAcknowledgment,
