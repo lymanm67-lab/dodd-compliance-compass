@@ -15,7 +15,7 @@ import {
 import { speakText, stopSpeaking, waitForVoices } from "@/lib/speechUtils";
 import { useDemo } from "@/contexts/DemoContext";
 
-const TTS_SCRIPT = `Welcome to the D-S-P Survey page. This powerful tool helps Ohio I/D/D providers make data-driven decisions about compensation and operations.
+const TTS_SCRIPT = `Welcome to the D-S-P Survey page. This powerful tool helps Ohio I-D-D providers make data-driven decisions about compensation and operations.
 
 The D-S-P Survey tab lets you submit anonymous wage data and receive benchmark reports comparing your compensation to regional averages. This free survey helps build accurate Ohio compensation data.
 
