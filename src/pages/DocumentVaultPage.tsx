@@ -58,7 +58,7 @@ import { format, parseISO, isPast, differenceInDays } from "date-fns";
 interface Document {
   id: string;
   title: string;
-  category: "policy" | "poc" | "certificate" | "monitoring" | "other";
+  category: "policy" | "poc" | "certificate" | "monitoring" | "contract" | "other";
   fileName: string;
   fileSize: number;
   description?: string;
@@ -72,6 +72,7 @@ const categoryConfig = {
   poc: { label: "Plans of Correction", icon: AlertCircle, color: "bg-orange-500" },
   certificate: { label: "Training Certificates", icon: GraduationCap, color: "bg-green-500" },
   monitoring: { label: "Monitoring Forms", icon: ClipboardList, color: "bg-purple-500" },
+  contract: { label: "Contracts", icon: FileText, color: "bg-teal-500" },
   other: { label: "Other Documents", icon: File, color: "bg-gray-500" },
 };
 
@@ -297,7 +298,7 @@ const getExpirationStatus = (date?: string) => {
           </Card>
 
           {/* Category Stats */}
-          <div data-tour="doc-categories" className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+          <div data-tour="doc-categories" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
             {Object.entries(categoryConfig).map(([key, config]) => {
               const Icon = config.icon;
               return (
