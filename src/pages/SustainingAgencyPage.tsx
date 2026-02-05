@@ -622,6 +622,8 @@ Remember: an honest self-assessment is your first line of defense against compli
         <div className="container max-w-6xl mx-auto px-4 pt-6">
           <DemoModeActivationTip 
             description="sample operational checklists, assessment results, and agency scenarios"
+            onTTSClick={speakDemoInstruction}
+            isTTSSpeaking={isDemoInstructionSpeaking}
           />
         </div>
 

@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { FlaskConical } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FlaskConical, Volume2, VolumeX } from "lucide-react";
 import { useDemo } from "@/contexts/DemoContext";
 
 interface DemoModeActivationTipProps {
@@ -7,6 +8,10 @@ interface DemoModeActivationTipProps {
   description?: string;
   /** Additional CSS classes for the card */
   className?: string;
+  /** Optional TTS callback for audio narration */
+  onTTSClick?: () => void;
+  /** Whether TTS is currently speaking */
+  isTTSSpeaking?: boolean;
 }
 
 /**
@@ -16,7 +21,9 @@ interface DemoModeActivationTipProps {
  */
 export function DemoModeActivationTip({ 
   description = "sample data and features",
-  className = ""
+  className = "",
+  onTTSClick,
+  isTTSSpeaking = false
 }: DemoModeActivationTipProps) {
   const { isDemoMode } = useDemo();
 
@@ -28,11 +35,25 @@ export function DemoModeActivationTip({
       <CardContent className="py-4">
         <div className="flex items-center gap-3">
           <FlaskConical className="h-5 w-5 text-amber-600 flex-shrink-0" />
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground flex-1">
             <strong className="text-foreground">Tip:</strong> Click the{" "}
             <FlaskConical className="inline h-4 w-4 text-amber-600" /> flask icon in the header to activate{" "}
             <strong className="text-foreground">Demo Mode</strong> and explore {description}.
           </p>
+          {onTTSClick && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onTTSClick}
+              className="flex-shrink-0 h-8 w-8 p-0"
+            >
+              {isTTSSpeaking ? (
+                <VolumeX className="h-4 w-4 text-amber-600" />
+              ) : (
+                <Volume2 className="h-4 w-4 text-amber-600" />
+              )}
+            </Button>
+          )}
         </div>
       </CardContent>
     </Card>
