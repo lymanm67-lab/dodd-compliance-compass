@@ -301,6 +301,40 @@ export default function SustainingAgencyPage() {
   const [showAssessment, setShowAssessment] = useState(false);
   const [isAssessmentTTSSpeaking, setIsAssessmentTTSSpeaking] = useState(false);
   const [isRetaking, setIsRetaking] = useState(false);
+  const [isDemoInstructionSpeaking, setIsDemoInstructionSpeaking] = useState(false);
+
+  const DEMO_INSTRUCTION_TTS_SCRIPT = `Welcome to Sustaining Your Agency. This page helps you manage operational rhythms for long-term compliance success.
+
+To see sample data and explore all features, activate Demo Mode by clicking the flask icon in the top header. Look for the chemistry flask icon next to the menu. When Demo Mode is active, the banner turns green and you'll see pre-populated checklists, assessment results, and operational scenarios.
+
+In Demo Mode, you can explore the Operations Readiness Assessment to see how it generates personalized recommendations. You'll see sample checklist progress for Daily, Weekly, Monthly, Quarterly, and Annual operational cycles. The Financial Stewardship section shows sample revenue tracking, and Client Acquisition displays marketplace data.
+
+To exit Demo Mode, simply click the X button on the green demo banner. Your real data will remain untouched. Demo Mode is perfect for training staff or exploring the platform before entering your own information.`;
+
+  const speakDemoInstruction = async () => {
+    if (!window.speechSynthesis) {
+      toast.error("Text-to-speech not supported");
+      return;
+    }
+
+    if (isDemoInstructionSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsDemoInstructionSpeaking(false);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    await waitForVoices();
+
+    const text = addNaturalPauses(DEMO_INSTRUCTION_TTS_SCRIPT);
+    const utterance = createNaturalUtterance(text);
+
+    utterance.onstart = () => setIsDemoInstructionSpeaking(true);
+    utterance.onend = () => setIsDemoInstructionSpeaking(false);
+    utterance.onerror = () => setIsDemoInstructionSpeaking(false);
+
+    window.speechSynthesis.speak(utterance);
+  };
 
   const ASSESSMENT_TTS_SCRIPT = `Welcome to the Operations Readiness Assessment. This 10-question evaluation measures your agency's operational maturity across critical compliance areas.
 
@@ -519,6 +553,37 @@ Remember: an honest self-assessment is your first line of defense against compli
                     <p className="text-muted-foreground">
                       Operational rhythms for long-term compliance success
                     </p>
+                    {/* Demo Mode TTS Instruction - shows when NOT in demo mode */}
+                    {!isDemo && (
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={speakDemoInstruction}
+                            className="gap-1.5 text-xs mt-2"
+                          >
+                            {isDemoInstructionSpeaking ? (
+                              <>
+                                <VolumeX className="w-3.5 h-3.5" />
+                                <span className="hidden sm:inline">Stop</span>
+                              </>
+                            ) : (
+                              <>
+                                <Volume2 className="w-3.5 h-3.5" />
+                                <span className="hidden sm:inline">How to Activate Demo</span>
+                                <span className="sm:hidden">Demo Guide</span>
+                              </>
+                            )}
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          {isDemoInstructionSpeaking 
+                            ? "Click to stop audio" 
+                            : "Listen to instructions on activating Demo Mode"}
+                        </TooltipContent>
+                      </Tooltip>
+                    )}
                   </div>
                 </div>
                 
