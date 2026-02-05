@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { FileHeart, Users, ClipboardList, FileText, Activity } from "lucide-react";
-import { AppHeader } from "@/components/AppHeader";
 import { EHRDashboard } from "@/components/ehr/EHRDashboard";
 import { IndividualsManager } from "@/components/ehr/IndividualsManager";
 import { CarePlansManager } from "@/components/ehr/CarePlansManager";
@@ -25,7 +24,6 @@ export default function EHRPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <AppHeader />
       <main className="container mx-auto px-4 py-8">
         <div className="mb-6 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">

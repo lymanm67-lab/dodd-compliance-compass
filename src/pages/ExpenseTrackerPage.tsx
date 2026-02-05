@@ -12,7 +12,6 @@ import {
   Lock,
   FlaskConical
 } from "lucide-react";
-import { AppHeader } from "@/components/AppHeader";
 import { ReceiptUploader } from "@/components/expenses/ReceiptUploader";
 import { ExpenseCategories } from "@/components/expenses/ExpenseCategories";
 import { FinancialReports } from "@/components/expenses/FinancialReports";
@@ -87,8 +86,6 @@ export default function ExpenseTrackerPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <AppHeader />
-      
       {/* Demo Mode Banner */}
       {isDemoMode && <DemoModeBanner />}
       
