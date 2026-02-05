@@ -1,10 +1,8 @@
 import { Helmet } from "react-helmet-async";
-import { AppHeader } from "@/components/AppHeader";
 import { ReceiptScanningHero } from "@/components/landing/ReceiptScanningHero";
 import { ClosingCTA } from "@/components/landing/ClosingCTA";
 import { ObjectionFAQ } from "@/components/landing/ObjectionFAQ";
 import { SecurityPrivacyBlock } from "@/components/landing/SecurityPrivacyBlock";
-import { Footer } from "@/components/Footer";
 import { motion } from "framer-motion";
 import { 
   Receipt, 
@@ -73,8 +71,6 @@ export default function ReceiptScanningLandingPage() {
         <link rel="canonical" href="https://dodd-compliance-compass.lovable.app/receipt-scanning" />
       </Helmet>
 
-      <AppHeader />
-      
       <main>
         <ReceiptScanningHero />
 
@@ -203,8 +199,6 @@ export default function ReceiptScanningLandingPage() {
         <ObjectionFAQ />
         <ClosingCTA />
       </main>
-
-      <Footer />
     </div>
   );
 }

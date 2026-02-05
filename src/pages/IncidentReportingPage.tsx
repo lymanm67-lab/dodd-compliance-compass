@@ -5,7 +5,6 @@ import { AlertTriangle, Shield, Clock, FileText, Phone } from "lucide-react";
 import { IncidentReportingWorkflow } from "@/components/compliance/IncidentReportingWorkflow";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useSubscription } from "@/hooks/useSubscription";
-import { AppHeader } from "@/components/AppHeader";
 import { IncidentReportingTTSGuide } from "@/components/incident/IncidentReportingTTSGuide";
 
 export default function IncidentReportingPage() {
@@ -14,7 +13,6 @@ export default function IncidentReportingPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <AppHeader />
       <main className="container px-4 py-6 max-w-7xl mx-auto">
         {/* Header */}
         <section className="mb-6">
