@@ -130,6 +130,12 @@ import MCOCredentialingPage from "./pages/MCOCredentialingPage";
 import ODJFSCompliancePage from "./pages/ODJFSCompliancePage";
 import PayrollIntegrationsPage from "./pages/PayrollIntegrationsPage";
 import CountyBoardPortalPage from "./pages/CountyBoardPortalPage";
+import IndianaRegulatoryPage from "./pages/IndianaRegulatoryPage";
+import BulkImportPage from "./pages/BulkImportPage";
+import CommunityForumPage from "./pages/CommunityForumPage";
+import CompliancePDFReportPage from "./pages/CompliancePDFReportPage";
+import ReferralProgramPage from "./pages/ReferralProgramPage";
+import WhiteLabelPage from "./pages/WhiteLabelPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -273,6 +279,12 @@ function AnimatedRoutes() {
             <Route path="/incident-reporting" element={<IncidentReportingPage />} />
             <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
             <Route path="/lifecourse" element={<LifeCoursePage />} />
+            <Route path="/indiana" element={<IndianaRegulatoryPage />} />
+            <Route path="/bulk-import" element={<BulkImportPage />} />
+            <Route path="/community" element={<CommunityForumPage />} />
+            <Route path="/compliance-pdf-report" element={<CompliancePDFReportPage />} />
+            <Route path="/referral-program" element={<ReferralProgramPage />} />
+            <Route path="/white-label" element={<WhiteLabelPage />} />
             
             {/* Consolidated pages */}
             <Route path="/dd-services" element={<DDServicesPage />} />
