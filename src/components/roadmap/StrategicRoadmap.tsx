@@ -142,38 +142,40 @@ export default function StrategicRoadmap() {
           {roadmapItems.map((item) => (
             <div
               key={item.id}
-              className="flex items-start gap-4 p-4 rounded-lg border bg-card hover:bg-muted/50 transition-colors"
+              className="p-4 rounded-lg border bg-card hover:bg-muted/50 transition-colors"
             >
-              <div className={`p-2 rounded-lg ${statusColors[item.status]}`}>
-                {item.icon}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1 flex-wrap">
-                  <h4 className="font-medium">{item.title}</h4>
-                  <Badge className={`${statusColors[item.status]} text-[10px]`}>
-                    {statusLabels[item.status]}
-                  </Badge>
+              <div className="flex items-start gap-3 sm:gap-4">
+                <div className={`p-2 rounded-lg shrink-0 ${statusColors[item.status]}`}>
+                  {item.icon}
                 </div>
-                <p className="text-sm text-muted-foreground mb-2">{item.description}</p>
-                {item.status !== "completed" && (
-                  <div className="flex items-center gap-4">
-                    <Progress value={item.progress} className="flex-1 h-1.5" />
-                    <span className="text-xs text-muted-foreground whitespace-nowrap">
-                      {item.progress}%
-                    </span>
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 mb-1">
+                    <h4 className="font-medium text-sm sm:text-base">{item.title}</h4>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <Badge className={`${statusColors[item.status]} text-[10px]`}>
+                        {statusLabels[item.status]}
+                      </Badge>
+                      <Badge variant="outline" className="text-[10px] whitespace-nowrap">
+                        {item.impact}
+                      </Badge>
+                      {item.eta && (
+                        <span className="text-[10px] text-muted-foreground flex items-center gap-0.5 whitespace-nowrap">
+                          <Clock className="h-3 w-3" />
+                          {item.eta}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                )}
-              </div>
-              <div className="text-right shrink-0">
-                <Badge variant="outline" className="text-xs">
-                  {item.impact}
-                </Badge>
-                {item.eta && (
-                  <div className="text-xs text-muted-foreground mt-1 flex items-center gap-1 justify-end">
-                    <Clock className="h-3 w-3" />
-                    {item.eta}
-                  </div>
-                )}
+                  <p className="text-xs sm:text-sm text-muted-foreground mb-2">{item.description}</p>
+                  {item.status !== "completed" && (
+                    <div className="flex items-center gap-3">
+                      <Progress value={item.progress} className="flex-1 h-1.5" />
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">
+                        {item.progress}%
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           ))}
