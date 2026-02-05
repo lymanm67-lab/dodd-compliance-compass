@@ -45,7 +45,12 @@ export function PushNotificationPrefs() {
             <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex-shrink-0">
               <Bell className="h-4 w-4 text-white" />
             </div>
-            <span className="truncate">Push Notifications</span>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="truncate">Push Notifications</span>
+              </TooltipTrigger>
+              <TooltipContent>Push Notifications</TooltipContent>
+            </Tooltip>
           </CardTitle>
           <Tooltip>
             <TooltipTrigger asChild>
