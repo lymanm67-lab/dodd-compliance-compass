@@ -248,7 +248,7 @@ const getExpirationStatus = (date?: string) => {
                 Manage compliance documents
               </p>
             </div>
-            <Button data-tour="doc-upload" onClick={() => setShowUpload(true)} className="bg-gold text-navy hover:bg-gold/90">
+            <Button data-tour="doc-upload" onClick={() => setShowUpload(true)} className="bg-purple-600 text-white hover:bg-purple-700">
               <Upload className="h-4 w-4 mr-2" />
               Upload Document
             </Button>
@@ -543,7 +543,7 @@ const getExpirationStatus = (date?: string) => {
                 <Button
                   onClick={handleUpload}
                   disabled={!uploadForm.title || !uploadForm.category || !uploadForm.file}
-                  className="bg-gold text-navy hover:bg-gold/90"
+                  className="bg-purple-600 text-white hover:bg-purple-700"
                 >
                   Upload Document
                 </Button>
