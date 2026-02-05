@@ -53,7 +53,7 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
-        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024, // 8 MiB
+        maximumFileSizeToCacheInBytes: 10 * 1024 * 1024, // 10 MiB
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [/^\/api/, /^\/supabase/],
         // Force new versions to take control immediately.
