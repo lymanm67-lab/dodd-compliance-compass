@@ -4595,6 +4595,45 @@ export type Database = {
         }
         Relationships: []
       }
+      user_priorities: {
+        Row: {
+          created_at: string
+          due_date: string | null
+          href: string | null
+          id: string
+          is_completed: boolean
+          subtitle: string | null
+          title: string
+          updated_at: string
+          urgency: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          due_date?: string | null
+          href?: string | null
+          id?: string
+          is_completed?: boolean
+          subtitle?: string | null
+          title: string
+          updated_at?: string
+          urgency?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          due_date?: string | null
+          href?: string | null
+          id?: string
+          is_completed?: boolean
+          subtitle?: string | null
+          title?: string
+          updated_at?: string
+          urgency?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
