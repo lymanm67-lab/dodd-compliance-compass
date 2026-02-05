@@ -396,8 +396,8 @@ export function RoleBasedOnboardingWizard({
                               )}>
                                 {provConfig.shortLabel}
                               </p>
-                              <p className="text-[10px] text-muted-foreground">
-                                {counts.visible} pages
+                              <p className="text-[10px] text-muted-foreground truncate">
+                                {provConfig.label}
                               </p>
                             </div>
                             {isSelected && (
