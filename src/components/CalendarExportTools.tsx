@@ -4,6 +4,11 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -147,18 +152,25 @@ END:VCALENDAR`;
   return (
     <div className="flex items-center gap-2">
       {/* Focus Mode Toggle */}
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-background">
-        <Focus className={`h-4 w-4 ${focusMode ? "text-primary" : "text-muted-foreground"}`} />
-        <Label htmlFor="focus-mode" className="text-xs cursor-pointer">
-          Focus Mode
-        </Label>
-        <Switch
-          id="focus-mode"
-          checked={focusMode}
-          onCheckedChange={onFocusModeChange}
-          className="scale-75"
-        />
-      </div>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-background">
+            <Focus className={`h-4 w-4 ${focusMode ? "text-primary" : "text-muted-foreground"}`} />
+            <Label htmlFor="focus-mode" className="text-xs cursor-pointer">
+              Focus Mode
+            </Label>
+            <Switch
+              id="focus-mode"
+              checked={focusMode}
+              onCheckedChange={onFocusModeChange}
+              className="scale-75"
+            />
+          </div>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" className="max-w-[220px] text-center">
+          <p>Show only events due within the next 7 days so you can focus on what's urgent</p>
+        </TooltipContent>
+      </Tooltip>
 
       {/* Export Dropdown */}
       <DropdownMenu>
