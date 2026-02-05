@@ -3,7 +3,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X } from "lucide-react";
-import { AppHeader } from "@/components/AppHeader";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
 import { MCOManager } from "@/components/billing/MCOManager";
@@ -37,7 +36,6 @@ export default function BillingPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <AppHeader />
       <main className="container mx-auto px-4 py-8">
         <div className="mb-6 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">
