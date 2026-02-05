@@ -41,9 +41,7 @@ export function HIPAAAcknowledgmentCard() {
                 )}
               </div>
               <div>
-                <p className="text-sm font-bold text-foreground leading-tight">
-                  {signed ? "Signed" : "Pending"}
-                </p>
+                <p className="text-2xl font-bold">{signed ? 1 : 0}</p>
                 <p className="text-xs text-muted-foreground">HIPAA Agreement</p>
               </div>
             </CardContent>
