@@ -43,7 +43,7 @@ export default function AnalyticsDashboard() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold">Industry Analytics</h1>
+            <h1 className="text-2xl font-bold">DSP Survey</h1>
             <p className="text-muted-foreground">
               Industry benchmarks, health scores, and ROI insights
             </p>
