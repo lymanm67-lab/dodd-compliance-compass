@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { PROVIDER_TYPE_CONFIG, PROVIDER_CATEGORIES, type ProviderTypeId } from "@/constants/providerTypes";
 import { getRouteCountForProvider } from "@/config/providerNavMapping";
@@ -20,9 +20,10 @@ import {
   Sparkles, 
   Filter, 
   Volume2,
+  VolumeX,
   LayoutDashboard
 } from "lucide-react";
-import { speakText } from "@/lib/speechUtils";
+import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -49,19 +50,64 @@ export function RoleBasedOnboardingWizard({
 
   const stepIndex = ["welcome", "select-type", "preview", "complete"].indexOf(step);
   const progress = ((stepIndex + 1) / 4) * 100;
+  const hasAutoPlayed = useRef(false);
+  const [speaking, setSpeaking] = useState(false);
 
   const routeCount = selectedType ? getRouteCountForProvider(selectedType) : null;
   const config = selectedType ? PROVIDER_TYPE_CONFIG[selectedType] : null;
 
+  const getTTSText = (currentStep: WizardStep) => {
+    if (currentStep === "welcome")
+      return "Welcome to Focus O-S! This wizard will personalize your experience. Focus O-S has over 90 pages of compliance tools. We'll filter the app to show only the pages relevant to your provider type. It takes less than 30 seconds, and you can always toggle to see all pages later using the filter badge in the sidebar footer.";
+    if (currentStep === "select-type")
+      return "Select your provider type below. This determines which compliance tools, checklists, and guidance you'll see in your sidebar.";
+    if (currentStep === "preview" && config)
+      return `Great choice! As a ${config.shortLabel} provider, you'll see ${routeCount?.visible} of ${routeCount?.total} pages tailored to your needs. The rest are hidden but always accessible via the Show All toggle.`;
+    return "Your personalized experience is ready! The sidebar is now filtered to show only what matters for your provider type.";
+  };
+
+  // Auto-play TTS on first open at the welcome step
+  useEffect(() => {
+    if (open && step === "welcome" && !hasAutoPlayed.current) {
+      hasAutoPlayed.current = true;
+      // Small delay for dialog animation
+      const t = setTimeout(() => {
+        speakText(getTTSText("welcome"));
+        setSpeaking(true);
+        // Monitor speaking state
+        const interval = setInterval(() => {
+          if (!isSpeaking()) {
+            setSpeaking(false);
+            clearInterval(interval);
+          }
+        }, 500);
+      }, 600);
+      return () => clearTimeout(t);
+    }
+  }, [open, step]);
+
+  // Stop TTS when dialog closes
+  useEffect(() => {
+    if (!open) {
+      stopSpeaking();
+      setSpeaking(false);
+    }
+  }, [open]);
+
   const handleTTS = () => {
-    const text = step === "welcome"
-      ? "Welcome to FocusOS! This wizard will personalize your experience by filtering the app to show only the pages relevant to your provider type."
-      : step === "select-type"
-      ? "Select your provider type below. This determines which compliance tools, checklists, and guidance you'll see."
-      : step === "preview" && config
-      ? `Great choice! As a ${config.shortLabel} provider, you'll see ${routeCount?.visible} of ${routeCount?.total} pages tailored to your needs.`
-      : "Your personalized experience is ready! The sidebar is now filtered to show only what matters for your provider type.";
-    speakText(text);
+    if (speaking) {
+      stopSpeaking();
+      setSpeaking(false);
+    } else {
+      speakText(getTTSText(step));
+      setSpeaking(true);
+      const interval = setInterval(() => {
+        if (!isSpeaking()) {
+          setSpeaking(false);
+          clearInterval(interval);
+        }
+      }, 500);
+    }
   };
 
   const handleSave = async () => {
@@ -119,8 +165,8 @@ export function RoleBasedOnboardingWizard({
               <Sparkles className="h-5 w-5 text-primary" />
               Role-Based Setup
             </DialogTitle>
-            <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={handleTTS}>
-              <Volume2 className="h-4 w-4" />
+            <Button variant="ghost" size="sm" className={cn("h-7 w-7 p-0", speaking && "text-primary")} onClick={handleTTS}>
+              {speaking ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
             </Button>
           </div>
           <DialogDescription>

@@ -37,6 +37,7 @@ import { useProviderType } from "@/hooks/useProviderType";
 import { RoleBasedOnboardingWizard } from "@/components/onboarding/RoleBasedOnboardingWizard";
 import { TodayDigestWidget } from "@/components/dashboard/TodayDigestWidget";
 import { PushNotificationPrefs } from "@/components/dashboard/PushNotificationPrefs";
+import { HowItWorksTTSBanner } from "@/components/dashboard/HowItWorksTTSBanner";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
@@ -459,6 +460,7 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
             className="mb-6"
           />
           <DashboardTTSInstructions />
+          <HowItWorksTTSBanner />
           <DemoDataSummaryDashboard variant="full" className="mb-6" />
 
           {/* ═══════════════════════════════════════════════════════════════════
