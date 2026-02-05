@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { SEOHead } from "@/components/SEOHead";
-import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -92,7 +91,7 @@ export default function ODHLicensurePage() {
   };
 
   return (
-    <AppLayout>
+    <>
       <SEOHead
         title="ODH Licensure Tracking | FocusOS"
         description="Track Ohio Department of Health home health agency licenses, renewals, and compliance"
@@ -464,6 +463,6 @@ export default function ODHLicensurePage() {
         {/* Education & Scenarios */}
         <ODHODJFSEducation />
       </div>
-    </AppLayout>
+    </>
   );
 }
