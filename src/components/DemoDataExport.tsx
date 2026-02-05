@@ -123,7 +123,7 @@ const exportCategories: ExportCategory[] = [
     getData: () => ({
       _template: "Document Vault",
       _description: "Organize compliance documents by category",
-      categories: ["policy", "certificate", "monitoring", "poc", "contract", "other"],
+      categories: ["policy", "certificate", "monitoring", "poc", "contract", "degree", "transcript", "license", "proposal", "report", "other"],
       documents: demoDocuments,
     }),
     recordCount: demoDocuments.length,
