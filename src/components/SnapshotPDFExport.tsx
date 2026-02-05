@@ -656,10 +656,10 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex gap-1.5">
         <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
           <DialogTrigger asChild>
-            <Button onClick={handleView} variant="outline" size="sm" className="gap-1.5 text-xs">
+            <Button onClick={handleView} variant="outline" size="sm" className="h-8 px-2.5 gap-1 text-xs">
               <Eye className="h-3.5 w-3.5 flex-shrink-0" />
               Preview
             </Button>
@@ -686,7 +686,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             </div>
           </DialogContent>
         </Dialog>
-        <Button onClick={handlePrint} variant="default" size="sm" className="gap-1.5 text-xs" disabled={isPrinting}>
+        <Button onClick={handlePrint} variant="default" size="sm" className="h-8 px-2.5 gap-1 text-xs" disabled={isPrinting}>
           {isPrinting ? (
             <Loader2 className="h-3.5 w-3.5 flex-shrink-0 animate-spin" />
           ) : (
