@@ -33,6 +33,8 @@ import { useDemo, demoSnapshotResults, demoSitePrepProgress, demoTrainingStatuse
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { useProviderType } from "@/hooks/useProviderType";
+import { RoleBasedOnboardingWizard } from "@/components/onboarding/RoleBasedOnboardingWizard";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
@@ -119,10 +121,12 @@ type ResultsMap = Record<string, TrafficLight>;
 
 export default function CommandDashboard() {
   const [quickActionsOpen, setQuickActionsOpen] = useState(true);
+  const [wizardOpen, setWizardOpen] = useState(false);
   const { itemStates: sitePrepStates, refetch: refetchSitePrep } = useSitePrepProgress();
   const [trainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
   const [logs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
   const [customStaff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
+  const { providerType, isLoading: isProviderLoading, refetch: refetchProvider } = useProviderType();
   
   // Live clock
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -150,6 +154,15 @@ export default function CommandDashboard() {
     };
   }, [refetchSitePrep]);
   
+  // Auto-show role-based wizard for users without a provider type
+  useEffect(() => {
+    if (!isProviderLoading && !providerType) {
+      // Small delay to let the page render first
+      const t = setTimeout(() => setWizardOpen(true), 800);
+      return () => clearTimeout(t);
+    }
+  }, [isProviderLoading, providerType]);
+
   // Demo mode
   const { isDemoMode } = useDemo();
   const { settings } = useDemoSettings();
@@ -402,6 +415,11 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
 
   return (
     <Layout>
+      <RoleBasedOnboardingWizard 
+        open={wizardOpen} 
+        onOpenChange={setWizardOpen} 
+        onComplete={refetchProvider} 
+      />
       <PageTooltipOverlay pageId="dashboard" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
