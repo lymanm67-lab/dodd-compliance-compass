@@ -18,6 +18,16 @@ import {
   Trash2,
 } from "lucide-react";
 import { format } from "date-fns";
+import { DemoConnection } from "@/data/demoFocusOSConnectData";
+
+interface ConnectionCardProps {
+  connection: any;
+  type: "received" | "sent" | "connected";
+  onAccept?: () => void;
+  onDecline?: () => void;
+  onRemove?: () => void;
+  isDemoMode?: boolean;
+}
 
 function ConnectionCard({ 
   connection, 
@@ -25,21 +35,19 @@ function ConnectionCard({
   onAccept,
   onDecline,
   onRemove,
-}: { 
-  connection: any;
-  type: "received" | "sent" | "connected";
-  onAccept?: () => void;
-  onDecline?: () => void;
-  onRemove?: () => void;
-}) {
+  isDemoMode,
+}: ConnectionCardProps) {
   const { user } = useAuth();
   const otherUserId = connection.requester_id === user?.id 
     ? connection.recipient_id 
     : connection.requester_id;
   
-  const { data: card, isLoading } = usePublicBusinessCard(otherUserId);
+  const { data: fetchedCard, isLoading } = usePublicBusinessCard(isDemoMode ? undefined : otherUserId);
+  
+  // In demo mode, use the card from the connection object
+  const card = isDemoMode ? connection.card : fetchedCard;
 
-  if (isLoading) {
+  if (!isDemoMode && isLoading) {
     return (
       <div className="p-4 rounded-lg border bg-card animate-pulse">
         <div className="h-5 bg-muted rounded w-1/3 mb-2" />
@@ -76,7 +84,7 @@ function ConnectionCard({
       </div>
 
       <div className="flex items-center gap-2 ml-4">
-        {type === "received" && (
+        {type === "received" && !isDemoMode && (
           <>
             <Button size="sm" onClick={onAccept}>
               <UserCheck className="h-4 w-4 mr-1" />
@@ -87,13 +95,16 @@ function ConnectionCard({
             </Button>
           </>
         )}
+        {type === "received" && isDemoMode && (
+          <Badge variant="secondary">Demo</Badge>
+        )}
         {type === "sent" && (
           <Badge variant="outline">
             <Clock className="h-3 w-3 mr-1" />
             Pending
           </Badge>
         )}
-        {type === "connected" && (
+        {type === "connected" && !isDemoMode && (
           <Button size="sm" variant="ghost" onClick={onRemove}>
             <Trash2 className="h-4 w-4" />
           </Button>
@@ -103,18 +114,35 @@ function ConnectionCard({
   );
 }
 
-export function MemberNetwork() {
+interface MemberNetworkProps {
+  isDemoMode?: boolean;
+  demoAccepted?: DemoConnection[];
+  demoPendingReceived?: DemoConnection[];
+  demoPendingSent?: DemoConnection[];
+}
+
+export function MemberNetwork({ 
+  isDemoMode, 
+  demoAccepted, 
+  demoPendingReceived, 
+  demoPendingSent 
+}: MemberNetworkProps) {
   const { 
-    pendingReceived, 
-    pendingSent, 
-    acceptedConnections,
+    pendingReceived: realPendingReceived, 
+    pendingSent: realPendingSent, 
+    acceptedConnections: realAcceptedConnections,
     isLoading,
     acceptRequest,
     declineRequest,
     removeConnection,
   } = useMemberConnections();
 
-  if (isLoading) {
+  // Use demo data in demo mode
+  const pendingReceived = isDemoMode && demoPendingReceived ? demoPendingReceived : realPendingReceived;
+  const pendingSent = isDemoMode && demoPendingSent ? demoPendingSent : realPendingSent;
+  const acceptedConnections = isDemoMode && demoAccepted ? demoAccepted : realAcceptedConnections;
+
+  if (!isDemoMode && isLoading) {
     return (
       <Card>
         <CardContent className="flex items-center justify-center py-12">
@@ -188,6 +216,7 @@ export function MemberNetwork() {
                     connection={connection}
                     type="connected"
                     onRemove={() => removeConnection(connection.id)}
+                    isDemoMode={isDemoMode}
                   />
                 ))}
               </div>
@@ -209,6 +238,7 @@ export function MemberNetwork() {
                     type="received"
                     onAccept={() => acceptRequest(connection.id)}
                     onDecline={() => declineRequest(connection.id)}
+                    isDemoMode={isDemoMode}
                   />
                 ))}
               </div>
@@ -228,6 +258,7 @@ export function MemberNetwork() {
                     key={connection.id}
                     connection={connection}
                     type="sent"
+                    isDemoMode={isDemoMode}
                   />
                 ))}
               </div>

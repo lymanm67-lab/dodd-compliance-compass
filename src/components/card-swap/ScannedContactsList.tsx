@@ -26,12 +26,21 @@ import {
   UserCheck,
 } from "lucide-react";
 import { format } from "date-fns";
+import { DemoScannedContact } from "@/data/demoFocusOSConnectData";
 
-export function ScannedContactsList() {
-  const { contacts, isLoading, deleteContact } = useScannedContacts();
+interface ScannedContactsListProps {
+  isDemoMode?: boolean;
+  demoContacts?: DemoScannedContact[];
+}
+
+export function ScannedContactsList({ isDemoMode, demoContacts }: ScannedContactsListProps) {
+  const { contacts: realContacts, isLoading, deleteContact } = useScannedContacts();
   const { sendRequest, isConnectedWith, hasPendingWith, isSending } = useMemberConnections();
   const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
+
+  // Use demo contacts in demo mode
+  const contacts = isDemoMode && demoContacts ? demoContacts : realContacts;
 
   const filteredContacts = contacts.filter(
     (contact) =>
@@ -40,13 +49,14 @@ export function ScannedContactsList() {
       contact.email?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const handleConnect = (contact: ScannedContact) => {
+  const handleConnect = (contact: ScannedContact | DemoScannedContact) => {
+    if (isDemoMode) return; // Disable in demo mode
     if (contact.source_user_id) {
       sendRequest({ recipientId: contact.source_user_id });
     }
   };
 
-  if (isLoading) {
+  if (!isDemoMode && isLoading) {
     return (
       <Card>
         <CardContent className="flex items-center justify-center py-12">

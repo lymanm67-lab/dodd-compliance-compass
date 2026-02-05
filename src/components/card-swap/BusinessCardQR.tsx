@@ -6,13 +6,22 @@ import { useAuth } from "@/hooks/useAuth";
 import { generateVCard, VCardData } from "@/lib/vCardUtils";
 import { QrCode, Download, Share2, Loader2, AlertCircle } from "lucide-react";
 import { useRef } from "react";
+import { DemoBusinessCard } from "@/data/demoFocusOSConnectData";
 
-export function BusinessCardQR() {
-  const { businessCard, isLoading } = useBusinessCard();
+interface BusinessCardQRProps {
+  isDemoMode?: boolean;
+  demoCard?: DemoBusinessCard;
+}
+
+export function BusinessCardQR({ isDemoMode, demoCard }: BusinessCardQRProps) {
+  const { businessCard: realCard, isLoading } = useBusinessCard();
   const { user } = useAuth();
   const qrRef = useRef<HTMLDivElement>(null);
 
-  if (isLoading) {
+  // Use demo card in demo mode, otherwise use real card
+  const businessCard = isDemoMode && demoCard ? demoCard : realCard;
+
+  if (!isDemoMode && isLoading) {
     return (
       <Card>
         <CardContent className="flex items-center justify-center py-12">
