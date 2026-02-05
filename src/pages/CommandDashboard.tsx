@@ -35,6 +35,8 @@ import { toast } from "sonner";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { useProviderType } from "@/hooks/useProviderType";
 import { RoleBasedOnboardingWizard } from "@/components/onboarding/RoleBasedOnboardingWizard";
+import { TodayDigestWidget } from "@/components/dashboard/TodayDigestWidget";
+import { PushNotificationPrefs } from "@/components/dashboard/PushNotificationPrefs";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
@@ -458,6 +460,14 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
           />
           <DashboardTTSInstructions />
           <DemoDataSummaryDashboard variant="full" className="mb-6" />
+
+          {/* ═══════════════════════════════════════════════════════════════════
+              TODAY'S PRIORITIES - Daily Digest + Push Notifications
+          ═══════════════════════════════════════════════════════════════════ */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+            <TodayDigestWidget />
+            <PushNotificationPrefs />
+          </div>
 
           {/* ═══════════════════════════════════════════════════════════════════
               SECTION 2: YOUR JOURNEY - The Roadmap to Success
