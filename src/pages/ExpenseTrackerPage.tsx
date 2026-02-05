@@ -23,7 +23,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
-import { DemoModeBanner } from "@/components/DemoModeBanner";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoExpenses, demoExpenseSummary, demoExpenseCategories } from "@/data/demoExpenseData";
 import { toast } from "sonner";
@@ -86,9 +85,6 @@ export default function ExpenseTrackerPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Demo Mode Banner */}
-      {isDemoMode && <DemoModeBanner />}
-      
       <main className="container mx-auto px-4 py-8">
         {/* Demo Mode TTS Instructions */}
         <ExpenseTrackerTTSInstructions autoPlay={false} />
