@@ -64,6 +64,7 @@ import { useProviderSelection } from "@/contexts/ProviderSelectionContext";
 import { ProviderSelector } from "@/components/agency-lifecycle/ProviderSelector";
 import { HCBSEcosystemExplainer } from "@/components/agency-lifecycle/HCBSEcosystemExplainer";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 
 interface ChecklistItem {
   id: string;
@@ -615,6 +616,13 @@ Remember: an honest self-assessment is your first line of defense against compli
               </div>
             </motion.div>
           </div>
+        </div>
+
+        {/* Demo Mode Activation Tip */}
+        <div className="container max-w-6xl mx-auto px-4 pt-6">
+          <DemoModeActivationTip 
+            description="sample operational checklists, assessment results, and agency scenarios"
+          />
         </div>
 
         {/* Main Content */}
