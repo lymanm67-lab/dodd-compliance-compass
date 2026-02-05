@@ -392,7 +392,7 @@ export function AppHeader() {
                 )}
                 onClick={toggleDemoMode}
               >
-                <FlaskConical className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-400" />
+                <FlaskConical className="h-4 w-4 sm:h-5 sm:w-5 text-orange-400" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>
