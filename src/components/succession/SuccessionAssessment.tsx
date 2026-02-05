@@ -233,23 +233,22 @@ export function SuccessionAssessment() {
       >
         <Card>
           <CardHeader className="pb-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start sm:items-center justify-between gap-2">
               <button 
                 onClick={() => setIsResultsCollapsed(!isResultsCollapsed)}
-                className="flex items-center gap-3 text-left hover:opacity-80 transition-opacity"
+                className="flex items-center gap-3 text-left hover:opacity-80 transition-opacity min-w-0"
               >
                 <div className={cn(
-                  "w-12 h-12 rounded-xl flex items-center justify-center",
+                  "w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0",
                   "bg-primary/20 text-primary"
                 )}>
-                  <Award className="w-6 h-6" />
+                  <Award className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <div>
-                  <CardTitle className="flex items-center gap-2">
-                    Assessment Results
-                    <Badge variant="secondary" className="text-xs">{grade.grade}</Badge>
+                <div className="min-w-0">
+                  <CardTitle className="flex items-center gap-2 flex-wrap">
+                    <span className="truncate">Assessment Results</span>
                     <ChevronDown className={cn(
-                      "h-4 w-4 text-muted-foreground transition-transform",
+                      "h-4 w-4 text-muted-foreground transition-transform shrink-0",
                       !isResultsCollapsed && "rotate-180"
                     )} />
                   </CardTitle>
@@ -260,12 +259,15 @@ export function SuccessionAssessment() {
                   )}
                 </div>
               </button>
-              {!isResultsCollapsed && (
-                <Button variant="outline" size="sm" onClick={handleReset} className="gap-2">
-                  <RotateCcw className="w-4 h-4" />
-                  Retake
-                </Button>
-              )}
+              <div className="flex items-center gap-2 shrink-0">
+                <Badge variant="secondary" className="text-xs">{grade.grade}</Badge>
+                {!isResultsCollapsed && (
+                  <Button variant="outline" size="sm" onClick={handleReset} className="gap-1.5">
+                    <RotateCcw className="w-4 h-4" />
+                    <span className="hidden sm:inline">Retake</span>
+                  </Button>
+                )}
+              </div>
             </div>
             {isResultsCollapsed && (
               <div className="mt-3 flex items-center justify-end">

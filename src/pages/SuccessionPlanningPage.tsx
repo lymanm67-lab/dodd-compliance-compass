@@ -550,25 +550,25 @@ export default function SuccessionPlanningPage() {
             <TabsContent value="assessment" className="space-y-6">
               <Card className="bg-muted/30">
                 <CardContent className="p-4">
-                  <div className="flex items-start justify-between gap-4">
-                    <p className="text-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-sm flex-1">
                       Take the <strong>Succession Readiness Assessment</strong> to evaluate where your agency stands and identify areas needing attention before transition.
                     </p>
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => speakSectionGuidance("assessment")}
-                      className="gap-2 shrink-0"
+                      className="gap-1.5 shrink-0"
                     >
                       {isSpeaking && currentAudio === "assessment" ? (
                         <>
                           <VolumeX className="w-4 h-4" />
-                          Stop
+                          <span className="hidden sm:inline">Stop</span>
                         </>
                       ) : (
                         <>
                           <Volume2 className="w-4 h-4" />
-                          Instructions
+                          <span className="hidden sm:inline">Instructions</span>
                         </>
                       )}
                     </Button>
