@@ -67,12 +67,12 @@ export default function DSPWageBenchmarksPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
-                <Link to="/industry-analytics#dsp-survey">
+                <Link to="/industry-analytics?tab=survey">
                   View Full Benchmarks <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link to="/industry-analytics#dsp-survey">
+                <Link to="/industry-analytics?tab=survey">
                   Submit Your Data
                 </Link>
               </Button>
@@ -246,7 +246,7 @@ export default function DSPWageBenchmarksPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild>
-              <Link to="/industry-analytics#dsp-survey">
+              <Link to="/industry-analytics?tab=survey">
                 Take the Survey <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
