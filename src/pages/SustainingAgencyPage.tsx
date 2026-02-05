@@ -574,8 +574,8 @@ Remember: an honest self-assessment is your first line of defense against compli
                               ) : (
                                 <>
                                   <Volume2 className="w-3.5 h-3.5" />
-                                  <span className="hidden sm:inline">Demo Guide</span>
-                                  <span className="sm:hidden">Demo</span>
+                                  <span className="hidden sm:inline">Overview</span>
+                                  <span className="sm:hidden">Overview</span>
                                 </>
                               )}
                             </Button>
