@@ -37,6 +37,7 @@ import { useProviderType } from "@/hooks/useProviderType";
 import { RoleBasedOnboardingWizard } from "@/components/onboarding/RoleBasedOnboardingWizard";
 import { TodayDigestWidget } from "@/components/dashboard/TodayDigestWidget";
 import { PushNotificationPrefs } from "@/components/dashboard/PushNotificationPrefs";
+import { QuickStatsWidget } from "@/components/dashboard/QuickStatsWidget";
 import { HowItWorksTTSBanner } from "@/components/dashboard/HowItWorksTTSBanner";
 import {
   SitePrepItemState,
@@ -125,6 +126,7 @@ type ResultsMap = Record<string, TrafficLight>;
 export default function CommandDashboard() {
   const [quickActionsOpen, setQuickActionsOpen] = useState(true);
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [pushNotifVisible, setPushNotifVisible] = useState(true);
   const { itemStates: sitePrepStates, refetch: refetchSitePrep } = useSitePrepProgress();
   const [trainingStatuses] = useLocalStorage<StaffTrainingStatus[]>("trainingStatuses", []);
   const [logs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
@@ -468,7 +470,11 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
           ═══════════════════════════════════════════════════════════════════ */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
             <TodayDigestWidget />
-            <PushNotificationPrefs />
+            {pushNotifVisible ? (
+              <PushNotificationPrefs onVisibilityChange={setPushNotifVisible} />
+            ) : (
+              <QuickStatsWidget />
+            )}
           </div>
 
           {/* ═══════════════════════════════════════════════════════════════════
