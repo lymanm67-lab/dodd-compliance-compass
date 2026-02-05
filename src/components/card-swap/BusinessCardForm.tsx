@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { useBusinessCard, BusinessCardInput } from "@/hooks/useBusinessCard";
 import { User, Building2, Mail, Phone, Globe, Linkedin, Twitter, FileText, Loader2, Save } from "lucide-react";
+import { DemoBusinessCard } from "@/data/demoFocusOSConnectData";
 
 const formSchema = z.object({
   full_name: z.string().min(1, "Name is required").max(100),
@@ -26,8 +27,16 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
-export function BusinessCardForm() {
-  const { businessCard, isLoading, saveCard, isSaving } = useBusinessCard();
+interface BusinessCardFormProps {
+  isDemoMode?: boolean;
+  demoCard?: DemoBusinessCard;
+}
+
+export function BusinessCardForm({ isDemoMode, demoCard }: BusinessCardFormProps) {
+  const { businessCard: realCard, isLoading, saveCard, isSaving } = useBusinessCard();
+  
+  // Use demo card in demo mode
+  const businessCard = isDemoMode && demoCard ? demoCard : realCard;
   
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -46,6 +55,8 @@ export function BusinessCardForm() {
   });
 
   const onSubmit = (data: FormData) => {
+    if (isDemoMode) return; // Disable saving in demo mode
+    
     const input: BusinessCardInput = {
       full_name: data.full_name,
       title: data.title || undefined,
@@ -61,7 +72,7 @@ export function BusinessCardForm() {
     saveCard(input);
   };
 
-  if (isLoading) {
+  if (!isDemoMode && isLoading) {
     return (
       <Card>
         <CardContent className="flex items-center justify-center py-8">
@@ -263,13 +274,13 @@ export function BusinessCardForm() {
               )}
             />
 
-            <Button type="submit" disabled={isSaving} className="w-full sm:w-auto">
+            <Button type="submit" disabled={isSaving || isDemoMode} className="w-full sm:w-auto">
               {isSaving ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
                 <Save className="mr-2 h-4 w-4" />
               )}
-              Save Card
+              {isDemoMode ? "Demo Mode" : "Save Card"}
             </Button>
           </form>
         </Form>

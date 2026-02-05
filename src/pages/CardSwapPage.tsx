@@ -10,11 +10,22 @@ import {
 } from "@/components/card-swap";
 import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess, FeatureGate } from "@/components/FeatureGate";
-import { QrCode, ScanLine, Users, Network, CreditCard, Volume2, Lock, Sparkles } from "lucide-react";
+import { QrCode, ScanLine, Users, Network, CreditCard, Volume2, VolumeX, Lock, Sparkles } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { speakText, stopSpeaking } from "@/lib/speechUtils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { speakText, stopSpeaking, createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { 
+  DEMO_USER_BUSINESS_CARD,
+  DEMO_SCANNED_CONTACTS,
+  DEMO_ACCEPTED_CONNECTIONS,
+  DEMO_PENDING_RECEIVED,
+  DEMO_PENDING_SENT,
+  TTS_DEMO_ACTIVATION,
+} from "@/data/demoFocusOSConnectData";
 
 const TTS_INTRO = `FocusOS Connect is your professional networking powerhouse for the Ohio DD provider community. 
 At conferences, training events, and networking meetings, you'll exchange contact information instantly via QR codes 
@@ -31,9 +42,14 @@ To use FocusOS Connect: Start by creating your digital business card with your t
 export default function CardSwapPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
   const hasGrowthAccess = useTierAccess("growth");
   const activeTab = searchParams.get("tab") || "scan";
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isDemoInstructionSpeaking, setIsDemoInstructionSpeaking] = useState(false);
+
+  // In demo mode, treat as if user has growth access
+  const effectiveGrowthAccess = isDemoMode || hasGrowthAccess;
 
   const handleTabChange = (value: string) => {
     setSearchParams({ tab: value });
@@ -47,6 +63,28 @@ export default function CardSwapPage() {
       speakText(TTS_INTRO);
       setIsSpeaking(true);
     }
+  };
+
+  const speakDemoInstruction = async () => {
+    if (!window.speechSynthesis) return;
+
+    if (isDemoInstructionSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsDemoInstructionSpeaking(false);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    await waitForVoices();
+
+    const text = addNaturalPauses(TTS_DEMO_ACTIVATION);
+    const utterance = createNaturalUtterance(text);
+
+    utterance.onstart = () => setIsDemoInstructionSpeaking(true);
+    utterance.onend = () => setIsDemoInstructionSpeaking(false);
+    utterance.onerror = () => setIsDemoInstructionSpeaking(false);
+
+    window.speechSynthesis.speak(utterance);
   };
 
   // Tier-gated upgrade prompt component
@@ -88,16 +126,50 @@ export default function CardSwapPage() {
         <div className="mb-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
-                <Network className="h-7 w-7 text-pink-500" />
-                FocusOS Connect
-                <span className="text-sm font-normal text-muted-foreground ml-2 hidden sm:inline">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
+                  <Network className="h-7 w-7 text-pink-500" />
+                  FocusOS Connect
+                </h1>
+                {isDemoMode && <DemoDataBadge />}
+                <span className="text-sm font-normal text-muted-foreground hidden sm:inline">
                   Professional Networking
                 </span>
-              </h1>
+              </div>
               <p className="text-muted-foreground mt-1">
                 Exchange contact information instantly with QR codes at conferences and events
               </p>
+              {/* Demo Mode TTS Instruction - shows when NOT in demo mode */}
+              {!isDemoMode && (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={speakDemoInstruction}
+                      className="gap-1.5 text-xs mt-2"
+                    >
+                      {isDemoInstructionSpeaking ? (
+                        <>
+                          <VolumeX className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">Stop</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">How to Activate Demo</span>
+                          <span className="sm:hidden">Demo Guide</span>
+                        </>
+                      )}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    {isDemoInstructionSpeaking 
+                      ? "Click to stop audio" 
+                      : "Listen to instructions on activating Demo Mode"}
+                  </TooltipContent>
+                </Tooltip>
+              )}
             </div>
             <Button
               variant={isSpeaking ? "default" : "outline"}
@@ -120,17 +192,17 @@ export default function CardSwapPage() {
             <TabsTrigger value="card" className="gap-2">
               <QrCode className="h-4 w-4" />
               <span className="hidden sm:inline">My Card</span>
-              {!hasGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
+              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
             </TabsTrigger>
             <TabsTrigger value="contacts" className="gap-2">
               <Users className="h-4 w-4" />
               <span className="hidden sm:inline">Contacts</span>
-              {!hasGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
+              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
             </TabsTrigger>
             <TabsTrigger value="network" className="gap-2">
               <Network className="h-4 w-4" />
               <span className="hidden sm:inline">Network</span>
-              {!hasGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
+              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
             </TabsTrigger>
           </TabsList>
 
@@ -139,9 +211,9 @@ export default function CardSwapPage() {
             <QRScanner />
           </TabsContent>
 
-          {/* Card Creation requires Growth tier */}
+          {/* Card Creation requires Growth tier (or demo mode) */}
           <TabsContent value="card" className="space-y-6">
-            {!user ? (
+            {!user && !isDemoMode ? (
               <div className="text-center py-12">
                 <QrCode className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
                 <h2 className="text-xl font-semibold mb-2">Sign in to create your card</h2>
@@ -152,19 +224,19 @@ export default function CardSwapPage() {
                   <Button size="lg">Sign In</Button>
                 </Link>
               </div>
-            ) : hasGrowthAccess ? (
+            ) : effectiveGrowthAccess ? (
               <div className="grid gap-6 lg:grid-cols-2">
-                <BusinessCardForm />
-                <BusinessCardQR />
+                <BusinessCardForm isDemoMode={isDemoMode} demoCard={DEMO_USER_BUSINESS_CARD} />
+                <BusinessCardQR isDemoMode={isDemoMode} demoCard={DEMO_USER_BUSINESS_CARD} />
               </div>
             ) : (
               <UpgradePrompt feature="Digital Business Card" />
             )}
           </TabsContent>
 
-          {/* Contacts requires Growth tier */}
+          {/* Contacts requires Growth tier (or demo mode) */}
           <TabsContent value="contacts" className="space-y-6">
-            {!user ? (
+            {!user && !isDemoMode ? (
               <div className="text-center py-12">
                 <Users className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
                 <h2 className="text-xl font-semibold mb-2">Sign in to view contacts</h2>
@@ -175,16 +247,16 @@ export default function CardSwapPage() {
                   <Button size="lg">Sign In</Button>
                 </Link>
               </div>
-            ) : hasGrowthAccess ? (
-              <ScannedContactsList />
+            ) : effectiveGrowthAccess ? (
+              <ScannedContactsList isDemoMode={isDemoMode} demoContacts={DEMO_SCANNED_CONTACTS} />
             ) : (
               <UpgradePrompt feature="Contact Management" />
             )}
           </TabsContent>
 
-          {/* Network requires Growth tier */}
+          {/* Network requires Growth tier (or demo mode) */}
           <TabsContent value="network" className="space-y-6">
-            {!user ? (
+            {!user && !isDemoMode ? (
               <div className="text-center py-12">
                 <Network className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
                 <h2 className="text-xl font-semibold mb-2">Sign in to access your network</h2>
@@ -195,8 +267,13 @@ export default function CardSwapPage() {
                   <Button size="lg">Sign In</Button>
                 </Link>
               </div>
-            ) : hasGrowthAccess ? (
-              <MemberNetwork />
+            ) : effectiveGrowthAccess ? (
+              <MemberNetwork 
+                isDemoMode={isDemoMode} 
+                demoAccepted={DEMO_ACCEPTED_CONNECTIONS}
+                demoPendingReceived={DEMO_PENDING_RECEIVED}
+                demoPendingSent={DEMO_PENDING_SENT}
+              />
             ) : (
               <UpgradePrompt feature="Member Network" />
             )}
