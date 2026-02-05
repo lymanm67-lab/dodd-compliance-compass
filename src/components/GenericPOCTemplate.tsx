@@ -31,21 +31,21 @@ export function GenericPOCTemplate() {
       <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
         <CardHeader className="pb-4">
           <div className="flex flex-col gap-3">
-            <CardTitle className="flex items-center gap-2 text-lg sm:text-xl md:text-2xl whitespace-nowrap">
-              <FileText className="h-5 w-5 sm:h-6 sm:w-6 text-primary shrink-0" />
-              <span>The DRIVEN Framework™ for Plans of Correction</span>
+            <CardTitle className="flex items-center gap-2 text-base sm:text-xl md:text-2xl">
+              <FileText className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0" />
+              <span className="line-clamp-2 sm:line-clamp-none">The DRIVEN Framework™</span>
             </CardTitle>
             <div className="flex flex-wrap items-center gap-2">
               <CardDescription className="flex-1 min-w-0">
                 A comprehensive approach to audit preparation and citation response
               </CardDescription>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 flex-shrink-0">
                 <TextToSpeech 
                   text={drivenFrameworkContent} 
                   variant="button" 
                   label="Listen"
                 />
-                <Badge variant="secondary">Free Resource</Badge>
+                <Badge variant="secondary" className="whitespace-nowrap">Free Resource</Badge>
               </div>
             </div>
           </div>
