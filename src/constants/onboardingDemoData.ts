@@ -1,4 +1,4 @@
-import { ProviderTypeId } from "./providerTypes";
+import type { ProviderTypeId, ServiceProviderTypeId } from "./providerTypes";
 
 export interface DemoOnboardingData {
   providerType: ProviderTypeId;
@@ -6,7 +6,7 @@ export interface DemoOnboardingData {
 }
 
 // Demo data for each provider type
-export const DEMO_ONBOARDING_DATA: Record<ProviderTypeId, Record<string, any>> = {
+export const DEMO_ONBOARDING_DATA: Record<ServiceProviderTypeId, Record<string, any>> = {
   "icf": {
     agencyName: "Sunrise Care ICF",
     agencySize: "26-50",

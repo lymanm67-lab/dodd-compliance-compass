@@ -66,8 +66,8 @@ export function useProviderType() {
     setState(prev => ({ ...prev, showAllPages: showAll }));
   }, [user]);
 
-  /** The effective provider type considering the "show all" override */
-  const effectiveProviderType = state.showAllPages ? null : state.providerType;
+  /** The effective provider type considering the "show all" override or consultant role */
+  const effectiveProviderType = state.showAllPages || state.providerType === "consultant" ? null : state.providerType;
 
   return {
     providerType: state.providerType,

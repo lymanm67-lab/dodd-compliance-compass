@@ -1840,7 +1840,7 @@ const TTS_SCRIPTS = {
 };
 
 // Map strategy IDs to provider data keys
-const STRATEGY_TO_PROVIDER_KEY: Record<string, keyof typeof PROVIDER_CLIENT_ACQUISITION_DATA[ProviderTypeId]> = {
+const STRATEGY_TO_PROVIDER_KEY: Record<string, keyof typeof PROVIDER_CLIENT_ACQUISITION_DATA["group-home"]> = {
   "ssa-relationships": "ssaRelationships",
   "county-boards": "countyBoards",
   "referral-networks": "referralNetworks",

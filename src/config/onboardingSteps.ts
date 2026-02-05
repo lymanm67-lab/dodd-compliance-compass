@@ -1,5 +1,5 @@
 import { LucideIcon, Building2, Home, Users, User, Briefcase, Heart, School, Wallet, Car, Sun, ClipboardList, Clock, Shield, Target, Bell, MapPin, FileText, DollarSign, Truck, Calendar, UserCheck, HeartHandshake, Stethoscope, Receipt, BarChart3 } from "lucide-react";
-import { ProviderTypeId } from "@/constants/providerTypes";
+import type { ProviderTypeId, ServiceProviderTypeId } from "@/constants/providerTypes";
 
 export interface OnboardingStepConfig {
   id: string;
@@ -204,7 +204,7 @@ const PROVIDER_SPECIFIC_STEPS = {
 } as const;
 
 // Step sequences per provider type
-export const ONBOARDING_FLOWS: Record<ProviderTypeId, OnboardingStepConfig[]> = {
+export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfig[]> = {
   "icf": [
     COMMON_STEPS.agency_info,
     PROVIDER_SPECIFIC_STEPS.facility_setup,
@@ -288,6 +288,9 @@ export const ONBOARDING_FLOWS: Record<ProviderTypeId, OnboardingStepConfig[]> = 
 
 // Get steps for a provider type
 export function getOnboardingSteps(providerType: ProviderTypeId): OnboardingStepConfig[] {
+  if (providerType === "consultant") {
+    return [COMMON_STEPS.agency_info, COMMON_STEPS.notifications, COMMON_STEPS.goals];
+  }
   return ONBOARDING_FLOWS[providerType] || ONBOARDING_FLOWS["agency-nonmed"];
 }
 

@@ -62,10 +62,11 @@ import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { ProviderSelector } from "@/components/agency-lifecycle/ProviderSelector";
 import { HCBSEcosystemExplainer } from "@/components/agency-lifecycle/HCBSEcosystemExplainer";
-import { useProviderSelection, PROVIDER_TYPES, ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+import { useProviderSelection, PROVIDER_TYPES, type ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+import type { ServiceProviderTypeId } from "@/constants/providerTypes";
 
 // Provider-specific guidance for Step 2 modules
-const PROVIDER_SPECIFIC_GUIDANCE: Record<ProviderTypeId, {
+const PROVIDER_SPECIFIC_GUIDANCE: Record<ServiceProviderTypeId, {
   foundationNote: string;
   legalNote: string;
   certificationNote: string;

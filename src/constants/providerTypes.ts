@@ -12,7 +12,13 @@ import {
   LucideIcon 
 } from "lucide-react";
 
+/** All provider type IDs including consultant */
 export type ProviderTypeId = 
+  | ServiceProviderTypeId
+  | "consultant";
+
+/** Service provider types (excludes consultant) — used for data records that only apply to service providers */
+export type ServiceProviderTypeId = 
   | "icf" 
   | "group-home" 
   | "shared-living" 
@@ -36,7 +42,7 @@ export interface ProviderTypeConfig {
   hsl: string;
   hslLight: string;
   icon: LucideIcon;
-  category: "core-dd" | "dd-support" | "complementary";
+  category: "core-dd" | "dd-support" | "complementary" | "professional";
   ttsDescription: string;
 }
 
@@ -172,6 +178,19 @@ export const PROVIDER_TYPE_CONFIG: Record<ProviderTypeId, ProviderTypeConfig> = 
     category: "complementary",
     ttsDescription: "Adult Day Services provide structured daytime programming including socialization and skill building.",
   },
+  "consultant": {
+    id: "consultant",
+    label: "Consultant",
+    shortLabel: "Consultant",
+    color: "text-cyan-600",
+    bgColor: "bg-cyan-100",
+    borderColor: "border-cyan-500",
+    hsl: "hsl(185, 72%, 45%)",
+    hslLight: "hsl(185, 72%, 90%)",
+    icon: Briefcase,
+    category: "professional",
+    ttsDescription: "Consultants advise and support multiple provider types with compliance, operations, and business development across the HCBS ecosystem.",
+  },
 };
 
 // Array version for iteration
@@ -197,6 +216,12 @@ export const PROVIDER_CATEGORIES = {
     hsl: "hsl(38, 92%, 50%)",
     providers: ["home-health", "medical-transport", "adult-day", "money-manager"] as ProviderTypeId[],
   },
+  "professional": {
+    label: "Professional Services",
+    description: "Consultants and advisors serving multiple provider types",
+    hsl: "hsl(185, 72%, 45%)",
+    providers: ["consultant"] as ProviderTypeId[],
+  },
 };
 
 // Helper functions
@@ -208,6 +233,6 @@ export function getProviderHsl(id: ProviderTypeId): string {
   return PROVIDER_TYPE_CONFIG[id]?.hsl ?? "hsl(0, 0%, 50%)";
 }
 
-export function getProvidersByCategory(category: "core-dd" | "dd-support" | "complementary"): ProviderTypeConfig[] {
+export function getProvidersByCategory(category: "core-dd" | "dd-support" | "complementary" | "professional"): ProviderTypeConfig[] {
   return PROVIDER_TYPES_LIST.filter(p => p.category === category);
 }
