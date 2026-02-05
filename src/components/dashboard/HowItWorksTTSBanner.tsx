@@ -7,10 +7,12 @@ import { useAuth } from "@/hooks/useAuth";
 
 const HOW_IT_WORKS_SCRIPT =
   "Here's how Focus O-S works for you. " +
-  "When you first arrive, the setup wizard helps you select your provider type, like Group Home or Adult Day Support. " +
-  "Once selected, the sidebar instantly filters from over 90 pages down to only the ones relevant to your work. " +
-  "You'll see a filter badge in the sidebar footer that lets you toggle between your filtered view and the full list anytime. " +
-  "This way, you stay focused on what matters most for your agency.";
+  "Focus O-S lets you filter the app to show only what's relevant to your provider type. " +
+  "The setup wizard helps you select your type, like Group Home or Adult Day Support. " +
+  "Once selected, the sidebar instantly updates to show only the pages that matter for your work. " +
+  "If you operate multiple provider types, you can create separate agency profiles for each one and switch between them anytime. " +
+  "You'll also see a filter badge in the sidebar footer that lets you toggle between your filtered view and the full list. " +
+  "This way, you stay focused on what matters most for each agency.";
 
 export function HowItWorksTTSBanner() {
   const { user } = useAuth();
@@ -82,8 +84,9 @@ export function HowItWorksTTSBanner() {
             How It Works
           </h4>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            After selecting your provider type, the sidebar filters from <strong>90+ pages</strong> to only the relevant ones.
-            A <Filter className="h-3 w-3 inline mx-0.5" /> filter badge in the sidebar footer lets you toggle between filtered and full views anytime.
+            FocusOS lets you filter the app to show only what's relevant to your provider type.
+            Multi-provider? Create separate agency profiles and switch between them.
+            A <Filter className="h-3 w-3 inline mx-0.5" /> filter badge in the sidebar footer toggles between filtered and full views.
           </p>
         </div>
         <Button
