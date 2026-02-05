@@ -16,23 +16,33 @@ import {
 const securityFeatures = [
   {
     icon: Lock,
-    title: "256-bit Encryption",
-    description: "All data encrypted in transit and at rest"
-  },
-  {
-    icon: Server,
-    title: "SOC 2 Infrastructure",
-    description: "Hosted on enterprise-grade cloud infrastructure"
-  },
-  {
-    icon: Eye,
-    title: "No Data Selling",
-    description: "Your data is never sold or shared with third parties"
+    title: "256-bit AES Encryption",
+    description: "All PHI encrypted in transit (TLS) and at rest — meeting HIPAA Technical Safeguard requirements"
   },
   {
     icon: FileCheck,
-    title: "HIPAA-Mindful Design",
-    description: "Built with healthcare data handling best practices"
+    title: "HIPAA Acknowledgment Gate",
+    description: "Every user must review and digitally sign a HIPAA compliance agreement before accessing any data"
+  },
+  {
+    icon: Server,
+    title: "Comprehensive Audit Trails",
+    description: "Every access, edit, and deletion of health records is automatically logged with timestamps and user IDs"
+  },
+  {
+    icon: Eye,
+    title: "Breach Protection & Reporting",
+    description: "Built-in breach notification protocols and incident response workflows to meet HIPAA Breach Notification Rule"
+  },
+  {
+    icon: Shield,
+    title: "Row-Level Data Isolation",
+    description: "Each provider's data is siloed — staff can never access another agency's records"
+  },
+  {
+    icon: CheckCircle2,
+    title: "Zero Data Selling",
+    description: "Your PHI is never sold, shared, or used for marketing. Period."
   }
 ];
 
@@ -75,19 +85,20 @@ export function SecurityPrivacyBlock() {
                       <Shield className="w-6 h-6 text-traffic-green" />
                     </div>
                     <div>
-                      <Badge variant="outline" className="mb-1 text-xs border-traffic-green/50 text-traffic-green">
+                       <Badge variant="outline" className="mb-1 text-xs border-traffic-green/50 text-traffic-green">
                         <Lock className="w-3 h-3 mr-1" />
-                        Enterprise Security
+                        HIPAA-Compliant Platform
                       </Badge>
                       <h3 className="text-xl font-display font-semibold text-foreground">
-                        Your Data Security Matters
+                        Built for Protected Health Information
                       </h3>
                     </div>
                   </motion.div>
                   
                   <motion.p variants={itemVariants} className="text-muted-foreground mb-6">
-                    FocusOS is built with security-first architecture. Your compliance data stays protected with 
-                    industry-leading encryption and privacy controls.
+                    FocusOS enforces HIPAA safeguards at every layer — from mandatory compliance acknowledgments 
+                    before first login, to real-time audit logging of every PHI interaction. Your agency's data 
+                    is protected by the same standards required of covered entities.
                   </motion.p>
 
                   {/* Security Features Grid */}

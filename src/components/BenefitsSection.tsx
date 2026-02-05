@@ -22,8 +22,8 @@ const benefits = [
   },
   {
     icon: Shield,
-    title: "Stay Audit-Ready 24/7",
-    description: "Real-time dashboards show exactly where you stand. No more scrambling before surveys.",
+    title: "HIPAA-Compliant & Audit-Ready",
+    description: "Mandatory HIPAA acknowledgment gate, automatic audit trails on all PHI, and breach notification workflows keep you protected and survey-ready 24/7.",
     color: "text-green-500",
     bgColor: "bg-green-500/10"
   },
@@ -50,8 +50,8 @@ const benefits = [
   },
   {
     icon: FileCheck,
-    title: "Organized Documentation",
-    description: "Secure document vault keeps policies, POCs, and records accessible when surveyors arrive.",
+    title: "Secure Document Vault",
+    description: "PHI-safe document storage with encryption, access controls, and automatic audit logging — ready for surveyors and breach investigations.",
     color: "text-teal-500",
     bgColor: "bg-teal-500/10"
   }
