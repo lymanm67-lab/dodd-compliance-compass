@@ -39,15 +39,15 @@ export function PushNotificationPrefs() {
   return (
     <Card className="border-0 shadow-lg">
       <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-lg flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600">
+        <div className="flex items-center justify-between gap-2">
+          <CardTitle className="text-lg flex items-center gap-2 min-w-0">
+            <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex-shrink-0">
               <Bell className="h-4 w-4 text-white" />
             </div>
-            Push Notifications
+            <span className="truncate">Push Notifications</span>
           </CardTitle>
-          <Button variant="outline" size="sm" onClick={requestPermission} className="text-xs gap-1">
-            <Bell className="h-3 w-3" /> Enable
+          <Button variant="outline" size="sm" onClick={requestPermission} className="text-xs gap-1 flex-shrink-0">
+            <Bell className="h-3 w-3" /> <span className="hidden sm:inline">Enable</span>
           </Button>
         </div>
       </CardHeader>
