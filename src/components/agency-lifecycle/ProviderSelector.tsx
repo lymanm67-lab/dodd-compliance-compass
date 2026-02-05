@@ -143,7 +143,7 @@ export function ProviderSelector({ className, compact = false }: ProviderSelecto
                   )}
                 >
                   <IconComponent className={cn("h-3 w-3 shrink-0", provider.color)} />
-                  <span className="truncate max-w-[60px] sm:max-w-none">{provider.shortLabel}</span>
+                  <span className="truncate max-w-[60px] sm:max-w-none" title={provider.shortLabel}>{provider.shortLabel}</span>
                 </button>
               </motion.div>
             );

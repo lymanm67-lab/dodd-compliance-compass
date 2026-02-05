@@ -946,7 +946,7 @@ export function ScrapedDODDForms() {
               <div className="flex-1 min-w-0">
                 <DialogTitle className="text-lg font-semibold flex items-center gap-2">
                   <FileText className="w-5 h-5 text-primary" />
-                  <span className="truncate">{selectedForm?.name}</span>
+                  <span className="truncate" title={selectedForm?.name}>{selectedForm?.name}</span>
                   {selectedForm?.critical && (
                     <Badge variant="destructive" className="text-xs ml-2">Critical</Badge>
                   )}

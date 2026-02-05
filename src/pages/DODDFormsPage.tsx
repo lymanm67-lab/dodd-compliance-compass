@@ -649,7 +649,7 @@ export default function DODDFormsPage() {
                     >
                       <Icon className="w-5 h-5 flex-shrink-0" />
                       <div className="flex-1 min-w-0">
-                        <div className="font-medium text-sm truncate">{category.title}</div>
+                        <div className="font-medium text-sm truncate" title={category.title}>{category.title}</div>
                         <div className={cn(
                           "text-xs",
                           isActive ? "text-primary-foreground/70" : "text-muted-foreground"

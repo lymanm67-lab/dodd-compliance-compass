@@ -460,7 +460,7 @@ export default function ComplianceCalendarPage() {
                         key={event.id}
                         className="flex flex-col sm:flex-row sm:items-center justify-between p-2 rounded bg-background gap-1 sm:gap-2"
                       >
-                        <span className="font-medium min-w-0 truncate">{event.title}</span>
+                        <span className="font-medium min-w-0 truncate" title={event.title}>{event.title}</span>
                         <Badge variant="destructive" className="whitespace-nowrap flex-shrink-0 text-xs w-fit">{getDaysUntil(event.event_date)}</Badge>
                       </div>
                     ))}

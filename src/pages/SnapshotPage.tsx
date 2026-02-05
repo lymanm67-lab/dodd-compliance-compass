@@ -917,7 +917,7 @@ export default function SnapshotPage() {
                             <DomainIcon className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                           </div>
                           <div className="min-w-0">
-                            <CardTitle className="text-sm sm:text-lg truncate">{domain.title}</CardTitle>
+                            <CardTitle className="text-sm sm:text-lg truncate" title={domain.title}>{domain.title}</CardTitle>
                             <CardDescription className="text-[10px] sm:text-sm">{domain.scaleKey}</CardDescription>
                           </div>
                         </div>
@@ -1138,7 +1138,7 @@ export default function SnapshotPage() {
                             <DomainIcon className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                           </div>
                           <div className="min-w-0">
-                            <CardTitle className="text-base sm:text-lg truncate">{domain.title}</CardTitle>
+                            <CardTitle className="text-base sm:text-lg truncate" title={domain.title}>{domain.title}</CardTitle>
                             <CardDescription className="text-xs sm:text-sm">{domain.scaleKey}</CardDescription>
                           </div>
                         </div>

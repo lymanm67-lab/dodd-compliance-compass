@@ -534,7 +534,7 @@ Summary: ${idea.result?.summary || "N/A"}
                     <CardHeader className="pb-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex-1 min-w-0">
-                          <CardTitle className="text-lg truncate">{idea.idea_name}</CardTitle>
+                          <CardTitle className="text-lg truncate" title={idea.idea_name}>{idea.idea_name}</CardTitle>
                           <CardDescription className="mt-1">
                             <Badge variant="outline" className="text-xs">
                               {IDEA_CATEGORY_LABELS[idea.idea_category] || idea.idea_category}
