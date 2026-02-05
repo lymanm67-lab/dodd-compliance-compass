@@ -659,9 +659,10 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
       <div className="flex gap-2">
         <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
           <DialogTrigger asChild>
-            <Button onClick={handleView} variant="outline" className="gap-2">
-              <Eye className="h-4 w-4" />
-              Preview Report
+            <Button onClick={handleView} variant="outline" size="sm" className="gap-1.5 text-xs">
+              <Eye className="h-3.5 w-3.5 flex-shrink-0" />
+              <span className="hidden sm:inline">Preview Report</span>
+              <span className="sm:hidden">Preview</span>
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-5xl h-[90vh] flex flex-col p-0">
@@ -686,13 +687,14 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             </div>
           </DialogContent>
         </Dialog>
-        <Button onClick={handlePrint} variant="default" className="gap-2" disabled={isPrinting}>
+        <Button onClick={handlePrint} variant="default" size="sm" className="gap-1.5 text-xs" disabled={isPrinting}>
           {isPrinting ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-3.5 w-3.5 flex-shrink-0 animate-spin" />
           ) : (
-            <Printer className="h-4 w-4" />
+            <Printer className="h-3.5 w-3.5 flex-shrink-0" />
           )}
-          {isPrinting ? "Generating..." : "Print Report"}
+          <span className="hidden sm:inline">{isPrinting ? "Generating..." : "Print Report"}</span>
+          <span className="sm:hidden">{isPrinting ? "..." : "Print"}</span>
         </Button>
       </div>
     </>
