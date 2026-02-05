@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
+
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
@@ -213,8 +213,7 @@ export function TodayDigestWidget() {
             </p>
           </div>
         ) : (
-          <ScrollArea className="max-h-[320px] w-full">
-            <div className="space-y-2 pr-2">
+          <div className="max-h-[320px] overflow-y-auto space-y-2">
               {items.map((item) => {
                 const config = urgencyConfig[item.urgency];
                 const Icon = config.icon;
@@ -223,7 +222,7 @@ export function TodayDigestWidget() {
                     key={item.id}
                     to={item.href || "#"}
                     className={cn(
-                      "flex items-center gap-3 p-3 rounded-lg border transition-all hover:scale-[1.01] hover:shadow-md min-w-0 overflow-hidden",
+                      "flex items-center gap-3 p-3 rounded-lg border transition-all hover:scale-[1.01] hover:shadow-md overflow-hidden",
                       config.bg,
                       config.border
                     )}
@@ -239,8 +238,7 @@ export function TodayDigestWidget() {
                   </Link>
                 );
               })}
-            </div>
-          </ScrollArea>
+          </div>
         )}
       </CardContent>
     </Card>
