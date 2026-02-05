@@ -226,7 +226,7 @@ export function ConsultationForm({ variant = "default", iconOnly = false, sideba
       <DialogTrigger asChild>
         {sidebarMode ? (
           <div className="flex items-center gap-2 w-full cursor-pointer">
-            <Calendar className="h-4 w-4" />
+            <Calendar className="h-4 w-4 text-cyan-400" />
             <span>Request Consultation</span>
           </div>
         ) : (
@@ -241,7 +241,7 @@ export function ConsultationForm({ variant = "default", iconOnly = false, sideba
             }
             title="Request Consultation"
           >
-            <Calendar className={iconOnly ? "h-4 w-4" : "h-3 w-3 sm:h-4 sm:w-4"} />
+            <Calendar className={iconOnly ? "h-4 w-4 sm:h-5 sm:w-5 text-cyan-400" : "h-3 w-3 sm:h-4 sm:w-4"} />
             {!iconOnly && (
               <>
                 <span className="hidden sm:inline">Request Consultation</span>
