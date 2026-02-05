@@ -31,6 +31,20 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.5.5",
+    date: "2026-02-05",
+    time: "1:05 PM",
+    changes: [
+      { type: "feature", description: "Added Demo Mode activation tips across key pages (Succession Planning, Activity Log, Training)" },
+      { type: "feature", description: "Added colored icons to Succession Planning tabs for better visual distinction" },
+      { type: "improvement", description: "Improved Strategic Roadmap cards with responsive layout and balanced text" },
+      { type: "improvement", description: "Enhanced mobile responsiveness for roadmap badges and ETA indicators" },
+      { type: "fix", description: "Fixed duplicate navigation on Platform Roadmap page" },
+      { type: "fix", description: "Fixed Retake button overflow on Succession Assessment results card" },
+      { type: "fix", description: "Fixed text overflow on Strategic Roadmap milestone cards on mobile" },
+    ]
+  },
+  {
     version: "1.5.4",
     date: "2026-02-04",
     time: "11:30 PM",
