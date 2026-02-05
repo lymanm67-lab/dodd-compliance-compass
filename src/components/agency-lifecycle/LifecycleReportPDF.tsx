@@ -377,9 +377,10 @@ export function LifecycleReportPDF({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="gap-2" disabled={isGenerating}>
-          <FileText className="w-4 h-4" />
-          {isGenerating ? "Generating..." : "Export Report"}
+        <Button variant="outline" size="sm" className="gap-1.5 text-xs" disabled={isGenerating}>
+          <FileText className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">{isGenerating ? "Generating..." : "Export Report"}</span>
+          <span className="sm:hidden">{isGenerating ? "..." : "Export"}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
