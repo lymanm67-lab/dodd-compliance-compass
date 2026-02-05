@@ -1,9 +1,7 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useProviderType } from "@/hooks/useProviderType";
@@ -12,26 +10,50 @@ import {
   CalendarCheck,
   AlertTriangle,
   Clock,
-  ShieldCheck,
-  Users,
-  ArrowRight,
-  CheckCircle2,
   Bell,
-  FileText,
   Loader2,
   X,
+  ArrowRight,
+  CheckCircle2,
+  Lightbulb,
+  Check,
 } from "lucide-react";
-import { format, isToday, isTomorrow, differenceInDays, parseISO, isPast } from "date-fns";
+import { differenceInDays, parseISO, isToday, isTomorrow } from "date-fns";
+import { getOnboardingNudges } from "./digest/onboardingNudges";
+import { AddPriorityForm } from "./digest/AddPriorityForm";
+import { toast } from "sonner";
 
 interface DigestItem {
   id: string;
-  type: "task" | "cert_expiring" | "clock_in" | "compliance" | "overdue";
+  type: "task" | "cert_expiring" | "clock_in" | "compliance" | "overdue" | "nudge" | "custom";
   title: string;
   subtitle?: string;
   urgency: "critical" | "warning" | "info";
   href?: string;
   dueDate?: string;
+  isCustom?: boolean;
 }
+
+const urgencyConfig = {
+  critical: {
+    bg: "bg-destructive/10",
+    border: "border-destructive/30",
+    icon: AlertTriangle,
+    iconColor: "text-destructive",
+  },
+  warning: {
+    bg: "bg-amber-500/10",
+    border: "border-amber-500/30",
+    icon: Clock,
+    iconColor: "text-amber-500",
+  },
+  info: {
+    bg: "bg-primary/10",
+    border: "border-primary/30",
+    icon: Bell,
+    iconColor: "text-primary",
+  },
+};
 
 export function TodayDigestWidget() {
   const { user } = useAuth();
@@ -43,6 +65,36 @@ export function TodayDigestWidget() {
 
   const dismissItem = (id: string) => {
     setDismissedIds((prev) => new Set(prev).add(id));
+  };
+
+  const completeCustomPriority = async (itemId: string) => {
+    // itemId format: "custom-<uuid>"
+    const dbId = itemId.replace("custom-", "");
+    const { error } = await supabase
+      .from("user_priorities")
+      .update({ is_completed: true })
+      .eq("id", dbId);
+
+    if (error) {
+      toast.error("Failed to complete priority");
+    } else {
+      setItems((prev) => prev.filter((i) => i.id !== itemId));
+      toast.success("Priority completed!");
+    }
+  };
+
+  const deleteCustomPriority = async (itemId: string) => {
+    const dbId = itemId.replace("custom-", "");
+    const { error } = await supabase
+      .from("user_priorities")
+      .delete()
+      .eq("id", dbId);
+
+    if (error) {
+      toast.error("Failed to delete priority");
+    } else {
+      setItems((prev) => prev.filter((i) => i.id !== itemId));
+    }
   };
 
   const visibleItems = items.filter((i) => !dismissedIds.has(i.id));
@@ -87,7 +139,6 @@ export function TodayDigestWidget() {
 
       // 2. Pending EVV clock-ins (skip for consultants)
       if (!isConsultant) {
-        const todayStr = new Date().toISOString().split("T")[0];
         const { data: visits } = await supabase
           .from("evv_visits")
           .select("*, evv_clients(first_name, last_name)")
@@ -150,6 +201,42 @@ export function TodayDigestWidget() {
           href: "/notifications",
         });
       });
+
+      // 5. Custom user priorities
+      const { data: customPriorities } = await supabase
+        .from("user_priorities")
+        .select("*")
+        .eq("user_id", user.id)
+        .eq("is_completed", false)
+        .order("created_at", { ascending: true })
+        .limit(10);
+
+      customPriorities?.forEach((p) => {
+        digestItems.push({
+          id: `custom-${p.id}`,
+          type: "custom",
+          title: p.title,
+          subtitle: p.subtitle || undefined,
+          urgency: (p.urgency as "critical" | "warning" | "info") || "info",
+          href: p.href || undefined,
+          isCustom: true,
+        });
+      });
+
+      // 6. If no real items, add onboarding nudges
+      if (digestItems.length === 0) {
+        const nudges = getOnboardingNudges(providerType);
+        nudges.forEach((nudge) => {
+          digestItems.push({
+            id: nudge.id,
+            type: "nudge",
+            title: nudge.title,
+            subtitle: nudge.subtitle,
+            urgency: nudge.urgency,
+            href: nudge.href,
+          });
+        });
+      }
     } catch (err) {
       console.error("Error loading digest:", err);
     }
@@ -158,32 +245,9 @@ export function TodayDigestWidget() {
     setLoading(false);
   };
 
-  const urgencyConfig = {
-    critical: {
-      bg: "bg-destructive/10",
-      border: "border-destructive/30",
-      icon: AlertTriangle,
-      iconColor: "text-destructive",
-      badge: "bg-destructive text-destructive-foreground",
-    },
-    warning: {
-      bg: "bg-amber-500/10",
-      border: "border-amber-500/30",
-      icon: Clock,
-      iconColor: "text-amber-500",
-      badge: "bg-amber-500 text-white",
-    },
-    info: {
-      bg: "bg-primary/10",
-      border: "border-primary/30",
-      icon: Bell,
-      iconColor: "text-primary",
-      badge: "bg-primary/20 text-primary",
-    },
-  };
-
   const criticalCount = visibleItems.filter((i) => i.urgency === "critical").length;
   const warningCount = visibleItems.filter((i) => i.urgency === "warning").length;
+  const hasOnlyNudges = visibleItems.length > 0 && visibleItems.every((i) => i.type === "nudge");
 
   return (
     <Card className="border-0 shadow-lg bg-gradient-to-br from-card to-card/80 overflow-hidden">
@@ -211,6 +275,11 @@ export function TodayDigestWidget() {
                 All clear ✓
               </Badge>
             )}
+            {hasOnlyNudges && (
+              <Badge variant="outline" className="border-primary text-primary text-[10px]">
+                Get started
+              </Badge>
+            )}
           </div>
         </div>
       </CardHeader>
@@ -224,14 +293,24 @@ export function TodayDigestWidget() {
             <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto mb-2" />
             <p className="text-sm font-medium text-foreground">You're all caught up!</p>
             <p className="text-xs text-muted-foreground mt-1">
-              No urgent items for today. Keep up the great work!
+              No urgent items for today. Add your own priorities below.
             </p>
           </div>
         ) : (
           <div className="max-h-[320px] overflow-y-auto space-y-2">
+            {hasOnlyNudges && (
+              <div className="flex items-center gap-2 mb-2 px-1">
+                <Lightbulb className="h-3.5 w-3.5 text-amber-500 flex-shrink-0" />
+                <p className="text-xs text-muted-foreground">
+                  Recommended next steps for your {providerType ? providerType.replace(/-/g, " ") : ""} setup:
+                </p>
+              </div>
+            )}
             {visibleItems.map((item) => {
               const config = urgencyConfig[item.urgency];
-              const Icon = config.icon;
+              const Icon = item.type === "nudge" ? Lightbulb : config.icon;
+              const iconColor = item.type === "nudge" ? "text-amber-500" : config.iconColor;
+
               return (
                 <div
                   key={item.id}
@@ -242,7 +321,7 @@ export function TodayDigestWidget() {
                   )}
                 >
                   <Link to={item.href || "#"} className="flex items-center gap-3 flex-1 min-w-0">
-                    <Icon className={cn("h-4 w-4 flex-shrink-0", config.iconColor)} />
+                    <Icon className={cn("h-4 w-4 flex-shrink-0", iconColor)} />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-foreground break-words">{item.title}</p>
                       {item.subtitle && (
@@ -251,18 +330,38 @@ export function TodayDigestWidget() {
                     </div>
                     <ArrowRight className="h-3 w-3 text-muted-foreground flex-shrink-0" />
                   </Link>
-                  <button
-                    onClick={() => dismissItem(item.id)}
-                    className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-muted flex-shrink-0"
-                    aria-label="Dismiss notification"
-                  >
-                    <X className="h-3 w-3 text-muted-foreground" />
-                  </button>
+                  {item.isCustom ? (
+                    <div className="flex items-center gap-0.5 flex-shrink-0">
+                      <button
+                        onClick={() => completeCustomPriority(item.id)}
+                        className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-emerald-100 dark:hover:bg-emerald-900/30"
+                        aria-label="Complete priority"
+                      >
+                        <Check className="h-3 w-3 text-emerald-600" />
+                      </button>
+                      <button
+                        onClick={() => deleteCustomPriority(item.id)}
+                        className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-muted"
+                        aria-label="Delete priority"
+                      >
+                        <X className="h-3 w-3 text-muted-foreground" />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => dismissItem(item.id)}
+                      className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-muted flex-shrink-0"
+                      aria-label="Dismiss notification"
+                    >
+                      <X className="h-3 w-3 text-muted-foreground" />
+                    </button>
+                  )}
                 </div>
               );
             })}
           </div>
         )}
+        <AddPriorityForm onAdded={loadDigestData} />
       </CardContent>
     </Card>
   );
