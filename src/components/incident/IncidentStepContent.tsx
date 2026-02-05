@@ -7,10 +7,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { 
   Phone, MapPin, User, Clock, Plus, X, 
-  CheckCircle2, ArrowRight, ArrowLeft, Shield, Camera
+  CheckCircle2, ArrowRight, ArrowLeft, Shield, Camera, FlaskConical
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { MUICategory } from "./IncidentCategorySelector";
+import { IncidentStepTTSGuide } from "./IncidentStepTTSGuide";
+import { useDemo } from "@/contexts/DemoContext";
 
 export interface IncidentData {
   category: string;
@@ -74,6 +76,7 @@ export function IncidentStepContent({
   ];
 
   const config = stepConfigs[step - 1];
+  const { isDemoMode } = useDemo();
 
   const ChecklistItem = ({ id, label }: { id: string; label: string }) => (
     <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50 hover:bg-muted transition-colors">
@@ -146,14 +149,25 @@ export function IncidentStepContent({
     >
       <Card>
         <CardHeader className="pb-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold flex-shrink-0">
               {step}
             </div>
-            <div>
-              <CardTitle className="text-lg">{config.title}</CardTitle>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <CardTitle className="text-base sm:text-lg">{config.title}</CardTitle>
+                  {isDemoMode && (
+                    <Badge variant="secondary" className="bg-emerald-500/20 text-emerald-700 text-xs gap-1 flex-shrink-0">
+                      <FlaskConical className="h-3 w-3" />
+                      <span className="hidden sm:inline">Demo</span>
+                    </Badge>
+                  )}
+                </div>
               <CardDescription>{config.description}</CardDescription>
             </div>
+          </div>
+            <IncidentStepTTSGuide step={step} />
           </div>
         </CardHeader>
         <CardContent className="space-y-4">

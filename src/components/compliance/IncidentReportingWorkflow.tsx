@@ -7,7 +7,8 @@ import { IncidentCategorySelector, MUI_CATEGORIES, MUICategory } from "@/compone
 import { IncidentStepper } from "@/components/incident/IncidentStepper";
 import { IncidentStepContent, IncidentData } from "@/components/incident/IncidentStepContent";
 import { IncidentReportActions, IncidentCompletionCard } from "@/components/incident/IncidentReportActions";
-import { IncidentDemoBanner } from "@/components/incident/IncidentDemoBanner";
+import { useDemo } from "@/contexts/DemoContext";
+import { DEMO_INCIDENTS } from "@/hooks/useIncidentDemoData";
 
 const WORKFLOW_STEPS = [
   { id: 1, title: "Ensure Safety First", shortTitle: "Safety" },
@@ -22,7 +23,7 @@ export function IncidentReportingWorkflow() {
   const [activeStep, setActiveStep] = useState(1);
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
-  const [isDemoMode, setIsDemoMode] = useState(false);
+  const { isDemoMode } = useDemo();
   const [incidentData, setIncidentData] = useState<IncidentData>({
     category: "",
     date: new Date().toISOString().split("T")[0],
@@ -38,6 +39,21 @@ export function IncidentReportingWorkflow() {
 
   // Load saved draft on mount
   useEffect(() => {
+    // Load demo data when demo mode is active
+    if (isDemoMode) {
+      const scenario = DEMO_INCIDENTS[0]; // Use first scenario by default
+      if (scenario) {
+        setIncidentData(scenario.data);
+        setSelectedCategory(scenario.category);
+        setCompletedSteps(scenario.completedSteps);
+        const firstIncomplete = [1, 2, 3, 4, 5, 6].find(s => !scenario.completedSteps.includes(s));
+        if (firstIncomplete) {
+          setActiveStep(firstIncomplete);
+        }
+        return;
+      }
+    }
+    
     const saved = localStorage.getItem("incident_draft");
     if (saved) {
       try {
@@ -56,14 +72,11 @@ export function IncidentReportingWorkflow() {
             setActiveStep(firstIncomplete);
           }
         }
-        if (data.isDemo) {
-          setIsDemoMode(true);
-        }
       } catch (e) {
         console.error("Failed to load draft:", e);
       }
     }
-  }, []);
+  }, [isDemoMode]);
 
   const selectedMUI = MUI_CATEGORIES.find(c => c.id === selectedCategory) || null;
   const progress = (completedSteps.length / WORKFLOW_STEPS.length) * 100;
@@ -119,7 +132,6 @@ export function IncidentReportingWorkflow() {
     setActiveStep(1);
     setCompletedSteps([]);
     setSelectedCategory("");
-    setIsDemoMode(false);
     setIncidentData({
       category: "",
       date: new Date().toISOString().split("T")[0],
@@ -133,16 +145,11 @@ export function IncidentReportingWorkflow() {
       staffInvolved: [""],
     });
     localStorage.removeItem("incident_draft");
-    localStorage.removeItem("incident_demo_mode");
-    localStorage.removeItem("incident_demo_active");
     toast.success("Started new report");
   };
 
   return (
     <div className="space-y-6">
-      {/* Demo Banner */}
-      <IncidentDemoBanner />
-
       {/* Progress Bar */}
       <Card id="timeline-indicator" className="transition-all duration-300">
         <CardContent className="py-4">
