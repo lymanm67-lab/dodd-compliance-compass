@@ -48,6 +48,7 @@ import {
   Target,
   Flame,
   Trash2,
+  Pencil,
   CalendarDays,
   Sparkles,
   ChevronDown,
@@ -94,12 +95,14 @@ export default function ComplianceCalendarPage() {
     urgentEvents,
     loading,
     createEvent,
+    updateEvent,
     deleteEvent,
     markComplete,
   } = useComplianceEvents();
   const { activeCommitments } = useIWillCommitments();
 
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [urgentExpanded, setUrgentExpanded] = useState(true);
   const [upcomingExpanded, setUpcomingExpanded] = useState(true);
   const [focusMode, setFocusMode] = useState(false);
@@ -169,13 +172,23 @@ export default function ComplianceCalendarPage() {
     if (!formData.title || !formData.event_date) return;
 
     setSaving(true);
-    await createEvent({
-      title: formData.title,
-      description: formData.description,
-      event_type: formData.event_type,
-      event_date: formData.event_date,
-      reminder_days: parseInt(formData.reminder_days),
-    });
+    if (editingEventId) {
+      await updateEvent(editingEventId, {
+        title: formData.title,
+        description: formData.description,
+        event_type: formData.event_type,
+        event_date: formData.event_date,
+        reminder_days: parseInt(formData.reminder_days),
+      });
+    } else {
+      await createEvent({
+        title: formData.title,
+        description: formData.description,
+        event_type: formData.event_type,
+        event_date: formData.event_date,
+        reminder_days: parseInt(formData.reminder_days),
+      });
+    }
     setFormData({
       title: "",
       description: "",
@@ -183,8 +196,21 @@ export default function ComplianceCalendarPage() {
       event_date: "",
       reminder_days: "7",
     });
+    setEditingEventId(null);
     setDialogOpen(false);
     setSaving(false);
+  };
+
+  const handleEdit = (event: any) => {
+    setEditingEventId(event.id);
+    setFormData({
+      title: event.title,
+      description: event.description || "",
+      event_type: event.event_type,
+      event_date: event.event_date,
+      reminder_days: String(event.reminder_days ?? 7),
+    });
+    setDialogOpen(true);
   };
 
   const getEventTypeInfo = (type: string) => {
@@ -272,18 +298,18 @@ export default function ComplianceCalendarPage() {
               onFocusModeChange={setFocusMode}
             />
             {isAuthenticated ? (
-              <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+              <Dialog open={dialogOpen} onOpenChange={(open) => { setDialogOpen(open); if (!open) setEditingEventId(null); }}>
                 <DialogTrigger asChild>
-                  <Button className="gap-2" data-demo="add-event">
+                  <Button className="gap-2" data-demo="add-event" onClick={() => { setEditingEventId(null); setFormData({ title: "", description: "", event_type: "deadline", event_date: "", reminder_days: "7" }); }}>
                     <Plus className="h-4 w-4" />
                     Add Event
                   </Button>
                 </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Add Compliance Event</DialogTitle>
+                <DialogTitle>{editingEventId ? "Edit Compliance Event" : "Add Compliance Event"}</DialogTitle>
                 <DialogDescription>
-                  Create a new deadline, review, or reminder.
+                  {editingEventId ? "Update the event details below." : "Create a new deadline, review, or reminder."}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4 py-4">
@@ -369,7 +395,7 @@ export default function ComplianceCalendarPage() {
                   onClick={handleSubmit}
                   disabled={!formData.title || !formData.event_date || saving}
                 >
-                  {saving ? "Adding..." : "Add Event"}
+                  {saving ? (editingEventId ? "Saving..." : "Adding...") : (editingEventId ? "Save Changes" : "Add Event")}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -578,6 +604,14 @@ export default function ComplianceCalendarPage() {
                             </Badge>
                             {!isIWill && isAuthenticated && (
                               <>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => handleEdit(event)}
+                                  className="text-muted-foreground hover:text-primary"
+                                >
+                                  <Pencil className="h-4 w-4" />
+                                </Button>
                                 <Button
                                   variant="ghost"
                                   size="icon"
