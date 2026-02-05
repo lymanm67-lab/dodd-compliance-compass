@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { SEOHead } from "@/components/SEOHead";
-import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -145,7 +144,7 @@ export default function ODJFSCompliancePage() {
   }).sort((a, b) => new Date(a.due_date).getTime() - new Date(b.due_date).getTime());
 
   return (
-    <AppLayout>
+    <>
       <SEOHead
         title="ODJFS Compliance Calendar | FocusOS"
         description="Track Ohio ODJFS, ODH, and ODM compliance deadlines, reporting requirements, and certifications"
@@ -526,6 +525,6 @@ export default function ODJFSCompliancePage() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }
