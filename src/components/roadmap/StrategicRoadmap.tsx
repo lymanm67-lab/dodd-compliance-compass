@@ -54,7 +54,7 @@ const roadmapItems: RoadmapItem[] = [
     id: "role-onboarding",
     rank: 1,
     title: "Role-Based Onboarding Wizard",
-    description: "Filter 90+ pages by provider type — surface only what matters to each user from day one",
+    description: "Filter by provider type — surface only what matters to each user from day one",
     status: "planned",
     progress: 15,
     impact: "Drives retention",
