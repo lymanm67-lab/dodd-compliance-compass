@@ -493,7 +493,7 @@ export default function SuccessionPlanningPage() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <TabsTrigger value="assessment" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
-                    <ClipboardCheck className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <ClipboardCheck className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
                     <span className="hidden sm:inline">Assessment</span>
                   </TabsTrigger>
                 </TooltipTrigger>
@@ -502,7 +502,7 @@ export default function SuccessionPlanningPage() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <TabsTrigger value="scenarios" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
-                    <GraduationCap className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <GraduationCap className="w-3 h-3 sm:w-4 sm:h-4 text-purple-500" />
                     <span className="hidden sm:inline">Scenarios</span>
                   </TabsTrigger>
                 </TooltipTrigger>
@@ -511,7 +511,7 @@ export default function SuccessionPlanningPage() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <TabsTrigger value="succession" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
-                    <UserCheck className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <UserCheck className="w-3 h-3 sm:w-4 sm:h-4 text-green-500" />
                     <span className="hidden sm:inline">Succession</span>
                   </TabsTrigger>
                 </TooltipTrigger>
@@ -520,7 +520,7 @@ export default function SuccessionPlanningPage() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <TabsTrigger value="selling" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
-                    <DollarSign className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <DollarSign className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-500" />
                     <span className="hidden sm:inline">Selling</span>
                   </TabsTrigger>
                 </TooltipTrigger>
@@ -529,7 +529,7 @@ export default function SuccessionPlanningPage() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <TabsTrigger value="closing" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
-                    <Building2 className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <Building2 className="w-3 h-3 sm:w-4 sm:h-4 text-orange-500" />
                     <span className="hidden sm:inline">Closing</span>
                   </TabsTrigger>
                 </TooltipTrigger>
@@ -538,7 +538,7 @@ export default function SuccessionPlanningPage() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <TabsTrigger value="forms" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[50px] gap-1">
-                    <FileText className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <FileText className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-500" />
                     <span className="hidden sm:inline">Forms</span>
                   </TabsTrigger>
                 </TooltipTrigger>
