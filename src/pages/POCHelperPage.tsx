@@ -47,11 +47,8 @@ import {
   CheckCircle2,
   Clock,
   Send,
-  FlaskConical,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Switch } from "@/components/ui/switch";
-import { toast as sonnerToast } from "sonner";
 import { format, parseISO } from "date-fns";
 
 interface POCTemplate {
@@ -131,16 +128,7 @@ export default function POCHelperPage() {
   const [showCreate, setShowCreate] = useState(false);
   const [editingPoc, setEditingPoc] = useState<POCTemplate | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
-  const { isDemoMode, enableDemoMode, disableDemoMode, demoData } = useDemo();
-
-  const handleDemoToggle = (enabled: boolean) => {
-    if (enabled) {
-      enableDemoMode();
-      sonnerToast.success("Demo mode activated with sample POC data");
-    } else {
-      disableDemoMode();
-    }
-  };
+  const { isDemoMode } = useDemo();
 
   // Use demo data when in demo mode
   const pocs = isDemoMode 
@@ -373,19 +361,6 @@ ${poc.verificationMethod}
                 Create and manage Plans of Correction
               </p>
             </div>
-            
-            {/* Demo Mode Toggle */}
-            {!isDemoMode && (
-              <div className="flex items-center gap-2 p-2 rounded-lg border bg-muted/30">
-                <FlaskConical className="h-4 w-4 text-muted-foreground" />
-                <span className="text-xs text-muted-foreground hidden sm:inline">Load Demo</span>
-                <Switch 
-                  checked={isDemoMode} 
-                  onCheckedChange={handleDemoToggle}
-                  className="data-[state=checked]:bg-emerald-500"
-                />
-              </div>
-            )}
           </div>
 
           {/* Generic Template for All Users */}
