@@ -65,7 +65,7 @@ export function DemoModeTooltip() {
           </div>
           
           <p className="text-xs text-muted-foreground italic">
-            Toggle demo mode off in the header to see your real data.
+            Toggle demo mode off in the menu to see your real data.
           </p>
         </div>
       </HoverCardContent>

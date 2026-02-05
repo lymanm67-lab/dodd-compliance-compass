@@ -247,7 +247,7 @@ export default function MCOCredentialingPage() {
             <span>
               <span className="font-medium text-foreground">Tip:</span> Click the flask icon 
               <FlaskConical className="h-3.5 w-3.5 inline mx-1 text-amber-500" /> 
-              in the header to activate Demo Mode and explore sample data with audio narration.
+              in the menu to activate Demo Mode and explore sample data with audio narration.
             </span>
           </div>
         )}

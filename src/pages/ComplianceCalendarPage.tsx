@@ -228,7 +228,7 @@ export default function ComplianceCalendarPage() {
                 <div>
                   <p className="font-medium text-foreground text-sm">Try Demo Mode</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Click the <FlaskConical className="h-3 w-3 inline mx-0.5" /> flask icon in the header to activate Demo Mode. 
+                    Click the <FlaskConical className="h-3 w-3 inline mx-0.5" /> flask icon in the menu to activate Demo Mode. 
                     You'll see sample compliance events, deadlines, and I WILL targets with audio narration to help you explore calendar features.
                   </p>
                 </div>
