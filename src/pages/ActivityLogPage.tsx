@@ -124,7 +124,7 @@ export default function ActivityLogPage() {
 
         {/* Demo Mode Activation Tip */}
         <DemoModeActivationTip 
-          description="sample compliance logs and decisions"
+          description="sample monitoring activities, compliance logs, and decision evaluations"
           className="mb-6"
         />
 
