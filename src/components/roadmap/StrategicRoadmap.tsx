@@ -9,11 +9,23 @@ import {
   Rocket, 
   CheckCircle2,
   Clock,
-  Zap
+  Zap,
+  LayoutDashboard,
+  CalendarCheck,
+  MapPin,
+  Upload,
+  Bell,
+  MessageSquare,
+  FileText,
+  Gift
 } from "lucide-react";
+
+type Priority = "critical" | "high" | "medium";
+type Effort = "low" | "medium" | "high";
 
 interface RoadmapItem {
   id: string;
+  rank: number;
   title: string;
   description: string;
   status: "completed" | "in-progress" | "planned";
@@ -21,40 +33,167 @@ interface RoadmapItem {
   impact: string;
   icon: React.ReactNode;
   eta?: string;
+  priority?: Priority;
+  effort?: Effort;
 }
+
+const priorityColors: Record<Priority, string> = {
+  critical: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400",
+  high: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400",
+  medium: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400",
+};
+
+const effortLabels: Record<Effort, string> = {
+  low: "Low Effort",
+  medium: "Medium Effort",
+  high: "High Effort",
+};
 
 const roadmapItems: RoadmapItem[] = [
   {
+    id: "role-onboarding",
+    rank: 1,
+    title: "Role-Based Onboarding Wizard",
+    description: "Filter 90+ pages by provider type — surface only what matters to each user from day one",
+    status: "planned",
+    progress: 15,
+    impact: "Drives retention",
+    icon: <LayoutDashboard className="h-5 w-5" />,
+    eta: "Q1 2026",
+    priority: "critical",
+    effort: "medium",
+  },
+  {
+    id: "daily-digest",
+    rank: 2,
+    title: '"Today" Daily Digest Widget',
+    description: "Tasks due, expiring certs, pending clock-ins, and compliance alerts on the Command Center",
+    status: "planned",
+    progress: 10,
+    impact: "Drives daily use",
+    icon: <CalendarCheck className="h-5 w-5" />,
+    eta: "Q1 2026",
+    priority: "critical",
+    effort: "medium",
+  },
+  {
     id: "native-mobile",
+    rank: 3,
     title: "Native Mobile App (iOS & Android)",
     description: "Full native app with offline sync, push notifications, and biometric login",
     status: "in-progress",
     progress: 85,
     impact: "+3 competitive points",
     icon: <Smartphone className="h-5 w-5" />,
-    eta: "Q1 2026"
+    eta: "Q1 2026",
+    priority: "critical",
+    effort: "medium",
   },
   {
-    id: "odjfs-integration",
-    title: "ODJFS/ODH Home Health Integration",
-    description: "ODH licensure tracking, MCO credentialing, and ODJFS compliance calendar",
-    status: "completed",
-    progress: 100,
-    impact: "+2 competitive points",
-    icon: <Building2 className="h-5 w-5" />
+    id: "indiana-module",
+    rank: 4,
+    title: "Indiana Regulatory Module (FSSA/BDDS)",
+    description: "FSSA/BDDS rules, CIH/FSW/A&D waiver types, and IAC code mappings for Phase 1 expansion",
+    status: "planned",
+    progress: 20,
+    impact: "Phase 1 expansion",
+    icon: <MapPin className="h-5 w-5" />,
+    eta: "Q3 2026",
+    priority: "high",
+    effort: "high",
+  },
+  {
+    id: "csv-import",
+    rank: 5,
+    title: "CSV/Excel Bulk Import",
+    description: "Import client rosters, staff records, and certification data in bulk from spreadsheets",
+    status: "planned",
+    progress: 0,
+    impact: "Reduces onboarding friction",
+    icon: <Upload className="h-5 w-5" />,
+    eta: "Q2 2026",
+    priority: "high",
+    effort: "medium",
+  },
+  {
+    id: "push-notifications",
+    rank: 6,
+    title: "Push Notifications",
+    description: "Real-time alerts for compliance deadlines, certification expirations, and MUI follow-ups",
+    status: "planned",
+    progress: 5,
+    impact: "Prevents missed deadlines",
+    icon: <Bell className="h-5 w-5" />,
+    eta: "Q2 2026",
+    priority: "high",
+    effort: "medium",
   },
   {
     id: "payroll-integration",
-    title: "Payroll System Integrations",
-    description: "Direct sync with ADP, Gusto, Paychex, and QuickBooks Payroll",
+    rank: 7,
+    title: "Activate Payroll API (QuickBooks/Gusto)",
+    description: "Live OAuth-based data sync with QuickBooks and Gusto for real payroll integration",
     status: "in-progress",
     progress: 75,
     impact: "+2 competitive points",
     icon: <CreditCard className="h-5 w-5" />,
-    eta: "Q1 2026"
+    eta: "Q1 2026",
+    priority: "high",
+    effort: "high",
+  },
+  {
+    id: "community-forum",
+    rank: 8,
+    title: "Provider Community Forum",
+    description: "Peer-to-peer Q&A, resource sharing, and best-practice discussions for Ohio providers",
+    status: "planned",
+    progress: 0,
+    impact: "Network effect & retention",
+    icon: <MessageSquare className="h-5 w-5" />,
+    eta: "Q3 2026",
+    priority: "medium",
+    effort: "medium",
+  },
+  {
+    id: "weekly-report",
+    rank: 9,
+    title: "Scheduled Compliance Report PDF",
+    description: "Automated weekly compliance summary emailed to the agency owner every Monday",
+    status: "planned",
+    progress: 0,
+    impact: "Executive visibility",
+    icon: <FileText className="h-5 w-5" />,
+    eta: "Q2 2026",
+    priority: "medium",
+    effort: "low",
+  },
+  {
+    id: "referral-program",
+    rank: 10,
+    title: "Referral Program",
+    description: "Provider-to-provider incentivized referrals with tracking and reward tiers",
+    status: "planned",
+    progress: 0,
+    impact: "Organic growth engine",
+    icon: <Gift className="h-5 w-5" />,
+    eta: "Q3 2026",
+    priority: "medium",
+    effort: "low",
+  },
+  // Completed milestones
+  {
+    id: "odjfs-integration",
+    rank: 99,
+    title: "ODJFS/ODH Home Health Integration",
+    description: "ODH licensure tracking, MCO credentialing, and ODJFS compliance calendar",
+    status: "completed",
+    progress: 100,
+    impact: "Deployed",
+    icon: <Building2 className="h-5 w-5" />
   },
   {
     id: "county-board-b2b",
+    rank: 99,
     title: "County Board Partnership Portal",
     description: "B2B2C channel with county board dashboards and provider directories",
     status: "in-progress",
@@ -65,6 +204,7 @@ const roadmapItems: RoadmapItem[] = [
   },
   {
     id: "ai-compliance-agent",
+    rank: 99,
     title: "AI Compliance Agent",
     description: "Autonomous compliance monitoring with proactive alerts and auto-remediation suggestions",
     status: "completed",
@@ -74,6 +214,7 @@ const roadmapItems: RoadmapItem[] = [
   },
   {
     id: "dsp-data-moat",
+    rank: 99,
     title: "DSP Compensation Benchmarks",
     description: "Proprietary wage and benefit data across all Ohio regions",
     status: "completed",
@@ -152,9 +293,24 @@ export default function StrategicRoadmap() {
                   <div className="mb-1">
                     <h4 className="font-medium text-sm sm:text-base mb-1.5">{item.title}</h4>
                     <div className="flex items-center gap-1.5 flex-wrap">
+                      {item.rank <= 10 && (
+                        <Badge variant="outline" className="text-[10px] font-bold">
+                          #{item.rank}
+                        </Badge>
+                      )}
                       <Badge className={`${statusColors[item.status]} text-[10px]`}>
                         {statusLabels[item.status]}
                       </Badge>
+                      {item.priority && (
+                        <Badge className={`${priorityColors[item.priority]} text-[10px]`}>
+                          {item.priority === "critical" ? "🔴 Critical" : item.priority === "high" ? "🟡 High" : "🟢 Medium"}
+                        </Badge>
+                      )}
+                      {item.effort && (
+                        <Badge variant="outline" className="text-[10px]">
+                          {effortLabels[item.effort]}
+                        </Badge>
+                      )}
                       <Badge variant="outline" className="text-[10px]">
                         {item.impact}
                       </Badge>
