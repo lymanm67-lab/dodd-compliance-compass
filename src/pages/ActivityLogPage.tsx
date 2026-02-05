@@ -17,8 +17,7 @@ import {
   ClipboardList,
   CheckCircle2,
   AlertTriangle,
-  XCircle,
-  FlaskConical
+  XCircle
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -29,6 +28,7 @@ import { demoComplianceLogs } from "@/lib/demoDataSeeder";
 import { demoDecisionEvaluations } from "@/contexts/DemoContext";
 import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 
 const logTypeIcons: Record<LogType, React.ElementType> = {
   "Home visit": Home,
@@ -123,20 +123,10 @@ export default function ActivityLogPage() {
         </motion.div>
 
         {/* Demo Mode Activation Tip */}
-        {!isDemoMode && (
-          <Card className="mb-6 bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800">
-            <CardContent className="py-4">
-              <div className="flex items-center gap-3">
-                <FlaskConical className="h-5 w-5 text-amber-600 flex-shrink-0" />
-                <p className="text-sm text-muted-foreground">
-                  <strong className="text-foreground">Tip:</strong> Click the{" "}
-                  <FlaskConical className="inline h-4 w-4 text-amber-600" /> flask icon in the header to activate{" "}
-                  <strong className="text-foreground">Demo Mode</strong> and explore sample compliance logs and decisions.
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-        )}
+        <DemoModeActivationTip 
+          description="sample compliance logs and decisions"
+          className="mb-6"
+        />
 
         {/* Stats Row */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
