@@ -520,14 +520,18 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
                       </p>
                     )}
                   </div>
-                  <div className="flex gap-1 min-w-0 overflow-hidden">
+                  <div className="flex items-center justify-center gap-1.5">
                     <SnapshotPDFExport results={snapshotResults} snapshotDate={snapshotDate} />
-                    <Button variant="outline" size="sm" className="h-8 px-2 gap-1 text-xs whitespace-nowrap" asChild>
-                      <Link to="/snapshot">
-                        <RotateCcw className="h-3 w-3 flex-shrink-0" />
-                        Retake
-                      </Link>
-                    </Button>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button variant="outline" size="icon" className="h-8 w-8" asChild>
+                          <Link to="/snapshot">
+                            <RotateCcw className="h-4 w-4" />
+                          </Link>
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>Retake</TooltipContent>
+                    </Tooltip>
                   </div>
                 </div>
               </CardHeader>
