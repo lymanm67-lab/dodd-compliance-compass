@@ -75,39 +75,37 @@ export function HowItWorksTTSBanner() {
         <X className="h-3.5 w-3.5" />
       </button>
 
-      <div className="flex items-start gap-3">
-        <div className="p-2 rounded-lg bg-primary/10 flex-shrink-0 mt-0.5">
-          <Sparkles className="h-4 w-4 text-primary" />
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <div className="p-2 rounded-lg bg-primary/10 flex-shrink-0">
+              <Sparkles className="h-4 w-4 text-primary" />
+            </div>
+            <h4 className="text-sm font-semibold text-foreground">How It Works</h4>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handlePlay}
+            className={cn(
+              "gap-1.5 flex-shrink-0 text-xs",
+              speaking && "border-primary text-primary"
+            )}
+          >
+            {speaking ? (
+              <>
+                <VolumeX className="h-3.5 w-3.5" /> Stop
+              </>
+            ) : (
+              <>
+                <Volume2 className="h-3.5 w-3.5" /> Listen
+              </>
+            )}
+          </Button>
         </div>
-        <div className="flex-1 min-w-0">
-          <h4 className="text-sm font-semibold text-foreground mb-1 flex items-center gap-1.5">
-            How It Works
-          </h4>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            FocusOS lets you filter the app to show only what's relevant to your provider type.
-            Multi-provider? Create separate agency profiles and switch between them.
-            A <Filter className="h-3 w-3 inline mx-0.5" /> filter badge in the sidebar footer toggles between filtered and full views.
-          </p>
-        </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={handlePlay}
-          className={cn(
-            "gap-1.5 flex-shrink-0 text-xs",
-            speaking && "border-primary text-primary"
-          )}
-        >
-          {speaking ? (
-            <>
-              <VolumeX className="h-3.5 w-3.5" /> Stop
-            </>
-          ) : (
-            <>
-              <Volume2 className="h-3.5 w-3.5" /> Listen
-            </>
-          )}
-        </Button>
+        <p className="text-xs text-muted-foreground leading-relaxed">
+          FocusOS filters the app to show only what's relevant to your provider type. Multi-provider? Create separate agency profiles and switch between them. A <Filter className="h-3 w-3 inline mx-0.5" /> filter badge in the sidebar footer toggles between filtered and full views.
+        </p>
       </div>
 
       <div className="flex items-center justify-end mt-2">
