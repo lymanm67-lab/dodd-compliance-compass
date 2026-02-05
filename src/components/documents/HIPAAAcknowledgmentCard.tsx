@@ -1,56 +1,67 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Shield, CheckCircle2, Calendar, User } from "lucide-react";
+import { Shield, CheckCircle2 } from "lucide-react";
 import { useHIPAAAcknowledgment } from "@/hooks/useHIPAAAcknowledgment";
 import { useAuth } from "@/hooks/useAuth";
+import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export function HIPAAAcknowledgmentCard() {
   const { user } = useAuth();
   const { hasAcknowledged, acknowledgmentData, isLoading } = useHIPAAAcknowledgment();
 
-  if (!user || isLoading || !hasAcknowledged) return null;
+  if (!user || isLoading) return null;
 
-  const data = acknowledgmentData;
+  const signed = hasAcknowledged && acknowledgmentData;
 
   return (
-    <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-traffic-green/5">
-      <CardContent className="p-4">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-traffic-green/10 flex items-center justify-center flex-shrink-0">
-            <Shield className="h-5 w-5 text-traffic-green" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap mb-1">
-              <p className="font-medium text-foreground">Security & HIPAA Compliance Acknowledgment</p>
-              <Badge variant="outline" className="text-traffic-green border-traffic-green/50 gap-1">
-                <CheckCircle2 className="h-3 w-3" />
-                Signed
-              </Badge>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Card
+            className={cn(
+              "transition-all hover:shadow-md",
+              signed ? "border-traffic-green/30 bg-traffic-green/5" : "border-destructive/30 bg-destructive/5"
+            )}
+          >
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className={cn(
+                "w-10 h-10 rounded-full flex items-center justify-center",
+                signed ? "bg-traffic-green" : "bg-destructive"
+              )}>
+                {signed ? (
+                  <CheckCircle2 className="h-5 w-5 text-white" />
+                ) : (
+                  <Shield className="h-5 w-5 text-white" />
+                )}
+              </div>
+              <div>
+                <p className="text-sm font-bold text-foreground leading-tight">
+                  {signed ? "Signed" : "Pending"}
+                </p>
+                <p className="text-xs text-muted-foreground">HIPAA Agreement</p>
+              </div>
+            </CardContent>
+          </Card>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" className="max-w-xs">
+          {signed ? (
+            <div className="text-xs space-y-1">
+              <p className="font-medium">Security & HIPAA Compliance Acknowledgment</p>
+              <p>Signed by: {acknowledgmentData.full_name}</p>
+              <p>Date: {format(new Date(acknowledgmentData.acknowledged_at), "MMM d, yyyy 'at' h:mm a")}</p>
+              <p>Version: {acknowledgmentData.version}</p>
             </div>
-            <p className="text-sm text-muted-foreground mb-2">
-              Data Protection & HIPAA Compliance Agreement — digitally signed and recorded.
-            </p>
-            <div className="flex items-center gap-4 text-xs text-muted-foreground flex-wrap">
-              {data?.full_name && (
-                <span className="flex items-center gap-1">
-                  <User className="h-3 w-3" />
-                  {data.full_name}
-                </span>
-              )}
-              {data?.acknowledged_at && (
-                <span className="flex items-center gap-1">
-                  <Calendar className="h-3 w-3" />
-                  Signed {format(new Date(data.acknowledged_at), "MMM d, yyyy 'at' h:mm a")}
-                </span>
-              )}
-              {data?.version && (
-                <span>Version {data.version}</span>
-              )}
-            </div>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+          ) : (
+            <p className="text-xs">HIPAA acknowledgment not yet signed</p>
+          )}
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 }
