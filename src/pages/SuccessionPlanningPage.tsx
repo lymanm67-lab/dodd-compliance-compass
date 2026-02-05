@@ -48,6 +48,7 @@ import { ValuationFactorsDropdown } from "@/components/succession/ValuationFacto
 import { ExitModelsSection } from "@/components/succession/ExitModelsSection";
 import { BuyerMarketplace } from "@/components/succession/BuyerMarketplace";
 import { LegalDocumentTemplates } from "@/components/succession/LegalDocumentTemplates";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { CheckCircle, XCircle } from "lucide-react";
 
 // Section-level TTS audio scripts
@@ -488,6 +489,10 @@ export default function SuccessionPlanningPage() {
 
         {/* Main Content */}
         <div className="container max-w-6xl mx-auto px-4 py-8">
+          <DemoModeActivationTip 
+            description="sample succession assessments, practice scenarios, and transition planning tools"
+            className="mb-6"
+          />
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <TabsList className="flex flex-wrap h-auto gap-1 w-full max-w-3xl sm:grid sm:grid-cols-6">
               <Tooltip>
