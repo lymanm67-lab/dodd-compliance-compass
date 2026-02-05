@@ -186,9 +186,8 @@ export function RoleBasedOnboardingWizard({
                 Let's Personalize Your Experience
               </h3>
               <p className="text-muted-foreground max-w-md mx-auto">
-                FocusOS has <strong>90+ pages</strong> of compliance tools, checklists, and guidance. 
-                This wizard filters the app to show only what's relevant to 
-                <strong> your provider type</strong>.
+                FocusOS lets you filter the app to show only the compliance tools, checklists, and guidance relevant to 
+                <strong>your provider type</strong>. Multi-provider? Create separate profiles for each.
               </p>
               <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
                 <CheckCircle2 className="h-4 w-4 text-primary" />
