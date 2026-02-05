@@ -120,7 +120,7 @@ export function GenericPOCTemplate() {
                     <Wrench className="h-5 w-5 text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">I - IMPLEMENT</h3>
+                    <h3 className="font-bold text-lg whitespace-nowrap">I - IMPLEMENT</h3>
                     <p className="text-xs text-muted-foreground">Take Corrective Action</p>
                   </div>
                 </div>
