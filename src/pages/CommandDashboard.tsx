@@ -520,7 +520,7 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
                       </p>
                     )}
                   </div>
-                  <div className="flex gap-1.5 shrink-0 max-w-full">
+                  <div className="flex gap-1 min-w-0 overflow-hidden">
                     <SnapshotPDFExport results={snapshotResults} snapshotDate={snapshotDate} />
                     <Button variant="outline" size="sm" className="h-8 px-2 gap-1 text-xs whitespace-nowrap" asChild>
                       <Link to="/snapshot">
