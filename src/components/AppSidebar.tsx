@@ -2,6 +2,9 @@ import { Link, useLocation } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { navCategories, getTierBadgeColor, getTierLabel, type FeatureTier, type NavCategory } from "@/config/navigation";
+import { isRouteVisibleForProvider } from "@/config/providerNavMapping";
+import { useProviderType } from "@/hooks/useProviderType";
+import { PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
 import { 
   ChevronDown,
   CheckCircle2,
@@ -12,6 +15,8 @@ import {
   LogOut,
   FlaskConical,
   Eye,
+  EyeOff,
+  Filter,
   Calendar,
   ExternalLink,
   Plus
@@ -73,20 +78,25 @@ export function AppSidebar() {
   const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
   const { isCompleted: isAgencySetupCompleted } = useAgencySetupCompletion();
   const { profiles, hasMultipleProfiles } = useAgencyProfiles();
+  const { effectiveProviderType, providerType, showAllPages, setShowAllPages } = useProviderType();
   const { state } = useSidebar();
   const isCollapsed = state === "collapsed";
+  const providerConfig = providerType ? PROVIDER_TYPE_CONFIG[providerType] : null;
 
-  // Filter navigation categories based on presentation mode
+  // Filter navigation categories based on presentation mode AND provider type
   const filteredCategories = navCategories.map(category => {
     // For direct link categories
     if (category.href) {
-      return isPageVisibleInPresentation(category.href) ? category : null;
+      if (!isPageVisibleInPresentation(category.href)) return null;
+      if (!isRouteVisibleForProvider(category.href, effectiveProviderType)) return null;
+      return category;
     }
     
     // For categories with items, filter the items
     if (category.items) {
       const filteredItems = category.items.filter(item => 
-        isPageVisibleInPresentation(item.href)
+        isPageVisibleInPresentation(item.href) &&
+        isRouteVisibleForProvider(item.href, effectiveProviderType)
       );
       
       // Only include category if it has visible items
@@ -260,30 +270,70 @@ export function AppSidebar() {
       {/* Footer with user actions */}
       <SidebarFooter className="border-t border-sidebar-border">
         <SidebarMenu>
-          {/* Demo Mode Toggle */}
+        {/* Provider Type Filter Toggle */}
+        {providerConfig && (
           <SidebarMenuItem>
             <Tooltip>
               <TooltipTrigger asChild>
                 <SidebarMenuButton
-                  onClick={toggleDemoMode}
+                  onClick={() => setShowAllPages(!showAllPages)}
                   className={cn(
-                    isDemoMode && "bg-orange-600/20 text-orange-400"
+                    !showAllPages && "bg-primary/10 text-primary"
                   )}
-                  tooltip={isDemoMode ? "Demo Mode Active" : "Enable Demo Mode"}
+                  tooltip={showAllPages ? "Showing all pages" : `Filtered for ${providerConfig.shortLabel}`}
                 >
-                  <FlaskConical className="text-orange-400" />
-                  <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
+                  {showAllPages ? (
+                    <EyeOff className="text-muted-foreground" />
+                  ) : (
+                    <Filter className="text-primary" />
+                  )}
+                  {!isCollapsed && (
+                    <span className="text-xs truncate">
+                      {showAllPages ? "Show My Pages" : providerConfig.shortLabel}
+                    </span>
+                  )}
+                  {!isCollapsed && !showAllPages && (
+                    <Badge variant="outline" className="ml-auto text-[10px] px-1.5 py-0 h-4 text-primary border-primary/30">
+                      Filtered
+                    </Badge>
+                  )}
                 </SidebarMenuButton>
               </TooltipTrigger>
-              <TooltipContent side="right" className="max-w-[200px]">
+              <TooltipContent side="right" className="max-w-[220px]">
                 <p className="text-xs">
-                  {isDemoMode 
-                    ? "Sample data loaded. Click to disable." 
-                    : "Load sample data to explore features."}
+                  {showAllPages 
+                    ? `Click to filter navigation for ${providerConfig.shortLabel} providers only.`
+                    : "Click to show all pages regardless of provider type."}
                 </p>
               </TooltipContent>
             </Tooltip>
           </SidebarMenuItem>
+        )}
+
+        {/* Demo Mode Toggle */}
+        <SidebarMenuItem>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <SidebarMenuButton
+                onClick={toggleDemoMode}
+                className={cn(
+                  isDemoMode && "bg-orange-600/20 text-orange-400"
+                )}
+                tooltip={isDemoMode ? "Demo Mode Active" : "Enable Demo Mode"}
+              >
+                <FlaskConical className="text-orange-400" />
+                <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
+              </SidebarMenuButton>
+            </TooltipTrigger>
+            <TooltipContent side="right" className="max-w-[200px]">
+              <p className="text-xs">
+                {isDemoMode 
+                  ? "Sample data loaded. Click to disable." 
+                  : "Load sample data to explore features."}
+              </p>
+            </TooltipContent>
+          </Tooltip>
+        </SidebarMenuItem>
 
           <SidebarSeparator />
 
