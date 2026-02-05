@@ -255,7 +255,7 @@ function AnimatedRoutes() {
             <Route path="/leader-clarity" element={<LeaderClarityPage />} />
             <Route path="/report" element={<ComplianceReportPage />} />
             <Route path="/analytics" element={<ProgressAnalyticsPage />} />
-            <Route path="/industry-analytics" element={<AnalyticsDashboard />} />
+            <Route path="/dsp-analytics" element={<AnalyticsDashboard />} />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/teams" element={<TeamsPage />} />
             <Route path="/calendar" element={<ComplianceCalendarPage />} />
