@@ -58,6 +58,7 @@ import { PageTourHeader } from "@/components/PageTourHeader";
 import { cn } from "@/lib/utils";
 import { MessageSquare, Zap } from "lucide-react";
 import { AIAssistant } from "@/components/AIAssistant";
+import { HIPAAAcknowledgmentCard } from "@/components/documents/HIPAAAcknowledgmentCard";
 import { format, parseISO, isPast, differenceInDays } from "date-fns";
 
 interface Document {
@@ -273,6 +274,11 @@ const getExpirationStatus = (date?: string) => {
               </p>
             </CardContent>
           </Card>
+
+          {/* Signed HIPAA Acknowledgment */}
+          <div className="mb-6">
+            <HIPAAAcknowledgmentCard />
+          </div>
 
           {/* FLO AI Prompts Section */}
           <Card className="mb-6 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
