@@ -33,13 +33,15 @@ export function DemoModeActivationTip({
   return (
     <Card className={`bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 ${className}`}>
       <CardContent className="py-4">
-        <div className="flex items-center gap-3">
-          <FlaskConical className="h-5 w-5 text-amber-600 flex-shrink-0" />
-          <p className="text-sm text-muted-foreground flex-1">
-            <strong className="text-foreground">Tip:</strong> Click the{" "}
-            <FlaskConical className="inline h-4 w-4 text-amber-600" /> flask icon in the header to activate{" "}
-            <strong className="text-foreground">Demo Mode</strong> and explore {description}.
-          </p>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <FlaskConical className="h-5 w-5 text-amber-600 flex-shrink-0" />
+            <p className="text-sm text-muted-foreground">
+              <strong className="text-foreground">Tip:</strong> Click the{" "}
+              <FlaskConical className="inline h-4 w-4 text-amber-600" /> flask icon in the header to activate{" "}
+              <strong className="text-foreground">Demo Mode</strong> and explore {description}.
+            </p>
+          </div>
           {onTTSClick && (
             <Button
               variant="ghost"
