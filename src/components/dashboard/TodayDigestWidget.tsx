@@ -199,7 +199,7 @@ export function TodayDigestWidget() {
           </div>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-8">
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -213,8 +213,8 @@ export function TodayDigestWidget() {
             </p>
           </div>
         ) : (
-          <ScrollArea className="max-h-[320px]">
-            <div className="space-y-2">
+          <ScrollArea className="max-h-[320px] w-full">
+            <div className="space-y-2 pr-2">
               {items.map((item) => {
                 const config = urgencyConfig[item.urgency];
                 const Icon = config.icon;
