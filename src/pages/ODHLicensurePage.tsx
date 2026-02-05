@@ -22,9 +22,9 @@ import {
 } from "lucide-react";
 import { useODHLicenses, ODHLicense } from "@/hooks/useODHLicenses";
 import { format, differenceInDays } from "date-fns";
-import { ODHODJFSDemoBanner } from "@/components/compliance/ODHODJFSDemoBanner";
 import { ODHODJFSEducation } from "@/components/compliance/ODHODJFSEducation";
 import { DEMO_ODH_LICENSES } from "@/data/odhOdjfsDemoData";
+import { useDemo } from "@/contexts/DemoContext";
 
 const LICENSE_STATUSES = [
   { id: 'pending', label: 'Pending', color: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' },
@@ -36,7 +36,7 @@ const LICENSE_STATUSES = [
 
 export default function ODHLicensurePage() {
   const { licenses, isLoading, stats, addLicense, updateLicense, licenseTypes } = useODHLicenses();
-  const [isDemoMode, setIsDemoMode] = useState(false);
+  const { isDemoMode } = useDemo();
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [formData, setFormData] = useState({
     license_type: '',
@@ -99,15 +99,6 @@ export default function ODHLicensurePage() {
       />
       
       <div className="container max-w-6xl py-6 space-y-6">
-        {/* Demo Mode Banner */}
-        <ODHODJFSDemoBanner
-          module="odh"
-          isDemoActive={isDemoMode}
-          onLoadDemo={() => setIsDemoMode(true)}
-          onClearDemo={() => setIsDemoMode(false)}
-          stats={isDemoMode ? { licenses: DEMO_ODH_LICENSES.length } : undefined}
-        />
-
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
