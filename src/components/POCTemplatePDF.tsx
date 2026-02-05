@@ -546,9 +546,10 @@ export function POCTemplatePDF({ onClose }: POCTemplatePDFProps) {
 
   return (
     <div className="space-y-4">
-      <Button onClick={handlePrint} className="gap-2">
+      <Button onClick={handlePrint} className="gap-2 w-full sm:w-auto">
         <Download className="h-4 w-4" />
-        Download Professional PDF Template
+        <span className="hidden sm:inline">Download Professional PDF Template</span>
+        <span className="sm:hidden">Download PDF</span>
       </Button>
     </div>
   );
