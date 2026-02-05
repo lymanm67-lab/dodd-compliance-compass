@@ -58,6 +58,10 @@ import {
   NotificationsStep,
   GoalsStep,
 } from "@/components/onboarding/steps/ProviderSpecificSteps";
+import {
+  PracticeInfoStep,
+  ConsultingFocusStep,
+} from "@/components/onboarding/steps/ConsultantSteps";
 
 interface OnboardingWizardProps {
   onComplete: () => void;
@@ -95,6 +99,9 @@ const STEP_COMPONENTS: Record<string, React.FC<any>> = {
   compliance_calendar: ComplianceCalendarStep,
   notifications: NotificationsStep,
   goals: GoalsStep,
+  // Consultant-specific
+  practice_info: PracticeInfoStep,
+  consulting_focus: ConsultingFocusStep,
 };
 
 export function OnboardingWizard({ onComplete, isRetake = false, editingProfileId = null }: OnboardingWizardProps) {
