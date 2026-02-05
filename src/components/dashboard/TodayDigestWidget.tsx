@@ -253,7 +253,7 @@ export function TodayDigestWidget() {
                   </Link>
                   <button
                     onClick={() => dismissItem(item.id)}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-muted flex-shrink-0"
+                    className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-muted flex-shrink-0"
                     aria-label="Dismiss notification"
                   >
                     <X className="h-3 w-3 text-muted-foreground" />
