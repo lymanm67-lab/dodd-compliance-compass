@@ -4,6 +4,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { toast } from "sonner";
 import { Bell, ShieldCheck, Clock, FileText, Users, CheckCircle2 } from "lucide-react";
 
@@ -46,9 +47,14 @@ export function PushNotificationPrefs() {
             </div>
             <span className="truncate">Push Notifications</span>
           </CardTitle>
-          <Button variant="outline" size="sm" onClick={requestPermission} className="text-xs gap-1 flex-shrink-0">
-            <Bell className="h-3 w-3" /> <span className="hidden sm:inline">Enable</span>
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="outline" size="sm" onClick={requestPermission} className="text-xs gap-1 flex-shrink-0">
+                <Bell className="h-3 w-3" /> <span className="hidden sm:inline">Enable</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Enable push notifications</TooltipContent>
+          </Tooltip>
         </div>
       </CardHeader>
       <CardContent className="space-y-2">
