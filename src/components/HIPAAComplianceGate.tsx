@@ -92,6 +92,7 @@ function HIPAAAcknowledgmentPage({ onSubmit, isSubmitting }: AcknowledgmentPageP
                   <li>Only access PHI that is necessary for your job function (Minimum Necessary Standard)</li>
                   <li>Never download, screenshot, or share PHI through unsecured channels (text, personal email, social media)</li>
                   <li>Ensure any devices used to access this platform are secured with passwords/biometrics</li>
+                  <li><strong>Use a VPN</strong> when accessing PHI over public or open Wi-Fi networks (airports, hotels, restaurants, coffee shops, etc.) to prevent data interception</li>
                   <li>Verify recipient identity before sharing any individual information</li>
                 </ul>
               </Section>
