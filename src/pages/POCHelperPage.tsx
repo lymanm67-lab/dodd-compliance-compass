@@ -423,12 +423,12 @@ ${poc.verificationMethod}
               {pocs.map(poc => (
                 <Card key={poc.id}>
                   <CardContent className="p-4">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <AlertCircle className="h-5 w-5 text-orange-500" />
-                          <h3 className="font-semibold">{poc.title}</h3>
-                          <Badge className={statusConfig[poc.status].color}>
+                    <div className="flex items-start justify-between gap-2 sm:gap-4">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2">
+                          <AlertCircle className="h-4 w-4 sm:h-5 sm:w-5 text-orange-500 flex-shrink-0" />
+                          <h3 className="font-semibold text-sm sm:text-base truncate max-w-[200px] sm:max-w-none">{poc.title}</h3>
+                          <Badge className={cn(statusConfig[poc.status].color, "text-xs whitespace-nowrap flex-shrink-0")}>
                             {statusConfig[poc.status].label}
                           </Badge>
                         </div>
@@ -437,17 +437,17 @@ ${poc.verificationMethod}
                         </p>
                         <p className="text-sm line-clamp-2">{poc.citationDescription}</p>
                       </div>
-                      <div className="flex gap-1">
-                        <Button variant="ghost" size="icon" onClick={() => exportPOC(poc)}>
+                      <div className="flex gap-0.5 sm:gap-1 flex-shrink-0">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9" onClick={() => exportPOC(poc)}>
                           <Download className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" onClick={() => handleEdit(poc)}>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9" onClick={() => handleEdit(poc)}>
                           <Edit className="h-4 w-4" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="text-destructive hover:text-destructive"
+                          className="h-8 w-8 sm:h-9 sm:w-9 text-destructive hover:text-destructive"
                           onClick={() => handleDelete(poc.id)}
                         >
                           <Trash2 className="h-4 w-4" />

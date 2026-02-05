@@ -233,8 +233,8 @@ export function GenericPOCTemplate() {
       {/* Download Template */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <ClipboardList className="h-5 w-5 text-primary" />
+          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <ClipboardList className="h-5 w-5 text-primary flex-shrink-0" />
             Download DRIVEN POC Template
           </CardTitle>
           <CardDescription>
@@ -257,21 +257,23 @@ export function GenericPOCTemplate() {
       {/* 5S Organization & Audit Binder Setup */}
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="flex items-center gap-2">
-                <FolderOpen className="h-5 w-5 text-primary" />
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex-1 min-w-0">
+              <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                <FolderOpen className="h-5 w-5 text-primary flex-shrink-0" />
                 5S Organization for Audit Readiness
               </CardTitle>
               <CardDescription className="mt-1">
                 Structure, Systems, Strategies, Simplicity, Sustainability
               </CardDescription>
             </div>
-            <TextToSpeech 
-              text={fiveSContent} 
-              variant="button" 
-              label="Listen"
-            />
+            <div className="flex-shrink-0">
+              <TextToSpeech 
+                text={fiveSContent} 
+                variant="button" 
+                label="Listen"
+              />
+            </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
