@@ -6,14 +6,17 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { toast } from "sonner";
-import { Bell, ShieldCheck, Clock, FileText, Users, CheckCircle2 } from "lucide-react";
+import { Bell, ShieldCheck, Clock, FileText, Users, CheckCircle2, X } from "lucide-react";
 
 export function PushNotificationPrefs() {
+  const [visible, setVisible] = useState(true);
   const [certExpiry, setCertExpiry] = useState(true);
   const [complianceDeadlines, setComplianceDeadlines] = useState(true);
   const [evvReminders, setEvvReminders] = useState(false);
   const [billingAlerts, setBillingAlerts] = useState(true);
   const [trainingDue, setTrainingDue] = useState(false);
+
+  if (!visible) return null;
 
   const requestPermission = async () => {
     if (!("Notification" in window)) {
@@ -52,14 +55,24 @@ export function PushNotificationPrefs() {
               <TooltipContent>Push Notifications</TooltipContent>
             </Tooltip>
           </CardTitle>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="outline" size="sm" onClick={requestPermission} className="text-xs gap-1 flex-shrink-0">
-                <Bell className="h-3 w-3" /> <span className="hidden sm:inline">Enable</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Enable push notifications</TooltipContent>
-          </Tooltip>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="outline" size="sm" onClick={requestPermission} className="text-xs gap-1">
+                  <Bell className="h-3 w-3" /> <span className="hidden sm:inline">Enable</span>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Enable push notifications</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setVisible(false)}>
+                  <X className="h-3.5 w-3.5 text-muted-foreground" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Hide panel</TooltipContent>
+            </Tooltip>
+          </div>
         </div>
       </CardHeader>
       <CardContent className="space-y-2">
