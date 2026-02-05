@@ -28,6 +28,7 @@ import {
   ClipboardList,
   Receipt,
   UserSearch,
+  Briefcase,
   type LucideIcon,
 } from "lucide-react";
 
@@ -124,6 +125,13 @@ export const navCategories: NavCategory[] = [
       { href: "/county-board-portal", label: "County Boards", icon: Building2, iconColor: "text-indigo-500", tier: "agency" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth" },
     ],
+  },
+  // 6b. Consultant Dashboard (visible only for consultant provider type via nav mapping)
+  {
+    label: "Consultant Hub",
+    href: "/consultant-dashboard",
+    icon: Briefcase,
+    iconColor: "text-cyan-400",
   },
   // 7. Sustaining & Growth
   {

@@ -99,6 +99,7 @@ import WebinarPage from "./pages/WebinarPage";
 import DODDChangesPage from "./pages/DODDChangesPage";
 import AgencyStartupPage from "./pages/AgencyStartupPage";
 import SustainingAgencyPage from "./pages/SustainingAgencyPage";
+import ConsultantDashboardPage from "./pages/ConsultantDashboardPage";
 import HRHubPage from "./pages/HRHubPage";
 import SuccessionPlanningPage from "./pages/SuccessionPlanningPage";
 import BillableServicesPage from "./pages/BillableServicesPage";
@@ -269,6 +270,7 @@ function AnimatedRoutes() {
             <Route path="/dodd-changes" element={<DODDChangesPage />} />
             <Route path="/start-agency" element={<AgencyStartupPage />} />
             <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
+            <Route path="/consultant-dashboard" element={<ConsultantDashboardPage />} />
             <Route path="/hr-hub" element={<HRHubPage />} />
             <Route path="/paperwork-playbook" element={<PaperworkPlaybookPage />} />
             <Route path="/succession-planning" element={<SuccessionPlanningPage />} />
