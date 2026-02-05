@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SEOHead } from "@/components/SEOHead";
-import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,13 +18,25 @@ import {
   AlertTriangle,
   Phone,
   Sparkles,
-  RefreshCw
+  RefreshCw,
+  FlaskConical,
+  Volume2,
+  VolumeX
 } from "lucide-react";
 import { useMCOCredentialing, MCOCredential, OHIO_MCOS } from "@/hooks/useMCOCredentialing";
 import { format, differenceInDays } from "date-fns";
-import { ODHODJFSDemoBanner } from "@/components/compliance/ODHODJFSDemoBanner";
 import { ODHODJFSEducation } from "@/components/compliance/ODHODJFSEducation";
 import { DEMO_MCO_CREDENTIALS } from "@/data/odhOdjfsDemoData";
+import { useDemo } from "@/contexts/DemoContext";
+import { speakText, stopSpeaking } from "@/lib/speechUtils";
+
+const DEMO_TTS_SCRIPT = `Welcome to the MCO Credentialing Status tracker. This page helps you manage your provider enrollment with all six Ohio Medicaid Managed Care Organizations.
+
+In this demo, you can see a realistic credentialing scenario. Two MCOs - Buckeye and CareSource - show approved status. Molina is pending review awaiting a site visit. UnitedHealthcare is in progress with documents being gathered. Aetna and AmeriHealth haven't been started yet.
+
+Notice CareSource shows an Expiring Soon warning - this is critical! Recredentialing deadlines typically require 90 to 120 days lead time. Missing these deadlines can result in claim denials and network termination.
+
+The progress bar at the top gives you a quick overview. Click any MCO card to update status, add provider IDs, and track important dates. The CAQH section reminds you to attest your profile every 120 days - a common compliance gap.`;
 
 export default function MCOCredentialingPage() {
   const { 
@@ -38,7 +49,8 @@ export default function MCOCredentialingPage() {
     statuses 
   } = useMCOCredentialing();
   
-  const [isDemoMode, setIsDemoMode] = useState(false);
+  const { isDemoMode } = useDemo();
+  const [isTTSSpeaking, setIsTTSSpeaking] = useState(false);
   const [editingCredential, setEditingCredential] = useState<MCOCredential | null>(null);
   const [formData, setFormData] = useState({
     mco_provider_id: '',
@@ -55,7 +67,65 @@ export default function MCOCredentialingPage() {
     notes: '',
   });
 
+  useEffect(() => {
+    return () => stopSpeaking();
+  }, []);
+
+  useEffect(() => {
+    if (!isDemoMode) {
+      stopSpeaking();
+      setIsTTSSpeaking(false);
+    }
+  }, [isDemoMode]);
+
+  const handleTTSToggle = () => {
+    if (isTTSSpeaking) {
+      stopSpeaking();
+      setIsTTSSpeaking(false);
+    } else {
+      speakText(DEMO_TTS_SCRIPT);
+      setIsTTSSpeaking(true);
+      // Check speaking status periodically to update state
+      const checkSpeaking = setInterval(() => {
+        if (!window.speechSynthesis.speaking) {
+          setIsTTSSpeaking(false);
+          clearInterval(checkSpeaking);
+        }
+      }, 500);
+    }
+  };
+
+  const displayCredentials: MCOCredential[] = isDemoMode 
+    ? DEMO_MCO_CREDENTIALS.map(d => ({
+        id: d.id,
+        user_id: 'demo',
+        mco_name: d.mco_name,
+        portal_url: d.portal_url || null,
+        npi: d.npi || null,
+        mco_provider_id: d.mco_provider_id || null,
+        application_status: d.application_status,
+        application_date: d.application_date || null,
+        approval_date: d.approval_date || null,
+        expiration_date: d.expiration_date || null,
+        recredential_due_date: null,
+        contract_effective_date: null,
+        contract_termination_date: null,
+        caqh_id: d.caqh_id || null,
+        caqh_attested_date: null,
+        portal_username: null,
+        contact_name: d.contact_name || null,
+        contact_email: null,
+        contact_phone: d.contact_phone || null,
+        required_documents: [],
+        submitted_documents: [],
+        notes: d.notes || null,
+        created_at: '',
+        updated_at: '',
+      }))
+    : credentials;
+
   const openEditDialog = (credential: MCOCredential) => {
+    if (isDemoMode) return;
     setEditingCredential(credential);
     setFormData({
       mco_provider_id: credential.mco_provider_id || '',
@@ -105,27 +175,51 @@ export default function MCOCredentialingPage() {
     return OHIO_MCOS.find(m => m.name === mcoName);
   };
 
-  // Calculate overall progress
-  const approvedCount = stats.approved;
+  const demoStats = isDemoMode ? {
+    approved: DEMO_MCO_CREDENTIALS.filter(c => c.application_status === 'approved').length,
+    inProgress: DEMO_MCO_CREDENTIALS.filter(c => ['in_progress', 'pending_review', 'pending_documents'].includes(c.application_status)).length,
+    expiringSoon: DEMO_MCO_CREDENTIALS.filter(c => {
+      if (!c.expiration_date) return false;
+      return differenceInDays(new Date(c.expiration_date), new Date()) <= 60;
+    }).length,
+  } : null;
+  
+  const displayStats = isDemoMode ? demoStats! : stats;
+  const approvedCount = displayStats.approved;
   const totalMCOs = OHIO_MCOS.length;
   const progressPercent = Math.round((approvedCount / totalMCOs) * 100);
 
   return (
-    <AppLayout>
+    <>
       <SEOHead
         title="MCO Credentialing Status | FocusOS"
         description="Track credentialing status with Ohio Medicaid MCOs - Buckeye, CareSource, Molina, UHC, Aetna, AmeriHealth"
       />
       
       <div className="container max-w-6xl py-6 space-y-6">
-        {/* Demo Mode Banner */}
-        <ODHODJFSDemoBanner
-          module="mco"
-          isDemoActive={isDemoMode}
-          onLoadDemo={() => setIsDemoMode(true)}
-          onClearDemo={() => setIsDemoMode(false)}
-          stats={isDemoMode ? { mcos: DEMO_MCO_CREDENTIALS.length } : undefined}
-        />
+        {isDemoMode && (
+          <Card className="border-emerald-500/30 bg-gradient-to-r from-emerald-500/5 to-teal-500/5">
+            <CardContent className="pt-4 pb-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <FlaskConical className="h-5 w-5 text-emerald-600 shrink-0" />
+                  <div>
+                    <p className="font-medium text-emerald-700 dark:text-emerald-300">Demo Mode Active</p>
+                    <p className="text-sm text-muted-foreground">Viewing sample MCO credentialing data</p>
+                  </div>
+                </div>
+                <Button
+                  variant={isTTSSpeaking ? "default" : "outline"}
+                  size="sm"
+                  onClick={handleTTSToggle}
+                  className={isTTSSpeaking ? "bg-emerald-600 hover:bg-emerald-700" : "border-emerald-500/30 text-emerald-700"}
+                >
+                  {isTTSSpeaking ? <><VolumeX className="h-4 w-4 mr-2" />Stop</> : <><Volume2 className="h-4 w-4 mr-2" />Listen</>}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
@@ -138,7 +232,7 @@ export default function MCOCredentialingPage() {
             </p>
           </div>
           
-          {credentials.length === 0 && !isDemoMode && (
+          {displayCredentials.length === 0 && !isDemoMode && (
             <Button onClick={() => initializeAllMCOs.mutate()}>
               <Sparkles className="h-4 w-4 mr-2" />
               Initialize All MCOs
@@ -164,19 +258,19 @@ export default function MCOCredentialingPage() {
             
             <div className="grid grid-cols-4 gap-4 mt-6">
               <div className="text-center">
-                <p className="text-2xl font-bold text-green-600">{stats.approved}</p>
+                <p className="text-2xl font-bold text-green-600">{displayStats.approved}</p>
                 <p className="text-xs text-muted-foreground">Approved</p>
               </div>
               <div className="text-center">
-                <p className="text-2xl font-bold text-blue-600">{stats.inProgress}</p>
+                <p className="text-2xl font-bold text-blue-600">{displayStats.inProgress}</p>
                 <p className="text-xs text-muted-foreground">In Progress</p>
               </div>
               <div className="text-center">
-                <p className="text-2xl font-bold text-yellow-600">{stats.expiringSoon}</p>
+                <p className="text-2xl font-bold text-yellow-600">{displayStats.expiringSoon}</p>
                 <p className="text-xs text-muted-foreground">Expiring Soon</p>
               </div>
               <div className="text-center">
-                <p className="text-2xl font-bold text-muted-foreground">{totalMCOs - approvedCount - stats.inProgress}</p>
+                <p className="text-2xl font-bold text-muted-foreground">{totalMCOs - approvedCount - displayStats.inProgress}</p>
                 <p className="text-xs text-muted-foreground">Not Started</p>
               </div>
             </div>
@@ -186,7 +280,7 @@ export default function MCOCredentialingPage() {
         {/* MCO Cards */}
         <div className="grid gap-4 md:grid-cols-2">
           {OHIO_MCOS.map((mco) => {
-            const credential = credentials.find(c => c.mco_name === mco.name);
+            const credential = displayCredentials.find(c => c.mco_name === mco.name);
             const statusConfig = credential ? statuses.find(s => s.id === credential.application_status) : null;
             
             return (
@@ -463,6 +557,6 @@ export default function MCOCredentialingPage() {
         {/* Education & Scenarios */}
         <ODHODJFSEducation />
       </div>
-    </AppLayout>
+    </>
   );
 }
