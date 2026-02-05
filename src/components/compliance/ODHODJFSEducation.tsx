@@ -204,10 +204,6 @@ export function ODHODJFSEducation() {
                   <div className="flex items-center gap-2">
                     <FileCheck className="h-4 w-4 text-green-600" />
                     ODH Licensure Scenarios
-                    <Badge variant="outline" className="ml-2 text-[10px]">
-                      <Volume2 className="h-3 w-3 mr-1" />
-                      TTS
-                    </Badge>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-2">
@@ -228,10 +224,6 @@ export function ODHODJFSEducation() {
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 text-blue-600" />
                     MCO Credentialing Scenarios
-                    <Badge variant="outline" className="ml-2 text-[10px]">
-                      <Volume2 className="h-3 w-3 mr-1" />
-                      TTS
-                    </Badge>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-2">
@@ -252,10 +244,6 @@ export function ODHODJFSEducation() {
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-purple-600" />
                     ODJFS Compliance Scenarios
-                    <Badge variant="outline" className="ml-2 text-[10px]">
-                      <Volume2 className="h-3 w-3 mr-1" />
-                      TTS
-                    </Badge>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3 pt-2">
