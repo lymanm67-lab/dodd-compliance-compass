@@ -25,7 +25,7 @@ import { ReferralRequestForm } from "./ReferralRequestForm";
 import { PROVIDER_TYPE_CONFIG, ProviderTypeId } from "@/constants/providerTypes";
 import { format } from "date-fns";
 
-interface CapacityListing {
+export interface CapacityListing {
   id: string;
   provider_type: string;
   service_type: string;
@@ -36,7 +36,7 @@ interface CapacityListing {
   created_at: string;
 }
 
-interface ReferralRequest {
+export interface ReferralRequest {
   id: string;
   county_board_name: string;
   county: string;
@@ -48,12 +48,13 @@ interface ReferralRequest {
   created_at: string;
 }
 
-interface ServiceLead {
+export interface ServiceLead {
   id: string;
   contact_name: string;
   contact_email: string;
   contact_phone: string;
   service_type_needed: string;
+  provider_type?: string;
   county: string;
   urgency: string;
   message: string;
@@ -61,7 +62,19 @@ interface ServiceLead {
   created_at: string;
 }
 
-export function ClientAcquisitionDashboard() {
+interface ClientAcquisitionDashboardProps {
+  isDemoMode?: boolean;
+  demoCapacity?: CapacityListing[];
+  demoRequests?: ReferralRequest[];
+  demoLeads?: ServiceLead[];
+}
+
+export function ClientAcquisitionDashboard({ 
+  isDemoMode = false,
+  demoCapacity = [],
+  demoRequests = [],
+  demoLeads = []
+}: ClientAcquisitionDashboardProps) {
   const { user } = useAuth();
   const [capacityListings, setCapacityListings] = useState<CapacityListing[]>([]);
   const [referralRequests, setReferralRequests] = useState<ReferralRequest[]>([]);
@@ -70,6 +83,11 @@ export function ClientAcquisitionDashboard() {
   const [showCapacityForm, setShowCapacityForm] = useState(false);
   const [showReferralForm, setShowReferralForm] = useState(false);
   const [editingListing, setEditingListing] = useState<CapacityListing | null>(null);
+
+  // Use demo data when in demo mode
+  const displayCapacity = isDemoMode ? demoCapacity : capacityListings;
+  const displayRequests = isDemoMode ? demoRequests : referralRequests;
+  const displayLeads = isDemoMode ? demoLeads : serviceLeads;
 
   useEffect(() => {
     if (user) {
@@ -175,13 +193,13 @@ export function ClientAcquisitionDashboard() {
   };
 
   const stats = {
-    activeListings: capacityListings.filter(l => l.status === "active").length,
-    pendingRequests: referralRequests.filter(r => r.status === "pending").length,
-    newLeads: serviceLeads.filter(l => l.status === "new").length,
-    totalCapacity: capacityListings.reduce((sum, l) => sum + (l.status === "active" ? l.capacity_available : 0), 0),
+    activeListings: displayCapacity.filter(l => l.status === "active").length,
+    pendingRequests: displayRequests.filter(r => r.status === "pending").length,
+    newLeads: displayLeads.filter(l => l.status === "new").length,
+    totalCapacity: displayCapacity.reduce((sum, l) => sum + (l.status === "active" ? l.capacity_available : 0), 0),
   };
 
-  if (!user) {
+  if (!user && !isDemoMode) {
     return (
       <Card>
         <CardContent className="p-6 text-center">
@@ -253,21 +271,21 @@ export function ClientAcquisitionDashboard() {
                   className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
                 >
                   <Building2 className="h-4 w-4 text-blue-500" />
-                  Capacity ({capacityListings.length})
+                  Capacity ({displayCapacity.length})
                 </TabsTrigger>
                 <TabsTrigger 
                   value="requests"
                   className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
                 >
                   <Send className="h-4 w-4 text-purple-500" />
-                  Requests ({referralRequests.length})
+                  Requests ({displayRequests.length})
                 </TabsTrigger>
                 <TabsTrigger 
                   value="leads"
                   className="data-[state=active]:bg-transparent data-[state=active]:shadow-none bg-transparent border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-3 py-2 gap-2"
                 >
                   <Inbox className="h-4 w-4 text-amber-500" />
-                  Leads ({serviceLeads.length})
+                  Leads ({displayLeads.length})
                 </TabsTrigger>
               </TabsList>
 
@@ -284,13 +302,13 @@ export function ClientAcquisitionDashboard() {
             </div>
 
             <TabsContent value="capacity" className="space-y-4">
-              {loading ? (
+              {loading && !isDemoMode ? (
                 <div className="space-y-3">
                   {[1, 2].map(i => (
                     <div key={i} className="h-24 bg-muted animate-pulse rounded-lg" />
                   ))}
                 </div>
-              ) : capacityListings.length === 0 ? (
+              ) : displayCapacity.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
                   <Building2 className="h-12 w-12 mx-auto mb-3 opacity-50" />
                   <p>No capacity listings yet</p>
@@ -298,7 +316,7 @@ export function ClientAcquisitionDashboard() {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {capacityListings.map((listing) => (
+                  {displayCapacity.map((listing) => (
                     <div key={listing.id} className="border rounded-lg p-4 hover:bg-muted/50 transition-colors">
                       <div className="flex items-start justify-between">
                         <div className="space-y-1">
@@ -318,25 +336,27 @@ export function ClientAcquisitionDashboard() {
                             Posted {format(new Date(listing.created_at), "MMM d, yyyy")}
                           </p>
                         </div>
-                        <div className="flex gap-1">
-                          <Button 
-                            variant="ghost" 
-                            size="icon"
-                            onClick={() => {
-                              setEditingListing(listing);
-                              setShowCapacityForm(true);
-                            }}
-                          >
-                            <Edit2 className="h-4 w-4" />
-                          </Button>
-                          <Button 
-                            variant="ghost" 
-                            size="icon"
-                            onClick={() => deleteListing(listing.id)}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
-                        </div>
+                        {!isDemoMode && (
+                          <div className="flex gap-1">
+                            <Button 
+                              variant="ghost" 
+                              size="icon"
+                              onClick={() => {
+                                setEditingListing(listing);
+                                setShowCapacityForm(true);
+                              }}
+                            >
+                              <Edit2 className="h-4 w-4" />
+                            </Button>
+                            <Button 
+                              variant="ghost" 
+                              size="icon"
+                              onClick={() => deleteListing(listing.id)}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                          </div>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -345,13 +365,13 @@ export function ClientAcquisitionDashboard() {
             </TabsContent>
 
             <TabsContent value="requests" className="space-y-4">
-              {loading ? (
+              {loading && !isDemoMode ? (
                 <div className="space-y-3">
                   {[1, 2].map(i => (
                     <div key={i} className="h-24 bg-muted animate-pulse rounded-lg" />
                   ))}
                 </div>
-              ) : referralRequests.length === 0 ? (
+              ) : displayRequests.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
                   <Send className="h-12 w-12 mx-auto mb-3 opacity-50" />
                   <p>No referral requests yet</p>
@@ -359,7 +379,7 @@ export function ClientAcquisitionDashboard() {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {referralRequests.map((request) => (
+                  {displayRequests.map((request) => (
                     <div key={request.id} className="border rounded-lg p-4 hover:bg-muted/50 transition-colors">
                       <div className="flex items-start justify-between">
                         <div className="space-y-1">
@@ -389,13 +409,13 @@ export function ClientAcquisitionDashboard() {
             </TabsContent>
 
             <TabsContent value="leads" className="space-y-4">
-              {loading ? (
+              {loading && !isDemoMode ? (
                 <div className="space-y-3">
                   {[1, 2].map(i => (
                     <div key={i} className="h-24 bg-muted animate-pulse rounded-lg" />
                   ))}
                 </div>
-              ) : serviceLeads.length === 0 ? (
+              ) : displayLeads.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
                   <Inbox className="h-12 w-12 mx-auto mb-3 opacity-50" />
                   <p>No leads yet</p>
@@ -403,7 +423,7 @@ export function ClientAcquisitionDashboard() {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {serviceLeads.map((lead) => (
+                  {displayLeads.map((lead) => (
                     <div key={lead.id} className="border rounded-lg p-4 hover:bg-muted/50 transition-colors">
                       <div className="flex items-start justify-between">
                         <div className="space-y-1">
@@ -427,8 +447,8 @@ export function ClientAcquisitionDashboard() {
                             Received {format(new Date(lead.created_at), "MMM d, yyyy")}
                           </p>
                         </div>
-                        <div className="flex gap-1">
-                          {lead.status === "new" && (
+                        {!isDemoMode && lead.status === "new" && (
+                          <div className="flex gap-1">
                             <Button 
                               variant="outline" 
                               size="sm"
@@ -436,8 +456,8 @@ export function ClientAcquisitionDashboard() {
                             >
                               Mark Contacted
                             </Button>
-                          )}
-                        </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   ))}
