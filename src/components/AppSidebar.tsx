@@ -271,7 +271,7 @@ export function AppSidebar() {
                   )}
                   tooltip={isDemoMode ? "Demo Mode Active" : "Enable Demo Mode"}
                 >
-                  <FlaskConical />
+                  <FlaskConical className="text-emerald-400" />
                   <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
                 </SidebarMenuButton>
               </TooltipTrigger>
