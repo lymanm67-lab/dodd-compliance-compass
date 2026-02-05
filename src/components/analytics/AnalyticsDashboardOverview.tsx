@@ -15,17 +15,17 @@ import {
 import { speakText, stopSpeaking, waitForVoices } from "@/lib/speechUtils";
 import { useDemo } from "@/contexts/DemoContext";
 
-const TTS_SCRIPT = `Welcome to the Industry Analytics Dashboard. This powerful tool helps Ohio I/D/D providers make data-driven decisions.
+const TTS_SCRIPT = `Welcome to the D-S-P Survey page. This powerful tool helps Ohio I/D/D providers make data-driven decisions about compensation and operations.
 
-The D-S-P Compensation Survey tab lets you submit anonymous wage data and receive benchmark reports comparing your compensation to regional averages. This free survey helps build accurate Ohio compensation data.
+The D-S-P Survey tab lets you submit anonymous wage data and receive benchmark reports comparing your compensation to regional averages. This free survey helps build accurate Ohio compensation data.
 
-The Provider Health Score tab provides weekly compliance pulse checks across five key areas: compliance, training, documentation, billing, and staffing. Your score shows how you compare to other Ohio providers.
+The Health Score tab provides weekly compliance pulse checks across five key areas: compliance, training, documentation, billing, and staffing. Your score shows how you compare to other Ohio providers.
 
-The Peer Benchmarking tab ranks your agency against state medians across metrics like staff retention, billing accuracy, and training compliance. See exactly where you excel and where to improve.
+The Peer Rankings tab ranks your agency against state medians across metrics like staff retention, billing accuracy, and training compliance. See exactly where you excel and where to improve.
 
 The R-O-I Calculator quantifies your platform savings by analyzing time saved on compliance tasks, reduced turnover costs, and recovered billing revenue.
 
-For Enterprise users, Churn Prediction Alerts provide A-I powered early warnings for at-risk accounts with recommended intervention actions.
+For Enterprise users, Churn Alerts provide A-I powered early warnings for at-risk accounts with recommended intervention actions.
 
 All data is anonymized and aggregated to provide accurate industry benchmarks while protecting provider confidentiality.`;
 
