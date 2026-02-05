@@ -13,7 +13,8 @@ import {
   ROICalculator,
   ChurnPredictionAlerts,
   AnalyticsDashboardOverview,
-  AnalyticsDemoBanner
+  AnalyticsDemoBanner,
+  DSPSurveyTTSNavigation
 } from "@/components/analytics";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
@@ -86,6 +87,9 @@ export default function AnalyticsDashboard() {
               </TabsTrigger>
             )}
           </TabsList>
+
+          {/* Tab-specific TTS Navigation */}
+          <DSPSurveyTTSNavigation activeTab={activeTab} />
 
           <TabsContent value="survey">
             <DSPCompensationSurvey />
