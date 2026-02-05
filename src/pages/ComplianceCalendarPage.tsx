@@ -49,14 +49,12 @@ import {
   Flame,
   Trash2,
   CalendarDays,
-  FlaskConical,
   Sparkles,
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
 import { format, parseISO, differenceInDays, isToday, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
-import { Switch } from "@/components/ui/switch";
 
 const EVENT_TYPES = [
   { value: "review", label: "Site Review", icon: FileText, color: "text-blue-500" },
@@ -69,7 +67,7 @@ const EVENT_TYPES = [
 
 export default function ComplianceCalendarPage() {
   const { user } = useAuth();
-  const { isDemoMode, demoDataCleared, demoData, enableDemoMode, disableDemoMode } = useDemo();
+  const { isDemoMode, demoDataCleared, demoData } = useDemo();
   const { settings } = useDemoSettings();
   const { scenario, calendarEvents: scenarioEvents, getScenarioName } = useDemoScenarioState();
   const {
@@ -84,7 +82,6 @@ export default function ComplianceCalendarPage() {
   const { activeCommitments } = useIWillCommitments();
 
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [showDemoGlow, setShowDemoGlow] = useState(false);
   const [urgentExpanded, setUrgentExpanded] = useState(true);
   const [upcomingExpanded, setUpcomingExpanded] = useState(true);
   const [focusMode, setFocusMode] = useState(false);
@@ -103,16 +100,6 @@ export default function ComplianceCalendarPage() {
     // Notify the dashboard immediately (same tab) so the Quick Action can update without refresh.
     window.dispatchEvent(new Event("calendarVisited"));
   }, []);
-
-  const handleDemoToggle = (enabled: boolean) => {
-    if (enabled) {
-      enableDemoMode();
-      setShowDemoGlow(true);
-      setTimeout(() => setShowDemoGlow(false), 3000);
-    } else {
-      disableDemoMode();
-    }
-  };
 
   // Use demo data when demo mode is enabled and not cleared
   const isAuthenticated = !!user;
@@ -222,64 +209,12 @@ export default function ComplianceCalendarPage() {
     <Layout>
       <PageSEOConfig page="calendar" />
       <PageTooltipOverlay pageId="calendar" />
-      <div className={`container py-6 space-y-6 transition-all duration-1000 ${showDemoGlow ? 'animate-demo-glow' : ''}`}>
+      <div className="container py-6 space-y-6">
         {/* Navigation & Tour Header */}
-        <PageTourHeader routePath="/calendar" />
+        <PageTourHeader routePath="/calendar" showDemoToggle={false} />
         
         {/* Demo Mode TTS Instructions */}
         <CalendarTTSInstructions autoPlay={false} />
-        
-        {/* Demo Mode Toggle */}
-        <div className={`p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-500 ${
-          isDemoMode 
-            ? showDemoGlow 
-              ? 'bg-gold/20 border-gold shadow-[0_0_30px_hsl(var(--gold-400)/0.4)] animate-pulse' 
-              : 'bg-gold/10 border-gold/30'
-            : 'bg-muted/30 border-border'
-        }`}>
-          <div className="flex items-center gap-2 min-w-0">
-            {isDemoMode ? (
-              <>
-                <FlaskConical className={`h-4 w-4 sm:h-5 sm:w-5 text-gold flex-shrink-0 ${showDemoGlow ? 'animate-spin' : ''}`} />
-                <span className="text-xs sm:text-sm font-medium text-gold truncate">
-                  {showDemoGlow ? 'Loading...' : (
-                    <>
-                      <span className="sm:hidden">Demo - {allDemoEvents.length} events</span>
-                      <span className="hidden sm:inline">Demo Mode - {allDemoEvents.length} sample events</span>
-                    </>
-                  )}
-                </span>
-              </>
-            ) : (
-              <>
-                <FlaskConical className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground flex-shrink-0" />
-                <span className="text-xs sm:text-sm text-muted-foreground truncate">
-                  <span className="sm:hidden">Enable demo mode</span>
-                  <span className="hidden sm:inline">Enable demo mode to see sample calendar events</span>
-                </span>
-              </>
-            )}
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground">Demo</span>
-            <Switch 
-              checked={isDemoMode} 
-              onCheckedChange={handleDemoToggle}
-              className="data-[state=checked]:bg-gold"
-            />
-          </div>
-        </div>
-        
-        {/* Demo Data Indicator */}
-        <DemoDataIndicator 
-          show={isDemoMode && settings.showCalendarEvents} 
-          label={scenario 
-            ? `Viewing ${getScenarioName()} scenario calendar events (${allDemoEvents.length} events)` 
-            : `Viewing sample calendar events (${allDemoEvents.length} events)`
-          }
-          clearedLabel="Demo mode active — Load sample calendar events"
-          className="mb-0"
-        />
         
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
