@@ -53,6 +53,13 @@ import {
   ChevronDown,
   ChevronUp,
   FlaskConical,
+  GraduationCap,
+  Users,
+  ClipboardCheck,
+  Stethoscope,
+  ShieldCheck,
+  RefreshCcw,
+  Briefcase,
 } from "lucide-react";
 import { format, parseISO, differenceInDays, isToday, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -61,7 +68,14 @@ const EVENT_TYPES = [
   { value: "review", label: "Site Review", icon: FileText, color: "text-blue-500" },
   { value: "certification", label: "Certification", icon: Award, color: "text-green-500" },
   { value: "deadline", label: "Deadline", icon: Clock, color: "text-orange-500" },
+  { value: "training", label: "Staff Training", icon: GraduationCap, color: "text-indigo-500" },
   { value: "drill", label: "Safety Drill", icon: Flame, color: "text-red-500" },
+  { value: "inspection", label: "Inspection", icon: ClipboardCheck, color: "text-teal-500" },
+  { value: "license-renewal", label: "License Renewal", icon: ShieldCheck, color: "text-emerald-500" },
+  { value: "staff-meeting", label: "Staff Meeting", icon: Users, color: "text-sky-500" },
+  { value: "medical", label: "Medical Appointment", icon: Stethoscope, color: "text-pink-500" },
+  { value: "policy-update", label: "Policy Update", icon: RefreshCcw, color: "text-amber-500" },
+  { value: "contract", label: "Contract / Agreement", icon: Briefcase, color: "text-violet-500" },
   { value: "iwill", label: "I WILL Target", icon: Target, color: "text-purple-500" },
   { value: "other", label: "Other", icon: Calendar, color: "text-gray-500" },
 ];
