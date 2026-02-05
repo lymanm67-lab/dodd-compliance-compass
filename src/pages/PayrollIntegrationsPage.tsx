@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -18,8 +18,11 @@ import {
   Zap,
   Loader2,
   Unplug,
-  RefreshCw
+  RefreshCw,
+  Volume2,
+  VolumeX
 } from "lucide-react";
+import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { usePayrollConnections, PayrollProvider } from "@/hooks/usePayrollConnections";
 import { format } from "date-fns";
@@ -131,8 +134,25 @@ const SYNC_WORKFLOW = [
   { step: 5, title: "Payment Processing", description: "Payroll provider processes direct deposits" }
 ];
 
+const WORKFLOW_TTS_SCRIPT = `Welcome to Payroll Integrations. This page explains how to connect your payroll provider for automated time sync and processing.
+
+The EVV to Payroll Workflow consists of 5 simple steps:
+
+Step 1: EVV Clock-In and Clock-Out. Your staff records their time using the GPS-verified mobile app, ensuring accurate location and time data.
+
+Step 2: Automatic Verification. The system validates the location data and service codes automatically, flagging any discrepancies.
+
+Step 3: Time Approval. Supervisors review the timesheets and approve the hours, making any necessary corrections.
+
+Step 4: Payroll Sync. Once approved, the hours are automatically sent to your connected payroll provider - no manual data entry required.
+
+Step 5: Payment Processing. Your payroll provider processes direct deposits and generates pay stubs for your staff.
+
+This integration saves over 4 hours per week, reduces errors from manual data entry, enables same-day payroll processing with verified EVV data, and creates a complete audit trail from clock-in to paycheck.`;
+
 export default function PayrollIntegrationsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [isTTSSpeaking, setIsTTSSpeaking] = useState(false);
   const { 
     connections, 
     isLoading, 
@@ -156,6 +176,27 @@ export default function PayrollIntegrationsPage() {
       setSearchParams({});
     }
   }, [searchParams, setSearchParams]);
+
+  // Cleanup TTS on unmount
+  useEffect(() => {
+    return () => stopSpeaking();
+  }, []);
+
+  const handleTTSToggle = () => {
+    if (isTTSSpeaking) {
+      stopSpeaking();
+      setIsTTSSpeaking(false);
+    } else {
+      speakText(WORKFLOW_TTS_SCRIPT);
+      setIsTTSSpeaking(true);
+      const checkSpeaking = setInterval(() => {
+        if (!window.speechSynthesis.speaking) {
+          setIsTTSSpeaking(false);
+          clearInterval(checkSpeaking);
+        }
+      }, 500);
+    }
+  };
 
   const handleConnect = (providerId: PayrollProvider) => {
     initiateOAuth.mutate(providerId);
@@ -340,10 +381,32 @@ export default function PayrollIntegrationsPage() {
         <TabsContent value="workflow" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>EVV to Payroll Workflow</CardTitle>
-              <CardDescription>
-                How time data flows from clock-in to paycheck
-              </CardDescription>
+              <div className="flex items-start justify-between">
+                <div>
+                  <CardTitle>EVV to Payroll Workflow</CardTitle>
+                  <CardDescription>
+                    How time data flows from clock-in to paycheck
+                  </CardDescription>
+                </div>
+                <Button
+                  variant={isTTSSpeaking ? "default" : "outline"}
+                  size="sm"
+                  onClick={handleTTSToggle}
+                  className={isTTSSpeaking ? "bg-primary" : ""}
+                >
+                  {isTTSSpeaking ? (
+                    <>
+                      <VolumeX className="h-4 w-4 mr-2" />
+                      Stop
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="h-4 w-4 mr-2" />
+                      Listen
+                    </>
+                  )}
+                </Button>
+              </div>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
