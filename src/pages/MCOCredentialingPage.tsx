@@ -223,9 +223,10 @@ export default function MCOCredentialingPage() {
 
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Users className="h-6 w-6 text-primary" />
-              MCO Credentialing Status
+            <h1 className="text-lg sm:text-xl md:text-2xl font-bold flex items-center gap-2">
+              <Users className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0" />
+              <span className="hidden sm:inline">MCO Credentialing Status</span>
+              <span className="sm:hidden">MCO Credentialing</span>
             </h1>
             <p className="text-muted-foreground">
               Track credentialing progress with Ohio Medicaid managed care organizations
