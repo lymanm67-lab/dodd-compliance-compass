@@ -36,7 +36,7 @@ export function DemoModeActivationTip({
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
           <FlaskConical className="h-5 w-5 text-amber-600 flex-shrink-0" />
           <p className="text-sm text-muted-foreground">
-            <strong className="text-foreground">Tip:</strong> Click the flask icon in the header to activate{" "}
+            <strong className="text-foreground">Tip:</strong> Click the flask icon in the menu to activate{" "}
             <strong className="text-foreground">Demo Mode</strong> and explore {description}.
           </p>
           {onTTSClick && (
