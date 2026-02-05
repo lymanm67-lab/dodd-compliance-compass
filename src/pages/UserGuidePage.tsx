@@ -1364,7 +1364,7 @@ export default function UserGuidePage() {
                         <div className={cn(
                           "text-sm font-medium truncate",
                           isActiveCategory && "text-primary-foreground"
-                        )}>
+                        )} title={category.label}>
                           {category.label}
                         </div>
                         <div className={cn(
@@ -1403,7 +1403,7 @@ export default function UserGuidePage() {
                               ) : (
                                 <Square className="h-3.5 w-3.5 shrink-0 opacity-50" />
                               )}
-                              <span className="truncate">{item.title}</span>
+                              <span className="truncate" title={item.title}>{item.title}</span>
                               {item.tier && (
                                 <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 ml-auto shrink-0">
                                   {getTierLabel(item.tier)}

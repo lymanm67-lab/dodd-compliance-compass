@@ -110,7 +110,7 @@ export function StaffList({ staff, onSelectStaff, onAddStaff, selectedStaffId }:
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-medium text-foreground truncate">
+                        <span className="font-medium text-foreground truncate" title={`${member.first_name} ${member.last_name}`}>
                           {member.first_name} {member.last_name}
                         </span>
                         {member.status !== "active" && (
@@ -121,12 +121,12 @@ export function StaffList({ staff, onSelectStaff, onAddStaff, selectedStaffId }:
                       </div>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground">
                         {member.position && (
-                          <span className="truncate">{member.position}</span>
+                          <span className="truncate" title={member.position}>{member.position}</span>
                         )}
                         {member.email && (
                           <span className="hidden sm:flex items-center gap-1 truncate">
                             <Mail className="h-3 w-3 flex-shrink-0" />
-                            <span className="truncate">{member.email}</span>
+                            <span className="truncate" title={member.email}>{member.email}</span>
                           </span>
                         )}
                       </div>

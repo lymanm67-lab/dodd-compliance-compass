@@ -138,12 +138,12 @@ export function CertificationCard({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1 sm:gap-2">
-                <span className="font-medium text-foreground text-sm sm:text-base truncate">{certificationType.name}</span>
+                <span className="font-medium text-foreground text-sm sm:text-base truncate" title={certificationType.name}>{certificationType.name}</span>
                 {certificationType.is_required && (
                   <Badge variant="secondary" className="text-xs whitespace-nowrap flex-shrink-0">Req</Badge>
                 )}
               </div>
-              <p className="text-xs text-muted-foreground truncate">
+              <p className="text-xs text-muted-foreground truncate" title={certificationType.description || `Valid for ${certificationType.validity_months} months`}>
                 {certificationType.description || `Valid for ${certificationType.validity_months} months`}
               </p>
             </div>

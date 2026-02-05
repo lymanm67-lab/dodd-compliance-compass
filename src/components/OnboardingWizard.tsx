@@ -507,7 +507,7 @@ export function OnboardingWizard({ onComplete, isRetake = false, editingProfileI
                 <step.icon className="w-5 h-5" />
               )}
             </div>
-            <span className="text-xs font-medium hidden sm:block truncate max-w-[60px]">
+            <span className="text-xs font-medium hidden sm:block truncate max-w-[60px]" title={step.title}>
               {step.title}
             </span>
           </div>

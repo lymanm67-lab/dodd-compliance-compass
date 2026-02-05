@@ -179,7 +179,7 @@ export function DashboardOnboardingChecklist() {
                       <p className={`font-medium text-sm ${isComplete ? "text-green-700 dark:text-green-300" : ""}`}>
                         {item.title}
                       </p>
-                      <p className="text-xs text-muted-foreground truncate">
+                      <p className="text-xs text-muted-foreground truncate" title={item.description}>
                         {item.description}
                       </p>
                     </div>

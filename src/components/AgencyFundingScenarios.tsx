@@ -567,7 +567,7 @@ export function AgencyFundingScenarios() {
                   className="text-[9px] sm:text-[10px] md:text-xs px-2 py-1.5 flex items-center gap-1 whitespace-nowrap"
                 >
                   <IconComponent className={`h-3 w-3 shrink-0 ${iconColor}`} />
-                  <span className="truncate max-w-[60px] sm:max-w-none">{scenario.type}</span>
+                  <span className="truncate max-w-[60px] sm:max-w-none" title={scenario.type}>{scenario.type}</span>
                 </TabsTrigger>
               );
             })}

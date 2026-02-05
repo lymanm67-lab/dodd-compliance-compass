@@ -72,7 +72,7 @@ export function PointsDisplay({ totalPoints, badges }: PointsDisplayProps) {
                   title={badge.description || badge.badge_name}
                 >
                   <Trophy className="w-3 h-3 flex-shrink-0" />
-                  <span className="truncate">
+                  <span className="truncate" title={badge.badge_name}>
                     {badge.badge_name.length > 10 
                       ? badge.badge_name.slice(0, 10) + "..." 
                       : badge.badge_name}

@@ -181,7 +181,7 @@ export function HCBSEcosystemExplainer() {
                           className="h-3 w-3 shrink-0" 
                           style={{ color: provider.hsl }} 
                         />
-                        <span className="truncate max-w-[80px] sm:max-w-none">{provider.name}</span>
+                        <span className="truncate max-w-[80px] sm:max-w-none" title={provider.name}>{provider.name}</span>
                       </div>
                     ))}
                   </div>

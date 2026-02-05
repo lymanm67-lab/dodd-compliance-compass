@@ -104,7 +104,7 @@ export function AgencyProfileSwitcher({
               )}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="truncate font-medium">{profile.profile_name}</span>
+                  <span className="truncate font-medium" title={profile.profile_name}>{profile.profile_name}</span>
                   {profile.is_primary && (
                     <Badge variant="secondary" className="text-[10px] px-1 py-0">
                       Primary

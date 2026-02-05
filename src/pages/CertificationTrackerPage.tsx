@@ -644,7 +644,7 @@ export default function CertificationTrackerPage() {
                       return (
                         <div key={certType.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg bg-muted/50 gap-2">
                           <div className="min-w-0 flex-shrink">
-                            <p className="font-medium text-foreground truncate">{certType.name}</p>
+                            <p className="font-medium text-foreground truncate" title={certType.name}>{certType.name}</p>
                             <p className="text-sm text-muted-foreground">
                               {certType.is_required ? "Required" : "Optional"} • {certType.validity_months} months validity
                             </p>
