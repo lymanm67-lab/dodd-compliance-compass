@@ -8,13 +8,22 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { toast } from "sonner";
 import { Bell, ShieldCheck, Clock, FileText, Users, CheckCircle2, X } from "lucide-react";
 
-export function PushNotificationPrefs() {
+interface PushNotificationPrefsProps {
+  onVisibilityChange?: (visible: boolean) => void;
+}
+
+export function PushNotificationPrefs({ onVisibilityChange }: PushNotificationPrefsProps) {
   const [visible, setVisible] = useState(true);
   const [certExpiry, setCertExpiry] = useState(true);
   const [complianceDeadlines, setComplianceDeadlines] = useState(true);
   const [evvReminders, setEvvReminders] = useState(false);
   const [billingAlerts, setBillingAlerts] = useState(true);
   const [trainingDue, setTrainingDue] = useState(false);
+
+  const hide = () => {
+    setVisible(false);
+    onVisibilityChange?.(false);
+  };
 
   if (!visible) return null;
 
@@ -66,7 +75,7 @@ export function PushNotificationPrefs() {
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setVisible(false)}>
+                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={hide}>
                   <X className="h-3.5 w-3.5 text-muted-foreground" />
                 </Button>
               </TooltipTrigger>
