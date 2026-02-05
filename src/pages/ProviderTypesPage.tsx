@@ -18,7 +18,6 @@ import { RapbackARCSGuide } from "@/components/RapbackARCSGuide";
 import { MoneyManagerServices } from "@/components/MoneyManagerServices";
 import { BuckeyeHCBSTraining } from "@/components/BuckeyeHCBSTraining";
 import { HomeHealthScenarios } from "@/components/HomeHealthScenarios";
-import { DemoModeBanner } from "@/components/DemoModeBanner";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoProviderProfile, demoMCOEnrollmentProgress, demoStartupCostScenario } from "@/data/demoProviderData";
 import { toast } from "sonner";

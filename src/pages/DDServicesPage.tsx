@@ -8,7 +8,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { TextToSpeech } from "@/components/TextToSpeech";
-import { DemoModeBanner } from "@/components/DemoModeBanner";
 import { 
   FileText, 
   DollarSign, 
@@ -320,9 +319,6 @@ export default function DDServicesPage() {
       />
 
       <div className="container mx-auto px-4 py-8 max-w-6xl">
-        {/* Demo Mode Banner */}
-        {isDemoMode && <DemoModeBanner />}
-
         {/* Hero Header */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
