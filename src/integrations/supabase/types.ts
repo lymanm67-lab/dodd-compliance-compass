@@ -2456,6 +2456,39 @@ export type Database = {
         }
         Relationships: []
       }
+      hipaa_acknowledgments: {
+        Row: {
+          acknowledged_at: string
+          created_at: string
+          full_name: string
+          id: string
+          ip_address: string | null
+          user_agent: string | null
+          user_id: string
+          version: string
+        }
+        Insert: {
+          acknowledged_at?: string
+          created_at?: string
+          full_name: string
+          id?: string
+          ip_address?: string | null
+          user_agent?: string | null
+          user_id: string
+          version?: string
+        }
+        Update: {
+          acknowledged_at?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          ip_address?: string | null
+          user_agent?: string | null
+          user_id?: string
+          version?: string
+        }
+        Relationships: []
+      }
       iwill_commitments: {
         Row: {
           created_at: string

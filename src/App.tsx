@@ -16,6 +16,7 @@ import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
 import { FloGlobalCoach } from "@/components/FloGlobalCoach";
+import { HIPAAComplianceGate } from "@/components/HIPAAComplianceGate";
 import ErrorPage from "@/pages/ErrorPage";
 
 // Main app pages
@@ -468,7 +469,9 @@ const App = () => (
                             <DemoAutoEnablePrompt />
                             <KeyboardShortcutsDialog />
                             <UpdatePrompt />
-                            <AnimatedRoutes />
+                            <HIPAAComplianceGate>
+                              <AnimatedRoutes />
+                            </HIPAAComplianceGate>
                             <FloGlobalCoach />
                           </PresentationProvider>
                         </ProviderSelectionProvider>
