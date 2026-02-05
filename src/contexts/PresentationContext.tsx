@@ -9,7 +9,7 @@ export const PRESENTATION_PAGES = [
   "/evv",                   // EVV System demo
   "/billing",               // Billing demo
   "/hr-hub",                // HR features
-  "/industry-analytics",    // Analytics showcase
+  "/dsp-analytics",         // Analytics showcase
   "/achievements",          // Gamification
 ];
 

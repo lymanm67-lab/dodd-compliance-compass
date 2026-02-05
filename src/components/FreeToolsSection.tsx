@@ -67,7 +67,7 @@ const freeTools = [
     icon: BarChart3,
     title: "Industry Analytics",
     description: "DSP wage benchmarks, peer comparisons & market insights",
-    href: "/industry-analytics",
+    href: "/dsp-analytics",
     highlight: "Demo Mode",
     featured: true
   }

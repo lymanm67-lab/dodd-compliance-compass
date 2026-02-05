@@ -780,7 +780,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "88", label: "Counties" },
       { value: "5,000+", label: "Data Points" },
     ],
-    demoRoute: "/industry-analytics",
+    demoRoute: "/dsp-analytics",
     imageUrl: dspBenchmarking,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
