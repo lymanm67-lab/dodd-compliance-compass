@@ -13,7 +13,8 @@ import {
   Edit2,
   CheckCircle2,
   Volume2,
-  FileText
+  FileText,
+  Briefcase
 } from "lucide-react";
 import { ProviderTypeId, PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
 import { getOnboardingSteps } from "@/config/onboardingSteps";
@@ -30,6 +31,8 @@ interface OnboardingReviewStepProps {
 // Category icons
 const CATEGORY_ICONS: Record<string, React.ElementType> = {
   "Agency Information": Building2,
+  "Practice Information": Briefcase,
+  "Consulting Focus": Target,
   "Facility Setup": Building2,
   "Staff & Scheduling": Users,
   "Service Configuration": Settings,
@@ -58,6 +61,14 @@ function groupFormDataByCategory(
     address: { label: "Address", category: "Agency Information" },
     licenseNumber: { label: "License Number", category: "Agency Information" },
     npiNumber: { label: "NPI Number", category: "Agency Information" },
+    
+    // Consultant-specific fields
+    firmName: { label: "Firm Name", category: "Practice Information" },
+    specialties: { label: "Specialties", category: "Practice Information" },
+    regionsServed: { label: "Regions Served", category: "Practice Information" },
+    engagementTypes: { label: "Engagement Types", category: "Consulting Focus" },
+    clientCapacity: { label: "Client Capacity", category: "Consulting Focus" },
+    growthGoal: { label: "Growth Goal", category: "Consulting Focus" },
     
     facilityCapacity: { label: "Facility Capacity", category: "Facility Setup" },
     facilityType: { label: "Facility Type", category: "Facility Setup" },
@@ -107,6 +118,13 @@ function groupFormDataByCategory(
 
     // Find which step this field belongs to
     const stepIndex = steps.findIndex(step => {
+      // Consultant-specific field matching
+      if (key === "firmName" || key === "specialties" || key === "regionsServed") {
+        return step.id === "practice_info";
+      }
+      if (key === "engagementTypes" || key === "clientCapacity" || key === "growthGoal") {
+        return step.id === "consulting_focus";
+      }
       // Match step based on field patterns
       if (key.includes("agency") || key.includes("contact") || key.includes("license") || key.includes("npi")) {
         return step.id === "agency_info";

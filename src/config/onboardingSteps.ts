@@ -1,4 +1,4 @@
-import { LucideIcon, Building2, Home, Users, User, Briefcase, Heart, School, Wallet, Car, Sun, ClipboardList, Clock, Shield, Target, Bell, MapPin, FileText, DollarSign, Truck, Calendar, UserCheck, HeartHandshake, Stethoscope, Receipt, BarChart3 } from "lucide-react";
+import { LucideIcon, Building2, Home, Users, User, Briefcase, Heart, School, Wallet, Car, Sun, ClipboardList, Clock, Shield, Target, Bell, MapPin, FileText, DollarSign, Truck, Calendar, UserCheck, HeartHandshake, Stethoscope, Receipt, BarChart3, Compass, Focus } from "lucide-react";
 import type { ProviderTypeId, ServiceProviderTypeId } from "@/constants/providerTypes";
 
 export interface OnboardingStepConfig {
@@ -203,6 +203,22 @@ const PROVIDER_SPECIFIC_STEPS = {
   },
 } as const;
 
+// Consultant-specific steps
+const CONSULTANT_STEPS = {
+  practice_info: {
+    id: "practice_info",
+    title: "Practice Info",
+    description: "Your consulting firm and specialties",
+    icon: Briefcase,
+  },
+  consulting_focus: {
+    id: "consulting_focus",
+    title: "Consulting Focus",
+    description: "Engagement types and growth goals",
+    icon: Compass,
+  },
+} as const;
+
 // Step sequences per provider type
 export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfig[]> = {
   "icf": [
@@ -286,10 +302,17 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
 };
 
+// Consultant flow
+const CONSULTANT_FLOW: OnboardingStepConfig[] = [
+  CONSULTANT_STEPS.practice_info,
+  COMMON_STEPS.notifications,
+  CONSULTANT_STEPS.consulting_focus,
+];
+
 // Get steps for a provider type
 export function getOnboardingSteps(providerType: ProviderTypeId): OnboardingStepConfig[] {
   if (providerType === "consultant") {
-    return [COMMON_STEPS.agency_info, COMMON_STEPS.notifications, COMMON_STEPS.goals];
+    return CONSULTANT_FLOW;
   }
   return ONBOARDING_FLOWS[providerType] || ONBOARDING_FLOWS["agency-nonmed"];
 }
