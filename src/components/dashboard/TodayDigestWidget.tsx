@@ -223,7 +223,7 @@ export function TodayDigestWidget() {
                     key={item.id}
                     to={item.href || "#"}
                     className={cn(
-                      "flex items-center gap-3 p-3 rounded-lg border transition-all hover:scale-[1.01] hover:shadow-md",
+                      "flex items-center gap-3 p-3 rounded-lg border transition-all hover:scale-[1.01] hover:shadow-md min-w-0 overflow-hidden",
                       config.bg,
                       config.border
                     )}
