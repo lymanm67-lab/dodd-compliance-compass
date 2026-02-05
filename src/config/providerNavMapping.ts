@@ -38,6 +38,7 @@ export const UNIVERSAL_ROUTES = new Set([
   "/changelog",
   "/pricing",
   "/profile",
+  "/consultant-dashboard",
 ]);
 
 // Provider-specific route access — only these providers see these routes
@@ -64,6 +65,8 @@ const PROVIDER_SPECIFIC_ROUTES: Record<string, ProviderTypeId[]> = {
   
   // Starting - specialized
   "/paperwork-playbook": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "adult-day", "medical-transport", "money-manager"],
+  // Consultant-only route
+  "/consultant-dashboard": ["consultant" as any],
 };
 
 /**
