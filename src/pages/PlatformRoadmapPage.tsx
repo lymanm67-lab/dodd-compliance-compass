@@ -1,5 +1,4 @@
 import { SEOHead } from "@/components/SEOHead";
-import { AppLayout } from "@/components/AppLayout";
 import StrategicRoadmap from "@/components/roadmap/StrategicRoadmap";
 import PayrollIntegrations from "@/components/integrations/PayrollIntegrations";
 import ODHIntegrationStatus from "@/components/integrations/ODHIntegrationStatus";
@@ -17,7 +16,7 @@ import {
 
 export default function PlatformRoadmapPage() {
   return (
-    <AppLayout>
+    <>
       <SEOHead
         title="Platform Roadmap | FocusOS"
         description="See what's coming next to FocusOS - native mobile apps, payroll integrations, and ODH compliance tracking"
@@ -149,6 +148,6 @@ export default function PlatformRoadmapPage() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }
