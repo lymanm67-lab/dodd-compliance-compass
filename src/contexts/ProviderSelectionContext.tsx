@@ -8,7 +8,7 @@ import {
 } from "@/constants/providerTypes";
 
 // Re-export for backward compatibility
-export type { ProviderTypeId } from "@/constants/providerTypes";
+export type { ProviderTypeId, ServiceProviderTypeId } from "@/constants/providerTypes";
 
 export interface ProviderTypeOption {
   id: ProviderTypeId;

@@ -1,7 +1,7 @@
 // Provider-specific Timeline Cycles
 // Each provider type has tailored Daily, Weekly, Monthly, Quarterly, and Annual tasks
 
-import { ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+import type { ProviderTypeId, ServiceProviderTypeId } from "@/constants/providerTypes";
 
 export interface TimelineTask {
   id: string;
@@ -715,7 +715,7 @@ const moneyManagerCycles: TimelineCycle[] = [
 ];
 
 // Map provider types to their timeline data
-export const providerTimelineMap: Record<ProviderTypeId, TimelineCycle[]> = {
+export const providerTimelineMap: Record<ServiceProviderTypeId, TimelineCycle[]> = {
   icf: icfCycles,
   "group-home": groupHomeCycles,
   "shared-living": sharedLivingCycles,

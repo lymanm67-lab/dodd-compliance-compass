@@ -1,4 +1,4 @@
-import { ProviderTypeId } from "@/constants/providerTypes";
+import type { ProviderTypeId, ServiceProviderTypeId } from "@/constants/providerTypes";
 
 export interface DemoCapacityListing {
   id: string;
@@ -757,7 +757,7 @@ export const DEMO_SERVICE_LEADS: DemoServiceLead[] = [
 ];
 
 // Provider-specific client acquisition tips
-export const PROVIDER_ACQUISITION_TIPS: Record<ProviderTypeId, { title: string; tips: string[] }> = {
+export const PROVIDER_ACQUISITION_TIPS: Record<ServiceProviderTypeId, { title: string; tips: string[] }> = {
   "group-home": {
     title: "Getting Clients for Group Homes",
     tips: [

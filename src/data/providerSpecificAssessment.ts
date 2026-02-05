@@ -1,7 +1,7 @@
 // Provider-specific Operations Readiness Assessment Questions
 // Each provider type has 10 tailored questions based on their regulatory requirements
 
-import { ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+import type { ProviderTypeId, ServiceProviderTypeId } from "@/constants/providerTypes";
 
 export interface AssessmentQuestionOption {
   label: string;
@@ -163,7 +163,7 @@ const moneyManagerQuestions: AssessmentQuestion[] = [
 ];
 
 // Map provider types to their assessment data
-export const providerAssessmentMap: Record<ProviderTypeId, AssessmentQuestion[]> = {
+export const providerAssessmentMap: Record<ServiceProviderTypeId, AssessmentQuestion[]> = {
   icf: icfQuestions,
   "group-home": groupHomeQuestions,
   "shared-living": sharedLivingQuestions,

@@ -1,5 +1,5 @@
 import { Landmark, Building, Users, HandCoins, Car, Home, Heart, Wallet, Briefcase, School, Sun } from "lucide-react";
-import { ProviderTypeId } from "./providerTypes";
+import type { ProviderTypeId, ServiceProviderTypeId } from "./providerTypes";
 
 export interface FundingOption {
   name: string;
@@ -455,7 +455,7 @@ const providerSpecificFundingOptions: Partial<Record<ProviderTypeId, FundingOpti
 };
 
 // Provider-specific scenarios
-export const providerScenarios: Record<ProviderTypeId, FundingScenario[]> = {
+export const providerScenarios: Record<ServiceProviderTypeId, FundingScenario[]> = {
   "icf": [
     {
       title: "The ICF Acquisition",
@@ -821,7 +821,7 @@ export const providerScenarios: Record<ProviderTypeId, FundingScenario[]> = {
 };
 
 // Provider-specific pitfalls
-export const providerPitfalls: Record<ProviderTypeId, FundingPitfall[]> = {
+export const providerPitfalls: Record<ServiceProviderTypeId, FundingPitfall[]> = {
   "icf": [
     {
       title: "Underestimating Renovation Costs",

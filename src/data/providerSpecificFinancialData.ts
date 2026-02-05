@@ -1,7 +1,7 @@
-import { ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+import type { ProviderTypeId, ServiceProviderTypeId } from "@/constants/providerTypes";
 
 // Provider-specific pitfalls
-export const PROVIDER_PITFALLS: Record<ProviderTypeId, {
+export const PROVIDER_PITFALLS: Record<ServiceProviderTypeId, {
   pitfalls: Array<{
     id: string;
     title: string;
@@ -385,7 +385,7 @@ export const PROVIDER_PITFALLS: Record<ProviderTypeId, {
 };
 
 // Provider-specific pre-launch checklist
-export const PROVIDER_CHECKLISTS: Record<ProviderTypeId, string[]> = {
+export const PROVIDER_CHECKLISTS: Record<ServiceProviderTypeId, string[]> = {
   "group-home": [
     "Calculate 4-6 months staffing costs for 24/7 coverage",
     "Budget for property modifications (fire safety, accessibility)",
@@ -489,7 +489,7 @@ export const PROVIDER_CHECKLISTS: Record<ProviderTypeId, string[]> = {
 };
 
 // Provider-specific savings goals
-export const PROVIDER_SAVINGS_GOALS: Record<ProviderTypeId, {
+export const PROVIDER_SAVINGS_GOALS: Record<ServiceProviderTypeId, {
   applicationFees: number;
   licensingCosts: number;
   insuranceDeposit: number;
@@ -591,7 +591,7 @@ export const PROVIDER_SAVINGS_GOALS: Record<ProviderTypeId, {
 };
 
 // Provider-specific alternative funding scenarios
-export const PROVIDER_FUNDING_SCENARIOS: Record<ProviderTypeId, Array<{
+export const PROVIDER_FUNDING_SCENARIOS: Record<ServiceProviderTypeId, Array<{
   title: string;
   situation: string;
   approach: string;

@@ -1,4 +1,4 @@
-import { ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+import type { ProviderTypeId, ServiceProviderTypeId } from "@/constants/providerTypes";
 
 // Provider-specific strategies for each client acquisition section
 export interface ProviderStrategyOverrides {
@@ -36,7 +36,7 @@ export interface ProviderStrategyOverrides {
   };
 }
 
-export const PROVIDER_CLIENT_ACQUISITION_DATA: Record<ProviderTypeId, ProviderStrategyOverrides> = {
+export const PROVIDER_CLIENT_ACQUISITION_DATA: Record<ServiceProviderTypeId, ProviderStrategyOverrides> = {
   "adult-day": {
     ssaRelationships: {
       tips: [

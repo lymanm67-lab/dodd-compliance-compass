@@ -1,7 +1,7 @@
 // Provider-specific demo data for Sustaining Agency page and Financial Health Dashboard
 // Each provider type has tailored financial metrics and checklist data reflecting their operations
 
-import { ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+import type { ProviderTypeId, ServiceProviderTypeId } from "@/constants/providerTypes";
 
 export interface ProviderDemoMetrics {
   currentCash: number;
@@ -13,7 +13,7 @@ export interface ProviderDemoMetrics {
 }
 
 // Provider-specific demo financial metrics - reflecting realistic Ohio agency scenarios
-export const PROVIDER_DEMO_METRICS: Record<ProviderTypeId, ProviderDemoMetrics> = {
+export const PROVIDER_DEMO_METRICS: Record<ServiceProviderTypeId, ProviderDemoMetrics> = {
   // ICF (large 24/7 facility) - highest revenue/expenses
   "icf": {
     currentCash: 285000,
@@ -107,7 +107,7 @@ export const PROVIDER_DEMO_METRICS: Record<ProviderTypeId, ProviderDemoMetrics> 
 };
 
 // Provider-specific demo checklist items - reflecting typical compliance state
-export const PROVIDER_DEMO_CHECKLIST: Record<ProviderTypeId, string[]> = {
+export const PROVIDER_DEMO_CHECKLIST: Record<ServiceProviderTypeId, string[]> = {
   "icf": [
     "daily-1", "daily-2", "daily-3", "daily-4", "daily-5", "daily-6",
     "weekly-1", "weekly-2", "weekly-3", "weekly-4", "weekly-5", "weekly-6",
@@ -181,7 +181,7 @@ export const PROVIDER_DEMO_CHECKLIST: Record<ProviderTypeId, string[]> = {
 };
 
 // Provider-specific demo assessment answers (scores 0-3 for each question)
-export const PROVIDER_DEMO_ASSESSMENT: Record<ProviderTypeId, Record<string, number>> = {
+export const PROVIDER_DEMO_ASSESSMENT: Record<ServiceProviderTypeId, Record<string, number>> = {
   "icf": {
     "icf-1": 3, "icf-2": 3, "icf-3": 3, "icf-4": 2, "icf-5": 3,
     "icf-6": 2, "icf-7": 3, "icf-8": 3, "icf-9": 2, "icf-10": 2

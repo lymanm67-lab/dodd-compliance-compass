@@ -34,6 +34,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { cn } from "@/lib/utils";
 import { useProviderSelection, ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+import type { ServiceProviderTypeId } from "@/constants/providerTypes";
 import { PROVIDER_PITFALLS, PROVIDER_CHECKLISTS } from "@/data/providerSpecificFinancialData";
 
 const TTS_SCRIPT = `Financial Stewardship is critical for new agency owners. Many agencies fail not from lack of clients, but from cash flow problems.
@@ -80,7 +81,7 @@ const PLANNING_CHECKLIST = [
 ];
 
 // Provider-specific scenarios
-const PROVIDER_SCENARIOS: Record<ProviderTypeId, {
+const PROVIDER_SCENARIOS: Record<ServiceProviderTypeId, {
   scenarios: typeof DEFAULT_SCENARIOS;
   ttsScript: string;
 }> = {

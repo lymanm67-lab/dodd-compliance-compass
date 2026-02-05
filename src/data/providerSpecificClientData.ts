@@ -1,7 +1,7 @@
-import { ProviderTypeId } from "@/contexts/ProviderSelectionContext";
+import type { ProviderTypeId, ServiceProviderTypeId } from "@/constants/providerTypes";
 
 // Provider-specific client acquisition strategies
-export const PROVIDER_CLIENT_STRATEGIES: Record<ProviderTypeId, {
+export const PROVIDER_CLIENT_STRATEGIES: Record<ServiceProviderTypeId, {
   primarySources: string[];
   keyRelationships: string[];
   marketingTips: string[];
@@ -220,7 +220,7 @@ export const PROVIDER_CLIENT_STRATEGIES: Record<ProviderTypeId, {
 };
 
 // Provider-specific networking organizations
-export const PROVIDER_NETWORKING_ORGS: Record<ProviderTypeId, Array<{
+export const PROVIDER_NETWORKING_ORGS: Record<ServiceProviderTypeId, Array<{
   name: string;
   description: string;
   website: string;
