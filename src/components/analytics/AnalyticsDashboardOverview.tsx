@@ -115,7 +115,7 @@ export function AnalyticsDashboardOverview() {
                 </div>
                 <div>
                   <h3 className="font-semibold flex items-center gap-2">
-                    About Industry Analytics
+                    About DSP Survey Analytics
                     <Info className="h-4 w-4 text-muted-foreground" />
                   </h3>
                   <p className="text-sm text-muted-foreground">
