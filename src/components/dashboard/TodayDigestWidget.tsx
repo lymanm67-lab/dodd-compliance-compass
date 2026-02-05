@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useProviderType } from "@/hooks/useProviderType";
 import { cn } from "@/lib/utils";
 import {
   CalendarCheck,
@@ -33,6 +34,8 @@ interface DigestItem {
 
 export function TodayDigestWidget() {
   const { user } = useAuth();
+  const { providerType } = useProviderType();
+  const isConsultant = providerType === "consultant";
   const [items, setItems] = useState<DigestItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -74,47 +77,51 @@ export function TodayDigestWidget() {
         });
       });
 
-      // 2. Pending EVV clock-ins (visits with no clock-out today)
-      const todayStr = new Date().toISOString().split("T")[0];
-      const { data: visits } = await supabase
-        .from("evv_visits")
-        .select("*, evv_clients(first_name, last_name)")
-        .eq("user_id", user.id)
-        .eq("status", "in_progress")
-        .limit(5);
+      // 2. Pending EVV clock-ins (skip for consultants)
+      if (!isConsultant) {
+        const todayStr = new Date().toISOString().split("T")[0];
+        const { data: visits } = await supabase
+          .from("evv_visits")
+          .select("*, evv_clients(first_name, last_name)")
+          .eq("user_id", user.id)
+          .eq("status", "in_progress")
+          .limit(5);
 
-      visits?.forEach((visit) => {
-        const clientName = visit.evv_clients
-          ? `${visit.evv_clients.first_name} ${visit.evv_clients.last_name}`
-          : "Unknown Client";
-        digestItems.push({
-          id: `visit-${visit.id}`,
-          type: "clock_in",
-          title: `Pending clock-out: ${clientName}`,
-          subtitle: visit.service_type,
-          urgency: "warning",
-          href: "/evv",
+        visits?.forEach((visit) => {
+          const clientName = visit.evv_clients
+            ? `${visit.evv_clients.first_name} ${visit.evv_clients.last_name}`
+            : "Unknown Client";
+          digestItems.push({
+            id: `visit-${visit.id}`,
+            type: "clock_in",
+            title: `Pending clock-out: ${clientName}`,
+            subtitle: visit.service_type,
+            urgency: "warning",
+            href: "/evv",
+          });
         });
-      });
+      }
 
-      // 3. Overdue billing claims
-      const { data: claims } = await supabase
-        .from("billing_claims")
-        .select("*")
-        .eq("user_id", user.id)
-        .eq("status", "denied")
-        .limit(5);
+      // 3. Overdue billing claims (skip for consultants)
+      if (!isConsultant) {
+        const { data: claims } = await supabase
+          .from("billing_claims")
+          .select("*")
+          .eq("user_id", user.id)
+          .eq("status", "denied")
+          .limit(5);
 
-      claims?.forEach((claim) => {
-        digestItems.push({
-          id: `claim-${claim.id}`,
-          type: "overdue",
-          title: `Denied claim: ${claim.service_code}`,
-          subtitle: claim.denial_reason || "Review required",
-          urgency: "critical",
-          href: "/billing",
+        claims?.forEach((claim) => {
+          digestItems.push({
+            id: `claim-${claim.id}`,
+            type: "overdue",
+            title: `Denied claim: ${claim.service_code}`,
+            subtitle: claim.denial_reason || "Review required",
+            urgency: "critical",
+            href: "/billing",
+          });
         });
-      });
+      }
 
       // 4. Unread notifications
       const { data: notifications } = await supabase
