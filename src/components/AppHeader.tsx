@@ -237,7 +237,7 @@ export function AppHeader() {
                       isPresentationMode ? "bg-primary/20 text-primary" : "hover:bg-accent/50"
                     )}
                   >
-                    <Eye className="h-4 w-4" />
+                    <Eye className="h-4 w-4 text-violet-400" />
                     <span>{isPresentationMode ? "Presenting" : "Presentation Mode"}</span>
                   </button>
                 )}
@@ -245,7 +245,7 @@ export function AppHeader() {
                 {/* Sales Deck Generator - Admin Only */}
                 {isAdmin && (
                   <div className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors">
-                    <Presentation className="h-4 w-4" />
+                    <Presentation className="h-4 w-4 text-pink-400" />
                     <SalesDeckGenerator />
                   </div>
                 )}
@@ -283,7 +283,7 @@ export function AppHeader() {
                         to="/profile"
                         className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm hover:bg-accent/50 transition-colors"
                       >
-                        <User className="h-4 w-4" />
+                        <User className="h-4 w-4 text-sky-400" />
                         <span>Profile</span>
                       </Link>
                     </SheetClose>
@@ -293,7 +293,7 @@ export function AppHeader() {
                       onClick={() => signOut()}
                       className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm hover:bg-accent/50 transition-colors"
                     >
-                      <LogOut className="h-4 w-4" />
+                      <LogOut className="h-4 w-4 text-rose-400" />
                       <span>Logout</span>
                     </button>
                   </>
@@ -348,7 +348,7 @@ export function AppHeader() {
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9" asChild>
                 <Link to="/demo-training">
-                  <PlayCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <PlayCircle className="h-4 w-4 sm:h-5 sm:w-5 text-green-400" />
                 </Link>
               </Button>
             </TooltipTrigger>
@@ -373,7 +373,7 @@ export function AppHeader() {
                   window.location.reload();
                 }}
               >
-                <RefreshCw className="h-4 w-4 sm:h-5 sm:w-5" />
+                <RefreshCw className="h-4 w-4 sm:h-5 sm:w-5 text-blue-400" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -392,7 +392,7 @@ export function AppHeader() {
                 )}
                 onClick={toggleDemoMode}
               >
-                <FlaskConical className="h-4 w-4 sm:h-5 sm:w-5" />
+                <FlaskConical className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-400" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -412,7 +412,7 @@ export function AppHeader() {
                   )}
                   onClick={togglePresentationMode}
                 >
-                  <Eye className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <Eye className="h-4 w-4 sm:h-5 sm:w-5 text-violet-400" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
@@ -461,7 +461,7 @@ export function AppHeader() {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9">
-                        <User className="h-4 w-4 sm:h-5 sm:w-5" />
+                        <User className="h-4 w-4 sm:h-5 sm:w-5 text-sky-400" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
