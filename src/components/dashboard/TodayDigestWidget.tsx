@@ -229,9 +229,9 @@ export function TodayDigestWidget() {
                   >
                     <Icon className={cn("h-4 w-4 flex-shrink-0", config.iconColor)} />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-foreground truncate">{item.title}</p>
+                      <p className="text-sm font-medium text-foreground break-words">{item.title}</p>
                       {item.subtitle && (
-                        <p className="text-xs text-muted-foreground truncate">{item.subtitle}</p>
+                        <p className="text-xs text-muted-foreground">{item.subtitle}</p>
                       )}
                     </div>
                     <ArrowRight className="h-3 w-3 text-muted-foreground flex-shrink-0" />
