@@ -29,6 +29,7 @@ import {
   Receipt,
   UserSearch,
   Briefcase,
+  FolderKanban,
   type LucideIcon,
 } from "lucide-react";
 
@@ -124,6 +125,7 @@ export const navCategories: NavCategory[] = [
       { href: "/payroll-integrations", label: "Payroll Sync", icon: DollarSign, iconColor: "text-emerald-500", tier: "professional" },
       { href: "/county-board-portal", label: "County Boards", icon: Building2, iconColor: "text-indigo-500", tier: "agency" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth" },
+      { href: "/projects", label: "Projects", icon: FolderKanban, iconColor: "text-sky-500", tier: "growth" },
     ],
   },
   // 6b. Consultant Dashboard (visible only for consultant provider type via nav mapping)
