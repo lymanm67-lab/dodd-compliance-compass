@@ -60,6 +60,8 @@ import { MessageSquare, Zap } from "lucide-react";
 import { AIAssistant } from "@/components/AIAssistant";
 import { HIPAAAcknowledgmentCard } from "@/components/documents/HIPAAAcknowledgmentCard";
 import { format, parseISO, isPast, differenceInDays } from "date-fns";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 
 interface Document {
   id: string;
@@ -91,11 +93,26 @@ export default function DocumentVaultPage() {
   const [storedDocuments, setStoredDocuments] = useLocalStorage<Document[]>("documentVault", []);
   const { isDemoMode, demoDataCleared } = useDemo();
   const { settings } = useDemoSettings();
+  const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState("all");
   const [showUpload, setShowUpload] = useState(false);
   const [selectedDoc, setSelectedDoc] = useState<Document | null>(null);
+  const [assessmentCount, setAssessmentCount] = useState(0);
   
+  // Fetch completed assessments count from database
+  useEffect(() => {
+    if (!user?.id) return;
+    const fetchAssessmentCount = async () => {
+      const [ops, snapshots] = await Promise.all([
+        supabase.from("operations_assessment_results").select("id", { count: "exact", head: true }).eq("user_id", user.id),
+        supabase.from("snapshot_results").select("id", { count: "exact", head: true }).eq("user_id", user.id),
+      ]);
+      setAssessmentCount((ops.count ?? 0) + (snapshots.count ?? 0));
+    };
+    fetchAssessmentCount();
+  }, [user?.id]);
+
   // Use demo data if in demo mode and not cleared
   const showDemoData = isDemoMode && settings.showDocuments && !demoDataCleared;
   const documents = showDemoData ? demoDocuments : storedDocuments;
@@ -129,12 +146,13 @@ export default function DocumentVaultPage() {
   }, [documents, searchTerm, activeTab]);
 
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: documents.length };
+    const counts: Record<string, number> = { all: documents.length + assessmentCount };
     Object.keys(categoryConfig).forEach(cat => {
       counts[cat] = documents.filter(d => d.category === cat).length;
     });
+    counts.report = (counts.report || 0) + assessmentCount;
     return counts;
-  }, [documents]);
+  }, [documents, assessmentCount]);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
