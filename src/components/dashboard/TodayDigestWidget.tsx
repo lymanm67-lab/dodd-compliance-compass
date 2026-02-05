@@ -19,6 +19,7 @@ import {
   Bell,
   FileText,
   Loader2,
+  X,
 } from "lucide-react";
 import { format, isToday, isTomorrow, differenceInDays, parseISO, isPast } from "date-fns";
 
@@ -37,7 +38,14 @@ export function TodayDigestWidget() {
   const { providerType } = useProviderType();
   const isConsultant = providerType === "consultant";
   const [items, setItems] = useState<DigestItem[]>([]);
+  const [dismissedIds, setDismissedIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
+
+  const dismissItem = (id: string) => {
+    setDismissedIds((prev) => new Set(prev).add(id));
+  };
+
+  const visibleItems = items.filter((i) => !dismissedIds.has(i.id));
 
   useEffect(() => {
     if (!user) return;
@@ -174,8 +182,8 @@ export function TodayDigestWidget() {
     },
   };
 
-  const criticalCount = items.filter((i) => i.urgency === "critical").length;
-  const warningCount = items.filter((i) => i.urgency === "warning").length;
+  const criticalCount = visibleItems.filter((i) => i.urgency === "critical").length;
+  const warningCount = visibleItems.filter((i) => i.urgency === "warning").length;
 
   return (
     <Card className="border-0 shadow-lg bg-gradient-to-br from-card to-card/80 overflow-hidden">
@@ -194,12 +202,12 @@ export function TodayDigestWidget() {
               </Badge>
             )}
             {warningCount > 0 && (
-              <Badge className="bg-amber-500 text-white text-[10px]">
+              <Badge variant="outline" className="border-amber-500 text-amber-500 text-[10px]">
                 {warningCount} pending
               </Badge>
             )}
-            {items.length === 0 && !loading && (
-              <Badge className="bg-emerald-500 text-white text-[10px]">
+            {visibleItems.length === 0 && !loading && (
+              <Badge variant="outline" className="border-emerald-500 text-emerald-500 text-[10px]">
                 All clear ✓
               </Badge>
             )}
@@ -211,7 +219,7 @@ export function TodayDigestWidget() {
           <div className="flex items-center justify-center py-8">
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
-        ) : items.length === 0 ? (
+        ) : visibleItems.length === 0 ? (
           <div className="text-center py-6">
             <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto mb-2" />
             <p className="text-sm font-medium text-foreground">You're all caught up!</p>
@@ -221,19 +229,19 @@ export function TodayDigestWidget() {
           </div>
         ) : (
           <div className="max-h-[320px] overflow-y-auto space-y-2">
-              {items.map((item) => {
-                const config = urgencyConfig[item.urgency];
-                const Icon = config.icon;
-                return (
-                  <Link
-                    key={item.id}
-                    to={item.href || "#"}
-                    className={cn(
-                      "flex items-center gap-3 p-3 rounded-lg border transition-all hover:scale-[1.01] hover:shadow-md overflow-hidden",
-                      config.bg,
-                      config.border
-                    )}
-                  >
+            {visibleItems.map((item) => {
+              const config = urgencyConfig[item.urgency];
+              const Icon = config.icon;
+              return (
+                <div
+                  key={item.id}
+                  className={cn(
+                    "flex items-center gap-3 p-3 rounded-lg border transition-all hover:shadow-md overflow-hidden group",
+                    config.bg,
+                    config.border
+                  )}
+                >
+                  <Link to={item.href || "#"} className="flex items-center gap-3 flex-1 min-w-0">
                     <Icon className={cn("h-4 w-4 flex-shrink-0", config.iconColor)} />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-foreground break-words">{item.title}</p>
@@ -243,8 +251,16 @@ export function TodayDigestWidget() {
                     </div>
                     <ArrowRight className="h-3 w-3 text-muted-foreground flex-shrink-0" />
                   </Link>
-                );
-              })}
+                  <button
+                    onClick={() => dismissItem(item.id)}
+                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-muted flex-shrink-0"
+                    aria-label="Dismiss notification"
+                  >
+                    <X className="h-3 w-3 text-muted-foreground" />
+                  </button>
+                </div>
+              );
+            })}
           </div>
         )}
       </CardContent>
