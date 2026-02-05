@@ -18,6 +18,7 @@ import { SnapshotPDFExport } from "@/components/SnapshotPDFExport";
 import { SuccessJourney } from "@/components/SuccessJourney";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { DemoDataSummaryDashboard } from "@/components/DemoDataSummaryDashboard";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { SubscriptionStatusCard } from "@/components/SubscriptionStatusCard";
 import { ColorfulMetricsDashboard } from "@/components/dashboard/ColorfulMetricsDashboard";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
@@ -29,6 +30,8 @@ import { BillingPushNotifications } from "@/components/billable/BillingPushNotif
 import { EVVReconciliationTool } from "@/components/billable/EVVReconciliationTool";
 import { DashboardTTSInstructions } from "@/components/DashboardTTSInstructions";
 import { useDemo, demoSnapshotResults, demoSitePrepProgress, demoTrainingStatuses } from "@/contexts/DemoContext";
+import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
+import { toast } from "sonner";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import {
   SitePrepItemState,
@@ -151,6 +154,51 @@ export default function CommandDashboard() {
   const { isDemoMode } = useDemo();
   const { settings } = useDemoSettings();
   const showDemoData = isDemoMode && settings.showAnalytics;
+  
+  // Demo instruction TTS
+  const [isDemoInstructionSpeaking, setIsDemoInstructionSpeaking] = useState(false);
+  
+  const DEMO_INSTRUCTION_TTS_SCRIPT = `Welcome to the FocusOS Command Center. This is your central hub for managing all compliance activities.
+
+To see sample data and explore all features, activate Demo Mode by clicking the flask icon in the top header. Look for the chemistry flask icon next to the menu. When Demo Mode is active, the banner turns green and you'll see pre-populated billing metrics, site prep progress, and training data.
+
+In Demo Mode, you can explore the Overview tab with compliance status across all domains. The Live Claims tab tracks billing submissions in real-time. The E-V-V tab helps reconcile electronic visit verification data. Appeals manages claim disputes. A-I Analysis provides intelligent insights on billing patterns. Digests shows scheduled reports. And Alerts keeps you informed.
+
+The Quick Actions section provides shortcuts to Site Prep, Training Matrix, Game Plan, and other essential tools. The traffic light system shows green for on-track items, yellow for attention needed, and red for urgent issues.
+
+To exit Demo Mode, simply click the X button on the green demo banner. Your real data will remain untouched.`;
+
+  const speakDemoInstruction = async () => {
+    if (!window.speechSynthesis) {
+      toast.error("Text-to-speech not supported");
+      return;
+    }
+
+    if (isDemoInstructionSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsDemoInstructionSpeaking(false);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    await waitForVoices();
+
+    const text = addNaturalPauses(DEMO_INSTRUCTION_TTS_SCRIPT);
+    const utterance = createNaturalUtterance(text);
+
+    utterance.onstart = () => setIsDemoInstructionSpeaking(true);
+    utterance.onend = () => setIsDemoInstructionSpeaking(false);
+    utterance.onerror = () => setIsDemoInstructionSpeaking(false);
+
+    window.speechSynthesis.speak(utterance);
+  };
+
+  // Cleanup TTS on unmount
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis.cancel();
+    };
+  }, []);
   
   // Snapshot results from localStorage
   const [snapshotResults, setSnapshotResults] = useState<ResultsMap | null>(null);
@@ -384,6 +432,12 @@ export default function CommandDashboard() {
             </div>
           </div>
 
+          <DemoModeActivationTip 
+            description="sample billing metrics, compliance data, and operational tools"
+            onTTSClick={speakDemoInstruction}
+            isTTSSpeaking={isDemoInstructionSpeaking}
+            className="mb-6"
+          />
           <DashboardTTSInstructions />
           <DemoDataSummaryDashboard variant="full" className="mb-6" />
 
