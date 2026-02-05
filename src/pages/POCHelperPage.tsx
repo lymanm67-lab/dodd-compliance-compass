@@ -51,7 +51,6 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
-import { DemoModeBanner } from "@/components/DemoModeBanner";
 import { toast as sonnerToast } from "sonner";
 import { format, parseISO } from "date-fns";
 
@@ -351,9 +350,6 @@ ${poc.verificationMethod}
       />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
-          {/* Demo Mode Banner */}
-          {isDemoMode && <DemoModeBanner />}
-          
           {/* Navigation Header */}
           <PageTourHeader routePath="/poc" />
           

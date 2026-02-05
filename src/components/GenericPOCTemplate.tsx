@@ -57,7 +57,7 @@ export function GenericPOCTemplate() {
           </p>
           
           <div className="grid md:grid-cols-3 gap-4 mb-4">
-            <Card className="bg-card border-l-4 border-l-primary">
+            <Card className="bg-card border-l-4 border-l-primary h-full">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -85,7 +85,7 @@ export function GenericPOCTemplate() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-l-4 border-l-red-500">
+            <Card className="bg-card border-l-4 border-l-red-500 h-full">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center">
@@ -113,7 +113,7 @@ export function GenericPOCTemplate() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-l-4 border-l-accent">
+            <Card className="bg-card border-l-4 border-l-accent h-full">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
@@ -143,7 +143,7 @@ export function GenericPOCTemplate() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-4">
-            <Card className="bg-card border-l-4 border-l-[hsl(var(--traffic-green))]">
+            <Card className="bg-card border-l-4 border-l-[hsl(var(--traffic-green))] h-full">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full bg-[hsl(var(--traffic-green))]/10 flex items-center justify-center">
@@ -171,7 +171,7 @@ export function GenericPOCTemplate() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-l-4 border-l-purple-500">
+            <Card className="bg-card border-l-4 border-l-purple-500 h-full">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center">
@@ -199,7 +199,7 @@ export function GenericPOCTemplate() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-l-4 border-l-sky-500">
+            <Card className="bg-card border-l-4 border-l-sky-500 h-full">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full bg-sky-500/10 flex items-center justify-center">
