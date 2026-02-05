@@ -171,7 +171,7 @@ export function TodayDigestWidget() {
   const warningCount = items.filter((i) => i.urgency === "warning").length;
 
   return (
-    <Card className="border-0 shadow-lg bg-gradient-to-br from-card to-card/80">
+    <Card className="border-0 shadow-lg bg-gradient-to-br from-card to-card/80 overflow-hidden">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg flex items-center gap-2">
