@@ -198,20 +198,20 @@ export function EVVDashboard() {
           ) : (
             <div className="space-y-4">
               {recentVisits.map((visit) => (
-                <div key={visit.id} className="flex items-center justify-between p-3 rounded-lg border">
-                  <div>
+                <div key={visit.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-lg border">
+                  <div className="min-w-0">
                     <p className="font-medium">
                       {visit.evv_clients?.first_name} {visit.evv_clients?.last_name}
                     </p>
-                    <p className="text-sm text-muted-foreground">{visit.service_type}</p>
+                    <p className="text-sm text-muted-foreground truncate">{visit.service_type}</p>
                     <p className="text-xs text-muted-foreground">
                       {visit.actual_clock_in && new Date(visit.actual_clock_in).toLocaleString()}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-shrink-0">
                     {getStatusBadge(visit.status)}
                     {visit.verification_status === "verified" && (
-                      <Badge variant="outline" className="text-primary border-primary">
+                      <Badge variant="outline" className="text-primary border-primary whitespace-nowrap">
                         <CheckCircle2 className="h-3 w-3 mr-1" />
                         GPS
                       </Badge>
