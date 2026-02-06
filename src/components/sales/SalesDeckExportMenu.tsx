@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -26,12 +26,16 @@ import {
   ChevronDown,
   Info,
   Loader2,
+  Trash2,
+  ImagePlus,
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { toast } from "sonner";
 import { SALES_DECK_SLIDES, type SalesDeckSlide } from "./SalesDeckSlides";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
 import pptxgen from "pptxgenjs";
+import { useCustomSlides } from "@/hooks/useCustomSlides";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const APP_URL = "https://dodd-compliance-compass.lovable.app";
 
@@ -43,6 +47,8 @@ export function SalesDeckExportMenu({ className }: SalesDeckExportMenuProps) {
   const [isExporting, setIsExporting] = useState(false);
   const [showUploadDialog, setShowUploadDialog] = useState(false);
   const [showIntegrationDialog, setShowIntegrationDialog] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { customSlides, isUploading, uploadSlides, deleteSlide } = useCustomSlides();
 
   const exportToPowerPoint = async () => {
     setIsExporting(true);
@@ -452,33 +458,85 @@ export function SalesDeckExportMenu({ className }: SalesDeckExportMenuProps) {
 
       {/* Upload Custom Deck Dialog */}
       <Dialog open={showUploadDialog} onOpenChange={setShowUploadDialog}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Upload className="h-5 w-5 text-primary" />
-              Upload Custom Deck
+              Upload Custom Slides
             </DialogTitle>
             <DialogDescription>
-              Import your own PowerPoint presentation to customize the sales deck.
+              Upload slide images (PNG, JPG, WebP) to add custom slides to your deck. Max 5MB per file.
             </DialogDescription>
           </DialogHeader>
-          <Alert>
-            <Info className="h-4 w-4" />
-            <AlertTitle>Coming Soon</AlertTitle>
-            <AlertDescription>
-              Full PPTX parsing and custom deck upload functionality is currently in development. 
-              This feature will allow you to:
-              <ul className="list-disc list-inside mt-2 space-y-1 text-sm">
-                <li>Upload and parse existing PowerPoint files</li>
-                <li>Merge custom slides with the standard deck</li>
-                <li>Reorder and customize the presentation flow</li>
-                <li>Save multiple deck variations</li>
-              </ul>
-            </AlertDescription>
-          </Alert>
-          <div className="flex justify-end">
+
+          {/* Upload area */}
+          <div
+            className="border-2 border-dashed border-muted-foreground/30 rounded-lg p-6 text-center cursor-pointer hover:border-primary/50 transition-colors"
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              multiple
+              className="hidden"
+              onChange={(e) => {
+                if (e.target.files && e.target.files.length > 0) {
+                  uploadSlides(e.target.files);
+                  e.target.value = "";
+                }
+              }}
+            />
+            {isUploading ? (
+              <div className="flex flex-col items-center gap-2">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <p className="text-sm text-muted-foreground">Uploading...</p>
+              </div>
+            ) : (
+              <div className="flex flex-col items-center gap-2">
+                <ImagePlus className="h-8 w-8 text-muted-foreground" />
+                <p className="text-sm font-medium">Click to select slide images</p>
+                <p className="text-xs text-muted-foreground">PNG, JPG, or WebP • Multiple files supported</p>
+              </div>
+            )}
+          </div>
+
+          {/* Existing custom slides */}
+          {customSlides.length > 0 && (
+            <div className="space-y-2">
+              <p className="text-sm font-medium">{customSlides.length} custom slide{customSlides.length !== 1 ? "s" : ""}</p>
+              <ScrollArea className="max-h-48">
+                <div className="grid grid-cols-3 gap-2">
+                  {customSlides.map((slide) => (
+                    <div key={slide.id} className="relative group rounded-md overflow-hidden border">
+                      <img
+                        src={slide.publicUrl}
+                        alt={slide.title || slide.file_name}
+                        className="w-full aspect-video object-cover"
+                      />
+                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <Button
+                          variant="destructive"
+                          size="icon"
+                          className="h-7 w-7"
+                          onClick={() => deleteSlide(slide)}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </Button>
+                      </div>
+                      <p className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-[10px] px-1 py-0.5 truncate">
+                        {slide.title || slide.file_name}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </ScrollArea>
+            </div>
+          )}
+
+          <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={() => setShowUploadDialog(false)}>
-              Got it
+              Done
             </Button>
           </div>
         </DialogContent>

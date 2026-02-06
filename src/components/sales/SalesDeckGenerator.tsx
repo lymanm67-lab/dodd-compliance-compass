@@ -24,6 +24,7 @@ import {
   Vote
 } from "lucide-react";
 import { SALES_DECK_SLIDES, type SalesDeckSlide } from "./SalesDeckSlides";
+import { useCustomSlides } from "@/hooks/useCustomSlides";
 import { toast } from "sonner";
 import { SalesDeckExportMenu } from "./SalesDeckExportMenu";
 import { cn } from "@/lib/utils";
@@ -51,15 +52,18 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const [showNotes, setShowNotes] = useState(true);
   const [showLiveDemo, setShowLiveDemo] = useState(false);
   const { isPresentationMode, togglePresentationMode } = usePresentation();
+  const { customSlides } = useCustomSlides();
+
+  const totalSlideCount = SALES_DECK_SLIDES.length + customSlides.length;
 
   const goToNextSlide = () => {
     setShowLiveDemo(false);
-    setCurrentSlide((prev) => (prev + 1) % SALES_DECK_SLIDES.length);
+    setCurrentSlide((prev) => (prev + 1) % totalSlideCount);
   };
 
   const goToPrevSlide = () => {
     setShowLiveDemo(false);
-    setCurrentSlide((prev) => (prev - 1 + SALES_DECK_SLIDES.length) % SALES_DECK_SLIDES.length);
+    setCurrentSlide((prev) => (prev - 1 + totalSlideCount) % totalSlideCount);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -267,11 +271,30 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
     `;
   };
 
-  const currentSlideData = SALES_DECK_SLIDES[currentSlide];
+  const isCustomSlide = currentSlide >= SALES_DECK_SLIDES.length;
+  const currentCustomSlide = isCustomSlide ? customSlides[currentSlide - SALES_DECK_SLIDES.length] : null;
+  const currentSlideData = isCustomSlide
+    ? {
+        title: currentCustomSlide?.title || "Custom Slide",
+        subtitle: "",
+        section: "Custom",
+        sectionTime: "",
+        bgGradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
+        bulletPoints: undefined,
+        keyStats: undefined,
+        ctaText: undefined,
+        presenterNotes: undefined,
+        demoRoute: undefined,
+        showQRCode: false,
+        imageUrl: currentCustomSlide?.publicUrl,
+        imagePosition: "background" as const,
+        hideTitle: true,
+      } as SalesDeckSlide
+    : SALES_DECK_SLIDES[currentSlide];
 
   // Group slides by section for the section indicator
   const sections = [...new Set(SALES_DECK_SLIDES.map(s => s.section))];
-  const currentSectionIndex = sections.indexOf(currentSlideData.section);
+  const currentSectionIndex = isCustomSlide ? -1 : sections.indexOf(currentSlideData.section);
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -438,7 +461,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                 </div>
               )}
               <div className="absolute bottom-4 right-6 text-sm text-white/60 z-10">
-                {currentSlide + 1} / {SALES_DECK_SLIDES.length}
+                {currentSlide + 1} / {totalSlideCount}
               </div>
 
               {/* Side image - left position */}
@@ -596,7 +619,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         )}
 
         {/* Section Progress */}
-        <div className="flex items-center gap-1 justify-center py-2">
+        <div className="flex items-center gap-1 justify-center py-2 flex-wrap">
           {sections.map((section, i) => (
             <div
               key={section}
@@ -610,6 +633,18 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
               {section}
             </div>
           ))}
+          {customSlides.length > 0 && (
+            <div
+              className={cn(
+                "px-2 py-1 text-xs rounded-full transition-colors",
+                isCustomSlide
+                  ? "bg-primary text-primary-foreground" 
+                  : "bg-muted text-muted-foreground"
+              )}
+            >
+              Custom ({customSlides.length})
+            </div>
+          )}
         </div>
 
         {/* Navigation */}
@@ -636,12 +671,23 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                 title={slide.title}
               />
             ))}
+            {customSlides.map((slide, i) => (
+              <button
+                key={`custom-${slide.id}`}
+                onClick={() => setCurrentSlide(SALES_DECK_SLIDES.length + i)}
+                className={cn(
+                  "w-2 h-2 rounded-full transition-colors ring-1 ring-primary/30",
+                  SALES_DECK_SLIDES.length + i === currentSlide ? "bg-primary" : "bg-accent hover:bg-accent-foreground/50"
+                )}
+                title={slide.title || slide.file_name}
+              />
+            ))}
           </div>
 
           <Button
             variant="outline"
             onClick={goToNextSlide}
-            disabled={currentSlide === SALES_DECK_SLIDES.length - 1}
+            disabled={currentSlide === totalSlideCount - 1}
           >
             Next
             <ChevronRight className="h-4 w-4 ml-2" />
