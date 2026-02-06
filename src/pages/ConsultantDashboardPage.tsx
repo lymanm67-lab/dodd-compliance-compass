@@ -389,34 +389,19 @@ export default function ConsultantDashboardPage() {
                   />
                 ) : (dbClients.length > 0 || clients.length > 0) ? (
                   <>
-                    <ScrollArea className="w-full">
-                      <Table>
+                    <div className="w-full overflow-x-auto">
+                      <Table className="min-w-[700px]">
                         <TableHeader>
                           <TableRow>
-                            <TableHead>Agency</TableHead>
-                            <TableHead>Name</TableHead>
-                            <TableHead className="hidden lg:table-cell">Type</TableHead>
-                            <TableHead className="hidden sm:table-cell">
-                              <span className="hidden lg:inline">Stage</span>
-                              <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><GitBranch className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
-                            </TableHead>
-                            <TableHead className="hidden lg:table-cell">
-                              <span className="hidden xl:inline">Status</span>
-                              <Tooltip><TooltipTrigger asChild className="inline xl:hidden"><span><Activity className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Status</TooltipContent></Tooltip>
-                            </TableHead>
-                            <TableHead className="hidden lg:table-cell text-center">
-                              <span className="hidden xl:inline">Score</span>
-                              <Tooltip><TooltipTrigger asChild className="inline xl:hidden"><span><Target className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Score</TooltipContent></Tooltip>
-                            </TableHead>
-                            <TableHead className="hidden lg:table-cell text-center">
-                              <span className="hidden xl:inline">Issues</span>
-                              <Tooltip><TooltipTrigger asChild className="inline xl:hidden"><span><AlertTriangle className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Issues</TooltipContent></Tooltip>
-                            </TableHead>
-                            <TableHead className="hidden lg:table-cell text-right">
-                              <span className="hidden xl:inline">Revenue</span>
-                              <Tooltip><TooltipTrigger asChild className="inline xl:hidden"><span><DollarSign className="h-3.5 w-3.5 ml-auto" /></span></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
-                            </TableHead>
-                            <TableHead className="w-10"></TableHead>
+                            <TableHead className="whitespace-nowrap">Agency</TableHead>
+                            <TableHead className="whitespace-nowrap">Name</TableHead>
+                            <TableHead className="whitespace-nowrap">Type</TableHead>
+                            <TableHead className="whitespace-nowrap">Stage</TableHead>
+                            <TableHead className="whitespace-nowrap">Status</TableHead>
+                            <TableHead className="whitespace-nowrap text-center">Score</TableHead>
+                            <TableHead className="whitespace-nowrap text-center">Issues</TableHead>
+                            <TableHead className="whitespace-nowrap text-right">Revenue</TableHead>
+                            <TableHead className="w-10 sticky right-0 bg-background"></TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -428,39 +413,39 @@ export default function ConsultantDashboardPage() {
                                 className="cursor-pointer hover:bg-muted/50"
                                 onClick={() => setSelectedClient(client)}
                               >
-                                <TableCell>
+                                <TableCell className="whitespace-nowrap">
                                   <p className="font-medium text-sm">{client.agency_name}</p>
                                 </TableCell>
-                                <TableCell>
+                                <TableCell className="whitespace-nowrap">
                                   <p className="text-sm text-muted-foreground">{client.contact_name}</p>
                                 </TableCell>
-                                <TableCell className="hidden lg:table-cell">
+                                <TableCell className="whitespace-nowrap">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
                                     {config.shortLabel}
                                   </Badge>
                                 </TableCell>
-                                <TableCell className="hidden sm:table-cell">
+                                <TableCell className="whitespace-nowrap">
                                   <Badge variant="outline" className="text-xs capitalize">
                                     {(client as any).pipeline_stage || "lead"}
                                   </Badge>
                                 </TableCell>
-                                <TableCell className="hidden lg:table-cell">{getStatusBadge(client.status as ConsultantClient["status"])}</TableCell>
-                                <TableCell className="hidden lg:table-cell text-center">
+                                <TableCell className="whitespace-nowrap">{getStatusBadge(client.status as ConsultantClient["status"])}</TableCell>
+                                <TableCell className="whitespace-nowrap text-center">
                                   <span className={cn("font-semibold", getScoreColor(client.compliance_score))}>
                                     {client.compliance_score}%
                                   </span>
                                 </TableCell>
-                                <TableCell className="hidden lg:table-cell text-center">
+                                <TableCell className="whitespace-nowrap text-center">
                                   {client.open_issues > 0 ? (
                                     <Badge variant="destructive" className="text-xs">{client.open_issues}</Badge>
                                   ) : (
                                     <CheckCircle2 className="h-4 w-4 text-emerald-500 mx-auto" />
                                   )}
                                 </TableCell>
-                                <TableCell className="hidden lg:table-cell text-right font-medium">
+                                <TableCell className="whitespace-nowrap text-right font-medium">
                                   ${Number(client.revenue).toLocaleString()}/mo
                                 </TableCell>
-                                <TableCell>
+                                <TableCell className="sticky right-0 bg-background">
                                   <Tooltip>
                                     <TooltipTrigger asChild>
                                       <Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); setSelectedClient(client); }}>
@@ -517,7 +502,7 @@ export default function ConsultantDashboardPage() {
                           })}
                         </TableBody>
                       </Table>
-                    </ScrollArea>
+                    </div>
                     <Separator className="my-4" />
                     <div className="flex justify-between text-sm text-muted-foreground">
                       <span>{dbClients.length + (isDemoMode ? clients.length : 0)} total clients</span>
