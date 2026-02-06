@@ -1,0 +1,285 @@
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import { EmailContact, useEmailContacts } from "@/hooks/useEmailContacts";
+import {
+  Plus, Search, Tag, Star, Upload, Trash2, Mail,
+  User, Building, Phone, MoreHorizontal,
+} from "lucide-react";
+import { formatDistanceToNow } from "date-fns";
+
+interface ContactsManagerProps {
+  contacts: EmailContact[];
+  onRefresh: () => void;
+}
+
+export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
+  const [search, setSearch] = useState("");
+  const [tagFilter, setTagFilter] = useState<string | null>(null);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [showAddDialog, setShowAddDialog] = useState(false);
+  const [newContact, setNewContact] = useState({ email: "", first_name: "", last_name: "", company: "", phone: "" });
+
+  const { createContact, deleteContact, importContacts } = useEmailContacts();
+
+  const allTags = [...new Set(contacts.flatMap(c => c.tags))].sort();
+
+  const filtered = contacts.filter(c => {
+    const matchSearch = !search ||
+      c.email.toLowerCase().includes(search.toLowerCase()) ||
+      (c.first_name || "").toLowerCase().includes(search.toLowerCase()) ||
+      (c.last_name || "").toLowerCase().includes(search.toLowerCase()) ||
+      (c.company || "").toLowerCase().includes(search.toLowerCase());
+    const matchTag = !tagFilter || c.tags.includes(tagFilter);
+    return matchSearch && matchTag;
+  });
+
+  const toggleSelect = (id: string) => {
+    const next = new Set(selectedIds);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    setSelectedIds(next);
+  };
+
+  const toggleAll = () => {
+    if (selectedIds.size === filtered.length) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(filtered.map(c => c.id)));
+    }
+  };
+
+  const handleAdd = async () => {
+    if (!newContact.email) return;
+    await createContact(newContact as Partial<EmailContact>);
+    setNewContact({ email: "", first_name: "", last_name: "", company: "", phone: "" });
+    setShowAddDialog(false);
+    onRefresh();
+  };
+
+  const handleBulkDelete = async () => {
+    if (!confirm(`Delete ${selectedIds.size} contacts?`)) return;
+    for (const id of selectedIds) {
+      await deleteContact(id);
+    }
+    setSelectedIds(new Set());
+    onRefresh();
+  };
+
+  const handleCSVImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const lines = text.split("\n").filter(l => l.trim());
+    if (lines.length < 2) return;
+
+    const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
+    const rows = lines.slice(1).map(line => {
+      const vals = line.split(",").map(v => v.trim().replace(/^"|"$/g, ""));
+      const obj: Record<string, string> = {};
+      headers.forEach((h, i) => { obj[h] = vals[i] || ""; });
+      return {
+        email: obj.email || "",
+        first_name: obj.first_name || obj.firstname || obj.name?.split(" ")[0] || "",
+        last_name: obj.last_name || obj.lastname || obj.name?.split(" ").slice(1).join(" ") || "",
+        company: obj.company || "",
+        phone: obj.phone || "",
+        tags: obj.tags ? obj.tags.split(";").map(t => t.trim()) : [],
+      };
+    }).filter(r => r.email);
+
+    await importContacts(rows as Partial<EmailContact>[]);
+    onRefresh();
+    e.target.value = "";
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-bold">Contacts</h2>
+          <p className="text-sm text-muted-foreground">{contacts.length} total contacts</p>
+        </div>
+        <div className="flex gap-2">
+          <label className="cursor-pointer">
+            <input type="file" accept=".csv" className="hidden" onChange={handleCSVImport} />
+            <Button variant="outline" size="sm" asChild>
+              <span><Upload className="h-4 w-4 mr-1" /> Import CSV</span>
+            </Button>
+          </label>
+          <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
+            <DialogTrigger asChild>
+              <Button size="sm">
+                <Plus className="h-4 w-4 mr-1" /> Add Contact
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Add Contact</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-3 pt-2">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label>First Name</Label>
+                    <Input value={newContact.first_name} onChange={e => setNewContact(p => ({ ...p, first_name: e.target.value }))} />
+                  </div>
+                  <div>
+                    <Label>Last Name</Label>
+                    <Input value={newContact.last_name} onChange={e => setNewContact(p => ({ ...p, last_name: e.target.value }))} />
+                  </div>
+                </div>
+                <div>
+                  <Label>Email *</Label>
+                  <Input value={newContact.email} onChange={e => setNewContact(p => ({ ...p, email: e.target.value }))} />
+                </div>
+                <div>
+                  <Label>Company</Label>
+                  <Input value={newContact.company} onChange={e => setNewContact(p => ({ ...p, company: e.target.value }))} />
+                </div>
+                <div>
+                  <Label>Phone</Label>
+                  <Input value={newContact.phone} onChange={e => setNewContact(p => ({ ...p, phone: e.target.value }))} />
+                </div>
+                <Button className="w-full" onClick={handleAdd}>Add Contact</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </div>
+
+      {/* Search + Filter bar */}
+      <div className="flex gap-2">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            placeholder="Search contacts..."
+            className="pl-9"
+          />
+        </div>
+        {allTags.length > 0 && (
+          <div className="flex gap-1 overflow-x-auto items-center">
+            <Tag className="h-3 w-3 text-muted-foreground flex-shrink-0" />
+            {tagFilter && (
+              <Button variant="ghost" size="sm" className="h-6 text-[10px]" onClick={() => setTagFilter(null)}>
+                Clear
+              </Button>
+            )}
+            {allTags.slice(0, 8).map(tag => (
+              <Badge
+                key={tag}
+                variant={tagFilter === tag ? "default" : "outline"}
+                className="cursor-pointer text-[10px]"
+                onClick={() => setTagFilter(tagFilter === tag ? null : tag)}
+              >
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Bulk actions */}
+      {selectedIds.size > 0 && (
+        <div className="flex items-center gap-2 p-2 bg-primary/5 rounded-lg">
+          <span className="text-sm font-medium">{selectedIds.size} selected</span>
+          <Button variant="destructive" size="sm" onClick={handleBulkDelete}>
+            <Trash2 className="h-3 w-3 mr-1" /> Delete
+          </Button>
+        </div>
+      )}
+
+      {/* Contact table */}
+      <Card>
+        <CardContent className="p-0">
+          <ScrollArea className="h-[500px]">
+            <table className="w-full text-sm">
+              <thead className="text-xs text-muted-foreground border-b bg-muted/30 sticky top-0">
+                <tr>
+                  <th className="p-3 w-10">
+                    <Checkbox checked={selectedIds.size === filtered.length && filtered.length > 0} onCheckedChange={toggleAll} />
+                  </th>
+                  <th className="text-left p-3">Contact</th>
+                  <th className="text-left p-3">Tags</th>
+                  <th className="text-left p-3">Score</th>
+                  <th className="text-left p-3">Status</th>
+                  <th className="text-left p-3">Added</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                {filtered.map(c => (
+                  <tr key={c.id} className="hover:bg-muted/30 transition-colors">
+                    <td className="p-3">
+                      <Checkbox checked={selectedIds.has(c.id)} onCheckedChange={() => toggleSelect(c.id)} />
+                    </td>
+                    <td className="p-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-bold">
+                          {(c.first_name || c.email)[0]?.toUpperCase()}
+                        </div>
+                        <div>
+                          <div className="font-medium">
+                            {c.first_name || c.last_name
+                              ? `${c.first_name || ""} ${c.last_name || ""}`.trim()
+                              : c.email}
+                          </div>
+                          <div className="text-xs text-muted-foreground">{c.email}</div>
+                          {c.company && (
+                            <div className="text-[10px] text-muted-foreground flex items-center gap-1">
+                              <Building className="h-2.5 w-2.5" /> {c.company}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="p-3">
+                      <div className="flex gap-1 flex-wrap">
+                        {c.tags.slice(0, 3).map(t => (
+                          <Badge key={t} variant="outline" className="text-[10px]">{t}</Badge>
+                        ))}
+                        {c.tags.length > 3 && (
+                          <Badge variant="outline" className="text-[10px]">+{c.tags.length - 3}</Badge>
+                        )}
+                      </div>
+                    </td>
+                    <td className="p-3">
+                      <div className="flex items-center gap-1">
+                        <Star className={`h-3 w-3 ${c.score >= 50 ? "text-yellow-500 fill-yellow-500" : "text-muted-foreground"}`} />
+                        <span className="text-xs font-medium">{c.score}</span>
+                      </div>
+                    </td>
+                    <td className="p-3">
+                      <Badge className={`text-[10px] ${
+                        c.status === "active" ? "bg-green-500/10 text-green-500" :
+                        c.status === "unsubscribed" ? "bg-destructive/10 text-destructive" :
+                        "bg-muted text-muted-foreground"
+                      }`}>
+                        {c.status}
+                      </Badge>
+                    </td>
+                    <td className="p-3 text-xs text-muted-foreground">
+                      {formatDistanceToNow(new Date(c.created_at), { addSuffix: true })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {filtered.length === 0 && (
+              <div className="text-center py-12 text-muted-foreground">
+                <User className="h-10 w-10 mx-auto mb-3 opacity-30" />
+                <p className="text-sm font-medium">No contacts found</p>
+                <p className="text-xs">Add contacts or import from CSV</p>
+              </div>
+            )}
+          </ScrollArea>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
