@@ -96,8 +96,10 @@ export function AppSidebar() {
     // For categories with items, filter the items
     if (category.items) {
       const filteredItems = category.items.filter(item => 
-        isPageVisibleInPresentation(item.href) &&
-        isRouteVisibleForProvider(item.href, effectiveProviderType)
+        // Special action items (hash-based) are always visible
+        item.href.startsWith('#') ||
+        (isPageVisibleInPresentation(item.href) &&
+        isRouteVisibleForProvider(item.href, effectiveProviderType))
       );
       
       // Only include category if it has visible items
