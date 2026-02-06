@@ -321,6 +321,12 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         <DialogHeader>
           <DialogTitle className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
+              {isPresentationMode && (
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500" />
+                </span>
+              )}
               <span>Sales Deck</span>
               <Badge variant="outline" className="text-xs">
                 <Clock className="h-3 w-3 mr-1" />
