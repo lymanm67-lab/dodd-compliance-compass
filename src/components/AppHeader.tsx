@@ -229,39 +229,34 @@ export function AppHeader() {
                   <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
                 </button>
 
-                {/* Presentation Mode Toggle - Admin Only */}
+                {/* Present Section - Admin Only */}
                 {isAdmin && (
-                  <button
-                    onClick={togglePresentationMode}
-                    className={cn(
-                      "flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
-                      isPresentationMode ? "bg-primary/20 text-primary" : "hover:bg-accent/50"
-                    )}
-                  >
-                    <Eye className="h-4 w-4 text-violet-400" />
-                    <span>{isPresentationMode ? "Presenting" : "Presentation Mode"}</span>
-                  </button>
-                )}
-
-                {/* Sales Deck Generator - Admin Only */}
-                {isAdmin && (
-                  <div className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors">
-                    <Presentation className="h-4 w-4 text-pink-400" />
-                    <SalesDeckGenerator />
-                  </div>
-                )}
-
-                {/* Live Polls - Admin Only */}
-                {isAdmin && (
-                  <SheetClose asChild>
-                    <Link
-                      to="/live-polls"
-                      className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors"
+                  <div className="space-y-1">
+                    <p className="px-3 pt-2 pb-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Present</p>
+                    <button
+                      onClick={togglePresentationMode}
+                      className={cn(
+                        "flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
+                        isPresentationMode ? "bg-primary/20 text-primary" : "hover:bg-accent/50"
+                      )}
                     >
-                      <Vote className="h-4 w-4 text-cyan-400" />
-                      <span>Live Polls</span>
-                    </Link>
-                  </SheetClose>
+                      <Eye className="h-4 w-4 text-violet-400" />
+                      <span>{isPresentationMode ? "Presenting" : "Presentation Mode"}</span>
+                    </button>
+                    <div className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors">
+                      <Presentation className="h-4 w-4 text-pink-400" />
+                      <SalesDeckGenerator />
+                    </div>
+                    <SheetClose asChild>
+                      <Link
+                        to="/live-polls"
+                        className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors"
+                      >
+                        <Vote className="h-4 w-4 text-cyan-400" />
+                        <span>Live Polls</span>
+                      </Link>
+                    </SheetClose>
+                  </div>
                 )}
 
                 {/* Theme Toggle */}
