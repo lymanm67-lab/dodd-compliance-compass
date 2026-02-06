@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -23,7 +24,7 @@ import {
   Video,
   Monitor,
   Users,
-  ChevronDown,
+  
   Info,
   Loader2,
   Trash2,
@@ -411,14 +412,12 @@ export function SalesDeckExportMenu({ className }: SalesDeckExportMenuProps) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="sm" className={className} disabled={isExporting}>
+          <Button variant="ghost" size="icon" className={cn("h-8 w-8", className)} disabled={isExporting} title="Export">
             {isExporting ? (
-              <Loader2 className="h-4 w-4 animate-spin mr-2" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <Download className="h-4 w-4 mr-2" />
+              <Download className="h-4 w-4" />
             )}
-            <span className="hidden sm:inline">Export</span>
-            <ChevronDown className="h-3 w-3 ml-1" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56 bg-popover border shadow-lg z-50">
