@@ -1,0 +1,183 @@
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Plus } from "lucide-react";
+import { PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
+import type { NewClientInput } from "@/hooks/useConsultantClients";
+
+interface AddClientDialogProps {
+  onAdd: (input: NewClientInput) => void;
+  isPending?: boolean;
+}
+
+const statusOptions = [
+  { value: "onboarding", label: "Onboarding" },
+  { value: "active", label: "Active" },
+  { value: "paused", label: "Paused" },
+  { value: "completed", label: "Completed" },
+];
+
+export function AddClientDialog({ onAdd, isPending }: AddClientDialogProps) {
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState<NewClientInput>({
+    agency_name: "",
+    contact_name: "",
+    contact_email: "",
+    contact_phone: "",
+    provider_type: "group_home",
+    status: "onboarding",
+    compliance_score: 0,
+    revenue: 0,
+    notes: "",
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.agency_name || !form.contact_name) return;
+    onAdd(form);
+    setForm({
+      agency_name: "",
+      contact_name: "",
+      contact_email: "",
+      contact_phone: "",
+      provider_type: "group_home",
+      status: "onboarding",
+      compliance_score: 0,
+      revenue: 0,
+      notes: "",
+    });
+    setOpen(false);
+  };
+
+  const update = (field: keyof NewClientInput, value: string | number) =>
+    setForm(prev => ({ ...prev, [field]: value }));
+
+  const providerTypes = Object.entries(PROVIDER_TYPE_CONFIG).map(([id, cfg]) => ({
+    value: id,
+    label: cfg.shortLabel,
+  }));
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button size="sm" className="gap-1.5">
+          <Plus className="h-4 w-4" />
+          <span className="hidden sm:inline">Add Client</span>
+          <span className="sm:hidden">Add</span>
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Add New Client</DialogTitle>
+        </DialogHeader>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="agency_name">Agency Name *</Label>
+            <Input
+              id="agency_name"
+              value={form.agency_name}
+              onChange={e => update("agency_name", e.target.value)}
+              placeholder="e.g. Sunrise Care Services"
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="contact_name">Contact Name *</Label>
+            <Input
+              id="contact_name"
+              value={form.contact_name}
+              onChange={e => update("contact_name", e.target.value)}
+              placeholder="e.g. Jane Smith"
+              required
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label htmlFor="contact_email">Email</Label>
+              <Input
+                id="contact_email"
+                type="email"
+                value={form.contact_email}
+                onChange={e => update("contact_email", e.target.value)}
+                placeholder="email@agency.com"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="contact_phone">Phone</Label>
+              <Input
+                id="contact_phone"
+                value={form.contact_phone}
+                onChange={e => update("contact_phone", e.target.value)}
+                placeholder="(555) 123-4567"
+              />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label>Provider Type</Label>
+              <Select value={form.provider_type} onValueChange={v => update("provider_type", v)}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {providerTypes.map(pt => (
+                    <SelectItem key={pt.value} value={pt.value}>{pt.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Status</Label>
+              <Select value={form.status} onValueChange={v => update("status", v)}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {statusOptions.map(s => (
+                    <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label htmlFor="compliance_score">Compliance Score</Label>
+              <Input
+                id="compliance_score"
+                type="number"
+                min={0}
+                max={100}
+                value={form.compliance_score}
+                onChange={e => update("compliance_score", Number(e.target.value))}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="revenue">Monthly Revenue ($)</Label>
+              <Input
+                id="revenue"
+                type="number"
+                min={0}
+                value={form.revenue}
+                onChange={e => update("revenue", Number(e.target.value))}
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="notes">Notes</Label>
+            <Textarea
+              id="notes"
+              value={form.notes}
+              onChange={e => update("notes", e.target.value)}
+              placeholder="Any additional notes..."
+              rows={2}
+            />
+          </div>
+          <Button type="submit" className="w-full" disabled={isPending}>
+            {isPending ? "Adding..." : "Add Client"}
+          </Button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}

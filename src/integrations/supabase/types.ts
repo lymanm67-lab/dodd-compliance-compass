@@ -698,6 +698,60 @@ export type Database = {
         }
         Relationships: []
       }
+      consultant_client_records: {
+        Row: {
+          agency_name: string
+          compliance_score: number
+          contact_email: string | null
+          contact_name: string
+          contact_phone: string | null
+          created_at: string
+          id: string
+          next_review: string | null
+          notes: string | null
+          open_issues: number
+          provider_type: string
+          revenue: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          agency_name: string
+          compliance_score?: number
+          contact_email?: string | null
+          contact_name: string
+          contact_phone?: string | null
+          created_at?: string
+          id?: string
+          next_review?: string | null
+          notes?: string | null
+          open_issues?: number
+          provider_type?: string
+          revenue?: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          agency_name?: string
+          compliance_score?: number
+          contact_email?: string | null
+          contact_name?: string
+          contact_phone?: string | null
+          created_at?: string
+          id?: string
+          next_review?: string | null
+          notes?: string | null
+          open_issues?: number
+          provider_type?: string
+          revenue?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       consultation_analytics: {
         Row: {
           budget_range: string | null

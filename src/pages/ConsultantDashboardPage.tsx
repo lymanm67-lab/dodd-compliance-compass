@@ -54,6 +54,8 @@ import { ConsultantCalculator } from "@/components/consultant/ConsultantCalculat
 import { ConsultantProposalGenerator } from "@/components/consultant/ConsultantProposalGenerator";
 import { consultantToolkitCategories } from "@/data/consultantToolkitData";
 import { ConsultantToolkitCategory } from "@/components/consultant/ConsultantToolkitCategory";
+import { AddClientDialog } from "@/components/consultant/AddClientDialog";
+import { useConsultantClients } from "@/hooks/useConsultantClients";
 import { motion } from "framer-motion";
 
 function getStatusBadge(status: ConsultantClient["status"]) {
@@ -99,6 +101,7 @@ const quickActions = [
 export default function ConsultantDashboardPage() {
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
   const [activeTab, setActiveTab] = useState("overview");
+  const { clients: dbClients, isLoading: clientsLoading, addClient, deleteClient } = useConsultantClients();
 
   const clients = isDemoMode ? demoClientPortfolio : [];
   const compliance = isDemoMode ? crossProviderCompliance : [];
@@ -311,88 +314,124 @@ export default function ConsultantDashboardPage() {
 
           {/* Clients Tab */}
           <TabsContent value="clients" className="space-y-4">
-            {isDemoMode ? (
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <Users className="h-5 w-5 text-cyan-400" />
-                    Client Portfolio
-                  </CardTitle>
-                  <CardDescription>All consulting engagements and their current status</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ScrollArea className="w-full">
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>Agency</TableHead>
-                          <TableHead>Type</TableHead>
-                          <TableHead>Status</TableHead>
-                          <TableHead className="text-center">Score</TableHead>
-                          <TableHead className="text-center">Issues</TableHead>
-                          <TableHead className="text-right">Revenue</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {clients.map(client => {
-                          const config = PROVIDER_TYPE_CONFIG[client.providerType];
-                          return (
-                            <TableRow key={client.id}>
-                              <TableCell>
-                                <div>
-                                  <p className="font-medium text-sm">{client.agencyName}</p>
-                                  <p className="text-xs text-muted-foreground">{client.contactName}</p>
-                                </div>
-                              </TableCell>
-                              <TableCell>
-                                <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
-                                  {config.shortLabel}
-                                </Badge>
-                              </TableCell>
-                              <TableCell>{getStatusBadge(client.status)}</TableCell>
-                              <TableCell className="text-center">
-                                <span className={cn("font-semibold", getScoreColor(client.complianceScore))}>
-                                  {client.complianceScore}%
-                                </span>
-                              </TableCell>
-                              <TableCell className="text-center">
-                                {client.openIssues > 0 ? (
-                                  <Badge variant="destructive" className="text-xs">{client.openIssues}</Badge>
-                                ) : (
-                                  <CheckCircle2 className="h-4 w-4 text-emerald-500 mx-auto" />
-                                )}
-                              </TableCell>
-                              <TableCell className="text-right font-medium">
-                                ${client.revenue.toLocaleString()}/mo
-                              </TableCell>
-                            </TableRow>
-                          );
-                        })}
-                      </TableBody>
-                    </Table>
-                  </ScrollArea>
-                  <Separator className="my-4" />
-                  <div className="flex justify-between text-sm text-muted-foreground">
-                    <span>{clients.length} total clients</span>
-                    <span className="font-medium text-foreground">
-                      Portfolio Total: ${clients.filter(c => c.status === "active").reduce((s, c) => s + c.revenue, 0).toLocaleString()}/mo
-                    </span>
+            <Card>
+              <CardHeader className="pb-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Users className="h-5 w-5 text-cyan-400" />
+                      Client Portfolio
+                    </CardTitle>
+                    <CardDescription>All consulting engagements and their current status</CardDescription>
                   </div>
-                </CardContent>
-              </Card>
-            ) : (
-              <Card className="border-dashed border-muted-foreground/20">
-                <CardContent className="py-12 text-center space-y-3">
-                  <div className="mx-auto p-3 rounded-full bg-cyan-500/10 w-fit">
-                    <Users className="h-8 w-8 text-cyan-400" />
+                  <AddClientDialog onAdd={(input) => addClient.mutate(input)} isPending={addClient.isPending} />
+                </div>
+              </CardHeader>
+              <CardContent>
+                {(dbClients.length > 0 || clients.length > 0) ? (
+                  <>
+                    <ScrollArea className="w-full">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Agency</TableHead>
+                            <TableHead>Type</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead className="text-center">Score</TableHead>
+                            <TableHead className="text-center">Issues</TableHead>
+                            <TableHead className="text-right">Revenue</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {dbClients.map(client => {
+                            const config = PROVIDER_TYPE_CONFIG[client.provider_type as keyof typeof PROVIDER_TYPE_CONFIG] || Object.values(PROVIDER_TYPE_CONFIG)[0];
+                            return (
+                              <TableRow key={client.id}>
+                                <TableCell>
+                                  <div>
+                                    <p className="font-medium text-sm">{client.agency_name}</p>
+                                    <p className="text-xs text-muted-foreground">{client.contact_name}</p>
+                                  </div>
+                                </TableCell>
+                                <TableCell>
+                                  <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
+                                    {config.shortLabel}
+                                  </Badge>
+                                </TableCell>
+                                <TableCell>{getStatusBadge(client.status as ConsultantClient["status"])}</TableCell>
+                                <TableCell className="text-center">
+                                  <span className={cn("font-semibold", getScoreColor(client.compliance_score))}>
+                                    {client.compliance_score}%
+                                  </span>
+                                </TableCell>
+                                <TableCell className="text-center">
+                                  {client.open_issues > 0 ? (
+                                    <Badge variant="destructive" className="text-xs">{client.open_issues}</Badge>
+                                  ) : (
+                                    <CheckCircle2 className="h-4 w-4 text-emerald-500 mx-auto" />
+                                  )}
+                                </TableCell>
+                                <TableCell className="text-right font-medium">
+                                  ${Number(client.revenue).toLocaleString()}/mo
+                                </TableCell>
+                              </TableRow>
+                            );
+                          })}
+                          {isDemoMode && clients.map(client => {
+                            const config = PROVIDER_TYPE_CONFIG[client.providerType];
+                            return (
+                              <TableRow key={client.id} className="opacity-70">
+                                <TableCell>
+                                  <div>
+                                    <p className="font-medium text-sm">{client.agencyName}</p>
+                                    <p className="text-xs text-muted-foreground">{client.contactName}</p>
+                                  </div>
+                                </TableCell>
+                                <TableCell>
+                                  <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
+                                    {config.shortLabel}
+                                  </Badge>
+                                </TableCell>
+                                <TableCell>{getStatusBadge(client.status)}</TableCell>
+                                <TableCell className="text-center">
+                                  <span className={cn("font-semibold", getScoreColor(client.complianceScore))}>
+                                    {client.complianceScore}%
+                                  </span>
+                                </TableCell>
+                                <TableCell className="text-center">
+                                  {client.openIssues > 0 ? (
+                                    <Badge variant="destructive" className="text-xs">{client.openIssues}</Badge>
+                                  ) : (
+                                    <CheckCircle2 className="h-4 w-4 text-emerald-500 mx-auto" />
+                                  )}
+                                </TableCell>
+                                <TableCell className="text-right font-medium">
+                                  ${client.revenue.toLocaleString()}/mo
+                                </TableCell>
+                              </TableRow>
+                            );
+                          })}
+                        </TableBody>
+                      </Table>
+                    </ScrollArea>
+                    <Separator className="my-4" />
+                    <div className="flex justify-between text-sm text-muted-foreground">
+                      <span>{dbClients.length + (isDemoMode ? clients.length : 0)} total clients</span>
+                    </div>
+                  </>
+                ) : (
+                  <div className="py-10 text-center space-y-3">
+                    <div className="mx-auto p-3 rounded-full bg-cyan-500/10 w-fit">
+                      <Users className="h-8 w-8 text-cyan-400" />
+                    </div>
+                    <h3 className="font-semibold text-lg">No clients yet</h3>
+                    <p className="text-sm text-muted-foreground max-w-md mx-auto">
+                      Add your first client using the button above, or enable Demo Mode to see sample data.
+                    </p>
                   </div>
-                  <h3 className="font-semibold text-lg">No clients yet</h3>
-                  <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                    Enable Demo Mode to see a sample client portfolio with compliance scores and revenue tracking.
-                  </p>
-                </CardContent>
-              </Card>
-            )}
+                )}
+              </CardContent>
+            </Card>
           </TabsContent>
 
           {/* Scenarios Tab */}
