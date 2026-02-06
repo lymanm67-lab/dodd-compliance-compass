@@ -131,10 +131,9 @@ Include: key areas to assess, initial priorities, and recommended first steps. K
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="sm" className="gap-1.5">
+        <Button size="sm" className="gap-1.5 px-2 sm:px-3" title="Add Client">
           <Plus className="h-4 w-4" />
           <span className="hidden sm:inline">Add Client</span>
-          <span className="sm:hidden">Add</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">

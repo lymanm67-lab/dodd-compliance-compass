@@ -31,7 +31,11 @@ import {
   Calculator,
   FileText,
   Kanban,
+  GitBranch,
+  Activity,
+  Target,
 } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import { useDemo } from "@/contexts/DemoContext";
@@ -342,16 +346,21 @@ export default function ConsultantDashboardPage() {
                     </CardTitle>
                     <CardDescription>All consulting engagements and their current status</CardDescription>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      size="sm"
-                      variant={showPipeline ? "default" : "outline"}
-                      className="h-8 gap-1.5 text-xs"
-                      onClick={() => setShowPipeline(!showPipeline)}
-                    >
-                      <Kanban className="h-3.5 w-3.5" />
-                      Pipeline
-                    </Button>
+                   <div className="flex items-center gap-1.5 sm:gap-2">
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          size="sm"
+                          variant={showPipeline ? "default" : "outline"}
+                          className="h-8 gap-1.5 text-xs px-2 sm:px-3"
+                          onClick={() => setShowPipeline(!showPipeline)}
+                        >
+                          <Kanban className="h-3.5 w-3.5" />
+                          <span className="hidden sm:inline">Pipeline</span>
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent className="sm:hidden">Pipeline</TooltipContent>
+                    </Tooltip>
                     <BatchClientUpload onImport={(clients) => batchAddClients.mutate(clients)} isPending={batchAddClients.isPending} />
                     <AddClientDialog onAdd={(input) => addClient.mutate(input)} isPending={addClient.isPending} />
                   </div>
@@ -370,12 +379,27 @@ export default function ConsultantDashboardPage() {
                         <TableHeader>
                           <TableRow>
                             <TableHead>Agency</TableHead>
-                            <TableHead>Type</TableHead>
-                            <TableHead>Stage</TableHead>
-                            <TableHead>Status</TableHead>
-                            <TableHead className="text-center">Score</TableHead>
-                            <TableHead className="text-center">Issues</TableHead>
-                            <TableHead className="text-right">Revenue</TableHead>
+                            <TableHead className="hidden sm:table-cell">Type</TableHead>
+                            <TableHead>
+                              <span className="hidden sm:inline">Stage</span>
+                              <Tooltip><TooltipTrigger className="sm:hidden"><GitBranch className="h-3.5 w-3.5" /></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
+                            </TableHead>
+                            <TableHead>
+                              <span className="hidden sm:inline">Status</span>
+                              <Tooltip><TooltipTrigger className="sm:hidden"><Activity className="h-3.5 w-3.5" /></TooltipTrigger><TooltipContent>Status</TooltipContent></Tooltip>
+                            </TableHead>
+                            <TableHead className="text-center">
+                              <span className="hidden sm:inline">Score</span>
+                              <Tooltip><TooltipTrigger className="sm:hidden"><Target className="h-3.5 w-3.5 mx-auto" /></TooltipTrigger><TooltipContent>Score</TooltipContent></Tooltip>
+                            </TableHead>
+                            <TableHead className="text-center">
+                              <span className="hidden sm:inline">Issues</span>
+                              <Tooltip><TooltipTrigger className="sm:hidden"><AlertTriangle className="h-3.5 w-3.5 mx-auto" /></TooltipTrigger><TooltipContent>Issues</TooltipContent></Tooltip>
+                            </TableHead>
+                            <TableHead className="text-right">
+                              <span className="hidden sm:inline">Revenue</span>
+                              <Tooltip><TooltipTrigger className="sm:hidden"><DollarSign className="h-3.5 w-3.5 ml-auto" /></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
+                            </TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -393,7 +417,7 @@ export default function ConsultantDashboardPage() {
                                     <p className="text-xs text-muted-foreground">{client.contact_name}</p>
                                   </div>
                                 </TableCell>
-                                <TableCell>
+                                <TableCell className="hidden sm:table-cell">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
                                     {config.shortLabel}
                                   </Badge>
@@ -432,7 +456,7 @@ export default function ConsultantDashboardPage() {
                                     <p className="text-xs text-muted-foreground">{client.contactName}</p>
                                   </div>
                                 </TableCell>
-                                <TableCell>
+                                <TableCell className="hidden sm:table-cell">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
                                     {config.shortLabel}
                                   </Badge>
