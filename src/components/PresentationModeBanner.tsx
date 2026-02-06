@@ -30,7 +30,7 @@ export function PresentationModeBanner() {
   if (!isPresentationMode) return null;
 
   return (
-    <div className="bg-primary text-primary-foreground px-2 sm:px-4 py-1.5">
+    <div className="bg-primary text-primary-foreground px-2 sm:px-4 py-1.5 sales-deck-open-hide">
       <div className="flex items-center justify-center gap-1 text-sm font-medium overflow-x-auto scrollbar-hide">
         {/* Live badge */}
         <Badge variant="secondary" className="gap-1 bg-primary-foreground/20 text-primary-foreground border-0 px-1.5 py-0.5 flex-shrink-0">
