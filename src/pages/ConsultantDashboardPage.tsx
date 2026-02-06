@@ -413,11 +413,11 @@ export default function ConsultantDashboardPage() {
                                 className="cursor-pointer hover:bg-muted/50"
                                 onClick={() => setSelectedClient(client)}
                               >
-                                <TableCell className="whitespace-nowrap">
-                                  <p className="font-medium text-sm">{client.agency_name}</p>
+                                <TableCell className="max-w-[160px]">
+                                  <p className="font-medium text-sm truncate">{client.agency_name}</p>
                                 </TableCell>
-                                <TableCell className="whitespace-nowrap">
-                                  <p className="text-sm text-muted-foreground">{client.contact_name}</p>
+                                <TableCell className="max-w-[140px]">
+                                  <p className="text-sm text-muted-foreground truncate">{client.contact_name}</p>
                                 </TableCell>
                                 <TableCell className="whitespace-nowrap">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
@@ -462,11 +462,11 @@ export default function ConsultantDashboardPage() {
                             const config = PROVIDER_TYPE_CONFIG[client.providerType];
                             return (
                               <TableRow key={client.id} className="opacity-70">
-                                <TableCell>
-                                  <p className="font-medium text-sm">{client.agencyName}</p>
+                                <TableCell className="max-w-[160px]">
+                                  <p className="font-medium text-sm truncate">{client.agencyName}</p>
                                 </TableCell>
-                                <TableCell>
-                                  <p className="text-sm text-muted-foreground">{client.contactName}</p>
+                                <TableCell className="max-w-[140px]">
+                                  <p className="text-sm text-muted-foreground truncate">{client.contactName}</p>
                                 </TableCell>
                                 <TableCell className="hidden lg:table-cell">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
