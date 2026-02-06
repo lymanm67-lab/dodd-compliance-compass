@@ -142,24 +142,33 @@ export function AddClientDialog({ onAdd, isPending }: AddClientDialogProps) {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
-              <Label htmlFor="compliance_score">Compliance Score</Label>
+              <Label htmlFor="compliance_score">
+                Compliance Score
+                <span className="block text-[10px] font-normal text-muted-foreground leading-tight">
+                  0–100% rating of regulatory readiness
+                </span>
+              </Label>
               <Input
                 id="compliance_score"
                 type="number"
                 min={0}
                 max={100}
-                value={form.compliance_score}
-                onChange={e => update("compliance_score", Number(e.target.value))}
+                value={form.compliance_score || ""}
+                onChange={e => update("compliance_score", e.target.value === "" ? 0 : Number(e.target.value))}
+                placeholder="0"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="revenue">Monthly Revenue ($)</Label>
+              <Label htmlFor="revenue">
+                Monthly Revenue ($)
+              </Label>
               <Input
                 id="revenue"
                 type="number"
                 min={0}
-                value={form.revenue}
-                onChange={e => update("revenue", Number(e.target.value))}
+                value={form.revenue || ""}
+                onChange={e => update("revenue", e.target.value === "" ? 0 : Number(e.target.value))}
+                placeholder="0"
               />
             </div>
           </div>
