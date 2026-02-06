@@ -400,21 +400,21 @@ export default function ConsultantDashboardPage() {
                               <span className="hidden lg:inline">Stage</span>
                               <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><GitBranch className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
                             </TableHead>
-                            <TableHead className="hidden md:table-cell">
-                              <span className="hidden lg:inline">Status</span>
-                              <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><Activity className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Status</TooltipContent></Tooltip>
+                            <TableHead className="hidden lg:table-cell">
+                              <span className="hidden xl:inline">Status</span>
+                              <Tooltip><TooltipTrigger asChild className="inline xl:hidden"><span><Activity className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Status</TooltipContent></Tooltip>
                             </TableHead>
-                            <TableHead className="hidden md:table-cell text-center">
-                              <span className="hidden lg:inline">Score</span>
-                              <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><Target className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Score</TooltipContent></Tooltip>
+                            <TableHead className="hidden lg:table-cell text-center">
+                              <span className="hidden xl:inline">Score</span>
+                              <Tooltip><TooltipTrigger asChild className="inline xl:hidden"><span><Target className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Score</TooltipContent></Tooltip>
                             </TableHead>
-                            <TableHead className="hidden md:table-cell text-center">
-                              <span className="hidden lg:inline">Issues</span>
-                              <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><AlertTriangle className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Issues</TooltipContent></Tooltip>
+                            <TableHead className="hidden lg:table-cell text-center">
+                              <span className="hidden xl:inline">Issues</span>
+                              <Tooltip><TooltipTrigger asChild className="inline xl:hidden"><span><AlertTriangle className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Issues</TooltipContent></Tooltip>
                             </TableHead>
-                            <TableHead className="hidden md:table-cell text-right">
-                              <span className="hidden lg:inline">Revenue</span>
-                              <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><DollarSign className="h-3.5 w-3.5 ml-auto" /></span></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
+                            <TableHead className="hidden lg:table-cell text-right">
+                              <span className="hidden xl:inline">Revenue</span>
+                              <Tooltip><TooltipTrigger asChild className="inline xl:hidden"><span><DollarSign className="h-3.5 w-3.5 ml-auto" /></span></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead className="w-10"></TableHead>
                           </TableRow>
@@ -444,20 +444,20 @@ export default function ConsultantDashboardPage() {
                                     {(client as any).pipeline_stage || "lead"}
                                   </Badge>
                                 </TableCell>
-                                <TableCell className="hidden md:table-cell">{getStatusBadge(client.status as ConsultantClient["status"])}</TableCell>
-                                <TableCell className="hidden md:table-cell text-center">
+                                <TableCell className="hidden lg:table-cell">{getStatusBadge(client.status as ConsultantClient["status"])}</TableCell>
+                                <TableCell className="hidden lg:table-cell text-center">
                                   <span className={cn("font-semibold", getScoreColor(client.compliance_score))}>
                                     {client.compliance_score}%
                                   </span>
                                 </TableCell>
-                                <TableCell className="hidden md:table-cell text-center">
+                                <TableCell className="hidden lg:table-cell text-center">
                                   {client.open_issues > 0 ? (
                                     <Badge variant="destructive" className="text-xs">{client.open_issues}</Badge>
                                   ) : (
                                     <CheckCircle2 className="h-4 w-4 text-emerald-500 mx-auto" />
                                   )}
                                 </TableCell>
-                                <TableCell className="hidden md:table-cell text-right font-medium">
+                                <TableCell className="hidden lg:table-cell text-right font-medium">
                                   ${Number(client.revenue).toLocaleString()}/mo
                                 </TableCell>
                                 <TableCell>
@@ -491,20 +491,20 @@ export default function ConsultantDashboardPage() {
                                 <TableCell>
                                   <Badge variant="outline" className="text-xs">Demo</Badge>
                                 </TableCell>
-                                <TableCell className="hidden md:table-cell">{getStatusBadge(client.status)}</TableCell>
-                                <TableCell className="hidden md:table-cell text-center">
+                                <TableCell className="hidden lg:table-cell">{getStatusBadge(client.status)}</TableCell>
+                                <TableCell className="hidden lg:table-cell text-center">
                                   <span className={cn("font-semibold", getScoreColor(client.complianceScore))}>
                                     {client.complianceScore}%
                                   </span>
                                 </TableCell>
-                                <TableCell className="hidden md:table-cell text-center">
+                                <TableCell className="hidden lg:table-cell text-center">
                                   {client.openIssues > 0 ? (
                                     <Badge variant="destructive" className="text-xs">{client.openIssues}</Badge>
                                   ) : (
                                     <CheckCircle2 className="h-4 w-4 text-emerald-500 mx-auto" />
                                   )}
                                 </TableCell>
-                                <TableCell className="hidden md:table-cell text-right font-medium">
+                                <TableCell className="hidden lg:table-cell text-right font-medium">
                                   ${client.revenue.toLocaleString()}/mo
                                 </TableCell>
                                 <TableCell>
