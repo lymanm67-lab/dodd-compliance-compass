@@ -1,6 +1,6 @@
 import { usePresentation, PRESENTATION_PAGES } from "@/contexts/PresentationContext";
-import { Eye, X, Info } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Eye, X, Info, Vote, Monitor, StickyNote, Maximize2, Download } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -23,33 +23,104 @@ export function PresentationModeBanner() {
 
   return (
     <div className="bg-primary text-primary-foreground px-4 py-2">
-      <div className="container flex items-center justify-center gap-2 sm:gap-3 text-sm font-medium flex-wrap">
-        {/* Live badge with pulsing indicator */}
+      <div className="container flex items-center justify-center gap-1.5 sm:gap-2 text-sm font-medium flex-wrap">
+        {/* Live badge */}
         <Badge variant="secondary" className="gap-1.5 bg-primary-foreground/20 text-primary-foreground border-0 px-2 py-0.5">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-destructive opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-destructive" />
           </span>
           <span className="text-xs font-bold uppercase tracking-wider">Live</span>
         </Badge>
 
-        <Eye className="h-4 w-4 flex-shrink-0" />
-        <span className="hidden sm:inline">
-          <strong>Presentation Mode</strong> — Curated pages, data masked
-        </span>
-        <span className="sm:hidden text-xs">
+        <Eye className="h-4 w-4 flex-shrink-0 hidden sm:block" />
+        <span className="hidden sm:inline text-xs">
           <strong>Presenting</strong>
         </span>
 
+        <div className="w-px h-4 bg-primary-foreground/30 mx-0.5" />
+
+        {/* Presentation Mode toggle */}
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
               variant="ghost"
-              size="sm"
-              className="h-6 px-2 text-primary-foreground hover:bg-primary-foreground/20"
+              size="icon"
+              className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20"
             >
-              <Info className="h-3 w-3 mr-1" />
-              <span className="hidden sm:inline">{PRESENTATION_PAGES.length} pages</span>
+              <Eye className="h-3.5 w-3.5" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent><p>Presentation Mode Active</p></TooltipContent>
+        </Tooltip>
+
+        {/* Live Polls */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Link to="/live-polls">
+              <Button variant="ghost" size="icon" className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20">
+                <Vote className="h-3.5 w-3.5" />
+              </Button>
+            </Link>
+          </TooltipTrigger>
+          <TooltipContent><p>Live Polls</p></TooltipContent>
+        </Tooltip>
+
+        {/* Live Preview */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20"
+              onClick={() => {
+                const route = window.prompt("Enter app route to preview (e.g. /evv, /billing):");
+                if (route && route.startsWith("/")) navigate(route);
+              }}
+            >
+              <Monitor className="h-3.5 w-3.5" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent><p>Live Preview</p></TooltipContent>
+        </Tooltip>
+
+        {/* Hide Notes (visual indicator) */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button variant="ghost" size="icon" className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20">
+              <StickyNote className="h-3.5 w-3.5" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent><p>Hide Notes (use N key in deck)</p></TooltipContent>
+        </Tooltip>
+
+        {/* Expand / Slide Deck */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span>
+              <SalesDeckGenerator iconOnly />
+            </span>
+          </TooltipTrigger>
+          <TooltipContent><p>Expand Slide Deck</p></TooltipContent>
+        </Tooltip>
+
+        {/* Download */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button variant="ghost" size="icon" className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20">
+              <Download className="h-3.5 w-3.5" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent><p>Download Deck</p></TooltipContent>
+        </Tooltip>
+
+        <div className="w-px h-4 bg-primary-foreground/30 mx-0.5" />
+
+        {/* Pages info */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button variant="ghost" size="icon" className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20">
+              <Info className="h-3.5 w-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" className="max-w-xs">
@@ -62,27 +133,14 @@ export function PresentationModeBanner() {
           </TooltipContent>
         </Tooltip>
 
-        {/* Return to Slide Deck button */}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <span>
-              <SalesDeckGenerator iconOnly />
-            </span>
-          </TooltipTrigger>
-          <TooltipContent>
-            <p>Return to Slide Deck</p>
-          </TooltipContent>
-        </Tooltip>
-
-        {/* Exit Presentation */}
+        {/* Exit */}
         <Button
           variant="ghost"
-          size="sm"
+          size="icon"
           onClick={handleExitPresentation}
-          className="h-6 px-2 text-primary-foreground hover:bg-primary-foreground/20"
+          className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20"
         >
-          <X className="h-3 w-3 mr-1" />
-          <span className="hidden sm:inline">Exit</span>
+          <X className="h-3.5 w-3.5" />
         </Button>
       </div>
     </div>
