@@ -57,6 +57,7 @@ import { ComplianceScoreCalculator } from "@/components/consultant/ComplianceSco
 import { consultantToolkitCategories } from "@/data/consultantToolkitData";
 import { ConsultantToolkitCategory } from "@/components/consultant/ConsultantToolkitCategory";
 import { AddClientDialog } from "@/components/consultant/AddClientDialog";
+import { BatchClientUpload } from "@/components/consultant/BatchClientUpload";
 import { ClientPipelineView } from "@/components/consultant/ClientPipelineView";
 import { ClientDetailSheet } from "@/components/consultant/ClientDetailSheet";
 import { useConsultantClients, type ConsultantClientRecord } from "@/hooks/useConsultantClients";
@@ -105,7 +106,7 @@ const quickActions = [
 export default function ConsultantDashboardPage() {
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
   const [activeTab, setActiveTab] = useState("overview");
-  const { clients: dbClients, isLoading: clientsLoading, addClient, deleteClient } = useConsultantClients();
+  const { clients: dbClients, isLoading: clientsLoading, addClient, deleteClient, batchAddClients } = useConsultantClients();
   const [selectedClient, setSelectedClient] = useState<ConsultantClientRecord | null>(null);
   const [showPipeline, setShowPipeline] = useState(false);
 
@@ -351,6 +352,7 @@ export default function ConsultantDashboardPage() {
                       <Kanban className="h-3.5 w-3.5" />
                       Pipeline
                     </Button>
+                    <BatchClientUpload onImport={(clients) => batchAddClients.mutate(clients)} isPending={batchAddClients.isPending} />
                     <AddClientDialog onAdd={(input) => addClient.mutate(input)} isPending={addClient.isPending} />
                   </div>
                 </div>
