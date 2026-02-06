@@ -1,4 +1,4 @@
-// App router v1.1.43 - Cache bust nav cleanup
+// App router v1.1.44 - Cache bust presentation fix
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
