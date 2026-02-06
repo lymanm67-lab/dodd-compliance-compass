@@ -32,17 +32,14 @@ export function EmailLeadCapture({ variant = "card", source = "ad_lander", onSuc
     setIsSubmitting(true);
 
     try {
-      // Store lead in consultation_followups table (repurposing for email capture)
-      const { error } = await supabase
-        .from("consultation_followups")
-        .insert({
-          email,
+      // Use edge function for proper validation, rate limiting, and server-side insert
+      const { data, error } = await supabase.functions.invoke("consultation-request", {
+        body: {
           name: name || "Lead from " + source,
-          scheduled_for: new Date().toISOString(),
-          primary_need: source,
-          status: "pending",
-          sequence_step: 0,
-        });
+          email,
+          primaryNeed: source,
+        },
+      });
 
       if (error) throw error;
 
