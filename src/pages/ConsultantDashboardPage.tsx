@@ -47,13 +47,13 @@ import {
   demoClientPortfolio,
   consultingScenarios,
   consultingPitfalls,
-  consultingTools,
   crossProviderCompliance,
   type ConsultantClient,
 } from "@/data/consultantDemoData";
+import { consultantToolkitCategories } from "@/data/consultantToolkitData";
 import { ConsultantScenarioCard } from "@/components/consultant/ConsultantScenarioCard";
 import { ConsultantPitfallCard } from "@/components/consultant/ConsultantPitfallCard";
-import { ConsultantToolCard } from "@/components/consultant/ConsultantToolCard";
+import { ConsultantToolkitCategory } from "@/components/consultant/ConsultantToolkitCategory";
 import { ConsultantComplianceHeatmap } from "@/components/consultant/ConsultantComplianceHeatmap";
 import { ConsultantTTS } from "@/components/consultant/ConsultantTTS";
 import { motion } from "framer-motion";
@@ -107,7 +107,6 @@ export default function ConsultantDashboardPage() {
   const clients = isDemoMode ? demoClientPortfolio : [];
   const scenarios = consultingScenarios;
   const pitfalls = consultingPitfalls;
-  const tools = consultingTools;
   const compliance = isDemoMode ? crossProviderCompliance : [];
 
   const activeClients = clients.filter(c => c.status === "active" || c.status === "onboarding").length;
@@ -473,9 +472,9 @@ export default function ConsultantDashboardPage() {
                   <Wrench className="h-5 w-5 text-emerald-400" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold">Consulting Toolkit</h2>
+                  <h2 className="text-lg font-semibold">Professional Consulting Toolkit</h2>
                   <p className="text-sm text-muted-foreground">
-                    Professional tools for DD provider consulting — inspired by{" "}
+                    7 essential categories for HCBS consulting excellence — powered by{" "}
                     <a href="https://www.focuseddriven.com" target="_blank" rel="noopener noreferrer" className="text-cyan-500 hover:underline">
                       Focused Driven
                     </a>
@@ -484,9 +483,20 @@ export default function ConsultantDashboardPage() {
               </div>
               <ConsultantTTS section="toolsIntro" />
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {tools.map(tool => (
-                <ConsultantToolCard key={tool.id} tool={tool} />
+
+            {/* Closing insight banner */}
+            <Card className="border-cyan-500/20 bg-gradient-to-r from-cyan-500/5 via-background to-purple-500/5">
+              <CardContent className="py-3 px-4">
+                <p className="text-xs text-muted-foreground italic leading-relaxed">
+                  "The most effective HCBS consultants do not sell rules. They sell peace of mind, structure, and confidence. 
+                  If an agency owner can sleep better, walk into a review calm, and know exactly where their risks are — you are no longer an expense. You are an asset."
+                </p>
+              </CardContent>
+            </Card>
+
+            <div className="space-y-3">
+              {consultantToolkitCategories.map((category) => (
+                <ConsultantToolkitCategory key={category.id} category={category} />
               ))}
             </div>
           </TabsContent>
