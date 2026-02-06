@@ -324,8 +324,8 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       </DialogTrigger>
       <DialogContent 
         className={cn(
-          "max-w-6xl",
-          isFullscreen && "fixed inset-0 max-w-none rounded-none translate-x-0 translate-y-0 left-0 top-0 w-full h-full"
+          "max-w-6xl flex flex-col max-h-[90vh] overflow-hidden",
+          isFullscreen && "fixed inset-0 max-w-none max-h-none rounded-none translate-x-0 translate-y-0 left-0 top-0 w-full h-full"
         )}
         onKeyDown={handleKeyDown}
       >
@@ -438,6 +438,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
           </DialogDescription>
         </DialogHeader>
 
+        <div className="flex-1 overflow-y-auto min-h-0">
         {/* Live Demo Mode with iframe */}
         {showLiveDemo && currentSlideData.demoRoute ? (
           <div className="flex flex-col gap-4">
@@ -757,6 +758,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
             Next
             <ChevronRight className="h-4 w-4 ml-2" />
           </Button>
+        </div>
         </div>
       </DialogContent>
     </Dialog>
