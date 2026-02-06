@@ -7,6 +7,14 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
 import { Badge } from "@/components/ui/badge";
 
@@ -58,22 +66,46 @@ export function PresentationModeBanner() {
         </Tooltip>
 
         {/* Live Preview */}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7 flex-shrink-0 text-primary-foreground hover:bg-primary-foreground/20"
-              onClick={() => {
-                const route = window.prompt("Enter app route to preview (e.g. /evv, /billing):");
-                if (route && route.startsWith("/")) navigate(route);
-              }}
-            >
-              <Monitor className="h-3.5 w-3.5" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom"><p>Live Preview</p></TooltipContent>
-        </Tooltip>
+        <DropdownMenu>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-7 w-7 flex-shrink-0 text-primary-foreground hover:bg-primary-foreground/20">
+                  <Monitor className="h-3.5 w-3.5" />
+                </Button>
+              </DropdownMenuTrigger>
+            </TooltipTrigger>
+            <TooltipContent side="bottom"><p>Live Preview</p></TooltipContent>
+          </Tooltip>
+          <DropdownMenuContent side="bottom" align="center" className="z-50 max-h-72 overflow-y-auto w-56 bg-popover">
+            <DropdownMenuLabel className="text-xs font-semibold">Navigate to Page</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {[
+              { label: "Command Center", route: "/command-center" },
+              { label: "Get Started", route: "/get-started" },
+              { label: "Training", route: "/training" },
+              { label: "Agency Startup", route: "/agency-startup" },
+              { label: "Site Prep", route: "/site-prep" },
+              { label: "EVV System", route: "/evv" },
+              { label: "Billing", route: "/billing" },
+              { label: "EHR Records", route: "/ehr" },
+              { label: "Compliance", route: "/compliance" },
+              { label: "Documents", route: "/documents" },
+              { label: "Staff Management", route: "/staff" },
+              { label: "DSP Survey", route: "/dsp-survey" },
+              { label: "Consultant Hub", route: "/consultant" },
+              { label: "Live Polls", route: "/live-polls" },
+            ].map((item) => (
+              <DropdownMenuItem
+                key={item.route}
+                onClick={() => navigate(item.route)}
+                className="cursor-pointer text-sm"
+              >
+                {item.label}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
 
         {/* Hide Notes */}
         <Tooltip>
