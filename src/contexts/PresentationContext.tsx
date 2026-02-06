@@ -141,9 +141,11 @@ export function PresentationProvider({ children }: { children: ReactNode }) {
   // Check if a page should be visible in presentation mode
   const isPageVisibleInPresentation = useCallback((path: string): boolean => {
     if (!isPresentationMode) return true;
+    // Check full path first (handles hash-only routes like #sales-deck)
+    if (PRESENTATION_PAGES.includes(path)) return true;
     // Handle hash routes (e.g., /provider-types#home-health)
     const basePath = path.split('#')[0];
-    return PRESENTATION_PAGES.includes(basePath);
+    return basePath ? PRESENTATION_PAGES.includes(basePath) : false;
   }, [isPresentationMode]);
 
   return (
