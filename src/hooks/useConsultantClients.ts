@@ -87,5 +87,25 @@ export function useConsultantClients() {
     },
   });
 
-  return { clients, isLoading, addClient, deleteClient };
+  const batchAddClients = useMutation({
+    mutationFn: async (inputs: NewClientInput[]) => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Not authenticated");
+      const rows = inputs.map(input => ({ ...input, user_id: user.id }));
+      const { error } = await supabase
+        .from("consultant_client_records")
+        .insert(rows);
+      if (error) throw error;
+      return rows.length;
+    },
+    onSuccess: (count) => {
+      queryClient.invalidateQueries({ queryKey: ["consultant-clients"] });
+      toast.success(`${count} clients imported successfully`);
+    },
+    onError: (err: Error) => {
+      toast.error(err.message);
+    },
+  });
+
+  return { clients, isLoading, addClient, deleteClient, batchAddClients };
 }
