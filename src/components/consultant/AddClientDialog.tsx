@@ -5,7 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus, Bot, Loader2 } from "lucide-react";
+import { Plus, Bot, Loader2, Info } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
 import type { NewClientInput } from "@/hooks/useConsultantClients";
 import { supabase } from "@/integrations/supabase/client";
@@ -177,11 +178,19 @@ Include: key areas to assess, initial priorities, and recommended first steps. K
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
-              <Label htmlFor="compliance_score">
+              <Label htmlFor="compliance_score" className="flex items-center gap-1">
                 Compliance Score
-                <span className="block text-[10px] font-normal text-muted-foreground leading-tight">
-                  0–100% rating of regulatory readiness
-                </span>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Info className="h-3.5 w-3.5 text-muted-foreground cursor-help" />
+                    </TooltipTrigger>
+                    <TooltipContent side="top" className="max-w-[260px] text-xs leading-relaxed">
+                      <p className="font-semibold mb-1">How to calculate:</p>
+                      <p>Score each area 0–100% based on: policy documentation, staff training records, incident reporting compliance, EVV accuracy, and billing/audit readiness. Average all areas for the overall score.</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
               </Label>
               <Input
                 id="compliance_score"
