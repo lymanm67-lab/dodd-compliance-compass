@@ -17,7 +17,8 @@ import {
   PlayCircle,
   RefreshCw,
   Eye,
-  Presentation
+  Presentation,
+  Vote
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -250,6 +251,19 @@ export function AppHeader() {
                   </div>
                 )}
 
+                {/* Live Polls - Admin Only */}
+                {isAdmin && (
+                  <SheetClose asChild>
+                    <Link
+                      to="/live-polls"
+                      className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors"
+                    >
+                      <Vote className="h-4 w-4 text-cyan-400" />
+                      <span>Live Polls</span>
+                    </Link>
+                  </SheetClose>
+                )}
+
                 {/* Theme Toggle */}
                 <div className="flex items-center justify-between px-3 py-2">
                   <span className="text-sm text-muted-foreground">Theme</span>
@@ -430,6 +444,21 @@ export function AppHeader() {
               </TooltipTrigger>
               <TooltipContent>
                 <p>Sales Deck</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
+          {/* Live Polls - Admin Only */}
+          {isAdmin && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Link to="/live-polls">
+                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Vote className="h-4 w-4 text-cyan-400" />
+                  </Button>
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Live Polls</p>
               </TooltipContent>
             </Tooltip>
           )}
