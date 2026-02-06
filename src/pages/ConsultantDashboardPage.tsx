@@ -243,9 +243,9 @@ export default function ConsultantDashboardPage() {
                 <BarChart3 className="h-3.5 w-3.5 text-purple-400" />
                 <span className="hidden sm:inline">Overview</span>
               </TabsTrigger>
-              <TabsTrigger value="clients" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Clients">
+              <TabsTrigger value="clients" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="CRM">
                 <Users className="h-3.5 w-3.5 text-cyan-400" />
-                <span className="hidden sm:inline">Clients</span>
+                <span className="hidden sm:inline">CRM</span>
               </TabsTrigger>
               <TabsTrigger value="scenarios" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Scenarios">
                 <Lightbulb className="h-3.5 w-3.5 text-amber-400" />
