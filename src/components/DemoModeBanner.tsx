@@ -145,7 +145,7 @@ export function DemoModeBanner() {
         <TooltipTrigger asChild>
           <button
             onClick={handleExitClick}
-            className="inline-flex items-center gap-1 bg-emerald-600 text-white rounded-full px-2 py-0.5 text-[10px] font-semibold hover:bg-emerald-700 transition-colors"
+            className="inline-flex items-center gap-1 bg-orange-500 text-white rounded-full px-2 py-0.5 text-[10px] font-semibold hover:bg-orange-600 transition-colors"
           >
             <FlaskConical className="h-3 w-3" />
             <span>Demo</span>
