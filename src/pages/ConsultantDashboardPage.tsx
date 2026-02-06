@@ -390,7 +390,7 @@ export default function ConsultantDashboardPage() {
                 ) : (dbClients.length > 0 || clients.length > 0) ? (
                   <>
                     <div className="w-full">
-                      <Table className="min-w-[700px] sm:min-w-0 sm:w-full sm:table-fixed" wrapperClassName="overflow-x-auto sm:overflow-x-hidden">
+                      <Table className="min-w-[700px] lg:min-w-0 lg:w-full lg:table-fixed" wrapperClassName="overflow-x-auto lg:overflow-x-hidden">
                         <TableHeader>
                           <TableRow>
                             <TableHead className="whitespace-nowrap">Agency</TableHead>
