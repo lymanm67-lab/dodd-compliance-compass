@@ -30,6 +30,8 @@ import {
   UserSearch,
   Briefcase,
   FolderKanban,
+  Presentation,
+  Vote,
   type LucideIcon,
 } from "lucide-react";
 
@@ -134,6 +136,15 @@ export const navCategories: NavCategory[] = [
     href: "/consultant-dashboard",
     icon: Briefcase,
     iconColor: "text-cyan-400",
+  },
+  // 6c. Present & Demonstrate
+  {
+    label: "Present",
+    icon: Presentation,
+    iconColor: "text-pink-400",
+    items: [
+      { href: "/live-polls", label: "Live Polls", icon: Vote, iconColor: "text-cyan-400" },
+    ],
   },
   // 7. Sustaining & Growth
   {
