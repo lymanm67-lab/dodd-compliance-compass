@@ -396,7 +396,7 @@ export default function ConsultantDashboardPage() {
                             <TableHead>Agency</TableHead>
                             <TableHead>Name</TableHead>
                             <TableHead className="hidden lg:table-cell">Type</TableHead>
-                            <TableHead className="hidden md:table-cell">
+                            <TableHead>
                               <span className="hidden lg:inline">Stage</span>
                               <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><GitBranch className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
                             </TableHead>
@@ -439,7 +439,7 @@ export default function ConsultantDashboardPage() {
                                     {config.shortLabel}
                                   </Badge>
                                 </TableCell>
-                                <TableCell className="hidden md:table-cell">
+                                <TableCell>
                                   <Badge variant="outline" className="text-xs capitalize">
                                     {(client as any).pipeline_stage || "lead"}
                                   </Badge>
@@ -488,7 +488,7 @@ export default function ConsultantDashboardPage() {
                                     {config.shortLabel}
                                   </Badge>
                                 </TableCell>
-                                <TableCell className="hidden md:table-cell">
+                                <TableCell>
                                   <Badge variant="outline" className="text-xs">Demo</Badge>
                                 </TableCell>
                                 <TableCell className="hidden md:table-cell">{getStatusBadge(client.status)}</TableCell>
