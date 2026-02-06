@@ -11,6 +11,9 @@ export const PRESENTATION_PAGES = [
   "/hr-hub",                // HR features
   "/dsp-analytics",         // Analytics showcase
   "/achievements",          // Gamification
+  "/live-polls",            // Live Polls (Present tools)
+  "#presentation-mode",     // Presentation Mode toggle
+  "#sales-deck",            // Sales Deck generator
 ];
 
 interface PresentationContextType {
