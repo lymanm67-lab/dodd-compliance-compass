@@ -207,9 +207,8 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
   };
 
   const mappedValues = Object.values(mapping);
-  const hasAgencyName = mappedValues.includes("agency_name") || manualAgencyName.trim().length > 0;
   const hasAnyName = mappedValues.includes("contact_first_name") || mappedValues.includes("contact_last_name");
-  const requiredMapped = hasAgencyName && hasAnyName;
+  const requiredMapped = hasAnyName;
 
   const buildClients = (): { valid: NewClientInput[]; errors: string[] } => {
     const valid: NewClientInput[] = [];
@@ -225,10 +224,10 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
       const lastName = record.contact_last_name?.trim() || "";
       const fullName = [firstName, lastName].filter(Boolean).join(" ");
 
-      const agencyName = record.agency_name?.trim() || manualAgencyName.trim();
+      const agencyName = record.agency_name?.trim() || manualAgencyName.trim() || "Unknown Agency";
 
-      if (!agencyName || !fullName) {
-        errors.push(`Row ${rowIdx + 2}: Missing agency name or contact name (need at least first or last name)`);
+      if (!fullName) {
+        errors.push(`Row ${rowIdx + 2}: Missing contact name (need at least first or last name)`);
         return;
       }
 
@@ -416,7 +415,7 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
                 {!requiredMapped && (
                   <span className="text-destructive flex items-center gap-1">
                     <AlertTriangle className="h-3.5 w-3.5" />
-                    Map required fields: Agency Name + at least one name field
+                    Map at least one name field (first or last name)
                   </span>
                 )}
                 {requiredMapped && (
