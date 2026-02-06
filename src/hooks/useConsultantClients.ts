@@ -31,6 +31,7 @@ export type NewClientInput = {
   revenue?: number;
   next_review?: string;
   notes?: string;
+  contracted_services?: string[];
 };
 
 export function useConsultantClients() {

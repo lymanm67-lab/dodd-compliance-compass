@@ -705,6 +705,7 @@ export type Database = {
           contact_email: string | null
           contact_name: string
           contact_phone: string | null
+          contracted_services: string[] | null
           created_at: string
           id: string
           next_review: string | null
@@ -722,6 +723,7 @@ export type Database = {
           contact_email?: string | null
           contact_name: string
           contact_phone?: string | null
+          contracted_services?: string[] | null
           created_at?: string
           id?: string
           next_review?: string | null
@@ -739,6 +741,7 @@ export type Database = {
           contact_email?: string | null
           contact_name?: string
           contact_phone?: string | null
+          contracted_services?: string[] | null
           created_at?: string
           id?: string
           next_review?: string | null
