@@ -17,25 +17,14 @@ import {
 import {
   Briefcase,
   Users,
-  TrendingUp,
   AlertTriangle,
   CheckCircle2,
-  Clock,
-  ChevronRight,
   BarChart3,
-  FileText,
-  Target,
   Shield,
   DollarSign,
-  Lightbulb,
   FlaskConical,
-  GraduationCap,
-  Search,
-  ClipboardCheck,
   Compass,
   Rocket,
-  BookOpen,
-  Wrench,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
@@ -45,15 +34,9 @@ import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { SEOHead } from "@/components/SEOHead";
 import {
   demoClientPortfolio,
-  consultingScenarios,
-  consultingPitfalls,
   crossProviderCompliance,
   type ConsultantClient,
 } from "@/data/consultantDemoData";
-import { consultantToolkitCategories } from "@/data/consultantToolkitData";
-import { ConsultantScenarioCard } from "@/components/consultant/ConsultantScenarioCard";
-import { ConsultantPitfallCard } from "@/components/consultant/ConsultantPitfallCard";
-import { ConsultantToolkitCategory } from "@/components/consultant/ConsultantToolkitCategory";
 import { ConsultantComplianceHeatmap } from "@/components/consultant/ConsultantComplianceHeatmap";
 import { ConsultantTTS } from "@/components/consultant/ConsultantTTS";
 import { motion } from "framer-motion";
@@ -94,10 +77,8 @@ const metricCards = [
 ];
 
 const quickActions = [
-  { label: "Compliance Heatmap", desc: "Cross-provider compliance overview", icon: BarChart3, color: "text-purple-400", bg: "bg-purple-500/10" },
-  { label: "Consulting Scenarios", desc: "Practice real-world decisions", icon: Lightbulb, color: "text-amber-400", bg: "bg-amber-500/10" },
-  { label: "Pitfall Library", desc: "Avoid common consulting mistakes", icon: AlertTriangle, color: "text-red-400", bg: "bg-red-500/10" },
-  { label: "Toolkit", desc: "Professional templates & frameworks", icon: Wrench, color: "text-cyan-400", bg: "bg-cyan-500/10" },
+  { label: "Compliance Heatmap", desc: "Cross-provider compliance overview", icon: BarChart3, color: "text-purple-400", bg: "bg-purple-500/10", tab: "overview" },
+  { label: "Client Portfolio", desc: "Manage all consulting engagements", icon: Users, color: "text-cyan-400", bg: "bg-cyan-500/10", tab: "clients" },
 ];
 
 export default function ConsultantDashboardPage() {
@@ -105,8 +86,6 @@ export default function ConsultantDashboardPage() {
   const [activeTab, setActiveTab] = useState("overview");
 
   const clients = isDemoMode ? demoClientPortfolio : [];
-  const scenarios = consultingScenarios;
-  const pitfalls = consultingPitfalls;
   const compliance = isDemoMode ? crossProviderCompliance : [];
 
   const activeClients = clients.filter(c => c.status === "active" || c.status === "onboarding").length;
@@ -214,7 +193,7 @@ export default function ConsultantDashboardPage() {
 
         {/* Non-demo quick actions */}
         {!isDemoMode && (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             {quickActions.map((action, i) => {
               const Icon = action.icon;
               return (
@@ -227,11 +206,7 @@ export default function ConsultantDashboardPage() {
                 >
                   <Card
                     className="cursor-pointer hover:border-cyan-500/30 transition-all hover:shadow-lg hover:shadow-cyan-500/5"
-                    onClick={() => setActiveTab(
-                      action.label === "Compliance Heatmap" ? "overview" :
-                      action.label === "Consulting Scenarios" ? "scenarios" :
-                      action.label === "Pitfall Library" ? "pitfalls" : "tools"
-                    )}
+                    onClick={() => setActiveTab(action.tab)}
                   >
                     <CardContent className="pt-4 pb-3 px-4">
                       <div className={cn("p-2 rounded-lg w-fit mb-2", action.bg)}>
@@ -249,7 +224,7 @@ export default function ConsultantDashboardPage() {
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 h-auto">
+          <TabsList className="grid w-full grid-cols-2 h-auto">
             <TabsTrigger value="overview" className="text-xs sm:text-sm gap-1.5">
               <BarChart3 className="h-3.5 w-3.5 text-purple-400" />
               Overview
@@ -257,18 +232,6 @@ export default function ConsultantDashboardPage() {
             <TabsTrigger value="clients" className="text-xs sm:text-sm gap-1.5">
               <Users className="h-3.5 w-3.5 text-cyan-400" />
               Clients
-            </TabsTrigger>
-            <TabsTrigger value="scenarios" className="text-xs sm:text-sm gap-1.5">
-              <Lightbulb className="h-3.5 w-3.5 text-amber-400" />
-              Scenarios
-            </TabsTrigger>
-            <TabsTrigger value="pitfalls" className="text-xs sm:text-sm gap-1.5">
-              <AlertTriangle className="h-3.5 w-3.5 text-red-400" />
-              Pitfalls
-            </TabsTrigger>
-            <TabsTrigger value="tools" className="text-xs sm:text-sm gap-1.5">
-              <Wrench className="h-3.5 w-3.5 text-emerald-400" />
-              Tools
             </TabsTrigger>
           </TabsList>
 
@@ -420,85 +383,6 @@ export default function ConsultantDashboardPage() {
                 </CardContent>
               </Card>
             )}
-          </TabsContent>
-
-          {/* Scenarios Tab */}
-          <TabsContent value="scenarios" className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-amber-500/10">
-                  <Lightbulb className="h-5 w-5 text-amber-400" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-semibold">Consulting Scenarios</h2>
-                  <p className="text-sm text-muted-foreground">Practice real-world decision-making</p>
-                </div>
-              </div>
-              <ConsultantTTS section="scenariosIntro" />
-            </div>
-            <div className="grid gap-4">
-              {scenarios.map(scenario => (
-                <ConsultantScenarioCard key={scenario.id} scenario={scenario} />
-              ))}
-            </div>
-          </TabsContent>
-
-          {/* Pitfalls Tab */}
-          <TabsContent value="pitfalls" className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-red-500/10">
-                  <AlertTriangle className="h-5 w-5 text-red-400" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-semibold">Consulting Pitfalls</h2>
-                  <p className="text-sm text-muted-foreground">Mistakes that can derail your consulting career</p>
-                </div>
-              </div>
-              <ConsultantTTS section="pitfallsIntro" />
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {pitfalls.map(pitfall => (
-                <ConsultantPitfallCard key={pitfall.id} pitfall={pitfall} />
-              ))}
-            </div>
-          </TabsContent>
-
-          {/* Tools Tab */}
-          <TabsContent value="tools" className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-emerald-500/10">
-                  <Wrench className="h-5 w-5 text-emerald-400" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-semibold">Professional Consulting Toolkit</h2>
-                  <p className="text-sm text-muted-foreground">
-                    7 essential categories for HCBS consulting excellence — powered by{" "}
-                    <a href="https://www.focuseddriven.com" target="_blank" rel="noopener noreferrer" className="text-cyan-500 hover:underline">
-                      Focused Driven
-                    </a>
-                  </p>
-                </div>
-              </div>
-              <ConsultantTTS section="toolsIntro" />
-            </div>
-
-            {/* Closing insight banner */}
-            <Card className="border-cyan-500/20 bg-gradient-to-r from-cyan-500/5 via-background to-purple-500/5">
-              <CardContent className="py-3 px-4">
-                <p className="text-xs text-muted-foreground italic leading-relaxed">
-                  "The most effective HCBS consultants do not sell rules. They sell peace of mind, structure, and confidence. 
-                  If an agency owner can sleep better, walk into a review calm, and know exactly where their risks are — you are no longer an expense. You are an asset."
-                </p>
-              </CardContent>
-            </Card>
-
-            <div className="space-y-3">
-              {consultantToolkitCategories.map((category) => (
-                <ConsultantToolkitCategory key={category.id} category={category} />
-              ))}
-            </div>
           </TabsContent>
         </Tabs>
       </div>
