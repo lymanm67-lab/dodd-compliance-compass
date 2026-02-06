@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { VoiceRecorder } from "@/components/VoiceRecorder";
+
 import {
   Dialog,
   DialogContent,
@@ -53,6 +53,7 @@ import {
   ShieldCheck,
   RotateCcw,
   GraduationCap,
+  Bot,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
@@ -410,22 +411,56 @@ export default function LogsPage() {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <Label>Notes</Label>
-                    <VoiceRecorder
-                      onTranscript={(text) => setNewLog(prev => ({
-                        ...prev,
-                        notes: prev.notes ? `${prev.notes} ${text}` : text
-                      }))}
-                    />
+                    {isConsultant ? (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="text-xs gap-1 border-primary/30 text-primary hover:bg-primary/10"
+                        onClick={() => {
+                          window.dispatchEvent(new CustomEvent('open-flo-assistant', {
+                            detail: { prompt: newLog.type
+                              ? `Help me write detailed consulting notes for a "${newLog.type}" activity at "${newLog.location || 'a client site'}". Include findings, recommendations, and follow-up items.`
+                              : 'Help me write detailed consulting activity notes with findings and recommendations.'
+                            }
+                          }));
+                        }}
+                      >
+                        <Bot className="h-3 w-3" />
+                        Ask FLO
+                      </Button>
+                    ) : null}
                   </div>
                   <Textarea
                     placeholder={isConsultant
-                      ? "Engagement details, findings, recommendations... (or use voice input)"
-                      : "Optional details about this activity... (or use voice input)"
+                      ? "Engagement details, findings, recommendations..."
+                      : "Optional details about this activity..."
                     }
                     value={newLog.notes}
                     onChange={(e) => setNewLog(prev => ({ ...prev, notes: e.target.value }))}
                     rows={3}
                   />
+                  {isConsultant && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {[
+                        "Draft site review findings",
+                        "Write corrective action notes",
+                        "Summarize client consultation",
+                      ].map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                          onClick={() => {
+                            window.dispatchEvent(new CustomEvent('open-flo-assistant', {
+                              detail: { prompt }
+                            }));
+                          }}
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
 
