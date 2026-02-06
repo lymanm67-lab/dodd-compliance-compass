@@ -161,6 +161,9 @@ export function AddClientDialog({ onAdd, isPending }: AddClientDialogProps) {
             <div className="space-y-2">
               <Label htmlFor="revenue">
                 Monthly Revenue ($)
+                <span className="block text-[10px] font-normal text-muted-foreground leading-tight">
+                  Consulting fee/retainer from this client
+                </span>
               </Label>
               <Input
                 id="revenue"
