@@ -314,7 +314,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       <DialogContent 
         className={cn(
           "max-w-6xl",
-          isFullscreen && "fixed inset-0 max-w-none rounded-none"
+          isFullscreen && "fixed inset-0 max-w-none rounded-none translate-x-0 translate-y-0 left-0 top-0 w-full h-full"
         )}
         onKeyDown={handleKeyDown}
       >
