@@ -1,5 +1,6 @@
 import { usePresentation, PRESENTATION_PAGES } from "@/contexts/PresentationContext";
 import { Eye, X, Info } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -11,6 +12,12 @@ import { Badge } from "@/components/ui/badge";
 
 export function PresentationModeBanner() {
   const { isPresentationMode, disablePresentationMode } = usePresentation();
+  const navigate = useNavigate();
+
+  const handleExitPresentation = () => {
+    disablePresentationMode();
+    navigate("/command-center");
+  };
 
   if (!isPresentationMode) return null;
 
@@ -71,7 +78,7 @@ export function PresentationModeBanner() {
         <Button
           variant="ghost"
           size="sm"
-          onClick={disablePresentationMode}
+          onClick={handleExitPresentation}
           className="h-6 px-2 text-primary-foreground hover:bg-primary-foreground/20"
         >
           <X className="h-3 w-3 mr-1" />

@@ -21,7 +21,8 @@ import {
   ArrowLeft,
   Play,
   Monitor,
-  Vote
+  Vote,
+  X
 } from "lucide-react";
 import { SALES_DECK_SLIDES, type SalesDeckSlide } from "./SalesDeckSlides";
 import { useCustomSlides } from "@/hooks/useCustomSlides";
@@ -297,7 +298,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const currentSectionIndex = isCustomSlide ? -1 : sections.indexOf(currentSlideData.section);
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen} modal={!isPresentationMode}>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         {iconOnly ? (
           <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9">
@@ -313,8 +314,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       <DialogContent 
         className={cn(
           "max-w-6xl",
-          isFullscreen && "fixed inset-0 max-w-none rounded-none",
-          isPresentationMode && !isFullscreen && "fixed right-4 top-4 bottom-4 left-auto translate-x-0 translate-y-0 max-w-xl w-[420px] h-[calc(100vh-2rem)] overflow-y-auto shadow-2xl border-2 border-primary/20"
+          isFullscreen && "fixed inset-0 max-w-none rounded-none"
         )}
         onKeyDown={handleKeyDown}
       >
@@ -382,6 +382,17 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
               >
                 <Maximize2 className="h-4 w-4" />
               </Button>
+              {isFullscreen && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setIsOpen(false)}
+                  className="gap-1 text-destructive hover:text-destructive"
+                >
+                  <X className="h-4 w-4" />
+                  <span className="hidden sm:inline text-xs">Exit</span>
+                </Button>
+              )}
               <SalesDeckExportMenu />
             </div>
           </DialogTitle>
