@@ -416,8 +416,8 @@ export default function ConsultantDashboardPage() {
                                 <TableCell className="max-w-[160px]">
                                   <p className="font-medium text-sm truncate">{client.agency_name}</p>
                                 </TableCell>
-                                <TableCell className="max-w-[140px]">
-                                  <p className="text-sm text-muted-foreground truncate">{client.contact_name}</p>
+                                <TableCell>
+                                  <p className="text-sm text-muted-foreground">{client.contact_name}</p>
                                 </TableCell>
                                 <TableCell className="whitespace-nowrap">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
@@ -465,8 +465,8 @@ export default function ConsultantDashboardPage() {
                                 <TableCell className="max-w-[160px]">
                                   <p className="font-medium text-sm truncate">{client.agencyName}</p>
                                 </TableCell>
-                                <TableCell className="max-w-[140px]">
-                                  <p className="text-sm text-muted-foreground truncate">{client.contactName}</p>
+                                <TableCell>
+                                  <p className="text-sm text-muted-foreground">{client.contactName}</p>
                                 </TableCell>
                                 <TableCell className="hidden lg:table-cell">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
