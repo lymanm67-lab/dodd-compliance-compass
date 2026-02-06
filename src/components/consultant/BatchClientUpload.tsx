@@ -15,6 +15,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Upload, FileSpreadsheet, AlertTriangle, CheckCircle2, X, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
@@ -157,6 +159,7 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
   const [rows, setRows] = useState<string[][]>([]);
   const [mapping, setMapping] = useState<Record<number, TargetFieldKey | "">>({});
   const [fileName, setFileName] = useState("");
+  const [manualAgencyName, setManualAgencyName] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
   const reset = () => {
@@ -165,6 +168,7 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
     setRows([]);
     setMapping({});
     setFileName("");
+    setManualAgencyName("");
   };
 
   const handleFile = useCallback((file: File) => {
@@ -203,7 +207,7 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
   };
 
   const mappedValues = Object.values(mapping);
-  const hasAgencyName = mappedValues.includes("agency_name");
+  const hasAgencyName = mappedValues.includes("agency_name") || manualAgencyName.trim().length > 0;
   const hasAnyName = mappedValues.includes("contact_first_name") || mappedValues.includes("contact_last_name");
   const requiredMapped = hasAgencyName && hasAnyName;
 
@@ -221,13 +225,15 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
       const lastName = record.contact_last_name?.trim() || "";
       const fullName = [firstName, lastName].filter(Boolean).join(" ");
 
-      if (!record.agency_name?.trim() || !fullName) {
+      const agencyName = record.agency_name?.trim() || manualAgencyName.trim();
+
+      if (!agencyName || !fullName) {
         errors.push(`Row ${rowIdx + 2}: Missing agency name or contact name (need at least first or last name)`);
         return;
       }
 
       const client: NewClientInput = {
-        agency_name: record.agency_name.trim(),
+        agency_name: agencyName,
         contact_name: fullName,
         contact_email: record.contact_email?.trim() || undefined,
         contact_phone: record.contact_phone?.trim() || undefined,
@@ -337,6 +343,21 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
               We auto-detected {Object.values(mapping).filter(Boolean).length} of {headers.length} columns.
               Review and adjust the mapping below.
             </p>
+            {!Object.values(mapping).includes("agency_name") && (
+              <div className="p-3 rounded-md border border-border bg-muted/30 space-y-1.5">
+                <Label htmlFor="manual-agency" className="text-xs font-medium">
+                  Agency Name <span className="text-destructive">*</span>
+                  <span className="text-muted-foreground font-normal ml-1">(not found in CSV)</span>
+                </Label>
+                <Input
+                  id="manual-agency"
+                  value={manualAgencyName}
+                  onChange={(e) => setManualAgencyName(e.target.value)}
+                  placeholder="Enter agency name for all imported clients"
+                  className="h-8 text-sm"
+                />
+              </div>
+            )}
             <ScrollArea className="flex-1 max-h-[400px]">
               <div className="space-y-2 pr-3">
                 {headers.map((header, idx) => (
