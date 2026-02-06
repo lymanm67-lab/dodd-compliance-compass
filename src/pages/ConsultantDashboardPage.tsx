@@ -213,31 +213,31 @@ export default function ConsultantDashboardPage() {
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
             <TabsList className="h-auto flex flex-wrap sm:inline-flex sm:flex-nowrap w-full sm:w-auto gap-1 p-1">
-              <TabsTrigger value="overview" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3">
+              <TabsTrigger value="overview" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Overview">
                 <BarChart3 className="h-3.5 w-3.5 text-purple-400" />
                 <span className="hidden sm:inline">Overview</span>
               </TabsTrigger>
-              <TabsTrigger value="clients" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3">
+              <TabsTrigger value="clients" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Clients">
                 <Users className="h-3.5 w-3.5 text-cyan-400" />
                 <span className="hidden sm:inline">Clients</span>
               </TabsTrigger>
-              <TabsTrigger value="scenarios" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3">
+              <TabsTrigger value="scenarios" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Scenarios">
                 <Lightbulb className="h-3.5 w-3.5 text-amber-400" />
                 <span className="hidden sm:inline">Scenarios</span>
               </TabsTrigger>
-              <TabsTrigger value="pitfalls" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3">
+              <TabsTrigger value="pitfalls" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Pitfalls">
                 <AlertOctagon className="h-3.5 w-3.5 text-red-400" />
                 <span className="hidden sm:inline">Pitfalls</span>
               </TabsTrigger>
-              <TabsTrigger value="tools" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3">
+              <TabsTrigger value="tools" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Tools">
                 <Wrench className="h-3.5 w-3.5 text-emerald-400" />
                 <span className="hidden sm:inline">Tools</span>
               </TabsTrigger>
-              <TabsTrigger value="calculator" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3">
+              <TabsTrigger value="calculator" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Calculator">
                 <Calculator className="h-3.5 w-3.5 text-cyan-400" />
                 <span className="hidden sm:inline">Calc</span>
               </TabsTrigger>
-              <TabsTrigger value="proposals" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3">
+              <TabsTrigger value="proposals" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Proposals">
                 <FileText className="h-3.5 w-3.5 text-purple-400" />
                 <span className="hidden sm:inline">Proposals</span>
               </TabsTrigger>
