@@ -5,9 +5,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus } from "lucide-react";
+import { Plus, Bot, Loader2 } from "lucide-react";
 import { PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
 import type { NewClientInput } from "@/hooks/useConsultantClients";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 interface AddClientDialogProps {
   onAdd: (input: NewClientInput) => void;
@@ -23,6 +25,7 @@ const statusOptions = [
 
 export function AddClientDialog({ onAdd, isPending }: AddClientDialogProps) {
   const [open, setOpen] = useState(false);
+  const [floLoading, setFloLoading] = useState(false);
   const [form, setForm] = useState<NewClientInput>({
     agency_name: "",
     contact_name: "",
@@ -34,6 +37,38 @@ export function AddClientDialog({ onAdd, isPending }: AddClientDialogProps) {
     revenue: 0,
     notes: "",
   });
+
+  const askFlo = async () => {
+    const providerLabel = PROVIDER_TYPE_CONFIG[form.provider_type as keyof typeof PROVIDER_TYPE_CONFIG]?.shortLabel || form.provider_type;
+    const prompt = `As a consulting intake assistant for Ohio DD/disability providers, draft brief onboarding notes for a new client:
+- Agency: ${form.agency_name || "(not yet entered)"}
+- Provider Type: ${providerLabel}
+- Status: ${form.status || "onboarding"}
+- Compliance Score: ${form.compliance_score || "not assessed"}
+Include: key areas to assess, initial priorities, and recommended first steps. Keep it under 150 words.`;
+
+    setFloLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("compliance-ai", {
+        body: {
+          type: "chat",
+          messages: [{ role: "user", content: prompt }],
+        },
+      });
+      if (error) throw error;
+      const text = data?.choices?.[0]?.message?.content || data?.message || data?.response || "";
+      if (text) {
+        update("notes", text);
+      } else {
+        toast.error("FLO returned an empty response");
+      }
+    } catch (err) {
+      console.error("FLO error:", err);
+      toast.error("Failed to get FLO suggestions");
+    } finally {
+      setFloLoading(false);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -176,13 +211,26 @@ export function AddClientDialog({ onAdd, isPending }: AddClientDialogProps) {
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="notes">Notes</Label>
+            <div className="flex items-center justify-between">
+              <Label htmlFor="notes">Notes</Label>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-7 gap-1 text-xs text-primary"
+                onClick={askFlo}
+                disabled={floLoading}
+              >
+                {floLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : <Bot className="h-3 w-3" />}
+                Ask FLO
+              </Button>
+            </div>
             <Textarea
               id="notes"
               value={form.notes}
               onChange={e => update("notes", e.target.value)}
-              placeholder="Any additional notes..."
-              rows={2}
+              placeholder="Any additional notes... or click Ask FLO for AI-generated intake notes"
+              rows={3}
             />
           </div>
           <Button type="submit" className="w-full" disabled={isPending}>
