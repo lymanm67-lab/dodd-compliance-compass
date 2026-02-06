@@ -33,7 +33,7 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { QRCodeSVG } from "qrcode.react";
 import { usePresentation } from "@/contexts/PresentationContext";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Tooltip,
   TooltipContent,
@@ -52,8 +52,17 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showNotes, setShowNotes] = useState(true);
   const [showLiveDemo, setShowLiveDemo] = useState(false);
-  const { isPresentationMode, togglePresentationMode } = usePresentation();
+  const { isPresentationMode, togglePresentationMode, disablePresentationMode } = usePresentation();
   const { customSlides } = useCustomSlides();
+  const navigate = useNavigate();
+
+  const handleDialogClose = (open: boolean) => {
+    setIsOpen(open);
+    if (!open && isPresentationMode) {
+      disablePresentationMode();
+      navigate("/command-center");
+    }
+  };
 
   const totalSlideCount = SALES_DECK_SLIDES.length + customSlides.length;
 
@@ -298,7 +307,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const currentSectionIndex = isCustomSlide ? -1 : sections.indexOf(currentSlideData.section);
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog open={isOpen} onOpenChange={handleDialogClose}>
       <DialogTrigger asChild>
         {iconOnly ? (
           <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9">
