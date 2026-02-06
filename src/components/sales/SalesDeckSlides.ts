@@ -1,9 +1,10 @@
 /**
  * Sales deck slide definitions for the slideshow export
- * Based on 90-minute presentation structure
+ * Visual style matched to the Surviving the DODD Review PDF deck
+ * Dark navy/teal theme with professional photography
  */
 
-// Import slide images - photorealistic with proper subject positioning
+// Import existing slide images
 import doddReviewHero from "@/assets/slides/dodd-review-hero.png";
 import paperworkMountain from "@/assets/slides/paperwork-mountain-new.jpg";
 import citationAnxiety from "@/assets/slides/citation-anxiety-new.jpg";
@@ -49,6 +50,19 @@ import closeNextSteps from "@/assets/slides/close-next-steps.jpg";
 import teamSuccess from "@/assets/slides/team-success-new.jpg";
 import closeQa from "@/assets/slides/close-qa.jpg";
 
+// Import PDF-extracted images for visual consistency
+import pdfHeroBg from "@/assets/slides/pdf-hero-bg.jpg";
+import pdfHeroPerson from "@/assets/slides/pdf-hero-person.jpg";
+import pdfCompassLogo from "@/assets/slides/pdf-compass-logo.jpg";
+import pdfStakesImpact from "@/assets/slides/pdf-stakes-impact.jpg";
+import pdfQuickStory from "@/assets/slides/pdf-quick-story.jpg";
+import pdfFindingsRoutines from "@/assets/slides/pdf-findings-routines.jpg";
+import pdfSidebarBrand from "@/assets/slides/pdf-sidebar-brand.jpg";
+import pdfAuditorsWant from "@/assets/slides/pdf-auditors-want.jpg";
+import pdfCompassMethod from "@/assets/slides/pdf-compass-method.jpg";
+import pdfCompassDiagram from "@/assets/slides/pdf-compass-diagram.jpg";
+import pdfClosingCalm from "@/assets/slides/pdf-closing-calm.jpg";
+
 export interface SalesDeckSlide {
   id: string;
   section: string;
@@ -68,18 +82,33 @@ export interface SalesDeckSlide {
   presenterNotes: string[];
 }
 
+// PDF-matched dark navy/teal gradients
+const NAVY_DARK = "linear-gradient(135deg, #0a1628 0%, #132238 50%, #1a2d4a 100%)";
+const NAVY_MID = "linear-gradient(135deg, #132238 0%, #1a3050 50%, #1e3a5f 100%)";
+const NAVY_BLUE = "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)";
+const TEAL_DARK = "linear-gradient(135deg, #0a2e2e 0%, #0f4040 50%, #145050 100%)";
+const TEAL_MID = "linear-gradient(135deg, #0f4040 0%, #0f766e 50%, #14b8a6 100%)";
+const SLATE_DARK = "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1e3050 100%)";
+const RED_ACCENT = "linear-gradient(135deg, #3d0c0c 0%, #6b1a1a 50%, #8b2020 100%)";
+const AMBER_ACCENT = "linear-gradient(135deg, #3d2400 0%, #6b4000 50%, #8b5800 100%)";
+const GREEN_ACCENT = "linear-gradient(135deg, #0a3020 0%, #0f5030 50%, #147040 100%)";
+const PURPLE_ACCENT = "linear-gradient(135deg, #1a0a30 0%, #2d1450 50%, #401e70 100%)";
+const INDIGO_ACCENT = "linear-gradient(135deg, #0a1040 0%, #1a2060 50%, #2a3080 100%)";
+
 export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
-  // SECTION 1: Opening & Pain Points (15 min) - Slides 1-7
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 1: Opening & Pain Points (15 min) — Slides 1–7
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "hook-pain",
-    section: "",
+    section: "Opening",
     sectionTime: "15 min",
     title: "Surviving the DODD Review",
     subtitle: "Without Costly Citations or Burnout",
     hideTitle: true,
-    imageUrl: doddReviewHero,
+    imageUrl: pdfHeroBg,
     imagePosition: "background",
-    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
+    bgGradient: NAVY_DARK,
     presenterNotes: [
       "PAUSE for 3-5 seconds after the title — let it sink in",
       "Watch for head nods and knowing looks — these are your engaged prospects",
@@ -105,7 +134,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: paperworkMountain,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #991b1b 0%, #b91c1c 50%, #dc2626 100%)",
+    bgGradient: RED_ACCENT,
     presenterNotes: [
       "ASK: 'How many hours do you spend each week on paperwork?'",
       "Let them share war stories — this builds rapport",
@@ -131,7 +160,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: citationAnxiety,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%)",
+    bgGradient: NAVY_DARK,
     presenterNotes: [
       "This is EMOTIONAL — give space for frustration",
       "Ask: 'What keeps you up at night about compliance?'",
@@ -157,7 +186,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: revenueLeak,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #92400e 0%, #b45309 50%, #d97706 100%)",
+    bgGradient: AMBER_ACCENT,
     presenterNotes: [
       "Money gets attention — pause after the $18K stat",
       "Ask: 'Do you know your current denial rate?'",
@@ -183,7 +212,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: staffingBurnout,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
+    bgGradient: NAVY_MID,
     presenterNotes: [
       "DSP retention is UNIVERSAL — everyone nods here",
       "Ask: 'What's your current turnover rate?'",
@@ -205,7 +234,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: lonelyLeader,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
+    bgGradient: SLATE_DARK,
     presenterNotes: [
       "This is PERSONAL — you're speaking to their isolation",
       "Ask: 'Who do you call when you have a compliance question?'",
@@ -227,9 +256,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "🏝️ Isolation with no one to guide you",
     ],
     ctaText: "There IS a better way...",
-    imageUrl: painSummary,
+    imageUrl: pdfStakesImpact,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
+    bgGradient: NAVY_DARK,
     presenterNotes: [
       "PAUSE here — let the weight of these problems sink in",
       "Watch for emotional reactions — these are your hot prospects",
@@ -238,7 +267,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 2: The Creator Story (10 min) - Slides 8-10
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 2: The Creator Story (10 min) — Slides 8–10
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "creator-dr-lyman",
     section: "Meet the Creator",
@@ -254,7 +285,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ctaText: "Coach Lyman — Your Partner in Compliance",
     imageUrl: drLymanPortrait,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
+    bgGradient: TEAL_DARK,
     presenterNotes: [
       "This is YOUR credibility slide — speak with authority",
       "Share a specific story: 'I remember when I got MY first citation...'",
@@ -275,9 +306,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Wanted every Ohio provider to have enterprise-level tools",
     ],
     ctaText: "Making Audit-Readiness Accessible to Every Provider",
-    imageUrl: whyBuiltThis,
+    imageUrl: pdfQuickStory,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
+    bgGradient: NAVY_MID,
     presenterNotes: [
       "This is EMOTIONAL — speak from the heart",
       "Share: 'I saw an agency close after one citation they could have prevented'",
@@ -303,7 +334,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: qualityCare,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
+    bgGradient: TEAL_MID,
     presenterNotes: [
       "Connect mission to THEIR success, not just your product",
       "Say: 'When you succeed, the people you serve succeed'",
@@ -312,7 +343,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 3: The Solution Overview (10 min) - Slides 11-13
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 3: The Solution Overview (10 min) — Slides 11–13
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "solution-positioning",
     section: "The Solution",
@@ -325,9 +358,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Built specifically for Ohio DODD providers",
     ],
     ctaText: "FOCUS: Focused Oversight, Compliance Understanding, Staff Success",
-    imageUrl: teamCollab,
+    imageUrl: pdfCompassMethod,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
+    bgGradient: NAVY_DARK,
     presenterNotes: [
       "Emphasize the SHIFT in mindset: proactive vs reactive",
       "FOCUS acronym — write it out if on whiteboard",
@@ -350,7 +383,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: complianceDashboard,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
+    bgGradient: INDIGO_ACCENT,
     presenterNotes: [
       "This is the 30,000-foot view — don't go deep yet",
       "Watch for which bullet point gets the most reaction",
@@ -378,7 +411,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/snapshot",
     imageUrl: snapshotDemo,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
+    bgGradient: GREEN_ACCENT,
     presenterNotes: [
       "THIS IS YOUR HOOK — spend time here if engagement is low",
       "Navigate to /snapshot and walk through 3-4 questions LIVE",
@@ -387,7 +420,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 4: Core Compliance Suite (15 min) - Slides 14-19
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 4: Core Compliance Suite (15 min) — Slides 14–19
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "compliance-section-intro",
     section: "Core Compliance",
@@ -401,9 +436,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "DODD Changes Tracker with AI summaries",
       "Document Vault for centralized storage",
     ],
-    imageUrl: complianceSuite,
+    imageUrl: pdfAuditorsWant,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
+    bgGradient: TEAL_DARK,
     presenterNotes: [
       "Quick overview before diving deep",
       "Gauge interest: 'Which of these would solve your biggest headache?'",
@@ -429,7 +464,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     imageUrl: calendarApp,
     imagePosition: "right",
     demoRoute: "/compliance-calendar",
-    bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
+    bgGradient: NAVY_MID,
     presenterNotes: [
       "Visual impact is key — show the red/yellow/green at a glance",
       "Ask: 'How do you currently track certification expirations?'",
@@ -456,7 +491,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/mui-reporting",
     imageUrl: muiReporting,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
+    bgGradient: AMBER_ACCENT,
     presenterNotes: [
       "MUIs are HIGH ANXIETY for most providers — show empathy",
       "Key selling point: 'The workflow guides you through timelines'",
@@ -483,7 +518,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/mock-audit",
     imageUrl: mockAudit,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
+    bgGradient: PURPLE_ACCENT,
     presenterNotes: [
       "This is often the 'aha moment' — emphasize self-service aspect",
       "Contrast: 'Consultants charge $3-5K for mock audits. This is included.'",
@@ -510,7 +545,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/resources",
     imageUrl: doddTracker,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
+    bgGradient: INDIGO_ACCENT,
     presenterNotes: [
       "Ask: 'How do you currently stay on top of DODD changes?'",
       "Pain point: Most providers rely on word-of-mouth or SSAs",
@@ -533,7 +568,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/documents",
     imageUrl: documentVault,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
+    bgGradient: SLATE_DARK,
     presenterNotes: [
       "Address the 'scattered files' pain point directly",
       "Ask: 'Where do you store your policies right now?'",
@@ -542,7 +577,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 5: Billing & Revenue (10 min) - Slides 20-24
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 5: Billing & Revenue (10 min) — Slides 20–24
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "billing-section-intro",
     section: "Billing & Revenue",
@@ -557,7 +594,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: billingIntro,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
+    bgGradient: GREEN_ACCENT,
     presenterNotes: [
       "Money gets ATTENTION — lead with revenue recovery",
       "Ask: 'How much do you think you're losing to denied claims?'",
@@ -583,7 +620,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/billing",
     imageUrl: billingClaims,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
+    bgGradient: TEAL_DARK,
     presenterNotes: [
       "Navigate to /billing and show the claim generation flow",
       "Ask: 'How long does it take you to submit a batch of claims?'",
@@ -609,7 +646,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: denialCoach,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
+    bgGradient: INDIGO_ACCENT,
     presenterNotes: [
       "Money recovery is emotional — use specific examples",
       "Say: 'One provider recovered $18K in the first 90 days'",
@@ -632,7 +669,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/billing",
     imageUrl: billingDashboard,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
+    bgGradient: NAVY_MID,
     presenterNotes: [
       "If audience is billing-heavy, SPEND TIME HERE",
       "Navigate to /billing and show the claims table",
@@ -658,7 +695,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: billingRoi,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
+    bgGradient: GREEN_ACCENT,
     presenterNotes: [
       "This is your OBJECTION HANDLER for price concerns",
       "Do the math WITH them: 'If your denial rate is 20%...'",
@@ -667,7 +704,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 6: Operations & EVV (10 min) - Slides 25-27
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 6: Operations & EVV (10 min) — Slides 25–27
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "operations-evv",
     section: "Operations",
@@ -687,7 +726,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/evv",
     imageUrl: evvMobile,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
+    bgGradient: PURPLE_ACCENT,
     presenterNotes: [
       "EVV compliance is NON-NEGOTIABLE — emphasize this",
       "Ask: 'What EVV system are you using now?'",
@@ -710,7 +749,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/evv",
     imageUrl: operationsScheduling,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
+    bgGradient: TEAL_MID,
     presenterNotes: [
       "Show how everything connects — staff, clients, visits, billing",
       "Key point: 'One system means no data silos'",
@@ -733,7 +772,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/ehr",
     imageUrl: ehrIntegration,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
+    bgGradient: NAVY_BLUE,
     presenterNotes: [
       "If audience includes clinical staff, emphasize this",
       "Key point: 'Clinical and operational data in one place'",
@@ -742,7 +781,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 7: Industry Analytics (7 min) - Slides 28-30
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 7: Industry Analytics (7 min) — Slides 28–30
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "analytics-section-intro",
     section: "Industry Analytics",
@@ -757,7 +798,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: analyticsIntro,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
+    bgGradient: PURPLE_ACCENT,
     presenterNotes: [
       "Transition from operations to strategy",
       "Key insight: 'You can't improve what you don't measure'",
@@ -783,7 +824,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/dsp-analytics",
     imageUrl: dspBenchmarking,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
+    bgGradient: NAVY_MID,
     presenterNotes: [
       "DSP retention is TOP OF MIND for most providers",
       "Ask: 'Do you know what your competitors are paying?'",
@@ -809,7 +850,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: healthScore,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
+    bgGradient: TEAL_DARK,
     presenterNotes: [
       "Visual appeal is high — show the score gauge if possible",
       "Key point: 'Your board asks how you're doing. Now you have data.'",
@@ -817,7 +858,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 8a: FocusOS Connect Professional Networking (3 min) - Slides 31a-31b
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 8a: Professional Networking (3 min) — Slides 31a–31b
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "focusos-connect-intro",
     section: "Professional Networking",
@@ -837,7 +880,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/card-swap",
     imageUrl: teamCollab,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #db2777 0%, #ec4899 50%, #f472b6 100%)",
+    bgGradient: NAVY_DARK,
     presenterNotes: [
       "PERFECT for OACB conferences and training events",
       "Ask: 'How many business cards did you collect at your last conference?'",
@@ -860,7 +903,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ctaText: "Stop running your agency alone",
     imageUrl: teamSuccess,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
+    bgGradient: PURPLE_ACCENT,
     presenterNotes: [
       "Addresses the ISOLATION pain point from earlier",
       "Key point: 'You're not alone — connect with your peers'",
@@ -869,7 +912,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 8: For New Providers (5 min) - Slides 31-33
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 8: For New Providers (5 min) — Slides 32–34
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "startup-section-intro",
     section: "For New Providers",
@@ -884,7 +929,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: startupIntro,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
+    bgGradient: AMBER_ACCENT,
     presenterNotes: [
       "SKIP THIS SECTION if audience is all established providers",
       "If new providers present: 'This is where you start'",
@@ -910,7 +955,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/start-agency",
     imageUrl: startupRoadmap,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
+    bgGradient: NAVY_MID,
     presenterNotes: [
       "Navigate to /start-agency and show the roadmap",
       "Mention the interactive cost calculator",
@@ -931,7 +976,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: startupFinancial,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
+    bgGradient: NAVY_BLUE,
     presenterNotes: [
       "Financial literacy is a GAP for most new providers",
       "Show the Margin Calculator if time permits",
@@ -955,9 +1000,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "4", label: "Phases" },
       { value: "10", label: "Provider Types" },
     ],
-    imageUrl: paperworkMountain,
+    imageUrl: pdfFindingsRoutines,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%)",
+    bgGradient: AMBER_ACCENT,
     presenterNotes: [
       "THIS IS THE 'AHA' MOMENT for new agency owners",
       "Ask: 'When you started, did you know what to do first?'",
@@ -984,7 +1029,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/paperwork-playbook",
     imageUrl: startupRoadmap,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%)",
+    bgGradient: NAVY_MID,
     presenterNotes: [
       "Navigate to /paperwork-playbook and show the 4-phase roadmap",
       "Highlight the color-coded phases",
@@ -1007,7 +1052,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ctaText: "Built from 30+ years of knowing where agencies get stuck",
     imageUrl: complianceDashboard,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
+    bgGradient: GREEN_ACCENT,
     presenterNotes: [
       "Dependency mapping is UNIQUE to FocusOS",
       "Say: 'I built this because I saw agencies get cited for sequencing errors'",
@@ -1031,9 +1076,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "4", label: "Integrated Pillars" },
       { value: "Ohio", label: "HCBS Specific" },
     ],
-    imageUrl: qualityCare,
+    imageUrl: pdfCompassDiagram,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
+    bgGradient: NAVY_DARK,
     presenterNotes: [
       "Position FocusOS as a 'vertical ERP' — specialized, not generic",
       "Key insight: 'Horizontal ERPs serve everyone, vertical ERPs serve YOU'",
@@ -1042,7 +1087,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 9: Leadership & AI Tools (5 min) - Slides 34-36
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 9: Leadership & AI Tools (5 min) — Slides 41–43
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "leadership-hub",
     section: "Leadership Tools",
@@ -1057,7 +1104,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: leadershipHub,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
+    bgGradient: PURPLE_ACCENT,
     presenterNotes: [
       "This addresses the 'lonely leader' pain point",
       "Key point: 'Running an agency is hard. We support YOU too.'",
@@ -1082,7 +1129,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: aiAssistant,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
+    bgGradient: INDIGO_ACCENT,
     presenterNotes: [
       "AI differentiates us from competitors",
       "Live demo: Ask it a question during the presentation",
@@ -1106,7 +1153,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     demoRoute: "/command-center",
     imageUrl: demoMode,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
+    bgGradient: TEAL_DARK,
     presenterNotes: [
       "IF ENGAGEMENT IS LOW, this is your re-hook",
       "Toggle Demo Mode in the sidebar (or header if admin)",
@@ -1115,7 +1162,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 10: Social Proof (5 min) - Slides 37-38
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 10: Social Proof (5 min) — Slides 44–45
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "testimonial-1",
     section: "What Providers Say",
@@ -1130,7 +1179,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: testimonial1,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
+    bgGradient: TEAL_DARK,
     presenterNotes: [
       "Testimonials build trust — read these with conviction",
       "Pause after 'Finally, peace of mind' — let it sink in",
@@ -1156,7 +1205,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: testimonial2,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
+    bgGradient: NAVY_MID,
     presenterNotes: [
       "This testimonial is for NEW providers in the audience",
       "Emphasize the speed: 'Idea to serving clients in 6 months'",
@@ -1164,7 +1213,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 11: Close Strong (10 min) - Slides 39-45
+  // ═══════════════════════════════════════════════════════════════
+  // SECTION 11: Close Strong (10 min) — Slides 46–51
+  // ═══════════════════════════════════════════════════════════════
   {
     id: "close-comparison",
     section: "Close Strong",
@@ -1180,7 +1231,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: closeComparison,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
+    bgGradient: SLATE_DARK,
     presenterNotes: [
       "This is your CONTRAST slide — make the gap clear",
       "Read each line with emphasis on the transformation",
@@ -1201,7 +1252,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: closePricing,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
+    bgGradient: NAVY_DARK,
     presenterNotes: [
       "Lead with 'simple and transparent' — trust matters",
       "Quarterly billing shows we're serious about results",
@@ -1226,7 +1277,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: closePricing,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
+    bgGradient: INDIGO_ACCENT,
     presenterNotes: [
       "Walk through each tier briefly",
       "Most providers fit Growth or Professional",
@@ -1252,7 +1303,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: closeConsultation,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
+    bgGradient: PURPLE_ACCENT,
     presenterNotes: [
       "This is your UPSELL for serious buyers",
       "Key point: 'App alone is powerful. App + human is unstoppable.'",
@@ -1274,7 +1325,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     imageUrl: closeNextSteps,
     imagePosition: "right",
-    bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
+    bgGradient: GREEN_ACCENT,
     presenterNotes: [
       "Make the next step CRYSTAL CLEAR",
       "Say: 'You can be using Compass in the next 5 minutes'",
@@ -1295,9 +1346,9 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     ctaText: "Scan to Get Started",
     showQRCode: true,
-    imageUrl: teamSuccess,
+    imageUrl: pdfClosingCalm,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
+    bgGradient: NAVY_DARK,
     presenterNotes: [
       "END STRONG — show the QR code prominently",
       "Say: 'Scan this QR code to start your free trial right now'",
@@ -1319,7 +1370,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ctaText: "dodd-compliance-compass.lovable.app",
     imageUrl: closeQa,
     imagePosition: "left",
-    bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
+    bgGradient: TEAL_DARK,
     presenterNotes: [
       "SILENCE IS OK — wait for questions, don't rush to fill",
       "Common questions: pricing, data security, implementation time",
