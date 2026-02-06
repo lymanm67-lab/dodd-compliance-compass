@@ -271,10 +271,9 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
       }}
     >
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-1.5">
+        <Button variant="outline" size="sm" className="gap-1.5 px-2 sm:px-3" title="Batch Import">
           <Upload className="h-4 w-4" />
           <span className="hidden sm:inline">Batch Import</span>
-          <span className="sm:hidden">Import</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
