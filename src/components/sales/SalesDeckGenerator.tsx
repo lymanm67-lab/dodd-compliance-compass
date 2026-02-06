@@ -20,7 +20,8 @@ import {
   ExternalLink,
   ArrowLeft,
   Play,
-  Monitor
+  Monitor,
+  Vote
 } from "lucide-react";
 import { SALES_DECK_SLIDES, type SalesDeckSlide } from "./SalesDeckSlides";
 import { toast } from "sonner";
@@ -29,6 +30,13 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { QRCodeSVG } from "qrcode.react";
+import { usePresentation } from "@/contexts/PresentationContext";
+import { Link } from "react-router-dom";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const APP_URL = "https://dodd-compliance-compass.lovable.app";
 
@@ -42,6 +50,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showNotes, setShowNotes] = useState(true);
   const [showLiveDemo, setShowLiveDemo] = useState(false);
+  const { isPresentationMode, togglePresentationMode } = usePresentation();
 
   const goToNextSlide = () => {
     setShowLiveDemo(false);
@@ -312,6 +321,34 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                 <Maximize2 className="h-4 w-4" />
               </Button>
               <SalesDeckExportMenu />
+              <div className="w-px h-6 bg-border mx-1" />
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant={isPresentationMode ? "secondary" : "ghost"}
+                    size="icon"
+                    onClick={togglePresentationMode}
+                    className={cn(isPresentationMode && "bg-primary/20 text-primary")}
+                  >
+                    <Eye className="h-4 w-4 text-violet-400" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{isPresentationMode ? "Exit Presentation Mode" : "Presentation Mode"}</p>
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Link to="/live-polls" onClick={() => setIsOpen(false)}>
+                    <Button variant="ghost" size="icon">
+                      <Vote className="h-4 w-4 text-cyan-400" />
+                    </Button>
+                  </Link>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Live Polls</p>
+                </TooltipContent>
+              </Tooltip>
             </div>
           </DialogTitle>
           <DialogDescription>
