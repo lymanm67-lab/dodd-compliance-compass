@@ -1,35 +1,47 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CampaignList } from "@/components/email-marketing/CampaignList";
-import { CampaignComposer } from "@/components/email-marketing/CampaignComposer";
+import { EmailMarketingSidebar, EmailMarketingView } from "@/components/email-marketing/EmailMarketingSidebar";
+import { EmailDashboardView } from "@/components/email-marketing/EmailDashboardView";
+import { CampaignsListView } from "@/components/email-marketing/CampaignsListView";
+import { CampaignWizard } from "@/components/email-marketing/CampaignWizard";
 import { CampaignStats } from "@/components/email-marketing/CampaignStats";
+import { ContactsManager } from "@/components/email-marketing/ContactsManager";
+import { AutomationBuilder } from "@/components/email-marketing/AutomationBuilder";
+import { EmailListsManager } from "@/components/email-marketing/EmailListsManager";
+import { EmailReportsView } from "@/components/email-marketing/EmailReportsView";
 import { useEmailCampaigns, EmailCampaign } from "@/hooks/useEmailCampaigns";
-import { Plus, Mail, BarChart3 } from "lucide-react";
+import { useEmailContacts } from "@/hooks/useEmailContacts";
+import { useEmailAutomations } from "@/hooks/useEmailAutomations";
 
 export default function EmailMarketingPage() {
   const { campaigns, loading, deleteCampaign, sendCampaign, fetchCampaigns } = useEmailCampaigns();
-  const [view, setView] = useState<"list" | "compose" | "stats">("list");
+  const { contacts, fetchContacts } = useEmailContacts();
+  const { automations, fetchAutomations } = useEmailAutomations();
+
+  const [view, setView] = useState<EmailMarketingView>("dashboard");
+  const [subView, setSubView] = useState<"list" | "wizard" | "stats">("list");
   const [editingCampaign, setEditingCampaign] = useState<EmailCampaign | null>(null);
   const [statsCampaign, setStatsCampaign] = useState<EmailCampaign | null>(null);
 
-  const handleEdit = (campaign: EmailCampaign) => {
-    setEditingCampaign(campaign);
-    setView("compose");
+  const handleNewCampaign = () => {
+    setEditingCampaign(null);
+    setView("campaigns");
+    setSubView("wizard");
   };
 
-  const handleNew = () => {
-    setEditingCampaign(null);
-    setView("compose");
+  const handleEdit = (campaign: EmailCampaign) => {
+    setEditingCampaign(campaign);
+    setView("campaigns");
+    setSubView("wizard");
   };
 
   const handleViewStats = (campaign: EmailCampaign) => {
     setStatsCampaign(campaign);
-    setView("stats");
+    setView("campaigns");
+    setSubView("stats");
   };
 
-  const handleClose = () => {
-    setView("list");
+  const handleCloseWizard = () => {
+    setSubView("list");
     setEditingCampaign(null);
     setStatsCampaign(null);
     fetchCampaigns();
@@ -47,64 +59,84 @@ export default function EmailMarketingPage() {
     }
   };
 
-  const sentCampaigns = campaigns.filter(c => c.status === "sent");
-  const totalSent = sentCampaigns.reduce((sum, c) => sum + c.total_sent, 0);
-  const totalOpened = sentCampaigns.reduce((sum, c) => sum + c.total_opened, 0);
-  const avgOpenRate = totalSent > 0 ? Math.round((totalOpened / totalSent) * 100) : 0;
+  // Campaign wizard/stats take over the full content area
+  if (view === "campaigns" && subView === "wizard") {
+    return (
+      <div className="h-[calc(100vh-64px)] flex">
+        <EmailMarketingSidebar
+          activeView={view}
+          onViewChange={(v) => { setView(v); setSubView("list"); }}
+          campaignCount={campaigns.length}
+          contactCount={contacts.length}
+          automationCount={automations.length}
+        />
+        <div className="flex-1 flex flex-col overflow-hidden">
+          <CampaignWizard editingCampaign={editingCampaign} onClose={handleCloseWizard} />
+        </div>
+      </div>
+    );
+  }
+
+  if (view === "campaigns" && subView === "stats" && statsCampaign) {
+    return (
+      <div className="h-[calc(100vh-64px)] flex">
+        <EmailMarketingSidebar
+          activeView={view}
+          onViewChange={(v) => { setView(v); setSubView("list"); }}
+          campaignCount={campaigns.length}
+          contactCount={contacts.length}
+          automationCount={automations.length}
+        />
+        <div className="flex-1 overflow-y-auto p-6">
+          <CampaignStats campaign={statsCampaign} onBack={handleCloseWizard} />
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="container max-w-6xl mx-auto py-8 px-4">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Mail className="h-6 w-6 text-primary" />
-            Email Marketing
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Create and send targeted email campaigns to clients and webinar registrants
-          </p>
-        </div>
-        {view === "list" && (
-          <Button onClick={handleNew}>
-            <Plus className="h-4 w-4 mr-2" /> New Campaign
-          </Button>
+    <div className="h-[calc(100vh-64px)] flex">
+      <EmailMarketingSidebar
+        activeView={view}
+        onViewChange={setView}
+        campaignCount={campaigns.length}
+        contactCount={contacts.length}
+        automationCount={automations.length}
+      />
+      <div className="flex-1 overflow-y-auto p-6">
+        {view === "dashboard" && (
+          <EmailDashboardView
+            campaigns={campaigns}
+            contacts={contacts}
+            automations={automations}
+            onNavigate={setView}
+            onNewCampaign={handleNewCampaign}
+          />
         )}
-      </div>
-
-      {view === "list" && (
-        <>
-          <div className="grid grid-cols-3 gap-4 mb-6">
-            <div className="border rounded-lg p-4 text-center">
-              <div className="text-2xl font-bold text-primary">{campaigns.length}</div>
-              <div className="text-sm text-muted-foreground">Total Campaigns</div>
-            </div>
-            <div className="border rounded-lg p-4 text-center">
-              <div className="text-2xl font-bold text-green-500">{totalSent}</div>
-              <div className="text-sm text-muted-foreground">Emails Sent</div>
-            </div>
-            <div className="border rounded-lg p-4 text-center">
-              <div className="text-2xl font-bold text-blue-500">{avgOpenRate}%</div>
-              <div className="text-sm text-muted-foreground">Avg Open Rate</div>
-            </div>
-          </div>
-          <CampaignList
+        {view === "campaigns" && (
+          <CampaignsListView
             campaigns={campaigns}
             loading={loading}
+            onNewCampaign={handleNewCampaign}
             onEdit={handleEdit}
             onDelete={handleDelete}
             onSend={handleSend}
             onViewStats={handleViewStats}
           />
-        </>
-      )}
-
-      {view === "compose" && (
-        <CampaignComposer editingCampaign={editingCampaign} onClose={handleClose} />
-      )}
-
-      {view === "stats" && statsCampaign && (
-        <CampaignStats campaign={statsCampaign} onBack={handleClose} />
-      )}
+        )}
+        {view === "contacts" && (
+          <ContactsManager contacts={contacts} onRefresh={fetchContacts} />
+        )}
+        {view === "lists" && (
+          <EmailListsManager />
+        )}
+        {view === "automations" && (
+          <AutomationBuilder automations={automations} onRefresh={fetchAutomations} />
+        )}
+        {view === "reports" && (
+          <EmailReportsView campaigns={campaigns} />
+        )}
+      </div>
     </div>
   );
 }
