@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import DOMPurify from "dompurify";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -444,7 +445,7 @@ export default function EmailTemplateEditor() {
                     <ScrollArea className="h-[350px]">
                       <div 
                         className="p-4 text-gray-900"
-                        dangerouslySetInnerHTML={{ __html: getPreviewHtml() }}
+                        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(getPreviewHtml(), { ALLOWED_TAGS: ['p', 'br', 'strong', 'em', 'u', 'a', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'div', 'span', 'img', 'table', 'tr', 'td', 'th', 'tbody', 'thead', 'hr', 'b', 'i', 'blockquote', 'pre', 'code'], ALLOWED_ATTR: ['href', 'style', 'src', 'alt', 'class', 'id', 'target', 'rel', 'width', 'height', 'colspan', 'rowspan'] }) }}
                       />
                       {/* Footer */}
                       <div className="border-t p-4 text-center text-xs text-gray-400">

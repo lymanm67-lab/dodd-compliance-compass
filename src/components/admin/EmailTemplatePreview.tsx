@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DOMPurify from "dompurify";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -392,7 +393,7 @@ export default function EmailTemplatePreview() {
             >
               <div 
                 className="p-4 text-gray-900"
-                dangerouslySetInnerHTML={{ __html: currentTemplate?.preview || "" }}
+                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentTemplate?.preview || "", { ALLOWED_TAGS: ['p', 'br', 'strong', 'em', 'u', 'a', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'div', 'span', 'img', 'table', 'tr', 'td', 'th', 'tbody', 'thead', 'hr', 'b', 'i', 'blockquote', 'pre', 'code'], ALLOWED_ATTR: ['href', 'style', 'src', 'alt', 'class', 'id', 'target', 'rel', 'width', 'height', 'colspan', 'rowspan'] }) }}
               />
               {/* Footer preview */}
               <div className="border-t p-4 text-center text-xs text-gray-400">
