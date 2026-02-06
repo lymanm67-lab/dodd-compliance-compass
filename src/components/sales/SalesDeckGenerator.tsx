@@ -342,23 +342,20 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                 {currentSlideData.section} ({currentSlideData.sectionTime})
               </Badge>
             </div>
-            <div className="flex items-center gap-1 flex-wrap">
+            <div className="flex items-center gap-1">
               {/* Presentation Mode toggle */}
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
                     variant={isPresentationMode ? "default" : "ghost"}
-                    size="sm"
-                    onClick={togglePresentationMode}
+                    size="icon"
                     className={cn(
-                      "gap-1.5",
+                      "h-8 w-8",
                       isPresentationMode && "bg-violet-600 hover:bg-violet-700 text-white"
                     )}
+                    onClick={togglePresentationMode}
                   >
                     <Eye className="h-4 w-4" />
-                    <span className="hidden sm:inline text-xs">
-                      {isPresentationMode ? "Presenting" : "Present"}
-                    </span>
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -369,9 +366,8 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Link to="/live-polls" onClick={() => setIsOpen(false)}>
-                    <Button variant="ghost" size="sm" className="gap-1.5">
+                    <Button variant="ghost" size="icon" className="h-8 w-8">
                       <Vote className="h-4 w-4 text-cyan-400" />
-                      <span className="hidden sm:inline text-xs">Polls</span>
                     </Button>
                   </Link>
                 </TooltipTrigger>
@@ -379,35 +375,59 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   <p>Live Polls</p>
                 </TooltipContent>
               </Tooltip>
+              {/* Live Preview - navigate to any app page */}
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8"
+                    onClick={() => {
+                      const route = window.prompt("Enter app route to preview (e.g. /evv, /billing, /command-center):");
+                      if (route && route.startsWith("/")) {
+                        setIsOpen(false);
+                        navigate(route);
+                      }
+                    }}
+                  >
+                    <Monitor className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Live Preview — jump to any app page</p>
+                </TooltipContent>
+              </Tooltip>
               <div className="w-px h-5 bg-border mx-0.5" />
-              <Button
-                variant={showNotes ? "secondary" : "ghost"}
-                size="sm"
-                onClick={() => setShowNotes(!showNotes)}
-                className="gap-1"
-              >
-                {showNotes ? <StickyNote className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-                <span className="hidden sm:inline text-xs">Notes</span>
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8"
-                onClick={() => setIsFullscreen(!isFullscreen)}
-              >
-                <Maximize2 className="h-4 w-4" />
-              </Button>
-              {isFullscreen && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setIsOpen(false)}
-                  className="gap-1 text-destructive hover:text-destructive"
-                >
-                  <X className="h-4 w-4" />
-                  <span className="hidden sm:inline text-xs">Exit</span>
-                </Button>
-              )}
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant={showNotes ? "secondary" : "ghost"}
+                    size="icon"
+                    className="h-8 w-8"
+                    onClick={() => setShowNotes(!showNotes)}
+                  >
+                    {showNotes ? <StickyNote className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{showNotes ? "Hide Notes" : "Show Notes"}</p>
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8"
+                    onClick={() => setIsFullscreen(!isFullscreen)}
+                  >
+                    <Maximize2 className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</p>
+                </TooltipContent>
+              </Tooltip>
               <SalesDeckExportMenu />
             </div>
           </DialogTitle>
