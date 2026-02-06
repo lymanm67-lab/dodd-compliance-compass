@@ -73,7 +73,7 @@ export function ClientDetailSheet({ client, open, onClose, onUpdate }: Props) {
                   {onUpdate && (
                     <button
                       onClick={startEditing}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity p-0.5 hover:bg-muted rounded"
+                      className="p-0.5 hover:bg-muted rounded"
                     >
                       <Pencil className="h-3 w-3 text-muted-foreground" />
                     </button>
