@@ -382,23 +382,23 @@ export default function ConsultantDashboardPage() {
                             <TableHead className="hidden sm:table-cell">Type</TableHead>
                             <TableHead>
                               <span className="hidden sm:inline">Stage</span>
-                              <Tooltip><TooltipTrigger className="sm:hidden"><GitBranch className="h-3.5 w-3.5" /></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
+                              <Tooltip><TooltipTrigger asChild className="inline sm:hidden"><span><GitBranch className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead>
                               <span className="hidden sm:inline">Status</span>
-                              <Tooltip><TooltipTrigger className="sm:hidden"><Activity className="h-3.5 w-3.5" /></TooltipTrigger><TooltipContent>Status</TooltipContent></Tooltip>
+                              <Tooltip><TooltipTrigger asChild className="inline sm:hidden"><span><Activity className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Status</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead className="text-center">
                               <span className="hidden sm:inline">Score</span>
-                              <Tooltip><TooltipTrigger className="sm:hidden"><Target className="h-3.5 w-3.5 mx-auto" /></TooltipTrigger><TooltipContent>Score</TooltipContent></Tooltip>
+                              <Tooltip><TooltipTrigger asChild className="inline sm:hidden"><span><Target className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Score</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead className="text-center">
                               <span className="hidden sm:inline">Issues</span>
-                              <Tooltip><TooltipTrigger className="sm:hidden"><AlertTriangle className="h-3.5 w-3.5 mx-auto" /></TooltipTrigger><TooltipContent>Issues</TooltipContent></Tooltip>
+                              <Tooltip><TooltipTrigger asChild className="inline sm:hidden"><span><AlertTriangle className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Issues</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead className="text-right">
                               <span className="hidden sm:inline">Revenue</span>
-                              <Tooltip><TooltipTrigger className="sm:hidden"><DollarSign className="h-3.5 w-3.5 ml-auto" /></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
+                              <Tooltip><TooltipTrigger asChild className="inline sm:hidden"><span><DollarSign className="h-3.5 w-3.5 ml-auto" /></span></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
                             </TableHead>
                           </TableRow>
                         </TableHeader>
