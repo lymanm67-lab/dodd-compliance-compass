@@ -28,7 +28,8 @@ interface BatchClientUploadProps {
 
 const TARGET_FIELDS = [
   { key: "agency_name", label: "Agency Name", required: true },
-  { key: "contact_name", label: "Contact Name", required: true },
+  { key: "contact_first_name", label: "Contact First Name", required: true },
+  { key: "contact_last_name", label: "Contact Last Name", required: false },
   { key: "contact_email", label: "Contact Email", required: false },
   { key: "contact_phone", label: "Contact Phone", required: false },
   { key: "provider_type", label: "Provider Type", required: false },
@@ -51,11 +52,22 @@ function autoMapHeaders(headers: string[]): Record<number, TargetFieldKey | ""> 
     company: "agency_name",
     organization: "agency_name",
     org: "agency_name",
-    contact: "contact_name",
-    contact_name: "contact_name",
-    "contact name": "contact_name",
-    name: "contact_name",
-    "full name": "contact_name",
+    "first name": "contact_first_name",
+    first_name: "contact_first_name",
+    firstname: "contact_first_name",
+    "contact first name": "contact_first_name",
+    contact_first_name: "contact_first_name",
+    "last name": "contact_last_name",
+    last_name: "contact_last_name",
+    lastname: "contact_last_name",
+    "contact last name": "contact_last_name",
+    contact_last_name: "contact_last_name",
+    surname: "contact_last_name",
+    contact: "contact_first_name",
+    contact_name: "contact_first_name",
+    "contact name": "contact_first_name",
+    name: "contact_first_name",
+    "full name": "contact_first_name",
     email: "contact_email",
     contact_email: "contact_email",
     "contact email": "contact_email",
@@ -204,14 +216,18 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
         if (field) record[field] = row[Number(colIdxStr)] || "";
       });
 
-      if (!record.agency_name?.trim() || !record.contact_name?.trim()) {
+      const firstName = record.contact_first_name?.trim() || "";
+      const lastName = record.contact_last_name?.trim() || "";
+      const fullName = [firstName, lastName].filter(Boolean).join(" ");
+
+      if (!record.agency_name?.trim() || !fullName) {
         errors.push(`Row ${rowIdx + 2}: Missing agency name or contact name`);
         return;
       }
 
       const client: NewClientInput = {
         agency_name: record.agency_name.trim(),
-        contact_name: record.contact_name.trim(),
+        contact_name: fullName,
         contact_email: record.contact_email?.trim() || undefined,
         contact_phone: record.contact_phone?.trim() || undefined,
         provider_type: record.provider_type?.trim() || "group_home",
@@ -307,7 +323,7 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
             <div className="mt-4 text-left max-w-xs mx-auto">
               <p className="text-[11px] text-muted-foreground font-medium mb-1">Expected columns:</p>
               <p className="text-[10px] text-muted-foreground">
-                agency_name, contact_name, contact_email, contact_phone, provider_type, status, compliance_score, revenue, notes
+                agency_name, first_name, last_name, contact_email, contact_phone, provider_type, status, compliance_score, revenue, notes
               </p>
             </div>
           </div>
@@ -378,7 +394,7 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
                 {!requiredMapped && (
                   <span className="text-destructive flex items-center gap-1">
                     <AlertTriangle className="h-3.5 w-3.5" />
-                    Map required fields: Agency Name, Contact Name
+                    Map required fields: Agency Name, Contact First Name
                   </span>
                 )}
                 {requiredMapped && (
