@@ -34,6 +34,7 @@ import {
   GitBranch,
   Activity,
   Target,
+  Pencil,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -414,6 +415,7 @@ export default function ConsultantDashboardPage() {
                               <span className="hidden lg:inline">Revenue</span>
                               <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><DollarSign className="h-3.5 w-3.5 ml-auto" /></span></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
                             </TableHead>
+                            <TableHead className="w-10"></TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -457,6 +459,16 @@ export default function ConsultantDashboardPage() {
                                 <TableCell className="text-right font-medium">
                                   ${Number(client.revenue).toLocaleString()}/mo
                                 </TableCell>
+                                <TableCell>
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); setSelectedClient(client); }}>
+                                        <Pencil className="h-3.5 w-3.5" />
+                                      </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>Edit client</TooltipContent>
+                                  </Tooltip>
+                                </TableCell>
                               </TableRow>
                             );
                           })}
@@ -493,6 +505,11 @@ export default function ConsultantDashboardPage() {
                                 </TableCell>
                                 <TableCell className="text-right font-medium">
                                   ${client.revenue.toLocaleString()}/mo
+                                </TableCell>
+                                <TableCell>
+                                  <span className="h-7 w-7 inline-flex items-center justify-center opacity-40">
+                                    <Pencil className="h-3.5 w-3.5" />
+                                  </span>
                                 </TableCell>
                               </TableRow>
                             );
