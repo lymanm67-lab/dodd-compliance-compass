@@ -182,18 +182,24 @@ export default function ConsultantDashboardPage() {
             </div>
             <div className="flex items-center gap-2">
               <ConsultantTTS section="dashboardIntro" />
-              <Button
-                variant={isDemoMode ? "default" : "outline"}
-                size="sm"
-                onClick={() => isDemoMode ? disableDemoMode() : enableDemoMode()}
-                className={cn(
-                  isDemoMode && "bg-orange-600 hover:bg-orange-700",
-                  !isDemoMode && "border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
-                )}
-              >
-                <FlaskConical className="h-4 w-4 mr-1" />
-                {isDemoMode ? "Demo ON" : "Demo Mode"}
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant={isDemoMode ? "default" : "outline"}
+                    size="icon"
+                    onClick={() => isDemoMode ? disableDemoMode() : enableDemoMode()}
+                    className={cn(
+                      "h-8 w-8 lg:w-auto lg:px-3",
+                      isDemoMode && "bg-orange-600 hover:bg-orange-700",
+                      !isDemoMode && "border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
+                    )}
+                  >
+                    <FlaskConical className="h-4 w-4 lg:mr-1" />
+                    <span className="hidden lg:inline text-sm">{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="lg:hidden"><p>{isDemoMode ? "Exit Demo" : "Demo Mode"}</p></TooltipContent>
+              </Tooltip>
             </div>
           </div>
         </motion.div>
