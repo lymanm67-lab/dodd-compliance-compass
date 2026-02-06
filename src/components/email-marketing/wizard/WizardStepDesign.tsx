@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import DOMPurify from "dompurify";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
@@ -117,7 +118,7 @@ export function WizardStepDesign({ data, onChange }: Props) {
                   {/* Email body */}
                   <div
                     className="p-6 bg-white min-h-[400px]"
-                    dangerouslySetInnerHTML={{ __html: previewHtml }}
+                    dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(previewHtml, { ALLOWED_TAGS: ['p', 'br', 'strong', 'em', 'u', 'a', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'div', 'span', 'img', 'table', 'tr', 'td', 'th', 'tbody', 'thead', 'hr', 'b', 'i', 'blockquote', 'pre', 'code'], ALLOWED_ATTR: ['href', 'style', 'src', 'alt', 'class', 'id', 'target', 'rel', 'width', 'height', 'colspan', 'rowspan'] }) }}
                   />
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
+import DOMPurify from "dompurify";
 import { Badge } from "@/components/ui/badge";
 import { getTemplatesForProvider, ProviderEmailTemplate } from "@/lib/providerEmailTemplates";
 import { WizardData } from "../CampaignWizard";
@@ -112,7 +113,7 @@ export function WizardStepTemplate({ data, onChange, providerType }: Props) {
                         <div className="mt-4 border rounded-md p-2 bg-muted/30 h-24 overflow-hidden">
                           <div
                             className="text-[8px] leading-tight opacity-60 scale-[0.7] origin-top-left"
-                            dangerouslySetInnerHTML={{ __html: template.body_html.slice(0, 300) }}
+                            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(template.body_html.slice(0, 300)) }}
                           />
                         </div>
                       </CardContent>
