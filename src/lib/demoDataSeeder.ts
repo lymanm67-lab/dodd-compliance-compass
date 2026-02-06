@@ -93,6 +93,18 @@ export const demoComplianceLogs: (LogEntry & { isDemo: boolean })[] = [
   { id: "log-8", type: "Home visit", location: "Robert Davis's Residence", date: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Monthly visit with SSA present. Discussed upcoming ISP meeting.", isDemo: true },
 ];
 
+// Demo consultant activity logs
+export const demoConsultantLogs: (LogEntry & { isDemo: boolean })[] = [
+  { id: "clog-1", type: "Site Review", location: "Sunrise Group Home", date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Annual site walkthrough. Fire safety plan updated. Minor documentation gaps in med admin records — corrective action plan issued.", isDemo: true },
+  { id: "clog-2", type: "Client Consultation", location: "ABC Community Services", date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Quarterly strategy session. Reviewed expansion into shared living. Discussed staffing ratios and county SSA relationships.", isDemo: true },
+  { id: "clog-3", type: "Policy Audit", location: "Harmony Home Health", date: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Full policy manual review. Updated incident reporting procedures to align with OAC 5123:2-17-02. 4 policies revised.", isDemo: true },
+  { id: "clog-4", type: "Mock Survey", location: "Bright Futures ICF", date: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Conducted mock DODD survey. Scored 87/100. Key gaps: staff training documentation and ISP goal alignment.", isDemo: true },
+  { id: "clog-5", type: "Corrective Action Follow-up", location: "Sunrise Group Home", date: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Verified all 3 corrective items from Jan site review are resolved. Med admin records now current. Staff retraining complete.", isDemo: true },
+  { id: "clog-6", type: "Training Delivered", location: "ABC Community Services — All Staff", date: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Delivered 2-hour rights & dignity training to 12 DSPs. Pre/post quiz scores improved 34%. Certificates issued.", isDemo: true },
+  { id: "clog-7", type: "Client Consultation", location: "Maple Ridge Agency", date: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "New client onboarding. Assessed current compliance posture — significant gaps in background check documentation and EVV setup.", isDemo: true },
+  { id: "clog-8", type: "Policy Audit", location: "Bright Futures ICF", date: new Date(Date.now() - 22 * 24 * 60 * 60 * 1000).toISOString().split("T")[0], notes: "Pre-survey policy review. Updated emergency evacuation procedures and medication error reporting workflows.", isDemo: true },
+];
+
 // Demo idea evaluations (for Decisions page)
 export const demoIdeaEvaluations: IdeaEvaluationResult[] = [
   {
@@ -629,6 +641,7 @@ export function seedDemoData(): void {
   
   // Compliance logs for Activity Logs page
   localStorage.setItem("complianceLogs", JSON.stringify(demoComplianceLogs));
+  localStorage.setItem("consultantActivityLogs", JSON.stringify(demoConsultantLogs));
   
   // Idea evaluations for Decisions page
   localStorage.setItem("ideaEvaluations", JSON.stringify(demoIdeaEvaluations));
@@ -685,6 +698,7 @@ export function clearDemoData(): void {
     "documentVault",
     "pocTemplates",
     "complianceLogs",
+    "consultantActivityLogs",
     "compliance-logs",
   ];
 
