@@ -68,16 +68,19 @@ import { useConsultantClients, type ConsultantClientRecord } from "@/hooks/useCo
 import { motion } from "framer-motion";
 
 function getStatusBadge(status: ConsultantClient["status"]) {
-  switch (status) {
-    case "active":
-      return <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30">Active</Badge>;
-    case "onboarding":
-      return <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">Onboarding</Badge>;
-    case "paused":
-      return <Badge className="bg-slate-500/20 text-slate-400 border-slate-500/30">Paused</Badge>;
-    case "completed":
-      return <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">Completed</Badge>;
-  }
+  const labels: Record<string, { short: string; full: string; cls: string }> = {
+    active: { short: "Act", full: "Active", cls: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" },
+    onboarding: { short: "Onb", full: "Onboarding", cls: "bg-amber-500/20 text-amber-400 border-amber-500/30" },
+    paused: { short: "Psd", full: "Paused", cls: "bg-slate-500/20 text-slate-400 border-slate-500/30" },
+    completed: { short: "Done", full: "Completed", cls: "bg-blue-500/20 text-blue-400 border-blue-500/30" },
+  };
+  const l = labels[status] || labels.active;
+  return (
+    <Badge className={l.cls}>
+      <span className="hidden sm:inline">{l.full}</span>
+      <span className="sm:hidden">{l.short}</span>
+    </Badge>
+  );
 }
 
 function getScoreColor(score: number) {
@@ -386,7 +389,7 @@ export default function ConsultantDashboardPage() {
                           <TableRow>
                             <TableHead>Agency</TableHead>
                             <TableHead className="hidden lg:table-cell">Type</TableHead>
-                            <TableHead>
+                            <TableHead className="hidden sm:table-cell">
                               <span className="hidden lg:inline">Stage</span>
                               <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><GitBranch className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
                             </TableHead>
@@ -428,7 +431,7 @@ export default function ConsultantDashboardPage() {
                                     {config.shortLabel}
                                   </Badge>
                                 </TableCell>
-                                <TableCell>
+                                <TableCell className="hidden sm:table-cell">
                                   <Badge variant="outline" className="text-xs capitalize">
                                     {(client as any).pipeline_stage || "lead"}
                                   </Badge>
@@ -467,7 +470,7 @@ export default function ConsultantDashboardPage() {
                                     {config.shortLabel}
                                   </Badge>
                                 </TableCell>
-                                <TableCell>
+                                <TableCell className="hidden sm:table-cell">
                                   <Badge variant="outline" className="text-xs">Demo</Badge>
                                 </TableCell>
                                 <TableCell>{getStatusBadge(client.status)}</TableCell>
