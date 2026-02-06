@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -56,6 +56,16 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const { isPresentationMode, togglePresentationMode, disablePresentationMode } = usePresentation();
   const { customSlides } = useCustomSlides();
   const navigate = useNavigate();
+
+  // Hide the global PresentationModeBanner when the deck dialog is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.classList.add("sales-deck-open");
+    } else {
+      document.body.classList.remove("sales-deck-open");
+    }
+    return () => document.body.classList.remove("sales-deck-open");
+  }, [isOpen]);
 
   const handleDialogClose = (open: boolean) => {
     setIsOpen(open);
