@@ -362,8 +362,8 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                     <Eye className="h-4 w-4" />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>
-                  <p>{isPresentationMode ? "Exit Presentation Mode" : "Enable Presentation Mode"}</p>
+                <TooltipContent side="bottom">
+                  <p>{isPresentationMode ? "Exit Presentation" : "Presentation Mode"}</p>
                 </TooltipContent>
               </Tooltip>
               {/* Live Polls link */}
@@ -375,7 +375,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                     </Button>
                   </Link>
                 </TooltipTrigger>
-                <TooltipContent>
+                <TooltipContent side="bottom">
                   <p>Live Polls</p>
                 </TooltipContent>
               </Tooltip>
@@ -397,8 +397,8 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                     <Monitor className="h-4 w-4" />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>
-                  <p>Live Preview — jump to any app page</p>
+                <TooltipContent side="bottom">
+                  <p>Live Preview</p>
                 </TooltipContent>
               </Tooltip>
               <div className="w-px h-5 bg-border mx-0.5" />
@@ -413,7 +413,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                     {showNotes ? <StickyNote className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>
+                <TooltipContent side="bottom">
                   <p>{showNotes ? "Hide Notes" : "Show Notes"}</p>
                 </TooltipContent>
               </Tooltip>
@@ -428,7 +428,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                     <Maximize2 className="h-4 w-4" />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>
+                <TooltipContent side="bottom">
                   <p>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</p>
                 </TooltipContent>
               </Tooltip>
