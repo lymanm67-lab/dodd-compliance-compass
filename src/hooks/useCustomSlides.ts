@@ -60,10 +60,11 @@ export function useCustomSlides() {
           const file = files[i];
           const isPptx = file.name.toLowerCase().endsWith(".pptx") || 
             file.type === "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+          const isPdf = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf";
           const isImage = file.type.startsWith("image/");
 
-          if (!isImage && !isPptx) {
-            toast.error(`"${file.name}" is not supported. Use images or PPTX files.`);
+          if (!isImage && !isPptx && !isPdf) {
+            toast.error(`"${file.name}" is not supported. Use images, PDF, or PPTX files.`);
             continue;
           }
           if (file.size > 10 * 1024 * 1024) {

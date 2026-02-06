@@ -285,10 +285,12 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const isCustomSlide = currentSlide >= SALES_DECK_SLIDES.length;
   const currentCustomSlide = isCustomSlide ? customSlides[currentSlide - SALES_DECK_SLIDES.length] : null;
   const isCustomPptx = currentCustomSlide?.file_name?.toLowerCase().endsWith(".pptx");
+  const isCustomPdf = currentCustomSlide?.file_name?.toLowerCase().endsWith(".pdf");
+  const isCustomDocument = isCustomPptx || isCustomPdf;
   const currentSlideData = isCustomSlide
     ? {
         title: currentCustomSlide?.title || "Custom Slide",
-        subtitle: isCustomPptx ? "PowerPoint Presentation" : "",
+        subtitle: isCustomPptx ? "PowerPoint Presentation" : isCustomPdf ? "PDF Document" : "",
         section: "Custom",
         sectionTime: "",
         bgGradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
@@ -298,9 +300,9 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         presenterNotes: undefined,
         demoRoute: undefined,
         showQRCode: false,
-        imageUrl: isCustomPptx ? undefined : currentCustomSlide?.publicUrl,
+        imageUrl: isCustomDocument ? undefined : currentCustomSlide?.publicUrl,
         imagePosition: "background" as const,
-        hideTitle: isCustomPptx ? false : true,
+        hideTitle: isCustomDocument ? false : true,
       } as SalesDeckSlide
     : SALES_DECK_SLIDES[currentSlide];
 
@@ -577,6 +579,26 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                 {currentSlideData.ctaText && !currentSlideData.showQRCode && (
                   <div className="mt-4 inline-block px-4 py-2 bg-white/15 rounded-lg text-white text-xs md:text-sm">
                     {currentSlideData.ctaText}
+                  </div>
+                )}
+
+                {/* PDF Embed */}
+                {isCustomPdf && currentCustomSlide && (
+                  <div className="mt-4 flex flex-col items-center gap-3 w-full">
+                    <iframe
+                      src={currentCustomSlide.publicUrl}
+                      className="w-full h-[60vh] rounded-lg border-0"
+                      title={currentCustomSlide.title || "PDF Document"}
+                    />
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => window.open(currentCustomSlide.publicUrl, "_blank")}
+                      className="gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
+                    >
+                      <Download className="h-4 w-4" />
+                      Open PDF
+                    </Button>
                   </div>
                 )}
 
