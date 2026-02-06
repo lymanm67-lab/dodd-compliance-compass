@@ -42,7 +42,7 @@ export function PresentationModeBanner() {
               <Eye className="h-3.5 w-3.5" />
             </Button>
           </TooltipTrigger>
-          <TooltipContent><p>Presentation Mode Active</p></TooltipContent>
+          <TooltipContent side="bottom"><p>Presentation Mode Active</p></TooltipContent>
         </Tooltip>
 
         {/* Live Polls */}
@@ -54,7 +54,7 @@ export function PresentationModeBanner() {
               </Button>
             </Link>
           </TooltipTrigger>
-          <TooltipContent><p>Live Polls</p></TooltipContent>
+          <TooltipContent side="bottom"><p>Live Polls</p></TooltipContent>
         </Tooltip>
 
         {/* Live Preview */}
@@ -72,7 +72,7 @@ export function PresentationModeBanner() {
               <Monitor className="h-3.5 w-3.5" />
             </Button>
           </TooltipTrigger>
-          <TooltipContent><p>Live Preview</p></TooltipContent>
+          <TooltipContent side="bottom"><p>Live Preview</p></TooltipContent>
         </Tooltip>
 
         {/* Hide Notes */}
@@ -82,7 +82,7 @@ export function PresentationModeBanner() {
               <StickyNote className="h-3.5 w-3.5" />
             </Button>
           </TooltipTrigger>
-          <TooltipContent><p>Hide Notes (use N key in deck)</p></TooltipContent>
+          <TooltipContent side="bottom"><p>Hide Notes (use N key in deck)</p></TooltipContent>
         </Tooltip>
 
         {/* Expand / Slide Deck */}
@@ -92,7 +92,7 @@ export function PresentationModeBanner() {
               <SalesDeckGenerator iconOnly />
             </span>
           </TooltipTrigger>
-          <TooltipContent><p>Expand Slide Deck</p></TooltipContent>
+          <TooltipContent side="bottom"><p>Expand Slide Deck</p></TooltipContent>
         </Tooltip>
 
         {/* Download */}
@@ -102,7 +102,7 @@ export function PresentationModeBanner() {
               <Download className="h-3.5 w-3.5" />
             </Button>
           </TooltipTrigger>
-          <TooltipContent><p>Download Deck</p></TooltipContent>
+          <TooltipContent side="bottom"><p>Download Deck</p></TooltipContent>
         </Tooltip>
 
         <div className="w-px h-4 bg-primary-foreground/30 flex-shrink-0" />
