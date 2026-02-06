@@ -295,7 +295,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         onKeyDown={handleKeyDown}
       >
         <DialogHeader>
-          <DialogTitle className="flex items-center justify-between">
+          <DialogTitle className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
               <span>Sales Deck</span>
               <Badge variant="outline" className="text-xs">
@@ -303,45 +303,36 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                 {currentSlideData.section} ({currentSlideData.sectionTime})
               </Badge>
             </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant={showNotes ? "secondary" : "ghost"}
-                size="sm"
-                onClick={() => setShowNotes(!showNotes)}
-                className="gap-1"
-              >
-                {showNotes ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-                <span className="hidden sm:inline">Notes</span>
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setIsFullscreen(!isFullscreen)}
-              >
-                <Maximize2 className="h-4 w-4" />
-              </Button>
-              <SalesDeckExportMenu />
-              <div className="w-px h-6 bg-border mx-1" />
+            <div className="flex items-center gap-1 flex-wrap">
+              {/* Presentation Mode toggle */}
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
-                    variant={isPresentationMode ? "secondary" : "ghost"}
-                    size="icon"
+                    variant={isPresentationMode ? "default" : "ghost"}
+                    size="sm"
                     onClick={togglePresentationMode}
-                    className={cn(isPresentationMode && "bg-primary/20 text-primary")}
+                    className={cn(
+                      "gap-1.5",
+                      isPresentationMode && "bg-violet-600 hover:bg-violet-700 text-white"
+                    )}
                   >
-                    <Eye className="h-4 w-4 text-violet-400" />
+                    <Eye className="h-4 w-4" />
+                    <span className="hidden sm:inline text-xs">
+                      {isPresentationMode ? "Presenting" : "Present"}
+                    </span>
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>{isPresentationMode ? "Exit Presentation Mode" : "Presentation Mode"}</p>
+                  <p>{isPresentationMode ? "Exit Presentation Mode" : "Enable Presentation Mode"}</p>
                 </TooltipContent>
               </Tooltip>
+              {/* Live Polls link */}
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Link to="/live-polls" onClick={() => setIsOpen(false)}>
-                    <Button variant="ghost" size="icon">
+                    <Button variant="ghost" size="sm" className="gap-1.5">
                       <Vote className="h-4 w-4 text-cyan-400" />
+                      <span className="hidden sm:inline text-xs">Polls</span>
                     </Button>
                   </Link>
                 </TooltipTrigger>
@@ -349,6 +340,25 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   <p>Live Polls</p>
                 </TooltipContent>
               </Tooltip>
+              <div className="w-px h-5 bg-border mx-0.5" />
+              <Button
+                variant={showNotes ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => setShowNotes(!showNotes)}
+                className="gap-1"
+              >
+                {showNotes ? <StickyNote className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                <span className="hidden sm:inline text-xs">Notes</span>
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8"
+                onClick={() => setIsFullscreen(!isFullscreen)}
+              >
+                <Maximize2 className="h-4 w-4" />
+              </Button>
+              <SalesDeckExportMenu />
             </div>
           </DialogTitle>
           <DialogDescription>
