@@ -106,7 +106,7 @@ const quickActions = [
 export default function ConsultantDashboardPage() {
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
   const [activeTab, setActiveTab] = useState("overview");
-  const { clients: dbClients, isLoading: clientsLoading, addClient, deleteClient, batchAddClients } = useConsultantClients();
+  const { clients: dbClients, isLoading: clientsLoading, addClient, updateClient, deleteClient, batchAddClients } = useConsultantClients();
   const [selectedClient, setSelectedClient] = useState<ConsultantClientRecord | null>(null);
   const [showPipeline, setShowPipeline] = useState(false);
 
@@ -485,6 +485,7 @@ export default function ConsultantDashboardPage() {
               client={selectedClient}
               open={!!selectedClient}
               onClose={() => setSelectedClient(null)}
+              onUpdate={(id, updates) => updateClient.mutate({ id, updates })}
             />
           </TabsContent>
 

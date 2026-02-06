@@ -87,6 +87,23 @@ export function useConsultantClients() {
     },
   });
 
+  const updateClient = useMutation({
+    mutationFn: async ({ id, updates }: { id: string; updates: Partial<NewClientInput> }) => {
+      const { error } = await supabase
+        .from("consultant_client_records")
+        .update(updates)
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["consultant-clients"] });
+      toast.success("Client updated");
+    },
+    onError: (err: Error) => {
+      toast.error(err.message);
+    },
+  });
+
   const batchAddClients = useMutation({
     mutationFn: async (inputs: NewClientInput[]) => {
       const { data: { user } } = await supabase.auth.getUser();
@@ -107,5 +124,5 @@ export function useConsultantClients() {
     },
   });
 
-  return { clients, isLoading, addClient, deleteClient, batchAddClients };
+  return { clients, isLoading, addClient, updateClient, deleteClient, batchAddClients };
 }
