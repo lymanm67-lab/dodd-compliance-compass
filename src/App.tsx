@@ -148,6 +148,7 @@ import PlanOfCorrectionTemplatePage from "./pages/seo/PlanOfCorrectionTemplatePa
 import OhioDODDBillingSoftwarePage from "./pages/seo/OhioDODDBillingSoftwarePage";
 import OhioEVVCompliancePage from "./pages/seo/OhioEVVCompliancePage";
 import ProviderTypeLandingPage from "./pages/ProviderTypeLandingPage";
+import ConsultingLandingPage from "./pages/ConsultingLandingPage";
 
 const queryClient = new QueryClient();
 
@@ -192,6 +193,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
     '/ohio-dodd-billing-software',
     '/ohio-evv-compliance',
     '/receipt-scanning',
+    '/consulting',
   ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
@@ -415,6 +417,7 @@ function AnimatedRoutes() {
             <Route path="/expenses" element={<ExpenseTrackerPage />} />
             <Route path="/client-acquisition" element={<ClientAcquisitionPage />} />
             <Route path="/receipt-scanning" element={<ReceiptScanningLandingPage />} />
+            <Route path="/consulting" element={<ConsultingLandingPage />} />
             <Route path="/roadmap" element={<PlatformRoadmapPage />} />
             
             {/* ODH/ODJFS Integration */}
