@@ -34,6 +34,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 import { ConsultationForm } from "@/components/ConsultationForm";
+import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
 import { AgencyProfileSwitcher } from "@/components/onboarding/AgencyProfileSwitcher";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import {
@@ -72,7 +73,7 @@ export function AppSidebar() {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { isDemoMode, toggleDemoMode } = useDemo();
-  const { isPresentationMode, isPageVisibleInPresentation } = usePresentation();
+  const { isPresentationMode, isPageVisibleInPresentation, togglePresentationMode } = usePresentation();
   const { tier } = useSubscription();
   const { showUpgradePrompt } = useUpgradePrompt();
   const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
@@ -216,6 +217,35 @@ export function AppSidebar() {
                                 {!isCollapsed && (
                                   <Lock className={cn("h-3 w-3", getTierBadgeColor(item.tier))} />
                                 )}
+                              </SidebarMenuButton>
+                            </SidebarMenuItem>
+                          );
+                        }
+
+                        // Special action items (not routes)
+                        if (item.href === "#presentation-mode") {
+                          return (
+                            <SidebarMenuItem key={item.href}>
+                              <SidebarMenuButton
+                                onClick={togglePresentationMode}
+                                tooltip={isPresentationMode ? "Exit Presentation" : "Presentation Mode"}
+                                className={cn(isPresentationMode && "bg-primary/20 text-primary")}
+                              >
+                                <item.icon className={item.iconColor} />
+                                <span className="flex-1">{isPresentationMode ? "Presenting" : item.label}</span>
+                              </SidebarMenuButton>
+                            </SidebarMenuItem>
+                          );
+                        }
+
+                        if (item.href === "#sales-deck") {
+                          return (
+                            <SidebarMenuItem key={item.href}>
+                              <SidebarMenuButton asChild tooltip="Sales Deck">
+                                <div className="cursor-pointer">
+                                  <item.icon className={item.iconColor} />
+                                  <SalesDeckGenerator />
+                                </div>
                               </SidebarMenuButton>
                             </SidebarMenuItem>
                           );

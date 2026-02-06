@@ -1,5 +1,6 @@
 import {
   LayoutDashboard,
+  Eye,
   Target,
   GraduationCap,
   BarChart3,
@@ -143,6 +144,8 @@ export const navCategories: NavCategory[] = [
     icon: Presentation,
     iconColor: "text-pink-400",
     items: [
+      { href: "#presentation-mode", label: "Presentation Mode", icon: Eye, iconColor: "text-violet-400" },
+      { href: "#sales-deck", label: "Sales Deck", icon: Presentation, iconColor: "text-pink-400" },
       { href: "/live-polls", label: "Live Polls", icon: Vote, iconColor: "text-cyan-400" },
     ],
   },
