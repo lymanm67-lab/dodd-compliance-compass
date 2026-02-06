@@ -25,6 +25,11 @@ import {
   FlaskConical,
   Compass,
   Rocket,
+  Lightbulb,
+  AlertOctagon,
+  Wrench,
+  Calculator,
+  FileText,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
@@ -35,10 +40,20 @@ import { SEOHead } from "@/components/SEOHead";
 import {
   demoClientPortfolio,
   crossProviderCompliance,
+  consultingScenarios,
+  consultingPitfalls,
+  consultingTools,
   type ConsultantClient,
 } from "@/data/consultantDemoData";
 import { ConsultantComplianceHeatmap } from "@/components/consultant/ConsultantComplianceHeatmap";
 import { ConsultantTTS } from "@/components/consultant/ConsultantTTS";
+import { ConsultantScenarioCard } from "@/components/consultant/ConsultantScenarioCard";
+import { ConsultantPitfallCard } from "@/components/consultant/ConsultantPitfallCard";
+import { ConsultantToolCard } from "@/components/consultant/ConsultantToolCard";
+import { ConsultantCalculator } from "@/components/consultant/ConsultantCalculator";
+import { ConsultantProposalGenerator } from "@/components/consultant/ConsultantProposalGenerator";
+import { consultantToolkitCategories } from "@/data/consultantToolkitData";
+import { ConsultantToolkitCategory } from "@/components/consultant/ConsultantToolkitCategory";
 import { motion } from "framer-motion";
 
 function getStatusBadge(status: ConsultantClient["status"]) {
@@ -224,16 +239,43 @@ export default function ConsultantDashboardPage() {
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-          <TabsList className="grid w-full grid-cols-2 h-auto">
-            <TabsTrigger value="overview" className="text-xs sm:text-sm gap-1.5">
-              <BarChart3 className="h-3.5 w-3.5 text-purple-400" />
-              Overview
-            </TabsTrigger>
-            <TabsTrigger value="clients" className="text-xs sm:text-sm gap-1.5">
-              <Users className="h-3.5 w-3.5 text-cyan-400" />
-              Clients
-            </TabsTrigger>
-          </TabsList>
+          <ScrollArea className="w-full">
+            <TabsList className="inline-flex w-auto min-w-full h-auto">
+              <TabsTrigger value="overview" className="text-xs sm:text-sm gap-1.5">
+                <BarChart3 className="h-3.5 w-3.5 text-purple-400" />
+                <span className="hidden sm:inline">Overview</span>
+                <span className="sm:hidden">Overview</span>
+              </TabsTrigger>
+              <TabsTrigger value="clients" className="text-xs sm:text-sm gap-1.5">
+                <Users className="h-3.5 w-3.5 text-cyan-400" />
+                Clients
+              </TabsTrigger>
+              <TabsTrigger value="scenarios" className="text-xs sm:text-sm gap-1.5">
+                <Lightbulb className="h-3.5 w-3.5 text-amber-400" />
+                <span className="hidden sm:inline">Scenarios</span>
+                <span className="sm:hidden">Scenarios</span>
+              </TabsTrigger>
+              <TabsTrigger value="pitfalls" className="text-xs sm:text-sm gap-1.5">
+                <AlertOctagon className="h-3.5 w-3.5 text-red-400" />
+                <span className="hidden sm:inline">Pitfalls</span>
+                <span className="sm:hidden">Pitfalls</span>
+              </TabsTrigger>
+              <TabsTrigger value="tools" className="text-xs sm:text-sm gap-1.5">
+                <Wrench className="h-3.5 w-3.5 text-emerald-400" />
+                Tools
+              </TabsTrigger>
+              <TabsTrigger value="calculator" className="text-xs sm:text-sm gap-1.5">
+                <Calculator className="h-3.5 w-3.5 text-cyan-400" />
+                <span className="hidden sm:inline">Calculator</span>
+                <span className="sm:hidden">Calc</span>
+              </TabsTrigger>
+              <TabsTrigger value="proposals" className="text-xs sm:text-sm gap-1.5">
+                <FileText className="h-3.5 w-3.5 text-purple-400" />
+                <span className="hidden sm:inline">Proposals</span>
+                <span className="sm:hidden">Proposals</span>
+              </TabsTrigger>
+            </TabsList>
+          </ScrollArea>
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
@@ -383,6 +425,119 @@ export default function ConsultantDashboardPage() {
                 </CardContent>
               </Card>
             )}
+          </TabsContent>
+
+          {/* Scenarios Tab */}
+          <TabsContent value="scenarios" className="space-y-4">
+            <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-transparent">
+              <CardContent className="pt-4 pb-3 px-4">
+                <div className="flex items-start gap-2">
+                  <Lightbulb className="h-5 w-5 text-amber-400 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-sm">Real-World Consulting Scenarios</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Practice decision-making with situations every HCBS consultant encounters. Choose wisely—only one response reflects best practice.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <div className="space-y-3">
+              {consultingScenarios.map((scenario) => (
+                <ConsultantScenarioCard key={scenario.id} scenario={scenario} />
+              ))}
+            </div>
+          </TabsContent>
+
+          {/* Pitfalls Tab */}
+          <TabsContent value="pitfalls" className="space-y-4">
+            <Card className="border-red-500/20 bg-gradient-to-br from-red-500/5 to-transparent">
+              <CardContent className="pt-4 pb-3 px-4">
+                <div className="flex items-start gap-2">
+                  <AlertOctagon className="h-5 w-5 text-red-400 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-sm">Pitfall Library</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Career-threatening mistakes consultants make. Each includes real-world examples, red flags, and prevention strategies.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <div className="space-y-3">
+              {consultingPitfalls.map((pitfall) => (
+                <ConsultantPitfallCard key={pitfall.id} pitfall={pitfall} />
+              ))}
+            </div>
+          </TabsContent>
+
+          {/* Tools Tab */}
+          <TabsContent value="tools" className="space-y-4">
+            <Card className="border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 to-transparent">
+              <CardContent className="pt-4 pb-3 px-4">
+                <div className="flex items-start gap-2">
+                  <Wrench className="h-5 w-5 text-emerald-400 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-sm">Professional Toolkit</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      32 tools across 7 categories—from diagnostics to revenue. Build once, license many times.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* 7-category toolkit */}
+            <div className="space-y-3">
+              {consultantToolkitCategories.map((category) => (
+                <ConsultantToolkitCategory key={category.id} category={category} />
+              ))}
+            </div>
+
+            {/* Additional templates */}
+            <Separator />
+            <h3 className="font-semibold text-sm text-muted-foreground">Additional Templates & Frameworks</h3>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {consultingTools.map((tool) => (
+                <ConsultantToolCard key={tool.id} tool={tool} />
+              ))}
+            </div>
+          </TabsContent>
+
+          {/* Calculator Tab */}
+          <TabsContent value="calculator" className="space-y-4">
+            <Card className="border-cyan-500/20 bg-gradient-to-br from-cyan-500/5 to-transparent">
+              <CardContent className="pt-4 pb-3 px-4">
+                <div className="flex items-start gap-2">
+                  <Calculator className="h-5 w-5 text-cyan-400 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-sm">Consultant Revenue Calculator</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Model your consulting revenue, capacity utilization, and profitability. Stop trading hours for dollars.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <ConsultantCalculator />
+          </TabsContent>
+
+          {/* Proposals Tab */}
+          <TabsContent value="proposals" className="space-y-4">
+            <Card className="border-purple-500/20 bg-gradient-to-br from-purple-500/5 to-transparent">
+              <CardContent className="pt-4 pb-3 px-4">
+                <div className="flex items-start gap-2">
+                  <FileText className="h-5 w-5 text-purple-400 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-sm">Proposal Generator</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Build professional consulting proposals in minutes. Add services, set pricing, preview, and send—all from one place.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <ConsultantProposalGenerator />
           </TabsContent>
         </Tabs>
       </div>
