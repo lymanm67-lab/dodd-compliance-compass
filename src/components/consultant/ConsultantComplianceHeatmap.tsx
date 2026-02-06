@@ -32,7 +32,8 @@ export function ConsultantComplianceHeatmap({ data }: { data: ProviderCompliance
       <CardContent>
         <div className="space-y-3">
           {sorted.map(item => {
-            const config = PROVIDER_TYPE_CONFIG[item.providerType];
+            const config = PROVIDER_TYPE_CONFIG[item.providerType as keyof typeof PROVIDER_TYPE_CONFIG];
+            if (!config) return null;
             const Icon = config.icon;
             return (
               <div key={item.providerType} className="flex items-center gap-3">
