@@ -3226,6 +3226,89 @@ export type Database = {
         }
         Relationships: []
       }
+      live_poll_votes: {
+        Row: {
+          created_at: string
+          id: string
+          option_index: number | null
+          poll_id: string
+          text_response: string | null
+          voter_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          option_index?: number | null
+          poll_id: string
+          text_response?: string | null
+          voter_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          option_index?: number | null
+          poll_id?: string
+          text_response?: string | null
+          voter_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_poll_votes_poll_id_fkey"
+            columns: ["poll_id"]
+            isOneToOne: false
+            referencedRelation: "live_polls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      live_polls: {
+        Row: {
+          allow_multiple: boolean | null
+          closed_at: string | null
+          code: string
+          created_at: string
+          id: string
+          options: Json | null
+          poll_type: string
+          question: string
+          show_results_to_audience: boolean | null
+          status: string
+          total_votes: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          allow_multiple?: boolean | null
+          closed_at?: string | null
+          code: string
+          created_at?: string
+          id?: string
+          options?: Json | null
+          poll_type?: string
+          question: string
+          show_results_to_audience?: boolean | null
+          status?: string
+          total_votes?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          allow_multiple?: boolean | null
+          closed_at?: string | null
+          code?: string
+          created_at?: string
+          id?: string
+          options?: Json | null
+          poll_type?: string
+          question?: string
+          show_results_to_audience?: boolean | null
+          status?: string
+          total_votes?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       mco_credentialing: {
         Row: {
           application_date: string | null
