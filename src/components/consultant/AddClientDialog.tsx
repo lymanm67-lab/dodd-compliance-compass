@@ -45,6 +45,8 @@ const consultingServices = [
 export function AddClientDialog({ onAdd, isPending }: AddClientDialogProps) {
   const [open, setOpen] = useState(false);
   const [floLoading, setFloLoading] = useState(false);
+  const [customServices, setCustomServices] = useState<{ id: string; label: string }[]>([]);
+  const [newServiceInput, setNewServiceInput] = useState("");
   const [form, setForm] = useState<NewClientInput>({
     agency_name: "",
     contact_name: "",
@@ -242,13 +244,14 @@ Include: key areas to assess, initial priorities, and recommended first steps. K
           {/* Contracted Services */}
           <div className="space-y-2">
             <Label className="text-sm">Contracted Services</Label>
-            <div className="grid grid-cols-1 gap-1.5 max-h-[180px] overflow-y-auto rounded-md border p-2.5">
-              {consultingServices.map(service => {
+            <div className="grid grid-cols-1 gap-1.5 max-h-[200px] overflow-y-auto rounded-md border p-2.5">
+              {[...consultingServices, ...customServices].map(service => {
                 const checked = form.contracted_services?.includes(service.id) ?? false;
+                const isCustom = customServices.some(c => c.id === service.id);
                 return (
                   <label
                     key={service.id}
-                    className="flex items-center gap-2 rounded px-1.5 py-1 hover:bg-muted/50 cursor-pointer text-sm"
+                    className="flex items-center gap-2 rounded px-1.5 py-1 hover:bg-muted/50 cursor-pointer text-sm group"
                   >
                     <Checkbox
                       checked={checked}
@@ -260,10 +263,77 @@ Include: key areas to assess, initial priorities, and recommended first steps. K
                         setForm(prev => ({ ...prev, contracted_services: next }));
                       }}
                     />
-                    <span className="leading-tight">{service.label}</span>
+                    <span className="leading-tight flex-1">{service.label}</span>
+                    {isCustom && (
+                      <button
+                        type="button"
+                        className="text-muted-foreground hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity text-xs"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setCustomServices(prev => prev.filter(c => c.id !== service.id));
+                          setForm(prev => ({
+                            ...prev,
+                            contracted_services: (prev.contracted_services || []).filter(s => s !== service.id),
+                          }));
+                        }}
+                      >
+                        ✕
+                      </button>
+                    )}
                   </label>
                 );
               })}
+            </div>
+            {/* Add custom service */}
+            <div className="flex gap-1.5">
+              <Input
+                value={newServiceInput}
+                onChange={e => setNewServiceInput(e.target.value)}
+                placeholder="Add other service..."
+                className="h-8 text-sm"
+                onKeyDown={e => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    const trimmed = newServiceInput.trim();
+                    if (!trimmed) return;
+                    const id = `custom_${trimmed.toLowerCase().replace(/\s+/g, "_")}`;
+                    if ([...consultingServices, ...customServices].some(s => s.id === id)) {
+                      toast.error("Service already exists");
+                      return;
+                    }
+                    setCustomServices(prev => [...prev, { id, label: trimmed }]);
+                    setForm(prev => ({
+                      ...prev,
+                      contracted_services: [...(prev.contracted_services || []), id],
+                    }));
+                    setNewServiceInput("");
+                  }
+                }}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 px-2.5 text-xs shrink-0"
+                disabled={!newServiceInput.trim()}
+                onClick={() => {
+                  const trimmed = newServiceInput.trim();
+                  if (!trimmed) return;
+                  const id = `custom_${trimmed.toLowerCase().replace(/\s+/g, "_")}`;
+                  if ([...consultingServices, ...customServices].some(s => s.id === id)) {
+                    toast.error("Service already exists");
+                    return;
+                  }
+                  setCustomServices(prev => [...prev, { id, label: trimmed }]);
+                  setForm(prev => ({
+                    ...prev,
+                    contracted_services: [...(prev.contracted_services || []), id],
+                  }));
+                  setNewServiceInput("");
+                }}
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </Button>
             </div>
             {(form.contracted_services?.length ?? 0) > 0 && (
               <p className="text-[11px] text-muted-foreground">
