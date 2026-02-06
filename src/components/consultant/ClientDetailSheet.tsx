@@ -1,34 +1,85 @@
+import { useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { ClientActivityTimeline } from "./ClientActivityTimeline";
 import { ClientTaskList } from "./ClientTaskList";
 import { cn } from "@/lib/utils";
 import { PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
 import type { ConsultantClientRecord } from "@/hooks/useConsultantClients";
-import { Clock, ListTodo, Building2 } from "lucide-react";
+import { Clock, ListTodo, Building2, Pencil, Check, X } from "lucide-react";
 
 interface Props {
   client: ConsultantClientRecord | null;
   open: boolean;
   onClose: () => void;
+  onUpdate?: (id: string, updates: { agency_name?: string }) => void;
 }
 
-export function ClientDetailSheet({ client, open, onClose }: Props) {
+export function ClientDetailSheet({ client, open, onClose, onUpdate }: Props) {
+  const [editingAgency, setEditingAgency] = useState(false);
+  const [agencyDraft, setAgencyDraft] = useState("");
+
   if (!client) return null;
 
   const config = PROVIDER_TYPE_CONFIG[client.provider_type as keyof typeof PROVIDER_TYPE_CONFIG] || Object.values(PROVIDER_TYPE_CONFIG)[0];
 
+  const startEditing = () => {
+    setAgencyDraft(client.agency_name);
+    setEditingAgency(true);
+  };
+
+  const saveAgency = () => {
+    const trimmed = agencyDraft.trim();
+    if (trimmed && trimmed !== client.agency_name && onUpdate) {
+      onUpdate(client.id, { agency_name: trimmed });
+    }
+    setEditingAgency(false);
+  };
+
   return (
-    <Sheet open={open} onOpenChange={v => { if (!v) onClose(); }}>
+    <Sheet open={open} onOpenChange={v => { if (!v) { setEditingAgency(false); onClose(); } }}>
       <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
         <SheetHeader className="pb-3">
           <div className="flex items-start gap-3">
             <div className={cn("p-2 rounded-lg", config.bgColor)}>
               <Building2 className={cn("h-5 w-5", config.color)} />
             </div>
-            <div>
-              <SheetTitle className="text-base">{client.agency_name}</SheetTitle>
+            <div className="min-w-0 flex-1">
+              {editingAgency ? (
+                <div className="flex items-center gap-1.5">
+                  <Input
+                    value={agencyDraft}
+                    onChange={e => setAgencyDraft(e.target.value)}
+                    className="h-7 text-sm font-semibold"
+                    autoFocus
+                    onKeyDown={e => {
+                      if (e.key === "Enter") saveAgency();
+                      if (e.key === "Escape") setEditingAgency(false);
+                    }}
+                  />
+                  <Button size="icon" variant="ghost" className="h-6 w-6" onClick={saveAgency}>
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                  </Button>
+                  <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => setEditingAgency(false)}>
+                    <X className="h-3.5 w-3.5 text-muted-foreground" />
+                  </Button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-1.5 group">
+                  <SheetTitle className="text-base">{client.agency_name}</SheetTitle>
+                  {onUpdate && (
+                    <button
+                      onClick={startEditing}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity p-0.5 hover:bg-muted rounded"
+                    >
+                      <Pencil className="h-3 w-3 text-muted-foreground" />
+                    </button>
+                  )}
+                </div>
+              )}
               <p className="text-xs text-muted-foreground">{client.contact_name}</p>
               <div className="flex gap-1.5 mt-1">
                 <Badge variant="outline" className={cn("text-[10px]", config.color, config.borderColor)}>
