@@ -22,7 +22,8 @@ import {
   Play,
   Monitor,
   Vote,
-  X
+  X,
+  Download
 } from "lucide-react";
 import { SALES_DECK_SLIDES, type SalesDeckSlide } from "./SalesDeckSlides";
 import { useCustomSlides } from "@/hooks/useCustomSlides";
@@ -283,10 +284,11 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
 
   const isCustomSlide = currentSlide >= SALES_DECK_SLIDES.length;
   const currentCustomSlide = isCustomSlide ? customSlides[currentSlide - SALES_DECK_SLIDES.length] : null;
+  const isCustomPptx = currentCustomSlide?.file_name?.toLowerCase().endsWith(".pptx");
   const currentSlideData = isCustomSlide
     ? {
         title: currentCustomSlide?.title || "Custom Slide",
-        subtitle: "",
+        subtitle: isCustomPptx ? "PowerPoint Presentation" : "",
         section: "Custom",
         sectionTime: "",
         bgGradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
@@ -296,9 +298,9 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         presenterNotes: undefined,
         demoRoute: undefined,
         showQRCode: false,
-        imageUrl: currentCustomSlide?.publicUrl,
+        imageUrl: isCustomPptx ? undefined : currentCustomSlide?.publicUrl,
         imagePosition: "background" as const,
-        hideTitle: true,
+        hideTitle: isCustomPptx ? false : true,
       } as SalesDeckSlide
     : SALES_DECK_SLIDES[currentSlide];
 
@@ -577,7 +579,23 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   </div>
                 )}
 
-                {/* Live Demo Button */}
+                {/* PPTX Download Button */}
+                {isCustomPptx && currentCustomSlide && (
+                  <div className="mt-6 flex flex-col items-center gap-3">
+                    <Presentation className="h-16 w-16 text-white/60" />
+                    <p className="text-white/70 text-sm">This is an uploaded PowerPoint deck</p>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => window.open(currentCustomSlide.publicUrl, "_blank")}
+                      className="gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
+                    >
+                      <Download className="h-4 w-4" />
+                      Download PPTX
+                    </Button>
+                  </div>
+                )}
+
                 {currentSlideData.demoRoute && (
                   <div className="mt-4 flex items-center gap-3">
                     <Button
