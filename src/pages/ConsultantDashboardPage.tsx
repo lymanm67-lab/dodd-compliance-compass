@@ -30,6 +30,7 @@ import {
   Wrench,
   Calculator,
   FileText,
+  Kanban,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
@@ -56,7 +57,9 @@ import { ComplianceScoreCalculator } from "@/components/consultant/ComplianceSco
 import { consultantToolkitCategories } from "@/data/consultantToolkitData";
 import { ConsultantToolkitCategory } from "@/components/consultant/ConsultantToolkitCategory";
 import { AddClientDialog } from "@/components/consultant/AddClientDialog";
-import { useConsultantClients } from "@/hooks/useConsultantClients";
+import { ClientPipelineView } from "@/components/consultant/ClientPipelineView";
+import { ClientDetailSheet } from "@/components/consultant/ClientDetailSheet";
+import { useConsultantClients, type ConsultantClientRecord } from "@/hooks/useConsultantClients";
 import { motion } from "framer-motion";
 
 function getStatusBadge(status: ConsultantClient["status"]) {
@@ -103,6 +106,8 @@ export default function ConsultantDashboardPage() {
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
   const [activeTab, setActiveTab] = useState("overview");
   const { clients: dbClients, isLoading: clientsLoading, addClient, deleteClient } = useConsultantClients();
+  const [selectedClient, setSelectedClient] = useState<ConsultantClientRecord | null>(null);
+  const [showPipeline, setShowPipeline] = useState(false);
 
   const clients = isDemoMode ? demoClientPortfolio : [];
 
@@ -336,11 +341,27 @@ export default function ConsultantDashboardPage() {
                     </CardTitle>
                     <CardDescription>All consulting engagements and their current status</CardDescription>
                   </div>
-                  <AddClientDialog onAdd={(input) => addClient.mutate(input)} isPending={addClient.isPending} />
+                  <div className="flex items-center gap-2">
+                    <Button
+                      size="sm"
+                      variant={showPipeline ? "default" : "outline"}
+                      className="h-8 gap-1.5 text-xs"
+                      onClick={() => setShowPipeline(!showPipeline)}
+                    >
+                      <Kanban className="h-3.5 w-3.5" />
+                      Pipeline
+                    </Button>
+                    <AddClientDialog onAdd={(input) => addClient.mutate(input)} isPending={addClient.isPending} />
+                  </div>
                 </div>
               </CardHeader>
               <CardContent>
-                {(dbClients.length > 0 || clients.length > 0) ? (
+                {showPipeline && dbClients.length > 0 ? (
+                  <ClientPipelineView
+                    clients={dbClients}
+                    onSelectClient={(c) => setSelectedClient(c)}
+                  />
+                ) : (dbClients.length > 0 || clients.length > 0) ? (
                   <>
                     <ScrollArea className="w-full">
                       <Table>
@@ -348,6 +369,7 @@ export default function ConsultantDashboardPage() {
                           <TableRow>
                             <TableHead>Agency</TableHead>
                             <TableHead>Type</TableHead>
+                            <TableHead>Stage</TableHead>
                             <TableHead>Status</TableHead>
                             <TableHead className="text-center">Score</TableHead>
                             <TableHead className="text-center">Issues</TableHead>
@@ -358,7 +380,11 @@ export default function ConsultantDashboardPage() {
                           {dbClients.map(client => {
                             const config = PROVIDER_TYPE_CONFIG[client.provider_type as keyof typeof PROVIDER_TYPE_CONFIG] || Object.values(PROVIDER_TYPE_CONFIG)[0];
                             return (
-                              <TableRow key={client.id}>
+                              <TableRow
+                                key={client.id}
+                                className="cursor-pointer hover:bg-muted/50"
+                                onClick={() => setSelectedClient(client)}
+                              >
                                 <TableCell>
                                   <div>
                                     <p className="font-medium text-sm">{client.agency_name}</p>
@@ -368,6 +394,11 @@ export default function ConsultantDashboardPage() {
                                 <TableCell>
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
                                     {config.shortLabel}
+                                  </Badge>
+                                </TableCell>
+                                <TableCell>
+                                  <Badge variant="outline" className="text-xs capitalize">
+                                    {(client as any).pipeline_stage || "lead"}
                                   </Badge>
                                 </TableCell>
                                 <TableCell>{getStatusBadge(client.status as ConsultantClient["status"])}</TableCell>
@@ -403,6 +434,9 @@ export default function ConsultantDashboardPage() {
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
                                     {config.shortLabel}
                                   </Badge>
+                                </TableCell>
+                                <TableCell>
+                                  <Badge variant="outline" className="text-xs">Demo</Badge>
                                 </TableCell>
                                 <TableCell>{getStatusBadge(client.status)}</TableCell>
                                 <TableCell className="text-center">
@@ -444,6 +478,12 @@ export default function ConsultantDashboardPage() {
                 )}
               </CardContent>
             </Card>
+
+            <ClientDetailSheet
+              client={selectedClient}
+              open={!!selectedClient}
+              onClose={() => setSelectedClient(null)}
+            />
           </TabsContent>
 
           {/* Scenarios Tab */}

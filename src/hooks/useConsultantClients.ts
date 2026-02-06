@@ -27,6 +27,7 @@ export type NewClientInput = {
   contact_phone?: string;
   provider_type: string;
   status?: string;
+  pipeline_stage?: string;
   compliance_score?: number;
   revenue?: number;
   next_review?: string;

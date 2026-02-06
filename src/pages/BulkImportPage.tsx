@@ -22,7 +22,7 @@ import {
   FileText,
 } from "lucide-react";
 
-type ImportType = "clients" | "staff" | "certifications";
+type ImportType = "clients" | "staff" | "certifications" | "consultant_clients";
 
 interface ImportResult {
   total: number;
@@ -42,6 +42,10 @@ const templates: Record<ImportType, { headers: string[]; sample: string[][] }> =
   certifications: {
     headers: ["staff_name", "certification_name", "issue_date", "expiration_date", "certification_number"],
     sample: [["John Smith", "CPR/First Aid", "2024-06-01", "2026-06-01", "CERT-12345"]],
+  },
+  consultant_clients: {
+    headers: ["agency_name", "contact_name", "contact_email", "contact_phone", "provider_type", "status", "pipeline_stage", "compliance_score", "revenue", "notes"],
+    sample: [["Sunrise Care Services", "Jane Smith", "jane@sunrise.com", "614-555-0300", "group_home", "active", "contracted", "85", "3500", "Existing client since 2023"]],
   },
 };
 
@@ -149,6 +153,21 @@ export default function BulkImportPage() {
               status: "upcoming",
             });
             if (error) throw error;
+          } else if (activeTab === "consultant_clients") {
+            const { error } = await supabase.from("consultant_client_records").insert({
+              user_id: user.id,
+              agency_name: record.agency_name,
+              contact_name: record.contact_name,
+              contact_email: record.contact_email || null,
+              contact_phone: record.contact_phone || null,
+              provider_type: record.provider_type || "group_home",
+              status: record.status || "active",
+              pipeline_stage: record.pipeline_stage || "lead",
+              compliance_score: record.compliance_score ? parseInt(record.compliance_score) : 0,
+              revenue: record.revenue ? parseFloat(record.revenue) : 0,
+              notes: record.notes || null,
+            });
+            if (error) throw error;
           }
           success++;
         } catch (err: any) {
@@ -177,6 +196,7 @@ export default function BulkImportPage() {
     clients: { icon: Users, label: "Clients", color: "from-blue-500 to-indigo-600" },
     staff: { icon: Users, label: "Staff", color: "from-emerald-500 to-teal-600" },
     certifications: { icon: ShieldCheck, label: "Certifications", color: "from-purple-500 to-violet-600" },
+    consultant_clients: { icon: FileSpreadsheet, label: "Consulting", color: "from-cyan-500 to-blue-600" },
   };
 
   return (
@@ -194,7 +214,7 @@ export default function BulkImportPage() {
           </div>
 
           <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v as ImportType); clearFile(); }}>
-            <TabsList className="grid grid-cols-3 w-full mb-4">
+            <TabsList className="grid grid-cols-4 w-full mb-4">
               {(Object.entries(tabConfig) as [ImportType, typeof tabConfig.clients][]).map(([key, cfg]) => (
                 <TabsTrigger key={key} value={key} className="gap-1.5">
                   <cfg.icon className="h-4 w-4" />
@@ -203,7 +223,7 @@ export default function BulkImportPage() {
               ))}
             </TabsList>
 
-            {(["clients", "staff", "certifications"] as ImportType[]).map((type) => (
+            {(["clients", "staff", "certifications", "consultant_clients"] as ImportType[]).map((type) => (
               <TabsContent key={type} value={type} className="space-y-4">
                 {/* Download Template */}
                 <Card className="border-0 shadow-md">

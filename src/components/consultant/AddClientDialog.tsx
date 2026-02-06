@@ -25,6 +25,15 @@ const statusOptions = [
   { value: "completed", label: "Completed" },
 ];
 
+const pipelineStages = [
+  { value: "lead", label: "Lead" },
+  { value: "proposal", label: "Proposal" },
+  { value: "negotiation", label: "Negotiation" },
+  { value: "contracted", label: "Contracted" },
+  { value: "active", label: "Active" },
+  { value: "completed", label: "Completed" },
+];
+
 const consultingServices = [
   { id: "compliance_audit", label: "Compliance Audit & Remediation" },
   { id: "policy_development", label: "Policy & Procedure Development" },
@@ -199,6 +208,17 @@ Include: key areas to assess, initial priorities, and recommended first steps. K
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label>Pipeline Stage</Label>
+              <Select value={(form as any).pipeline_stage || "lead"} onValueChange={v => update("pipeline_stage" as any, v)}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {pipelineStages.map(s => (
+                    <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <div className="space-y-2">
               <Label htmlFor="compliance_score" className="flex items-center gap-1">
                 Compliance Score

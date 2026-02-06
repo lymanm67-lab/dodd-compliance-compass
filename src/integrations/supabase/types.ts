@@ -698,6 +698,50 @@ export type Database = {
         }
         Relationships: []
       }
+      consultant_activities: {
+        Row: {
+          activity_date: string
+          activity_type: string
+          client_id: string
+          created_at: string
+          description: string | null
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          activity_date?: string
+          activity_type?: string
+          client_id: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          activity_date?: string
+          activity_type?: string
+          client_id?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consultant_activities_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "consultant_client_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       consultant_client_records: {
         Row: {
           agency_name: string
@@ -711,6 +755,7 @@ export type Database = {
           next_review: string | null
           notes: string | null
           open_issues: number
+          pipeline_stage: string
           provider_type: string
           revenue: number
           status: string
@@ -729,6 +774,7 @@ export type Database = {
           next_review?: string | null
           notes?: string | null
           open_issues?: number
+          pipeline_stage?: string
           provider_type?: string
           revenue?: number
           status?: string
@@ -747,6 +793,7 @@ export type Database = {
           next_review?: string | null
           notes?: string | null
           open_issues?: number
+          pipeline_stage?: string
           provider_type?: string
           revenue?: number
           status?: string
@@ -754,6 +801,53 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      consultant_tasks: {
+        Row: {
+          client_id: string
+          created_at: string
+          description: string | null
+          due_date: string | null
+          id: string
+          priority: string
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          priority?: string
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          priority?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consultant_tasks_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "consultant_client_records"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       consultation_analytics: {
         Row: {
