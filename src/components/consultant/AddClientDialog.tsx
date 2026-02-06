@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Plus, Bot, Loader2, Info } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
@@ -24,6 +25,23 @@ const statusOptions = [
   { value: "completed", label: "Completed" },
 ];
 
+const consultingServices = [
+  { id: "compliance_audit", label: "Compliance Audit & Remediation" },
+  { id: "policy_development", label: "Policy & Procedure Development" },
+  { id: "staff_training", label: "Staff Training & Development" },
+  { id: "billing_optimization", label: "Billing & Revenue Optimization" },
+  { id: "accreditation_prep", label: "Accreditation & Survey Prep" },
+  { id: "startup_consulting", label: "New Agency Startup Consulting" },
+  { id: "evv_implementation", label: "EVV Implementation & Support" },
+  { id: "incident_management", label: "MUI/Incident Management" },
+  { id: "strategic_planning", label: "Strategic Planning" },
+  { id: "quality_improvement", label: "Quality Improvement Programs" },
+  { id: "hr_consulting", label: "HR & Workforce Consulting" },
+  { id: "mco_contracting", label: "MCO Contracting & Credentialing" },
+  { id: "isp_development", label: "ISP Development & Oversight" },
+  { id: "rights_advocacy", label: "Rights & Advocacy Training" },
+];
+
 export function AddClientDialog({ onAdd, isPending }: AddClientDialogProps) {
   const [open, setOpen] = useState(false);
   const [floLoading, setFloLoading] = useState(false);
@@ -37,6 +55,7 @@ export function AddClientDialog({ onAdd, isPending }: AddClientDialogProps) {
     compliance_score: 0,
     revenue: 0,
     notes: "",
+    contracted_services: [],
   });
 
   const askFlo = async () => {
@@ -85,6 +104,7 @@ Include: key areas to assess, initial priorities, and recommended first steps. K
       compliance_score: 0,
       revenue: 0,
       notes: "",
+      contracted_services: [],
     });
     setOpen(false);
   };
@@ -218,6 +238,38 @@ Include: key areas to assess, initial priorities, and recommended first steps. K
                 placeholder="0"
               />
             </div>
+          </div>
+          {/* Contracted Services */}
+          <div className="space-y-2">
+            <Label className="text-sm">Contracted Services</Label>
+            <div className="grid grid-cols-1 gap-1.5 max-h-[180px] overflow-y-auto rounded-md border p-2.5">
+              {consultingServices.map(service => {
+                const checked = form.contracted_services?.includes(service.id) ?? false;
+                return (
+                  <label
+                    key={service.id}
+                    className="flex items-center gap-2 rounded px-1.5 py-1 hover:bg-muted/50 cursor-pointer text-sm"
+                  >
+                    <Checkbox
+                      checked={checked}
+                      onCheckedChange={(val) => {
+                        const current = form.contracted_services || [];
+                        const next = val
+                          ? [...current, service.id]
+                          : current.filter(s => s !== service.id);
+                        setForm(prev => ({ ...prev, contracted_services: next }));
+                      }}
+                    />
+                    <span className="leading-tight">{service.label}</span>
+                  </label>
+                );
+              })}
+            </div>
+            {(form.contracted_services?.length ?? 0) > 0 && (
+              <p className="text-[11px] text-muted-foreground">
+                {form.contracted_services!.length} service{form.contracted_services!.length !== 1 ? "s" : ""} selected
+              </p>
+            )}
           </div>
           <div className="space-y-2">
             <div className="flex items-center justify-between">
