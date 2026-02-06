@@ -338,28 +338,28 @@ export default function ConsultantDashboardPage() {
           <TabsContent value="clients" className="space-y-4">
             <Card>
               <CardHeader className="pb-3">
-                <div className="flex items-center justify-between">
-                  <div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="min-w-0">
                     <CardTitle className="text-lg flex items-center gap-2">
-                      <Users className="h-5 w-5 text-cyan-400" />
+                      <Users className="h-5 w-5 text-cyan-400 flex-shrink-0" />
                       Client Portfolio
                     </CardTitle>
-                    <CardDescription>All consulting engagements and their current status</CardDescription>
+                    <CardDescription className="truncate">All consulting engagements and their current status</CardDescription>
                   </div>
-                   <div className="flex items-center gap-1.5 sm:gap-2">
+                   <div className="flex items-center gap-1.5 flex-shrink-0">
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Button
                           size="sm"
                           variant={showPipeline ? "default" : "outline"}
-                          className="h-8 gap-1.5 text-xs px-2 sm:px-3"
+                          className="h-8 gap-1.5 text-xs px-2 md:px-3"
                           onClick={() => setShowPipeline(!showPipeline)}
                         >
                           <Kanban className="h-3.5 w-3.5" />
-                          <span className="hidden sm:inline">Pipeline</span>
+                          <span className="hidden md:inline">Pipeline</span>
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent className="sm:hidden">Pipeline</TooltipContent>
+                      <TooltipContent className="md:hidden">Pipeline</TooltipContent>
                     </Tooltip>
                     <BatchClientUpload onImport={(clients) => batchAddClients.mutate(clients)} isPending={batchAddClients.isPending} />
                     <AddClientDialog onAdd={(input) => addClient.mutate(input)} isPending={addClient.isPending} />
@@ -379,26 +379,26 @@ export default function ConsultantDashboardPage() {
                         <TableHeader>
                           <TableRow>
                             <TableHead>Agency</TableHead>
-                            <TableHead className="hidden sm:table-cell">Type</TableHead>
+                            <TableHead className="hidden md:table-cell">Type</TableHead>
                             <TableHead>
-                              <span className="hidden sm:inline">Stage</span>
-                              <Tooltip><TooltipTrigger asChild className="inline sm:hidden"><span><GitBranch className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
+                              <span className="hidden md:inline">Stage</span>
+                              <Tooltip><TooltipTrigger asChild className="inline md:hidden"><span><GitBranch className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead>
-                              <span className="hidden sm:inline">Status</span>
-                              <Tooltip><TooltipTrigger asChild className="inline sm:hidden"><span><Activity className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Status</TooltipContent></Tooltip>
+                              <span className="hidden md:inline">Status</span>
+                              <Tooltip><TooltipTrigger asChild className="inline md:hidden"><span><Activity className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Status</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead className="text-center">
-                              <span className="hidden sm:inline">Score</span>
-                              <Tooltip><TooltipTrigger asChild className="inline sm:hidden"><span><Target className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Score</TooltipContent></Tooltip>
+                              <span className="hidden md:inline">Score</span>
+                              <Tooltip><TooltipTrigger asChild className="inline md:hidden"><span><Target className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Score</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead className="text-center">
-                              <span className="hidden sm:inline">Issues</span>
-                              <Tooltip><TooltipTrigger asChild className="inline sm:hidden"><span><AlertTriangle className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Issues</TooltipContent></Tooltip>
+                              <span className="hidden md:inline">Issues</span>
+                              <Tooltip><TooltipTrigger asChild className="inline md:hidden"><span><AlertTriangle className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Issues</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead className="text-right">
-                              <span className="hidden sm:inline">Revenue</span>
-                              <Tooltip><TooltipTrigger asChild className="inline sm:hidden"><span><DollarSign className="h-3.5 w-3.5 ml-auto" /></span></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
+                              <span className="hidden md:inline">Revenue</span>
+                              <Tooltip><TooltipTrigger asChild className="inline md:hidden"><span><DollarSign className="h-3.5 w-3.5 ml-auto" /></span></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
                             </TableHead>
                           </TableRow>
                         </TableHeader>
@@ -417,7 +417,7 @@ export default function ConsultantDashboardPage() {
                                     <p className="text-xs text-muted-foreground">{client.contact_name}</p>
                                   </div>
                                 </TableCell>
-                                <TableCell className="hidden sm:table-cell">
+                                <TableCell className="hidden md:table-cell">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
                                     {config.shortLabel}
                                   </Badge>
@@ -456,7 +456,7 @@ export default function ConsultantDashboardPage() {
                                     <p className="text-xs text-muted-foreground">{client.contactName}</p>
                                   </div>
                                 </TableCell>
-                                <TableCell className="hidden sm:table-cell">
+                                <TableCell className="hidden md:table-cell">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
                                     {config.shortLabel}
                                   </Badge>
