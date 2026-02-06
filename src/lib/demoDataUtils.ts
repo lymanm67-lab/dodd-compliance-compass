@@ -64,6 +64,7 @@ export const MIXED_DATA_KEYS = [
   "documentVault",
   "pocTemplates",
   "complianceLogs",
+  "consultantActivityLogs",
   "compliance-logs",
 ] as const;
 

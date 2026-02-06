@@ -37,6 +37,7 @@ export function ClearDataButton({ className = "", variant = "outline" }: ClearDa
       "sitePrepStates",
       "trainingStatuses",
       "complianceLogs",
+      "consultantActivityLogs",
       "staffMembers",
       "pocTemplates",
       "documentVault",

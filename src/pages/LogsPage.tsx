@@ -28,8 +28,15 @@ import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
-import { LogEntry, LogType, logTypes } from "@/complianceModels";
-import { demoComplianceLogs } from "@/lib/demoDataSeeder";
+import { useProviderType } from "@/hooks/useProviderType";
+import {
+  LogEntry,
+  LogType,
+  ConsultantLogType,
+  logTypes,
+  consultantLogTypes,
+} from "@/complianceModels";
+import { demoComplianceLogs, demoConsultantLogs } from "@/lib/demoDataSeeder";
 import {
   Plus,
   CalendarIcon,
@@ -40,10 +47,17 @@ import {
   FolderSearch,
   Pill,
   ClipboardList,
+  MapPin,
+  FileSearch,
+  Users,
+  ShieldCheck,
+  RotateCcw,
+  GraduationCap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
 
+// Provider log type config
 const logTypeIcons: Record<LogType, React.ElementType> = {
   "Home visit": Home,
   "File audit": FolderSearch,
@@ -60,20 +74,55 @@ const logTypeColors: Record<LogType, string> = {
   "Training": "bg-teal-500",
 };
 
+// Consultant log type config
+const consultantLogTypeIcons: Record<ConsultantLogType, React.ElementType> = {
+  "Site Review": MapPin,
+  "Policy Audit": FileSearch,
+  "Client Consultation": Users,
+  "Mock Survey": ShieldCheck,
+  "Corrective Action Follow-up": RotateCcw,
+  "Training Delivered": GraduationCap,
+};
+
+const consultantLogTypeColors: Record<ConsultantLogType, string> = {
+  "Site Review": "bg-cyan-500",
+  "Policy Audit": "bg-violet-500",
+  "Client Consultation": "bg-pink-500",
+  "Mock Survey": "bg-amber-500",
+  "Corrective Action Follow-up": "bg-red-500",
+  "Training Delivered": "bg-emerald-500",
+};
+
 export default function LogsPage() {
   const [storedLogs, setStoredLogs] = useLocalStorage<LogEntry[]>("complianceLogs", []);
+  const [storedConsultantLogs, setStoredConsultantLogs] = useLocalStorage<LogEntry[]>("consultantActivityLogs", []);
   const { isDemoMode } = useDemo();
   const { settings } = useDemoSettings();
+  const { providerType } = useProviderType();
+  const isConsultant = providerType === "consultant";
+
   const [searchTerm, setSearchTerm] = useState("");
-  const [filterType, setFilterType] = useState<LogType | "all">("all");
+  const [filterType, setFilterType] = useState<string>("all");
   const [showAddLog, setShowAddLog] = useState(false);
-  
+
+  // Select appropriate data based on role
+  const activeLogs = isConsultant ? storedConsultantLogs : storedLogs;
+  const setActiveLogs = isConsultant ? setStoredConsultantLogs : setStoredLogs;
+  const demoLogs = isConsultant ? demoConsultantLogs : demoComplianceLogs;
+  const activeLogTypes = isConsultant ? consultantLogTypes : logTypes;
+  const activeIcons = isConsultant
+    ? (consultantLogTypeIcons as Record<string, React.ElementType>)
+    : (logTypeIcons as Record<string, React.ElementType>);
+  const activeColors = isConsultant
+    ? (consultantLogTypeColors as Record<string, string>)
+    : (logTypeColors as Record<string, string>);
+
   // Use demo data when demo mode is active and no stored logs
-  const logs = isDemoMode && settings.showLogs && storedLogs.length === 0 ? demoComplianceLogs : storedLogs;
-  const setLogs = setStoredLogs;
-  
+  const logs = isDemoMode && settings.showLogs && activeLogs.length === 0 ? demoLogs : activeLogs;
+  const setLogs = setActiveLogs;
+
   const [newLog, setNewLog] = useState({
-    type: "" as LogType | "",
+    type: "" as string,
     location: "",
     date: undefined as Date | undefined,
     notes: "",
@@ -101,7 +150,7 @@ export default function LogsPage() {
 
     const entry: LogEntry = {
       id: crypto.randomUUID(),
-      type: newLog.type as LogType,
+      type: newLog.type as LogType | ConsultantLogType,
       location: newLog.location,
       date: format(newLog.date, "yyyy-MM-dd"),
       notes: newLog.notes,
@@ -119,18 +168,37 @@ export default function LogsPage() {
   };
 
   const logCounts = useMemo(() => {
-    const counts: Record<LogType, number> = {
-      "Home visit": 0,
-      "File audit": 0,
-      "Medication check": 0,
-      "Internal monitoring": 0,
-      "Training": 0,
-    };
+    const counts: Record<string, number> = {};
+    activeLogTypes.forEach(type => {
+      counts[type] = 0;
+    });
     logs.forEach(log => {
-      counts[log.type]++;
+      if (counts[log.type] !== undefined) {
+        counts[log.type]++;
+      }
     });
     return counts;
-  }, [logs]);
+  }, [logs, activeLogTypes]);
+
+  // Consultant-specific copy
+  const pageTitle = isConsultant ? "Consulting Activity Logs" : "Compliance Logs";
+  const pageSubtitle = isConsultant
+    ? "Track client engagements and consulting activities"
+    : "Track monitoring and audit activities";
+  const framingNote = isConsultant
+    ? "Every documented engagement protects your practice and demonstrates value to clients. Thorough activity logs are your evidence trail for accountability, liability protection, and measurable outcomes."
+    : "Regular monitoring catches small problems before they become citations. Each log entry here is evidence of your proactive quality assurance — and protection if questions arise later.";
+  const emptyMessage = isConsultant
+    ? "No consulting activity logs recorded yet"
+    : "No compliance logs recorded yet";
+  const dialogTitle = isConsultant ? "Log Consulting Activity" : "Add Log Entry";
+  const dialogDesc = isConsultant
+    ? "Record a client engagement or consulting activity"
+    : "Record a compliance monitoring activity";
+  const locationLabel = isConsultant ? "Client / Agency *" : "Location/Individual *";
+  const locationPlaceholder = isConsultant
+    ? "e.g., ABC Group Home, Sunrise Agency"
+    : "e.g., Main Office, John Doe's home";
 
   return (
     <Layout>
@@ -141,15 +209,15 @@ export default function LogsPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
-                Compliance Logs
+                {pageTitle}
               </h1>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                Track monitoring and audit activities
+                {pageSubtitle}
               </p>
             </div>
             <Button onClick={() => setShowAddLog(true)} className="bg-gold text-navy hover:bg-gold/90 flex-shrink-0">
               <Plus className="h-4 w-4 mr-2" />
-              Add Log Entry
+              {isConsultant ? "Log Activity" : "Add Log Entry"}
             </Button>
           </div>
 
@@ -157,20 +225,22 @@ export default function LogsPage() {
           <Card className="mb-6 bg-navy/5 border-navy/20">
             <CardContent className="py-4">
               <p className="text-sm text-muted-foreground">
-                <strong className="text-foreground">More than record keeping:</strong> Regular monitoring catches 
-                small problems before they become citations. Each log entry here is evidence of your proactive 
-                quality assurance — and protection if questions arise later.
+                <strong className="text-foreground">
+                  {isConsultant ? "Document everything:" : "More than record keeping:"}
+                </strong>{" "}
+                {framingNote}
               </p>
             </CardContent>
           </Card>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-            {logTypes.map(type => {
-              const Icon = logTypeIcons[type];
-              const count = logCounts[type];
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+            {activeLogTypes.map(type => {
+              const Icon = activeIcons[type] || FileText;
+              const count = logCounts[type] ?? 0;
+              const colorClass = activeColors[type] || "bg-gray-500";
               return (
-                <Card 
+                <Card
                   key={type}
                   className={cn(
                     "cursor-pointer transition-all hover:shadow-md",
@@ -179,7 +249,7 @@ export default function LogsPage() {
                   onClick={() => setFilterType(filterType === type ? "all" : type)}
                 >
                   <CardContent className="p-4 flex items-center gap-3">
-                    <div className={cn("w-10 h-10 rounded-full flex items-center justify-center", logTypeColors[type])}>
+                    <div className={cn("w-10 h-10 rounded-full flex items-center justify-center", colorClass)}>
                       <Icon className="h-5 w-5 text-white" />
                     </div>
                     <div>
@@ -203,13 +273,13 @@ export default function LogsPage() {
                 className="pl-10"
               />
             </div>
-            <Select value={filterType} onValueChange={(v) => setFilterType(v as LogType | "all")}>
+            <Select value={filterType} onValueChange={(v) => setFilterType(v)}>
               <SelectTrigger className="w-40">
                 <SelectValue placeholder="Filter by type" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Types</SelectItem>
-                {logTypes.map(type => (
+                {activeLogTypes.map(type => (
                   <SelectItem key={type} value={type}>{type}</SelectItem>
                 ))}
               </SelectContent>
@@ -222,13 +292,14 @@ export default function LogsPage() {
               {filteredLogs.length > 0 ? (
                 <div className="space-y-3">
                   {filteredLogs.map(log => {
-                    const Icon = logTypeIcons[log.type];
+                    const Icon = activeIcons[log.type] || FileText;
+                    const colorClass = activeColors[log.type] || "bg-gray-500";
                     return (
                       <div
                         key={log.id}
                         className="flex items-start gap-3 p-4 rounded-lg bg-muted/50"
                       >
-                        <div className={cn("w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0", logTypeColors[log.type])}>
+                        <div className={cn("w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0", colorClass)}>
                           <Icon className="h-5 w-5 text-white" />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -259,14 +330,14 @@ export default function LogsPage() {
                 <div className="text-center py-12">
                   <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
                   <p className="text-muted-foreground mb-4">
-                    {searchTerm || filterType !== "all" 
-                      ? "No logs match your filters" 
-                      : "No compliance logs recorded yet"
+                    {searchTerm || filterType !== "all"
+                      ? "No logs match your filters"
+                      : emptyMessage
                     }
                   </p>
                   {!searchTerm && filterType === "all" && (
                     <Button onClick={() => setShowAddLog(true)} variant="outline">
-                      Add Your First Log
+                      {isConsultant ? "Log Your First Activity" : "Add Your First Log"}
                     </Button>
                   )}
                 </div>
@@ -278,24 +349,22 @@ export default function LogsPage() {
           <Dialog open={showAddLog} onOpenChange={setShowAddLog}>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Add Log Entry</DialogTitle>
-                <DialogDescription>
-                  Record a compliance monitoring activity
-                </DialogDescription>
+                <DialogTitle>{dialogTitle}</DialogTitle>
+                <DialogDescription>{dialogDesc}</DialogDescription>
               </DialogHeader>
 
               <div className="space-y-4 my-4">
                 <div className="space-y-2">
-                  <Label>Log Type *</Label>
-                  <Select 
-                    value={newLog.type} 
-                    onValueChange={(v) => setNewLog(prev => ({ ...prev, type: v as LogType }))}
+                  <Label>{isConsultant ? "Activity Type *" : "Log Type *"}</Label>
+                  <Select
+                    value={newLog.type}
+                    onValueChange={(v) => setNewLog(prev => ({ ...prev, type: v }))}
                   >
                     <SelectTrigger>
                       <SelectValue placeholder="Select type..." />
                     </SelectTrigger>
                     <SelectContent>
-                      {logTypes.map(type => (
+                      {activeLogTypes.map(type => (
                         <SelectItem key={type} value={type}>{type}</SelectItem>
                       ))}
                     </SelectContent>
@@ -303,9 +372,9 @@ export default function LogsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Location/Individual *</Label>
+                  <Label>{locationLabel}</Label>
                   <Input
-                    placeholder="e.g., Main Office, John Doe's home"
+                    placeholder={locationPlaceholder}
                     value={newLog.location}
                     onChange={(e) => setNewLog(prev => ({ ...prev, location: e.target.value }))}
                   />
@@ -341,15 +410,18 @@ export default function LogsPage() {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <Label>Notes</Label>
-                    <VoiceRecorder 
-                      onTranscript={(text) => setNewLog(prev => ({ 
-                        ...prev, 
-                        notes: prev.notes ? `${prev.notes} ${text}` : text 
-                      }))} 
+                    <VoiceRecorder
+                      onTranscript={(text) => setNewLog(prev => ({
+                        ...prev,
+                        notes: prev.notes ? `${prev.notes} ${text}` : text
+                      }))}
                     />
                   </div>
                   <Textarea
-                    placeholder="Optional details about this activity... (or use voice input)"
+                    placeholder={isConsultant
+                      ? "Engagement details, findings, recommendations... (or use voice input)"
+                      : "Optional details about this activity... (or use voice input)"
+                    }
                     value={newLog.notes}
                     onChange={(e) => setNewLog(prev => ({ ...prev, notes: e.target.value }))}
                     rows={3}
@@ -361,12 +433,12 @@ export default function LogsPage() {
                 <Button variant="outline" onClick={() => setShowAddLog(false)}>
                   Cancel
                 </Button>
-                <Button 
+                <Button
                   onClick={handleAddLog}
                   disabled={!newLog.type || !newLog.location || !newLog.date}
                   className="bg-gold text-navy hover:bg-gold/90"
                 >
-                  Add Log Entry
+                  {isConsultant ? "Log Activity" : "Add Log Entry"}
                 </Button>
               </DialogFooter>
             </DialogContent>

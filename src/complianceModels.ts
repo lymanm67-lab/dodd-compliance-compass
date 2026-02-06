@@ -52,9 +52,17 @@ export type LogType =
   | "Internal monitoring"
   | "Training";
 
+export type ConsultantLogType =
+  | "Site Review"
+  | "Policy Audit"
+  | "Client Consultation"
+  | "Mock Survey"
+  | "Corrective Action Follow-up"
+  | "Training Delivered";
+
 export interface LogEntry {
   id: string;
-  type: LogType;
+  type: LogType | ConsultantLogType;
   location: string;
   date: string;
   notes: string;
@@ -165,6 +173,15 @@ export const logTypes: LogType[] = [
   "Medication check",
   "Internal monitoring",
   "Training",
+];
+
+export const consultantLogTypes: ConsultantLogType[] = [
+  "Site Review",
+  "Policy Audit",
+  "Client Consultation",
+  "Mock Survey",
+  "Corrective Action Follow-up",
+  "Training Delivered",
 ];
 
 // Service types for decision tool
