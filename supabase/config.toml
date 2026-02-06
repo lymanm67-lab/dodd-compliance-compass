@@ -131,3 +131,6 @@ verify_jwt = false
 
 [functions.parse-receipt]
 verify_jwt = false
+
+[functions.send-campaign]
+verify_jwt = false
