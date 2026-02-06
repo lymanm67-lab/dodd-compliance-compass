@@ -1,0 +1,392 @@
+import { ProviderTypeId } from "@/constants/providerTypes";
+
+export interface ProviderEmailTemplate {
+  id: string;
+  name: string;
+  description: string;
+  subject: string;
+  body_html: string;
+  providerTypes: ProviderTypeId[] | "all";
+  category: "nurture" | "recruitment" | "compliance" | "engagement" | "operations" | "custom";
+}
+
+export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
+  // ===== SHARED (ALL) =====
+  {
+    id: "newsletter",
+    name: "Newsletter",
+    description: "Monthly newsletter with updates and insights",
+    subject: "{{company_name}} Newsletter — {{month}}",
+    category: "engagement",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h1 style="color:#6d28d9;">Hello {{name}},</h1>
+  <p>Here's what's new this month at <strong>{{company_name}}</strong>:</p>
+  <div style="background:#f3f4f6;padding:20px;border-radius:8px;margin:20px 0;">
+    <h3 style="margin-top:0;">📋 Updates</h3>
+    <p>{{content}}</p>
+  </div>
+  <p>As always, reach out if you have questions.</p>
+  <p style="color:#6b7280;font-size:14px;">Best regards,<br/>{{sender_name}}</p>
+</div>`,
+  },
+  {
+    id: "announcement",
+    name: "Announcement",
+    description: "Important announcement or regulatory update",
+    subject: "Important Update: {{title}}",
+    category: "compliance",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <div style="background:#dc2626;color:white;padding:15px;border-radius:8px 8px 0 0;">
+    <h1 style="margin:0;font-size:20px;">⚠️ Important Announcement</h1>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:20px;border-radius:0 0 8px 8px;">
+    <p>Hi {{name}},</p>
+    <h2>{{title}}</h2>
+    <p>{{content}}</p>
+    <div style="background:#fef3c7;padding:15px;border-radius:8px;border-left:4px solid #f59e0b;">
+      <strong>Action Required:</strong> {{action_item}}
+    </div>
+    <p style="margin-top:20px;color:#6b7280;font-size:14px;">— {{sender_name}}</p>
+  </div>
+</div>`,
+  },
+  {
+    id: "custom",
+    name: "Custom",
+    description: "Start from a blank canvas",
+    subject: "",
+    category: "custom",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <p>Hi {{name}},</p>
+  <p></p>
+  <p style="color:#6b7280;">— {{sender_name}}</p>
+</div>`,
+  },
+
+  // ===== CONSULTANT =====
+  {
+    id: "consultant-lead-nurture",
+    name: "Lead Nurture Drip",
+    description: "Multi-touch lead warming sequence for prospective clients",
+    subject: "Is Your Agency Ready for the Next DODD Review?",
+    category: "nurture",
+    providerTypes: ["consultant"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h2 style="color:#0891b2;">Hi {{name}},</h2>
+  <p>Many agencies in Ohio face the same challenge: <strong>staying compliant without burning out their team</strong>.</p>
+  <p>At {{company_name}}, we've helped agencies like {{client_company}} reduce citations by an average of 70% while saving 15+ hours per month on documentation.</p>
+  <div style="background:#ecfeff;padding:20px;border-radius:8px;margin:20px 0;border-left:4px solid #0891b2;">
+    <h3 style="margin-top:0;color:#0891b2;">🎯 Quick Self-Assessment</h3>
+    <p>Are you confident your agency would pass a surprise DODD review today? If not, let's talk.</p>
+  </div>
+  <div style="text-align:center;margin:30px 0;">
+    <a href="{{booking_url}}" style="background:#0891b2;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">Book a Free Compliance Check →</a>
+  </div>
+  <p style="color:#6b7280;font-size:14px;">— {{sender_name}}, {{company_name}}</p>
+</div>`,
+  },
+  {
+    id: "consultant-proposal-followup",
+    name: "Proposal Follow-Up",
+    description: "Follow up after sending a consulting proposal",
+    subject: "Following Up on Your Compliance Consulting Proposal",
+    category: "nurture",
+    providerTypes: ["consultant"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h2>Hi {{name}},</h2>
+  <p>I wanted to follow up on the proposal we shared for <strong>{{client_company}}</strong>.</p>
+  <p>We outlined a {{engagement_type}} engagement that includes:</p>
+  <ul>
+    <li>{{service_1}}</li>
+    <li>{{service_2}}</li>
+    <li>{{service_3}}</li>
+  </ul>
+  <p>Do you have any questions, or would you like to schedule a brief call to discuss next steps?</p>
+  <div style="text-align:center;margin:30px 0;">
+    <a href="{{booking_url}}" style="background:#0891b2;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">Schedule a Call</a>
+  </div>
+  <p style="color:#6b7280;">Best,<br/>{{sender_name}}</p>
+</div>`,
+  },
+  {
+    id: "consultant-client-update",
+    name: "Client Status Update",
+    description: "Monthly compliance update for active consulting clients",
+    subject: "{{client_company}} — Monthly Compliance Summary",
+    category: "engagement",
+    providerTypes: ["consultant"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h2 style="color:#0891b2;">Monthly Compliance Summary</h2>
+  <p>Hi {{name}},</p>
+  <p>Here's your monthly compliance status update for <strong>{{client_company}}</strong>:</p>
+  <div style="background:#f0fdf4;padding:15px;border-radius:8px;margin:15px 0;">
+    <h3 style="margin-top:0;color:#16a34a;">✅ Compliance Score: {{compliance_score}}%</h3>
+  </div>
+  <h3>Completed This Month:</h3>
+  <ul><li>{{completed_item_1}}</li><li>{{completed_item_2}}</li></ul>
+  <h3>Upcoming Actions:</h3>
+  <ul><li>{{upcoming_item_1}}</li><li>{{upcoming_item_2}}</li></ul>
+  <p style="color:#6b7280;">— {{sender_name}}</p>
+</div>`,
+  },
+  {
+    id: "consultant-webinar-replay",
+    name: "Webinar Replay",
+    description: "Share webinar replay with registrants",
+    subject: "Watch the Replay: {{webinar_name}}",
+    category: "engagement",
+    providerTypes: ["consultant"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h1 style="color:#0891b2;">🎬 Replay Available</h1>
+  <p>Hi {{name}},</p>
+  <p>The replay for <strong>"{{webinar_name}}"</strong> is now available.</p>
+  <div style="text-align:center;margin:30px 0;">
+    <a href="{{replay_url}}" style="background:#0891b2;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">Watch Replay →</a>
+  </div>
+  <p>This replay will be available for a limited time.</p>
+  <p style="color:#6b7280;">— {{sender_name}}</p>
+</div>`,
+  },
+  {
+    id: "consultant-no-show",
+    name: "No-Show Re-engagement",
+    description: "Re-engage webinar no-shows with key takeaways",
+    subject: "You missed it — here's a summary: {{webinar_name}}",
+    category: "nurture",
+    providerTypes: ["consultant"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h2>Hi {{name}},</h2>
+  <p>We noticed you weren't able to join <strong>"{{webinar_name}}"</strong> — no worries, here are the highlights:</p>
+  <div style="background:#f0fdf4;padding:15px;border-radius:8px;border-left:4px solid #22c55e;margin:15px 0;">
+    <p>{{key_takeaways}}</p>
+  </div>
+  <div style="text-align:center;margin:30px 0;">
+    <a href="{{replay_url}}" style="background:#22c55e;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">Watch the Replay</a>
+  </div>
+  <p style="color:#6b7280;">— {{sender_name}}</p>
+</div>`,
+  },
+
+  // ===== GROUP HOME / ICF / SHARED LIVING (Residential) =====
+  {
+    id: "residential-dsp-recruiting",
+    name: "DSP Recruiting Outreach",
+    description: "Attract Direct Support Professionals to your agency",
+    subject: "Join Our Team — Make a Difference as a DSP at {{company_name}}",
+    category: "recruitment",
+    providerTypes: ["group-home", "icf", "shared-living", "agency-nonmed"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <div style="background:linear-gradient(135deg,#3b82f6,#6366f1);color:white;padding:25px;border-radius:8px 8px 0 0;text-align:center;">
+    <h1 style="margin:0;font-size:22px;">🤝 We're Hiring DSPs!</h1>
+    <p style="margin:8px 0 0;opacity:0.9;">Make a real difference every day</p>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:20px;border-radius:0 0 8px 8px;">
+    <p>Hi {{name}},</p>
+    <p><strong>{{company_name}}</strong> is looking for compassionate Direct Support Professionals to join our team.</p>
+    <h3>What We Offer:</h3>
+    <ul>
+      <li>💰 Competitive pay: {{pay_range}}</li>
+      <li>🏥 Health insurance & benefits</li>
+      <li>📚 Paid training & certification support</li>
+      <li>📈 Career advancement opportunities</li>
+    </ul>
+    <div style="text-align:center;margin:25px 0;">
+      <a href="{{apply_url}}" style="background:#3b82f6;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">Apply Now →</a>
+    </div>
+    <p style="color:#6b7280;font-size:14px;">— {{sender_name}}, {{company_name}}</p>
+  </div>
+</div>`,
+  },
+  {
+    id: "residential-family-update",
+    name: "Family Newsletter",
+    description: "Monthly update for families and guardians",
+    subject: "{{company_name}} Family Update — {{month}}",
+    category: "engagement",
+    providerTypes: ["group-home", "icf", "shared-living"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h1 style="color:#3b82f6;">Family Newsletter</h1>
+  <p>Dear {{name}},</p>
+  <p>Here's what's been happening at <strong>{{company_name}}</strong> this month:</p>
+  <div style="background:#eff6ff;padding:20px;border-radius:8px;margin:20px 0;">
+    <h3 style="margin-top:0;">🏠 Community Highlights</h3>
+    <p>{{highlights}}</p>
+  </div>
+  <div style="background:#f0fdf4;padding:20px;border-radius:8px;margin:20px 0;">
+    <h3 style="margin-top:0;">📅 Upcoming Events</h3>
+    <p>{{events}}</p>
+  </div>
+  <p>We're always grateful for your partnership in supporting your loved one.</p>
+  <p style="color:#6b7280;font-size:14px;">Warm regards,<br/>{{sender_name}}</p>
+</div>`,
+  },
+  {
+    id: "residential-cert-reminder",
+    name: "Certification Expiry Reminder",
+    description: "Remind staff about upcoming certification expirations",
+    subject: "⚠️ Certification Expiring Soon — Action Required",
+    category: "compliance",
+    providerTypes: ["group-home", "icf", "shared-living", "home-health", "agency-nonmed"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <div style="background:#f59e0b;color:white;padding:15px;border-radius:8px 8px 0 0;">
+    <h1 style="margin:0;font-size:18px;">⚠️ Certification Expiry Notice</h1>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:20px;border-radius:0 0 8px 8px;">
+    <p>Hi {{name}},</p>
+    <p>Your <strong>{{cert_name}}</strong> is expiring on <strong>{{expiry_date}}</strong>.</p>
+    <p>Please complete your renewal before the expiration date to maintain compliance.</p>
+    <div style="background:#fef3c7;padding:15px;border-radius:8px;margin:15px 0;border-left:4px solid #f59e0b;">
+      <strong>Steps to Renew:</strong>
+      <ol style="margin:8px 0 0;padding-left:20px;">
+        <li>{{renewal_step_1}}</li>
+        <li>{{renewal_step_2}}</li>
+      </ol>
+    </div>
+    <p style="color:#6b7280;font-size:14px;">— {{sender_name}}</p>
+  </div>
+</div>`,
+  },
+
+  // ===== HOME HEALTH =====
+  {
+    id: "homehealth-onboarding",
+    name: "Staff Onboarding Welcome",
+    description: "Welcome new home health staff with orientation details",
+    subject: "Welcome to {{company_name}} — Your Onboarding Guide",
+    category: "operations",
+    providerTypes: ["home-health"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h1 style="color:#dc2626;">Welcome to {{company_name}}!</h1>
+  <p>Hi {{name}},</p>
+  <p>We're thrilled to have you join our home health team. Here's everything you need to get started:</p>
+  <div style="background:#fef2f2;padding:20px;border-radius:8px;margin:20px 0;">
+    <h3 style="margin-top:0;">📋 Onboarding Checklist</h3>
+    <ul>
+      <li>Complete orientation training by {{orientation_date}}</li>
+      <li>Submit BCI/FBI background check documentation</li>
+      <li>Review POC documentation requirements</li>
+      <li>Set up EVV mobile app</li>
+    </ul>
+  </div>
+  <p>Your supervisor <strong>{{supervisor_name}}</strong> will be your point of contact.</p>
+  <p style="color:#6b7280;font-size:14px;">— HR Team, {{company_name}}</p>
+</div>`,
+  },
+  {
+    id: "homehealth-poc-reminder",
+    name: "POC Update Reminder",
+    description: "Remind staff about Plan of Care documentation deadlines",
+    subject: "📋 POC Update Due — {{client_name}}",
+    category: "compliance",
+    providerTypes: ["home-health"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h2>Hi {{name}},</h2>
+  <p>The Plan of Care (POC) for <strong>{{client_name}}</strong> is due for update by <strong>{{due_date}}</strong>.</p>
+  <div style="background:#fef3c7;padding:15px;border-radius:8px;border-left:4px solid #f59e0b;margin:15px 0;">
+    <strong>Required Documentation:</strong>
+    <ul style="margin:8px 0 0;">
+      <li>Updated service authorization</li>
+      <li>Physician signature</li>
+      <li>Current diagnosis codes</li>
+    </ul>
+  </div>
+  <p>Timely POC updates prevent claim denials and ensure continued service delivery.</p>
+  <p style="color:#6b7280;">— {{sender_name}}</p>
+</div>`,
+  },
+
+  // ===== NEMT =====
+  {
+    id: "nemt-driver-recruiting",
+    name: "Driver Recruiting",
+    description: "Recruit new NEMT drivers with competitive offers",
+    subject: "Drive With Us — {{company_name}} is Hiring!",
+    category: "recruitment",
+    providerTypes: ["medical-transport"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <div style="background:linear-gradient(135deg,#64748b,#475569);color:white;padding:25px;border-radius:8px 8px 0 0;text-align:center;">
+    <h1 style="margin:0;font-size:22px;">🚗 Join Our NEMT Team</h1>
+    <p style="margin:8px 0 0;opacity:0.9;">Help Medicaid members get to their appointments</p>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:20px;border-radius:0 0 8px 8px;">
+    <p>Hi {{name}},</p>
+    <p><strong>{{company_name}}</strong> is looking for reliable drivers to provide non-emergency medical transportation.</p>
+    <h3>Requirements:</h3>
+    <ul>
+      <li>Valid driver's license ({{license_type}})</li>
+      <li>Clean driving record</li>
+      <li>CPR/First Aid certification preferred</li>
+    </ul>
+    <h3>What We Offer:</h3>
+    <ul>
+      <li>Competitive per-trip compensation</li>
+      <li>Flexible scheduling</li>
+      <li>Vehicle maintenance support</li>
+    </ul>
+    <div style="text-align:center;margin:25px 0;">
+      <a href="{{apply_url}}" style="background:#475569;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">Apply Today →</a>
+    </div>
+  </div>
+</div>`,
+  },
+  {
+    id: "nemt-fleet-update",
+    name: "Fleet & Route Update",
+    description: "Announce fleet changes or route updates to drivers",
+    subject: "Fleet Update: {{update_title}}",
+    category: "operations",
+    providerTypes: ["medical-transport"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h2>Hi {{name}},</h2>
+  <p>We have important fleet and route updates to share:</p>
+  <div style="background:#f1f5f9;padding:20px;border-radius:8px;margin:20px 0;">
+    <h3 style="margin-top:0;">🚗 {{update_title}}</h3>
+    <p>{{update_details}}</p>
+  </div>
+  <p><strong>Effective Date:</strong> {{effective_date}}</p>
+  <p>Please review and acknowledge this update. Contact dispatch with questions.</p>
+  <p style="color:#6b7280;">— {{sender_name}}, Operations</p>
+</div>`,
+  },
+
+  // ===== ADULT DAY =====
+  {
+    id: "ads-activity-highlights",
+    name: "Activity Highlights",
+    description: "Share weekly activity highlights with families",
+    subject: "This Week at {{company_name}} — Activities & Fun!",
+    category: "engagement",
+    providerTypes: ["adult-day"],
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <h1 style="color:#eab308;">🌞 This Week's Highlights</h1>
+  <p>Dear {{name}},</p>
+  <p>Here's what your loved one enjoyed at <strong>{{company_name}}</strong> this week:</p>
+  <div style="background:#fefce8;padding:20px;border-radius:8px;margin:20px 0;">
+    <p>{{activity_summary}}</p>
+  </div>
+  <h3>📅 Coming Up Next Week:</h3>
+  <ul><li>{{upcoming_1}}</li><li>{{upcoming_2}}</li></ul>
+  <p style="color:#6b7280;font-size:14px;">— {{sender_name}}, {{company_name}}</p>
+</div>`,
+  },
+];
+
+/**
+ * Get templates filtered by provider type. Returns "all" templates plus provider-specific ones.
+ */
+export function getTemplatesForProvider(providerType: ProviderTypeId): ProviderEmailTemplate[] {
+  return PROVIDER_EMAIL_TEMPLATES.filter(
+    (t) => t.providerTypes === "all" || t.providerTypes.includes(providerType)
+  );
+}
+
+/**
+ * Get unique template categories for a provider.
+ */
+export function getTemplateCategoriesForProvider(providerType: ProviderTypeId): string[] {
+  const templates = getTemplatesForProvider(providerType);
+  return [...new Set(templates.map((t) => t.category))];
+}

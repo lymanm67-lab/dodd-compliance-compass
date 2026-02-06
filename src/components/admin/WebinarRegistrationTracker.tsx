@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,8 @@ import {
   CheckCircle, 
   PlayCircle,
   Mail,
-  Download
+  Download,
+  Upload,
 } from "lucide-react";
 import { format, formatDistanceToNow } from "date-fns";
 
@@ -39,6 +40,8 @@ export function WebinarRegistrationTracker() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [importing, setImporting] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
   const fetchRegistrations = async () => {
@@ -106,6 +109,63 @@ export function WebinarRegistrationTracker() {
     a.href = url;
     a.download = `webinar-no-shows-${format(new Date(), "yyyy-MM-dd")}.csv`;
     a.click();
+  };
+
+  const handleBatchImport = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setImporting(true);
+    const text = await file.text();
+    const lines = text.split("\n").filter(l => l.trim());
+    
+    if (lines.length < 2) {
+      toast({ title: "Invalid CSV", description: "CSV must have a header row and at least one data row.", variant: "destructive" });
+      setImporting(false);
+      return;
+    }
+
+    const headers = lines[0].split(",").map(h => h.trim().toLowerCase().replace(/"/g, ""));
+    const emailIdx = headers.findIndex(h => h === "email");
+    const nameIdx = headers.findIndex(h => h === "name");
+    const webinarIdIdx = headers.findIndex(h => h.includes("webinar_id") || h.includes("webinar id"));
+    const webinarNameIdx = headers.findIndex(h => h.includes("webinar_name") || h.includes("webinar name") || h === "webinar");
+
+    if (emailIdx === -1) {
+      toast({ title: "Missing column", description: "CSV must contain an 'email' column.", variant: "destructive" });
+      setImporting(false);
+      return;
+    }
+
+    const rows = lines.slice(1).map(line => {
+      const cols = line.split(",").map(c => c.trim().replace(/^"|"$/g, ""));
+      return {
+        email: cols[emailIdx] || "",
+        name: nameIdx >= 0 ? cols[nameIdx] || null : null,
+        webinar_id: webinarIdIdx >= 0 ? cols[webinarIdIdx] || "batch-import" : "batch-import",
+        webinar_name: webinarNameIdx >= 0 ? cols[webinarNameIdx] || "Imported Webinar" : "Imported Webinar",
+        webinar_url: "",
+        source: "csv-import",
+      };
+    }).filter(r => r.email && r.email.includes("@"));
+
+    if (rows.length === 0) {
+      toast({ title: "No valid rows", description: "No valid email addresses found in the CSV.", variant: "destructive" });
+      setImporting(false);
+      return;
+    }
+
+    const { error } = await supabase.from("webinar_registrations").insert(rows);
+    
+    if (error) {
+      toast({ title: "Import failed", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Import successful", description: `${rows.length} registrations imported.` });
+      fetchRegistrations();
+    }
+
+    setImporting(false);
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const toggleSelect = (id: string) => {
@@ -184,6 +244,22 @@ export function WebinarRegistrationTracker() {
               </CardDescription>
             </div>
             <div className="flex gap-2">
+              <input
+                type="file"
+                ref={fileInputRef}
+                accept=".csv"
+                className="hidden"
+                onChange={handleBatchImport}
+              />
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={importing}
+              >
+                <Upload className="h-4 w-4 mr-2" />
+                {importing ? "Importing..." : "Batch Import CSV"}
+              </Button>
               <Button variant="outline" size="sm" onClick={exportNoShows}>
                 <Download className="h-4 w-4 mr-2" />
                 Export No-Shows
