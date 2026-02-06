@@ -56,7 +56,8 @@ export function ClientPipelineView({ clients, onSelectClient }: Props) {
   };
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+    <div className="overflow-x-auto -mx-2 px-2 pb-2">
+    <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2 min-w-[600px] sm:min-w-0">
       {PIPELINE_STAGES.map(stage => (
         <Card key={stage.id} className="border-border/50">
           <CardHeader className="py-2 px-3">
@@ -107,6 +108,7 @@ export function ClientPipelineView({ clients, onSelectClient }: Props) {
           </CardContent>
         </Card>
       ))}
+    </div>
     </div>
   );
 }
