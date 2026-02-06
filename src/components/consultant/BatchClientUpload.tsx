@@ -28,7 +28,7 @@ interface BatchClientUploadProps {
 
 const TARGET_FIELDS = [
   { key: "agency_name", label: "Agency Name", required: true },
-  { key: "contact_first_name", label: "Contact First Name", required: true },
+  { key: "contact_first_name", label: "Contact First Name", required: false },
   { key: "contact_last_name", label: "Contact Last Name", required: false },
   { key: "contact_email", label: "Contact Email", required: false },
   { key: "contact_phone", label: "Contact Phone", required: false },
@@ -202,9 +202,10 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
     setMapping((prev) => ({ ...prev, [colIdx]: field }));
   };
 
-  const requiredMapped = TARGET_FIELDS.filter((f) => f.required).every((f) =>
-    Object.values(mapping).includes(f.key)
-  );
+  const mappedValues = Object.values(mapping);
+  const hasAgencyName = mappedValues.includes("agency_name");
+  const hasAnyName = mappedValues.includes("contact_first_name") || mappedValues.includes("contact_last_name");
+  const requiredMapped = hasAgencyName && hasAnyName;
 
   const buildClients = (): { valid: NewClientInput[]; errors: string[] } => {
     const valid: NewClientInput[] = [];
@@ -221,7 +222,7 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
       const fullName = [firstName, lastName].filter(Boolean).join(" ");
 
       if (!record.agency_name?.trim() || !fullName) {
-        errors.push(`Row ${rowIdx + 2}: Missing agency name or contact name`);
+        errors.push(`Row ${rowIdx + 2}: Missing agency name or contact name (need at least first or last name)`);
         return;
       }
 
@@ -394,7 +395,7 @@ export function BatchClientUpload({ onImport, isPending }: BatchClientUploadProp
                 {!requiredMapped && (
                   <span className="text-destructive flex items-center gap-1">
                     <AlertTriangle className="h-3.5 w-3.5" />
-                    Map required fields: Agency Name, Contact First Name
+                    Map required fields: Agency Name + at least one name field
                   </span>
                 )}
                 {requiredMapped && (
