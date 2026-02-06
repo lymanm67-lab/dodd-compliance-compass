@@ -52,6 +52,7 @@ import { ConsultantPitfallCard } from "@/components/consultant/ConsultantPitfall
 import { ConsultantToolCard } from "@/components/consultant/ConsultantToolCard";
 import { ConsultantCalculator } from "@/components/consultant/ConsultantCalculator";
 import { ConsultantProposalGenerator } from "@/components/consultant/ConsultantProposalGenerator";
+import { ComplianceScoreCalculator } from "@/components/consultant/ComplianceScoreCalculator";
 import { consultantToolkitCategories } from "@/data/consultantToolkitData";
 import { ConsultantToolkitCategory } from "@/components/consultant/ConsultantToolkitCategory";
 import { AddClientDialog } from "@/components/consultant/AddClientDialog";
@@ -538,6 +539,7 @@ export default function ConsultantDashboardPage() {
               </CardContent>
             </Card>
             <ConsultantCalculator />
+            <ComplianceScoreCalculator />
           </TabsContent>
 
           {/* Proposals Tab */}
