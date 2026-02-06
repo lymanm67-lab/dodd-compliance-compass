@@ -76,10 +76,15 @@ function getStatusBadge(status: ConsultantClient["status"]) {
   };
   const l = labels[status] || labels.active;
   return (
-    <Badge className={l.cls}>
-      <span className="hidden sm:inline">{l.full}</span>
-      <span className="sm:hidden">{l.short}</span>
-    </Badge>
+    <>
+      <span className="hidden sm:inline"><Badge className={l.cls}>{l.full}</Badge></span>
+      <Tooltip>
+        <TooltipTrigger asChild className="sm:hidden">
+          <span><Badge className={l.cls}>{l.short}</Badge></span>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" className="text-xs">{l.full}</TooltipContent>
+      </Tooltip>
+    </>
   );
 }
 
