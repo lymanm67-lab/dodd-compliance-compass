@@ -97,6 +97,9 @@ import AdminLandingPagesPage from "./pages/AdminLandingPagesPage";
 import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import WebinarPage from "./pages/WebinarPage";
+import LivePollsPage from "./pages/LivePollsPage";
+import PollJoinPage from "./pages/PollJoinPage";
+import PollVotePage from "./pages/PollVotePage";
 import DODDChangesPage from "./pages/DODDChangesPage";
 import AgencyStartupPage from "./pages/AgencyStartupPage";
 import ProjectsPage from "./pages/ProjectsPage";
@@ -407,6 +410,9 @@ function AnimatedRoutes() {
             <Route path="/ad-lander" element={<AdLandingPage />} />
             <Route path="/webinar" element={<WebinarPage />} />
             <Route path="/email-preferences" element={<EmailPreferencesPage />} />
+            <Route path="/poll" element={<PollJoinPage />} />
+            <Route path="/poll/:code" element={<PollVotePage />} />
+            <Route path="/live-polls" element={<LivePollsPage />} />
             
             {/* SEO Landing Pages */}
             <Route path="/ohio-dodd-audit-checklist" element={<OhioDODDAuditChecklistPage />} />
