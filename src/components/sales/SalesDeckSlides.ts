@@ -3,10 +3,51 @@
  * Based on 90-minute presentation structure
  */
 
-// Placeholder for slide images - replace with your own images
-// To add your own: import myImage from "@/assets/slides/my-image.jpg";
-// Then set imageUrl: myImage on the slide you want to update
-const slidePlaceholder = "/placeholder.svg";
+// Import slide images - photorealistic with proper subject positioning
+import doddReviewHero from "@/assets/slides/dodd-review-hero.png";
+import paperworkMountain from "@/assets/slides/paperwork-mountain-new.jpg";
+import citationAnxiety from "@/assets/slides/citation-anxiety-new.jpg";
+import revenueLeak from "@/assets/slides/revenue-leak-new.jpg";
+import staffingBurnout from "@/assets/slides/staffing-burnout-new.jpg";
+import lonelyLeader from "@/assets/slides/lonely-leader-new.jpg";
+import painSummary from "@/assets/slides/pain-summary.jpg";
+import drLymanPortrait from "@/assets/slides/dr-lyman-portrait.jpg";
+import whyBuiltThis from "@/assets/slides/why-built-this.jpg";
+import qualityCare from "@/assets/slides/quality-care-new.jpg";
+import teamCollab from "@/assets/slides/team-collab-new.jpg";
+import complianceDashboard from "@/assets/slides/compliance-dashboard-new.jpg";
+import snapshotDemo from "@/assets/slides/snapshot-demo.jpg";
+import complianceSuite from "@/assets/slides/compliance-suite.jpg";
+import calendarApp from "@/assets/slides/calendar-app-new.jpg";
+import muiReporting from "@/assets/slides/mui-reporting.jpg";
+import mockAudit from "@/assets/slides/mock-audit.jpg";
+import doddTracker from "@/assets/slides/dodd-tracker.jpg";
+import documentVault from "@/assets/slides/document-vault.jpg";
+import billingIntro from "@/assets/slides/billing-intro.jpg";
+import billingClaims from "@/assets/slides/billing-claims.jpg";
+import denialCoach from "@/assets/slides/denial-coach.jpg";
+import billingDashboard from "@/assets/slides/billing-dashboard.jpg";
+import billingRoi from "@/assets/slides/billing-roi.jpg";
+import evvMobile from "@/assets/slides/evv-mobile.jpg";
+import operationsScheduling from "@/assets/slides/operations-scheduling.jpg";
+import ehrIntegration from "@/assets/slides/ehr-integration.jpg";
+import analyticsIntro from "@/assets/slides/analytics-intro.jpg";
+import dspBenchmarking from "@/assets/slides/dsp-benchmarking.jpg";
+import healthScore from "@/assets/slides/health-score.jpg";
+import startupIntro from "@/assets/slides/startup-intro.jpg";
+import startupRoadmap from "@/assets/slides/startup-roadmap.jpg";
+import startupFinancial from "@/assets/slides/startup-financial.jpg";
+import leadershipHub from "@/assets/slides/leadership-hub.jpg";
+import aiAssistant from "@/assets/slides/ai-assistant.jpg";
+import demoMode from "@/assets/slides/demo-mode.jpg";
+import testimonial1 from "@/assets/slides/testimonial-1.jpg";
+import testimonial2 from "@/assets/slides/testimonial-2.jpg";
+import closeComparison from "@/assets/slides/close-comparison.jpg";
+import closePricing from "@/assets/slides/close-pricing.jpg";
+import closeConsultation from "@/assets/slides/close-consultation.jpg";
+import closeNextSteps from "@/assets/slides/close-next-steps.jpg";
+import teamSuccess from "@/assets/slides/team-success-new.jpg";
+import closeQa from "@/assets/slides/close-qa.jpg";
 
 export interface SalesDeckSlide {
   id: string;
@@ -36,7 +77,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Surviving the DODD Review",
     subtitle: "Without Costly Citations or Burnout",
     hideTitle: true,
-    imageUrl: slidePlaceholder,
+    imageUrl: doddReviewHero,
     imagePosition: "background",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
@@ -53,16 +94,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "The Paperwork Mountain",
     subtitle: "Drowning in Documentation",
     bulletPoints: [
-      "Hours hunting for expired certifications",
-      "Multiple spreadsheets for different deadlines",
-      "Staff files scattered across drives & cabinets",
-      "Panic mode when surveyors ask for docs",
+      "Hours spent hunting for expired certifications",
+      "Multiple spreadsheets tracking different deadlines",
+      "Staff files scattered across drives and filing cabinets",
+      "Panic mode when surveyors ask for documentation",
     ],
     keyStats: [
       { value: "15+", label: "Hours/Month Lost" },
       { value: "40%", label: "Admin Time" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: paperworkMountain,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #991b1b 0%, #b91c1c 50%, #dc2626 100%)",
     presenterNotes: [
@@ -81,14 +122,14 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     bulletPoints: [
       "Surprise surveys with no warning",
       "One missed deadline = major citation",
-      "Staff turnover = institutional knowledge lost",
+      "Staff turnover means institutional knowledge lost",
       "Regulatory changes you didn't know about",
     ],
     keyStats: [
       { value: "$5K+", label: "Avg Citation Cost" },
       { value: "72hr", label: "Notice Window" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: citationAnxiety,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%)",
     presenterNotes: [
@@ -105,16 +146,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "The Revenue Leak",
     subtitle: "Money Left on the Table",
     bulletPoints: [
-      "Denied claims piling up — no time to appeal",
+      "Denied claims piling up with no time to appeal",
       "6 different MCO portals to check daily",
-      "No visibility into owed vs paid amounts",
+      "No visibility into what's owed vs what's been paid",
       "Cash flow gaps threatening payroll",
     ],
     keyStats: [
       { value: "$18K", label: "Avg Annual Loss" },
       { value: "23%", label: "Denial Rate" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: revenueLeak,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #92400e 0%, #b45309 50%, #d97706 100%)",
     presenterNotes: [
@@ -131,16 +172,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "The Staffing Crisis",
     subtitle: "Turnover is Killing Your Agency",
     bulletPoints: [
-      "DSPs leaving for $0.50/hr more at competitors",
-      "No idea what competitors actually pay",
+      "DSPs leaving for $0.50/hour more at the competition",
+      "No idea what competitors are actually paying",
       "Training investment walking out the door",
-      "Doing everything yourself — can't keep staff",
+      "You're doing everything yourself because you can't keep staff",
     ],
     keyStats: [
       { value: "45%", label: "Industry Turnover" },
       { value: "$4K", label: "Cost per Hire" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: staffingBurnout,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
@@ -157,12 +198,12 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "The Lonely Leader",
     subtitle: "Running an Agency Alone",
     bulletPoints: [
-      "No peer network for 'How do you handle this?'",
-      "Consultants charge $300/hr for basic questions",
+      "No peer network to ask 'How do you handle this?'",
+      "Consultants charge $300/hour for basic questions",
       "SSAs too busy to provide real guidance",
-      "Making decisions with no benchmarks",
+      "Making decisions in the dark with no benchmarks",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: lonelyLeader,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
@@ -179,14 +220,14 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Sound Familiar?",
     subtitle: "You're Not Alone in These Struggles",
     bulletPoints: [
-      "📄 Paperwork consuming nights & weekends",
+      "📄 Paperwork consuming your nights and weekends",
       "😰 Citation anxiety before every survey",
       "💸 Revenue leaking through denied claims",
       "👥 Staffing crisis draining your energy",
       "🏝️ Isolation with no one to guide you",
     ],
     ctaText: "There IS a better way...",
-    imageUrl: slidePlaceholder,
+    imageUrl: painSummary,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
     presenterNotes: [
@@ -205,13 +246,13 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Dr. Lyman Montgomery",
     subtitle: "Founder, FocusOS",
     bulletPoints: [
-      "30+ years in developmental disabilities",
-      "Former agency owner — faced the same challenges",
-      "DODD consultant to 100+ Ohio agencies",
+      "30+ years in developmental disabilities field",
+      "Former agency owner who faced the same challenges",
+      "DODD compliance consultant to 100+ Ohio agencies",
       "Educator, advocate, and provider ally",
     ],
     ctaText: "Coach Lyman — Your Partner in Compliance",
-    imageUrl: slidePlaceholder,
+    imageUrl: drLymanPortrait,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
@@ -228,13 +269,13 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Why I Created FocusOS",
     subtitle: "From Frustration to Innovation",
     bulletPoints: [
-      "Good providers closing from preventable citations",
-      "Agencies paying $50K+ for knowledge I could systematize",
-      "Technology can democratize compliance expertise",
-      "Every Ohio provider deserves enterprise-level tools",
+      "Watched good providers close due to preventable citations",
+      "Saw agencies paying $50K+ for consultant knowledge I could systematize",
+      "Believed technology could democratize compliance expertise",
+      "Wanted every Ohio provider to have enterprise-level tools",
     ],
     ctaText: "Making Audit-Readiness Accessible to Every Provider",
-    imageUrl: slidePlaceholder,
+    imageUrl: whyBuiltThis,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
@@ -251,16 +292,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Our Mission",
     subtitle: "Empowering Ohio DODD Providers",
     bulletPoints: [
-      "30 years of expertise in your pocket",
-      "Replace $300/hr consulting with software",
-      "Build a community of successful providers",
-      "Quality care through operational excellence",
+      "Put 30 years of expertise into your pocket",
+      "Replace $300/hour consulting with accessible software",
+      "Build a community of supported, successful providers",
+      "Ensure quality care through operational excellence",
     ],
     keyStats: [
       { value: "100+", label: "Agencies Helped" },
       { value: "30+", label: "Years Experience" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: qualityCare,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
@@ -280,11 +321,11 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     subtitle: "Your Audit-Readiness Operating System",
     bulletPoints: [
       "Transform daily tasks into organized proof",
-      "Audits become confirmations, not scrambles",
+      "Official audits become confirmations, not scrambles",
       "Built specifically for Ohio DODD providers",
     ],
     ctaText: "FOCUS: Focused Oversight, Compliance Understanding, Staff Success",
-    imageUrl: slidePlaceholder,
+    imageUrl: teamCollab,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
@@ -304,10 +345,10 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "🗓️ Compliance Calendar — Never miss a deadline",
       "📋 MUI Reporting — OAC-compliant workflows",
       "🔍 Mock Audits — Practice before the real thing",
-      "💰 Billing Suite — Stop leaving money on table",
+      "💰 Billing Suite — Stop leaving money on the table",
       "📊 Analytics — Know how you compare to peers",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: complianceDashboard,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
     presenterNotes: [
@@ -324,18 +365,18 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Compliance Snapshot (SCALE)",
     subtitle: "Instant Value in 2 Minutes",
     bulletPoints: [
-      "5 Domains: Staffing, Compliance, Admin, Longevity, Excellence",
-      "Color-coded risk scoring with next steps",
+      "5 Domain Assessment: Staffing, Compliance, Admin, Longevity, Excellence",
+      "Color-coded risk scoring with actionable next steps",
       "Personalized Game Plan generated automatically",
-      "Share results with your team or board",
+      "Share results with your team or board instantly",
     ],
     keyStats: [
       { value: "2 min", label: "To Complete" },
       { value: "5", label: "Key Domains" },
     ],
-    ctaText: "→ LIVE DEMO: Take the Snapshot together",
+    ctaText: "→ LIVE DEMO: Let's take the Snapshot together",
     demoRoute: "/snapshot",
-    imageUrl: slidePlaceholder,
+    imageUrl: snapshotDemo,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
@@ -355,12 +396,12 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     subtitle: "Daily Tools for Audit Readiness",
     bulletPoints: [
       "Compliance Calendar with automated reminders",
-      "MUI Incident Reporting — guided workflows",
+      "MUI Incident Reporting with guided workflows",
       "Self-Service Mock Audits anytime",
       "DODD Changes Tracker with AI summaries",
       "Document Vault for centralized storage",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: complianceSuite,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
@@ -376,16 +417,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Compliance Calendar",
     subtitle: "Never Miss a Deadline Again",
     bulletPoints: [
-      "Color-coded: Red (overdue), Yellow (soon), Green (on track)",
-      "Auto reminders 30, 14, and 7 days out",
-      "Training, certifications, renewals — one view",
-      "Integrates with Game Plan milestones",
+      "Color-coded urgency: Red (overdue), Yellow (soon), Green (on track)",
+      "Automated reminders 30, 14, and 7 days before deadlines",
+      "Training expirations, certifications, renewals — all in one view",
+      "Integrates with Game Plan milestones automatically",
     ],
     keyStats: [
       { value: "100%", label: "Deadline Visibility" },
       { value: "30-Day", label: "Advance Alerts" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: calendarApp,
     imagePosition: "right",
     demoRoute: "/compliance-calendar",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
@@ -393,7 +434,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Visual impact is key — show the red/yellow/green at a glance",
       "Ask: 'How do you currently track certification expirations?'",
       "Highlight: 'No more spreadsheets or sticky notes'",
-      "Mention: 'One provider avoided a $2K fine from this alone'",
+      "Mention: 'One provider told us they avoided a $2K fine from this alone'",
     ],
   },
   {
@@ -401,11 +442,11 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     section: "Core Compliance",
     sectionTime: "15 min",
     title: "MUI Incident Reporting",
-    subtitle: "OAC 5123-17-02 Compliant",
+    subtitle: "OAC 5123-17-02 Compliant Workflow",
     bulletPoints: [
-      "6-step workflow: Report → Investigate → Document → Submit → Track → Close",
-      "Built-in 3-day and 30-day timelines",
-      "Demo mode for staff training scenarios",
+      "6-step guided workflow: Report → Investigate → Document → Submit → Track → Close",
+      "Built-in timelines for 3-day and 30-day requirements",
+      "Demo mode with pre-populated scenarios for training",
       "Export-ready for DODD submission",
     ],
     keyStats: [
@@ -413,7 +454,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "100%", label: "OAC Compliant" },
     ],
     demoRoute: "/mui-reporting",
-    imageUrl: slidePlaceholder,
+    imageUrl: muiReporting,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
     presenterNotes: [
@@ -430,17 +471,17 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Self-Service Mock Audit",
     subtitle: "Practice Before the Real Thing",
     bulletPoints: [
-      "20+ OAC categories with real surveyor questions",
+      "20+ OAC-referenced categories with real surveyor questions",
       "AI-generated improvement recommendations",
-      "Risk scoring with historical trends",
-      "Run monthly, quarterly, or pre-survey",
+      "Risk scoring dashboard with historical trends",
+      "Run monthly, quarterly, or before any survey",
     ],
     keyStats: [
       { value: "20+", label: "Categories" },
       { value: "AI", label: "Recommendations" },
     ],
     demoRoute: "/mock-audit",
-    imageUrl: slidePlaceholder,
+    imageUrl: mockAudit,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
     presenterNotes: [
@@ -457,17 +498,17 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "DODD Changes Tracker",
     subtitle: "Never Miss a Regulatory Update",
     bulletPoints: [
-      "Monitoring 22+ DODD sources automatically",
+      "Automated monitoring of 22+ DODD sources",
       "AI-parsed summaries with impact analysis",
-      "Action items generated per change",
-      "Email digests: daily, weekly, or instant",
+      "Action items generated for each change",
+      "Email digests: daily, weekly, or instant alerts",
     ],
     keyStats: [
       { value: "22+", label: "Sources Monitored" },
       { value: "AI", label: "Summaries" },
     ],
     demoRoute: "/resources",
-    imageUrl: slidePlaceholder,
+    imageUrl: doddTracker,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
@@ -484,13 +525,13 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Document Vault",
     subtitle: "Centralized, Searchable, Secure",
     bulletPoints: [
-      "All policies, procedures, staff files — one place",
+      "All policies, procedures, and staff files in one place",
       "Category-based organization with smart search",
-      "Expiration tracking with auto reminders",
+      "Expiration tracking with automatic reminders",
       "Audit-ready export with one click",
     ],
     demoRoute: "/documents",
-    imageUrl: slidePlaceholder,
+    imageUrl: documentVault,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
     presenterNotes: [
@@ -514,7 +555,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Real-time claim status tracking",
       "Revenue analytics and forecasting",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: billingIntro,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
@@ -530,8 +571,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Claim Generation",
     subtitle: "All Ohio MCOs in One Place",
     bulletPoints: [
-      "837P ANSI X12 compliant generation",
-      "CareSource, Molina, Buckeye, UHC, Aetna, AmeriHealth",
+      "837P ANSI X12 compliant claim generation",
+      "CareSource, Molina, Buckeye, UHC, Aetna, AmeriHealth ready",
       "Clinical codes: G0299, G0300, T1019, T1021, 97110",
       "Batch submission with validation checks",
     ],
@@ -540,7 +581,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "837P", label: "ANSI Ready" },
     ],
     demoRoute: "/billing",
-    imageUrl: slidePlaceholder,
+    imageUrl: billingClaims,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
@@ -557,16 +598,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "AI Denial Coach",
     subtitle: "Turn Denials Into Revenue",
     bulletPoints: [
-      "Auto denial pattern detection across all claims",
+      "Automatic denial pattern detection across all claims",
       "AI-generated appeal letter templates",
-      "Root cause: coding, auth, or documentation?",
-      "Track appeal success rates by MCO",
+      "Root cause analysis: Is it coding, auth, or documentation?",
+      "Track appeal success rates by MCO and denial reason",
     ],
     keyStats: [
       { value: "85%", label: "Appeal Success" },
       { value: "$15K+", label: "Avg Recovery/Year" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: denialCoach,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
     presenterNotes: [
@@ -581,15 +622,15 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     section: "Billing & Revenue",
     sectionTime: "10 min",
     title: "Revenue Command Center",
-    subtitle: "Complete Cash Flow Visibility",
+    subtitle: "Complete Visibility Into Your Cash Flow",
     bulletPoints: [
-      "Real-time status: Submitted → Processing → Paid",
+      "Real-time claim status: Submitted → Processing → Paid",
       "Days in AR tracking with aging buckets",
       "MCO contract management in one view",
-      "Export remittance reports for accountant",
+      "Export remittance reports for your accountant",
     ],
     demoRoute: "/billing",
-    imageUrl: slidePlaceholder,
+    imageUrl: billingDashboard,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
@@ -606,16 +647,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "The ROI is Clear",
     subtitle: "FocusOS Pays for Itself",
     bulletPoints: [
-      "Recover ONE denied claim = 3 months subscription",
-      "Save 10 hrs/month on billing = $500+ staff time",
+      "Recover just ONE denied claim = 3 months of subscription",
+      "Save 10 hours/month on billing = $500+ in staff time",
       "Avoid ONE citation = entire year of subscription",
-      "Reduce turnover 5% = $2K+ saved per DSP",
+      "Reduce turnover by 5% = $2K+ saved per DSP",
     ],
     keyStats: [
       { value: "10x", label: "Typical ROI" },
       { value: "90 Days", label: "To Payback" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: billingRoi,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
     presenterNotes: [
@@ -644,7 +685,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "Mobile", label: "First" },
     ],
     demoRoute: "/evv",
-    imageUrl: slidePlaceholder,
+    imageUrl: evvMobile,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
     presenterNotes: [
@@ -667,7 +708,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Real-time dashboards for supervisors",
     ],
     demoRoute: "/evv",
-    imageUrl: slidePlaceholder,
+    imageUrl: operationsScheduling,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
@@ -690,7 +731,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "HIPAA-compliant data management",
     ],
     demoRoute: "/ehr",
-    imageUrl: slidePlaceholder,
+    imageUrl: ehrIntegration,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
@@ -709,12 +750,12 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Industry Analytics",
     subtitle: "Know How You Compare",
     bulletPoints: [
-      "DSP wage benchmarking — 88 Ohio counties",
+      "DSP wage benchmarking across 88 Ohio counties",
       "Provider health score with peer comparison",
       "Turnover and retention analytics",
       "Board-ready reports with one click",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: analyticsIntro,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
     presenterNotes: [
@@ -730,17 +771,17 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "DSP Wage Benchmarking",
     subtitle: "Are You Paying Competitively?",
     bulletPoints: [
-      "Regional salary data — all 88 Ohio counties",
+      "Regional salary data across 88 Ohio counties",
       "Benefits comparison: health, PTO, retirement",
       "Turnover rate correlation analysis",
-      "Anonymous submit — contribute and access",
+      "Anonymous submission — contribute and access",
     ],
     keyStats: [
       { value: "88", label: "Counties" },
       { value: "5,000+", label: "Data Points" },
     ],
     demoRoute: "/dsp-analytics",
-    imageUrl: slidePlaceholder,
+    imageUrl: dspBenchmarking,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
     presenterNotes: [
@@ -757,16 +798,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Provider Health Score",
     subtitle: "Your Weekly Operational Pulse",
     bulletPoints: [
-      "Composite: compliance, billing, staffing scores",
-      "Peer benchmarking against similar agencies",
-      "Trend tracking: improving week over week?",
-      "Board-ready PDF exports — one click",
+      "Composite score across compliance, billing, staffing",
+      "Peer benchmarking: How do you compare to similar agencies?",
+      "Trend tracking: Are you improving week over week?",
+      "Board-ready PDF exports with one click",
     ],
     keyStats: [
       { value: "Weekly", label: "Updates" },
       { value: "Peer", label: "Comparison" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: healthScore,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 50%, #2dd4bf 100%)",
     presenterNotes: [
@@ -776,25 +817,25 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
   },
 
-  // SECTION 8a: FocusOS Connect (3 min) - Slides 31a-31b
+  // SECTION 8a: FocusOS Connect Professional Networking (3 min) - Slides 31a-31b
   {
     id: "focusos-connect-intro",
     section: "Professional Networking",
     sectionTime: "3 min",
-    title: "FocusOS Connect",
-    subtitle: "Conference Networking Made Instant",
+    title: "FocusOS Connect: Conference Networking",
+    subtitle: "Exchange Business Cards Instantly",
     bulletPoints: [
       "Digital business card with QR code sharing",
       "Scan contacts in 2 seconds at conferences",
-      "Reciprocal exchange — they share back",
-      "Build your Ohio provider network",
+      "Reciprocal exchange — they get prompted to share back",
+      "Build your professional network of Ohio providers",
     ],
     keyStats: [
       { value: "2 sec", label: "Per Contact" },
       { value: "10x", label: "More Connections" },
     ],
     demoRoute: "/card-swap",
-    imageUrl: slidePlaceholder,
+    imageUrl: teamCollab,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #db2777 0%, #ec4899 50%, #f472b6 100%)",
     presenterNotes: [
@@ -812,12 +853,12 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     subtitle: "Connect With Fellow Providers",
     bulletPoints: [
       "Find other Compass users in your region",
-      "Send connection requests in the app",
-      "Build a peer support network",
-      "Share best practices with Ohio DD providers",
+      "Send connection requests directly in the app",
+      "Build a support network of peers facing similar challenges",
+      "Share best practices with fellow Ohio DD providers",
     ],
     ctaText: "Stop running your agency alone",
-    imageUrl: slidePlaceholder,
+    imageUrl: teamSuccess,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%)",
     presenterNotes: [
@@ -836,12 +877,12 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Starting Your Agency?",
     subtitle: "We've Got You Covered From Day One",
     bulletPoints: [
-      "6-step roadmap: idea to certification",
+      "6-step roadmap from idea to certification",
       "Cost calculator with realistic projections",
       "Financial stewardship tools",
-      "Funding navigator: SBA, CDFI, grants",
+      "Funding navigator for SBA, CDFI, grants",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: startupIntro,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
     presenterNotes: [
@@ -857,8 +898,8 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "6-Step Startup Roadmap",
     subtitle: "From Idea to Certification",
     bulletPoints: [
-      "Step 1: Provider Quiz — Qualify in 5 minutes",
-      "Step 2: Cost Calculator — Know your investment",
+      "Step 1: Provider Quiz — Qualify your idea in 5 minutes",
+      "Step 2: Cost Calculator — Know your investment upfront",
       "Steps 3-4: Foundation → Staffing",
       "Steps 5-6: Compliance → Launch",
     ],
@@ -867,7 +908,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "90+", label: "Checklist Items" },
     ],
     demoRoute: "/start-agency",
-    imageUrl: slidePlaceholder,
+    imageUrl: startupRoadmap,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)",
     presenterNotes: [
@@ -884,11 +925,11 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     subtitle: "Avoid the Pitfalls That Sink Agencies",
     bulletPoints: [
       "6-12 month savings calculator with scenarios",
-      "Margin Calculator: true profit per billable hour",
-      "Funding Navigator: SBA, CDFI, County Board",
-      "Pre-Launch Checklist with progress tracking",
+      "Margin Calculator: True profit per billable hour",
+      "Funding Navigator: SBA, CDFI, County Board grants",
+      "Pre-Launch Checklist with progress persistence",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: startupFinancial,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
@@ -905,16 +946,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "The Paperwork Playbook",
     subtitle: "Know What To Do First",
     bulletPoints: [
-      "New owners' #1 question: 'What do I do first?'",
-      "HCBS has hidden dependencies generic tools miss",
-      "Background checks must precede client contact",
-      "Documentation must connect to ISP goals",
+      "New agency owners' #1 question: 'What paperwork do I need to do first?'",
+      "HCBS compliance has hidden dependencies generic tools miss",
+      "Background checks must complete before client contact begins",
+      "Documentation must connect to ISP goals — or it's a citation waiting to happen",
     ],
     keyStats: [
       { value: "4", label: "Phases" },
       { value: "10", label: "Provider Types" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: paperworkMountain,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%)",
     presenterNotes: [
@@ -931,17 +972,17 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "4-Phase Documentation Roadmap",
     subtitle: "From Pre-Launch to Audit-Ready",
     bulletPoints: [
-      "Phase 1: Pre-Launch — Licenses, insurance, BCI/FBI",
-      "Phase 2: Day 1-30 — Onboarding, training, policies",
-      "Phase 3: Ongoing — Renewals, supervision, reviews",
-      "Phase 4: Audit-Ready — Mock audits, evidence, prep",
+      "Phase 1: Pre-Launch — Licenses, insurance, background checks",
+      "Phase 2: Day 1-30 — Onboarding, initial training, policies",
+      "Phase 3: Ongoing — Renewals, supervision, quarterly reviews",
+      "Phase 4: Audit-Ready — Mock audits, evidence packets, survey prep",
     ],
     keyStats: [
       { value: "Pre-Launch", label: "→ Audit-Ready" },
       { value: "Visual", label: "Workflows" },
     ],
     demoRoute: "/paperwork-playbook",
-    imageUrl: slidePlaceholder,
+    imageUrl: startupRoadmap,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%)",
     presenterNotes: [
@@ -960,11 +1001,11 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     bulletPoints: [
       "Visual workflow showing critical paths",
       "Background check → Client contact (can't skip!)",
-      "Training → Unsupervised service delivery",
+      "Training completion → Unsupervised service delivery",
       "Provider-specific requirements highlighted",
     ],
     ctaText: "Built from 30+ years of knowing where agencies get stuck",
-    imageUrl: slidePlaceholder,
+    imageUrl: complianceDashboard,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
     presenterNotes: [
@@ -981,16 +1022,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Your Vertical ERP",
     subtitle: "HR, Operations, Finance, Compliance — One System",
     bulletPoints: [
-      "Generic ERPs don't understand HCBS rules",
-      "FocusOS integrates: HR → Ops → Finance → Compliance",
-      "Documentation flows between modules automatically",
-      "Built for Ohio HCBS by a former provider",
+      "Generic ERPs don't understand HCBS compliance rules",
+      "FocusOS integrates all 4 pillars: HR → Ops → Finance → Compliance",
+      "Documentation flows from one module to the next automatically",
+      "Built specifically for Ohio HCBS providers by a former provider",
     ],
     keyStats: [
       { value: "4", label: "Integrated Pillars" },
       { value: "Ohio", label: "HCBS Specific" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: qualityCare,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
@@ -1014,7 +1055,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "Board reporting templates",
       "Succession planning guidance",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: leadershipHub,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
     presenterNotes: [
@@ -1031,7 +1072,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     subtitle: "Focused Leadership Outcomes",
     bulletPoints: [
       "Ask any compliance question, anytime",
-      "Trained on Ohio DODD regulations & OAC codes",
+      "Trained on Ohio DODD regulations and OAC codes",
       "Instant answers to common scenarios",
       "Text-to-speech for hands-free guidance",
     ],
@@ -1039,7 +1080,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "24/7", label: "Available" },
       { value: "Ohio", label: "Specific" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: aiAssistant,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
     presenterNotes: [
@@ -1063,7 +1104,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     ctaText: "→ LIVE DEMO: Toggle Demo Mode and explore",
     demoRoute: "/command-center",
-    imageUrl: slidePlaceholder,
+    imageUrl: demoMode,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
     presenterNotes: [
@@ -1083,11 +1124,11 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     subtitle: "— Franklin County Provider, 3 Years in Business",
     bulletPoints: [
       "\"Before Compass, I dreaded every survey notification\"",
-      "\"Now I look forward to proving our compliance\"",
-      "\"Recovered $12,000 in denied claims first quarter\"",
+      "\"Now I actually look forward to proving our compliance\"",
+      "\"Recovered $12,000 in denied claims the first quarter\"",
       "\"My staff loves the simple MUI workflow\"",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: testimonial1,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
@@ -1107,13 +1148,13 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "\"The startup roadmap saved me from costly mistakes\"",
       "\"I knew exactly what to budget before I started\"",
       "\"Coach Lyman's team guided me through certification\"",
-      "\"Idea to serving clients in 6 months\"",
+      "\"Went from idea to serving clients in 6 months\"",
     ],
     keyStats: [
       { value: "6", label: "Months to Launch" },
       { value: "$12K", label: "Saved in Mistakes" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: testimonial2,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%)",
     presenterNotes: [
@@ -1137,7 +1178,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "❌ Citation anxiety → ✓ Audit Confidence",
       "❌ Going it alone → ✓ Expert Support",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: closeComparison,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #374151 0%, #4b5563 50%, #6b7280 100%)",
     presenterNotes: [
@@ -1158,7 +1199,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       "15-day free trial — no credit card required",
       "Cancel anytime — no long-term contracts",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: closePricing,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
@@ -1174,16 +1215,16 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     title: "Choose Your Plan",
     subtitle: "Something for Every Agency Size",
     bulletPoints: [
-      "Starter: $237/quarter — Solo, core compliance",
+      "Starter: $237/quarter — Solo providers, core compliance",
       "Growth: $447/quarter — Billing + EVV included",
-      "Professional: $747/quarter — Multi-site ops",
+      "Professional: $747/quarter — Multi-site operations",
       "Agency: $1,047/quarter — Full enterprise suite",
     ],
     keyStats: [
       { value: "15-Day", label: "Free Trial" },
       { value: "15%", label: "Annual Discount" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: closePricing,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #818cf8 100%)",
     presenterNotes: [
@@ -1201,7 +1242,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     subtitle: "The Fastest Path to Success",
     bulletPoints: [
       "60% faster certification with guided support",
-      "Free Enterprise access for 6-month clients",
+      "Free Enterprise access for 6-month consulting clients",
       "Personalized roadmap with Coach Lyman team",
       "Mock audit prep and survey readiness included",
     ],
@@ -1209,7 +1250,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
       { value: "60%", label: "Faster Cert" },
       { value: "Free", label: "Enterprise Tier" },
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: closeConsultation,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
     presenterNotes: [
@@ -1227,11 +1268,11 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     subtitle: "Getting Started is Easy",
     bulletPoints: [
       "1️⃣ Scan the QR code or visit our website",
-      "2️⃣ Start your 15-day free trial (no card)",
+      "2️⃣ Start your 15-day free trial (no credit card)",
       "3️⃣ Take the Compliance Snapshot",
       "4️⃣ Schedule your onboarding call",
     ],
-    imageUrl: slidePlaceholder,
+    imageUrl: closeNextSteps,
     imagePosition: "right",
     bgGradient: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
     presenterNotes: [
@@ -1254,7 +1295,7 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     ],
     ctaText: "Scan to Get Started",
     showQRCode: true,
-    imageUrl: slidePlaceholder,
+    imageUrl: teamSuccess,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%)",
     presenterNotes: [
@@ -1272,11 +1313,11 @@ export const SALES_DECK_SLIDES: SalesDeckSlide[] = [
     subtitle: "I'm Here to Help",
     bulletPoints: [
       "What questions do you have about Compass?",
-      "What's your biggest compliance challenge?",
+      "What's your biggest compliance challenge right now?",
       "How can I help you get started today?",
     ],
     ctaText: "dodd-compliance-compass.lovable.app",
-    imageUrl: slidePlaceholder,
+    imageUrl: closeQa,
     imagePosition: "left",
     bgGradient: "linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)",
     presenterNotes: [
