@@ -139,6 +139,7 @@ import CommunityForumPage from "./pages/CommunityForumPage";
 import CompliancePDFReportPage from "./pages/CompliancePDFReportPage";
 import ReferralProgramPage from "./pages/ReferralProgramPage";
 import WhiteLabelPage from "./pages/WhiteLabelPage";
+import EmailMarketingPage from "./pages/EmailMarketingPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -288,6 +289,7 @@ function AnimatedRoutes() {
             <Route path="/lifecourse" element={<LifeCoursePage />} />
             <Route path="/indiana" element={<IndianaRegulatoryPage />} />
             <Route path="/bulk-import" element={<BulkImportPage />} />
+            <Route path="/email-marketing" element={<EmailMarketingPage />} />
             <Route path="/community" element={<CommunityForumPage />} />
             <Route path="/compliance-pdf-report" element={<CompliancePDFReportPage />} />
             <Route path="/referral-program" element={<ReferralProgramPage />} />
