@@ -242,34 +242,34 @@ export default function ConsultantDashboardPage() {
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-            <TabsList className="h-auto flex flex-wrap sm:inline-flex sm:flex-nowrap w-full sm:w-auto gap-1 p-1">
-              <TabsTrigger value="overview" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Overview">
+            <TabsList className="h-auto flex flex-wrap lg:inline-flex lg:flex-nowrap w-full lg:w-auto gap-1 p-1">
+              <TabsTrigger value="overview" className="flex-1 lg:flex-none text-xs lg:text-sm gap-1.5 px-2 lg:px-3" title="Overview">
                 <BarChart3 className="h-3.5 w-3.5 text-purple-400" />
-                <span className="hidden sm:inline">Overview</span>
+                <span className="hidden lg:inline">Overview</span>
               </TabsTrigger>
-              <TabsTrigger value="clients" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="CRM">
+              <TabsTrigger value="clients" className="flex-1 lg:flex-none text-xs lg:text-sm gap-1.5 px-2 lg:px-3" title="CRM">
                 <Users className="h-3.5 w-3.5 text-cyan-400" />
-                <span className="hidden sm:inline">CRM</span>
+                <span className="hidden lg:inline">CRM</span>
               </TabsTrigger>
-              <TabsTrigger value="scenarios" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Scenarios">
+              <TabsTrigger value="scenarios" className="flex-1 lg:flex-none text-xs lg:text-sm gap-1.5 px-2 lg:px-3" title="Scenarios">
                 <Lightbulb className="h-3.5 w-3.5 text-amber-400" />
-                <span className="hidden sm:inline">Scenarios</span>
+                <span className="hidden lg:inline">Scenarios</span>
               </TabsTrigger>
-              <TabsTrigger value="pitfalls" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Pitfalls">
+              <TabsTrigger value="pitfalls" className="flex-1 lg:flex-none text-xs lg:text-sm gap-1.5 px-2 lg:px-3" title="Pitfalls">
                 <AlertOctagon className="h-3.5 w-3.5 text-red-400" />
-                <span className="hidden sm:inline">Pitfalls</span>
+                <span className="hidden lg:inline">Pitfalls</span>
               </TabsTrigger>
-              <TabsTrigger value="tools" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Tools">
+              <TabsTrigger value="tools" className="flex-1 lg:flex-none text-xs lg:text-sm gap-1.5 px-2 lg:px-3" title="Tools">
                 <Wrench className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="hidden sm:inline">Tools</span>
+                <span className="hidden lg:inline">Tools</span>
               </TabsTrigger>
-              <TabsTrigger value="calculator" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Calculator">
+              <TabsTrigger value="calculator" className="flex-1 lg:flex-none text-xs lg:text-sm gap-1.5 px-2 lg:px-3" title="Calculator">
                 <Calculator className="h-3.5 w-3.5 text-cyan-400" />
-                <span className="hidden sm:inline">Calc</span>
+                <span className="hidden lg:inline">Calc</span>
               </TabsTrigger>
-              <TabsTrigger value="proposals" className="flex-1 sm:flex-none text-xs sm:text-sm gap-1.5 px-2 sm:px-3" title="Proposals">
+              <TabsTrigger value="proposals" className="flex-1 lg:flex-none text-xs lg:text-sm gap-1.5 px-2 lg:px-3" title="Proposals">
                 <FileText className="h-3.5 w-3.5 text-purple-400" />
-                <span className="hidden sm:inline">Proposals</span>
+                <span className="hidden lg:inline">Proposals</span>
               </TabsTrigger>
             </TabsList>
 
@@ -352,11 +352,11 @@ export default function ConsultantDashboardPage() {
                         <Button
                           size="sm"
                           variant={showPipeline ? "default" : "outline"}
-                          className="h-8 gap-1.5 text-xs px-2 md:px-3"
+                          className="h-8 gap-1.5 text-xs px-2 lg:px-3"
                           onClick={() => setShowPipeline(!showPipeline)}
                         >
                           <Kanban className="h-3.5 w-3.5" />
-                          <span className="hidden md:inline">Pipeline</span>
+                          <span className="hidden lg:inline">Pipeline</span>
                         </Button>
                       </TooltipTrigger>
                       <TooltipContent className="md:hidden">Pipeline</TooltipContent>
@@ -379,26 +379,26 @@ export default function ConsultantDashboardPage() {
                         <TableHeader>
                           <TableRow>
                             <TableHead>Agency</TableHead>
-                            <TableHead className="hidden md:table-cell">Type</TableHead>
+                            <TableHead className="hidden lg:table-cell">Type</TableHead>
                             <TableHead>
-                              <span className="hidden md:inline">Stage</span>
-                              <Tooltip><TooltipTrigger asChild className="inline md:hidden"><span><GitBranch className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
+                              <span className="hidden lg:inline">Stage</span>
+                              <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><GitBranch className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Stage</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead>
-                              <span className="hidden md:inline">Status</span>
-                              <Tooltip><TooltipTrigger asChild className="inline md:hidden"><span><Activity className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Status</TooltipContent></Tooltip>
+                              <span className="hidden lg:inline">Status</span>
+                              <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><Activity className="h-3.5 w-3.5" /></span></TooltipTrigger><TooltipContent>Status</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead className="text-center">
-                              <span className="hidden md:inline">Score</span>
-                              <Tooltip><TooltipTrigger asChild className="inline md:hidden"><span><Target className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Score</TooltipContent></Tooltip>
+                              <span className="hidden lg:inline">Score</span>
+                              <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><Target className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Score</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead className="text-center">
-                              <span className="hidden md:inline">Issues</span>
-                              <Tooltip><TooltipTrigger asChild className="inline md:hidden"><span><AlertTriangle className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Issues</TooltipContent></Tooltip>
+                              <span className="hidden lg:inline">Issues</span>
+                              <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><AlertTriangle className="h-3.5 w-3.5 mx-auto" /></span></TooltipTrigger><TooltipContent>Issues</TooltipContent></Tooltip>
                             </TableHead>
                             <TableHead className="text-right">
-                              <span className="hidden md:inline">Revenue</span>
-                              <Tooltip><TooltipTrigger asChild className="inline md:hidden"><span><DollarSign className="h-3.5 w-3.5 ml-auto" /></span></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
+                              <span className="hidden lg:inline">Revenue</span>
+                              <Tooltip><TooltipTrigger asChild className="inline lg:hidden"><span><DollarSign className="h-3.5 w-3.5 ml-auto" /></span></TooltipTrigger><TooltipContent>Revenue</TooltipContent></Tooltip>
                             </TableHead>
                           </TableRow>
                         </TableHeader>
@@ -417,7 +417,7 @@ export default function ConsultantDashboardPage() {
                                     <p className="text-xs text-muted-foreground">{client.contact_name}</p>
                                   </div>
                                 </TableCell>
-                                <TableCell className="hidden md:table-cell">
+                                <TableCell className="hidden lg:table-cell">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
                                     {config.shortLabel}
                                   </Badge>
@@ -456,7 +456,7 @@ export default function ConsultantDashboardPage() {
                                     <p className="text-xs text-muted-foreground">{client.contactName}</p>
                                   </div>
                                 </TableCell>
-                                <TableCell className="hidden md:table-cell">
+                                <TableCell className="hidden lg:table-cell">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
                                     {config.shortLabel}
                                   </Badge>
