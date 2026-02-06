@@ -464,7 +464,7 @@ export function SalesDeckExportMenu({ className }: SalesDeckExportMenuProps) {
               Upload Custom Slides
             </DialogTitle>
             <DialogDescription>
-              Upload slide images (PNG, JPG, WebP) to add custom slides to your deck. Max 5MB per file.
+              Upload slide images (PNG, JPG, WebP) or a PowerPoint file (.pptx) to add to your deck. Max 10MB per file.
             </DialogDescription>
           </DialogHeader>
 
@@ -476,7 +476,7 @@ export function SalesDeckExportMenu({ className }: SalesDeckExportMenuProps) {
             <input
               ref={fileInputRef}
               type="file"
-              accept="image/png,image/jpeg,image/webp"
+              accept="image/png,image/jpeg,image/webp,.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
               multiple
               className="hidden"
               onChange={(e) => {
@@ -494,8 +494,8 @@ export function SalesDeckExportMenu({ className }: SalesDeckExportMenuProps) {
             ) : (
               <div className="flex flex-col items-center gap-2">
                 <ImagePlus className="h-8 w-8 text-muted-foreground" />
-                <p className="text-sm font-medium">Click to select slide images</p>
-                <p className="text-xs text-muted-foreground">PNG, JPG, or WebP • Multiple files supported</p>
+                <p className="text-sm font-medium">Click to select slides or PowerPoint file</p>
+                <p className="text-xs text-muted-foreground">PNG, JPG, WebP, or PPTX • Multiple files supported</p>
               </div>
             )}
           </div>

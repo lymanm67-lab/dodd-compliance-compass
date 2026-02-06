@@ -58,12 +58,16 @@ export function useCustomSlides() {
       try {
         for (let i = 0; i < files.length; i++) {
           const file = files[i];
-          if (!file.type.startsWith("image/")) {
-            toast.error(`"${file.name}" is not an image. Only image files are supported.`);
+          const isPptx = file.name.toLowerCase().endsWith(".pptx") || 
+            file.type === "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+          const isImage = file.type.startsWith("image/");
+
+          if (!isImage && !isPptx) {
+            toast.error(`"${file.name}" is not supported. Use images or PPTX files.`);
             continue;
           }
-          if (file.size > 5 * 1024 * 1024) {
-            toast.error(`"${file.name}" exceeds the 5MB limit.`);
+          if (file.size > 10 * 1024 * 1024) {
+            toast.error(`"${file.name}" exceeds the 10MB limit.`);
             continue;
           }
 
