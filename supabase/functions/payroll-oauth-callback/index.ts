@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { encryptToken } from "../_shared/crypto.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -77,14 +78,25 @@ serve(async (req) => {
     // Calculate token expiry
     const expiresAt = new Date(Date.now() + (tokens.expires_in || 3600) * 1000);
 
-    // Store connection in database
+    // Encrypt tokens before storage
+    const encryptionKey = Deno.env.get("PAYROLL_ENCRYPTION_KEY");
+    if (!encryptionKey) {
+      throw new Error("Encryption key not configured");
+    }
+
+    const encryptedAccessToken = await encryptToken(tokens.access_token, encryptionKey);
+    const encryptedRefreshToken = tokens.refresh_token
+      ? await encryptToken(tokens.refresh_token, encryptionKey)
+      : null;
+
+    // Store connection in database with encrypted tokens
     const { error: upsertError } = await supabaseAdmin
       .from("payroll_connections")
       .upsert({
         user_id,
         provider,
-        access_token: tokens.access_token,
-        refresh_token: tokens.refresh_token,
+        access_token: encryptedAccessToken,
+        refresh_token: encryptedRefreshToken,
         token_expires_at: expiresAt.toISOString(),
         company_id: realmId || tokens.company_id || null,
         connected_at: new Date().toISOString(),
