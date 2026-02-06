@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -104,7 +104,26 @@ export default function ConsultantDashboardPage() {
   const { clients: dbClients, isLoading: clientsLoading, addClient, deleteClient } = useConsultantClients();
 
   const clients = isDemoMode ? demoClientPortfolio : [];
-  const compliance = isDemoMode ? crossProviderCompliance : [];
+
+  // Derive compliance heatmap from real DB clients when not in demo mode
+  const realCompliance = useMemo(() => {
+    if (dbClients.length === 0) return [];
+    const grouped = dbClients.reduce<Record<string, { scores: number[]; issues: number }>>((acc, c) => {
+      if (!acc[c.provider_type]) acc[c.provider_type] = { scores: [], issues: 0 };
+      acc[c.provider_type].scores.push(c.compliance_score);
+      acc[c.provider_type].issues += c.open_issues;
+      return acc;
+    }, {});
+    return Object.entries(grouped).map(([providerType, { scores, issues }]) => ({
+      providerType: providerType as ServiceProviderTypeId,
+      totalAgencies: scores.length,
+      avgComplianceScore: Math.round(scores.reduce((a, b) => a + b, 0) / scores.length),
+      commonIssues: issues > 0 ? [`${issues} open issue${issues > 1 ? "s" : ""}`] : [],
+      upcomingDeadlines: 0,
+    }));
+  }, [dbClients]);
+
+  const compliance = isDemoMode ? crossProviderCompliance : realCompliance;
 
   const activeClients = clients.filter(c => c.status === "active" || c.status === "onboarding").length;
   const totalRevenue = clients.filter(c => c.status === "active").reduce((sum, c) => sum + c.revenue, 0);
@@ -243,49 +262,48 @@ export default function ConsultantDashboardPage() {
               </TabsTrigger>
             </TabsList>
 
-          {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
+            {compliance.length > 0 && (
+              <ConsultantComplianceHeatmap data={compliance} />
+            )}
             {isDemoMode ? (
-              <>
-                <ConsultantComplianceHeatmap data={compliance} />
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <Users className="h-5 w-5 text-cyan-400" />
-                      Client Portfolio at a Glance
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-2">
-                      {clients.slice(0, 5).map(client => {
-                        const config = PROVIDER_TYPE_CONFIG[client.providerType];
-                        const Icon = config.icon;
-                        return (
-                          <div key={client.id} className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-muted/50 transition-colors border border-transparent hover:border-border">
-                            <div className={cn("p-1.5 rounded-md", config.bgColor)}>
-                              <Icon className={cn("h-4 w-4", config.color)} />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="font-medium text-sm truncate">{client.agencyName}</p>
-                              <p className="text-xs text-muted-foreground">{config.shortLabel} • {client.contactName}</p>
-                            </div>
-                            <div className="text-right">
-                              <p className={cn("text-sm font-semibold", getScoreColor(client.complianceScore))}>
-                                {client.complianceScore}%
-                              </p>
-                              {client.openIssues > 0 && (
-                                <p className="text-xs text-red-500">{client.openIssues} issues</p>
-                              )}
-                            </div>
-                            {getStatusBadge(client.status)}
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Users className="h-5 w-5 text-cyan-400" />
+                    Client Portfolio at a Glance
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2">
+                    {clients.slice(0, 5).map(client => {
+                      const config = PROVIDER_TYPE_CONFIG[client.providerType];
+                      const Icon = config.icon;
+                      return (
+                        <div key={client.id} className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-muted/50 transition-colors border border-transparent hover:border-border">
+                          <div className={cn("p-1.5 rounded-md", config.bgColor)}>
+                            <Icon className={cn("h-4 w-4", config.color)} />
                           </div>
-                        );
-                      })}
-                    </div>
-                  </CardContent>
-                </Card>
-              </>
-            ) : (
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium text-sm truncate">{client.agencyName}</p>
+                            <p className="text-xs text-muted-foreground">{config.shortLabel} • {client.contactName}</p>
+                          </div>
+                          <div className="text-right">
+                            <p className={cn("text-sm font-semibold", getScoreColor(client.complianceScore))}>
+                              {client.complianceScore}%
+                            </p>
+                            {client.openIssues > 0 && (
+                              <p className="text-xs text-red-500">{client.openIssues} issues</p>
+                            )}
+                          </div>
+                          {getStatusBadge(client.status)}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </Card>
+            ) : compliance.length === 0 ? (
               <div className="grid sm:grid-cols-2 gap-4">
                 {quickActions.map((action, i) => {
                   const Icon = action.icon;
@@ -302,7 +320,7 @@ export default function ConsultantDashboardPage() {
                   );
                 })}
               </div>
-            )}
+            ) : null}
           </TabsContent>
 
           {/* Clients Tab */}
