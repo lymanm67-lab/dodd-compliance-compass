@@ -8,6 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { EmailAutomation, AutomationStep, useEmailAutomations } from "@/hooks/useEmailAutomations";
+import { getTriggersForProvider } from "@/lib/providerAutomationTriggers";
+import { ProviderTypeId } from "@/constants/providerTypes";
 import {
   Plus, Workflow, Play, Pause, Trash2, ArrowDown,
   Mail, Clock, GitBranch, Tag, Star, Zap,
@@ -15,19 +17,13 @@ import {
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface AutomationBuilderProps {
   automations: EmailAutomation[];
   onRefresh: () => void;
+  providerType?: ProviderTypeId;
 }
-
-const TRIGGER_TYPES = [
-  { id: "tag_added", label: "Tag is Added", icon: Tag },
-  { id: "contact_created", label: "Contact Created", icon: Plus },
-  { id: "campaign_opened", label: "Campaign Opened", icon: Mail },
-  { id: "campaign_clicked", label: "Link Clicked", icon: Zap },
-  { id: "manual", label: "Manual Trigger", icon: Play },
-];
 
 const STEP_TYPES = [
   { id: "email", label: "Send Email", icon: Mail },
@@ -37,12 +33,22 @@ const STEP_TYPES = [
   { id: "score", label: "Adjust Score", icon: Star },
 ];
 
-export function AutomationBuilder({ automations, onRefresh }: AutomationBuilderProps) {
+const stepColorMap: Record<string, string> = {
+  email: "bg-blue-500/10 text-blue-500",
+  wait: "bg-yellow-500/10 text-yellow-500",
+  condition: "bg-purple-500/10 text-purple-500",
+  tag: "bg-green-500/10 text-green-500",
+  score: "bg-primary/10 text-primary",
+};
+
+export function AutomationBuilder({ automations, onRefresh, providerType }: AutomationBuilderProps) {
   const [editing, setEditing] = useState<EmailAutomation | null>(null);
   const [showCreate, setShowCreate] = useState(false);
   const [newName, setNewName] = useState("");
   const [newTrigger, setNewTrigger] = useState("manual");
   const { createAutomation, updateAutomation, deleteAutomation, toggleStatus } = useEmailAutomations();
+
+  const triggers = getTriggersForProvider(providerType || "consultant");
 
   const handleCreate = async () => {
     if (!newName) return;
@@ -90,7 +96,7 @@ export function AutomationBuilder({ automations, onRefresh }: AutomationBuilderP
   };
 
   if (editing) {
-    const trigger = TRIGGER_TYPES.find(t => t.id === editing.trigger_type);
+    const trigger = triggers.find(t => t.id === editing.trigger_type);
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
@@ -121,76 +127,120 @@ export function AutomationBuilder({ automations, onRefresh }: AutomationBuilderP
           </div>
         </div>
 
-        {/* Visual Workflow */}
+        {/* Visual Workflow with Animations */}
         <div className="flex flex-col items-center gap-0 py-6">
-          {/* Trigger */}
-          <div className="w-72 rounded-lg border-2 border-primary bg-primary/5 p-4 text-center">
-            <div className="flex items-center justify-center gap-2 text-primary font-medium text-sm">
+          {/* Trigger Node - Pulsing */}
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="w-72 rounded-lg border-2 border-primary bg-primary/5 p-4 text-center relative"
+          >
+            <motion.div
+              className="absolute inset-0 rounded-lg border-2 border-primary"
+              animate={{ scale: [1, 1.05, 1], opacity: [0.5, 0, 0.5] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <div className="flex items-center justify-center gap-2 text-primary font-medium text-sm relative z-10">
               <Zap className="h-4 w-4" />
               Trigger: {trigger?.label || editing.trigger_type}
             </div>
-          </div>
+            {trigger?.description && (
+              <p className="text-[10px] text-muted-foreground mt-1 relative z-10">{trigger.description}</p>
+            )}
+          </motion.div>
 
-          {editing.steps.map((step, i) => {
-            const stepType = STEP_TYPES.find(s => s.id === step.type);
-            const Icon = stepType?.icon || Mail;
-            return (
-              <div key={step.id} className="flex flex-col items-center">
-                <ArrowDown className="h-6 w-6 text-muted-foreground my-1" />
-                <div className="w-72 rounded-lg border p-3 bg-card hover:border-primary/30 transition-colors group relative">
-                  <div className="flex items-center gap-2">
-                    <div className={cn(
-                      "p-1.5 rounded",
-                      step.type === "email" ? "bg-blue-500/10 text-blue-500" :
-                      step.type === "wait" ? "bg-yellow-500/10 text-yellow-500" :
-                      step.type === "condition" ? "bg-purple-500/10 text-purple-500" :
-                      step.type === "tag" ? "bg-green-500/10 text-green-500" :
-                      "bg-primary/10 text-primary"
-                    )}>
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="text-sm font-medium">{step.label}</div>
-                      {step.type === "wait" && (
-                        <div className="text-[10px] text-muted-foreground">
-                          Wait {(step.config as Record<string, number>).days || 1} day(s)
-                        </div>
-                      )}
-                      {step.type === "email" && (
-                        <div className="text-[10px] text-muted-foreground">
-                          {(step.config as Record<string, string>).subject || "No subject set"}
-                        </div>
-                      )}
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-6 w-6 opacity-0 group-hover:opacity-100"
-                      onClick={() => removeStep(step.id)}
-                    >
-                      <Trash2 className="h-3 w-3 text-destructive" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          <AnimatePresence mode="popLayout">
+            {editing.steps.map((step, i) => {
+              const stepType = STEP_TYPES.find(s => s.id === step.type);
+              const Icon = stepType?.icon || Mail;
+              return (
+                <motion.div
+                  key={step.id}
+                  layout
+                  initial={{ opacity: 0, y: -20, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8, y: -10 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                  className="flex flex-col items-center"
+                >
+                  {/* Animated connector */}
+                  <motion.div
+                    initial={{ scaleY: 0 }}
+                    animate={{ scaleY: 1 }}
+                    transition={{ delay: 0.1 }}
+                    className="origin-top"
+                  >
+                    <ArrowDown className="h-6 w-6 text-muted-foreground my-1" />
+                  </motion.div>
 
-          {/* Add Step */}
-          <ArrowDown className="h-6 w-6 text-muted-foreground my-1" />
-          <div className="flex gap-2">
-            {STEP_TYPES.map(st => (
-              <Button
-                key={st.id}
-                variant="outline"
-                size="sm"
-                className="text-xs"
-                onClick={() => addStep(st.id)}
-              >
-                <st.icon className="h-3 w-3 mr-1" /> {st.label}
-              </Button>
-            ))}
-          </div>
+                  <motion.div
+                    whileHover={{ scale: 1.02, boxShadow: "0 4px 12px rgba(0,0,0,0.1)" }}
+                    className="w-72 rounded-lg border p-3 bg-card transition-colors group relative"
+                  >
+                    <div className="flex items-center gap-2">
+                      <motion.div
+                        initial={{ rotate: -180, opacity: 0 }}
+                        animate={{ rotate: 0, opacity: 1 }}
+                        transition={{ delay: 0.2 }}
+                        className={cn("p-1.5 rounded", stepColorMap[step.type] || "bg-primary/10 text-primary")}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </motion.div>
+                      <div className="flex-1">
+                        <div className="text-sm font-medium">{step.label}</div>
+                        {step.type === "wait" && (
+                          <div className="text-[10px] text-muted-foreground">
+                            Wait {(step.config as Record<string, number>).days || 1} day(s)
+                          </div>
+                        )}
+                        {step.type === "email" && (
+                          <div className="text-[10px] text-muted-foreground">
+                            {(step.config as Record<string, string>).subject || "No subject set"}
+                          </div>
+                        )}
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
+                        onClick={() => removeStep(step.id)}
+                      >
+                        <Trash2 className="h-3 w-3 text-destructive" />
+                      </Button>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+
+          {/* Add Step - Animated */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+          >
+            <ArrowDown className="h-6 w-6 text-muted-foreground my-1 mx-auto" />
+            <div className="flex gap-2 flex-wrap justify-center">
+              {STEP_TYPES.map((st, i) => (
+                <motion.div
+                  key={st.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 * i }}
+                >
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="text-xs hover:scale-105 transition-transform"
+                    onClick={() => addStep(st.id)}
+                  >
+                    <st.icon className="h-3 w-3 mr-1" /> {st.label}
+                  </Button>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     );
@@ -225,8 +275,13 @@ export function AutomationBuilder({ automations, onRefresh }: AutomationBuilderP
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {TRIGGER_TYPES.map(t => (
-                      <SelectItem key={t.id} value={t.id}>{t.label}</SelectItem>
+                    {triggers.map(t => (
+                      <SelectItem key={t.id} value={t.id}>
+                        <div className="flex flex-col">
+                          <span>{t.label}</span>
+                          <span className="text-[10px] text-muted-foreground">{t.description}</span>
+                        </div>
+                      </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -238,50 +293,64 @@ export function AutomationBuilder({ automations, onRefresh }: AutomationBuilderP
       </div>
 
       {automations.length === 0 ? (
-        <div className="text-center py-16 text-muted-foreground">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center py-16 text-muted-foreground"
+        >
           <Workflow className="h-12 w-12 mx-auto mb-4 opacity-30" />
           <p className="text-lg font-medium">No automations yet</p>
           <p className="text-sm">Create your first automated email workflow</p>
-        </div>
+        </motion.div>
       ) : (
         <ScrollArea className="h-[500px]">
           <div className="space-y-3">
-            {automations.map(a => (
-              <Card key={a.id} className="hover:border-primary/30 transition-colors cursor-pointer" onClick={() => setEditing(a)}>
-                <CardContent className="p-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className={cn(
-                        "p-2 rounded-lg",
-                        a.status === "active" ? "bg-green-500/10" : "bg-muted"
-                      )}>
-                        <Workflow className={cn("h-5 w-5", a.status === "active" ? "text-green-500" : "text-muted-foreground")} />
-                      </div>
-                      <div>
-                        <div className="font-semibold text-sm">{a.name}</div>
-                        <div className="text-xs text-muted-foreground flex items-center gap-2">
-                          <span>{a.steps.length} steps</span>
-                          <span>•</span>
-                          <span>{a.total_entered} entered</span>
-                          <span>•</span>
-                          <span>{formatDistanceToNow(new Date(a.created_at), { addSuffix: true })}</span>
+            {automations.map((a, i) => (
+              <motion.div
+                key={a.id}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.05 }}
+              >
+                <Card className="hover:border-primary/30 transition-all cursor-pointer hover:shadow-sm" onClick={() => setEditing(a)}>
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <motion.div
+                          whileHover={{ rotate: 15 }}
+                          className={cn(
+                            "p-2 rounded-lg",
+                            a.status === "active" ? "bg-green-500/10" : "bg-muted"
+                          )}
+                        >
+                          <Workflow className={cn("h-5 w-5", a.status === "active" ? "text-green-500" : "text-muted-foreground")} />
+                        </motion.div>
+                        <div>
+                          <div className="font-semibold text-sm">{a.name}</div>
+                          <div className="text-xs text-muted-foreground flex items-center gap-2">
+                            <span>{a.steps.length} steps</span>
+                            <span>•</span>
+                            <span>{a.total_entered} entered</span>
+                            <span>•</span>
+                            <span>{formatDistanceToNow(new Date(a.created_at), { addSuffix: true })}</span>
+                          </div>
                         </div>
                       </div>
+                      <div className="flex items-center gap-2">
+                        <Badge className={`text-[10px] ${
+                          a.status === "active" ? "bg-green-500/10 text-green-500" :
+                          a.status === "paused" ? "bg-yellow-500/10 text-yellow-500" :
+                          "bg-muted text-muted-foreground"
+                        }`}>{a.status}</Badge>
+                        <Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); handleDelete(a.id); }}>
+                          <Trash2 className="h-3 w-3 text-destructive" />
+                        </Button>
+                        <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Badge className={`text-[10px] ${
-                        a.status === "active" ? "bg-green-500/10 text-green-500" :
-                        a.status === "paused" ? "bg-yellow-500/10 text-yellow-500" :
-                        "bg-muted text-muted-foreground"
-                      }`}>{a.status}</Badge>
-                      <Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); handleDelete(a.id); }}>
-                        <Trash2 className="h-3 w-3 text-destructive" />
-                      </Button>
-                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </motion.div>
             ))}
           </div>
         </ScrollArea>

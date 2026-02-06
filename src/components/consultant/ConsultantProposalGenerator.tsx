@@ -25,6 +25,8 @@ import {
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
+import { ProposalTemplateSelector } from "./ProposalTemplateSelector";
+import { ProposalTemplate } from "@/lib/proposalTemplates";
 
 interface LineItem {
   id: string;
@@ -88,7 +90,26 @@ const defaultProposal: ProposalData = {
 export function ConsultantProposalGenerator() {
   const [proposal, setProposal] = useState<ProposalData>(defaultProposal);
   const [showPreview, setShowPreview] = useState(false);
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(0); // 0 = template picker, 1-3 = wizard steps
+  const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
+
+  const handleTemplateSelect = (template: ProposalTemplate) => {
+    setProposal({
+      ...defaultProposal,
+      projectTitle: template.data.projectTitle,
+      engagementType: template.data.engagementType,
+      duration: template.data.duration,
+      executiveSummary: template.data.executiveSummary,
+      lineItems: [...template.data.lineItems],
+      includeToolkit: template.data.includeToolkit,
+      includeTraining: template.data.includeTraining,
+      includeMonitoring: template.data.includeMonitoring,
+      paymentTerms: template.data.paymentTerms,
+    });
+    setSelectedTemplate(template.id);
+    setStep(1);
+    toast.success(`"${template.name}" template loaded — customize the details below.`);
+  };
 
   const update = <K extends keyof ProposalData>(key: K, val: ProposalData[K]) =>
     setProposal((prev) => ({ ...prev, [key]: val }));
@@ -144,36 +165,53 @@ export function ConsultantProposalGenerator() {
 
   return (
     <div className="space-y-4">
-      {/* Step Indicator */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2">
-        {[
-          { num: 1, label: "Client Info" },
-          { num: 2, label: "Services" },
-          { num: 3, label: "Terms" },
-        ].map((s) => (
+      {/* Template Selector (Step 0) */}
+      {step === 0 && (
+        <ProposalTemplateSelector
+          onSelect={handleTemplateSelect}
+          onSkip={() => setStep(1)}
+        />
+      )}
+
+      {/* Step Indicator - only show when past template selection */}
+      {step > 0 && (
+        <div className="flex items-center gap-2 overflow-x-auto pb-2">
           <button
-            key={s.num}
-            onClick={() => setStep(s.num)}
-            className={cn(
-              "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap",
-              step === s.num
-                ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
-                : step > s.num
-                ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                : "bg-muted text-muted-foreground border border-border"
-            )}
+            onClick={() => setStep(0)}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20 whitespace-nowrap"
           >
-            {step > s.num ? (
-              <CheckCircle2 className="h-3.5 w-3.5" />
-            ) : (
-              <span className="w-4 h-4 rounded-full bg-current/20 flex items-center justify-center text-[10px]">
-                {s.num}
-              </span>
-            )}
-            <span className="hidden sm:inline">{s.label}</span>
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Template</span>
           </button>
-        ))}
-      </div>
+          {[
+            { num: 1, label: "Client Info" },
+            { num: 2, label: "Services" },
+            { num: 3, label: "Terms" },
+          ].map((s) => (
+            <button
+              key={s.num}
+              onClick={() => setStep(s.num)}
+              className={cn(
+                "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap",
+                step === s.num
+                  ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
+                  : step > s.num
+                  ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                  : "bg-muted text-muted-foreground border border-border"
+              )}
+            >
+              {step > s.num ? (
+                <CheckCircle2 className="h-3.5 w-3.5" />
+              ) : (
+                <span className="w-4 h-4 rounded-full bg-current/20 flex items-center justify-center text-[10px]">
+                  {s.num}
+                </span>
+              )}
+              <span className="hidden sm:inline">{s.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <AnimatePresence mode="wait">
         {/* Step 1: Client Info */}
