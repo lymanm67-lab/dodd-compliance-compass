@@ -35,7 +35,7 @@ import { cn } from "@/lib/utils";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
-import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
+
 import { SEOHead } from "@/components/SEOHead";
 import {
   demoClientPortfolio,
@@ -165,7 +165,7 @@ export default function ConsultantDashboardPage() {
           </div>
         </motion.div>
 
-        {!isDemoMode && <DemoModeActivationTip />}
+        
 
         {/* Metric Cards */}
         {isDemoMode && (
@@ -206,36 +206,6 @@ export default function ConsultantDashboardPage() {
           </div>
         )}
 
-        {/* Non-demo quick actions */}
-        {!isDemoMode && (
-          <div className="grid grid-cols-2 gap-3">
-            {quickActions.map((action, i) => {
-              const Icon = action.icon;
-              return (
-                <motion.div
-                  key={action.label}
-                  custom={i}
-                  initial="hidden"
-                  animate="visible"
-                  variants={fadeUp}
-                >
-                  <Card
-                    className="cursor-pointer hover:border-cyan-500/30 transition-all hover:shadow-lg hover:shadow-cyan-500/5"
-                    onClick={() => setActiveTab(action.tab)}
-                  >
-                    <CardContent className="pt-4 pb-3 px-4">
-                      <div className={cn("p-2 rounded-lg w-fit mb-2", action.bg)}>
-                        <Icon className={cn("h-5 w-5", action.color)} />
-                      </div>
-                      <p className="font-medium text-sm">{action.label}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">{action.desc}</p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </div>
-        )}
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
@@ -320,24 +290,22 @@ export default function ConsultantDashboardPage() {
                 </Card>
               </>
             ) : (
-              <Card className="border-dashed border-muted-foreground/20">
-                <CardContent className="py-12 text-center space-y-3">
-                  <div className="mx-auto p-3 rounded-full bg-cyan-500/10 w-fit">
-                    <Rocket className="h-8 w-8 text-cyan-400" />
-                  </div>
-                  <h3 className="font-semibold text-lg">Activate Demo Mode to explore</h3>
-                  <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                    See a fully populated consultant portfolio with compliance heatmaps, client tracking, and analytics.
-                  </p>
-                  <Button
-                    onClick={enableDemoMode}
-                    className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 mt-2"
-                  >
-                    <FlaskConical className="h-4 w-4 mr-1.5" />
-                    Enable Demo Mode
-                  </Button>
-                </CardContent>
-              </Card>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {quickActions.map((action, i) => {
+                  const Icon = action.icon;
+                  return (
+                    <Card key={action.label} className="cursor-pointer hover:border-cyan-500/30 transition-all hover:shadow-lg hover:shadow-cyan-500/5" onClick={() => setActiveTab(action.tab)}>
+                      <CardContent className="pt-4 pb-3 px-4">
+                        <div className={cn("p-2 rounded-lg w-fit mb-2", action.bg)}>
+                          <Icon className={cn("h-5 w-5", action.color)} />
+                        </div>
+                        <p className="font-medium text-sm">{action.label}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{action.desc}</p>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
             )}
           </TabsContent>
 
