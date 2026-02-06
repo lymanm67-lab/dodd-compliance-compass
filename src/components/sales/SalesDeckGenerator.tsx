@@ -297,7 +297,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const currentSectionIndex = isCustomSlide ? -1 : sections.indexOf(currentSlideData.section);
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog open={isOpen} onOpenChange={setIsOpen} modal={!isPresentationMode}>
       <DialogTrigger asChild>
         {iconOnly ? (
           <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9">
@@ -313,7 +313,8 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       <DialogContent 
         className={cn(
           "max-w-6xl",
-          isFullscreen && "fixed inset-0 max-w-none rounded-none"
+          isFullscreen && "fixed inset-0 max-w-none rounded-none",
+          isPresentationMode && !isFullscreen && "fixed right-4 top-4 bottom-4 left-auto translate-x-0 translate-y-0 max-w-xl w-[420px] h-[calc(100vh-2rem)] overflow-y-auto shadow-2xl border-2 border-primary/20"
         )}
         onKeyDown={handleKeyDown}
       >
