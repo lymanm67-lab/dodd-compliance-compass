@@ -20,12 +20,18 @@ const PRODUCT_TO_TIER: Record<string, string> = {
   "prod_Ttv6CVaI73XDWG": "professional", // $747/quarter ($249/mo equivalent)
   "prod_Ttv6ZnW9Ff9BUz": "agency",       // $1,047/quarter ($349/mo equivalent)
   "prod_Ttv63LX8HAU0mM": "enterprise",   // $1,797/quarter ($599/mo equivalent)
-  // Annual billing products (15% discount)
-  "prod_Ttv6YSj8dusK7g": "starter",      // $806/year
-  "prod_Ttv6iaQwOUVD9L": "growth",       // $1,520/year
-  "prod_Ttv6afInaICZuX": "professional", // $2,540/year
-  "prod_Ttv6MsnXQfj4Hi": "agency",       // $3,560/year
-  "prod_Ttv6irm7P91iGH": "enterprise",   // $6,110/year
+  // Annual billing products (20% discount) - Updated 2026-02-07
+  "prod_TvzWVJ7zrIOV10": "starter",      // $1,046/year
+  "prod_TvzW9ohlaiMxs3": "growth",       // $2,006/year
+  "prod_TvzWPCrkUYrhXG": "professional", // $3,350/year
+  "prod_TvzWlSVZDAwkaQ": "agency",       // $4,694/year
+  "prod_TvzWzfGCkJUEZ7": "enterprise",   // $8,054/year
+  // Legacy annual products (grandfathered - 15% discount)
+  "prod_Ttv6YSj8dusK7g": "starter",      // $806/year (legacy)
+  "prod_Ttv6iaQwOUVD9L": "growth",       // $1,520/year (legacy)
+  "prod_Ttv6afInaICZuX": "professional", // $2,540/year (legacy)
+  "prod_Ttv6MsnXQfj4Hi": "agency",       // $3,560/year (legacy)
+  "prod_Ttv6irm7P91iGH": "enterprise",   // $6,110/year (legacy)
   // Premium monthly products (legacy - grandfathered)
   "prod_TtuzgkiAs7dbsT": "starter",      // $79/mo
   "prod_Ttuzg0lDI7GT1U": "growth",       // $149/mo
