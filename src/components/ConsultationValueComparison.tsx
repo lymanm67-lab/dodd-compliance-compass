@@ -125,17 +125,18 @@ export function ConsultationValueComparison() {
         >
           <Card className="overflow-hidden">
             <CardHeader className="bg-muted/50">
-              <div className="grid grid-cols-3 gap-4 items-center">
-                <CardTitle className="text-lg">Feature</CardTitle>
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 items-center">
+                <CardTitle className="text-base sm:text-lg">Feature</CardTitle>
                 <div className="text-center">
-                  <Badge variant="outline" className="font-semibold">
+                  <Badge variant="outline" className="font-semibold text-[10px] sm:text-xs whitespace-nowrap">
                     App Alone
                   </Badge>
                 </div>
                 <div className="text-center">
-                  <Badge className="bg-primary font-semibold">
-                    <Star className="h-3 w-3 mr-1" />
-                    App + Consultation
+                  <Badge className="bg-primary font-semibold text-[10px] sm:text-xs whitespace-nowrap">
+                    <Star className="h-3 w-3 mr-1 shrink-0" />
+                    <span className="hidden sm:inline">App + Consultation</span>
+                    <span className="sm:hidden">App + Consult</span>
                   </Badge>
                 </div>
               </div>

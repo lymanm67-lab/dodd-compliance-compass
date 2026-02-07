@@ -131,29 +131,30 @@ export function CountyBoardsComparisonTable() {
             <TableHeader>
               <TableRow className="border-b-2">
                 <TableHead className="w-[300px] bg-muted/50">Feature</TableHead>
-                <TableHead className="text-center bg-muted/50 min-w-[120px]">
+                <TableHead className="text-center bg-muted/50 min-w-[90px] sm:min-w-[120px]">
                   <div className="flex flex-col items-center gap-1">
-                    <Badge variant="outline" className="border-[hsl(var(--traffic-green))]/50 text-[hsl(var(--traffic-green))]">
+                    <Badge variant="outline" className="border-[hsl(var(--traffic-green))]/50 text-[hsl(var(--traffic-green))] text-[10px] sm:text-xs whitespace-nowrap">
                       Free
                     </Badge>
-                    <span className="text-xs font-normal text-muted-foreground">$0/mo</span>
+                    <span className="text-[10px] sm:text-xs font-normal text-muted-foreground">$0/mo</span>
                   </div>
                 </TableHead>
-                <TableHead className="text-center bg-muted/50 min-w-[120px]">
+                <TableHead className="text-center bg-muted/50 min-w-[90px] sm:min-w-[120px]">
                   <div className="flex flex-col items-center gap-1">
-                    <Badge className="bg-accent/10 text-accent border-accent/30">
+                    <Badge className="bg-accent/10 text-accent border-accent/30 text-[10px] sm:text-xs whitespace-nowrap">
                       Growth
                     </Badge>
-                    <span className="text-xs font-normal text-muted-foreground">$69/mo</span>
+                    <span className="text-[10px] sm:text-xs font-normal text-muted-foreground">$69/mo</span>
                   </div>
                 </TableHead>
-                <TableHead className="text-center bg-accent/5 min-w-[120px]">
+                <TableHead className="text-center bg-accent/5 min-w-[90px] sm:min-w-[120px]">
                   <div className="flex flex-col items-center gap-1">
-                    <Badge className="bg-primary/10 text-primary border-primary/30">
-                      <Sparkles className="h-3 w-3 mr-1" />
-                      Professional
+                    <Badge className="bg-primary/10 text-primary border-primary/30 text-[10px] sm:text-xs whitespace-nowrap">
+                      <Sparkles className="h-3 w-3 mr-1 shrink-0" />
+                      <span className="hidden sm:inline">Professional</span>
+                      <span className="sm:hidden">Pro</span>
                     </Badge>
-                    <span className="text-xs font-normal text-muted-foreground">$99/mo</span>
+                    <span className="text-[10px] sm:text-xs font-normal text-muted-foreground">$99/mo</span>
                   </div>
                 </TableHead>
               </TableRow>
