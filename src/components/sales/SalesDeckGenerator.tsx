@@ -120,6 +120,14 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
     return () => window.removeEventListener("addPresentationsToDeck", handler);
   }, []);
 
+  // Clear added presentations when the deck opens
+  useEffect(() => {
+    if (isOpen) {
+      setAddedPresentations([]);
+      setActiveDeck("main");
+    }
+  }, [isOpen]);
+
   const handleDialogClose = (open: boolean) => {
     setIsOpen(open);
     if (!open) {
@@ -129,6 +137,14 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         disablePresentationMode();
         navigate("/command-center");
       }
+    }
+  };
+
+  const removePresentation = (id: string) => {
+    setAddedPresentations(prev => prev.filter(p => p.id !== id));
+    if (activeDeck === id) {
+      setActiveDeck("main");
+      setCurrentSlide(0);
     }
   };
 
@@ -452,10 +468,22 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                           setCustomOnly(false);
                           setCurrentSlide(0);
                         }}
-                        className={cn(activeDeck === pres.id && "bg-accent")}
+                        className={cn(activeDeck === pres.id && "bg-accent", "flex items-center justify-between gap-2")}
                       >
-                        <Layers className="h-4 w-4 mr-2" />
-                        <span className="truncate">{pres.title}</span>
+                        <span className="flex items-center gap-2 truncate min-w-0">
+                          <Layers className="h-4 w-4 flex-shrink-0" />
+                          <span className="truncate">{pres.title}</span>
+                        </span>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            removePresentation(pres.id);
+                          }}
+                          className="flex-shrink-0 p-0.5 rounded hover:bg-destructive/20 text-muted-foreground hover:text-destructive transition-colors"
+                          title="Remove from deck"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
                       </DropdownMenuItem>
                     ))}
                   </DropdownMenuContent>
