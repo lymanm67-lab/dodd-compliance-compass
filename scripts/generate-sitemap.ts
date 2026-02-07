@@ -144,7 +144,7 @@ export function generateSitemapIndex(): string {
 
 // Generate robots.txt dynamically
 export function generateRobotsTxt(): string {
-  return `# Robots.txt for Compliance Compass App
+  return `# Robots.txt for FocusOS
 # ${BASE_URL}
 
 User-agent: Googlebot
