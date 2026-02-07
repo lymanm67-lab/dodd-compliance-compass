@@ -17,17 +17,17 @@ import {
 const benefits = [
   {
     icon: Shield,
-    title: "Audit Readiness Focus",
-    description: "Built specifically for DODD survey preparation, not billing workflows. Know exactly where you stand before surveyors arrive.",
+    title: "Compliance & Audit Readiness",
+    description: "Audit prep checklists, site visit tools, and real-time compliance scoring so you're always survey-ready.",
     gradient: "from-emerald-500/20 to-teal-500/10",
     iconBg: "bg-emerald-500/20",
     iconColor: "text-emerald-400",
     borderColor: "border-emerald-500/30 hover:border-emerald-500/50"
   },
   {
-    icon: Bell,
-    title: "Real-Time DODD Updates",
-    description: "Stay ahead of regulatory changes with instant notifications when Ohio DODD rules change. Never be caught off guard.",
+    icon: Lightbulb,
+    title: "Training & Resources",
+    description: "LifeCourse Framework, Paperwork Playbook, Buckeye HCBS training, and staff certification tracking in one place.",
     gradient: "from-amber-500/20 to-orange-500/10",
     iconBg: "bg-amber-500/20",
     iconColor: "text-amber-400",
@@ -35,17 +35,17 @@ const benefits = [
   },
   {
     icon: Calendar,
-    title: "Site Prep & Compliance Calendar",
-    description: "Comprehensive checklists and deadline tracking to ensure nothing falls through the cracks before your review.",
+    title: "Operations & Scheduling",
+    description: "EVV documentation, compliance calendars, startup checklists, and deadline tracking to keep your agency running smoothly.",
     gradient: "from-blue-500/20 to-indigo-500/10",
     iconBg: "bg-blue-500/20",
     iconColor: "text-blue-400",
     borderColor: "border-blue-500/30 hover:border-blue-500/50"
   },
   {
-    icon: ClipboardCheck,
-    title: "Free Compliance Snapshot",
-    description: "Get an honest assessment of your compliance standing in 10 minutes—no pressure, no sales pitch, just clarity.",
+    icon: DollarSign,
+    title: "Billing & Financial Tools",
+    description: "Billing guidance, waiver comparisons, startup cost calculators, and MCO credentialing resources to protect your revenue.",
     gradient: "from-violet-500/20 to-purple-500/10",
     iconBg: "bg-violet-500/20",
     iconColor: "text-violet-400",
@@ -54,14 +54,14 @@ const benefits = [
 ];
 
 const comparisonData = [
-  { feature: "Audit/Survey Preparation Tools", billingFirst: false, complianceFirst: true },
-  { feature: "Real-Time DODD Rule Change Alerts", billingFirst: false, complianceFirst: true },
-  { feature: "Site Visit Prep Checklists", billingFirst: false, complianceFirst: true },
-  { feature: "Compliance Calendar & Reminders", billingFirst: false, complianceFirst: true },
-  { feature: "POC (Plan of Correction) Helper", billingFirst: false, complianceFirst: true },
-  { feature: "Staff Certification Tracking", billingFirst: true, complianceFirst: true },
-  { feature: "Training Compliance Monitoring", billingFirst: true, complianceFirst: true },
-  { feature: "Free Compliance Assessment", billingFirst: false, complianceFirst: true },
+  { feature: "Audit/Survey Preparation Tools", generic: false, focusOS: true },
+  { feature: "Real-Time DODD Rule Change Alerts", generic: false, focusOS: true },
+  { feature: "Paperwork Playbook & Startup Checklists", generic: false, focusOS: true },
+  { feature: "LifeCourse Framework & Waiver Comparisons", generic: false, focusOS: true },
+  { feature: "Billing Guidance & MCO Credentialing", generic: false, focusOS: true },
+  { feature: "Staff Certification & Training Tracking", generic: true, focusOS: true },
+  { feature: "EVV Documentation & Compliance Calendar", generic: true, focusOS: true },
+  { feature: "Free Compliance Snapshot Assessment", generic: false, focusOS: true },
 ];
 
 export function ComparisonSection() {
@@ -115,14 +115,14 @@ export function ComparisonSection() {
                       </th>
                       <th className="text-center p-4 font-semibold text-muted-foreground bg-muted/50 min-w-[140px]">
                         <div className="flex flex-col items-center gap-1">
-                          <span className="text-sm">Billing-First</span>
-                          <span className="text-xs font-normal">Tools</span>
+                          <span className="text-sm">Generic</span>
+                          <span className="text-xs font-normal">Software</span>
                         </div>
                       </th>
                       <th className="text-center p-4 font-semibold text-accent bg-accent/5 min-w-[140px]">
                         <div className="flex flex-col items-center gap-1">
-                          <span className="text-sm">Compliance-First</span>
-                          <span className="text-xs font-normal">(FDC Hub)</span>
+                          <span className="text-sm">FocusOS</span>
+                          <span className="text-xs font-normal">HCBS Toolkit</span>
                         </div>
                       </th>
                     </tr>
@@ -137,7 +137,7 @@ export function ComparisonSection() {
                           {row.feature}
                         </td>
                         <td className="p-4 text-center">
-                          {row.billingFirst ? (
+                          {row.generic ? (
                             <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[hsl(var(--traffic-yellow))]/20">
                               <Check className="h-4 w-4 text-[hsl(var(--traffic-yellow))]" />
                             </div>
@@ -148,7 +148,7 @@ export function ComparisonSection() {
                           )}
                         </td>
                         <td className="p-4 text-center bg-accent/5">
-                          {row.complianceFirst ? (
+                          {row.focusOS ? (
                             <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[hsl(var(--traffic-green))]/20">
                               <Check className="h-4 w-4 text-[hsl(var(--traffic-green))]" />
                             </div>
