@@ -703,7 +703,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
               </div>
               <ScrollArea className="h-48 lg:h-64">
                 <ul className="space-y-2 text-sm">
-                  {currentSlideData.presenterNotes.map((note, i) => (
+                  {(currentSlideData.presenterNotes || []).map((note, i) => (
                     <li key={i} className="flex items-start gap-2 text-muted-foreground">
                       <span className="text-primary font-bold shrink-0">•</span>
                       <span>{note}</span>
