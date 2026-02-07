@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { ScrollAnimation, StaggerContainer, HoverScale } from "@/components/ScrollAnimation";
-import { BillableServicesSection } from "@/components/BillableServicesSection";
+
 import { 
   Shield, 
   Bell, 
@@ -291,8 +291,6 @@ export function ComparisonSection() {
           </Card>
         </ScrollAnimation>
 
-        {/* DODD Billable Services Guide */}
-        <BillableServicesSection />
       </div>
     </section>
   );
