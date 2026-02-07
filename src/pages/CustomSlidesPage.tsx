@@ -163,7 +163,7 @@ export default function CustomSlidesPage() {
                   <Card
                     key={slide.id}
                     className={cn(
-                      "p-3 sm:p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/40 group",
+                      "p-3 sm:p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/40 group overflow-hidden",
                       isViewing && "border-primary/60 bg-primary/5"
                     )}
                     onClick={() => !isEditing && handleOpenViewer(slide)}
