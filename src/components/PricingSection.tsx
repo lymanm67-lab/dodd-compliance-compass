@@ -193,7 +193,10 @@ export function PricingSection() {
   const foundingExpiry = isFoundingPromo ? getFoundingPromoExpiry() : undefined;
   const FOUNDING_COUPON_ID = "3HrEK99w";
 
-  const tiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
+  const allTiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
+  // During founding promo, show only 3 tiers to reduce decision fatigue
+  const FOUNDING_VISIBLE_TIERS = ["starter", "growth", "professional"];
+  const tiers = isFoundingPromo ? allTiers.filter(([key]) => FOUNDING_VISIBLE_TIERS.includes(key)) : allTiers;
 
   const handleSubscribe = async (tierKey: string, tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
     if (!user) {
@@ -332,7 +335,11 @@ export function PricingSection() {
         </motion.div>
 
         <motion.div 
-          className="grid md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-[1400px] mx-auto"
+          className={`grid gap-4 max-w-[1400px] mx-auto ${
+            isFoundingPromo 
+              ? "md:grid-cols-2 lg:grid-cols-4" 
+              : "md:grid-cols-3 lg:grid-cols-6"
+          }`}
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -506,9 +513,30 @@ export function PricingSection() {
           })}
         </motion.div>
 
+        {/* Contact CTA for larger agencies during founding promo */}
+        {isFoundingPromo && (
+          <motion.div
+            className="mt-8 text-center bg-muted/50 rounded-xl p-6 max-w-2xl mx-auto border border-border/50"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <Building2 className="h-5 w-5 text-primary" />
+              <h3 className="font-display font-bold text-foreground">Managing 50+ Clients?</h3>
+            </div>
+            <p className="text-sm text-muted-foreground mb-4">
+              Our Agency & Enterprise plans include dedicated support, custom onboarding, and team seat management.
+            </p>
+            <Button variant="outline" className="gap-2" onClick={scrollToContact}>
+              Contact Us for Custom Pricing <ArrowRight className="h-4 w-4" />
+            </Button>
+          </motion.div>
+        )}
+
         <div className="mt-8 text-center space-y-2">
           <p className="text-sm text-muted-foreground">
-            Growth, Professional, Agency & Enterprise plans include a <strong>15-day free trial</strong>.
+            Growth{!isFoundingPromo && ", Professional, Agency & Enterprise"} plans include a <strong>15-day free trial</strong>.
           </p>
           <p className="text-sm text-muted-foreground">
             All plans are <strong>billed quarterly</strong> (every 3 months). Save <strong>15% with annual billing</strong>.
