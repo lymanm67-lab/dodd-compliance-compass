@@ -764,24 +764,32 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   </div>
                 )}
 
-                {/* PPTX Client-Side Viewer with navigation */}
+                {/* PPTX Viewer - Google Docs with built-in navigation */}
                 {isCustomPptx && currentCustomSlide && (
                   <div className="mt-2 flex flex-col items-center gap-2 w-full">
-                    <div className="w-full h-[65vh] rounded-lg overflow-hidden border border-white/10">
-                      <PptxClientViewer
-                        fileUrl={currentCustomSlide.publicUrl}
+                    <div className="w-full rounded-lg overflow-hidden border border-white/10 bg-white relative" style={{ height: "70vh" }}>
+                      <iframe
+                        src={`https://docs.google.com/gview?url=${encodeURIComponent(currentCustomSlide.publicUrl)}&embedded=true`}
+                        className="w-full h-full border-0"
                         title={currentCustomSlide.title || "PowerPoint Presentation"}
+                        sandbox="allow-scripts allow-same-origin allow-popups"
+                        allowFullScreen
                       />
                     </div>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => window.open(currentCustomSlide.publicUrl, "_blank")}
-                      className="gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
-                    >
-                      <Download className="h-4 w-4" />
-                      Download
-                    </Button>
+                    <div className="flex items-center gap-3 flex-wrap justify-center">
+                      <p className="text-white/50 text-xs text-center">
+                        Use the ◀ ▶ arrows at the bottom of the viewer to navigate slides
+                      </p>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => window.open(currentCustomSlide.publicUrl, "_blank")}
+                        className="gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download
+                      </Button>
+                    </div>
                   </div>
                 )}
 
