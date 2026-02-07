@@ -17,8 +17,8 @@ import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
 import { toast } from "sonner";
 
 const pricingFAQs = [
-  { question: "Is there a free plan?", answer: "Yes! Our Free tier includes the FocusOS Snapshot assessment, basic dashboard, MUI Reporting Guide, Waiver Comparison Tool, LifeCourse Framework, and Billable Services Guide." },
-  { question: "What's included for free?", answer: "Free users get access to essential compliance resources: MUI reporting guidance, waiver comparisons, LifeCourse framework, billable services education, and 2 FocusOS Snapshots per year." },
+  { question: "Is there a free plan?", answer: "Yes! Our Free tier includes the FocusOS Snapshot assessment, Command Center, MUI Reporting Guide, Waiver Comparison Tool, LifeCourse Framework, Billable Services Guide, and the Paperwork Playbook." },
+  { question: "What's included for free?", answer: "Free users get access to essential HCBS tools and resources: MUI reporting guidance, waiver comparisons, LifeCourse framework, Paperwork Playbook, billable services education, and 2 FocusOS Snapshots per year." },
   { question: "Can I cancel my subscription anytime?", answer: "Absolutely. You can cancel your subscription at any time with no cancellation fees." },
   { question: "Do you offer discounts for multiple agencies?", answer: "Yes, we offer volume discounts for organizations managing multiple agencies. Contact us for enterprise pricing." },
   { question: "Is my data secure?", answer: "Yes, we use enterprise-grade encryption and comply with HIPAA requirements to keep your compliance data secure." },
@@ -87,13 +87,13 @@ export default function PricingPage() {
           <div className="container px-4 max-w-4xl mx-auto text-center">
             <Badge variant="secondary" className="mb-4">
               <Shield className="h-3 w-3 mr-1" />
-              Plans & Pricing
+              HCBS Provider Toolkit
             </Badge>
             <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2">
-              The <span className="bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent">Compliance OS</span> for Ohio DODD Providers
+              The <span className="bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent">Compliance OS</span> for Ohio DODD & HCBS Providers
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Built for HCBS agencies — choose the plan that fits your compliance needs. All plans include our core tools.
+              Tools, resources, and training built for HCBS agencies — from the Paperwork Playbook and LifeCourse Framework to audit-ready documentation and waiver comparisons.
             </p>
           </div>
         </section>
