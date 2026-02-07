@@ -70,7 +70,7 @@ export function SoftwareApplicationSchema() {
       ratingValue: "4.9",
       reviewCount: "50",
     },
-    description: "Ohio HCBS compliance management software for DD and home health agencies",
+    description: "Ohio DODD and HCBS compliance management software for DD and home health agencies",
     url: BASE_URL,
     author: {
       "@type": "Organization",
@@ -93,7 +93,7 @@ export function OrganizationSchema() {
     name: "Focused Driven Compliance Advisors, LLC",
     url: BASE_URL,
     logo: `${BASE_URL}/favicon.png`,
-    description: "Expert Ohio HCBS compliance consulting services",
+    description: "Expert Ohio DODD and HCBS compliance consulting services",
     address: {
       "@type": "PostalAddress",
       addressRegion: "OH",
@@ -118,7 +118,7 @@ export function LocalBusinessSchema() {
     "@type": "LocalBusiness",
     "@id": `${BASE_URL}/#localbusiness`,
     name: "Focused Driven Compliance Advisors, LLC",
-    description: "Expert Ohio HCBS compliance consulting services helping DD and home health agencies achieve audit-ready status.",
+    description: "Expert Ohio DODD and HCBS compliance consulting services helping DD and home health agencies achieve audit-ready status.",
     url: BASE_URL,
     logo: `${BASE_URL}/favicon.png`,
     image: `${BASE_URL}/og-image.png`,

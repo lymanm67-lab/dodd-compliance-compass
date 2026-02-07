@@ -417,7 +417,7 @@ export default function AuthPage() {
                   className="inline-flex items-center gap-1.5 sm:gap-2 bg-traffic-green/20 border border-traffic-green/30 text-primary-foreground px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm mb-4 sm:mb-6"
                 >
                   <Shield className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-traffic-green" />
-                  <span className="font-medium">Audit-Ready Operating System for Ohio HCBS Providers</span>
+                  <span className="font-medium">Audit-Ready Operating System for Ohio DODD & HCBS Providers</span>
                 </Badge>
               </motion.div>
               

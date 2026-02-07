@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 
 const SCALE_FRAMEWORK_TEXT = `
-The SCALE Framework is a comprehensive compliance assessment model designed specifically for Ohio HCBS providers.
+The SCALE Framework is a comprehensive compliance assessment model designed specifically for Ohio DODD and HCBS providers.
 
 S stands for Structure: Policies, procedures, and documentation that form your operational foundation.
 
@@ -145,7 +145,7 @@ export function ScaleFrameworkTTS() {
         <CollapsibleContent>
           <CardContent className="pt-0 pb-6">
             <p className="text-sm text-muted-foreground mb-4">
-              The SCALE Framework is a comprehensive compliance assessment model designed specifically for Ohio HCBS providers. Each letter represents a critical domain of agency operations:
+              The SCALE Framework is a comprehensive compliance assessment model designed specifically for Ohio DODD and HCBS providers. Each letter represents a critical domain of agency operations:
             </p>
             <div className="space-y-3">
               <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">

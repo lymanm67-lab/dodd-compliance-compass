@@ -3,29 +3,29 @@ import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 // Pre-configured SEO for specific pages
 export const pagesSEO = {
   home: {
-    title: "FocusOS | Ohio HCBS Audit-Ready Operating System",
-    description: "FocusOS - Purpose-built for Ohio HCBS providers. From daily monitoring to audit readiness, FocusOS keeps your agency compliant. Join 500+ providers who pass audits with confidence.",
-    keywords: "FocusOS, Ohio HCBS compliance software, DD agency management, audit preparation app, staff training tracker, DODD certification software, Ohio compliance tool, audit-ready operating system, home health compliance",
+    title: "FocusOS | Ohio DODD Audit-Ready Operating System",
+    description: "FocusOS - Purpose-built for Ohio DODD and HCBS providers. From daily monitoring to audit readiness, FocusOS keeps your agency compliant. Join 500+ providers who pass audits with confidence.",
+    keywords: "FocusOS, Ohio DODD compliance software, HCBS compliance, DD agency management, audit preparation app, staff training tracker, DODD certification software, Ohio compliance tool, audit-ready operating system, home health compliance",
   },
   // Paid traffic variant with conversion-focused copy
   homePaid: {
-    title: "FocusOS | Free Ohio HCBS Compliance Assessment",
-    description: "FocusOS - Stop stressing about audits. Get instant compliance insights with our free 5-minute Snapshot. Purpose-built for Ohio HCBS agencies. No credit card required.",
-    keywords: "FocusOS, Ohio HCBS compliance tool, free compliance assessment, DD agency audit prep, audit preparation app, compliance checklist free",
+    title: "FocusOS | Free Ohio DODD Compliance Assessment",
+    description: "FocusOS - Stop stressing about audits. Get instant compliance insights with our free 5-minute Snapshot. Purpose-built for Ohio DODD and HCBS agencies. No credit card required.",
+    keywords: "FocusOS, Ohio DODD compliance tool, HCBS compliance, free compliance assessment, DD agency audit prep, audit preparation app, compliance checklist free",
   },
   snapshot: {
     title: "Free FocusOS Snapshot Assessment",
-    description: "Get a free, no-pressure compliance assessment for your Ohio HCBS agency. Identify gaps across 5 key domains with our SCALE Effect framework.",
+    description: "Get a free, no-pressure compliance assessment for your Ohio DODD or HCBS agency. Identify gaps across 5 key domains with our SCALE Effect framework.",
     keywords: "compliance assessment, DODD audit, compliance checklist, Ohio DD agency, free compliance tool",
   },
   dashboard: {
     title: "Compliance Dashboard",
-    description: "View your personalized compliance dashboard with traffic light indicators, action items, and progress tracking for your Ohio HCBS agency.",
+    description: "View your personalized compliance dashboard with traffic light indicators, action items, and progress tracking for your Ohio DODD agency.",
     keywords: "compliance dashboard, DODD tracking, compliance monitoring, agency dashboard",
   },
   training: {
     title: "Staff Training Tracker",
-    description: "Track staff training requirements, certifications, and compliance training completion for your Ohio HCBS agency.",
+    description: "Track staff training requirements, certifications, and compliance training completion for your Ohio DODD agency.",
     keywords: "staff training, DODD training requirements, certification tracking, compliance training, HCBS training",
   },
   calendar: {
@@ -35,7 +35,7 @@ export const pagesSEO = {
   },
   certifications: {
     title: "Certification Tracker",
-    description: "Track and manage staff certifications, expiration dates, and renewal reminders for your Ohio HCBS agency.",
+    description: "Track and manage staff certifications, expiration dates, and renewal reminders for your Ohio DODD agency.",
     keywords: "certification tracker, staff certifications, DODD certifications, credential management",
   },
   sitePrep: {
@@ -60,22 +60,22 @@ export const pagesSEO = {
   },
   resources: {
     title: "Compliance Resources Library",
-    description: "Access free compliance resources, templates, and guides for Ohio HCBS agencies.",
+    description: "Access free compliance resources, templates, and guides for Ohio DODD and HCBS agencies.",
     keywords: "compliance resources, DODD templates, free guides, compliance library",
   },
   pricing: {
     title: "Pricing Plans",
-    description: "Choose the right compliance tools plan for your Ohio HCBS agency. Free, Pro, and Enterprise options available.",
+    description: "Choose the right compliance tools plan for your Ohio DODD agency. Free, Pro, and Enterprise options available.",
     keywords: "compliance software pricing, DODD tools cost, agency software plans",
   },
   about: {
     title: "About Focused Driven Compliance",
-    description: "Learn about Focused Driven Compliance Advisors and our mission to help Ohio HCBS agencies achieve compliance excellence.",
+    description: "Learn about Focused Driven Compliance Advisors and our mission to help Ohio DODD agencies achieve compliance excellence.",
     keywords: "about us, DODD consultants, compliance advisors, Ohio DD experts",
   },
   consultation: {
     title: "Free Compliance Consultation",
-    description: "Schedule a free consultation with our Ohio HCBS compliance experts to discuss your agency's specific needs.",
+    description: "Schedule a free consultation with our Ohio DODD compliance experts to discuss your agency's specific needs.",
     keywords: "free consultation, compliance expert, DODD advisor, agency consultation",
   },
   doddChanges: {
@@ -120,7 +120,7 @@ export const pagesSEO = {
   },
   trainingVideos: {
     title: "Training Video Library",
-    description: "Access on-demand training videos for Ohio HCBS compliance topics and staff development.",
+    description: "Access on-demand training videos for Ohio DODD compliance topics and staff development.",
     keywords: "training videos, compliance training, staff development, DODD education",
   },
   mindsetWorksheet: {
@@ -140,7 +140,7 @@ export const pagesSEO = {
   },
   decisions: {
     title: "Decision Tracker",
-    description: "Track and document important compliance decisions for your Ohio HCBS agency.",
+    description: "Track and document important compliance decisions for your Ohio DODD agency.",
     keywords: "decision tracking, compliance decisions, agency governance, decision log",
   },
   savedIdeas: {
@@ -155,12 +155,12 @@ export const pagesSEO = {
   },
   caseStudies: {
     title: "Case Studies",
-    description: "Read real success stories from Ohio HCBS agencies that improved their compliance with our tools.",
+    description: "Read real success stories from Ohio DODD agencies that improved their compliance with our tools.",
     keywords: "case studies, success stories, agency testimonials, compliance results",
   },
   complianceReport: {
     title: "Compliance Report",
-    description: "Generate detailed compliance reports for your Ohio HCBS agency with actionable insights.",
+    description: "Generate detailed compliance reports for your Ohio DODD agency with actionable insights.",
     keywords: "compliance report, agency report, audit report, compliance summary",
   },
   scaleBlueprint: {
@@ -170,7 +170,7 @@ export const pagesSEO = {
   },
   logs: {
     title: "Activity Logs",
-    description: "View and track all compliance activities, changes, and audit history for your Ohio HCBS agency.",
+    description: "View and track all compliance activities, changes, and audit history for your Ohio DODD agency.",
     keywords: "activity logs, audit trail, compliance history, agency logs, tracking",
   },
   providerTypes: {
