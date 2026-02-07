@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { X, Maximize2, Minimize2, Download, ExternalLink, Loader2, Presentation } from "lucide-react";
+import { X, Maximize2, Minimize2, Download, ExternalLink, Loader2 } from "lucide-react";
 import { CustomSlide } from "@/hooks/useCustomSlides";
 import { cn } from "@/lib/utils";
+import { PptxClientViewer } from "./PptxClientViewer";
 
 interface SlideViewerProps {
   slide: CustomSlide;
@@ -20,36 +21,7 @@ function getViewerType(fileName: string): "pptx" | "pdf" | "image" {
 export function SlideViewer({ slide, onClose }: SlideViewerProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [viewerFailed, setViewerFailed] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const viewerType = getViewerType(slide.file_name);
-
-  // Microsoft Office Online Viewer with built-in slide navigation
-  const officeViewerUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(slide.publicUrl)}`;
-
-  // Generous timeout for PPTX loading via Google Docs Viewer
-  useEffect(() => {
-    if (viewerType !== "pptx") return;
-    setViewerFailed(false);
-    setIsLoading(true);
-
-    timeoutRef.current = setTimeout(() => {
-      if (isLoading) {
-        setViewerFailed(true);
-        setIsLoading(false);
-      }
-    }, 30000); // 30s timeout
-
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, [slide.id, viewerType]);
-
-  const handleIframeLoad = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setIsLoading(false);
-    setViewerFailed(false);
-  };
 
   return (
     <Card
@@ -92,69 +64,50 @@ export function SlideViewer({ slide, onClose }: SlideViewerProps) {
       {/* Content */}
       <div
         className={cn(
-          "relative bg-black/5 dark:bg-white/5 flex items-center justify-center",
+          "relative bg-muted/20 flex items-center justify-center",
           isExpanded ? "flex-1 min-h-0" : "h-[500px]"
         )}
       >
-        {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center z-10">
-            <div className="flex flex-col items-center gap-3">
-              <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-              <p className="text-xs text-muted-foreground">Loading presentation...</p>
-            </div>
-          </div>
-        )}
-
-        {viewerType === "pptx" && !viewerFailed && (
-          <iframe
-            src={officeViewerUrl}
-            className="w-full h-full border-0"
-            title={slide.title || slide.file_name}
-            onLoad={handleIframeLoad}
-            allowFullScreen
-          />
-        )}
-
-        {viewerType === "pptx" && viewerFailed && (
-          <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-              <Presentation className="h-8 w-8 text-primary" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg mb-1">PowerPoint File</h3>
-              <p className="text-sm text-muted-foreground max-w-sm">
-                This file couldn't load in the viewer. You can download it or try the external viewer.
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <Button onClick={() => window.open(slide.publicUrl, "_blank")} className="gap-2">
-                <Download className="h-4 w-4" />
-                Download
-              </Button>
-              <Button variant="outline" onClick={() => window.open(officeViewerUrl, "_blank")} className="gap-2">
-                <ExternalLink className="h-4 w-4" />
-                Open in Google Viewer
-              </Button>
-            </div>
-          </div>
+        {viewerType === "pptx" && (
+          <PptxClientViewer fileUrl={slide.publicUrl} title={slide.title || slide.file_name} />
         )}
 
         {viewerType === "pdf" && (
-          <iframe
-            src={slide.publicUrl}
-            className="w-full h-full border-0"
-            title={slide.title || slide.file_name}
-            onLoad={() => setIsLoading(false)}
-          />
+          <>
+            {isLoading && (
+              <div className="absolute inset-0 flex items-center justify-center z-10">
+                <div className="flex flex-col items-center gap-3">
+                  <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+                  <p className="text-xs text-muted-foreground">Loading PDF...</p>
+                </div>
+              </div>
+            )}
+            <iframe
+              src={slide.publicUrl}
+              className="w-full h-full border-0"
+              title={slide.title || slide.file_name}
+              onLoad={() => setIsLoading(false)}
+            />
+          </>
         )}
 
         {viewerType === "image" && (
-          <img
-            src={slide.publicUrl}
-            alt={slide.title || slide.file_name}
-            className="max-w-full max-h-full object-contain"
-            onLoad={() => setIsLoading(false)}
-          />
+          <>
+            {isLoading && (
+              <div className="absolute inset-0 flex items-center justify-center z-10">
+                <div className="flex flex-col items-center gap-3">
+                  <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+                  <p className="text-xs text-muted-foreground">Loading image...</p>
+                </div>
+              </div>
+            )}
+            <img
+              src={slide.publicUrl}
+              alt={slide.title || slide.file_name}
+              className="max-w-full max-h-full object-contain"
+              onLoad={() => setIsLoading(false)}
+            />
+          </>
         )}
       </div>
     </Card>
