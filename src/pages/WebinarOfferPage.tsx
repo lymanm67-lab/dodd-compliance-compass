@@ -30,7 +30,7 @@ const tierColors: Record<string, string> = {
 };
 
 // Default expiry: set this to your webinar date + 48 hours
-const WEBINAR_OFFER_EXPIRY = new Date("2026-02-15T23:59:59-05:00");
+const WEBINAR_OFFER_EXPIRY = new Date("2026-02-13T23:59:59-05:00");
 
 function CountdownTimer({ expiresAt }: { expiresAt: Date }) {
   const [timeLeft, setTimeLeft] = useState("");
