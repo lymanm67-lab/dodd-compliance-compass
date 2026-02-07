@@ -68,10 +68,13 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   }, [isOpen]);
 
   // Listen for external "open at slide" events from Custom Slides page
+  // Use a global flag so only the first handler that fires processes the event
   useEffect(() => {
     const handler = (e: Event) => {
       const detail = (e as CustomEvent).detail;
-      if (detail?.slideIndex != null) {
+      if (detail?.slideIndex != null && !detail._handled) {
+        detail._handled = true;
+        console.log("[SalesDeck] Opening at slide index:", detail.slideIndex);
         setCurrentSlide(detail.slideIndex);
         setIsOpen(true);
       }
