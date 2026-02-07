@@ -75,7 +75,10 @@ export default function WebinarOfferPage() {
   // Check if offer has expired
   const isExpired = Date.now() > WEBINAR_OFFER_EXPIRY.getTime();
 
-  const allTiers = Object.entries(SUBSCRIPTION_TIERS) as [string, typeof SUBSCRIPTION_TIERS[string]][];
+  const displayTierKeys = ["starter", "professional", "growth"] as const;
+  const allTiers = displayTierKeys
+    .filter((key) => key in SUBSCRIPTION_TIERS)
+    .map((key) => [key, SUBSCRIPTION_TIERS[key as keyof typeof SUBSCRIPTION_TIERS]] as [string, typeof SUBSCRIPTION_TIERS[string]]);
 
   const handleSubscribe = async (tierKey: string, tier: typeof SUBSCRIPTION_TIERS[string]) => {
     if (!user) {
@@ -189,7 +192,7 @@ export default function WebinarOfferPage() {
 
         {/* All 5 tier cards */}
         <section className="container mx-auto px-4 pb-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-[1400px] mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {allTiers.map(([key, tier]) => {
               const Icon = tierIcons[key] || Star;
               const isCurrent = currentTier === key && subscribed;
@@ -289,7 +292,7 @@ export default function WebinarOfferPage() {
               15-day free trial with card required. Cancel anytime. Billed {isAnnual ? "annually" : "quarterly"}.
             </p>
             <p className="text-xs text-muted-foreground">
-              Agency & Enterprise include 5 team seats. Additional seats: $25/seat/month.
+              Need more? <Link to="/pricing" className="underline hover:text-primary">See all 5 plans →</Link>
             </p>
             {!isFoundingPromo && (
               <p className="text-xs text-primary font-medium">
