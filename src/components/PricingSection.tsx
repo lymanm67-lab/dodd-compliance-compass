@@ -252,7 +252,7 @@ export function PricingSection() {
   };
 
   const getAnnualSavings = (tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
-    // Annual saves 15% compared to 4 quarters
+    // Annual saves 20% compared to 4 quarters
     return Math.round(tier.quarterlyPrice * 4 - tier.annualPrice);
   };
 
@@ -334,7 +334,7 @@ export function PricingSection() {
                   exit={{ opacity: 0, x: -10 }}
                   className="ml-2 px-3 py-1 bg-accent text-accent-foreground text-xs font-bold rounded-full"
                 >
-                  Save 15%
+                  Save 20%
                 </motion.span>
               )}
             </AnimatePresence>
@@ -536,7 +536,7 @@ export function PricingSection() {
             All plans include a <strong>15-day free trial</strong> with card required. Cancel anytime.
           </p>
           <p className="text-sm text-muted-foreground">
-            All plans are <strong>billed quarterly</strong> (every 3 months). Save <strong>15% with annual billing</strong>.
+            All plans are <strong>billed quarterly</strong> (every 3 months). Save <strong>20% with annual billing</strong>.
           </p>
           <p className="text-sm font-medium text-accent">
             🎁 <strong>Enterprise access FREE</strong> with any 6-month consultation package!
