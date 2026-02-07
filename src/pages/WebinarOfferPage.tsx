@@ -191,7 +191,14 @@ export default function WebinarOfferPage() {
           </div>
         </section>
 
-        {/* All 5 tier cards */}
+        {/* Interest — brief bridge (webinar covers the rest) */}
+        <section className="container mx-auto px-4 pb-6 text-center">
+          <p className="text-sm text-muted-foreground max-w-lg mx-auto">
+            One platform to replace the spreadsheets, binders, and guesswork — built by a former HCBS provider who's been in your shoes.
+          </p>
+        </section>
+
+        {/* Desire — Pricing Cards */}
         <section className="container mx-auto px-4 pb-10">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {allTiers.map(([key, tier]) => {
@@ -306,6 +313,25 @@ export default function WebinarOfferPage() {
         {/* Founding Member Bonuses */}
         <FoundingMemberBonuses />
 
+        {/* Action — Final CTA */}
+        <section className="py-10 text-center">
+          <div className="container mx-auto px-4 max-w-xl">
+            <h2 className="text-xl md:text-2xl font-display font-bold mb-2">Ready to Lock In Your Rate?</h2>
+            <p className="text-sm text-muted-foreground mb-5">
+              This exclusive webinar pricing expires when the countdown hits zero. Start your 15-day free trial now.
+            </p>
+            <Button
+              size="lg"
+              className="gap-2"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            >
+              Choose Your Plan <ArrowRight className="h-4 w-4" />
+            </Button>
+            <div className="mt-4 flex justify-center">
+              <CountdownTimer expiresAt={WEBINAR_OFFER_EXPIRY} />
+            </div>
+          </div>
+        </section>
 
         <footer className="border-t py-6">
           <div className="container mx-auto px-4 text-center text-xs text-muted-foreground">
