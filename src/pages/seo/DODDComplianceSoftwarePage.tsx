@@ -1,7 +1,7 @@
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, Zap, Shield, BarChart3, Users, Clock, ArrowRight, Star, FileText, DollarSign, Target } from "lucide-react";
+import { CheckCircle2, Zap, Shield, BarChart3, Users, Clock, ArrowRight, Star, FileText, DollarSign, Target, Quote } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const softwareFAQs = [
@@ -51,8 +51,8 @@ export default function DODDComplianceSoftwarePage() {
         { name: "DODD Compliance Software", url: "/dodd-compliance-software" }
       ]} />
 
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24 overflow-hidden">
+      {/* ===== A — ATTENTION: Hero ===== */}
+      <section className="relative py-10 md:py-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-cyan-500/10" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -84,8 +84,8 @@ export default function DODDComplianceSoftwarePage() {
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section className="py-16 bg-muted/30">
+      {/* ===== I — INTEREST: Features ===== */}
+      <section className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Everything You Need for DODD Compliance
@@ -109,8 +109,8 @@ export default function DODDComplianceSoftwarePage() {
         </div>
       </section>
 
-      {/* Comparison Section */}
-      <section className="py-16">
+      {/* ===== D — DESIRE: With/Without Comparison ===== */}
+      <section className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Why Choose FocusOS?
@@ -158,8 +158,55 @@ export default function DODDComplianceSoftwarePage() {
         </div>
       </section>
 
-      {/* Related Resources - Internal Links */}
-      <section className="py-16 bg-muted/30">
+      {/* ===== D — DESIRE: Social Proof ===== */}
+      <section className="py-10 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <div className="p-6 md:p-8 rounded-xl bg-card border border-border">
+              <div className="flex items-start gap-4">
+                <Quote className="w-8 h-8 text-primary shrink-0 mt-1" />
+                <div>
+                  <p className="text-lg text-foreground italic leading-relaxed mb-4">
+                    "We used to spend an entire week scrambling before audits. With FocusOS, we're audit-ready every single day. Our last DODD review was citation-free for the first time in 5 years."
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div className="flex gap-0.5">
+                      {[1,2,3,4,5].map((i) => (
+                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <span className="text-sm text-muted-foreground">— Agency Director, Franklin County</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== A — ACTION: Objection-Handling FAQ ===== */}
+      <section className="py-10">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12">
+            Frequently Asked Questions
+          </h2>
+          <div className="max-w-3xl mx-auto space-y-4">
+            {softwareFAQs.map((faq, index) => (
+              <Card key={index} className="bg-card">
+                <CardHeader>
+                  <CardTitle className="text-lg">{faq.question}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{faq.answer}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== A — ACTION: Related Resources (internal linking) ===== */}
+      <section className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Explore Our Compliance Tools
@@ -208,29 +255,8 @@ export default function DODDComplianceSoftwarePage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">
-            Frequently Asked Questions
-          </h2>
-          <div className="max-w-3xl mx-auto space-y-6">
-            {softwareFAQs.map((faq, index) => (
-              <Card key={index} className="bg-card">
-                <CardHeader>
-                  <CardTitle className="text-lg">{faq.question}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{faq.answer}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 bg-primary/5">
+      {/* ===== A — ACTION: Final CTA ===== */}
+      <section className="py-10 bg-primary/5">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">
             Ready to Simplify DODD Compliance?
