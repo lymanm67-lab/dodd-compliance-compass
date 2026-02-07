@@ -62,6 +62,9 @@ const comparisonData = [
   { feature: "Staff Certification & Training Tracking", generic: true, focusOS: true },
   { feature: "EVV Documentation & Compliance Calendar", generic: true, focusOS: true },
   { feature: "Free Compliance Snapshot Assessment", generic: false, focusOS: true },
+  { feature: "Built by a Former DODD Provider", generic: false, focusOS: true },
+  { feature: "Ohio-Specific Regulatory Content & Scenarios", generic: false, focusOS: true },
+  { feature: "AI Compliance Coach & Mock Audit Tools", generic: false, focusOS: true },
 ];
 
 export function ComparisonSection() {
