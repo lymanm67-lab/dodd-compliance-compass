@@ -32,9 +32,8 @@ const ANNUAL_PRICE_IDS = {
   enterprise: "price_1Sw7GZLMtnFcNpvTgamajNtQ",    // $6,110/year ($509/mo equivalent)
 };
 
-// Tiers eligible for 15-day free trial (Growth and above - higher commitment justifies trial)
-// Starter at $237/quarter is low enough risk that trials aren't necessary
-const TRIAL_ELIGIBLE_TIERS = ["growth", "professional", "agency", "enterprise"];
+// All tiers are eligible for 15-day free trial (card required upfront, charged after trial)
+const TRIAL_ELIGIBLE_TIERS = ["starter", "growth", "professional", "agency", "enterprise"];
 
 // Get tier from price ID (check both quarterly and annual)
 const getTierFromPriceId = (priceId: string): string | null => {

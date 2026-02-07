@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, createContext, useContext, ReactNode 
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
-export type SubscriptionTier = "free" | "starter" | "growth" | "professional" | "agency" | "enterprise";
+export type SubscriptionTier = "free" | "starter" | "growth" | "professional" | "agency" | "enterprise"; // "free" = no active subscription
 
 interface SubscriptionState {
   subscribed: boolean;
@@ -215,7 +215,7 @@ export const SUBSCRIPTION_TIERS: Record<string, {
     productId: "prod_Ttv6bThmrySQyY",
     tagline: "Solo providers (<5 clients)",
     clientRange: "1-5 clients",
-    trialDays: 0,
+    trialDays: 15,
     features: [
       "Operations Assessment",
       "Daily/Weekly Checklists",

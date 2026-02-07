@@ -12,7 +12,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import bestOfBestAward from "@/assets/best-of-best-award.png";
 import { FoundingMemberBanner } from "@/components/pricing/FoundingMemberBanner";
-import { FreeTierCard } from "@/components/pricing/FreeTierCard";
 import { isFoundingPromoActive, getFoundingPromoExpiry } from "@/hooks/useFoundingMember";
 
 const tierIcons = {
@@ -281,7 +280,7 @@ export function PricingSection() {
             Choose Your Compliance Plan
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
-            Growth plans and above include a <strong>15-day free trial</strong>. No credit card required to explore.
+            All plans include a <strong>15-day free trial</strong>. Card required — cancel anytime before you're charged.
           </p>
           
           {/* Seat pricing note */}
@@ -337,16 +336,14 @@ export function PricingSection() {
         <motion.div 
           className={`grid gap-4 max-w-[1400px] mx-auto ${
             isFoundingPromo 
-              ? "md:grid-cols-2 lg:grid-cols-4" 
-              : "md:grid-cols-3 lg:grid-cols-6"
+              ? "md:grid-cols-2 lg:grid-cols-3" 
+              : "md:grid-cols-3 lg:grid-cols-5"
           }`}
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
         >
-          {/* Free Tier Card */}
-          <FreeTierCard />
           {tiers.map(([key, tier], index) => {
             const Icon = tierIcons[key as keyof typeof tierIcons] || Star;
             const isPopular = tier.popular;
@@ -499,9 +496,9 @@ export function PricingSection() {
                             Loading...
                           </>
                         ) : (
-                          <>
-                            {key === "starter" ? "Subscribe Now" : "Start 15-Day Trial"}
-                            <ArrowRight className="h-4 w-4" />
+                            <>
+                              Start 15-Day Trial
+                              <ArrowRight className="h-4 w-4" />
                           </>
                         )}
                       </Button>
@@ -536,7 +533,7 @@ export function PricingSection() {
 
         <div className="mt-8 text-center space-y-2">
           <p className="text-sm text-muted-foreground">
-            Growth{!isFoundingPromo && ", Professional, Agency & Enterprise"} plans include a <strong>15-day free trial</strong>.
+            All plans include a <strong>15-day free trial</strong> with card required. Cancel anytime.
           </p>
           <p className="text-sm text-muted-foreground">
             All plans are <strong>billed quarterly</strong> (every 3 months). Save <strong>15% with annual billing</strong>.
