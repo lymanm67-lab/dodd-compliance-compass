@@ -7,9 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { Upload, FileText, Image, Presentation, ExternalLink, Play, Trash2, Loader2, Pencil, Share2, Check, X } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import { SALES_DECK_SLIDES } from "@/components/sales/SalesDeckSlides";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
+import { SlideViewer } from "@/components/slides/SlideViewer";
 
 function getFileIcon(fileName: string) {
   const lower = fileName.toLowerCase();
@@ -38,6 +38,7 @@ export default function CustomSlidesPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
+  const [viewingSlide, setViewingSlide] = useState<CustomSlide | null>(null);
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -46,12 +47,8 @@ export default function CustomSlidesPage() {
     }
   };
 
-  const handleOpenInDeck = (slideIndex: number) => {
-    const deckIndex = SALES_DECK_SLIDES.length + slideIndex;
-    setTimeout(() => {
-      window.dispatchEvent(new CustomEvent("openSalesDeckAtSlide", { detail: { slideIndex: deckIndex } }));
-    }, 100);
-    toast.info("Opening slide in Sales Deck...");
+  const handleOpenViewer = (slide: CustomSlide) => {
+    setViewingSlide(slide);
   };
 
   const handleOpenExternal = (slide: CustomSlide) => {
@@ -118,6 +115,14 @@ export default function CustomSlidesPage() {
           </div>
         </div>
 
+        {/* Embedded Viewer */}
+        {viewingSlide && (
+          <SlideViewer
+            slide={viewingSlide}
+            onClose={() => setViewingSlide(null)}
+          />
+        )}
+
         {/* Loading state */}
         {isLoading && (
           <div className="flex items-center justify-center py-16">
@@ -131,7 +136,7 @@ export default function CustomSlidesPage() {
             <Presentation className="h-12 w-12 text-muted-foreground/50 mb-4" />
             <h3 className="font-semibold text-lg mb-1">No slides uploaded yet</h3>
             <p className="text-muted-foreground text-sm mb-4 max-w-md">
-              Upload PowerPoint decks, PDFs, or images to add them to your presentation library. They'll appear as custom slides at the end of your Sales Deck.
+              Upload PowerPoint decks, PDFs, or images to add them to your presentation library.
             </p>
             <Button variant="outline" onClick={() => fileInputRef.current?.click()}>
               <Upload className="h-4 w-4 mr-2" />
@@ -144,22 +149,24 @@ export default function CustomSlidesPage() {
         {!isLoading && customSlides.length > 0 && (
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
-              {customSlides.length} file{customSlides.length !== 1 ? "s" : ""} • Click to open
+              {customSlides.length} file{customSlides.length !== 1 ? "s" : ""} • Click to view
             </p>
             <div className="grid gap-3">
-              {customSlides.map((slide, index) => {
+              {customSlides.map((slide) => {
                 const FileIcon = getFileIcon(slide.file_name);
                 const fileType = getFileType(slide.file_name);
                 const badgeVariant = getTypeBadgeVariant(slide.file_name);
                 const isEditing = editingId === slide.id;
+                const isViewing = viewingSlide?.id === slide.id;
 
                 return (
                   <Card
                     key={slide.id}
                     className={cn(
-                      "flex items-center gap-4 p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/40 group"
+                      "flex items-center gap-4 p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/40 group",
+                      isViewing && "border-primary/60 bg-primary/5"
                     )}
-                    onClick={() => !isEditing && handleOpenInDeck(index)}
+                    onClick={() => !isEditing && handleOpenViewer(slide)}
                   >
                     {/* Icon */}
                     <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -208,10 +215,10 @@ export default function CustomSlidesPage() {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8"
-                        title="View in Deck"
+                        title="View Slides"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleOpenInDeck(index);
+                          handleOpenViewer(slide);
                         }}
                       >
                         <Play className="h-4 w-4" />
