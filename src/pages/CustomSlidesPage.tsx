@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Upload, FileText, Image, Presentation, ExternalLink, Play, Trash2, Loader2, Pencil, Share2, Check, X } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { SALES_DECK_SLIDES } from "@/components/sales/SalesDeckSlides";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 
@@ -45,8 +46,12 @@ export default function CustomSlidesPage() {
     }
   };
 
-  const handleOpenSlide = (slide: CustomSlide) => {
-    window.open(slide.publicUrl, "_blank");
+  const handleOpenInDeck = (slideIndex: number) => {
+    const deckIndex = SALES_DECK_SLIDES.length + slideIndex;
+    setTimeout(() => {
+      window.dispatchEvent(new CustomEvent("openSalesDeckAtSlide", { detail: { slideIndex: deckIndex } }));
+    }, 100);
+    toast.info("Opening slide in Sales Deck...");
   };
 
   const handleOpenExternal = (slide: CustomSlide) => {
@@ -154,7 +159,7 @@ export default function CustomSlidesPage() {
                     className={cn(
                       "flex items-center gap-4 p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/40 group"
                     )}
-                    onClick={() => !isEditing && handleOpenSlide(slide)}
+                    onClick={() => !isEditing && handleOpenInDeck(index)}
                   >
                     {/* Icon */}
                     <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -203,10 +208,10 @@ export default function CustomSlidesPage() {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8"
-                        title="Open File"
+                        title="View in Deck"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleOpenSlide(slide);
+                          handleOpenInDeck(index);
                         }}
                       >
                         <Play className="h-4 w-4" />
