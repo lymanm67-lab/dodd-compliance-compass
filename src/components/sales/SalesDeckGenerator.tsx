@@ -67,6 +67,19 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
     return () => document.body.classList.remove("sales-deck-open");
   }, [isOpen]);
 
+  // Listen for external "open at slide" events from Custom Slides page
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.slideIndex != null) {
+        setCurrentSlide(detail.slideIndex);
+        setIsOpen(true);
+      }
+    };
+    window.addEventListener("openSalesDeckAtSlide", handler);
+    return () => window.removeEventListener("openSalesDeckAtSlide", handler);
+  }, []);
+
   const handleDialogClose = (open: boolean) => {
     setIsOpen(open);
     if (!open && isPresentationMode) {
