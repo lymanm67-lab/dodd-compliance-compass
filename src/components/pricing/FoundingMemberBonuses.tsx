@@ -69,7 +69,7 @@ const bonusCards = [
 
 export function FoundingMemberBonuses() {
   return (
-    <section className="py-16 bg-gradient-to-b from-background to-muted/30">
+    <section className="py-10 bg-gradient-to-b from-background to-muted/30">
       <div className="container px-4 max-w-7xl mx-auto">
         <div className="text-center mb-10">
           <FoundingMemberBadge size="lg" className="mb-4 mx-auto" />

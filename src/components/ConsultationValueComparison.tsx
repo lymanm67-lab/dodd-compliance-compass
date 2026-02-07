@@ -93,7 +93,7 @@ const consultationBenefits = [
 
 export function ConsultationValueComparison() {
   return (
-    <section className="py-16 bg-gradient-to-b from-background to-muted/30">
+    <section className="py-10 bg-gradient-to-b from-background to-muted/30">
       <div className="container px-4 max-w-6xl mx-auto">
         <motion.div 
           className="text-center mb-12"

@@ -79,7 +79,7 @@ const comparisonData = [
 
 export function ComparisonSection() {
   return (
-    <section className="py-16 px-4 bg-gradient-to-b from-background to-secondary/30">
+    <section className="py-10 px-4 bg-gradient-to-b from-background to-secondary/30">
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}
         <ScrollAnimation variant="fadeUp">
