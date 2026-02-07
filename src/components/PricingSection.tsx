@@ -336,8 +336,8 @@ export function PricingSection() {
         <motion.div 
           className={`grid gap-4 max-w-[1400px] mx-auto ${
             isFoundingPromo 
-              ? "md:grid-cols-2 lg:grid-cols-3" 
-              : "md:grid-cols-3 lg:grid-cols-5"
+              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" 
+              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
           }`}
           variants={containerVariants}
           initial="hidden"
