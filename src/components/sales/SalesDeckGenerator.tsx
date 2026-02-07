@@ -764,11 +764,11 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   </div>
                 )}
 
-                {/* PPTX Viewer via Microsoft Office Online */}
+                {/* PPTX Viewer via Google Docs */}
                 {isCustomPptx && currentCustomSlide && (
                   <div className="mt-2 flex flex-col items-center gap-2 w-full">
                     <iframe
-                      src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(currentCustomSlide.publicUrl)}`}
+                      src={`https://docs.google.com/gview?url=${encodeURIComponent(currentCustomSlide.publicUrl)}&embedded=true`}
                       className="w-full h-[65vh] rounded-lg border-0 bg-white"
                       title={currentCustomSlide.title || "PowerPoint Presentation"}
                       allowFullScreen
