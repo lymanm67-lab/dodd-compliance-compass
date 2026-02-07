@@ -17,7 +17,7 @@ interface SubscriptionState {
 
 interface SubscriptionContextType extends SubscriptionState {
   checkSubscription: () => Promise<void>;
-  createCheckout: (priceId: string, isAnnual?: boolean) => Promise<string | null>;
+  createCheckout: (priceId: string, isAnnual?: boolean, couponId?: string) => Promise<string | null>;
   openCustomerPortal: () => Promise<void>;
   hasFeatureAccess: (feature: string) => boolean;
 }
@@ -438,14 +438,14 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
     }
   }, [user]);
 
-  const createCheckout = useCallback(async (priceId: string, isAnnual = false): Promise<string | null> => {
+  const createCheckout = useCallback(async (priceId: string, isAnnual = false, couponId?: string): Promise<string | null> => {
     if (!session?.access_token) {
       throw new Error("You must be logged in to subscribe");
     }
 
     try {
       const { data, error } = await supabase.functions.invoke("create-checkout", {
-        body: { priceId, isAnnual },
+        body: { priceId, isAnnual, couponId },
         headers: {
           Authorization: `Bearer ${session.access_token}`,
         },

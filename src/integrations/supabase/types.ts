@@ -2884,6 +2884,39 @@ export type Database = {
         }
         Relationships: []
       }
+      founding_members: {
+        Row: {
+          created_at: string
+          id: string
+          perks: Json
+          promo_code: string
+          subscribed_at: string
+          tier: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          perks?: Json
+          promo_code?: string
+          subscribed_at?: string
+          tier: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          perks?: Json
+          promo_code?: string
+          subscribed_at?: string
+          tier?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       game_plan_progress: {
         Row: {
           completed_tasks: string[]

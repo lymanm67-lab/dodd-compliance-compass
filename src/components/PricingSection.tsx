@@ -4,13 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Check, Star, Zap, Crown, ArrowRight, X, Calculator, TrendingUp, Clock, DollarSign, Award, Loader2, Building2, Rocket } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSubscription, SUBSCRIPTION_TIERS, SubscriptionTier } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import bestOfBestAward from "@/assets/best-of-best-award.png";
+import { FoundingMemberBanner } from "@/components/pricing/FoundingMemberBanner";
+import { FreeTierCard } from "@/components/pricing/FreeTierCard";
+import { isFoundingPromoActive, getFoundingPromoExpiry } from "@/hooks/useFoundingMember";
 
 const tierIcons = {
   starter: Zap,
@@ -181,9 +184,14 @@ function ROICalculator() {
 export function PricingSection() {
   const [isAnnual, setIsAnnual] = useState(false);
   const [loadingTier, setLoadingTier] = useState<string | null>(null);
+  const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const { tier: currentTier, createCheckout, openCustomerPortal, subscribed, isConsultingClient, isTrial } = useSubscription();
   const navigate = useNavigate();
+
+  const isFoundingPromo = isFoundingPromoActive(searchParams);
+  const foundingExpiry = isFoundingPromo ? getFoundingPromoExpiry() : undefined;
+  const FOUNDING_COUPON_ID = "3HrEK99w";
 
   const tiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
 
@@ -197,9 +205,9 @@ export function PricingSection() {
 
     setLoadingTier(tierKey);
     try {
-      // Use annual or quarterly price ID based on toggle
       const priceId = isAnnual ? tier.annualPriceId : tier.priceId;
-      const url = await createCheckout(priceId, isAnnual);
+      // Pass coupon if founding member promo is active
+      const url = await createCheckout(priceId, isAnnual, isFoundingPromo ? FOUNDING_COUPON_ID : undefined);
       if (url) {
         window.location.href = url;
       }
@@ -253,8 +261,10 @@ export function PricingSection() {
   return (
     <section className="py-16 md:py-24 bg-background">
       <div className="container px-4">
+        {/* Founding Member Banner */}
+        <FoundingMemberBanner isActive={isFoundingPromo} expiresAt={foundingExpiry} />
+
         <motion.div 
-          className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -322,12 +332,14 @@ export function PricingSection() {
         </motion.div>
 
         <motion.div 
-          className="grid md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-7xl mx-auto"
+          className="grid md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-[1400px] mx-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
         >
+          {/* Free Tier Card */}
+          <FreeTierCard />
           {tiers.map(([key, tier], index) => {
             const Icon = tierIcons[key as keyof typeof tierIcons] || Star;
             const isPopular = tier.popular;
@@ -376,31 +388,61 @@ export function PricingSection() {
                     <div className="mt-2">
                       <AnimatePresence mode="wait">
                         <motion.div 
-                          key={`${key}-${isAnnual}`}
+                          key={`${key}-${isAnnual}-${isFoundingPromo}`}
                           initial={{ opacity: 0, y: -10 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
                         >
-                          <span className="text-3xl font-display font-bold text-foreground">
-                            ${getPrice(tier)}
-                          </span>
-                          <span className="text-muted-foreground text-sm">
-                            {isAnnual ? "/year" : "/quarter"}
-                          </span>
+                          {isFoundingPromo ? (
+                            <>
+                              <span className="text-lg font-display text-muted-foreground line-through">
+                                ${getPrice(tier)}
+                              </span>
+                              <span className="text-3xl font-display font-bold text-[hsl(var(--traffic-green))] ml-2">
+                                ${Math.round(getPrice(tier) * 0.7)}
+                              </span>
+                              <span className="text-muted-foreground text-sm">
+                                {isAnnual ? "/year" : "/quarter"}
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <span className="text-3xl font-display font-bold text-foreground">
+                                ${getPrice(tier)}
+                              </span>
+                              <span className="text-muted-foreground text-sm">
+                                {isAnnual ? "/year" : "/quarter"}
+                              </span>
+                            </>
+                          )}
                         </motion.div>
                       </AnimatePresence>
                       
                       <p className="text-xs text-muted-foreground mt-1">
-                        ${getMonthlyEquivalent(tier)}/mo equivalent
+                        {isFoundingPromo ? (
+                          <><span className="line-through">${getMonthlyEquivalent(tier)}</span> <span className="text-[hsl(var(--traffic-green))] font-medium">${Math.round(getMonthlyEquivalent(tier) * 0.7)}/mo</span> for 1st year</>
+                        ) : (
+                          <>${getMonthlyEquivalent(tier)}/mo equivalent</>
+                        )}
                       </p>
                       
-                      {isAnnual && (
+                      {isAnnual && !isFoundingPromo && (
                         <motion.p
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
                           className="text-xs text-[hsl(var(--traffic-green))] font-medium mt-1"
                         >
                           Save ${getAnnualSavings(tier)}/year
+                        </motion.p>
+                      )}
+                      
+                      {isFoundingPromo && (
+                        <motion.p
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          className="text-[10px] text-amber-500 font-bold mt-1 uppercase tracking-wide"
+                        >
+                          🎉 Founding Member Price
                         </motion.p>
                       )}
                     </div>
