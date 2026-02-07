@@ -628,11 +628,15 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   </div>
                 )}
 
-                {/* PPTX Download Button */}
+                {/* PPTX Embedded Viewer via Google Docs */}
                 {isCustomPptx && currentCustomSlide && (
-                  <div className="mt-6 flex flex-col items-center gap-3">
-                    <Presentation className="h-16 w-16 text-white/60" />
-                    <p className="text-white/70 text-sm">This is an uploaded PowerPoint deck</p>
+                  <div className="mt-4 flex flex-col items-center gap-3 w-full">
+                    <iframe
+                      src={`https://docs.google.com/gview?url=${encodeURIComponent(currentCustomSlide.publicUrl)}&embedded=true`}
+                      className="w-full h-[60vh] rounded-lg border-0 bg-white/10"
+                      title={currentCustomSlide.title || "PowerPoint Presentation"}
+                      allowFullScreen
+                    />
                     <Button
                       variant="secondary"
                       size="sm"
