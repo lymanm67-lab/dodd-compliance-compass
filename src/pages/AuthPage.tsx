@@ -16,7 +16,6 @@ import { PasswordStrengthMeter } from "@/components/PasswordStrengthMeter";
 import { GettingStartedRoadmap } from "@/components/GettingStartedRoadmap";
 import { FreeToolsSection } from "@/components/FreeToolsSection";
 import { CombinedSocialProof } from "@/components/CombinedSocialProof";
-import { FAQSection } from "@/components/FAQSection";
 import { MultiStateExpansion } from "@/components/MultiStateExpansion";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ProductSchema } from "@/components/seo/StructuredData";
@@ -789,8 +788,23 @@ export default function AuthPage() {
           </div>
         </section>
 
-        {/* Prominent Snapshot Lead Capture CTA */}
-        <section className="py-8 sm:py-12 bg-muted/30">
+        {/* ===== I — INTEREST: Educate on the problem ===== */}
+        <WhyAuditsFail />
+        <WhatIsFocusOS />
+        <FocusOSFeatures />
+
+        {/* ===== I — INTEREST: Show the solution ===== */}
+        <HowItWorks />
+        <SnapshotPreview />
+
+        {/* ===== D — DESIRE: Build want ===== */}
+        <WhoIsItFor />
+        <FreeToolsSection />
+        <CombinedSocialProof />
+        <DSPSurveyPromo />
+
+        {/* Snapshot Lead Capture — warm leads hook */}
+        <section className="py-10 bg-muted/30">
           <div className="container px-3 sm:px-4">
             <div className="max-w-3xl mx-auto">
               <SnapshotLeadCaptureCTA variant="prominent" />
@@ -798,59 +812,21 @@ export default function AuthPage() {
           </div>
         </section>
 
-        {/* NEW: Why Audits Fail Section */}
-        <WhyAuditsFail />
+        {/* ===== A — ACTION: Overcome objections & convert ===== */}
+        <GettingStartedRoadmap />
 
-        {/* NEW: What is FOCUS Section */}
-        <WhatIsFocusOS />
-
-        {/* NEW: FocusOS Features Section */}
-        <FocusOSFeatures />
-
-        {/* NEW: How It Works Section */}
-        <HowItWorks />
-
-        {/* NEW: Tangible Snapshot Preview */}
-        <SnapshotPreview />
-
-        {/* NEW: Who Is It For Section */}
-        <WhoIsItFor />
-
-        {/* Multi-State Expansion Section */}
-        <section className="py-16 md:py-24 bg-background">
+        <section className="py-10 bg-background">
           <div className="container px-4">
             <MultiStateExpansion />
           </div>
         </section>
 
-        {/* Free Tools Section */}
-        <FreeToolsSection />
-
-        {/* Getting Started Roadmap */}
-        <GettingStartedRoadmap />
-
-        {/* Combined Social Proof + Benefits Section */}
-        <CombinedSocialProof />
-
-        {/* DSP Survey Lead Generation */}
-        <DSPSurveyPromo />
-
-        {/* NEW: Objection-Handling FAQ */}
         <ObjectionFAQ />
-
-        {/* Original FAQ Section */}
-        <FAQSection />
-
-        {/* NEW: Security & Privacy Block */}
         <SecurityPrivacyBlock />
-
-        {/* NEW: Closing CTA Section */}
         <ClosingCTA />
 
-
-        {/* Bottom CTA Buttons */}
         {/* Bottom Quick Links */}
-        <section className="py-8 sm:py-12 bg-muted/30 border-t border-border">
+        <section className="py-10 bg-muted/30 border-t border-border">
           <div className="container px-3 sm:px-4">
             <motion.div 
               className="text-center mb-6 sm:mb-8"
