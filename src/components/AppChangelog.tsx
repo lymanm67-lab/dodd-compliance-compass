@@ -23,6 +23,15 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.5.6",
+    date: "2026-02-07",
+    time: "1:45 PM",
+    changes: [
+      { type: "feature", description: "Added explanatory tooltips for jargon in Feature Comparison tables" },
+      { type: "improvement", description: "Applied AIDA framework and standardized spacing across SEO pages" },
+    ]
+  },
+  {
     version: "1.5.5",
     date: "2026-02-05",
     time: "1:05 PM",

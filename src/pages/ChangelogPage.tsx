@@ -31,6 +31,18 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.5.6",
+    date: "2026-02-07",
+    time: "1:45 PM",
+    changes: [
+      { type: "feature", description: "Added explanatory tooltips for technical jargon in Feature Comparison tables (SCALE, DRIVEN POC, EVV, POC, Mock Audit)" },
+      { type: "improvement", description: "Applied AIDA conversion framework across all 6 SEO landing pages" },
+      { type: "improvement", description: "Standardized vertical spacing (py-10) across SEO page sections for visual consistency" },
+      { type: "feature", description: "Added social proof testimonial blocks to SEO pages" },
+      { type: "improvement", description: "Unified FAQ → Related Resources → CTA flow on all SEO pages" },
+    ]
+  },
+  {
     version: "1.5.5",
     date: "2026-02-05",
     time: "1:05 PM",
