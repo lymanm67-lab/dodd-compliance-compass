@@ -201,10 +201,8 @@ export function PricingSection() {
   const FOUNDING_COUPON_ID = "w5Tt6Rni";
 
   const allTiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
-  // Explicit display order — Professional (Most Popular) always visually centered
-  const DISPLAY_ORDER = isFoundingPromo 
-    ? ["starter", "professional", "growth"] 
-    : ["starter", "growth", "professional", "agency", "enterprise"];
+  // Only show 3 tiers: Starter, Professional (center), Growth
+  const DISPLAY_ORDER = ["starter", "professional", "growth"];
   const tiers = DISPLAY_ORDER.map(key => [key, SUBSCRIPTION_TIERS[key]] as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]]);
 
   const handleSubscribe = async (tierKey: string, tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
@@ -343,9 +341,9 @@ export function PricingSection() {
           </motion.div>
         </motion.div>
 
-        {/* Pricing Cards - Horizontal scrolling carousel */}
+        {/* Pricing Cards - 3 columns */}
         {(() => {
-          const renderCard = ([key, tier]: [string, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]], index: number) => {
+          const renderCard = ([key, tier]: [string, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]]) => {
             const Icon = tierIcons[key as keyof typeof tierIcons] || Star;
             const isPopular = tier.popular;
             const isCurrent = isCurrentPlan(key);
@@ -354,9 +352,6 @@ export function PricingSection() {
               <motion.div
                 key={key}
                 variants={cardVariants}
-                className={`min-w-[280px] max-w-[320px] flex-shrink-0 snap-center ${
-                  isPopular ? "min-w-[300px] max-w-[340px]" : ""
-                }`}
                 whileHover={{ 
                   y: isPopular ? 0 : -8,
                   transition: { duration: 0.2 }
@@ -365,7 +360,7 @@ export function PricingSection() {
                 <Card 
                   className={`relative overflow-hidden h-full transition-shadow duration-300 hover:shadow-xl ${
                     isPopular 
-                      ? "border-primary border-2 shadow-lg scale-105 z-10" 
+                      ? "border-primary border-2 shadow-lg md:scale-105 z-10" 
                       : isCurrent
                       ? "border-[hsl(var(--traffic-green))] border-2"
                       : "border-border/50"
@@ -478,14 +473,6 @@ export function PricingSection() {
                       >
                         Manage Subscription
                       </Button>
-                    ) : key === "enterprise" ? (
-                      <Button 
-                        variant={isPopular ? "default" : "outline"}
-                        className="w-full"
-                        onClick={scrollToContact}
-                      >
-                        Contact Sales
-                      </Button>
                     ) : (
                       <Button 
                         variant={isPopular ? "default" : "outline"}
@@ -499,9 +486,9 @@ export function PricingSection() {
                             Loading...
                           </>
                         ) : (
-                            <>
-                              Start 15-Day Trial
-                              <ArrowRight className="h-4 w-4" />
+                          <>
+                            Start 15-Day Trial
+                            <ArrowRight className="h-4 w-4" />
                           </>
                         )}
                       </Button>
@@ -513,43 +500,36 @@ export function PricingSection() {
           };
 
           return (
-            <motion.div
-              className="relative w-full"
+            <motion.div 
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1100px] mx-auto items-stretch"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-50px" }}
             >
-              <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 px-4 -mx-4 scrollbar-thin scrollbar-track-muted/30 scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40 justify-start lg:justify-center">
-                {tiers.map((t, i) => renderCard(t, i))}
-              </div>
-              <p className="text-center text-xs text-muted-foreground mt-2 lg:hidden">
-                ← Swipe to see all plans →
-              </p>
+              {tiers.map(t => renderCard(t))}
             </motion.div>
           );
         })()}
 
-        {/* Contact CTA for larger agencies during founding promo */}
-        {isFoundingPromo && (
-          <motion.div
-            className="mt-8 text-center bg-muted/50 rounded-xl p-6 max-w-2xl mx-auto border border-border/50"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Building2 className="h-5 w-5 text-primary" />
-              <h3 className="font-display font-bold text-foreground">Managing 50+ Clients?</h3>
-            </div>
-            <p className="text-sm text-muted-foreground mb-4">
-              Our Agency & Enterprise plans include dedicated support, custom onboarding, and team seat management.
-            </p>
-            <Button variant="outline" className="gap-2" onClick={scrollToContact}>
-              Contact Us for Custom Pricing <ArrowRight className="h-4 w-4" />
-            </Button>
-          </motion.div>
-        )}
+        {/* Need more? CTA */}
+        <motion.div
+          className="mt-10 text-center bg-muted/50 rounded-xl p-6 max-w-2xl mx-auto border border-border/50"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <Building2 className="h-5 w-5 text-primary" />
+            <h3 className="font-display font-bold text-foreground">Need More?</h3>
+          </div>
+          <p className="text-sm text-muted-foreground mb-4">
+            Managing 50+ clients? Our Agency & Enterprise solutions include dedicated support, custom onboarding, and team management.
+          </p>
+          <Button variant="outline" className="gap-2" onClick={scrollToContact}>
+            Contact Us for Custom Pricing <ArrowRight className="h-4 w-4" />
+          </Button>
+        </motion.div>
 
         <div className="mt-8 text-center space-y-2">
           <p className="text-sm text-muted-foreground">
