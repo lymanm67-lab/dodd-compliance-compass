@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Upload, FileText, Image, Presentation, ExternalLink, Play, Trash2, Loader2, Pencil, Share2, Check, X } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import { SALES_DECK_SLIDES } from "@/components/sales/SalesDeckSlides";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 
@@ -46,13 +45,8 @@ export default function CustomSlidesPage() {
     }
   };
 
-  const handleOpenInDeck = (slideIndex: number) => {
-    const deckIndex = SALES_DECK_SLIDES.length + slideIndex;
-    // Dispatch event to open Sales Deck at the custom slide
-    setTimeout(() => {
-      window.dispatchEvent(new CustomEvent("openSalesDeckAtSlide", { detail: { slideIndex: deckIndex } }));
-    }, 100);
-    toast.info("Opening slide in Sales Deck...");
+  const handleOpenSlide = (slide: CustomSlide) => {
+    window.open(slide.publicUrl, "_blank");
   };
 
   const handleOpenExternal = (slide: CustomSlide) => {
@@ -145,7 +139,7 @@ export default function CustomSlidesPage() {
         {!isLoading && customSlides.length > 0 && (
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
-              {customSlides.length} file{customSlides.length !== 1 ? "s" : ""} • Click to jump to that slide in the Sales Deck
+              {customSlides.length} file{customSlides.length !== 1 ? "s" : ""} • Click to open
             </p>
             <div className="grid gap-3">
               {customSlides.map((slide, index) => {
@@ -160,7 +154,7 @@ export default function CustomSlidesPage() {
                     className={cn(
                       "flex items-center gap-4 p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/40 group"
                     )}
-                    onClick={() => !isEditing && handleOpenInDeck(index)}
+                    onClick={() => !isEditing && handleOpenSlide(slide)}
                   >
                     {/* Icon */}
                     <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -209,10 +203,10 @@ export default function CustomSlidesPage() {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8"
-                        title="View in Deck"
+                        title="Open File"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleOpenInDeck(index);
+                          handleOpenSlide(slide);
                         }}
                       >
                         <Play className="h-4 w-4" />
