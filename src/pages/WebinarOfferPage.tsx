@@ -131,7 +131,7 @@ export default function WebinarOfferPage() {
   return (
     <>
       <Helmet>
-        <title>Exclusive Webinar Offer | FocusOS</title>
+        <title>FocusOS Founding 25 | FocusOS</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
@@ -149,9 +149,9 @@ export default function WebinarOfferPage() {
 
         {/* Hero — compact */}
         <section className="container mx-auto px-4 py-10 text-center">
-          <Badge className="bg-accent text-accent-foreground mb-4">Webinar Exclusive</Badge>
+          <Badge className="bg-accent text-accent-foreground mb-4">FocusOS Founding 25</Badge>
           <h1 className="text-3xl md:text-4xl font-display font-bold mb-3">
-            Choose Your Compliance Plan
+            Become a FocusOS Founding Member Today!
           </h1>
           <p className="text-muted-foreground max-w-xl mx-auto mb-6">
             All plans include a <strong>15-day free trial</strong>. Cancel anytime before you're charged.
