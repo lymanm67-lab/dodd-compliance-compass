@@ -343,9 +343,9 @@ export function PricingSection() {
           </motion.div>
         </motion.div>
 
-        {/* Pricing Cards - Professional always visually centered */}
+        {/* Pricing Cards - Horizontal scrolling carousel */}
         {(() => {
-          const renderCard = ([key, tier]: [string, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]]) => {
+          const renderCard = ([key, tier]: [string, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]], index: number) => {
             const Icon = tierIcons[key as keyof typeof tierIcons] || Star;
             const isPopular = tier.popular;
             const isCurrent = isCurrentPlan(key);
@@ -354,6 +354,9 @@ export function PricingSection() {
               <motion.div
                 key={key}
                 variants={cardVariants}
+                className={`min-w-[280px] max-w-[320px] flex-shrink-0 snap-center ${
+                  isPopular ? "min-w-[300px] max-w-[340px]" : ""
+                }`}
                 whileHover={{ 
                   y: isPopular ? 0 : -8,
                   transition: { duration: 0.2 }
@@ -362,7 +365,7 @@ export function PricingSection() {
                 <Card 
                   className={`relative overflow-hidden h-full transition-shadow duration-300 hover:shadow-xl ${
                     isPopular 
-                      ? "border-primary shadow-lg md:scale-105 z-10" 
+                      ? "border-primary border-2 shadow-lg scale-105 z-10" 
                       : isCurrent
                       ? "border-[hsl(var(--traffic-green))] border-2"
                       : "border-border/50"
@@ -389,6 +392,10 @@ export function PricingSection() {
                       </div>
                       <CardTitle className="text-lg">{tier.name}</CardTitle>
                     </div>
+                    
+                    {tier.tagline && (
+                      <p className="text-xs text-muted-foreground">{tier.tagline}</p>
+                    )}
                     
                     <div className="mt-2">
                       <AnimatePresence mode="wait">
@@ -445,7 +452,7 @@ export function PricingSection() {
                         <motion.p
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          className="text-[10px] text-amber-500 font-bold mt-1 uppercase tracking-wide"
+                          className="text-[10px] text-accent font-bold mt-1 uppercase tracking-wide"
                         >
                           🎉 Founding Member Price
                         </motion.p>
@@ -455,17 +462,12 @@ export function PricingSection() {
                   
                   <CardContent className="space-y-4">
                     <ul className="space-y-2 text-sm">
-                      {tier.features.slice(0, 5).map((feature, idx) => (
+                      {tier.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <Check className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0 mt-0.5" />
                           <span className="text-muted-foreground">{feature}</span>
                         </li>
                       ))}
-                      {tier.features.length > 5 && (
-                        <li className="text-xs text-muted-foreground pl-6">
-                          +{tier.features.length - 5} more features
-                        </li>
-                      )}
                     </ul>
                     
                     {isCurrent ? (
@@ -510,46 +512,20 @@ export function PricingSection() {
             );
           };
 
-          if (isFoundingPromo) {
-            // Promo: 3 tiers in a single row — Starter | Professional | Growth
-            return (
-              <motion.div 
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-[1000px] mx-auto"
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-              >
-                {tiers.map(t => renderCard(t))}
-              </motion.div>
-            );
-          }
-
-          // Non-promo: 3 rows — top pair, center hero, bottom pair
-          const topTiers = tiers.filter(([k]) => k === "starter" || k === "growth");
-          const centerTier = tiers.filter(([k]) => k === "professional");
-          const bottomTiers = tiers.filter(([k]) => k === "agency" || k === "enterprise");
-
           return (
             <motion.div
-              className="max-w-[1000px] mx-auto space-y-4"
+              className="relative w-full"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-50px" }}
             >
-              {/* Row 1: Starter + Growth */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {topTiers.map(t => renderCard(t))}
+              <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 px-4 -mx-4 scrollbar-thin scrollbar-track-muted/30 scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40 justify-start lg:justify-center">
+                {tiers.map((t, i) => renderCard(t, i))}
               </div>
-              {/* Row 2: Professional (centered) */}
-              <div className="max-w-md mx-auto">
-                {centerTier.map(t => renderCard(t))}
-              </div>
-              {/* Row 3: Agency + Enterprise */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {bottomTiers.map(t => renderCard(t))}
-              </div>
+              <p className="text-center text-xs text-muted-foreground mt-2 lg:hidden">
+                ← Swipe to see all plans →
+              </p>
             </motion.div>
           );
         })()}
