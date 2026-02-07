@@ -9,9 +9,9 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
-import { SlideViewer } from "@/components/slides/SlideViewer";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { SlideLibraryTTS } from "@/components/slides/SlideLibraryTTS";
+import { SALES_DECK_SLIDES } from "@/components/sales/SalesDeckSlides";
 
 function getFileIcon(fileName: string) {
   const lower = fileName.toLowerCase();
@@ -40,7 +40,7 @@ export default function CustomSlidesPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
-  const [viewingSlide, setViewingSlide] = useState<CustomSlide | null>(null);
+  const [activeSlideId, setActiveSlideId] = useState<string | null>(null);
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -50,7 +50,11 @@ export default function CustomSlidesPage() {
   };
 
   const handleOpenViewer = (slide: CustomSlide) => {
-    setViewingSlide(slide);
+    const customIndex = customSlides.findIndex(s => s.id === slide.id);
+    if (customIndex === -1) return;
+    const slideIndex = SALES_DECK_SLIDES.length + customIndex;
+    setActiveSlideId(slide.id);
+    window.dispatchEvent(new CustomEvent("openSalesDeckAtSlide", { detail: { slideIndex } }));
   };
 
   const handleOpenExternal = (slide: CustomSlide) => {
@@ -120,13 +124,6 @@ export default function CustomSlidesPage() {
         {/* TTS Instructions */}
         <SlideLibraryTTS />
 
-        {/* Embedded Viewer */}
-        {viewingSlide && (
-          <SlideViewer
-            slide={viewingSlide}
-            onClose={() => setViewingSlide(null)}
-          />
-        )}
 
         {/* Loading state */}
         {isLoading && (
@@ -162,14 +159,14 @@ export default function CustomSlidesPage() {
                 const fileType = getFileType(slide.file_name);
                 const badgeVariant = getTypeBadgeVariant(slide.file_name);
                 const isEditing = editingId === slide.id;
-                const isViewing = viewingSlide?.id === slide.id;
+                const isActive = activeSlideId === slide.id;
 
                 return (
                   <Card
                     key={slide.id}
                     className={cn(
                       "p-3 sm:p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/40 group overflow-hidden",
-                      isViewing && "border-primary/60 bg-primary/5"
+                      isActive && "border-primary/60 bg-primary/5"
                     )}
                     onClick={() => !isEditing && handleOpenViewer(slide)}
                   >
