@@ -419,7 +419,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         ) : (
           <Button variant="outline" className="gap-2">
             <Presentation className="h-4 w-4" />
-            Sales Deck
+            Slide Deck
           </Button>
         )}
       </DialogTrigger>
@@ -447,7 +447,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                       <Layers className="h-4 w-4" />
                       {customOnly ? "My Slides" : viewingSinglePresentation
                         ? (singlePresentationSlide?.title || singlePresentationSlide?.file_name || "Presentation")
-                        : "Sales Deck"}
+                        : "Slide Deck"}
                       <ChevronDown className="h-3.5 w-3.5 opacity-60" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -461,7 +461,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                       className={cn(activeDeck === "main" && !customOnly && "bg-accent")}
                     >
                       <Presentation className="h-4 w-4 mr-2" />
-                      Main Sales Deck
+                      Main Slide Deck
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     {addedPresentations.map(pres => (
@@ -493,7 +493,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
-                <span>{customOnly ? "My Slides" : "Sales Deck"}</span>
+                <span>{customOnly ? "My Slides" : "Slide Deck"}</span>
               )}
               {!customOnly && !viewingSinglePresentation && (
                 <Badge variant="outline" className="text-xs">
