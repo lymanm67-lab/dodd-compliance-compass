@@ -13,7 +13,7 @@ export const PRESENTATION_PAGES = [
   "/achievements",          // Gamification
   "/live-polls",            // Live Polls (Present tools)
   "#presentation-mode",     // Presentation Mode toggle
-  "#sales-deck",            // Sales Deck generator
+  "/custom-slides",          // Slide Deck
 ];
 
 interface PresentationContextType {
