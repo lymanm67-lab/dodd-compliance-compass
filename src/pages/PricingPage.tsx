@@ -105,21 +105,21 @@ export default function PricingPage() {
         {/* 2. Social Proof — How we stack up */}
         <CompetitiveComparison />
         
-        {/* 3. Pricing Cards — Make your choice */}
-        <PricingSection />
-        
-        {/* 4. Founding Member Urgency — Act now */}
+        {/* 3. Founding Member Urgency — Act now (prime before pricing) */}
         <FoundingMemberBonuses />
         
+        {/* 4. Pricing Cards — Make your choice */}
+        <PricingSection />
+        
         {/* 5. Detailed Features — Due diligence */}
-        <section className="py-16 bg-muted/30">
+        <section className="py-12 bg-muted/30">
           <div className="container px-4 max-w-7xl mx-auto">
             <FeatureComparisonTable />
           </div>
         </section>
 
         {/* 6. ROI Justification */}
-        <section className="py-16 bg-background">
+        <section className="py-12 bg-background">
           <div className="container px-4 max-w-5xl mx-auto">
             <PricingCalculator />
           </div>
@@ -129,7 +129,7 @@ export default function PricingPage() {
         <ConsultationValueComparison />
         
         {/* 8. County Boards Comparison */}
-        <section className="py-16 bg-muted/30">
+        <section className="py-12 bg-muted/30">
           <div className="container px-4 max-w-6xl mx-auto">
             <CountyBoardsComparisonTable />
           </div>
