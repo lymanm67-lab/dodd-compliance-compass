@@ -25,11 +25,11 @@ const QUARTERLY_PRICE_IDS = {
 
 // Annual prices (20% discount)
 const ANNUAL_PRICE_IDS = {
-  starter: "price_1Sw7GWLMtnFcNpvTbV0bU8u3",       // $1,046/year ($87/mo equivalent)
-  growth: "price_1Sw7GXLMtnFcNpvTGRoyhhlz",        // $2,006/year ($167/mo equivalent)
-  professional: "price_1Sw7GYLMtnFcNpvTZUCnLEJP",  // $3,350/year ($279/mo equivalent)
-  agency: "price_1Sw7GYLMtnFcNpvTRHHLYDFB",        // $4,694/year ($391/mo equivalent)
-  enterprise: "price_1Sw7GZLMtnFcNpvTgamajNtQ",    // $8,054/year ($671/mo equivalent)
+  starter: "price_1Sy7XgLMtnFcNpvTN187Oe8h",       // $1,046/year ($87/mo equivalent)
+  growth: "price_1Sy7XhLMtnFcNpvTQdId5e8O",        // $2,006/year ($167/mo equivalent)
+  professional: "price_1Sy7XiLMtnFcNpvT1THgZKaW",  // $3,350/year ($279/mo equivalent)
+  agency: "price_1Sy7XjLMtnFcNpvTCipWyZWY",        // $4,694/year ($391/mo equivalent)
+  enterprise: "price_1Sy7XjLMtnFcNpvTqfwTVAGe",    // $8,054/year ($671/mo equivalent)
 };
 
 // All tiers are eligible for 15-day free trial (card required upfront, charged after trial)

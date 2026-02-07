@@ -1,17 +1,17 @@
 # Memory: project/pricing-tiers-v2
 Updated: 2026-02-02
 
-## Pricing Tiers - QUARTERLY BILLING (Updated 2026-02-01)
-All plans are now billed quarterly to reduce churn. 15% discount for annual billing.
+## Pricing Tiers - QUARTERLY BILLING (Updated 2026-02-07)
+All plans are now billed quarterly to reduce churn. 20% discount for annual billing.
 
 ### Current Pricing Structure (Quarterly Billing)
-| Tier | Quarterly | Annual | Monthly Equiv | Trial | Client Range | Quarterly Price ID | Annual Price ID | Product ID |
-|------|-----------|--------|---------------|-------|--------------|-------------------|-----------------|------------|
-| Starter | $237 | $806 | $67-79 | None | <5 clients | price_1Sw7GLLMtnFcNpvTxCEP5TKi | price_1Sw7GWLMtnFcNpvTbV0bU8u3 | prod_Ttv6bThmrySQyY |
-| Growth | $447 | $1,520 | $127-149 | 15 days | 5-15 clients | price_1Sw7GMLMtnFcNpvTeB5ieIeX | price_1Sw7GXLMtnFcNpvTGRoyhhlz | prod_Ttv6Png8nsxHtE |
-| Professional | $747 | $2,540 | $212-249 | 15 days | 15-50 clients | price_1Sw7GNLMtnFcNpvT4yziiEzu | price_1Sw7GYLMtnFcNpvTZUCnLEJP | prod_Ttv6CVaI73XDWG |
-| Agency | $1,047 | $3,560 | $297-349 | 15 days | 50-100 clients | price_1Sw7GOLMtnFcNpvTghvwQ6AA | price_1Sw7GYLMtnFcNpvTRHHLYDFB | prod_Ttv6ZnW9Ff9BUz |
-| Enterprise | $1,797 | $6,110 | $509-599 | 15 days | 100+ clients | price_1Sw7GPLMtnFcNpvTmLAZ3nYf | price_1Sw7GZLMtnFcNpvTgamajNtQ | prod_Ttv63LX8HAU0mM |
+| Tier | Quarterly | Annual | Monthly Equiv | Trial | Client Range | Quarterly Price ID | Annual Price ID | Product ID | Annual Product ID |
+|------|-----------|--------|---------------|-------|--------------|-------------------|-----------------|------------|-------------------|
+| Starter | $327 | $1,046 | $87-109 | 15 days | <5 clients | price_1Sw7GLLMtnFcNpvTxCEP5TKi | price_1Sy7XgLMtnFcNpvTN187Oe8h | prod_Ttv6bThmrySQyY | prod_TvzWVJ7zrIOV10 |
+| Growth | $627 | $2,006 | $167-209 | 15 days | 5-15 clients | price_1Sw7GMLMtnFcNpvTeB5ieIeX | price_1Sy7XhLMtnFcNpvTQdId5e8O | prod_Ttv6Png8nsxHtE | prod_TvzW9ohlaiMxs3 |
+| Professional | $1,047 | $3,350 | $279-349 | 15 days | 15-50 clients | price_1Sw7GNLMtnFcNpvT4yziiEzu | price_1Sy7XiLMtnFcNpvT1THgZKaW | prod_Ttv6CVaI73XDWG | prod_TvzWPCrkUYrhXG |
+| Agency | $1,467 | $4,694 | $391-489 | 15 days | 50-100 clients | price_1Sw7GOLMtnFcNpvTghvwQ6AA | price_1Sy7XjLMtnFcNpvTCipWyZWY | prod_Ttv6ZnW9Ff9BUz | prod_TvzWlSVZDAwkaQ |
+| Enterprise | $2,517 | $8,054 | $671-839 | 15 days | 100+ clients | price_1Sw7GPLMtnFcNpvTmLAZ3nYf | price_1Sy7XjLMtnFcNpvTqfwTVAGe | prod_Ttv63LX8HAU0mM | prod_TvzWzfGCkJUEZ7 |
 
 ## Per-Seat Pricing (Added 2026-02-02)
 | Item | Price | Included | Eligible Tiers | Price ID | Product ID |
