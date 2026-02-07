@@ -22,6 +22,14 @@ const tierIcons = {
   enterprise: Crown,
 };
 
+const tierIconColors: Record<string, string> = {
+  starter: "text-[hsl(var(--blue-400))]",
+  growth: "text-[hsl(var(--gold-400))]",
+  professional: "text-[hsl(var(--traffic-green))]",
+  agency: "text-[hsl(var(--blue-600))]",
+  enterprise: "text-[hsl(var(--gold-500))]",
+};
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -377,7 +385,7 @@ export function PricingSection() {
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                         isPopular ? "bg-primary/10" : "bg-muted"
                       }`}>
-                        <Icon className={`h-4 w-4 ${isPopular ? "text-primary" : "text-muted-foreground"}`} />
+                        <Icon className={`h-4 w-4 ${tierIconColors[key] || "text-muted-foreground"}`} />
                       </div>
                       <CardTitle className="text-lg">{tier.name}</CardTitle>
                     </div>
