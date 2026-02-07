@@ -193,11 +193,11 @@ export function PricingSection() {
   const FOUNDING_COUPON_ID = "3HrEK99w";
 
   const allTiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
-  // During founding promo, show only 3 tiers with Professional in the middle (Most Popular)
-  const FOUNDING_TIER_ORDER = ["starter", "professional", "growth"];
-  const tiers = isFoundingPromo 
-    ? FOUNDING_TIER_ORDER.map(key => [key, SUBSCRIPTION_TIERS[key]] as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]])
-    : allTiers;
+  // Explicit display order — Professional (Most Popular) in the middle for all views
+  const DISPLAY_ORDER = isFoundingPromo 
+    ? ["starter", "professional", "growth"] 
+    : ["starter", "growth", "professional", "agency", "enterprise"];
+  const tiers = DISPLAY_ORDER.map(key => [key, SUBSCRIPTION_TIERS[key]] as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]]);
 
   const handleSubscribe = async (tierKey: string, tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
     if (!user) {
