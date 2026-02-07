@@ -23,7 +23,9 @@ import {
   Monitor,
   Vote,
   X,
-  Download
+  Download,
+  ChevronDown,
+  Layers,
 } from "lucide-react";
 import { SALES_DECK_SLIDES, type SalesDeckSlide } from "./SalesDeckSlides";
 import { useCustomSlides } from "@/hooks/useCustomSlides";
@@ -40,6 +42,13 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const APP_URL = "https://dodd-compliance-compass.lovable.app";
 
@@ -54,6 +63,9 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const [showNotes, setShowNotes] = useState(true);
   const [showLiveDemo, setShowLiveDemo] = useState(false);
   const [customOnly, setCustomOnly] = useState(false);
+  // "main" = full deck, or a slide ID to show that single custom presentation
+  const [activeDeck, setActiveDeck] = useState<"main" | string>("main");
+  const [addedPresentations, setAddedPresentations] = useState<Array<{ id: string; title: string }>>([]);
   const { isPresentationMode, togglePresentationMode, disablePresentationMode } = usePresentation();
   const { customSlides } = useCustomSlides();
   const navigate = useNavigate();
@@ -69,7 +81,6 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   }, [isOpen]);
 
   // Listen for external "open at slide" events from Custom Slides page
-  // Use a global flag so only the first handler that fires processes the event
   useEffect(() => {
     const handler = (e: Event) => {
       const detail = (e as CustomEvent).detail;
@@ -78,6 +89,9 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         const isCustomOnlyMode = !!detail.customOnly;
         console.log("[SalesDeck] Opening at slide index:", detail.slideIndex, "customOnly:", isCustomOnlyMode);
         setCustomOnly(isCustomOnlyMode);
+        if (isCustomOnlyMode) {
+          setActiveDeck("main"); // still uses the customOnly path
+        }
         setCurrentSlide(detail.slideIndex);
         setIsOpen(true);
       }
@@ -86,10 +100,31 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
     return () => window.removeEventListener("openSalesDeckAtSlide", handler);
   }, []);
 
+  // Listen for "addPresentationsToDeck" events
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.slides?.length) {
+        const newPresentations = detail.slides.map((s: any) => ({
+          id: s.id,
+          title: s.title || s.file_name,
+        }));
+        setAddedPresentations(prev => {
+          const existingIds = new Set(prev.map(p => p.id));
+          const unique = newPresentations.filter((p: any) => !existingIds.has(p.id));
+          return [...prev, ...unique];
+        });
+      }
+    };
+    window.addEventListener("addPresentationsToDeck", handler);
+    return () => window.removeEventListener("addPresentationsToDeck", handler);
+  }, []);
+
   const handleDialogClose = (open: boolean) => {
     setIsOpen(open);
     if (!open) {
       setCustomOnly(false);
+      setActiveDeck("main");
       if (isPresentationMode) {
         disablePresentationMode();
         navigate("/command-center");
@@ -97,8 +132,19 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
     }
   };
 
+  // When viewing a specific added presentation, filter to just that slide
+  const viewingSinglePresentation = activeDeck !== "main" && !customOnly;
+  const singlePresentationSlide = viewingSinglePresentation
+    ? customSlides.find(s => s.id === activeDeck)
+    : null;
+
   const activeSlides = customOnly ? [] : SALES_DECK_SLIDES;
-  const totalSlideCount = activeSlides.length + customSlides.length;
+  const effectiveCustomSlides = viewingSinglePresentation && singlePresentationSlide
+    ? [singlePresentationSlide]
+    : customSlides;
+  const totalSlideCount = viewingSinglePresentation
+    ? 1
+    : activeSlides.length + effectiveCustomSlides.length;
 
   const goToNextSlide = () => {
     setShowLiveDemo(false);
@@ -316,7 +362,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   };
 
   const isCustomSlide = currentSlide >= activeSlides.length;
-  const currentCustomSlide = isCustomSlide ? customSlides[currentSlide - activeSlides.length] : null;
+  const currentCustomSlide = isCustomSlide ? effectiveCustomSlides[currentSlide - activeSlides.length] : null;
   const isCustomPptx = currentCustomSlide?.file_name?.toLowerCase().endsWith(".pptx");
   const isCustomPdf = currentCustomSlide?.file_name?.toLowerCase().endsWith(".pdf");
   const isCustomDocument = isCustomPptx || isCustomPdf;
@@ -373,16 +419,59 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500" />
                 </span>
               )}
-              <span>{customOnly ? "My Slides" : "Sales Deck"}</span>
-              {!customOnly && (
+              {/* Deck switcher dropdown */}
+              {addedPresentations.length > 0 ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="sm" className="gap-1.5 h-8 px-2 font-semibold text-base">
+                      <Layers className="h-4 w-4" />
+                      {customOnly ? "My Slides" : viewingSinglePresentation
+                        ? (singlePresentationSlide?.title || singlePresentationSlide?.file_name || "Presentation")
+                        : "Sales Deck"}
+                      <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="z-[100] bg-popover min-w-[200px]">
+                    <DropdownMenuItem
+                      onClick={() => {
+                        setActiveDeck("main");
+                        setCustomOnly(false);
+                        setCurrentSlide(0);
+                      }}
+                      className={cn(activeDeck === "main" && !customOnly && "bg-accent")}
+                    >
+                      <Presentation className="h-4 w-4 mr-2" />
+                      Main Sales Deck
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    {addedPresentations.map(pres => (
+                      <DropdownMenuItem
+                        key={pres.id}
+                        onClick={() => {
+                          setActiveDeck(pres.id);
+                          setCustomOnly(false);
+                          setCurrentSlide(0);
+                        }}
+                        className={cn(activeDeck === pres.id && "bg-accent")}
+                      >
+                        <Layers className="h-4 w-4 mr-2" />
+                        <span className="truncate">{pres.title}</span>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <span>{customOnly ? "My Slides" : "Sales Deck"}</span>
+              )}
+              {!customOnly && !viewingSinglePresentation && (
                 <Badge variant="outline" className="text-xs">
                   <Clock className="h-3 w-3 mr-1" />
                   {currentSlideData.section} ({currentSlideData.sectionTime})
                 </Badge>
               )}
-              {customOnly && (
+              {(customOnly || viewingSinglePresentation) && (
                 <Badge variant="outline" className="text-xs">
-                  {currentSlide + 1} / {customSlides.length}
+                  {currentSlide + 1} / {totalSlideCount}
                 </Badge>
               )}
             </div>
@@ -751,7 +840,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         )}
 
         {/* Section Progress */}
-        {!customOnly && (
+        {!customOnly && !viewingSinglePresentation && (
           <div className="flex items-center gap-1 justify-center py-2 flex-wrap">
             {sections.map((section, i) => (
               <div
@@ -766,7 +855,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                 {section}
               </div>
             ))}
-            {customSlides.length > 0 && (
+            {effectiveCustomSlides.length > 0 && (
               <div
                 className={cn(
                   "px-2 py-1 text-xs rounded-full transition-colors",
@@ -775,7 +864,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                     : "bg-muted text-muted-foreground"
                 )}
               >
-                Custom ({customSlides.length})
+                Custom ({effectiveCustomSlides.length})
               </div>
             )}
           </div>
@@ -805,7 +894,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                 title={slide.title}
               />
             ))}
-            {customSlides.map((slide, i) => (
+            {effectiveCustomSlides.map((slide, i) => (
               <button
                 key={`custom-${slide.id}`}
                 onClick={() => setCurrentSlide(activeSlides.length + i)}
