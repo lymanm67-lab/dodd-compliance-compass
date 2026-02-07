@@ -11,6 +11,7 @@ import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { isFoundingPromoActive, getFoundingPromoExpiry } from "@/hooks/useFoundingMember";
+import { FoundingMemberBonuses } from "@/components/pricing/FoundingMemberBonuses";
 
 const tierIcons: Record<string, any> = {
   starter: Zap,
@@ -302,7 +303,10 @@ export default function WebinarOfferPage() {
           </div>
         </section>
 
-        {/* Footer */}
+        {/* Founding Member Bonuses */}
+        <FoundingMemberBonuses />
+
+
         <footer className="border-t py-6">
           <div className="container mx-auto px-4 text-center text-xs text-muted-foreground">
             © {new Date().getFullYear()} Focused Driven Compliance, LLC. All rights reserved.
