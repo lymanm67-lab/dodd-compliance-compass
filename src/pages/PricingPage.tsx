@@ -86,8 +86,8 @@ export default function PricingPage() {
         {/* Tagline Hero */}
         <section className="py-12 bg-gradient-to-b from-primary/5 to-background">
           <div className="container px-4 max-w-4xl mx-auto text-center">
-            <Badge variant="secondary" className="mb-4">
-              <Shield className="h-3 w-3 mr-1" />
+            <Badge variant="secondary" className="mb-4 bg-primary/10 text-primary border-primary/20">
+              <Shield className="h-3 w-3 mr-1 text-emerald-500" />
               HCBS Provider Toolkit
             </Badge>
             <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2">
