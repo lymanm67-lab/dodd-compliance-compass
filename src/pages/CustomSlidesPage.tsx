@@ -1,13 +1,15 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useCustomSlides, CustomSlide } from "@/hooks/useCustomSlides";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Upload, FileText, Image, Presentation, ExternalLink, Play, Trash2, Loader2 } from "lucide-react";
+import { Upload, FileText, Image, Presentation, ExternalLink, Play, Trash2, Loader2, Pencil, Share2, Check, X } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { SALES_DECK_SLIDES } from "@/components/sales/SalesDeckSlides";
+import { toast } from "sonner";
+import { Input } from "@/components/ui/input";
 
 function getFileIcon(fileName: string) {
   const lower = fileName.toLowerCase();
@@ -32,8 +34,10 @@ function getTypeBadgeVariant(fileName: string): "default" | "secondary" | "outli
 }
 
 export default function CustomSlidesPage() {
-  const { customSlides, isLoading, isUploading, uploadSlides, deleteSlide } = useCustomSlides();
+  const { customSlides, isLoading, isUploading, uploadSlides, deleteSlide, updateTitle } = useCustomSlides();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editValue, setEditValue] = useState("");
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -43,13 +47,38 @@ export default function CustomSlidesPage() {
   };
 
   const handleOpenInDeck = (slideIndex: number) => {
-    // Dispatch custom event to open deck at specific slide
     const deckIndex = SALES_DECK_SLIDES.length + slideIndex;
+    // Small delay to ensure the deck component processes the event
     window.dispatchEvent(new CustomEvent("openSalesDeckAtSlide", { detail: { slideIndex: deckIndex } }));
   };
 
   const handleOpenExternal = (slide: CustomSlide) => {
     window.open(slide.publicUrl, "_blank");
+  };
+
+  const handleShare = (slide: CustomSlide) => {
+    navigator.clipboard.writeText(slide.publicUrl).then(() => {
+      toast.success("Link copied to clipboard!");
+    }).catch(() => {
+      toast.error("Failed to copy link.");
+    });
+  };
+
+  const handleStartEdit = (slide: CustomSlide, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setEditingId(slide.id);
+    setEditValue(slide.title || slide.file_name);
+  };
+
+  const handleSaveEdit = async (slideId: string) => {
+    if (editValue.trim()) {
+      await updateTitle(slideId, editValue.trim());
+    }
+    setEditingId(null);
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
   };
 
   return (
@@ -120,6 +149,7 @@ export default function CustomSlidesPage() {
                 const FileIcon = getFileIcon(slide.file_name);
                 const fileType = getFileType(slide.file_name);
                 const badgeVariant = getTypeBadgeVariant(slide.file_name);
+                const isEditing = editingId === slide.id;
 
                 return (
                   <Card
@@ -127,7 +157,7 @@ export default function CustomSlidesPage() {
                     className={cn(
                       "flex items-center gap-4 p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/40 group"
                     )}
-                    onClick={() => handleOpenInDeck(index)}
+                    onClick={() => !isEditing && handleOpenInDeck(index)}
                   >
                     {/* Icon */}
                     <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -136,15 +166,38 @@ export default function CustomSlidesPage() {
 
                     {/* Info */}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <p className="font-medium truncate">{slide.title || slide.file_name}</p>
-                        <Badge variant={badgeVariant} className="text-[10px] flex-shrink-0">
-                          {fileType}
-                        </Badge>
-                      </div>
-                      <p className="text-xs text-muted-foreground truncate">
-                        {slide.file_name} • Uploaded {format(new Date(slide.created_at), "MMM d, yyyy")}
-                      </p>
+                      {isEditing ? (
+                        <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                          <Input
+                            value={editValue}
+                            onChange={(e) => setEditValue(e.target.value)}
+                            className="h-8 text-sm"
+                            autoFocus
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") handleSaveEdit(slide.id);
+                              if (e.key === "Escape") handleCancelEdit();
+                            }}
+                          />
+                          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleSaveEdit(slide.id)}>
+                            <Check className="h-3.5 w-3.5" />
+                          </Button>
+                          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={handleCancelEdit}>
+                            <X className="h-3.5 w-3.5" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <>
+                          <div className="flex items-center gap-2">
+                            <p className="font-medium truncate">{slide.title || slide.file_name}</p>
+                            <Badge variant={badgeVariant} className="text-[10px] flex-shrink-0">
+                              {fileType}
+                            </Badge>
+                          </div>
+                          <p className="text-xs text-muted-foreground truncate">
+                            {slide.file_name} • Uploaded {format(new Date(slide.created_at), "MMM d, yyyy")}
+                          </p>
+                        </>
+                      )}
                     </div>
 
                     {/* Actions */}
@@ -172,6 +225,27 @@ export default function CustomSlidesPage() {
                         }}
                       >
                         <ExternalLink className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        title="Edit Title"
+                        onClick={(e) => handleStartEdit(slide, e)}
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        title="Share Link"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleShare(slide);
+                        }}
+                      >
+                        <Share2 className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"
