@@ -98,6 +98,7 @@ import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import WebinarPage from "./pages/WebinarPage";
 import LivePollsPage from "./pages/LivePollsPage";
+import CustomSlidesPage from "./pages/CustomSlidesPage";
 import PollJoinPage from "./pages/PollJoinPage";
 import PollVotePage from "./pages/PollVotePage";
 import DODDChangesPage from "./pages/DODDChangesPage";
@@ -413,6 +414,7 @@ function AnimatedRoutes() {
             <Route path="/poll" element={<PollJoinPage />} />
             <Route path="/poll/:code" element={<PollVotePage />} />
             <Route path="/live-polls" element={<LivePollsPage />} />
+            <Route path="/custom-slides" element={<CustomSlidesPage />} />
             
             {/* SEO Landing Pages */}
             <Route path="/ohio-dodd-audit-checklist" element={<OhioDODDAuditChecklistPage />} />

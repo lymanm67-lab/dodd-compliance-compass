@@ -146,6 +146,7 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "#presentation-mode", label: "Presentation Mode", icon: Eye, iconColor: "text-violet-400" },
       { href: "#sales-deck", label: "Sales Deck", icon: Presentation, iconColor: "text-pink-400" },
+      { href: "/custom-slides", label: "My Slides", icon: FileText, iconColor: "text-amber-400" },
       { href: "/live-polls", label: "Live Polls", icon: Vote, iconColor: "text-cyan-400" },
     ],
   },
