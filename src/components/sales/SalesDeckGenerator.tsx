@@ -53,6 +53,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showNotes, setShowNotes] = useState(true);
   const [showLiveDemo, setShowLiveDemo] = useState(false);
+  const [customOnly, setCustomOnly] = useState(false);
   const { isPresentationMode, togglePresentationMode, disablePresentationMode } = usePresentation();
   const { customSlides } = useCustomSlides();
   const navigate = useNavigate();
@@ -74,7 +75,9 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       const detail = (e as CustomEvent).detail;
       if (detail?.slideIndex != null && !detail._handled) {
         detail._handled = true;
-        console.log("[SalesDeck] Opening at slide index:", detail.slideIndex);
+        const isCustomOnlyMode = !!detail.customOnly;
+        console.log("[SalesDeck] Opening at slide index:", detail.slideIndex, "customOnly:", isCustomOnlyMode);
+        setCustomOnly(isCustomOnlyMode);
         setCurrentSlide(detail.slideIndex);
         setIsOpen(true);
       }
@@ -85,13 +88,17 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
 
   const handleDialogClose = (open: boolean) => {
     setIsOpen(open);
-    if (!open && isPresentationMode) {
-      disablePresentationMode();
-      navigate("/command-center");
+    if (!open) {
+      setCustomOnly(false);
+      if (isPresentationMode) {
+        disablePresentationMode();
+        navigate("/command-center");
+      }
     }
   };
 
-  const totalSlideCount = SALES_DECK_SLIDES.length + customSlides.length;
+  const activeSlides = customOnly ? [] : SALES_DECK_SLIDES;
+  const totalSlideCount = activeSlides.length + customSlides.length;
 
   const goToNextSlide = () => {
     setShowLiveDemo(false);
@@ -308,8 +315,8 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
     `;
   };
 
-  const isCustomSlide = currentSlide >= SALES_DECK_SLIDES.length;
-  const currentCustomSlide = isCustomSlide ? customSlides[currentSlide - SALES_DECK_SLIDES.length] : null;
+  const isCustomSlide = currentSlide >= activeSlides.length;
+  const currentCustomSlide = isCustomSlide ? customSlides[currentSlide - activeSlides.length] : null;
   const isCustomPptx = currentCustomSlide?.file_name?.toLowerCase().endsWith(".pptx");
   const isCustomPdf = currentCustomSlide?.file_name?.toLowerCase().endsWith(".pdf");
   const isCustomDocument = isCustomPptx || isCustomPdf;
@@ -330,10 +337,10 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         imagePosition: "background" as const,
         hideTitle: isCustomDocument ? false : true,
       } as SalesDeckSlide
-    : SALES_DECK_SLIDES[currentSlide];
+    : activeSlides[currentSlide];
 
   // Group slides by section for the section indicator
-  const sections = [...new Set(SALES_DECK_SLIDES.map(s => s.section))];
+  const sections = [...new Set(activeSlides.map(s => s.section))];
   const currentSectionIndex = isCustomSlide ? -1 : sections.indexOf(currentSlideData.section);
 
   return (
@@ -366,11 +373,18 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500" />
                 </span>
               )}
-              <span>Sales Deck</span>
-              <Badge variant="outline" className="text-xs">
-                <Clock className="h-3 w-3 mr-1" />
-                {currentSlideData.section} ({currentSlideData.sectionTime})
-              </Badge>
+              <span>{customOnly ? "My Slides" : "Sales Deck"}</span>
+              {!customOnly && (
+                <Badge variant="outline" className="text-xs">
+                  <Clock className="h-3 w-3 mr-1" />
+                  {currentSlideData.section} ({currentSlideData.sectionTime})
+                </Badge>
+              )}
+              {customOnly && (
+                <Badge variant="outline" className="text-xs">
+                  {currentSlide + 1} / {customSlides.length}
+                </Badge>
+              )}
             </div>
             <div className="flex items-center gap-1">
               {/* Presentation Mode toggle */}
@@ -737,33 +751,35 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
         )}
 
         {/* Section Progress */}
-        <div className="flex items-center gap-1 justify-center py-2 flex-wrap">
-          {sections.map((section, i) => (
-            <div
-              key={section}
-              className={cn(
-                "px-2 py-1 text-xs rounded-full transition-colors",
-                i === currentSectionIndex 
-                  ? "bg-primary text-primary-foreground" 
-                  : "bg-muted text-muted-foreground"
-              )}
-            >
-              {section}
-            </div>
-          ))}
-          {customSlides.length > 0 && (
-            <div
-              className={cn(
-                "px-2 py-1 text-xs rounded-full transition-colors",
-                isCustomSlide
-                  ? "bg-primary text-primary-foreground" 
-                  : "bg-muted text-muted-foreground"
-              )}
-            >
-              Custom ({customSlides.length})
-            </div>
-          )}
-        </div>
+        {!customOnly && (
+          <div className="flex items-center gap-1 justify-center py-2 flex-wrap">
+            {sections.map((section, i) => (
+              <div
+                key={section}
+                className={cn(
+                  "px-2 py-1 text-xs rounded-full transition-colors",
+                  i === currentSectionIndex 
+                    ? "bg-primary text-primary-foreground" 
+                    : "bg-muted text-muted-foreground"
+                )}
+              >
+                {section}
+              </div>
+            ))}
+            {customSlides.length > 0 && (
+              <div
+                className={cn(
+                  "px-2 py-1 text-xs rounded-full transition-colors",
+                  isCustomSlide
+                    ? "bg-primary text-primary-foreground" 
+                    : "bg-muted text-muted-foreground"
+                )}
+              >
+                Custom ({customSlides.length})
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Navigation */}
         <div className="flex items-center justify-between pt-2">
@@ -778,7 +794,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
 
           {/* Slide indicators */}
           <div className="flex gap-1.5 flex-wrap justify-center max-w-md">
-            {SALES_DECK_SLIDES.map((slide, i) => (
+            {!customOnly && activeSlides.map((slide, i) => (
               <button
                 key={i}
                 onClick={() => setCurrentSlide(i)}
@@ -792,10 +808,10 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
             {customSlides.map((slide, i) => (
               <button
                 key={`custom-${slide.id}`}
-                onClick={() => setCurrentSlide(SALES_DECK_SLIDES.length + i)}
+                onClick={() => setCurrentSlide(activeSlides.length + i)}
                 className={cn(
                   "w-2 h-2 rounded-full transition-colors ring-1 ring-primary/30",
-                  SALES_DECK_SLIDES.length + i === currentSlide ? "bg-primary" : "bg-accent hover:bg-accent-foreground/50"
+                  activeSlides.length + i === currentSlide ? "bg-primary" : "bg-accent hover:bg-accent-foreground/50"
                 )}
                 title={slide.title || slide.file_name}
               />

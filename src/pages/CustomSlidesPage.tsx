@@ -11,7 +11,6 @@ import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { SlideLibraryTTS } from "@/components/slides/SlideLibraryTTS";
-import { SALES_DECK_SLIDES } from "@/components/sales/SalesDeckSlides";
 
 function getFileIcon(fileName: string) {
   const lower = fileName.toLowerCase();
@@ -52,9 +51,8 @@ export default function CustomSlidesPage() {
   const handleOpenViewer = (slide: CustomSlide) => {
     const customIndex = customSlides.findIndex(s => s.id === slide.id);
     if (customIndex === -1) return;
-    const slideIndex = SALES_DECK_SLIDES.length + customIndex;
     setActiveSlideId(slide.id);
-    window.dispatchEvent(new CustomEvent("openSalesDeckAtSlide", { detail: { slideIndex } }));
+    window.dispatchEvent(new CustomEvent("openSalesDeckAtSlide", { detail: { slideIndex: customIndex, customOnly: true } }));
   };
 
   const handleOpenExternal = (slide: CustomSlide) => {
