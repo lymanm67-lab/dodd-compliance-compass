@@ -48,8 +48,11 @@ export default function CustomSlidesPage() {
 
   const handleOpenInDeck = (slideIndex: number) => {
     const deckIndex = SALES_DECK_SLIDES.length + slideIndex;
-    // Small delay to ensure the deck component processes the event
-    window.dispatchEvent(new CustomEvent("openSalesDeckAtSlide", { detail: { slideIndex: deckIndex } }));
+    // Dispatch event to open Sales Deck at the custom slide
+    setTimeout(() => {
+      window.dispatchEvent(new CustomEvent("openSalesDeckAtSlide", { detail: { slideIndex: deckIndex } }));
+    }, 100);
+    toast.info("Opening slide in Sales Deck...");
   };
 
   const handleOpenExternal = (slide: CustomSlide) => {
@@ -201,7 +204,7 @@ export default function CustomSlidesPage() {
                     </div>
 
                     {/* Actions */}
-                    <div className="flex items-center gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex items-center gap-1 flex-shrink-0">
                       <Button
                         variant="ghost"
                         size="icon"
