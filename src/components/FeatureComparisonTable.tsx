@@ -100,13 +100,13 @@ export function FeatureComparisonTable() {
                 {TIER_INFO.map((tier) => {
                   const Icon = tier.icon;
                   return (
-                    <TableHead key={tier.id} className="text-center min-w-[100px]">
+                    <TableHead key={tier.id} className="text-center min-w-[80px] sm:min-w-[100px]">
                       <div className="flex flex-col items-center gap-1">
-                        <Icon className={cn("h-5 w-5", tier.color)} />
-                        <span className="font-semibold">{tier.name}</span>
-                        <span className="text-xs text-muted-foreground">{tier.price}</span>
+                        <Icon className={cn("h-4 w-4 sm:h-5 sm:w-5", tier.color)} />
+                        <span className="font-semibold text-[10px] sm:text-xs whitespace-nowrap">{tier.name}</span>
+                        <span className="text-[10px] sm:text-xs text-muted-foreground whitespace-nowrap">{tier.price}</span>
                         {tier.popular && (
-                          <Badge variant="default" className="text-[10px] px-1.5 py-0">
+                          <Badge variant="default" className="text-[8px] sm:text-[10px] px-1 sm:px-1.5 py-0 whitespace-nowrap">
                             Popular
                           </Badge>
                         )}
