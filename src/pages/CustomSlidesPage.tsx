@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { SlideViewer } from "@/components/slides/SlideViewer";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { SlideLibraryTTS } from "@/components/slides/SlideLibraryTTS";
 
 function getFileIcon(fileName: string) {
   const lower = fileName.toLowerCase();
@@ -115,6 +116,9 @@ export default function CustomSlidesPage() {
             </Button>
           </div>
         </div>
+
+        {/* TTS Instructions */}
+        <SlideLibraryTTS />
 
         {/* Embedded Viewer */}
         {viewingSlide && (
