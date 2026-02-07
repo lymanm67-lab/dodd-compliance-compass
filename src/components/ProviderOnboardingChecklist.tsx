@@ -97,7 +97,7 @@ const ONBOARDING_CHECKLIST: ChecklistSection[] = [
     id: "dodd-certification",
     title: "DODD Certification",
     icon: Shield,
-    description: "Get certified as a DD provider with Ohio DODD",
+     description: "Get certified as a DD provider with Ohio DODD",
     items: [
       {
         id: "dodd-application",
