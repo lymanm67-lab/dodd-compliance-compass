@@ -190,8 +190,8 @@ export function ComparisonSection() {
                   <h3 className="font-semibold text-lg text-foreground mb-1">
                     Already Using Billing Software?
                   </h3>
-                  <p className="text-muted-foreground text-sm">
-                    FDC works <strong>alongside</strong> your existing billing tools—we handle compliance so you can focus on operations. 
+                   <p className="text-muted-foreground text-sm">
+                     FocusOS works <strong>alongside</strong> your existing billing tools—we handle compliance so you can focus on operations. 
                     No need to switch; we complement what you already use.
                   </p>
                 </div>
