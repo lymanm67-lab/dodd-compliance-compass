@@ -9,10 +9,11 @@ import { CountyBoardsComparisonTable } from "@/components/CountyBoardsComparison
 import { ConsultationValueComparison } from "@/components/ConsultationValueComparison";
 import { CompetitiveComparison } from "@/components/CompetitiveComparison";
 import { FoundingMemberBonuses } from "@/components/pricing/FoundingMemberBonuses";
+import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
 import { Badge } from "@/components/ui/badge";
-import { Shield, Loader2 } from "lucide-react";
+import { Shield, Loader2, BarChart3, Table2, MapPin } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
 import { toast } from "sonner";
@@ -111,27 +112,47 @@ export default function PricingPage() {
         {/* 4. Pricing Cards — Make your choice */}
         <PricingSection />
         
-        {/* 5. Detailed Features — Due diligence */}
-        <section className="py-10 bg-muted/30">
-          <div className="container px-4 max-w-7xl mx-auto">
-            <FeatureComparisonTable />
-          </div>
-        </section>
+        {/* 5. Upsell — App + Consultation */}
+        <ConsultationValueComparison />
 
         {/* 6. ROI Justification */}
         <section className="py-10 bg-background">
           <div className="container px-4 max-w-5xl mx-auto">
-            <PricingCalculator />
+            <CollapsiblePageSection
+              title="ROI Calculator"
+              description="See how much time and money FocusOS saves your agency"
+              icon={<BarChart3 className="w-5 h-5 md:w-6 md:h-6 text-primary" />}
+            >
+              <div className="container px-4 max-w-5xl mx-auto">
+                <PricingCalculator />
+              </div>
+            </CollapsiblePageSection>
           </div>
         </section>
-        
-        {/* 7. Upsell — App + Consultation */}
-        <ConsultationValueComparison />
-        
-        {/* 8. County Boards Comparison */}
+
+        {/* 7. Detailed Features — Due diligence */}
         <section className="py-10 bg-muted/30">
+          <div className="container px-4 max-w-7xl mx-auto">
+            <CollapsiblePageSection
+              title="Full Feature Comparison"
+              description="See exactly what's included in every plan"
+              icon={<Table2 className="w-5 h-5 md:w-6 md:h-6 text-primary" />}
+            >
+              <FeatureComparisonTable />
+            </CollapsiblePageSection>
+          </div>
+        </section>
+
+        {/* 8. County Boards Comparison */}
+        <section className="py-10 bg-background">
           <div className="container px-4 max-w-6xl mx-auto">
-            <CountyBoardsComparisonTable />
+            <CollapsiblePageSection
+              title="County Boards Comparison"
+              description="Compare features across Ohio's 88 County Boards of DD"
+              icon={<MapPin className="w-5 h-5 md:w-6 md:h-6 text-primary" />}
+            >
+              <CountyBoardsComparisonTable />
+            </CollapsiblePageSection>
           </div>
         </section>
         
