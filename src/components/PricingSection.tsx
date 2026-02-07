@@ -193,7 +193,7 @@ export function PricingSection() {
   const FOUNDING_COUPON_ID = "3HrEK99w";
 
   const allTiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
-  // Explicit display order — Professional (Most Popular) in the middle for all views
+  // Explicit display order — Professional (Most Popular) always visually centered
   const DISPLAY_ORDER = isFoundingPromo 
     ? ["starter", "professional", "growth"] 
     : ["starter", "growth", "professional", "agency", "enterprise"];
@@ -335,18 +335,9 @@ export function PricingSection() {
           </motion.div>
         </motion.div>
 
-        <motion.div 
-          className={`grid gap-4 max-w-[1400px] mx-auto ${
-            isFoundingPromo 
-              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" 
-              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
-          }`}
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          {tiers.map(([key, tier], index) => {
+        {/* Pricing Cards - Professional always visually centered */}
+        {(() => {
+          const renderCard = ([key, tier]: [string, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]]) => {
             const Icon = tierIcons[key as keyof typeof tierIcons] || Star;
             const isPopular = tier.popular;
             const isCurrent = isCurrentPlan(key);
@@ -509,8 +500,51 @@ export function PricingSection() {
                 </Card>
               </motion.div>
             );
-          })}
-        </motion.div>
+          };
+
+          if (isFoundingPromo) {
+            // Promo: 3 tiers in a single row — Starter | Professional | Growth
+            return (
+              <motion.div 
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-[1000px] mx-auto"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+              >
+                {tiers.map(t => renderCard(t))}
+              </motion.div>
+            );
+          }
+
+          // Non-promo: 3 rows — top pair, center hero, bottom pair
+          const topTiers = tiers.filter(([k]) => k === "starter" || k === "growth");
+          const centerTier = tiers.filter(([k]) => k === "professional");
+          const bottomTiers = tiers.filter(([k]) => k === "agency" || k === "enterprise");
+
+          return (
+            <motion.div
+              className="max-w-[1000px] mx-auto space-y-4"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+            >
+              {/* Row 1: Starter + Growth */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {topTiers.map(t => renderCard(t))}
+              </div>
+              {/* Row 2: Professional (centered) */}
+              <div className="max-w-md mx-auto">
+                {centerTier.map(t => renderCard(t))}
+              </div>
+              {/* Row 3: Agency + Enterprise */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {bottomTiers.map(t => renderCard(t))}
+              </div>
+            </motion.div>
+          );
+        })()}
 
         {/* Contact CTA for larger agencies during founding promo */}
         {isFoundingPromo && (
