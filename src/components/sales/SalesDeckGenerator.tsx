@@ -62,7 +62,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showNotes, setShowNotes] = useState(true);
   const [showLiveDemo, setShowLiveDemo] = useState(false);
-  const [customOnly, setCustomOnly] = useState(false);
+  const [customOnly, setCustomOnly] = useState(true);
   // "main" = full deck, or a slide ID to show that single custom presentation
   const [activeDeck, setActiveDeck] = useState<"main" | string>("main");
   const [addedPresentations, setAddedPresentations] = useState<Array<{ id: string; title: string }>>([]);
@@ -126,7 +126,7 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
       setAddedPresentations([]);
       setActiveDeck("main");
       setCurrentSlide(0);
-      setCustomOnly(false);
+      setCustomOnly(true);
       setShowLiveDemo(false);
       setShowNotes(true);
     }
