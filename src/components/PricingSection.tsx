@@ -219,7 +219,7 @@ export function PricingSection() {
       // Pass coupon if founding member promo is active
       const url = await createCheckout(priceId, isAnnual, isFoundingPromo ? FOUNDING_COUPON_ID : undefined);
       if (url) {
-        window.location.href = url;
+        window.open(url, "_blank");
       }
     } catch (error) {
       console.error("Checkout error:", error);
