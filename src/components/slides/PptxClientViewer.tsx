@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Loader2, Download, AlertCircle } from "lucide-react";
 import JSZip from "jszip";
@@ -8,34 +8,29 @@ interface PptxClientViewerProps {
   title: string;
 }
 
-interface SlideImage {
+interface SlideData {
   index: number;
-  dataUrl: string;
+  texts: string[];
+  imageDataUrl: string | null;
 }
 
 /**
- * Client-side PPTX viewer that extracts slide images from the PPTX file
- * and renders them with next/prev navigation.
+ * Client-side PPTX viewer that extracts slide content from PPTX files
+ * and renders them with prev/next navigation.
  *
- * Approach: PPTX files are ZIP archives. We extract embedded images and
- * slide relationship data to render a visual representation of each slide.
- * For slides without embedded images we render the text content on a canvas.
+ * PPTX files are ZIP archives containing XML slide data and embedded media.
+ * We extract text content and any embedded images to render each slide.
  */
 export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
-  const [slides, setSlides] = useState<SlideImage[]>([]);
+  const [slides, setSlides] = useState<SlideData[]>([]);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [totalSlides, setTotalSlides] = useState(0);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   const parseSlideXml = useCallback((xmlString: string) => {
     const parser = new DOMParser();
     const doc = parser.parseFromString(xmlString, "application/xml");
     const texts: string[] = [];
-
-    // Extract text from <a:t> elements (PowerPoint text runs)
     const textNodes = doc.getElementsByTagNameNS(
       "http://schemas.openxmlformats.org/drawingml/2006/main",
       "t"
@@ -47,104 +42,26 @@ export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
     return texts;
   }, []);
 
-  const renderSlideToCanvas = useCallback(
-    (texts: string[], slideNumber: number, total: number): string => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 960;
-      canvas.height = 540;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return "";
-
-      // Background
-      ctx.fillStyle = "#1a1a2e";
-      ctx.fillRect(0, 0, 960, 540);
-
-      // Slide number badge
-      ctx.fillStyle = "rgba(255,255,255,0.1)";
-      ctx.fillRect(860, 10, 90, 30);
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "14px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(`${slideNumber}/${total}`, 905, 30);
-
-      if (texts.length === 0) {
-        ctx.fillStyle = "#64748b";
-        ctx.font = "18px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("(No text content on this slide)", 480, 270);
-        return canvas.toDataURL("image/png");
+  const parseSlideRels = useCallback((xmlString: string) => {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(xmlString, "application/xml");
+    const imageRefs: string[] = [];
+    const rels = doc.getElementsByTagName("Relationship");
+    for (let i = 0; i < rels.length; i++) {
+      const type = rels[i].getAttribute("Type") || "";
+      const target = rels[i].getAttribute("Target") || "";
+      if (type.includes("/image") && target) {
+        // Resolve relative path: ../media/image1.png -> ppt/media/image1.png
+        const resolved = target.startsWith("../")
+          ? "ppt/" + target.slice(3)
+          : target.startsWith("/")
+            ? target.slice(1)
+            : "ppt/slides/" + target;
+        imageRefs.push(resolved);
       }
-
-      // Render title (first text element) larger
-      ctx.textAlign = "left";
-      const titleText = texts[0];
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "bold 28px system-ui, sans-serif";
-
-      // Word wrap title
-      const maxWidth = 880;
-      let y = 60;
-      const titleWords = titleText.split(" ");
-      let titleLine = "";
-      for (const word of titleWords) {
-        const testLine = titleLine ? `${titleLine} ${word}` : word;
-        if (ctx.measureText(testLine).width > maxWidth) {
-          ctx.fillText(titleLine, 40, y);
-          titleLine = word;
-          y += 36;
-        } else {
-          titleLine = testLine;
-        }
-      }
-      if (titleLine) {
-        ctx.fillText(titleLine, 40, y);
-        y += 36;
-      }
-
-      // Divider line
-      y += 10;
-      ctx.strokeStyle = "rgba(255,255,255,0.15)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(40, y);
-      ctx.lineTo(920, y);
-      ctx.stroke();
-      y += 25;
-
-      // Body text
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "18px system-ui, sans-serif";
-
-      for (let i = 1; i < texts.length && y < 510; i++) {
-        const bodyText = texts[i];
-        const words = bodyText.split(" ");
-        let line = "";
-        // Add bullet
-        const bulletPrefix = "• ";
-
-        for (const word of words) {
-          const testLine = line
-            ? `${line} ${word}`
-            : `${bulletPrefix}${word}`;
-          if (ctx.measureText(testLine).width > maxWidth) {
-            ctx.fillText(line, 50, y);
-            line = `  ${word}`;
-            y += 26;
-            if (y > 510) break;
-          } else {
-            line = testLine;
-          }
-        }
-        if (line && y <= 510) {
-          ctx.fillText(line, 50, y);
-          y += 30;
-        }
-      }
-
-      return canvas.toDataURL("image/png");
-    },
-    []
-  );
+    }
+    return imageRefs;
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -165,36 +82,61 @@ export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
         // Find all slide XML files
         const slideFiles: string[] = [];
         zip.forEach((path) => {
-          const match = path.match(/^ppt\/slides\/slide(\d+)\.xml$/);
-          if (match) slideFiles.push(path);
+          if (/^ppt\/slides\/slide\d+\.xml$/.test(path)) slideFiles.push(path);
         });
 
-        // Sort by slide number
         slideFiles.sort((a, b) => {
           const numA = parseInt(a.match(/slide(\d+)/)?.[1] || "0");
           const numB = parseInt(b.match(/slide(\d+)/)?.[1] || "0");
           return numA - numB;
         });
 
-        if (slideFiles.length === 0) {
-          throw new Error("No slides found in this file");
-        }
+        if (slideFiles.length === 0) throw new Error("No slides found in this file");
 
         const total = slideFiles.length;
-        setTotalSlides(total);
+        const renderedSlides: SlideData[] = [];
 
-        // Parse each slide and render to canvas
-        const renderedSlides: SlideImage[] = [];
         for (let i = 0; i < slideFiles.length; i++) {
           if (cancelled) return;
-          const file = zip.file(slideFiles[i]);
+          const slidePath = slideFiles[i];
+          const file = zip.file(slidePath);
           if (!file) continue;
 
           const xmlContent = await file.async("text");
           const texts = parseSlideXml(xmlContent);
-          const dataUrl = renderSlideToCanvas(texts, i + 1, total);
 
-          renderedSlides.push({ index: i, dataUrl });
+          // Try to get first embedded image from slide relationships
+          let imageDataUrl: string | null = null;
+          const slideNum = slidePath.match(/slide(\d+)/)?.[1];
+          const relsPath = `ppt/slides/_rels/slide${slideNum}.xml.rels`;
+          const relsFile = zip.file(relsPath);
+
+          if (relsFile) {
+            const relsXml = await relsFile.async("text");
+            const imageRefs = parseSlideRels(relsXml);
+            // Use the first image found as a slide background/preview
+            for (const imgPath of imageRefs) {
+              const imgFile = zip.file(imgPath);
+              if (imgFile) {
+                const imgData = await imgFile.async("base64");
+                const ext = imgPath.split(".").pop()?.toLowerCase() || "png";
+                const mime =
+                  ext === "jpg" || ext === "jpeg"
+                    ? "image/jpeg"
+                    : ext === "png"
+                      ? "image/png"
+                      : ext === "gif"
+                        ? "image/gif"
+                        : ext === "svg"
+                          ? "image/svg+xml"
+                          : "image/png";
+                imageDataUrl = `data:${mime};base64,${imgData}`;
+                break; // use first image
+              }
+            }
+          }
+
+          renderedSlides.push({ index: i, texts, imageDataUrl });
         }
 
         if (!cancelled) {
@@ -211,10 +153,8 @@ export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
     }
 
     loadPptx();
-    return () => {
-      cancelled = true;
-    };
-  }, [fileUrl, parseSlideXml, renderSlideToCanvas]);
+    return () => { cancelled = true; };
+  }, [fileUrl, parseSlideXml, parseSlideRels]);
 
   const goNext = () => {
     if (currentSlide < slides.length - 1) setCurrentSlide((p) => p + 1);
@@ -224,13 +164,8 @@ export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight" || e.key === " ") {
-      e.preventDefault();
-      goNext();
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      goPrev();
-    }
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goNext(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); goPrev(); }
   };
 
   if (isLoading) {
@@ -262,20 +197,25 @@ export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
 
   return (
     <div
-      ref={containerRef}
       className="flex flex-col h-full w-full focus:outline-none"
       tabIndex={0}
       onKeyDown={handleKeyDown}
     >
       {/* Slide display */}
-      <div className="flex-1 flex items-center justify-center bg-[hsl(var(--muted))]/30 min-h-0 overflow-hidden relative">
-        {current && (
+      <div className="flex-1 flex items-center justify-center min-h-0 overflow-hidden relative bg-[#1a1a2e]">
+        {current && current.imageDataUrl ? (
           <img
-            src={current.dataUrl}
+            src={current.imageDataUrl}
             alt={`Slide ${currentSlide + 1}`}
             className="max-w-full max-h-full object-contain"
           />
-        )}
+        ) : current ? (
+          <SlideTextRenderer
+            texts={current.texts}
+            slideNumber={currentSlide + 1}
+            total={slides.length}
+          />
+        ) : null}
       </div>
 
       {/* Navigation bar */}
@@ -292,7 +232,7 @@ export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
         </Button>
 
         <span className="text-sm text-muted-foreground font-medium">
-          {currentSlide + 1} / {totalSlides}
+          {currentSlide + 1} / {slides.length}
         </span>
 
         <Button
@@ -306,6 +246,56 @@ export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
           <ChevronRight className="h-4 w-4" />
         </Button>
       </div>
+    </div>
+  );
+}
+
+/** Renders slide text content when no image is available */
+function SlideTextRenderer({
+  texts,
+  slideNumber,
+  total,
+}: {
+  texts: string[];
+  slideNumber: number;
+  total: number;
+}) {
+  if (texts.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center text-center p-8">
+        <p className="text-muted-foreground text-sm">(No text content on this slide)</p>
+        <p className="text-muted-foreground/50 text-xs mt-1">Slide {slideNumber} of {total}</p>
+      </div>
+    );
+  }
+
+  const titleText = texts[0];
+  const bodyTexts = texts.slice(1);
+
+  return (
+    <div className="w-full max-w-3xl mx-auto p-8 sm:p-12 text-left">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-xl sm:text-2xl font-bold text-white/90 leading-tight">
+          {titleText}
+        </h2>
+        <span className="text-xs text-white/30 ml-4 flex-shrink-0">
+          {slideNumber}/{total}
+        </span>
+      </div>
+
+      {bodyTexts.length > 0 && (
+        <>
+          <div className="w-full h-px bg-white/10 mb-5" />
+          <ul className="space-y-2">
+            {bodyTexts.map((text, i) => (
+              <li key={i} className="text-sm sm:text-base text-white/70 flex items-start gap-2">
+                <span className="text-white/40 mt-0.5">•</span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }

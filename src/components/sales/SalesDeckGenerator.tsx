@@ -764,27 +764,24 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
                   </div>
                 )}
 
-                {/* PPTX Viewer via Google Docs */}
+                {/* PPTX Client-Side Viewer with navigation */}
                 {isCustomPptx && currentCustomSlide && (
                   <div className="mt-2 flex flex-col items-center gap-2 w-full">
-                    <iframe
-                      src={`https://docs.google.com/gview?url=${encodeURIComponent(currentCustomSlide.publicUrl)}&embedded=true`}
-                      className="w-full h-[65vh] rounded-lg border-0 bg-white"
-                      title={currentCustomSlide.title || "PowerPoint Presentation"}
-                      allowFullScreen
-                    />
-                    <div className="flex items-center gap-3">
-                      <p className="text-white/50 text-xs">Use the viewer's built-in controls to navigate slides</p>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => window.open(currentCustomSlide.publicUrl, "_blank")}
-                        className="gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
-                      >
-                        <Download className="h-4 w-4" />
-                        Download
-                      </Button>
+                    <div className="w-full h-[65vh] rounded-lg overflow-hidden border border-white/10">
+                      <PptxClientViewer
+                        fileUrl={currentCustomSlide.publicUrl}
+                        title={currentCustomSlide.title || "PowerPoint Presentation"}
+                      />
                     </div>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => window.open(currentCustomSlide.publicUrl, "_blank")}
+                      className="gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
+                    >
+                      <Download className="h-4 w-4" />
+                      Download
+                    </Button>
                   </div>
                 )}
 
