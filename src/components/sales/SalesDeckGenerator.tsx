@@ -905,8 +905,8 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
           </div>
         )}
 
-        {/* Navigation - hide when viewing a single presentation (PPTX has its own internal nav) */}
-        {totalSlideCount > 1 && (
+        {/* Navigation */}
+        {totalSlideCount >= 1 && (
           <div className="flex items-center justify-between pt-2">
             <Button
               variant="outline"
