@@ -24,8 +24,8 @@ export function SlideViewer({ slide, onClose }: SlideViewerProps) {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const viewerType = getViewerType(slide.file_name);
 
-  // Google Docs Viewer renders PPTX with full slide navigation
-  const googleViewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(slide.publicUrl)}&embedded=true`;
+  // Microsoft Office Online Viewer with built-in slide navigation
+  const officeViewerUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(slide.publicUrl)}`;
 
   // Generous timeout for PPTX loading via Google Docs Viewer
   useEffect(() => {
@@ -107,7 +107,7 @@ export function SlideViewer({ slide, onClose }: SlideViewerProps) {
 
         {viewerType === "pptx" && !viewerFailed && (
           <iframe
-            src={googleViewerUrl}
+            src={officeViewerUrl}
             className="w-full h-full border-0"
             title={slide.title || slide.file_name}
             onLoad={handleIframeLoad}
@@ -131,7 +131,7 @@ export function SlideViewer({ slide, onClose }: SlideViewerProps) {
                 <Download className="h-4 w-4" />
                 Download
               </Button>
-              <Button variant="outline" onClick={() => window.open(googleViewerUrl.replace("&embedded=true", ""), "_blank")} className="gap-2">
+              <Button variant="outline" onClick={() => window.open(officeViewerUrl, "_blank")} className="gap-2">
                 <ExternalLink className="h-4 w-4" />
                 Open in Google Viewer
               </Button>
