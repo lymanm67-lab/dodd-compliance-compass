@@ -630,7 +630,7 @@ export function BillingResourcesSection() {
                     Top Billing Questions
                   </CardTitle>
                   <CardDescription>
-                    Answers to the most common billing questions from Ohio DODD providers
+                    Answers to the most common billing questions from Ohio HCBS providers
                   </CardDescription>
                 </CardHeader>
                 <CardContent>

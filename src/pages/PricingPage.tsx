@@ -90,7 +90,7 @@ export default function PricingPage() {
               Plans & Pricing
             </Badge>
             <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4">
-              The <span className="bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent">Compliance OS</span> for Ohio DODD Providers
+              The <span className="bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent">Compliance OS</span> for Ohio HCBS Providers
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Choose the plan that fits your agency's compliance needs. All plans include our core compliance tools.
