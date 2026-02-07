@@ -99,37 +99,43 @@ export default function PricingPage() {
           </div>
         </section>
 
+        {/* 1. Problem/Solution — Why FocusOS */}
         <ComparisonSection />
-        <PricingSection />
-        <FoundingMemberBonuses />
         
-        {/* App vs Consultation Comparison */}
-        <ConsultationValueComparison />
-        
-        {/* Competitive Comparison Rankings */}
+        {/* 2. Social Proof — How we stack up */}
         <CompetitiveComparison />
         
-        {/* Feature Comparison Table */}
+        {/* 3. Pricing Cards — Make your choice */}
+        <PricingSection />
+        
+        {/* 4. Founding Member Urgency — Act now */}
+        <FoundingMemberBonuses />
+        
+        {/* 5. Detailed Features — Due diligence */}
         <section className="py-16 bg-muted/30">
           <div className="container px-4 max-w-7xl mx-auto">
             <FeatureComparisonTable />
           </div>
         </section>
 
-        {/* County Boards Comparison Table */}
+        {/* 6. ROI Justification */}
         <section className="py-16 bg-background">
-          <div className="container px-4 max-w-6xl mx-auto">
-            <CountyBoardsComparisonTable />
-          </div>
-        </section>
-        
-        {/* Pricing Calculator Section */}
-        <section className="py-16 bg-muted/30">
           <div className="container px-4 max-w-5xl mx-auto">
             <PricingCalculator />
           </div>
         </section>
         
+        {/* 7. Upsell — App + Consultation */}
+        <ConsultationValueComparison />
+        
+        {/* 8. County Boards Comparison */}
+        <section className="py-16 bg-muted/30">
+          <div className="container px-4 max-w-6xl mx-auto">
+            <CountyBoardsComparisonTable />
+          </div>
+        </section>
+        
+        {/* 9. Final CTA */}
         <ContactSection />
       </main>
     </div>
