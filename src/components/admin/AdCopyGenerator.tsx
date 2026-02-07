@@ -48,7 +48,7 @@ const AD_COPY_VARIANTS: AdCopy[] = [
   {
     platform: "google",
     headline: "Stop Compliance Chaos | Free Tool",
-    description: "Track training, certifications & documents in one place. Built specifically for Ohio HCBS providers.",
+    description: "Track training, certifications & documents in one place. Built specifically for Ohio DODD & HCBS providers.",
     callToAction: "Try Free",
     targetingNotes: "Target: Keywords - compliance management, provider training tracker",
     link: "https://dodd-compliance-compass.lovable.app/ad-lander",
@@ -58,7 +58,7 @@ const AD_COPY_VARIANTS: AdCopy[] = [
   {
     platform: "facebook",
     headline: "Is Your Agency Audit-Ready? Find Out in 5 Minutes",
-    description: "👉 Free Compliance Snapshot for Ohio HCBS Providers\n\n✅ Score across 5 key areas\n✅ Personalized action items\n✅ No signup required\n\nJoin 500+ agencies who stopped guessing about compliance. Get your free score now!",
+    description: "👉 Free Compliance Snapshot for Ohio DODD & HCBS Providers\n\n✅ Score across 5 key areas\n✅ Personalized action items\n✅ No signup required\n\nJoin 500+ agencies who stopped guessing about compliance. Get your free score now!",
     callToAction: "Get Free Score",
     targetingNotes: "Audience: Ohio location, interests in disability services, healthcare administration, or nonprofit management",
     link: "https://dodd-compliance-compass.lovable.app/ad-lander",
@@ -76,7 +76,7 @@ const AD_COPY_VARIANTS: AdCopy[] = [
   {
     platform: "facebook",
     headline: "The Compliance Tool Built FOR Ohio Agencies",
-    description: "🏆 Trusted by 500+ Ohio HCBS providers\n\nWe're not another generic compliance tool.\n\n✓ OAC rule references built-in\n✓ DODD-specific templates\n✓ Real-time regulation updates\n\nStart with our FREE compliance snapshot →",
+    description: "🏆 Trusted by 500+ Ohio DODD & HCBS providers\n\nWe're not another generic compliance tool.\n\n✓ OAC rule references built-in\n✓ DODD-specific templates\n✓ Real-time regulation updates\n\nStart with our FREE compliance snapshot →",
     callToAction: "Get Started Free",
     targetingNotes: "Audience: Agency owners/directors, compliance managers, Ohio geography",
     link: "https://dodd-compliance-compass.lovable.app/ad-lander",
@@ -95,7 +95,7 @@ const AD_COPY_VARIANTS: AdCopy[] = [
   {
     platform: "linkedin",
     headline: "Stop Reacting to Compliance Issues. Start Preventing Them.",
-    description: "The Compliance Operating System for Ohio HCBS providers. Track certifications, manage documentation, prepare for site visits — all in one platform built by industry experts.",
+    description: "The Compliance Operating System for Ohio DODD & HCBS providers. Track certifications, manage documentation, prepare for site visits — all in one platform built by industry experts.",
     callToAction: "Learn More",
     targetingNotes: "Target: Healthcare compliance professionals, nonprofit administrators in Ohio",
     link: "https://dodd-compliance-compass.lovable.app/",

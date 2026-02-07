@@ -142,7 +142,7 @@ export function WhoIsItFor() {
                   </div>
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="h-4 w-4 text-traffic-green" />
-                    <span className="text-foreground font-medium">Ohio HCBS compliance built-in</span>
+                    <span className="text-foreground font-medium">Ohio DODD & HCBS compliance built-in</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="h-4 w-4 text-traffic-green" />
