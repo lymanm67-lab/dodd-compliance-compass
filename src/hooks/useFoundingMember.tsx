@@ -13,7 +13,7 @@ interface FoundingMemberState {
   loading: boolean;
 }
 
-const FOUNDING_COUPON_ID = "3HrEK99w";
+const FOUNDING_COUPON_ID = "w5Tt6Rni";
 const FOUNDING_PROMO_CODE = "FOUNDING2026";
 
 export function useFoundingMember() {
