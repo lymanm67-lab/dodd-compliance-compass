@@ -64,7 +64,7 @@ export function FoundingMemberBanner({ isActive, expiresAt }: FoundingMemberBann
                 </Badge>
               </div>
               <p className="text-white/90 text-sm">
-                Webinar attendees get <strong>30% off for your entire first year</strong> + permanent Founding Member badge & perks
+                Webinar attendees get <strong>40% off for your entire first year</strong> + permanent Founding Member badge & perks
               </p>
             </div>
           </div>
@@ -82,10 +82,10 @@ export function FoundingMemberBanner({ isActive, expiresAt }: FoundingMemberBann
 
         <div className="relative mt-4 flex flex-wrap items-center gap-3 text-xs text-white/80">
           <span className="flex items-center gap-1 bg-white/10 rounded-full px-3 py-1">
-            <Gift className="h-3 w-3" /> 30% off consulting
+            <Gift className="h-3 w-3" /> 40% off consulting
           </span>
           <span className="flex items-center gap-1 bg-white/10 rounded-full px-3 py-1">
-            <Gift className="h-3 w-3" /> 30% off Live Mock Audits
+            <Gift className="h-3 w-3" /> 40% off Live Mock Audits
           </span>
           <span className="flex items-center gap-1 bg-white/10 rounded-full px-3 py-1">
             <Crown className="h-3 w-3" /> Permanent Founding Member badge
