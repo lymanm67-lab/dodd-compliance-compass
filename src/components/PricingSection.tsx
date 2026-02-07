@@ -404,7 +404,7 @@ export function PricingSection() {
                                 ${getPrice(tier)}
                               </span>
                               <span className="text-3xl font-display font-bold text-[hsl(var(--traffic-green))] ml-2">
-                                ${Math.round(getPrice(tier) * 0.6)}
+                                ${Math.round(getPrice(tier) * 0.75)}
                               </span>
                               <span className="text-muted-foreground text-sm">
                                 {isAnnual ? "/year" : "/quarter"}
@@ -425,7 +425,7 @@ export function PricingSection() {
                       
                       <p className="text-xs text-muted-foreground mt-1">
                         {isFoundingPromo ? (
-                          <><span className="line-through">${getMonthlyEquivalent(tier)}</span> <span className="text-[hsl(var(--traffic-green))] font-medium">${Math.round(getMonthlyEquivalent(tier) * 0.6)}/mo</span> for 1st year</>
+                          <><span className="line-through">${getMonthlyEquivalent(tier)}</span> <span className="text-[hsl(var(--traffic-green))] font-medium">${Math.round(getMonthlyEquivalent(tier) * 0.75)}/mo</span> for 1st year</>
                         ) : (
                           <>${getMonthlyEquivalent(tier)}/mo equivalent</>
                         )}
