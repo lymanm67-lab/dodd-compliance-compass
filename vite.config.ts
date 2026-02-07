@@ -20,8 +20,8 @@ export default defineConfig(({ mode }) => ({
       injectRegister: "auto",
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
       manifest: {
-        name: "Compliance Compass App",
-        short_name: "Compass",
+        name: "FocusOS",
+        short_name: "FocusOS",
         description: "Stay audit-ready with the #1 compliance management platform for Ohio DODD agencies",
         // Match our enforced deep navy theme to avoid light/blue flashes.
         theme_color: "#0a1628",
