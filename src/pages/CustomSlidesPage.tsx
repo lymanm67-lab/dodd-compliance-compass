@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { SlideViewer } from "@/components/slides/SlideViewer";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 function getFileIcon(fileName: string) {
   const lower = fileName.toLowerCase();
@@ -198,7 +199,14 @@ export default function CustomSlidesPage() {
                         ) : (
                           <>
                             <div className="flex items-center gap-2 min-w-0 max-w-full">
-                              <p className="font-medium text-sm sm:text-base truncate shrink min-w-0">{slide.title || slide.file_name}</p>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <p className="font-medium text-sm sm:text-base truncate shrink min-w-0">{slide.title || slide.file_name}</p>
+                                </TooltipTrigger>
+                                <TooltipContent side="bottom" className="text-xs px-2 py-1">
+                                  {slide.title || slide.file_name}
+                                </TooltipContent>
+                              </Tooltip>
                               <Badge variant={badgeVariant} className="text-[10px] flex-shrink-0 whitespace-nowrap">
                                 {fileType}
                               </Badge>
