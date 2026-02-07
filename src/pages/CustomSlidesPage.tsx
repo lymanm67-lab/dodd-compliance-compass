@@ -168,7 +168,7 @@ export default function CustomSlidesPage() {
                     )}
                     onClick={() => !isEditing && handleOpenViewer(slide)}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0 w-full overflow-hidden">
                       {/* Icon */}
                       <div className="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 rounded-lg bg-primary/10 flex items-center justify-center">
                         <FileIcon className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
@@ -197,8 +197,8 @@ export default function CustomSlidesPage() {
                           </div>
                         ) : (
                           <>
-                            <div className="flex items-center gap-2 min-w-0">
-                              <p className="font-medium truncate text-sm sm:text-base min-w-0">{slide.title || slide.file_name}</p>
+                            <div className="flex items-center gap-2 min-w-0 max-w-full">
+                              <p className="font-medium text-sm sm:text-base truncate shrink min-w-0">{slide.title || slide.file_name}</p>
                               <Badge variant={badgeVariant} className="text-[10px] flex-shrink-0 whitespace-nowrap">
                                 {fileType}
                               </Badge>
