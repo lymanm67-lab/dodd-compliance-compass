@@ -86,13 +86,13 @@ export default function CustomSlidesPage() {
         <title>My Slide Library | FocusOS</title>
       </Helmet>
 
-      <div className="container max-w-4xl py-8 space-y-6">
+      <div className="container max-w-4xl py-6 sm:py-8 space-y-6 px-4 sm:px-6">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold">My Slide Library</h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Upload and manage custom slides for your presentations
+            <h1 className="text-xl sm:text-2xl font-bold">My Slide Library</h1>
+            <p className="text-muted-foreground text-xs sm:text-sm mt-1">
+              Upload and manage custom slides
             </p>
           </div>
           <div>
@@ -163,110 +163,99 @@ export default function CustomSlidesPage() {
                   <Card
                     key={slide.id}
                     className={cn(
-                      "flex items-center gap-4 p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/40 group",
+                      "p-3 sm:p-4 cursor-pointer transition-all hover:shadow-md hover:border-primary/40 group",
                       isViewing && "border-primary/60 bg-primary/5"
                     )}
                     onClick={() => !isEditing && handleOpenViewer(slide)}
                   >
-                    {/* Icon */}
-                    <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <FileIcon className="h-5 w-5 text-primary" />
-                    </div>
+                    <div className="flex items-center gap-3">
+                      {/* Icon */}
+                      <div className="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <FileIcon className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
+                      </div>
 
-                    {/* Info */}
-                    <div className="flex-1 min-w-0">
-                      {isEditing ? (
-                        <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                          <Input
-                            value={editValue}
-                            onChange={(e) => setEditValue(e.target.value)}
-                            className="h-8 text-sm"
-                            autoFocus
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") handleSaveEdit(slide.id);
-                              if (e.key === "Escape") handleCancelEdit();
-                            }}
-                          />
-                          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleSaveEdit(slide.id)}>
-                            <Check className="h-3.5 w-3.5" />
-                          </Button>
-                          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={handleCancelEdit}>
-                            <X className="h-3.5 w-3.5" />
-                          </Button>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="flex items-center gap-2">
-                            <p className="font-medium truncate">{slide.title || slide.file_name}</p>
-                            <Badge variant={badgeVariant} className="text-[10px] flex-shrink-0">
-                              {fileType}
-                            </Badge>
+                      {/* Info */}
+                      <div className="flex-1 min-w-0">
+                        {isEditing ? (
+                          <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                            <Input
+                              value={editValue}
+                              onChange={(e) => setEditValue(e.target.value)}
+                              className="h-8 text-sm"
+                              autoFocus
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") handleSaveEdit(slide.id);
+                                if (e.key === "Escape") handleCancelEdit();
+                              }}
+                            />
+                            <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleSaveEdit(slide.id)}>
+                              <Check className="h-3.5 w-3.5" />
+                            </Button>
+                            <Button variant="ghost" size="icon" className="h-7 w-7" onClick={handleCancelEdit}>
+                              <X className="h-3.5 w-3.5" />
+                            </Button>
                           </div>
-                          <p className="text-xs text-muted-foreground truncate">
-                            {slide.file_name} • Uploaded {format(new Date(slide.created_at), "MMM d, yyyy")}
-                          </p>
-                        </>
-                      )}
+                        ) : (
+                          <>
+                            <div className="flex items-center gap-2">
+                              <p className="font-medium truncate text-sm sm:text-base">{slide.title || slide.file_name}</p>
+                              <Badge variant={badgeVariant} className="text-[10px] flex-shrink-0">
+                                {fileType}
+                              </Badge>
+                            </div>
+                            <p className="text-xs text-muted-foreground truncate">
+                              Uploaded {format(new Date(slide.created_at), "MMM d, yyyy")}
+                            </p>
+                          </>
+                        )}
+                      </div>
+
+                      {/* Actions - desktop */}
+                      <div className="hidden sm:flex items-center gap-1 flex-shrink-0">
+                        <Button variant="ghost" size="icon" className="h-8 w-8" title="View Slides"
+                          onClick={(e) => { e.stopPropagation(); handleOpenViewer(slide); }}>
+                          <Play className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" title="Open Externally"
+                          onClick={(e) => { e.stopPropagation(); handleOpenExternal(slide); }}>
+                          <ExternalLink className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" title="Edit Title"
+                          onClick={(e) => handleStartEdit(slide, e)}>
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" title="Share Link"
+                          onClick={(e) => { e.stopPropagation(); handleShare(slide); }}>
+                          <Share2 className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" title="Delete"
+                          onClick={(e) => { e.stopPropagation(); deleteSlide(slide); }}>
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </div>
 
-                    {/* Actions */}
-                    <div className="flex items-center gap-1 flex-shrink-0">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8"
-                        title="View Slides"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleOpenViewer(slide);
-                        }}
-                      >
-                        <Play className="h-4 w-4" />
+                    {/* Actions - mobile */}
+                    <div className="flex sm:hidden items-center gap-1 mt-2 ml-12 border-t pt-2 border-border/50">
+                      <Button variant="ghost" size="icon" className="h-7 w-7" title="View"
+                        onClick={(e) => { e.stopPropagation(); handleOpenViewer(slide); }}>
+                        <Play className="h-3.5 w-3.5" />
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8"
-                        title="Open Externally"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleOpenExternal(slide);
-                        }}
-                      >
-                        <ExternalLink className="h-4 w-4" />
+                      <Button variant="ghost" size="icon" className="h-7 w-7" title="Open"
+                        onClick={(e) => { e.stopPropagation(); handleOpenExternal(slide); }}>
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8"
-                        title="Edit Title"
-                        onClick={(e) => handleStartEdit(slide, e)}
-                      >
-                        <Pencil className="h-4 w-4" />
+                      <Button variant="ghost" size="icon" className="h-7 w-7" title="Edit"
+                        onClick={(e) => handleStartEdit(slide, e)}>
+                        <Pencil className="h-3.5 w-3.5" />
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8"
-                        title="Share Link"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleShare(slide);
-                        }}
-                      >
-                        <Share2 className="h-4 w-4" />
+                      <Button variant="ghost" size="icon" className="h-7 w-7" title="Share"
+                        onClick={(e) => { e.stopPropagation(); handleShare(slide); }}>
+                        <Share2 className="h-3.5 w-3.5" />
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 text-destructive hover:text-destructive"
-                        title="Delete"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          deleteSlide(slide);
-                        }}
-                      >
-                        <Trash2 className="h-4 w-4" />
+                      <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" title="Delete"
+                        onClick={(e) => { e.stopPropagation(); deleteSlide(slide); }}>
+                        <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </div>
                   </Card>
