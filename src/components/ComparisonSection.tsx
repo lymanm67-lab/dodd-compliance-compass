@@ -76,11 +76,11 @@ export function ComparisonSection() {
               WHY CHOOSE FDC
             </div>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Compliance-First, Not Billing-First
+              Your Complete HCBS Provider Toolkit
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Most DD agency software focuses on billing and operations. We focus on what keeps you 
-              licensed: <strong>audit readiness and compliance</strong>.
+              From startup checklists and staff training to billing guidance and audit prep — FocusOS brings your 
+              <strong> tools, resources, and compliance</strong> into one operating system.
             </p>
           </div>
         </ScrollAnimation>
