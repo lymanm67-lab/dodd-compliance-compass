@@ -156,11 +156,32 @@ serve(async (req) => {
       ? new Date(activeSubscription.trial_end * 1000).toISOString()
       : null;
 
+    // Check if user is a founding member
+    const isFoundingMember = activeSubscription.metadata?.founding_member === "true" ||
+      activeSubscription.discount?.coupon?.id === "3HrEK99w";
+
+    // If founding member, ensure they're tracked in the database
+    if (isFoundingMember) {
+      logStep("User is a Founding Member");
+      const { error: upsertError } = await supabaseClient
+        .from("founding_members")
+        .upsert({
+          user_id: user.id,
+          tier,
+          promo_code: "FOUNDING2026",
+        }, { onConflict: "user_id" });
+      
+      if (upsertError) {
+        logStep("Warning: Could not upsert founding member record", { error: upsertError.message });
+      }
+    }
+
     logStep("Active subscription found", { 
       tier, 
       status: activeSubscription.status,
       isTrial,
-      trialEnd 
+      trialEnd,
+      isFoundingMember,
     });
 
     return new Response(JSON.stringify({
@@ -170,6 +191,7 @@ serve(async (req) => {
       is_consulting_client: false,
       is_trial: isTrial,
       trial_end: trialEnd,
+      is_founding_member: isFoundingMember,
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,

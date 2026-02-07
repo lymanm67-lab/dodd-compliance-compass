@@ -72,8 +72,8 @@ serve(async (req) => {
   try {
     logStep("Function started");
 
-    const { priceId, isAnnual } = await req.json();
-    logStep("Request body", { priceId, isAnnual });
+    const { priceId, isAnnual, couponId } = await req.json();
+    logStep("Request body", { priceId, isAnnual, couponId });
 
     const authHeader = req.headers.get("Authorization")!;
     const token = authHeader.replace("Bearer ", "");
@@ -123,8 +123,18 @@ serve(async (req) => {
           tier: tier || "unknown",
         },
       },
-      allow_promotion_codes: true,
+      // If a founding member coupon is provided, apply it directly
+      // Otherwise allow manual promo code entry
+      ...(couponId ? { discounts: [{ coupon: couponId }] } : { allow_promotion_codes: true }),
     };
+
+    // If founding member coupon was used, record it after successful checkout
+    if (couponId) {
+      logStep("Founding member coupon applied", { couponId });
+      // Store in subscription metadata for tracking
+      sessionConfig.subscription_data.metadata.founding_member = "true";
+      sessionConfig.subscription_data.metadata.promo_code = "FOUNDING2026";
+    }
 
     const session = await stripe.checkout.sessions.create(sessionConfig);
     logStep("Checkout session created", { sessionId: session.id });
