@@ -6,6 +6,10 @@ const bonusCards = [
   {
     icon: DollarSign,
     title: "Founding Member Pricing",
+    iconBg: "bg-emerald-500/15",
+    iconColor: "text-emerald-500",
+    borderColor: "border-emerald-500/30 hover:border-emerald-500/50",
+    dotColor: "bg-emerald-500",
     items: [
       "Lock in founding member rates on any tier",
       "Starter: $247/quarter (vs. $327 standard) – Save $320/year",
@@ -17,6 +21,10 @@ const bonusCards = [
   {
     icon: Star,
     title: "VIP Onboarding Experience",
+    iconBg: "bg-amber-500/15",
+    iconColor: "text-amber-500",
+    borderColor: "border-amber-500/30 hover:border-amber-500/50",
+    dotColor: "bg-amber-500",
     items: [
       "Personal kickoff call with Dr. Montgomery",
       "Custom implementation roadmap for your agency",
@@ -27,6 +35,10 @@ const bonusCards = [
   {
     icon: Headset,
     title: "Priority Support",
+    iconBg: "bg-blue-500/15",
+    iconColor: "text-blue-500",
+    borderColor: "border-blue-500/30 hover:border-blue-500/50",
+    dotColor: "bg-blue-500",
     items: [
       "Direct access to our team",
       "Priority onboarding and training",
@@ -39,6 +51,10 @@ const bonusCards = [
   {
     icon: Crown,
     title: "Exclusive Recognition",
+    iconBg: "bg-violet-500/15",
+    iconColor: "text-violet-500",
+    borderColor: "border-violet-500/30 hover:border-violet-500/50",
+    dotColor: "bg-violet-500",
     items: [
       "Founding Member badge on your profile",
       "Featured in our success stories and case studies",
@@ -72,11 +88,13 @@ export function FoundingMemberBonuses() {
           {bonusCards.map((card) => (
             <Card
               key={card.title}
-              className="border-primary/20 bg-card/80 backdrop-blur-sm hover:border-primary/40 transition-colors"
+              className={`bg-card/80 backdrop-blur-sm transition-colors ${card.borderColor}`}
             >
               <CardHeader className="pb-3">
-                <div className="flex items-center gap-2">
-                  <card.icon className="h-5 w-5 text-primary" />
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-lg ${card.iconBg} flex items-center justify-center shrink-0`}>
+                    <card.icon className={`h-5 w-5 ${card.iconColor}`} />
+                  </div>
                   <CardTitle className="text-base font-bold">{card.title}</CardTitle>
                 </div>
               </CardHeader>
@@ -84,7 +102,7 @@ export function FoundingMemberBonuses() {
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   {card.items.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                      <span className={`mt-1.5 h-1.5 w-1.5 rounded-full ${card.dotColor} shrink-0`} />
                       <span>{item}</span>
                     </li>
                   ))}

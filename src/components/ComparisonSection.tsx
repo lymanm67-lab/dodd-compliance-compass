@@ -11,7 +11,17 @@ import {
   TrendingUp,
   Lightbulb,
   DollarSign,
-  Handshake
+  Handshake,
+  FileSearch,
+  BookOpen,
+  FileText,
+  Heart,
+  CreditCard,
+  Award,
+  Users,
+  Clock,
+  Bot,
+  UserCheck
 } from "lucide-react";
 
 const benefits = [
@@ -54,17 +64,17 @@ const benefits = [
 ];
 
 const comparisonData = [
-  { feature: "Audit/Survey Preparation Tools", generic: false, focusOS: true },
-  { feature: "Real-Time DODD Rule Change Alerts", generic: false, focusOS: true },
-  { feature: "Paperwork Playbook & Startup Checklists", generic: false, focusOS: true },
-  { feature: "LifeCourse Framework & Waiver Comparisons", generic: false, focusOS: true },
-  { feature: "Billing Guidance & MCO Credentialing", generic: false, focusOS: true },
-  { feature: "Staff Certification & Training Tracking", generic: true, focusOS: true },
-  { feature: "EVV Documentation & Compliance Calendar", generic: true, focusOS: true },
-  { feature: "Free Compliance Snapshot Assessment", generic: false, focusOS: true },
-  { feature: "Built by a Former DODD Provider", generic: false, focusOS: true },
-  { feature: "Ohio-Specific Regulatory Content & Scenarios", generic: false, focusOS: true },
-  { feature: "AI Compliance Coach & Mock Audit Tools", generic: false, focusOS: true },
+  { feature: "Audit/Survey Preparation Tools", generic: false, focusOS: true, icon: FileSearch, color: "text-emerald-500" },
+  { feature: "Real-Time DODD Rule Change Alerts", generic: false, focusOS: true, icon: Bell, color: "text-red-400" },
+  { feature: "Paperwork Playbook & Startup Checklists", generic: false, focusOS: true, icon: FileText, color: "text-amber-500" },
+  { feature: "LifeCourse Framework & Waiver Comparisons", generic: false, focusOS: true, icon: Heart, color: "text-pink-500" },
+  { feature: "Billing Guidance & MCO Credentialing", generic: false, focusOS: true, icon: CreditCard, color: "text-violet-500" },
+  { feature: "Staff Certification & Training Tracking", generic: true, focusOS: true, icon: Award, color: "text-blue-500" },
+  { feature: "EVV Documentation & Compliance Calendar", generic: true, focusOS: true, icon: Calendar, color: "text-teal-500" },
+  { feature: "Free Compliance Snapshot Assessment", generic: false, focusOS: true, icon: ClipboardCheck, color: "text-cyan-500" },
+  { feature: "Built by a Former DODD Provider", generic: false, focusOS: true, icon: UserCheck, color: "text-orange-500" },
+  { feature: "Ohio-Specific Regulatory Content & Scenarios", generic: false, focusOS: true, icon: BookOpen, color: "text-indigo-500" },
+  { feature: "AI Compliance Coach & Mock Audit Tools", generic: false, focusOS: true, icon: Bot, color: "text-fuchsia-500" },
 ];
 
 export function ComparisonSection() {
@@ -137,7 +147,10 @@ export function ComparisonSection() {
                         className={`border-b border-border/50 ${index % 2 === 0 ? 'bg-background' : 'bg-muted/20'}`}
                       >
                         <td className="p-4 text-foreground text-sm">
-                          {row.feature}
+                          <div className="flex items-center gap-2.5">
+                            <row.icon className={`h-4 w-4 shrink-0 ${row.color}`} />
+                            {row.feature}
+                          </div>
                         </td>
                         <td className="p-4 text-center">
                           {row.generic ? (
@@ -222,27 +235,39 @@ export function ComparisonSection() {
                 {[
                   {
                     service: "Money Management",
-                    description: "Assistance with budgeting, bill paying, and financial planning for individuals"
+                    description: "Assistance with budgeting, bill paying, and financial planning for individuals",
+                    color: "text-emerald-500",
+                    bg: "bg-emerald-500/10",
                   },
                   {
                     service: "Community Integration",
-                    description: "Supporting individuals to participate in community activities and build connections"
+                    description: "Supporting individuals to participate in community activities and build connections",
+                    color: "text-blue-500",
+                    bg: "bg-blue-500/10",
                   },
                   {
                     service: "Transportation Services",
-                    description: "Non-medical transportation to appointments, work, and community activities"
+                    description: "Non-medical transportation to appointments, work, and community activities",
+                    color: "text-amber-500",
+                    bg: "bg-amber-500/10",
                   },
                   {
                     service: "Remote Support Services",
-                    description: "Technology-based monitoring and support for individuals living independently"
+                    description: "Technology-based monitoring and support for individuals living independently",
+                    color: "text-violet-500",
+                    bg: "bg-violet-500/10",
                   },
                   {
                     service: "Interpreter Services",
-                    description: "Language interpretation for individuals with communication barriers"
+                    description: "Language interpretation for individuals with communication barriers",
+                    color: "text-pink-500",
+                    bg: "bg-pink-500/10",
                   },
                   {
                     service: "Nutrition Services",
-                    description: "Meal planning, dietary guidance, and nutrition education support"
+                    description: "Meal planning, dietary guidance, and nutrition education support",
+                    color: "text-teal-500",
+                    bg: "bg-teal-500/10",
                   }
                 ].map((item, index) => (
                   <div 
@@ -250,7 +275,9 @@ export function ComparisonSection() {
                     className="p-4 rounded-lg bg-muted/50 border border-border/50 hover:border-accent/30 transition-colors"
                   >
                     <div className="flex items-start gap-3">
-                      <DollarSign className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                      <div className={`w-8 h-8 rounded-lg ${item.bg} flex items-center justify-center shrink-0 mt-0.5`}>
+                        <DollarSign className={`h-4 w-4 ${item.color}`} />
+                      </div>
                       <div>
                         <h4 className="font-semibold text-foreground text-sm mb-1">{item.service}</h4>
                         <p className="text-xs text-muted-foreground">{item.description}</p>
