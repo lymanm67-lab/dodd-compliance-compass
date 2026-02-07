@@ -733,22 +733,25 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
 
                 {/* PPTX Embedded Viewer via Google Docs */}
                 {isCustomPptx && currentCustomSlide && (
-                  <div className="mt-4 flex flex-col items-center gap-3 w-full">
+                  <div className="mt-2 flex flex-col items-center gap-2 w-full">
                     <iframe
                       src={`https://docs.google.com/gview?url=${encodeURIComponent(currentCustomSlide.publicUrl)}&embedded=true`}
-                      className="w-full h-[60vh] rounded-lg border-0 bg-white/10"
+                      className="w-full h-[65vh] rounded-lg border-0 bg-white/10"
                       title={currentCustomSlide.title || "PowerPoint Presentation"}
                       allowFullScreen
                     />
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => window.open(currentCustomSlide.publicUrl, "_blank")}
-                      className="gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
-                    >
-                      <Download className="h-4 w-4" />
-                      Download PPTX
-                    </Button>
+                    <div className="flex items-center gap-3">
+                      <p className="text-white/50 text-xs">Use the viewer controls above to navigate slides</p>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => window.open(currentCustomSlide.publicUrl, "_blank")}
+                        className="gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download
+                      </Button>
+                    </div>
                   </div>
                 )}
 
@@ -870,52 +873,54 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
           </div>
         )}
 
-        {/* Navigation */}
-        <div className="flex items-center justify-between pt-2">
-          <Button
-            variant="outline"
-            onClick={goToPrevSlide}
-            disabled={currentSlide === 0}
-          >
-            <ChevronLeft className="h-4 w-4 mr-2" />
-            Previous
-          </Button>
+        {/* Navigation - hide when viewing a single presentation (PPTX has its own internal nav) */}
+        {totalSlideCount > 1 && (
+          <div className="flex items-center justify-between pt-2">
+            <Button
+              variant="outline"
+              onClick={goToPrevSlide}
+              disabled={currentSlide === 0}
+            >
+              <ChevronLeft className="h-4 w-4 mr-2" />
+              Previous
+            </Button>
 
-          {/* Slide indicators */}
-          <div className="flex gap-1.5 flex-wrap justify-center max-w-md">
-            {!customOnly && activeSlides.map((slide, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrentSlide(i)}
-                className={cn(
-                  "w-2 h-2 rounded-full transition-colors",
-                  i === currentSlide ? "bg-primary" : "bg-muted hover:bg-muted-foreground/50"
-                )}
-                title={slide.title}
-              />
-            ))}
-            {effectiveCustomSlides.map((slide, i) => (
-              <button
-                key={`custom-${slide.id}`}
-                onClick={() => setCurrentSlide(activeSlides.length + i)}
-                className={cn(
-                  "w-2 h-2 rounded-full transition-colors ring-1 ring-primary/30",
-                  activeSlides.length + i === currentSlide ? "bg-primary" : "bg-accent hover:bg-accent-foreground/50"
-                )}
-                title={slide.title || slide.file_name}
-              />
-            ))}
+            {/* Slide indicators */}
+            <div className="flex gap-1.5 flex-wrap justify-center max-w-md">
+              {!customOnly && activeSlides.map((slide, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrentSlide(i)}
+                  className={cn(
+                    "w-2 h-2 rounded-full transition-colors",
+                    i === currentSlide ? "bg-primary" : "bg-muted hover:bg-muted-foreground/50"
+                  )}
+                  title={slide.title}
+                />
+              ))}
+              {effectiveCustomSlides.map((slide, i) => (
+                <button
+                  key={`custom-${slide.id}`}
+                  onClick={() => setCurrentSlide(activeSlides.length + i)}
+                  className={cn(
+                    "w-2 h-2 rounded-full transition-colors ring-1 ring-primary/30",
+                    activeSlides.length + i === currentSlide ? "bg-primary" : "bg-accent hover:bg-accent-foreground/50"
+                  )}
+                  title={slide.title || slide.file_name}
+                />
+              ))}
+            </div>
+
+            <Button
+              variant="outline"
+              onClick={goToNextSlide}
+              disabled={currentSlide === totalSlideCount - 1}
+            >
+              Next
+              <ChevronRight className="h-4 w-4 ml-2" />
+            </Button>
           </div>
-
-          <Button
-            variant="outline"
-            onClick={goToNextSlide}
-            disabled={currentSlide === totalSlideCount - 1}
-          >
-            Next
-            <ChevronRight className="h-4 w-4 ml-2" />
-          </Button>
-        </div>
+        )}
         </div>
       </DialogContent>
     </Dialog>
