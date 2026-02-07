@@ -2,9 +2,29 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Check, X, Sparkles, Crown, Zap, Star, Building2 } from "lucide-react";
+import { Check, X, Sparkles, Crown, Zap, Star, Building2, Info } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
+const featureTooltips: Record<string, string> = {
+  "FocusOS Snapshot": "A quick compliance health-check that scores your agency across key DODD domains",
+  "Traffic Light Dashboard": "Visual red/yellow/green status indicators showing compliance readiness at a glance",
+  "MUI Reporting Guide": "MUI = Major Unusual Incident — guidance for reporting serious events as required by DODD",
+  "Waiver Comparison Tool": "Compare Ohio's three DD waivers: Individual Options (IO), Level One, and SELF",
+  "LifeCourse Framework": "A person-centered planning approach that helps individuals and families envision a good life",
+  "DODD Changes Feed": "DODD = Ohio Department of Developmental Disabilities — real-time regulatory update tracker",
+  "Idea Evaluator (AI)": "AI-powered tool that scores and evaluates new service expansion ideas for feasibility",
+  "Certification Tracker": "Track staff certifications (CPR, First Aid, Med Admin) and get expiration alerts",
+  "Site Prep Checklist": "Step-by-step preparation guide for upcoming DODD survey/audit visits",
+  "POC Helper": "POC = Plan of Correction — guided tool using the DRIVEN Framework™ to respond to audit findings",
+  "I WILL Tracker": "Goal-setting and accountability tool for tracking professional development commitments",
+  "AI Compliance Assistant": "AI chatbot trained on Ohio DODD rules, OAC codes, and compliance best practices",
+  "Document Vault": "Encrypted storage for sensitive compliance documents like policies, ISPs, and incident reports",
+  "Command Dashboard": "Multi-agency oversight view for organizations managing several DD provider locations",
+  "Live DODD Data Sync": "Automatic syncing with Ohio DODD regulatory databases for real-time rule changes",
+  "MUI Investigation Tools": "MUI = Major Unusual Incident — full investigation workflow and documentation tools",
+};
 
 interface Feature {
   name: string;
@@ -140,7 +160,23 @@ export function FeatureComparisonTable() {
                       <TableRow key={feature.name} className="hover:bg-muted/30">
                         <TableCell>
                           <div>
-                            <span className="font-medium">{feature.name}</span>
+                            <span className="font-medium">
+                              {featureTooltips[feature.name] ? (
+                                <TooltipProvider>
+                                  <Tooltip>
+                                    <TooltipTrigger className="flex items-center gap-1.5 text-left">
+                                      {feature.name}
+                                      <Info className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                                    </TooltipTrigger>
+                                    <TooltipContent side="right" className="max-w-[260px]">
+                                      <p className="text-xs">{featureTooltips[feature.name]}</p>
+                                    </TooltipContent>
+                                  </Tooltip>
+                                </TooltipProvider>
+                              ) : (
+                                feature.name
+                              )}
+                            </span>
                             {feature.description && (
                               <p className="text-xs text-muted-foreground">{feature.description}</p>
                             )}
