@@ -269,7 +269,7 @@ export function PricingSection() {
   };
 
   return (
-    <section className="py-12 md:py-16 bg-background">
+    <section className="py-10 bg-background">
       <div className="container px-4">
         {/* Founding Member Banner */}
         <FoundingMemberBanner isActive={isFoundingPromo} expiresAt={foundingExpiry} />

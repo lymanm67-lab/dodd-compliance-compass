@@ -84,7 +84,7 @@ export default function PricingPage() {
       
       <main className="flex-grow">
         {/* Tagline Hero */}
-        <section className="py-12 bg-gradient-to-b from-primary/5 to-background">
+        <section className="py-10 bg-gradient-to-b from-primary/5 to-background">
           <div className="container px-4 max-w-4xl mx-auto text-center">
             <Badge variant="secondary" className="mb-4 bg-primary/10 text-primary border-primary/20">
               <Shield className="h-3 w-3 mr-1 text-emerald-500" />
@@ -112,14 +112,14 @@ export default function PricingPage() {
         <PricingSection />
         
         {/* 5. Detailed Features — Due diligence */}
-        <section className="py-12 bg-muted/30">
+        <section className="py-10 bg-muted/30">
           <div className="container px-4 max-w-7xl mx-auto">
             <FeatureComparisonTable />
           </div>
         </section>
 
         {/* 6. ROI Justification */}
-        <section className="py-12 bg-background">
+        <section className="py-10 bg-background">
           <div className="container px-4 max-w-5xl mx-auto">
             <PricingCalculator />
           </div>
@@ -129,7 +129,7 @@ export default function PricingPage() {
         <ConsultationValueComparison />
         
         {/* 8. County Boards Comparison */}
-        <section className="py-12 bg-muted/30">
+        <section className="py-10 bg-muted/30">
           <div className="container px-4 max-w-6xl mx-auto">
             <CountyBoardsComparisonTable />
           </div>
