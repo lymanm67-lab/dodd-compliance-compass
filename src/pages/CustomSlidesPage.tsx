@@ -175,7 +175,7 @@ export default function CustomSlidesPage() {
                       </div>
 
                       {/* Info */}
-                      <div className="flex-1 min-w-0">
+                      <div className="flex-1 min-w-0 overflow-hidden">
                         {isEditing ? (
                           <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
                             <Input
@@ -197,9 +197,9 @@ export default function CustomSlidesPage() {
                           </div>
                         ) : (
                           <>
-                            <div className="flex items-center gap-2">
-                              <p className="font-medium truncate text-sm sm:text-base">{slide.title || slide.file_name}</p>
-                              <Badge variant={badgeVariant} className="text-[10px] flex-shrink-0">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <p className="font-medium truncate text-sm sm:text-base min-w-0">{slide.title || slide.file_name}</p>
+                              <Badge variant={badgeVariant} className="text-[10px] flex-shrink-0 whitespace-nowrap">
                                 {fileType}
                               </Badge>
                             </div>
