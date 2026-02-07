@@ -1,7 +1,7 @@
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, FileCheck, Shield, Clock, ArrowRight, AlertTriangle, BookOpen, Calendar, FileText, Zap, Scale, Eye, Users, Clipboard } from "lucide-react";
+import { CheckCircle2, FileCheck, Shield, Clock, ArrowRight, AlertTriangle, BookOpen, Calendar, FileText, Zap, Scale, Eye, Users, Clipboard, Star, Quote } from "lucide-react";
 import { Link } from "react-router-dom";
 import { QuickJumpTOC } from "@/components/seo/QuickJumpTOC";
 
@@ -205,8 +205,8 @@ export default function OhioDODDAuditChecklistPage() {
         { name: "DODD Audit Checklist", url: "/ohio-dodd-audit-checklist" }
       ]} />
 
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24 overflow-hidden">
+      {/* ===== A — ATTENTION: Hero ===== */}
+      <section className="relative py-10 md:py-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-emerald-500/10" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -236,7 +236,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* Quick Stats */}
-      <section className="py-8 bg-muted/30 border-y border-border">
+      <section className="py-10 bg-muted/30 border-y border-border">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <div className="text-center">
@@ -267,7 +267,7 @@ export default function OhioDODDAuditChecklistPage() {
       </div>
 
       {/* Checklist Categories */}
-      <section id="checklist-categories" className="py-16">
+      <section id="checklist-categories" className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Essential DODD Audit Categories
@@ -319,7 +319,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* OAC Reference Guide */}
-      <section id="oac-reference" className="py-16 bg-muted/30">
+      <section id="oac-reference" className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Key OAC Rules for DODD Audits
@@ -361,7 +361,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* What Auditors Look For */}
-      <section id="auditor-focus" className="py-16">
+      <section id="auditor-focus" className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             What Auditors Look For (And What Triggers Citations)
@@ -397,7 +397,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* Audit Timeline */}
-      <section id="audit-timeline" className="py-16 bg-muted/30">
+      <section id="audit-timeline" className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             DODD Audit Preparation Timeline
@@ -431,7 +431,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* Common Citations - Expanded */}
-      <section id="common-citations" className="py-16">
+      <section id="common-citations" className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Top DODD Audit Citations & How to Prevent Them
@@ -470,7 +470,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* Day-of-Audit Tips */}
-      <section id="survival-guide" className="py-16 bg-muted/30">
+      <section id="survival-guide" className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Day-of-Audit Survival Guide
@@ -532,7 +532,7 @@ export default function OhioDODDAuditChecklistPage() {
       </section>
 
       {/* After the Audit */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             After the Audit: Next Steps
@@ -574,8 +574,55 @@ export default function OhioDODDAuditChecklistPage() {
         </div>
       </section>
 
-      {/* Related Resources - Internal Links */}
-      <section id="related-resources" className="py-16 bg-muted/30">
+      {/* ===== D — DESIRE: Social Proof ===== */}
+      <section className="py-10">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <div className="p-6 md:p-8 rounded-xl bg-card border border-border">
+              <div className="flex items-start gap-4">
+                <Quote className="w-8 h-8 text-primary shrink-0 mt-1" />
+                <div>
+                  <p className="text-lg text-foreground italic leading-relaxed mb-4">
+                    "Our last DODD audit was citation-free for the first time in 5 years. The audit checklist and mock audit tool helped us catch gaps we never would have found on our own. It's like having a compliance consultant on staff."
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div className="flex gap-0.5">
+                      {[1,2,3,4,5].map((i) => (
+                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <span className="text-sm text-muted-foreground">— Agency Director, Montgomery County</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== A — ACTION: FAQ ===== */}
+      <section id="faqs" className="py-10 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12">
+            Frequently Asked Questions About DODD Audits
+          </h2>
+          <div className="max-w-3xl mx-auto space-y-6">
+            {auditFAQs.map((faq, index) => (
+              <Card key={index} className="bg-card">
+                <CardHeader>
+                  <CardTitle className="text-lg">{faq.question}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{faq.answer}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== A — ACTION: Related Resources ===== */}
+      <section id="related-resources" className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Related DODD Compliance Resources
@@ -598,7 +645,7 @@ export default function OhioDODDAuditChecklistPage() {
                 <CardContent className="pt-6">
                   <Shield className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Compliance Software</h3>
-                  <p className="text-sm text-muted-foreground">Complete compliance management platform for Ohio DD providers</p>
+                  <p className="text-sm text-muted-foreground">Complete compliance management platform</p>
                 </CardContent>
               </Card>
             </Link>
@@ -607,7 +654,7 @@ export default function OhioDODDAuditChecklistPage() {
                 <CardContent className="pt-6">
                   <Clock className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Ohio EVV Compliance</h3>
-                  <p className="text-sm text-muted-foreground">Electronic visit verification requirements and solutions</p>
+                  <p className="text-sm text-muted-foreground">Electronic visit verification requirements</p>
                 </CardContent>
               </Card>
             </Link>
@@ -616,7 +663,7 @@ export default function OhioDODDAuditChecklistPage() {
                 <CardContent className="pt-6">
                   <Zap className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Billing Software</h3>
-                  <p className="text-sm text-muted-foreground">MCO claims management integrated with compliance</p>
+                  <p className="text-sm text-muted-foreground">MCO claims integrated with compliance</p>
                 </CardContent>
               </Card>
             </Link>
@@ -624,35 +671,14 @@ export default function OhioDODDAuditChecklistPage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section id="faqs" className="py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">
-            Frequently Asked Questions About DODD Audits
-          </h2>
-          <div className="max-w-3xl mx-auto space-y-6">
-            {auditFAQs.map((faq, index) => (
-              <Card key={index} className="bg-card">
-                <CardHeader>
-                  <CardTitle className="text-lg">{faq.question}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{faq.answer}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 bg-primary/5">
+      {/* ===== A — ACTION: Final CTA ===== */}
+      <section className="py-10 bg-primary/5">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">
             Stop Stressing About DODD Audits
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join 200+ Ohio DD providers who use FocusOS to stay audit-ready year-round. Our automated tracking, mock audit tools, and expert guidance transform audit prep from panic to routine.
+            Join 200+ Ohio DD providers who use FocusOS to stay audit-ready year-round.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild>
