@@ -120,11 +120,15 @@ export function SalesDeckGenerator({ iconOnly = false }: SalesDeckGeneratorProps
     return () => window.removeEventListener("addPresentationsToDeck", handler);
   }, []);
 
-  // Clear added presentations when the deck opens
+  // Clear all state when the deck opens fresh
   useEffect(() => {
     if (isOpen) {
       setAddedPresentations([]);
       setActiveDeck("main");
+      setCurrentSlide(0);
+      setCustomOnly(false);
+      setShowLiveDemo(false);
+      setShowNotes(true);
     }
   }, [isOpen]);
 
