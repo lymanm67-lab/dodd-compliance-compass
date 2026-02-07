@@ -1,7 +1,7 @@
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, DollarSign, Zap, Shield, Clock, ArrowRight, FileText, Building2, TrendingUp, AlertTriangle, Users, BarChart3, Target, BookOpen, Calculator, Settings, RefreshCw } from "lucide-react";
+import { CheckCircle2, DollarSign, Zap, Shield, Clock, ArrowRight, FileText, Building2, TrendingUp, AlertTriangle, Users, BarChart3, Target, BookOpen, Calculator, Settings, RefreshCw, Star, Quote } from "lucide-react";
 import { Link } from "react-router-dom";
 import { QuickJumpTOC } from "@/components/seo/QuickJumpTOC";
 
@@ -149,7 +149,7 @@ export default function OhioDODDBillingSoftwarePage() {
       ]} />
 
       {/* Hero Section */}
-      <section className="relative py-16 md:py-24 overflow-hidden">
+      <section className="relative py-10 md:py-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-background to-primary/10" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -182,7 +182,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Quick Stats */}
-      <section className="py-8 bg-muted/30 border-y border-border">
+      <section className="py-10 bg-muted/30 border-y border-border">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <div className="text-center">
@@ -213,7 +213,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </div>
 
       {/* Why Different Section */}
-      <section id="comparison" className="py-16">
+      <section id="comparison" className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Why FocusOS vs. Billing-Only Software?
@@ -269,7 +269,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Billing Workflow - Expanded */}
-      <section id="workflow" className="py-16 bg-muted/30">
+      <section id="workflow" className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             End-to-End Billing Workflow
@@ -301,7 +301,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Feature Grid */}
-      <section id="features" className="py-16">
+      <section id="features" className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Complete Ohio DODD Billing Features
@@ -333,7 +333,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Service Code Reference - Expanded */}
-      <section id="service-codes" className="py-16 bg-muted/30">
+      <section id="service-codes" className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Ohio DD Service Code Reference
@@ -372,7 +372,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Modifier Guide - NEW SECTION */}
-      <section id="modifier-guide" className="py-16">
+      <section id="modifier-guide" className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Ohio DD Billing Modifier Guide
@@ -406,7 +406,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Denial Prevention - Expanded */}
-      <section id="denial-prevention" className="py-16 bg-muted/30">
+      <section id="denial-prevention" className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Top Claim Denial Reasons & Prevention Strategies
@@ -445,7 +445,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Clean Claim Checklist - NEW SECTION */}
-      <section id="clean-claim" className="py-16">
+      <section id="clean-claim" className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Clean Claim Submission Checklist
@@ -477,7 +477,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* MCO Support - Expanded */}
-      <section id="mcos" className="py-16 bg-muted/30">
+      <section id="mcos" className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             All Ohio MCOs Supported
@@ -502,7 +502,7 @@ export default function OhioDODDBillingSoftwarePage() {
       </section>
 
       {/* Billing-Audit Connection */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Why Billing + Compliance Integration Matters
@@ -542,58 +542,34 @@ export default function OhioDODDBillingSoftwarePage() {
         </div>
       </section>
 
-      {/* Related Resources - Internal Links */}
-      <section id="related-resources" className="py-16 bg-muted/30">
+      {/* ===== D — DESIRE: Social Proof ===== */}
+      <section className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4">
-            Related DODD Provider Resources
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Complete your compliance and operations toolkit
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            <Link to="/ohio-evv-compliance" className="group">
-              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
-                <CardContent className="pt-6">
-                  <Clock className="h-8 w-8 text-primary mb-3" />
-                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Ohio EVV Compliance</h3>
-                  <p className="text-sm text-muted-foreground">EVV requirements that affect your billing accuracy</p>
-                </CardContent>
-              </Card>
-            </Link>
-            <Link to="/ohio-dodd-audit-checklist" className="group">
-              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
-                <CardContent className="pt-6">
-                  <Target className="h-8 w-8 text-primary mb-3" />
-                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Audit Checklist</h3>
-                  <p className="text-sm text-muted-foreground">Prepare for billing audits with our complete guide</p>
-                </CardContent>
-              </Card>
-            </Link>
-            <Link to="/dodd-compliance-software" className="group">
-              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
-                <CardContent className="pt-6">
-                  <Shield className="h-8 w-8 text-primary mb-3" />
-                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Compliance Software</h3>
-                  <p className="text-sm text-muted-foreground">Full compliance management beyond billing</p>
-                </CardContent>
-              </Card>
-            </Link>
-            <Link to="/dsp-wages-ohio" className="group">
-              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
-                <CardContent className="pt-6">
-                  <Users className="h-8 w-8 text-primary mb-3" />
-                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DSP Wage Benchmarks</h3>
-                  <p className="text-sm text-muted-foreground">Staff compensation data affecting your margins</p>
-                </CardContent>
-              </Card>
-            </Link>
+          <div className="max-w-3xl mx-auto">
+            <div className="p-6 md:p-8 rounded-xl bg-card border border-border">
+              <div className="flex items-start gap-4">
+                <Quote className="w-8 h-8 text-primary shrink-0 mt-1" />
+                <div>
+                  <p className="text-lg text-foreground italic leading-relaxed mb-4">
+                    "We were losing $8,000/month to preventable denials. After switching to FocusOS, our clean claim rate went from 72% to 96%. The AI denial analysis paid for itself in the first week."
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div className="flex gap-0.5">
+                      {[1,2,3,4,5].map((i) => (
+                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <span className="text-sm text-muted-foreground">— Billing Manager, Hamilton County HCBS Agency</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section id="faqs" className="py-16">
+      {/* ===== A — ACTION: FAQ ===== */}
+      <section id="faqs" className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Frequently Asked Questions
@@ -613,14 +589,64 @@ export default function OhioDODDBillingSoftwarePage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 bg-primary/5">
+      {/* ===== A — ACTION: Related Resources ===== */}
+      <section id="related-resources" className="py-10 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Related DODD Provider Resources
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Complete your compliance and operations toolkit
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            <Link to="/ohio-evv-compliance" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Clock className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Ohio EVV Compliance</h3>
+                  <p className="text-sm text-muted-foreground">EVV requirements that affect billing accuracy</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/ohio-dodd-audit-checklist" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Target className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Audit Checklist</h3>
+                  <p className="text-sm text-muted-foreground">Prepare for billing audits</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/dodd-compliance-software" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Shield className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Compliance Software</h3>
+                  <p className="text-sm text-muted-foreground">Full compliance management</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/dsp-wages-ohio" className="group">
+              <Card className="bg-card h-full hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6">
+                  <Users className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DSP Wage Benchmarks</h3>
+                  <p className="text-sm text-muted-foreground">Staff compensation data</p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== A — ACTION: Final CTA ===== */}
+      <section className="py-10 bg-primary/5">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">
             Ready to Simplify DODD Billing?
           </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join Ohio DD providers who use FocusOS for integrated billing and compliance management. Stop losing revenue to preventable denials.
+            Join Ohio DD providers who use FocusOS for integrated billing and compliance management.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild>

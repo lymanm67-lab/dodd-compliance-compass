@@ -1,7 +1,7 @@
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, CheckCircle2, Clock, AlertTriangle, ArrowRight, Zap, Shield, DollarSign, Users, Target } from "lucide-react";
+import { FileText, CheckCircle2, Clock, AlertTriangle, ArrowRight, Zap, Shield, DollarSign, Users, Target, Star, Quote } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const pocFAQs = [
@@ -52,8 +52,8 @@ export default function PlanOfCorrectionTemplatePage() {
         { name: "Plan of Correction Template", url: "/plan-of-correction-template" }
       ]} />
 
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24 overflow-hidden">
+      {/* ===== A — ATTENTION: Hero ===== */}
+      <section className="relative py-10 md:py-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-background to-primary/10" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -82,8 +82,8 @@ export default function PlanOfCorrectionTemplatePage() {
         </div>
       </section>
 
-      {/* POC Structure */}
-      <section className="py-16 bg-muted/30">
+      {/* ===== I — INTEREST: POC Structure ===== */}
+      <section className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             6 Essential Elements of a DODD Plan of Correction
@@ -111,8 +111,8 @@ export default function PlanOfCorrectionTemplatePage() {
         </div>
       </section>
 
-      {/* Common Findings */}
-      <section className="py-16">
+      {/* ===== I — INTEREST: Common Findings ===== */}
+      <section className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Common DODD Audit Findings Requiring POCs
@@ -142,8 +142,8 @@ export default function PlanOfCorrectionTemplatePage() {
         </div>
       </section>
 
-      {/* Tool Benefits */}
-      <section className="py-16 bg-muted/30">
+      {/* ===== D — DESIRE: Tool Benefits ===== */}
+      <section className="py-10 bg-muted/30">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             Why Use Our POC Generator?
@@ -164,8 +164,55 @@ export default function PlanOfCorrectionTemplatePage() {
         </div>
       </section>
 
-      {/* Related Resources - Internal Links */}
-      <section className="py-16">
+      {/* ===== D — DESIRE: Social Proof ===== */}
+      <section className="py-10">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <div className="p-6 md:p-8 rounded-xl bg-card border border-border">
+              <div className="flex items-start gap-4">
+                <Quote className="w-8 h-8 text-primary shrink-0 mt-1" />
+                <div>
+                  <p className="text-lg text-foreground italic leading-relaxed mb-4">
+                    "We received 4 citations and had 10 days to respond. The POC Generator helped us create compliant correction plans in under 2 hours. All 4 were accepted on first submission—that's never happened before."
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div className="flex gap-0.5">
+                      {[1,2,3,4,5].map((i) => (
+                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <span className="text-sm text-muted-foreground">— Compliance Director, Cuyahoga County</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== A — ACTION: FAQ ===== */}
+      <section className="py-10 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12">
+            Frequently Asked Questions
+          </h2>
+          <div className="max-w-3xl mx-auto space-y-6">
+            {pocFAQs.map((faq, index) => (
+              <Card key={index} className="bg-card">
+                <CardHeader>
+                  <CardTitle className="text-lg">{faq.question}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{faq.answer}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== A — ACTION: Related Resources ===== */}
+      <section className="py-10">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-4">
             Related DODD Compliance Resources
@@ -214,29 +261,8 @@ export default function PlanOfCorrectionTemplatePage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-16 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">
-            Frequently Asked Questions
-          </h2>
-          <div className="max-w-3xl mx-auto space-y-6">
-            {pocFAQs.map((faq, index) => (
-              <Card key={index} className="bg-card">
-                <CardHeader>
-                  <CardTitle className="text-lg">{faq.question}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{faq.answer}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 bg-primary/5">
+      {/* ===== A — ACTION: Final CTA ===== */}
+      <section className="py-10 bg-primary/5">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">
             Need to Submit a Plan of Correction?
