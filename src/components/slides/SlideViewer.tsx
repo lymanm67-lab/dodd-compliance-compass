@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { X, Maximize2, Minimize2, Download, ExternalLink, Loader2, Presentation } from "lucide-react";
@@ -21,21 +21,35 @@ export function SlideViewer({ slide, onClose }: SlideViewerProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [viewerFailed, setViewerFailed] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const viewerType = getViewerType(slide.file_name);
 
+  // Google Docs Viewer renders PPTX with full slide navigation
   const googleViewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(slide.publicUrl)}&embedded=true`;
 
-  // Timeout fallback for PPTX viewer
+  // Generous timeout for PPTX loading via Google Docs Viewer
   useEffect(() => {
     if (viewerType !== "pptx") return;
     setViewerFailed(false);
     setIsLoading(true);
-    const timeout = setTimeout(() => {
-      setViewerFailed(true);
-      setIsLoading(false);
-    }, 12000);
-    return () => clearTimeout(timeout);
+
+    timeoutRef.current = setTimeout(() => {
+      if (isLoading) {
+        setViewerFailed(true);
+        setIsLoading(false);
+      }
+    }, 30000); // 30s timeout
+
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
   }, [slide.id, viewerType]);
+
+  const handleIframeLoad = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setIsLoading(false);
+    setViewerFailed(false);
+  };
 
   return (
     <Card
@@ -84,7 +98,10 @@ export function SlideViewer({ slide, onClose }: SlideViewerProps) {
       >
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center z-10">
-            <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+            <div className="flex flex-col items-center gap-3">
+              <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+              <p className="text-xs text-muted-foreground">Loading presentation...</p>
+            </div>
           </div>
         )}
 
@@ -93,7 +110,7 @@ export function SlideViewer({ slide, onClose }: SlideViewerProps) {
             src={googleViewerUrl}
             className="w-full h-full border-0"
             title={slide.title || slide.file_name}
-            onLoad={() => { setIsLoading(false); setViewerFailed(false); }}
+            onLoad={handleIframeLoad}
             allowFullScreen
           />
         )}
@@ -106,7 +123,7 @@ export function SlideViewer({ slide, onClose }: SlideViewerProps) {
             <div>
               <h3 className="font-semibold text-lg mb-1">PowerPoint File</h3>
               <p className="text-sm text-muted-foreground max-w-sm">
-                This file can't be previewed inline. Download it to view in PowerPoint or try the external viewer.
+                This file couldn't load in the viewer. You can download it or try the external viewer.
               </p>
             </div>
             <div className="flex gap-2">
