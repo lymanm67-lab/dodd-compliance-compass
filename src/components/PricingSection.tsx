@@ -427,7 +427,7 @@ export function PricingSection() {
                       
                       <p className="text-xs text-muted-foreground mt-1">
                         {isFoundingPromo ? (
-                          <><span className="line-through">${getMonthlyEquivalent(tier)}</span> <span className="text-[hsl(var(--traffic-green))] font-medium">${Math.round(getMonthlyEquivalent(tier) * 0.75)}/mo</span> for 1st year</>
+                          <><span className="line-through">${getMonthlyEquivalent(tier)}</span> <span className="text-[hsl(var(--traffic-green))] font-medium">${Math.round(getMonthlyEquivalent(tier) * 0.75)}/mo</span> locked for life</>
                         ) : (
                           <>${getMonthlyEquivalent(tier)}/mo equivalent</>
                         )}
