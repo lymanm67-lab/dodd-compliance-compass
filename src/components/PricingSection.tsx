@@ -198,7 +198,7 @@ export function PricingSection() {
 
   const isFoundingPromo = isFoundingPromoActive(searchParams);
   const foundingExpiry = isFoundingPromo ? getFoundingPromoExpiry() : undefined;
-  const FOUNDING_COUPON_ID = "w5Tt6Rni";
+  const FOUNDING_COUPON_ID = "ERx1cC4i";
 
   const allTiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
   // Only show 3 tiers: Starter, Professional (center), Growth
