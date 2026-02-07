@@ -4,6 +4,15 @@ import { CheckCircle2, X, Star, Trophy, Zap, Shield, Clock, DollarSign, Info } f
 import { motion } from "framer-motion";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
+// Tooltip definitions for jargon terms
+const featureTooltips: Record<string, string> = {
+  "SCALE Effect Framework": "S.C.A.L.E. = Staffing, Compliance, Administration, Lifecycle, Evaluation — our proprietary compliance assessment model",
+  "DRIVEN POC Framework": "D.R.I.V.E.N. = Document, Root cause, Implement, Verify, Evaluate, Notify — our structured Plan of Correction methodology",
+  "AI-Powered POC Generator": "POC = Plan of Correction — a required response document when DODD audit findings are issued",
+  "EVV Integration": "EVV = Electronic Visit Verification — federally mandated system for tracking in-home service delivery",
+  "Self-Service Mock Audit": "Simulate a DODD audit to identify compliance gaps before an official review",
+};
+
 interface ComparisonFeature {
   feature: string;
   focusOS: boolean | string;
@@ -273,7 +282,23 @@ export function CompetitiveComparison() {
                 <tbody>
                   {comparisonData.map((row, index) => (
                     <tr key={row.feature} className={index % 2 === 0 ? 'bg-muted/20' : ''}>
-                      <td className="p-4 font-medium">{row.feature}</td>
+                      <td className="p-4 font-medium">
+                        {featureTooltips[row.feature] ? (
+                          <TooltipProvider>
+                            <Tooltip>
+                              <TooltipTrigger className="flex items-center gap-1.5 text-left">
+                                {row.feature}
+                                <Info className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                              </TooltipTrigger>
+                              <TooltipContent side="right" className="max-w-[260px]">
+                                <p className="text-xs">{featureTooltips[row.feature]}</p>
+                              </TooltipContent>
+                            </Tooltip>
+                          </TooltipProvider>
+                        ) : (
+                          row.feature
+                        )}
+                      </td>
                       <td className="p-4 text-center">
                         <div className="flex justify-center">{renderValue(row.focusOS)}</div>
                       </td>
