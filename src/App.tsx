@@ -97,6 +97,7 @@ import AdminLandingPagesPage from "./pages/AdminLandingPagesPage";
 import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import WebinarPage from "./pages/WebinarPage";
+import WebinarOfferPage from "./pages/WebinarOfferPage";
 import LivePollsPage from "./pages/LivePollsPage";
 import CustomSlidesPage from "./pages/CustomSlidesPage";
 import PollJoinPage from "./pages/PollJoinPage";
@@ -410,6 +411,7 @@ function AnimatedRoutes() {
             <Route path="/provider-types" element={<ProviderTypesPage />} />
             <Route path="/ad-lander" element={<AdLandingPage />} />
             <Route path="/webinar" element={<WebinarPage />} />
+            <Route path="/webinar-offer" element={<WebinarOfferPage />} />
             <Route path="/email-preferences" element={<EmailPreferencesPage />} />
             <Route path="/poll" element={<PollJoinPage />} />
             <Route path="/poll/:code" element={<PollVotePage />} />
