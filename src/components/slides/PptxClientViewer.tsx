@@ -218,32 +218,32 @@ export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
         ) : null}
       </div>
 
-      {/* Navigation bar */}
-      <div className="flex items-center justify-between px-3 py-2 border-t bg-muted/50">
+      {/* Navigation bar - always visible */}
+      <div className="flex items-center justify-between px-4 py-3 border-t bg-background/90 backdrop-blur-sm">
         <Button
-          variant="outline"
-          size="sm"
+          variant="default"
+          size="default"
           onClick={goPrev}
           disabled={currentSlide === 0}
-          className="gap-1"
+          className="gap-2 min-w-[120px]"
         >
-          <ChevronLeft className="h-4 w-4" />
-          <span className="hidden sm:inline">Previous</span>
+          <ChevronLeft className="h-5 w-5" />
+          Previous
         </Button>
 
-        <span className="text-sm text-muted-foreground font-medium">
-          {currentSlide + 1} / {slides.length}
+        <span className="text-sm font-semibold text-foreground">
+          Slide {currentSlide + 1} of {slides.length}
         </span>
 
         <Button
-          variant="outline"
-          size="sm"
+          variant="default"
+          size="default"
           onClick={goNext}
           disabled={currentSlide === slides.length - 1}
-          className="gap-1"
+          className="gap-2 min-w-[120px]"
         >
-          <span className="hidden sm:inline">Next</span>
-          <ChevronRight className="h-4 w-4" />
+          Next
+          <ChevronRight className="h-5 w-5" />
         </Button>
       </div>
     </div>
