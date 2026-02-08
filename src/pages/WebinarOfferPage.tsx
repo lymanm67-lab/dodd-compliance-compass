@@ -84,7 +84,7 @@ export default function WebinarOfferPage() {
   const handleSubscribe = async (tierKey: string, tier: typeof SUBSCRIPTION_TIERS[string]) => {
     if (!user) {
       toast.info("Please sign in to subscribe");
-      navigate(`/?redirect=/webinar-offer&tier=${tierKey}&annual=${isAnnual}${isFoundingPromo ? "&promo=FOUNDING2026" : ""}`);
+      navigate(`/?redirect=/founding25&tier=${tierKey}&annual=${isAnnual}${isFoundingPromo ? "&promo=FOUNDING2026" : ""}`);
       return;
     }
 
@@ -304,7 +304,7 @@ export default function WebinarOfferPage() {
             </p>
             {!isFoundingPromo && (
               <p className="text-xs text-primary font-medium">
-                Have a promo code? <Link to="/webinar-offer?promo=FOUNDING2026" className="underline">Apply Founding Member discount →</Link>
+                Have a promo code? <Link to="/founding25?promo=FOUNDING2026" className="underline">Apply Founding Member discount →</Link>
               </p>
             )}
           </div>
