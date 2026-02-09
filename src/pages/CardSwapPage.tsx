@@ -279,7 +279,7 @@ export default function CardSwapPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange}>
-          <TabsList className="grid w-full grid-cols-4 md:grid-cols-7 mb-6">
+          <TabsList className="h-auto flex flex-wrap w-full lg:grid lg:grid-cols-7 mb-6 gap-1">
             <Tooltip>
               <TooltipTrigger asChild>
                 <TabsTrigger value="scan" className="gap-1.5 text-xs sm:text-sm">
