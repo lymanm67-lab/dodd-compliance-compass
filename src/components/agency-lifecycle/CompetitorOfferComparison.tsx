@@ -7,7 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Scale, DollarSign, Plus, Trash2, TrendingUp, TrendingDown,
-  CheckCircle2, Volume2, VolumeX, Shield, Heart, GraduationCap, Clock, Lightbulb, HelpCircle
+  CheckCircle2, Volume2, VolumeX, Shield, Heart, GraduationCap, Clock, Lightbulb, HelpCircle,
+  ChevronDown, ChevronUp
 } from "lucide-react";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import { ProviderTypeSelector } from "./ProviderTypeSelector";
@@ -163,6 +164,8 @@ function calculateTotalCompValue(wage: number, bonus: number, benefits: { health
 export function CompetitorOfferComparison() {
   const { isDemoMode } = useDemo();
   const [selectedProvider, setSelectedProvider] = useState<ServiceProviderTypeId | null>(isDemoMode ? "group-home" : null);
+  const [expandedYourOffer, setExpandedYourOffer] = useState(true);
+  const [expandedCompetitors, setExpandedCompetitors] = useState<Set<string>>(new Set());
   const initDemo = isDemoMode ? getDemoDataForProvider("group-home") : null;
   const [competitors, setCompetitors] = useState<CompetitorOffer[]>(initDemo?.competitors || []);
   const [yourOffer, setYourOffer] = useState<YourOffer>(initDemo?.yourOffer || {
@@ -280,93 +283,122 @@ export function CompetitorOfferComparison() {
 
       {selectedProvider && (
         <>
-          {/* Your Offer */}
           <Card className="border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/10">
-            <CardHeader className="py-2.5 px-4">
-              <CardTitle className="text-sm flex items-center gap-2">
-                <Shield className="h-4 w-4 text-emerald-600" /> Your Offer
-                <span className="ml-auto text-emerald-700 dark:text-emerald-400 font-bold">${yourTotalComp.toLocaleString()}/yr total</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0 pb-3 px-4">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
-                <div className="space-y-1">
-                  <label className="text-[10px] font-medium">Role</label>
-                  <Select value={yourOffer.role} onValueChange={(v) => setYourOffer(p => ({ ...p, role: v }))}>
-                    <SelectTrigger className="h-7 text-xs"><SelectValue placeholder="Select role" /></SelectTrigger>
-                    <SelectContent>{roles.map(r => <SelectItem key={r} value={r} className="text-xs">{r}</SelectItem>)}</SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-1">
-                  <label className="text-[10px] font-medium">$/hr</label>
-                  <Input type="number" step="0.25" value={yourOffer.hourlyWage || ""} onChange={(e) => setYourOffer(p => ({ ...p, hourlyWage: parseFloat(e.target.value) || 0 }))} className="h-7 text-xs" />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-[10px] font-medium">Sign-on Bonus</label>
-                  <Input type="number" value={yourOffer.signingBonus || ""} onChange={(e) => setYourOffer(p => ({ ...p, signingBonus: parseFloat(e.target.value) || 0 }))} className="h-7 text-xs" />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-[10px] font-medium">PTO Days</label>
-                  <Input type="number" value={yourOffer.pto || ""} onChange={(e) => setYourOffer(p => ({ ...p, pto: parseInt(e.target.value) || 0 }))} className="h-7 text-xs" />
-                </div>
+            <div
+              className="flex items-center justify-between py-2.5 px-4 cursor-pointer select-none"
+              onClick={() => setExpandedYourOffer(!expandedYourOffer)}
+            >
+              <div className="flex items-center gap-2">
+                <Shield className="h-4 w-4 text-emerald-600" />
+                <span className="text-sm font-medium">Your Offer</span>
+                <span className="ml-auto text-emerald-700 dark:text-emerald-400 font-bold text-sm">${yourTotalComp.toLocaleString()}/yr</span>
               </div>
-              <div className="flex flex-wrap gap-3 text-xs">
-                <label className="flex items-center gap-1.5"><Checkbox checked={yourOffer.healthInsurance} onCheckedChange={(c) => setYourOffer(p => ({ ...p, healthInsurance: !!c }))} /><Heart className="h-3 w-3" />Health Ins.</label>
-                <label className="flex items-center gap-1.5"><Checkbox checked={yourOffer.retirement} onCheckedChange={(c) => setYourOffer(p => ({ ...p, retirement: !!c }))} /><DollarSign className="h-3 w-3" />401k</label>
-                <label className="flex items-center gap-1.5"><Checkbox checked={yourOffer.tuitionReimbursement} onCheckedChange={(c) => setYourOffer(p => ({ ...p, tuitionReimbursement: !!c }))} /><GraduationCap className="h-3 w-3" />Tuition</label>
-                <label className="flex items-center gap-1.5"><Checkbox checked={yourOffer.flexScheduling} onCheckedChange={(c) => setYourOffer(p => ({ ...p, flexScheduling: !!c }))} /><Clock className="h-3 w-3" />Flex Sched.</label>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Competitor Offers */}
-          {comparisonData.map((c) => (
-            <Card key={c.id} className={c.isWinning ? "border-emerald-200/50 dark:border-emerald-800/50" : "border-red-200/50 dark:border-red-800/50"}>
-              <CardContent className="py-3 px-4">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    {c.isWinning ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <TrendingDown className="h-4 w-4 text-red-600" />}
-                    <Input
-                      value={c.companyName}
-                      onChange={(e) => updateCompetitor(c.id, "companyName", e.target.value)}
-                      placeholder="Competitor name"
-                      className="h-7 text-xs w-40 border-dashed"
-                    />
-                    <Badge variant="outline" className={`text-[10px] ${c.isWinning ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
-                      {c.diff > 0 ? "+" : ""}{c.diff < 0 ? "-" : ""}${Math.abs(c.diff).toLocaleString()}/yr
-                    </Badge>
-                  </div>
-                  <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-muted-foreground" onClick={() => removeCompetitor(c.id)}>
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
+              {expandedYourOffer ? <ChevronUp className="h-4 w-4 text-muted-foreground shrink-0 ml-2" /> : <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0 ml-2" />}
+            </div>
+            {expandedYourOffer && (
+              <CardContent className="pt-0 pb-3 px-4">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-medium">$/hr</label>
-                    <Input type="number" step="0.25" value={c.hourlyWage || ""} onChange={(e) => updateCompetitor(c.id, "hourlyWage", parseFloat(e.target.value) || 0)} className="h-7 text-xs" />
+                    <label className="text-[10px] font-medium">Role</label>
+                    <Select value={yourOffer.role} onValueChange={(v) => setYourOffer(p => ({ ...p, role: v }))}>
+                      <SelectTrigger className="h-7 text-xs"><SelectValue placeholder="Select role" /></SelectTrigger>
+                      <SelectContent>{roles.map(r => <SelectItem key={r} value={r} className="text-xs">{r}</SelectItem>)}</SelectContent>
+                    </Select>
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-medium">Sign-on</label>
-                    <Input type="number" value={c.signingBonus || ""} onChange={(e) => updateCompetitor(c.id, "signingBonus", parseFloat(e.target.value) || 0)} className="h-7 text-xs" />
+                    <label className="text-[10px] font-medium">$/hr</label>
+                    <Input type="number" step="0.25" value={yourOffer.hourlyWage || ""} onChange={(e) => setYourOffer(p => ({ ...p, hourlyWage: parseFloat(e.target.value) || 0 }))} className="h-7 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-medium">Sign-on Bonus</label>
+                    <Input type="number" value={yourOffer.signingBonus || ""} onChange={(e) => setYourOffer(p => ({ ...p, signingBonus: parseFloat(e.target.value) || 0 }))} className="h-7 text-xs" />
                   </div>
                   <div className="space-y-1">
                     <label className="text-[10px] font-medium">PTO Days</label>
-                    <Input type="number" value={c.pto || ""} onChange={(e) => updateCompetitor(c.id, "pto", parseInt(e.target.value) || 0)} className="h-7 text-xs" />
-                  </div>
-                  <div className="text-right">
-                    <label className="text-[10px] font-medium block">Total Value</label>
-                    <span className="text-xs font-bold">${c.totalComp.toLocaleString()}/yr</span>
+                    <Input type="number" value={yourOffer.pto || ""} onChange={(e) => setYourOffer(p => ({ ...p, pto: parseInt(e.target.value) || 0 }))} className="h-7 text-xs" />
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs">
-                  <label className="flex items-center gap-1.5"><Checkbox checked={c.healthInsurance} onCheckedChange={(v) => updateCompetitor(c.id, "healthInsurance", !!v)} />Health</label>
-                  <label className="flex items-center gap-1.5"><Checkbox checked={c.retirement} onCheckedChange={(v) => updateCompetitor(c.id, "retirement", !!v)} />401k</label>
-                  <label className="flex items-center gap-1.5"><Checkbox checked={c.tuitionReimbursement} onCheckedChange={(v) => updateCompetitor(c.id, "tuitionReimbursement", !!v)} />Tuition</label>
-                  <label className="flex items-center gap-1.5"><Checkbox checked={c.flexScheduling} onCheckedChange={(v) => updateCompetitor(c.id, "flexScheduling", !!v)} />Flex</label>
+                  <label className="flex items-center gap-1.5"><Checkbox checked={yourOffer.healthInsurance} onCheckedChange={(c) => setYourOffer(p => ({ ...p, healthInsurance: !!c }))} /><Heart className="h-3 w-3" />Health Ins.</label>
+                  <label className="flex items-center gap-1.5"><Checkbox checked={yourOffer.retirement} onCheckedChange={(c) => setYourOffer(p => ({ ...p, retirement: !!c }))} /><DollarSign className="h-3 w-3" />401k</label>
+                  <label className="flex items-center gap-1.5"><Checkbox checked={yourOffer.tuitionReimbursement} onCheckedChange={(c) => setYourOffer(p => ({ ...p, tuitionReimbursement: !!c }))} /><GraduationCap className="h-3 w-3" />Tuition</label>
+                  <label className="flex items-center gap-1.5"><Checkbox checked={yourOffer.flexScheduling} onCheckedChange={(c) => setYourOffer(p => ({ ...p, flexScheduling: !!c }))} /><Clock className="h-3 w-3" />Flex Sched.</label>
                 </div>
               </CardContent>
-            </Card>
-          ))}
+            )}
+          </Card>
+
+          {/* Competitor Offers - Accordion */}
+          {comparisonData.map((c) => {
+            const isExpanded = expandedCompetitors.has(c.id);
+            const toggleExpanded = () => {
+              setExpandedCompetitors(prev => {
+                const next = new Set(prev);
+                if (next.has(c.id)) next.delete(c.id);
+                else next.add(c.id);
+                return next;
+              });
+            };
+            return (
+              <Card key={c.id} className={c.isWinning ? "border-emerald-200/50 dark:border-emerald-800/50" : "border-red-200/50 dark:border-red-800/50"}>
+                {/* Collapsed header */}
+                <div
+                  className="flex items-center justify-between py-2.5 px-4 cursor-pointer select-none"
+                  onClick={toggleExpanded}
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    {c.isWinning ? <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" /> : <TrendingDown className="h-4 w-4 text-red-600 shrink-0" />}
+                    <span className="text-sm font-medium truncate">{c.companyName || "Competitor"}</span>
+                    <Badge variant="outline" className={`text-[10px] shrink-0 ${c.isWinning ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
+                      {c.diff > 0 ? "+" : ""}{c.diff < 0 ? "-" : ""}${Math.abs(c.diff).toLocaleString()}/yr
+                    </Badge>
+                    <span className="text-[10px] font-bold text-muted-foreground shrink-0 hidden sm:inline">${c.totalComp.toLocaleString()}/yr</span>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0 ml-2">
+                    <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-muted-foreground" onClick={(e) => { e.stopPropagation(); removeCompetitor(c.id); }}>
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
+                    {isExpanded ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
+                  </div>
+                </div>
+
+                {/* Expanded content */}
+                {isExpanded && (
+                  <CardContent className="pt-0 pb-3 px-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-medium">Name</label>
+                        <Input
+                          value={c.companyName}
+                          onChange={(e) => updateCompetitor(c.id, "companyName", e.target.value)}
+                          placeholder="Competitor name"
+                          className="h-7 text-xs border-dashed"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-medium">$/hr</label>
+                        <Input type="number" step="0.25" value={c.hourlyWage || ""} onChange={(e) => updateCompetitor(c.id, "hourlyWage", parseFloat(e.target.value) || 0)} className="h-7 text-xs" />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-medium">Sign-on</label>
+                        <Input type="number" value={c.signingBonus || ""} onChange={(e) => updateCompetitor(c.id, "signingBonus", parseFloat(e.target.value) || 0)} className="h-7 text-xs" />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-medium">PTO Days</label>
+                        <Input type="number" value={c.pto || ""} onChange={(e) => updateCompetitor(c.id, "pto", parseInt(e.target.value) || 0)} className="h-7 text-xs" />
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-3 text-xs">
+                      <label className="flex items-center gap-1.5"><Checkbox checked={c.healthInsurance} onCheckedChange={(v) => updateCompetitor(c.id, "healthInsurance", !!v)} />Health</label>
+                      <label className="flex items-center gap-1.5"><Checkbox checked={c.retirement} onCheckedChange={(v) => updateCompetitor(c.id, "retirement", !!v)} />401k</label>
+                      <label className="flex items-center gap-1.5"><Checkbox checked={c.tuitionReimbursement} onCheckedChange={(v) => updateCompetitor(c.id, "tuitionReimbursement", !!v)} />Tuition</label>
+                      <label className="flex items-center gap-1.5"><Checkbox checked={c.flexScheduling} onCheckedChange={(v) => updateCompetitor(c.id, "flexScheduling", !!v)} />Flex</label>
+                    </div>
+                  </CardContent>
+                )}
+              </Card>
+            );
+          })}
 
           <Button variant="outline" onClick={addCompetitor} className="w-full gap-1.5">
             <Plus className="h-4 w-4" /> Add Competitor Offer

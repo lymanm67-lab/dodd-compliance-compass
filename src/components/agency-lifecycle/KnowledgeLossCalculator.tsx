@@ -7,7 +7,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { 
   Brain, AlertTriangle, BookOpen, ClipboardCheck, 
   DollarSign, TrendingUp, Volume2, VolumeX, Users,
-  FileWarning, Clock, ShieldAlert, FlaskConical, Lightbulb, HelpCircle
+  FileWarning, Clock, ShieldAlert, FlaskConical, Lightbulb, HelpCircle,
+  ChevronDown, ChevronUp
 } from "lucide-react";
 import { stopSpeaking } from "@/lib/speechUtils";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
@@ -214,6 +215,8 @@ export function KnowledgeLossCalculator() {
   const [auditPenaltyCost, setAuditPenaltyCost] = useState(8000);
   const [showSalaryScanner, setShowSalaryScanner] = useState(false);
   const [demoApplied, setDemoApplied] = useState(false);
+  const [expandedInputs, setExpandedInputs] = useState(true);
+  const [expandedBreakdown, setExpandedBreakdown] = useState<Set<number>>(new Set());
 
   // Auto-populate demo data when demo mode is activated
   useEffect(() => {
@@ -316,76 +319,107 @@ export function KnowledgeLossCalculator() {
         </div>
       </div>
 
-      {/* Calculator Inputs */}
-      <div className="border rounded-lg p-3 bg-card">
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-sm font-medium">
-            Your Agency Numbers
-            {selectedProvider && (
-              <span className={`ml-2 text-xs ${PROVIDER_TYPE_CONFIG[selectedProvider].color}`}>
-                ({PROVIDER_TYPE_CONFIG[selectedProvider].shortLabel} defaults applied)
-              </span>
-            )}
-          </span>
-          <TTSButton text={dynamicTtsScript} label="Listen" />
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div className="space-y-1">
-            <label className="text-xs font-medium">Total Staff</label>
-            <Input type="number" value={staffCount} onChange={(e) => setStaffCount(parseInt(e.target.value) || 0)} className="h-9" />
+      {/* Calculator Inputs - Accordion */}
+      <div className="border rounded-lg bg-card">
+        <div
+          className="flex items-center justify-between py-2.5 px-3 cursor-pointer select-none"
+          onClick={() => setExpandedInputs(!expandedInputs)}
+        >
+          <div className="flex items-center gap-2">
+            <Users className="h-4 w-4 text-muted-foreground" />
+            <span className="text-sm font-medium">
+              Your Agency Numbers
+              {selectedProvider && (
+                <span className={`ml-2 text-xs ${PROVIDER_TYPE_CONFIG[selectedProvider].color}`}>
+                  ({PROVIDER_TYPE_CONFIG[selectedProvider].shortLabel})
+                </span>
+              )}
+            </span>
           </div>
-          <div className="space-y-1">
-            <label className="text-xs font-medium">Turnover Rate (%)</label>
-            <Input type="number" value={turnoverRate} onChange={(e) => setTurnoverRate(parseInt(e.target.value) || 0)} className="h-9" />
-          </div>
-          <div className="space-y-1">
-            <label className="text-xs font-medium">Median Wage ($/hr)</label>
-            <Input type="number" value={medianWage} onChange={(e) => setMedianWage(parseFloat(e.target.value) || 0)} className="h-9" />
-          </div>
-          <div className="space-y-1">
-            <label className="text-xs font-medium">Rework Hrs/Week</label>
-            <Input type="number" value={reworkHoursPerWeek} onChange={(e) => setReworkHoursPerWeek(parseFloat(e.target.value) || 0)} className="h-9" />
-          </div>
-          <div className="space-y-1">
-            <label className="text-xs font-medium">Onboarding Hrs Lost</label>
-            <Input type="number" value={onboardingHoursLost} onChange={(e) => setOnboardingHoursLost(parseFloat(e.target.value) || 0)} className="h-9" />
-          </div>
-          <div className="space-y-1">
-            <label className="text-xs font-medium">Audit/Penalty Cost ($)</label>
-            <Input type="number" value={auditPenaltyCost} onChange={(e) => setAuditPenaltyCost(parseFloat(e.target.value) || 0)} className="h-9" />
+          <div className="flex items-center gap-1">
+            <TTSButton text={dynamicTtsScript} label="Listen" />
+            {expandedInputs ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
           </div>
         </div>
-      </div>
-
-      {/* Cost Breakdown */}
-      <div className="space-y-2">
-        {KNOWLEDGE_LOSS_SOURCES.map((source, idx) => (
-          <div key={idx} className="border rounded-lg p-3 bg-card">
-            <div className="flex items-start gap-2">
-              <source.icon className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium">{source.title}</span>
-                  <span className="text-sm font-bold text-red-600 shrink-0">
-                    ${(idx === 0 ? totalReworkCost : idx === 1 ? totalOnboardingCost : auditPenaltyCost).toLocaleString()}
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground mt-1">{source.description}</p>
-                <p className="text-xs text-muted-foreground/70 mt-0.5 italic">{source.details}</p>
-                {idx === 0 && (
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {rolesWithInefficiency} roles × ${reworkCostPerRole.toLocaleString()}/role
-                  </p>
-                )}
-                {idx === 1 && (
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {newHiresPerYear} new hires × ${onboardingCostPerHire.toLocaleString()}/hire
-                  </p>
-                )}
+        {expandedInputs && (
+          <div className="px-3 pb-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="space-y-1">
+                <label className="text-xs font-medium">Total Staff</label>
+                <Input type="number" value={staffCount} onChange={(e) => setStaffCount(parseInt(e.target.value) || 0)} className="h-9" />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-medium">Turnover Rate (%)</label>
+                <Input type="number" value={turnoverRate} onChange={(e) => setTurnoverRate(parseInt(e.target.value) || 0)} className="h-9" />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-medium">Median Wage ($/hr)</label>
+                <Input type="number" value={medianWage} onChange={(e) => setMedianWage(parseFloat(e.target.value) || 0)} className="h-9" />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-medium">Rework Hrs/Week</label>
+                <Input type="number" value={reworkHoursPerWeek} onChange={(e) => setReworkHoursPerWeek(parseFloat(e.target.value) || 0)} className="h-9" />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-medium">Onboarding Hrs Lost</label>
+                <Input type="number" value={onboardingHoursLost} onChange={(e) => setOnboardingHoursLost(parseFloat(e.target.value) || 0)} className="h-9" />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-medium">Audit/Penalty Cost ($)</label>
+                <Input type="number" value={auditPenaltyCost} onChange={(e) => setAuditPenaltyCost(parseFloat(e.target.value) || 0)} className="h-9" />
               </div>
             </div>
           </div>
-        ))}
+        )}
+      </div>
+
+      {/* Cost Breakdown - Accordion items */}
+      <div className="space-y-2">
+        {KNOWLEDGE_LOSS_SOURCES.map((source, idx) => {
+          const isExpanded = expandedBreakdown.has(idx);
+          const costValue = idx === 0 ? totalReworkCost : idx === 1 ? totalOnboardingCost : auditPenaltyCost;
+          const toggleExpanded = () => {
+            setExpandedBreakdown(prev => {
+              const next = new Set(prev);
+              if (next.has(idx)) next.delete(idx);
+              else next.add(idx);
+              return next;
+            });
+          };
+          return (
+            <div key={idx} className="border rounded-lg bg-card">
+              <div
+                className="flex items-center justify-between py-2.5 px-3 cursor-pointer select-none"
+                onClick={toggleExpanded}
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <source.icon className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <span className="text-sm font-medium truncate">{source.title}</span>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="text-sm font-bold text-red-600">${costValue.toLocaleString()}</span>
+                  {isExpanded ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
+                </div>
+              </div>
+              {isExpanded && (
+                <div className="px-3 pb-3 pl-9">
+                  <p className="text-xs text-muted-foreground">{source.description}</p>
+                  <p className="text-xs text-muted-foreground/70 mt-0.5 italic">{source.details}</p>
+                  {idx === 0 && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {rolesWithInefficiency} roles × ${reworkCostPerRole.toLocaleString()}/role
+                    </p>
+                  )}
+                  {idx === 1 && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {newHiresPerYear} new hires × ${onboardingCostPerHire.toLocaleString()}/hire
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
 
       {/* Total */}
