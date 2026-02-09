@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   ChevronDown, ChevronUp, CheckCircle2, Circle, Rocket, 
@@ -13,8 +13,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { useProviderType } from "@/hooks/useProviderType";
+import { useDemo } from "@/contexts/DemoContext";
 import { PROVIDER_TYPE_CONFIG, type ProviderTypeId } from "@/constants/providerTypes";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import confetti from "canvas-confetti";
 
 // ─── TTS Button ─────────────────────────────────────────────
@@ -229,43 +231,95 @@ function saveProgress(data: Record<string, boolean>) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
 }
 
+// ─── Demo Progress Generator ────────────────────────────────
+/** Returns demo completion data showing realistic progress based on provider type */
+function getDemoProgress(providerType: ProviderTypeId | null): Record<string, boolean> {
+  // Foundation always complete in demo, operations partially done
+  const base: Record<string, boolean> = {
+    f1: true, f2: true, f3: true, f4: true,  // Foundation: all done
+    o1: true, o2: true, o3: true,             // Operations: first 3 done
+    o4: false, o5: false,                      // Operations: 2 remaining
+    g1: false, g2: false, g3: false, g4: false, // Go Live: not started
+    t1: false, t2: false, t3: false, t4: false, t5: false, // Optimize: not started
+  };
+
+  // Provider-specific tweaks to make demo feel realistic
+  const pt = providerType ?? "group-home";
+  if (pt === "icf" || pt === "home-health") {
+    // More established providers may be further along
+    base.o4 = true;
+    base.o5 = true;
+    base.g1 = true;
+  }
+  if (pt === "shared-living" || pt === "independent") {
+    // Smaller operations, may skip some steps
+    base.o4 = true;
+  }
+
+  return base;
+}
+
+/** Provider-specific demo tips shown in a banner */
+function getDemoTip(providerType: ProviderTypeId | null): string {
+  const pt = providerType ?? "group-home";
+  const tips: Record<string, string> = {
+    "group-home": "Demo shows a Group Home completing setup in 4 days — DSP onboarding and residential billing are pre-configured with sample shift schedules.",
+    "icf": "Demo shows an ICF facility at Day 6 — active treatment documentation and per-diem billing are populated with sample census data.",
+    "home-health": "Demo shows a Home Health agency at Day 6 — skilled nursing visits and OASIS assessments are pre-loaded with sample patient data.",
+    "shared-living": "Demo shows a Shared Living provider on Day 4 — host home profiles and individualized budgets are pre-configured.",
+    "independent": "Demo shows an Independent Provider at Day 4 — self-directed service plans and EVV tracking are set up with sample visits.",
+    "agency": "Demo shows an Agency provider completing operations setup — staffing benchmarks and multi-service billing are configured.",
+    "youth-housing": "Demo shows a Youth Housing provider on Day 4 — transitional living plans and youth-specific compliance checks are pre-loaded.",
+    "nemt": "Demo shows a NEMT provider completing setup — trip logs, vehicle records, and Medicaid transport billing are pre-configured.",
+    "adult-day": "Demo shows an Adult Day Services provider on Day 4 — attendance tracking and activity programming are set up with sample schedules.",
+    "money-manager": "Demo shows a Money Manager on Day 4 — beneficiary accounts and monthly reconciliation templates are pre-loaded.",
+  };
+  return tips[pt] ?? tips["group-home"];
+}
+
 // ─── Page Component ─────────────────────────────────────────
 export default function First30DaysPage() {
   const navigate = useNavigate();
   const { providerType } = useProviderType();
+  const { isDemoMode } = useDemo();
   const providerConfig = providerType ? PROVIDER_TYPE_CONFIG[providerType] : null;
   const providerLabel = providerConfig?.shortLabel ?? "HCBS";
 
   const phases = buildPhases(providerType);
   const allTasks = phases.flatMap(p => p.tasks);
 
+  const demoProgress = useMemo(() => getDemoProgress(providerType), [providerType]);
   const [completed, setCompleted] = useState<Record<string, boolean>>(loadProgress);
   const [expandedPhases, setExpandedPhases] = useState<Set<string>>(new Set(["foundation"]));
   const [celebrated, setCelebrated] = useState(false);
 
-  const completedCount = Object.values(completed).filter(Boolean).length;
+  // Use demo progress when demo mode is active
+  const effectiveCompleted = isDemoMode ? demoProgress : completed;
+
+  const completedCount = Object.values(effectiveCompleted).filter(Boolean).length;
   const totalTasks = allTasks.length;
   const progressPercent = Math.round((completedCount / totalTasks) * 100);
-  const operationalCount = phases.slice(0, 3).flatMap(p => p.tasks).filter(t => completed[t.id]).length;
+  const operationalCount = phases.slice(0, 3).flatMap(p => p.tasks).filter(t => effectiveCompleted[t.id]).length;
   const operationalTotal = phases.slice(0, 3).flatMap(p => p.tasks).length;
   const isOperational = operationalCount === operationalTotal;
 
-  useEffect(() => { saveProgress(completed); }, [completed]);
+  useEffect(() => { if (!isDemoMode) saveProgress(completed); }, [completed, isDemoMode]);
 
-  // Confetti when all Phase 1-3 tasks complete (operational)
+  // Confetti when all Phase 1-3 tasks complete (operational) — only in real mode
   useEffect(() => {
-    if (isOperational && !celebrated) {
+    if (isOperational && !celebrated && !isDemoMode) {
       setCelebrated(true);
       confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
     }
-  }, [isOperational, celebrated]);
+  }, [isOperational, celebrated, isDemoMode]);
 
   const toggleTask = useCallback((taskId: string) => {
+    if (isDemoMode) return; // Read-only in demo mode
     setCompleted(prev => {
       const next = { ...prev, [taskId]: !prev[taskId] };
       return next;
     });
-  }, []);
+  }, [isDemoMode]);
 
   const togglePhase = useCallback((phaseId: string) => {
     setExpandedPhases(prev => {
@@ -276,16 +330,35 @@ export default function First30DaysPage() {
   }, []);
 
   const resetProgress = () => {
+    if (isDemoMode) return;
     setCompleted({});
     setCelebrated(false);
     localStorage.removeItem(STORAGE_KEY);
   };
 
   // Intro TTS
-  const introTts = `Welcome to your First 30 Days roadmap with Focus O-S. As a ${providerLabel} provider, this plan will get you fully operational in just 7 days, then spend the remaining time testing and optimizing. Each step includes a direct link to the relevant page so you can jump right in. Use the Next Phase and Previous Phase buttons to navigate between phases. Let's walk through each phase together.`;
+  const introTts = isDemoMode
+    ? `You're viewing the First 30 Days roadmap in Demo Mode as a ${providerLabel} provider. ${getDemoTip(providerType)} This shows realistic progress — Foundation is complete and Core Operations are underway. Toggle Demo Mode off to track your own real progress.`
+    : `Welcome to your First 30 Days roadmap with Focus O-S. As a ${providerLabel} provider, this plan will get you fully operational in just 7 days, then spend the remaining time testing and optimizing. Each step includes a direct link to the relevant page so you can jump right in. Use the Next Phase and Previous Phase buttons to navigate between phases. Let's walk through each phase together.`;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
+      {/* Demo Mode Activation Tip */}
+      <DemoModeActivationTip description="a sample 30-day onboarding journey with pre-filled progress for your provider type" />
+
+      {/* Demo Banner */}
+      {isDemoMode && (
+        <Card className="bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800">
+          <CardContent className="py-3">
+            <p className="text-sm text-muted-foreground">
+              <strong className="text-foreground">📋 Demo Mode:</strong>{" "}
+              {getDemoTip(providerType)}{" "}
+              <span className="text-xs italic">Progress is read-only in demo mode.</span>
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Header */}
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-4 flex-wrap">
@@ -330,9 +403,11 @@ export default function First30DaysPage() {
                   </Badge>
                 )}
               </div>
-              <Button variant="ghost" size="sm" onClick={resetProgress} className="h-7 text-xs text-muted-foreground">
-                Reset
-              </Button>
+              {!isDemoMode && (
+                <Button variant="ghost" size="sm" onClick={resetProgress} className="h-7 text-xs text-muted-foreground">
+                  Reset
+                </Button>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -343,7 +418,7 @@ export default function First30DaysPage() {
         {phases.map((phase, phaseIdx) => {
           const isExpanded = expandedPhases.has(phase.id);
           const phaseTasks = phase.tasks;
-          const phaseCompleted = phaseTasks.filter(t => completed[t.id]).length;
+          const phaseCompleted = phaseTasks.filter(t => effectiveCompleted[t.id]).length;
           const phaseTotal = phaseTasks.length;
           const phaseComplete = phaseCompleted === phaseTotal;
           const ttsScript = buildTtsScript(phase, providerLabel);
@@ -402,20 +477,21 @@ export default function First30DaysPage() {
                           key={task.id}
                           className={cn(
                             "flex items-start gap-3 p-3 rounded-lg transition-colors",
-                            completed[task.id]
+                            effectiveCompleted[task.id]
                               ? "bg-green-50 dark:bg-green-950/20"
                               : "bg-muted/30 hover:bg-muted/50"
                           )}
                         >
                           <Checkbox
-                            checked={completed[task.id] ?? false}
+                            checked={effectiveCompleted[task.id] ?? false}
                             onCheckedChange={() => toggleTask(task.id)}
+                            disabled={isDemoMode}
                             className="mt-0.5"
                           />
                           <div className="flex-1 min-w-0">
                             <span className={cn(
                               "text-sm font-medium",
-                              completed[task.id] && "line-through text-muted-foreground"
+                              effectiveCompleted[task.id] && "line-through text-muted-foreground"
                             )}>
                               {task.label}
                             </span>
@@ -434,7 +510,7 @@ export default function First30DaysPage() {
                               </Button>
                             )}
                           </div>
-                          {completed[task.id] && (
+                          {effectiveCompleted[task.id] && (
                             <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />
                           )}
                         </div>
