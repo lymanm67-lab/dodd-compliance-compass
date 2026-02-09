@@ -468,6 +468,7 @@ function SessionCard({
 
 function SignupsOverview({ signups }: { signups: Signup[] }) {
   const [isOpen, setIsOpen] = useState(false);
+  const queryClient = useQueryClient();
 
   if (signups.length === 0) return null;
 
@@ -485,27 +486,140 @@ function SignupsOverview({ signups }: { signups: Signup[] }) {
       <CollapsibleContent className="mt-2">
         <Card>
           <CardContent className="pt-4">
-            <div className="space-y-2 max-h-80 overflow-y-auto">
+            <div className="space-y-2 max-h-96 overflow-y-auto">
               {signups.map((signup) => (
-                <div key={signup.id} className="flex items-center justify-between gap-3 p-2.5 rounded-md bg-muted/40 text-sm">
-                  <div className="min-w-0">
-                    <p className="font-medium truncate">{signup.name || "—"}</p>
-                    <p className="text-xs text-muted-foreground truncate">{signup.email}</p>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    {signup.provider_type && (
-                      <Badge variant="secondary" className="text-xs">{signup.provider_type}</Badge>
-                    )}
-                    <span className="text-xs text-muted-foreground">
-                      {format(new Date(signup.created_at), "MMM d")}
-                    </span>
-                  </div>
-                </div>
+                <SignupRow key={signup.id} signup={signup} />
               ))}
             </div>
           </CardContent>
         </Card>
       </CollapsibleContent>
     </Collapsible>
+  );
+}
+
+function SignupRow({ signup }: { signup: Signup }) {
+  const queryClient = useQueryClient();
+  const [isEditing, setIsEditing] = useState(false);
+  const [editName, setEditName] = useState(signup.name || "");
+  const [editEmail, setEditEmail] = useState(signup.email);
+  const [editProvider, setEditProvider] = useState(signup.provider_type || "");
+  const [editPhase, setEditPhase] = useState(signup.current_phase || "");
+
+  const updateMutation = useMutation({
+    mutationFn: async () => {
+      const { error } = await (supabase
+        .from("group_coaching_signups" as any)
+        .update({
+          name: editName || null,
+          email: editEmail,
+          provider_type: editProvider || null,
+          current_phase: editPhase || null,
+        })
+        .eq("id", signup.id) as any);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["coachingSignups"] });
+      toast({ title: "Enrollment updated" });
+      setIsEditing(false);
+    },
+    onError: (e) => {
+      toast({ title: "Error updating", description: e.message, variant: "destructive" });
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: async () => {
+      const { error } = await (supabase
+        .from("group_coaching_signups" as any)
+        .delete()
+        .eq("id", signup.id) as any);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["coachingSignups"] });
+      toast({ title: "Enrollment deleted" });
+    },
+    onError: (e) => {
+      toast({ title: "Error deleting", description: e.message, variant: "destructive" });
+    },
+  });
+
+  if (isEditing) {
+    return (
+      <div className="p-3 rounded-md border border-primary/30 bg-muted/20 space-y-2">
+        <div className="grid grid-cols-2 gap-2">
+          <div>
+            <Label className="text-xs">Name</Label>
+            <Input value={editName} onChange={(e) => setEditName(e.target.value)} className="mt-1 h-8 text-sm" />
+          </div>
+          <div>
+            <Label className="text-xs">Email</Label>
+            <Input value={editEmail} onChange={(e) => setEditEmail(e.target.value)} className="mt-1 h-8 text-sm" />
+          </div>
+          <div>
+            <Label className="text-xs">Provider Type</Label>
+            <Input value={editProvider} onChange={(e) => setEditProvider(e.target.value)} className="mt-1 h-8 text-sm" placeholder="e.g. agency" />
+          </div>
+          <div>
+            <Label className="text-xs">Phase</Label>
+            <Input value={editPhase} onChange={(e) => setEditPhase(e.target.value)} className="mt-1 h-8 text-sm" placeholder="e.g. fast-start" />
+          </div>
+        </div>
+        <div className="flex gap-2">
+          <Button size="sm" className="h-7 gap-1 text-xs" onClick={() => updateMutation.mutate()} disabled={updateMutation.isPending}>
+            {updateMutation.isPending ? <Loader2 className="h-3 w-3 animate-spin" /> : <Save className="h-3 w-3" />}
+            Save
+          </Button>
+          <Button variant="ghost" size="sm" className="h-7 gap-1 text-xs" onClick={() => setIsEditing(false)}>
+            <X className="h-3 w-3" /> Cancel
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-center justify-between gap-3 p-2.5 rounded-md bg-muted/40 text-sm group">
+      <div className="min-w-0">
+        <p className="font-medium truncate">{signup.name || "—"}</p>
+        <p className="text-xs text-muted-foreground truncate">{signup.email}</p>
+      </div>
+      <div className="flex items-center gap-2 shrink-0">
+        {signup.provider_type && (
+          <Badge variant="secondary" className="text-xs">{signup.provider_type}</Badge>
+        )}
+        <span className="text-xs text-muted-foreground">
+          {format(new Date(signup.created_at), "MMM d")}
+        </span>
+        <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+          <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={() => setIsEditing(true)}>
+            <Pencil className="h-3 w-3" />
+          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-destructive hover:text-destructive">
+                <Trash2 className="h-3 w-3" />
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete enrollment?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Remove {signup.name || signup.email} from the enrollment list? This cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={() => deleteMutation.mutate()} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                  {deleteMutation.isPending ? "Deleting..." : "Delete"}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
+      </div>
+    </div>
   );
 }
