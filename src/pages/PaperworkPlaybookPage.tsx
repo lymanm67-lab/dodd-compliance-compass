@@ -20,10 +20,10 @@ import {
   PlaybookDemoBanner,
   PlaybookPitfalls,
   PlaybookToolFrequency,
-  GroupCoachingSignup,
   type DemoScenarioData,
   DEMO_SCENARIOS
 } from "@/components/paperwork-playbook";
+import { GroupCoachingEnrollment } from "@/components/group-coaching/GroupCoachingEnrollment";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 
@@ -325,7 +325,7 @@ export default function PaperworkPlaybookPage() {
           transition={{ delay: 0.7 }}
           className="mt-8"
         >
-          <GroupCoachingSignup />
+          <GroupCoachingEnrollment />
         </motion.div>
 
       </div>
