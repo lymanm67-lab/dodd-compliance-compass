@@ -4259,6 +4259,84 @@ export type Database = {
         }
         Relationships: []
       }
+      salary_market_data: {
+        Row: {
+          annual_high: number | null
+          annual_low: number | null
+          annual_median: number | null
+          certifications: string[] | null
+          confidence_score: number | null
+          county: string | null
+          created_at: string
+          data_date: string | null
+          education_requirement: string | null
+          experience_level: string | null
+          hourly_high: number | null
+          hourly_low: number | null
+          hourly_median: number | null
+          id: string
+          provider_type: string
+          region: string
+          role_title: string
+          scanned_at: string | null
+          skills: string[] | null
+          source: string
+          source_details: string | null
+          submitted_by: string | null
+          updated_at: string
+        }
+        Insert: {
+          annual_high?: number | null
+          annual_low?: number | null
+          annual_median?: number | null
+          certifications?: string[] | null
+          confidence_score?: number | null
+          county?: string | null
+          created_at?: string
+          data_date?: string | null
+          education_requirement?: string | null
+          experience_level?: string | null
+          hourly_high?: number | null
+          hourly_low?: number | null
+          hourly_median?: number | null
+          id?: string
+          provider_type: string
+          region?: string
+          role_title: string
+          scanned_at?: string | null
+          skills?: string[] | null
+          source?: string
+          source_details?: string | null
+          submitted_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          annual_high?: number | null
+          annual_low?: number | null
+          annual_median?: number | null
+          certifications?: string[] | null
+          confidence_score?: number | null
+          county?: string | null
+          created_at?: string
+          data_date?: string | null
+          education_requirement?: string | null
+          experience_level?: string | null
+          hourly_high?: number | null
+          hourly_low?: number | null
+          hourly_median?: number | null
+          id?: string
+          provider_type?: string
+          region?: string
+          role_title?: string
+          scanned_at?: string | null
+          skills?: string[] | null
+          source?: string
+          source_details?: string | null
+          submitted_by?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       scanned_contacts: {
         Row: {
           company: string | null

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
+import { SalaryScanner } from "@/components/agency-lifecycle/SalaryScanner";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -207,6 +208,7 @@ export function KnowledgeLossCalculator() {
   const [reworkHoursPerWeek, setReworkHoursPerWeek] = useState(4);
   const [onboardingHoursLost, setOnboardingHoursLost] = useState(60);
   const [auditPenaltyCost, setAuditPenaltyCost] = useState(8000);
+  const [showSalaryScanner, setShowSalaryScanner] = useState(false);
 
   // Auto-populate defaults when provider type is selected
   const handleProviderSelect = (id: ServiceProviderTypeId) => {
@@ -216,6 +218,11 @@ export function KnowledgeLossCalculator() {
     const avgStaff = Math.round((data.typicalStaffCount.low + data.typicalStaffCount.high) / 2);
     setStaffCount(avgStaff);
   };
+
+  // Callback to update median wage from scanner
+  const handleSalaryUpdate = useCallback((wage: number) => {
+    setMedianWage(wage);
+  }, []);
 
   const providerData = selectedProvider ? getProviderKnowledgeLossData(selectedProvider) : null;
 
@@ -343,8 +350,36 @@ export function KnowledgeLossCalculator() {
       {/* Provider-Specific Content */}
       {providerData && <ProviderSpecificContent data={providerData} />}
 
+      {/* Salary Scanner Integration */}
+      <div className="border rounded-lg p-3 bg-card">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <TrendingUp className="h-4 w-4 text-emerald-600" />
+            <span className="text-sm font-medium">Market Salary Data</span>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-7 text-xs gap-1.5"
+            onClick={() => setShowSalaryScanner(!showSalaryScanner)}
+          >
+            {showSalaryScanner ? "Hide Scanner" : "Open Salary Scanner"}
+          </Button>
+        </div>
+        <p className="text-xs text-muted-foreground mt-1">
+          Scan current salary data to auto-populate the median wage in your calculation
+        </p>
+      </div>
+
+      {showSalaryScanner && (
+        <SalaryScanner
+          onMedianWageUpdate={handleSalaryUpdate}
+          initialProviderType={selectedProvider}
+        />
+      )}
+
       {/* No provider selected prompt */}
-      {!providerData && (
+      {!providerData && !showSalaryScanner && (
         <div className="border border-dashed rounded-lg p-6 text-center">
           <Brain className="h-8 w-8 text-muted-foreground/40 mx-auto mb-2" />
           <p className="text-sm text-muted-foreground">
