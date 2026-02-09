@@ -150,8 +150,17 @@ export function MeetingSchedulerSettings() {
                 </p>
               </div>
             </div>
-            <Badge variant={businessCard?.zoom_link ? "default" : "secondary"} className="text-xs">
-              {businessCard?.zoom_link ? "Active" : "Set in My Card"}
+            <Badge
+              variant={businessCard?.zoom_link ? "default" : "secondary"}
+              className="text-xs cursor-pointer"
+              onClick={() => !businessCard?.zoom_link && window.location.assign("/card-swap?tab=card")}
+            >
+              {businessCard?.zoom_link ? "Active" : (
+                <a href="/card-swap?tab=card" className="flex items-center gap-1">
+                  <ExternalLink className="h-3 w-3" />
+                  Set up
+                </a>
+              )}
             </Badge>
           </div>
           <Separator />
@@ -167,8 +176,17 @@ export function MeetingSchedulerSettings() {
                 </p>
               </div>
             </div>
-            <Badge variant={businessCard?.teams_link ? "default" : "secondary"} className="text-xs">
-              {businessCard?.teams_link ? "Active" : "Set in My Card"}
+            <Badge
+              variant={businessCard?.teams_link ? "default" : "secondary"}
+              className="text-xs cursor-pointer"
+              onClick={() => !businessCard?.teams_link && window.location.assign("/card-swap?tab=card")}
+            >
+              {businessCard?.teams_link ? "Active" : (
+                <a href="/card-swap?tab=card" className="flex items-center gap-1">
+                  <ExternalLink className="h-3 w-3" />
+                  Set up
+                </a>
+              )}
             </Badge>
           </div>
         </div>
