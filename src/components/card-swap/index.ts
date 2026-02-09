@@ -6,3 +6,4 @@ export { ReciprocateModal } from "./ReciprocateModal";
 export { ScannedContactsList } from "./ScannedContactsList";
 export { ContactActionButtons } from "./ContactActionButtons";
 export { CommunityDirectory } from "./CommunityDirectory";
+export { NetworkInviteDialog } from "./NetworkInviteDialog";
