@@ -29,6 +29,15 @@ const CRITICAL_TASKS = [
   { id: "o5", label: "Upload core documents to Document Vault", phase: "Core Operations" },
 ];
 
+// Convert short task IDs to deterministic UUIDs for database storage
+function taskIdToUuid(shortId: string): string {
+  const hex = Array.from(shortId)
+    .map((c) => c.charCodeAt(0).toString(16).padStart(2, "0"))
+    .join("")
+    .padEnd(32, "0");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+}
+
 function loadProgress(): Record<string, boolean> {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -89,7 +98,7 @@ export function useFirst30DaysReminders(): ReminderState & {
         recurrence_pattern: "daily",
         status: "upcoming",
         related_entity_type: "first_30_days",
-        related_entity_id: task.id,
+        related_entity_id: taskIdToUuid(task.id),
       }));
 
       if (events.length > 0) {
@@ -112,14 +121,14 @@ export function useFirst30DaysReminders(): ReminderState & {
     if (!user || completedTasks.length === 0) return;
 
     try {
-      const completedIds = completedTasks.map((t) => t.id);
+      const completedUuids = completedTasks.map((t) => taskIdToUuid(t.id));
 
-      for (const taskId of completedIds) {
+      for (const taskUuid of completedUuids) {
         await supabase
           .from("compliance_events")
           .update({ status: "completed" })
           .eq("user_id", user.id)
-          .eq("related_entity_id", taskId)
+          .eq("related_entity_id", taskUuid)
           .eq("related_entity_type", "first_30_days")
           .eq("status", "upcoming");
       }
