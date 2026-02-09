@@ -180,7 +180,7 @@ export default function AffiliateDashboardPage() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Gift className="h-6 w-6 text-primary" />
+              <Gift className="h-6 w-6 text-emerald-500" />
               Affiliate Dashboard
             </h1>
             <p className="text-muted-foreground text-sm mt-1">
@@ -209,10 +209,12 @@ export default function AffiliateDashboardPage() {
         )}
 
         {/* Referral Link */}
-        <Card className="mb-6">
+        <Card className="mb-6 border-violet-500/20 bg-gradient-to-br from-violet-500/5 to-transparent">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <Link2 className="h-4 w-4" />
+              <div className="w-7 h-7 rounded-full bg-violet-500/15 flex items-center justify-center">
+                <Link2 className="h-3.5 w-3.5 text-violet-500" />
+              </div>
               Your Referral Link
             </CardTitle>
             <CardDescription>Share this link — anyone who signs up and subscribes earns you commission.</CardDescription>
@@ -233,38 +235,46 @@ export default function AffiliateDashboardPage() {
 
         {/* Stats Grid */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
-          <Card>
+          <Card className="border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-transparent">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <p className="text-sm text-muted-foreground">Total Referrals</p>
-                <Users className="h-4 w-4 text-muted-foreground" />
+                <div className="w-8 h-8 rounded-full bg-blue-500/15 flex items-center justify-center">
+                  <Users className="h-4 w-4 text-blue-500" />
+                </div>
               </div>
               <p className="text-2xl font-bold mt-1">{stats?.total_referrals || 0}</p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="border-teal-500/20 bg-gradient-to-br from-teal-500/5 to-transparent">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <p className="text-sm text-muted-foreground">Subscribed</p>
-                <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                <div className="w-8 h-8 rounded-full bg-teal-500/15 flex items-center justify-center">
+                  <TrendingUp className="h-4 w-4 text-teal-500" />
+                </div>
               </div>
               <p className="text-2xl font-bold mt-1">{stats?.subscribed || 0}</p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 to-transparent">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <p className="text-sm text-muted-foreground">Total Earned</p>
-                <DollarSign className="h-4 w-4 text-muted-foreground" />
+                <div className="w-8 h-8 rounded-full bg-emerald-500/15 flex items-center justify-center">
+                  <DollarSign className="h-4 w-4 text-emerald-500" />
+                </div>
               </div>
               <p className="text-2xl font-bold mt-1">${(stats?.total_earned || 0).toFixed(2)}</p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-transparent">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <p className="text-sm text-muted-foreground">Pending Payout</p>
-                <CreditCard className="h-4 w-4 text-muted-foreground" />
+                <div className="w-8 h-8 rounded-full bg-amber-500/15 flex items-center justify-center">
+                  <CreditCard className="h-4 w-4 text-amber-500" />
+                </div>
               </div>
               <p className="text-2xl font-bold mt-1">${(stats?.pending_amount || 0).toFixed(2)}</p>
             </CardContent>
@@ -272,9 +282,14 @@ export default function AffiliateDashboardPage() {
         </div>
 
         {/* Commission Details */}
-        <Card className="mb-6">
+        <Card className="mb-6 border-fuchsia-500/20 bg-gradient-to-br from-fuchsia-500/5 to-transparent">
           <CardHeader>
-            <CardTitle className="text-base">Commission Details</CardTitle>
+            <CardTitle className="text-base flex items-center gap-2">
+              <div className="w-7 h-7 rounded-full bg-fuchsia-500/15 flex items-center justify-center">
+                <Zap className="h-3.5 w-3.5 text-fuchsia-500" />
+              </div>
+              Commission Details
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -301,11 +316,13 @@ export default function AffiliateDashboardPage() {
 
         {/* Demo Referral Scenarios */}
         {isDemoMode && (
-          <Card className="mb-6">
+          <Card className="mb-6 border-cyan-500/20 bg-gradient-to-br from-cyan-500/5 to-transparent">
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
-                <Users className="h-4 w-4" />
-                Referral Activity
+              <div className="w-7 h-7 rounded-full bg-cyan-500/15 flex items-center justify-center">
+                <Users className="h-3.5 w-3.5 text-cyan-500" />
+              </div>
+              Referral Activity
               </CardTitle>
               <CardDescription>Detailed breakdown of your referred providers and earnings</CardDescription>
             </CardHeader>
