@@ -19,6 +19,7 @@ export interface BusinessCard {
   zoom_link: string | null;
   teams_link: string | null;
   whatsapp_number: string | null;
+  instagram_url: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -37,6 +38,7 @@ export interface BusinessCardInput {
   zoom_link?: string;
   teams_link?: string;
   whatsapp_number?: string;
+  instagram_url?: string;
 }
 
 export function useBusinessCard() {

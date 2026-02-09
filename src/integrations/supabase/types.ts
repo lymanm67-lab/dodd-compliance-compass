@@ -649,6 +649,7 @@ export type Database = {
           email: string | null
           full_name: string
           id: string
+          instagram_url: string | null
           is_public: boolean | null
           linkedin_url: string | null
           phone: string | null
@@ -668,6 +669,7 @@ export type Database = {
           email?: string | null
           full_name: string
           id?: string
+          instagram_url?: string | null
           is_public?: boolean | null
           linkedin_url?: string | null
           phone?: string | null
@@ -687,6 +689,7 @@ export type Database = {
           email?: string | null
           full_name?: string
           id?: string
+          instagram_url?: string | null
           is_public?: boolean | null
           linkedin_url?: string | null
           phone?: string | null
