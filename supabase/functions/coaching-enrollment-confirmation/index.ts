@@ -37,7 +37,7 @@ const handler = async (req: Request): Promise<Response> => {
       : "";
 
     const emailResponse = await resend.emails.send({
-      from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
+      from: "FocusOS™ <notifications@compliancecompassapp.com>",
       to: [email],
       subject: "⚡ You're Enrolled – FAST Start Orientation with Dr. Montgomery",
       html: `
