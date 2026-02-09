@@ -11,9 +11,10 @@ import {
   MemberNetwork,
   CommunityDirectory,
 } from "@/components/card-swap";
+import { MeetingSchedulerSettings } from "@/components/card-swap/MeetingSchedulerSettings";
 import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess, FeatureGate } from "@/components/FeatureGate";
-import { QrCode, ScanLine, Users, Network, CreditCard, Volume2, VolumeX, Lock, Sparkles, MessageSquare, Globe, Download } from "lucide-react";
+import { QrCode, ScanLine, Users, Network, CreditCard, Volume2, VolumeX, Lock, Sparkles, MessageSquare, Globe, Download, CalendarClock } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -278,7 +279,7 @@ export default function CardSwapPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange}>
-          <TabsList className="grid w-full grid-cols-3 sm:grid-cols-6 mb-6">
+          <TabsList className="grid w-full grid-cols-4 sm:grid-cols-7 mb-6">
             <Tooltip>
               <TooltipTrigger asChild>
                 <TabsTrigger value="scan" className="gap-1.5 text-xs sm:text-sm">
@@ -335,6 +336,16 @@ export default function CardSwapPage() {
                 </TabsTrigger>
               </TooltipTrigger>
               <TooltipContent className="sm:hidden">Forum</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="scheduler" className="gap-1.5 text-xs sm:text-sm">
+                  <CalendarClock className="h-4 w-4" />
+                  <span className="hidden sm:inline">Scheduler</span>
+                  {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-0.5 text-muted-foreground" />}
+                </TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent className="sm:hidden">Scheduler</TooltipContent>
             </Tooltip>
           </TabsList>
 
@@ -487,6 +498,26 @@ export default function CardSwapPage() {
                 </Link>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Meeting Scheduler requires Growth tier */}
+          <TabsContent value="scheduler" className="space-y-6">
+            {!user && !isDemoMode ? (
+              <div className="text-center py-12">
+                <CalendarClock className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
+                <h2 className="text-xl font-semibold mb-2">Sign in to set up your scheduler</h2>
+                <p className="text-muted-foreground mb-4">
+                  Let others book meetings with you via Zoom or Teams
+                </p>
+                <Link to="/">
+                  <Button size="lg">Sign In</Button>
+                </Link>
+              </div>
+            ) : effectiveGrowthAccess ? (
+              <MeetingSchedulerSettings />
+            ) : (
+              <UpgradePrompt feature="Meeting Scheduler" />
+            )}
           </TabsContent>
         </Tabs>
       </div>
