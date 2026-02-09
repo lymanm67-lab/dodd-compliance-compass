@@ -535,11 +535,14 @@ export type Database = {
           is_public: boolean | null
           linkedin_url: string | null
           phone: string | null
+          teams_link: string | null
           title: string | null
           twitter_handle: string | null
           updated_at: string
           user_id: string
           website: string | null
+          whatsapp_number: string | null
+          zoom_link: string | null
         }
         Insert: {
           bio?: string | null
@@ -551,11 +554,14 @@ export type Database = {
           is_public?: boolean | null
           linkedin_url?: string | null
           phone?: string | null
+          teams_link?: string | null
           title?: string | null
           twitter_handle?: string | null
           updated_at?: string
           user_id: string
           website?: string | null
+          whatsapp_number?: string | null
+          zoom_link?: string | null
         }
         Update: {
           bio?: string | null
@@ -567,11 +573,14 @@ export type Database = {
           is_public?: boolean | null
           linkedin_url?: string | null
           phone?: string | null
+          teams_link?: string | null
           title?: string | null
           twitter_handle?: string | null
           updated_at?: string
           user_id?: string
           website?: string | null
+          whatsapp_number?: string | null
+          zoom_link?: string | null
         }
         Relationships: []
       }

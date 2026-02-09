@@ -16,6 +16,9 @@ export interface BusinessCard {
   twitter_handle: string | null;
   bio: string | null;
   is_public: boolean;
+  zoom_link: string | null;
+  teams_link: string | null;
+  whatsapp_number: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -31,6 +34,9 @@ export interface BusinessCardInput {
   twitter_handle?: string;
   bio?: string;
   is_public?: boolean;
+  zoom_link?: string;
+  teams_link?: string;
+  whatsapp_number?: string;
 }
 
 export function useBusinessCard() {

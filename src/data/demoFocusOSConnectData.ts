@@ -16,6 +16,9 @@ export interface DemoBusinessCard {
   twitter_handle: string | null;
   bio: string | null;
   is_public: boolean;
+  zoom_link: string | null;
+  teams_link: string | null;
+  whatsapp_number: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -57,6 +60,9 @@ export const DEMO_USER_BUSINESS_CARD: DemoBusinessCard = {
   twitter_handle: null,
   bio: "15+ years in Ohio DD services. Passionate about person-centered care and staff development.",
   is_public: true,
+  zoom_link: "https://zoom.us/j/demo-sarah",
+  teams_link: "https://teams.microsoft.com/l/meetup-join/demo-sarah",
+  whatsapp_number: "+16145550147",
   created_at: "2024-06-15T10:00:00Z",
   updated_at: "2024-12-01T14:30:00Z",
 };
@@ -154,6 +160,9 @@ export const DEMO_ACCEPTED_CONNECTIONS: DemoConnection[] = [
       twitter_handle: null,
       bio: null,
       is_public: true,
+      zoom_link: "https://zoom.us/j/demo-michael",
+      teams_link: null,
+      whatsapp_number: null,
       created_at: "2024-08-01T10:00:00Z",
       updated_at: "2024-12-15T09:00:00Z",
     },
@@ -179,6 +188,9 @@ export const DEMO_ACCEPTED_CONNECTIONS: DemoConnection[] = [
       twitter_handle: null,
       bio: "QA expert focused on compliance excellence",
       is_public: true,
+      zoom_link: null,
+      teams_link: "https://teams.microsoft.com/l/meetup-join/demo-jennifer",
+      whatsapp_number: "+13305550189",
       created_at: "2024-05-20T10:00:00Z",
       updated_at: "2025-01-05T11:00:00Z",
     },
@@ -204,6 +216,9 @@ export const DEMO_ACCEPTED_CONNECTIONS: DemoConnection[] = [
       twitter_handle: null,
       bio: "Helping providers meet training requirements",
       is_public: true,
+      zoom_link: null,
+      teams_link: "https://teams.microsoft.com/l/meetup-join/demo-robert",
+      whatsapp_number: null,
       created_at: "2024-03-15T10:00:00Z",
       updated_at: "2024-11-30T10:00:00Z",
     },
@@ -232,6 +247,9 @@ export const DEMO_PENDING_RECEIVED: DemoConnection[] = [
       twitter_handle: null,
       bio: null,
       is_public: true,
+      zoom_link: null,
+      teams_link: null,
+      whatsapp_number: "+14195550345",
       created_at: "2024-09-01T10:00:00Z",
       updated_at: "2025-01-20T10:00:00Z",
     },
@@ -257,6 +275,9 @@ export const DEMO_PENDING_RECEIVED: DemoConnection[] = [
       twitter_handle: null,
       bio: "Focused on adult day programming excellence",
       is_public: true,
+      zoom_link: "https://zoom.us/j/demo-james",
+      teams_link: null,
+      whatsapp_number: null,
       created_at: "2024-07-10T10:00:00Z",
       updated_at: "2025-01-28T10:00:00Z",
     },
@@ -285,6 +306,9 @@ export const DEMO_PENDING_SENT: DemoConnection[] = [
       twitter_handle: null,
       bio: "Supporting individuals and families in Franklin County",
       is_public: true,
+      zoom_link: null,
+      teams_link: null,
+      whatsapp_number: null,
       created_at: "2024-04-01T10:00:00Z",
       updated_at: "2024-12-10T10:00:00Z",
     },
