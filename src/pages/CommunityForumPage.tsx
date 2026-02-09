@@ -28,7 +28,7 @@ import {
   Reply,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { forumTopics, ForumTopic, FORUM_TTS_SCRIPT } from "@/data/communityForumData";
+import { forumTopics, ForumTopic, ForumReply, FORUM_TTS_SCRIPT } from "@/data/communityForumData";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 
 const categories = [
@@ -56,8 +56,15 @@ export default function CommunityForumPage() {
   const [newCategory, setNewCategory] = useState("discussion");
   const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [userReplies, setUserReplies] = useState<Record<string, ForumReply[]>>({});
 
-  const filtered = forumTopics.filter((t) => {
+  // Merge mock + user replies
+  const topicsWithUserReplies = forumTopics.map((t) => ({
+    ...t,
+    replies: [...t.replies, ...(userReplies[t.id] || [])],
+  }));
+
+  const filtered = topicsWithUserReplies.filter((t) => {
     const matchesCategory = activeCategory === "all" || t.category === activeCategory;
     const matchesSearch = !search || t.title.toLowerCase().includes(search.toLowerCase()) || t.body.toLowerCase().includes(search.toLowerCase());
     return matchesCategory && matchesSearch;
@@ -90,6 +97,20 @@ export default function CommunityForumPage() {
       }, 500);
     }
   }, [isSpeaking]);
+
+  const handleAddReply = useCallback((topicId: string, body: string) => {
+    const newReply: ForumReply = {
+      id: `user-${Date.now()}`,
+      author: user?.email?.split("@")[0] || "You",
+      body,
+      likes: 0,
+      createdAt: new Date().toISOString(),
+    };
+    setUserReplies((prev) => ({
+      ...prev,
+      [topicId]: [...(prev[topicId] || []), newReply],
+    }));
+  }, [user]);
 
   const totalReplies = forumTopics.reduce((a, t) => a + t.replies.length, 0);
 
@@ -196,6 +217,7 @@ export default function CommunityForumPage() {
                 topic={topic}
                 expanded={expandedTopic === topic.id}
                 onToggle={() => setExpandedTopic(expandedTopic === topic.id ? null : topic.id)}
+                onAddReply={handleAddReply}
                 pinned
               />
             ))}
@@ -205,6 +227,7 @@ export default function CommunityForumPage() {
                 topic={topic}
                 expanded={expandedTopic === topic.id}
                 onToggle={() => setExpandedTopic(expandedTopic === topic.id ? null : topic.id)}
+                onAddReply={handleAddReply}
               />
             ))}
             {filtered.length === 0 && (
@@ -225,76 +248,115 @@ function TopicCard({
   pinned,
   expanded,
   onToggle,
+  onAddReply,
 }: {
   topic: ForumTopic;
   pinned?: boolean;
   expanded: boolean;
   onToggle: () => void;
+  onAddReply: (topicId: string, body: string) => void;
 }) {
-  const handleReply = () => {
-    toast.success("Reply feature coming soon! (Demo mode)");
-  };
+  const [replyText, setReplyText] = useState("");
+  const [showReplyInput, setShowReplyInput] = useState(false);
 
   const handleLike = (e: React.MouseEvent) => {
     e.stopPropagation();
-    toast.success("Liked! (Demo mode)");
+    toast.success("Liked!");
+  };
+
+  const handleSubmitReply = () => {
+    if (!replyText.trim()) return toast.error("Please enter a reply");
+    onAddReply(topic.id, replyText.trim());
+    setReplyText("");
+    setShowReplyInput(false);
+    toast.success("Reply posted!");
   };
 
   return (
-    <Card className="border-0 shadow-md hover:shadow-lg transition-shadow">
+    <Card className={`border-0 shadow-md hover:shadow-lg transition-all ${expanded ? "ring-1 ring-primary/30" : ""}`}>
       <CardContent className="py-4">
         {/* Topic Header — clickable */}
-        <div className="cursor-pointer" onClick={onToggle}>
+        <div className="cursor-pointer select-none" onClick={onToggle} role="button" tabIndex={0}>
           <div className="flex items-start gap-3">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1 flex-wrap">
                 {pinned && <Pin className="h-3 w-3 text-primary shrink-0" />}
                 <Badge className={`text-[10px] ${categoryBadgeColor[topic.category] || ""}`}>{topic.category}</Badge>
+                <Badge variant="outline" className="text-[10px] gap-1">
+                  <MessageSquare className="h-2.5 w-2.5" /> {topic.replies.length} {topic.replies.length === 1 ? "reply" : "replies"}
+                </Badge>
               </div>
               <h3 className="text-sm font-semibold text-foreground mb-1">{topic.title}</h3>
-              <p className="text-xs text-muted-foreground line-clamp-2">{topic.body}</p>
+              {!expanded && <p className="text-xs text-muted-foreground line-clamp-2">{topic.body}</p>}
               <div className="flex items-center gap-4 mt-2 text-[11px] text-muted-foreground flex-wrap">
                 <span className="flex items-center gap-1"><Users className="h-3 w-3" />{topic.author}</span>
                 <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{formatDistanceToNow(new Date(topic.createdAt), { addSuffix: true })}</span>
               </div>
             </div>
-            <div className="flex flex-col items-end gap-1 text-[11px] text-muted-foreground shrink-0">
-              <span className="flex items-center gap-1"><MessageSquare className="h-3 w-3" />{topic.replies.length}</span>
-              <button onClick={handleLike} className="flex items-center gap-1 hover:text-primary transition-colors">
+            <div className="flex flex-col items-end gap-1 shrink-0">
+              <Button variant="ghost" size="sm" className="h-7 w-7 p-0">
+                {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+              </Button>
+              <button onClick={handleLike} className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-primary transition-colors">
                 <ThumbsUp className="h-3 w-3" />{topic.likes}
               </button>
-              <span className="flex items-center gap-1"><Eye className="h-3 w-3" />{topic.views}</span>
-              {expanded ? <ChevronUp className="h-4 w-4 mt-1" /> : <ChevronDown className="h-4 w-4 mt-1" />}
+              <span className="flex items-center gap-1 text-[11px] text-muted-foreground"><Eye className="h-3 w-3" />{topic.views}</span>
             </div>
           </div>
         </div>
 
-        {/* Expanded Replies */}
+        {/* Expanded Thread */}
         {expanded && (
           <div className="mt-4 pt-4 border-t border-border space-y-3">
             {/* Full body */}
-            <p className="text-sm text-foreground">{topic.body}</p>
+            <p className="text-sm text-foreground leading-relaxed">{topic.body}</p>
 
             {/* Replies */}
-            {topic.replies.map((reply) => (
-              <div key={reply.id} className="ml-3 pl-3 border-l-2 border-muted">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-medium text-foreground">{reply.author}</span>
-                  <span className="text-[10px] text-muted-foreground">
-                    {formatDistanceToNow(new Date(reply.createdAt), { addSuffix: true })}
-                  </span>
+            <div className="space-y-3">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                {topic.replies.length} {topic.replies.length === 1 ? "Reply" : "Replies"}
+              </p>
+              {topic.replies.map((reply) => (
+                <div key={reply.id} className="ml-3 pl-3 border-l-2 border-primary/20">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-xs font-semibold text-foreground">{reply.author}</span>
+                    <span className="text-[10px] text-muted-foreground">
+                      {formatDistanceToNow(new Date(reply.createdAt), { addSuffix: true })}
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{reply.body}</p>
+                  <button onClick={handleLike} className="flex items-center gap-1 mt-1.5 text-[10px] text-muted-foreground hover:text-primary transition-colors">
+                    <ThumbsUp className="h-2.5 w-2.5" /> {reply.likes}
+                  </button>
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">{reply.body}</p>
-                <button onClick={handleLike} className="flex items-center gap-1 mt-1 text-[10px] text-muted-foreground hover:text-primary transition-colors">
-                  <ThumbsUp className="h-2.5 w-2.5" /> {reply.likes}
-                </button>
-              </div>
-            ))}
+              ))}
+            </div>
 
-            {/* Reply action */}
-            <Button variant="outline" size="sm" className="gap-1.5 text-xs mt-2" onClick={handleReply}>
-              <Reply className="h-3 w-3" /> Reply to Thread
-            </Button>
+            {/* Reply input */}
+            {showReplyInput ? (
+              <div className="space-y-2 pt-2">
+                <Textarea
+                  placeholder="Write your reply..."
+                  value={replyText}
+                  onChange={(e) => setReplyText(e.target.value)}
+                  rows={3}
+                  className="text-sm"
+                  autoFocus
+                />
+                <div className="flex gap-2 justify-end">
+                  <Button variant="ghost" size="sm" onClick={() => { setShowReplyInput(false); setReplyText(""); }}>
+                    Cancel
+                  </Button>
+                  <Button size="sm" className="gap-1.5" onClick={handleSubmitReply}>
+                    <Reply className="h-3 w-3" /> Post Reply
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <Button variant="outline" size="sm" className="gap-1.5 text-xs mt-2" onClick={() => setShowReplyInput(true)}>
+                <Reply className="h-3 w-3" /> Reply to Thread
+              </Button>
+            )}
           </div>
         )}
       </CardContent>
