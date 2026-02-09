@@ -9,6 +9,7 @@ import { CompetitorOfferComparison } from "@/components/agency-lifecycle/Competi
 import { KnowledgeLossCalculator } from "@/components/agency-lifecycle/KnowledgeLossCalculator";
 import { StaffingToolsTTS } from "@/components/staffing-tools/StaffingToolsTTS";
 import { StaffingToolsDemoContent } from "@/components/staffing-tools/StaffingToolsDemoContent";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { useDemo } from "@/contexts/DemoContext";
 import { Badge } from "@/components/ui/badge";
 import { FlaskConical } from "lucide-react";
@@ -59,6 +60,12 @@ export default function StaffingToolsPage() {
             </p>
           </div>
         </div>
+
+        {/* Demo activation tip - only when demo mode is OFF */}
+        <DemoModeActivationTip
+          description="staffing scenarios, salary benchmarks, TTS narration, and common pitfalls"
+          className="mb-4 sm:mb-6"
+        />
 
         {/* TTS Audio Guide - only in demo mode */}
         <StaffingToolsTTS />
