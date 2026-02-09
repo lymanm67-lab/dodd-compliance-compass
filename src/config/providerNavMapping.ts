@@ -14,6 +14,7 @@ export const UNIVERSAL_ROUTES = new Set([
   "/snapshot",
   "/staff-onboarding",
   "/demo-training",
+  "/first-30-days",
   "/training-courses",
   "/dd-services",
   "/resources",
