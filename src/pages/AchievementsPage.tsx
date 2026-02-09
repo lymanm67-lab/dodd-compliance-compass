@@ -28,6 +28,7 @@ import { useNavigate } from "react-router-dom";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
 import { useDemo, demoTrainingAchievements } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 
 // Icon mapping for dynamic badge icons
@@ -159,6 +160,11 @@ export default function AchievementsPage() {
   return (
     <div className="container py-8">
       <div className="max-w-4xl mx-auto">
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="sample training achievements, points, and badges"
+          className="mb-6"
+        />
         {/* Colorful Hero Header */}
         <motion.div 
           initial={{ opacity: 0, y: -20 }}

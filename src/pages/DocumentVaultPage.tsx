@@ -25,6 +25,7 @@ import { Layout } from "@/components/Layout";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo, demoDocuments } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { toast } from "@/hooks/use-toast";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
@@ -229,6 +230,12 @@ const getExpirationStatus = (date?: string) => {
           
           {/* TTS Instructions for Demo Mode */}
           <DocumentVaultTTSInstructions />
+
+          {/* Demo Mode Activation Tip */}
+          <DemoModeActivationTip
+            description="sample documents across 5 categories with expired, expiring, and valid files"
+            className="mb-6"
+          />
           
           {/* Demo Mode Notice */}
           {isDemoMode && settings.showDocuments && (

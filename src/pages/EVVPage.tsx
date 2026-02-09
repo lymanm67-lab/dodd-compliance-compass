@@ -16,6 +16,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { toast } from "sonner";
 import { EVVTTSInstructions } from "@/components/evv/EVVTTSInstructions";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 
 export default function EVVPage() {
   const { user, loading } = useAuth();
@@ -48,6 +49,12 @@ export default function EVVPage() {
             GPS clock-in/out and compliance reporting
           </p>
         </div>
+
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="sample EVV visits, clients, and billing data"
+          className="mb-6"
+        />
 
         {/* Demo Mode Banner */}
         <EVVDemoBanner />

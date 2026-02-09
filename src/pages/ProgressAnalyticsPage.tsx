@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { 
   demoSitePrepChecklist, 
@@ -182,6 +183,11 @@ export default function ProgressAnalyticsPage() {
     <Layout>
       <PageSEOConfig page="progressAnalytics" />
       <div className="container mx-auto px-4 py-8 max-w-7xl">
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="sample progress analytics and operational metrics"
+          className="mb-6"
+        />
         {/* Header */}
         <div className="mb-8">
           <Button

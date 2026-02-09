@@ -9,6 +9,7 @@ import { MindsetScenarios } from "@/components/MindsetScenarios";
 import { useIWillCommitments } from "@/hooks/useIWillCommitments";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { IWillTTSInstructions } from "@/components/IWillTTSInstructions";
 import { MindsetFrameworkTTS } from "@/components/MindsetFrameworkTTS";
 import { SelfAssessmentTTS } from "@/components/SelfAssessmentTTS";
@@ -194,6 +195,12 @@ export default function MindsetFrameworkPage() {
         
         {/* TTS Instructions for I WILL Tracker */}
         <IWillTTSInstructions />
+
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="sample commitments, transformation metrics, and mindset scenarios"
+          className="mb-6"
+        />
         
         {/* Header */}
         <div className="text-center mb-12">

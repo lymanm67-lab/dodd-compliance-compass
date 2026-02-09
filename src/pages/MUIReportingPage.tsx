@@ -11,6 +11,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Progress } from "@/components/ui/progress";
 import { MUIPocketCard } from "@/components/MUIPocketCard";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { demoMUIIncidents } from "@/data/demoComplianceData";
 import { 
   AlertTriangle, 
@@ -494,6 +495,12 @@ export default function MUIReportingPage() {
               </div>
             </div>
           </div>
+
+          {/* Demo Mode Activation Tip */}
+          <DemoModeActivationTip
+            description="sample MUI incidents and reporting scenarios"
+            className="mb-6"
+          />
 
           {/* Demo Mode Banner */}
           {isDemoMode && (

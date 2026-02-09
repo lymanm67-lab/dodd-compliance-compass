@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Shield, ArrowRight, Users, FileText, Sparkles, RefreshCw } from "lucide-react";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { toast } from "sonner";
 
@@ -54,6 +55,12 @@ export default function TrainingMatrixPage() {
 
           {/* Demo Mode TTS Instructions */}
           <TrainingMatrixTTSInstructions autoPlay={false} />
+
+          {/* Demo Mode Activation Tip */}
+          <DemoModeActivationTip
+            description="sample staff training data and certification tracking"
+            className="mb-6"
+          />
 
           {/* Demo Mode Notice */}
           {isDemoMode && (
