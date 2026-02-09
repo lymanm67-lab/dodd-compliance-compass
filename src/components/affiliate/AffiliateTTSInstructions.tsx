@@ -5,7 +5,6 @@ import { Volume2, VolumeX, Pause, Play, Loader2, Gift, ChevronDown, ChevronUp } 
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
-import { useDemo } from "@/contexts/DemoContext";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 const INSTRUCTIONS_TEXT = `
@@ -36,17 +35,11 @@ Pro tip: Share your referral link in provider networking groups, training events
 For questions about the affiliate program, contact support or visit the Help section.
 `;
 
-interface AffiliateTTSInstructionsProps {
-  autoPlay?: boolean;
-}
-
-export function AffiliateTTSInstructions({ autoPlay = false }: AffiliateTTSInstructionsProps) {
-  const { isDemoMode } = useDemo();
+export function AffiliateTTSInstructions() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [hasAutoPlayed, setHasAutoPlayed] = useState(false);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   const speak = useCallback(async () => {
@@ -116,18 +109,6 @@ export function AffiliateTTSInstructions({ autoPlay = false }: AffiliateTTSInstr
     };
   }, []);
 
-  useEffect(() => {
-    if (autoPlay && isDemoMode && !hasAutoPlayed && !isPlaying) {
-      const timer = setTimeout(() => {
-        setHasAutoPlayed(true);
-        speak();
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [autoPlay, isDemoMode, hasAutoPlayed, isPlaying, speak]);
-
-  if (!isDemoMode) return null;
-
   return (
     <motion.div
       initial={{ opacity: 0, y: -10 }}
@@ -144,7 +125,7 @@ export function AffiliateTTSInstructions({ autoPlay = false }: AffiliateTTSInstr
                   <Gift className="h-5 w-5 text-emerald-600" />
                 </div>
                 <div>
-                  <p className="font-medium text-foreground text-sm">Affiliate Program Audio Guide</p>
+                  <p className="font-medium text-foreground text-sm">How It Works — Audio Guide</p>
                   <p className="text-xs text-muted-foreground">
                     Learn how to earn commissions by referring providers
                   </p>

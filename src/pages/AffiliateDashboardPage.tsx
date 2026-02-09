@@ -88,6 +88,9 @@ export default function AffiliateDashboardPage() {
             className="mb-6"
           />
 
+          {/* TTS Audio Guide - always visible */}
+          <AffiliateTTSInstructions />
+
           <div className="text-center mb-10">
             <Gift className="h-14 w-14 mx-auto text-primary mb-4" />
             <h1 className="text-3xl font-bold mb-2">FocusOS Affiliate Program</h1>
