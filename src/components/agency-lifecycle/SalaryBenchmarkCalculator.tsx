@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Calculator, DollarSign, TrendingUp, TrendingDown, AlertTriangle,
-  CheckCircle2, Volume2, VolumeX, BarChart3, RotateCcw
+  CheckCircle2, Volume2, VolumeX, BarChart3, RotateCcw, HelpCircle
 } from "lucide-react";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import { ProviderTypeSelector } from "./ProviderTypeSelector";
@@ -192,9 +192,31 @@ export function SalaryBenchmarkCalculator() {
           </div>
         </CardHeader>
         <CardContent className="pt-0 pb-3 px-4">
-          <p className="text-sm text-muted-foreground mb-3">
-            Compare your wages against market data. Select positions to include, enter what you currently pay, and see where you stand.
+          <p className="text-sm text-muted-foreground mb-2">
+            See how your pay compares to Ohio market rates for each role.
           </p>
+          <div className="bg-muted/50 border border-border rounded-lg p-2.5 mb-3 space-y-1.5">
+            <p className="text-xs font-semibold flex items-center gap-1.5">
+              <HelpCircle className="h-3.5 w-3.5 text-primary shrink-0" />
+              How it works
+            </p>
+            <ol className="text-[11px] text-muted-foreground list-decimal list-inside space-y-0.5 pl-1">
+              <li><strong>Pick your provider type</strong> below to load relevant roles</li>
+              <li><strong>Check the roles</strong> you want to include in the analysis</li>
+              <li><strong>Enter your hourly wage & headcount</strong> for each role</li>
+              <li>See your <strong>market position</strong> — the colored bar shows where you fall between the lowest and highest market wages</li>
+            </ol>
+            <div className="flex items-start gap-1.5 pt-1 border-t border-border/60">
+              <HelpCircle className="h-3 w-3 text-muted-foreground mt-0.5 shrink-0" />
+              <p className="text-[10px] text-muted-foreground">
+                <strong>What is "percentile"?</strong> It shows where your pay sits on a 0–100 scale relative to the market. 
+                <span className="text-red-600 dark:text-red-400"> Below 35th = underpaying</span>, 
+                <span className="text-emerald-600 dark:text-emerald-400"> 35th–70th = competitive</span>, 
+                <span className="text-blue-600 dark:text-blue-400"> above 70th = above market</span>. 
+                For example, "45th percentile" means you pay more than 45% of the market.
+              </p>
+            </div>
+          </div>
           <ProviderTypeSelector
             selectedProvider={selectedProvider}
             onSelect={(id) => setSelectedProvider(id)}
@@ -263,14 +285,26 @@ export function SalaryBenchmarkCalculator() {
                       <span className="text-sm font-medium">{b.role}</span>
                     </div>
                     {b.hasData && (
-                      <Badge variant="outline" className={`text-[10px] ${
-                        b.status === "below" ? "bg-red-100 text-red-700 border-red-300" :
-                        b.status === "competitive" ? "bg-emerald-100 text-emerald-700 border-emerald-300" :
-                        b.status === "above" ? "bg-blue-100 text-blue-700 border-blue-300" :
-                        ""
-                      }`}>
-                        {b.percentile}th percentile
-                      </Badge>
+                      <TooltipProvider delayDuration={0}>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Badge variant="outline" className={`text-[10px] cursor-help ${
+                              b.status === "below" ? "bg-red-100 text-red-700 border-red-300" :
+                              b.status === "competitive" ? "bg-emerald-100 text-emerald-700 border-emerald-300" :
+                              b.status === "above" ? "bg-blue-100 text-blue-700 border-blue-300" :
+                              ""
+                            }`}>
+                              {b.percentile}th pctl
+                            </Badge>
+                          </TooltipTrigger>
+                          <TooltipContent side="left" className="text-[10px] max-w-[200px] px-2 py-1.5">
+                            You pay more than {b.percentile}% of the market for this role.
+                            {b.status === "below" && " Consider raising wages to reduce turnover."}
+                            {b.status === "competitive" && " Your pay is in the competitive range."}
+                            {b.status === "above" && " You're paying above most competitors."}
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
                     )}
                   </div>
 
