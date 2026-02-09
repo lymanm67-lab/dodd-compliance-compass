@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Scale, DollarSign, Plus, Trash2, TrendingUp, TrendingDown,
-  CheckCircle2, Volume2, VolumeX, Shield, Heart, GraduationCap, Clock
+  CheckCircle2, Volume2, VolumeX, Shield, Heart, GraduationCap, Clock, Lightbulb, HelpCircle
 } from "lucide-react";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import { ProviderTypeSelector } from "./ProviderTypeSelector";
@@ -219,7 +219,25 @@ export function CompetitorOfferComparison() {
     ? comparisonData.reduce((s, c) => s + c.totalComp, 0) / comparisonData.length : 0;
   const winCount = comparisonData.filter(c => c.isWinning).length;
 
-  const ttsScript = `The Competitor Offer Comparison tool lets you benchmark your compensation package against ${competitors.length} competitor offers. Your total compensation value is $${yourTotalComp.toLocaleString()} per year including base pay, benefits, and perks. You're winning against ${winCount} of ${competitors.length} competitors. The average competitor compensation is $${avgCompetitorComp.toLocaleString()}.`;
+  const providerLabel = selectedProvider ? PROVIDER_TYPE_CONFIG[selectedProvider]?.shortLabel || selectedProvider : "your agency";
+
+  // Build per-competitor breakdown for TTS
+  const losingOffers = comparisonData.filter(c => !c.isWinning);
+  const losingDetails = losingOffers.map(c => {
+    const gap = Math.abs(c.diff);
+    const missing: string[] = [];
+    if (!yourOffer.healthInsurance && c.healthInsurance) missing.push("health insurance");
+    if (!yourOffer.retirement && c.retirement) missing.push("a 401k match");
+    if (!yourOffer.tuitionReimbursement && c.tuitionReimbursement) missing.push("tuition reimbursement");
+    if (c.signingBonus > yourOffer.signingBonus) missing.push(`a higher signing bonus of $${c.signingBonus.toLocaleString()}`);
+    return `${c.companyName || "A competitor"} beats you by $${gap.toLocaleString()} per year${missing.length > 0 ? `. They offer ${missing.join(", ")}` : ""}`;
+  }).join(". ");
+
+  const competitiveRecommendations = losingOffers.length > 0
+    ? ` Here are recommendations to become more competitive: ${!yourOffer.healthInsurance ? "Adding health insurance adds roughly $6,000 in perceived annual value. " : ""}${!yourOffer.retirement ? "Offering a 401k match adds about $2,000 in value. " : ""}${yourOffer.signingBonus === 0 ? "A signing bonus of $500 to $1,000 can attract candidates faster. " : ""}Consider shift differentials of $1 to $2 per hour for nights and weekends, and flexible scheduling options.`
+    : "";
+
+  const ttsScript = `You selected ${providerLabel}. The Competitor Offer Comparison tool is benchmarking your compensation package against ${competitors.length} competitor ${competitors.length === 1 ? "offer" : "offers"}. Your total compensation value is $${yourTotalComp.toLocaleString()} per year including base pay, benefits, and perks. You're winning against ${winCount} of ${competitors.length} competitors. ${losingDetails}${competitiveRecommendations}`;
 
 
   return (
@@ -236,9 +254,23 @@ export function CompetitorOfferComparison() {
           </div>
         </CardHeader>
         <CardContent className="pt-0 pb-3 px-4">
-          <p className="text-sm text-muted-foreground mb-3">
+          <p className="text-sm text-muted-foreground mb-2">
             Compare your total compensation package against competitor offers — including wages, benefits, PTO, and perks.
           </p>
+          <div className="bg-muted/40 border rounded-lg p-2.5 mb-3">
+            <div className="flex items-start gap-1.5">
+              <HelpCircle className="h-3.5 w-3.5 text-primary mt-0.5 shrink-0" />
+              <div className="text-[11px] text-muted-foreground space-y-1">
+                <p className="font-medium text-foreground">How it works</p>
+                <ol className="list-decimal list-inside space-y-0.5">
+                  <li>Select your provider type to load demo competitor data</li>
+                  <li>Edit "Your Offer" with your actual wages and benefits</li>
+                  <li>Add or edit competitor offers you've seen in the market</li>
+                  <li>Review the summary to see where you stand and get recommendations</li>
+                </ol>
+              </div>
+            </div>
+          </div>
           <ProviderTypeSelector
             selectedProvider={selectedProvider}
             onSelect={(id) => setSelectedProvider(id)}
@@ -363,13 +395,22 @@ export function CompetitorOfferComparison() {
                   </div>
                 </div>
                 {yourTotalComp < avgCompetitorComp && (
-                  <div className="mt-3 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg p-2.5">
-                    <div className="flex items-start gap-2">
-                      <TrendingDown className="h-4 w-4 text-red-600 mt-0.5 shrink-0" />
-                      <p className="text-xs text-red-700 dark:text-red-400">
-                        Your offer is <strong>${(avgCompetitorComp - yourTotalComp).toLocaleString()}</strong> below average competitor compensation.
-                        Consider adding benefits like health insurance (+$6,000 value) or a signing bonus to close the gap.
-                      </p>
+                  <div className="mt-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg p-2.5">
+                    <div className="flex items-start gap-1.5">
+                      <Lightbulb className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">
+                          How to close the ${(avgCompetitorComp - yourTotalComp).toLocaleString()}/yr gap
+                        </p>
+                        <ul className="text-[10px] text-amber-700 dark:text-amber-400 space-y-0.5 list-disc list-inside">
+                          {!yourOffer.healthInsurance && <li>Add <strong>health insurance</strong> (+~$6,000 annual perceived value)</li>}
+                          {!yourOffer.retirement && <li>Offer a <strong>401k match</strong> (+~$2,000 annual value)</li>}
+                          {yourOffer.signingBonus === 0 && <li>Introduce a <strong>$500–$1,000 signing bonus</strong> to attract candidates faster</li>}
+                          {!yourOffer.tuitionReimbursement && <li>Add <strong>tuition reimbursement</strong> (+~$3,000 annual value)</li>}
+                          <li>Consider <strong>shift differentials</strong> ($1–$2/hr for nights/weekends)</li>
+                          {yourOffer.pto < 10 && <li>Increase PTO to <strong>10+ days</strong> to match market norms</li>}
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 )}

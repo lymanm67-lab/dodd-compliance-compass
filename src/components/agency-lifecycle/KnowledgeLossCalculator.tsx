@@ -7,7 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { 
   Brain, AlertTriangle, BookOpen, ClipboardCheck, 
   DollarSign, TrendingUp, Volume2, VolumeX, Users,
-  FileWarning, Clock, ShieldAlert, FlaskConical
+  FileWarning, Clock, ShieldAlert, FlaskConical, Lightbulb, HelpCircle
 } from "lucide-react";
 import { stopSpeaking } from "@/lib/speechUtils";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
@@ -258,6 +258,19 @@ export function KnowledgeLossCalculator() {
   const totalOnboardingCost = newHiresPerYear * onboardingCostPerHire;
   const totalKnowledgeLoss = totalReworkCost + totalOnboardingCost + auditPenaltyCost;
 
+  const providerLabel = selectedProvider ? PROVIDER_TYPE_CONFIG[selectedProvider]?.shortLabel || selectedProvider : "your agency";
+
+  // Build dynamic TTS with provider context and recommendations
+  const biggestCost = totalReworkCost >= totalOnboardingCost && totalReworkCost >= auditPenaltyCost
+    ? "rework and inefficiency"
+    : totalOnboardingCost >= auditPenaltyCost ? "slow onboarding" : "audit gaps and penalties";
+
+  const mitigationScript = totalKnowledgeLoss > 20000
+    ? ` Here are recommendations to reduce knowledge loss: Create standardized onboarding checklists to cut onboarding time by 30 to 40 percent. Implement a buddy system pairing new hires with experienced staff. Document all tribal knowledge into a shared operations manual. Schedule monthly knowledge transfer sessions. Cross-train staff across roles to reduce single points of failure.${auditPenaltyCost > 5000 ? " Invest in a compliance tracking system to prevent audit penalties." : ""}`
+    : "";
+
+  const dynamicTtsScript = `You selected ${providerLabel}. Based on your numbers, your agency is losing an estimated $${totalKnowledgeLoss.toLocaleString()} per year to knowledge loss. With ${staffCount} staff at ${turnoverRate}% turnover, you're replacing about ${newHiresPerYear} people per year. Your biggest cost driver is ${biggestCost}, at $${Math.max(totalReworkCost, totalOnboardingCost, auditPenaltyCost).toLocaleString()}.${mitigationScript}`;
+
   return (
     <div className="space-y-4">
       {/* Header */}
@@ -283,6 +296,24 @@ export function KnowledgeLossCalculator() {
           <p className="text-xs font-medium mb-2">Select your provider type for tailored scenarios:</p>
           <ProviderTypeSelector selected={selectedProvider} onSelect={handleProviderSelect} />
         </div>
+
+        {/* How it works */}
+        <div className="border-t pt-3 mt-3">
+          <div className="bg-muted/40 border rounded-lg p-2.5">
+            <div className="flex items-start gap-1.5">
+              <HelpCircle className="h-3.5 w-3.5 text-primary mt-0.5 shrink-0" />
+              <div className="text-[11px] text-muted-foreground space-y-1">
+                <p className="font-medium text-foreground">How it works</p>
+                <ol className="list-decimal list-inside space-y-0.5">
+                  <li>Select your provider type to load industry defaults</li>
+                  <li>Adjust the inputs to match your actual staffing numbers</li>
+                  <li>Review the cost breakdown to see where you're losing the most</li>
+                  <li>Use the recommendations to build a mitigation plan</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Calculator Inputs */}
@@ -296,7 +327,7 @@ export function KnowledgeLossCalculator() {
               </span>
             )}
           </span>
-          <TTSButton text={GENERAL_TTS_SCRIPTS.calculator} label="How to Use" />
+          <TTSButton text={dynamicTtsScript} label="Listen" />
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div className="space-y-1">
@@ -369,6 +400,29 @@ export function KnowledgeLossCalculator() {
         <p className="text-sm text-muted-foreground mt-2">
           For {staffCount} staff at {turnoverRate}% turnover ({newHiresPerYear} new hires/year)
         </p>
+
+        {/* Mitigation recommendations */}
+        {totalKnowledgeLoss > 20000 && (
+          <div className="mt-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg p-2.5">
+            <div className="flex items-start gap-1.5">
+              <Lightbulb className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+              <div className="space-y-1.5">
+                <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">
+                  How to reduce this cost
+                </p>
+                <ul className="text-[10px] text-amber-700 dark:text-amber-400 space-y-0.5 list-disc list-inside">
+                  <li>Create <strong>standardized onboarding checklists</strong> to cut ramp-up time by 30–40%</li>
+                  <li>Implement a <strong>buddy system</strong> pairing new hires with experienced staff</li>
+                  <li>Document all <strong>tribal knowledge</strong> into a shared operations manual</li>
+                  <li>Schedule <strong>monthly knowledge transfer sessions</strong> across roles</li>
+                  <li><strong>Cross-train staff</strong> to reduce single points of failure</li>
+                  {auditPenaltyCost > 5000 && <li>Invest in a <strong>compliance tracking system</strong> to prevent audit penalties</li>}
+                  {turnoverRate > 50 && <li>Address <strong>root causes of turnover</strong> — wages, scheduling, or culture</li>}
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Provider-Specific Content */}
