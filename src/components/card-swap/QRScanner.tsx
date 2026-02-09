@@ -66,9 +66,20 @@ export function QRScanner({ onScanSuccess }: QRScannerProps) {
           // QR code not found in frame, ignore
         }
       );
-    } catch (err) {
+    } catch (err: any) {
       console.error("Scanner error:", err);
-      setError("Could not start camera. Please check permissions.");
+      const msg = String(err?.message || err || "");
+      if (msg.includes("NotAllowedError") || msg.includes("Permission")) {
+        setError(
+          "Camera permission denied. On iOS, go to Settings → Safari → Camera and set to 'Allow'. On Android, tap the lock icon in the address bar and allow Camera access, then reload."
+        );
+      } else if (msg.includes("NotFoundError") || msg.includes("device")) {
+        setError("No camera found on this device.");
+      } else if (msg.includes("NotReadableError") || msg.includes("in use")) {
+        setError("Camera is already in use by another app. Close other apps using the camera and try again.");
+      } else {
+        setError("Could not start camera. Please ensure you're using HTTPS and have granted camera permissions.");
+      }
       setIsScanning(false);
     }
   };
