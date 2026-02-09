@@ -28,6 +28,8 @@ import { ScheduledBillingDigests } from "@/components/billable/ScheduledBillingD
 import { ClaimAppealsWorkflow } from "@/components/billable/ClaimAppealsWorkflow";
 import { BillingPushNotifications } from "@/components/billable/BillingPushNotifications";
 import { EVVReconciliationTool } from "@/components/billable/EVVReconciliationTool";
+import { DenialPreventionAlerts } from "@/components/billable/DenialPreventionAlerts";
+import { RevenueRecoveryDashboard } from "@/components/billable/RevenueRecoveryDashboard";
 import { DashboardTTSInstructions } from "@/components/DashboardTTSInstructions";
 import { useDemo, demoSnapshotResults, demoSitePrepProgress, demoTrainingStatuses } from "@/contexts/DemoContext";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
@@ -84,6 +86,8 @@ import {
   Scale,
   ChevronDown,
   ChevronUp,
+  ShieldAlert,
+  DollarSign,
 } from "lucide-react";
 import { format, differenceInDays, isPast, parseISO } from "date-fns";
 
@@ -872,7 +876,7 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
             </div>
             <CollapsibleContent>
               <Tabs defaultValue="claims" className="mb-4">
-                <TabsList className="grid w-full grid-cols-6 mb-4">
+                <TabsList className="flex flex-wrap h-auto gap-1 mb-4">
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <TabsTrigger value="claims" className="gap-1">
@@ -899,6 +903,24 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
                       </TabsTrigger>
                     </TooltipTrigger>
                     <TooltipContent><p>Claim Appeals</p></TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <TabsTrigger value="prevention" className="gap-1">
+                        <ShieldAlert className="w-4 h-4" />
+                        <span className="hidden sm:inline">Prevention</span>
+                      </TabsTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent><p>Denial Prevention Alerts</p></TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <TabsTrigger value="recovery" className="gap-1">
+                        <DollarSign className="w-4 h-4" />
+                        <span className="hidden sm:inline">Recovery</span>
+                      </TabsTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent><p>Revenue Recovery Dashboard</p></TooltipContent>
                   </Tooltip>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -939,6 +961,14 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
                 
                 <TabsContent value="appeals">
                   <ClaimAppealsWorkflow />
+                </TabsContent>
+                
+                <TabsContent value="prevention">
+                  <DenialPreventionAlerts />
+                </TabsContent>
+                
+                <TabsContent value="recovery">
+                  <RevenueRecoveryDashboard />
                 </TabsContent>
                 
                 <TabsContent value="analysis">
