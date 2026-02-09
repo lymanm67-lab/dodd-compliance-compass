@@ -1,5 +1,6 @@
 export { BusinessCardForm } from "./BusinessCardForm";
 export { BusinessCardQR } from "./BusinessCardQR";
+export { BusinessCardScanner } from "./BusinessCardScanner";
 export { MemberNetwork } from "./MemberNetwork";
 export { QRScanner } from "./QRScanner";
 export { ReciprocateModal } from "./ReciprocateModal";

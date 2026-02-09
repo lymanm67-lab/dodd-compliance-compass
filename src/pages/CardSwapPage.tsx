@@ -5,6 +5,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { 
   BusinessCardForm, 
   BusinessCardQR, 
+  BusinessCardScanner,
   QRScanner, 
   ScannedContactsList,
   MemberNetwork,
@@ -342,6 +343,7 @@ export default function CardSwapPage() {
             <div className="flex justify-end">
               <TabTTSButton tabId="scan" />
             </div>
+            <BusinessCardScanner />
             <QRScanner />
 
             {/* Install App QR Code */}
