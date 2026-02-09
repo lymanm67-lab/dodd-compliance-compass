@@ -278,33 +278,63 @@ export default function CardSwapPage() {
 
         <Tabs value={activeTab} onValueChange={handleTabChange}>
           <TabsList className="grid w-full grid-cols-3 sm:grid-cols-6 mb-6">
-            <TabsTrigger value="scan" className="gap-1.5 text-xs sm:text-sm">
-              <ScanLine className="h-4 w-4" />
-              <span className="hidden sm:inline">Scan</span>
-            </TabsTrigger>
-            <TabsTrigger value="card" className="gap-1.5 text-xs sm:text-sm">
-              <QrCode className="h-4 w-4" />
-              <span className="hidden sm:inline">My Card</span>
-              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-0.5 text-muted-foreground" />}
-            </TabsTrigger>
-            <TabsTrigger value="contacts" className="gap-1.5 text-xs sm:text-sm">
-              <Users className="h-4 w-4" />
-              <span className="hidden sm:inline">Contacts</span>
-              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-0.5 text-muted-foreground" />}
-            </TabsTrigger>
-            <TabsTrigger value="network" className="gap-1.5 text-xs sm:text-sm">
-              <Network className="h-4 w-4" />
-              <span className="hidden sm:inline">Network</span>
-              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-0.5 text-muted-foreground" />}
-            </TabsTrigger>
-            <TabsTrigger value="directory" className="gap-1.5 text-xs sm:text-sm">
-              <Globe className="h-4 w-4" />
-              <span className="hidden sm:inline">Directory</span>
-            </TabsTrigger>
-            <TabsTrigger value="forum" className="gap-1.5 text-xs sm:text-sm">
-              <MessageSquare className="h-4 w-4" />
-              <span className="hidden sm:inline">Forum</span>
-            </TabsTrigger>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="scan" className="gap-1.5 text-xs sm:text-sm">
+                  <ScanLine className="h-4 w-4" />
+                  <span className="hidden sm:inline">Scan</span>
+                </TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent className="sm:hidden">Scan</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="card" className="gap-1.5 text-xs sm:text-sm">
+                  <QrCode className="h-4 w-4" />
+                  <span className="hidden sm:inline">My Card</span>
+                  {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-0.5 text-muted-foreground" />}
+                </TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent className="sm:hidden">My Card</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="contacts" className="gap-1.5 text-xs sm:text-sm">
+                  <Users className="h-4 w-4" />
+                  <span className="hidden sm:inline">Contacts</span>
+                  {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-0.5 text-muted-foreground" />}
+                </TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent className="sm:hidden">Contacts</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="network" className="gap-1.5 text-xs sm:text-sm">
+                  <Network className="h-4 w-4" />
+                  <span className="hidden sm:inline">Network</span>
+                  {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-0.5 text-muted-foreground" />}
+                </TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent className="sm:hidden">Network</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="directory" className="gap-1.5 text-xs sm:text-sm">
+                  <Globe className="h-4 w-4" />
+                  <span className="hidden sm:inline">Directory</span>
+                </TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent className="sm:hidden">Directory</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <TabsTrigger value="forum" className="gap-1.5 text-xs sm:text-sm">
+                  <MessageSquare className="h-4 w-4" />
+                  <span className="hidden sm:inline">Forum</span>
+                </TabsTrigger>
+              </TooltipTrigger>
+              <TooltipContent className="sm:hidden">Forum</TooltipContent>
+            </Tooltip>
           </TabsList>
 
           {/* Scanning is FREE for all users */}
