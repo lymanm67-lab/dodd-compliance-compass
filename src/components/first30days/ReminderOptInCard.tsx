@@ -109,6 +109,9 @@ export function ReminderOptInCard() {
               <p className="text-muted-foreground italic">
                 Google Calendar will auto-refresh this feed periodically. Completed tasks will show as done.
               </p>
+              <p className="text-muted-foreground text-[11px] mt-1">
+                💡 <strong>Tip:</strong> After adding, right-click the new calendar in Google Calendar's sidebar and select <strong>"Settings"</strong> to rename it (e.g., "FocusOS 30-Day Reminders").
+              </p>
             </div>
           )}
         </CardContent>
