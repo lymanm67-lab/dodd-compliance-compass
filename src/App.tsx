@@ -147,6 +147,7 @@ import ReferralProgramPage from "./pages/ReferralProgramPage";
 import AffiliateDashboardPage from "./pages/AffiliateDashboardPage";
 import WhiteLabelPage from "./pages/WhiteLabelPage";
 import EmailMarketingPage from "./pages/EmailMarketingPage";
+import First30DaysPage from "./pages/First30DaysPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -263,6 +264,7 @@ function AnimatedRoutes() {
             <Route path="/staff-onboarding" element={<StaffOnboardingPage />} />
             <Route path="/onboarding" element={<Navigate to="/staff-onboarding" replace />} />
             <Route path="/welcome" element={<OnboardingPage />} />
+            <Route path="/first-30-days" element={<First30DaysPage />} />
             <Route path="/videos" element={<TrainingVideoLibraryPage />} />
             <Route path="/training-courses" element={<TrainingCoursesPage />} />
              {/* Accept trailing slashes/subpaths to avoid accidental 404s (e.g. /achievements/). */}

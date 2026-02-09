@@ -1,0 +1,453 @@
+import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { 
+  ChevronDown, ChevronUp, CheckCircle2, Circle, Rocket, 
+  Settings, Zap, TrendingUp, Volume2, VolumeX, PartyPopper,
+  Calendar, Target, Lightbulb
+} from "lucide-react";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { cn } from "@/lib/utils";
+import { useProviderType } from "@/hooks/useProviderType";
+import { PROVIDER_TYPE_CONFIG, type ProviderTypeId } from "@/constants/providerTypes";
+import { speakText, stopSpeaking } from "@/lib/speechUtils";
+import confetti from "canvas-confetti";
+
+// ─── TTS Button ─────────────────────────────────────────────
+function TTSButton({ text, label }: { text: string; label: string }) {
+  const [playing, setPlaying] = useState(false);
+  const handleToggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (playing) { stopSpeaking(); setPlaying(false); }
+    else { speakText(text); setPlaying(true); }
+  };
+  return (
+    <Button variant="ghost" size="sm" onClick={handleToggle} className="h-7 text-xs gap-1 shrink-0">
+      {playing ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+      {label}
+    </Button>
+  );
+}
+
+// ─── Types ──────────────────────────────────────────────────
+interface TaskItem {
+  id: string;
+  label: string;
+  detail: string;
+}
+
+interface PhaseData {
+  id: string;
+  title: string;
+  days: string;
+  icon: React.ReactNode;
+  color: string;
+  badge: string;
+  tasks: TaskItem[];
+}
+
+// ─── Provider-Specific Examples ─────────────────────────────
+function getProviderExamples(providerType: ProviderTypeId | null): Record<string, Record<string, string>> {
+  const pt = providerType ?? "group-home";
+  const examples: Record<string, Record<string, Record<string, string>>> = {
+    "group-home": {
+      foundation: {
+        setup: "Configure your Group Home with bed count, staffing ratios, and DODD certification details.",
+        snapshot: "Run the FocusOS Snapshot to assess your residential compliance across fire safety, medication administration, and ISP documentation.",
+      },
+      operations: {
+        evv: "Set up EVV for daily residential support shifts — clock-in for morning personal care, day program transport, and evening routines.",
+        billing: "Submit your first Homemaker Personal Care (HPC) or Residential billing claim to your MCO.",
+        staffing: "Use Salary Benchmarks to compare your DSP wages against Ohio Group Home averages ($14-$18/hr).",
+      },
+      golive: {
+        realdata: "Enter your first real resident roster with ISP goals, medications, and guardian contacts.",
+        staff: "Onboard your first DSP team with required trainings: First Aid, CPR, Medication Administration, and Rights & Dignity.",
+      },
+      optimize: {
+        demo: "Run a mock state survey using the Mock Audit tool — test your incident reporting and MUI documentation.",
+        review: "Review your billing dashboard for denied claims and use Denial Prevention Alerts to fix common Group Home billing errors.",
+      },
+    },
+    "icf": {
+      foundation: {
+        setup: "Configure your ICF with licensed bed capacity, active certification number, and CMS survey cycle dates.",
+        snapshot: "Assess your ICF compliance across all 8 Conditions of Participation — from governance to client protections.",
+      },
+      operations: {
+        evv: "Set up visit tracking for nursing, therapy, and active treatment sessions across your facility.",
+        billing: "Submit your first per-diem ICF billing claim through your fiscal intermediary.",
+        staffing: "Benchmark your QIDP, nursing, and DSP wages — ICFs typically require higher credentials ($16-$22/hr for DSPs).",
+      },
+      golive: {
+        realdata: "Enter your census with active treatment plans, interdisciplinary team notes, and quarterly review schedules.",
+        staff: "Onboard clinical staff with ICF-specific trainings: Active Treatment, Behavior Support Plans, and CMS Conditions of Participation.",
+      },
+      optimize: {
+        demo: "Simulate a CMS recertification survey — test your active treatment documentation and condition compliance.",
+        review: "Analyze your per-diem revenue vs. actual costs to ensure your ICF margin stays sustainable.",
+      },
+    },
+    "home-health": {
+      foundation: {
+        setup: "Configure your Home Health agency with ODH license number, service area counties, and payer contracts.",
+        snapshot: "Assess your compliance across ODH licensure requirements, OASIS documentation, and aide supervision protocols.",
+      },
+      operations: {
+        evv: "Set up EVV for skilled nursing visits, therapy sessions, and home health aide shifts — Ohio requires GPS verification.",
+        billing: "Submit your first Home Health claim with proper OASIS assessment and plan of care authorization.",
+        staffing: "Compare your RN, LPN, and HHA wages against regional Home Health benchmarks ($18-$35/hr depending on credential).",
+      },
+      golive: {
+        realdata: "Enter your active patient census with physician orders, care plans, and visit frequency schedules.",
+        staff: "Onboard nurses and aides with Home Health-specific training: infection control, OASIS scoring, and patient rights.",
+      },
+      optimize: {
+        demo: "Run a mock ODH survey focused on aide supervision logs, patient complaint resolution, and emergency protocols.",
+        review: "Review your payer mix and visit utilization rates to optimize scheduling and reduce no-show losses.",
+      },
+    },
+  };
+
+  // Default fallback for provider types without specific examples
+  const defaultExamples: Record<string, Record<string, string>> = {
+    foundation: {
+      setup: `Configure your ${PROVIDER_TYPE_CONFIG[pt]?.shortLabel ?? "agency"} profile with licensing details and service area.`,
+      snapshot: "Run the FocusOS Snapshot to get a baseline compliance score across all five domains.",
+    },
+    operations: {
+      evv: "Set up Electronic Visit Verification for your service delivery shifts and visits.",
+      billing: "Submit your first billing claim to your payer using the Billing module.",
+      staffing: "Use Salary Benchmarks to compare your staff wages against Ohio provider averages.",
+    },
+    golive: {
+      realdata: "Enter your real client roster with service plans, contacts, and authorization details.",
+      staff: "Onboard your first staff members with all required trainings and certifications.",
+    },
+    optimize: {
+      demo: "Run a mock audit to test your documentation completeness and identify gaps.",
+      review: "Review your billing dashboard and compliance metrics for optimization opportunities.",
+    },
+  };
+
+  return examples[pt] ?? defaultExamples;
+}
+
+// ─── Phase Data Builder ─────────────────────────────────────
+function buildPhases(providerType: ProviderTypeId | null): PhaseData[] {
+  const ex = getProviderExamples(providerType);
+  const f = ex.foundation ?? {};
+  const o = ex.operations ?? {};
+  const g = ex.golive ?? {};
+  const opt = ex.optimize ?? {};
+
+  return [
+    {
+      id: "foundation",
+      title: "Foundation",
+      days: "Days 1–2",
+      icon: <Settings className="h-5 w-5" />,
+      color: "text-blue-500",
+      badge: "Setup",
+      tasks: [
+        { id: "f1", label: "Complete Agency Setup Wizard", detail: f.setup ?? "" },
+        { id: "f2", label: "Take the Provider Type Quiz", detail: "Confirm your provider category and unlock personalized content across the platform." },
+        { id: "f3", label: "Run the FocusOS Snapshot", detail: f.snapshot ?? "" },
+        { id: "f4", label: "Enable Demo Mode & explore the dashboard", detail: "Toggle Demo Mode ON to see sample data across EVV, billing, staffing, and compliance modules without affecting real records." },
+      ],
+    },
+    {
+      id: "operations",
+      title: "Core Operations",
+      days: "Days 3–5",
+      icon: <Zap className="h-5 w-5" />,
+      color: "text-amber-500",
+      badge: "Build",
+      tasks: [
+        { id: "o1", label: "Set up EVV tracking", detail: o.evv ?? "" },
+        { id: "o2", label: "Configure billing & submit first claim", detail: o.billing ?? "" },
+        { id: "o3", label: "Run Salary Benchmarks for your roles", detail: o.staffing ?? "" },
+        { id: "o4", label: "Set up Compliance Calendar reminders", detail: "Add your key regulatory dates — certification renewals, training deadlines, and audit prep milestones." },
+        { id: "o5", label: "Upload core documents to Document Vault", detail: "Store your policies, emergency plans, fire inspection reports, and vehicle records in the secure vault." },
+      ],
+    },
+    {
+      id: "golive",
+      title: "Go Live",
+      days: "Days 6–7",
+      icon: <Rocket className="h-5 w-5" />,
+      color: "text-green-500",
+      badge: "Launch",
+      tasks: [
+        { id: "g1", label: "Enter real client/resident data", detail: g.realdata ?? "" },
+        { id: "g2", label: "Onboard your first staff members", detail: g.staff ?? "" },
+        { id: "g3", label: "Turn off Demo Mode — you're live!", detail: "Disable Demo Mode so all modules show your real data. You're now fully operational." },
+        { id: "g4", label: "Run your first real billing cycle", detail: "Submit actual claims, track submissions, and verify your billing workflow is end-to-end." },
+      ],
+    },
+    {
+      id: "optimize",
+      title: "Test & Optimize",
+      days: "Days 8–30",
+      icon: <TrendingUp className="h-5 w-5" />,
+      color: "text-purple-500",
+      badge: "Refine",
+      tasks: [
+        { id: "t1", label: "Run a Mock Audit / demo survey", detail: opt.demo ?? "" },
+        { id: "t2", label: "Review reports & fix billing gaps", detail: opt.review ?? "" },
+        { id: "t3", label: "Explore advanced tools (Staffing Scanner, Game Plan)", detail: "Dive into the Salary Intelligence Scanner, Competitor Comparison, and your SCALE Effect Blueprint for long-term strategy." },
+        { id: "t4", label: "Set weekly review cadence", detail: "Block 30 minutes each week to check your Compliance Score, billing metrics, and staffing benchmarks in the Command Center." },
+        { id: "t5", label: "Share FocusOS with your team", detail: "Use Staff Onboarding to invite team members, assign trainings, and set up role-based access." },
+      ],
+    },
+  ];
+}
+
+// ─── TTS Script Builder ─────────────────────────────────────
+function buildTtsScript(phase: PhaseData, providerLabel: string): string {
+  const taskList = phase.tasks.map((t, i) => `Step ${i + 1}: ${t.label}. ${t.detail}`).join(". ");
+  return `Welcome to ${phase.title}, covering ${phase.days}. As a ${providerLabel} provider, here's your focus. ${taskList}`;
+}
+
+// ─── Storage ────────────────────────────────────────────────
+const STORAGE_KEY = "focusos-first30-progress";
+
+function loadProgress(): Record<string, boolean> {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch { return {}; }
+}
+
+function saveProgress(data: Record<string, boolean>) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
+}
+
+// ─── Page Component ─────────────────────────────────────────
+export default function First30DaysPage() {
+  const { providerType } = useProviderType();
+  const providerConfig = providerType ? PROVIDER_TYPE_CONFIG[providerType] : null;
+  const providerLabel = providerConfig?.shortLabel ?? "HCBS";
+
+  const phases = buildPhases(providerType);
+  const allTasks = phases.flatMap(p => p.tasks);
+
+  const [completed, setCompleted] = useState<Record<string, boolean>>(loadProgress);
+  const [expandedPhases, setExpandedPhases] = useState<Set<string>>(new Set(["foundation"]));
+  const [celebrated, setCelebrated] = useState(false);
+
+  const completedCount = Object.values(completed).filter(Boolean).length;
+  const totalTasks = allTasks.length;
+  const progressPercent = Math.round((completedCount / totalTasks) * 100);
+  const operationalCount = phases.slice(0, 3).flatMap(p => p.tasks).filter(t => completed[t.id]).length;
+  const operationalTotal = phases.slice(0, 3).flatMap(p => p.tasks).length;
+  const isOperational = operationalCount === operationalTotal;
+
+  useEffect(() => { saveProgress(completed); }, [completed]);
+
+  // Confetti when all Phase 1-3 tasks complete (operational)
+  useEffect(() => {
+    if (isOperational && !celebrated) {
+      setCelebrated(true);
+      confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+    }
+  }, [isOperational, celebrated]);
+
+  const toggleTask = useCallback((taskId: string) => {
+    setCompleted(prev => {
+      const next = { ...prev, [taskId]: !prev[taskId] };
+      return next;
+    });
+  }, []);
+
+  const togglePhase = useCallback((phaseId: string) => {
+    setExpandedPhases(prev => {
+      const next = new Set(prev);
+      next.has(phaseId) ? next.delete(phaseId) : next.add(phaseId);
+      return next;
+    });
+  }, []);
+
+  const resetProgress = () => {
+    setCompleted({});
+    setCelebrated(false);
+    localStorage.removeItem(STORAGE_KEY);
+  };
+
+  // Intro TTS
+  const introTts = `Welcome to your First 30 Days roadmap with Focus O-S. As a ${providerLabel} provider, this plan will get you fully operational in just 7 days, then spend the remaining time testing and optimizing. Let's walk through each phase together.`;
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
+      {/* Header */}
+      <div className="space-y-4">
+        <div className="flex items-start justify-between gap-4 flex-wrap">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <Calendar className="h-6 w-6 text-primary" />
+              <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
+                Your First 30 Days
+              </h1>
+            </div>
+            <p className="text-muted-foreground">
+              Go from zero to fully operational in <span className="font-semibold text-foreground">7 days</span>, then test and optimize through Day 30.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            {providerConfig && (
+              <Badge variant="outline" className={cn("text-xs", providerConfig.color)}>
+                {providerConfig.shortLabel}
+              </Badge>
+            )}
+            <TTSButton text={introTts} label="Listen" />
+          </div>
+        </div>
+
+        {/* Progress Bar */}
+        <Card>
+          <CardContent className="pt-4 pb-4 space-y-3">
+            <div className="flex items-center justify-between text-sm">
+              <span className="font-medium">Overall Progress</span>
+              <span className="text-muted-foreground">{completedCount}/{totalTasks} tasks · {progressPercent}%</span>
+            </div>
+            <Progress value={progressPercent} className="h-2.5" />
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                {isOperational ? (
+                  <Badge className="bg-green-100 text-green-700 border-green-300 text-xs gap-1">
+                    <CheckCircle2 className="h-3 w-3" /> Operational
+                  </Badge>
+                ) : (
+                  <Badge variant="outline" className="text-xs text-muted-foreground">
+                    <Target className="h-3 w-3 mr-1" /> {operationalCount}/{operationalTotal} to go live
+                  </Badge>
+                )}
+              </div>
+              <Button variant="ghost" size="sm" onClick={resetProgress} className="h-7 text-xs text-muted-foreground">
+                Reset
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Phases */}
+      <div className="space-y-4">
+        {phases.map((phase, phaseIdx) => {
+          const isExpanded = expandedPhases.has(phase.id);
+          const phaseTasks = phase.tasks;
+          const phaseCompleted = phaseTasks.filter(t => completed[t.id]).length;
+          const phaseTotal = phaseTasks.length;
+          const phaseComplete = phaseCompleted === phaseTotal;
+          const ttsScript = buildTtsScript(phase, providerLabel);
+
+          return (
+            <Card key={phase.id} className={cn("overflow-hidden transition-shadow", phaseComplete && "ring-1 ring-green-300")}>
+              {/* Phase Header */}
+              <button
+                onClick={() => togglePhase(phase.id)}
+                className="w-full px-4 md:px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-muted/30 transition-colors"
+              >
+                <div className="flex items-center gap-3 flex-1 min-w-0">
+                  <div className={cn("flex items-center justify-center w-10 h-10 rounded-xl bg-muted/50", phase.color)}>
+                    {phase.icon}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-foreground">{phase.title}</span>
+                      <Badge variant="secondary" className="text-[10px]">{phase.badge}</Badge>
+                      <Badge variant="outline" className="text-[10px] text-muted-foreground">{phase.days}</Badge>
+                      {phaseComplete && (
+                        <Badge className="bg-green-100 text-green-700 border-green-300 text-[10px] gap-0.5">
+                          <CheckCircle2 className="h-2.5 w-2.5" /> Done
+                        </Badge>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2 mt-1">
+                      <Progress value={(phaseCompleted / phaseTotal) * 100} className="h-1.5 flex-1 max-w-[120px]" />
+                      <span className="text-xs text-muted-foreground">{phaseCompleted}/{phaseTotal}</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1 shrink-0">
+                  <TTSButton text={ttsScript} label="Listen" />
+                  {isExpanded ? (
+                    <ChevronUp className="h-5 w-5 text-muted-foreground" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                  )}
+                </div>
+              </button>
+
+              {/* Phase Content */}
+              <AnimatePresence initial={false}>
+                {isExpanded && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-4 md:px-6 pb-4 space-y-2 border-t border-border/50 pt-3">
+                      {phaseTasks.map((task, taskIdx) => (
+                        <div
+                          key={task.id}
+                          className={cn(
+                            "flex items-start gap-3 p-3 rounded-lg transition-colors",
+                            completed[task.id]
+                              ? "bg-green-50 dark:bg-green-950/20"
+                              : "bg-muted/30 hover:bg-muted/50"
+                          )}
+                        >
+                          <Checkbox
+                            checked={completed[task.id] ?? false}
+                            onCheckedChange={() => toggleTask(task.id)}
+                            className="mt-0.5"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <span className={cn(
+                              "text-sm font-medium",
+                              completed[task.id] && "line-through text-muted-foreground"
+                            )}>
+                              {task.label}
+                            </span>
+                            <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                              {task.detail}
+                            </p>
+                          </div>
+                          {completed[task.id] && (
+                            <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </Card>
+          );
+        })}
+      </div>
+
+      {/* Pro Tip */}
+      <Card className="bg-primary/5 border-primary/20">
+        <CardContent className="pt-4 pb-4">
+          <div className="flex items-start gap-3">
+            <Lightbulb className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-medium text-foreground">Pro Tip</p>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                Don't try to master everything at once. Focus on completing Phases 1–3 in your first week to get operational. 
+                Then use Days 8–30 to run mock audits, refine your workflows, and train your team at a comfortable pace.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
