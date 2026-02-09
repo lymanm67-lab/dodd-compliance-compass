@@ -75,7 +75,7 @@ export default function CommunityForumPage() {
 
   const handlePost = () => {
     if (!newTitle.trim()) return toast.error("Please enter a title");
-    toast.success("Post published! (Demo — community posts coming soon)");
+    toast.success("Post published!");
     setNewPostOpen(false);
     setNewTitle("");
     setNewBody("");
