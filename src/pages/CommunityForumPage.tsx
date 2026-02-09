@@ -57,11 +57,19 @@ export default function CommunityForumPage() {
   const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [userReplies, setUserReplies] = useState<Record<string, ForumReply[]>>({});
+  const [topicLikes, setTopicLikes] = useState<Record<string, number>>({});
+  const [topicViews, setTopicViews] = useState<Record<string, number>>({});
+  const [replyLikes, setReplyLikes] = useState<Record<string, number>>({});
 
   // Merge mock + user replies
   const topicsWithUserReplies = forumTopics.map((t) => ({
     ...t,
-    replies: [...t.replies, ...(userReplies[t.id] || [])],
+    likes: t.likes + (topicLikes[t.id] || 0),
+    views: t.views + (topicViews[t.id] || 0),
+    replies: [...t.replies, ...(userReplies[t.id] || [])].map((r) => ({
+      ...r,
+      likes: r.likes + (replyLikes[r.id] || 0),
+    })),
   }));
 
   const filtered = topicsWithUserReplies.filter((t) => {
@@ -111,6 +119,21 @@ export default function CommunityForumPage() {
       [topicId]: [...(prev[topicId] || []), newReply],
     }));
   }, [user]);
+
+  const handleLikeTopic = useCallback((topicId: string) => {
+    setTopicLikes((prev) => ({ ...prev, [topicId]: (prev[topicId] || 0) + 1 }));
+  }, []);
+
+  const handleLikeReply = useCallback((replyId: string) => {
+    setReplyLikes((prev) => ({ ...prev, [replyId]: (prev[replyId] || 0) + 1 }));
+  }, []);
+
+  const handleViewTopic = useCallback((topicId: string) => {
+    setTopicViews((prev) => {
+      if (prev[topicId] !== undefined) return prev;
+      return { ...prev, [topicId]: 1 };
+    });
+  }, []);
 
   const totalReplies = forumTopics.reduce((a, t) => a + t.replies.length, 0);
 
@@ -216,8 +239,10 @@ export default function CommunityForumPage() {
                 key={topic.id}
                 topic={topic}
                 expanded={expandedTopic === topic.id}
-                onToggle={() => setExpandedTopic(expandedTopic === topic.id ? null : topic.id)}
+                onToggle={() => { setExpandedTopic(expandedTopic === topic.id ? null : topic.id); handleViewTopic(topic.id); }}
                 onAddReply={handleAddReply}
+                onLikeTopic={handleLikeTopic}
+                onLikeReply={handleLikeReply}
                 pinned
               />
             ))}
@@ -226,8 +251,10 @@ export default function CommunityForumPage() {
                 key={topic.id}
                 topic={topic}
                 expanded={expandedTopic === topic.id}
-                onToggle={() => setExpandedTopic(expandedTopic === topic.id ? null : topic.id)}
+                onToggle={() => { setExpandedTopic(expandedTopic === topic.id ? null : topic.id); handleViewTopic(topic.id); }}
                 onAddReply={handleAddReply}
+                onLikeTopic={handleLikeTopic}
+                onLikeReply={handleLikeReply}
               />
             ))}
             {filtered.length === 0 && (
@@ -249,18 +276,23 @@ function TopicCard({
   expanded,
   onToggle,
   onAddReply,
+  onLikeTopic,
+  onLikeReply,
 }: {
   topic: ForumTopic;
   pinned?: boolean;
   expanded: boolean;
   onToggle: () => void;
   onAddReply: (topicId: string, body: string) => void;
+  onLikeTopic: (topicId: string) => void;
+  onLikeReply: (replyId: string) => void;
 }) {
   const [replyText, setReplyText] = useState("");
   const [showReplyInput, setShowReplyInput] = useState(false);
 
-  const handleLike = (e: React.MouseEvent) => {
+  const handleTopicLike = (e: React.MouseEvent) => {
     e.stopPropagation();
+    onLikeTopic(topic.id);
     toast.success("Liked!");
   };
 
@@ -297,7 +329,7 @@ function TopicCard({
               <Button variant="ghost" size="sm" className="h-7 w-7 p-0">
                 {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
               </Button>
-              <button onClick={handleLike} className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-primary transition-colors">
+              <button onClick={handleTopicLike} className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-primary transition-colors">
                 <ThumbsUp className="h-3 w-3" />{topic.likes}
               </button>
               <span className="flex items-center gap-1 text-[11px] text-muted-foreground"><Eye className="h-3 w-3" />{topic.views}</span>
@@ -325,7 +357,7 @@ function TopicCard({
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">{reply.body}</p>
-                  <button onClick={handleLike} className="flex items-center gap-1 mt-1.5 text-[10px] text-muted-foreground hover:text-primary transition-colors">
+                  <button onClick={() => { onLikeReply(reply.id); toast.success("Liked!"); }} className="flex items-center gap-1 mt-1.5 text-[10px] text-muted-foreground hover:text-primary transition-colors">
                     <ThumbsUp className="h-2.5 w-2.5" /> {reply.likes}
                   </button>
                 </div>
