@@ -50,23 +50,82 @@ const BENEFIT_VALUES: Record<string, number> = {
   flexScheduling: 1500,    // estimated work-life value
 };
 
-const DEMO_COMPETITORS: CompetitorOffer[] = [
-  { id: "c1", companyName: "Sunrise Care Services", role: "Direct Support Professional", hourlyWage: 18.50, signingBonus: 500, healthInsurance: true, pto: 10, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 1.00 },
-  { id: "c2", companyName: "Ohio Community Living", role: "Direct Support Professional", hourlyWage: 17.00, signingBonus: 1000, healthInsurance: true, pto: 12, retirement: true, tuitionReimbursement: true, flexScheduling: false, shiftDifferential: 0 },
-  { id: "c3", companyName: "Buckeye Support Agency", role: "House Manager", hourlyWage: 24.00, signingBonus: 0, healthInsurance: true, pto: 15, retirement: true, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
-];
-
-const DEMO_YOUR_OFFER: YourOffer = {
-  role: "Direct Support Professional",
-  hourlyWage: 16.50,
-  signingBonus: 0,
-  healthInsurance: false,
-  pto: 7,
-  retirement: false,
-  tuitionReimbursement: false,
-  flexScheduling: true,
-  shiftDifferential: 0.50,
+const DEMO_DATA_BY_PROVIDER: Record<string, { competitors: CompetitorOffer[]; yourOffer: YourOffer }> = {
+  "group-home": {
+    competitors: [
+      { id: "c1", companyName: "Sunrise Care Services", role: "Direct Support Professional", hourlyWage: 18.50, signingBonus: 500, healthInsurance: true, pto: 10, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 1.00 },
+      { id: "c2", companyName: "Ohio Community Living", role: "Direct Support Professional", hourlyWage: 17.00, signingBonus: 1000, healthInsurance: true, pto: 12, retirement: true, tuitionReimbursement: true, flexScheduling: false, shiftDifferential: 0 },
+      { id: "c3", companyName: "Buckeye Support Agency", role: "House Manager", hourlyWage: 24.00, signingBonus: 0, healthInsurance: true, pto: 15, retirement: true, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+    ],
+    yourOffer: { role: "Direct Support Professional", hourlyWage: 16.50, signingBonus: 0, healthInsurance: false, pto: 7, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0.50 },
+  },
+  "icf": {
+    competitors: [
+      { id: "c1", companyName: "Heritage ICF Group", role: "Qualified Intellectual Disabilities Professional", hourlyWage: 26.00, signingBonus: 1500, healthInsurance: true, pto: 15, retirement: true, tuitionReimbursement: true, flexScheduling: false, shiftDifferential: 1.50 },
+      { id: "c2", companyName: "Midwest ICF Services", role: "Licensed Practical Nurse", hourlyWage: 28.50, signingBonus: 2000, healthInsurance: true, pto: 12, retirement: true, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 2.00 },
+    ],
+    yourOffer: { role: "Qualified Intellectual Disabilities Professional", hourlyWage: 24.00, signingBonus: 500, healthInsurance: true, pto: 10, retirement: false, tuitionReimbursement: false, flexScheduling: false, shiftDifferential: 1.00 },
+  },
+  "shared-living": {
+    competitors: [
+      { id: "c1", companyName: "Shared Horizons Ohio", role: "Shared Living Provider", hourlyWage: 15.00, signingBonus: 300, healthInsurance: false, pto: 5, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+      { id: "c2", companyName: "Family First DD", role: "Shared Living Coordinator", hourlyWage: 20.00, signingBonus: 0, healthInsurance: true, pto: 10, retirement: false, tuitionReimbursement: true, flexScheduling: true, shiftDifferential: 0 },
+    ],
+    yourOffer: { role: "Shared Living Provider", hourlyWage: 14.00, signingBonus: 0, healthInsurance: false, pto: 5, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+  },
+  "home-health": {
+    competitors: [
+      { id: "c1", companyName: "Homecare Plus Ohio", role: "Home Health Aide", hourlyWage: 17.50, signingBonus: 750, healthInsurance: true, pto: 8, retirement: false, tuitionReimbursement: true, flexScheduling: true, shiftDifferential: 0.75 },
+      { id: "c2", companyName: "CareFirst Home Health", role: "Registered Nurse", hourlyWage: 38.00, signingBonus: 3000, healthInsurance: true, pto: 15, retirement: true, tuitionReimbursement: true, flexScheduling: false, shiftDifferential: 3.00 },
+    ],
+    yourOffer: { role: "Home Health Aide", hourlyWage: 15.50, signingBonus: 0, healthInsurance: false, pto: 7, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+  },
+  "independent": {
+    competitors: [
+      { id: "c1", companyName: "Independence Services OH", role: "Independent Living Specialist", hourlyWage: 19.00, signingBonus: 0, healthInsurance: true, pto: 10, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+      { id: "c2", companyName: "My Own Choice LLC", role: "Community Integration Specialist", hourlyWage: 17.50, signingBonus: 500, healthInsurance: false, pto: 8, retirement: false, tuitionReimbursement: true, flexScheduling: true, shiftDifferential: 0 },
+    ],
+    yourOffer: { role: "Independent Living Specialist", hourlyWage: 16.50, signingBonus: 0, healthInsurance: false, pto: 7, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+  },
+  "agency-nonmed": {
+    competitors: [
+      { id: "c1", companyName: "CareLink Non-Medical", role: "Personal Care Aide", hourlyWage: 15.50, signingBonus: 250, healthInsurance: false, pto: 5, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0.50 },
+      { id: "c2", companyName: "Companion Care OH", role: "Companion Aide", hourlyWage: 14.50, signingBonus: 0, healthInsurance: false, pto: 5, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+    ],
+    yourOffer: { role: "Personal Care Aide", hourlyWage: 13.50, signingBonus: 0, healthInsurance: false, pto: 5, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+  },
+  "youth-housing": {
+    competitors: [
+      { id: "c1", companyName: "Youth Bridges Ohio", role: "Youth Residential Specialist", hourlyWage: 19.00, signingBonus: 500, healthInsurance: true, pto: 10, retirement: false, tuitionReimbursement: true, flexScheduling: false, shiftDifferential: 1.50 },
+      { id: "c2", companyName: "Pathways Youth Services", role: "Transition Coordinator", hourlyWage: 22.00, signingBonus: 0, healthInsurance: true, pto: 12, retirement: true, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+    ],
+    yourOffer: { role: "Youth Residential Specialist", hourlyWage: 17.00, signingBonus: 0, healthInsurance: false, pto: 7, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 1.00 },
+  },
+  "money-manager": {
+    competitors: [
+      { id: "c1", companyName: "Fiduciary First OH", role: "Financial Case Manager", hourlyWage: 21.00, signingBonus: 0, healthInsurance: true, pto: 12, retirement: true, tuitionReimbursement: false, flexScheduling: false, shiftDifferential: 0 },
+    ],
+    yourOffer: { role: "Financial Case Manager", hourlyWage: 19.00, signingBonus: 0, healthInsurance: false, pto: 10, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+  },
+  "medical-transport": {
+    competitors: [
+      { id: "c1", companyName: "NEMT Solutions Ohio", role: "NEMT Driver", hourlyWage: 16.00, signingBonus: 300, healthInsurance: false, pto: 5, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0.50 },
+      { id: "c2", companyName: "MedRide Transport", role: "Dispatch Coordinator", hourlyWage: 18.50, signingBonus: 0, healthInsurance: true, pto: 10, retirement: false, tuitionReimbursement: false, flexScheduling: false, shiftDifferential: 0 },
+    ],
+    yourOffer: { role: "NEMT Driver", hourlyWage: 14.50, signingBonus: 0, healthInsurance: false, pto: 5, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+  },
+  "adult-day": {
+    competitors: [
+      { id: "c1", companyName: "DayStar Adult Services", role: "Activity Director", hourlyWage: 20.00, signingBonus: 500, healthInsurance: true, pto: 10, retirement: false, tuitionReimbursement: true, flexScheduling: false, shiftDifferential: 0 },
+      { id: "c2", companyName: "Community Day Center OH", role: "Program Aide", hourlyWage: 15.00, signingBonus: 0, healthInsurance: false, pto: 7, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+    ],
+    yourOffer: { role: "Program Aide", hourlyWage: 14.00, signingBonus: 0, healthInsurance: false, pto: 5, retirement: false, tuitionReimbursement: false, flexScheduling: true, shiftDifferential: 0 },
+  },
 };
+
+function getDemoDataForProvider(providerId: ServiceProviderTypeId) {
+  return DEMO_DATA_BY_PROVIDER[providerId] || DEMO_DATA_BY_PROVIDER["group-home"];
+}
 
 function TTSButton({ text, label }: { text: string; label: string }) {
   const [playing, setPlaying] = useState(false);
@@ -104,18 +163,29 @@ function calculateTotalCompValue(wage: number, bonus: number, benefits: { health
 export function CompetitorOfferComparison() {
   const { isDemoMode } = useDemo();
   const [selectedProvider, setSelectedProvider] = useState<ServiceProviderTypeId | null>(isDemoMode ? "group-home" : null);
-  const [competitors, setCompetitors] = useState<CompetitorOffer[]>(isDemoMode ? DEMO_COMPETITORS : []);
-  const [yourOffer, setYourOffer] = useState<YourOffer>(isDemoMode ? DEMO_YOUR_OFFER : {
+  const initDemo = isDemoMode ? getDemoDataForProvider("group-home") : null;
+  const [competitors, setCompetitors] = useState<CompetitorOffer[]>(initDemo?.competitors || []);
+  const [yourOffer, setYourOffer] = useState<YourOffer>(initDemo?.yourOffer || {
     role: "", hourlyWage: 0, signingBonus: 0, healthInsurance: false, pto: 7, retirement: false, tuitionReimbursement: false, flexScheduling: false, shiftDifferential: 0,
   });
 
   useEffect(() => {
     if (isDemoMode) {
-      setCompetitors(DEMO_COMPETITORS);
-      setYourOffer(DEMO_YOUR_OFFER);
+      const data = getDemoDataForProvider("group-home");
+      setCompetitors(data.competitors);
+      setYourOffer(data.yourOffer);
       setSelectedProvider("group-home");
     }
   }, [isDemoMode]);
+
+  // When provider changes in demo mode, load provider-specific demo data
+  useEffect(() => {
+    if (isDemoMode && selectedProvider) {
+      const data = getDemoDataForProvider(selectedProvider);
+      setCompetitors(data.competitors);
+      setYourOffer(data.yourOffer);
+    }
+  }, [isDemoMode, selectedProvider]);
 
   const roles = useMemo(() => {
     if (!selectedProvider) return [];
