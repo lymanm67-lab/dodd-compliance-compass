@@ -143,3 +143,6 @@ verify_jwt = false
 
 [functions.create-zoom-meeting]
 verify_jwt = false
+
+[functions.coaching-enrollment-confirmation]
+verify_jwt = false
