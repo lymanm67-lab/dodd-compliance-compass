@@ -7,11 +7,17 @@ import { PositionTemplateLibrary } from "@/components/agency-lifecycle/PositionT
 import { SalaryBenchmarkCalculator } from "@/components/agency-lifecycle/SalaryBenchmarkCalculator";
 import { CompetitorOfferComparison } from "@/components/agency-lifecycle/CompetitorOfferComparison";
 import { KnowledgeLossCalculator } from "@/components/agency-lifecycle/KnowledgeLossCalculator";
+import { StaffingToolsTTS } from "@/components/staffing-tools/StaffingToolsTTS";
+import { StaffingToolsDemoContent } from "@/components/staffing-tools/StaffingToolsDemoContent";
+import { useDemo } from "@/contexts/DemoContext";
+import { Badge } from "@/components/ui/badge";
+import { FlaskConical } from "lucide-react";
 
 export default function StaffingToolsPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab = searchParams.get("tab") || "positions";
+  const { isDemoMode } = useDemo();
 
   const handleTabChange = (value: string) => {
     setSearchParams({ tab: value });
@@ -30,12 +36,23 @@ export default function StaffingToolsPage() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold">Staffing Tools</h1>
+            <div className="flex items-center gap-2">
+              <h1 className="text-2xl font-bold">Staffing Tools</h1>
+              {isDemoMode && (
+                <Badge variant="outline" className="text-[10px] bg-orange-100 text-orange-700 border-orange-300">
+                  <FlaskConical className="h-2.5 w-2.5 mr-1" />
+                  Demo
+                </Badge>
+              )}
+            </div>
             <p className="text-muted-foreground">
               Position templates, salary benchmarks, and competitive analysis
             </p>
           </div>
         </div>
+
+        {/* TTS Audio Guide - only in demo mode */}
+        <StaffingToolsTTS />
 
         <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
           <TabsList className="flex flex-wrap h-auto gap-1 p-1 w-full">
@@ -77,6 +94,11 @@ export default function StaffingToolsPage() {
             <KnowledgeLossCalculator />
           </TabsContent>
         </Tabs>
+
+        {/* Scenarios & Pitfalls - only in demo mode */}
+        <div className="mt-6">
+          <StaffingToolsDemoContent />
+        </div>
       </div>
     </>
   );
