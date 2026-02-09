@@ -22,7 +22,12 @@ import {
   Sparkles,
   Flame,
   Target,
-  Building2
+  Building2,
+  Settings,
+  Zap,
+  Rocket,
+  TrendingUp,
+  Calendar
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { format } from "date-fns";
@@ -42,6 +47,10 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Target,
   Building2,
   Sparkles,
+  Settings,
+  Zap,
+  Rocket,
+  TrendingUp,
 };
 
 export default function AchievementsPage() {
@@ -506,7 +515,123 @@ export default function AchievementsPage() {
           </Card>
         </motion.div>
 
-        {/* Completed Courses */}
+        {/* First 30 Days Roadmap Milestones */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55 }}
+        >
+          <Card className="mt-6 bg-gradient-to-br from-sky-500/5 to-indigo-500/5 border-sky-500/20">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-500">
+                  <Calendar className="w-5 h-5 text-white" />
+                </div>
+                <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+                  First 30 Days Roadmap
+                </span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {([
+                  { id: "roadmap_foundation", icon: Settings, label: "Foundation", days: "Days 1–2", color: "text-blue-400", gradient: "from-blue-500/20 to-sky-500/20", border: "border-blue-500/30" },
+                  { id: "roadmap_operations", icon: Zap, label: "Operations", days: "Days 3–5", color: "text-amber-400", gradient: "from-amber-500/20 to-orange-500/20", border: "border-amber-500/30" },
+                  { id: "roadmap_golive", icon: Rocket, label: "Go Live", days: "Days 6–7", color: "text-green-400", gradient: "from-green-500/20 to-emerald-500/20", border: "border-green-500/30" },
+                  { id: "roadmap_optimize", icon: TrendingUp, label: "Optimize", days: "Days 8–30", color: "text-purple-400", gradient: "from-purple-500/20 to-pink-500/20", border: "border-purple-500/30" },
+                ] as const).map((phase, idx) => {
+                  const isUnlocked = achievements.some(a => a.achievement_id === phase.id);
+                  const def = ACHIEVEMENT_DEFINITIONS[phase.id as keyof typeof ACHIEVEMENT_DEFINITIONS];
+                  return (
+                    <motion.div
+                      key={phase.id}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: idx * 0.1, type: "spring" }}
+                      whileHover={{ scale: 1.05 }}
+                      className={`p-4 rounded-xl border text-center transition-all ${
+                        isUnlocked
+                          ? `bg-gradient-to-br ${phase.gradient} ${phase.border} shadow-md`
+                          : "bg-muted/20 border-dashed border-muted-foreground/20"
+                      }`}
+                    >
+                      {isUnlocked ? (
+                        <motion.div
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: "spring", bounce: 0.5 }}
+                        >
+                          <phase.icon className={`w-10 h-10 mx-auto ${phase.color} mb-2`} />
+                        </motion.div>
+                      ) : (
+                        <phase.icon className="w-10 h-10 mx-auto text-muted-foreground/40 mb-2" />
+                      )}
+                      <h4 className={`font-semibold text-sm ${isUnlocked ? phase.color : "text-muted-foreground"}`}>
+                        {def?.name ?? phase.label}
+                      </h4>
+                      <p className="text-[10px] text-muted-foreground mt-0.5">{phase.days}</p>
+                      {isUnlocked ? (
+                        <Badge className="mt-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0 text-[10px]">
+                          <Star className="w-2.5 h-2.5 mr-0.5" /> {def?.points ?? 0} pts
+                        </Badge>
+                      ) : (
+                        <Badge variant="outline" className="mt-2 text-[10px] text-muted-foreground">
+                          Locked
+                        </Badge>
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* 30-Day Champion badge */}
+              {(() => {
+                const isChampion = achievements.some(a => a.achievement_id === "roadmap_complete");
+                return (
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    className={`mt-4 p-4 rounded-xl border text-center transition-all ${
+                      isChampion
+                        ? "bg-gradient-to-r from-amber-500/20 via-yellow-500/15 to-orange-500/20 border-amber-500/40 shadow-lg"
+                        : "bg-muted/20 border-dashed border-muted-foreground/20"
+                    }`}
+                  >
+                    <div className="flex items-center justify-center gap-3">
+                      <Trophy className={`w-8 h-8 ${isChampion ? "text-amber-400" : "text-muted-foreground/40"}`} />
+                      <div className="text-left">
+                        <h4 className={`font-bold ${isChampion ? "text-amber-400" : "text-muted-foreground"}`}>
+                          30-Day Champion
+                        </h4>
+                        <p className="text-xs text-muted-foreground">
+                          {isChampion ? "All phases complete! +1000 bonus points" : "Complete all 4 phases to earn this ultimate badge"}
+                        </p>
+                      </div>
+                      {isChampion && (
+                        <Badge className="bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0">
+                          <Star className="w-3 h-3 mr-1" /> 1000 pts
+                        </Badge>
+                      )}
+                    </div>
+                  </motion.div>
+                );
+              })()}
+
+              {!achievements.some(a => a.achievement_id?.startsWith("roadmap_")) && (
+                <div className="text-center mt-4">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-sky-500/50 text-sky-400 hover:bg-sky-500/10"
+                    onClick={() => navigate("/first-30-days")}
+                  >
+                    <Calendar className="w-4 h-4 mr-1" /> Start Your 30-Day Journey
+                  </Button>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

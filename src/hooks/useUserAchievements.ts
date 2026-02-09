@@ -108,6 +108,47 @@ export const ACHIEVEMENT_DEFINITIONS = {
     icon: "Sparkles",
     color: "text-pink-500",
   },
+  // First 30 Days Roadmap achievements
+  roadmap_foundation: {
+    name: "Foundation Builder",
+    description: "Completed the Foundation phase (Days 1–2) of Your First 30 Days",
+    category: "milestone" as const,
+    points: 150,
+    icon: "Settings",
+    color: "text-blue-500",
+  },
+  roadmap_operations: {
+    name: "Operations Pro",
+    description: "Completed the Core Operations phase (Days 3–5)",
+    category: "milestone" as const,
+    points: 250,
+    icon: "Zap",
+    color: "text-amber-500",
+  },
+  roadmap_golive: {
+    name: "Launch Captain",
+    description: "Went fully operational — completed the Go Live phase (Days 6–7)",
+    category: "milestone" as const,
+    points: 500,
+    icon: "Rocket",
+    color: "text-green-500",
+  },
+  roadmap_optimize: {
+    name: "Optimization Expert",
+    description: "Completed the Test & Optimize phase (Days 8–30)",
+    category: "milestone" as const,
+    points: 300,
+    icon: "TrendingUp",
+    color: "text-purple-500",
+  },
+  roadmap_complete: {
+    name: "30-Day Champion",
+    description: "Completed all phases of Your First 30 Days roadmap",
+    category: "special" as const,
+    points: 1000,
+    icon: "Trophy",
+    color: "text-amber-500",
+  },
 };
 
 export function useUserAchievements() {
