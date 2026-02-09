@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import { DemoConnection } from "@/data/demoFocusOSConnectData";
+import { ContactActionButtons } from "./ContactActionButtons";
 
 interface ConnectionCardProps {
   connection: any;
@@ -80,6 +81,19 @@ function ConnectionCard({
           <p className="text-sm mt-2 p-2 bg-muted rounded">
             "{connection.message}"
           </p>
+        )}
+        {/* Quick connect buttons for accepted connections */}
+        {type === "connected" && card && (
+          <div className="mt-2">
+            <ContactActionButtons
+              phone={card.phone}
+              email={card.email}
+              zoomLink={(card as any).zoom_link}
+              teamsLink={(card as any).teams_link}
+              whatsappNumber={(card as any).whatsapp_number}
+              compact
+            />
+          </div>
         )}
       </div>
 

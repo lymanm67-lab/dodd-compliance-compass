@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { useBusinessCard, BusinessCardInput } from "@/hooks/useBusinessCard";
-import { User, Building2, Mail, Phone, Globe, Linkedin, Twitter, FileText, Loader2, Save } from "lucide-react";
+import { User, Building2, Mail, Phone, Globe, Linkedin, Twitter, FileText, Loader2, Save, Video, MonitorSmartphone, MessageCircle } from "lucide-react";
 import { DemoBusinessCard } from "@/data/demoFocusOSConnectData";
 
 const formSchema = z.object({
@@ -23,6 +23,9 @@ const formSchema = z.object({
   twitter_handle: z.string().max(50).optional(),
   bio: z.string().max(500).optional(),
   is_public: z.boolean().default(true),
+  zoom_link: z.string().url("Invalid URL").optional().or(z.literal("")),
+  teams_link: z.string().url("Invalid URL").optional().or(z.literal("")),
+  whatsapp_number: z.string().max(20).optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -51,6 +54,9 @@ export function BusinessCardForm({ isDemoMode, demoCard }: BusinessCardFormProps
       twitter_handle: businessCard?.twitter_handle || "",
       bio: businessCard?.bio || "",
       is_public: businessCard?.is_public ?? true,
+      zoom_link: (businessCard as any)?.zoom_link || "",
+      teams_link: (businessCard as any)?.teams_link || "",
+      whatsapp_number: (businessCard as any)?.whatsapp_number || "",
     },
   });
 
@@ -68,6 +74,9 @@ export function BusinessCardForm({ isDemoMode, demoCard }: BusinessCardFormProps
       twitter_handle: data.twitter_handle || undefined,
       bio: data.bio || undefined,
       is_public: data.is_public,
+      zoom_link: data.zoom_link || undefined,
+      teams_link: data.teams_link || undefined,
+      whatsapp_number: data.whatsapp_number || undefined,
     };
     saveCard(input);
   };
@@ -223,7 +232,63 @@ export function BusinessCardForm({ isDemoMode, demoCard }: BusinessCardFormProps
                       <div className="relative">
                         <Twitter className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                         <Input placeholder="@username" className="pl-9" {...field} />
-                      </div>
+            </div>
+
+            {/* Communication Platform Links */}
+            <div className="col-span-full">
+              <p className="text-xs font-medium text-muted-foreground mb-2 mt-2">Communication Platforms</p>
+            </div>
+
+            <FormField
+              control={form.control}
+              name="zoom_link"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Zoom Meeting Link</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <Video className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-blue-500" />
+                      <Input placeholder="https://zoom.us/j/..." className="pl-9" {...field} />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="teams_link"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>MS Teams Link</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <MonitorSmartphone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-500" />
+                      <Input placeholder="https://teams.microsoft.com/..." className="pl-9" {...field} />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="whatsapp_number"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>WhatsApp Number</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <MessageCircle className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-green-500" />
+                      <Input placeholder="+1 (555) 123-4567" className="pl-9" {...field} />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

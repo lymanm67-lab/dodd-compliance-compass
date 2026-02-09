@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import { DemoScannedContact } from "@/data/demoFocusOSConnectData";
+import { ContactActionButtons } from "./ContactActionButtons";
 
 interface ScannedContactsListProps {
   isDemoMode?: boolean;
@@ -137,24 +138,6 @@ export function ScannedContactsList({ isDemoMode, demoContacts }: ScannedContact
                           {contact.company}
                         </span>
                       )}
-                      {contact.email && (
-                        <a
-                          href={`mailto:${contact.email}`}
-                          className="flex items-center gap-1 hover:text-primary"
-                        >
-                          <Mail className="h-3 w-3" />
-                          {contact.email}
-                        </a>
-                      )}
-                      {contact.phone && (
-                        <a
-                          href={`tel:${contact.phone}`}
-                          className="flex items-center gap-1 hover:text-primary"
-                        >
-                          <Phone className="h-3 w-3" />
-                          {contact.phone}
-                        </a>
-                      )}
                       {contact.website && (
                         <a
                           href={contact.website}
@@ -166,6 +149,15 @@ export function ScannedContactsList({ isDemoMode, demoContacts }: ScannedContact
                           Website
                         </a>
                       )}
+                    </div>
+
+                    {/* Quick-connect action buttons */}
+                    <div className="mt-2">
+                      <ContactActionButtons
+                        phone={contact.phone}
+                        email={contact.email}
+                        compact
+                      />
                     </div>
 
                     <p className="text-xs text-muted-foreground mt-2">

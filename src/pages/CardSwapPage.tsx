@@ -6,11 +6,12 @@ import {
   BusinessCardQR, 
   QRScanner, 
   ScannedContactsList,
-  MemberNetwork 
+  MemberNetwork,
+  CommunityDirectory,
 } from "@/components/card-swap";
 import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess, FeatureGate } from "@/components/FeatureGate";
-import { QrCode, ScanLine, Users, Network, CreditCard, Volume2, VolumeX, Lock, Sparkles } from "lucide-react";
+import { QrCode, ScanLine, Users, Network, CreditCard, Volume2, VolumeX, Lock, Sparkles, MessageSquare, Globe } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -34,11 +35,13 @@ instead of fumbling with paper business cards. Here's why FocusOS Connect matter
 
 First, Conference Efficiency. Scan a QR code in 2 seconds versus typing contact info manually. You'll collect 10 times more connections at your next OACB conference.
 
-Second, Reciprocal Networking. When you scan someone, they're prompted to share their card back automatically. It's professional courtesy built into the workflow.
+Second, Quick Connect. Tap to open a Zoom call, Microsoft Teams meeting, or WhatsApp chat with any contact, whether they're a FocusOS user or not.
 
-Third, Member Directory. Connect with other FocusOS users in your region. Find peers facing the same challenges, share solutions, and build your support network.
+Third, Community Directory. Discover other Ohio I DD agency owners by region and provider type. Find peers facing the same challenges and connect instantly.
 
-To use FocusOS Connect: Start by creating your digital business card with your title, agency, and contact info. At events, show your QR code for others to scan, or scan theirs. Your contacts sync automatically to your account. Build your professional network one connection at a time.`;
+Fourth, Best Practices Forum. Share knowledge, ask questions, and learn from fellow providers in our dedicated discussion board.
+
+To use FocusOS Connect: Start by creating your digital business card with your contact info, Zoom link, and Teams link. At events, show your QR code for others to scan, or scan theirs. Your contacts sync automatically to your account.`;
 
 export default function CardSwapPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -120,13 +123,13 @@ export default function CardSwapPage() {
     <>
       <SEOHead
         title="FocusOS Connect - Professional Networking for DD Providers"
-        description="Create and share your digital business card via QR code. Connect with Ohio DD providers and build your professional network instantly."
+        description="Create and share your digital business card via QR code. Connect with Ohio DD providers via Zoom, Teams, and WhatsApp. Build your professional network instantly."
       />
       
       <div className="container mx-auto py-6 px-4 max-w-4xl">
         {/* Demo Mode Activation Tip */}
         <DemoModeActivationTip
-          description="sample business cards, contacts, and networking features"
+          description="sample business cards, contacts, Zoom/Teams/WhatsApp links, and networking features"
           className="mb-6"
         />
         <div className="mb-6">
@@ -139,11 +142,11 @@ export default function CardSwapPage() {
                 </h1>
                 {isDemoMode && <DemoDataBadge />}
                 <span className="text-sm font-normal text-muted-foreground hidden sm:inline">
-                  Professional Networking
+                  Professional Networking Hub
                 </span>
               </div>
               <p className="text-muted-foreground mt-1">
-                Exchange contact information instantly with QR codes at conferences and events
+                Exchange cards, connect via Zoom/Teams/WhatsApp, and discover fellow providers
               </p>
               {/* Demo Mode TTS Instruction - shows when NOT in demo mode */}
               {!isDemoMode && (
@@ -190,25 +193,33 @@ export default function CardSwapPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange}>
-          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 mb-6">
-            <TabsTrigger value="scan" className="gap-2">
+          <TabsList className="grid w-full grid-cols-3 sm:grid-cols-6 mb-6">
+            <TabsTrigger value="scan" className="gap-1.5 text-xs sm:text-sm">
               <ScanLine className="h-4 w-4" />
               <span className="hidden sm:inline">Scan</span>
             </TabsTrigger>
-            <TabsTrigger value="card" className="gap-2">
+            <TabsTrigger value="card" className="gap-1.5 text-xs sm:text-sm">
               <QrCode className="h-4 w-4" />
               <span className="hidden sm:inline">My Card</span>
-              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
+              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-0.5 text-muted-foreground" />}
             </TabsTrigger>
-            <TabsTrigger value="contacts" className="gap-2">
+            <TabsTrigger value="contacts" className="gap-1.5 text-xs sm:text-sm">
               <Users className="h-4 w-4" />
               <span className="hidden sm:inline">Contacts</span>
-              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
+              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-0.5 text-muted-foreground" />}
             </TabsTrigger>
-            <TabsTrigger value="network" className="gap-2">
+            <TabsTrigger value="network" className="gap-1.5 text-xs sm:text-sm">
               <Network className="h-4 w-4" />
               <span className="hidden sm:inline">Network</span>
-              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-1 text-muted-foreground" />}
+              {!effectiveGrowthAccess && <Lock className="h-3 w-3 ml-0.5 text-muted-foreground" />}
+            </TabsTrigger>
+            <TabsTrigger value="directory" className="gap-1.5 text-xs sm:text-sm">
+              <Globe className="h-4 w-4" />
+              <span className="hidden sm:inline">Directory</span>
+            </TabsTrigger>
+            <TabsTrigger value="forum" className="gap-1.5 text-xs sm:text-sm">
+              <MessageSquare className="h-4 w-4" />
+              <span className="hidden sm:inline">Forum</span>
             </TabsTrigger>
           </TabsList>
 
@@ -224,7 +235,7 @@ export default function CardSwapPage() {
                 <QrCode className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
                 <h2 className="text-xl font-semibold mb-2">Sign in to create your card</h2>
                 <p className="text-muted-foreground mb-4">
-                  Create a digital business card to share via QR code
+                  Create a digital business card with Zoom, Teams & WhatsApp links
                 </p>
                 <Link to="/">
                   <Button size="lg">Sign In</Button>
@@ -283,6 +294,37 @@ export default function CardSwapPage() {
             ) : (
               <UpgradePrompt feature="Member Network" />
             )}
+          </TabsContent>
+
+          {/* Community Directory — open to all */}
+          <TabsContent value="directory" className="space-y-6">
+            <CommunityDirectory />
+          </TabsContent>
+
+          {/* Forum — links to community forum */}
+          <TabsContent value="forum" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MessageSquare className="h-5 w-5" />
+                  Best Practices Forum
+                </CardTitle>
+                <CardDescription>
+                  Share knowledge, ask questions, and learn from fellow Ohio I/DD providers
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="text-center py-8 space-y-4">
+                <p className="text-sm text-muted-foreground">
+                  Access our full community forum with compliance Q&A, resource sharing, DSP retention strategies, and peer discussions.
+                </p>
+                <Link to="/community-forum">
+                  <Button className="gap-2">
+                    <MessageSquare className="h-4 w-4" />
+                    Open Provider Community Forum
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
           </TabsContent>
         </Tabs>
       </div>
