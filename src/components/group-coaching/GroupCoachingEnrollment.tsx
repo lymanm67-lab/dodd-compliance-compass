@@ -114,6 +114,17 @@ export function GroupCoachingEnrollment() {
       const selectedSessionData = availableSessions.find(s => s.id === selectedSession);
       const providerLabel = PROVIDER_TYPES.find(p => p.value === providerType)?.label;
       
+      // Fetch zoom link for the selected session
+      let zoomLink: string | undefined;
+      if (selectedSession) {
+        const { data: sessionData } = await supabase
+          .from("group_coaching_sessions" as any)
+          .select("zoom_join_url")
+          .eq("id", selectedSession)
+          .single();
+        zoomLink = (sessionData as any)?.zoom_join_url || undefined;
+      }
+      
       try {
         await supabase.functions.invoke("coaching-enrollment-confirmation", {
           body: {
@@ -121,6 +132,7 @@ export function GroupCoachingEnrollment() {
             email,
             providerType: providerLabel || undefined,
             sessionTitle: selectedSessionData?.session_title || undefined,
+            zoomLink,
           },
         });
       } catch (emailErr) {

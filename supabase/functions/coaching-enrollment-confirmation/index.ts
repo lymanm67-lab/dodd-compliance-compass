@@ -14,6 +14,7 @@ interface EnrollmentRequest {
   email: string;
   providerType?: string;
   sessionTitle?: string;
+  zoomLink?: string;
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -22,7 +23,7 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { name, email, providerType, sessionTitle }: EnrollmentRequest = await req.json();
+    const { name, email, providerType, sessionTitle, zoomLink }: EnrollmentRequest = await req.json();
 
     if (!email || !name) {
       throw new Error("Name and email are required");
@@ -34,6 +35,16 @@ const handler = async (req: Request): Promise<Response> => {
 
     const providerInfo = providerType
       ? `<p style="margin:0 0 8px;"><strong>Provider Type:</strong> ${providerType}</p>`
+      : "";
+
+    const zoomSection = zoomLink
+      ? `
+  <div style="background:#ecfdf5; border:1px solid #6ee7b7; border-radius:12px; padding:20px; margin-bottom:24px; text-align:center;">
+    <h2 style="font-size:16px; margin:0 0 12px;">🎥 Your Zoom Link</h2>
+    <p style="margin:0 0 12px; color:#666;">Use this link to join all 3 sessions:</p>
+    <a href="${zoomLink}" style="display:inline-block; background:#2563eb; color:#ffffff; text-decoration:none; padding:12px 24px; border-radius:8px; font-weight:bold; font-size:14px;">Join Zoom Meeting</a>
+    <p style="margin:12px 0 0; font-size:12px; color:#999; word-break:break-all;">${zoomLink}</p>
+  </div>`
       : "";
 
     const emailResponse = await resend.emails.send({
@@ -62,6 +73,8 @@ const handler = async (req: Request): Promise<Response> => {
     ${providerInfo}
     ${sessionInfo}
   </div>
+
+  ${zoomSection}
 
   <div style="background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:20px; margin-bottom:24px;">
     <h2 style="font-size:16px; margin:0 0 12px;">📅 What to Expect</h2>
