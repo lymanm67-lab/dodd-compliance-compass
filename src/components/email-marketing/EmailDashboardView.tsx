@@ -187,14 +187,14 @@ function MetricCard({ icon, label, value, color, bgColor }: {
 }) {
   return (
     <Card>
-      <CardContent className="pt-5 pb-4">
-        <div className="flex items-center gap-3">
-          <div className={`p-2.5 rounded-lg ${bgColor} ${color}`}>
+      <CardContent className="pt-4 pb-3 px-3 md:pt-5 md:pb-4 md:px-6">
+        <div className="flex items-center gap-2 md:gap-3">
+          <div className={`p-2 md:p-2.5 rounded-lg ${bgColor} ${color} flex-shrink-0`}>
             {icon}
           </div>
-          <div>
-            <div className="text-2xl font-bold">{value}</div>
-            <div className="text-xs text-muted-foreground">{label}</div>
+          <div className="min-w-0">
+            <div className="text-lg md:text-2xl font-bold truncate">{value}</div>
+            <div className="text-[10px] md:text-xs text-muted-foreground truncate">{label}</div>
           </div>
         </div>
       </CardContent>
