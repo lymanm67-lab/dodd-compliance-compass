@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { QRCodeSVG } from "qrcode.react";
@@ -44,6 +44,88 @@ Fourth, Best Practices Forum. Share knowledge, ask questions, and learn from fel
 
 To use FocusOS Connect: Start by creating your digital business card with your contact info, Zoom link, and Teams link. At events, show your QR code for others to scan, or scan theirs. Your contacts sync automatically to your account.`;
 
+const TAB_TTS_SCRIPTS: Record<string, string> = {
+  scan: `The Scan tab is your conference companion. Use your device's camera to scan another provider's QR code and instantly save their contact information. No typing required.
+
+To get started: Tap "Start Scanner" to open your camera. Point it at any FocusOS QR code and the contact will be captured automatically. You can also scan regular business card QR codes.
+
+Pro tip: At conferences, have your QR code ready on the "My Card" tab, and use this tab to scan others. You'll build your network 10 times faster than exchanging paper cards.
+
+Below the scanner, you'll also find a QR code to install FocusOS as a mobile app on your phone for even faster access at events.`,
+
+  card: `The My Card tab is where you create and manage your digital business card. This is what other providers will scan to connect with you.
+
+To get started: Fill in your name, title, company, email, and phone number. Then add your communication platform links like Zoom, Microsoft Teams, and WhatsApp so contacts can reach you with one tap.
+
+Once saved, your QR code is generated automatically. Show it at conferences, print it on your materials, or share it digitally. Anyone who scans it gets your full contact info instantly.
+
+This feature requires a Growth plan subscription, or you can try it in Demo Mode.`,
+
+  contacts: `The Contacts tab stores everyone you've connected with through QR code scanning. Think of it as your conference contact book.
+
+Each contact shows their name, title, company, and all their communication links. Tap the Zoom, Teams, or WhatsApp icons to instantly connect with any contact.
+
+To get started: Scan QR codes on the Scan tab, and they'll appear here automatically. You can search and filter your contacts to find specific people.
+
+This feature requires a Growth plan subscription, or you can try it in Demo Mode to see sample contacts.`,
+
+  network: `The Network tab shows your mutual connections, meaning providers who have both scanned each other's QR codes. This creates a verified, two-way professional relationship.
+
+You'll see three sections: Accepted connections who are part of your verified network, Pending requests you've received from other providers, and Requests you've sent that are awaiting acceptance.
+
+To get started: After scanning someone's QR code, they'll receive a connection request. Once they scan yours back, you become mutual connections. This builds trust and makes introductions easier.
+
+This feature requires a Growth plan subscription, or you can try it in Demo Mode.`,
+
+  directory: `The Community Directory helps you discover Ohio I DD agency owners and providers beyond your immediate network. Browse by region and provider type to find peers facing similar challenges.
+
+To get started: Use the search bar to find specific providers, or filter by region like Northeast, Central, or Southwest Ohio. You can also filter by provider type such as Group Home, Shared Living, or Home Health.
+
+The directory shows each provider's name, company, region, and provider type. Tap "Connect" to send them a networking request.
+
+This is a community-powered resource. The more providers who join, the more valuable it becomes for everyone.`,
+
+  forum: `The Best Practices Forum is your space to share knowledge, ask questions, and learn from fellow Ohio I DD providers. It's organized into discussion categories covering compliance, DSP retention, billing, and more.
+
+To get started: Click "Open Provider Community Forum" to access the full forum. Browse existing discussions, ask your own questions, or share a tip that helped your agency.
+
+Popular topics include: How to handle MUI reporting, DSP recruitment strategies, EVV best practices, and DODD audit preparation. Your experience could help another provider avoid costly mistakes.`,
+};
+
+function TabTTSButton({ tabId }: { tabId: string }) {
+  const [playing, setPlaying] = useState(false);
+
+  const handleToggle = useCallback(async () => {
+    if (playing) {
+      stopSpeaking();
+      setPlaying(false);
+      return;
+    }
+    stopSpeaking();
+    await waitForVoices();
+    const script = TAB_TTS_SCRIPTS[tabId];
+    if (!script) return;
+    const text = addNaturalPauses(script);
+    const utterance = createNaturalUtterance(text);
+    utterance.onstart = () => setPlaying(true);
+    utterance.onend = () => setPlaying(false);
+    utterance.onerror = () => setPlaying(false);
+    window.speechSynthesis.speak(utterance);
+  }, [playing, tabId]);
+
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      onClick={handleToggle}
+      className="gap-1.5 text-xs h-7 px-2 shrink-0"
+    >
+      {playing ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+      <span className="hidden sm:inline">{playing ? "Stop" : "How it works"}</span>
+    </Button>
+  );
+}
+
 export default function CardSwapPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useAuth();
@@ -57,6 +139,7 @@ export default function CardSwapPage() {
   const effectiveGrowthAccess = isDemoMode || hasGrowthAccess;
 
   const handleTabChange = (value: string) => {
+    stopSpeaking(); // Stop any tab TTS when switching tabs
     setSearchParams({ tab: value });
   };
 
@@ -226,6 +309,9 @@ export default function CardSwapPage() {
 
           {/* Scanning is FREE for all users */}
           <TabsContent value="scan" className="space-y-6">
+            <div className="flex justify-end">
+              <TabTTSButton tabId="scan" />
+            </div>
             <QRScanner />
 
             {/* Install App QR Code */}
@@ -259,6 +345,9 @@ export default function CardSwapPage() {
 
           {/* Card Creation requires Growth tier (or demo mode) */}
           <TabsContent value="card" className="space-y-6">
+            <div className="flex justify-end">
+              <TabTTSButton tabId="card" />
+            </div>
             {!user && !isDemoMode ? (
               <div className="text-center py-12">
                 <QrCode className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
@@ -282,6 +371,9 @@ export default function CardSwapPage() {
 
           {/* Contacts requires Growth tier (or demo mode) */}
           <TabsContent value="contacts" className="space-y-6">
+            <div className="flex justify-end">
+              <TabTTSButton tabId="contacts" />
+            </div>
             {!user && !isDemoMode ? (
               <div className="text-center py-12">
                 <Users className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
@@ -302,6 +394,9 @@ export default function CardSwapPage() {
 
           {/* Network requires Growth tier (or demo mode) */}
           <TabsContent value="network" className="space-y-6">
+            <div className="flex justify-end">
+              <TabTTSButton tabId="network" />
+            </div>
             {!user && !isDemoMode ? (
               <div className="text-center py-12">
                 <Network className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
@@ -327,11 +422,17 @@ export default function CardSwapPage() {
 
           {/* Community Directory — open to all */}
           <TabsContent value="directory" className="space-y-6">
+            <div className="flex justify-end">
+              <TabTTSButton tabId="directory" />
+            </div>
             <CommunityDirectory />
           </TabsContent>
 
           {/* Forum — links to community forum */}
           <TabsContent value="forum" className="space-y-6">
+            <div className="flex justify-end">
+              <TabTTSButton tabId="forum" />
+            </div>
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
