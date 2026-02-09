@@ -411,6 +411,7 @@ function AnimatedRoutes() {
             <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/card-swap" element={<CardSwapPage />} />
+            <Route path="/community-forum" element={<CommunityForumPage />} />
             <Route path="/netlink" element={<NetLinkLandingPage />} />
             <Route path="/provider-types" element={<ProviderTypesPage />} />
             <Route path="/ad-lander" element={<AdLandingPage />} />
