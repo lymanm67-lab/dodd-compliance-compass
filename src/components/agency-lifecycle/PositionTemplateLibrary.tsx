@@ -223,11 +223,11 @@ function CategoryFilterPills({
       <div className="flex flex-wrap gap-1.5 mb-3">
         <button
           onClick={() => setFilterCategory(null)}
-          className={`text-[10px] sm:text-xs px-1.5 sm:px-2 py-1 rounded-full border transition-all flex items-center gap-1 ${
+          className={`text-xs px-2.5 py-1.5 rounded-lg border transition-all flex items-center gap-2 ${
             !filterCategory ? "bg-foreground text-background font-semibold" : "bg-muted/50 text-muted-foreground hover:bg-muted"
           }`}
         >
-          <Users className="h-3 w-3 shrink-0" />
+          <Users className="h-4 w-4 shrink-0" />
           <span className="hidden sm:inline">All ({totalCount})</span>
           <span className="sm:hidden">({totalCount})</span>
         </button>
@@ -241,11 +241,11 @@ function CategoryFilterPills({
               <TooltipTrigger asChild>
                 <button
                   onClick={() => setFilterCategory(filterCategory === cat ? null : cat)}
-                  className={`text-[10px] sm:text-xs px-1.5 sm:px-2 py-1 rounded-full border transition-all flex items-center gap-1 ${
-                    isActive ? `${info.color} font-semibold` : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                  className={`text-xs px-2.5 py-1.5 rounded-lg border transition-all flex items-center gap-2 ${
+                    isActive ? `${info.color} font-semibold border-current/20` : "bg-muted/50 text-muted-foreground hover:bg-muted"
                   }`}
                 >
-                  <Icon className="h-3 w-3 shrink-0" />
+                  <Icon className="h-4 w-4 shrink-0" />
                   <span className="hidden sm:inline">{info.shortLabel} ({count})</span>
                 </button>
               </TooltipTrigger>
