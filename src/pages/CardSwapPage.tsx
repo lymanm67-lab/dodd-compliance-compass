@@ -17,6 +17,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { speakText, stopSpeaking, createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { 
   DEMO_USER_BUSINESS_CARD,
@@ -123,6 +124,11 @@ export default function CardSwapPage() {
       />
       
       <div className="container mx-auto py-6 px-4 max-w-4xl">
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="sample business cards, contacts, and networking features"
+          className="mb-6"
+        />
         <div className="mb-6">
           <div className="flex items-start justify-between gap-4">
             <div>

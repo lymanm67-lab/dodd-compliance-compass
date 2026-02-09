@@ -13,6 +13,7 @@ import { FreeFeaturesTour } from "@/components/FreeFeaturesTour";
 import { DODDTrainingCalendar } from "@/components/DODDTrainingCalendar";
 import { useDemo, demoSnapshotResults } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { 
@@ -156,6 +157,10 @@ export default function DashboardPage() {
           <div className="container mx-auto max-w-4xl">
             {/* Onboarding Checklist */}
             <div className="mb-8">
+              <DemoModeActivationTip
+                description="sample compliance snapshots and operational metrics"
+                className="mb-6"
+              />
               <DashboardOnboardingChecklist />
             </div>
 

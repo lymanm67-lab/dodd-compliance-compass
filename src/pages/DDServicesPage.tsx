@@ -30,6 +30,7 @@ import {
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { toast } from "sonner";
 
 // Waiver summary data
@@ -356,6 +357,12 @@ export default function DDServicesPage() {
             </p>
           </div>
         </motion.div>
+
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="LifeCourse planning domains and sample individual profiles"
+          className="mb-6"
+        />
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">

@@ -28,6 +28,7 @@ import { format, differenceInDays } from "date-fns";
 import { ODHODJFSEducation } from "@/components/compliance/ODHODJFSEducation";
 import { DEMO_MCO_CREDENTIALS } from "@/data/odhOdjfsDemoData";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 
 const DEMO_TTS_SCRIPT = `Welcome to the MCO Credentialing Status tracker. This page helps you manage your provider enrollment with all six Ohio Medicaid Managed Care Organizations.
@@ -241,16 +242,10 @@ export default function MCOCredentialingPage() {
           )}
         </div>
 
-        {!isDemoMode && (
-          <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 rounded-lg px-3 py-2">
-            <FlaskConical className="h-4 w-4 text-amber-500 shrink-0" />
-            <span>
-              <span className="font-medium text-foreground">Tip:</span> Click the flask icon 
-              <FlaskConical className="h-3.5 w-3.5 inline mx-1 text-amber-500" /> 
-              in the menu to activate Demo Mode and explore sample data with audio narration.
-            </span>
-          </div>
-        )}
+        <DemoModeActivationTip
+          description="sample MCO credentials, enrollment progress, and audio narration"
+          className="mb-6"
+        />
 
         {/* Progress Overview */}
         <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">

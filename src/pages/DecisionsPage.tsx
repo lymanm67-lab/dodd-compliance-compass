@@ -18,6 +18,7 @@ import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo, demoDecisionEvaluations } from "@/contexts/DemoContext";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import {
   IdeaInput,
@@ -219,6 +220,12 @@ export default function DecisionsPage() {
       <PageSEOConfig page="decisions" />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-3xl">
+          {/* Demo Mode Activation Tip */}
+          <DemoModeActivationTip
+            description="sample decision evaluations and outcomes"
+            className="mb-6"
+          />
+
           {/* Demo Data Indicator */}
           <DemoDataIndicator 
             show={isDemoMode} 

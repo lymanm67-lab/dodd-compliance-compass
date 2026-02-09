@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { useLivePolls, usePollResults } from "@/hooks/useLivePolls";
 import { PollResultsChart } from "@/components/polls/PollResultsChart";
 import { PollPresenterView } from "@/components/polls/PollPresenterView";
@@ -108,6 +109,11 @@ export default function LivePollsPage() {
       </Helmet>
 
       <div className="space-y-6">
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="sample polls and audience engagement data"
+          className="mb-0"
+        />
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">

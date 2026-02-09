@@ -25,6 +25,7 @@ import {
   DEMO_SCENARIOS
 } from "@/components/paperwork-playbook";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 
 const PROVIDER_TYPES = [
   { value: "all", label: "All Provider Types" },
@@ -110,6 +111,12 @@ export default function PaperworkPlaybookPage() {
           {/* TTS Instructions */}
           <PaperworkTTSInstructions />
         </motion.div>
+
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="sample paperwork scenarios and documentation checklists"
+          className="mb-6"
+        />
 
         {/* Demo Scenario Selector (only show when NOT in global demo mode - it uses DemoModeBanner instead) */}
         {!isDemoMode && (

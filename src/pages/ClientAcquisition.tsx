@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { FlaskConical, Volume2, VolumeX, Lightbulb, RefreshCw, X } from "lucide-react";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { 
   PROVIDER_TYPE_CONFIG, 
@@ -78,6 +79,12 @@ export default function ClientAcquisition() {
         animate={{ opacity: 1, y: 0 }}
         className="space-y-6"
       >
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="sample referrals, capacity data, and acquisition strategies"
+          className="mb-0"
+        />
+
         {/* Demo Mode Banner */}
         {isDemoMode && (
           <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 flex items-center justify-between flex-wrap gap-2">

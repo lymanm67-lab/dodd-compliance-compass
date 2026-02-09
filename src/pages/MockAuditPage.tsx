@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { ClipboardCheck, Shield, AlertTriangle, FlaskConical, RefreshCw, X } from "lucide-react";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { demoMockAuditResponses } from "@/data/demoComplianceData";
 
 export default function MockAuditPage() {
@@ -47,6 +48,12 @@ export default function MockAuditPage() {
               />
             </div>
           </div>
+
+          {/* Demo Mode Activation Tip */}
+          <DemoModeActivationTip
+            description="sample audit scenarios and compliance readiness assessments"
+            className="mb-6"
+          />
 
           {/* Demo Mode Banner */}
           {isDemoMode && (

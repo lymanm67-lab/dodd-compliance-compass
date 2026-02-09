@@ -40,6 +40,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { cn } from "@/lib/utils";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
 
 import { SEOHead } from "@/components/SEOHead";
@@ -165,6 +166,10 @@ export default function ConsultantDashboardPage() {
         description="Cross-provider operations hub for DD compliance consultants"
       />
       <DemoModeBanner />
+      <DemoModeActivationTip
+        description="sample client records, compliance heatmaps, and consulting scenarios"
+        className="container max-w-7xl mx-auto px-4 sm:px-6 mb-0 mt-4"
+      />
       <div className="container max-w-7xl py-4 sm:py-6 space-y-6">
         {/* Hero Header */}
         <motion.div

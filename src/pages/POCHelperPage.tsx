@@ -32,6 +32,7 @@ import { TextToSpeech } from "@/components/TextToSpeech";
 import { POCHelperTTSInstructions } from "@/components/POCHelperTTSInstructions";
 import { PageTourHeader } from "@/components/PageTourHeader";
 import { useDemo, demoPOCTemplates } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { HowToSchema } from "@/components/seo/StructuredData";
@@ -343,6 +344,12 @@ ${poc.verificationMethod}
           
           {/* TTS Instructions for Demo Mode */}
           <POCHelperTTSInstructions />
+
+          {/* Demo Mode Activation Tip */}
+          <DemoModeActivationTip
+            description="sample plans of correction and citation responses"
+            className="mb-4"
+          />
           
           {/* Demo Data Indicator */}
           <DemoDataIndicator 

@@ -27,6 +27,7 @@ import { Layout } from "@/components/Layout";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { useDemoSettings } from "@/components/DemoSettingsPanel";
 import { useProviderType } from "@/hooks/useProviderType";
 import {
@@ -221,6 +222,11 @@ export default function LogsPage() {
               {isConsultant ? "Log Activity" : "Add Log Entry"}
             </Button>
           </div>
+          {/* Demo Mode Activation Tip */}
+          <DemoModeActivationTip
+            description="sample compliance and activity logs"
+            className="mb-6"
+          />
 
           {/* Risk Framing Note */}
           <Card className="mb-6 bg-navy/5 border-navy/20">

@@ -24,6 +24,7 @@ import { format, differenceInDays } from "date-fns";
 import { ODHODJFSEducation } from "@/components/compliance/ODHODJFSEducation";
 import { DEMO_ODH_LICENSES } from "@/data/odhOdjfsDemoData";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 
 const LICENSE_STATUSES = [
   { id: 'pending', label: 'Pending', color: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' },
@@ -232,6 +233,12 @@ export default function ODHLicensurePage() {
             </Dialog>
           </div>
         </div>
+
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="sample ODH licenses and renewal tracking"
+          className="mb-6"
+        />
 
         {/* Stats Cards */}
         {(() => {

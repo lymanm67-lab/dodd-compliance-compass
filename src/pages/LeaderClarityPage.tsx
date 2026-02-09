@@ -66,6 +66,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { format } from "date-fns";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 
 interface ClarityEntry {
@@ -1060,6 +1061,11 @@ export default function LeaderClarityPage() {
       <FAQSchema faqs={leaderClarityFAQs} />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
+          {/* Demo Mode Activation Tip */}
+          <DemoModeActivationTip
+            description="sample clarity entries, transformation journal, and self-care tools"
+            className="mb-6"
+          />
           {/* Header with Back Button and Tour */}
           <div className="mb-8">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 text-center sm:text-left">
