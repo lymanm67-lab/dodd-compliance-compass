@@ -232,68 +232,69 @@ export function BusinessCardForm({ isDemoMode, demoCard }: BusinessCardFormProps
                       <div className="relative">
                         <Twitter className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                         <Input placeholder="@username" className="pl-9" {...field} />
-            </div>
-
-            {/* Communication Platform Links */}
-            <div className="col-span-full">
-              <p className="text-xs font-medium text-muted-foreground mb-2 mt-2">Communication Platforms</p>
-            </div>
-
-            <FormField
-              control={form.control}
-              name="zoom_link"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Zoom Meeting Link</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <Video className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-blue-500" />
-                      <Input placeholder="https://zoom.us/j/..." className="pl-9" {...field} />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="teams_link"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>MS Teams Link</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <MonitorSmartphone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-500" />
-                      <Input placeholder="https://teams.microsoft.com/..." className="pl-9" {...field} />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="whatsapp_number"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>WhatsApp Number</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <MessageCircle className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-green-500" />
-                      <Input placeholder="+1 (555) 123-4567" className="pl-9" {...field} />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                      </div>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+            </div>
+
+            {/* Communication Platform Links */}
+            <div className="space-y-4">
+              <p className="text-xs font-medium text-muted-foreground mt-2">Communication Platforms</p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <FormField
+                  control={form.control}
+                  name="zoom_link"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Zoom Meeting Link</FormLabel>
+                      <FormControl>
+                        <div className="relative">
+                          <Video className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-blue-500" />
+                          <Input placeholder="https://zoom.us/j/..." className="pl-9" {...field} />
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="teams_link"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>MS Teams Link</FormLabel>
+                      <FormControl>
+                        <div className="relative">
+                          <MonitorSmartphone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-500" />
+                          <Input placeholder="https://teams.microsoft.com/..." className="pl-9" {...field} />
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="whatsapp_number"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>WhatsApp Number</FormLabel>
+                      <FormControl>
+                        <div className="relative">
+                          <MessageCircle className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-green-500" />
+                          <Input placeholder="+1 (555) 123-4567" className="pl-9" {...field} />
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
             </div>
 
             <FormField
