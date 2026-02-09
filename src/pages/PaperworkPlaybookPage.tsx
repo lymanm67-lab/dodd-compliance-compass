@@ -26,8 +26,7 @@ import {
 } from "@/components/paperwork-playbook";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
-import { GroupCoachingSessionManager } from "@/components/group-coaching/GroupCoachingSessionManager";
-import { useAuth } from "@/hooks/useAuth";
+
 
 const PROVIDER_TYPES = [
   { value: "all", label: "All Provider Types" },
@@ -48,7 +47,6 @@ export default function PaperworkPlaybookPage() {
   const [activePhase, setActivePhase] = useState("pre-launch");
   const [demoScenario, setDemoScenario] = useState<DemoScenarioData | null>(null);
   const { isDemoMode } = useDemo();
-  const { isAdmin } = useAuth();
 
   // Auto-load demo scenario when global demo mode is enabled
   useEffect(() => {
@@ -330,17 +328,6 @@ export default function PaperworkPlaybookPage() {
           <GroupCoachingSignup />
         </motion.div>
 
-        {/* Group Coaching Session Manager — admin only */}
-        {isAdmin && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
-            className="mt-8"
-          >
-            <GroupCoachingSessionManager />
-          </motion.div>
-        )}
       </div>
     </div>
   );

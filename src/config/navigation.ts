@@ -171,6 +171,7 @@ export const navCategories: NavCategory[] = [
       { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400" },
       { href: "/dsp-analytics?tab=survey", label: "DSP Survey", icon: Stethoscope, iconColor: "text-indigo-400" },
       { href: "/card-swap", label: "FocusOS Connect", icon: Users, iconColor: "text-pink-400", tier: "growth" },
+      { href: "/group-coaching", label: "Group Coaching", icon: GraduationCap, iconColor: "text-violet-400", tier: "professional" },
       { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth" },
       { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency" },
       { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "agency" },

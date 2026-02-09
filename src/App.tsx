@@ -149,6 +149,7 @@ import WhiteLabelPage from "./pages/WhiteLabelPage";
 import EmailMarketingPage from "./pages/EmailMarketingPage";
 import First30DaysPage from "./pages/First30DaysPage";
 import BookMeetingPage from "./pages/BookMeetingPage";
+import GroupCoachingPage from "./pages/GroupCoachingPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -306,6 +307,7 @@ function AnimatedRoutes() {
             <Route path="/compliance-pdf-report" element={<CompliancePDFReportPage />} />
             <Route path="/referral-program" element={<ReferralProgramPage />} />
             <Route path="/affiliate" element={<AffiliateDashboardPage />} />
+            <Route path="/group-coaching" element={<GroupCoachingPage />} />
             <Route path="/white-label" element={<WhiteLabelPage />} />
             
             {/* Consolidated pages */}
