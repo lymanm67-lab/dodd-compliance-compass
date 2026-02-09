@@ -20,6 +20,7 @@ import {
 import { format } from "date-fns";
 import { DemoConnection } from "@/data/demoFocusOSConnectData";
 import { ContactActionButtons } from "./ContactActionButtons";
+import { NetworkInviteDialog } from "./NetworkInviteDialog";
 
 interface ConnectionCardProps {
   connection: any;
@@ -171,15 +172,18 @@ export function MemberNetwork({
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Network className="h-5 w-5" />
-          Member Network
-        </CardTitle>
-        <CardDescription>
-          {totalConnections} connection{totalConnections !== 1 ? "s" : ""}
-          {totalPending > 0 && ` • ${totalPending} pending`}
-        </CardDescription>
+      <CardHeader className="flex flex-row items-start justify-between space-y-0">
+        <div>
+          <CardTitle className="flex items-center gap-2">
+            <Network className="h-5 w-5" />
+            Member Network
+          </CardTitle>
+          <CardDescription className="mt-1.5">
+            {totalConnections} connection{totalConnections !== 1 ? "s" : ""}
+            {totalPending > 0 && ` • ${totalPending} pending`}
+          </CardDescription>
+        </div>
+        <NetworkInviteDialog isDemoMode={isDemoMode} />
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="connections">
