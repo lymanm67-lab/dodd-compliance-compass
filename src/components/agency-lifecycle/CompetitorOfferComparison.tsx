@@ -10,6 +10,7 @@ import {
   CheckCircle2, Volume2, VolumeX, Shield, Heart, GraduationCap, Clock
 } from "lucide-react";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
+import { ProviderTypeSelector } from "./ProviderTypeSelector";
 import { DEMO_SALARY_RESULTS } from "@/data/demoKnowledgeLossData";
 import { getPositionTemplates } from "@/data/positionTemplateData";
 import { useDemo } from "@/contexts/DemoContext";
@@ -150,10 +151,6 @@ export function CompetitorOfferComparison() {
 
   const ttsScript = `The Competitor Offer Comparison tool lets you benchmark your compensation package against ${competitors.length} competitor offers. Your total compensation value is $${yourTotalComp.toLocaleString()} per year including base pay, benefits, and perks. You're winning against ${winCount} of ${competitors.length} competitors. The average competitor compensation is $${avgCompetitorComp.toLocaleString()}.`;
 
-  const SERVICE_PROVIDER_IDS: ServiceProviderTypeId[] = [
-    "icf", "group-home", "shared-living", "independent", "agency-nonmed",
-    "home-health", "youth-housing", "money-manager", "medical-transport", "adult-day",
-  ];
 
   return (
     <div className="space-y-4">
@@ -172,24 +169,10 @@ export function CompetitorOfferComparison() {
           <p className="text-sm text-muted-foreground mb-3">
             Compare your total compensation package against competitor offers — including wages, benefits, PTO, and perks.
           </p>
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {SERVICE_PROVIDER_IDS.map((id) => {
-              const cfg = PROVIDER_TYPE_CONFIG[id];
-              return (
-                <button
-                  key={id}
-                  onClick={() => setSelectedProvider(id)}
-                  className={`text-xs px-2.5 py-1.5 rounded-full border transition-all ${
-                    selectedProvider === id
-                      ? `${cfg.bgColor} ${cfg.borderColor} ${cfg.color} font-semibold shadow-sm`
-                      : "bg-muted/50 border-transparent text-muted-foreground hover:bg-muted"
-                  }`}
-                >
-                  {cfg.shortLabel}
-                </button>
-              );
-            })}
-          </div>
+          <ProviderTypeSelector
+            selectedProvider={selectedProvider}
+            onSelect={(id) => setSelectedProvider(id)}
+          />
         </CardContent>
       </Card>
 

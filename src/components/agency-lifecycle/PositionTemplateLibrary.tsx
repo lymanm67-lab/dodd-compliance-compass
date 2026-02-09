@@ -12,16 +12,13 @@ import {
   getPositionTemplates, PAY_GRADE_LABELS, CATEGORY_LABELS,
   type PositionTemplate
 } from "@/data/positionTemplateData";
+import { ProviderTypeSelector } from "./ProviderTypeSelector";
 import { useDemo } from "@/contexts/DemoContext";
 import { stopSpeaking } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { getPDFHeader, getPDFFooter, getPDFHeaderStyles, PDF_BRANDING } from "@/lib/pdfBranding";
 
-const SERVICE_PROVIDER_IDS: ServiceProviderTypeId[] = [
-  "icf", "group-home", "shared-living", "independent", "agency-nonmed",
-  "home-health", "youth-housing", "money-manager", "medical-transport", "adult-day",
-];
 
 function TTSButton({ text, label }: { text: string; label: string }) {
   const [playing, setPlaying] = useState(false);
@@ -252,25 +249,10 @@ export function PositionTemplateLibrary() {
           <p className="text-sm text-muted-foreground mb-3">
             Pre-built job templates with descriptions, requirements, certifications, and pay ranges for every role in your agency.
           </p>
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {SERVICE_PROVIDER_IDS.map((id) => {
-              const cfg = PROVIDER_TYPE_CONFIG[id];
-              const isSelected = selectedProvider === id;
-              return (
-                <button
-                  key={id}
-                  onClick={() => { setSelectedProvider(id); setFilterCategory(null); }}
-                  className={`text-xs px-2.5 py-1.5 rounded-full border transition-all ${
-                    isSelected
-                      ? `${cfg.bgColor} ${cfg.borderColor} ${cfg.color} font-semibold shadow-sm`
-                      : "bg-muted/50 border-transparent text-muted-foreground hover:bg-muted"
-                  }`}
-                >
-                  {cfg.shortLabel}
-                </button>
-              );
-            })}
-          </div>
+          <ProviderTypeSelector
+            selectedProvider={selectedProvider}
+            onSelect={(id) => { setSelectedProvider(id); setFilterCategory(null); }}
+          />
 
           {/* Category filter */}
           {categories.length > 1 && (

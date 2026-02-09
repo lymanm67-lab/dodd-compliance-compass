@@ -10,16 +10,13 @@ import {
   CheckCircle2, Volume2, VolumeX, BarChart3
 } from "lucide-react";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
+import { ProviderTypeSelector } from "./ProviderTypeSelector";
 import { DEMO_SALARY_RESULTS } from "@/data/demoKnowledgeLossData";
 import { getPositionTemplates } from "@/data/positionTemplateData";
 import { useDemo } from "@/contexts/DemoContext";
 import { stopSpeaking } from "@/lib/speechUtils";
 import { supabase } from "@/integrations/supabase/client";
 
-const SERVICE_PROVIDER_IDS: ServiceProviderTypeId[] = [
-  "icf", "group-home", "shared-living", "independent", "agency-nonmed",
-  "home-health", "youth-housing", "money-manager", "medical-transport", "adult-day",
-];
 
 interface BenchmarkResult {
   role: string;
@@ -148,24 +145,10 @@ export function SalaryBenchmarkCalculator() {
           <p className="text-sm text-muted-foreground mb-3">
             Compare your wages against market data. Enter what you currently pay and see where you stand.
           </p>
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {SERVICE_PROVIDER_IDS.map((id) => {
-              const cfg = PROVIDER_TYPE_CONFIG[id];
-              return (
-                <button
-                  key={id}
-                  onClick={() => setSelectedProvider(id)}
-                  className={`text-xs px-2.5 py-1.5 rounded-full border transition-all ${
-                    selectedProvider === id
-                      ? `${cfg.bgColor} ${cfg.borderColor} ${cfg.color} font-semibold shadow-sm`
-                      : "bg-muted/50 border-transparent text-muted-foreground hover:bg-muted"
-                  }`}
-                >
-                  {cfg.shortLabel}
-                </button>
-              );
-            })}
-          </div>
+          <ProviderTypeSelector
+            selectedProvider={selectedProvider}
+            onSelect={(id) => setSelectedProvider(id)}
+          />
         </CardContent>
       </Card>
 
