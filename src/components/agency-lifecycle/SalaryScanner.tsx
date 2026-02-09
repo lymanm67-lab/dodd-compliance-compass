@@ -17,6 +17,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import { stopSpeaking } from "@/lib/speechUtils";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
+import { DEMO_SALARY_RESULTS } from "@/data/demoKnowledgeLossData";
 
 interface SalaryResult {
   role_title: string;
@@ -82,6 +84,7 @@ interface SalaryScannerProps {
 
 export function SalaryScanner({ onMedianWageUpdate, initialProviderType }: SalaryScannerProps) {
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
   const [selectedProvider, setSelectedProvider] = useState<ServiceProviderTypeId | null>(initialProviderType ?? null);
   const [scanning, setScanning] = useState(false);
   const [results, setResults] = useState<SalaryResult[]>([]);
@@ -91,10 +94,22 @@ export function SalaryScanner({ onMedianWageUpdate, initialProviderType }: Salar
   const [submitData, setSubmitData] = useState({ role: "", hourlyWage: "", experience: "mid" });
   const [showReport, setShowReport] = useState(false);
 
-  // Load cached data when provider changes
+  // Load cached data or demo data when provider changes
   useEffect(() => {
-    if (selectedProvider) loadCachedData(selectedProvider);
-  }, [selectedProvider]);
+    if (selectedProvider) {
+      if (isDemoMode) {
+        const demoData = DEMO_SALARY_RESULTS[selectedProvider] || [];
+        setResults(demoData);
+        setCachedAt(new Date().toISOString());
+        if (demoData.length > 0 && onMedianWageUpdate) {
+          const avgMedian = demoData.reduce((s, r) => s + r.hourly_median, 0) / demoData.length;
+          onMedianWageUpdate(Math.round(avgMedian * 100) / 100);
+        }
+      } else {
+        loadCachedData(selectedProvider);
+      }
+    }
+  }, [selectedProvider, isDemoMode]);
 
   async function loadCachedData(providerType: ServiceProviderTypeId) {
     const { data, error } = await supabase
@@ -135,6 +150,23 @@ export function SalaryScanner({ onMedianWageUpdate, initialProviderType }: Salar
 
   async function handleScan() {
     if (!selectedProvider) { toast.error("Select a provider type first"); return; }
+    
+    // In demo mode, simulate a scan with demo data
+    if (isDemoMode) {
+      setScanning(true);
+      await new Promise(r => setTimeout(r, 1500)); // Simulate network delay
+      const demoData = DEMO_SALARY_RESULTS[selectedProvider] || [];
+      setResults(demoData);
+      setCachedAt(new Date().toISOString());
+      if (demoData.length > 0 && onMedianWageUpdate) {
+        const avgMedian = demoData.reduce((s, r) => s + r.hourly_median, 0) / demoData.length;
+        onMedianWageUpdate(Math.round(avgMedian * 100) / 100);
+      }
+      toast.success(`Demo: Loaded ${demoData.length} roles for ${PROVIDER_TYPE_CONFIG[selectedProvider].shortLabel}`);
+      setScanning(false);
+      return;
+    }
+    
     setScanning(true);
     try {
       const { data, error } = await supabase.functions.invoke("scan-salary-data", {
@@ -201,7 +233,14 @@ export function SalaryScanner({ onMedianWageUpdate, initialProviderType }: Salar
           <TTSButton text={TTS_SCRIPT} label="Listen" />
         </div>
         <p className="text-sm text-muted-foreground mb-3">
-          AI-powered salary analysis from BLS, Indeed, Glassdoor & Ohio JFS — select a provider type and scan for current market rates.
+          {isDemoMode ? (
+            <span className="flex items-center gap-1.5">
+              <Badge variant="outline" className="text-[10px] bg-orange-100 text-orange-700 border-orange-300">Demo</Badge>
+              Demo salary data loaded — scan any provider type to see sample results
+            </span>
+          ) : (
+            "AI-powered salary analysis from BLS, Indeed, Glassdoor & Ohio JFS — select a provider type and scan for current market rates."
+          )}
         </p>
         <div className="flex flex-wrap gap-1.5 mb-3">
           {SERVICE_PROVIDER_IDS.map((id) => {

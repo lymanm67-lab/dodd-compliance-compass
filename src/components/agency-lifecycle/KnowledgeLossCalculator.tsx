@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { SalaryScanner } from "@/components/agency-lifecycle/SalaryScanner";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -7,11 +7,14 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { 
   Brain, AlertTriangle, BookOpen, ClipboardCheck, 
   DollarSign, TrendingUp, Volume2, VolumeX, Users,
-  FileWarning, Clock, ShieldAlert
+  FileWarning, Clock, ShieldAlert, FlaskConical
 } from "lucide-react";
 import { stopSpeaking } from "@/lib/speechUtils";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import { getProviderKnowledgeLossData, type ProviderKnowledgeLossData } from "@/data/knowledgeLossProviderData";
+import { useDemo } from "@/contexts/DemoContext";
+import { DEMO_KNOWLEDGE_LOSS_CONFIG } from "@/data/demoKnowledgeLossData";
+import { toast } from "sonner";
 
 // ─── General TTS Scripts ─────────────────────────────────────
 const GENERAL_TTS_SCRIPTS = {
@@ -201,6 +204,7 @@ function ProviderSpecificContent({ data }: { data: ProviderKnowledgeLossData }) 
 
 // ─── Main Component ─────────────────────────────────────────
 export function KnowledgeLossCalculator() {
+  const { isDemoMode } = useDemo();
   const [selectedProvider, setSelectedProvider] = useState<ServiceProviderTypeId | null>(null);
   const [staffCount, setStaffCount] = useState(20);
   const [turnoverRate, setTurnoverRate] = useState(40);
@@ -209,6 +213,26 @@ export function KnowledgeLossCalculator() {
   const [onboardingHoursLost, setOnboardingHoursLost] = useState(60);
   const [auditPenaltyCost, setAuditPenaltyCost] = useState(8000);
   const [showSalaryScanner, setShowSalaryScanner] = useState(false);
+  const [demoApplied, setDemoApplied] = useState(false);
+
+  // Auto-populate demo data when demo mode is activated
+  useEffect(() => {
+    if (isDemoMode && !demoApplied) {
+      const d = DEMO_KNOWLEDGE_LOSS_CONFIG;
+      setSelectedProvider(d.providerType);
+      setStaffCount(d.staffCount);
+      setTurnoverRate(d.turnoverRate);
+      setMedianWage(d.medianWage);
+      setReworkHoursPerWeek(d.reworkHoursPerWeek);
+      setOnboardingHoursLost(d.onboardingHoursLost);
+      setAuditPenaltyCost(d.auditPenaltyCost);
+      setDemoApplied(true);
+      toast.info("Demo data loaded — Group Home with 32 staff at 45% turnover", { duration: 4000 });
+    }
+    if (!isDemoMode && demoApplied) {
+      setDemoApplied(false);
+    }
+  }, [isDemoMode, demoApplied]);
 
   // Auto-populate defaults when provider type is selected
   const handleProviderSelect = (id: ServiceProviderTypeId) => {
