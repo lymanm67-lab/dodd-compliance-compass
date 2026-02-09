@@ -7,20 +7,21 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { toast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { createZoomMeeting } from "@/hooks/useMeetingScheduler";
 import {
-  Video,
-  Plus,
-  Loader2,
-  Calendar,
-  Clock,
-  ExternalLink,
-  Copy,
-  CheckCircle2,
-  Users,
+  Video, Plus, Loader2, Calendar, Clock, ExternalLink,
+  Copy, Users, Pencil, Trash2, ChevronDown, ChevronUp,
+  CheckCircle2, XCircle, AlertCircle, Save, X, UserCheck,
 } from "lucide-react";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel,
+  AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
+  AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 interface CoachingSession {
   id: string;
@@ -38,6 +39,22 @@ interface CoachingSession {
   notes: string | null;
 }
 
+interface Signup {
+  id: string;
+  name: string | null;
+  email: string;
+  provider_type: string | null;
+  current_phase: string | null;
+  created_at: string;
+}
+
+const STATUS_OPTIONS = [
+  { value: "scheduled", label: "Scheduled", icon: Calendar, color: "text-blue-500" },
+  { value: "completed", label: "Completed", icon: CheckCircle2, color: "text-emerald-500" },
+  { value: "cancelled", label: "Cancelled", icon: XCircle, color: "text-destructive" },
+  { value: "postponed", label: "Postponed", icon: AlertCircle, color: "text-amber-500" },
+];
+
 export function GroupCoachingSessionManager() {
   const queryClient = useQueryClient();
   const [isCreating, setIsCreating] = useState(false);
@@ -45,8 +62,8 @@ export function GroupCoachingSessionManager() {
   const [weekNumber, setWeekNumber] = useState(1);
   const [sessionTitle, setSessionTitle] = useState("");
   const [sessionDate, setSessionDate] = useState("");
-  const [startTime, setStartTime] = useState("18:00");
-  const [endTime, setEndTime] = useState("19:00");
+  const [startTime, setStartTime] = useState("11:00");
+  const [endTime, setEndTime] = useState("12:30");
 
   const { data: sessions, isLoading } = useQuery({
     queryKey: ["coachingSessions"],
@@ -61,23 +78,31 @@ export function GroupCoachingSessionManager() {
     },
   });
 
+  const { data: signups } = useQuery({
+    queryKey: ["coachingSignups"],
+    queryFn: async () => {
+      const { data, error } = await (supabase
+        .from("group_coaching_signups" as any)
+        .select("*")
+        .order("created_at", { ascending: false }) as any);
+      if (error) throw error;
+      return (data || []) as Signup[];
+    },
+  });
+
   const createSession = useMutation({
     mutationFn: async () => {
       if (!sessionTitle || !sessionDate) {
         throw new Error("Please fill in session title and date");
       }
-
-      // Calculate duration
       const [sh, sm] = startTime.split(":").map(Number);
       const [eh, em] = endTime.split(":").map(Number);
       const duration = (eh * 60 + em) - (sh * 60 + sm);
-
       if (duration <= 0) throw new Error("End time must be after start time");
 
-      // Auto-create Zoom meeting
       const zoomTopic = `FocusOS Group Coaching - ${cohortName} - Week ${weekNumber}: ${sessionTitle}`;
       const startDateTime = `${sessionDate}T${startTime}:00`;
-      
+
       const zoom = await createZoomMeeting({
         topic: zoomTopic,
         start_time: startDateTime,
@@ -85,8 +110,7 @@ export function GroupCoachingSessionManager() {
         agenda: `Group coaching session for ${cohortName}. Week ${weekNumber}: ${sessionTitle}`,
       });
 
-      // Insert session
-      const { data, error } = await (supabase
+      const { error } = await (supabase
         .from("group_coaching_sessions" as any)
         .insert({
           cohort_name: cohortName,
@@ -100,12 +124,8 @@ export function GroupCoachingSessionManager() {
           zoom_start_url: zoom?.start_url || null,
           zoom_password: zoom?.password || null,
           status: "scheduled",
-        })
-        .select()
-        .single() as any);
-
+        }) as any);
       if (error) throw error;
-      return data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["coachingSessions"] });
@@ -128,7 +148,6 @@ export function GroupCoachingSessionManager() {
   const upcomingSessions = (sessions || []).filter(
     (s) => s.session_date >= format(new Date(), "yyyy-MM-dd")
   );
-
   const pastSessions = (sessions || []).filter(
     (s) => s.session_date < format(new Date(), "yyyy-MM-dd")
   );
@@ -143,7 +162,7 @@ export function GroupCoachingSessionManager() {
             Group Coaching Sessions
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Create sessions with auto-generated Zoom links
+            Create, edit, and manage sessions with auto-generated Zoom links
           </p>
         </div>
         <Button onClick={() => setIsCreating(!isCreating)} size="sm" className="gap-1.5">
@@ -165,85 +184,40 @@ export function GroupCoachingSessionManager() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs">Cohort Name</Label>
-                <Input
-                  value={cohortName}
-                  onChange={(e) => setCohortName(e.target.value)}
-                  placeholder="Cohort 1"
-                  className="mt-1"
-                />
+                <Input value={cohortName} onChange={(e) => setCohortName(e.target.value)} placeholder="Cohort 1" className="mt-1" />
               </div>
               <div>
                 <Label className="text-xs">Week #</Label>
-                <Input
-                  type="number"
-                  min={1}
-                  max={12}
-                  value={weekNumber}
-                  onChange={(e) => setWeekNumber(parseInt(e.target.value))}
-                  className="mt-1"
-                />
+                <Input type="number" min={1} max={12} value={weekNumber} onChange={(e) => setWeekNumber(parseInt(e.target.value))} className="mt-1" />
               </div>
               <div className="sm:col-span-2">
                 <Label className="text-xs">Session Title</Label>
-                <Input
-                  value={sessionTitle}
-                  onChange={(e) => setSessionTitle(e.target.value)}
-                  placeholder="e.g. Getting Started with DODD Compliance"
-                  className="mt-1"
-                />
+                <Input value={sessionTitle} onChange={(e) => setSessionTitle(e.target.value)} placeholder="e.g. Getting Started with DODD Compliance" className="mt-1" />
               </div>
               <div>
                 <Label className="text-xs">Date</Label>
-                <Input
-                  type="date"
-                  value={sessionDate}
-                  onChange={(e) => setSessionDate(e.target.value)}
-                  className="mt-1"
-                />
+                <Input type="date" value={sessionDate} onChange={(e) => setSessionDate(e.target.value)} className="mt-1" />
               </div>
               <div className="flex gap-2">
                 <div className="flex-1">
                   <Label className="text-xs">Start</Label>
-                  <Input
-                    type="time"
-                    value={startTime}
-                    onChange={(e) => setStartTime(e.target.value)}
-                    className="mt-1"
-                  />
+                  <Input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className="mt-1" />
                 </div>
                 <div className="flex-1">
                   <Label className="text-xs">End</Label>
-                  <Input
-                    type="time"
-                    value={endTime}
-                    onChange={(e) => setEndTime(e.target.value)}
-                    className="mt-1"
-                  />
+                  <Input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} className="mt-1" />
                 </div>
               </div>
             </div>
             <div className="flex gap-2 mt-4">
-              <Button
-                onClick={() => createSession.mutate()}
-                disabled={createSession.isPending}
-                size="sm"
-                className="gap-1.5"
-              >
+              <Button onClick={() => createSession.mutate()} disabled={createSession.isPending} size="sm" className="gap-1.5">
                 {createSession.isPending ? (
-                  <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    Creating...
-                  </>
+                  <><Loader2 className="h-3.5 w-3.5 animate-spin" />Creating...</>
                 ) : (
-                  <>
-                    <Video className="h-3.5 w-3.5" />
-                    Create with Zoom
-                  </>
+                  <><Video className="h-3.5 w-3.5" />Create with Zoom</>
                 )}
               </Button>
-              <Button variant="ghost" size="sm" onClick={() => setIsCreating(false)}>
-                Cancel
-              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setIsCreating(false)}>Cancel</Button>
             </div>
           </CardContent>
         </Card>
@@ -268,11 +242,14 @@ export function GroupCoachingSessionManager() {
         ) : (
           <div className="space-y-2">
             {upcomingSessions.map((session) => (
-              <SessionCard key={session.id} session={session} onCopyLink={copyLink} />
+              <SessionCard key={session.id} session={session} onCopyLink={copyLink} signups={signups || []} />
             ))}
           </div>
         )}
       </div>
+
+      {/* Signups overview */}
+      <SignupsOverview signups={signups || []} />
 
       {/* Past sessions */}
       {pastSessions.length > 0 && (
@@ -283,7 +260,7 @@ export function GroupCoachingSessionManager() {
           </h3>
           <div className="space-y-2 opacity-70">
             {pastSessions.map((session) => (
-              <SessionCard key={session.id} session={session} onCopyLink={copyLink} />
+              <SessionCard key={session.id} session={session} onCopyLink={copyLink} signups={signups || []} />
             ))}
           </div>
         </div>
@@ -292,7 +269,125 @@ export function GroupCoachingSessionManager() {
   );
 }
 
-function SessionCard({ session, onCopyLink }: { session: CoachingSession; onCopyLink: (url: string) => void }) {
+function SessionCard({
+  session,
+  onCopyLink,
+  signups,
+}: {
+  session: CoachingSession;
+  onCopyLink: (url: string) => void;
+  signups: Signup[];
+}) {
+  const queryClient = useQueryClient();
+  const [isEditing, setIsEditing] = useState(false);
+  const [editTitle, setEditTitle] = useState(session.session_title);
+  const [editDate, setEditDate] = useState(session.session_date);
+  const [editStart, setEditStart] = useState(session.start_time.slice(0, 5));
+  const [editEnd, setEditEnd] = useState(session.end_time.slice(0, 5));
+  const [editStatus, setEditStatus] = useState(session.status);
+  const [editNotes, setEditNotes] = useState(session.notes || "");
+
+  const sessionSignups = signups.filter(
+    (s) => s.current_phase === `session:${session.id}`
+  );
+
+  const updateMutation = useMutation({
+    mutationFn: async () => {
+      const { error } = await (supabase
+        .from("group_coaching_sessions" as any)
+        .update({
+          session_title: editTitle,
+          session_date: editDate,
+          start_time: editStart,
+          end_time: editEnd,
+          status: editStatus,
+          notes: editNotes || null,
+        })
+        .eq("id", session.id) as any);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["coachingSessions"] });
+      toast({ title: "Session updated" });
+      setIsEditing(false);
+    },
+    onError: (e) => {
+      toast({ title: "Error updating", description: e.message, variant: "destructive" });
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: async () => {
+      const { error } = await (supabase
+        .from("group_coaching_sessions" as any)
+        .delete()
+        .eq("id", session.id) as any);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["coachingSessions"] });
+      toast({ title: "Session deleted" });
+    },
+    onError: (e) => {
+      toast({ title: "Error deleting", description: e.message, variant: "destructive" });
+    },
+  });
+
+  const statusInfo = STATUS_OPTIONS.find((s) => s.value === session.status) || STATUS_OPTIONS[0];
+
+  if (isEditing) {
+    return (
+      <Card className="border-primary/30">
+        <CardContent className="pt-4 space-y-3">
+          <div>
+            <Label className="text-xs">Session Title</Label>
+            <Input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} className="mt-1" />
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <Label className="text-xs">Date</Label>
+              <Input type="date" value={editDate} onChange={(e) => setEditDate(e.target.value)} className="mt-1" />
+            </div>
+            <div>
+              <Label className="text-xs">Start</Label>
+              <Input type="time" value={editStart} onChange={(e) => setEditStart(e.target.value)} className="mt-1" />
+            </div>
+            <div>
+              <Label className="text-xs">End</Label>
+              <Input type="time" value={editEnd} onChange={(e) => setEditEnd(e.target.value)} className="mt-1" />
+            </div>
+            <div>
+              <Label className="text-xs">Status</Label>
+              <Select value={editStatus} onValueChange={setEditStatus}>
+                <SelectTrigger className="mt-1">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-popover z-50">
+                  {STATUS_OPTIONS.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div>
+            <Label className="text-xs">Notes</Label>
+            <Input value={editNotes} onChange={(e) => setEditNotes(e.target.value)} placeholder="Optional notes..." className="mt-1" />
+          </div>
+          <div className="flex gap-2">
+            <Button size="sm" className="gap-1.5" onClick={() => updateMutation.mutate()} disabled={updateMutation.isPending}>
+              {updateMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
+              Save
+            </Button>
+            <Button variant="ghost" size="sm" className="gap-1.5" onClick={() => setIsEditing(false)}>
+              <X className="h-3.5 w-3.5" /> Cancel
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <div className="border rounded-lg p-4 bg-card hover:bg-muted/30 transition-colors">
       <div className="flex items-start justify-between gap-3">
@@ -300,6 +395,16 @@ function SessionCard({ session, onCopyLink }: { session: CoachingSession; onCopy
           <div className="flex items-center gap-2 flex-wrap">
             <Badge variant="secondary" className="text-xs">{session.cohort_name}</Badge>
             <Badge variant="outline" className="text-xs">Week {session.week_number}</Badge>
+            <Badge variant="outline" className={`text-xs gap-1 ${statusInfo.color}`}>
+              <statusInfo.icon className="h-3 w-3" />
+              {statusInfo.label}
+            </Badge>
+            {sessionSignups.length > 0 && (
+              <Badge variant="secondary" className="text-xs gap-1">
+                <UserCheck className="h-3 w-3" />
+                {sessionSignups.length} enrolled
+              </Badge>
+            )}
           </div>
           <p className="font-medium mt-1.5 truncate">{session.session_title}</p>
           <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
@@ -312,22 +417,43 @@ function SessionCard({ session, onCopyLink }: { session: CoachingSession; onCopy
               {session.start_time.slice(0, 5)} - {session.end_time.slice(0, 5)}
             </span>
           </div>
+          {session.notes && (
+            <p className="text-xs text-muted-foreground mt-1 italic">{session.notes}</p>
+          )}
         </div>
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1 shrink-0">
+          <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => setIsEditing(true)}>
+            <Pencil className="h-3.5 w-3.5" />
+          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-destructive hover:text-destructive">
+                <Trash2 className="h-3.5 w-3.5" />
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete session?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This will permanently delete "{session.session_title}". This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={() => deleteMutation.mutate()} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                  {deleteMutation.isPending ? "Deleting..." : "Delete"}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
           {session.zoom_join_url ? (
             <>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-8 w-8 p-0"
-                onClick={() => onCopyLink(session.zoom_join_url!)}
-              >
+              <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => onCopyLink(session.zoom_join_url!)}>
                 <Copy className="h-3.5 w-3.5" />
               </Button>
               <a href={session.zoom_start_url || session.zoom_join_url} target="_blank" rel="noopener noreferrer">
                 <Button size="sm" className="h-8 gap-1.5 text-xs">
-                  <Video className="h-3.5 w-3.5" />
-                  Start
+                  <Video className="h-3.5 w-3.5" /> Start
                 </Button>
               </a>
             </>
@@ -337,5 +463,49 @@ function SessionCard({ session, onCopyLink }: { session: CoachingSession; onCopy
         </div>
       </div>
     </div>
+  );
+}
+
+function SignupsOverview({ signups }: { signups: Signup[] }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  if (signups.length === 0) return null;
+
+  return (
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <CollapsibleTrigger asChild>
+        <Button variant="outline" className="w-full justify-between gap-2">
+          <span className="flex items-center gap-2">
+            <UserCheck className="h-4 w-4 text-primary" />
+            All Enrollments ({signups.length})
+          </span>
+          {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+        </Button>
+      </CollapsibleTrigger>
+      <CollapsibleContent className="mt-2">
+        <Card>
+          <CardContent className="pt-4">
+            <div className="space-y-2 max-h-80 overflow-y-auto">
+              {signups.map((signup) => (
+                <div key={signup.id} className="flex items-center justify-between gap-3 p-2.5 rounded-md bg-muted/40 text-sm">
+                  <div className="min-w-0">
+                    <p className="font-medium truncate">{signup.name || "—"}</p>
+                    <p className="text-xs text-muted-foreground truncate">{signup.email}</p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {signup.provider_type && (
+                      <Badge variant="secondary" className="text-xs">{signup.provider_type}</Badge>
+                    )}
+                    <span className="text-xs text-muted-foreground">
+                      {format(new Date(signup.created_at), "MMM d")}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </CollapsibleContent>
+    </Collapsible>
   );
 }
