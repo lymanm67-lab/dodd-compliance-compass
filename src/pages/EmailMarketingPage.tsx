@@ -62,7 +62,7 @@ export default function EmailMarketingPage() {
   // Campaign wizard/stats take over the full content area
   if (view === "campaigns" && subView === "wizard") {
     return (
-      <div className="h-[calc(100vh-64px)] flex">
+      <div className="h-[calc(100vh-64px)] flex flex-col md:flex-row">
         <EmailMarketingSidebar
           activeView={view}
           onViewChange={(v) => { setView(v); setSubView("list"); }}
@@ -79,7 +79,7 @@ export default function EmailMarketingPage() {
 
   if (view === "campaigns" && subView === "stats" && statsCampaign) {
     return (
-      <div className="h-[calc(100vh-64px)] flex">
+      <div className="h-[calc(100vh-64px)] flex flex-col md:flex-row">
         <EmailMarketingSidebar
           activeView={view}
           onViewChange={(v) => { setView(v); setSubView("list"); }}
@@ -87,7 +87,7 @@ export default function EmailMarketingPage() {
           contactCount={contacts.length}
           automationCount={automations.length}
         />
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-4 md:p-6">
           <CampaignStats campaign={statsCampaign} onBack={handleCloseWizard} />
         </div>
       </div>
@@ -95,7 +95,7 @@ export default function EmailMarketingPage() {
   }
 
   return (
-    <div className="h-[calc(100vh-64px)] flex">
+    <div className="h-[calc(100vh-64px)] flex flex-col md:flex-row">
       <EmailMarketingSidebar
         activeView={view}
         onViewChange={setView}
@@ -103,7 +103,7 @@ export default function EmailMarketingPage() {
         contactCount={contacts.length}
         automationCount={automations.length}
       />
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="flex-1 overflow-y-auto p-4 md:p-6">
         {view === "dashboard" && (
           <EmailDashboardView
             campaigns={campaigns}
