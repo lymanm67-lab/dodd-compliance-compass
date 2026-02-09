@@ -140,3 +140,6 @@ verify_jwt = false
 
 [functions.first30-calendar-feed]
 verify_jwt = false
+
+[functions.create-zoom-meeting]
+verify_jwt = false
