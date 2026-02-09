@@ -134,3 +134,6 @@ verify_jwt = false
 
 [functions.send-campaign]
 verify_jwt = false
+
+[functions.scan-salary-data]
+verify_jwt = false
