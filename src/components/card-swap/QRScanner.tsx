@@ -162,18 +162,11 @@ export function QRScanner({ onScanSuccess }: QRScannerProps) {
 
           {isScanning && (
             <div className="space-y-4">
-              <div className="relative">
-                <div 
-                  id={scannerId} 
-                  className="w-full aspect-square max-w-sm mx-auto rounded-lg overflow-hidden"
-                />
-                {/* Scanning indicator overlay */}
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-full mt-2 flex items-center gap-2 bg-primary/90 text-primary-foreground px-4 py-2 rounded-full text-sm font-medium shadow-lg">
-                  <ScanLine className="h-4 w-4 animate-pulse" />
-                  Scanning… Point at a QR code
-                </div>
-              </div>
-              <div className="flex justify-center pt-6">
+              <div 
+                id={scannerId} 
+                className="w-full aspect-square max-w-sm mx-auto rounded-lg overflow-hidden"
+              />
+              <div className="flex justify-center">
                 <Button variant="outline" onClick={stopScanner}>
                   <X className="mr-2 h-4 w-4" />
                   Cancel
