@@ -12,6 +12,14 @@ import { StaffingToolsDemoContent } from "@/components/staffing-tools/StaffingTo
 import { useDemo } from "@/contexts/DemoContext";
 import { Badge } from "@/components/ui/badge";
 import { FlaskConical } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
+const TABS = [
+  { value: "positions", label: "Position Templates", shortLabel: "Positions", icon: Users },
+  { value: "benchmark", label: "Salary Benchmark", shortLabel: "Benchmark", icon: Calculator },
+  { value: "competitor", label: "Competitor Compare", shortLabel: "Compare", icon: Scale },
+  { value: "knowledge", label: "Knowledge Loss", shortLabel: "Knowledge", icon: Brain },
+] as const;
 
 export default function StaffingToolsPage() {
   const navigate = useNavigate();
@@ -30,23 +38,24 @@ export default function StaffingToolsPage() {
         <meta name="description" content="Position templates, salary benchmarks, knowledge loss calculator, and competitor offer comparison tools for Ohio I/DD agencies." />
       </Helmet>
 
-      <div className="container mx-auto px-4 py-8 max-w-6xl">
-        <div className="flex items-center gap-4 mb-6">
-          <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
-            <ArrowLeft className="h-5 w-5" />
+      <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-8 max-w-6xl">
+        <div className="flex items-center gap-2 sm:gap-4 mb-4 sm:mb-6">
+          <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="h-8 w-8 sm:h-10 sm:w-10 shrink-0">
+            <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold">Staffing Tools</h1>
+              <h1 className="text-lg sm:text-2xl font-bold truncate">Staffing Tools</h1>
               {isDemoMode && (
-                <Badge variant="outline" className="text-[10px] bg-orange-100 text-orange-700 border-orange-300">
+                <Badge variant="outline" className="text-[10px] bg-orange-100 text-orange-700 border-orange-300 shrink-0">
                   <FlaskConical className="h-2.5 w-2.5 mr-1" />
                   Demo
                 </Badge>
               )}
             </div>
-            <p className="text-muted-foreground">
-              Position templates, salary benchmarks, and competitive analysis
+            <p className="text-xs sm:text-sm text-muted-foreground truncate">
+              <span className="hidden sm:inline">Position templates, salary benchmarks, and competitive analysis</span>
+              <span className="sm:hidden">Templates, benchmarks & analysis</span>
             </p>
           </div>
         </div>
@@ -54,29 +63,28 @@ export default function StaffingToolsPage() {
         {/* TTS Audio Guide - only in demo mode */}
         <StaffingToolsTTS />
 
-        <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
-          <TabsList className="flex flex-wrap h-auto gap-1 p-1 w-full">
-            <TabsTrigger value="positions" className="flex items-center gap-1.5 text-xs sm:text-sm flex-1 min-w-[80px]">
-              <Users className="h-4 w-4" />
-              <span className="hidden sm:inline">Position Templates</span>
-              <span className="sm:hidden">Positions</span>
-            </TabsTrigger>
-            <TabsTrigger value="benchmark" className="flex items-center gap-1.5 text-xs sm:text-sm flex-1 min-w-[80px]">
-              <Calculator className="h-4 w-4" />
-              <span className="hidden sm:inline">Salary Benchmark</span>
-              <span className="sm:hidden">Benchmark</span>
-            </TabsTrigger>
-            <TabsTrigger value="competitor" className="flex items-center gap-1.5 text-xs sm:text-sm flex-1 min-w-[80px]">
-              <Scale className="h-4 w-4" />
-              <span className="hidden sm:inline">Competitor Compare</span>
-              <span className="sm:hidden">Compare</span>
-            </TabsTrigger>
-            <TabsTrigger value="knowledge" className="flex items-center gap-1.5 text-xs sm:text-sm flex-1 min-w-[80px]">
-              <Brain className="h-4 w-4" />
-              <span className="hidden sm:inline">Knowledge Loss</span>
-              <span className="sm:hidden">Knowledge</span>
-            </TabsTrigger>
-          </TabsList>
+        <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4 sm:space-y-6">
+          <TooltipProvider delayDuration={0}>
+            <TabsList className="flex h-auto gap-1 p-1 w-full">
+              {TABS.map((tab) => (
+                <Tooltip key={tab.value}>
+                  <TooltipTrigger asChild>
+                    <TabsTrigger
+                      value={tab.value}
+                      className="flex items-center gap-1.5 text-xs sm:text-sm flex-1 min-w-0 px-2 sm:px-3"
+                    >
+                      <tab.icon className="h-4 w-4 shrink-0" />
+                      <span className="hidden md:inline truncate">{tab.label}</span>
+                      <span className="hidden sm:inline md:hidden truncate">{tab.shortLabel}</span>
+                    </TabsTrigger>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom" className="text-xs px-2 py-1 sm:hidden">
+                    {tab.label}
+                  </TooltipContent>
+                </Tooltip>
+              ))}
+            </TabsList>
+          </TooltipProvider>
 
           <TabsContent value="positions">
             <PositionTemplateLibrary />
@@ -96,7 +104,7 @@ export default function StaffingToolsPage() {
         </Tabs>
 
         {/* Scenarios & Pitfalls - only in demo mode */}
-        <div className="mt-6">
+        <div className="mt-4 sm:mt-6">
           <StaffingToolsDemoContent />
         </div>
       </div>
