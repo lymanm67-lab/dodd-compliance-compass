@@ -137,3 +137,6 @@ verify_jwt = false
 
 [functions.scan-salary-data]
 verify_jwt = false
+
+[functions.first30-calendar-feed]
+verify_jwt = false
