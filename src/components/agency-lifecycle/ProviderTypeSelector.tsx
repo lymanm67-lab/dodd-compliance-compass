@@ -14,7 +14,7 @@ interface ProviderTypeSelectorProps {
 export function ProviderTypeSelector({ selectedProvider, onSelect }: ProviderTypeSelectorProps) {
   return (
     <TooltipProvider delayDuration={0}>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-1.5 mb-3">
         {SERVICE_PROVIDER_IDS.map((id) => {
           const cfg = PROVIDER_TYPE_CONFIG[id];
           const Icon = cfg.icon;
@@ -24,14 +24,14 @@ export function ProviderTypeSelector({ selectedProvider, onSelect }: ProviderTyp
               <TooltipTrigger asChild>
                 <button
                   onClick={() => onSelect(id)}
-                  className={`text-xs px-1.5 sm:px-2 py-1.5 rounded-lg border transition-all flex items-center gap-1.5 ${
+                  className={`text-xs px-2.5 py-1.5 rounded-lg border transition-all flex items-center gap-2 ${
                     isSelected
                       ? `${cfg.bgColor} ${cfg.borderColor} ${cfg.color} font-semibold shadow-sm`
                       : "bg-muted/50 border-transparent text-muted-foreground hover:bg-muted"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
-                  <span className="hidden sm:inline">{cfg.shortLabel}</span>
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span className="hidden sm:inline text-xs">{cfg.shortLabel}</span>
                 </button>
               </TooltipTrigger>
               <TooltipContent side="bottom" className="text-xs px-2 py-1 sm:hidden">
