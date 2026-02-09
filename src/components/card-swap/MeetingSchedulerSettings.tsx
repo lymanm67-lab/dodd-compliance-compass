@@ -191,7 +191,7 @@ export function MeetingSchedulerSettings() {
 
         {/* Add new slot */}
         <div className="bg-muted/30 rounded-lg p-4 mb-4">
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 items-end">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
             <div>
               <Label className="text-xs text-muted-foreground">Day</Label>
               <Select value={day} onValueChange={setDay}>
