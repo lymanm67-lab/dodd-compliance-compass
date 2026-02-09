@@ -7,11 +7,15 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Users, TrendingDown, TrendingUp, DollarSign, Clock, 
-  Award, Heart, Lightbulb, Calculator, AlertTriangle, Brain 
+  Award, Heart, Lightbulb, Calculator, AlertTriangle, Brain,
+  Briefcase, BarChart3, Scale
 } from "lucide-react";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useSubscription } from "@/hooks/useSubscription";
 import { KnowledgeLossCalculator } from "./KnowledgeLossCalculator";
+import { PositionTemplateLibrary } from "./PositionTemplateLibrary";
+import { SalaryBenchmarkCalculator } from "./SalaryBenchmarkCalculator";
+import { CompetitorOfferComparison } from "./CompetitorOfferComparison";
 
 interface RetentionMetric {
   label: string;
@@ -121,11 +125,14 @@ export function StaffRetentionDashboard() {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="metrics" className="space-y-4">
-          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-4">
-            <TabsTrigger value="metrics" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Metrics</TabsTrigger>
-            <TabsTrigger value="cost" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Cost Calc</TabsTrigger>
-            <TabsTrigger value="knowledge" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Knowledge Loss</TabsTrigger>
-            <TabsTrigger value="strategies" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Strategies</TabsTrigger>
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full">
+            <TabsTrigger value="metrics" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Metrics</TabsTrigger>
+            <TabsTrigger value="cost" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Cost Calc</TabsTrigger>
+            <TabsTrigger value="knowledge" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Knowledge</TabsTrigger>
+            <TabsTrigger value="positions" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Positions</TabsTrigger>
+            <TabsTrigger value="benchmark" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Benchmark</TabsTrigger>
+            <TabsTrigger value="competitor" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Compete</TabsTrigger>
+            <TabsTrigger value="strategies" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px]">Strategies</TabsTrigger>
           </TabsList>
 
           <TabsContent value="metrics" className="space-y-4">
@@ -236,6 +243,18 @@ export function StaffRetentionDashboard() {
 
           <TabsContent value="knowledge">
             <KnowledgeLossCalculator />
+          </TabsContent>
+
+          <TabsContent value="positions">
+            <PositionTemplateLibrary />
+          </TabsContent>
+
+          <TabsContent value="benchmark">
+            <SalaryBenchmarkCalculator />
+          </TabsContent>
+
+          <TabsContent value="competitor">
+            <CompetitorOfferComparison />
           </TabsContent>
 
           <TabsContent value="strategies" className="space-y-4">
