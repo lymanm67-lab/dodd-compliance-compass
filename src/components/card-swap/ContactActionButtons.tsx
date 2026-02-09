@@ -71,16 +71,15 @@ export function ContactActionButtons({
         {buttons.map(({ href, icon: Icon, label, color }) => (
           <Tooltip key={label}>
             <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="sm"
-                className={`h-7 w-7 p-0 ${color}`}
-                asChild
-              >
-                <a href={href} target="_blank" rel="noopener noreferrer">
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={`h-7 w-7 p-0 ${color}`}
+                >
                   <Icon className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
-                </a>
-              </Button>
+                </Button>
+              </a>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="text-xs px-2 py-1">
               {label}
