@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { QRCodeSVG } from "qrcode.react";
 import { 
   BusinessCardForm, 
   BusinessCardQR, 
@@ -11,7 +12,7 @@ import {
 } from "@/components/card-swap";
 import { useAuth } from "@/hooks/useAuth";
 import { useTierAccess, FeatureGate } from "@/components/FeatureGate";
-import { QrCode, ScanLine, Users, Network, CreditCard, Volume2, VolumeX, Lock, Sparkles, MessageSquare, Globe } from "lucide-react";
+import { QrCode, ScanLine, Users, Network, CreditCard, Volume2, VolumeX, Lock, Sparkles, MessageSquare, Globe, Download } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -226,6 +227,34 @@ export default function CardSwapPage() {
           {/* Scanning is FREE for all users */}
           <TabsContent value="scan" className="space-y-6">
             <QRScanner />
+
+            {/* Install App QR Code */}
+            <Card className="bg-gradient-to-br from-accent/5 to-accent/10 border-accent/20">
+              <CardHeader className="text-center pb-2">
+                <CardTitle className="text-base flex items-center justify-center gap-2">
+                  <Download className="h-4 w-4 text-accent" />
+                  Install FocusOS on Your Phone
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  Scan this QR code to install the app on any mobile device
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col items-center pb-4">
+                <div className="bg-white p-3 rounded-xl shadow-md">
+                  <QRCodeSVG
+                    value="https://dodd-compliance-compass.lovable.app/install"
+                    size={140}
+                    level="H"
+                  />
+                </div>
+                <Link to="/install" className="mt-3">
+                  <Button variant="outline" size="sm" className="gap-1.5 text-xs">
+                    <Download className="h-3.5 w-3.5" />
+                    View Install Guide
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
           </TabsContent>
 
           {/* Card Creation requires Growth tier (or demo mode) */}
