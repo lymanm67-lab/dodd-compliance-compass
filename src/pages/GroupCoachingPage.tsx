@@ -13,7 +13,7 @@ import { Separator } from "@/components/ui/separator";
 import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 import { format, addDays, nextTuesday } from "date-fns";
 
-const GROUP_COACHING_TTS_SCRIPT = `Welcome to the Focus OS FAST Start Orientation. This is a 3-day Lunch and Learn led by Dr. Lyman Montgomery, designed to fast-track Ohio H-C-B-S agency owners through compliance, operations, and growth. Sessions run Tuesday, Thursday, and a bonus Saturday from 11 A-M to 12:30 P-M via live Zoom. You'll get hands-on walkthroughs, live Q and A, and accountability from Day 1.`;
+const GROUP_COACHING_TTS_SCRIPT = `Welcome to the Focus OS FAST Start Orientation. This is a 3-day Lunch and Learn led by Dr. Lyman Montgomery, designed to fast-track Ohio H-C-B-S agency owners through compliance, operations, and growth. Sessions run Tuesday, Thursday, and a bonus following Tuesday from 11 A-M to 12:30 P-M via live Zoom. You'll get hands-on walkthroughs, live Q and A, and accountability from Day 1.`;
 
 // Demo data for sample coaching sessions
 function generateDemoSessions() {
@@ -21,12 +21,12 @@ function generateDemoSessions() {
   // Find the next Tuesday as cohort start
   const firstTuesday = nextTuesday(today);
   const thursday = addDays(firstTuesday, 2); // Thursday
-  const bonusSaturday = addDays(firstTuesday, 4); // Saturday (bonus day)
+  const bonusTuesday = addDays(firstTuesday, 7); // Following Tuesday (bonus day)
 
   const sessions = [
     { date: firstTuesday, label: "Day 1 (Tuesday)", topic: "Day 1: Agency Setup & DODD Compliance Foundations" },
     { date: thursday, label: "Day 2 (Thursday)", topic: "Day 2: EVV, Billing & Staffing Essentials" },
-    { date: bonusSaturday, label: "Day 3 — Bonus (Saturday)", topic: "Day 3: Go Live — Mock Audit & Optimization" },
+    { date: bonusTuesday, label: "Day 3 — Bonus (Tuesday)", topic: "Day 3: Go Live — Mock Audit & Optimization" },
   ];
 
   return sessions.map((s, i) => ({
