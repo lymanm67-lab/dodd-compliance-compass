@@ -7,10 +7,11 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Users, TrendingDown, TrendingUp, DollarSign, Clock, 
-  Award, Heart, Lightbulb, Calculator, AlertTriangle 
+  Award, Heart, Lightbulb, Calculator, AlertTriangle, Brain 
 } from "lucide-react";
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useSubscription } from "@/hooks/useSubscription";
+import { KnowledgeLossCalculator } from "./KnowledgeLossCalculator";
 
 interface RetentionMetric {
   label: string;
@@ -120,9 +121,10 @@ export function StaffRetentionDashboard() {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="metrics" className="space-y-4">
-          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-3">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-4">
             <TabsTrigger value="metrics" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Metrics</TabsTrigger>
             <TabsTrigger value="cost" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Cost Calc</TabsTrigger>
+            <TabsTrigger value="knowledge" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Knowledge Loss</TabsTrigger>
             <TabsTrigger value="strategies" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[70px]">Strategies</TabsTrigger>
           </TabsList>
 
@@ -230,6 +232,10 @@ export function StaffRetentionDashboard() {
                 ${((metrics[0].value - metrics[0].benchmark) / 100 * staffCount * turnoverCostPerEmployee).toLocaleString(undefined, { maximumFractionDigits: 0 })}/year
               </p>
             </div>
+          </TabsContent>
+
+          <TabsContent value="knowledge">
+            <KnowledgeLossCalculator />
           </TabsContent>
 
           <TabsContent value="strategies" className="space-y-4">
