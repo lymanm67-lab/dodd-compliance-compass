@@ -5,19 +5,27 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   Users, Briefcase, ClipboardList, GraduationCap, Award,
-  ChevronRight, DollarSign, FileDown, Volume2, VolumeX, Copy, Check
+  ChevronRight, DollarSign, FileDown, Volume2, VolumeX, Copy, Check,
+  Plus, Pencil, Trash2,
 } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import {
-  getPositionTemplates, PAY_GRADE_LABELS, CATEGORY_LABELS,
+  getPositionTemplates, PAY_GRADE_LABELS, CATEGORY_LABELS, PAY_GRADE_ORDER,
   type PositionTemplate
 } from "@/data/positionTemplateData";
 import { ProviderTypeSelector } from "./ProviderTypeSelector";
+import { PositionFormDialog } from "./PositionFormDialog";
+import { useCustomPositions } from "@/hooks/useCustomPositions";
 import { useDemo } from "@/contexts/DemoContext";
 import { stopSpeaking } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { openPrintableContent } from "@/lib/pdfExportUtils";
 import { getPDFHeader, getPDFFooter, getPDFHeaderStyles, PDF_BRANDING } from "@/lib/pdfBranding";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 
 function TTSButton({ text, label }: { text: string; label: string }) {
@@ -56,7 +64,15 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-function TemplateCard({ template, providerType }: { template: PositionTemplate; providerType: ServiceProviderTypeId }) {
+function TemplateCard({
+  template, providerType, isCustom, onEdit, onDelete,
+}: {
+  template: PositionTemplate;
+  providerType: ServiceProviderTypeId;
+  isCustom: boolean;
+  onEdit?: () => void;
+  onDelete?: () => void;
+}) {
   const config = PROVIDER_TYPE_CONFIG[providerType];
   const gradeInfo = PAY_GRADE_LABELS[template.payGrade];
   const catInfo = CATEGORY_LABELS[template.category];
@@ -71,6 +87,9 @@ function TemplateCard({ template, providerType }: { template: PositionTemplate; 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-sm font-medium">{template.title}</span>
+              {isCustom && (
+                <Badge variant="outline" className="text-[10px] bg-orange-50 text-orange-600 border-orange-200">Custom</Badge>
+              )}
               <Badge variant="outline" className={`text-[10px] ${gradeInfo.color}`}>{gradeInfo.label}</Badge>
               <Badge variant="outline" className={`text-[10px] ${catInfo.color}`}>{catInfo.label}</Badge>
             </div>
@@ -84,7 +103,19 @@ function TemplateCard({ template, providerType }: { template: PositionTemplate; 
         <div className="space-y-3">
           <div className="flex items-start justify-between">
             <p className="text-sm text-muted-foreground">{template.description}</p>
-            <CopyButton text={jobDescText} />
+            <div className="flex items-center gap-0.5 shrink-0">
+              {isCustom && onEdit && (
+                <Button variant="ghost" size="sm" onClick={onEdit} className="h-7 w-7 p-0">
+                  <Pencil className="h-3.5 w-3.5" />
+                </Button>
+              )}
+              {isCustom && onDelete && (
+                <Button variant="ghost" size="sm" onClick={onDelete} className="h-7 w-7 p-0 text-destructive hover:text-destructive">
+                  <Trash2 className="h-3.5 w-3.5" />
+                </Button>
+              )}
+              <CopyButton text={jobDescText} />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -173,31 +204,122 @@ function TemplateCard({ template, providerType }: { template: PositionTemplate; 
   );
 }
 
+/* ─── Pill selector for categories with icon+text / icon-only on mobile ─── */
+function CategoryFilterPills({
+  categories,
+  filterCategory,
+  setFilterCategory,
+  totalCount,
+  selectedProvider,
+}: {
+  categories: string[];
+  filterCategory: string | null;
+  setFilterCategory: (c: string | null) => void;
+  totalCount: number;
+  selectedProvider: ServiceProviderTypeId;
+}) {
+  return (
+    <TooltipProvider delayDuration={0}>
+      <div className="flex flex-wrap gap-1.5 mb-3">
+        <button
+          onClick={() => setFilterCategory(null)}
+          className={`text-[10px] sm:text-xs px-1.5 sm:px-2 py-1 rounded-full border transition-all flex items-center gap-1 ${
+            !filterCategory ? "bg-foreground text-background font-semibold" : "bg-muted/50 text-muted-foreground hover:bg-muted"
+          }`}
+        >
+          <Users className="h-3 w-3 shrink-0" />
+          <span className="hidden sm:inline">All ({totalCount})</span>
+          <span className="sm:hidden">({totalCount})</span>
+        </button>
+        {categories.map(cat => {
+          const info = CATEGORY_LABELS[cat];
+          const Icon = info.icon;
+          const count = getPositionTemplates(selectedProvider).filter(t => t.category === cat).length;
+          const isActive = filterCategory === cat;
+          return (
+            <Tooltip key={cat}>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={() => setFilterCategory(filterCategory === cat ? null : cat)}
+                  className={`text-[10px] sm:text-xs px-1.5 sm:px-2 py-1 rounded-full border transition-all flex items-center gap-1 ${
+                    isActive ? `${info.color} font-semibold` : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                  }`}
+                >
+                  <Icon className="h-3 w-3 shrink-0" />
+                  <span className="hidden sm:inline">{info.shortLabel} ({count})</span>
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom" className="text-xs px-2 py-1 sm:hidden">
+                {info.label} ({count})
+              </TooltipContent>
+            </Tooltip>
+          );
+        })}
+      </div>
+    </TooltipProvider>
+  );
+}
+
 export function PositionTemplateLibrary() {
   const { isDemoMode } = useDemo();
   const [selectedProvider, setSelectedProvider] = useState<ServiceProviderTypeId | null>(
     isDemoMode ? "group-home" : null
   );
   const [filterCategory, setFilterCategory] = useState<string | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
+  const [editingTemplate, setEditingTemplate] = useState<PositionTemplate | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
+
+  const { getCustomForProvider, addPosition, updatePosition, deletePosition, isCustom } = useCustomPositions();
+
+  const allTemplates = useMemo(() => {
+    if (!selectedProvider) return [];
+    const built = getPositionTemplates(selectedProvider);
+    const custom = getCustomForProvider(selectedProvider);
+    return [...built, ...custom];
+  }, [selectedProvider, getCustomForProvider]);
 
   const templates = useMemo(() => {
-    if (!selectedProvider) return [];
-    let list = getPositionTemplates(selectedProvider);
+    let list = allTemplates;
     if (filterCategory) list = list.filter(t => t.category === filterCategory);
     return list;
-  }, [selectedProvider, filterCategory]);
+  }, [allTemplates, filterCategory]);
 
   const categories = useMemo(() => {
-    if (!selectedProvider) return [];
-    const all = getPositionTemplates(selectedProvider);
-    return [...new Set(all.map(t => t.category))];
-  }, [selectedProvider]);
+    return [...new Set(allTemplates.map(t => t.category))];
+  }, [allTemplates]);
+
+  // Group templates by pay grade level
+  const groupedByLevel = useMemo(() => {
+    const groups: Record<string, PositionTemplate[]> = {};
+    for (const grade of PAY_GRADE_ORDER) {
+      const matching = templates.filter(t => t.payGrade === grade);
+      if (matching.length > 0) groups[grade] = matching;
+    }
+    return groups;
+  }, [templates]);
 
   const providerConfig = selectedProvider ? PROVIDER_TYPE_CONFIG[selectedProvider] : null;
 
   const ttsScript = selectedProvider
-    ? `The Position Template Library shows ${templates.length} pre-built job templates for ${providerConfig?.shortLabel} agencies. Each template includes the job title, responsibilities, requirements, certifications, pay ranges, and reporting structure. You can copy any template to your clipboard or export all positions as a PDF.`
+    ? `The Position Template Library shows ${templates.length} job templates for ${providerConfig?.shortLabel} agencies, organized by level. Each template includes the job title, responsibilities, requirements, certifications, pay ranges, and reporting structure. You can add your own custom positions, copy any template, or export all positions as a PDF.`
     : `Select a provider type to see pre-built position templates with job descriptions, requirements, certifications, and pay ranges specific to your agency type.`;
+
+  const handleSavePosition = (template: PositionTemplate) => {
+    if (!selectedProvider) return;
+    if (editingTemplate) {
+      updatePosition(selectedProvider, template);
+    } else {
+      addPosition(selectedProvider, template);
+    }
+    setEditingTemplate(null);
+  };
+
+  const handleConfirmDelete = () => {
+    if (!selectedProvider || !deleteTarget) return;
+    deletePosition(selectedProvider, deleteTarget);
+    setDeleteTarget(null);
+  };
 
   const handleExportPDF = () => {
     if (!selectedProvider || !providerConfig) return;
@@ -236,6 +358,17 @@ export function PositionTemplateLibrary() {
               {isDemoMode && <Badge variant="outline" className="text-[10px] bg-orange-100 text-orange-700 border-orange-300">Demo</Badge>}
             </div>
             <div className="flex items-center gap-1">
+              {selectedProvider && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-7 text-xs gap-1"
+                  onClick={() => { setEditingTemplate(null); setFormOpen(true); }}
+                >
+                  <Plus className="h-3 w-3" />
+                  <span className="hidden sm:inline">Add Position</span>
+                </Button>
+              )}
               <TTSButton text={ttsScript} label="Listen" />
               {templates.length > 0 && (
                 <Button variant="outline" size="sm" className="h-7 text-xs gap-1" onClick={handleExportPDF}>
@@ -254,44 +387,50 @@ export function PositionTemplateLibrary() {
             onSelect={(id) => { setSelectedProvider(id); setFilterCategory(null); }}
           />
 
-          {/* Category filter */}
-          {categories.length > 1 && (
-            <div className="flex flex-wrap gap-1.5 mb-3">
-              <button
-                onClick={() => setFilterCategory(null)}
-                className={`text-[10px] px-2 py-1 rounded-full border transition-all ${
-                  !filterCategory ? "bg-foreground text-background font-semibold" : "bg-muted/50 text-muted-foreground hover:bg-muted"
-                }`}
-              >
-                All ({getPositionTemplates(selectedProvider!).length})
-              </button>
-              {categories.map(cat => {
-                const info = CATEGORY_LABELS[cat];
-                const count = getPositionTemplates(selectedProvider!).filter(t => t.category === cat).length;
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => setFilterCategory(filterCategory === cat ? null : cat)}
-                    className={`text-[10px] px-2 py-1 rounded-full border transition-all ${
-                      filterCategory === cat ? `${info.color} font-semibold` : "bg-muted/50 text-muted-foreground hover:bg-muted"
-                    }`}
-                  >
-                    {info.label} ({count})
-                  </button>
-                );
-              })}
-            </div>
+          {/* Category filter pills - icon + text / icon-only on mobile */}
+          {categories.length > 1 && selectedProvider && (
+            <CategoryFilterPills
+              categories={categories}
+              filterCategory={filterCategory}
+              setFilterCategory={setFilterCategory}
+              totalCount={allTemplates.length}
+              selectedProvider={selectedProvider}
+            />
           )}
         </CardContent>
       </Card>
 
-      {/* Template List */}
+      {/* Template List — grouped by level */}
       {templates.length > 0 && selectedProvider ? (
-        <Accordion type="multiple" className="space-y-0">
-          {templates.map(template => (
-            <TemplateCard key={template.id} template={template} providerType={selectedProvider} />
-          ))}
-        </Accordion>
+        <div className="space-y-4">
+          {Object.entries(groupedByLevel).map(([grade, gradeTemplates]) => {
+            const gradeInfo = PAY_GRADE_LABELS[grade];
+            const GradeIcon = gradeInfo.icon;
+            return (
+              <div key={grade}>
+                <div className="flex items-center gap-2 mb-2 px-1">
+                  <GradeIcon className="h-4 w-4 shrink-0" />
+                  <h3 className="text-sm font-semibold">{gradeInfo.label}</h3>
+                  <Badge variant="outline" className={`text-[10px] ${gradeInfo.color}`}>
+                    {gradeTemplates.length}
+                  </Badge>
+                </div>
+                <Accordion type="multiple" className="space-y-0">
+                  {gradeTemplates.map(template => (
+                    <TemplateCard
+                      key={template.id}
+                      template={template}
+                      providerType={selectedProvider}
+                      isCustom={isCustom(template.id)}
+                      onEdit={() => { setEditingTemplate(template); setFormOpen(true); }}
+                      onDelete={() => setDeleteTarget(template.id)}
+                    />
+                  ))}
+                </Accordion>
+              </div>
+            );
+          })}
+        </div>
       ) : selectedProvider ? (
         <Card className="border-dashed">
           <CardContent className="py-8 text-center">
@@ -307,6 +446,30 @@ export function PositionTemplateLibrary() {
           </CardContent>
         </Card>
       )}
+
+      {/* Add/Edit dialog */}
+      <PositionFormDialog
+        open={formOpen}
+        onOpenChange={setFormOpen}
+        onSave={handleSavePosition}
+        editingTemplate={editingTemplate}
+      />
+
+      {/* Delete confirmation */}
+      <AlertDialog open={!!deleteTarget} onOpenChange={() => setDeleteTarget(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Position?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently remove this custom position template.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleConfirmDelete}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

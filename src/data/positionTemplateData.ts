@@ -131,17 +131,22 @@ export function getAllPositionTemplates(): Record<ServiceProviderTypeId, Positio
   return TEMPLATES;
 }
 
-export const PAY_GRADE_LABELS: Record<string, { label: string; color: string }> = {
-  entry: { label: "Entry Level", color: "bg-blue-100 text-blue-700 border-blue-300" },
-  mid: { label: "Mid Level", color: "bg-emerald-100 text-emerald-700 border-emerald-300" },
-  senior: { label: "Senior", color: "bg-purple-100 text-purple-700 border-purple-300" },
-  executive: { label: "Executive", color: "bg-amber-100 text-amber-700 border-amber-300" },
+import { Crown, TrendingUp, Award as AwardIcon, GraduationCap as GradIcon, Heart, Stethoscope, Clipboard, Building2, Wrench } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+export const PAY_GRADE_LABELS: Record<string, { label: string; shortLabel: string; color: string; icon: LucideIcon }> = {
+  executive: { label: "Executive", shortLabel: "Exec", color: "bg-amber-100 text-amber-700 border-amber-300", icon: Crown },
+  senior: { label: "Senior", shortLabel: "Senior", color: "bg-purple-100 text-purple-700 border-purple-300", icon: TrendingUp },
+  mid: { label: "Mid Level", shortLabel: "Mid", color: "bg-emerald-100 text-emerald-700 border-emerald-300", icon: AwardIcon },
+  entry: { label: "Entry Level", shortLabel: "Entry", color: "bg-blue-100 text-blue-700 border-blue-300", icon: GradIcon },
 };
 
-export const CATEGORY_LABELS: Record<string, { label: string; color: string }> = {
-  "direct-care": { label: "Direct Care", color: "bg-rose-100 text-rose-700" },
-  clinical: { label: "Clinical", color: "bg-cyan-100 text-cyan-700" },
-  admin: { label: "Administrative", color: "bg-slate-100 text-slate-700" },
-  management: { label: "Management", color: "bg-violet-100 text-violet-700" },
-  support: { label: "Support", color: "bg-teal-100 text-teal-700" },
+export const PAY_GRADE_ORDER: string[] = ["executive", "senior", "mid", "entry"];
+
+export const CATEGORY_LABELS: Record<string, { label: string; shortLabel: string; color: string; icon: LucideIcon }> = {
+  "direct-care": { label: "Direct Care", shortLabel: "Direct", color: "bg-rose-100 text-rose-700", icon: Heart },
+  clinical: { label: "Clinical", shortLabel: "Clinical", color: "bg-cyan-100 text-cyan-700", icon: Stethoscope },
+  admin: { label: "Administrative", shortLabel: "Admin", color: "bg-slate-100 text-slate-700", icon: Clipboard },
+  management: { label: "Management", shortLabel: "Mgmt", color: "bg-violet-100 text-violet-700", icon: Building2 },
+  support: { label: "Support", shortLabel: "Support", color: "bg-teal-100 text-teal-700", icon: Wrench },
 };
