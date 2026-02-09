@@ -656,6 +656,60 @@ export type Database = {
         }
         Relationships: []
       }
+      community_directory_listings: {
+        Row: {
+          company: string | null
+          created_at: string
+          display_name: string
+          email: string | null
+          id: string
+          is_listed: boolean
+          phone: string | null
+          provider_type: string
+          region: string
+          teams_link: string | null
+          title: string | null
+          updated_at: string
+          user_id: string
+          whatsapp_number: string | null
+          zoom_link: string | null
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          display_name: string
+          email?: string | null
+          id?: string
+          is_listed?: boolean
+          phone?: string | null
+          provider_type?: string
+          region?: string
+          teams_link?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id: string
+          whatsapp_number?: string | null
+          zoom_link?: string | null
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          display_name?: string
+          email?: string | null
+          id?: string
+          is_listed?: boolean
+          phone?: string | null
+          provider_type?: string
+          region?: string
+          teams_link?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id?: string
+          whatsapp_number?: string | null
+          zoom_link?: string | null
+        }
+        Relationships: []
+      }
       compliance_events: {
         Row: {
           created_at: string
