@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Calculator, DollarSign, TrendingUp, TrendingDown, AlertTriangle,
-  CheckCircle2, Volume2, VolumeX, BarChart3, RotateCcw, HelpCircle
+  CheckCircle2, Volume2, VolumeX, BarChart3, RotateCcw, HelpCircle, Lightbulb
 } from "lucide-react";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import { ProviderTypeSelector } from "./ProviderTypeSelector";
@@ -162,7 +162,20 @@ export function SalaryBenchmarkCalculator() {
   const aboveCount = activeBenchmarks.filter(b => b.status === "above").length;
   const totalHeadcount = includedBenchmarks.reduce((s, b) => s + (headcounts[b.role] || 0), 0);
 
-  const ttsScript = `The Salary Benchmark Calculator compares your current wages against market data for ${activeBenchmarks.length} roles. ${belowCount} roles are below market, ${competitiveCount} are competitive, and ${aboveCount} are above market. Your total annual compensation gap versus median is $${Math.abs(totalAnnualGap).toLocaleString()} ${totalAnnualGap < 0 ? "below" : "above"} market.`;
+  const providerLabel = selectedProvider ? PROVIDER_TYPE_CONFIG[selectedProvider]?.shortLabel || selectedProvider : "your agency";
+
+  // Generate per-role recommendation text
+  const belowMarketRoles = activeBenchmarks.filter(b => b.status === "below");
+  const belowRoleDetails = belowMarketRoles.map(b => {
+    const raiseNeeded = (b.marketMedian - b.currentWage).toFixed(2);
+    return `${b.role} is at $${b.currentWage.toFixed(2)} per hour, which is $${raiseNeeded} below the market median of $${b.marketMedian.toFixed(2)}`;
+  }).join(". ");
+
+  const recommendationScript = belowMarketRoles.length > 0
+    ? ` Here are recommendations to become competitive: ${belowRoleDetails}. Consider raising base wages to at least the median, adding a signing bonus of $500 to $1,000, offering health insurance which adds roughly $6,000 in perceived value, or introducing shift differentials for nights and weekends.`
+    : "";
+
+  const ttsScript = `You selected ${providerLabel}. The Salary Benchmark Calculator is comparing your wages against Ohio market data for ${activeBenchmarks.length} roles. ${belowCount} ${belowCount === 1 ? "role is" : "roles are"} below market, ${competitiveCount} ${competitiveCount === 1 ? "is" : "are"} competitive, and ${aboveCount} ${aboveCount === 1 ? "is" : "are"} above market. Your total annual compensation gap versus median is $${Math.abs(totalAnnualGap).toLocaleString()} ${totalAnnualGap < 0 ? "below" : "above"} market across ${totalHeadcount} staff.${recommendationScript}`;
 
   return (
     <div className="space-y-4">
@@ -361,6 +374,25 @@ export function SalaryBenchmarkCalculator() {
                     <span className="font-semibold">Median: ${b.marketMedian.toFixed(2)}</span>
                     <span>${b.marketHigh.toFixed(2)}</span>
                   </div>
+
+                  {/* Below-market recommendation */}
+                  {b.status === "below" && b.hasData && (
+                    <div className="mt-2 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg p-2">
+                      <div className="flex items-start gap-1.5">
+                        <Lightbulb className="h-3.5 w-3.5 text-amber-600 mt-0.5 shrink-0" />
+                        <div className="space-y-1">
+                          <p className="text-[10px] font-semibold text-amber-800 dark:text-amber-300">How to become competitive</p>
+                          <ul className="text-[10px] text-amber-700 dark:text-amber-400 space-y-0.5 list-disc list-inside">
+                            <li>Raise base wage by <strong>${(b.marketMedian - b.currentWage).toFixed(2)}/hr</strong> to match market median (${b.marketMedian.toFixed(2)}/hr)</li>
+                            <li>Add a <strong>$500–$1,000 signing bonus</strong> to attract candidates faster</li>
+                            <li>Offer <strong>health insurance</strong> (+~$6,000 annual perceived value)</li>
+                            <li>Introduce <strong>shift differentials</strong> ($1–$2/hr for nights/weekends)</li>
+                            {b.gap < -10000 && <li>Consider <strong>tuition reimbursement</strong> to improve retention long-term</li>}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             );
