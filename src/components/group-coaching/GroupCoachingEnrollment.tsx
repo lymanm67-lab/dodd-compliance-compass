@@ -110,6 +110,23 @@ export function GroupCoachingEnrollment() {
 
       if (error) throw error;
 
+      // Send confirmation email
+      const selectedSessionData = availableSessions.find(s => s.id === selectedSession);
+      const providerLabel = PROVIDER_TYPES.find(p => p.value === providerType)?.label;
+      
+      try {
+        await supabase.functions.invoke("coaching-enrollment-confirmation", {
+          body: {
+            name,
+            email,
+            providerType: providerLabel || undefined,
+            sessionTitle: selectedSessionData?.session_title || undefined,
+          },
+        });
+      } catch (emailErr) {
+        console.error("Failed to send confirmation email:", emailErr);
+      }
+
       setIsSubmitted(true);
       toast({
         title: "You're enrolled! 🎉",
