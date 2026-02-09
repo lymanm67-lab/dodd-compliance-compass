@@ -11,27 +11,30 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
-import { format, addDays } from "date-fns";
+import { format, addDays, nextTuesday } from "date-fns";
 
-const GROUP_COACHING_TTS_SCRIPT = `Welcome to the Focus OS FAST Start Orientation. This is a 3-day Lunch and Learn led by Dr. Lyman Montgomery, designed to fast-track Ohio H-C-B-S agency owners through compliance, operations, and growth. Sessions run from 11 A-M to 12:30 P-M daily via live Zoom. You'll get hands-on walkthroughs, live Q and A, and accountability from Day 1. In Demo Mode, you can explore sample sessions and preview what enrollment looks like. Select a session from the dropdown and enroll today.`;
+const GROUP_COACHING_TTS_SCRIPT = `Welcome to the Focus OS FAST Start Orientation. This is a 3-day Lunch and Learn led by Dr. Lyman Montgomery, designed to fast-track Ohio H-C-B-S agency owners through compliance, operations, and growth. Sessions run Tuesday, Thursday, and a bonus Saturday from 11 A-M to 12:30 P-M via live Zoom. You'll get hands-on walkthroughs, live Q and A, and accountability from Day 1.`;
 
 // Demo data for sample coaching sessions
 function generateDemoSessions() {
   const today = new Date();
-  const cohortStart = addDays(today, 7);
+  // Find the next Tuesday as cohort start
+  const firstTuesday = nextTuesday(today);
+  const thursday = addDays(firstTuesday, 2); // Thursday
+  const bonusSaturday = addDays(firstTuesday, 4); // Saturday (bonus day)
 
-  const sessionTopics = [
-    "Day 1: Agency Setup & DODD Compliance Foundations",
-    "Day 2: EVV, Billing & Staffing Essentials",
-    "Day 3: Go Live — Mock Audit & Optimization",
+  const sessions = [
+    { date: firstTuesday, label: "Day 1 (Tuesday)", topic: "Day 1: Agency Setup & DODD Compliance Foundations" },
+    { date: thursday, label: "Day 2 (Thursday)", topic: "Day 2: EVV, Billing & Staffing Essentials" },
+    { date: bonusSaturday, label: "Day 3 — Bonus (Saturday)", topic: "Day 3: Go Live — Mock Audit & Optimization" },
   ];
 
-  return sessionTopics.map((topic, i) => ({
+  return sessions.map((s, i) => ({
     id: `demo-session-${i + 1}`,
     cohort_name: "Founding Members Cohort",
     week_number: i + 1,
-    session_title: topic,
-    session_date: format(addDays(cohortStart, i), "yyyy-MM-dd"),
+    session_title: s.topic,
+    session_date: format(s.date, "yyyy-MM-dd"),
     start_time: "11:00",
     end_time: "12:30",
     zoom_join_url: "https://zoom.us/j/demo-meeting",
@@ -40,6 +43,7 @@ function generateDemoSessions() {
     zoom_password: "demo123",
     status: "scheduled",
     notes: null,
+    day_label: s.label,
   }));
 }
 
@@ -156,7 +160,7 @@ export default function GroupCoachingPage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <Badge variant="secondary" className="text-xs">{session.cohort_name}</Badge>
-                          <Badge variant="outline" className="text-xs">Day {session.week_number}</Badge>
+                          <Badge variant="outline" className="text-xs">{session.day_label || `Day ${session.week_number}`}</Badge>
                         </div>
                         <p className="font-medium mt-1.5">{session.session_title}</p>
                         <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
