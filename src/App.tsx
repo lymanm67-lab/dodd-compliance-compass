@@ -148,6 +148,7 @@ import AffiliateDashboardPage from "./pages/AffiliateDashboardPage";
 import WhiteLabelPage from "./pages/WhiteLabelPage";
 import EmailMarketingPage from "./pages/EmailMarketingPage";
 import First30DaysPage from "./pages/First30DaysPage";
+import BookMeetingPage from "./pages/BookMeetingPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -202,8 +203,9 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
     '/ohio-dodd-billing-software',
     '/ohio-evv-compliance',
     '/receipt-scanning',
-    '/consulting',
-  ];
+     '/consulting',
+     '/book/',
+   ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
   
@@ -413,6 +415,7 @@ function AnimatedRoutes() {
             <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/card-swap" element={<CardSwapPage />} />
+            <Route path="/book/:userId" element={<BookMeetingPage />} />
             <Route path="/community-forum" element={<CommunityForumPage />} />
             <Route path="/netlink" element={<NetLinkLandingPage />} />
             <Route path="/provider-types" element={<ProviderTypesPage />} />

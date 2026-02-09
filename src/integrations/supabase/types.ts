@@ -3636,6 +3636,90 @@ export type Database = {
         }
         Relationships: []
       }
+      meeting_availability: {
+        Row: {
+          created_at: string
+          day_of_week: number
+          end_time: string
+          id: string
+          is_active: boolean
+          slot_duration_minutes: number
+          start_time: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          day_of_week: number
+          end_time: string
+          id?: string
+          is_active?: boolean
+          slot_duration_minutes?: number
+          start_time: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          day_of_week?: number
+          end_time?: string
+          id?: string
+          is_active?: boolean
+          slot_duration_minutes?: number
+          start_time?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      meeting_bookings: {
+        Row: {
+          created_at: string
+          end_time: string
+          guest_email: string
+          guest_name: string
+          host_user_id: string
+          id: string
+          meeting_date: string
+          meeting_link: string | null
+          meeting_type: string | null
+          notes: string | null
+          start_time: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          end_time: string
+          guest_email: string
+          guest_name: string
+          host_user_id: string
+          id?: string
+          meeting_date: string
+          meeting_link?: string | null
+          meeting_type?: string | null
+          notes?: string | null
+          start_time: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          end_time?: string
+          guest_email?: string
+          guest_name?: string
+          host_user_id?: string
+          id?: string
+          meeting_date?: string
+          meeting_link?: string | null
+          meeting_type?: string | null
+          notes?: string | null
+          start_time?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       member_connections: {
         Row: {
           connected_at: string | null
