@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   ChevronDown, ChevronUp, CheckCircle2, Circle, Rocket, 
   Settings, Zap, TrendingUp, Volume2, VolumeX, PartyPopper,
-  Calendar, Target, Lightbulb, ExternalLink, ArrowLeft, ArrowRight
+  Calendar, Target, Lightbulb, ExternalLink, ArrowLeft, ArrowRight,
+  Star, Trophy
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Progress } from "@/components/ui/progress";
@@ -14,9 +15,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { useProviderType } from "@/hooks/useProviderType";
 import { useDemo } from "@/contexts/DemoContext";
+import { useUserAchievements, ACHIEVEMENT_DEFINITIONS } from "@/hooks/useUserAchievements";
+import { useUserPoints } from "@/hooks/useUserPoints";
 import { PROVIDER_TYPE_CONFIG, type ProviderTypeId } from "@/constants/providerTypes";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
+import { toast } from "sonner";
 import confetti from "canvas-confetti";
 
 // ─── TTS Button ─────────────────────────────────────────────
@@ -51,6 +55,8 @@ interface PhaseData {
   icon: React.ReactNode;
   color: string;
   badge: string;
+  points: number;
+  achievementId: keyof typeof ACHIEVEMENT_DEFINITIONS;
   tasks: TaskItem[];
 }
 
@@ -157,6 +163,8 @@ function buildPhases(providerType: ProviderTypeId | null): PhaseData[] {
       icon: <Settings className="h-5 w-5" />,
       color: "text-blue-500",
       badge: "Setup",
+      points: 150,
+      achievementId: "roadmap_foundation" as keyof typeof ACHIEVEMENT_DEFINITIONS,
       tasks: [
         { id: "f1", label: "Complete Agency Setup Wizard", detail: f.setup ?? "", link: "/welcome", linkLabel: "Agency Setup" },
         { id: "f2", label: "Take the Provider Type Quiz", detail: "Confirm your provider category and unlock personalized content across the platform.", link: "/provider-types", linkLabel: "Provider Types" },
@@ -171,6 +179,8 @@ function buildPhases(providerType: ProviderTypeId | null): PhaseData[] {
       icon: <Zap className="h-5 w-5" />,
       color: "text-amber-500",
       badge: "Build",
+      points: 250,
+      achievementId: "roadmap_operations" as keyof typeof ACHIEVEMENT_DEFINITIONS,
       tasks: [
         { id: "o1", label: "Set up EVV tracking", detail: o.evv ?? "", link: "/evv", linkLabel: "EVV System" },
         { id: "o2", label: "Configure billing & submit first claim", detail: o.billing ?? "", link: "/billing", linkLabel: "Billing" },
@@ -186,6 +196,8 @@ function buildPhases(providerType: ProviderTypeId | null): PhaseData[] {
       icon: <Rocket className="h-5 w-5" />,
       color: "text-green-500",
       badge: "Launch",
+      points: 500,
+      achievementId: "roadmap_golive" as keyof typeof ACHIEVEMENT_DEFINITIONS,
       tasks: [
         { id: "g1", label: "Enter real client/resident data", detail: g.realdata ?? "", link: "/evv", linkLabel: "EVV Clients" },
         { id: "g2", label: "Onboard your first staff members", detail: g.staff ?? "", link: "/staff-onboarding", linkLabel: "Staff Onboarding" },
@@ -200,6 +212,8 @@ function buildPhases(providerType: ProviderTypeId | null): PhaseData[] {
       icon: <TrendingUp className="h-5 w-5" />,
       color: "text-purple-500",
       badge: "Refine",
+      points: 300,
+      achievementId: "roadmap_optimize" as keyof typeof ACHIEVEMENT_DEFINITIONS,
       tasks: [
         { id: "t1", label: "Run a Mock Audit / demo survey", detail: opt.demo ?? "", link: "/site-prep", linkLabel: "Site Prep" },
         { id: "t2", label: "Review reports & fix billing gaps", detail: opt.review ?? "", link: "/billing", linkLabel: "Billing" },
@@ -282,6 +296,8 @@ export default function First30DaysPage() {
   const navigate = useNavigate();
   const { providerType } = useProviderType();
   const { isDemoMode } = useDemo();
+  const { unlockAchievement, hasAchievement } = useUserAchievements();
+  const { addPoints } = useUserPoints();
   const providerConfig = providerType ? PROVIDER_TYPE_CONFIG[providerType] : null;
   const providerLabel = providerConfig?.shortLabel ?? "HCBS";
 
@@ -303,7 +319,49 @@ export default function First30DaysPage() {
   const operationalTotal = phases.slice(0, 3).flatMap(p => p.tasks).length;
   const isOperational = operationalCount === operationalTotal;
 
+  // Compute earned points for display
+  const earnedPoints = useMemo(() => {
+    return phases.reduce((sum, phase) => {
+      const allDone = phase.tasks.every(t => effectiveCompleted[t.id]);
+      return sum + (allDone ? phase.points : 0);
+    }, 0);
+  }, [phases, effectiveCompleted]);
+
   useEffect(() => { if (!isDemoMode) saveProgress(completed); }, [completed, isDemoMode]);
+
+  // Check for phase completion achievements
+  useEffect(() => {
+    if (isDemoMode) return;
+    
+    phases.forEach(phase => {
+      const allDone = phase.tasks.every(t => completed[t.id]);
+      if (allDone && !hasAchievement(phase.achievementId)) {
+        unlockAchievement(phase.achievementId).then(result => {
+          if (result.unlocked) {
+            addPoints("monthly", phase.points);
+            toast.success(`🏆 Badge Unlocked: ${ACHIEVEMENT_DEFINITIONS[phase.achievementId].name}`, {
+              description: `+${phase.points} points earned!`,
+            });
+            confetti({ particleCount: 80, spread: 60, origin: { y: 0.7 } });
+          }
+        });
+      }
+    });
+
+    // Check for full roadmap completion
+    const allPhasesComplete = phases.every(p => p.tasks.every(t => completed[t.id]));
+    if (allPhasesComplete && !hasAchievement("roadmap_complete")) {
+      unlockAchievement("roadmap_complete").then(result => {
+        if (result.unlocked) {
+          addPoints("monthly", 1000);
+          toast.success(`👑 30-Day Champion! All phases complete!`, {
+            description: `+1000 bonus points earned!`,
+          });
+          confetti({ particleCount: 200, spread: 100, origin: { y: 0.5 } });
+        }
+      });
+    }
+  }, [completed, isDemoMode, phases, hasAchievement, unlockAchievement, addPoints]);
 
   // Confetti when all Phase 1-3 tasks complete (operational) — only in real mode
   useEffect(() => {
@@ -388,7 +446,12 @@ export default function First30DaysPage() {
           <CardContent className="pt-4 pb-4 space-y-3">
             <div className="flex items-center justify-between text-sm">
               <span className="font-medium">Overall Progress</span>
-              <span className="text-muted-foreground">{completedCount}/{totalTasks} tasks · {progressPercent}%</span>
+              <div className="flex items-center gap-3">
+                <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400 font-semibold">
+                  <Star className="h-3.5 w-3.5" /> {earnedPoints} pts
+                </span>
+                <span className="text-muted-foreground">{completedCount}/{totalTasks} tasks · {progressPercent}%</span>
+              </div>
             </div>
             <Progress value={progressPercent} className="h-2.5" />
             <div className="flex items-center justify-between">
@@ -439,9 +502,12 @@ export default function First30DaysPage() {
                       <span className="font-semibold text-foreground">{phase.title}</span>
                       <Badge variant="secondary" className="text-[10px]">{phase.badge}</Badge>
                       <Badge variant="outline" className="text-[10px] text-muted-foreground">{phase.days}</Badge>
+                      <Badge variant="outline" className="text-[10px] text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-700 gap-0.5">
+                        <Star className="h-2.5 w-2.5" /> {phase.points} pts
+                      </Badge>
                       {phaseComplete && (
                         <Badge className="bg-green-100 text-green-700 border-green-300 text-[10px] gap-0.5">
-                          <CheckCircle2 className="h-2.5 w-2.5" /> Done
+                          <Trophy className="h-2.5 w-2.5" /> {ACHIEVEMENT_DEFINITIONS[phase.achievementId].name}
                         </Badge>
                       )}
                     </div>
