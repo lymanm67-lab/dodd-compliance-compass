@@ -21,6 +21,7 @@ import { useUserPoints } from "@/hooks/useUserPoints";
 import { PROVIDER_TYPE_CONFIG, type ProviderTypeId } from "@/constants/providerTypes";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
+import { ReminderOptInCard } from "@/components/first30days/ReminderOptInCard";
 import { toast } from "sonner";
 import confetti from "canvas-confetti";
 
@@ -510,6 +511,9 @@ export default function First30DaysPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Reminder Opt-In */}
+      {!isDemoMode && <ReminderOptInCard />}
 
       {/* Phases */}
       <div className="space-y-4">
