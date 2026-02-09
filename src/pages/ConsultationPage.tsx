@@ -135,19 +135,8 @@ export default function ConsultationPage() {
     setIsSubmitting(true);
 
     try {
-      // Save to leads table
-      const { error: leadError } = await supabase.from("leads").insert({
-        first_name: data.firstName,
-        last_name: data.lastName,
-        email: data.email,
-        phone: data.phone || null,
-        agency_name: data.agencyName,
-        job_title: data.jobTitle || null,
-      });
-
-      if (leadError) throw leadError;
-
-      // Send consultation request email
+      // Lead is saved server-side via the consultation-request edge function
+      // Send consultation request email (also saves lead with service role)
       const { error: emailError } = await supabase.functions.invoke("consultation-request", {
         body: {
           name: `${data.firstName} ${data.lastName}`,
@@ -163,8 +152,8 @@ export default function ConsultationPage() {
       });
 
       if (emailError) {
-        console.error("Email error:", emailError);
-        // Don't throw - lead was saved, just notify about email issue
+        console.error("Submission error:", emailError);
+        throw new Error("Failed to submit. Please try again.");
       }
 
       setIsSubmitted(true);
