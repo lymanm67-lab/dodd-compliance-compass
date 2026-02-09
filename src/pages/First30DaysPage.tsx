@@ -3,8 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   ChevronDown, ChevronUp, CheckCircle2, Circle, Rocket, 
   Settings, Zap, TrendingUp, Volume2, VolumeX, PartyPopper,
-  Calendar, Target, Lightbulb
+  Calendar, Target, Lightbulb, ExternalLink, ArrowLeft, ArrowRight
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,8 @@ interface TaskItem {
   id: string;
   label: string;
   detail: string;
+  link?: string;
+  linkLabel?: string;
 }
 
 interface PhaseData {
@@ -153,10 +156,10 @@ function buildPhases(providerType: ProviderTypeId | null): PhaseData[] {
       color: "text-blue-500",
       badge: "Setup",
       tasks: [
-        { id: "f1", label: "Complete Agency Setup Wizard", detail: f.setup ?? "" },
-        { id: "f2", label: "Take the Provider Type Quiz", detail: "Confirm your provider category and unlock personalized content across the platform." },
-        { id: "f3", label: "Run the FocusOS Snapshot", detail: f.snapshot ?? "" },
-        { id: "f4", label: "Enable Demo Mode & explore the dashboard", detail: "Toggle Demo Mode ON to see sample data across EVV, billing, staffing, and compliance modules without affecting real records." },
+        { id: "f1", label: "Complete Agency Setup Wizard", detail: f.setup ?? "", link: "/welcome", linkLabel: "Agency Setup" },
+        { id: "f2", label: "Take the Provider Type Quiz", detail: "Confirm your provider category and unlock personalized content across the platform.", link: "/provider-types", linkLabel: "Provider Types" },
+        { id: "f3", label: "Run the FocusOS Snapshot", detail: f.snapshot ?? "", link: "/snapshot", linkLabel: "FocusOS Snapshot" },
+        { id: "f4", label: "Enable Demo Mode & explore the dashboard", detail: "Toggle Demo Mode ON to see sample data across EVV, billing, staffing, and compliance modules without affecting real records.", link: "/command-center", linkLabel: "Command Center" },
       ],
     },
     {
@@ -167,11 +170,11 @@ function buildPhases(providerType: ProviderTypeId | null): PhaseData[] {
       color: "text-amber-500",
       badge: "Build",
       tasks: [
-        { id: "o1", label: "Set up EVV tracking", detail: o.evv ?? "" },
-        { id: "o2", label: "Configure billing & submit first claim", detail: o.billing ?? "" },
-        { id: "o3", label: "Run Salary Benchmarks for your roles", detail: o.staffing ?? "" },
-        { id: "o4", label: "Set up Compliance Calendar reminders", detail: "Add your key regulatory dates — certification renewals, training deadlines, and audit prep milestones." },
-        { id: "o5", label: "Upload core documents to Document Vault", detail: "Store your policies, emergency plans, fire inspection reports, and vehicle records in the secure vault." },
+        { id: "o1", label: "Set up EVV tracking", detail: o.evv ?? "", link: "/evv", linkLabel: "EVV System" },
+        { id: "o2", label: "Configure billing & submit first claim", detail: o.billing ?? "", link: "/billing", linkLabel: "Billing" },
+        { id: "o3", label: "Run Salary Benchmarks for your roles", detail: o.staffing ?? "", link: "/staffing-tools", linkLabel: "Staffing Tools" },
+        { id: "o4", label: "Set up Compliance Calendar reminders", detail: "Add your key regulatory dates — certification renewals, training deadlines, and audit prep milestones.", link: "/calendar", linkLabel: "Calendar" },
+        { id: "o5", label: "Upload core documents to Document Vault", detail: "Store your policies, emergency plans, fire inspection reports, and vehicle records in the secure vault.", link: "/documents", linkLabel: "Documents" },
       ],
     },
     {
@@ -182,10 +185,10 @@ function buildPhases(providerType: ProviderTypeId | null): PhaseData[] {
       color: "text-green-500",
       badge: "Launch",
       tasks: [
-        { id: "g1", label: "Enter real client/resident data", detail: g.realdata ?? "" },
-        { id: "g2", label: "Onboard your first staff members", detail: g.staff ?? "" },
-        { id: "g3", label: "Turn off Demo Mode — you're live!", detail: "Disable Demo Mode so all modules show your real data. You're now fully operational." },
-        { id: "g4", label: "Run your first real billing cycle", detail: "Submit actual claims, track submissions, and verify your billing workflow is end-to-end." },
+        { id: "g1", label: "Enter real client/resident data", detail: g.realdata ?? "", link: "/evv", linkLabel: "EVV Clients" },
+        { id: "g2", label: "Onboard your first staff members", detail: g.staff ?? "", link: "/staff-onboarding", linkLabel: "Staff Onboarding" },
+        { id: "g3", label: "Turn off Demo Mode — you're live!", detail: "Disable Demo Mode so all modules show your real data. You're now fully operational.", link: "/command-center", linkLabel: "Command Center" },
+        { id: "g4", label: "Run your first real billing cycle", detail: "Submit actual claims, track submissions, and verify your billing workflow is end-to-end.", link: "/billing", linkLabel: "Billing" },
       ],
     },
     {
@@ -196,11 +199,11 @@ function buildPhases(providerType: ProviderTypeId | null): PhaseData[] {
       color: "text-purple-500",
       badge: "Refine",
       tasks: [
-        { id: "t1", label: "Run a Mock Audit / demo survey", detail: opt.demo ?? "" },
-        { id: "t2", label: "Review reports & fix billing gaps", detail: opt.review ?? "" },
-        { id: "t3", label: "Explore advanced tools (Staffing Scanner, Game Plan)", detail: "Dive into the Salary Intelligence Scanner, Competitor Comparison, and your SCALE Effect Blueprint for long-term strategy." },
-        { id: "t4", label: "Set weekly review cadence", detail: "Block 30 minutes each week to check your Compliance Score, billing metrics, and staffing benchmarks in the Command Center." },
-        { id: "t5", label: "Share FocusOS with your team", detail: "Use Staff Onboarding to invite team members, assign trainings, and set up role-based access." },
+        { id: "t1", label: "Run a Mock Audit / demo survey", detail: opt.demo ?? "", link: "/site-prep", linkLabel: "Site Prep" },
+        { id: "t2", label: "Review reports & fix billing gaps", detail: opt.review ?? "", link: "/billing", linkLabel: "Billing" },
+        { id: "t3", label: "Explore advanced tools (Staffing Scanner, Game Plan)", detail: "Dive into the Salary Intelligence Scanner, Competitor Comparison, and your SCALE Effect Blueprint for long-term strategy.", link: "/game-plan", linkLabel: "Game Plan" },
+        { id: "t4", label: "Set weekly review cadence", detail: "Block 30 minutes each week to check your Compliance Score, billing metrics, and staffing benchmarks in the Command Center.", link: "/command-center", linkLabel: "Command Center" },
+        { id: "t5", label: "Share FocusOS with your team", detail: "Use Staff Onboarding to invite team members, assign trainings, and set up role-based access.", link: "/staff-onboarding", linkLabel: "Staff Onboarding" },
       ],
     },
   ];
@@ -208,8 +211,8 @@ function buildPhases(providerType: ProviderTypeId | null): PhaseData[] {
 
 // ─── TTS Script Builder ─────────────────────────────────────
 function buildTtsScript(phase: PhaseData, providerLabel: string): string {
-  const taskList = phase.tasks.map((t, i) => `Step ${i + 1}: ${t.label}. ${t.detail}`).join(". ");
-  return `Welcome to ${phase.title}, covering ${phase.days}. As a ${providerLabel} provider, here's your focus. ${taskList}`;
+  const taskList = phase.tasks.map((t, i) => `Step ${i + 1}: ${t.label}. ${t.detail}${t.linkLabel ? ` You can navigate directly to the ${t.linkLabel} page to get started.` : ""}`).join(". ");
+  return `Welcome to ${phase.title}, covering ${phase.days}. As a ${providerLabel} provider, here's your focus. ${taskList}. When you're done with this phase, use the Next Phase button at the bottom to continue your journey.`;
 }
 
 // ─── Storage ────────────────────────────────────────────────
@@ -228,6 +231,7 @@ function saveProgress(data: Record<string, boolean>) {
 
 // ─── Page Component ─────────────────────────────────────────
 export default function First30DaysPage() {
+  const navigate = useNavigate();
   const { providerType } = useProviderType();
   const providerConfig = providerType ? PROVIDER_TYPE_CONFIG[providerType] : null;
   const providerLabel = providerConfig?.shortLabel ?? "HCBS";
@@ -278,7 +282,7 @@ export default function First30DaysPage() {
   };
 
   // Intro TTS
-  const introTts = `Welcome to your First 30 Days roadmap with Focus O-S. As a ${providerLabel} provider, this plan will get you fully operational in just 7 days, then spend the remaining time testing and optimizing. Let's walk through each phase together.`;
+  const introTts = `Welcome to your First 30 Days roadmap with Focus O-S. As a ${providerLabel} provider, this plan will get you fully operational in just 7 days, then spend the remaining time testing and optimizing. Each step includes a direct link to the relevant page so you can jump right in. Use the Next Phase and Previous Phase buttons to navigate between phases. Let's walk through each phase together.`;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
@@ -345,7 +349,7 @@ export default function First30DaysPage() {
           const ttsScript = buildTtsScript(phase, providerLabel);
 
           return (
-            <Card key={phase.id} className={cn("overflow-hidden transition-shadow", phaseComplete && "ring-1 ring-green-300")}>
+            <Card key={phase.id} id={`phase-${phase.id}`} className={cn("overflow-hidden transition-shadow scroll-mt-24", phaseComplete && "ring-1 ring-green-300")}>
               {/* Phase Header */}
               <button
                 onClick={() => togglePhase(phase.id)}
@@ -418,12 +422,57 @@ export default function First30DaysPage() {
                             <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
                               {task.detail}
                             </p>
+                            {task.link && (
+                              <Button
+                                variant="link"
+                                size="sm"
+                                className="h-auto p-0 mt-1 text-xs gap-1 text-primary"
+                                onClick={() => navigate(task.link!)}
+                              >
+                                <ExternalLink className="h-3 w-3" />
+                                Go to {task.linkLabel ?? task.label}
+                              </Button>
+                            )}
                           </div>
                           {completed[task.id] && (
                             <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />
                           )}
                         </div>
                       ))}
+
+                      {/* Phase Navigation */}
+                      <div className="flex items-center justify-between pt-3 border-t border-border/30 mt-3">
+                        {phaseIdx > 0 ? (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="gap-1 text-xs"
+                            onClick={() => {
+                              const prevId = phases[phaseIdx - 1].id;
+                              setExpandedPhases(new Set([prevId]));
+                              document.getElementById(`phase-${prevId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                            }}
+                          >
+                            <ArrowLeft className="h-3.5 w-3.5" />
+                            {phases[phaseIdx - 1].title}
+                          </Button>
+                        ) : <div />}
+                        {phaseIdx < phases.length - 1 ? (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="gap-1 text-xs"
+                            onClick={() => {
+                              const nextId = phases[phaseIdx + 1].id;
+                              setExpandedPhases(new Set([nextId]));
+                              document.getElementById(`phase-${nextId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                            }}
+                          >
+                            {phases[phaseIdx + 1].title}
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Button>
+                        ) : <div />}
+                      </div>
                     </div>
                   </motion.div>
                 )}
