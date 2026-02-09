@@ -3,11 +3,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Progress } from "@/components/ui/progress";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Calculator, DollarSign, TrendingUp, TrendingDown, AlertTriangle,
-  CheckCircle2, Volume2, VolumeX, BarChart3
+  CheckCircle2, Volume2, VolumeX, BarChart3, RotateCcw
 } from "lucide-react";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import { ProviderTypeSelector } from "./ProviderTypeSelector";
@@ -16,6 +15,7 @@ import { getPositionTemplates } from "@/data/positionTemplateData";
 import { useDemo } from "@/contexts/DemoContext";
 import { stopSpeaking } from "@/lib/speechUtils";
 import { supabase } from "@/integrations/supabase/client";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 
 interface BenchmarkResult {
@@ -24,9 +24,10 @@ interface BenchmarkResult {
   marketLow: number;
   marketMedian: number;
   marketHigh: number;
-  percentile: number; // where current wage falls (0-100)
-  status: "below" | "competitive" | "above";
-  gap: number; // annual gap vs median
+  percentile: number;
+  status: "below" | "competitive" | "above" | "empty";
+  gap: number;
+  hasData: boolean;
 }
 
 function TTSButton({ text, label }: { text: string; label: string }) {
@@ -56,22 +57,30 @@ export function SalaryBenchmarkCalculator() {
   const [currentWages, setCurrentWages] = useState<Record<string, number>>({});
   const [headcounts, setHeadcounts] = useState<Record<string, number>>({});
   const [marketData, setMarketData] = useState<any[]>([]);
+  const [includedRoles, setIncludedRoles] = useState<Set<string>>(new Set());
 
   // Load market data from DB or demo
   useEffect(() => {
     if (!selectedProvider) return;
     if (isDemoMode) {
-      setMarketData(DEMO_SALARY_RESULTS[selectedProvider] || []);
+      const demoData = DEMO_SALARY_RESULTS[selectedProvider] || [];
+      setMarketData(demoData);
       // Auto-populate demo wages slightly below median
       const demoWages: Record<string, number> = {};
       const demoHeadcounts: Record<string, number> = {};
-      (DEMO_SALARY_RESULTS[selectedProvider] || []).forEach(r => {
+      const demoIncluded = new Set<string>();
+      demoData.forEach((r: any) => {
         demoWages[r.role_title] = Math.round((r.hourly_median * 0.9) * 100) / 100;
         demoHeadcounts[r.role_title] = Math.floor(Math.random() * 6) + 2;
+        demoIncluded.add(r.role_title);
       });
       setCurrentWages(demoWages);
       setHeadcounts(demoHeadcounts);
+      setIncludedRoles(demoIncluded);
     } else {
+      setCurrentWages({});
+      setHeadcounts({});
+      setIncludedRoles(new Set());
       loadMarketData(selectedProvider);
     }
   }, [selectedProvider, isDemoMode]);
@@ -84,9 +93,7 @@ export function SalaryBenchmarkCalculator() {
       .order("role_title");
     if (data && data.length > 0) {
       setMarketData(data);
-      // Don't overwrite user-entered wages on re-load
     } else {
-      // Fall back to template data
       const templates = getPositionTemplates(providerType);
       setMarketData(templates.map(t => ({
         role_title: t.title,
@@ -97,13 +104,38 @@ export function SalaryBenchmarkCalculator() {
     }
   }
 
+  function handleClearData() {
+    setCurrentWages({});
+    setHeadcounts({});
+    setIncludedRoles(new Set());
+  }
+
+  function toggleRole(role: string) {
+    setIncludedRoles(prev => {
+      const next = new Set(prev);
+      if (next.has(role)) next.delete(role);
+      else next.add(role);
+      return next;
+    });
+  }
+
+  function toggleAllRoles() {
+    if (includedRoles.size === marketData.length) {
+      setIncludedRoles(new Set());
+    } else {
+      setIncludedRoles(new Set(marketData.map((md: any) => md.role_title)));
+    }
+  }
+
   const benchmarks: BenchmarkResult[] = useMemo(() => {
     return marketData.map((md: any) => {
       const role = md.role_title;
       const current = currentWages[role] || 0;
+      const hc = headcounts[role] || 0;
       const low = md.hourly_low || 0;
       const median = md.hourly_median || 0;
       const high = md.hourly_high || 0;
+      const hasData = current > 0 && hc > 0;
 
       let percentile = 0;
       if (current <= low) percentile = 0;
@@ -111,22 +143,26 @@ export function SalaryBenchmarkCalculator() {
       else if (current <= median) percentile = ((current - low) / (median - low)) * 50;
       else percentile = 50 + ((current - median) / (high - median)) * 50;
 
-      const status: "below" | "competitive" | "above" =
+      const status: "below" | "competitive" | "above" | "empty" =
+        !hasData ? "empty" :
         percentile < 35 ? "below" : percentile > 70 ? "above" : "competitive";
 
-      const gap = (current - median) * 2080 * (headcounts[role] || 1);
+      const gap = hasData ? (current - median) * 2080 * hc : 0;
 
-      return { role, currentWage: current, marketLow: low, marketMedian: median, marketHigh: high, percentile: Math.round(percentile), status, gap };
+      return { role, currentWage: current, marketLow: low, marketMedian: median, marketHigh: high, percentile: Math.round(percentile), status, gap, hasData };
     });
   }, [marketData, currentWages, headcounts]);
 
-  const totalAnnualGap = benchmarks.reduce((s, b) => s + b.gap, 0);
-  const belowCount = benchmarks.filter(b => b.status === "below").length;
-  const competitiveCount = benchmarks.filter(b => b.status === "competitive").length;
-  const aboveCount = benchmarks.filter(b => b.status === "above").length;
-  const totalHeadcount = Object.values(headcounts).reduce((s, h) => s + h, 0);
+  // Only count included roles for summary
+  const includedBenchmarks = benchmarks.filter(b => includedRoles.has(b.role));
+  const activeBenchmarks = includedBenchmarks.filter(b => b.hasData);
+  const totalAnnualGap = activeBenchmarks.reduce((s, b) => s + b.gap, 0);
+  const belowCount = activeBenchmarks.filter(b => b.status === "below").length;
+  const competitiveCount = activeBenchmarks.filter(b => b.status === "competitive").length;
+  const aboveCount = activeBenchmarks.filter(b => b.status === "above").length;
+  const totalHeadcount = includedBenchmarks.reduce((s, b) => s + (headcounts[b.role] || 0), 0);
 
-  const ttsScript = `The Salary Benchmark Calculator compares your current wages against market data for ${benchmarks.length} roles. ${belowCount} roles are below market, ${competitiveCount} are competitive, and ${aboveCount} are above market. Your total annual compensation gap versus median is $${Math.abs(totalAnnualGap).toLocaleString()} ${totalAnnualGap < 0 ? "below" : "above"} market.`;
+  const ttsScript = `The Salary Benchmark Calculator compares your current wages against market data for ${activeBenchmarks.length} roles. ${belowCount} roles are below market, ${competitiveCount} are competitive, and ${aboveCount} are above market. Your total annual compensation gap versus median is $${Math.abs(totalAnnualGap).toLocaleString()} ${totalAnnualGap < 0 ? "below" : "above"} market.`;
 
   return (
     <div className="space-y-4">
@@ -138,12 +174,26 @@ export function SalaryBenchmarkCalculator() {
               <CardTitle className="text-base">Salary Benchmark Calculator</CardTitle>
               {isDemoMode && <Badge variant="outline" className="text-[10px] bg-orange-100 text-orange-700 border-orange-300">Demo</Badge>}
             </div>
-            <TTSButton text={ttsScript} label="Listen" />
+            <div className="flex items-center gap-1">
+              {!isDemoMode && (
+                <TooltipProvider delayDuration={0}>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button variant="ghost" size="sm" onClick={handleClearData} className="h-7 w-7 p-0">
+                        <RotateCcw className="h-3.5 w-3.5" />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="text-xs px-2 py-1">Clear all data</TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              )}
+              <TTSButton text={ttsScript} label="Listen" />
+            </div>
           </div>
         </CardHeader>
         <CardContent className="pt-0 pb-3 px-4">
           <p className="text-sm text-muted-foreground mb-3">
-            Compare your wages against market data. Enter what you currently pay and see where you stand.
+            Compare your wages against market data. Select positions to include, enter what you currently pay, and see where you stand.
           </p>
           <ProviderTypeSelector
             selectedProvider={selectedProvider}
@@ -152,111 +202,136 @@ export function SalaryBenchmarkCalculator() {
         </CardContent>
       </Card>
 
-      {/* Summary Cards */}
-      {benchmarks.length > 0 && (
-        <>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div className="border rounded-lg p-2.5 text-center">
-              <p className="text-lg font-bold text-red-600">{belowCount}</p>
-              <p className="text-[10px] text-muted-foreground">Below Market</p>
-            </div>
-            <div className="border rounded-lg p-2.5 text-center">
-              <p className="text-lg font-bold text-emerald-600">{competitiveCount}</p>
-              <p className="text-[10px] text-muted-foreground">Competitive</p>
-            </div>
-            <div className="border rounded-lg p-2.5 text-center">
-              <p className="text-lg font-bold text-blue-600">{aboveCount}</p>
-              <p className="text-[10px] text-muted-foreground">Above Market</p>
-            </div>
-            <div className="border rounded-lg p-2.5 text-center">
-              <p className={`text-lg font-bold ${totalAnnualGap < 0 ? "text-red-600" : "text-emerald-600"}`}>
-                {totalAnnualGap < 0 ? "-" : "+"}${Math.abs(totalAnnualGap).toLocaleString()}
-              </p>
-              <p className="text-[10px] text-muted-foreground">Annual Gap ({totalHeadcount} staff)</p>
-            </div>
+      {/* Summary Cards — only show when there's actual data */}
+      {activeBenchmarks.length > 0 && (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="border rounded-lg p-2.5 text-center">
+            <p className="text-lg font-bold text-red-600">{belowCount}</p>
+            <p className="text-[10px] text-muted-foreground">Below Market</p>
+          </div>
+          <div className="border rounded-lg p-2.5 text-center">
+            <p className="text-lg font-bold text-emerald-600">{competitiveCount}</p>
+            <p className="text-[10px] text-muted-foreground">Competitive</p>
+          </div>
+          <div className="border rounded-lg p-2.5 text-center">
+            <p className="text-lg font-bold text-blue-600">{aboveCount}</p>
+            <p className="text-[10px] text-muted-foreground">Above Market</p>
+          </div>
+          <div className="border rounded-lg p-2.5 text-center">
+            <p className={`text-lg font-bold ${totalAnnualGap < 0 ? "text-red-600" : "text-emerald-600"}`}>
+              {totalAnnualGap < 0 ? "-" : "+"}${Math.abs(totalAnnualGap).toLocaleString()}
+            </p>
+            <p className="text-[10px] text-muted-foreground">Annual Gap ({totalHeadcount} staff)</p>
+          </div>
+        </div>
+      )}
+
+      {/* Role Selection + Comparison */}
+      {marketData.length > 0 && (
+        <div className="space-y-2">
+          {/* Select All toggle */}
+          <div className="flex items-center gap-2 px-1">
+            <Checkbox
+              id="select-all"
+              checked={includedRoles.size === marketData.length}
+              onCheckedChange={toggleAllRoles}
+            />
+            <label htmlFor="select-all" className="text-xs text-muted-foreground cursor-pointer">
+              {includedRoles.size === marketData.length ? "Deselect all" : "Select all"} ({marketData.length} positions)
+            </label>
           </div>
 
-          {/* Role-by-Role Comparison */}
-          <div className="space-y-2">
-            {benchmarks.map((b) => {
-              const statusConfig = {
-                below: { color: "text-red-600", bg: "bg-red-50 dark:bg-red-950/20", border: "border-red-200 dark:border-red-800", icon: TrendingDown },
-                competitive: { color: "text-emerald-600", bg: "bg-emerald-50 dark:bg-emerald-950/20", border: "border-emerald-200 dark:border-emerald-800", icon: CheckCircle2 },
-                above: { color: "text-blue-600", bg: "bg-blue-50 dark:bg-blue-950/20", border: "border-blue-200 dark:border-blue-800", icon: TrendingUp },
-              }[b.status];
+          {benchmarks.map((b) => {
+            const isIncluded = includedRoles.has(b.role);
+            const statusConfig = {
+              empty: { color: "text-muted-foreground", bg: "bg-muted/30", border: "border-border", icon: BarChart3 },
+              below: { color: "text-red-600", bg: "bg-red-50 dark:bg-red-950/20", border: "border-red-200 dark:border-red-800", icon: TrendingDown },
+              competitive: { color: "text-emerald-600", bg: "bg-emerald-50 dark:bg-emerald-950/20", border: "border-emerald-200 dark:border-emerald-800", icon: CheckCircle2 },
+              above: { color: "text-blue-600", bg: "bg-blue-50 dark:bg-blue-950/20", border: "border-blue-200 dark:border-blue-800", icon: TrendingUp },
+            }[b.status];
 
-              return (
-                <Card key={b.role} className={`${statusConfig.bg} ${statusConfig.border}`}>
-                  <CardContent className="py-3 px-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2">
-                        <statusConfig.icon className={`h-4 w-4 ${statusConfig.color}`} />
-                        <span className="text-sm font-medium">{b.role}</span>
-                      </div>
+            return (
+              <Card key={b.role} className={`${isIncluded ? statusConfig.bg : "bg-muted/10 opacity-60"} ${statusConfig.border} transition-opacity`}>
+                <CardContent className="py-3 px-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <Checkbox
+                        checked={isIncluded}
+                        onCheckedChange={() => toggleRole(b.role)}
+                      />
+                      <statusConfig.icon className={`h-4 w-4 ${statusConfig.color}`} />
+                      <span className="text-sm font-medium">{b.role}</span>
+                    </div>
+                    {b.hasData && (
                       <Badge variant="outline" className={`text-[10px] ${
                         b.status === "below" ? "bg-red-100 text-red-700 border-red-300" :
                         b.status === "competitive" ? "bg-emerald-100 text-emerald-700 border-emerald-300" :
-                        "bg-blue-100 text-blue-700 border-blue-300"
+                        b.status === "above" ? "bg-blue-100 text-blue-700 border-blue-300" :
+                        ""
                       }`}>
                         {b.percentile}th percentile
                       </Badge>
-                    </div>
+                    )}
+                  </div>
 
-                    <div className="grid grid-cols-3 gap-2 mb-2">
-                      <div className="space-y-1">
-                        <label className="text-[10px] text-muted-foreground">Your $/hr</label>
-                        <Input
-                          type="number"
-                          step="0.25"
-                          value={currentWages[b.role] || ""}
-                          onChange={(e) => setCurrentWages(prev => ({ ...prev, [b.role]: parseFloat(e.target.value) || 0 }))}
-                          className="h-7 text-xs"
-                          placeholder="0.00"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <label className="text-[10px] text-muted-foreground">Headcount</label>
-                        <Input
-                          type="number"
-                          value={headcounts[b.role] || ""}
-                          onChange={(e) => setHeadcounts(prev => ({ ...prev, [b.role]: parseInt(e.target.value) || 0 }))}
-                          className="h-7 text-xs"
-                          placeholder="0"
-                        />
-                      </div>
-                      <div className="text-right">
-                        <label className="text-[10px] text-muted-foreground block">Annual Gap</label>
+                  <div className="grid grid-cols-3 gap-2 mb-2">
+                    <div className="space-y-1">
+                      <label className="text-[10px] text-muted-foreground">Your $/hr</label>
+                      <Input
+                        type="number"
+                        step="0.25"
+                        value={currentWages[b.role] || ""}
+                        onChange={(e) => setCurrentWages(prev => ({ ...prev, [b.role]: parseFloat(e.target.value) || 0 }))}
+                        className="h-7 text-xs"
+                        placeholder="0.00"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[10px] text-muted-foreground">Headcount</label>
+                      <Input
+                        type="number"
+                        value={headcounts[b.role] || ""}
+                        onChange={(e) => setHeadcounts(prev => ({ ...prev, [b.role]: parseInt(e.target.value) || 0 }))}
+                        className="h-7 text-xs"
+                        placeholder="0"
+                      />
+                    </div>
+                    <div className="text-right">
+                      <label className="text-[10px] text-muted-foreground block">Annual Gap</label>
+                      {b.hasData ? (
                         <span className={`text-xs font-bold ${b.gap < 0 ? "text-red-600" : b.gap > 0 ? "text-emerald-600" : ""}`}>
                           {b.gap < 0 ? "-" : b.gap > 0 ? "+" : ""}${Math.abs(b.gap).toLocaleString()}
                         </span>
-                      </div>
-                    </div>
-
-                    {/* Wage Position Bar */}
-                    <div className="relative h-6 bg-muted rounded-full overflow-hidden">
-                      <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-red-400 via-amber-400 to-emerald-400 rounded-full" style={{ width: "100%" }} />
-                      {b.currentWage > 0 && (
-                        <div
-                          className="absolute top-0 bottom-0 w-0.5 bg-foreground z-10"
-                          style={{ left: `${Math.min(Math.max(b.percentile, 2), 98)}%` }}
-                        >
-                          <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap">
-                            ${b.currentWage.toFixed(2)}
-                          </div>
-                        </div>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">—</span>
                       )}
                     </div>
-                    <div className="flex justify-between text-[9px] text-muted-foreground mt-0.5">
-                      <span>${b.marketLow.toFixed(2)}</span>
-                      <span className="font-semibold">Median: ${b.marketMedian.toFixed(2)}</span>
-                      <span>${b.marketHigh.toFixed(2)}</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </>
+                  </div>
+
+                  {/* Wage Position Bar */}
+                  <div className="relative h-6 bg-muted rounded-full overflow-hidden">
+                    <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-red-400 via-amber-400 to-emerald-400 rounded-full" style={{ width: "100%" }} />
+                    {b.currentWage > 0 && (
+                      <div
+                        className="absolute top-0 bottom-0 w-0.5 bg-foreground z-10"
+                        style={{ left: `${Math.min(Math.max(b.percentile, 2), 98)}%` }}
+                      >
+                        <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap">
+                          ${b.currentWage.toFixed(2)}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex justify-between text-[9px] text-muted-foreground mt-0.5">
+                    <span>${b.marketLow.toFixed(2)}</span>
+                    <span className="font-semibold">Median: ${b.marketMedian.toFixed(2)}</span>
+                    <span>${b.marketHigh.toFixed(2)}</span>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
       )}
 
       {!selectedProvider && (
