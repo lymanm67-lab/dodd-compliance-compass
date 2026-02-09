@@ -4,7 +4,7 @@ import {
   ChevronDown, ChevronUp, CheckCircle2, Circle, Rocket, 
   Settings, Zap, TrendingUp, Volume2, VolumeX, PartyPopper,
   Calendar, Target, Lightbulb, ExternalLink, ArrowLeft, ArrowRight,
-  Star, Trophy
+  Star, Trophy, Users
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Progress } from "@/components/ui/progress";
@@ -514,6 +514,37 @@ export default function First30DaysPage() {
 
       {/* Reminder Opt-In */}
       {!isDemoMode && <ReminderOptInCard />}
+
+      {/* FAST Start — Group Coaching CTA */}
+      <Card className="border-violet-300 dark:border-violet-700 bg-gradient-to-br from-violet-50 to-primary/5 dark:from-violet-950/30 dark:to-primary/5 overflow-hidden">
+        <CardContent className="py-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="p-2.5 rounded-xl bg-violet-100 dark:bg-violet-900/40 shrink-0">
+              <Users className="h-6 w-6 text-violet-600 dark:text-violet-400" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-semibold text-foreground">⚡ FAST Start Option</h3>
+                <Badge className="bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 border-violet-300 dark:border-violet-700 text-[10px]">
+                  Founding Members
+                </Badge>
+              </div>
+              <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+                Skip the learning curve — join the <strong className="text-foreground">FocusOS Founding Members Orientation</strong> with Dr. Lyman Montgomery. 
+                Get hands-on group coaching, live compliance guidance, and accountability to fast-track your first 30 days.
+              </p>
+            </div>
+            <Button
+              onClick={() => navigate("/group-coaching")}
+              className="gap-1.5 bg-violet-600 hover:bg-violet-700 text-white shrink-0"
+              size="sm"
+            >
+              <Rocket className="h-3.5 w-3.5" />
+              Join Coaching
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Phases */}
       <div className="space-y-4">
