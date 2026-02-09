@@ -7,6 +7,11 @@ import { Separator } from "@/components/ui/separator";
 import { useAffiliate } from "@/hooks/useAffiliate";
 import { useAuth } from "@/hooks/useAuth";
 import { SEOHead } from "@/components/SEOHead";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
+import { AffiliateTTSInstructions } from "@/components/affiliate/AffiliateTTSInstructions";
+import { DEMO_AFFILIATE_DATA, DEMO_REFERRAL_SCENARIOS } from "@/data/demoAffiliateData";
 import {
   Users,
   DollarSign,
@@ -28,21 +33,31 @@ import { Link } from "react-router-dom";
 
 export default function AffiliateDashboardPage() {
   const { user } = useAuth();
-  const { data, loading, enrolling, enroll, getOnboardingLink, getDashboardLink, referralLink } = useAffiliate();
+  const { data: liveData, loading, enrolling, enroll, getOnboardingLink, getDashboardLink, referralLink } = useAffiliate();
+  const { isDemoMode } = useDemo();
   const [copied, setCopied] = useState(false);
 
+  // Use demo data when demo mode is active
+  const data = isDemoMode ? DEMO_AFFILIATE_DATA : liveData;
+  const demoReferralLink = isDemoMode ? `${window.location.origin}/pricing?ref=FOS-D3M0-KXYZ12` : referralLink;
+
   const copyLink = () => {
-    if (!referralLink) return;
-    navigator.clipboard.writeText(referralLink);
+    const link = demoReferralLink;
+    if (!link) return;
+    navigator.clipboard.writeText(link);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  if (!user) {
+  if (!user && !isDemoMode) {
     return (
       <>
         <SEOHead title="Affiliate Program — FocusOS" description="Earn 20% recurring commission by referring DD providers to FocusOS." />
         <div className="container mx-auto py-12 px-4 max-w-3xl text-center">
+          <DemoModeActivationTip 
+            description="sample affiliate referrals, commissions, and payout scenarios"
+            className="mb-6"
+          />
           <Gift className="h-16 w-16 mx-auto text-primary mb-4" />
           <h1 className="text-3xl font-bold mb-3">FocusOS Affiliate Program</h1>
           <p className="text-muted-foreground mb-6">Sign in to join our affiliate program and start earning.</p>
@@ -54,7 +69,7 @@ export default function AffiliateDashboardPage() {
     );
   }
 
-  if (loading) {
+  if (loading && !isDemoMode) {
     return (
       <div className="container mx-auto py-12 px-4 flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
@@ -62,12 +77,17 @@ export default function AffiliateDashboardPage() {
     );
   }
 
-  // Not enrolled yet — show enrollment CTA
-  if (!data?.enrolled) {
+  // Not enrolled yet — show enrollment CTA (skip in demo mode)
+  if (!data?.enrolled && !isDemoMode) {
     return (
       <>
         <SEOHead title="Join the Affiliate Program — FocusOS" description="Earn 20% recurring commission by referring DD providers to FocusOS." />
         <div className="container mx-auto py-8 px-4 max-w-4xl">
+          <DemoModeActivationTip 
+            description="sample affiliate referrals, commissions, and payout scenarios"
+            className="mb-6"
+          />
+
           <div className="text-center mb-10">
             <Gift className="h-14 w-14 mx-auto text-primary mb-4" />
             <h1 className="text-3xl font-bold mb-2">FocusOS Affiliate Program</h1>
@@ -138,12 +158,25 @@ export default function AffiliateDashboardPage() {
     );
   }
 
-  const { profile, stats } = data;
+  const profile = data?.profile;
+  const stats = data?.stats;
 
   return (
     <>
       <SEOHead title="Affiliate Dashboard — FocusOS" description="Track your referrals, commissions, and payouts." />
       <div className="container mx-auto py-8 px-4 max-w-5xl">
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip 
+          description="sample affiliate referrals, commissions, and payout scenarios"
+          className="mb-6"
+        />
+
+        {/* TTS Instructions (visible in demo mode) */}
+        <AffiliateTTSInstructions />
+
+        {/* Demo Data Indicator */}
+        {isDemoMode && <DemoDataIndicator className="mb-4" />}
+
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
@@ -160,7 +193,7 @@ export default function AffiliateDashboardPage() {
         </div>
 
         {/* Onboarding Banner */}
-        {!profile?.stripe_onboarding_complete && (
+        {!profile?.stripe_onboarding_complete && !isDemoMode && (
           <Card className="mb-6 border-primary/30 bg-primary/5">
             <CardContent className="flex items-center justify-between py-4">
               <div>
@@ -186,7 +219,7 @@ export default function AffiliateDashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="flex gap-2">
-              <Input value={referralLink || ""} readOnly className="font-mono text-sm" />
+              <Input value={demoReferralLink || ""} readOnly className="font-mono text-sm" />
               <Button variant="outline" onClick={copyLink} className="shrink-0 gap-1.5">
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 {copied ? "Copied" : "Copy"}
@@ -266,15 +299,69 @@ export default function AffiliateDashboardPage() {
           </CardContent>
         </Card>
 
+        {/* Demo Referral Scenarios */}
+        {isDemoMode && (
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle className="text-base flex items-center gap-2">
+                <Users className="h-4 w-4" />
+                Referral Activity
+              </CardTitle>
+              <CardDescription>Detailed breakdown of your referred providers and earnings</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b">
+                      <th className="text-left py-2 pr-4 font-medium text-muted-foreground">Referral</th>
+                      <th className="text-left py-2 pr-4 font-medium text-muted-foreground">Status</th>
+                      <th className="text-left py-2 pr-4 font-medium text-muted-foreground">Plan</th>
+                      <th className="text-right py-2 pr-4 font-medium text-muted-foreground">Monthly</th>
+                      <th className="text-right py-2 pr-4 font-medium text-muted-foreground">Months</th>
+                      <th className="text-right py-2 font-medium text-muted-foreground">Total Earned</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {DEMO_REFERRAL_SCENARIOS.map((ref, i) => (
+                      <tr key={i} className="border-b last:border-0">
+                        <td className="py-2.5 pr-4 font-medium">{ref.name}</td>
+                        <td className="py-2.5 pr-4">
+                          <Badge variant={ref.status === "subscribed" ? "default" : "secondary"} className="text-xs">
+                            {ref.status === "subscribed" ? "Subscribed" : "Signed Up"}
+                          </Badge>
+                        </td>
+                        <td className="py-2.5 pr-4 text-muted-foreground">{ref.plan}</td>
+                        <td className="py-2.5 pr-4 text-right">
+                          {ref.monthlyCommission > 0 ? `$${ref.monthlyCommission.toFixed(2)}` : "—"}
+                        </td>
+                        <td className="py-2.5 pr-4 text-right">{ref.monthsActive || "—"}</td>
+                        <td className="py-2.5 text-right font-medium">
+                          {ref.totalEarned > 0 ? `$${ref.totalEarned.toFixed(2)}` : "—"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Stripe Dashboard */}
-        {profile?.stripe_onboarding_complete && (
+        {(profile?.stripe_onboarding_complete || isDemoMode) && (
           <Card>
             <CardContent className="flex items-center justify-between py-4">
               <div>
                 <p className="font-medium">Stripe Payout Dashboard</p>
                 <p className="text-sm text-muted-foreground">View detailed payout history and manage your bank account.</p>
               </div>
-              <Button variant="outline" onClick={getDashboardLink} className="gap-2">
+              <Button 
+                variant="outline" 
+                onClick={isDemoMode ? () => {} : getDashboardLink} 
+                className="gap-2"
+                disabled={isDemoMode}
+              >
                 <ExternalLink className="h-4 w-4" />
                 Open Dashboard
               </Button>
