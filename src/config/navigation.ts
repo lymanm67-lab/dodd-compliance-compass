@@ -153,6 +153,13 @@ export const navCategories: NavCategory[] = [
       { href: "/live-polls", label: "Live Polls", icon: Vote, iconColor: "text-cyan-400" },
     ],
   },
+  // 6d. FocusOS Connect (top-level for visibility)
+  {
+    label: "FocusOS Connect",
+    href: "/card-swap",
+    icon: Users,
+    iconColor: "text-pink-400",
+  },
   // 7. Sustaining & Growth
   {
     label: "Sustaining",

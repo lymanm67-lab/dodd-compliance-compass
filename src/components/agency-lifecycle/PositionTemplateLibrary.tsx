@@ -4,11 +4,17 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Users, Briefcase, ClipboardList, GraduationCap, Award,
   ChevronRight, DollarSign, FileDown, Volume2, VolumeX, Copy, Check,
   Plus, Pencil, Trash2,
 } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
 import {
   getPositionTemplates, PAY_GRADE_LABELS, CATEGORY_LABELS, PAY_GRADE_ORDER,
@@ -204,8 +210,8 @@ function TemplateCard({
   );
 }
 
-/* ─── Pill selector for categories with icon+text / icon-only on mobile ─── */
-function CategoryFilterPills({
+/* ─── Dropdown selector for position categories ─── */
+function CategoryFilterDropdown({
   categories,
   filterCategory,
   setFilterCategory,
@@ -218,45 +224,53 @@ function CategoryFilterPills({
   totalCount: number;
   selectedProvider: ServiceProviderTypeId;
 }) {
+  const activeCat = filterCategory ? CATEGORY_LABELS[filterCategory] : null;
+  const ActiveIcon = activeCat?.icon;
+
   return (
-    <TooltipProvider delayDuration={0}>
-      <div className="flex flex-wrap gap-1.5 mb-3">
-        <button
-          onClick={() => setFilterCategory(null)}
-          className={`text-xs px-2.5 py-1.5 rounded-lg border transition-all flex items-center gap-2 ${
-            !filterCategory ? "bg-foreground text-background font-semibold" : "bg-muted/50 text-muted-foreground hover:bg-muted"
-          }`}
-        >
-          <Users className="h-4 w-4 shrink-0" />
-          <span className="hidden sm:inline">All ({totalCount})</span>
-          <span className="sm:hidden">({totalCount})</span>
-        </button>
-        {categories.map(cat => {
-          const info = CATEGORY_LABELS[cat];
-          const Icon = info.icon;
-          const count = getPositionTemplates(selectedProvider).filter(t => t.category === cat).length;
-          const isActive = filterCategory === cat;
-          return (
-            <Tooltip key={cat}>
-              <TooltipTrigger asChild>
-                <button
-                  onClick={() => setFilterCategory(filterCategory === cat ? null : cat)}
-                  className={`text-xs px-2.5 py-1.5 rounded-lg border transition-all flex items-center gap-2 ${
-                    isActive ? `${info.color} font-semibold border-current/20` : "bg-muted/50 text-muted-foreground hover:bg-muted"
-                  }`}
-                >
+    <div className="mb-3">
+      <Select
+        value={filterCategory ?? "__all__"}
+        onValueChange={(val) => setFilterCategory(val === "__all__" ? null : val)}
+      >
+        <SelectTrigger className="w-full sm:w-[260px] h-9 text-xs">
+          <SelectValue>
+            {activeCat && ActiveIcon ? (
+              <span className="flex items-center gap-2">
+                <ActiveIcon className="h-4 w-4 shrink-0" />
+                {activeCat.shortLabel} ({getPositionTemplates(selectedProvider).filter(t => t.category === filterCategory).length})
+              </span>
+            ) : (
+              <span className="flex items-center gap-2">
+                <Users className="h-4 w-4 shrink-0" />
+                All Positions ({totalCount})
+              </span>
+            )}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent className="z-50 bg-popover">
+          <SelectItem value="__all__" className="text-xs">
+            <span className="flex items-center gap-2">
+              <Users className="h-4 w-4 shrink-0" />
+              All Positions ({totalCount})
+            </span>
+          </SelectItem>
+          {categories.map(cat => {
+            const info = CATEGORY_LABELS[cat];
+            const Icon = info.icon;
+            const count = getPositionTemplates(selectedProvider).filter(t => t.category === cat).length;
+            return (
+              <SelectItem key={cat} value={cat} className="text-xs">
+                <span className="flex items-center gap-2">
                   <Icon className="h-4 w-4 shrink-0" />
-                  <span className="hidden sm:inline">{info.shortLabel} ({count})</span>
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom" className="text-xs px-2 py-1 sm:hidden">
-                {info.label} ({count})
-              </TooltipContent>
-            </Tooltip>
-          );
-        })}
-      </div>
-    </TooltipProvider>
+                  {info.shortLabel} ({count})
+                </span>
+              </SelectItem>
+            );
+          })}
+        </SelectContent>
+      </Select>
+    </div>
   );
 }
 
@@ -387,9 +401,9 @@ export function PositionTemplateLibrary() {
             onSelect={(id) => { setSelectedProvider(id); setFilterCategory(null); }}
           />
 
-          {/* Category filter pills - icon + text / icon-only on mobile */}
+          {/* Category filter dropdown */}
           {categories.length > 1 && selectedProvider && (
-            <CategoryFilterPills
+            <CategoryFilterDropdown
               categories={categories}
               filterCategory={filterCategory}
               setFilterCategory={setFilterCategory}
