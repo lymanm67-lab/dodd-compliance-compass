@@ -1,15 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { Layout } from "@/components/Layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import {
   MessageSquare,
@@ -18,79 +16,20 @@ import {
   Eye,
   Clock,
   Search,
-  Tag,
   Users,
   BookOpen,
   HelpCircle,
   Lightbulb,
-  TrendingUp,
   Pin,
+  ChevronDown,
+  ChevronUp,
+  Volume2,
+  VolumeX,
+  Reply,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-
-// Demo data for forum posts
-const demoTopics = [
-  {
-    id: "1",
-    title: "Best practices for EVV compliance in rural Ohio counties?",
-    body: "We serve clients in Appalachian counties where GPS signals can be unreliable. What workarounds have you found for EVV clock-in verification?",
-    category: "compliance",
-    author: "Provider_OH_42",
-    replies: 12,
-    likes: 24,
-    views: 156,
-    pinned: true,
-    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "2",
-    title: "DODD survey prep — what are surveyors really looking for in 2025?",
-    body: "Just had our recertification survey. Sharing what they focused on: staff training documentation, incident reporting timelines, and ISP goal alignment.",
-    category: "resources",
-    author: "ComplianceQueen",
-    replies: 8,
-    likes: 31,
-    views: 203,
-    pinned: true,
-    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "3",
-    title: "DSP retention strategies that actually work",
-    body: "We reduced turnover by 40% with flexible scheduling and quarterly bonuses. What's working for your agency?",
-    category: "discussion",
-    author: "AgencyOwner_CLE",
-    replies: 15,
-    likes: 42,
-    views: 312,
-    pinned: false,
-    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "4",
-    title: "Has anyone integrated FocusOS with their existing payroll?",
-    body: "Looking at QuickBooks and Gusto integrations. Would love to hear real experiences before we set it up.",
-    category: "tips",
-    author: "NewProvider2025",
-    replies: 6,
-    likes: 18,
-    views: 94,
-    pinned: false,
-    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "5",
-    title: "MUI reporting — how quickly are you filing?",
-    body: "Our county board wants reporting within 24 hours. Is that standard across Ohio or is it county-specific?",
-    category: "compliance",
-    author: "QualityMgr_OH",
-    replies: 9,
-    likes: 15,
-    views: 127,
-    pinned: false,
-    createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-];
+import { forumTopics, ForumTopic, FORUM_TTS_SCRIPT } from "@/data/communityForumData";
+import { speakText, stopSpeaking } from "@/lib/speechUtils";
 
 const categories = [
   { id: "all", label: "All Topics", icon: MessageSquare },
@@ -100,6 +39,13 @@ const categories = [
   { id: "tips", label: "Tips & Tricks", icon: Lightbulb },
 ];
 
+const categoryBadgeColor: Record<string, string> = {
+  compliance: "bg-blue-500/20 text-blue-400",
+  resources: "bg-emerald-500/20 text-emerald-400",
+  discussion: "bg-purple-500/20 text-purple-400",
+  tips: "bg-amber-500/20 text-amber-400",
+};
+
 export default function CommunityForumPage() {
   const { user } = useAuth();
   const [search, setSearch] = useState("");
@@ -108,10 +54,12 @@ export default function CommunityForumPage() {
   const [newTitle, setNewTitle] = useState("");
   const [newBody, setNewBody] = useState("");
   const [newCategory, setNewCategory] = useState("discussion");
+  const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const filtered = demoTopics.filter((t) => {
+  const filtered = forumTopics.filter((t) => {
     const matchesCategory = activeCategory === "all" || t.category === activeCategory;
-    const matchesSearch = !search || t.title.toLowerCase().includes(search.toLowerCase());
+    const matchesSearch = !search || t.title.toLowerCase().includes(search.toLowerCase()) || t.body.toLowerCase().includes(search.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
@@ -120,58 +68,87 @@ export default function CommunityForumPage() {
 
   const handlePost = () => {
     if (!newTitle.trim()) return toast.error("Please enter a title");
-    toast.success("Post published! (Demo mode — community posts coming soon)");
+    toast.success("Post published! (Demo — community posts coming soon)");
     setNewPostOpen(false);
     setNewTitle("");
     setNewBody("");
   };
 
-  const categoryBadgeColor: Record<string, string> = {
-    compliance: "bg-blue-500/20 text-blue-400",
-    resources: "bg-emerald-500/20 text-emerald-400",
-    discussion: "bg-purple-500/20 text-purple-400",
-    tips: "bg-amber-500/20 text-amber-400",
-  };
+  const handleTTS = useCallback(() => {
+    if (isSpeaking) {
+      stopSpeaking();
+      setIsSpeaking(false);
+    } else {
+      setIsSpeaking(true);
+      speakText(FORUM_TTS_SCRIPT);
+      // Listen for speech end
+      const checkSpeaking = setInterval(() => {
+        if (!window.speechSynthesis.speaking) {
+          setIsSpeaking(false);
+          clearInterval(checkSpeaking);
+        }
+      }, 500);
+    }
+  }, [isSpeaking]);
+
+  const totalReplies = forumTopics.reduce((a, t) => a + t.replies.length, 0);
 
   return (
     <Layout>
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-4xl">
           {/* Header */}
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-start justify-between mb-6 gap-3">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-gradient-to-br from-purple-500 to-violet-600 shadow-lg">
+              <div className="p-3 rounded-xl bg-gradient-to-br from-purple-500 to-violet-600 shadow-lg shrink-0">
                 <MessageSquare className="h-6 w-6 text-white" />
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-foreground">Provider Community</h1>
-                <p className="text-sm text-muted-foreground">Peer Q&A, resources & shared knowledge</p>
+                <p className="text-sm text-muted-foreground">Peer Q&A, resources & shared knowledge for Ohio I/DD providers</p>
               </div>
             </div>
-            <Dialog open={newPostOpen} onOpenChange={setNewPostOpen}>
-              <DialogTrigger asChild>
-                <Button className="gap-1.5">
-                  <Plus className="h-4 w-4" /> New Post
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Create a Post</DialogTitle>
-                </DialogHeader>
-                <div className="space-y-3">
-                  <Input placeholder="Title..." value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
-                  <Textarea placeholder="Share your question or insight..." value={newBody} onChange={(e) => setNewBody(e.target.value)} rows={4} />
-                  <div className="flex gap-2">
-                    {categories.filter((c) => c.id !== "all").map((c) => (
-                      <Button key={c.id} variant={newCategory === c.id ? "default" : "outline"} size="sm" onClick={() => setNewCategory(c.id)}>
-                        {c.label}
-                      </Button>
-                    ))}
+            <div className="flex items-center gap-2 shrink-0">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant={isSpeaking ? "default" : "outline"}
+                    size="sm"
+                    onClick={handleTTS}
+                    className="gap-1.5"
+                  >
+                    {isSpeaking ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                    <span className="hidden sm:inline">{isSpeaking ? "Stop" : "How It Works"}</span>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>{isSpeaking ? "Stop audio" : "Listen to forum instructions"}</TooltipContent>
+              </Tooltip>
+              <Dialog open={newPostOpen} onOpenChange={setNewPostOpen}>
+                <DialogTrigger asChild>
+                  <Button className="gap-1.5" size="sm">
+                    <Plus className="h-4 w-4" />
+                    <span className="hidden sm:inline">New Post</span>
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Create a Post</DialogTitle>
+                  </DialogHeader>
+                  <div className="space-y-3">
+                    <Input placeholder="Title..." value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
+                    <Textarea placeholder="Share your question or insight..." value={newBody} onChange={(e) => setNewBody(e.target.value)} rows={4} />
+                    <div className="flex flex-wrap gap-2">
+                      {categories.filter((c) => c.id !== "all").map((c) => (
+                        <Button key={c.id} variant={newCategory === c.id ? "default" : "outline"} size="sm" onClick={() => setNewCategory(c.id)}>
+                          {c.label}
+                        </Button>
+                      ))}
+                    </div>
+                    <Button onClick={handlePost} className="w-full">Publish Post</Button>
                   </div>
-                  <Button onClick={handlePost} className="w-full">Publish Post</Button>
-                </div>
-              </DialogContent>
-            </Dialog>
+                </DialogContent>
+              </Dialog>
+            </div>
           </div>
 
           {/* Search & Filter */}
@@ -191,18 +168,44 @@ export default function CommunityForumPage() {
 
           {/* Stats */}
           <div className="grid grid-cols-3 gap-3 mb-6">
-            <Card className="border-0 shadow-sm"><CardContent className="py-3 text-center"><p className="text-xl font-bold text-foreground">{demoTopics.length}</p><p className="text-xs text-muted-foreground">Topics</p></CardContent></Card>
-            <Card className="border-0 shadow-sm"><CardContent className="py-3 text-center"><p className="text-xl font-bold text-foreground">{demoTopics.reduce((a, t) => a + t.replies, 0)}</p><p className="text-xs text-muted-foreground">Replies</p></CardContent></Card>
-            <Card className="border-0 shadow-sm"><CardContent className="py-3 text-center"><p className="text-xl font-bold text-foreground">127</p><p className="text-xs text-muted-foreground">Members</p></CardContent></Card>
+            <Card className="border-0 shadow-sm">
+              <CardContent className="py-3 text-center">
+                <p className="text-xl font-bold text-foreground">{forumTopics.length}</p>
+                <p className="text-xs text-muted-foreground">Topics</p>
+              </CardContent>
+            </Card>
+            <Card className="border-0 shadow-sm">
+              <CardContent className="py-3 text-center">
+                <p className="text-xl font-bold text-foreground">{totalReplies}</p>
+                <p className="text-xs text-muted-foreground">Replies</p>
+              </CardContent>
+            </Card>
+            <Card className="border-0 shadow-sm">
+              <CardContent className="py-3 text-center">
+                <p className="text-xl font-bold text-foreground">127</p>
+                <p className="text-xs text-muted-foreground">Members</p>
+              </CardContent>
+            </Card>
           </div>
 
           {/* Topics */}
           <div className="space-y-3">
             {pinned.map((topic) => (
-              <TopicCard key={topic.id} topic={topic} badgeColor={categoryBadgeColor} pinned />
+              <TopicCard
+                key={topic.id}
+                topic={topic}
+                expanded={expandedTopic === topic.id}
+                onToggle={() => setExpandedTopic(expandedTopic === topic.id ? null : topic.id)}
+                pinned
+              />
             ))}
             {regular.map((topic) => (
-              <TopicCard key={topic.id} topic={topic} badgeColor={categoryBadgeColor} />
+              <TopicCard
+                key={topic.id}
+                topic={topic}
+                expanded={expandedTopic === topic.id}
+                onToggle={() => setExpandedTopic(expandedTopic === topic.id ? null : topic.id)}
+              />
             ))}
             {filtered.length === 0 && (
               <div className="text-center py-12 text-muted-foreground">
@@ -217,29 +220,83 @@ export default function CommunityForumPage() {
   );
 }
 
-function TopicCard({ topic, badgeColor, pinned }: { topic: typeof demoTopics[0]; badgeColor: Record<string, string>; pinned?: boolean }) {
+function TopicCard({
+  topic,
+  pinned,
+  expanded,
+  onToggle,
+}: {
+  topic: ForumTopic;
+  pinned?: boolean;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  const handleReply = () => {
+    toast.success("Reply feature coming soon! (Demo mode)");
+  };
+
+  const handleLike = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    toast.success("Liked! (Demo mode)");
+  };
+
   return (
-    <Card className="border-0 shadow-md hover:shadow-lg transition-shadow cursor-pointer">
+    <Card className="border-0 shadow-md hover:shadow-lg transition-shadow">
       <CardContent className="py-4">
-        <div className="flex items-start gap-3">
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1">
-              {pinned && <Pin className="h-3 w-3 text-primary" />}
-              <Badge className={`text-[10px] ${badgeColor[topic.category] || ""}`}>{topic.category}</Badge>
+        {/* Topic Header — clickable */}
+        <div className="cursor-pointer" onClick={onToggle}>
+          <div className="flex items-start gap-3">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-1 flex-wrap">
+                {pinned && <Pin className="h-3 w-3 text-primary shrink-0" />}
+                <Badge className={`text-[10px] ${categoryBadgeColor[topic.category] || ""}`}>{topic.category}</Badge>
+              </div>
+              <h3 className="text-sm font-semibold text-foreground mb-1">{topic.title}</h3>
+              <p className="text-xs text-muted-foreground line-clamp-2">{topic.body}</p>
+              <div className="flex items-center gap-4 mt-2 text-[11px] text-muted-foreground flex-wrap">
+                <span className="flex items-center gap-1"><Users className="h-3 w-3" />{topic.author}</span>
+                <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{formatDistanceToNow(new Date(topic.createdAt), { addSuffix: true })}</span>
+              </div>
             </div>
-            <h3 className="text-sm font-semibold text-foreground mb-1">{topic.title}</h3>
-            <p className="text-xs text-muted-foreground line-clamp-2">{topic.body}</p>
-            <div className="flex items-center gap-4 mt-2 text-[11px] text-muted-foreground">
-              <span className="flex items-center gap-1"><Users className="h-3 w-3" />{topic.author}</span>
-              <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{formatDistanceToNow(new Date(topic.createdAt), { addSuffix: true })}</span>
+            <div className="flex flex-col items-end gap-1 text-[11px] text-muted-foreground shrink-0">
+              <span className="flex items-center gap-1"><MessageSquare className="h-3 w-3" />{topic.replies.length}</span>
+              <button onClick={handleLike} className="flex items-center gap-1 hover:text-primary transition-colors">
+                <ThumbsUp className="h-3 w-3" />{topic.likes}
+              </button>
+              <span className="flex items-center gap-1"><Eye className="h-3 w-3" />{topic.views}</span>
+              {expanded ? <ChevronUp className="h-4 w-4 mt-1" /> : <ChevronDown className="h-4 w-4 mt-1" />}
             </div>
-          </div>
-          <div className="flex flex-col items-end gap-1 text-[11px] text-muted-foreground">
-            <span className="flex items-center gap-1"><MessageSquare className="h-3 w-3" />{topic.replies}</span>
-            <span className="flex items-center gap-1"><ThumbsUp className="h-3 w-3" />{topic.likes}</span>
-            <span className="flex items-center gap-1"><Eye className="h-3 w-3" />{topic.views}</span>
           </div>
         </div>
+
+        {/* Expanded Replies */}
+        {expanded && (
+          <div className="mt-4 pt-4 border-t border-border space-y-3">
+            {/* Full body */}
+            <p className="text-sm text-foreground">{topic.body}</p>
+
+            {/* Replies */}
+            {topic.replies.map((reply) => (
+              <div key={reply.id} className="ml-3 pl-3 border-l-2 border-muted">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-xs font-medium text-foreground">{reply.author}</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    {formatDistanceToNow(new Date(reply.createdAt), { addSuffix: true })}
+                  </span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">{reply.body}</p>
+                <button onClick={handleLike} className="flex items-center gap-1 mt-1 text-[10px] text-muted-foreground hover:text-primary transition-colors">
+                  <ThumbsUp className="h-2.5 w-2.5" /> {reply.likes}
+                </button>
+              </div>
+            ))}
+
+            {/* Reply action */}
+            <Button variant="outline" size="sm" className="gap-1.5 text-xs mt-2" onClick={handleReply}>
+              <Reply className="h-3 w-3" /> Reply to Thread
+            </Button>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
