@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { useBusinessCard, BusinessCardInput } from "@/hooks/useBusinessCard";
-import { User, Building2, Mail, Phone, Globe, Linkedin, Twitter, FileText, Loader2, Save, Video, MonitorSmartphone, MessageCircle } from "lucide-react";
+import { User, Building2, Mail, Phone, Globe, Linkedin, Twitter, FileText, Loader2, Save, Video, MonitorSmartphone, MessageCircle, Instagram } from "lucide-react";
 import { DemoBusinessCard } from "@/data/demoFocusOSConnectData";
 
 const formSchema = z.object({
@@ -26,6 +26,7 @@ const formSchema = z.object({
   zoom_link: z.string().url("Invalid URL").optional().or(z.literal("")),
   teams_link: z.string().url("Invalid URL").optional().or(z.literal("")),
   whatsapp_number: z.string().max(20).optional(),
+  instagram_url: z.string().url("Invalid URL").optional().or(z.literal("")),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -57,6 +58,7 @@ export function BusinessCardForm({ isDemoMode, demoCard }: BusinessCardFormProps
       zoom_link: (businessCard as any)?.zoom_link || "",
       teams_link: (businessCard as any)?.teams_link || "",
       whatsapp_number: (businessCard as any)?.whatsapp_number || "",
+      instagram_url: (businessCard as any)?.instagram_url || "",
     },
   });
 
@@ -77,6 +79,7 @@ export function BusinessCardForm({ isDemoMode, demoCard }: BusinessCardFormProps
       zoom_link: data.zoom_link || undefined,
       teams_link: data.teams_link || undefined,
       whatsapp_number: data.whatsapp_number || undefined,
+      instagram_url: data.instagram_url || undefined,
     };
     saveCard(input);
   };
@@ -288,6 +291,23 @@ export function BusinessCardForm({ isDemoMode, demoCard }: BusinessCardFormProps
                         <div className="relative">
                           <MessageCircle className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-green-500" />
                           <Input placeholder="+1 (555) 123-4567" className="pl-9" {...field} />
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="instagram_url"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Instagram</FormLabel>
+                      <FormControl>
+                        <div className="relative">
+                          <Instagram className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pink-500" />
+                          <Input placeholder="https://instagram.com/username" className="pl-9" {...field} />
                         </div>
                       </FormControl>
                       <FormMessage />
