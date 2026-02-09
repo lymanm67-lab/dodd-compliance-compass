@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { useProviderType } from "@/hooks/useProviderType";
 import { useDemo } from "@/contexts/DemoContext";
@@ -248,25 +249,28 @@ function saveProgress(data: Record<string, boolean>) {
 // ─── Demo Progress Generator ────────────────────────────────
 /** Returns demo completion data showing realistic progress based on provider type */
 function getDemoProgress(providerType: ProviderTypeId | null): Record<string, boolean> {
-  // Foundation always complete in demo, operations partially done
   const base: Record<string, boolean> = {
-    f1: true, f2: true, f3: true, f4: true,  // Foundation: all done
-    o1: true, o2: true, o3: true,             // Operations: first 3 done
-    o4: false, o5: false,                      // Operations: 2 remaining
-    g1: false, g2: false, g3: false, g4: false, // Go Live: not started
-    t1: false, t2: false, t3: false, t4: false, t5: false, // Optimize: not started
+    f1: true, f2: true, f3: true, f4: true,
+    o1: true, o2: true, o3: true, o4: false, o5: false,
+    g1: false, g2: false, g3: false, g4: false,
+    t1: false, t2: false, t3: false, t4: false, t5: false,
   };
 
-  // Provider-specific tweaks to make demo feel realistic
   const pt = providerType ?? "group-home";
+  // More established / complex providers show further progress
   if (pt === "icf" || pt === "home-health") {
-    // More established providers may be further along
+    base.o4 = true; base.o5 = true; base.g1 = true;
+  } else if (pt === "agency-nonmed") {
+    base.o4 = true; base.o5 = true;
+  } else if (pt === "shared-living" || pt === "independent") {
     base.o4 = true;
-    base.o5 = true;
-    base.g1 = true;
-  }
-  if (pt === "shared-living" || pt === "independent") {
-    // Smaller operations, may skip some steps
+  } else if (pt === "youth-housing") {
+    base.o4 = true; base.o5 = true; base.g1 = true; base.g2 = true;
+  } else if (pt === "medical-transport") {
+    base.o4 = true;
+  } else if (pt === "adult-day") {
+    base.o4 = true; base.o5 = true;
+  } else if (pt === "money-manager") {
     base.o4 = true;
   }
 
@@ -282,11 +286,11 @@ function getDemoTip(providerType: ProviderTypeId | null): string {
     "home-health": "Demo shows a Home Health agency at Day 6 — skilled nursing visits and OASIS assessments are pre-loaded with sample patient data.",
     "shared-living": "Demo shows a Shared Living provider on Day 4 — host home profiles and individualized budgets are pre-configured.",
     "independent": "Demo shows an Independent Provider at Day 4 — self-directed service plans and EVV tracking are set up with sample visits.",
-    "agency": "Demo shows an Agency provider completing operations setup — staffing benchmarks and multi-service billing are configured.",
-    "youth-housing": "Demo shows a Youth Housing provider on Day 4 — transitional living plans and youth-specific compliance checks are pre-loaded.",
-    "nemt": "Demo shows a NEMT provider completing setup — trip logs, vehicle records, and Medicaid transport billing are pre-configured.",
-    "adult-day": "Demo shows an Adult Day Services provider on Day 4 — attendance tracking and activity programming are set up with sample schedules.",
-    "money-manager": "Demo shows a Money Manager on Day 4 — beneficiary accounts and monthly reconciliation templates are pre-loaded.",
+    "agency-nonmed": "Demo shows a Non-Medical Agency completing operations — staffing benchmarks and multi-service billing are configured with 25 caregiver profiles.",
+    "youth-housing": "Demo shows a Youth Housing provider at Day 7 — transitional living plans, PCSA referrals, and youth-specific compliance checks are active.",
+    "medical-transport": "Demo shows a NEMT provider on Day 4 — trip logs, vehicle records, and Medicaid transport billing are pre-configured for 8 vehicles.",
+    "adult-day": "Demo shows an Adult Day Services center completing operations — attendance tracking, activity programming, and meal counts are set up for 30 daily participants.",
+    "money-manager": "Demo shows a Money Manager on Day 4 — beneficiary accounts, monthly reconciliation templates, and rep-payee reports are pre-loaded for 45 clients.",
   };
   return tips[pt] ?? tips["group-home"];
 }
@@ -298,13 +302,21 @@ export default function First30DaysPage() {
   const { isDemoMode } = useDemo();
   const { unlockAchievement, hasAchievement } = useUserAchievements();
   const { addPoints } = useUserPoints();
-  const providerConfig = providerType ? PROVIDER_TYPE_CONFIG[providerType] : null;
+
+  // Demo provider type selector — defaults to user's real type or group-home
+  const [demoProviderType, setDemoProviderType] = useState<ProviderTypeId>(providerType ?? "group-home");
+  useEffect(() => {
+    if (providerType) setDemoProviderType(providerType);
+  }, [providerType]);
+
+  const activeProviderType = isDemoMode ? demoProviderType : providerType;
+  const providerConfig = activeProviderType ? PROVIDER_TYPE_CONFIG[activeProviderType] : null;
   const providerLabel = providerConfig?.shortLabel ?? "HCBS";
 
-  const phases = buildPhases(providerType);
+  const phases = buildPhases(activeProviderType);
   const allTasks = phases.flatMap(p => p.tasks);
 
-  const demoProgress = useMemo(() => getDemoProgress(providerType), [providerType]);
+  const demoProgress = useMemo(() => getDemoProgress(activeProviderType), [activeProviderType]);
   const [completed, setCompleted] = useState<Record<string, boolean>>(loadProgress);
   const [expandedPhases, setExpandedPhases] = useState<Set<string>>(new Set(["foundation"]));
   const [celebrated, setCelebrated] = useState(false);
@@ -396,7 +408,7 @@ export default function First30DaysPage() {
 
   // Intro TTS
   const introTts = isDemoMode
-    ? `You're viewing the First 30 Days roadmap in Demo Mode as a ${providerLabel} provider. ${getDemoTip(providerType)} This shows realistic progress — Foundation is complete and Core Operations are underway. Toggle Demo Mode off to track your own real progress.`
+    ? `You're viewing the First 30 Days roadmap in Demo Mode as a ${providerLabel} provider. ${getDemoTip(activeProviderType)} This shows realistic progress — Foundation is complete and Core Operations are underway. Use the provider selector to preview the roadmap for a different provider type. Toggle Demo Mode off to track your own real progress.`
     : `Welcome to your First 30 Days roadmap with Focus O-S. As a ${providerLabel} provider, this plan will get you fully operational in just 7 days, then spend the remaining time testing and optimizing. Each step includes a direct link to the relevant page so you can jump right in. Use the Next Phase and Previous Phase buttons to navigate between phases. Let's walk through each phase together.`;
 
   return (
@@ -407,12 +419,35 @@ export default function First30DaysPage() {
       {/* Demo Banner */}
       {isDemoMode && (
         <Card className="bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800">
-          <CardContent className="py-3">
-            <p className="text-sm text-muted-foreground">
-              <strong className="text-foreground">📋 Demo Mode:</strong>{" "}
-              {getDemoTip(providerType)}{" "}
-              <span className="text-xs italic">Progress is read-only in demo mode.</span>
-            </p>
+          <CardContent className="py-3 space-y-3">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <p className="text-sm text-muted-foreground flex-1 min-w-0">
+                <strong className="text-foreground">📋 Demo Mode:</strong>{" "}
+                {getDemoTip(activeProviderType)}{" "}
+                <span className="text-xs italic">Progress is read-only.</span>
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">Preview as:</span>
+              <Select value={demoProviderType} onValueChange={(v) => setDemoProviderType(v as ProviderTypeId)}>
+                <SelectTrigger className="h-8 w-[220px] text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {(Object.entries(PROVIDER_TYPE_CONFIG) as [ProviderTypeId, typeof PROVIDER_TYPE_CONFIG[ProviderTypeId]][]).filter(([id]) => id !== "consultant").map(([id, cfg]) => {
+                    const Icon = cfg.icon;
+                    return (
+                      <SelectItem key={id} value={id} className="text-xs">
+                        <span className="flex items-center gap-2">
+                          <Icon className="h-3.5 w-3.5 shrink-0" />
+                          {cfg.shortLabel}
+                        </span>
+                      </SelectItem>
+                    );
+                  })}
+                </SelectContent>
+              </Select>
+            </div>
           </CardContent>
         </Card>
       )}
