@@ -1,25 +1,39 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { Separator } from "@/components/ui/separator";
 import { useMyAvailability, useMyBookings, getDayName, formatTime12h } from "@/hooks/useMeetingScheduler";
 import { useBusinessCard } from "@/hooks/useBusinessCard";
 import { useAuth } from "@/hooks/useAuth";
-import { Calendar, Clock, Trash2, Plus, Link as LinkIcon, Copy, Video, MonitorSmartphone } from "lucide-react";
+import {
+  Calendar,
+  Clock,
+  Trash2,
+  Plus,
+  Link as LinkIcon,
+  Copy,
+  Video,
+  MonitorSmartphone,
+  ExternalLink,
+  CalendarClock,
+  User,
+} from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 
 const DAYS = [
-  { value: "1", label: "Monday" },
-  { value: "2", label: "Tuesday" },
-  { value: "3", label: "Wednesday" },
-  { value: "4", label: "Thursday" },
-  { value: "5", label: "Friday" },
-  { value: "6", label: "Saturday" },
-  { value: "0", label: "Sunday" },
+  { value: "1", label: "Monday", short: "Mon" },
+  { value: "2", label: "Tuesday", short: "Tue" },
+  { value: "3", label: "Wednesday", short: "Wed" },
+  { value: "4", label: "Thursday", short: "Thu" },
+  { value: "5", label: "Friday", short: "Fri" },
+  { value: "6", label: "Saturday", short: "Sat" },
+  { value: "0", label: "Sunday", short: "Sun" },
 ];
 
 const DURATIONS = [
@@ -57,85 +71,131 @@ export function MeetingSchedulerSettings() {
 
   const copyLink = () => {
     navigator.clipboard.writeText(bookingUrl);
-    toast({ title: "Link copied!", description: "Share this link with anyone to let them book a meeting with you." });
+    toast({ title: "Link copied!", description: "Share this link so others can book meetings with you." });
+  };
+
+  const previewLink = () => {
+    window.open(bookingUrl, "_blank");
   };
 
   const upcomingBookings = (bookings || []).filter(
     (b) => b.status === "confirmed" && b.meeting_date >= format(new Date(), "yyyy-MM-dd")
   );
 
+  // Group slots by day for a cleaner display
+  const groupedSlots = useMemo(() => {
+    const groups: Record<number, typeof slots> = {};
+    for (const slot of slots) {
+      if (!groups[slot.day_of_week]) groups[slot.day_of_week] = [];
+      groups[slot.day_of_week].push(slot);
+    }
+    return groups;
+  }, [slots]);
+
+  const dayOrder = [1, 2, 3, 4, 5, 6, 0];
+
   return (
     <div className="space-y-6">
-      {/* Meeting links status */}
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base flex items-center gap-2">
-            <LinkIcon className="h-4 w-4" />
-            Meeting Links
-          </CardTitle>
-          <CardDescription className="text-xs">
-            Your Zoom/Teams links from your business card will be included in booking confirmations
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-wrap gap-3">
-            <div className="flex items-center gap-2 text-sm">
-              <Video className="h-4 w-4 text-blue-600" />
-              <span className={businessCard?.zoom_link ? "text-foreground" : "text-muted-foreground"}>
-                Zoom: {businessCard?.zoom_link ? "✓ Connected" : "Not set"}
-              </span>
+      {/* Booking link card — prominent at top */}
+      <div className="border rounded-xl p-5 bg-card">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <CalendarClock className="h-5 w-5 text-primary" />
+              <h3 className="font-semibold">Your Booking Page</h3>
             </div>
-            <div className="flex items-center gap-2 text-sm">
-              <MonitorSmartphone className="h-4 w-4 text-indigo-600" />
-              <span className={businessCard?.teams_link ? "text-foreground" : "text-muted-foreground"}>
-                Teams: {businessCard?.teams_link ? "✓ Connected" : "Not set"}
-              </span>
-            </div>
-          </div>
-          {!businessCard?.zoom_link && !businessCard?.teams_link && (
-            <p className="text-xs text-amber-600 mt-2">
-              ⚠️ Add a Zoom or Teams link in your "My Card" tab to include meeting links in bookings.
+            <p className="text-sm text-muted-foreground mb-3 sm:mb-0">
+              {slots.length > 0
+                ? "Share this link so others can schedule meetings with you"
+                : "Set your availability below to activate your booking page"}
             </p>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Shareable booking link */}
-      {slots.length > 0 && (
-        <Card className="border-primary/20 bg-primary/5">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Your Booking Link</CardTitle>
-            <CardDescription className="text-xs">Share this link so others can book meetings with you</CardDescription>
-          </CardHeader>
-          <CardContent>
+          </div>
+          {slots.length > 0 && (
             <div className="flex gap-2">
-              <Input value={bookingUrl} readOnly className="text-xs bg-background" />
-              <Button size="sm" onClick={copyLink} className="gap-1.5 shrink-0">
+              <Button size="sm" variant="outline" onClick={previewLink} className="gap-1.5 text-xs">
+                <ExternalLink className="h-3.5 w-3.5" />
+                Preview
+              </Button>
+              <Button size="sm" onClick={copyLink} className="gap-1.5 text-xs">
                 <Copy className="h-3.5 w-3.5" />
-                Copy
+                Copy Link
               </Button>
             </div>
-          </CardContent>
-        </Card>
-      )}
+          )}
+        </div>
+        {slots.length > 0 && (
+          <div className="mt-3 flex items-center gap-2 bg-muted/50 rounded-lg px-3 py-2">
+            <LinkIcon className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+            <code className="text-xs text-muted-foreground truncate flex-1">{bookingUrl}</code>
+          </div>
+        )}
+      </div>
 
-      {/* Add availability */}
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base flex items-center gap-2">
-            <Clock className="h-4 w-4" />
-            Set Weekly Availability
-          </CardTitle>
-          <CardDescription className="text-xs">
-            Define when you're available for meetings
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {/* Meeting platform connections */}
+      <div className="border rounded-xl p-5 bg-card">
+        <h3 className="font-semibold mb-3 flex items-center gap-2">
+          <Video className="h-4 w-4" />
+          Meeting Platforms
+        </h3>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                <Video className="h-4 w-4 text-blue-600" />
+              </div>
+              <div>
+                <p className="text-sm font-medium">Zoom</p>
+                <p className="text-xs text-muted-foreground">
+                  {businessCard?.zoom_link ? "Connected" : "Not configured"}
+                </p>
+              </div>
+            </div>
+            <Badge variant={businessCard?.zoom_link ? "default" : "secondary"} className="text-xs">
+              {businessCard?.zoom_link ? "Active" : "Set in My Card"}
+            </Badge>
+          </div>
+          <Separator />
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center">
+                <MonitorSmartphone className="h-4 w-4 text-indigo-600" />
+              </div>
+              <div>
+                <p className="text-sm font-medium">Microsoft Teams</p>
+                <p className="text-xs text-muted-foreground">
+                  {businessCard?.teams_link ? "Connected" : "Not configured"}
+                </p>
+              </div>
+            </div>
+            <Badge variant={businessCard?.teams_link ? "default" : "secondary"} className="text-xs">
+              {businessCard?.teams_link ? "Active" : "Set in My Card"}
+            </Badge>
+          </div>
+        </div>
+        {!businessCard?.zoom_link && !businessCard?.teams_link && (
+          <p className="text-xs text-amber-600 dark:text-amber-400 mt-3 bg-amber-50 dark:bg-amber-950/20 rounded-lg px-3 py-2">
+            💡 Add a Zoom or Teams link in your "My Card" tab to include meeting links in booking confirmations.
+          </p>
+        )}
+      </div>
+
+      {/* Weekly availability */}
+      <div className="border rounded-xl p-5 bg-card">
+        <h3 className="font-semibold mb-1 flex items-center gap-2">
+          <Clock className="h-4 w-4" />
+          Weekly Availability
+        </h3>
+        <p className="text-xs text-muted-foreground mb-4">
+          Set your recurring weekly schedule for meetings
+        </p>
+
+        {/* Add new slot */}
+        <div className="bg-muted/30 rounded-lg p-4 mb-4">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 items-end">
             <div>
-              <Label className="text-xs">Day</Label>
+              <Label className="text-xs text-muted-foreground">Day</Label>
               <Select value={day} onValueChange={setDay}>
-                <SelectTrigger className="h-9 text-xs">
+                <SelectTrigger className="h-9 text-xs mt-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -146,17 +206,17 @@ export function MeetingSchedulerSettings() {
               </Select>
             </div>
             <div>
-              <Label className="text-xs">Start</Label>
-              <Input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className="h-9 text-xs" />
+              <Label className="text-xs text-muted-foreground">From</Label>
+              <Input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className="h-9 text-xs mt-1" />
             </div>
             <div>
-              <Label className="text-xs">End</Label>
-              <Input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} className="h-9 text-xs" />
+              <Label className="text-xs text-muted-foreground">To</Label>
+              <Input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} className="h-9 text-xs mt-1" />
             </div>
             <div>
-              <Label className="text-xs">Duration</Label>
+              <Label className="text-xs text-muted-foreground">Duration</Label>
               <Select value={duration} onValueChange={setDuration}>
-                <SelectTrigger className="h-9 text-xs">
+                <SelectTrigger className="h-9 text-xs mt-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -166,94 +226,103 @@ export function MeetingSchedulerSettings() {
                 </SelectContent>
               </Select>
             </div>
+            <Button onClick={handleAddSlot} disabled={addSlot.isPending} size="sm" className="h-9 gap-1.5 text-xs">
+              <Plus className="h-3.5 w-3.5" />
+              Add
+            </Button>
           </div>
-          <Button onClick={handleAddSlot} disabled={addSlot.isPending} size="sm" className="gap-1.5">
-            <Plus className="h-3.5 w-3.5" />
-            Add Availability
-          </Button>
-        </CardContent>
-      </Card>
+        </div>
 
-      {/* Current availability */}
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base">Your Availability</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {isLoading ? (
-            <p className="text-sm text-muted-foreground">Loading...</p>
-          ) : slots.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No availability set yet. Add your first time slot above.</p>
-          ) : (
-            <div className="space-y-2">
-              {slots.map((slot) => (
-                <div key={slot.id} className="flex items-center justify-between p-2.5 rounded-lg border bg-card">
-                  <div className="flex items-center gap-3">
-                    <Badge variant="secondary" className="text-xs">
-                      {getDayName(slot.day_of_week)}
-                    </Badge>
-                    <span className="text-sm">
-                      {formatTime12h(slot.start_time)} – {formatTime12h(slot.end_time)}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      ({slot.slot_duration_minutes} min slots)
-                    </span>
+        {/* Current slots grouped by day */}
+        {isLoading ? (
+          <p className="text-sm text-muted-foreground py-4 text-center">Loading...</p>
+        ) : slots.length === 0 ? (
+          <div className="text-center py-8">
+            <Clock className="h-10 w-10 text-muted-foreground/30 mx-auto mb-3" />
+            <p className="text-sm text-muted-foreground">No availability set yet</p>
+            <p className="text-xs text-muted-foreground mt-1">Add your first time window above to get started</p>
+          </div>
+        ) : (
+          <div className="space-y-1">
+            {dayOrder.map((dayNum) => {
+              const daySlots = groupedSlots[dayNum];
+              if (!daySlots) return null;
+              return (
+                <div key={dayNum} className="flex items-center gap-3 py-2">
+                  <span className="text-sm font-medium w-12 shrink-0">{getDayName(dayNum).slice(0, 3)}</span>
+                  <div className="flex flex-wrap gap-1.5 flex-1">
+                    {daySlots.map((slot) => (
+                      <div
+                        key={slot.id}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-xs group"
+                      >
+                        <span className="text-primary font-medium">
+                          {formatTime12h(slot.start_time)} – {formatTime12h(slot.end_time)}
+                        </span>
+                        <span className="text-muted-foreground">({slot.slot_duration_minutes}m)</span>
+                        <button
+                          onClick={() => removeSlot.mutate(slot.id)}
+                          className="ml-0.5 text-muted-foreground/50 hover:text-destructive transition-colors"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => removeSlot.mutate(slot.id)}
-                    className="h-7 w-7 p-0 text-destructive hover:text-destructive"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </Button>
                 </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
       {/* Upcoming bookings */}
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base flex items-center gap-2">
-            <Calendar className="h-4 w-4" />
-            Upcoming Bookings
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {upcomingBookings.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No upcoming bookings yet.</p>
-          ) : (
-            <div className="space-y-2">
-              {upcomingBookings.map((booking) => (
-                <div key={booking.id} className="p-3 rounded-lg border bg-card">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-medium">{booking.guest_name}</p>
-                      <p className="text-xs text-muted-foreground">{booking.guest_email}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm font-medium">
-                        {format(new Date(booking.meeting_date + "T00:00:00"), "MMM d, yyyy")}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {formatTime12h(booking.start_time)} – {formatTime12h(booking.end_time)}
-                      </p>
-                    </div>
-                  </div>
-                  {booking.meeting_link && (
-                    <a href={booking.meeting_link} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline mt-1 inline-block">
-                      Join Meeting →
-                    </a>
-                  )}
+      <div className="border rounded-xl p-5 bg-card">
+        <h3 className="font-semibold mb-1 flex items-center gap-2">
+          <Calendar className="h-4 w-4" />
+          Upcoming Bookings
+        </h3>
+        <p className="text-xs text-muted-foreground mb-4">
+          {upcomingBookings.length} upcoming {upcomingBookings.length === 1 ? "meeting" : "meetings"}
+        </p>
+
+        {upcomingBookings.length === 0 ? (
+          <div className="text-center py-8">
+            <Calendar className="h-10 w-10 text-muted-foreground/30 mx-auto mb-3" />
+            <p className="text-sm text-muted-foreground">No upcoming bookings</p>
+            <p className="text-xs text-muted-foreground mt-1">Share your booking link to start receiving meetings</p>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {upcomingBookings.map((booking) => (
+              <div key={booking.id} className="flex items-center gap-3 p-3 rounded-lg border hover:bg-muted/30 transition-colors">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                  <User className="h-5 w-5 text-primary" />
                 </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium truncate">{booking.guest_name}</p>
+                  <p className="text-xs text-muted-foreground truncate">{booking.guest_email}</p>
+                </div>
+                <div className="text-right shrink-0">
+                  <p className="text-sm font-medium">
+                    {format(new Date(booking.meeting_date + "T00:00:00"), "MMM d")}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {formatTime12h(booking.start_time)}
+                  </p>
+                </div>
+                {booking.meeting_link && (
+                  <a href={booking.meeting_link} target="_blank" rel="noopener noreferrer">
+                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </Button>
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
