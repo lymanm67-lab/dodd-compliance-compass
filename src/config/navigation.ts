@@ -118,6 +118,7 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-cyan-400",
     items: [
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional" },
+      { href: "/staffing-tools", label: "Staffing Tools", icon: Briefcase, iconColor: "text-indigo-400", tier: "growth" },
       { href: "/evv", label: "EVV System", icon: Smartphone, iconColor: "text-green-400", tier: "growth" },
       { href: "/billing", label: "Billing", icon: DollarSign, iconColor: "text-emerald-400", tier: "professional" },
       { href: "/expenses", label: "Expense Tracker", icon: Receipt, iconColor: "text-amber-400" },

@@ -108,6 +108,7 @@ import ProjectsPage from "./pages/ProjectsPage";
 import SustainingAgencyPage from "./pages/SustainingAgencyPage";
 import ConsultantDashboardPage from "./pages/ConsultantDashboardPage";
 import HRHubPage from "./pages/HRHubPage";
+import StaffingToolsPage from "./pages/StaffingToolsPage";
 import SuccessionPlanningPage from "./pages/SuccessionPlanningPage";
 import BillableServicesPage from "./pages/BillableServicesPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
@@ -283,6 +284,7 @@ function AnimatedRoutes() {
             <Route path="/consultant-dashboard" element={<ConsultantDashboardPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/hr-hub" element={<HRHubPage />} />
+            <Route path="/staffing-tools" element={<StaffingToolsPage />} />
             <Route path="/paperwork-playbook" element={<PaperworkPlaybookPage />} />
             <Route path="/succession-planning" element={<SuccessionPlanningPage />} />
             <Route path="/billable-services" element={<BillableServicesPage />} />
