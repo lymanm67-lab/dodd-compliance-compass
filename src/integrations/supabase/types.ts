@@ -3115,6 +3115,63 @@ export type Database = {
         }
         Relationships: []
       }
+      group_coaching_sessions: {
+        Row: {
+          cohort_name: string
+          created_at: string
+          created_by: string | null
+          end_time: string
+          id: string
+          notes: string | null
+          session_date: string
+          session_title: string
+          start_time: string
+          status: string
+          updated_at: string
+          week_number: number
+          zoom_join_url: string | null
+          zoom_meeting_id: number | null
+          zoom_password: string | null
+          zoom_start_url: string | null
+        }
+        Insert: {
+          cohort_name: string
+          created_at?: string
+          created_by?: string | null
+          end_time: string
+          id?: string
+          notes?: string | null
+          session_date: string
+          session_title: string
+          start_time: string
+          status?: string
+          updated_at?: string
+          week_number: number
+          zoom_join_url?: string | null
+          zoom_meeting_id?: number | null
+          zoom_password?: string | null
+          zoom_start_url?: string | null
+        }
+        Update: {
+          cohort_name?: string
+          created_at?: string
+          created_by?: string | null
+          end_time?: string
+          id?: string
+          notes?: string | null
+          session_date?: string
+          session_title?: string
+          start_time?: string
+          status?: string
+          updated_at?: string
+          week_number?: number
+          zoom_join_url?: string | null
+          zoom_meeting_id?: number | null
+          zoom_password?: string | null
+          zoom_start_url?: string | null
+        }
+        Relationships: []
+      }
       group_coaching_signups: {
         Row: {
           created_at: string

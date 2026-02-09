@@ -26,6 +26,8 @@ import {
 } from "@/components/paperwork-playbook";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
+import { GroupCoachingSessionManager } from "@/components/group-coaching/GroupCoachingSessionManager";
+import { useAuth } from "@/hooks/useAuth";
 
 const PROVIDER_TYPES = [
   { value: "all", label: "All Provider Types" },
@@ -325,6 +327,16 @@ export default function PaperworkPlaybookPage() {
           className="mt-8"
         >
           <GroupCoachingSignup />
+        </motion.div>
+
+        {/* Group Coaching Session Manager — visible to authenticated users */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className="mt-8"
+        >
+          <GroupCoachingSessionManager />
         </motion.div>
       </div>
     </div>

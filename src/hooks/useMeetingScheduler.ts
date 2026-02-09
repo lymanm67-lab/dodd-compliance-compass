@@ -149,7 +149,33 @@ export function useBookingsForDate(hostUserId: string | null, date: string | nul
   });
 }
 
-// Public: create a booking
+// Create a Zoom meeting via edge function
+export async function createZoomMeeting(input: {
+  topic: string;
+  start_time: string; // ISO 8601
+  duration: number; // minutes
+  agenda?: string;
+}): Promise<{ join_url: string; start_url: string; meeting_id: number; password: string } | null> {
+  try {
+    const { data, error } = await supabase.functions.invoke("create-zoom-meeting", {
+      body: input,
+    });
+    if (error) {
+      console.error("Zoom meeting creation error:", error);
+      return null;
+    }
+    if (!data?.success) {
+      console.error("Zoom meeting creation failed:", data?.error);
+      return null;
+    }
+    return data;
+  } catch (e) {
+    console.error("Failed to create Zoom meeting:", e);
+    return null;
+  }
+}
+
+// Public: create a booking (with optional auto-Zoom)
 export async function createBooking(input: {
   host_user_id: string;
   guest_name: string;
@@ -160,10 +186,45 @@ export async function createBooking(input: {
   meeting_type?: string;
   meeting_link?: string;
   notes?: string;
+  auto_zoom?: boolean;
+  zoom_topic?: string;
 }) {
+  let meetingLink = input.meeting_link;
+  let meetingType = input.meeting_type;
+
+  // Auto-create Zoom meeting if requested
+  if (input.auto_zoom) {
+    const startDateTime = `${input.meeting_date}T${input.start_time}:00`;
+    const [sh, sm] = input.start_time.split(":").map(Number);
+    const [eh, em] = input.end_time.split(":").map(Number);
+    const duration = (eh * 60 + em) - (sh * 60 + sm);
+
+    const zoom = await createZoomMeeting({
+      topic: input.zoom_topic || `Meeting with ${input.guest_name}`,
+      start_time: startDateTime,
+      duration,
+      agenda: input.notes || undefined,
+    });
+
+    if (zoom) {
+      meetingLink = zoom.join_url;
+      meetingType = "zoom";
+    }
+  }
+
   const { data, error } = await supabase
     .from("meeting_bookings")
-    .insert(input)
+    .insert({
+      host_user_id: input.host_user_id,
+      guest_name: input.guest_name,
+      guest_email: input.guest_email,
+      meeting_date: input.meeting_date,
+      start_time: input.start_time,
+      end_time: input.end_time,
+      meeting_type: meetingType,
+      meeting_link: meetingLink,
+      notes: input.notes,
+    })
     .select()
     .single();
   if (error) throw error;

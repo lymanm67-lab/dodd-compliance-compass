@@ -47,6 +47,8 @@ export default function BookMeetingPage() {
   const [notes, setNotes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState<Step>("datetime");
+  const [confirmedMeetingLink, setConfirmedMeetingLink] = useState<string | null>(null);
+  const [confirmedMeetingType, setConfirmedMeetingType] = useState<string | null>(null);
 
   const selectedDateStr = selectedDate ? format(selectedDate, "yyyy-MM-dd") : null;
   const { data: existingBookings } = useBookingsForDate(userId || null, selectedDateStr);
@@ -86,6 +88,8 @@ export default function BookMeetingPage() {
 
   const meetingLink = card?.zoom_link || card?.teams_link || null;
   const meetingType = card?.zoom_link ? "zoom" : card?.teams_link ? "teams" : null;
+  const displayMeetingLink = confirmedMeetingLink || meetingLink;
+  const displayMeetingType = confirmedMeetingType || meetingType;
   const slotDuration = availability?.[0]?.slot_duration_minutes || 30;
 
   const today = startOfToday();
@@ -118,7 +122,8 @@ export default function BookMeetingPage() {
     }
     setIsSubmitting(true);
     try {
-      await createBooking({
+      const useAutoZoom = !meetingLink; // Auto-create Zoom if no static link configured
+      const result = await createBooking({
         host_user_id: userId,
         guest_name: guestName.trim(),
         guest_email: guestEmail.trim(),
@@ -128,7 +133,14 @@ export default function BookMeetingPage() {
         meeting_type: meetingType || undefined,
         meeting_link: meetingLink || undefined,
         notes: notes.trim() || undefined,
+        auto_zoom: useAutoZoom,
+        zoom_topic: `Meeting: ${card?.full_name} & ${guestName.trim()}`,
       });
+      // Store the meeting link from the result for the confirmation screen
+      if (result?.meeting_link) {
+        setConfirmedMeetingLink(result.meeting_link);
+        setConfirmedMeetingType(result.meeting_type || "zoom");
+      }
       setStep("confirmed");
     } catch (e: any) {
       toast({ title: "Booking failed", description: e.message, variant: "destructive" });
@@ -196,17 +208,17 @@ export default function BookMeetingPage() {
                     </p>
                   </div>
                 </div>
-                {meetingLink && (
+                {displayMeetingLink && (
                   <div className="flex items-start gap-3">
-                    {meetingType === "zoom" ? (
+                    {displayMeetingType === "zoom" ? (
                       <Video className="h-4 w-4 text-blue-600 mt-0.5" />
                     ) : (
                       <MonitorSmartphone className="h-4 w-4 text-indigo-600 mt-0.5" />
                     )}
                     <div>
-                      <p className="font-medium">{meetingType === "zoom" ? "Zoom Meeting" : "Teams Meeting"}</p>
+                      <p className="font-medium">{displayMeetingType === "zoom" ? "Zoom Meeting" : "Teams Meeting"}</p>
                       <a
-                        href={meetingLink}
+                        href={displayMeetingLink}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-primary hover:underline text-xs"
