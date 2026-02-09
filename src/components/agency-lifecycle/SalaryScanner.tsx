@@ -8,8 +8,10 @@ import {
 } from "@/components/ui/table";
 import {
   Search, RefreshCw, TrendingUp, DollarSign, Volume2, VolumeX,
-  ChevronDown, ChevronUp, Users, Send, CheckCircle2, AlertCircle
+  ChevronDown, ChevronUp, Users, Send, CheckCircle2, AlertCircle,
+  BarChart3
 } from "lucide-react";
+import { SalaryReportBuilder } from "@/components/agency-lifecycle/SalaryReportBuilder";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { PROVIDER_TYPE_CONFIG, type ServiceProviderTypeId } from "@/constants/providerTypes";
@@ -87,6 +89,7 @@ export function SalaryScanner({ onMedianWageUpdate, initialProviderType }: Salar
   const [expandedRole, setExpandedRole] = useState<string | null>(null);
   const [showSubmitForm, setShowSubmitForm] = useState(false);
   const [submitData, setSubmitData] = useState({ role: "", hourlyWage: "", experience: "mid" });
+  const [showReport, setShowReport] = useState(false);
 
   // Load cached data when provider changes
   useEffect(() => {
@@ -219,7 +222,7 @@ export function SalaryScanner({ onMedianWageUpdate, initialProviderType }: Salar
             );
           })}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <Button
             onClick={handleScan}
             disabled={scanning || !selectedProvider}
@@ -229,6 +232,17 @@ export function SalaryScanner({ onMedianWageUpdate, initialProviderType }: Salar
             {scanning ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
             {scanning ? "Scanning..." : "Scan Latest Data"}
           </Button>
+          {results.length > 0 && selectedProvider && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5"
+              onClick={() => setShowReport(!showReport)}
+            >
+              <BarChart3 className="h-3.5 w-3.5" />
+              {showReport ? "Hide Report" : "Build Report"}
+            </Button>
+          )}
           {cachedAt && (
             <span className="text-xs text-muted-foreground">
               Last scanned: {new Date(cachedAt).toLocaleDateString()}
@@ -331,6 +345,16 @@ export function SalaryScanner({ onMedianWageUpdate, initialProviderType }: Salar
             </div>
           </CardContent>
         </Card>
+      )}
+
+      {/* Report Builder */}
+      {showReport && results.length > 0 && selectedProvider && (
+        <SalaryReportBuilder
+          results={results}
+          providerType={selectedProvider}
+          scannedAt={cachedAt}
+          onClose={() => setShowReport(false)}
+        />
       )}
 
       {/* No data prompt */}
