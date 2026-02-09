@@ -443,15 +443,21 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
       throw new Error("You must be logged in to subscribe");
     }
 
+    // Check for referral code in URL or localStorage
+    const urlParams = new URLSearchParams(window.location.search);
+    const referralCode = urlParams.get("ref") || localStorage.getItem("focusos_referral_code") || undefined;
+
     try {
       const { data, error } = await supabase.functions.invoke("create-checkout", {
-        body: { priceId, isAnnual, couponId },
+        body: { priceId, isAnnual, couponId, referralCode },
         headers: {
           Authorization: `Bearer ${session.access_token}`,
         },
       });
 
       if (error) throw error;
+      // Clear stored referral code after successful checkout creation
+      if (referralCode) localStorage.removeItem("focusos_referral_code");
       return data.url;
     } catch (error) {
       console.error("Error creating checkout:", error);

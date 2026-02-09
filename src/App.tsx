@@ -144,6 +144,7 @@ import BulkImportPage from "./pages/BulkImportPage";
 import CommunityForumPage from "./pages/CommunityForumPage";
 import CompliancePDFReportPage from "./pages/CompliancePDFReportPage";
 import ReferralProgramPage from "./pages/ReferralProgramPage";
+import AffiliateDashboardPage from "./pages/AffiliateDashboardPage";
 import WhiteLabelPage from "./pages/WhiteLabelPage";
 import EmailMarketingPage from "./pages/EmailMarketingPage";
 
@@ -300,6 +301,7 @@ function AnimatedRoutes() {
             <Route path="/community" element={<CommunityForumPage />} />
             <Route path="/compliance-pdf-report" element={<CompliancePDFReportPage />} />
             <Route path="/referral-program" element={<ReferralProgramPage />} />
+            <Route path="/affiliate" element={<AffiliateDashboardPage />} />
             <Route path="/white-label" element={<WhiteLabelPage />} />
             
             {/* Consolidated pages */}

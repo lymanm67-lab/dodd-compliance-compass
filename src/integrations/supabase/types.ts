@@ -151,6 +151,123 @@ export type Database = {
           },
         ]
       }
+      affiliate_commissions: {
+        Row: {
+          affiliate_id: string
+          amount: number
+          commission_type: string | null
+          created_at: string
+          currency: string | null
+          id: string
+          paid_at: string | null
+          period_end: string | null
+          period_start: string | null
+          referral_id: string | null
+          status: string | null
+          stripe_payment_intent_id: string | null
+          stripe_transfer_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          affiliate_id: string
+          amount: number
+          commission_type?: string | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          paid_at?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          referral_id?: string | null
+          status?: string | null
+          stripe_payment_intent_id?: string | null
+          stripe_transfer_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          affiliate_id?: string
+          amount?: number
+          commission_type?: string | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          paid_at?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          referral_id?: string | null
+          status?: string | null
+          stripe_payment_intent_id?: string | null
+          stripe_transfer_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "affiliate_commissions_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliate_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "affiliate_commissions_referral_id_fkey"
+            columns: ["referral_id"]
+            isOneToOne: false
+            referencedRelation: "referral_tracking"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      affiliate_profiles: {
+        Row: {
+          commission_duration_months: number | null
+          commission_rate: number | null
+          created_at: string
+          id: string
+          min_payout_threshold: number | null
+          referral_code: string
+          status: string | null
+          stripe_connect_account_id: string | null
+          stripe_onboarding_complete: boolean | null
+          total_earned: number | null
+          total_paid: number | null
+          total_referrals: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          commission_duration_months?: number | null
+          commission_rate?: number | null
+          created_at?: string
+          id?: string
+          min_payout_threshold?: number | null
+          referral_code: string
+          status?: string | null
+          stripe_connect_account_id?: string | null
+          stripe_onboarding_complete?: boolean | null
+          total_earned?: number | null
+          total_paid?: number | null
+          total_referrals?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          commission_duration_months?: number | null
+          commission_rate?: number | null
+          created_at?: string
+          id?: string
+          min_payout_threshold?: number | null
+          referral_code?: string
+          status?: string | null
+          stripe_connect_account_id?: string | null
+          stripe_onboarding_complete?: boolean | null
+          total_earned?: number | null
+          total_paid?: number | null
+          total_referrals?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       agency_profiles: {
         Row: {
           created_at: string | null
@@ -4216,6 +4333,56 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      referral_tracking: {
+        Row: {
+          affiliate_id: string
+          created_at: string
+          id: string
+          referral_code: string
+          referred_email: string | null
+          referred_user_id: string | null
+          signed_up_at: string | null
+          status: string | null
+          subscribed_at: string | null
+          subscription_product_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          affiliate_id: string
+          created_at?: string
+          id?: string
+          referral_code: string
+          referred_email?: string | null
+          referred_user_id?: string | null
+          signed_up_at?: string | null
+          status?: string | null
+          subscribed_at?: string | null
+          subscription_product_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          affiliate_id?: string
+          created_at?: string
+          id?: string
+          referral_code?: string
+          referred_email?: string | null
+          referred_user_id?: string | null
+          signed_up_at?: string | null
+          status?: string | null
+          subscribed_at?: string | null
+          subscription_product_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_tracking_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliate_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       review_settings: {
         Row: {

@@ -32,6 +32,14 @@ export default function PricingPage() {
   const { createCheckout } = useSubscription();
   const [autoCheckoutProcessing, setAutoCheckoutProcessing] = useState(false);
 
+  // Persist referral code from URL to localStorage
+  useEffect(() => {
+    const ref = searchParams.get("ref");
+    if (ref) {
+      localStorage.setItem("focusos_referral_code", ref);
+    }
+  }, [searchParams]);
+
   // Handle auto-checkout when user logs in with tier parameter
   useEffect(() => {
     const tier = searchParams.get("tier");
