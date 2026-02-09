@@ -35,6 +35,7 @@ import {
   Layers,
   Vote,
   Download,
+  Gift,
   type LucideIcon,
 } from "lucide-react";
 
@@ -180,6 +181,7 @@ export const navCategories: NavCategory[] = [
       { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency" },
       { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "agency" },
       { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional" },
+      { href: "/affiliate", label: "Affiliate Program", icon: Gift, iconColor: "text-emerald-400" },
     ],
   },
   // 9. Exit Planning

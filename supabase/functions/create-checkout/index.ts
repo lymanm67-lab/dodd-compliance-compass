@@ -71,8 +71,8 @@ serve(async (req) => {
   try {
     logStep("Function started");
 
-    const { priceId, isAnnual, couponId } = await req.json();
-    logStep("Request body", { priceId, isAnnual, couponId });
+    const { priceId, isAnnual, couponId, referralCode } = await req.json();
+    logStep("Request body", { priceId, isAnnual, couponId, referralCode });
 
     const authHeader = req.headers.get("Authorization")!;
     const token = authHeader.replace("Bearer ", "");
@@ -120,6 +120,7 @@ serve(async (req) => {
           user_id: user.id,
           is_annual: isAnnual ? "true" : "false",
           tier: tier || "unknown",
+          ...(referralCode ? { referral_code: referralCode } : {}),
         },
       },
       // If a founding member coupon is provided, apply it directly
