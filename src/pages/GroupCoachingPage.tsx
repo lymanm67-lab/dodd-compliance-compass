@@ -189,10 +189,19 @@ export default function GroupCoachingPage() {
           </div>
         )}
 
-        {/* Admin view */}
-        {isAdmin && <GroupCoachingSessionManager />}
+        {/* Admin view: session manager + signup below */}
+        {isAdmin && (
+          <div className="space-y-6">
+            <GroupCoachingSessionManager />
+            <Separator />
+            <div>
+              <h3 className="text-sm font-semibold text-muted-foreground mb-3">Public Signup Preview</h3>
+              <GroupCoachingSignup />
+            </div>
+          </div>
+        )}
 
-        {/* Non-admin, non-demo view */}
+        {/* Non-admin, non-demo view: signup form */}
         {!isAdmin && !isDemoMode && <GroupCoachingSignup />}
       </motion.div>
     </div>
