@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Html5Qrcode } from "html5-qrcode";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -21,15 +21,15 @@ export function QRScanner({ onScanSuccess }: QRScannerProps) {
   const { saveContact, isSaving } = useScannedContacts();
   const scannerId = "qr-scanner-region";
 
+  const scannerRef = useRef<Html5Qrcode | null>(null);
+
   const stopScanner = useCallback(async () => {
     try {
-      const scanner = Html5Qrcode.getCameras().then(() => {
-        const existingScanner = document.getElementById(scannerId);
-        if (existingScanner) {
-          const html5QrCode = new Html5Qrcode(scannerId);
-          html5QrCode.stop().catch(() => {});
-        }
-      });
+      if (scannerRef.current) {
+        await scannerRef.current.stop().catch(() => {});
+        scannerRef.current.clear();
+        scannerRef.current = null;
+      }
     } catch (e) {
       // Scanner may not be running
     }
@@ -39,11 +39,39 @@ export function QRScanner({ onScanSuccess }: QRScannerProps) {
   const startScanner = async () => {
     setError(null);
     setScannedData(null);
+
+    // Explicitly request camera permission first — this triggers the native iOS/Android prompt
+    let stream: MediaStream | null = null;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment" },
+      });
+      // Permission granted — release the stream so html5-qrcode can use it
+      stream.getTracks().forEach((t) => t.stop());
+    } catch (permErr: any) {
+      console.error("Camera permission error:", permErr);
+      const msg = String(permErr?.name || permErr?.message || permErr || "");
+      if (msg.includes("NotAllowedError") || msg.includes("denied") || msg.includes("Permission")) {
+        setError(
+          "Camera permission denied. On iPhone: Settings → Safari → Camera → Allow. On Android: tap the lock icon in the address bar → allow Camera, then reload the page."
+        );
+      } else if (msg.includes("NotFoundError")) {
+        setError("No camera found on this device.");
+      } else {
+        setError("Could not access camera. Make sure you're using a supported browser (Safari on iPhone, Chrome on Android).");
+      }
+      return;
+    }
+
     setIsScanning(true);
+
+    // Small delay to let the DOM render the scanner container
+    await new Promise((r) => setTimeout(r, 300));
 
     try {
       const html5QrCode = new Html5Qrcode(scannerId);
-      
+      scannerRef.current = html5QrCode;
+
       await html5QrCode.start(
         { facingMode: "environment" },
         {
@@ -51,35 +79,22 @@ export function QRScanner({ onScanSuccess }: QRScannerProps) {
           qrbox: { width: 250, height: 250 },
         },
         (decodedText) => {
-          // Try to parse as vCard
           const parsed = parseVCard(decodedText);
           if (parsed) {
             setScannedData(parsed);
-            html5QrCode.stop();
+            html5QrCode.stop().catch(() => {});
+            scannerRef.current = null;
             setIsScanning(false);
             onScanSuccess?.(parsed);
           } else {
             setError("Invalid QR code. Please scan a valid business card QR.");
           }
         },
-        () => {
-          // QR code not found in frame, ignore
-        }
+        () => {}
       );
     } catch (err: any) {
-      console.error("Scanner error:", err);
-      const msg = String(err?.message || err || "");
-      if (msg.includes("NotAllowedError") || msg.includes("Permission")) {
-        setError(
-          "Camera permission denied. On iOS, go to Settings → Safari → Camera and set to 'Allow'. On Android, tap the lock icon in the address bar and allow Camera access, then reload."
-        );
-      } else if (msg.includes("NotFoundError") || msg.includes("device")) {
-        setError("No camera found on this device.");
-      } else if (msg.includes("NotReadableError") || msg.includes("in use")) {
-        setError("Camera is already in use by another app. Close other apps using the camera and try again.");
-      } else {
-        setError("Could not start camera. Please ensure you're using HTTPS and have granted camera permissions.");
-      }
+      console.error("Scanner start error:", err);
+      setError("Could not start the QR scanner. Please try again.");
       setIsScanning(false);
     }
   };
