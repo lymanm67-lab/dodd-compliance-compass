@@ -34,6 +34,7 @@ import {
   Presentation,
   Layers,
   Vote,
+  Download,
   type LucideIcon,
 } from "lucide-react";
 
@@ -189,6 +190,7 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/user-guide", label: "User Guide", icon: FileText, iconColor: "text-gray-400" },
       { href: "/faq", label: "FAQ", icon: BookOpen, iconColor: "text-blue-400" },
+      { href: "/install", label: "Install App", icon: Download, iconColor: "text-green-400" },
       { href: "/roadmap", label: "Platform Roadmap", icon: Rocket, iconColor: "text-pink-400" },
       { href: "/notifications", label: "Notifications", icon: Bell, iconColor: "text-yellow-400" },
       { href: "/changelog", label: "Changelog", icon: History, iconColor: "text-slate-400" },
