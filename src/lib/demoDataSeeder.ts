@@ -750,7 +750,7 @@ export interface DemoTrainingStaff {
   position: string;
 }
 
-// Sample staff for training matrix - 8 staff members with variety of positions
+// Sample staff for training matrix - 10 staff members with variety of positions (including Voc-Hab)
 export const demoTrainingStaff: DemoTrainingStaff[] = [
   { id: "demo-staff-1", first_name: "Sarah", last_name: "Johnson", position: "DSP" },
   { id: "demo-staff-2", first_name: "Marcus", last_name: "Williams", position: "DSP" },
@@ -760,6 +760,8 @@ export const demoTrainingStaff: DemoTrainingStaff[] = [
   { id: "demo-staff-6", first_name: "Michael", last_name: "Davis", position: "Driver" },
   { id: "demo-staff-7", first_name: "Jennifer", last_name: "Martinez", position: "Nurse" },
   { id: "demo-staff-8", first_name: "Robert", last_name: "Taylor", position: "DSP" },
+  { id: "demo-staff-9", first_name: "Diana", last_name: "Foster", position: "Job Coach" },
+  { id: "demo-staff-10", first_name: "Kevin", last_name: "Grant", position: "Job Coach" },
 ];
 
 // Helper to generate dates relative to today
@@ -842,6 +844,25 @@ export const demoTrainingCompletions: DemoTrainingCompletion[] = [
   { id: "tc-46", staff_id: "demo-staff-8", training_name: "CPR/First Aid", completion_date: daysAgo(30), expiration_date: daysFromNow(700) },
   { id: "tc-47", staff_id: "demo-staff-8", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(60), expiration_date: daysFromNow(1765) },
   // Missing: Medication Admin, DODD Core, Rights & Dignity, Positive Behavior, Abuse & Neglect, HIPAA
+
+  // Diana Foster (Job Coach) - Mostly compliant, Driver Safety expiring
+  { id: "tc-48", staff_id: "demo-staff-9", training_name: "CPR/First Aid", completion_date: daysAgo(90), expiration_date: daysFromNow(640) },
+  { id: "tc-49", staff_id: "demo-staff-9", training_name: "DODD Core Training", completion_date: daysAgo(60), expiration_date: daysFromNow(305) },
+  { id: "tc-50", staff_id: "demo-staff-9", training_name: "Rights & Dignity", completion_date: daysAgo(80), expiration_date: daysFromNow(285) },
+  { id: "tc-51", staff_id: "demo-staff-9", training_name: "Positive Behavior Support", completion_date: daysAgo(45), expiration_date: daysFromNow(320) },
+  { id: "tc-52", staff_id: "demo-staff-9", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(200), expiration_date: daysFromNow(1625) },
+  { id: "tc-53", staff_id: "demo-staff-9", training_name: "Abuse & Neglect Prevention", completion_date: daysAgo(55), expiration_date: daysFromNow(310) },
+  { id: "tc-54", staff_id: "demo-staff-9", training_name: "HIPAA Privacy", completion_date: daysAgo(70), expiration_date: daysFromNow(295) },
+  { id: "tc-55", staff_id: "demo-staff-9", training_name: "Driver Safety", completion_date: daysAgo(710), expiration_date: daysFromNow(20) }, // EXPIRING
+
+  // Kevin Grant (Job Coach) - Has expired CPR and missing Driver Safety (Critical)
+  { id: "tc-56", staff_id: "demo-staff-10", training_name: "CPR/First Aid", completion_date: daysAgo(760), expiration_date: daysAgo(30) }, // EXPIRED
+  { id: "tc-57", staff_id: "demo-staff-10", training_name: "DODD Core Training", completion_date: daysAgo(150), expiration_date: daysFromNow(215) },
+  { id: "tc-58", staff_id: "demo-staff-10", training_name: "Rights & Dignity", completion_date: daysAgo(200), expiration_date: daysFromNow(165) },
+  { id: "tc-59", staff_id: "demo-staff-10", training_name: "Background Check (BCI/FBI)", completion_date: daysAgo(300), expiration_date: daysFromNow(1525) },
+  { id: "tc-60", staff_id: "demo-staff-10", training_name: "Abuse & Neglect Prevention", completion_date: daysAgo(100), expiration_date: daysFromNow(265) },
+  { id: "tc-61", staff_id: "demo-staff-10", training_name: "HIPAA Privacy", completion_date: daysAgo(120), expiration_date: daysFromNow(245) },
+  // Missing: Positive Behavior Support, Driver Safety
 ];
 
 // Check if demo data is already seeded
