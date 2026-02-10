@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { useSearchParams, Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,10 @@ export default function SubscriptionSuccessPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <Helmet>
+        <script src="https://event.webinarjam.com/t/sale/cookie.js"></script>
+        <script src="https://event.webinarjam.com/t/sale/v9gkxtvzio/v2?price=0.00&currency=USD"></script>
+      </Helmet>
       <main className="flex-grow flex items-center justify-center py-16">
         <div className="container px-4 max-w-lg">
           <motion.div
