@@ -176,20 +176,21 @@ export function TagManager({ contacts, onRefresh }: TagManagerProps) {
   const allKnownTags = [...new Set([...allTags, ...tagConfigs.map(c => c.name)])].sort();
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-lg font-bold">Tags & Segments</h2>
-          <p className="text-sm text-muted-foreground">{allKnownTags.length} tags · Organize contacts with labels</p>
+    <div className="space-y-3 sm:space-y-4">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="text-base sm:text-lg font-bold truncate">Tags & Segments</h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">{allKnownTags.length} tags · Organize contacts</p>
         </div>
-        <Button size="sm" onClick={() => setShowCreate(true)}>
+        <Button size="sm" className="w-full sm:w-auto flex-shrink-0" onClick={() => setShowCreate(true)}>
           <Plus className="h-4 w-4 mr-1" /> New Tag
         </Button>
       </div>
 
       {/* Create tag dialog */}
       <Dialog open={showCreate} onOpenChange={setShowCreate}>
-        <DialogContent>
+        <DialogContent className="max-w-[95vw] sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Create Tag</DialogTitle>
           </DialogHeader>
@@ -245,7 +246,7 @@ export function TagManager({ contacts, onRefresh }: TagManagerProps) {
 
       {/* Edit tag dialog */}
       <Dialog open={!!editingTag} onOpenChange={open => { if (!open) setEditingTag(null); }}>
-        <DialogContent>
+        <DialogContent className="max-w-[95vw] sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Edit Tag</DialogTitle>
           </DialogHeader>
@@ -297,13 +298,13 @@ export function TagManager({ contacts, onRefresh }: TagManagerProps) {
 
       {/* Tag list */}
       {allKnownTags.length === 0 ? (
-        <div className="text-center py-16 text-muted-foreground">
-          <Tag className="h-12 w-12 mx-auto mb-4 opacity-30" />
-          <p className="text-lg font-medium">No tags yet</p>
-          <p className="text-sm">Create tags to segment and organize your contacts</p>
+        <div className="text-center py-10 sm:py-16 text-muted-foreground">
+          <Tag className="h-10 w-10 sm:h-12 sm:w-12 mx-auto mb-3 sm:mb-4 opacity-30" />
+          <p className="text-base sm:text-lg font-medium">No tags yet</p>
+          <p className="text-xs sm:text-sm">Create tags to segment your contacts</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
           {allKnownTags.map(tag => {
             const config = getConfig(tag);
             const colorCls = TAG_COLORS[config.colorIndex] || TAG_COLORS[0];
@@ -312,18 +313,18 @@ export function TagManager({ contacts, onRefresh }: TagManagerProps) {
 
             return (
               <Card key={tag} className="hover:border-primary/30 transition-colors">
-                <CardContent className="p-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 border ${colorCls}`}>
-                        <IconComp className="h-4 w-4" />
+                <CardContent className="p-3 sm:p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                      <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center flex-shrink-0 border ${colorCls}`}>
+                        <IconComp className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-semibold text-sm truncate">{tag}</p>
-                        <p className="text-xs text-muted-foreground">{count} contact{count !== 1 ? "s" : ""}</p>
+                        <p className="font-semibold text-xs sm:text-sm truncate">{tag}</p>
+                        <p className="text-[10px] sm:text-xs text-muted-foreground">{count} contact{count !== 1 ? "s" : ""}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 flex-shrink-0">
+                    <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
                       <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => startEdit(tag)}>
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
