@@ -34,6 +34,9 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [showListDialog, setShowListDialog] = useState(false);
+  const [showImportListDialog, setShowImportListDialog] = useState(false);
+  const [pendingCSVFile, setPendingCSVFile] = useState<File | null>(null);
+  const [importListId, setImportListId] = useState<string>("");
   const [showScraper, setShowScraper] = useState(false);
   const [selectedListId, setSelectedListId] = useState<string>("");
   const [lists, setLists] = useState<{ id: string; name: string }[]>([]);
@@ -144,15 +147,22 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
   };
 
 
-  const handleCSVImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCSVFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setPendingCSVFile(file);
+    setImportListId("");
+    setShowImportListDialog(true);
+    e.target.value = "";
+  };
+
+  const processCSVImport = async (assignToListId?: string) => {
+    if (!pendingCSVFile) return;
     try {
-      const text = await file.text();
+      const text = await pendingCSVFile.text();
       const lines = text.split(/\r?\n/).filter(l => l.trim());
       if (lines.length < 2) {
         toast({ title: "Invalid CSV", description: "CSV must have a header row and at least one data row.", variant: "destructive" });
-        e.target.value = "";
         return;
       }
 
@@ -181,7 +191,6 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
         const obj: Record<string, string> = {};
         headers.forEach((h, i) => { obj[h] = vals[i] || ""; });
 
-        // Map provider CSV columns to contact fields
         const providerName = obj.providername || obj.provider_name || "";
         const contactName = obj.sitecontactname || obj.site_contact_name || "";
 
@@ -198,7 +207,6 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
         return { email, first_name, last_name, company, phone, city, state, tags };
       }).filter(r => r.email);
 
-      // Deduplicate by email (keep last occurrence) to avoid upsert conflict
       const deduped = Object.values(
         rows.reduce((acc, row) => {
           acc[row.email.toLowerCase()] = row;
@@ -208,19 +216,38 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
 
       if (deduped.length === 0) {
         toast({ title: "No valid contacts", description: "No rows with email addresses found in the CSV.", variant: "destructive" });
-        e.target.value = "";
         return;
       }
 
       const result = await importContacts(deduped as Partial<EmailContact>[]);
-      if (result) {
-        onRefresh();
+      if (result && assignToListId) {
+        // Get the imported contacts' IDs by matching emails
+        const importedEmails = deduped.map(d => d.email.toLowerCase());
+        const { data: matchedContacts } = await supabase
+          .from("email_contacts")
+          .select("id, email")
+          .in("email", importedEmails);
+        
+        if (matchedContacts && matchedContacts.length > 0) {
+          const listRows = matchedContacts.map(c => ({
+            list_id: assignToListId,
+            contact_id: c.id,
+          }));
+          const { error: listError } = await supabase.from("email_list_contacts").upsert(listRows as never[], { onConflict: "list_id,contact_id" });
+          if (listError && listError.code !== "23505") {
+            console.error("Error adding to list:", listError);
+          }
+          const listName = lists.find(l => l.id === assignToListId)?.name || "list";
+          toast({ title: `${deduped.length} contacts imported to "${listName}"` });
+        }
       }
+      if (result) onRefresh();
     } catch (err) {
       console.error("CSV import error:", err);
       toast({ title: "Import failed", description: "Could not parse the CSV file.", variant: "destructive" });
     }
-    e.target.value = "";
+    setPendingCSVFile(null);
+    setShowImportListDialog(false);
   };
 
   return (
@@ -235,7 +262,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
             <Globe className="h-3.5 w-3.5 mr-1" /> <span className="hidden lg:inline">DODD</span> Scraper
           </Button>
           <div>
-            <input type="file" accept=".csv" className="hidden" id="csv-import-input" onChange={handleCSVImport} />
+            <input type="file" accept=".csv" className="hidden" id="csv-import-input" onChange={handleCSVFileSelect} />
             <Button variant="outline" size="sm" className="h-8 text-xs" onClick={() => document.getElementById('csv-import-input')?.click()}>
               <Upload className="h-3.5 w-3.5 lg:mr-1" /> <span className="hidden lg:inline">Import CSV</span>
             </Button>
@@ -536,6 +563,50 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
           </ScrollArea>
         </CardContent>
       </Card>
+
+      {/* Import to List Dialog */}
+      <Dialog open={showImportListDialog} onOpenChange={(open) => {
+        if (!open) { setPendingCSVFile(null); }
+        setShowImportListDialog(open);
+      }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Import CSV — Assign to List</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3 pt-2">
+            <p className="text-sm text-muted-foreground">
+              Choose a list to add the imported contacts to, or skip to import without assigning.
+            </p>
+            {lists.length > 0 ? (
+              <div>
+                <Label>Select List (optional)</Label>
+                <Select value={importListId} onValueChange={setImportListId}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Choose a list..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {lists.map(l => (
+                      <SelectItem key={l.id} value={l.id}>{l.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground">No lists created yet. Contacts will be imported without a list.</p>
+            )}
+            <div className="flex gap-2">
+              <Button className="flex-1" onClick={() => processCSVImport(importListId || undefined)}>
+                {importListId ? "Import & Add to List" : "Import Without List"}
+              </Button>
+              {importListId && (
+                <Button variant="outline" onClick={() => { setImportListId(""); processCSVImport(); }}>
+                  Skip List
+                </Button>
+              )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
