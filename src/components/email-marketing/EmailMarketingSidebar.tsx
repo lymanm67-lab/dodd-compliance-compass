@@ -143,7 +143,7 @@ export function EmailMarketingSidebar({
       </div>
 
       {/* Desktop: persistent sidebar */}
-      <div className="hidden md:flex w-56 border-r bg-card flex-shrink-0 flex-col">
+      <div className="hidden md:flex w-44 lg:w-56 border-r bg-card flex-shrink-0 flex-col">
         <div className="p-4 border-b">
           <h2 className="font-bold text-sm tracking-wide text-primary flex items-center gap-2">
             <Send className="h-4 w-4" />

@@ -225,25 +225,25 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h2 className="text-base sm:text-lg font-bold">Contacts</h2>
           <p className="text-xs sm:text-sm text-muted-foreground">{contacts.length} total</p>
         </div>
-        <div className="flex gap-1.5 sm:gap-2 flex-shrink-0">
-          <Button variant={showScraper ? "default" : "outline"} size="sm" onClick={() => setShowScraper(!showScraper)}>
-            <Globe className="h-4 w-4 sm:mr-1" /> <span className="hidden sm:inline">DODD Scraper</span>
+        <div className="flex gap-1.5 flex-wrap flex-shrink-0">
+          <Button variant={showScraper ? "default" : "outline"} size="sm" className="h-8 text-xs" onClick={() => setShowScraper(!showScraper)}>
+            <Globe className="h-3.5 w-3.5 mr-1" /> <span className="hidden lg:inline">DODD</span> Scraper
           </Button>
           <div>
             <input type="file" accept=".csv" className="hidden" id="csv-import-input" onChange={handleCSVImport} />
-            <Button variant="outline" size="sm" onClick={() => document.getElementById('csv-import-input')?.click()}>
-              <Upload className="h-4 w-4 sm:mr-1" /> <span className="hidden sm:inline">Import CSV</span>
+            <Button variant="outline" size="sm" className="h-8 text-xs" onClick={() => document.getElementById('csv-import-input')?.click()}>
+              <Upload className="h-3.5 w-3.5 lg:mr-1" /> <span className="hidden lg:inline">Import CSV</span>
             </Button>
           </div>
           <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
             <DialogTrigger asChild>
-              <Button size="sm">
-                <Plus className="h-4 w-4 sm:mr-1" /> <span className="hidden sm:inline">Add Contact</span>
+              <Button size="sm" className="h-8 text-xs">
+                <Plus className="h-3.5 w-3.5 lg:mr-1" /> <span className="hidden lg:inline">Add</span>
               </Button>
             </DialogTrigger>
             <DialogContent>
