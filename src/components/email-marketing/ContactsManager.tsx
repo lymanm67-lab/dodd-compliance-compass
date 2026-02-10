@@ -127,13 +127,21 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
         return { email, first_name, last_name, company, phone, tags };
       }).filter(r => r.email);
 
-      if (rows.length === 0) {
+      // Deduplicate by email (keep last occurrence) to avoid upsert conflict
+      const deduped = Object.values(
+        rows.reduce((acc, row) => {
+          acc[row.email.toLowerCase()] = row;
+          return acc;
+        }, {} as Record<string, typeof rows[number]>)
+      );
+
+      if (deduped.length === 0) {
         toast({ title: "No valid contacts", description: "No rows with email addresses found in the CSV.", variant: "destructive" });
         e.target.value = "";
         return;
       }
 
-      const result = await importContacts(rows as Partial<EmailContact>[]);
+      const result = await importContacts(deduped as Partial<EmailContact>[]);
       if (result) {
         onRefresh();
       }
