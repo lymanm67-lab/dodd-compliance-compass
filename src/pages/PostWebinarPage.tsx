@@ -47,17 +47,17 @@ export default function PostWebinarPage() {
             >
               <Badge variant="secondary" className="mb-4 bg-primary/10 text-primary border-primary/20">
                 <Gift className="h-3 w-3 mr-1" />
-                Webinar Attendee Exclusive
+                As Promised — Your Free Gift
               </Badge>
               <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-3">
-                Thanks for Attending — Here's Your{" "}
+                I Promised You a Gift —{" "}
                 <span className="bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent">
-                  Free Access
+                  Here It Is
                 </span>
               </h1>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
-                Not ready to commit? No problem. Start with FocusOS Free and see the value for yourself — 
-                no credit card, no pressure, no strings.
+                I keep my commitments. As promised during the webinar, here's your free access to FocusOS — 
+                no credit card, no catch, no expiration. Start seeing where your agency stands today.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link to="/?signup=free">
