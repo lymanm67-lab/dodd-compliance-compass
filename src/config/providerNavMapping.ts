@@ -41,6 +41,7 @@ export const UNIVERSAL_ROUTES = new Set([
   "/profile",
   "/consultant-dashboard",
   "/projects",
+  "/email-marketing",
 ]);
 
 // Provider-specific route access — only these providers see these routes

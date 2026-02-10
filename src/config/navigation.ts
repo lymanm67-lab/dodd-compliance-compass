@@ -36,6 +36,7 @@ import {
   Vote,
   Download,
   Gift,
+  Mail,
   type LucideIcon,
 } from "lucide-react";
 
@@ -181,6 +182,7 @@ export const navCategories: NavCategory[] = [
       { href: "/card-swap", label: "FocusOS Connect", icon: Users, iconColor: "text-pink-400", tier: "growth" },
       { href: "/dsp-analytics?tab=survey", label: "DSP Survey", icon: Stethoscope, iconColor: "text-indigo-400" },
       { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional" },
+      { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400", tier: "growth" },
       { href: "/affiliate", label: "Affiliate Program", icon: Gift, iconColor: "text-emerald-400" },
     ],
   },
