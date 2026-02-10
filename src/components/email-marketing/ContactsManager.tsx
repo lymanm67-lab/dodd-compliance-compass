@@ -223,22 +223,22 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-lg font-bold">Contacts</h2>
-          <p className="text-sm text-muted-foreground">{contacts.length} total contacts</p>
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="text-base sm:text-lg font-bold">Contacts</h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">{contacts.length} total</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-1.5 sm:gap-2 flex-shrink-0">
           <div>
             <input type="file" accept=".csv" className="hidden" id="csv-import-input" onChange={handleCSVImport} />
             <Button variant="outline" size="sm" onClick={() => document.getElementById('csv-import-input')?.click()}>
-              <Upload className="h-4 w-4 mr-1" /> Import CSV
+              <Upload className="h-4 w-4 sm:mr-1" /> <span className="hidden sm:inline">Import CSV</span>
             </Button>
           </div>
           <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
             <DialogTrigger asChild>
               <Button size="sm">
-                <Plus className="h-4 w-4 mr-1" /> Add Contact
+                <Plus className="h-4 w-4 sm:mr-1" /> <span className="hidden sm:inline">Add Contact</span>
               </Button>
             </DialogTrigger>
             <DialogContent>
@@ -287,18 +287,18 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
 
       {/* Search + Filter bar */}
       <div className="flex flex-col gap-2">
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-col sm:flex-row">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Search contacts..."
+              placeholder="Search..."
               className="pl-9"
             />
           </div>
           <Select value={sortBy} onValueChange={(v) => setSortBy(v as typeof sortBy)}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full sm:w-[140px]">
               <SelectValue placeholder="Sort by..." />
             </SelectTrigger>
             <SelectContent>
@@ -318,9 +318,9 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
         <div className="flex gap-2 flex-wrap items-center">
           {allLocations.length > 0 && (
             <Select value={locationFilter} onValueChange={setLocationFilter}>
-              <SelectTrigger className="w-[160px] h-8 text-xs">
-                <MapPin className="h-3 w-3 mr-1 text-muted-foreground" />
-                <SelectValue placeholder="All Locations" />
+              <SelectTrigger className="w-[130px] sm:w-[160px] h-8 text-xs">
+                <MapPin className="h-3 w-3 mr-1 text-muted-foreground flex-shrink-0" />
+                <SelectValue placeholder="Location" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Locations</SelectItem>
@@ -332,12 +332,12 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
           )}
           {allProviderTypes.length > 0 && (
             <Select value={providerTypeFilter} onValueChange={setProviderTypeFilter}>
-              <SelectTrigger className="w-[170px] h-8 text-xs">
-                <Filter className="h-3 w-3 mr-1 text-muted-foreground" />
-                <SelectValue placeholder="All Provider Types" />
+              <SelectTrigger className="w-[130px] sm:w-[170px] h-8 text-xs">
+                <Filter className="h-3 w-3 mr-1 text-muted-foreground flex-shrink-0" />
+                <SelectValue placeholder="Type" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Provider Types</SelectItem>
+                <SelectItem value="all">All Types</SelectItem>
                 {allProviderTypes.map(pt => (
                   <SelectItem key={pt} value={pt}>{pt}</SelectItem>
                 ))}
@@ -427,83 +427,83 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
             <table className="w-full text-sm">
               <thead className="text-xs text-muted-foreground border-b bg-muted/30 sticky top-0">
                 <tr>
-                  <th className="p-3 w-10">
+                  <th className="p-2 sm:p-3 w-8 sm:w-10">
                     <Checkbox checked={selectedIds.size === filtered.length && filtered.length > 0} onCheckedChange={toggleAll} />
                   </th>
-                  <th className="text-left p-3">Contact</th>
-                  <th className="text-left p-3 hidden sm:table-cell">Phone</th>
-                  <th className="text-left p-3 hidden md:table-cell">Location</th>
-                  <th className="text-left p-3">Tags</th>
-                  <th className="text-left p-3">Score</th>
-                  <th className="text-left p-3">Status</th>
-                  <th className="text-left p-3 hidden lg:table-cell">Added</th>
+                  <th className="text-left p-2 sm:p-3 text-xs">Contact</th>
+                  <th className="text-left p-2 sm:p-3 hidden sm:table-cell text-xs">Phone</th>
+                  <th className="text-left p-2 sm:p-3 hidden md:table-cell text-xs">Location</th>
+                  <th className="text-left p-2 sm:p-3 hidden sm:table-cell text-xs">Tags</th>
+                  <th className="text-left p-2 sm:p-3 text-xs">Score</th>
+                  <th className="text-left p-2 sm:p-3 text-xs">Status</th>
+                  <th className="text-left p-2 sm:p-3 hidden lg:table-cell text-xs">Added</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
                 {filtered.map(c => (
                   <tr key={c.id} className="hover:bg-muted/30 transition-colors">
-                    <td className="p-3">
+                    <td className="p-2 sm:p-3">
                       <Checkbox checked={selectedIds.has(c.id)} onCheckedChange={() => toggleSelect(c.id)} />
                     </td>
-                    <td className="p-3">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-bold">
+                    <td className="p-2 sm:p-3">
+                      <div className="flex items-center gap-2 sm:gap-3">
+                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary text-[10px] sm:text-xs font-bold flex-shrink-0">
                           {(c.first_name || c.email)[0]?.toUpperCase()}
                         </div>
-                        <div>
-                          <div className="font-medium">
+                        <div className="min-w-0">
+                          <div className="font-medium text-xs sm:text-sm truncate max-w-[120px] sm:max-w-none">
                             {c.first_name || c.last_name
                               ? `${c.first_name || ""} ${c.last_name || ""}`.trim()
                               : c.email}
                           </div>
-                          <div className="text-xs text-muted-foreground">{c.email}</div>
+                          <div className="text-[10px] sm:text-xs text-muted-foreground truncate max-w-[120px] sm:max-w-none">{c.email}</div>
                           {c.company && (
-                            <div className="text-[10px] text-muted-foreground flex items-center gap-1">
-                              <Building className="h-2.5 w-2.5" /> {c.company}
+                            <div className="text-[10px] text-muted-foreground flex items-center gap-1 truncate max-w-[120px] sm:max-w-none">
+                              <Building className="h-2.5 w-2.5 flex-shrink-0" /> {c.company}
                             </div>
                           )}
                         </div>
                       </div>
                     </td>
-                    <td className="p-3 hidden sm:table-cell">
+                    <td className="p-2 sm:p-3 hidden sm:table-cell">
                       {c.phone && (
                         <div className="text-xs text-muted-foreground flex items-center gap-1">
                           <Phone className="h-3 w-3 flex-shrink-0" />
-                          <span className="truncate max-w-[120px]">{c.phone}</span>
+                          <span className="truncate max-w-[100px] sm:max-w-[120px]">{c.phone}</span>
                         </div>
                       )}
                     </td>
-                    <td className="p-3 hidden md:table-cell">
+                    <td className="p-2 sm:p-3 hidden md:table-cell">
                       {(c.city || c.state) && (
-                        <div className="text-xs text-muted-foreground truncate max-w-[140px]">
+                        <div className="text-xs text-muted-foreground truncate max-w-[120px]">
                           {[c.city, c.state].filter(Boolean).join(", ")}
                         </div>
                       )}
                     </td>
-                    <td className="p-3">
+                    <td className="p-2 sm:p-3 hidden sm:table-cell">
                       <div className="flex gap-1 flex-wrap">
-                        {c.tags.slice(0, 3).map(t => {
+                        {c.tags.slice(0, 2).map(t => {
                           const TagIcon = getTagIcon(t);
                           return (
-                            <Badge key={t} variant="outline" className={`text-[10px] gap-0.5 ${getTagColorClass(t)}`}>
+                            <Badge key={t} variant="outline" className={`text-[9px] sm:text-[10px] gap-0.5 ${getTagColorClass(t)}`}>
                               <TagIcon className="h-2.5 w-2.5" />
-                              {t}
+                              <span className="truncate max-w-[60px]">{t}</span>
                             </Badge>
                           );
                         })}
-                        {c.tags.length > 3 && (
-                          <Badge variant="outline" className="text-[10px]">+{c.tags.length - 3}</Badge>
+                        {c.tags.length > 2 && (
+                          <Badge variant="outline" className="text-[9px]">+{c.tags.length - 2}</Badge>
                         )}
                       </div>
                     </td>
-                    <td className="p-3">
+                    <td className="p-2 sm:p-3">
                       <div className="flex items-center gap-1">
                         <Star className={`h-3 w-3 ${c.score >= 50 ? "text-yellow-500 fill-yellow-500" : "text-muted-foreground"}`} />
-                        <span className="text-xs font-medium">{c.score}</span>
+                        <span className="text-[10px] sm:text-xs font-medium">{c.score}</span>
                       </div>
                     </td>
-                    <td className="p-3">
-                      <Badge className={`text-[10px] ${
+                    <td className="p-2 sm:p-3">
+                      <Badge className={`text-[9px] sm:text-[10px] ${
                         c.status === "active" ? "bg-green-500/10 text-green-500" :
                         c.status === "unsubscribed" ? "bg-destructive/10 text-destructive" :
                         "bg-muted text-muted-foreground"
@@ -511,7 +511,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
                         {c.status}
                       </Badge>
                     </td>
-                    <td className="p-3 hidden lg:table-cell text-xs text-muted-foreground">
+                    <td className="p-2 sm:p-3 hidden lg:table-cell text-xs text-muted-foreground">
                       {formatDistanceToNow(new Date(c.created_at), { addSuffix: true })}
                     </td>
                   </tr>
