@@ -16,6 +16,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { 
   Users, 
@@ -357,10 +358,15 @@ export function WebinarRegistrationTracker() {
               />
               <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button size="sm" className="h-8 text-xs">
-                    <UserPlus className="h-3.5 w-3.5 lg:mr-1" />
-                    <span className="hidden lg:inline">Add Registration</span>
-                  </Button>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button size="sm" className="h-8 text-xs">
+                      <UserPlus className="h-3.5 w-3.5 lg:mr-1" />
+                      <span className="hidden lg:inline">Add Registration</span>
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent className="lg:hidden"><p>Add Registration</p></TooltipContent>
+                </Tooltip>
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
@@ -417,23 +423,38 @@ export function WebinarRegistrationTracker() {
                   </div>
                 </DialogContent>
               </Dialog>
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-8 text-xs"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={importing}
-              >
-                <Upload className="h-3.5 w-3.5 lg:mr-1" />
-                <span className="hidden lg:inline">{importing ? "Importing..." : "Import CSV"}</span>
-              </Button>
-              <Button variant="outline" size="sm" className="h-8 text-xs" onClick={exportNoShows}>
-                <Download className="h-3.5 w-3.5 lg:mr-1" />
-                <span className="hidden lg:inline">Export No-Shows</span>
-              </Button>
-              <Button variant="outline" size="sm" className="h-8 text-xs" onClick={fetchRegistrations}>
-                <RefreshCw className="h-3.5 w-3.5" />
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-8 text-xs"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={importing}
+                  >
+                    <Upload className="h-3.5 w-3.5 lg:mr-1" />
+                    <span className="hidden lg:inline">{importing ? "Importing..." : "Import CSV"}</span>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="lg:hidden"><p>Import CSV</p></TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="outline" size="sm" className="h-8 text-xs" onClick={exportNoShows}>
+                    <Download className="h-3.5 w-3.5 lg:mr-1" />
+                    <span className="hidden lg:inline">Export No-Shows</span>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="lg:hidden"><p>Export No-Shows</p></TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="outline" size="sm" className="h-8 text-xs" onClick={fetchRegistrations}>
+                    <RefreshCw className="h-3.5 w-3.5" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent><p>Refresh</p></TooltipContent>
+              </Tooltip>
             </div>
           </div>
         </CardHeader>
@@ -451,24 +472,34 @@ export function WebinarRegistrationTracker() {
             </div>
             {selectedIds.size > 0 && (
               <div className="flex gap-1.5 flex-wrap">
-                <Button 
-                  size="sm" 
-                  variant="outline"
-                  className="h-8 text-xs"
-                  onClick={() => markAsAttended(Array.from(selectedIds))}
-                >
-                  <CheckCircle className="h-3.5 w-3.5 text-green-500 sm:mr-1" />
-                  <span className="hidden sm:inline">Attended ({selectedIds.size})</span>
-                </Button>
-                <Button 
-                  size="sm" 
-                  variant="outline"
-                  className="h-8 text-xs"
-                  onClick={() => markAsReplayWatched(Array.from(selectedIds))}
-                >
-                  <PlayCircle className="h-3.5 w-3.5 text-blue-500 sm:mr-1" />
-                  <span className="hidden sm:inline">Replay ({selectedIds.size})</span>
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button 
+                      size="sm" 
+                      variant="outline"
+                      className="h-8 text-xs"
+                      onClick={() => markAsAttended(Array.from(selectedIds))}
+                    >
+                      <CheckCircle className="h-3.5 w-3.5 text-green-500 sm:mr-1" />
+                      <span className="hidden sm:inline">Attended ({selectedIds.size})</span>
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent className="sm:hidden"><p>Mark Attended ({selectedIds.size})</p></TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button 
+                      size="sm" 
+                      variant="outline"
+                      className="h-8 text-xs"
+                      onClick={() => markAsReplayWatched(Array.from(selectedIds))}
+                    >
+                      <PlayCircle className="h-3.5 w-3.5 text-blue-500 sm:mr-1" />
+                      <span className="hidden sm:inline">Replay ({selectedIds.size})</span>
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent className="sm:hidden"><p>Mark Replay ({selectedIds.size})</p></TooltipContent>
+                </Tooltip>
               </div>
             )}
           </div>
@@ -544,12 +575,22 @@ export function WebinarRegistrationTracker() {
                       </td>
                       <td className="p-2 text-right">
                         <div className="flex items-center justify-end gap-1">
-                          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openEditDialog(reg)}>
-                            <Pencil className="h-3.5 w-3.5" />
-                          </Button>
-                          <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" onClick={() => handleDelete(reg)}>
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </Button>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openEditDialog(reg)}>
+                                <Pencil className="h-3.5 w-3.5" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent><p>Edit</p></TooltipContent>
+                          </Tooltip>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" onClick={() => handleDelete(reg)}>
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent><p>Delete</p></TooltipContent>
+                          </Tooltip>
                         </div>
                       </td>
                     </tr>
