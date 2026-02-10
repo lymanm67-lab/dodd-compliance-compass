@@ -14,11 +14,13 @@ Surveyor's Perspective: Training compliance is one of the first things surveyors
 
 Here's how it works:
 
-The matrix shows all required training by staff position. Each row represents a training requirement, and columns show whether staff in each position need that training.
+The matrix shows all required training by staff position. Each row represents a training requirement, and columns show whether staff in each position need that training. Positions include D-S-Ps, Supervisors, Administrators, Nurses, Drivers, and Job Coaches for Vocational Habilitation programs.
 
 Green checkmarks indicate training is complete and current. Red X marks indicate required training that is missing or expired. Yellow indicators show training expiring soon.
 
-Use the Staff Management section to add your team members and assign their positions. Each position has specific training requirements defined by Ohio DODD regulations.
+Job Coaches have unique requirements including Driver Safety certification since they transport participants to community employment sites. If you run a Vocational Habilitation program, make sure your coaches maintain both D-O-D-D core competencies and transportation credentials.
+
+Use the Staff Management section to add your team members and assign their positions. Each position has specific training requirements defined by Ohio D-O-D-D regulations.
 
 Use the Training Tracker to record when staff complete trainings. You can set completion dates, expiration dates, and upload certificates.
 

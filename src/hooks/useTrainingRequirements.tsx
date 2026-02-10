@@ -42,6 +42,7 @@ export const defaultPositionRequirements: PositionRequirement[] = [
   { position: "Administrator", requiredTrainings: ["dodd-core", "rights-dignity", "background-check", "abuse-neglect", "hipaa", "empathy-initiative"] },
   { position: "Driver", requiredTrainings: ["cpr-first-aid", "driver-safety", "background-check", "abuse-neglect", "hipaa"] },
   { position: "Nurse", requiredTrainings: ["cpr-first-aid", "medication-admin", "rights-dignity", "background-check", "abuse-neglect", "hipaa"] },
+  { position: "Job Coach", requiredTrainings: ["cpr-first-aid", "dodd-core", "rights-dignity", "positive-behavior", "background-check", "abuse-neglect", "hipaa", "driver-safety"] },
 ];
 
 export interface StaffTrainingStatus {

@@ -84,4 +84,70 @@ export const STAFFING_TOOLS_PITFALLS = [
     description: "Thinking 'we'll figure it out' when a new hire starts. Unstructured onboarding extends time-to-productivity by 40-80 hours per hire.",
     tip: "Use position templates as onboarding guides. Each template's responsibilities and certifications become a new-hire checklist.",
   },
+  {
+    title: "Losing Employer Partnerships",
+    description: "Job coaches leave and take employer relationships with them. The new coach starts from scratch, and placement rates drop for months.",
+    tip: "Document all employer contacts, preferences, and site-specific accommodations in a shared system — not just in one person's head.",
+  },
+];
+
+// Vocational Habilitation-specific scenarios for staffing tools
+export const VOC_HAB_STAFFING_SCENARIOS = [
+  {
+    title: "The Job Coach Turnover Spiral",
+    description: "Your lead job coach quits and takes three employer relationships with her. Participants lose their placements because no one knows the site-specific accommodations or employer expectations.",
+    example: "A Voc-Hab agency lost its only CESP-certified job coach. Three participants were pulled from job sites within 2 weeks because the replacement couldn't replicate the coaching strategies. Two employers declined to continue the partnership.",
+    pitfall: "Never let employer relationships live in one person's head. Document every site, every accommodation, every employer preference in a shared system.",
+    fix: "Use the Knowledge Loss Calculator to quantify your exposure. Cross-train at least two coaches per employer site. Maintain an Employer Partnership Database with contact info, site protocols, and participant accommodations.",
+  },
+  {
+    title: "The Funding Gap Trap",
+    description: "You hire job coaches at $16/hr but OOD reimbursement only covers $14.50/hr for discovery services. The gap erodes your margins month after month until you can't afford to keep staff.",
+    example: "An agency ran vocational discovery at a loss for 8 months before realizing the OOD rate didn't cover their fully-loaded labor cost. They had to cut a position and reduce participant capacity by 40%.",
+    pitfall: "Don't set wages without mapping them against your actual reimbursement rates per service code. Voc-Hab has different rates for discovery, job development, and job coaching.",
+    fix: "Use the Salary Benchmark Calculator alongside your billing rate card. Ensure every role's fully-loaded cost (wages + benefits + overhead) is below your average reimbursement rate.",
+  },
+  {
+    title: "The Certification Credential Gap",
+    description: "You post a Benefits Counselor role but can't find anyone with CWIC certification in your county. The position sits open for 4 months while participants miss out on benefits planning.",
+    example: "A rural Ohio Voc-Hab provider needed a CWIC-certified Benefits Counselor but the nearest certified professional was 90 miles away. They eventually hired an uncertified candidate and paid $3,500 for CWIC training — a 6-month investment before the role was fully productive.",
+    pitfall: "Don't wait until you need a specialized credential to start developing your pipeline. CESP, CRC, and CWIC certifications take months to obtain.",
+    fix: "Use the Position Template Library to identify certification requirements early. Budget for training existing staff toward specialized credentials before vacancies occur.",
+  },
+  {
+    title: "The Placement Rate Pressure",
+    description: "Your county board SSA is tracking your competitive integrated employment placement rate. Two experienced job developers leave, and your rate drops from 65% to 30% in one quarter.",
+    example: "After losing two senior job developers, a Voc-Hab agency's placement rate cratered. The county board flagged them for performance review, threatening their referral pipeline. It took 9 months and $28,000 in recruiting and training costs to rebuild.",
+    pitfall: "Employment outcome metrics are directly tied to your referral pipeline. When experienced staff leave, your outcomes suffer immediately and your reputation follows.",
+    fix: "Run the Knowledge Loss Calculator to see the true cost of losing job developers. Cross-train all employment staff on key employer relationships and document placement strategies.",
+  },
+];
+
+// Vocational Habilitation-specific pitfalls
+export const VOC_HAB_STAFFING_PITFALLS = [
+  {
+    title: "Ignoring OOD Rate Changes",
+    description: "Opportunities for Ohioans with Disabilities updates reimbursement rates periodically. Not adjusting your wage structure to match can create unsustainable funding gaps.",
+    tip: "Review OOD and Medicaid waiver rate schedules annually. Adjust your salary benchmarks to maintain at least a 15% margin above fully-loaded labor costs.",
+  },
+  {
+    title: "One-Coach-Per-Site Risk",
+    description: "Assigning only one job coach per employer site means any absence — sick day, vacation, or resignation — disrupts the participant and the employer relationship.",
+    tip: "Cross-train at least two coaches per high-volume site. Schedule periodic 'shadow shifts' so backup coaches stay familiar with each location.",
+  },
+  {
+    title: "Skipping Discovery Documentation",
+    description: "Not documenting vocational discovery findings properly leads to repeated assessments, wasted hours, and delayed placements when staff turn over.",
+    tip: "Use standardized discovery portfolios that any staff member can pick up. Include interests, strengths, environmental preferences, and employer match criteria.",
+  },
+  {
+    title: "Neglecting Employer Onboarding",
+    description: "Bringing new employers on board without proper education about supported employment leads to frustration, failed placements, and burned bridges.",
+    tip: "Create an Employer Orientation packet covering natural supports, accommodation basics, and your agency's coaching process. Track it in your Position Template Library.",
+  },
+  {
+    title: "Undervaluing Benefits Counseling",
+    description: "Not investing in CWIC-certified staff means participants fear losing SSI/SSDI benefits and resist employment — undermining your entire program's outcomes.",
+    tip: "Budget for at least one CWIC certification per agency. The ROI is direct: participants who understand benefits are 3x more likely to accept and maintain employment.",
+  },
 ];
