@@ -59,7 +59,7 @@ export function WebinarRegistrationTracker() {
   const [manualForm, setManualForm] = useState({ email: "", name: "", webinar_name: "FocusOS Founding 25", source: "manual" });
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [editingReg, setEditingReg] = useState<WebinarRegistration | null>(null);
-  const [editForm, setEditForm] = useState({ email: "", name: "", webinar_name: "", source: "" });
+  const [editForm, setEditForm] = useState({ email: "", name: "", webinar_name: "", source: "", attended: false, watched_replay: false, follow_up_sent: false });
   const [savingEdit, setSavingEdit] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
@@ -91,7 +91,7 @@ export function WebinarRegistrationTracker() {
 
   const openEditDialog = (reg: WebinarRegistration) => {
     setEditingReg(reg);
-    setEditForm({ email: reg.email, name: reg.name || "", webinar_name: reg.webinar_name, source: reg.source || "manual" });
+    setEditForm({ email: reg.email, name: reg.name || "", webinar_name: reg.webinar_name, source: reg.source || "manual", attended: reg.attended, watched_replay: reg.watched_replay, follow_up_sent: reg.follow_up_sent });
     setEditDialogOpen(true);
   };
 
@@ -106,6 +106,11 @@ export function WebinarRegistrationTracker() {
       name: editForm.name.trim() || null,
       webinar_name: editForm.webinar_name,
       source: editForm.source || "manual",
+      attended: editForm.attended,
+      attended_at: editForm.attended ? (editingReg.attended ? editingReg.attended_at : new Date().toISOString()) : null,
+      watched_replay: editForm.watched_replay,
+      replay_watched_at: editForm.watched_replay ? (editingReg.watched_replay ? editingReg.replay_watched_at : new Date().toISOString()) : null,
+      follow_up_sent: editForm.follow_up_sent,
     }).eq("id", editingReg.id);
     if (error) {
       toast({ title: "Error", description: error.message, variant: "destructive" });
@@ -473,9 +478,9 @@ export function WebinarRegistrationTracker() {
                       />
                     </th>
                     <th className="p-2">Email</th>
-                    <th className="p-2">Webinar</th>
-                    <th className="p-2">Registered</th>
-                    <th className="p-2 text-right">Actions</th>
+                    <th className="p-2 hidden md:table-cell">Webinar</th>
+                    <th className="p-2 hidden sm:table-cell">Status</th>
+                    <th className="p-2 text-right whitespace-nowrap">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y">
@@ -487,27 +492,27 @@ export function WebinarRegistrationTracker() {
                           onCheckedChange={() => toggleSelect(reg.id)}
                         />
                       </td>
-                      <td className="p-2">
-                        <div className="font-medium text-sm">{reg.email}</div>
+                      <td className="p-2 max-w-[140px] sm:max-w-none">
+                        <div className="font-medium text-sm truncate">{reg.email}</div>
                         {reg.name && (
-                          <div className="text-xs text-muted-foreground">{reg.name}</div>
+                          <div className="text-xs text-muted-foreground truncate">{reg.name}</div>
                         )}
                       </td>
-                      <td className="p-2">
-                        <div className="text-sm truncate max-w-[200px]">{reg.webinar_name}</div>
+                      <td className="p-2 hidden md:table-cell">
+                        <div className="text-sm truncate max-w-[160px]">{reg.webinar_name}</div>
                       </td>
-                      <td className="p-2">
-                        <div className="flex gap-1">
+                      <td className="p-2 hidden sm:table-cell">
+                        <div className="flex flex-wrap gap-1">
                           {reg.attended && (
                             <Badge className="text-[10px] bg-green-500/10 text-green-500 border-green-500/20">
-                              <CheckCircle className="h-3 w-3 mr-1" />
-                              Attended
+                              <CheckCircle className="h-3 w-3 sm:mr-1" />
+                              <span className="hidden lg:inline">Attended</span>
                             </Badge>
                           )}
                           {reg.watched_replay && (
                             <Badge className="text-[10px] bg-blue-500/10 text-blue-500 border-blue-500/20">
-                              <PlayCircle className="h-3 w-3 mr-1" />
-                              Replay
+                              <PlayCircle className="h-3 w-3 sm:mr-1" />
+                              <span className="hidden lg:inline">Replay</span>
                             </Badge>
                           )}
                           {!reg.attended && !reg.watched_replay && (
@@ -517,8 +522,8 @@ export function WebinarRegistrationTracker() {
                           )}
                           {reg.follow_up_sent && (
                             <Badge variant="outline" className="text-[10px]">
-                              <Mail className="h-3 w-3 mr-1" />
-                              Follow-up Sent
+                              <Mail className="h-3 w-3 sm:mr-1" />
+                              <span className="hidden lg:inline">Follow-up</span>
                             </Badge>
                           )}
                         </div>
@@ -578,6 +583,21 @@ export function WebinarRegistrationTracker() {
                   <SelectItem value="direct">Direct</SelectItem>
                 </SelectContent>
               </Select>
+            </div>
+            <div className="space-y-3 rounded-lg border p-3">
+              <Label className="text-sm font-medium">Attendance Status</Label>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="edit-attended" className="text-sm font-normal">Attended Live</Label>
+                <Checkbox id="edit-attended" checked={editForm.attended} onCheckedChange={(v) => setEditForm(f => ({ ...f, attended: !!v }))} />
+              </div>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="edit-replay" className="text-sm font-normal">Watched Replay</Label>
+                <Checkbox id="edit-replay" checked={editForm.watched_replay} onCheckedChange={(v) => setEditForm(f => ({ ...f, watched_replay: !!v }))} />
+              </div>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="edit-followup" className="text-sm font-normal">Follow-up Sent</Label>
+                <Checkbox id="edit-followup" checked={editForm.follow_up_sent} onCheckedChange={(v) => setEditForm(f => ({ ...f, follow_up_sent: !!v }))} />
+              </div>
             </div>
             <Button className="w-full" onClick={handleEditSave} disabled={savingEdit}>
               {savingEdit ? "Saving..." : "Save Changes"}
