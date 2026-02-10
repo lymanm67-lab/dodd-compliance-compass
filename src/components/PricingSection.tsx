@@ -501,6 +501,7 @@ export function PricingSection() {
 
           return (
             <motion.div 
+              id="pricing-cards"
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 max-w-[1400px] mx-auto items-stretch"
               variants={containerVariants}
               initial="hidden"

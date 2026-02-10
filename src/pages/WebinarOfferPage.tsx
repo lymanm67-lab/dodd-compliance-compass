@@ -300,7 +300,7 @@ export default function WebinarOfferPage() {
               15-day free trial with card required. Cancel anytime. Billed {isAnnual ? "annually" : "quarterly"}.
             </p>
             <p className="text-xs text-muted-foreground">
-              Need Agency or Enterprise? <Link to="/pricing" className="underline hover:text-primary">View all plans →</Link>
+              Need Agency or Enterprise? <Link to="/pricing#pricing-cards" className="underline hover:text-primary">View all plans →</Link>
             </p>
             {!isFoundingPromo && (
               <p className="text-xs text-primary font-medium">
