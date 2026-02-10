@@ -27,6 +27,8 @@ import {
   Download,
   Upload,
   UserPlus,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 import { format, formatDistanceToNow } from "date-fns";
 
@@ -55,6 +57,10 @@ export function WebinarRegistrationTracker() {
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [addingManual, setAddingManual] = useState(false);
   const [manualForm, setManualForm] = useState({ email: "", name: "", webinar_name: "FocusOS Founding 25", source: "manual" });
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [editingReg, setEditingReg] = useState<WebinarRegistration | null>(null);
+  const [editForm, setEditForm] = useState({ email: "", name: "", webinar_name: "", source: "" });
+  const [savingEdit, setSavingEdit] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
@@ -81,6 +87,46 @@ export function WebinarRegistrationTracker() {
       fetchRegistrations();
     }
     setAddingManual(false);
+  };
+
+  const openEditDialog = (reg: WebinarRegistration) => {
+    setEditingReg(reg);
+    setEditForm({ email: reg.email, name: reg.name || "", webinar_name: reg.webinar_name, source: reg.source || "manual" });
+    setEditDialogOpen(true);
+  };
+
+  const handleEditSave = async () => {
+    if (!editingReg || !editForm.email.includes("@")) {
+      toast({ title: "Invalid email", description: "Please enter a valid email.", variant: "destructive" });
+      return;
+    }
+    setSavingEdit(true);
+    const { error } = await supabase.from("webinar_registrations").update({
+      email: editForm.email.trim(),
+      name: editForm.name.trim() || null,
+      webinar_name: editForm.webinar_name,
+      source: editForm.source || "manual",
+    }).eq("id", editingReg.id);
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Updated", description: "Registration updated successfully." });
+      setEditDialogOpen(false);
+      setEditingReg(null);
+      fetchRegistrations();
+    }
+    setSavingEdit(false);
+  };
+
+  const handleDelete = async (reg: WebinarRegistration) => {
+    if (!confirm(`Delete registration for ${reg.email}?`)) return;
+    const { error } = await supabase.from("webinar_registrations").delete().eq("id", reg.id);
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Deleted", description: `${reg.email} registration removed.` });
+      fetchRegistrations();
+    }
   };
 
   const fetchRegistrations = async () => {
@@ -431,6 +477,7 @@ export function WebinarRegistrationTracker() {
                     <th className="p-2">Status</th>
                     <th className="p-2">Source</th>
                     <th className="p-2">Registered</th>
+                    <th className="p-2 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y">
@@ -489,6 +536,16 @@ export function WebinarRegistrationTracker() {
                           {formatDistanceToNow(new Date(reg.registered_at), { addSuffix: true })}
                         </div>
                       </td>
+                      <td className="p-2 text-right">
+                        <div className="flex items-center justify-end gap-1">
+                          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openEditDialog(reg)}>
+                            <Pencil className="h-3.5 w-3.5" />
+                          </Button>
+                          <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" onClick={() => handleDelete(reg)}>
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </Button>
+                        </div>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -497,6 +554,50 @@ export function WebinarRegistrationTracker() {
           )}
         </CardContent>
       </Card>
+
+      {/* Edit Dialog */}
+      <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit Registration</DialogTitle>
+            <DialogDescription>Update this registrant's details.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 pt-2">
+            <div className="space-y-2">
+              <Label htmlFor="edit-email">Email *</Label>
+              <Input id="edit-email" type="email" value={editForm.email} onChange={(e) => setEditForm(f => ({ ...f, email: e.target.value }))} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edit-name">Name</Label>
+              <Input id="edit-name" value={editForm.name} onChange={(e) => setEditForm(f => ({ ...f, name: e.target.value }))} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edit-webinar">Webinar Name</Label>
+              <Input id="edit-webinar" value={editForm.webinar_name} onChange={(e) => setEditForm(f => ({ ...f, webinar_name: e.target.value }))} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edit-source">Source</Label>
+              <Select value={editForm.source} onValueChange={(v) => setEditForm(f => ({ ...f, source: v }))}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="manual">Manual Entry</SelectItem>
+                  <SelectItem value="phone">Phone</SelectItem>
+                  <SelectItem value="in-person">In-Person</SelectItem>
+                  <SelectItem value="referral">Referral</SelectItem>
+                  <SelectItem value="social">Social Media</SelectItem>
+                  <SelectItem value="csv-import">CSV Import</SelectItem>
+                  <SelectItem value="direct">Direct</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <Button className="w-full" onClick={handleEditSave} disabled={savingEdit}>
+              {savingEdit ? "Saving..." : "Save Changes"}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
