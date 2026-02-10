@@ -202,48 +202,48 @@ export function WebinarRegistrationTracker() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Stats Row */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4">
         <Card>
-          <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-purple-500">{stats.total}</div>
-            <div className="text-sm text-muted-foreground">Total Registrations</div>
+          <CardContent className="pt-4 sm:pt-6 px-3 sm:px-6">
+            <div className="text-lg sm:text-2xl font-bold text-purple-500">{stats.total}</div>
+            <div className="text-[10px] sm:text-sm text-muted-foreground">Total Registrations</div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-green-500">{stats.attended}</div>
-            <div className="text-sm text-muted-foreground">Attended Live</div>
+          <CardContent className="pt-4 sm:pt-6 px-3 sm:px-6">
+            <div className="text-lg sm:text-2xl font-bold text-green-500">{stats.attended}</div>
+            <div className="text-[10px] sm:text-sm text-muted-foreground">Attended Live</div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-blue-500">{stats.replay}</div>
-            <div className="text-sm text-muted-foreground">Watched Replay</div>
+          <CardContent className="pt-4 sm:pt-6 px-3 sm:px-6">
+            <div className="text-lg sm:text-2xl font-bold text-blue-500">{stats.replay}</div>
+            <div className="text-[10px] sm:text-sm text-muted-foreground">Watched Replay</div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-orange-500">{stats.noShow}</div>
-            <div className="text-sm text-muted-foreground">No-Shows</div>
+          <CardContent className="pt-4 sm:pt-6 px-3 sm:px-6">
+            <div className="text-lg sm:text-2xl font-bold text-orange-500">{stats.noShow}</div>
+            <div className="text-[10px] sm:text-sm text-muted-foreground">No-Shows</div>
           </CardContent>
         </Card>
       </div>
 
       <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
+        <CardHeader className="pb-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-purple-500" />
+              <CardTitle className="flex items-center gap-2 text-sm sm:text-base">
+                <Users className="h-4 w-4 sm:h-5 sm:w-5 text-purple-500" />
                 Webinar Registrations
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-xs sm:text-sm">
                 Track and manage all webinar registrants
               </CardDescription>
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-1.5 flex-wrap">
               <input
                 type="file"
                 ref={fileInputRef}
@@ -254,51 +254,54 @@ export function WebinarRegistrationTracker() {
               <Button
                 variant="outline"
                 size="sm"
+                className="h-8 text-xs"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={importing}
               >
-                <Upload className="h-4 w-4 mr-2" />
-                {importing ? "Importing..." : "Batch Import CSV"}
+                <Upload className="h-3.5 w-3.5 lg:mr-1" />
+                <span className="hidden lg:inline">{importing ? "Importing..." : "Import CSV"}</span>
               </Button>
-              <Button variant="outline" size="sm" onClick={exportNoShows}>
-                <Download className="h-4 w-4 mr-2" />
-                Export No-Shows
+              <Button variant="outline" size="sm" className="h-8 text-xs" onClick={exportNoShows}>
+                <Download className="h-3.5 w-3.5 lg:mr-1" />
+                <span className="hidden lg:inline">Export No-Shows</span>
               </Button>
-              <Button variant="outline" size="sm" onClick={fetchRegistrations}>
-                <RefreshCw className="h-4 w-4" />
+              <Button variant="outline" size="sm" className="h-8 text-xs" onClick={fetchRegistrations}>
+                <RefreshCw className="h-3.5 w-3.5" />
               </Button>
             </div>
           </div>
         </CardHeader>
         <CardContent>
           {/* Search and Actions */}
-          <div className="flex gap-4 mb-4">
+          <div className="flex flex-col gap-2 sm:flex-row sm:gap-4 mb-4">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search by email, name, or webinar..."
+                placeholder="Search email, name, webinar..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
               />
             </div>
             {selectedIds.size > 0 && (
-              <div className="flex gap-2">
+              <div className="flex gap-1.5 flex-wrap">
                 <Button 
                   size="sm" 
                   variant="outline"
+                  className="h-8 text-xs"
                   onClick={() => markAsAttended(Array.from(selectedIds))}
                 >
-                  <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-                  Mark Attended ({selectedIds.size})
+                  <CheckCircle className="h-3.5 w-3.5 text-green-500 sm:mr-1" />
+                  <span className="hidden sm:inline">Attended ({selectedIds.size})</span>
                 </Button>
                 <Button 
                   size="sm" 
                   variant="outline"
+                  className="h-8 text-xs"
                   onClick={() => markAsReplayWatched(Array.from(selectedIds))}
                 >
-                  <PlayCircle className="h-4 w-4 mr-2 text-blue-500" />
-                  Mark Replay ({selectedIds.size})
+                  <PlayCircle className="h-3.5 w-3.5 text-blue-500 sm:mr-1" />
+                  <span className="hidden sm:inline">Replay ({selectedIds.size})</span>
                 </Button>
               </div>
             )}
