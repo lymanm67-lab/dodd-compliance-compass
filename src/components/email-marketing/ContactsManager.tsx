@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EmailContact, useEmailContacts } from "@/hooks/useEmailContacts";
+import { useToast } from "@/hooks/use-toast";
 import {
   Plus, Search, Tag, Star, Upload, Trash2, Mail,
   User, Building, Phone, MoreHorizontal,
@@ -27,6 +28,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
   const [newContact, setNewContact] = useState({ email: "", first_name: "", last_name: "", company: "", phone: "" });
 
   const { createContact, deleteContact, importContacts } = useEmailContacts();
+  const { toast } = useToast();
 
   const allTags = [...new Set(contacts.flatMap(c => c.tags))].sort();
 
@@ -71,30 +73,68 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
     onRefresh();
   };
 
+  
+
   const handleCSVImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const text = await file.text();
-    const lines = text.split("\n").filter(l => l.trim());
-    if (lines.length < 2) return;
+    try {
+      const text = await file.text();
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) {
+        toast({ title: "Invalid CSV", description: "CSV must have a header row and at least one data row.", variant: "destructive" });
+        e.target.value = "";
+        return;
+      }
 
-    const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
-    const rows = lines.slice(1).map(line => {
-      const vals = line.split(",").map(v => v.trim().replace(/^"|"$/g, ""));
-      const obj: Record<string, string> = {};
-      headers.forEach((h, i) => { obj[h] = vals[i] || ""; });
-      return {
-        email: obj.email || "",
-        first_name: obj.first_name || obj.firstname || obj.name?.split(" ")[0] || "",
-        last_name: obj.last_name || obj.lastname || obj.name?.split(" ").slice(1).join(" ") || "",
-        company: obj.company || "",
-        phone: obj.phone || "",
-        tags: obj.tags ? obj.tags.split(";").map(t => t.trim()) : [],
+      const parseLine = (line: string) => {
+        const result: string[] = [];
+        let current = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const char = line[i];
+          if (char === '"') {
+            inQuotes = !inQuotes;
+          } else if (char === ',' && !inQuotes) {
+            result.push(current.trim());
+            current = "";
+          } else {
+            current += char;
+          }
+        }
+        result.push(current.trim());
+        return result;
       };
-    }).filter(r => r.email);
 
-    await importContacts(rows as Partial<EmailContact>[]);
-    onRefresh();
+      const headers = parseLine(lines[0]).map(h => h.toLowerCase().replace(/\s+/g, '_'));
+      const rows = lines.slice(1).map(line => {
+        const vals = parseLine(line);
+        const obj: Record<string, string> = {};
+        headers.forEach((h, i) => { obj[h] = vals[i] || ""; });
+        return {
+          email: obj.email || "",
+          first_name: obj.first_name || obj.firstname || obj.name?.split(" ")[0] || "",
+          last_name: obj.last_name || obj.lastname || obj.name?.split(" ").slice(1).join(" ") || "",
+          company: obj.company || "",
+          phone: obj.phone || "",
+          tags: obj.tags ? obj.tags.split(";").map(t => t.trim()) : [],
+        };
+      }).filter(r => r.email);
+
+      if (rows.length === 0) {
+        toast({ title: "No valid contacts", description: "No rows with email addresses found in the CSV.", variant: "destructive" });
+        e.target.value = "";
+        return;
+      }
+
+      const result = await importContacts(rows as Partial<EmailContact>[]);
+      if (result) {
+        onRefresh();
+      }
+    } catch (err) {
+      console.error("CSV import error:", err);
+      toast({ title: "Import failed", description: "Could not parse the CSV file.", variant: "destructive" });
+    }
     e.target.value = "";
   };
 
@@ -106,12 +146,12 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
           <p className="text-sm text-muted-foreground">{contacts.length} total contacts</p>
         </div>
         <div className="flex gap-2">
-          <label className="cursor-pointer">
-            <input type="file" accept=".csv" className="hidden" onChange={handleCSVImport} />
-            <Button variant="outline" size="sm" asChild>
-              <span><Upload className="h-4 w-4 mr-1" /> Import CSV</span>
+          <div>
+            <input type="file" accept=".csv" className="hidden" id="csv-import-input" onChange={handleCSVImport} />
+            <Button variant="outline" size="sm" onClick={() => document.getElementById('csv-import-input')?.click()}>
+              <Upload className="h-4 w-4 mr-1" /> Import CSV
             </Button>
-          </label>
+          </div>
           <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
             <DialogTrigger asChild>
               <Button size="sm">
