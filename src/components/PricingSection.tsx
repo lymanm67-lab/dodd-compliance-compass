@@ -201,9 +201,9 @@ export function PricingSection() {
   const FOUNDING_COUPON_ID = "ERx1cC4i";
 
   const allTiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
-  // Only show 3 tiers: Starter, Professional (center), Growth
-  const DISPLAY_ORDER = ["starter", "professional", "growth"];
-  const tiers = DISPLAY_ORDER.map(key => [key, SUBSCRIPTION_TIERS[key]] as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]]);
+  // Show all 5 tiers in display order: Starter, Growth, Professional (center), Agency, Enterprise
+  const DISPLAY_ORDER = ["starter", "growth", "professional", "agency", "enterprise"];
+  const tiers = DISPLAY_ORDER.filter(key => key in SUBSCRIPTION_TIERS).map(key => [key, SUBSCRIPTION_TIERS[key]] as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]]);
 
   const handleSubscribe = async (tierKey: string, tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
     if (!user) {
@@ -501,7 +501,7 @@ export function PricingSection() {
 
           return (
             <motion.div 
-              className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1100px] mx-auto items-stretch"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 max-w-[1400px] mx-auto items-stretch"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -521,13 +521,13 @@ export function PricingSection() {
         >
           <div className="flex items-center justify-center gap-2 mb-2">
             <Building2 className="h-5 w-5 text-primary" />
-            <h3 className="font-display font-bold text-foreground">Need More?</h3>
+            <h3 className="font-display font-bold text-foreground">Need a Custom Solution?</h3>
           </div>
           <p className="text-sm text-muted-foreground mb-4">
-            Managing 50+ clients? Our Agency & Enterprise solutions include dedicated support, custom onboarding, and team management.
+            Have unique requirements? We offer custom onboarding, dedicated support, and tailored configurations for large organizations.
           </p>
           <Button variant="outline" className="gap-2" onClick={scrollToContact}>
-            Contact Us for Custom Pricing <ArrowRight className="h-4 w-4" />
+            Contact Us <ArrowRight className="h-4 w-4" />
           </Button>
         </motion.div>
 
