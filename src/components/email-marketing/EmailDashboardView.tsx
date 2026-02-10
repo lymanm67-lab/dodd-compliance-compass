@@ -8,6 +8,11 @@ import {
   Send, Users, Workflow, Mail, TrendingUp,
   Eye, MousePointer, AlertTriangle, Plus, ArrowRight,
 } from "lucide-react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { formatDistanceToNow } from "date-fns";
 import { EmailMarketingView } from "./EmailMarketingSidebar";
 
@@ -186,18 +191,23 @@ function MetricCard({ icon, label, value, color, bgColor }: {
   icon: React.ReactNode; label: string; value: string; color: string; bgColor: string;
 }) {
   return (
-    <Card>
-      <CardContent className="pt-4 pb-3 px-3 md:pt-5 md:pb-4 md:px-6">
-        <div className="flex items-center gap-2 md:gap-3">
-          <div className={`p-2 md:p-2.5 rounded-lg ${bgColor} ${color} flex-shrink-0`}>
-            {icon}
-          </div>
-          <div className="min-w-0">
-            <div className="text-lg md:text-2xl font-bold truncate">{value}</div>
-            <div className="text-[10px] md:text-xs text-muted-foreground truncate">{label}</div>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <div className="rounded-lg bg-card p-3 md:p-4 border-0 shadow-none">
+          <div className="flex items-center gap-2 md:gap-3">
+            <div className={`p-2 md:p-2.5 rounded-lg ${bgColor} ${color} flex-shrink-0`}>
+              {icon}
+            </div>
+            <div className="min-w-0">
+              <div className="text-lg md:text-2xl font-bold truncate">{value}</div>
+              <div className="text-[10px] md:text-xs text-muted-foreground truncate hidden sm:block">{label}</div>
+            </div>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p>{label}: {value}</p>
+      </TooltipContent>
+    </Tooltip>
   );
 }
