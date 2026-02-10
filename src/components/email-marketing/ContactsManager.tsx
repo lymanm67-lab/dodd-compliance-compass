@@ -26,7 +26,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
   const [tagFilter, setTagFilter] = useState<string | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showAddDialog, setShowAddDialog] = useState(false);
-  const [newContact, setNewContact] = useState({ email: "", first_name: "", last_name: "", company: "", phone: "" });
+  const [newContact, setNewContact] = useState({ email: "", first_name: "", last_name: "", company: "", phone: "", city: "", state: "" });
 
   const { createContact, deleteContact, importContacts } = useEmailContacts();
   const { toast } = useToast();
@@ -34,11 +34,15 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
   const allTags = [...new Set(contacts.flatMap(c => c.tags))].sort();
 
   const filtered = contacts.filter(c => {
+    const q = search.toLowerCase();
     const matchSearch = !search ||
-      c.email.toLowerCase().includes(search.toLowerCase()) ||
-      (c.first_name || "").toLowerCase().includes(search.toLowerCase()) ||
-      (c.last_name || "").toLowerCase().includes(search.toLowerCase()) ||
-      (c.company || "").toLowerCase().includes(search.toLowerCase());
+      c.email.toLowerCase().includes(q) ||
+      (c.first_name || "").toLowerCase().includes(q) ||
+      (c.last_name || "").toLowerCase().includes(q) ||
+      (c.company || "").toLowerCase().includes(q) ||
+      (c.city || "").toLowerCase().includes(q) ||
+      (c.state || "").toLowerCase().includes(q) ||
+      (c.phone || "").toLowerCase().includes(q);
     const matchTag = !tagFilter || c.tags.includes(tagFilter);
     return matchSearch && matchTag;
   });
@@ -60,7 +64,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
   const handleAdd = async () => {
     if (!newContact.email) return;
     await createContact(newContact as Partial<EmailContact>);
-    setNewContact({ email: "", first_name: "", last_name: "", company: "", phone: "" });
+    setNewContact({ email: "", first_name: "", last_name: "", company: "", phone: "", city: "", state: "" });
     setShowAddDialog(false);
     onRefresh();
   };
@@ -122,10 +126,12 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
         const last_name = obj.last_name || obj.lastname || obj.name?.split(" ").slice(1).join(" ") || contactName.split(" ").slice(1).join(" ") || "";
         const company = obj.company || obj.agencydescription || obj.agency_description || obj.servicename || obj.service_name || "";
         const phone = obj.phone || obj.phonenumber || obj.phone_number || obj.sitephonenumber || obj.site_phone_number || "";
+        const city = obj.city || "";
+        const state = obj.state || "";
         const tags = obj.tags ? obj.tags.split(";").map(t => t.trim()) : 
           [obj.sitecontacttype || obj.site_contact_type || ""].filter(Boolean);
 
-        return { email, first_name, last_name, company, phone, tags };
+        return { email, first_name, last_name, company, phone, city, state, tags };
       }).filter(r => r.email);
 
       // Deduplicate by email (keep last occurrence) to avoid upsert conflict
@@ -200,6 +206,16 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
                   <Label>Phone</Label>
                   <Input value={newContact.phone} onChange={e => setNewContact(p => ({ ...p, phone: e.target.value }))} />
                 </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label>City</Label>
+                    <Input value={newContact.city} onChange={e => setNewContact(p => ({ ...p, city: e.target.value }))} />
+                  </div>
+                  <div>
+                    <Label>State</Label>
+                    <Input value={newContact.state} onChange={e => setNewContact(p => ({ ...p, state: e.target.value }))} />
+                  </div>
+                </div>
                 <Button className="w-full" onClick={handleAdd}>Add Contact</Button>
               </div>
             </DialogContent>
@@ -261,10 +277,12 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
                     <Checkbox checked={selectedIds.size === filtered.length && filtered.length > 0} onCheckedChange={toggleAll} />
                   </th>
                   <th className="text-left p-3">Contact</th>
+                  <th className="text-left p-3 hidden sm:table-cell">Phone</th>
+                  <th className="text-left p-3 hidden md:table-cell">Location</th>
                   <th className="text-left p-3">Tags</th>
                   <th className="text-left p-3">Score</th>
                   <th className="text-left p-3">Status</th>
-                  <th className="text-left p-3">Added</th>
+                  <th className="text-left p-3 hidden lg:table-cell">Added</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -292,6 +310,21 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
                           )}
                         </div>
                       </div>
+                    </td>
+                    <td className="p-3 hidden sm:table-cell">
+                      {c.phone && (
+                        <div className="text-xs text-muted-foreground flex items-center gap-1">
+                          <Phone className="h-3 w-3 flex-shrink-0" />
+                          <span className="truncate max-w-[120px]">{c.phone}</span>
+                        </div>
+                      )}
+                    </td>
+                    <td className="p-3 hidden md:table-cell">
+                      {(c.city || c.state) && (
+                        <div className="text-xs text-muted-foreground truncate max-w-[140px]">
+                          {[c.city, c.state].filter(Boolean).join(", ")}
+                        </div>
+                      )}
                     </td>
                     <td className="p-3">
                       <div className="flex gap-1 flex-wrap">
@@ -324,7 +357,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
                         {c.status}
                       </Badge>
                     </td>
-                    <td className="p-3 text-xs text-muted-foreground">
+                    <td className="p-3 hidden lg:table-cell text-xs text-muted-foreground">
                       {formatDistanceToNow(new Date(c.created_at), { addSuffix: true })}
                     </td>
                   </tr>

@@ -2185,6 +2185,7 @@ export type Database = {
       }
       email_contacts: {
         Row: {
+          city: string | null
           company: string | null
           created_at: string
           custom_fields: Json | null
@@ -2196,6 +2197,7 @@ export type Database = {
           phone: string | null
           score: number | null
           source: string | null
+          state: string | null
           status: string | null
           subscribed: boolean | null
           tags: string[] | null
@@ -2203,6 +2205,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          city?: string | null
           company?: string | null
           created_at?: string
           custom_fields?: Json | null
@@ -2214,6 +2217,7 @@ export type Database = {
           phone?: string | null
           score?: number | null
           source?: string | null
+          state?: string | null
           status?: string | null
           subscribed?: boolean | null
           tags?: string[] | null
@@ -2221,6 +2225,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          city?: string | null
           company?: string | null
           created_at?: string
           custom_fields?: Json | null
@@ -2232,6 +2237,7 @@ export type Database = {
           phone?: string | null
           score?: number | null
           source?: string | null
+          state?: string | null
           status?: string | null
           subscribed?: boolean | null
           tags?: string[] | null
