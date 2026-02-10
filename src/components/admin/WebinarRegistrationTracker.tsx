@@ -7,6 +7,16 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { 
   Users, 
   Search, 
@@ -16,6 +26,7 @@ import {
   Mail,
   Download,
   Upload,
+  UserPlus,
 } from "lucide-react";
 import { format, formatDistanceToNow } from "date-fns";
 
@@ -41,8 +52,36 @@ export function WebinarRegistrationTracker() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [importing, setImporting] = useState(false);
+  const [addDialogOpen, setAddDialogOpen] = useState(false);
+  const [addingManual, setAddingManual] = useState(false);
+  const [manualForm, setManualForm] = useState({ email: "", name: "", webinar_name: "FocusOS Founding 25", source: "manual" });
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+
+  const handleManualAdd = async () => {
+    if (!manualForm.email || !manualForm.email.includes("@")) {
+      toast({ title: "Invalid email", description: "Please enter a valid email address.", variant: "destructive" });
+      return;
+    }
+    setAddingManual(true);
+    const { error } = await supabase.from("webinar_registrations").insert({
+      email: manualForm.email.trim(),
+      name: manualForm.name.trim() || null,
+      webinar_id: "manual-entry",
+      webinar_name: manualForm.webinar_name || "FocusOS Founding 25",
+      webinar_url: "",
+      source: manualForm.source || "manual",
+    });
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Registration added", description: `${manualForm.email} has been registered.` });
+      setManualForm({ email: "", name: "", webinar_name: "FocusOS Founding 25", source: "manual" });
+      setAddDialogOpen(false);
+      fetchRegistrations();
+    }
+    setAddingManual(false);
+  };
 
   const fetchRegistrations = async () => {
     setLoading(true);
@@ -251,6 +290,68 @@ export function WebinarRegistrationTracker() {
                 className="hidden"
                 onChange={handleBatchImport}
               />
+              <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button size="sm" className="h-8 text-xs">
+                    <UserPlus className="h-3.5 w-3.5 lg:mr-1" />
+                    <span className="hidden lg:inline">Add Registration</span>
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Add Registration Manually</DialogTitle>
+                    <DialogDescription>Register a new attendee for a webinar.</DialogDescription>
+                  </DialogHeader>
+                  <div className="space-y-4 pt-2">
+                    <div className="space-y-2">
+                      <Label htmlFor="manual-email">Email *</Label>
+                      <Input
+                        id="manual-email"
+                        type="email"
+                        placeholder="attendee@example.com"
+                        value={manualForm.email}
+                        onChange={(e) => setManualForm(f => ({ ...f, email: e.target.value }))}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="manual-name">Name</Label>
+                      <Input
+                        id="manual-name"
+                        placeholder="Full name"
+                        value={manualForm.name}
+                        onChange={(e) => setManualForm(f => ({ ...f, name: e.target.value }))}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="manual-webinar">Webinar Name</Label>
+                      <Input
+                        id="manual-webinar"
+                        placeholder="Webinar name"
+                        value={manualForm.webinar_name}
+                        onChange={(e) => setManualForm(f => ({ ...f, webinar_name: e.target.value }))}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="manual-source">Source</Label>
+                      <Select value={manualForm.source} onValueChange={(v) => setManualForm(f => ({ ...f, source: v }))}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="manual">Manual Entry</SelectItem>
+                          <SelectItem value="phone">Phone</SelectItem>
+                          <SelectItem value="in-person">In-Person</SelectItem>
+                          <SelectItem value="referral">Referral</SelectItem>
+                          <SelectItem value="social">Social Media</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <Button className="w-full" onClick={handleManualAdd} disabled={addingManual}>
+                      {addingManual ? "Adding..." : "Add Registration"}
+                    </Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
               <Button
                 variant="outline"
                 size="sm"
