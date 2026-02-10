@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,11 +7,13 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { EmailContact, useEmailContacts } from "@/hooks/useEmailContacts";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Plus, Search, Tag, Star, Upload, Trash2, Mail,
-  User, Building, Phone, MoreHorizontal,
+  User, Building, Phone, MoreHorizontal, ListPlus,
 } from "lucide-react";
 import { getTagColorClass, getTagIcon } from "./TagManager";
 import { formatDistanceToNow } from "date-fns";
@@ -26,10 +28,24 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
   const [tagFilter, setTagFilter] = useState<string | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showAddDialog, setShowAddDialog] = useState(false);
+  const [showListDialog, setShowListDialog] = useState(false);
+  const [selectedListId, setSelectedListId] = useState<string>("");
+  const [lists, setLists] = useState<{ id: string; name: string }[]>([]);
   const [newContact, setNewContact] = useState({ email: "", first_name: "", last_name: "", company: "", phone: "", city: "", state: "" });
 
   const { createContact, deleteContact, importContacts } = useEmailContacts();
   const { toast } = useToast();
+
+  useEffect(() => {
+    const fetchLists = async () => {
+      const { data } = await supabase
+        .from("email_lists")
+        .select("id, name")
+        .order("name");
+      setLists((data as { id: string; name: string }[]) || []);
+    };
+    fetchLists();
+  }, []);
 
   const allTags = [...new Set(contacts.flatMap(c => c.tags))].sort();
 
@@ -77,8 +93,28 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
     setSelectedIds(new Set());
     onRefresh();
   };
+  const handleAddToList = async () => {
+    if (!selectedListId || selectedIds.size === 0) return;
+    const rows = Array.from(selectedIds).map(contact_id => ({
+      list_id: selectedListId,
+      contact_id,
+    }));
+    const { error } = await supabase.from("email_list_contacts").insert(rows as never[]);
+    if (error) {
+      if (error.code === "23505") {
+        toast({ title: "Some contacts already in list", description: "Duplicates were skipped." });
+      } else {
+        toast({ title: "Error", description: error.message, variant: "destructive" });
+        return;
+      }
+    } else {
+      toast({ title: "Added to list", description: `${selectedIds.size} contact(s) added.` });
+    }
+    setShowListDialog(false);
+    setSelectedListId("");
+    setSelectedIds(new Set());
+  };
 
-  
 
   const handleCSVImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -258,8 +294,42 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
 
       {/* Bulk actions */}
       {selectedIds.size > 0 && (
-        <div className="flex items-center gap-2 p-2 bg-primary/5 rounded-lg">
+        <div className="flex items-center gap-2 p-2 bg-primary/5 rounded-lg flex-wrap">
           <span className="text-sm font-medium">{selectedIds.size} selected</span>
+          <Dialog open={showListDialog} onOpenChange={setShowListDialog}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="sm" disabled={lists.length === 0}>
+                <ListPlus className="h-3 w-3 mr-1" /> Add to List
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Add {selectedIds.size} contact(s) to a list</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-3 pt-2">
+                {lists.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No lists yet. Create a list first under Lists &amp; Segments.</p>
+                ) : (
+                  <div>
+                    <Label>Select List</Label>
+                    <Select value={selectedListId} onValueChange={setSelectedListId}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Choose a list..." />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {lists.map(l => (
+                          <SelectItem key={l.id} value={l.id}>{l.name}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
+                <Button className="w-full" onClick={handleAddToList} disabled={!selectedListId}>
+                  Add to List
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
           <Button variant="destructive" size="sm" onClick={handleBulkDelete}>
             <Trash2 className="h-3 w-3 mr-1" /> Delete
           </Button>
