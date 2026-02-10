@@ -68,6 +68,22 @@ serve(async (req: Request) => {
   }
 
   try {
+    const { test_email } = await req.json().catch(() => ({}));
+    
+    // If test_email provided, send a preview to that address
+    if (test_email) {
+      const resendTest = new Resend(Deno.env.get("RESEND_API_KEY"));
+      await resendTest.emails.send({
+        from: "FocusOS™ <notifications@compliancecompassapp.com>",
+        to: [test_email],
+        subject: "As promised — your replay + free FocusOS access 🎁",
+        html: buildEmailHtml(null),
+      });
+      return new Response(
+        JSON.stringify({ message: `Test email sent to ${test_email}` }),
+        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
     const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
