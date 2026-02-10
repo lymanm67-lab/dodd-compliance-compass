@@ -714,6 +714,75 @@ const moneyManagerCycles: TimelineCycle[] = [
   },
 ];
 
+// Vocational Habilitation
+const vocHabCycles: TimelineCycle[] = [
+  {
+    frequency: "daily",
+    label: "Daily",
+    color: "text-blue-600",
+    bgColor: "bg-blue-500/10",
+    tasks: [
+      { id: "vh-d1", task: "Job Site Visit Logs", description: "Document each job coaching visit with participant progress, employer feedback, and task completion", isCompliance: true },
+      { id: "vh-d2", task: "EVV Clock In/Out", description: "Complete Electronic Visit Verification for all community-based service hours", isCompliance: true },
+      { id: "vh-d3", task: "Employer Communication", description: "Check in with employer supervisors on participant performance and any accommodations needed" },
+      { id: "vh-d4", task: "Mileage & Travel Tracking", description: "Document mileage between job sites for reimbursement and billing" },
+      { id: "vh-d5", task: "Incident / Safety Screening", description: "Report any workplace incidents, near-misses, or safety concerns immediately" },
+    ],
+  },
+  {
+    frequency: "weekly",
+    label: "Weekly",
+    color: "text-green-600",
+    bgColor: "bg-green-500/10",
+    tasks: [
+      { id: "vh-w1", task: "Employment Goal Review", description: "Review ISP employment goals and adjust coaching strategies for each participant" },
+      { id: "vh-w2", task: "Job Development Outreach", description: "Contact prospective employers and follow up on job leads" },
+      { id: "vh-w3", task: "Staff Schedule & Coverage", description: "Confirm job coach assignments and coverage for all active job sites" },
+      { id: "vh-w4", task: "Documentation Audit", description: "Review job coaching notes for completeness before billing submission" },
+      { id: "vh-w5", task: "Team Huddle", description: "Conduct weekly team meeting to discuss caseloads, challenges, and employer updates" },
+    ],
+  },
+  {
+    frequency: "monthly",
+    label: "Monthly",
+    color: "text-purple-600",
+    bgColor: "bg-purple-500/10",
+    tasks: [
+      { id: "vh-m1", task: "Billing Submission", description: "Submit monthly vocational habilitation service billing to MCOs", isCompliance: true },
+      { id: "vh-m2", task: "Employment Outcomes Tracking", description: "Update placement rate, retention, and hours-worked metrics", isCompliance: true },
+      { id: "vh-m3", task: "Authorization Verification", description: "Verify all service authorizations are current and request renewals as needed" },
+      { id: "vh-m4", task: "Staff Supervision & Coaching", description: "Conduct monthly one-on-one supervision with each job coach" },
+      { id: "vh-m5", task: "Employer Satisfaction Check", description: "Survey or check in with employer partners on participant performance and support needs" },
+    ],
+  },
+  {
+    frequency: "quarterly",
+    label: "Quarterly",
+    color: "text-amber-600",
+    bgColor: "bg-amber-500/10",
+    tasks: [
+      { id: "vh-q1", task: "ISP Team Meetings", description: "Participate in quarterly ISP reviews with employment goal updates", isCompliance: true },
+      { id: "vh-q2", task: "Vocational Assessment Reviews", description: "Update vocational profiles and employment readiness assessments" },
+      { id: "vh-q3", task: "Benefits Impact Analysis", description: "Review SSI/SSDI benefit impacts for participants with changing earnings" },
+      { id: "vh-q4", task: "Quality Improvement Review", description: "Analyze employment retention rates, job match quality, and coaching effectiveness" },
+      { id: "vh-q5", task: "OOD / Funding Reports", description: "Submit quarterly reports to OOD or other funding sources as required" },
+    ],
+  },
+  {
+    frequency: "annual",
+    label: "Annual",
+    color: "text-red-600",
+    bgColor: "bg-red-500/10",
+    tasks: [
+      { id: "vh-a1", task: "DODD Certification Renewal", description: "Submit vocational habilitation provider certification renewal", isCompliance: true, tip: "Begin 90 days before expiration" },
+      { id: "vh-a2", task: "Background Check Renewals", description: "Complete BCI/FBI checks for all staff on the 5-year cycle", isCompliance: true },
+      { id: "vh-a3", task: "Annual Training Requirements", description: "Verify CPR/First Aid, Rights & Dignity, and job coaching certifications are current", isCompliance: true },
+      { id: "vh-a4", task: "Employer Partnership Review", description: "Evaluate all employer partnerships — renew agreements and develop new sites" },
+      { id: "vh-a5", task: "Strategic Employment Plan", description: "Set annual placement targets, new industry goals, and staff development priorities" },
+    ],
+  },
+];
+
 // Map provider types to their timeline data
 export const providerTimelineMap: Record<ServiceProviderTypeId, TimelineCycle[]> = {
   icf: icfCycles,
@@ -726,7 +795,7 @@ export const providerTimelineMap: Record<ServiceProviderTypeId, TimelineCycle[]>
   "medical-transport": nemtCycles,
   "adult-day": adultDayCycles,
   "money-manager": moneyManagerCycles,
-  "vocational-hab": agencyCycles, // Reuse agency cycles as closest match
+  "vocational-hab": vocHabCycles,
 };
 
 // Default/generic timeline cycles
