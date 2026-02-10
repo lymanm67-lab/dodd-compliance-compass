@@ -474,8 +474,6 @@ export function WebinarRegistrationTracker() {
                     </th>
                     <th className="p-2">Email</th>
                     <th className="p-2">Webinar</th>
-                    <th className="p-2">Status</th>
-                    <th className="p-2">Source</th>
                     <th className="p-2">Registered</th>
                     <th className="p-2 text-right">Actions</th>
                   </tr>
@@ -523,17 +521,6 @@ export function WebinarRegistrationTracker() {
                               Follow-up Sent
                             </Badge>
                           )}
-                        </div>
-                      </td>
-                      <td className="p-2">
-                        <div className="text-xs text-muted-foreground">
-                          {reg.source || "direct"}
-                          {reg.utm_source && ` (${reg.utm_source})`}
-                        </div>
-                      </td>
-                      <td className="p-2">
-                        <div className="text-xs text-muted-foreground">
-                          {formatDistanceToNow(new Date(reg.registered_at), { addSuffix: true })}
                         </div>
                       </td>
                       <td className="p-2 text-right">
