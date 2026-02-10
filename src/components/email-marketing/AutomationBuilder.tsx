@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AutomationTTSGuide } from "./AutomationTTSGuide";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -292,6 +293,41 @@ export function AutomationBuilder({ automations, onRefresh, providerType }: Auto
           </Dialog>
         </div>
       </div>
+
+      {/* TTS Guide */}
+      <AutomationTTSGuide onUseTemplate={(example) => {
+        // Create automation from guide example
+        const handleGuideTemplate = async () => {
+          const stepTypes: Record<string, AutomationStep["type"]> = {
+            "Send": "email", "Wait": "wait", "Check": "condition", "Add Tag": "tag",
+            "Adjust": "score", "Resend": "email", "Send Sales": "email", "Send Offer": "email",
+            "Send 'We": "email", "Send Tips": "email", "Send Case": "email", "Send Welcome": "email",
+          };
+          const steps: AutomationStep[] = example.steps.map((s) => {
+            const matchedType = Object.entries(stepTypes).find(([key]) => s.startsWith(key));
+            const type = matchedType ? matchedType[1] : "email";
+            return { id: crypto.randomUUID(), type, config: {}, label: s };
+          });
+          const triggerMap: Record<string, string> = {
+            "New Contact Added": "contact_added",
+            "Email Not Opened (48h)": "email_not_opened",
+            "Contact Clicks Link": "link_clicked",
+            "No Activity (30 days)": "inactive_30d",
+          };
+          const created = await createAutomation({
+            name: example.name,
+            trigger_type: triggerMap[example.trigger] || "manual",
+            steps,
+            status: "draft",
+            description: example.description,
+          });
+          if (created) {
+            setEditing(created);
+            onRefresh();
+          }
+        };
+        handleGuideTemplate();
+      }} />
 
       {/* Templates Dialog */}
       <Dialog open={showTemplates} onOpenChange={setShowTemplates}>
