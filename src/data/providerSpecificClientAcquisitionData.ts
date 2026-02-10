@@ -726,8 +726,30 @@ export const PROVIDER_CLIENT_ACQUISITION_DATA: Record<ServiceProviderTypeId, Pro
     openHouse: {
       applicable: true,
       alternativeTitle: "Employer Partner Showcase",
-      tips: ["Host an employer partner showcase for SSAs and families", "Have current participants share their employment stories", "Tour active community job sites"],
-      examples: ["\"Our showcase featured 5 employer partners explaining how supported employment works at their businesses.\""]
+      tips: ["Host an employer partner showcase for SSAs and families", "Have current participants share their employment stories", "Tour active community job sites", "Invite school transition teams to see job coaching in action"],
+      examples: [
+        "\"Our showcase featured 5 employer partners explaining how supported employment works at their businesses.\"",
+        "\"We organized a 'Day on the Job' event where families could shadow their loved ones at work sites.\""
+      ],
+      scenarios: [
+        {
+          situation: "You want to demonstrate your program's impact to SSAs and families who haven't visited a job site.",
+          response: "Host a quarterly 'Employment Showcase' where employer partners, current participants, and their families share stories. Include a video montage of participants at work.",
+          outcome: "SSAs refer more individuals after seeing real employment success. Families shift from skepticism to advocacy for vocational services."
+        }
+      ]
+    },
+    surveys: {
+      tips: [
+        "Survey participants on job preferences, work environment comfort, and transportation needs during discovery",
+        "Track competitive integrated employment placement rates monthly",
+        "Measure employer satisfaction with job coaching support",
+        "Survey families on perceived quality of life changes after employment"
+      ],
+      examples: [
+        "\"Our intake discovery survey identifies preferred industries, schedule flexibility, and sensory environment tolerances—leading to better job matches.\"",
+        "\"We survey employer partners quarterly—our satisfaction rate is 92%, which we share with SSAs.\""
+      ]
     }
   }
 };
