@@ -154,4 +154,23 @@ export const AUTOMATION_TEMPLATES: AutomationTemplate[] = [
       { id: "re-11", type: "tag", config: { tag: "sunset-candidate" }, label: "Add Tag: sunset-candidate" },
     ],
   },
+  {
+    id: "post-webinar-nurture",
+    name: "Post-Webinar Nurture → Free Trial",
+    description: "3-step sequence for webinar non-buyers: free tier invite → Snapshot nudge → trial upgrade prompt.",
+    trigger_type: "tag_added",
+    impact: "Converts 'not yet' into active users — keeps non-buyers in funnel",
+    steps: [
+      { id: "pwn-1", type: "tag", config: { tag: "webinar-attended" }, label: "Trigger: Tag 'webinar-attended'" },
+      { id: "pwn-2", type: "wait", config: { days: 1 }, label: "Wait 1 Day" },
+      { id: "pwn-3", type: "email", config: { subject: "Thanks for attending — your free access is ready", body: "<h2>Great Seeing You!</h2><p>Thanks for joining us. As promised, here's your free access to FocusOS — no credit card needed.</p><p>Start with the <strong>Compliance Snapshot</strong> to see exactly where your agency stands.</p><p><a href='{{app_url}}/webinar-next'>Get Free Access →</a></p>" }, label: "Email 1: Free Tier Invite" },
+      { id: "pwn-4", type: "wait", config: { days: 3 }, label: "Wait 3 Days" },
+      { id: "pwn-5", type: "email", config: { subject: "Have you run your Snapshot yet?", body: "<h2>5 Minutes → Clarity</h2><p>Most agencies are surprised by what the Compliance Snapshot reveals. It takes 5 minutes and shows you exactly where DODD would flag your documentation.</p><p>92% of agencies who run it find at least one gap they didn't know about.</p><p><a href='{{app_url}}/snapshot'>Run Your Free Snapshot →</a></p>" }, label: "Email 2: Snapshot Nudge" },
+      { id: "pwn-6", type: "wait", config: { days: 4 }, label: "Wait 4 Days" },
+      { id: "pwn-7", type: "condition", config: { field: "score", operator: "gte", value: 20 }, label: "If Engaged (Score ≥ 20)" },
+      { id: "pwn-8", type: "email", config: { subject: "Unlock the full toolkit — 15 days free", body: "<h2>Ready for the Next Level?</h2><p>You've seen what FocusOS Free can do. Imagine having Mock Audits, EVV tracking, Billing tools, and Staff Onboarding — all in one place.</p><p>Start a 15-day free trial. No risk, cancel anytime.</p><p><a href='{{app_url}}/pricing#pricing-cards'>Start Your Free Trial →</a></p>" }, label: "Email 3: Trial Upgrade CTA" },
+      { id: "pwn-9", type: "tag", config: { tag: "webinar-nurture-completed" }, label: "Add Tag: webinar-nurture-completed" },
+      { id: "pwn-10", type: "score", config: { adjust: 15 }, label: "Boost Score +15" },
+    ],
+  },
 ];

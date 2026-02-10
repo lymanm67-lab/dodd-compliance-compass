@@ -98,6 +98,7 @@ import ScaleEffectBlueprintPage from "./pages/ScaleEffectBlueprintPage";
 import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import WebinarPage from "./pages/WebinarPage";
 import WebinarOfferPage from "./pages/WebinarOfferPage";
+import PostWebinarPage from "./pages/PostWebinarPage";
 import LivePollsPage from "./pages/LivePollsPage";
 import CustomSlidesPage from "./pages/CustomSlidesPage";
 import PollJoinPage from "./pages/PollJoinPage";
@@ -192,8 +193,9 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   // Pages that should NOT have the sidebar (public/auth pages)
   const noSidebarRoutes = [
     '/ad-lander',
-    '/webinar',
-    '/email-preferences',
+     '/webinar',
+     '/webinar-next',
+     '/email-preferences',
     '/admin/auth',
     '/admin/reset-password',
     '/verify',
@@ -424,6 +426,7 @@ function AnimatedRoutes() {
             <Route path="/ad-lander" element={<AdLandingPage />} />
             <Route path="/webinar" element={<WebinarPage />} />
             <Route path="/founding25" element={<WebinarOfferPage />} />
+            <Route path="/webinar-next" element={<PostWebinarPage />} />
             <Route path="/email-preferences" element={<EmailPreferencesPage />} />
             <Route path="/poll" element={<PollJoinPage />} />
             <Route path="/poll/:code" element={<PollVotePage />} />
