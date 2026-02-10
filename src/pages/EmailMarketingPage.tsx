@@ -8,6 +8,7 @@ import { ContactsManager } from "@/components/email-marketing/ContactsManager";
 import { AutomationBuilder } from "@/components/email-marketing/AutomationBuilder";
 import { EmailListsManager } from "@/components/email-marketing/EmailListsManager";
 import { EmailReportsView } from "@/components/email-marketing/EmailReportsView";
+import { TagManager } from "@/components/email-marketing/TagManager";
 import { useEmailCampaigns, EmailCampaign } from "@/hooks/useEmailCampaigns";
 import { useEmailContacts } from "@/hooks/useEmailContacts";
 import { useEmailAutomations } from "@/hooks/useEmailAutomations";
@@ -129,6 +130,9 @@ export default function EmailMarketingPage() {
         )}
         {view === "lists" && (
           <EmailListsManager />
+        )}
+        {view === "tags" && (
+          <TagManager contacts={contacts} onRefresh={fetchContacts} />
         )}
         {view === "automations" && (
           <AutomationBuilder automations={automations} onRefresh={fetchAutomations} />

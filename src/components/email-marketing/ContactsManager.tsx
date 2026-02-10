@@ -13,6 +13,7 @@ import {
   Plus, Search, Tag, Star, Upload, Trash2, Mail,
   User, Building, Phone, MoreHorizontal,
 } from "lucide-react";
+import { getTagColorClass, getTagIcon } from "./TagManager";
 import { formatDistanceToNow } from "date-fns";
 
 interface ContactsManagerProps {
@@ -294,9 +295,15 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
                     </td>
                     <td className="p-3">
                       <div className="flex gap-1 flex-wrap">
-                        {c.tags.slice(0, 3).map(t => (
-                          <Badge key={t} variant="outline" className="text-[10px]">{t}</Badge>
-                        ))}
+                        {c.tags.slice(0, 3).map(t => {
+                          const TagIcon = getTagIcon(t);
+                          return (
+                            <Badge key={t} variant="outline" className={`text-[10px] gap-0.5 ${getTagColorClass(t)}`}>
+                              <TagIcon className="h-2.5 w-2.5" />
+                              {t}
+                            </Badge>
+                          );
+                        })}
                         {c.tags.length > 3 && (
                           <Badge variant="outline" className="text-[10px]">+{c.tags.length - 3}</Badge>
                         )}

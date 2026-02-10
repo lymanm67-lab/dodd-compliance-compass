@@ -9,6 +9,7 @@ import {
   ListFilter,
   Menu,
   X,
+  Tag,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -17,6 +18,7 @@ export type EmailMarketingView =
   | "dashboard"
   | "campaigns"
   | "contacts"
+  | "tags"
   | "automations"
   | "lists"
   | "reports";
@@ -34,6 +36,7 @@ const navItems: { id: EmailMarketingView; label: string; icon: React.ElementType
   { id: "campaigns", label: "Campaigns", icon: Send, section: "Main" },
   { id: "contacts", label: "Contacts", icon: Users, section: "Manage" },
   { id: "lists", label: "Lists & Segments", icon: ListFilter, section: "Manage" },
+  { id: "tags", label: "Tags", icon: Tag, section: "Manage" },
   { id: "automations", label: "Automations", icon: Workflow, section: "Automate" },
   { id: "reports", label: "Reports", icon: BarChart3, section: "Analyze" },
 ];
