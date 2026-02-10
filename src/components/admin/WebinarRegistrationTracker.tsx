@@ -309,29 +309,29 @@ export function WebinarRegistrationTracker() {
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Stats Row */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4">
-        <Card>
-          <CardContent className="pt-4 sm:pt-6 px-3 sm:px-6">
-            <div className="text-lg sm:text-2xl font-bold text-purple-500">{stats.total}</div>
-            <div className="text-[10px] sm:text-sm text-muted-foreground">Total Registrations</div>
+      <div className="grid grid-cols-4 gap-1.5 sm:gap-4">
+        <Card className="min-w-0">
+          <CardContent className="pt-3 sm:pt-6 px-2 sm:px-6 pb-3 sm:pb-6">
+            <div className="text-base sm:text-2xl font-bold text-purple-500">{stats.total}</div>
+            <div className="text-[9px] sm:text-sm text-muted-foreground truncate">Total Reg.</div>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="pt-4 sm:pt-6 px-3 sm:px-6">
-            <div className="text-lg sm:text-2xl font-bold text-green-500">{stats.attended}</div>
-            <div className="text-[10px] sm:text-sm text-muted-foreground">Attended Live</div>
+        <Card className="min-w-0">
+          <CardContent className="pt-3 sm:pt-6 px-2 sm:px-6 pb-3 sm:pb-6">
+            <div className="text-base sm:text-2xl font-bold text-green-500">{stats.attended}</div>
+            <div className="text-[9px] sm:text-sm text-muted-foreground truncate">Attended</div>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="pt-4 sm:pt-6 px-3 sm:px-6">
-            <div className="text-lg sm:text-2xl font-bold text-blue-500">{stats.replay}</div>
-            <div className="text-[10px] sm:text-sm text-muted-foreground">Watched Replay</div>
+        <Card className="min-w-0">
+          <CardContent className="pt-3 sm:pt-6 px-2 sm:px-6 pb-3 sm:pb-6">
+            <div className="text-base sm:text-2xl font-bold text-blue-500">{stats.replay}</div>
+            <div className="text-[9px] sm:text-sm text-muted-foreground truncate">Replay</div>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="pt-4 sm:pt-6 px-3 sm:px-6">
-            <div className="text-lg sm:text-2xl font-bold text-orange-500">{stats.pending}</div>
-            <div className="text-[10px] sm:text-sm text-muted-foreground">{anyoneAttended ? "No-Shows" : "Pending"}</div>
+        <Card className="min-w-0">
+          <CardContent className="pt-3 sm:pt-6 px-2 sm:px-6 pb-3 sm:pb-6">
+            <div className="text-base sm:text-2xl font-bold text-orange-500">{stats.pending}</div>
+            <div className="text-[9px] sm:text-sm text-muted-foreground truncate">{anyoneAttended ? "No-Shows" : "Pending"}</div>
           </CardContent>
         </Card>
       </div>
