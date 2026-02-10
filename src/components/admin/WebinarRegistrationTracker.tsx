@@ -284,11 +284,12 @@ export function WebinarRegistrationTracker() {
       )
     : registrations;
 
+  const anyoneAttended = registrations.some(r => r.attended);
   const stats = {
     total: registrations.length,
     attended: registrations.filter(r => r.attended).length,
     replay: registrations.filter(r => r.watched_replay).length,
-    noShow: registrations.filter(r => !r.attended && !r.watched_replay).length,
+    pending: registrations.filter(r => !r.attended && !r.watched_replay).length,
   };
 
   return (
@@ -315,8 +316,8 @@ export function WebinarRegistrationTracker() {
         </Card>
         <Card>
           <CardContent className="pt-4 sm:pt-6 px-3 sm:px-6">
-            <div className="text-lg sm:text-2xl font-bold text-orange-500">{stats.noShow}</div>
-            <div className="text-[10px] sm:text-sm text-muted-foreground">No-Shows</div>
+            <div className="text-lg sm:text-2xl font-bold text-orange-500">{stats.pending}</div>
+            <div className="text-[10px] sm:text-sm text-muted-foreground">{anyoneAttended ? "No-Shows" : "Pending"}</div>
           </CardContent>
         </Card>
       </div>
