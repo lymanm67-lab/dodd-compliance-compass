@@ -248,6 +248,27 @@ export const DEMO_CAPACITY_LISTINGS: DemoCapacityListing[] = [
     status: "active",
     created_at: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000).toISOString(),
   },
+  // Vocational Habilitation
+  {
+    id: "demo-cap-11",
+    provider_type: "vocational-hab",
+    service_type: "Community-Based Job Coaching",
+    capacity_available: 5,
+    county: "Franklin",
+    description: "CESP-certified job coaches providing 1:1 support at community employment sites. Employer partnerships in retail, food service, and warehousing.",
+    status: "active",
+    created_at: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "demo-cap-11b",
+    provider_type: "vocational-hab",
+    service_type: "Vocational Discovery & Assessment",
+    capacity_available: 8,
+    county: "Summit",
+    description: "Person-centered vocational discovery for transition-age youth. Includes benefits counseling and career exploration across 6 industry sectors.",
+    status: "active",
+    created_at: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+  },
 ];
 
 export const DEMO_REFERRAL_REQUESTS: DemoReferralRequest[] = [
@@ -480,6 +501,29 @@ export const DEMO_REFERRAL_REQUESTS: DemoReferralRequest[] = [
     urgency: "standard",
     status: "pending",
     created_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  // Vocational Habilitation
+  {
+    id: "demo-ref-11",
+    county_board_name: "Franklin County Board of DD",
+    county: "Franklin",
+    provider_type: "vocational-hab",
+    service_types: ["Vocational Habilitation", "Supported Employment"],
+    capacity_needed: 6,
+    urgency: "standard",
+    status: "approved",
+    created_at: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "demo-ref-11b",
+    county_board_name: "Summit County Board of DD",
+    county: "Summit",
+    provider_type: "vocational-hab",
+    service_types: ["Vocational Discovery", "Job Coaching"],
+    capacity_needed: 4,
+    urgency: "urgent",
+    status: "pending",
+    created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
   },
 ];
 
@@ -754,6 +798,33 @@ export const DEMO_SERVICE_LEADS: DemoServiceLead[] = [
     status: "contacted",
     created_at: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
   },
+  // Vocational Habilitation
+  {
+    id: "demo-lead-11",
+    contact_name: "Sandra Wells (Transition Coordinator)",
+    contact_email: "s.wells@columbus.k12.oh.us",
+    contact_phone: "(614) 555-0999",
+    service_type_needed: "Vocational Habilitation",
+    provider_type: "vocational-hab",
+    county: "Franklin",
+    urgency: "standard",
+    message: "3 transition-age students (ages 20-22) graduating this spring need vocational services. All have employment goals in their IEPs. Looking for job coaching and discovery services.",
+    status: "new",
+    created_at: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "demo-lead-11b",
+    contact_name: "James Patterson (SSA)",
+    contact_email: "j.patterson@scbdd.org",
+    contact_phone: "(330) 555-0777",
+    service_type_needed: "Supported Employment",
+    provider_type: "vocational-hab",
+    county: "Summit",
+    urgency: "urgent",
+    message: "Individual lost job placement when employer closed location. Needs immediate job development and coaching for new placement. Has 5 years competitive employment history.",
+    status: "new",
+    created_at: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+  },
 ];
 
 // Provider-specific client acquisition tips
@@ -851,10 +922,14 @@ export const PROVIDER_ACQUISITION_TIPS: Record<ServiceProviderTypeId, { title: s
   "vocational-hab": {
     title: "Getting Clients for Vocational Habilitation",
     tips: [
-      "Partner with school districts for transition-age referrals",
+      "Partner with school districts for transition-age referrals (ages 18-22)",
       "Build relationships with OOD vocational rehabilitation counselors",
-      "Showcase employment placement success rates to SSAs",
-      "Develop employer partnerships for community-based job sites",
+      "Showcase employment placement success rates to SSAs — your placement rate is your best marketing",
+      "Develop employer partnerships for community-based job sites before enrolling participants",
+      "Attend county Employment First initiative meetings and transition fairs",
+      "Track and share competitive integrated employment outcomes quarterly",
+      "Offer vocational discovery assessments to prospective participants and families",
+      "Partner with residential providers who don't offer vocational services — they need you",
     ],
   },
 };

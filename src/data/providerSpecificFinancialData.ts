@@ -384,12 +384,48 @@ export const PROVIDER_PITFALLS: Record<ServiceProviderTypeId, {
   },
   "vocational-hab": {
     pitfalls: [
-      { id: "employer-instability", title: "Employer Partnership Loss", severity: "critical", description: "Community job sites can close or restructure without warning, displacing participants", impact: "Losing a major employer partner can affect 3-5 participants simultaneously", avoidance: "Maintain 3x more employer partnerships than active placements require" },
-      { id: "transportation-costs", title: "Job Coach Transportation Burden", severity: "high", description: "Community-based model requires significant staff travel between job sites", impact: "Mileage costs can consume 10-15% of program revenue", avoidance: "Cluster job sites geographically and budget IRS mileage rates for all coaches" },
-      { id: "outcomes-pressure", title: "Low Placement Rate Risk", severity: "high", description: "DODD tracks competitive employment outcomes—low rates reduce referrals", impact: "Falling below 50% placement rate can trigger corrective action", avoidance: "Track and report outcomes monthly; address barriers early" },
-      { id: "benefits-fear", title: "Participant Benefits Anxiety", severity: "medium", description: "Participants may refuse competitive employment fearing SSI/SSDI loss", impact: "Reduced placements and billable hours despite available job opportunities", avoidance: "Provide benefits counseling to every participant and family before job development" }
+      {
+        id: "employer-instability",
+        title: "Employer Partnership Loss",
+        severity: "critical",
+        description: "Community job sites can close, restructure, or end supported employment partnerships without warning, displacing participants",
+        impact: "Losing a major employer partner can affect 3-5 participants simultaneously, requiring emergency job development while revenue drops",
+        avoidance: "Maintain 3x more employer partnerships than active placements require. Document all site-specific accommodations so transitions are faster."
+      },
+      {
+        id: "transportation-costs",
+        title: "Job Coach Transportation Burden",
+        severity: "high",
+        description: "Community-based model requires significant staff travel between dispersed job sites across counties",
+        impact: "Mileage reimbursement can consume 10-15% of program revenue; vehicle insurance adds another 3-5%",
+        avoidance: "Cluster job sites geographically when possible. Budget IRS mileage rates for all coaches and require daily mileage logs for accurate cost tracking."
+      },
+      {
+        id: "outcomes-pressure",
+        title: "Low Placement Rate Risk",
+        severity: "high",
+        description: "DODD and county boards track competitive integrated employment outcomes—low rates directly reduce referrals",
+        impact: "Falling below 50% placement rate can trigger corrective action plans and loss of referral priority status",
+        avoidance: "Track and report employment outcomes monthly. Address participant barriers early with job readiness assessments. Invest in discovery process quality."
+      },
+      {
+        id: "benefits-fear",
+        title: "Participant Benefits Anxiety",
+        severity: "medium",
+        description: "Participants and families may refuse competitive employment fearing loss of SSI/SSDI benefits, Medicaid, or housing subsidies",
+        impact: "Reduced placements and billable hours despite available job opportunities; undercuts program reputation with SSAs",
+        avoidance: "Provide benefits counseling (CWIC) to every participant and family before job development begins. Show them how Ticket to Work and PASS plans protect benefits."
+      },
+      {
+        id: "ood-rate-mismatch",
+        title: "OOD Reimbursement Rate Gaps",
+        severity: "high",
+        description: "Opportunities for Ohioans with Disabilities rates for discovery, job development, and job coaching may not cover fully-loaded labor costs",
+        impact: "Running vocational discovery at a loss for months before realizing the rate doesn't cover wages + benefits + mileage",
+        avoidance: "Map every service code's reimbursement rate against your fully-loaded labor cost before launching. Negotiate rate adjustments when possible."
+      }
     ],
-    ttsScript: "Financial pitfalls for Vocational Habilitation. First, employer partnerships can dissolve without warning—always maintain backup sites. Second, job coach transportation costs are often underestimated at 10 to 15 percent of revenue. Third, low employment placement rates trigger referral declines. Finally, participants may refuse work due to benefits anxiety—proactive counseling prevents this."
+    ttsScript: "Financial pitfalls for Vocational Habilitation. First, employer partnerships can dissolve without warning—always maintain 3 times more sites than you need. Second, job coach transportation costs eat 10 to 15 percent of revenue—cluster job sites and track mileage carefully. Third, low employment placement rates below 50 percent trigger corrective action and reduced referrals. Fourth, participants may refuse competitive work due to benefits anxiety—invest in CWIC-certified benefits counseling. Fifth, OOD reimbursement rates may not cover your fully-loaded labor costs—map every service code against actual expenses before launching."
   }
 };
 
@@ -814,18 +850,36 @@ export const PROVIDER_FUNDING_SCENARIOS: Record<ServiceProviderTypeId, Array<{
   "vocational-hab": [
     {
       title: "The Community-Based Startup",
-      situation: "Former job coach saved $40K and built employer partnerships before launching.",
-      approach: "Used personal savings for startup. Community-based model eliminated facility costs. Secured OOD partnership for referrals.",
-      outcome: "Enrolled 12 participants within 8 months. Profitable at month 5 due to low overhead.",
+      situation: "Former job coach saved $40K over 3 years and built employer partnerships across 4 industries before launching. She had CESP certification and strong OOD relationships.",
+      approach: "Used personal savings for startup costs and vehicle insurance. Community-based model eliminated facility lease. Secured OOD partnership for initial referrals and a small business grant for assessment tools.",
+      outcome: "Enrolled 12 participants within 8 months. Profitable at month 5 due to low overhead. 70% competitive employment placement rate in year one.",
       lessons: [
-        "Community-based model eliminates facility costs",
-        "Employer partnerships must precede enrollment",
-        "Transportation is the main variable cost",
-        "Employment outcomes drive referral volume"
+        "Community-based model eliminates facility costs — your biggest advantage",
+        "Employer partnerships must be established before enrolling participants",
+        "Transportation and mileage is the main variable cost — budget generously",
+        "Employment outcomes drive referral volume — track from day one",
+        "CESP or CRC certification differentiates you from competitors"
       ],
       fundingMix: [
         { source: "Personal Savings", amount: 40000, percentage: 80 },
         { source: "Small Business Grant", amount: 10000, percentage: 20 }
+      ]
+    },
+    {
+      title: "The School District Pipeline",
+      situation: "A special education teacher with 10 years of transition experience saved $25K and built relationships with 3 school districts before opening a Voc-Hab agency.",
+      approach: "Leveraged school transition coordinator relationships for immediate referrals. Started with transition-age youth (18-22) and expanded to adult services. Used CDFI microloan for vehicles and assessment tools.",
+      outcome: "8 participants enrolled at launch from existing school relationships. Full capacity of 20 by month 10. Sustainable revenue from day 3.",
+      lessons: [
+        "School district relationships provide the fastest referral pipeline",
+        "Transition-age youth are an underserved population with high demand",
+        "Benefits counseling (CWIC) training pays for itself in placement rates",
+        "Dual OOD and Medicaid waiver funding creates revenue stability"
+      ],
+      fundingMix: [
+        { source: "Personal Savings", amount: 25000, percentage: 56 },
+        { source: "CDFI Microloan", amount: 15000, percentage: 33 },
+        { source: "County Board Startup Grant", amount: 5000, percentage: 11 }
       ]
     }
   ]
