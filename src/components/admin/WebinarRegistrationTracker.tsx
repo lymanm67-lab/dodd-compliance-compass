@@ -227,10 +227,10 @@ export function WebinarRegistrationTracker() {
       return;
     }
 
-    const rows = lines.slice(1).map(line => {
+    const rawRows = lines.slice(1).map(line => {
       const cols = line.split(",").map(c => c.trim().replace(/^"|"$/g, ""));
       return {
-        email: cols[emailIdx] || "",
+        email: (cols[emailIdx] || "").toLowerCase().trim(),
         name: nameIdx >= 0 ? cols[nameIdx] || null : null,
         webinar_id: webinarIdIdx >= 0 ? cols[webinarIdIdx] || "batch-import" : "batch-import",
         webinar_name: webinarNameIdx >= 0 ? cols[webinarNameIdx] || "Imported Webinar" : "Imported Webinar",
@@ -239,8 +239,21 @@ export function WebinarRegistrationTracker() {
       };
     }).filter(r => r.email && r.email.includes("@"));
 
+    // Deduplicate within CSV
+    const seen = new Set<string>();
+    const deduped = rawRows.filter(r => {
+      if (seen.has(r.email)) return false;
+      seen.add(r.email);
+      return true;
+    });
+
+    // Filter out emails already in the database
+    const existingEmails = new Set(registrations.map(r => r.email.toLowerCase().trim()));
+    const rows = deduped.filter(r => !existingEmails.has(r.email));
+    const skipped = deduped.length - rows.length;
+
     if (rows.length === 0) {
-      toast({ title: "No valid rows", description: "No valid email addresses found in the CSV.", variant: "destructive" });
+      toast({ title: "No new registrations", description: `All ${deduped.length} emails already exist or are invalid.` });
       setImporting(false);
       return;
     }
@@ -250,7 +263,7 @@ export function WebinarRegistrationTracker() {
     if (error) {
       toast({ title: "Import failed", description: error.message, variant: "destructive" });
     } else {
-      toast({ title: "Import successful", description: `${rows.length} registrations imported.` });
+      toast({ title: "Import successful", description: `${rows.length} imported${skipped > 0 ? `, ${skipped} duplicates skipped` : ""}.` });
       fetchRegistrations();
     }
 
