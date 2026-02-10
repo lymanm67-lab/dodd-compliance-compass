@@ -139,14 +139,14 @@ export function EmailDashboardView({
               <CardTitle className="text-sm font-semibold">Quick Actions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-              <Button className="w-full justify-start" size="sm" onClick={onNewCampaign}>
-                <Plus className="h-4 w-4 mr-2" /> New Campaign
+              <Button className="w-full justify-start overflow-hidden" size="sm" onClick={onNewCampaign}>
+                <Plus className="h-4 w-4 mr-2 flex-shrink-0" /> <span className="truncate">New Campaign</span>
               </Button>
-              <Button variant="outline" className="w-full justify-start" size="sm" onClick={() => onNavigate("contacts")}>
-                <Users className="h-4 w-4 mr-2" /> Import Contacts
+              <Button variant="outline" className="w-full justify-start overflow-hidden" size="sm" onClick={() => onNavigate("contacts")}>
+                <Users className="h-4 w-4 mr-2 flex-shrink-0" /> <span className="truncate">Import Contacts</span>
               </Button>
-              <Button variant="outline" className="w-full justify-start" size="sm" onClick={() => onNavigate("automations")}>
-                <Workflow className="h-4 w-4 mr-2" /> Create Automation
+              <Button variant="outline" className="w-full justify-start overflow-hidden" size="sm" onClick={() => onNavigate("automations")}>
+                <Workflow className="h-4 w-4 mr-2 flex-shrink-0" /> <span className="truncate">Create Automation</span>
               </Button>
             </CardContent>
           </Card>
