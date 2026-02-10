@@ -848,6 +848,15 @@ export const PROVIDER_ACQUISITION_TIPS: Record<ServiceProviderTypeId, { title: s
       "Showcase programming through social media and videos",
     ],
   },
+  "vocational-hab": {
+    title: "Getting Clients for Vocational Habilitation",
+    tips: [
+      "Partner with school districts for transition-age referrals",
+      "Build relationships with OOD vocational rehabilitation counselors",
+      "Showcase employment placement success rates to SSAs",
+      "Develop employer partnerships for community-based job sites",
+    ],
+  },
 };
 
 export const CLIENT_ACQUISITION_TTS_SCRIPT = `Welcome to the Client Acquisition Marketplace. This is your central hub for finding new clients and growing your HCBS agency.

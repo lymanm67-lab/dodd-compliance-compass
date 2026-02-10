@@ -645,6 +645,62 @@ const PROVIDER_SCENARIOS: Record<ServiceProviderTypeId, {
     ],
     ttsScript: "Let me walk you through financial scenarios specific to Adult Day Services. Scenario one: An activities director saved 120 thousand over 3 years. They leased compliant commercial space and were profitable at 60% capacity within 12 months. Scenario two: A provider had only 40 thousand. Between the lease deposit and 35 thousand in unexpected ODH modifications, they had to bring in an investor at unfavorable terms. Scenario three: An organization borrowed 200 thousand for a 40-person center but only enrolled 15 participants in year one. They relocated to a smaller space. The lesson? Start with modest capacity—adult day enrollment builds slowly through reputation.",
   },
+  "vocational-hab": {
+    scenarios: [
+      {
+        id: "careful-planner",
+        title: "The Steady Builder",
+        icon: Target,
+        outcome: "success",
+        savings: "$60,000",
+        timeline: "2 years saving",
+        summary: "A former job coach built employer partnerships before launching.",
+        details: [
+          "Saved $60K over 2 years while working as a job coach",
+          "Secured 3 employer partnerships with job sites before opening",
+          "Started with 8 participants in community-based settings",
+          "Low overhead—no facility needed for community-based model",
+          "Profitable within 6 months due to lean operations",
+        ],
+        lesson: "Vocational Hab can start lean with community-based models. Employer partnerships are your foundation.",
+      },
+      {
+        id: "under-funded",
+        title: "The Under-Funded Launch",
+        icon: AlertTriangle,
+        outcome: "warning",
+        savings: "$15,000",
+        timeline: "6 months saving",
+        summary: "A provider launched without employer partnerships or referral pipeline.",
+        details: [
+          "Only $15K saved, assumed referrals would come quickly",
+          "No established employer relationships for job sites",
+          "Spent 4 months building partnerships with zero revenue",
+          "Transportation costs for community-based services depleted savings",
+          "Had to take part-time work while building the program",
+        ],
+        lesson: "Build employer partnerships and referral pipelines BEFORE launching. Revenue depends on placements.",
+      },
+      {
+        id: "over-extended",
+        title: "The Facility Trap",
+        icon: Banknote,
+        outcome: "danger",
+        savings: "$100,000 loan",
+        timeline: "Immediate launch",
+        summary: "A provider leased a training center before building enrollment.",
+        details: [
+          "Borrowed $100K for a dedicated vocational training facility",
+          "Monthly rent $3K plus utilities and equipment",
+          "Only enrolled 6 participants in first year",
+          "Facility sat half-empty while fixed costs drained reserves",
+          "Pivoted to community-based model after 18 months of losses",
+        ],
+        lesson: "Start community-based. A facility is a Phase 2 investment after you have consistent enrollment.",
+      },
+    ],
+    ttsScript: "Let me walk you through financial scenarios specific to Vocational Habilitation. Scenario one: A former job coach saved 60 thousand and built employer partnerships before launching. With community-based services and low overhead, they were profitable in 6 months. Scenario two: A provider launched with only 15 thousand and no employer relationships. It took 4 months to build partnerships with zero revenue. Scenario three: A provider borrowed 100 thousand for a training facility but only enrolled 6 participants. They pivoted to community-based after 18 months of losses. The lesson? Start community-based and build employer partnerships first.",
+  },
 };
 
 const DEFAULT_SCENARIOS = [

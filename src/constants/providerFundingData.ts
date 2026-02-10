@@ -784,15 +784,10 @@ export const providerScenarios: Record<ServiceProviderTypeId, FundingScenario[]>
   "adult-day": [
     {
       title: "The Community Center Model",
-      situation: "A church wanted to start an Adult Day program in underutilized space. Building was available but needed significant modification.",
+      situation: "A church wanted to start an Adult Day program in underutilized space.",
       approach: "Church provided space at reduced rent, secured CDFI loan ($75K), foundation grant ($50K), and congregation fundraising ($25K).",
       outcome: "Opened 20-person capacity program. Community partnership reduced facility costs significantly.",
-      lessons: [
-        "Existing space reduced biggest cost barrier",
-        "Church partnership required formal lease agreement",
-        "Foundation grant came from aging services funder",
-        "Congregation connections provided initial referrals"
-      ],
+      lessons: ["Existing space reduced biggest cost barrier", "Church partnership required formal lease agreement", "Foundation grant came from aging services funder", "Congregation connections provided initial referrals"],
       fundingMix: [
         { source: "CDFI Loan", amount: 75000, percentage: 50 },
         { source: "Foundation Grant", amount: 50000, percentage: 33 },
@@ -801,20 +796,40 @@ export const providerScenarios: Record<ServiceProviderTypeId, FundingScenario[]>
     },
     {
       title: "The Purpose-Built Program",
-      situation: "Jennifer wanted to open a specialized Adult Day for individuals with dementia. Required specific facility design.",
+      situation: "Jennifer wanted to open a specialized Adult Day for individuals with dementia.",
       approach: "Used SBA 504 loan ($300K for facility), tenant improvement loan ($80K), personal investment ($50K), and family backing ($30K).",
       outcome: "Opened 30-person memory care day program. Specialized focus commanded premium rates.",
-      lessons: [
-        "Memory care design required specialized consultant",
-        "SBA 504 required owner-occupied commercial property",
-        "Dementia certification required additional training",
-        "Family investment structured as convertible note"
-      ],
+      lessons: ["Memory care design required specialized consultant", "SBA 504 required owner-occupied commercial property", "Dementia certification required additional training", "Family investment structured as convertible note"],
       fundingMix: [
         { source: "SBA 504 Loan", amount: 300000, percentage: 65 },
         { source: "Tenant Improvement", amount: 80000, percentage: 18 },
         { source: "Personal Investment", amount: 50000, percentage: 11 },
         { source: "Family Investment", amount: 30000, percentage: 6 },
+      ]
+    }
+  ],
+  "vocational-hab": [
+    {
+      title: "The Community-Based Launch",
+      situation: "Marcus, a veteran job coach, wanted to start a vocational hab program with minimal overhead.",
+      approach: "Used personal savings ($40K) for startup costs. Partnered with local businesses for community-based job sites, avoiding facility costs.",
+      outcome: "Enrolled 12 participants within 8 months. Low overhead meant profitability at month 5.",
+      lessons: ["Community-based model eliminates facility costs", "Employer partnerships are free marketing", "Transportation for job coaches is the main variable cost", "Employment outcomes attract more referrals"],
+      fundingMix: [
+        { source: "Personal Savings", amount: 40000, percentage: 80 },
+        { source: "Small Business Grant", amount: 10000, percentage: 20 },
+      ]
+    },
+    {
+      title: "The Training Center Model",
+      situation: "A nonprofit wanted to add vocational hab with a dedicated training workshop space.",
+      approach: "Secured CDFI loan ($60K), OOD partnership grant ($25K), and personal investment ($15K) for facility and equipment.",
+      outcome: "Opened workshop serving 15 participants. Mix of facility-based and community-based programming.",
+      lessons: ["OOD partnerships can provide startup support", "Workshop equipment requires ongoing maintenance budget", "Dual model (facility + community) provides flexibility", "Transition from workshop to community placement is the goal"],
+      fundingMix: [
+        { source: "CDFI Loan", amount: 60000, percentage: 60 },
+        { source: "OOD Partnership", amount: 25000, percentage: 25 },
+        { source: "Personal Investment", amount: 15000, percentage: 15 },
       ]
     }
   ]
@@ -1057,30 +1072,16 @@ export const providerPitfalls: Record<ServiceProviderTypeId, FundingPitfall[]> =
     }
   ],
   "adult-day": [
-    {
-      title: "Facility Build-Out Overruns",
-      description: "ADA compliance and fire code requirements increase construction costs",
-      severity: "critical",
-      avoidance: "Get code compliance review before signing lease or purchase"
-    },
-    {
-      title: "Census Ramp-Up Misjudgment",
-      description: "Facilities have high fixed costs but take time to reach full census",
-      severity: "critical",
-      avoidance: "Have 12+ months of operating reserves for ramp-up period"
-    },
-    {
-      title: "Transportation Responsibility",
-      description: "Many participants need transportation, adding unexpected costs",
-      severity: "high",
-      avoidance: "Clarify transportation expectations with families and budget accordingly"
-    },
-    {
-      title: "Staffing Ratio Requirements",
-      description: "Maintaining required staff ratios during low census periods strains budgets",
-      severity: "high",
-      avoidance: "Model break-even census point including all staffing requirements"
-    }
+    { title: "Facility Build-Out Overruns", description: "ADA compliance and fire code requirements increase construction costs", severity: "critical", avoidance: "Get code compliance review before signing lease or purchase" },
+    { title: "Census Ramp-Up Misjudgment", description: "Facilities have high fixed costs but take time to reach full census", severity: "critical", avoidance: "Have 12+ months of operating reserves for ramp-up period" },
+    { title: "Transportation Responsibility", description: "Many participants need transportation, adding unexpected costs", severity: "high", avoidance: "Clarify transportation expectations with families and budget accordingly" },
+    { title: "Staffing Ratio Requirements", description: "Maintaining required staff ratios during low census periods strains budgets", severity: "high", avoidance: "Model break-even census point including all staffing requirements" }
+  ],
+  "vocational-hab": [
+    { title: "Employer Partnership Instability", description: "Employer job sites can close or change without notice, disrupting placements", severity: "critical", avoidance: "Maintain 3x more employer partnerships than current placements need" },
+    { title: "Transportation Cost Underestimation", description: "Community-based services require significant job coach transportation", severity: "high", avoidance: "Budget mileage reimbursement for all job coaches at IRS rates" },
+    { title: "Employment Outcome Pressure", description: "DODD and OOD track employment outcomes—low placement rates risk referrals", severity: "high", avoidance: "Track and report competitive employment outcomes consistently" },
+    { title: "Benefits Counseling Gaps", description: "Participants may refuse work due to fear of losing SSI/SSDI benefits", severity: "medium", avoidance: "Train staff in benefits counseling and work incentives (PASS, IRWE)" }
   ]
 };
 

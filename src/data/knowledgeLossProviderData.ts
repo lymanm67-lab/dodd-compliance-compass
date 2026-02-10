@@ -294,6 +294,30 @@ export const PROVIDER_KNOWLEDGE_LOSS_DATA: Record<ServiceProviderTypeId, Provide
     ],
     ttsScript: "Adult day services depend on knowing each individual personally, their interests, their dietary needs, their cognitive abilities, and their I-S-P goals. When your program director or activity coordinator leaves, the program quality drops immediately. Families notice. Attendance drops. Revenue follows. For a 30-person adult day program, losing the person who designed your programming can cost twenty to thirty thousand dollars in lost attendance and family withdrawals.",
   },
+
+  "vocational-hab": {
+    providerType: "vocational-hab",
+    keyRolesAtRisk: ["Lead Job Coach", "Vocational Program Manager", "Employer Relations Coordinator", "Benefits Counselor"],
+    criticalKnowledgeAreas: ["Individual vocational assessments and job matching preferences", "Employer site requirements and accommodation protocols", "Benefits counseling and work incentive calculations", "Job task analysis documentation", "OOD and waiver service code billing"],
+    avgTurnoverRate: 42,
+    typicalStaffCount: { low: 4, high: 15 },
+    scenarios: [
+      {
+        icon: Briefcase,
+        title: "The Job Coach Who Knew Every Employer",
+        setting: "A vocational hab program serving 18 participants across 12 community job sites",
+        story: "Keisha had been the lead job coach for 5 years. She personally developed relationships with every employer partner, knew each participant's strengths and triggers, and had negotiated accommodations at each job site. When Keisha left for a school district position, 4 employer partners withdrew within 3 months because the replacement coach didn't understand their expectations. Six participants lost their placements and had to start the job matching process over.",
+        impact: "Estimated cost: $18,000 in lost billing revenue, employer re-recruitment efforts, and participant regression in employment readiness skills.",
+        lesson: "In vocational hab, your job coaches ARE your program. Their employer relationships and individual knowledge can't be replicated from documentation alone."
+      }
+    ],
+    examples: [
+      { category: "Rework", examples: ["Rebuilding employer partnership agreements from scratch", "Re-conducting vocational assessments for participants whose records were informal", "Re-learning work incentive calculations for each participant's benefit situation"] },
+      { category: "Errors & Gaps", examples: ["Sending participants to job sites without understanding required accommodations", "Missing documentation of community-based hours causing billing denials", "Participants placed in jobs mismatched to their abilities or interests"] },
+      { category: "Lost Revenue", examples: ["Employer partners withdrawing due to poor communication", "Billing denied for undocumented vocational habilitation services", "Referrals drying up due to declining employment placement rates"] },
+    ],
+    ttsScript: "Vocational habilitation providers live or die by their employer relationships and their knowledge of each participant. When your lead job coach leaves, employer partnerships can dissolve within months. For an 18-participant program, losing the person who built your employer network can cost eighteen thousand dollars or more in lost placements and billing revenue.",
+  },
 };
 
 // Helper to get provider-specific data

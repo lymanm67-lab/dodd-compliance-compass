@@ -693,6 +693,42 @@ export const PROVIDER_CLIENT_ACQUISITION_DATA: Record<ServiceProviderTypeId, Pro
         "\"We presented our staff retention rates and training investments at the open house.\""
       ]
     }
+  },
+  "vocational-hab": {
+    ssaRelationships: {
+      tips: [
+        "Connect with SSAs managing transition-age youth (18-22)",
+        "Share your employment placement rates and success stories",
+        "Offer to present at ISP meetings about vocational services",
+        "Ask which individuals have employment goals but lack vocational providers"
+      ],
+      examples: [
+        "\"We specialize in community-based job coaching with an 85% placement rate. I'd love to discuss individuals on your caseload with employment goals.\"",
+        "\"Our job coaches provide 1:1 support at community job sites. We currently have openings for 5 more participants.\""
+      ],
+      pitfalls: [
+        { mistake: "Promising employment outcomes you can't deliver", consequence: "SSAs stop referring when placement rates don't match promises", solution: "Be honest about your placement rates and the time required for job readiness" }
+      ],
+      scenarios: [
+        { situation: "SSA has 3 transition-age youth aging out of school programs", response: "Offer vocational assessments and employer site tours for the youth and families", outcome: "All 3 enrolled after seeing job site options firsthand" }
+      ]
+    },
+    countyBoards: {
+      tips: ["Attend Employment First initiative meetings", "Partner on transition fairs at local schools", "Share outcomes data quarterly"],
+      examples: ["\"We'd like to partner on the county's Employment First initiative and share our outcomes data.\""],
+      pitfalls: [{ mistake: "Not tracking competitive employment outcomes", consequence: "County Board can't justify referrals without data", solution: "Track and report competitive integrated employment rates monthly" }]
+    },
+    referralNetworks: {
+      tips: ["Build relationships with OOD vocational rehabilitation counselors", "Connect with school transition coordinators", "Partner with other providers who don't offer vocational services"],
+      examples: ["\"We partner with residential providers to add vocational services for their individuals.\""],
+      pitfalls: [{ mistake: "Only relying on one referral source", consequence: "Revenue drops if that source dries up", solution: "Diversify across SSAs, schools, OOD, and other providers" }]
+    },
+    openHouse: {
+      applicable: true,
+      alternativeTitle: "Employer Partner Showcase",
+      tips: ["Host an employer partner showcase for SSAs and families", "Have current participants share their employment stories", "Tour active community job sites"],
+      examples: ["\"Our showcase featured 5 employer partners explaining how supported employment works at their businesses.\""]
+    }
   }
 };
 

@@ -9,6 +9,7 @@ import {
   Wallet, 
   Car, 
   Sun,
+  Hammer,
   LucideIcon 
 } from "lucide-react";
 
@@ -28,7 +29,8 @@ export type ServiceProviderTypeId =
   | "youth-housing"
   | "money-manager"
   | "medical-transport"
-  | "adult-day";
+  | "adult-day"
+  | "vocational-hab";
 
 export interface ProviderTypeConfig {
   id: ProviderTypeId;
@@ -178,6 +180,19 @@ export const PROVIDER_TYPE_CONFIG: Record<ProviderTypeId, ProviderTypeConfig> = 
     category: "complementary",
     ttsDescription: "Adult Day Services provide structured daytime programming including socialization and skill building.",
   },
+  "vocational-hab": {
+    id: "vocational-hab",
+    label: "Vocational Habilitation",
+    shortLabel: "Voc Hab",
+    color: "text-indigo-600",
+    bgColor: "bg-indigo-100",
+    borderColor: "border-indigo-500",
+    hsl: "hsl(239, 84%, 67%)",
+    hslLight: "hsl(239, 84%, 90%)",
+    icon: Hammer,
+    category: "dd-support",
+    ttsDescription: "Vocational Habilitation providers deliver pre-employment training, work readiness skills, and supported employment services to individuals with developmental disabilities.",
+  },
   "consultant": {
     id: "consultant",
     label: "Consultant",
@@ -208,7 +223,7 @@ export const PROVIDER_CATEGORIES = {
     label: "DD Support Services", 
     description: "Non-residential DODD support",
     hsl: "hsl(271, 81%, 56%)",
-    providers: ["independent", "agency-nonmed", "youth-housing"] as ProviderTypeId[],
+    providers: ["independent", "agency-nonmed", "youth-housing", "vocational-hab"] as ProviderTypeId[],
   },
   "complementary": {
     label: "Complementary HCBS",
