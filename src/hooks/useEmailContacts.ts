@@ -10,6 +10,8 @@ export interface EmailContact {
   last_name: string | null;
   phone: string | null;
   company: string | null;
+  city: string | null;
+  state: string | null;
   tags: string[];
   score: number;
   source: string;
