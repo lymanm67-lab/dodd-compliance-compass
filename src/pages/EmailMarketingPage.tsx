@@ -23,8 +23,18 @@ export default function EmailMarketingPage() {
   const [editingCampaign, setEditingCampaign] = useState<EmailCampaign | null>(null);
   const [statsCampaign, setStatsCampaign] = useState<EmailCampaign | null>(null);
 
+  const [templatePreset, setTemplatePreset] = useState<{ name: string; subject: string; template: string } | null>(null);
+
   const handleNewCampaign = () => {
     setEditingCampaign(null);
+    setTemplatePreset(null);
+    setView("campaigns");
+    setSubView("wizard");
+  };
+
+  const handleUseTemplate = (data: { name: string; subject: string; template: string }) => {
+    setEditingCampaign(null);
+    setTemplatePreset(data);
     setView("campaigns");
     setSubView("wizard");
   };
@@ -45,6 +55,7 @@ export default function EmailMarketingPage() {
     setSubView("list");
     setEditingCampaign(null);
     setStatsCampaign(null);
+    setTemplatePreset(null);
     fetchCampaigns();
   };
 
@@ -72,7 +83,7 @@ export default function EmailMarketingPage() {
           automationCount={automations.length}
         />
         <div className="flex-1 flex flex-col overflow-hidden">
-          <CampaignWizard editingCampaign={editingCampaign} onClose={handleCloseWizard} />
+          <CampaignWizard editingCampaign={editingCampaign} templatePreset={templatePreset} onClose={handleCloseWizard} />
         </div>
       </div>
     );
@@ -123,6 +134,7 @@ export default function EmailMarketingPage() {
             onDelete={handleDelete}
             onSend={handleSend}
             onViewStats={handleViewStats}
+            onUseTemplate={handleUseTemplate}
           />
         )}
         {view === "contacts" && (
