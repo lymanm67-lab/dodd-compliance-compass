@@ -34,17 +34,18 @@ export interface WizardData {
 
 interface CampaignWizardProps {
   editingCampaign?: EmailCampaign | null;
+  templatePreset?: { name: string; subject: string; template: string } | null;
   onClose: () => void;
 }
 
-export function CampaignWizard({ editingCampaign, onClose }: CampaignWizardProps) {
+export function CampaignWizard({ editingCampaign, templatePreset, onClose }: CampaignWizardProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [data, setData] = useState<WizardData>({
-    name: editingCampaign?.name || "",
-    subject: editingCampaign?.subject || "",
+    name: editingCampaign?.name || templatePreset?.name || "",
+    subject: editingCampaign?.subject || templatePreset?.subject || "",
     preheader: "",
     fromName: "FocusOS™",
-    templateId: editingCampaign?.template_type || "",
+    templateId: editingCampaign?.template_type || templatePreset?.template || "",
     bodyHtml: editingCampaign?.body_html || "",
     recipients: [],
     scheduleDate: "",
