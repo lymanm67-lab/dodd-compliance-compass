@@ -14,19 +14,40 @@ serve(async (req: Request) => {
   }
 
   try {
+    // Authenticate the requesting user
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      return new Response(
+        JSON.stringify({ error: "Authentication required" }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const supabaseAuth = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const { data: { user }, error: authError } = await supabaseAuth.auth.getUser();
+    if (authError || !user) {
+      return new Response(
+        JSON.stringify({ error: "Invalid authentication" }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     const resendKey = Deno.env.get("RESEND_API_KEY");
     if (!resendKey) throw new Error("RESEND_API_KEY not configured");
 
     const resend = new Resend(resendKey);
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     const { campaignId } = await req.json();
     if (!campaignId) throw new Error("campaignId is required");
 
-    // Get campaign
+    // Get campaign and verify ownership
     const { data: campaign, error: campErr } = await supabase
       .from("email_campaigns")
       .select("*")
@@ -34,6 +55,13 @@ serve(async (req: Request) => {
       .single();
 
     if (campErr || !campaign) throw new Error("Campaign not found");
+
+    if (campaign.user_id !== user.id) {
+      return new Response(
+        JSON.stringify({ error: "Unauthorized: You don't own this campaign" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
 
     // Update status to sending
     await supabase
