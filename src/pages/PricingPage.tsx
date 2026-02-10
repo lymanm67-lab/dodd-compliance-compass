@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useSearchParams } from "react-router-dom";
 import { PricingSection } from "@/components/PricingSection";
 import { PricingCalculator } from "@/components/PricingCalculator";
@@ -28,9 +29,20 @@ const pricingFAQs = [
 
 export default function PricingPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
   const { user } = useAuth();
   const { createCheckout } = useSubscription();
   const [autoCheckoutProcessing, setAutoCheckoutProcessing] = useState(false);
+
+  // Scroll to hash anchor on navigation (e.g., /pricing#pricing-cards)
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace("#", "");
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 300);
+    }
+  }, [location.hash]);
 
   // Persist referral code from URL to localStorage
   useEffect(() => {
