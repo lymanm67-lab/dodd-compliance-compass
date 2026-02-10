@@ -14,6 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   Plus, Search, Tag, Star, Upload, Trash2, Mail,
   User, Building, Phone, MoreHorizontal, ListPlus,
+  ArrowUpAZ, ArrowDownAZ, MapPin, Filter,
 } from "lucide-react";
 import { getTagColorClass, getTagIcon } from "./TagManager";
 import { formatDistanceToNow } from "date-fns";
@@ -26,6 +27,9 @@ interface ContactsManagerProps {
 export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
   const [search, setSearch] = useState("");
   const [tagFilter, setTagFilter] = useState<string | null>(null);
+  const [sortBy, setSortBy] = useState<"name-asc" | "name-desc" | "location" | "">("");
+  const [locationFilter, setLocationFilter] = useState("");
+  const [providerTypeFilter, setProviderTypeFilter] = useState("");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [showListDialog, setShowListDialog] = useState(false);
@@ -49,6 +53,9 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
 
   const allTags = [...new Set(contacts.flatMap(c => c.tags))].sort();
 
+  const allLocations = [...new Set(contacts.map(c => [c.city, c.state].filter(Boolean).join(", ")).filter(Boolean))].sort();
+  const allProviderTypes = [...new Set(contacts.flatMap(c => c.tags))].sort();
+
   const filtered = contacts.filter(c => {
     const q = search.toLowerCase();
     const matchSearch = !search ||
@@ -60,7 +67,26 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
       (c.state || "").toLowerCase().includes(q) ||
       (c.phone || "").toLowerCase().includes(q);
     const matchTag = !tagFilter || c.tags.includes(tagFilter);
-    return matchSearch && matchTag;
+    const matchLocation = !locationFilter || locationFilter === "all" || [c.city, c.state].filter(Boolean).join(", ") === locationFilter;
+    const matchProviderType = !providerTypeFilter || providerTypeFilter === "all" || c.tags.includes(providerTypeFilter);
+    return matchSearch && matchTag && matchLocation && matchProviderType;
+  }).sort((a, b) => {
+    if (sortBy === "name-asc") {
+      const nameA = `${a.first_name || ""} ${a.last_name || ""}`.trim().toLowerCase() || a.email.toLowerCase();
+      const nameB = `${b.first_name || ""} ${b.last_name || ""}`.trim().toLowerCase() || b.email.toLowerCase();
+      return nameA.localeCompare(nameB);
+    }
+    if (sortBy === "name-desc") {
+      const nameA = `${a.first_name || ""} ${a.last_name || ""}`.trim().toLowerCase() || a.email.toLowerCase();
+      const nameB = `${b.first_name || ""} ${b.last_name || ""}`.trim().toLowerCase() || b.email.toLowerCase();
+      return nameB.localeCompare(nameA);
+    }
+    if (sortBy === "location") {
+      const locA = [a.city, a.state].filter(Boolean).join(", ").toLowerCase();
+      const locB = [b.city, b.state].filter(Boolean).join(", ").toLowerCase();
+      return locA.localeCompare(locB);
+    }
+    return 0;
   });
 
   const toggleSelect = (id: string) => {
@@ -260,36 +286,94 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
       </div>
 
       {/* Search + Filter bar */}
-      <div className="flex gap-2">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            placeholder="Search contacts..."
-            className="pl-9"
-          />
-        </div>
-        {allTags.length > 0 && (
-          <div className="flex gap-1 overflow-x-auto items-center">
-            <Tag className="h-3 w-3 text-muted-foreground flex-shrink-0" />
-            {tagFilter && (
-              <Button variant="ghost" size="sm" className="h-6 text-[10px]" onClick={() => setTagFilter(null)}>
-                Clear
-              </Button>
-            )}
-            {allTags.slice(0, 8).map(tag => (
-              <Badge
-                key={tag}
-                variant={tagFilter === tag ? "default" : "outline"}
-                className="cursor-pointer text-[10px]"
-                onClick={() => setTagFilter(tagFilter === tag ? null : tag)}
-              >
-                {tag}
-              </Badge>
-            ))}
+      <div className="flex flex-col gap-2">
+        <div className="flex gap-2">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              placeholder="Search contacts..."
+              className="pl-9"
+            />
           </div>
-        )}
+          <Select value={sortBy} onValueChange={(v) => setSortBy(v as typeof sortBy)}>
+            <SelectTrigger className="w-[140px]">
+              <SelectValue placeholder="Sort by..." />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="name-asc">
+                <span className="flex items-center gap-1"><ArrowUpAZ className="h-3 w-3" /> A → Z</span>
+              </SelectItem>
+              <SelectItem value="name-desc">
+                <span className="flex items-center gap-1"><ArrowDownAZ className="h-3 w-3" /> Z → A</span>
+              </SelectItem>
+              <SelectItem value="location">
+                <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> Location</span>
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex gap-2 flex-wrap items-center">
+          {allLocations.length > 0 && (
+            <Select value={locationFilter} onValueChange={setLocationFilter}>
+              <SelectTrigger className="w-[160px] h-8 text-xs">
+                <MapPin className="h-3 w-3 mr-1 text-muted-foreground" />
+                <SelectValue placeholder="All Locations" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Locations</SelectItem>
+                {allLocations.map(loc => (
+                  <SelectItem key={loc} value={loc}>{loc}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+          {allProviderTypes.length > 0 && (
+            <Select value={providerTypeFilter} onValueChange={setProviderTypeFilter}>
+              <SelectTrigger className="w-[170px] h-8 text-xs">
+                <Filter className="h-3 w-3 mr-1 text-muted-foreground" />
+                <SelectValue placeholder="All Provider Types" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Provider Types</SelectItem>
+                {allProviderTypes.map(pt => (
+                  <SelectItem key={pt} value={pt}>{pt}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+          {(locationFilter || providerTypeFilter || sortBy) && (
+            <Button variant="ghost" size="sm" className="h-8 text-xs" onClick={() => {
+              setLocationFilter("");
+              setProviderTypeFilter("");
+              setSortBy("");
+            }}>
+              Clear filters
+            </Button>
+          )}
+          {allTags.length > 0 && (
+            <div className="flex gap-1 overflow-x-auto items-center ml-auto">
+              <Tag className="h-3 w-3 text-muted-foreground flex-shrink-0" />
+              {tagFilter && (
+                <Button variant="ghost" size="sm" className="h-6 text-[10px]" onClick={() => setTagFilter(null)}>
+                  Clear
+                </Button>
+              )}
+              {allTags.slice(0, 8).map(tag => (
+                <Badge
+                  key={tag}
+                  variant={tagFilter === tag ? "default" : "outline"}
+                  className="cursor-pointer text-[10px]"
+                  onClick={() => setTagFilter(tagFilter === tag ? null : tag)}
+                >
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Bulk actions */}
