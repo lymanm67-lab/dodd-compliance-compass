@@ -174,6 +174,18 @@ export const providerAssessmentMap: Record<ServiceProviderTypeId, AssessmentQues
   "medical-transport": nemtQuestions,
   "adult-day": adultDayQuestions,
   "money-manager": moneyManagerQuestions,
+  "vocational-hab": [
+    { id: "vh-1", question: "Do you have documented pre-employment training curricula aligned with ISP employment goals?", options: standardOptions },
+    { id: "vh-2", question: "Are your job coaching staff trained in task analysis and systematic instruction methods?", options: standardOptions },
+    { id: "vh-3", question: "Do you maintain employer partnership agreements with community businesses?", options: standardOptions },
+    { id: "vh-4", question: "Is your employment outcomes data tracked and reported per DODD requirements?", options: standardOptions },
+    { id: "vh-5", question: "Do you have a documented process for matching individuals to job opportunities based on interests and abilities?", options: standardOptions },
+    { id: "vh-6", question: "Are your vocational assessments conducted using standardized instruments?", options: standardOptions },
+    { id: "vh-7", question: "Do you maintain documentation of community-based work experiences and internships?", options: standardOptions },
+    { id: "vh-8", question: "Is your staff trained on benefits counseling to address SSI/SSDI work incentives?", options: standardOptions },
+    { id: "vh-9", question: "Do you have a quality improvement process for employment retention rates?", options: standardOptions },
+    { id: "vh-10", question: "Are your billing practices aligned with DODD vocational habilitation service codes and unit requirements?", options: standardOptions },
+  ],
 };
 
 // Default/generic questions for when no provider is selected

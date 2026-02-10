@@ -300,6 +300,13 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
     COMMON_STEPS.notifications,
     COMMON_STEPS.goals,
   ],
+  "vocational-hab": [
+    COMMON_STEPS.agency_info,
+    PROVIDER_SPECIFIC_STEPS.staffing_ratios,
+    PROVIDER_SPECIFIC_STEPS.compliance_calendar,
+    COMMON_STEPS.notifications,
+    COMMON_STEPS.goals,
+  ],
 };
 
 // Consultant flow

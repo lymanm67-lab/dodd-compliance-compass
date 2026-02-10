@@ -46,27 +46,27 @@ export const UNIVERSAL_ROUTES = new Set([
 // Provider-specific route access — only these providers see these routes
 const PROVIDER_SPECIFIC_ROUTES: Record<string, ProviderTypeId[]> = {
   // Operations - specialized by provider type
-  "/hr-hub": ["group-home", "icf", "agency-nonmed", "home-health", "youth-housing", "adult-day", "medical-transport"],
-  "/evv": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent"],
-  "/billing": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "adult-day", "medical-transport", "money-manager"],
-  "/certifications": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing"],
-  "/incident-reporting": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "youth-housing"],
+  "/hr-hub": ["group-home", "icf", "agency-nonmed", "home-health", "youth-housing", "adult-day", "medical-transport", "vocational-hab"],
+  "/evv": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "vocational-hab"],
+  "/billing": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "adult-day", "medical-transport", "money-manager", "vocational-hab"],
+  "/certifications": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "vocational-hab"],
+  "/incident-reporting": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "youth-housing", "vocational-hab"],
   "/odh-licensure": ["home-health", "adult-day"],
-  "/mco-credentialing": ["group-home", "icf", "agency-nonmed", "home-health", "medical-transport", "adult-day"],
+  "/mco-credentialing": ["group-home", "icf", "agency-nonmed", "home-health", "medical-transport", "adult-day", "vocational-hab"],
   "/odjfs-compliance": ["youth-housing"],
-  "/payroll-integrations": ["group-home", "icf", "agency-nonmed", "home-health", "youth-housing", "adult-day", "medical-transport"],
-  "/county-board-portal": ["group-home", "icf", "shared-living", "agency-nonmed", "independent"],
-  "/client-acquisition": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "adult-day", "medical-transport", "money-manager"],
+  "/payroll-integrations": ["group-home", "icf", "agency-nonmed", "home-health", "youth-housing", "adult-day", "medical-transport", "vocational-hab"],
+  "/county-board-portal": ["group-home", "icf", "shared-living", "agency-nonmed", "independent", "vocational-hab"],
+  "/client-acquisition": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "adult-day", "medical-transport", "money-manager", "vocational-hab"],
   
   // Learn - specialized content
-  "/mui-reporting": ["group-home", "icf", "shared-living", "agency-nonmed", "independent", "youth-housing"],
+  "/mui-reporting": ["group-home", "icf", "shared-living", "agency-nonmed", "independent", "youth-housing", "vocational-hab"],
   
   // Prepare - specialized
   "/site-prep": ["group-home", "icf", "youth-housing", "adult-day"],
-  "/poc-helper": ["group-home", "icf", "shared-living", "agency-nonmed", "independent", "youth-housing"],
+  "/poc-helper": ["group-home", "icf", "shared-living", "agency-nonmed", "independent", "youth-housing", "vocational-hab"],
   
   // Starting - specialized
-  "/paperwork-playbook": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "adult-day", "medical-transport", "money-manager"],
+  "/paperwork-playbook": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "adult-day", "medical-transport", "money-manager", "vocational-hab"],
   // Consultant-only route
   "/consultant-dashboard": ["consultant" as any],
 };

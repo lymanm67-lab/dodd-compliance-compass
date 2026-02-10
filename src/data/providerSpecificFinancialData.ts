@@ -381,6 +381,15 @@ export const PROVIDER_PITFALLS: Record<ServiceProviderTypeId, {
       }
     ],
     ttsScript: "Financial pitfalls for Adult Day Services. First, facility build-out commonly exceeds 75 to 125 thousand beyond lease costs. Second, enrollment builds slowly—plan for 40 percent capacity in year one. Third, staffing ratios must be maintained regardless of daily attendance. Finally, meal service costs 7 to 12 dollars per participant daily."
+  },
+  "vocational-hab": {
+    pitfalls: [
+      { id: "employer-instability", title: "Employer Partnership Loss", severity: "critical", description: "Community job sites can close or restructure without warning, displacing participants", impact: "Losing a major employer partner can affect 3-5 participants simultaneously", avoidance: "Maintain 3x more employer partnerships than active placements require" },
+      { id: "transportation-costs", title: "Job Coach Transportation Burden", severity: "high", description: "Community-based model requires significant staff travel between job sites", impact: "Mileage costs can consume 10-15% of program revenue", avoidance: "Cluster job sites geographically and budget IRS mileage rates for all coaches" },
+      { id: "outcomes-pressure", title: "Low Placement Rate Risk", severity: "high", description: "DODD tracks competitive employment outcomes—low rates reduce referrals", impact: "Falling below 50% placement rate can trigger corrective action", avoidance: "Track and report outcomes monthly; address barriers early" },
+      { id: "benefits-fear", title: "Participant Benefits Anxiety", severity: "medium", description: "Participants may refuse competitive employment fearing SSI/SSDI loss", impact: "Reduced placements and billable hours despite available job opportunities", avoidance: "Provide benefits counseling to every participant and family before job development" }
+    ],
+    ttsScript: "Financial pitfalls for Vocational Habilitation. First, employer partnerships can dissolve without warning—always maintain backup sites. Second, job coach transportation costs are often underestimated at 10 to 15 percent of revenue. Third, low employment placement rates trigger referral declines. Finally, participants may refuse work due to benefits anxiety—proactive counseling prevents this."
   }
 };
 
@@ -485,6 +494,16 @@ export const PROVIDER_CHECKLISTS: Record<ServiceProviderTypeId, string[]> = {
     "Plan activities programming budget",
     "Reserve funds for ODH licensing timeline",
     "Budget for accessible transportation if offered"
+  ],
+  "vocational-hab": [
+    "Build employer partnerships before enrolling participants",
+    "Budget mileage reimbursement for all job coaches",
+    "Plan for 3-month revenue ramp during enrollment build",
+    "Obtain vehicle insurance for staff traveling to job sites",
+    "Budget for vocational assessment tools and materials",
+    "Reserve funds for DODD certification timeline",
+    "Plan benefits counseling training for at least one staff",
+    "Track employment outcomes from day one for reporting"
   ]
 };
 
@@ -587,6 +606,15 @@ export const PROVIDER_SAVINGS_GOALS: Record<ServiceProviderTypeId, {
     equipmentCosts: 75000,
     marketingBudget: 5000,
     description: "Adult Day Services have high facility build-out costs and need reserves during slow enrollment growth"
+  },
+  "vocational-hab": {
+    applicationFees: 1500,
+    licensingCosts: 2500,
+    insuranceDeposit: 4000,
+    operatingReserve: 30000,
+    equipmentCosts: 5000,
+    marketingBudget: 2000,
+    description: "Vocational Hab has low facility costs for community-based models but needs reserves for transportation and employer development"
   }
 };
 
@@ -780,6 +808,24 @@ export const PROVIDER_FUNDING_SCENARIOS: Record<ServiceProviderTypeId, Array<{
       fundingMix: [
         { source: "Personal Savings", amount: 100000, percentage: 57 },
         { source: "SBA Loan", amount: 75000, percentage: 43 }
+      ]
+    }
+  ],
+  "vocational-hab": [
+    {
+      title: "The Community-Based Startup",
+      situation: "Former job coach saved $40K and built employer partnerships before launching.",
+      approach: "Used personal savings for startup. Community-based model eliminated facility costs. Secured OOD partnership for referrals.",
+      outcome: "Enrolled 12 participants within 8 months. Profitable at month 5 due to low overhead.",
+      lessons: [
+        "Community-based model eliminates facility costs",
+        "Employer partnerships must precede enrollment",
+        "Transportation is the main variable cost",
+        "Employment outcomes drive referral volume"
+      ],
+      fundingMix: [
+        { source: "Personal Savings", amount: 40000, percentage: 80 },
+        { source: "Small Business Grant", amount: 10000, percentage: 20 }
       ]
     }
   ]

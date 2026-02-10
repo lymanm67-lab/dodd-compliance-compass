@@ -104,6 +104,14 @@ export const PROVIDER_DEMO_METRICS: Record<ServiceProviderTypeId, ProviderDemoMe
     denialRate: 4.8,
     description: "Adult Day program serving 25 participants daily",
   },
+  "vocational-hab": {
+    currentCash: 42000,
+    monthlyExpenses: 30000,
+    accountsReceivable: 48000,
+    monthlyRevenue: 40000,
+    denialRate: 5.2,
+    description: "Vocational Habilitation program serving 20 participants with pre-employment training",
+  },
 };
 
 // Provider-specific demo checklist items - reflecting typical compliance state
@@ -178,6 +186,13 @@ export const PROVIDER_DEMO_CHECKLIST: Record<ServiceProviderTypeId, string[]> = 
     "quarterly-1", "quarterly-3", "quarterly-5",
     "annual-2", "annual-3", "annual-5"
   ],
+  "vocational-hab": [
+    "daily-1", "daily-2", "daily-5",
+    "weekly-1", "weekly-2", "weekly-5",
+    "monthly-1", "monthly-3", "monthly-5",
+    "quarterly-1", "quarterly-5",
+    "annual-2", "annual-3"
+  ],
 };
 
 // Provider-specific demo assessment answers (scores 0-3 for each question)
@@ -221,6 +236,10 @@ export const PROVIDER_DEMO_ASSESSMENT: Record<ServiceProviderTypeId, Record<stri
   "adult-day": {
     "ads-1": 3, "ads-2": 2, "ads-3": 3, "ads-4": 3, "ads-5": 2,
     "ads-6": 3, "ads-7": 2, "ads-8": 2, "ads-9": 2, "ads-10": 2
+  },
+  "vocational-hab": {
+    "vh-1": 3, "vh-2": 2, "vh-3": 3, "vh-4": 2, "vh-5": 2,
+    "vh-6": 3, "vh-7": 2, "vh-8": 2, "vh-9": 2, "vh-10": 3
   },
 };
 

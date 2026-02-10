@@ -216,6 +216,27 @@ export const PROVIDER_CLIENT_STRATEGIES: Record<ServiceProviderTypeId, {
       "Partner with senior centers for community visibility"
     ],
     ttsScript: "For Adult Day Services, target County Board SSAs seeking day programming and family caregivers needing respite. Offer tours and trial days. Your programming and activities are your key selling points."
+  },
+  "vocational-hab": {
+    primarySources: [
+      "County Board SSAs managing transition-age youth",
+      "Schools and transition coordinators (ages 18-22)",
+      "Opportunities for Ohioans with Disabilities (OOD)",
+      "MCO employment services coordinators"
+    ],
+    keyRelationships: [
+      "School district transition coordinators",
+      "OOD vocational rehabilitation counselors",
+      "County Board employment services managers",
+      "Local employers open to supported employment"
+    ],
+    marketingTips: [
+      "Showcase participant success stories and employment outcomes",
+      "Partner with local businesses for job placement sites",
+      "Attend school IEP transition meetings as a resource",
+      "Highlight your job coaching and skills training certifications"
+    ],
+    ttsScript: "For Vocational Habilitation, focus on school transition coordinators and O-O-D vocational rehab counselors. Showcase employment outcomes and build relationships with local employers. Your placement rate is your best marketing tool."
   }
 };
 
@@ -275,5 +296,10 @@ export const PROVIDER_NETWORKING_ORGS: Record<ServiceProviderTypeId, Array<{
     { name: "Ohio Adult Day Services Association", description: "Adult day provider network", website: "https://www.leadingageohio.org", relevance: "Adult day-specific training and advocacy" },
     { name: "LeadingAge Ohio", description: "Aging services association", website: "https://www.leadingageohio.org", relevance: "Resources for serving aging populations" },
     { name: "National Adult Day Services Association", description: "National adult day organization", website: "https://www.nadsa.org", relevance: "Best practices and program standards" }
+  ],
+  "vocational-hab": [
+    { name: "OPRA", description: "Ohio Provider Resource Association", website: "https://www.opra.org", relevance: "DD provider advocacy and vocational service policies" },
+    { name: "Opportunities for Ohioans with Disabilities (OOD)", description: "State vocational rehab agency", website: "https://ood.ohio.gov", relevance: "Vocational rehabilitation partnerships and referrals" },
+    { name: "APSE Ohio Chapter", description: "Association of People Supporting Employment First", website: "https://apse.org", relevance: "Supported employment best practices and networking" }
   ]
 };

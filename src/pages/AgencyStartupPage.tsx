@@ -154,6 +154,14 @@ const PROVIDER_SPECIFIC_GUIDANCE: Record<ServiceProviderTypeId, {
     operationsNote: "Programming, activity documentation, health monitoring, and meal service are core operations. Plan for structured daily schedules.",
     staffingNote: "Activity coordinators, direct support staff, and possibly nursing support depending on participant needs. Plan for group facilitation skills.",
   },
+  "vocational-hab": {
+    foundationNote: "Vocational Habilitation focuses on pre-employment training, work readiness, and supported employment. Build employer partnerships and understand Employment First initiatives.",
+    legalNote: "Standard LLC structure works well. Ensure your entity can handle community-based service delivery and employer partnership agreements.",
+    certificationNote: "Vocational Hab certification through DODD requires documented curricula, employment outcomes tracking, and staff training in systematic instruction.",
+    medicaidNote: "Bill through IO and Level One waivers using vocational habilitation service codes. Understand 15-minute unit billing and documentation requirements.",
+    operationsNote: "Community-based job coaching, skills assessments, and employer relations are core operations. Track employment outcomes meticulously.",
+    staffingNote: "Job coaches need training in task analysis, systematic instruction, and natural supports development. CRC certification is valuable.",
+  },
 };
 
 const INSTRUCTIONS_TEXT = `Welcome to Ohio's most comprehensive guide for starting a DD or healthcare agency. This platform supports 10 distinct provider types including Group Homes, ICFs, Shared Living, Independent Providers, Agency Providers, Home Health, Youth Housing, Money Managers, Medical Transportation, and Adult Day Services.

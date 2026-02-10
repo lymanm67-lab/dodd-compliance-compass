@@ -726,6 +726,7 @@ export const providerTimelineMap: Record<ServiceProviderTypeId, TimelineCycle[]>
   "medical-transport": nemtCycles,
   "adult-day": adultDayCycles,
   "money-manager": moneyManagerCycles,
+  "vocational-hab": agencyCycles, // Reuse agency cycles as closest match
 };
 
 // Default/generic timeline cycles

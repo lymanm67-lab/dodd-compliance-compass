@@ -86,4 +86,8 @@ export const DEMO_SALARY_RESULTS: Record<ServiceProviderTypeId, DemoSalaryResult
     { role_title: "Program Aide", hourly_low: 13.00, hourly_median: 15.50, hourly_high: 19.00, annual_low: 27040, annual_median: 32240, annual_high: 39520, experience_level: "entry", education_requirement: "High School Diploma", certifications: ["CPR/First Aid"], skills: ["Activity facilitation", "Personal care", "Engagement"], confidence_score: 0.84, source_details: "BLS OES, Ohio JFS" },
     { role_title: "Program Director", hourly_low: 22.00, hourly_median: 28.00, hourly_high: 36.00, annual_low: 45760, annual_median: 58240, annual_high: 74880, experience_level: "senior", education_requirement: "Bachelor's Degree", certifications: ["Activity Director Cert"], skills: ["Program development", "Staff supervision", "Compliance"], confidence_score: 0.81, source_details: "BLS OES, Glassdoor" },
   ],
+  "vocational-hab": [
+    { role_title: "Job Coach", hourly_low: 14.00, hourly_median: 17.00, hourly_high: 22.00, annual_low: 29120, annual_median: 35360, annual_high: 45760, experience_level: "entry", education_requirement: "High School Diploma", certifications: ["CPR/First Aid", "DODD DSP"], skills: ["Job training", "Task analysis", "Employer relations"], confidence_score: 0.83, source_details: "BLS OES, Indeed, Ohio JFS" },
+    { role_title: "Vocational Program Manager", hourly_low: 20.00, hourly_median: 26.00, hourly_high: 34.00, annual_low: 41600, annual_median: 54080, annual_high: 70720, experience_level: "senior", education_requirement: "Bachelor's Degree", certifications: ["CRC preferred"], skills: ["Program development", "Employment outcomes tracking", "Employer partnerships"], confidence_score: 0.79, source_details: "BLS OES, Glassdoor" },
+  ],
 };
