@@ -133,6 +133,8 @@ export default function WebinarOfferPage() {
       <Helmet>
         <title>FocusOS Founding 25 | FocusOS</title>
         <meta name="robots" content="noindex, nofollow" />
+        <script src="https://event.webinarjam.com/t/sale/cookie.js"></script>
+        <script src="https://event.webinarjam.com/t/sale/v9gkxtvzio/v2?price=0.00&currency=USD"></script>
       </Helmet>
 
       <div className="min-h-screen bg-gradient-to-b from-background via-primary/5 to-background">
