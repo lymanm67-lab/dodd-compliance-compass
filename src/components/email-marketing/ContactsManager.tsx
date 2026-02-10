@@ -14,8 +14,9 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   Plus, Search, Tag, Star, Upload, Trash2, Mail,
   User, Building, Phone, MoreHorizontal, ListPlus,
-  ArrowUpAZ, ArrowDownAZ, MapPin, Filter,
+  ArrowUpAZ, ArrowDownAZ, MapPin, Filter, Globe,
 } from "lucide-react";
+import { DODDScraper } from "./DODDScraper";
 import { getTagColorClass, getTagIcon } from "./TagManager";
 import { formatDistanceToNow } from "date-fns";
 
@@ -33,6 +34,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [showListDialog, setShowListDialog] = useState(false);
+  const [showScraper, setShowScraper] = useState(false);
   const [selectedListId, setSelectedListId] = useState<string>("");
   const [lists, setLists] = useState<{ id: string; name: string }[]>([]);
   const [newContact, setNewContact] = useState({ email: "", first_name: "", last_name: "", company: "", phone: "", city: "", state: "" });
@@ -229,6 +231,9 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
           <p className="text-xs sm:text-sm text-muted-foreground">{contacts.length} total</p>
         </div>
         <div className="flex gap-1.5 sm:gap-2 flex-shrink-0">
+          <Button variant={showScraper ? "default" : "outline"} size="sm" onClick={() => setShowScraper(!showScraper)}>
+            <Globe className="h-4 w-4 sm:mr-1" /> <span className="hidden sm:inline">DODD Scraper</span>
+          </Button>
           <div>
             <input type="file" accept=".csv" className="hidden" id="csv-import-input" onChange={handleCSVImport} />
             <Button variant="outline" size="sm" onClick={() => document.getElementById('csv-import-input')?.click()}>
@@ -284,6 +289,9 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
           </Dialog>
         </div>
       </div>
+      {showScraper && (
+        <DODDScraper contacts={contacts} onRefresh={onRefresh} />
+      )}
 
       {/* Search + Filter bar */}
       <div className="flex flex-col gap-2">
