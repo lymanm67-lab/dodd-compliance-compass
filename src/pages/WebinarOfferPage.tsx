@@ -300,11 +300,11 @@ export default function WebinarOfferPage() {
               15-day free trial with card required. Cancel anytime. Billed {isAnnual ? "annually" : "quarterly"}.
             </p>
             <p className="text-xs text-muted-foreground">
-              Need more? <Link to="/pricing" className="underline hover:text-primary">See all 5 plans →</Link>
+              Need Agency or Enterprise? <Link to="/pricing" className="underline hover:text-primary">View all plans →</Link>
             </p>
             {!isFoundingPromo && (
               <p className="text-xs text-primary font-medium">
-                Have a promo code? <Link to="/founding25?promo=FOUNDING2026" className="underline">Apply Founding Member discount →</Link>
+                Webinar attendee? <Link to="/founding25?promo=FOUNDING2026" className="underline">Unlock 25% off for life →</Link>
               </p>
             )}
           </div>
