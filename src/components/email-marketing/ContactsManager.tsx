@@ -111,14 +111,20 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
         const vals = parseLine(line);
         const obj: Record<string, string> = {};
         headers.forEach((h, i) => { obj[h] = vals[i] || ""; });
-        return {
-          email: obj.email || "",
-          first_name: obj.first_name || obj.firstname || obj.name?.split(" ")[0] || "",
-          last_name: obj.last_name || obj.lastname || obj.name?.split(" ").slice(1).join(" ") || "",
-          company: obj.company || "",
-          phone: obj.phone || "",
-          tags: obj.tags ? obj.tags.split(";").map(t => t.trim()) : [],
-        };
+
+        // Map provider CSV columns to contact fields
+        const providerName = obj.providername || obj.provider_name || "";
+        const contactName = obj.sitecontactname || obj.site_contact_name || "";
+
+        const email = obj.email || obj.siteemailaddress || obj.site_email_address || "";
+        const first_name = obj.first_name || obj.firstname || obj.name?.split(" ")[0] || contactName.split(" ")[0] || providerName.split(" ")[0] || "";
+        const last_name = obj.last_name || obj.lastname || obj.name?.split(" ").slice(1).join(" ") || contactName.split(" ").slice(1).join(" ") || "";
+        const company = obj.company || obj.agencydescription || obj.agency_description || obj.servicename || obj.service_name || "";
+        const phone = obj.phone || obj.phonenumber || obj.phone_number || obj.sitephonenumber || obj.site_phone_number || "";
+        const tags = obj.tags ? obj.tags.split(";").map(t => t.trim()) : 
+          [obj.sitecontacttype || obj.site_contact_type || ""].filter(Boolean);
+
+        return { email, first_name, last_name, company, phone, tags };
       }).filter(r => r.email);
 
       if (rows.length === 0) {
