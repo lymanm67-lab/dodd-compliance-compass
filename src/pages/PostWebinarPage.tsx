@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle, ArrowRight, Gift, BarChart3, Shield, Users, Zap, Clock, Star } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { CheckCircle, ArrowRight, Gift, BarChart3, Shield, Users, Zap, Clock, Star, PlayCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 const FREE_FEATURES = [
@@ -58,12 +59,20 @@ export default function PostWebinarPage() {
                 Not ready to commit? No problem. Start with FocusOS Free and see the value for yourself — 
                 no credit card, no pressure, no strings.
               </p>
-              <Link to="/?signup=free">
-                <Button size="lg" className="gap-2 text-lg px-8">
-                  Create Free Account
-                  <ArrowRight className="h-5 w-5" />
-                </Button>
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Link to="/?signup=free">
+                  <Button size="lg" className="gap-2 text-lg px-8 w-full sm:w-auto">
+                    Create Free Account
+                    <ArrowRight className="h-5 w-5" />
+                  </Button>
+                </Link>
+                <a href="https://event.webinarjam.com/nkygr/replay/zqgm9sxza1zhl7f24" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" variant="outline" className="gap-2 w-full sm:w-auto">
+                    <PlayCircle className="h-5 w-5" />
+                    Watch the Replay
+                  </Button>
+                </a>
+              </div>
             </motion.div>
           </div>
         </section>
