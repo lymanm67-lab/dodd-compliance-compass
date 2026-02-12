@@ -418,8 +418,8 @@ export default function WebinarPage() {
               {[
                 {
                   quote: "The Compliance Snapshot found 4 gaps our consultant missed. We fixed them before the survey team even showed up.",
-                  name: "Wanda Harris",
-                  role: "Community Habitation",
+                  name: "Shelly Montgomery",
+                  role: "Agape Home Health Services",
                   result: "Scored 92% on their survey"
                 },
                 {
