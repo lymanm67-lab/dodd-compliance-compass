@@ -88,9 +88,20 @@ serve(async (req) => {
 
     const token = authHeader.replace("Bearer ", "");
     const { data: userData, error: userError } = await supabaseClient.auth.getUser(token);
-    if (userError) throw new Error(`Authentication error: ${userError.message}`);
+    if (userError || !userData.user?.email) {
+      logStep("Invalid or expired token - returning free tier", { error: userError?.message });
+      return new Response(JSON.stringify({
+        subscribed: false,
+        tier: "free",
+        subscription_end: null,
+        is_consulting_client: false,
+        is_trial: false,
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200,
+      });
+    }
     const user = userData.user;
-    if (!user?.email) throw new Error("User not authenticated or email not available");
     logStep("User authenticated", { userId: user.id, email: user.email });
 
     // First check if user is a consulting client with active access
