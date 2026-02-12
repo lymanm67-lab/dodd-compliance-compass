@@ -161,7 +161,7 @@ export default function WebinarPage() {
               </h1>
               
               <p className="text-xl text-muted-foreground">
-                I built the compliance tool I wished I had as a provider. Now I need <strong>15 Ohio DODD agencies</strong> to beta test it — completely free for 30 days.
+                I built the compliance tool I wished I had as a provider. Now I need <strong>50 Ohio DODD agencies</strong> to beta test it — completely free for 30 days.
               </p>
 
               {campaign?.scheduled_date && (
@@ -225,7 +225,7 @@ export default function WebinarPage() {
                       <div className="text-center mb-6">
                         <Badge className="bg-emerald-500 text-white mb-3">
                           <Users className="h-3 w-3 mr-1" />
-                          Limited to 15 Beta Testers
+                          Limited to 50 Beta Testers
                         </Badge>
                         <h3 className="text-2xl font-bold">Reserve Your Spot</h3>
                         <p className="text-muted-foreground text-sm">Live Demo + Free Beta Access</p>

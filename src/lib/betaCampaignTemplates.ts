@@ -13,7 +13,7 @@ export const BETA_CAMPAIGN_EMAILS: BetaCampaignEmail[] = [
     name: "Beta Invite (Day 1)",
     timing: "Feb 14 — 10 days before webinar",
     description: "Transparency + curiosity — recruit beta testers",
-    subject: "Looking for 15 DODD providers to beta test new compliance software",
+    subject: "Looking for 50 DODD providers to beta test new compliance software",
     body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#1a1a2e;">
   <div style="background:linear-gradient(135deg,#6d28d9,#4f46e5);padding:30px;border-radius:12px 12px 0 0;text-align:center;">
     <h1 style="color:#fff;margin:0;font-size:24px;">🔬 Beta Testers Wanted</h1>
@@ -25,7 +25,7 @@ export const BETA_CAMPAIGN_EMAILS: BetaCampaignEmail[] = [
     <p>So I built something: <strong>FocusOS</strong> — an all-in-one compliance platform designed specifically for Ohio DODD providers.</p>
 
     <div style="background:#f0fdf4;padding:16px;border-radius:8px;border-left:4px solid #22c55e;margin:20px 0;">
-      <strong>I'm looking for 15 providers to beta test it — completely free for 30 days.</strong>
+      <strong>I'm looking for 50 providers to beta test it — completely free for 30 days.</strong>
       <p style="margin:8px 0 0;font-size:14px;">No credit card. No commitment. Just honest feedback.</p>
     </div>
 
@@ -125,7 +125,7 @@ export const BETA_CAMPAIGN_EMAILS: BetaCampaignEmail[] = [
       <a href="{{webinar_url}}" style="background:#6d28d9;color:white;padding:14px 32px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block;">Save My Spot →</a>
     </div>
 
-    <p style="font-size:13px;color:#6b7280;">Only looking for 15 beta testers. Spots are limited.</p>
+    <p style="font-size:13px;color:#6b7280;">Only looking for 50 beta testers. Spots are limited.</p>
     <p style="color:#6b7280;font-size:14px;">— {{sender_name}}</p>
   </div>
 </div>`,
