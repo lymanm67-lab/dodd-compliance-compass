@@ -93,7 +93,7 @@ export default function BetaSignupPage() {
         <title>Beta Test FocusOS Free for 30 Days | DODD Compliance Software</title>
         <meta
           name="description"
-          content="Join 15 Ohio DODD providers beta testing FocusOS — the all-in-one compliance platform. 30 days free, no credit card required."
+          content="Join 50 Ohio DODD providers beta testing FocusOS — the all-in-one compliance platform. 30 days free, no credit card required."
         />
       </Helmet>
 
@@ -123,7 +123,7 @@ export default function BetaSignupPage() {
             >
               <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
                 <FlaskConical className="h-3 w-3 mr-1" />
-                Limited to 15 Providers
+                Limited to 50 Providers
               </Badge>
 
               <h1 className="text-4xl lg:text-5xl font-bold leading-tight">
@@ -180,7 +180,7 @@ export default function BetaSignupPage() {
                       <div className="text-center mb-6">
                         <Badge className="bg-emerald-500 text-white mb-3">
                           <Clock className="h-3 w-3 mr-1" />
-                          Only 15 Spots Available
+                          Only 50 Spots Available
                         </Badge>
                         <h3 className="text-2xl font-bold">Join the Beta</h3>
                         <p className="text-muted-foreground text-sm">Free • 30 Days • No Credit Card</p>
