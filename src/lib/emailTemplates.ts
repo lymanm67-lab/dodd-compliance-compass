@@ -98,6 +98,38 @@ export const EMAIL_TEMPLATES: EmailTemplate[] = [
 </div>`,
   },
   {
+    id: "webinar-invite",
+    name: "Webinar Invite",
+    description: "Invite contacts to register for a live webinar or demo",
+    subject: "You're Invited: {{webinar_name}} — {{webinar_date}}",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+  <div style="background:linear-gradient(135deg,#6d28d9,#4f46e5);color:white;padding:30px;border-radius:12px 12px 0 0;text-align:center;">
+    <h1 style="margin:0;font-size:24px;">🎯 You're Invited</h1>
+    <p style="margin:8px 0 0;font-size:16px;opacity:0.9;">{{webinar_name}}</p>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:25px;border-radius:0 0 12px 12px;">
+    <p>Hi {{name}},</p>
+    <p>{{intro_text}}</p>
+    <div style="background:#f5f3ff;padding:20px;border-radius:8px;margin:20px 0;">
+      <p style="margin:0 0 8px;font-weight:bold;">📅 {{webinar_date}}</p>
+      <p style="margin:0 0 8px;">🕐 {{webinar_time}}</p>
+      <p style="margin:0;">💻 Live on Zoom — Free to attend</p>
+    </div>
+    <h3 style="color:#6d28d9;">What You'll Learn:</h3>
+    <ul>
+      <li>{{bullet_1}}</li>
+      <li>{{bullet_2}}</li>
+      <li>{{bullet_3}}</li>
+    </ul>
+    <div style="text-align:center;margin:30px 0;">
+      <a href="{{registration_url}}" style="background:#6d28d9;color:white;padding:16px 32px;text-decoration:none;border-radius:8px;font-weight:bold;font-size:16px;">Reserve My Spot →</a>
+    </div>
+    <p style="color:#6b7280;font-size:13px;">Spots are limited. Register now to secure your seat.</p>
+    <p style="color:#6b7280;font-size:14px;">— {{sender_name}}</p>
+  </div>
+</div>`,
+  },
+  {
     id: "custom",
     name: "Custom",
     description: "Start from a blank canvas",
