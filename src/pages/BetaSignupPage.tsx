@@ -262,7 +262,7 @@ export default function BetaSignupPage() {
             <div className="grid md:grid-cols-[auto_1fr] gap-8 items-center">
               <div className="flex flex-col items-center">
                 <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-primary/20">
-                  <img src={founderPhoto} alt="Founder of FocusOS" className="w-full h-full object-cover" />
+                  <img src={founderPhoto} alt="Founder of FocusOS" className="w-full h-full object-cover object-top" />
                 </div>
                 <p className="font-bold mt-3">The Founder</p>
                 <p className="text-xs text-muted-foreground">Former HCBS Provider</p>
