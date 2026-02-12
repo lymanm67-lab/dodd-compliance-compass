@@ -9,11 +9,11 @@ import { motion } from "framer-motion";
 
 const FREE_FEATURES = [
   { icon: BarChart3, label: "FocusOS Snapshot Assessment", description: "See exactly where your agency stands on compliance" },
-  { icon: Shield, label: "Command Center Dashboard", description: "Your centralized compliance hub" },
-  { icon: Users, label: "MUI Reporting Guide", description: "Step-by-step Major Unusual Incident guidance" },
-  { icon: Zap, label: "Waiver Comparison Tool", description: "Compare IO, Level 1, and SELF waivers side-by-side" },
-  { icon: Star, label: "Paperwork Playbook", description: "Templates and checklists for audit-ready documentation" },
-  { icon: Clock, label: "Billable Services Guide", description: "Maximize reimbursable hours with proper coding" },
+  { icon: Shield, label: "Mock Audit Simulator", description: "Catch gaps before the state does" },
+  { icon: Users, label: "Staff Onboarding Hub", description: "Training matrix and certification tracking" },
+  { icon: Zap, label: "EVV + Billing Tools", description: "Track visits and manage claims in one place" },
+  { icon: Star, label: "30-Day Compliance Roadmap", description: "Step-by-step plan personalized to your agency" },
+  { icon: Clock, label: "Direct Founder Support", description: "Your feedback shapes what we build next" },
 ];
 
 const NEXT_STEPS = [
@@ -23,9 +23,9 @@ const NEXT_STEPS = [
 ];
 
 const OBJECTION_HANDLERS = [
+  { question: "Is this really free?", answer: "Yes — 30 days of full access, no credit card required. After 30 days, keep using the free tier forever or upgrade if you want the full toolkit." },
+  { question: "What do you need from me?", answer: "Just your honest feedback. Use the platform, tell me what works and what doesn't. A 10-minute survey at the end is all I ask." },
   { question: "I need to talk to my team first", answer: "Perfect — start with the free Snapshot and share the results with your team. It's the fastest way to show them why this matters." },
-  { question: "I'm not sure we need this", answer: "That's exactly what the Snapshot is for. In 5 minutes you'll know if you have compliance gaps — and most agencies are surprised by what they find." },
-  { question: "We already have systems in place", answer: "Great! The Snapshot will validate that. If you're already compliant, it'll confirm it. If there are gaps, you'll catch them before DODD does." },
 ];
 
 export default function PostWebinarPage() {
@@ -45,24 +45,24 @@ export default function PostWebinarPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <Badge variant="secondary" className="mb-4 bg-primary/10 text-primary border-primary/20">
+              <Badge variant="secondary" className="mb-4 bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
                 <Gift className="h-3 w-3 mr-1" />
-                As Promised — Your Free Gift
+                Your Free Beta Access
               </Badge>
               <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-3">
-                I Promised You a Gift —{" "}
+                Welcome to the{" "}
                 <span className="bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent">
-                  Here It Is
+                  FocusOS Beta
                 </span>
               </h1>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
-                I keep my commitments. As promised during the webinar, here's your free access to FocusOS — 
-                no credit card, no catch, no expiration. Start seeing where your agency stands today.
+                As promised — your free 30-day beta access. No credit card. No catch. 
+                Just honest feedback from a real provider like you.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link to="/?signup=free">
-                  <Button size="lg" className="gap-2 text-lg px-8 w-full sm:w-auto">
-                    Create Free Account
+                <Link to="/beta">
+                  <Button size="lg" className="gap-2 text-lg px-8 w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700">
+                    Join the Beta — Free for 30 Days
                     <ArrowRight className="h-5 w-5" />
                   </Button>
                 </Link>
@@ -80,7 +80,7 @@ export default function PostWebinarPage() {
         {/* What's Included Free */}
         <section className="py-10">
           <div className="container px-4 max-w-4xl mx-auto">
-            <h2 className="text-2xl font-bold text-center mb-6">Everything You Get — Free Forever</h2>
+            <h2 className="text-2xl font-bold text-center mb-6">Everything You Get — Free for 30 Days</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {FREE_FEATURES.map((feature, i) => (
                 <motion.div
@@ -135,9 +135,9 @@ export default function PostWebinarPage() {
               ))}
             </div>
             <div className="text-center mt-6">
-              <Link to="/?signup=free">
-                <Button size="lg" className="gap-2">
-                  Start Your Free Snapshot
+              <Link to="/beta">
+                <Button size="lg" className="gap-2 bg-emerald-600 hover:bg-emerald-700">
+                  Join the Beta — It's Free
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
@@ -167,18 +167,18 @@ export default function PostWebinarPage() {
           </div>
         </section>
 
-        {/* Upgrade Path */}
+        {/* After Beta */}
         <section className="py-10 bg-muted/30">
           <div className="container px-4 max-w-3xl mx-auto text-center">
-            <h2 className="text-2xl font-bold mb-3">Ready for More?</h2>
+            <h2 className="text-2xl font-bold mb-3">After 30 Days</h2>
             <p className="text-muted-foreground mb-6">
-              When you're ready to unlock the full toolkit — Mock Audits, EVV, Billing, Staff Onboarding, 
-              and more — upgrade anytime with a 15-day free trial.
+              Keep using the free tier forever — Snapshot, dashboard, and basic tools stay free. 
+              Upgrade anytime to unlock EVV, billing, mock audits, and the full platform.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/?signup=free">
-                <Button size="lg" className="gap-2 w-full sm:w-auto">
-                  Start Free
+              <Link to="/beta">
+                <Button size="lg" className="gap-2 w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700">
+                  Start My Free Beta
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
