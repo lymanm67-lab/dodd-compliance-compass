@@ -57,7 +57,7 @@ export function WebinarRegistrationTracker() {
   const [importing, setImporting] = useState(false);
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [addingManual, setAddingManual] = useState(false);
-  const [manualForm, setManualForm] = useState({ email: "", name: "", webinar_name: "From 40 Hours to 5: How to Audit-Proof Your Ohio Agency — Live Demo", source: "manual" });
+  const [manualForm, setManualForm] = useState({ email: "", name: "", webinar_name: "From 40 Hours to 5: How to Audit-Proof Your DODD Agency — Live Demo", source: "manual" });
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [editingReg, setEditingReg] = useState<WebinarRegistration | null>(null);
   const [editForm, setEditForm] = useState({ email: "", name: "", webinar_name: "", source: "", attended: false, watched_replay: false, follow_up_sent: false });
@@ -75,7 +75,7 @@ export function WebinarRegistrationTracker() {
       email: manualForm.email.trim(),
       name: manualForm.name.trim() || null,
       webinar_id: "manual-entry",
-      webinar_name: manualForm.webinar_name || "From 40 Hours to 5: How to Audit-Proof Your Ohio Agency — Live Demo",
+      webinar_name: manualForm.webinar_name || "From 40 Hours to 5: How to Audit-Proof Your DODD Agency — Live Demo",
       webinar_url: "",
       source: manualForm.source || "manual",
     });
@@ -83,7 +83,7 @@ export function WebinarRegistrationTracker() {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } else {
       toast({ title: "Registration added", description: `${manualForm.email} has been registered.` });
-      setManualForm({ email: "", name: "", webinar_name: "From 40 Hours to 5: How to Audit-Proof Your Ohio Agency — Live Demo", source: "manual" });
+      setManualForm({ email: "", name: "", webinar_name: "From 40 Hours to 5: How to Audit-Proof Your DODD Agency — Live Demo", source: "manual" });
       setAddDialogOpen(false);
       fetchRegistrations();
     }
