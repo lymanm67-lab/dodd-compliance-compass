@@ -131,6 +131,22 @@ export function AuditReadyHero() {
             </Link>
           </motion.div>
 
+          {/* Beta Tester Video */}
+          <motion.div 
+            variants={itemVariants}
+            className="max-w-3xl mx-auto mb-10"
+          >
+            <div className="rounded-xl overflow-hidden border border-border shadow-lg aspect-video">
+              <iframe
+                src="https://www.youtube.com/embed/862BPb0Chak"
+                title="FocusOS Beta Testers"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full"
+              />
+            </div>
+          </motion.div>
+
           {/* Quick Stats - Defensible Claims */}
           <motion.div 
             variants={itemVariants}
