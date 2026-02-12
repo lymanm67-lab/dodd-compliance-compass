@@ -305,7 +305,7 @@ export default function WebinarPage() {
             <div className="grid md:grid-cols-[auto_1fr] gap-8 items-center">
               <div className="flex flex-col items-center">
                 <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-primary/20">
-                  <img src={founderPhoto} alt="Founder of FocusOS" className="w-full h-full object-cover" />
+                  <img src={founderPhoto} alt="Founder of FocusOS" className="w-full h-full object-cover object-top" />
                 </div>
                 <p className="font-bold mt-3 text-center">The Founder</p>
                 <p className="text-xs text-muted-foreground text-center">Former HCBS Provider</p>
@@ -413,7 +413,7 @@ export default function WebinarPage() {
         {/* Testimonials */}
         <section className="bg-muted/30 py-16">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-10">What Early Testers Are Saying</h2>
+            <h2 className="text-3xl font-bold text-center mb-10">What Former Clients Are Saying</h2>
             <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {[
                 {
