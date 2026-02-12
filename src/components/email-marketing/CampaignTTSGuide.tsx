@@ -2,10 +2,18 @@ import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Volume2, VolumeX, Lightbulb, ChevronDown, ChevronUp, Rocket, Mail, Users, BarChart3, Zap } from "lucide-react";
+import { Volume2, VolumeX, Lightbulb, ChevronDown, ChevronUp, Rocket, Mail, Users, BarChart3, Zap, Presentation } from "lucide-react";
 import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 
 const CAMPAIGN_EXAMPLES = [
+  {
+    name: "Feb 24 Webinar Invite",
+    subject: "You're Invited: Live FocusOS™ Demo — Feb 24 at 11 AM",
+    description: "Invite your DODD provider list to the live demo webinar. Uses warmup-safe phased sending.",
+    audience: "All DODD Contacts",
+    icon: Presentation,
+    template: "webinar-invite",
+  },
   {
     name: "DODD Provider Welcome Drip",
     subject: "Welcome to FocusOS™ — Your Compliance Partner",
