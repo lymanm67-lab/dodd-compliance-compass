@@ -8,7 +8,7 @@ import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 const CAMPAIGN_EXAMPLES = [
   {
     name: "Feb 24 Webinar Invite",
-    subject: "You're Invited: Live FocusOS™ Demo — Feb 24 at 11 AM",
+    subject: "You're Invited: From 40 Hours to 5 — Live Demo, Feb 24 at 11 AM",
     description: "Invite your DODD provider list to the live demo webinar. Uses warmup-safe phased sending.",
     audience: "All DODD Contacts",
     icon: Presentation,
