@@ -113,7 +113,7 @@ serve(async (req: Request) => {
 
           try {
             await resend.emails.send({
-              from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
+              from: "FocusOS™ <notifications@compliancecompassapp.com>",
               to: [recipient.email],
               subject,
               html,
