@@ -172,7 +172,7 @@ export default function WebinarPage() {
               <h1 className="text-4xl lg:text-5xl font-bold leading-tight">
                 From 40 Hours to 5:{" "}
                 <span className="bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent">
-                  How to Audit-Proof Your Ohio Agency
+                  How to Audit-Proof Your DODD Agency
                 </span>
               </h1>
               
