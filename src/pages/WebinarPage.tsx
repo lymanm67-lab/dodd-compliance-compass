@@ -356,7 +356,7 @@ export default function WebinarPage() {
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-4">Join the Live Demo — Get Free Access</h2>
             <p className="opacity-80 mb-8 max-w-2xl mx-auto">
-              15 spots. 30 days free. Your feedback builds the future of DODD compliance software.
+              50 spots. 30 days free. Your feedback builds the future of DODD compliance software.
             </p>
             <Button 
               size="lg" 
