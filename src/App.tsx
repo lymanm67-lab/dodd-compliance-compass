@@ -99,6 +99,7 @@ import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import WebinarPage from "./pages/WebinarPage";
 import WebinarOfferPage from "./pages/WebinarOfferPage";
 import PostWebinarPage from "./pages/PostWebinarPage";
+import BetaSignupPage from "./pages/BetaSignupPage";
 import LivePollsPage from "./pages/LivePollsPage";
 import CustomSlidesPage from "./pages/CustomSlidesPage";
 import PollJoinPage from "./pages/PollJoinPage";
@@ -195,6 +196,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
     '/ad-lander',
      '/webinar',
      '/webinar-next',
+     '/beta',
      '/email-preferences',
     '/admin/auth',
     '/admin/reset-password',
@@ -427,6 +429,7 @@ function AnimatedRoutes() {
             <Route path="/webinar" element={<WebinarPage />} />
             <Route path="/founding25" element={<WebinarOfferPage />} />
             <Route path="/webinar-next" element={<PostWebinarPage />} />
+            <Route path="/beta" element={<BetaSignupPage />} />
             <Route path="/email-preferences" element={<EmailPreferencesPage />} />
             <Route path="/poll" element={<PollJoinPage />} />
             <Route path="/poll/:code" element={<PollVotePage />} />

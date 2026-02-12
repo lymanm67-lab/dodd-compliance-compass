@@ -6,6 +6,8 @@ export interface EmailTemplate {
   body_html: string;
 }
 
+export { BETA_CAMPAIGN_EMAILS } from "./betaCampaignTemplates";
+
 export const EMAIL_TEMPLATES: EmailTemplate[] = [
   {
     id: "newsletter",
