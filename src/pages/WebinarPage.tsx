@@ -134,10 +134,10 @@ export default function WebinarPage() {
   return (
     <>
       <Helmet>
-        <title>Live Demo: DODD Compliance Software | FocusOS Beta</title>
+        <title>From 40 Hours to 5: Audit-Proof Your Ohio Agency — Live Demo</title>
         <meta 
           name="description" 
-          content="Watch a live demo of FocusOS — the all-in-one DODD compliance platform. Get free 30-day beta access. No pitch, just a walkthrough." 
+          content="Live demo: automate EVV, billing & compliance in one simple platform. Feb 24 at 11 AM EST. Free 30-day beta access." 
         />
       </Helmet>
 
@@ -170,9 +170,9 @@ export default function WebinarPage() {
               </Badge>
               
               <h1 className="text-4xl lg:text-5xl font-bold leading-tight">
-                See the Software.{" "}
+                From 40 Hours to 5:{" "}
                 <span className="bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent">
-                  Test It Free.
+                  How to Audit-Proof Your Ohio Agency
                 </span>
               </h1>
               
@@ -336,7 +336,7 @@ export default function WebinarPage() {
           <div className="container mx-auto px-4">
             <h2 className="text-3xl font-bold text-center mb-4">What Happens on Feb 24</h2>
             <p className="text-center text-muted-foreground mb-10 max-w-xl mx-auto">
-              30 minutes. No slides. Just a real walkthrough of the platform.
+              60 minutes. No slides. Just a real walkthrough of the platform.
             </p>
             <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
               {agendaItems.map((item, i) => (
