@@ -6,8 +6,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { Users, Filter, CheckCircle } from "lucide-react";
+import { Users, Filter, CheckCircle, Mail, Database } from "lucide-react";
 
 export interface SelectedRecipient {
   email: string;
@@ -23,12 +25,16 @@ interface AudienceSelectorProps {
 const PIPELINE_STAGES = ["lead", "proposal", "negotiation", "contracted", "active", "completed"];
 
 export function AudienceSelector({ onRecipientsChange, selectedCount }: AudienceSelectorProps) {
-  const [tab, setTab] = useState("crm");
+  const [tab, setTab] = useState("email-list");
   const [crmStage, setCrmStage] = useState<string>("all");
   const [webinarFilter, setWebinarFilter] = useState<string>("all");
   const [manualList, setManualList] = useState<Set<string>>(new Set());
   const [crmClients, setCrmClients] = useState<{ email: string; name: string; stage: string; company: string }[]>([]);
   const [webinarRegs, setWebinarRegs] = useState<{ email: string; name: string; webinar: string; attended: boolean; watched_replay: boolean }[]>([]);
+  const [emailContacts, setEmailContacts] = useState<{ email: string; first_name: string | null; last_name: string | null; company: string | null; source: string | null; tags: string[] | null }[]>([]);
+  const [excludeWebinarRegs, setExcludeWebinarRegs] = useState(true);
+  const [excludeAttended, setExcludeAttended] = useState(true);
+  const [emailListFilter, setEmailListFilter] = useState<string>("all");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -37,9 +43,10 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
 
   const loadData = async () => {
     setLoading(true);
-    const [clientsRes, webinarRes] = await Promise.all([
+    const [clientsRes, webinarRes, contactsRes] = await Promise.all([
       supabase.from("consultant_client_records").select("contact_email, contact_name, pipeline_stage, agency_name"),
       supabase.from("webinar_registrations").select("email, name, webinar_name, attended, watched_replay"),
+      supabase.from("email_contacts").select("email, first_name, last_name, company, source, tags, subscribed").eq("subscribed", true),
     ]);
 
     if (clientsRes.data) {
@@ -58,6 +65,17 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
         webinar: w.webinar_name,
         attended: w.attended || false,
         watched_replay: w.watched_replay || false,
+      })));
+    }
+
+    if (contactsRes.data) {
+      setEmailContacts(contactsRes.data.map(c => ({
+        email: c.email,
+        first_name: c.first_name,
+        last_name: c.last_name,
+        company: c.company,
+        source: c.source,
+        tags: c.tags,
       })));
     }
     setLoading(false);
@@ -81,7 +99,6 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
     else if (webinarFilter === "no-show") filtered = webinarRegs.filter(w => !w.attended && !w.watched_replay);
     else if (webinarFilter === "replay") filtered = webinarRegs.filter(w => w.watched_replay);
 
-    // Deduplicate by email
     const seen = new Set<string>();
     const unique = filtered.filter(w => {
       if (seen.has(w.email)) return false;
@@ -94,6 +111,52 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
       name: w.name,
       merge_data: { name: w.name, webinar_name: w.webinar },
     })));
+  };
+
+  const applyEmailListFilter = () => {
+    // Build exclusion set from webinar registrations
+    const webinarEmails = new Set(webinarRegs.map(w => w.email.toLowerCase()));
+    const attendedEmails = new Set(webinarRegs.filter(w => w.attended).map(w => w.email.toLowerCase()));
+
+    let filtered = emailContacts;
+
+    // Filter by source
+    if (emailListFilter !== "all") {
+      filtered = filtered.filter(c => c.source === emailListFilter);
+    }
+
+    // Exclude webinar registrants if toggled
+    if (excludeWebinarRegs) {
+      filtered = filtered.filter(c => !webinarEmails.has(c.email.toLowerCase()));
+    }
+
+    // Exclude attended if toggled
+    if (excludeAttended) {
+      filtered = filtered.filter(c => !attendedEmails.has(c.email.toLowerCase()));
+    }
+
+    // Deduplicate by email
+    const seen = new Set<string>();
+    const unique = filtered.filter(c => {
+      const lower = c.email.toLowerCase();
+      if (seen.has(lower)) return false;
+      seen.add(lower);
+      return true;
+    });
+
+    onRecipientsChange(unique.map(c => {
+      const name = [c.first_name, c.last_name].filter(Boolean).join(" ");
+      return {
+        email: c.email,
+        name: name || c.email,
+        merge_data: {
+          name: name || "",
+          first_name: c.first_name || "",
+          last_name: c.last_name || "",
+          company: c.company || "",
+        },
+      };
+    }));
   };
 
   const toggleManual = (email: string, name: string, source: "crm" | "webinar", extra: Record<string, string>) => {
@@ -118,6 +181,26 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
     onRecipientsChange(selected);
   };
 
+  // Compute unique sources for filter
+  const uniqueSources = [...new Set(emailContacts.map(c => c.source).filter(Boolean))] as string[];
+
+  // Compute preview count for email list
+  const getEmailListPreviewCount = () => {
+    const webinarEmails = new Set(webinarRegs.map(w => w.email.toLowerCase()));
+    const attendedEmails = new Set(webinarRegs.filter(w => w.attended).map(w => w.email.toLowerCase()));
+    let filtered = emailContacts;
+    if (emailListFilter !== "all") filtered = filtered.filter(c => c.source === emailListFilter);
+    if (excludeWebinarRegs) filtered = filtered.filter(c => !webinarEmails.has(c.email.toLowerCase()));
+    if (excludeAttended) filtered = filtered.filter(c => !attendedEmails.has(c.email.toLowerCase()));
+    const seen = new Set<string>();
+    return filtered.filter(c => {
+      const lower = c.email.toLowerCase();
+      if (seen.has(lower)) return false;
+      seen.add(lower);
+      return true;
+    }).length;
+  };
+
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -129,10 +212,65 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
       <CardContent>
         <Tabs value={tab} onValueChange={setTab}>
           <TabsList className="mb-3">
+            <TabsTrigger value="email-list">
+              <Database className="h-3.5 w-3.5 mr-1" />
+              Email List
+            </TabsTrigger>
             <TabsTrigger value="crm">CRM Clients</TabsTrigger>
             <TabsTrigger value="webinar">Webinar Registrants</TabsTrigger>
             <TabsTrigger value="manual">Manual Select</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="email-list">
+            <div className="space-y-4">
+              <div className="flex flex-wrap gap-2 items-center">
+                <Select value={emailListFilter} onValueChange={setEmailListFilter}>
+                  <SelectTrigger className="w-[200px]">
+                    <SelectValue placeholder="Filter by source" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Sources ({emailContacts.length})</SelectItem>
+                    {uniqueSources.map(s => (
+                      <SelectItem key={s} value={s}>
+                        {s} ({emailContacts.filter(c => c.source === s).length})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Button size="sm" onClick={applyEmailListFilter}>
+                  <Filter className="h-4 w-4 mr-1" /> Apply ({getEmailListPreviewCount()})
+                </Button>
+              </div>
+
+              <div className="space-y-2 border rounded-lg p-3 bg-muted/30">
+                <p className="text-xs font-semibold text-muted-foreground">Exclusions</p>
+                <div className="flex items-center gap-2">
+                  <Switch
+                    id="exclude-webinar"
+                    checked={excludeWebinarRegs}
+                    onCheckedChange={setExcludeWebinarRegs}
+                  />
+                  <Label htmlFor="exclude-webinar" className="text-sm cursor-pointer">
+                    Exclude webinar registrants ({webinarRegs.length})
+                  </Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Switch
+                    id="exclude-attended"
+                    checked={excludeAttended}
+                    onCheckedChange={setExcludeAttended}
+                  />
+                  <Label htmlFor="exclude-attended" className="text-sm cursor-pointer">
+                    Exclude attended this week ({webinarRegs.filter(w => w.attended).length})
+                  </Label>
+                </div>
+              </div>
+
+              <p className="text-xs text-muted-foreground">
+                {emailContacts.length} total subscribed contacts from your uploaded lists
+              </p>
+            </div>
+          </TabsContent>
 
           <TabsContent value="crm">
             <div className="flex gap-2 mb-3">
