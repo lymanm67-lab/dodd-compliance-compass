@@ -9,19 +9,24 @@ const corsHeaders = {
 };
 
 // Warmup schedule: day -> volume
+// Warmup: all new sends done by Day 10 (Feb 21). Days 11-12 are follow-up reminders.
 const WARMUP_SCHEDULE: Record<number, number> = {
-  1: 25,    // Day 1 - Feb 12 (DONE)
-  2: 50,    // Day 2 - Feb 13
-  3: 100,   // Day 3 - Feb 14
-  4: 250,   // Day 4 - Feb 15
-  5: 500,   // Day 5 - Feb 16
-  6: 1000,  // Day 6 - Feb 17
-  7: 1500,  // Day 7 - Feb 18
-  8: 2500,  // Day 8 - Feb 19
-  9: 4000,  // Day 9 - Feb 20
-  10: 6000, // Day 10 - Feb 21
-  11: 8000, // Day 11 - Feb 22
-  12: 11000,// Day 12 - Feb 23 (full list + buffer)
+  1: 25,     // Day 1 - Feb 12 (DONE)
+  2: 50,     // Day 2 - Feb 13
+  3: 150,    // Day 3 - Feb 14
+  4: 400,    // Day 4 - Feb 15
+  5: 800,    // Day 5 - Feb 16
+  6: 1500,   // Day 6 - Feb 17
+  7: 2500,   // Day 7 - Feb 18
+  8: 4000,   // Day 8 - Feb 19
+  9: 6000,   // Day 9 - Feb 20
+  10: 11000, // Day 10 - Feb 21 (remaining full list)
+};
+
+// Days 11 & 12 are follow-up reminder sends to non-openers
+const FOLLOWUP_DAYS: Record<number, boolean> = {
+  11: true, // Feb 22 - follow-up
+  12: true, // Feb 23 - final reminder
 };
 
 const START_DATE = "2026-02-12"; // Day 1
@@ -59,8 +64,10 @@ serve(async (req: Request) => {
       });
     }
 
-    const targetVolume = WARMUP_SCHEDULE[daysDiff] || 0;
-    if (targetVolume === 0) {
+    const isFollowUp = FOLLOWUP_DAYS[daysDiff] === true;
+    const targetVolume = isFollowUp ? 11000 : (WARMUP_SCHEDULE[daysDiff] || 0);
+
+    if (!isFollowUp && targetVolume === 0) {
       return new Response(JSON.stringify({ message: `No schedule for day ${daysDiff}` }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -80,7 +87,7 @@ serve(async (req: Request) => {
       });
     }
 
-    // Get emails already sent in previous warmup campaigns
+    // Get all previous warmup campaign IDs
     const { data: prevCampaigns } = await supabase
       .from("email_campaigns")
       .select("id")
@@ -88,46 +95,83 @@ serve(async (req: Request) => {
 
     const prevCampaignIds = (prevCampaigns || []).map((c: { id: string }) => c.id);
 
-    let alreadySentEmails: string[] = [];
-    if (prevCampaignIds.length > 0) {
-      const { data: sentRecipients } = await supabase
-        .from("email_campaign_recipients")
-        .select("email")
-        .in("campaign_id", prevCampaignIds)
-        .eq("status", "sent");
-      alreadySentEmails = (sentRecipients || []).map((r: { email: string }) => r.email.toLowerCase());
-    }
-
-    const alreadySentSet = new Set(alreadySentEmails);
-
     // Get webinar registrations to exclude
     const { data: webinarRegs } = await supabase
       .from("webinar_registrations")
       .select("email");
     const webinarEmails = new Set((webinarRegs || []).map((w: { email: string }) => w.email.toLowerCase()));
 
-    // Get contacts NOT already sent and NOT webinar registrants
-    const { data: allContacts } = await supabase
-      .from("email_contacts")
-      .select("id, email, first_name, last_name, company")
-      .eq("subscribed", true)
-      .order("created_at", { ascending: true })
-      .limit(targetVolume + alreadySentEmails.length + 500); // buffer
+    let batch: { email: string; first_name: string | null; last_name: string | null; company: string | null }[] = [];
 
-    if (!allContacts || allContacts.length === 0) {
-      return new Response(JSON.stringify({ message: "No contacts available" }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+    if (isFollowUp) {
+      // FOLLOW-UP MODE: Re-send to people who received but did NOT open
+      console.log(`[WARMUP] Day ${daysDiff}: Follow-up mode — targeting non-openers`);
+
+      if (prevCampaignIds.length === 0) {
+        return new Response(JSON.stringify({ message: "No previous campaigns for follow-up" }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      // Get all sent recipients who never opened
+      const { data: nonOpeners } = await supabase
+        .from("email_campaign_recipients")
+        .select("email, name, merge_data")
+        .in("campaign_id", prevCampaignIds)
+        .eq("status", "sent")
+        .is("opened_at", null);
+
+      // Deduplicate and exclude webinar registrants
+      const seen = new Set<string>();
+      batch = (nonOpeners || [])
+        .filter((r: { email: string }) => {
+          const e = r.email.toLowerCase();
+          if (seen.has(e) || webinarEmails.has(e)) return false;
+          seen.add(e);
+          return true;
+        })
+        .map((r: { email: string; name: string | null; merge_data: Record<string, string> | null }) => ({
+          email: r.email,
+          first_name: r.merge_data?.first_name || r.name?.split(" ")[0] || null,
+          last_name: r.name?.split(" ").slice(1).join(" ") || null,
+          company: r.merge_data?.company || null,
+        }));
+
+      console.log(`[WARMUP] Day ${daysDiff}: ${batch.length} non-openers for follow-up`);
+    } else {
+      // WARMUP MODE: Send to new contacts not yet reached
+      let alreadySentEmails: string[] = [];
+      if (prevCampaignIds.length > 0) {
+        const { data: sentRecipients } = await supabase
+          .from("email_campaign_recipients")
+          .select("email")
+          .in("campaign_id", prevCampaignIds)
+          .eq("status", "sent");
+        alreadySentEmails = (sentRecipients || []).map((r: { email: string }) => r.email.toLowerCase());
+      }
+      const alreadySentSet = new Set(alreadySentEmails);
+
+      const { data: allContacts } = await supabase
+        .from("email_contacts")
+        .select("id, email, first_name, last_name, company")
+        .eq("subscribed", true)
+        .order("created_at", { ascending: true })
+        .limit(targetVolume + alreadySentEmails.length + 500);
+
+      if (!allContacts || allContacts.length === 0) {
+        return new Response(JSON.stringify({ message: "No contacts available" }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      const eligible = allContacts.filter((c: { email: string }) => {
+        const emailLower = c.email.toLowerCase();
+        return !alreadySentSet.has(emailLower) && !webinarEmails.has(emailLower);
       });
+
+      batch = eligible.slice(0, targetVolume);
+      console.log(`[WARMUP] Day ${daysDiff}: Sending to ${batch.length} of ${targetVolume} target (${eligible.length} eligible)`);
     }
-
-    // Filter out already sent and webinar contacts
-    const eligible = allContacts.filter((c: { email: string }) => {
-      const emailLower = c.email.toLowerCase();
-      return !alreadySentSet.has(emailLower) && !webinarEmails.has(emailLower);
-    });
-
-    const batch = eligible.slice(0, targetVolume);
-    console.log(`[WARMUP] Day ${daysDiff}: Sending to ${batch.length} of ${targetVolume} target (${eligible.length} eligible)`);
 
     // Get the owner user_id from Day 1 campaign
     const { data: day1Campaign } = await supabase
@@ -143,7 +187,9 @@ serve(async (req: Request) => {
       .from("email_campaigns")
       .insert({
         user_id: day1Campaign.user_id,
-        name: `Webinar Warmup Day ${daysDiff} — ${batch.length} Contacts`,
+        name: isFollowUp
+          ? `Webinar Follow-Up Day ${daysDiff} — ${batch.length} Non-Openers`
+          : `Webinar Warmup Day ${daysDiff} — ${batch.length} Contacts`,
         subject: day1Campaign.subject,
         body_html: day1Campaign.body_html,
         template_type: "warmup",
