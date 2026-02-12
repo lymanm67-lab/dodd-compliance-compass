@@ -418,20 +418,20 @@ export default function WebinarPage() {
               {[
                 {
                   quote: "The Compliance Snapshot found 4 gaps our consultant missed. We fixed them before the survey team even showed up.",
-                  name: "Sarah M.",
-                  role: "Agency Director, Columbus",
+                  name: "Wanda Harris",
+                  role: "Community Habitation",
                   result: "Scored 92% on their survey"
                 },
                 {
                   quote: "We went from 6 different tools and 3 spreadsheets to one platform. My staff actually uses it — that's the real win.",
-                  name: "Mike T.",
-                  role: "Operations Manager, Cleveland",
+                  name: "Theresa Battles",
+                  role: "Abundant Charities, Burton",
                   result: "Saves 15+ hours/month"
                 },
                 {
                   quote: "I was skeptical about 'free' anything. But the mock audit alone was worth signing up. Found issues I didn't know existed.",
-                  name: "Lisa R.",
-                  role: "Compliance Lead, Dayton",
+                  name: "Wanda Harris",
+                  role: "Community Habitation",
                   result: "Zero citations on last survey"
                 }
               ].map((testimonial, i) => (

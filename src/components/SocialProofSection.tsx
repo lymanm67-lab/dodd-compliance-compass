@@ -4,23 +4,23 @@ import { Star, Quote } from "lucide-react";
 const testimonials = [
   {
     quote: "This app completely changed how we prepare for surveys. We went from anxious scrambling to confident readiness.",
-    author: "Maria S.",
-    role: "Agency Owner",
-    location: "Columbus, OH",
+    author: "Wanda Harris",
+    role: "Community Habitation",
+    location: "Ohio",
     rating: 5
   },
   {
     quote: "The training tracker alone saved us hours each week. Now I always know who needs what certification.",
-    author: "James T.",
-    role: "Director of Operations",
-    location: "Cleveland, OH",
+    author: "Theresa Battles",
+    role: "Abundant Charities",
+    location: "Burton, OH",
     rating: 5
   },
   {
     quote: "Finally, a tool built by people who understand DODD compliance. The SCALE framework makes everything click.",
-    author: "Patricia L.",
-    role: "Compliance Manager",
-    location: "Cincinnati, OH",
+    author: "Wanda Harris",
+    role: "Community Habitation",
+    location: "Ohio",
     rating: 5
   }
 ];
