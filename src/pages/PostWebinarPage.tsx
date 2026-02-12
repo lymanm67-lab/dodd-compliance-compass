@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { CheckCircle, ArrowRight, Gift, BarChart3, Shield, Users, Zap, Clock, Star, PlayCircle, MessageCircle, UserCircle, CreditCard, Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
+import founderPhoto from "@/assets/founder-photo.png";
 
 const FREE_FEATURES = [
   { icon: BarChart3, label: "FocusOS Snapshot Assessment", description: "See exactly where your agency stands on compliance" },
