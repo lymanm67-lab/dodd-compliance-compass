@@ -24,6 +24,7 @@ import {
   Trash2,
   Vote,
 } from "lucide-react";
+import founderPhoto from "@/assets/founder-photo.png";
 
 const BETA_FEATURES = [
   { icon: BarChart3, label: "Compliance Snapshot", desc: "See your agency score in 5 minutes" },
@@ -260,8 +261,8 @@ export default function BetaSignupPage() {
           <div className="container mx-auto px-4 max-w-4xl">
             <div className="grid md:grid-cols-[auto_1fr] gap-8 items-center">
               <div className="flex flex-col items-center">
-                <div className="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center border-4 border-primary/20">
-                  <UserCircle className="h-20 w-20 text-primary" />
+                <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-primary/20">
+                  <img src={founderPhoto} alt="Founder of FocusOS" className="w-full h-full object-cover" />
                 </div>
                 <p className="font-bold mt-3">The Founder</p>
                 <p className="text-xs text-muted-foreground">Former HCBS Provider</p>
