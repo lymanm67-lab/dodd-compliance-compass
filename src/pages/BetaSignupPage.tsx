@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +20,9 @@ import {
   Star,
   FlaskConical,
   CreditCard,
+  UserCircle,
+  Trash2,
+  Vote,
 } from "lucide-react";
 
 const BETA_FEATURES = [
@@ -28,14 +31,14 @@ const BETA_FEATURES = [
   { icon: FileCheck, label: "EVV + Billing Tools", desc: "Track visits and manage claims" },
   { icon: Users, label: "Staff Onboarding Hub", desc: "Training matrix and certification tracking" },
   { icon: Zap, label: "30-Day Roadmap", desc: "Personalized compliance action plan" },
-  { icon: Star, label: "Direct Support Line", desc: "Your feedback shapes the product" },
+  { icon: Vote, label: "Vote on Features", desc: "Beta testers choose the next 3 features we build" },
 ];
 
 const TIMELINE = [
-  { day: "Day 1-3", task: "Run your Compliance Snapshot", color: "#6d28d9" },
+  { day: "Day 1-3", task: "Run your Compliance Snapshot — see where you stand", color: "#6d28d9" },
   { day: "Day 4-10", task: "Set up EVV and add your staff", color: "#6d28d9" },
   { day: "Day 11-20", task: "Run mock audits and billing workflows", color: "#6d28d9" },
-  { day: "Day 21-30", task: "Share feedback — keep using free forever", color: "#22c55e" },
+  { day: "Day 21-30", task: "Share feedback + vote on next features", color: "#22c55e" },
 ];
 
 export default function BetaSignupPage() {
@@ -44,8 +47,20 @@ export default function BetaSignupPage() {
   const [agency, setAgency] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [spotsClaimed, setSpotsClaimed] = useState(0);
   const { toast } = useToast();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchSpots = async () => {
+      const result = await (supabase
+        .from("leads") as any)
+        .select("*", { count: "exact", head: true })
+        .eq("source", "beta-signup");
+      setSpotsClaimed(result.count || 0);
+    };
+    fetchSpots();
+  }, []);
 
   const handleSubmit = async () => {
     if (!email) {
@@ -55,8 +70,6 @@ export default function BetaSignupPage() {
 
     setLoading(true);
 
-    // Track as lead
-    const urlParams = new URLSearchParams(window.location.search);
     const nameParts = (name || "").split(" ");
     await supabase.from("leads").upsert({
       email,
@@ -67,7 +80,6 @@ export default function BetaSignupPage() {
       status: "new",
     }, { onConflict: "email" });
 
-    // Tag in behavior segments
     await supabase.from("lead_behavior_segments").upsert({
       email,
       segment: "beta_tester",
@@ -86,6 +98,8 @@ export default function BetaSignupPage() {
       navigate("/?signup=free");
     }, 2000);
   };
+
+  const spotsRemaining = Math.max(0, 50 - spotsClaimed);
 
   return (
     <>
@@ -123,7 +137,7 @@ export default function BetaSignupPage() {
             >
               <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
                 <FlaskConical className="h-3 w-3 mr-1" />
-                Limited to 50 Providers
+                {spotsRemaining} of 50 Spots Remaining
               </Badge>
 
               <h1 className="text-4xl lg:text-5xl font-bold leading-tight">
@@ -134,7 +148,8 @@ export default function BetaSignupPage() {
               </h1>
 
               <p className="text-xl text-muted-foreground">
-                30 days of full access. No credit card. No commitment. Just honest feedback from real providers like you.
+                Early testers are cutting audit prep from <strong>40 hours to under 5</strong>. 
+                Get 30 days of full access — no credit card, no commitment, no catch.
               </p>
 
               <div className="flex items-center gap-3 p-4 rounded-lg bg-muted/50 border">
@@ -146,10 +161,10 @@ export default function BetaSignupPage() {
               </div>
 
               <div className="space-y-2">
-                {["Full platform access (EVV, billing, mock audits, staff tools)",
-                  "Compliance Snapshot with personalized action plan",
+                {["Cut audit prep from 40+ hours to under 5",
+                  "Compliance Snapshot — your agency score in 5 minutes",
                   "Direct support from the founder",
-                  "Your feedback shapes what we build next",
+                  "Beta testers vote on the next 3 features we build",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-2">
                     <CheckCircle className="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" />
@@ -180,9 +195,9 @@ export default function BetaSignupPage() {
                       <div className="text-center mb-6">
                         <Badge className="bg-emerald-500 text-white mb-3">
                           <Clock className="h-3 w-3 mr-1" />
-                          Only 50 Spots Available
+                          {spotsRemaining} of 50 Spots Remaining
                         </Badge>
-                        <h3 className="text-2xl font-bold">Join the Beta</h3>
+                        <h3 className="text-2xl font-bold">Get My Free Beta Access</h3>
                         <p className="text-muted-foreground text-sm">Free • 30 Days • No Credit Card</p>
                       </div>
 
@@ -211,12 +226,25 @@ export default function BetaSignupPage() {
                           onClick={handleSubmit}
                           disabled={loading}
                         >
-                          {loading ? "Joining..." : "Get Free Beta Access"}
+                          {loading ? "Joining..." : "Get My Free Beta Access →"}
                           <ArrowRight className="h-5 w-5 ml-2" />
                         </Button>
                       </div>
 
-                      <p className="text-xs text-muted-foreground text-center mt-4">
+                      {/* Progress bar */}
+                      <div className="mt-4">
+                        <div className="h-2 bg-muted rounded-full overflow-hidden">
+                          <div 
+                            className="h-full bg-emerald-500 rounded-full transition-all"
+                            style={{ width: `${Math.min(100, (spotsClaimed / 50) * 100)}%` }}
+                          />
+                        </div>
+                        <p className="text-xs text-muted-foreground text-center mt-2">
+                          {spotsClaimed} providers have joined — {spotsRemaining} spots left
+                        </p>
+                      </div>
+
+                      <p className="text-xs text-muted-foreground text-center mt-3">
                         No credit card required. Free tier stays free forever.
                       </p>
                     </>
@@ -227,8 +255,34 @@ export default function BetaSignupPage() {
           </div>
         </section>
 
+        {/* Meet the Founder */}
+        <section className="py-16 bg-muted/30">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <div className="grid md:grid-cols-[auto_1fr] gap-8 items-center">
+              <div className="flex flex-col items-center">
+                <div className="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center border-4 border-primary/20">
+                  <UserCircle className="h-20 w-20 text-primary" />
+                </div>
+                <p className="font-bold mt-3">The Founder</p>
+                <p className="text-xs text-muted-foreground">Former HCBS Provider</p>
+              </div>
+              <div className="space-y-3">
+                <h2 className="text-2xl font-bold">Why I Built This</h2>
+                <p className="text-muted-foreground">
+                  I ran an HCBS agency. Every survey season was 40+ hours of binder-pulling, EVV record-chasing, 
+                  and billing prayers. I built FocusOS because nobody else was building what we actually needed.
+                </p>
+                <p className="text-muted-foreground">
+                  Now I need <strong>50 real providers</strong> to test it, break it, and tell me what's missing. 
+                  Your feedback is worth more to me than any subscription payment.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* What You Get */}
-        <section className="bg-muted/30 py-16">
+        <section className="py-16">
           <div className="container mx-auto px-4">
             <h2 className="text-3xl font-bold text-center mb-4">Everything You Get as a Beta Tester</h2>
             <p className="text-center text-muted-foreground mb-10 max-w-xl mx-auto">
@@ -260,7 +314,7 @@ export default function BetaSignupPage() {
         </section>
 
         {/* 30-Day Timeline */}
-        <section className="py-16">
+        <section className="py-16 bg-muted/30">
           <div className="container mx-auto px-4 max-w-3xl">
             <h2 className="text-3xl font-bold text-center mb-10">Your 30-Day Beta Roadmap</h2>
             <div className="space-y-3">
@@ -291,12 +345,37 @@ export default function BetaSignupPage() {
           </div>
         </section>
 
+        {/* Risk Reversal */}
+        <section className="py-16">
+          <div className="container mx-auto px-4 max-w-3xl">
+            <h2 className="text-3xl font-bold text-center mb-10">Zero-Risk Guarantee</h2>
+            <div className="grid sm:grid-cols-3 gap-4">
+              {[
+                { icon: CreditCard, title: "No Credit Card", desc: "We can't charge you even if we wanted to" },
+                { icon: Trash2, title: "One-Click Delete", desc: "Delete your account anytime — no hoops, no calls" },
+                { icon: Star, title: "Free Forever Tier", desc: "Snapshot + dashboard + basic tools stay free permanently" },
+              ].map((item, i) => (
+                <Card key={i} className="text-center">
+                  <CardContent className="pt-6">
+                    <item.icon className="h-10 w-10 text-emerald-500 mx-auto mb-3" />
+                    <p className="font-bold text-sm">{item.title}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{item.desc}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Final CTA */}
         <section className="py-16 bg-emerald-600 text-white">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-4">Help Us Build the Perfect Tool</h2>
-            <p className="text-emerald-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-emerald-100 mb-4 max-w-2xl mx-auto">
               You know what DODD providers actually need. We built the platform. Together, we'll make it perfect.
+            </p>
+            <p className="text-emerald-200 mb-8 text-sm">
+              {spotsRemaining} of 50 spots remaining • No credit card • Delete anytime
             </p>
             <Button
               size="lg"
@@ -304,7 +383,7 @@ export default function BetaSignupPage() {
               className="text-emerald-700"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
-              Join the Beta — It's Free
+              Get My Free Beta Access
               <ArrowRight className="h-4 w-4 ml-2" />
             </Button>
           </div>
