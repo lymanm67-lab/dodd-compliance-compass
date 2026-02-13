@@ -1,4 +1,4 @@
-// App router v1.1.45 - Cache bust live preview refresh
+// App router v1.1.46 - Force cache invalidation Feb 13
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
