@@ -1,4 +1,4 @@
-// App router v1.1.44 - Cache bust warmup schedule update
+// App router v1.1.45 - Cache bust live preview refresh
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
