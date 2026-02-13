@@ -1,4 +1,4 @@
-// App router v1.1.46 - Force cache invalidation Feb 13
+// App router v1.1.47 - Hard cache bust stale pages Feb 13 afternoon
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
