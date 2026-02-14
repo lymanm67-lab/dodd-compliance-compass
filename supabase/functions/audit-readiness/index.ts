@@ -13,6 +13,51 @@ interface AuditRequest {
   recordId?: string;
 }
 
+// Demo fallback data for empty modules so scans still produce useful output
+const DEMO_FALLBACKS = {
+  certifications: {
+    total: 4,
+    expired: 1,
+    expiringSoon: 1,
+    types: [
+      { name: "CPR / First Aid", required: true, validityMonths: 12 },
+      { name: "Medication Administration", required: true, validityMonths: 24 },
+      { name: "Rights & Dignity", required: true, validityMonths: 12 },
+      { name: "Person-Centered Planning", required: false, validityMonths: 24 },
+    ],
+    isDemo: true,
+  },
+  complianceEvents: {
+    total: 3,
+    pending: 1,
+    overdue: 1,
+    types: ["fire_drill", "incident_report", "training"],
+    isDemo: true,
+  },
+  documents: {
+    total: 6,
+    expired: 2,
+    expiringSoon: 1,
+    categories: ["policy", "license", "insurance", "training", "contract", "individual_plan"],
+    isDemo: true,
+  },
+  billing: {
+    total: 8,
+    denied: 2,
+    pending: 3,
+    denialReasons: ["Missing prior authorization", "Service code mismatch"],
+    isDemo: true,
+  },
+  ehr: {
+    totalIndividuals: 3,
+    missingAssessments: 1,
+    overdueCarePlans: 1,
+    recentProgressNotes: 5,
+    individualsWithoutGuardian: 1,
+    isDemo: true,
+  },
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -43,54 +88,106 @@ serve(async (req) => {
     const { action, source, recordId }: AuditRequest = await req.json();
 
     if (action === "scan" || action === "generate_digest") {
-      const [certs, training, incidents, documents, billing] = await Promise.all([
+      // Pull from ALL live Compass tables
+      const [certs, training, incidents, documents, billing, ehrIndividuals, ehrAssessments, ehrCarePlans, ehrNotes] = await Promise.all([
         supabase.from("certification_types").select("*").limit(100),
         supabase.from("staff_certifications").select("*").eq("user_id", user.id).limit(200),
         supabase.from("compliance_events").select("*").eq("user_id", user.id).order("event_date", { ascending: false }).limit(50),
         supabase.from("documents").select("id, title, category, expiration_date, created_at").eq("user_id", user.id).limit(100),
-        supabase.from("billing_claims").select("id, service_code, status, denial_reason, service_date_start").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
+        supabase.from("billing_claims").select("id, service_code, status, denial_reason, denial_code, service_date_start, billed_amount, paid_amount, authorization_number").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
+        supabase.from("ehr_individuals").select("id, first_name, last_name, status, date_of_birth, guardian_name, guardian_phone, diagnosis_codes, allergies, primary_physician").eq("user_id", user.id).limit(50),
+        supabase.from("ehr_assessments").select("id, individual_id, assessment_type, assessment_date, next_assessment_date, status").eq("user_id", user.id).limit(100),
+        supabase.from("ehr_care_plans").select("id, individual_id, plan_type, effective_date, review_date, status").eq("user_id", user.id).limit(100),
+        supabase.from("ehr_progress_notes").select("id, individual_id, note_date, status, author_name, note_type").eq("user_id", user.id).order("note_date", { ascending: false }).limit(100),
       ]);
 
       const now = new Date();
       const thirtyDays = new Date();
       thirtyDays.setDate(thirtyDays.getDate() + 30);
 
+      const trainingData = training.data || [];
+      const certsData = certs.data || [];
+      const incidentsData = incidents.data || [];
+      const documentsData = documents.data || [];
+      const billingData = billing.data || [];
+      const individualsData = ehrIndividuals.data || [];
+      const assessmentsData = ehrAssessments.data || [];
+      const carePlansData = ehrCarePlans.data || [];
+      const notesData = ehrNotes.data || [];
+
+      // Build live snapshot, falling back to demo data for empty modules
+      const hasTraining = trainingData.length > 0 || certsData.length > 0;
+      const hasEvents = incidentsData.length > 0;
+      const hasDocs = documentsData.length > 0;
+      const hasBilling = billingData.length > 0;
+      const hasEhr = individualsData.length > 0;
+
+      const certSnapshot = hasTraining ? {
+        total: trainingData.length,
+        expired: trainingData.filter((c: any) => c.expiration_date && new Date(c.expiration_date) < now).length,
+        expiringSoon: trainingData.filter((c: any) => {
+          if (!c.expiration_date) return false;
+          const exp = new Date(c.expiration_date);
+          return exp >= now && exp <= thirtyDays;
+        }).length,
+        types: certsData.map((c: any) => ({ name: c.name, required: c.is_required, validityMonths: c.validity_months })),
+        isDemo: false,
+      } : DEMO_FALLBACKS.certifications;
+
+      const eventsSnapshot = hasEvents ? {
+        total: incidentsData.length,
+        pending: incidentsData.filter((e: any) => e.status === "pending").length,
+        overdue: incidentsData.filter((e: any) => e.status === "pending" && new Date(e.event_date) < now).length,
+        types: [...new Set(incidentsData.map((e: any) => e.event_type))],
+        isDemo: false,
+      } : DEMO_FALLBACKS.complianceEvents;
+
+      const docsSnapshot = hasDocs ? {
+        total: documentsData.length,
+        expired: documentsData.filter((d: any) => d.expiration_date && new Date(d.expiration_date) < now).length,
+        expiringSoon: documentsData.filter((d: any) => {
+          if (!d.expiration_date) return false;
+          const exp = new Date(d.expiration_date);
+          return exp >= now && exp <= thirtyDays;
+        }).length,
+        categories: [...new Set(documentsData.map((d: any) => d.category))],
+        isDemo: false,
+      } : DEMO_FALLBACKS.documents;
+
+      const billingSnapshot = hasBilling ? {
+        total: billingData.length,
+        denied: billingData.filter((b: any) => b.status === "denied").length,
+        pending: billingData.filter((b: any) => b.status === "pending" || b.status === "submitted").length,
+        denialReasons: billingData.filter((b: any) => b.denial_reason).map((b: any) => b.denial_reason).slice(0, 10),
+        missingAuth: billingData.filter((b: any) => !b.authorization_number && b.status !== "paid").length,
+        isDemo: false,
+      } : DEMO_FALLBACKS.billing;
+
+      const ehrSnapshot = hasEhr ? {
+        totalIndividuals: individualsData.length,
+        missingAssessments: individualsData.filter((ind: any) => {
+          const indAssessments = assessmentsData.filter((a: any) => a.individual_id === ind.id);
+          return indAssessments.length === 0;
+        }).length,
+        overdueCarePlans: carePlansData.filter((cp: any) => cp.review_date && new Date(cp.review_date) < now && cp.status !== "completed").length,
+        recentProgressNotes: notesData.length,
+        individualsWithoutGuardian: individualsData.filter((ind: any) => !ind.guardian_name).length,
+        overdueAssessments: assessmentsData.filter((a: any) => a.next_assessment_date && new Date(a.next_assessment_date) < now).length,
+        isDemo: false,
+      } : DEMO_FALLBACKS.ehr;
+
       const complianceSnapshot = {
-        certifications: {
-          total: (training.data || []).length,
-          expired: (training.data || []).filter((c: any) => c.expiration_date && new Date(c.expiration_date) < now).length,
-          expiringSoon: (training.data || []).filter((c: any) => {
-            if (!c.expiration_date) return false;
-            const exp = new Date(c.expiration_date);
-            return exp >= now && exp <= thirtyDays;
-          }).length,
-          types: (certs.data || []).map((c: any) => ({ name: c.name, required: c.is_required, validityMonths: c.validity_months })),
-        },
-        complianceEvents: {
-          total: (incidents.data || []).length,
-          pending: (incidents.data || []).filter((e: any) => e.status === "pending").length,
-          overdue: (incidents.data || []).filter((e: any) => e.status === "pending" && new Date(e.event_date) < now).length,
-          types: [...new Set((incidents.data || []).map((e: any) => e.event_type))],
-        },
-        documents: {
-          total: (documents.data || []).length,
-          expired: (documents.data || []).filter((d: any) => d.expiration_date && new Date(d.expiration_date) < now).length,
-          expiringSoon: (documents.data || []).filter((d: any) => {
-            if (!d.expiration_date) return false;
-            const exp = new Date(d.expiration_date);
-            return exp >= now && exp <= thirtyDays;
-          }).length,
-          categories: [...new Set((documents.data || []).map((d: any) => d.category))],
-        },
-        billing: {
-          total: (billing.data || []).length,
-          denied: (billing.data || []).filter((b: any) => b.status === "denied").length,
-          pending: (billing.data || []).filter((b: any) => b.status === "pending" || b.status === "submitted").length,
-          denialReasons: (billing.data || []).filter((b: any) => b.denial_reason).map((b: any) => b.denial_reason).slice(0, 10),
+        certifications: certSnapshot,
+        complianceEvents: eventsSnapshot,
+        documents: docsSnapshot,
+        billing: billingSnapshot,
+        ehr: ehrSnapshot,
+        dataSourceInfo: {
+          liveModules: [hasTraining && "certifications", hasEvents && "events", hasDocs && "documents", hasBilling && "billing", hasEhr && "ehr"].filter(Boolean),
+          demoModules: [!hasTraining && "certifications", !hasEvents && "events", !hasDocs && "documents", !hasBilling && "billing", !hasEhr && "ehr"].filter(Boolean),
         },
       };
 
-      // Phase 2: Enhanced prompt with module scores and suggested actions for missing evidence
       const systemPrompt = `You are an Audit Readiness Specialist for Ohio DODD (Department of Developmental Disabilities) agencies. Your job is to review compliance data and identify gaps, risks, and missing evidence that could cause citations during an onsite review.
 
 You follow this process:
@@ -99,6 +196,8 @@ You follow this process:
 3. DRAFT: For each issue, provide a specific corrective action with ready-to-use language
 4. PRIORITIZE: Order by risk of citation
 5. SCORE: Provide a per-module readiness score
+
+IMPORTANT: The data may include both live and demo modules. The "dataSourceInfo" field tells you which. For demo modules, note that the assessment is based on sample data and recommend the user populate real records. For live modules, provide precise findings.
 
 Rules:
 - Never fabricate data. Only reference what is provided.
@@ -117,7 +216,8 @@ Respond with a JSON object (no markdown fences) containing:
     "certifications": { "score": 0-100, "issues": number, "detail": "brief assessment" },
     "documents": { "score": 0-100, "issues": number, "detail": "brief assessment" },
     "billing": { "score": 0-100, "issues": number, "detail": "brief assessment" },
-    "events": { "score": 0-100, "issues": number, "detail": "brief assessment" }
+    "events": { "score": 0-100, "issues": number, "detail": "brief assessment" },
+    "ehr": { "score": 0-100, "issues": number, "detail": "brief assessment" }
   },
   "riskAreas": [
     {
@@ -150,7 +250,7 @@ ${JSON.stringify(complianceSnapshot, null, 2)}
 
 Current date: ${now.toISOString().split("T")[0]}
 
-Provide a thorough analysis identifying gaps that could lead to citations during an OAC 5123 onsite review. Include per-module scores and specific corrective language in draft fixes.`;
+Provide a thorough analysis identifying gaps that could lead to citations during an OAC 5123 onsite review. Include per-module scores (including EHR) and specific corrective language in draft fixes.`;
 
       const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
         method: "POST",
@@ -203,7 +303,7 @@ Provide a thorough analysis identifying gaps that could lead to citations during
         };
       }
 
-      // Save digest with module scores
+      // Save digest with module scores and data source info
       const { data: digest, error: digestError } = await supabase
         .from("digital_labor_digests")
         .insert({
@@ -214,11 +314,12 @@ Provide a thorough analysis identifying gaps that could lead to citations during
           missing_evidence: analysis.missingEvidence || [],
           recommendations: analysis.recommendations || [],
           stats: {
-            totalItems: complianceSnapshot.certifications.total + complianceSnapshot.documents.total + complianceSnapshot.billing.total,
-            reviewed: complianceSnapshot.certifications.total + complianceSnapshot.documents.total,
+            totalItems: (certSnapshot.total || 0) + (docsSnapshot.total || 0) + (billingSnapshot.total || 0) + (ehrSnapshot.totalIndividuals || 0),
+            reviewed: (certSnapshot.total || 0) + (docsSnapshot.total || 0) + (ehrSnapshot.totalIndividuals || 0),
             gaps: (analysis.riskAreas || []).length,
             resolved: 0,
             moduleScores: analysis.moduleScores || null,
+            dataSourceInfo: complianceSnapshot.dataSourceInfo,
           },
         })
         .select()
@@ -228,7 +329,7 @@ Provide a thorough analysis identifying gaps that could lead to citations during
         console.error("Digest save error:", digestError);
       }
 
-      // Create tasks from risk areas with enhanced draft fixes
+      // Create tasks from risk areas
       const tasks = [];
       for (const risk of (analysis.riskAreas || [])) {
         const task = {
@@ -260,6 +361,7 @@ Provide a thorough analysis identifying gaps that could lead to citations during
           readyScore: analysis.readyScore,
           tasksCreated: tasks.length,
           moduleScores: analysis.moduleScores,
+          dataSourceInfo: complianceSnapshot.dataSourceInfo,
           snapshot: complianceSnapshot,
         },
         source: "certifications",
@@ -267,7 +369,6 @@ Provide a thorough analysis identifying gaps that could lead to citations during
         source_used: "OAC 5123 compliance framework",
       });
 
-      // Include moduleScores in the response for immediate UI rendering
       return new Response(JSON.stringify({
         digest: digest || null,
         analysis: {
@@ -275,6 +376,7 @@ Provide a thorough analysis identifying gaps that could lead to citations during
           moduleScores: analysis.moduleScores || null,
         },
         tasksCreated: tasks.length,
+        dataSourceInfo: complianceSnapshot.dataSourceInfo,
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

@@ -34,6 +34,10 @@ interface ScanResult {
   digest: any;
   analysis: DigestResult;
   tasksCreated: number;
+  dataSourceInfo?: {
+    liveModules: string[];
+    demoModules: string[];
+  };
 }
 
 export function useAuditReadiness() {
