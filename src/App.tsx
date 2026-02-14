@@ -152,6 +152,7 @@ import EmailMarketingPage from "./pages/EmailMarketingPage";
 import First30DaysPage from "./pages/First30DaysPage";
 import BookMeetingPage from "./pages/BookMeetingPage";
 import GroupCoachingPage from "./pages/GroupCoachingPage";
+import DigitalLaborPage from "./pages/DigitalLaborPage";
 
 // SEO Landing Pages
 import OhioDODDAuditChecklistPage from "./pages/seo/OhioDODDAuditChecklistPage";
@@ -313,6 +314,7 @@ function AnimatedRoutes() {
             <Route path="/affiliate" element={<AffiliateDashboardPage />} />
             <Route path="/group-coaching" element={<GroupCoachingPage />} />
             <Route path="/white-label" element={<WhiteLabelPage />} />
+            <Route path="/digital-labor" element={<DigitalLaborPage />} />
             
             {/* Consolidated pages */}
             <Route path="/dd-services" element={<DDServicesPage />} />

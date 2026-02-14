@@ -1,0 +1,225 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Loader2, ScanLine, AlertTriangle, CheckCircle2, Clock, TrendingUp, ShieldAlert, FileSearch } from "lucide-react";
+import { useAuditReadiness } from "@/hooks/useAuditReadiness";
+import { useDigitalLaborDigests } from "@/hooks/useDigitalLaborDigests";
+import { useDigitalLaborTasks } from "@/hooks/useDigitalLaborTasks";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
+
+const severityConfig: Record<string, { color: string; label: string }> = {
+  critical: { color: "bg-red-500/10 text-red-600 border-red-200", label: "Critical" },
+  high: { color: "bg-orange-500/10 text-orange-600 border-orange-200", label: "High" },
+  medium: { color: "bg-yellow-500/10 text-yellow-600 border-yellow-200", label: "Medium" },
+  low: { color: "bg-blue-500/10 text-blue-600 border-blue-200", label: "Low" },
+  info: { color: "bg-muted text-muted-foreground border-border", label: "Info" },
+};
+
+function getScoreColor(score: number) {
+  if (score >= 80) return "text-green-600";
+  if (score >= 60) return "text-yellow-600";
+  if (score >= 40) return "text-orange-600";
+  return "text-red-600";
+}
+
+function getScoreGrade(score: number) {
+  if (score >= 90) return "A";
+  if (score >= 80) return "B";
+  if (score >= 70) return "C";
+  if (score >= 60) return "D";
+  return "F";
+}
+
+export function DigitalLaborOverview() {
+  const { isScanning, runScan, scanResult } = useAuditReadiness();
+  const { latestDigest, fetchDigests } = useDigitalLaborDigests();
+  const { tasks } = useDigitalLaborTasks();
+
+  const handleScan = async () => {
+    await runScan();
+    fetchDigests();
+  };
+
+  const digest: any = scanResult?.analysis || latestDigest;
+  const readyScore = digest?.readyScore ?? digest?.ready_score ?? 0;
+  const summary = digest?.summary || "No scan results yet. Run your first audit readiness scan.";
+  const riskAreas = digest?.riskAreas ?? digest?.risk_areas ?? [];
+  const recommendations = digest?.recommendations ?? [];
+
+  const openTasks = tasks.filter(t => t.status === "open" || t.status === "in_progress");
+  const escalatedTasks = tasks.filter(t => t.status === "escalated");
+  const resolvedTasks = tasks.filter(t => t.status === "resolved");
+
+  return (
+    <div className="space-y-6">
+      {/* Action Bar */}
+      <Card>
+        <CardContent className="py-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="font-semibold text-lg">Audit Readiness Scan</h2>
+              <p className="text-sm text-muted-foreground">
+                Scans certifications, training, incidents, documents, and billing for compliance gaps.
+              </p>
+            </div>
+            <Button onClick={handleScan} disabled={isScanning} size="lg" className="gap-2">
+              {isScanning ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <ScanLine className="h-4 w-4" />
+              )}
+              {isScanning ? "Scanning..." : "Run Full Scan"}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Score + Stats Row */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        {/* Ready Score */}
+        <Card className="md:col-span-1">
+          <CardContent className="pt-6 text-center">
+            <div className={cn("text-5xl font-bold mb-1", getScoreColor(readyScore))}>
+              {readyScore}
+            </div>
+            <div className="text-sm text-muted-foreground mb-2">Ready Score</div>
+            <Badge variant="outline" className={cn("text-lg px-3 py-1", getScoreColor(readyScore))}>
+              Grade {getScoreGrade(readyScore)}
+            </Badge>
+            <Progress value={readyScore} className="mt-4 h-2" />
+          </CardContent>
+        </Card>
+
+        {/* Stats Cards */}
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-orange-500/10">
+                <AlertTriangle className="h-5 w-5 text-orange-500" />
+              </div>
+              <div>
+                <div className="text-2xl font-bold">{openTasks.length}</div>
+                <div className="text-sm text-muted-foreground">Open Issues</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-red-500/10">
+                <ShieldAlert className="h-5 w-5 text-red-500" />
+              </div>
+              <div>
+                <div className="text-2xl font-bold">{escalatedTasks.length}</div>
+                <div className="text-sm text-muted-foreground">Escalated</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-green-500/10">
+                <CheckCircle2 className="h-5 w-5 text-green-500" />
+              </div>
+              <div>
+                <div className="text-2xl font-bold">{resolvedTasks.length}</div>
+                <div className="text-sm text-muted-foreground">Resolved</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Summary */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base flex items-center gap-2">
+            <TrendingUp className="h-4 w-4 text-primary" />
+            Executive Summary
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm leading-relaxed">{summary}</p>
+          {latestDigest && (
+            <p className="text-xs text-muted-foreground mt-3">
+              Last scan: {format(new Date(latestDigest.generated_at), "MMM d, yyyy 'at' h:mm a")}
+            </p>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Risk Areas */}
+      {riskAreas.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 text-orange-500" />
+              Risk Areas ({riskAreas.length})
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {riskAreas.slice(0, 8).map((risk: any, idx: number) => {
+                const sev = severityConfig[risk.severity] || severityConfig.info;
+                return (
+                  <div key={idx} className="flex items-start gap-3 p-3 rounded-lg border bg-card">
+                    <Badge variant="outline" className={cn("shrink-0 text-xs", sev.color)}>
+                      {sev.label}
+                    </Badge>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium">{risk.finding}</p>
+                      {risk.ruleReference && (
+                        <p className="text-xs text-muted-foreground mt-1">{risk.ruleReference}</p>
+                      )}
+                      {risk.draftFix && (
+                        <p className="text-xs text-primary/80 mt-1 italic">Fix: {risk.draftFix}</p>
+                      )}
+                    </div>
+                    {risk.escalate && (
+                      <Badge variant="destructive" className="text-xs shrink-0">
+                        Needs Human Review
+                      </Badge>
+                    )}
+                    {risk.confidence != null && (
+                      <span className="text-xs text-muted-foreground shrink-0">
+                        {Math.round(risk.confidence * 100)}%
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Recommendations */}
+      {recommendations.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              <FileSearch className="h-4 w-4 text-primary" />
+              Recommendations
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2">
+              {recommendations.map((rec: string, idx: number) => (
+                <li key={idx} className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                  <span>{rec}</span>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}
