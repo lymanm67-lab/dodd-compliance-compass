@@ -2,12 +2,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Loader2, ScanLine, AlertTriangle, CheckCircle2, Clock, TrendingUp, ShieldAlert, FileSearch, GraduationCap, FileText, Receipt, CalendarCheck, HeartPulse } from "lucide-react";
+import { Loader2, ScanLine, AlertTriangle, CheckCircle2, Clock, TrendingUp, ShieldAlert, FileSearch, GraduationCap, FileText, Receipt, CalendarCheck, HeartPulse, Info } from "lucide-react";
 import { useAuditReadiness } from "@/hooks/useAuditReadiness";
 import { useDigitalLaborDigests } from "@/hooks/useDigitalLaborDigests";
 import { useDigitalLaborTasks } from "@/hooks/useDigitalLaborTasks";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const severityConfig: Record<string, { color: string; label: string }> = {
   critical: { color: "bg-red-500/10 text-red-600 border-red-200", label: "Critical" },
@@ -72,6 +73,11 @@ export function DigitalLaborOverview() {
   const recommendations = digest?.recommendations ?? [];
   const moduleScores = digest?.moduleScores ?? digest?.module_scores ?? null;
 
+  // Data source info from the latest scan
+  const dataSourceInfo = scanResult?.dataSourceInfo || latestDigest?.stats?.dataSourceInfo || null;
+  const demoModules: string[] = dataSourceInfo?.demoModules || [];
+  const liveModules: string[] = dataSourceInfo?.liveModules || [];
+
   const openTasks = tasks.filter(t => t.status === "open" || t.status === "in_progress");
   const escalatedTasks = tasks.filter(t => t.status === "escalated");
   const resolvedTasks = tasks.filter(t => t.status === "resolved");
@@ -85,7 +91,7 @@ export function DigitalLaborOverview() {
             <div>
               <h2 className="font-semibold text-lg">Audit Readiness Scan</h2>
               <p className="text-sm text-muted-foreground">
-                Scans certifications, training, incidents, documents, and billing for compliance gaps.
+                Scans certifications, EHR records, documents, billing, and compliance events for gaps.
               </p>
             </div>
             <Button onClick={handleScan} disabled={isScanning} size="lg" className="gap-2">
@@ -99,6 +105,27 @@ export function DigitalLaborOverview() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Data Source Indicator */}
+      {dataSourceInfo && demoModules.length > 0 && (
+        <Card className="border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/20">
+          <CardContent className="py-3">
+            <div className="flex items-start gap-2">
+              <Info className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
+              <div className="text-sm">
+                <span className="font-medium text-blue-700 dark:text-blue-400">
+                  {liveModules.length} of {liveModules.length + demoModules.length} modules using live data.
+                </span>
+                {demoModules.length > 0 && (
+                  <span className="text-muted-foreground ml-1">
+                    Demo data used for: {demoModules.join(", ")}. Add records to those modules for real assessments.
+                  </span>
+                )}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Score + Stats Row */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -169,28 +196,46 @@ export function DigitalLaborOverview() {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {Object.entries(moduleScores).map(([key, mod]: [string, any]) => {
-                const Icon = moduleIcons[key] || FileText;
-                const score = mod?.score ?? 0;
-                const issues = mod?.issues ?? 0;
-                return (
-                  <div key={key} className="flex items-center gap-3 p-3 rounded-lg border bg-card">
-                    <div className="p-2 rounded-lg bg-primary/10 shrink-0">
-                      <Icon className="h-4 w-4 text-primary" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between mb-1">
-                        <p className="text-sm font-medium truncate">{moduleLabels[key] || key}</p>
-                        <span className={cn("text-sm font-bold", getScoreColor(score))}>{score}%</span>
+              <TooltipProvider>
+                {Object.entries(moduleScores).map(([key, mod]: [string, any]) => {
+                  const Icon = moduleIcons[key] || FileText;
+                  const score = mod?.score ?? 0;
+                  const issues = mod?.issues ?? 0;
+                  const isDemo = demoModules.includes(key);
+                  return (
+                    <div key={key} className={cn(
+                      "flex items-center gap-3 p-3 rounded-lg border bg-card",
+                      isDemo && "border-dashed opacity-80"
+                    )}>
+                      <div className="p-2 rounded-lg bg-primary/10 shrink-0">
+                        <Icon className="h-4 w-4 text-primary" />
                       </div>
-                      <Progress value={score} className={cn("h-1.5", getProgressColor(score))} />
-                      {issues > 0 && (
-                        <p className="text-xs text-muted-foreground mt-1">{issues} issue{issues !== 1 ? "s" : ""} found</p>
-                      )}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between mb-1">
+                          <div className="flex items-center gap-1">
+                            <p className="text-sm font-medium truncate">{moduleLabels[key] || key}</p>
+                            {isDemo && (
+                              <Tooltip>
+                                <TooltipTrigger>
+                                  <Badge variant="outline" className="text-[10px] px-1 py-0 h-4">Demo</Badge>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p className="text-xs">Using sample data. Add records to this module for real scoring.</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            )}
+                          </div>
+                          <span className={cn("text-sm font-bold", getScoreColor(score))}>{score}%</span>
+                        </div>
+                        <Progress value={score} className={cn("h-1.5", getProgressColor(score))} />
+                        {issues > 0 && (
+                          <p className="text-xs text-muted-foreground mt-1">{issues} issue{issues !== 1 ? "s" : ""} found</p>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </TooltipProvider>
             </div>
           </CardContent>
         </Card>

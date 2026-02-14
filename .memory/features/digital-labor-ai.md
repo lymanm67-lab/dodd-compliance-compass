@@ -13,9 +13,12 @@ The 'Digital Labor AI' module introduces an AI-powered Audit Readiness Specialis
 
 ### Edge Function: `audit-readiness`
 - Actions: `scan` (full compliance scan), `check_record` (single record completeness), `generate_digest`
-- Pulls from: staff_certifications, compliance_events, documents, billing_claims
+- Pulls from: staff_certifications, certification_types, compliance_events, documents, billing_claims, ehr_individuals, ehr_assessments, ehr_care_plans, ehr_progress_notes
+- Demo fallbacks: When a module has no live data, uses realistic demo snapshots so scans still produce useful output
 - Uses Lovable AI Gateway (google/gemini-3-flash-preview) for analysis
 - PHI minimization: redacts SSN, Medicaid/Medicare IDs before AI processing
+- Rate limited via shared rate-limiter utility
+- Returns `dataSourceInfo` with lists of live vs demo modules
 - Rate limited via shared rate-limiter utility
 
 ### UI: `/digital-labor` route
