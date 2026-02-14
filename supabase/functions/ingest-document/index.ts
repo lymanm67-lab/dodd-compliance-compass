@@ -88,22 +88,28 @@ Deno.serve(async (req) => {
     let aiSummary = "";
     let aiTitle = fileName.replace(/\.[^.]+$/, "").replace(/[_-]/g, " ");
 
+    let aiCategory = category;
+    let aiRuleRefs: string[] = [];
+    let aiTags: string[] = [];
+
     if (textContent.length > 100) {
       try {
-        const aiResponse = await fetch(
-          `${supabaseUrl}/functions/v1/ai-gateway`,
-          {
-            method: "POST",
-            headers: {
-              Authorization: authHeader,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              model: "google/gemini-2.5-flash-lite",
-              messages: [
-                {
-                  role: "user",
-                  content: `Analyze this compliance document for an Ohio HCBS waiver agency. Return JSON only:
+        const lovableApiKey = Deno.env.get("LOVABLE_API_KEY");
+        if (lovableApiKey) {
+          const aiResponse = await fetch(
+            "https://ai.gateway.lovable.dev/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${lovableApiKey}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                model: "google/gemini-2.5-flash-lite",
+                messages: [
+                  {
+                    role: "user",
+                    content: `Analyze this compliance document for an Ohio HCBS waiver agency. Return JSON only:
 {
   "title": "concise title for this document",
   "summary": "2-3 sentence summary of what this document covers",
@@ -114,23 +120,23 @@ Deno.serve(async (req) => {
 
 Document (first 3000 chars):
 ${textContent.slice(0, 3000)}`,
-                },
-              ],
-            }),
-          }
-        );
+                  },
+                ],
+              }),
+            }
+          );
 
-        if (aiResponse.ok) {
-          const aiData = await aiResponse.json();
-          const content = aiData.choices?.[0]?.message?.content || "";
-          // Extract JSON from response
-          const jsonMatch = content.match(/\{[\s\S]*\}/);
-          if (jsonMatch) {
-            const parsed = JSON.parse(jsonMatch[0]);
-            aiTitle = parsed.title || aiTitle;
-            aiSummary = parsed.summary || "";
-            if (parsed.rule_references?.length && !ruleReferences) {
-              // Use AI-detected references if none provided
+          if (aiResponse.ok) {
+            const aiData = await aiResponse.json();
+            const content = aiData.choices?.[0]?.message?.content || "";
+            const jsonMatch = content.match(/\{[\s\S]*\}/);
+            if (jsonMatch) {
+              const parsed = JSON.parse(jsonMatch[0]);
+              aiTitle = parsed.title || aiTitle;
+              aiSummary = parsed.summary || "";
+              if (parsed.rule_references?.length) aiRuleRefs = parsed.rule_references;
+              if (parsed.category) aiCategory = parsed.category;
+              if (parsed.tags?.length) aiTags = parsed.tags;
             }
           }
         }
@@ -138,6 +144,15 @@ ${textContent.slice(0, 3000)}`,
         console.error("AI summary failed (non-fatal):", aiErr);
       }
     }
+
+    // Merge user-provided and AI-detected values (user takes priority)
+    const finalRuleRefs = ruleReferences
+      ? ruleReferences.split(",").map((r: string) => r.trim())
+      : aiRuleRefs;
+    const finalTags = tags
+      ? tags.split(",").map((t: string) => t.trim())
+      : aiTags;
+    const finalCategory = category !== "policy" ? category : aiCategory;
 
     // Create Golden Library item
     const { data: libraryItem, error: insertError } = await supabase
@@ -147,14 +162,12 @@ ${textContent.slice(0, 3000)}`,
         title: aiTitle,
         description: aiSummary || `Ingested from ${fileName}`,
         tier,
-        category,
-        content: textContent.slice(0, 50000), // Cap at 50k chars
+        category: finalCategory,
+        content: textContent.slice(0, 50000),
         file_path: storagePath,
         file_name: fileName,
-        rule_references: ruleReferences
-          ? ruleReferences.split(",").map((r: string) => r.trim())
-          : [],
-        tags: tags ? tags.split(",").map((t: string) => t.trim()) : [],
+        rule_references: finalRuleRefs,
+        tags: finalTags,
         status: "draft",
         version: 1,
         metadata: {

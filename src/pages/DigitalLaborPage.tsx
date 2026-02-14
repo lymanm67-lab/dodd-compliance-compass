@@ -12,9 +12,28 @@ import { DigitalLaborPricing } from "@/components/digital-labor/DigitalLaborPric
 import { DigitalLaborGoldenLibrary } from "@/components/digital-labor/DigitalLaborGoldenLibrary";
 import { DigitalLaborEvidenceRequirements } from "@/components/digital-labor/DigitalLaborEvidenceRequirements";
 import { DigitalLaborEvaluation } from "@/components/digital-labor/DigitalLaborEvaluation";
+import { RoleGate, ROLE_PERMISSIONS } from "@/components/RoleGate";
+import { useAuth } from "@/hooks/useAuth";
+import { Card, CardContent } from "@/components/ui/card";
+import { ShieldAlert } from "lucide-react";
 
 export default function DigitalLaborPage() {
   const [activeTab, setActiveTab] = useState("overview");
+
+  const accessDeniedFallback = (
+    <div className="container mx-auto px-4 py-12 max-w-7xl">
+      <Card>
+        <CardContent className="py-16 text-center">
+          <ShieldAlert className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+          <h2 className="text-xl font-semibold mb-2">Access Restricted</h2>
+          <p className="text-muted-foreground max-w-md mx-auto">
+            Digital Labor AI is available to Administrators, Agency Owners, and QA Leads.
+            Contact your administrator to request access.
+          </p>
+        </CardContent>
+      </Card>
+    </div>
+  );
 
   return (
     <>
@@ -23,6 +42,7 @@ export default function DigitalLaborPage() {
         <meta name="description" content="AI-powered Audit Readiness Specialist for Ohio DODD compliance" />
       </Helmet>
 
+      <RoleGate allowed={ROLE_PERMISSIONS.digitalLabor} fallback={accessDeniedFallback}>
       <div className="container mx-auto px-4 py-6 max-w-7xl">
         {/* Header */}
         <div className="mb-6">
@@ -115,6 +135,7 @@ export default function DigitalLaborPage() {
           </TabsContent>
         </Tabs>
       </div>
+      </RoleGate>
     </>
   );
 }
