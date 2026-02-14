@@ -1,12 +1,17 @@
-import { useState, useEffect, createContext, useContext, ReactNode, useRef } from "react";
+import { useState, useEffect, createContext, useContext, ReactNode, useRef, useCallback } from "react";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
+
+export type AppRole = "admin" | "owner" | "qa_lead" | "dsp" | "user";
 
 interface AuthContextType {
   user: User | null;
   session: Session | null;
   isAdmin: boolean;
+  roles: AppRole[];
+  hasRole: (role: AppRole) => boolean;
+  hasAnyRole: (...roles: AppRole[]) => boolean;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signUp: (email: string, password: string) => Promise<{ error: Error | null }>;
@@ -22,6 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [roles, setRoles] = useState<AppRole[]>([]);
   const [loading, setLoading] = useState(true);
   const previousUserIdRef = useRef<string | null>(null);
 
@@ -72,23 +78,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { data, error } = await supabase
         .from("user_roles")
         .select("role")
-        .eq("user_id", userId)
-        .eq("role", "admin")
-        .maybeSingle();
+        .eq("user_id", userId);
 
       if (error) {
-        console.error("Error checking admin role:", error);
+        console.error("Error checking roles:", error);
         setIsAdmin(false);
+        setRoles([]);
       } else {
-        setIsAdmin(!!data);
+        const userRoles = (data || []).map((r: any) => r.role as AppRole);
+        setRoles(userRoles);
+        setIsAdmin(userRoles.includes("admin"));
       }
     } catch (err) {
       console.error("Error in checkAdminRole:", err);
       setIsAdmin(false);
+      setRoles([]);
     } finally {
       setLoading(false);
     }
   };
+
+  const hasRole = useCallback((role: AppRole) => roles.includes(role), [roles]);
+  const hasAnyRole = useCallback((...checkRoles: AppRole[]) => checkRoles.some(r => roles.includes(r)), [roles]);
 
   const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({
@@ -121,6 +132,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = async () => {
     await supabase.auth.signOut();
     setIsAdmin(false);
+    setRoles([]);
   };
 
   const resetPassword = async (email: string) => {
@@ -140,7 +152,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, session, isAdmin, loading, signIn, signUp, signInWithGoogle, signOut, resetPassword, updatePassword }}>
+    <AuthContext.Provider value={{ user, session, isAdmin, roles, hasRole, hasAnyRole, loading, signIn, signUp, signInWithGoogle, signOut, resetPassword, updatePassword }}>
       {children}
     </AuthContext.Provider>
   );
