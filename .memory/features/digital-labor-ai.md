@@ -21,11 +21,15 @@ The 'Digital Labor AI' module introduces an AI-powered Audit Readiness Specialis
 ### UI: `/digital-labor` route
 - Page: `src/pages/DigitalLaborPage.tsx`
 - Components in `src/components/digital-labor/`:
-  - `DigitalLaborOverview` — Ready Score, stats, risk areas, recommendations
-  - `DigitalLaborTaskList` — Filterable task list with collapsible details, status management
-  - `DigitalLaborMissingEvidence` — Missing evidence items from latest digest
+  - `DigitalLaborOverview` — Ready Score, per-module scores, stats, risk areas, recommendations
+  - `DigitalLaborTaskList` — Filterable task list with draft fix copy/edit/apply actions
+  - `DigitalLaborMissingEvidence` — Missing evidence grouped by source with suggested actions
   - `DigitalLaborAuditLog` — Full audit trail display
+  - `DigitalLaborApprovals` — Act with Approval mode: approve/reject AI-suggested actions
+  - `DigitalLaborRoadmap` — 90-day rollout roadmap with milestone tracking
+  - `DigitalLaborPricing` — Productized offer with setup, ongoing, guarantee, and CTA
 - Navigation: Under "Operations" in sidebar, labeled "Digital Labor AI" with Bot icon
+- Tabs: Overview, Tasks, Approvals, Evidence, Audit Log, Roadmap, Offer
 
 ### Hooks
 - `useAuditReadiness` — Scan execution and record checking
@@ -45,5 +49,6 @@ The 'Digital Labor AI' module introduces an AI-powered Audit Readiness Specialis
 
 ## Phases
 - Phase 1 (Complete): Dashboard, scan engine, task creation, audit trail
-- Phase 2 (Complete): Draft Fixes engine with copy/edit/apply actions, Missing Evidence List grouped by source with suggested actions, Ready Score per module (certifications, documents, billing, events), enhanced AI prompt with module-level scoring
-- Phase 3 (Planned): Act with approval mode, 90-day roadmap, QA test suite, pricing page
+- Phase 2 (Complete): Draft Fixes engine, Missing Evidence grouping, per-module Ready Scores, enhanced AI prompt
+- Phase 3 (Complete): Act with Approval mode, 90-day roadmap, QA test suite (4 tests passing), pricing/offer page
+- Future: Weekly cadence automation, evidence packet export, multi-agency support
