@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -8,10 +8,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { useGoldenLibrary, GoldenLibraryItem } from "@/hooks/useGoldenLibrary";
-import { BookOpen, Plus, CheckCircle2, Archive, FileText, Shield, Building2, BookMarked, Loader2, Search } from "lucide-react";
+import { BookOpen, Plus, CheckCircle2, Archive, FileText, Shield, Building2, BookMarked, Loader2, Search, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 const tierConfig: Record<number, { label: string; icon: typeof FileText; color: string; desc: string }> = {
   1: { label: "Tier 1 — Gold Standards", icon: BookMarked, color: "text-yellow-600 bg-yellow-500/10", desc: "Approved SOPs, checklists, policy templates" },
@@ -29,11 +30,15 @@ const statusColors: Record<string, string> = {
 const categoryOptions = ["template", "sop", "checklist", "policy", "coaching_script", "evidence_standard", "rule_reference"];
 
 export function DigitalLaborGoldenLibrary() {
-  const { items, loading, createItem, approveItem, retireItem } = useGoldenLibrary();
+  const { items, loading, createItem, approveItem, retireItem, fetchItems } = useGoldenLibrary();
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [ingestOpen, setIngestOpen] = useState(false);
+  const [ingesting, setIngesting] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [filterTier, setFilterTier] = useState("all");
   const [filterStatus, setFilterStatus] = useState("all");
   const [search, setSearch] = useState("");
+  const [ingestForm, setIngestForm] = useState({ tier: "3", category: "policy", rule_references: "", tags: "" });
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -44,6 +49,43 @@ export function DigitalLaborGoldenLibrary() {
     tags: "",
     effective_date: "",
   });
+
+  const handleIngest = async (file: File) => {
+    setIngesting(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("tier", ingestForm.tier);
+      formData.append("category", ingestForm.category);
+      formData.append("rule_references", ingestForm.rule_references);
+      formData.append("tags", ingestForm.tags);
+
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { toast.error("Not authenticated"); return; }
+
+      const res = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ingest-document`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${session.access_token}` },
+          body: formData,
+        }
+      );
+
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || "Ingestion failed");
+
+      toast.success(`"${result.item?.title || file.name}" ingested into Golden Library`);
+      setIngestOpen(false);
+      setIngestForm({ tier: "3", category: "policy", rule_references: "", tags: "" });
+      await fetchItems();
+    } catch (err: any) {
+      toast.error(err.message || "Document ingestion failed");
+    } finally {
+      setIngesting(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
 
   const handleCreate = async () => {
     if (!form.title.trim()) { toast.error("Title is required"); return; }
@@ -114,46 +156,103 @@ export function DigitalLaborGoldenLibrary() {
           </Select>
           <Badge variant="outline" className="h-9 px-3 flex items-center">{filtered.length} items</Badge>
         </div>
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild>
-            <Button className="gap-1.5"><Plus className="h-4 w-4" /> Add Template</Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-lg">
-            <DialogHeader><DialogTitle>Add Golden Library Item</DialogTitle></DialogHeader>
-            <div className="space-y-3 mt-2">
-              <div><Label>Title *</Label><Input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} /></div>
-              <div><Label>Description</Label><Input value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} /></div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <Label>Tier</Label>
-                  <Select value={String(form.tier)} onValueChange={v => setForm(f => ({ ...f, tier: Number(v) }))}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="1">Tier 1 — Gold Standards</SelectItem>
-                      <SelectItem value="2">Tier 2 — Compass Workflows</SelectItem>
-                      <SelectItem value="3">Tier 3 — Agency Context</SelectItem>
-                      <SelectItem value="4">Tier 4 — Rule References</SelectItem>
-                    </SelectContent>
-                  </Select>
+        <div className="flex gap-2">
+          <Dialog open={ingestOpen} onOpenChange={setIngestOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" className="gap-1.5"><Upload className="h-4 w-4" /> Ingest Document</Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-md">
+              <DialogHeader><DialogTitle>Ingest Document into Library</DialogTitle></DialogHeader>
+              <p className="text-sm text-muted-foreground">Upload a document (.txt, .md, .csv, .pdf, .json, .xml) — AI will extract content, summarize, and create a Golden Library item automatically.</p>
+              <div className="space-y-3 mt-2">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label>Tier</Label>
+                    <Select value={ingestForm.tier} onValueChange={v => setIngestForm(f => ({ ...f, tier: v }))}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="1">Tier 1 — Gold Standards</SelectItem>
+                        <SelectItem value="2">Tier 2 — Workflows</SelectItem>
+                        <SelectItem value="3">Tier 3 — Agency Context</SelectItem>
+                        <SelectItem value="4">Tier 4 — Rule Refs</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <Label>Category</Label>
+                    <Select value={ingestForm.category} onValueChange={v => setIngestForm(f => ({ ...f, category: v }))}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {categoryOptions.map(c => <SelectItem key={c} value={c}>{c.replace("_", " ")}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
+                <div><Label>Tags (comma-separated)</Label><Input value={ingestForm.tags} onChange={e => setIngestForm(f => ({ ...f, tags: e.target.value }))} placeholder="training, dsp" /></div>
+                <div><Label>Rule References (optional)</Label><Input value={ingestForm.rule_references} onChange={e => setIngestForm(f => ({ ...f, rule_references: e.target.value }))} placeholder="OAC 5123:2-2-01" /></div>
                 <div>
-                  <Label>Category</Label>
-                  <Select value={form.category} onValueChange={v => setForm(f => ({ ...f, category: v }))}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      {categoryOptions.map(c => <SelectItem key={c} value={c}>{c.replace("_", " ")}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".txt,.md,.csv,.pdf,.doc,.docx,.json,.xml"
+                    className="hidden"
+                    onChange={e => {
+                      const file = e.target.files?.[0];
+                      if (file) handleIngest(file);
+                    }}
+                  />
+                  <Button
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={ingesting}
+                    className="w-full gap-2"
+                  >
+                    {ingesting ? <><Loader2 className="h-4 w-4 animate-spin" /> Ingesting…</> : <><Upload className="h-4 w-4" /> Select & Upload File</>}
+                  </Button>
                 </div>
               </div>
-              <div><Label>Content / Template Text</Label><Textarea value={form.content} onChange={e => setForm(f => ({ ...f, content: e.target.value }))} className="min-h-[100px]" /></div>
-              <div><Label>Rule References (comma-separated)</Label><Input value={form.rule_references} onChange={e => setForm(f => ({ ...f, rule_references: e.target.value }))} placeholder="OAC 5123:2-2-01, OAC 5123:2-9-18" /></div>
-              <div><Label>Tags (comma-separated)</Label><Input value={form.tags} onChange={e => setForm(f => ({ ...f, tags: e.target.value }))} placeholder="training, dsp, annual" /></div>
-              <div><Label>Effective Date</Label><Input type="date" value={form.effective_date} onChange={e => setForm(f => ({ ...f, effective_date: e.target.value }))} /></div>
-              <Button onClick={handleCreate} className="w-full">Add to Library</Button>
-            </div>
-          </DialogContent>
-        </Dialog>
+            </DialogContent>
+          </Dialog>
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="gap-1.5"><Plus className="h-4 w-4" /> Add Template</Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-lg">
+              <DialogHeader><DialogTitle>Add Golden Library Item</DialogTitle></DialogHeader>
+              <div className="space-y-3 mt-2">
+                <div><Label>Title *</Label><Input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} /></div>
+                <div><Label>Description</Label><Input value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} /></div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label>Tier</Label>
+                    <Select value={String(form.tier)} onValueChange={v => setForm(f => ({ ...f, tier: Number(v) }))}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="1">Tier 1 — Gold Standards</SelectItem>
+                        <SelectItem value="2">Tier 2 — Compass Workflows</SelectItem>
+                        <SelectItem value="3">Tier 3 — Agency Context</SelectItem>
+                        <SelectItem value="4">Tier 4 — Rule References</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <Label>Category</Label>
+                    <Select value={form.category} onValueChange={v => setForm(f => ({ ...f, category: v }))}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {categoryOptions.map(c => <SelectItem key={c} value={c}>{c.replace("_", " ")}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div><Label>Content / Template Text</Label><Textarea value={form.content} onChange={e => setForm(f => ({ ...f, content: e.target.value }))} className="min-h-[100px]" /></div>
+                <div><Label>Rule References (comma-separated)</Label><Input value={form.rule_references} onChange={e => setForm(f => ({ ...f, rule_references: e.target.value }))} placeholder="OAC 5123:2-2-01, OAC 5123:2-9-18" /></div>
+                <div><Label>Tags (comma-separated)</Label><Input value={form.tags} onChange={e => setForm(f => ({ ...f, tags: e.target.value }))} placeholder="training, dsp, annual" /></div>
+                <div><Label>Effective Date</Label><Input type="date" value={form.effective_date} onChange={e => setForm(f => ({ ...f, effective_date: e.target.value }))} /></div>
+                <Button onClick={handleCreate} className="w-full">Add to Library</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
 
       {/* Empty state */}

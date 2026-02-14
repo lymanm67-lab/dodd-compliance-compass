@@ -64,4 +64,5 @@ The 'Digital Labor AI' module introduces an AI-powered Audit Readiness Specialis
 - Phase 1 (Complete): Dashboard, scan engine, task creation, audit trail
 - Phase 2 (Complete): Draft Fixes engine, Missing Evidence grouping, per-module Ready Scores, enhanced AI prompt
 - Phase 3 (Complete): Act with Approval mode, 90-day roadmap, QA test suite, pricing/offer page, Golden Library, Evidence Requirements, Evaluation Dashboard, CSV exports, Worker Run tracking
-- Future: Weekly cadence automation (pg_cron), evidence packet PDF export, multi-agency support, document ingestion pipeline
+- Phase 4 (Complete): Document ingestion pipeline — `ingest-document` edge function accepts file uploads (txt/md/csv/pdf/json/xml), extracts text, uses AI (gemini-2.5-flash-lite) to auto-title/summarize/tag, stores in Golden Library as draft items with file backup in storage. UI: "Ingest Document" button in Golden Library tab.
+- Future: Multi-agency support, advanced PDF parsing library, doc/docx text extraction
