@@ -10,6 +10,10 @@ The 'Digital Labor AI' module introduces an AI-powered Audit Readiness Specialis
 - `digital_labor_digests` — Weekly/on-demand risk digests with ready scores, risk areas, missing evidence
 - `digital_labor_tasks` — AI-generated compliance tasks with severity, confidence, draft fixes, escalation
 - `digital_labor_audit_log` — Full audit trail of all AI actions (scan, check_record, task_created)
+- `golden_library_items` — Tiered knowledge base (T1: Gold Standards, T2: Compass Workflows, T3: Agency Context, T4: Rule References) with versioning, approval status, citations
+- `evidence_requirements` — Structured evidence requirements by rule area, linked to Golden Library items
+- `digital_labor_runs` — Trackable worker run history with trigger type, duration, results
+- `digital_labor_metrics` — Weekly metrics snapshots for trend tracking (ready score, closure rate, hours saved)
 
 ### Edge Function: `audit-readiness`
 - Actions: `scan` (full compliance scan), `check_record` (single record completeness), `generate_digest`
@@ -19,30 +23,36 @@ The 'Digital Labor AI' module introduces an AI-powered Audit Readiness Specialis
 - PHI minimization: redacts SSN, Medicaid/Medicare IDs before AI processing
 - Rate limited via shared rate-limiter utility
 - Returns `dataSourceInfo` with lists of live vs demo modules
-- Rate limited via shared rate-limiter utility
 
 ### UI: `/digital-labor` route
 - Page: `src/pages/DigitalLaborPage.tsx`
 - Components in `src/components/digital-labor/`:
-  - `DigitalLaborOverview` — Ready Score, per-module scores, stats, risk areas, recommendations
+  - `DigitalLaborOverview` — Ready Score, per-module scores, stats, risk areas, recommendations, live/demo indicators
   - `DigitalLaborTaskList` — Filterable task list with draft fix copy/edit/apply actions
   - `DigitalLaborMissingEvidence` — Missing evidence grouped by source with suggested actions
   - `DigitalLaborAuditLog` — Full audit trail display
   - `DigitalLaborApprovals` — Act with Approval mode: approve/reject AI-suggested actions
+  - `DigitalLaborGoldenLibrary` — Admin UI for managing 4-tier knowledge base with versioning, approve/retire
+  - `DigitalLaborEvidenceRequirements` — Define required evidence by rule area, link to Golden Library templates
+  - `DigitalLaborEvaluation` — Scoreboard metrics, CSV export (Risk Digest + Missing Evidence), run history, weekly trends
   - `DigitalLaborRoadmap` — 90-day rollout roadmap with milestone tracking
-  - `DigitalLaborPricing` — Productized offer with setup, ongoing, guarantee, and CTA
+  - `DigitalLaborPricing` — Productized offer with live agency metrics, setup, guarantee, and CTA
 - Navigation: Under "Operations" in sidebar, labeled "Digital Labor AI" with Bot icon
-- Tabs: Overview, Tasks, Approvals, Evidence, Audit Log, Roadmap, Offer
+- Tabs: Overview, Tasks, Approvals, Evidence, Library, Requirements, Metrics, Audit Log, Roadmap, Offer
 
 ### Hooks
 - `useAuditReadiness` — Scan execution and record checking
 - `useDigitalLaborTasks` — Task CRUD with status updates
 - `useDigitalLaborDigests` — Digest fetching
+- `useGoldenLibrary` — Golden Library CRUD with approve/retire
+- `useEvidenceRequirements` — Evidence requirements CRUD
+- `useWorkerRuns` — Run history and weekly metrics
 
 ## AI Workflow: Trigger → Intake → Verify → Decide → Draft → Assign → Confirm → Log → Escalate
 - Confidence-based escalation: items below threshold flagged for human review
 - Draft fixes provided for each identified gap
 - OAC 5123 rule references cited in findings
+- Golden Library items provide citation sources for AI outputs
 
 ## Security
 - All tables use RLS scoped to `auth.uid() = user_id`
@@ -53,5 +63,5 @@ The 'Digital Labor AI' module introduces an AI-powered Audit Readiness Specialis
 ## Phases
 - Phase 1 (Complete): Dashboard, scan engine, task creation, audit trail
 - Phase 2 (Complete): Draft Fixes engine, Missing Evidence grouping, per-module Ready Scores, enhanced AI prompt
-- Phase 3 (Complete): Act with Approval mode, 90-day roadmap, QA test suite (4 tests passing), pricing/offer page
-- Future: Weekly cadence automation, evidence packet export, multi-agency support
+- Phase 3 (Complete): Act with Approval mode, 90-day roadmap, QA test suite, pricing/offer page, Golden Library, Evidence Requirements, Evaluation Dashboard, CSV exports, Worker Run tracking
+- Future: Weekly cadence automation (pg_cron), evidence packet PDF export, multi-agency support, document ingestion pipeline
