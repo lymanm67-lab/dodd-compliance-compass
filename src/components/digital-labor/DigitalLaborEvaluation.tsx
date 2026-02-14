@@ -4,10 +4,11 @@ import { Button } from "@/components/ui/button";
 import { useWorkerRuns, WorkerRun, WeeklyMetric } from "@/hooks/useWorkerRuns";
 import { useDigitalLaborTasks } from "@/hooks/useDigitalLaborTasks";
 import { useDigitalLaborDigests } from "@/hooks/useDigitalLaborDigests";
-import { BarChart3, Loader2, TrendingUp, TrendingDown, Download, Clock, AlertTriangle, CheckCircle2, Target } from "lucide-react";
+import { BarChart3, Loader2, TrendingUp, TrendingDown, Download, Clock, AlertTriangle, CheckCircle2, Target, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { toast } from "sonner";
+import { exportEvidencePacketPDF } from "@/lib/evidencePacketPDF";
 
 function getScoreColor(score: number) {
   if (score >= 80) return "text-green-600";
@@ -114,16 +115,19 @@ export function DigitalLaborEvaluation() {
       <Card>
         <CardContent className="py-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div>
+             <div>
               <p className="font-medium text-sm">Export Reports</p>
-              <p className="text-xs text-muted-foreground">Download Risk Digest or Missing Evidence as CSV</p>
+              <p className="text-xs text-muted-foreground">Download as branded PDF or CSV</p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" className="gap-1.5" onClick={() => latestDigest && exportEvidencePacketPDF(latestDigest)}>
+                <FileText className="h-3.5 w-3.5" /> Evidence Packet PDF
+              </Button>
               <Button size="sm" variant="outline" className="gap-1.5" onClick={() => handleExportCSV("digest")}>
                 <Download className="h-3.5 w-3.5" /> Risk Digest CSV
               </Button>
               <Button size="sm" variant="outline" className="gap-1.5" onClick={() => handleExportCSV("evidence")}>
-                <Download className="h-3.5 w-3.5" /> Missing Evidence CSV
+                <Download className="h-3.5 w-3.5" /> Evidence CSV
               </Button>
             </div>
           </div>
