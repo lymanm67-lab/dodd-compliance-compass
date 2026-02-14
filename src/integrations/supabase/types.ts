@@ -1221,6 +1221,152 @@ export type Database = {
         }
         Relationships: []
       }
+      digital_labor_audit_log: {
+        Row: {
+          action: string
+          ai_confidence: number | null
+          created_at: string
+          details: Json | null
+          id: string
+          source: Database["public"]["Enums"]["digital_labor_source"] | null
+          source_used: string | null
+          user_id: string
+        }
+        Insert: {
+          action: string
+          ai_confidence?: number | null
+          created_at?: string
+          details?: Json | null
+          id?: string
+          source?: Database["public"]["Enums"]["digital_labor_source"] | null
+          source_used?: string | null
+          user_id: string
+        }
+        Update: {
+          action?: string
+          ai_confidence?: number | null
+          created_at?: string
+          details?: Json | null
+          id?: string
+          source?: Database["public"]["Enums"]["digital_labor_source"] | null
+          source_used?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      digital_labor_digests: {
+        Row: {
+          created_at: string
+          generated_at: string
+          id: string
+          missing_evidence: Json | null
+          ready_score: number
+          recommendations: Json | null
+          risk_areas: Json | null
+          stats: Json | null
+          summary: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          generated_at?: string
+          id?: string
+          missing_evidence?: Json | null
+          ready_score?: number
+          recommendations?: Json | null
+          risk_areas?: Json | null
+          stats?: Json | null
+          summary?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          generated_at?: string
+          id?: string
+          missing_evidence?: Json | null
+          ready_score?: number
+          recommendations?: Json | null
+          risk_areas?: Json | null
+          stats?: Json | null
+          summary?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      digital_labor_tasks: {
+        Row: {
+          ai_confidence: number | null
+          assigned_to: string | null
+          created_at: string
+          description: string | null
+          digest_id: string | null
+          draft_fix: string | null
+          due_date: string | null
+          escalation_notes: string | null
+          id: string
+          resolved_at: string | null
+          resolved_by: string | null
+          rule_reference: string | null
+          severity: Database["public"]["Enums"]["digital_labor_severity"]
+          source: Database["public"]["Enums"]["digital_labor_source"]
+          source_record_id: string | null
+          status: Database["public"]["Enums"]["digital_labor_task_status"]
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_confidence?: number | null
+          assigned_to?: string | null
+          created_at?: string
+          description?: string | null
+          digest_id?: string | null
+          draft_fix?: string | null
+          due_date?: string | null
+          escalation_notes?: string | null
+          id?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          rule_reference?: string | null
+          severity?: Database["public"]["Enums"]["digital_labor_severity"]
+          source: Database["public"]["Enums"]["digital_labor_source"]
+          source_record_id?: string | null
+          status?: Database["public"]["Enums"]["digital_labor_task_status"]
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_confidence?: number | null
+          assigned_to?: string | null
+          created_at?: string
+          description?: string | null
+          digest_id?: string | null
+          draft_fix?: string | null
+          due_date?: string | null
+          escalation_notes?: string | null
+          id?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          rule_reference?: string | null
+          severity?: Database["public"]["Enums"]["digital_labor_severity"]
+          source?: Database["public"]["Enums"]["digital_labor_source"]
+          source_record_id?: string | null
+          status?: Database["public"]["Enums"]["digital_labor_task_status"]
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "digital_labor_tasks_digest_id_fkey"
+            columns: ["digest_id"]
+            isOneToOne: false
+            referencedRelation: "digital_labor_digests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       documents: {
         Row: {
           category: string
@@ -6313,6 +6459,23 @@ export type Database = {
     Enums: {
       app_role: "admin" | "user"
       connection_status: "pending" | "accepted" | "declined"
+      digital_labor_severity: "critical" | "high" | "medium" | "low" | "info"
+      digital_labor_source:
+        | "certifications"
+        | "training"
+        | "incidents"
+        | "documents"
+        | "billing"
+        | "ehr"
+        | "site_prep"
+        | "evv"
+        | "policies"
+      digital_labor_task_status:
+        | "open"
+        | "in_progress"
+        | "resolved"
+        | "escalated"
+        | "dismissed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -6442,6 +6605,25 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "user"],
       connection_status: ["pending", "accepted", "declined"],
+      digital_labor_severity: ["critical", "high", "medium", "low", "info"],
+      digital_labor_source: [
+        "certifications",
+        "training",
+        "incidents",
+        "documents",
+        "billing",
+        "ehr",
+        "site_prep",
+        "evv",
+        "policies",
+      ],
+      digital_labor_task_status: [
+        "open",
+        "in_progress",
+        "resolved",
+        "escalated",
+        "dismissed",
+      ],
     },
   },
 } as const
