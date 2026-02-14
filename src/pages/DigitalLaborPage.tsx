@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Bot, BarChart3, ListChecks, FileSearch, Shield, CheckSquare, Map, DollarSign } from "lucide-react";
+import { Bot, BarChart3, ListChecks, FileSearch, Shield, CheckSquare, Map, DollarSign, BookOpen, ClipboardList, TrendingUp } from "lucide-react";
 import { DigitalLaborOverview } from "@/components/digital-labor/DigitalLaborOverview";
 import { DigitalLaborTaskList } from "@/components/digital-labor/DigitalLaborTaskList";
 import { DigitalLaborAuditLog } from "@/components/digital-labor/DigitalLaborAuditLog";
@@ -9,6 +9,9 @@ import { DigitalLaborMissingEvidence } from "@/components/digital-labor/DigitalL
 import { DigitalLaborApprovals } from "@/components/digital-labor/DigitalLaborApprovals";
 import { DigitalLaborRoadmap } from "@/components/digital-labor/DigitalLaborRoadmap";
 import { DigitalLaborPricing } from "@/components/digital-labor/DigitalLaborPricing";
+import { DigitalLaborGoldenLibrary } from "@/components/digital-labor/DigitalLaborGoldenLibrary";
+import { DigitalLaborEvidenceRequirements } from "@/components/digital-labor/DigitalLaborEvidenceRequirements";
+import { DigitalLaborEvaluation } from "@/components/digital-labor/DigitalLaborEvaluation";
 
 export default function DigitalLaborPage() {
   const [activeTab, setActiveTab] = useState("overview");
@@ -54,6 +57,18 @@ export default function DigitalLaborPage() {
               <FileSearch className="h-4 w-4" />
               <span className="hidden sm:inline">Evidence</span>
             </TabsTrigger>
+            <TabsTrigger value="library" className="gap-1.5 text-xs sm:text-sm">
+              <BookOpen className="h-4 w-4" />
+              <span className="hidden sm:inline">Library</span>
+            </TabsTrigger>
+            <TabsTrigger value="requirements" className="gap-1.5 text-xs sm:text-sm">
+              <ClipboardList className="h-4 w-4" />
+              <span className="hidden sm:inline">Requirements</span>
+            </TabsTrigger>
+            <TabsTrigger value="evaluation" className="gap-1.5 text-xs sm:text-sm">
+              <TrendingUp className="h-4 w-4" />
+              <span className="hidden sm:inline">Metrics</span>
+            </TabsTrigger>
             <TabsTrigger value="audit-log" className="gap-1.5 text-xs sm:text-sm">
               <Shield className="h-4 w-4" />
               <span className="hidden sm:inline">Audit Log</span>
@@ -79,6 +94,15 @@ export default function DigitalLaborPage() {
           </TabsContent>
           <TabsContent value="evidence">
             <DigitalLaborMissingEvidence />
+          </TabsContent>
+          <TabsContent value="library">
+            <DigitalLaborGoldenLibrary />
+          </TabsContent>
+          <TabsContent value="requirements">
+            <DigitalLaborEvidenceRequirements />
+          </TabsContent>
+          <TabsContent value="evaluation">
+            <DigitalLaborEvaluation />
           </TabsContent>
           <TabsContent value="audit-log">
             <DigitalLaborAuditLog />

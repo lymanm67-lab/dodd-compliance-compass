@@ -1293,6 +1293,130 @@ export type Database = {
         }
         Relationships: []
       }
+      digital_labor_metrics: {
+        Row: {
+          avg_resolution_hours: number | null
+          created_at: string
+          escalation_count: number | null
+          estimated_hours_saved: number | null
+          evidence_present_pct: number | null
+          gaps_closed: number | null
+          id: string
+          module_scores: Json | null
+          ready_score: number | null
+          run_id: string | null
+          unresolved_high_risk: number | null
+          user_id: string
+          week_start: string
+        }
+        Insert: {
+          avg_resolution_hours?: number | null
+          created_at?: string
+          escalation_count?: number | null
+          estimated_hours_saved?: number | null
+          evidence_present_pct?: number | null
+          gaps_closed?: number | null
+          id?: string
+          module_scores?: Json | null
+          ready_score?: number | null
+          run_id?: string | null
+          unresolved_high_risk?: number | null
+          user_id: string
+          week_start: string
+        }
+        Update: {
+          avg_resolution_hours?: number | null
+          created_at?: string
+          escalation_count?: number | null
+          estimated_hours_saved?: number | null
+          evidence_present_pct?: number | null
+          gaps_closed?: number | null
+          id?: string
+          module_scores?: Json | null
+          ready_score?: number | null
+          run_id?: string | null
+          unresolved_high_risk?: number | null
+          user_id?: string
+          week_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "digital_labor_metrics_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "digital_labor_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      digital_labor_runs: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          demo_modules: string[] | null
+          digest_id: string | null
+          duration_ms: number | null
+          error_message: string | null
+          escalations_count: number | null
+          findings_count: number | null
+          id: string
+          live_modules: string[] | null
+          modules_scanned: string[] | null
+          ready_score: number | null
+          started_at: string
+          status: string
+          tasks_created: number | null
+          trigger_type: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          demo_modules?: string[] | null
+          digest_id?: string | null
+          duration_ms?: number | null
+          error_message?: string | null
+          escalations_count?: number | null
+          findings_count?: number | null
+          id?: string
+          live_modules?: string[] | null
+          modules_scanned?: string[] | null
+          ready_score?: number | null
+          started_at?: string
+          status?: string
+          tasks_created?: number | null
+          trigger_type?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          demo_modules?: string[] | null
+          digest_id?: string | null
+          duration_ms?: number | null
+          error_message?: string | null
+          escalations_count?: number | null
+          findings_count?: number | null
+          id?: string
+          live_modules?: string[] | null
+          modules_scanned?: string[] | null
+          ready_score?: number | null
+          started_at?: string
+          status?: string
+          tasks_created?: number | null
+          trigger_type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "digital_labor_runs_digest_id_fkey"
+            columns: ["digest_id"]
+            isOneToOne: false
+            referencedRelation: "digital_labor_digests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       digital_labor_tasks: {
         Row: {
           ai_confidence: number | null
@@ -2752,6 +2876,62 @@ export type Database = {
         }
         Relationships: []
       }
+      evidence_requirements: {
+        Row: {
+          created_at: string
+          description: string | null
+          evidence_type: string
+          golden_library_item_id: string | null
+          id: string
+          is_active: boolean
+          program_type: string | null
+          required_frequency: string | null
+          rule_area: string
+          rule_reference: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          evidence_type?: string
+          golden_library_item_id?: string | null
+          id?: string
+          is_active?: boolean
+          program_type?: string | null
+          required_frequency?: string | null
+          rule_area: string
+          rule_reference?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          evidence_type?: string
+          golden_library_item_id?: string | null
+          id?: string
+          is_active?: boolean
+          program_type?: string | null
+          required_frequency?: string | null
+          rule_area?: string
+          rule_reference?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evidence_requirements_golden_library_item_id_fkey"
+            columns: ["golden_library_item_id"]
+            isOneToOne: false
+            referencedRelation: "golden_library_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       evv_caregivers: {
         Row: {
           certifications: string[] | null
@@ -3303,6 +3483,75 @@ export type Database = {
           completed_tasks?: string[]
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      golden_library_items: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          category: string
+          content: string | null
+          created_at: string
+          description: string | null
+          effective_date: string | null
+          file_name: string | null
+          file_path: string | null
+          id: string
+          metadata: Json | null
+          retired_at: string | null
+          rule_references: string[] | null
+          status: string
+          tags: string[] | null
+          tier: number
+          title: string
+          updated_at: string
+          user_id: string
+          version: number
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          category?: string
+          content?: string | null
+          created_at?: string
+          description?: string | null
+          effective_date?: string | null
+          file_name?: string | null
+          file_path?: string | null
+          id?: string
+          metadata?: Json | null
+          retired_at?: string | null
+          rule_references?: string[] | null
+          status?: string
+          tags?: string[] | null
+          tier?: number
+          title: string
+          updated_at?: string
+          user_id: string
+          version?: number
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          category?: string
+          content?: string | null
+          created_at?: string
+          description?: string | null
+          effective_date?: string | null
+          file_name?: string | null
+          file_path?: string | null
+          id?: string
+          metadata?: Json | null
+          retired_at?: string | null
+          rule_references?: string[] | null
+          status?: string
+          tags?: string[] | null
+          tier?: number
+          title?: string
+          updated_at?: string
+          user_id?: string
+          version?: number
         }
         Relationships: []
       }
