@@ -1,0 +1,160 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { CheckCircle2, Shield, Clock, Zap, Star, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const setupSteps = [
+  "Workflow mapping & role card",
+  "Golden library build & template alignment",
+  "Provider onboarding intake form",
+  "Integration to Compass modules",
+  "Guardrails & permissions setup",
+  "Test suite & go-live checklist",
+];
+
+const ongoingItems = [
+  "Monitoring & optimization",
+  "New templates added monthly",
+  "Quarterly rules refresh & scenario testing",
+  "Monthly performance report",
+];
+
+const guaranteeText =
+  "If the Digital Labor worker does not produce the weekly Risk Digest and Missing Evidence List consistently for 30 days after go-live, we keep working at no cost until it does.";
+
+export function DigitalLaborPricing() {
+  return (
+    <div className="space-y-6">
+      {/* Hero */}
+      <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10">
+        <CardContent className="py-8 text-center">
+          <Badge variant="outline" className="mb-4 text-primary border-primary/30">
+            Done-For-You Digital Labor
+          </Badge>
+          <h2 className="text-2xl font-bold tracking-tight mb-2">
+            Compliance Compass Digital Labor Setup
+          </h2>
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            Your AI Audit Readiness Specialist — deployed, configured, and optimized for your agency.
+            Catch gaps before reviews. Save 10+ hours per week.
+          </p>
+        </CardContent>
+      </Card>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Setup */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              <Zap className="h-4 w-4 text-primary" />
+              One-Time Setup
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-3">
+              {setupSteps.map((step, idx) => (
+                <li key={idx} className="flex items-start gap-2.5 text-sm">
+                  <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+
+        {/* Ongoing */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              <Clock className="h-4 w-4 text-primary" />
+              Ongoing Monthly
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-3">
+              {ongoingItems.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2.5 text-sm">
+                  <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* What You Get */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base flex items-center gap-2">
+            <Star className="h-4 w-4 text-primary" />
+            Weekly Deliverables
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { title: "Compliance Risk Digest", desc: "Top issues, due dates, owners — every week" },
+              { title: "Missing Evidence List", desc: "By rule area and by client or program" },
+              { title: "Draft Fixes", desc: "Templates, notes, corrective language, staff reminders" },
+              { title: "Ready for Review Score", desc: "Simple, honest readiness rating per module" },
+            ].map((item, idx) => (
+              <div key={idx} className="p-3 rounded-lg border bg-card">
+                <p className="text-sm font-medium">{item.title}</p>
+                <p className="text-xs text-muted-foreground mt-1">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Success Metrics */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Success Scoreboard</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {[
+              { metric: "Required Items Present", target: "95%+" },
+              { metric: "Gaps Closed Before Deadline", target: "90%+" },
+              { metric: "Days Since Unresolved High Risk", target: "< 7" },
+              { metric: "Admin Time Saved", target: "10+ hrs/wk" },
+            ].map((item, idx) => (
+              <div key={idx} className="text-center p-3 rounded-lg border">
+                <p className="text-lg font-bold text-primary">{item.target}</p>
+                <p className="text-xs text-muted-foreground mt-1">{item.metric}</p>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Guarantee */}
+      <Card className="border-green-300 dark:border-green-800 bg-green-50/50 dark:bg-green-950/20">
+        <CardContent className="py-6">
+          <div className="flex items-start gap-3">
+            <Shield className="h-6 w-6 text-green-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold text-green-700 dark:text-green-400 mb-1">Our Guarantee</p>
+              <p className="text-sm leading-relaxed">{guaranteeText}</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* CTA */}
+      <Card>
+        <CardContent className="py-6 text-center">
+          <p className="text-sm text-muted-foreground mb-4">
+            Included with Professional, Agency, and Enterprise plans.
+          </p>
+          <Button size="lg" className="gap-2">
+            Get Started <ArrowRight className="h-4 w-4" />
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
