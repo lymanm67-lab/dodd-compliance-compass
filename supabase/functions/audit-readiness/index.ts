@@ -9,7 +9,7 @@ const corsHeaders = {
 
 interface AuditRequest {
   action: "scan" | "check_record" | "generate_digest";
-  source?: string; // certifications, training, incidents, documents, billing, ehr
+  source?: string;
   recordId?: string;
 }
 
@@ -33,20 +33,16 @@ serve(async (req) => {
     const lovableApiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!lovableApiKey) throw new Error("LOVABLE_API_KEY not configured");
 
-    // Auth client to get user
     const supabaseAuth = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: { user }, error: authError } = await supabaseAuth.auth.getUser();
     if (authError || !user) throw new Error("Unauthorized");
 
-    // Service role client for data access
     const supabase = createClient(supabaseUrl, supabaseKey);
-
     const { action, source, recordId }: AuditRequest = await req.json();
 
     if (action === "scan" || action === "generate_digest") {
-      // Pull data from all compliance modules for this user
       const [certs, training, incidents, documents, billing] = await Promise.all([
         supabase.from("certification_types").select("*").limit(100),
         supabase.from("staff_certifications").select("*").eq("user_id", user.id).limit(200),
@@ -55,44 +51,54 @@ serve(async (req) => {
         supabase.from("billing_claims").select("id, service_code, status, denial_reason, service_date_start").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
       ]);
 
-      // Build a summary of current compliance state (PHI-minimized)
+      const now = new Date();
+      const thirtyDays = new Date();
+      thirtyDays.setDate(thirtyDays.getDate() + 30);
+
       const complianceSnapshot = {
         certifications: {
           total: (training.data || []).length,
-          expired: (training.data || []).filter((c: any) => c.expiration_date && new Date(c.expiration_date) < new Date()).length,
+          expired: (training.data || []).filter((c: any) => c.expiration_date && new Date(c.expiration_date) < now).length,
           expiringSoon: (training.data || []).filter((c: any) => {
             if (!c.expiration_date) return false;
             const exp = new Date(c.expiration_date);
-            const thirtyDays = new Date();
-            thirtyDays.setDate(thirtyDays.getDate() + 30);
-            return exp >= new Date() && exp <= thirtyDays;
+            return exp >= now && exp <= thirtyDays;
           }).length,
+          types: (certs.data || []).map((c: any) => ({ name: c.name, required: c.is_required, validityMonths: c.validity_months })),
         },
         complianceEvents: {
           total: (incidents.data || []).length,
           pending: (incidents.data || []).filter((e: any) => e.status === "pending").length,
-          overdue: (incidents.data || []).filter((e: any) => e.status === "pending" && new Date(e.event_date) < new Date()).length,
+          overdue: (incidents.data || []).filter((e: any) => e.status === "pending" && new Date(e.event_date) < now).length,
+          types: [...new Set((incidents.data || []).map((e: any) => e.event_type))],
         },
         documents: {
           total: (documents.data || []).length,
-          expired: (documents.data || []).filter((d: any) => d.expiration_date && new Date(d.expiration_date) < new Date()).length,
+          expired: (documents.data || []).filter((d: any) => d.expiration_date && new Date(d.expiration_date) < now).length,
+          expiringSoon: (documents.data || []).filter((d: any) => {
+            if (!d.expiration_date) return false;
+            const exp = new Date(d.expiration_date);
+            return exp >= now && exp <= thirtyDays;
+          }).length,
           categories: [...new Set((documents.data || []).map((d: any) => d.category))],
         },
         billing: {
           total: (billing.data || []).length,
           denied: (billing.data || []).filter((b: any) => b.status === "denied").length,
           pending: (billing.data || []).filter((b: any) => b.status === "pending" || b.status === "submitted").length,
+          denialReasons: (billing.data || []).filter((b: any) => b.denial_reason).map((b: any) => b.denial_reason).slice(0, 10),
         },
       };
 
-      // AI analysis
+      // Phase 2: Enhanced prompt with module scores and suggested actions for missing evidence
       const systemPrompt = `You are an Audit Readiness Specialist for Ohio DODD (Department of Developmental Disabilities) agencies. Your job is to review compliance data and identify gaps, risks, and missing evidence that could cause citations during an onsite review.
 
 You follow this process:
 1. VERIFY: Check each area against OAC 5123 standards
 2. CLASSIFY: Mark each finding as "pass", "needs_attention", or "escalate"
-3. DRAFT: For each issue, provide a specific corrective action
+3. DRAFT: For each issue, provide a specific corrective action with ready-to-use language
 4. PRIORITIZE: Order by risk of citation
+5. SCORE: Provide a per-module readiness score
 
 Rules:
 - Never fabricate data. Only reference what is provided.
@@ -100,11 +106,19 @@ Rules:
 - Cite specific OAC sections when relevant.
 - Use confidence levels: high (>0.85), medium (0.6-0.85), low (<0.6)
 - If confidence is low, recommend human review with a brief explanation.
+- For draft fixes, provide SPECIFIC corrective language, staff reminders, or template text that can be directly used.
+- For missing evidence, include a suggestedAction field with the concrete next step.
 
 Respond with a JSON object (no markdown fences) containing:
 {
   "readyScore": number (0-100),
   "summary": "2-3 sentence executive summary",
+  "moduleScores": {
+    "certifications": { "score": 0-100, "issues": number, "detail": "brief assessment" },
+    "documents": { "score": 0-100, "issues": number, "detail": "brief assessment" },
+    "billing": { "score": 0-100, "issues": number, "detail": "brief assessment" },
+    "events": { "score": 0-100, "issues": number, "detail": "brief assessment" }
+  },
   "riskAreas": [
     {
       "area": "string",
@@ -113,7 +127,7 @@ Respond with a JSON object (no markdown fences) containing:
       "finding": "what was found",
       "ruleReference": "OAC section",
       "confidence": 0.0-1.0,
-      "draftFix": "specific corrective action",
+      "draftFix": "SPECIFIC corrective action with ready-to-use language, template text, or staff reminder wording",
       "dueDate": "suggested deadline (ISO date or null)",
       "escalate": false
     }
@@ -121,9 +135,10 @@ Respond with a JSON object (no markdown fences) containing:
   "missingEvidence": [
     {
       "item": "what's missing",
-      "source": "string",
+      "source": "certifications|documents|billing|incidents|ehr",
       "ruleReference": "OAC section",
-      "priority": "high|medium|low"
+      "priority": "high|medium|low",
+      "suggestedAction": "specific next step to obtain this evidence"
     }
   ],
   "recommendations": ["actionable recommendation strings"]
@@ -133,9 +148,9 @@ Respond with a JSON object (no markdown fences) containing:
 
 ${JSON.stringify(complianceSnapshot, null, 2)}
 
-Current date: ${new Date().toISOString().split("T")[0]}
+Current date: ${now.toISOString().split("T")[0]}
 
-Provide a thorough analysis identifying gaps that could lead to citations during an OAC 5123 onsite review.`;
+Provide a thorough analysis identifying gaps that could lead to citations during an OAC 5123 onsite review. Include per-module scores and specific corrective language in draft fixes.`;
 
       const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
         method: "POST",
@@ -171,8 +186,6 @@ Provide a thorough analysis identifying gaps that could lead to citations during
 
       const aiData = await aiResponse.json();
       let content = aiData.choices?.[0]?.message?.content || "";
-      
-      // Strip markdown fences if present
       content = content.replace(/```json\n?/g, "").replace(/```\n?/g, "").trim();
 
       let analysis;
@@ -183,13 +196,14 @@ Provide a thorough analysis identifying gaps that could lead to citations during
         analysis = {
           readyScore: 0,
           summary: "Unable to parse analysis. Please try again.",
+          moduleScores: null,
           riskAreas: [],
           missingEvidence: [],
           recommendations: ["Re-run the audit readiness scan."],
         };
       }
 
-      // Save digest
+      // Save digest with module scores
       const { data: digest, error: digestError } = await supabase
         .from("digital_labor_digests")
         .insert({
@@ -204,6 +218,7 @@ Provide a thorough analysis identifying gaps that could lead to citations during
             reviewed: complianceSnapshot.certifications.total + complianceSnapshot.documents.total,
             gaps: (analysis.riskAreas || []).length,
             resolved: 0,
+            moduleScores: analysis.moduleScores || null,
           },
         })
         .select()
@@ -213,7 +228,7 @@ Provide a thorough analysis identifying gaps that could lead to citations during
         console.error("Digest save error:", digestError);
       }
 
-      // Create tasks from risk areas
+      // Create tasks from risk areas with enhanced draft fixes
       const tasks = [];
       for (const risk of (analysis.riskAreas || [])) {
         const task = {
@@ -241,15 +256,24 @@ Provide a thorough analysis identifying gaps that could lead to citations during
       await supabase.from("digital_labor_audit_log").insert({
         user_id: user.id,
         action: "scan",
-        details: { readyScore: analysis.readyScore, tasksCreated: tasks.length, snapshot: complianceSnapshot },
+        details: {
+          readyScore: analysis.readyScore,
+          tasksCreated: tasks.length,
+          moduleScores: analysis.moduleScores,
+          snapshot: complianceSnapshot,
+        },
         source: "certifications",
         ai_confidence: analysis.readyScore / 100,
         source_used: "OAC 5123 compliance framework",
       });
 
+      // Include moduleScores in the response for immediate UI rendering
       return new Response(JSON.stringify({
         digest: digest || null,
-        analysis,
+        analysis: {
+          ...analysis,
+          moduleScores: analysis.moduleScores || null,
+        },
         tasksCreated: tasks.length,
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -257,15 +281,12 @@ Provide a thorough analysis identifying gaps that could lead to citations during
     }
 
     if (action === "check_record") {
-      // Single record completeness check
       if (!source || !recordId) {
         return new Response(JSON.stringify({ error: "source and recordId required" }), {
           status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
 
-      // Fetch the specific record
-      let recordData: any = null;
       const tableMap: Record<string, string> = {
         certifications: "staff_certifications",
         documents: "documents",
@@ -294,8 +315,8 @@ Provide a thorough analysis identifying gaps that could lead to citations during
         });
       }
 
-      // PHI minimization: redact sensitive fields
-      recordData = { ...data };
+      // PHI minimization
+      const recordData = { ...data };
       delete recordData.ssn_last_four;
       delete recordData.medicaid_id;
       delete recordData.medicare_id;
@@ -309,7 +330,7 @@ Respond with JSON (no markdown fences):
 {
   "complete": true/false,
   "score": 0-100,
-  "issues": [{"field": "string", "issue": "string", "fix": "string", "severity": "critical|high|medium|low"}],
+  "issues": [{"field": "string", "issue": "string", "fix": "specific corrective language or template text to resolve this", "severity": "critical|high|medium|low"}],
   "confidence": 0.0-1.0
 }`;
 
@@ -322,7 +343,7 @@ Respond with JSON (no markdown fences):
         body: JSON.stringify({
           model: "google/gemini-3-flash-preview",
           messages: [
-            { role: "system", content: "You are an Ohio DODD compliance expert. Check records for completeness. Return only valid JSON." },
+            { role: "system", content: "You are an Ohio DODD compliance expert. Check records for completeness. Provide specific corrective language in fixes. Return only valid JSON." },
             { role: "user", content: checkPrompt },
           ],
           stream: false,
@@ -354,7 +375,6 @@ Respond with JSON (no markdown fences):
         checkResult = { complete: false, score: 0, issues: [], confidence: 0 };
       }
 
-      // Log
       await supabase.from("digital_labor_audit_log").insert({
         user_id: user.id,
         action: "check_record",

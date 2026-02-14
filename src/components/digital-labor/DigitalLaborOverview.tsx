@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Loader2, ScanLine, AlertTriangle, CheckCircle2, Clock, TrendingUp, ShieldAlert, FileSearch } from "lucide-react";
+import { Loader2, ScanLine, AlertTriangle, CheckCircle2, Clock, TrendingUp, ShieldAlert, FileSearch, GraduationCap, FileText, Receipt, CalendarCheck, HeartPulse } from "lucide-react";
 import { useAuditReadiness } from "@/hooks/useAuditReadiness";
 import { useDigitalLaborDigests } from "@/hooks/useDigitalLaborDigests";
 import { useDigitalLaborTasks } from "@/hooks/useDigitalLaborTasks";
@@ -32,6 +32,29 @@ function getScoreGrade(score: number) {
   return "F";
 }
 
+function getProgressColor(score: number) {
+  if (score >= 80) return "[&>div]:bg-green-500";
+  if (score >= 60) return "[&>div]:bg-yellow-500";
+  if (score >= 40) return "[&>div]:bg-orange-500";
+  return "[&>div]:bg-red-500";
+}
+
+const moduleIcons: Record<string, typeof FileText> = {
+  certifications: GraduationCap,
+  documents: FileText,
+  billing: Receipt,
+  events: CalendarCheck,
+  ehr: HeartPulse,
+};
+
+const moduleLabels: Record<string, string> = {
+  certifications: "Staff Certifications",
+  documents: "Documents & Policies",
+  billing: "Billing & Claims",
+  events: "Compliance Events",
+  ehr: "EHR / Individuals",
+};
+
 export function DigitalLaborOverview() {
   const { isScanning, runScan, scanResult } = useAuditReadiness();
   const { latestDigest, fetchDigests } = useDigitalLaborDigests();
@@ -47,6 +70,7 @@ export function DigitalLaborOverview() {
   const summary = digest?.summary || "No scan results yet. Run your first audit readiness scan.";
   const riskAreas = digest?.riskAreas ?? digest?.risk_areas ?? [];
   const recommendations = digest?.recommendations ?? [];
+  const moduleScores = digest?.moduleScores ?? digest?.module_scores ?? null;
 
   const openTasks = tasks.filter(t => t.status === "open" || t.status === "in_progress");
   const escalatedTasks = tasks.filter(t => t.status === "escalated");
@@ -78,7 +102,6 @@ export function DigitalLaborOverview() {
 
       {/* Score + Stats Row */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        {/* Ready Score */}
         <Card className="md:col-span-1">
           <CardContent className="pt-6 text-center">
             <div className={cn("text-5xl font-bold mb-1", getScoreColor(readyScore))}>
@@ -92,7 +115,6 @@ export function DigitalLaborOverview() {
           </CardContent>
         </Card>
 
-        {/* Stats Cards */}
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
@@ -135,6 +157,44 @@ export function DigitalLaborOverview() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Per-Module Ready Scores */}
+      {moduleScores && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              <TrendingUp className="h-4 w-4 text-primary" />
+              Ready Score by Module
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {Object.entries(moduleScores).map(([key, mod]: [string, any]) => {
+                const Icon = moduleIcons[key] || FileText;
+                const score = mod?.score ?? 0;
+                const issues = mod?.issues ?? 0;
+                return (
+                  <div key={key} className="flex items-center gap-3 p-3 rounded-lg border bg-card">
+                    <div className="p-2 rounded-lg bg-primary/10 shrink-0">
+                      <Icon className="h-4 w-4 text-primary" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between mb-1">
+                        <p className="text-sm font-medium truncate">{moduleLabels[key] || key}</p>
+                        <span className={cn("text-sm font-bold", getScoreColor(score))}>{score}%</span>
+                      </div>
+                      <Progress value={score} className={cn("h-1.5", getProgressColor(score))} />
+                      {issues > 0 && (
+                        <p className="text-xs text-muted-foreground mt-1">{issues} issue{issues !== 1 ? "s" : ""} found</p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Summary */}
       <Card>

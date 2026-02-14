@@ -45,5 +45,5 @@ The 'Digital Labor AI' module introduces an AI-powered Audit Readiness Specialis
 
 ## Phases
 - Phase 1 (Complete): Dashboard, scan engine, task creation, audit trail
-- Phase 2 (Planned): Draft Fixes engine, Missing Evidence List, Ready Score per module, weekly cadence
+- Phase 2 (Complete): Draft Fixes engine with copy/edit/apply actions, Missing Evidence List grouped by source with suggested actions, Ready Score per module (certifications, documents, billing, events), enhanced AI prompt with module-level scoring
 - Phase 3 (Planned): Act with approval mode, 90-day roadmap, QA test suite, pricing page

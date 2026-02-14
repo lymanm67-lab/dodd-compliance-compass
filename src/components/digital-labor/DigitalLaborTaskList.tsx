@@ -1,14 +1,16 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useDigitalLaborTasks, DigitalLaborTask } from "@/hooks/useDigitalLaborTasks";
-import { Loader2, CheckCircle2, AlertTriangle, ArrowUpRight, Clock, ListChecks } from "lucide-react";
+import { Loader2, CheckCircle2, AlertTriangle, ArrowUpRight, Clock, ListChecks, Copy, Pencil, Send, X } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronDown } from "lucide-react";
+import { toast } from "sonner";
 
 const severityColors: Record<string, string> = {
   critical: "bg-red-500/10 text-red-600 border-red-200",
@@ -99,7 +101,21 @@ export function DigitalLaborTaskList() {
 
 function TaskCard({ task, onStatusChange }: { task: DigitalLaborTask; onStatusChange: (id: string, status: string) => void }) {
   const [open, setOpen] = useState(false);
+  const [editingFix, setEditingFix] = useState(false);
+  const [editedFix, setEditedFix] = useState(task.draft_fix || "");
   const StatusIcon = statusIcons[task.status] || Clock;
+
+  const handleCopyFix = () => {
+    if (task.draft_fix) {
+      navigator.clipboard.writeText(task.draft_fix);
+      toast.success("Draft fix copied to clipboard");
+    }
+  };
+
+  const handleApplyFix = () => {
+    toast.success("Draft fix marked as applied. Task moved to resolved.");
+    onStatusChange(task.id, "resolved");
+  };
 
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
@@ -129,6 +145,11 @@ function TaskCard({ task, onStatusChange }: { task: DigitalLaborTask; onStatusCh
                       AI: {Math.round(Number(task.ai_confidence) * 100)}%
                     </span>
                   )}
+                  {task.draft_fix && (
+                    <Badge variant="secondary" className="text-xs gap-1">
+                      <Pencil className="h-3 w-3" /> Draft Fix
+                    </Badge>
+                  )}
                 </div>
               </div>
               <ChevronDown className={cn("h-4 w-4 text-muted-foreground transition-transform", open && "rotate-180")} />
@@ -141,20 +162,59 @@ function TaskCard({ task, onStatusChange }: { task: DigitalLaborTask; onStatusCh
             {task.description && (
               <p className="text-sm text-muted-foreground mt-3 whitespace-pre-line">{task.description}</p>
             )}
+
+            {/* Draft Fix Section - Enhanced */}
             {task.draft_fix && (
               <div className="mt-3 p-3 bg-primary/5 rounded-lg border border-primary/10">
-                <p className="text-xs font-medium text-primary mb-1">Suggested Fix</p>
-                <p className="text-sm">{task.draft_fix}</p>
+                <div className="flex items-center justify-between mb-2">
+                  <p className="text-xs font-medium text-primary">AI Draft Fix</p>
+                  <div className="flex gap-1">
+                    <Button size="sm" variant="ghost" className="h-6 px-2 text-xs gap-1" onClick={handleCopyFix}>
+                      <Copy className="h-3 w-3" /> Copy
+                    </Button>
+                    <Button size="sm" variant="ghost" className="h-6 px-2 text-xs gap-1" onClick={() => setEditingFix(!editingFix)}>
+                      <Pencil className="h-3 w-3" /> {editingFix ? "Cancel" : "Edit"}
+                    </Button>
+                  </div>
+                </div>
+                {editingFix ? (
+                  <div className="space-y-2">
+                    <Textarea
+                      value={editedFix}
+                      onChange={(e) => setEditedFix(e.target.value)}
+                      className="text-sm min-h-[80px]"
+                    />
+                    <div className="flex gap-2">
+                      <Button size="sm" className="text-xs gap-1" onClick={handleApplyFix}>
+                        <CheckCircle2 className="h-3 w-3" /> Apply & Resolve
+                      </Button>
+                      <Button size="sm" variant="outline" className="text-xs gap-1" onClick={() => setEditingFix(false)}>
+                        <X className="h-3 w-3" /> Cancel
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <p className="text-sm whitespace-pre-line">{task.draft_fix}</p>
+                    <div className="flex gap-2 mt-2">
+                      <Button size="sm" variant="default" className="text-xs gap-1" onClick={handleApplyFix}>
+                        <CheckCircle2 className="h-3 w-3" /> Apply Fix & Resolve
+                      </Button>
+                    </div>
+                  </>
+                )}
               </div>
             )}
+
             {task.escalation_notes && (
               <div className="mt-3 p-3 bg-red-50 dark:bg-red-950/20 rounded-lg border border-red-200 dark:border-red-800">
                 <p className="text-xs font-medium text-red-600 mb-1">⚠️ Escalation Note</p>
                 <p className="text-sm">{task.escalation_notes}</p>
               </div>
             )}
+
             <div className="flex gap-2 mt-4 flex-wrap">
-              {task.status !== "resolved" && (
+              {task.status !== "resolved" && !task.draft_fix && (
                 <Button size="sm" variant="default" onClick={() => onStatusChange(task.id, "resolved")}>
                   Mark Resolved
                 </Button>

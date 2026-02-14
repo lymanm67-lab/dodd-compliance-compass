@@ -11,6 +11,7 @@ export interface DigestRecord {
   recommendations: any[];
   stats: any;
   generated_at: string;
+  module_scores?: Record<string, { score: number; issues: number; detail: string }> | null;
 }
 
 export function useDigitalLaborDigests() {
@@ -27,7 +28,11 @@ export function useDigitalLaborDigests() {
       .eq("user_id", user.id)
       .order("generated_at", { ascending: false })
       .limit(10);
-    setDigests((data as DigestRecord[]) || []);
+    const enriched = ((data as DigestRecord[]) || []).map(d => ({
+      ...d,
+      module_scores: d.stats?.moduleScores || null,
+    }));
+    setDigests(enriched);
     setLoading(false);
   };
 
