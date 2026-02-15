@@ -144,7 +144,7 @@ export default function AdminAnalyticsPage() {
       
       <main className="flex-grow container mx-auto px-4 py-8">
         <div className="mb-8 text-center sm:text-left">
-          <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2 whitespace-nowrap">
+          <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
             Consultation Analytics
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">

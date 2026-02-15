@@ -92,7 +92,7 @@ export function GenericPOCTemplate() {
                     <Search className="h-5 w-5 text-red-500" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-base sm:text-lg whitespace-nowrap">R - ROOT CAUSE</h3>
+                    <h3 className="font-bold text-base sm:text-lg">R - ROOT CAUSE</h3>
                     <p className="text-xs text-muted-foreground">Analyze the Why</p>
                   </div>
                 </div>
@@ -120,7 +120,7 @@ export function GenericPOCTemplate() {
                     <Wrench className="h-5 w-5 text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg whitespace-nowrap">I - IMPLEMENT</h3>
+                    <h3 className="font-bold text-base sm:text-lg">I - IMPLEMENT</h3>
                     <p className="text-xs text-muted-foreground">Take Corrective Action</p>
                   </div>
                 </div>

@@ -281,7 +281,7 @@ export default function DecisionsPage() {
                 <div className="w-16 h-16 rounded-full bg-gold/20 flex items-center justify-center mx-auto mb-4">
                   <Lightbulb className="h-8 w-8 text-gold" />
                 </div>
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                   Decision Tool
                 </h1>
                 <p className="text-muted-foreground mt-1 max-w-md mx-auto">

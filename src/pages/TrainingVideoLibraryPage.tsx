@@ -140,7 +140,7 @@ export default function TrainingVideoLibraryPage() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-4 mb-8 text-center md:text-left">
           <div>
-            <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">Training Videos</h1>
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">Training Videos</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               Required DODD compliance videos
             </p>

@@ -279,7 +279,7 @@ export default function StaffVerificationPage() {
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 mb-4">
               <Shield className="h-8 w-8 text-accent" />
             </div>
-            <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">
               Staff Certification Verification
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-2">

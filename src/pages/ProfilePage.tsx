@@ -126,7 +126,7 @@ export default function ProfilePage() {
               <ArrowLeft className="h-5 w-5" />
             </Button>
             <div>
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">Profile & Settings</h1>
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">Profile & Settings</h1>
               <p className="text-xs sm:text-sm text-muted-foreground">Manage your account</p>
             </div>
           </div>

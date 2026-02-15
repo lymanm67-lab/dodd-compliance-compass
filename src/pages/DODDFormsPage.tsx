@@ -497,7 +497,7 @@ export default function DODDFormsPage() {
             <FileText className="w-4 h-4" />
             Official Resources
           </div>
-          <h1 className="text-xl sm:text-2xl md:text-4xl font-display font-bold text-foreground mb-3 whitespace-nowrap">
+          <h1 className="text-xl sm:text-2xl md:text-4xl font-display font-bold text-foreground mb-3">
             DODD Forms & Resources
           </h1>
           <p className="text-xs sm:text-sm md:text-lg text-muted-foreground max-w-2xl mx-auto">

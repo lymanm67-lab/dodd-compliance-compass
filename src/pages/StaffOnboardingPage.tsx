@@ -339,7 +339,7 @@ export default function StaffOnboardingPage() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">Staff Onboarding</h1>
+              <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">Staff Onboarding</h1>
               {isDemoMode && <DemoDataBadge />}
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">

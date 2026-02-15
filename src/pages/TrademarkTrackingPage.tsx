@@ -234,7 +234,7 @@ export function TrademarkTrackingPage() {
                 <Bookmark className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                   Trademark Tracking
                 </h1>
                 <p className="text-xs sm:text-sm text-muted-foreground">

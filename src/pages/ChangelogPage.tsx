@@ -84,7 +84,7 @@ export default function ChangelogPage() {
                   <Rocket className="h-7 w-7 text-primary-foreground" />
                 </div>
                 <div>
-                  <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                     What's New
                   </h1>
                   <p className="text-xs sm:text-sm text-muted-foreground">
@@ -132,25 +132,25 @@ export default function ChangelogPage() {
                       <Card className={`overflow-hidden ${entryIndex === 0 ? "border-primary/30 shadow-lg shadow-primary/5" : ""}`}>
                         <CardContent className="p-0">
                           {/* Version header */}
-                          <div className={`px-5 py-3 flex items-center justify-between border-b ${
+                          <div className={`px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b ${
                             entryIndex === 0 ? "bg-primary/5 border-primary/20" : "bg-muted/30 border-border"
                           }`}>
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                               <Badge 
                                 variant={entryIndex === 0 ? "default" : "secondary"}
-                                className={entryIndex === 0 ? "bg-primary" : ""}
+                                className={`${entryIndex === 0 ? "bg-primary" : ""} flex-shrink-0`}
                               >
                                 v{entry.version}
                               </Badge>
                               {entryIndex === 0 && (
-                                <Badge variant="outline" className="border-emerald-500/50 text-emerald-400 text-xs">
+                                <Badge variant="outline" className="border-emerald-500/50 text-emerald-400 text-xs flex-shrink-0">
                                   Latest
                                 </Badge>
                               )}
                             </div>
-                            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                            <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-muted-foreground flex-shrink-0">
                               <Clock className="h-3 w-3" />
-                              {entry.date} · {entry.time} EST
+                              <span>{entry.date} · {entry.time} EST</span>
                             </div>
                           </div>
                           
