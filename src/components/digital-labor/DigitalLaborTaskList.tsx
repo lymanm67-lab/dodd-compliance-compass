@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useDigitalLaborTasks, DigitalLaborTask } from "@/hooks/useDigitalLaborTasks";
+import { useDemo } from "@/contexts/DemoContext";
+import { DEMO_TASKS } from "@/data/demoDigitalLaborData";
 import { Loader2, CheckCircle2, AlertTriangle, ArrowUpRight, Clock, ListChecks, Copy, Pencil, Send, X } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -29,23 +31,34 @@ const statusIcons: Record<string, typeof CheckCircle2> = {
 };
 
 export function DigitalLaborTaskList() {
+  const { isDemoMode } = useDemo();
   const { tasks, loading, updateTaskStatus } = useDigitalLaborTasks();
   const [filterStatus, setFilterStatus] = useState("all");
   const [filterSeverity, setFilterSeverity] = useState("all");
 
-  const filtered = tasks.filter(t => {
+  const effectiveTasks = isDemoMode ? DEMO_TASKS : tasks;
+
+  const filtered = effectiveTasks.filter(t => {
     if (filterStatus !== "all" && t.status !== filterStatus) return false;
     if (filterSeverity !== "all" && t.severity !== filterSeverity) return false;
     return true;
   });
 
-  if (loading) {
+  if (!isDemoMode && loading) {
     return (
       <div className="flex items-center justify-center py-12">
         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
       </div>
     );
   }
+
+  const handleStatusChange = (id: string, status: string) => {
+    if (isDemoMode) {
+      toast.info("Status changes are disabled in Demo Mode");
+      return;
+    }
+    updateTaskStatus(id, status);
+  };
 
   return (
     <div className="space-y-4">
@@ -91,7 +104,7 @@ export function DigitalLaborTaskList() {
       ) : (
         <div className="space-y-2">
           {filtered.map((task) => (
-            <TaskCard key={task.id} task={task} onStatusChange={updateTaskStatus} />
+            <TaskCard key={task.id} task={task} onStatusChange={handleStatusChange} isDemo={isDemoMode} />
           ))}
         </div>
       )}
@@ -99,7 +112,7 @@ export function DigitalLaborTaskList() {
   );
 }
 
-function TaskCard({ task, onStatusChange }: { task: DigitalLaborTask; onStatusChange: (id: string, status: string) => void }) {
+function TaskCard({ task, onStatusChange, isDemo }: { task: DigitalLaborTask; onStatusChange: (id: string, status: string) => void; isDemo?: boolean }) {
   const [open, setOpen] = useState(false);
   const [editingFix, setEditingFix] = useState(false);
   const [editedFix, setEditedFix] = useState(task.draft_fix || "");
@@ -113,6 +126,10 @@ function TaskCard({ task, onStatusChange }: { task: DigitalLaborTask; onStatusCh
   };
 
   const handleApplyFix = () => {
+    if (isDemo) {
+      toast.info("Apply actions are disabled in Demo Mode");
+      return;
+    }
     toast.success("Draft fix marked as applied. Task moved to resolved.");
     onStatusChange(task.id, "resolved");
   };
@@ -163,7 +180,7 @@ function TaskCard({ task, onStatusChange }: { task: DigitalLaborTask; onStatusCh
               <p className="text-sm text-muted-foreground mt-3 whitespace-pre-line">{task.description}</p>
             )}
 
-            {/* Draft Fix Section - Enhanced */}
+            {/* Draft Fix Section */}
             {task.draft_fix && (
               <div className="mt-3 p-3 bg-primary/5 rounded-lg border border-primary/10">
                 <div className="flex items-center justify-between mb-2">
@@ -172,12 +189,14 @@ function TaskCard({ task, onStatusChange }: { task: DigitalLaborTask; onStatusCh
                     <Button size="sm" variant="ghost" className="h-6 px-2 text-xs gap-1" onClick={handleCopyFix}>
                       <Copy className="h-3 w-3" /> Copy
                     </Button>
-                    <Button size="sm" variant="ghost" className="h-6 px-2 text-xs gap-1" onClick={() => setEditingFix(!editingFix)}>
-                      <Pencil className="h-3 w-3" /> {editingFix ? "Cancel" : "Edit"}
-                    </Button>
+                    {!isDemo && (
+                      <Button size="sm" variant="ghost" className="h-6 px-2 text-xs gap-1" onClick={() => setEditingFix(!editingFix)}>
+                        <Pencil className="h-3 w-3" /> {editingFix ? "Cancel" : "Edit"}
+                      </Button>
+                    )}
                   </div>
                 </div>
-                {editingFix ? (
+                {editingFix && !isDemo ? (
                   <div className="space-y-2">
                     <Textarea
                       value={editedFix}
@@ -196,11 +215,13 @@ function TaskCard({ task, onStatusChange }: { task: DigitalLaborTask; onStatusCh
                 ) : (
                   <>
                     <p className="text-sm whitespace-pre-line">{task.draft_fix}</p>
-                    <div className="flex gap-2 mt-2">
-                      <Button size="sm" variant="default" className="text-xs gap-1" onClick={handleApplyFix}>
-                        <CheckCircle2 className="h-3 w-3" /> Apply Fix & Resolve
-                      </Button>
-                    </div>
+                    {!isDemo && (
+                      <div className="flex gap-2 mt-2">
+                        <Button size="sm" variant="default" className="text-xs gap-1" onClick={handleApplyFix}>
+                          <CheckCircle2 className="h-3 w-3" /> Apply Fix & Resolve
+                        </Button>
+                      </div>
+                    )}
                   </>
                 )}
               </div>
@@ -213,23 +234,25 @@ function TaskCard({ task, onStatusChange }: { task: DigitalLaborTask; onStatusCh
               </div>
             )}
 
-            <div className="flex gap-2 mt-4 flex-wrap">
-              {task.status !== "resolved" && !task.draft_fix && (
-                <Button size="sm" variant="default" onClick={() => onStatusChange(task.id, "resolved")}>
-                  Mark Resolved
-                </Button>
-              )}
-              {task.status === "open" && (
-                <Button size="sm" variant="outline" onClick={() => onStatusChange(task.id, "in_progress")}>
-                  Start Working
-                </Button>
-              )}
-              {task.status !== "dismissed" && task.status !== "resolved" && (
-                <Button size="sm" variant="ghost" onClick={() => onStatusChange(task.id, "dismissed")}>
-                  Dismiss
-                </Button>
-              )}
-            </div>
+            {!isDemo && (
+              <div className="flex gap-2 mt-4 flex-wrap">
+                {task.status !== "resolved" && !task.draft_fix && (
+                  <Button size="sm" variant="default" onClick={() => onStatusChange(task.id, "resolved")}>
+                    Mark Resolved
+                  </Button>
+                )}
+                {task.status === "open" && (
+                  <Button size="sm" variant="outline" onClick={() => onStatusChange(task.id, "in_progress")}>
+                    Start Working
+                  </Button>
+                )}
+                {task.status !== "dismissed" && task.status !== "resolved" && (
+                  <Button size="sm" variant="ghost" onClick={() => onStatusChange(task.id, "dismissed")}>
+                    Dismiss
+                  </Button>
+                )}
+              </div>
+            )}
             {task.due_date && (
               <p className="text-xs text-muted-foreground mt-3">
                 Due: {format(new Date(task.due_date), "MMM d, yyyy")}

@@ -13,6 +13,7 @@ import { DigitalLaborGoldenLibrary } from "@/components/digital-labor/DigitalLab
 import { DigitalLaborEvidenceRequirements } from "@/components/digital-labor/DigitalLaborEvidenceRequirements";
 import { DigitalLaborEvaluation } from "@/components/digital-labor/DigitalLaborEvaluation";
 import { RoleGate, ROLE_PERMISSIONS } from "@/components/RoleGate";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent } from "@/components/ui/card";
 import { ShieldAlert } from "lucide-react";
@@ -44,6 +45,12 @@ export default function DigitalLaborPage() {
 
       <RoleGate allowed={ROLE_PERMISSIONS.digitalLabor} fallback={accessDeniedFallback}>
       <div className="container mx-auto px-4 py-6 max-w-7xl">
+        {/* Demo Mode Activation Tip */}
+        <DemoModeActivationTip
+          description="a realistic 'Week 3 of Service' scenario with sample audit findings, tasks, risk areas, and weekly metrics"
+          className="mb-6"
+        />
+
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center gap-3 mb-2">
