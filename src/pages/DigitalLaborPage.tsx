@@ -28,7 +28,7 @@ export default function DigitalLaborPage() {
           <ShieldAlert className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
           <h2 className="text-xl font-semibold mb-2">Access Restricted</h2>
           <p className="text-muted-foreground max-w-md mx-auto">
-            Digital Labor AI is available to Administrators, Agency Owners, and QA Leads.
+            The Audit Readiness Specialist is available to Administrators, Agency Owners, and QA Leads.
             Contact your administrator to request access.
           </p>
         </CardContent>
@@ -39,7 +39,7 @@ export default function DigitalLaborPage() {
   return (
     <>
       <Helmet>
-        <title>Digital Labor AI | Compliance Compass</title>
+        <title>Audit Readiness Specialist | FocusOS</title>
         <meta name="description" content="AI-powered Audit Readiness Specialist for Ohio DODD compliance" />
       </Helmet>
 
@@ -58,9 +58,9 @@ export default function DigitalLaborPage() {
               <Bot className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Digital Labor AI</h1>
+              <h1 className="text-2xl font-bold tracking-tight">Audit Readiness Specialist</h1>
               <p className="text-muted-foreground text-sm">
-                Audit Readiness Specialist — Your 24/7 compliance worker
+                Your 24/7 AI-powered compliance worker
               </p>
             </div>
           </div>

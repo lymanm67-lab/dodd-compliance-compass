@@ -49,7 +49,7 @@ const phases: RoadmapPhase[] = [
     status: "complete",
     milestones: [
       { title: "Act with Approval Mode", status: "complete", description: "AI suggests actions, human approves before execution" },
-      { title: "90-Day Roadmap", status: "complete", description: "Visual progress tracker for Digital Labor AI rollout" },
+      { title: "90-Day Roadmap", status: "complete", description: "Visual progress tracker for Audit Readiness Specialist rollout" },
       { title: "QA Test Suite", status: "complete", description: "Automated tests for edge function and UI components" },
       { title: "Pricing & Offer Page", status: "complete", description: "In-app productized offer with guarantee and onboarding steps" },
       { title: "Golden Library (Knowledge Base)", status: "complete", description: "4-tier template system with versioning, citations, and admin UI" },

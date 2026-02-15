@@ -122,8 +122,8 @@ export const navCategories: NavCategory[] = [
     icon: FolderOpen,
     iconColor: "text-cyan-400",
     items: [
-      // AI Digital Labor
-      { href: "/digital-labor", label: "Digital Labor AI", icon: Bot, iconColor: "text-violet-500", tier: "professional" },
+      // Audit Readiness Specialist
+      { href: "/digital-labor", label: "Audit Readiness Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional" },
       // People
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional" },
       { href: "/staffing-tools", label: "Staffing Tools", icon: Briefcase, iconColor: "text-indigo-400", tier: "growth" },
