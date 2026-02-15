@@ -31,15 +31,18 @@ export function useCustomSlides() {
 
       if (error) throw error;
 
-      return (data || []).map((slide) => {
-        const { data: urlData } = supabase.storage
-          .from("custom-slides")
-          .getPublicUrl(slide.file_path);
-        return {
-          ...slide,
-          publicUrl: urlData.publicUrl,
-        } as CustomSlide;
-      });
+      const slidesWithUrls = await Promise.all(
+        (data || []).map(async (slide) => {
+          const { data: urlData } = await supabase.storage
+            .from("custom-slides")
+            .createSignedUrl(slide.file_path, 3600); // 1 hour expiry
+          return {
+            ...slide,
+            publicUrl: urlData?.signedUrl || "",
+          } as CustomSlide;
+        })
+      );
+      return slidesWithUrls;
     },
     enabled: !!user,
   });
