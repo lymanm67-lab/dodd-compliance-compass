@@ -6696,6 +6696,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      check_insert_rate_limit: {
+        Args: {
+          _ip_identifier: string
+          _max_per_hour?: number
+          _table_name: string
+        }
+        Returns: boolean
+      }
       cleanup_expired_invitations: { Args: never; Returns: undefined }
       has_role: {
         Args: {
