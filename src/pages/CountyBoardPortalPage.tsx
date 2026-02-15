@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { PartnershipWorkflow } from "@/components/county-board/PartnershipWorkflow";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
@@ -203,6 +205,7 @@ export default function CountyBoardPortalPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6">
+      <PageSEOConfig page="countyBoard" />
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
@@ -240,7 +243,8 @@ export default function CountyBoardPortalPage() {
         <TabsList>
           <TabsTrigger value="directory">County Boards</TabsTrigger>
           <TabsTrigger value="providers">Provider Directory</TabsTrigger>
-          <TabsTrigger value="analytics">Partnership Analytics</TabsTrigger>
+          <TabsTrigger value="partnerships">Partnerships</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics</TabsTrigger>
         </TabsList>
 
         <TabsContent value="directory" className="space-y-4">
@@ -373,6 +377,10 @@ export default function CountyBoardPortalPage() {
               ))}
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="partnerships" className="space-y-4">
+          <PartnershipWorkflow />
         </TabsContent>
 
         <TabsContent value="analytics" className="space-y-4">

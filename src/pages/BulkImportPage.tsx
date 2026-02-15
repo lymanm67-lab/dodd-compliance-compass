@@ -9,6 +9,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { validateCSV, IMPORT_VALIDATION_RULES } from "@/lib/csvValidation";
 import {
   Upload,
   FileSpreadsheet,
@@ -96,15 +98,28 @@ export default function BulkImportPage() {
 
   const handleImport = async () => {
     if (!user || !file) return;
+
+    // Run validation first
+    const text = await file.text();
+    const rows = parseCSV(text);
+    const headers = rows[0];
+    const dataRows = rows.slice(1).filter((r) => r.some((c) => c));
+    
+    const validation = validateCSV(headers, dataRows, activeTab);
+    if (validation.totalErrors > 0) {
+      const allErrors = validation.rowResults.flatMap(r => r.errors);
+      setResult({ total: dataRows.length, success: 0, errors: allErrors.slice(0, 20) });
+      toast.error(`${validation.totalErrors} validation errors found — fix them before importing`);
+      return;
+    }
+    if (validation.totalWarnings > 0) {
+      toast.warning(`${validation.totalWarnings} warnings found — proceeding with import`);
+    }
+
     setImporting(true);
     setResult(null);
 
     try {
-      const text = await file.text();
-      const rows = parseCSV(text);
-      const headers = rows[0];
-      const dataRows = rows.slice(1).filter((r) => r.some((c) => c));
-
       let success = 0;
       const errors: string[] = [];
 
@@ -202,6 +217,7 @@ export default function BulkImportPage() {
   return (
     <Layout>
       <div className="py-6 px-4">
+        <PageSEOConfig page="bulkImport" />
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg">

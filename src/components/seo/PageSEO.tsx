@@ -7,7 +7,6 @@ export const pagesSEO = {
     description: "FocusOS - Purpose-built for Ohio DODD and HCBS providers. From daily monitoring to audit readiness, FocusOS keeps your agency compliant. Join 500+ providers who pass audits with confidence.",
     keywords: "FocusOS, Ohio DODD compliance software, HCBS compliance, DD agency management, audit preparation app, staff training tracker, DODD certification software, Ohio compliance tool, audit-ready operating system, home health compliance",
   },
-  // Paid traffic variant with conversion-focused copy
   homePaid: {
     title: "FocusOS | Free Ohio DODD Compliance Assessment",
     description: "FocusOS - Stop stressing about audits. Get instant compliance insights with our free 5-minute Snapshot. Purpose-built for Ohio DODD and HCBS agencies. No credit card required.",
@@ -187,6 +186,187 @@ export const pagesSEO = {
     title: "Buckeye Health Plan HCBS Training | Ohio Provider Certification",
     description: "Comprehensive Buckeye Health Plan HCBS training for Ohio providers. Learn service codes, EVV requirements, claim submission, prior authorization, and compliance best practices.",
     keywords: "Buckeye Health Plan HCBS, Buckeye provider training, Buckeye Medicaid Ohio, HCBS Buckeye certification, Buckeye EVV, Buckeye claims billing, Buckeye prior authorization, Buckeye home health, Buckeye personal care, Ohio MCO training",
+  },
+  // ========== NEW PAGES (bulk SEO #12) ==========
+  billing: {
+    title: "Medicaid Billing & Claims",
+    description: "Manage Medicaid billing, claims submission, denial tracking, and revenue cycle for your Ohio HCBS agency.",
+    keywords: "Medicaid billing, claims management, denial tracking, HCBS billing, Ohio Medicaid, revenue cycle",
+  },
+  evv: {
+    title: "Electronic Visit Verification (EVV)",
+    description: "Track caregiver clock-ins/outs, GPS verification, and EVV compliance for Ohio Medicaid home-based services.",
+    keywords: "EVV Ohio, electronic visit verification, caregiver tracking, clock-in, GPS verification, Medicaid EVV",
+  },
+  ehr: {
+    title: "Electronic Health Records (EHR)",
+    description: "Manage individual records, care plans, progress notes, and assessments for your Ohio DD agency.",
+    keywords: "EHR DD agency, electronic health records, care plans, progress notes, individual records",
+  },
+  hrHub: {
+    title: "HR Management Hub",
+    description: "Manage staff records, hiring, onboarding, and HR compliance for your Ohio HCBS provider agency.",
+    keywords: "HR management, staff records, hiring, onboarding, HR compliance, HCBS staffing",
+  },
+  incidentReporting: {
+    title: "Incident & MUI Reporting",
+    description: "Report and track incidents, Major Unusual Incidents (MUIs), and ensure timely resolution per Ohio DODD requirements.",
+    keywords: "incident reporting, MUI, major unusual incidents, DODD reporting, incident tracking",
+  },
+  digitalLabor: {
+    title: "Digital Labor AI Compliance",
+    description: "AI-powered compliance monitoring that automatically scans for gaps, generates tasks, and keeps your agency audit-ready.",
+    keywords: "AI compliance, digital labor, automated monitoring, compliance AI, audit automation",
+  },
+  mockAudit: {
+    title: "Mock Audit Simulator",
+    description: "Prepare for DODD audits with our mock audit tool. Simulate audit scenarios and identify compliance gaps before the real thing.",
+    keywords: "mock audit, audit simulator, DODD audit prep, compliance testing, audit readiness",
+  },
+  emailMarketing: {
+    title: "Email Marketing & Campaigns",
+    description: "Send targeted email campaigns, manage contacts, and automate communications for your HCBS provider agency.",
+    keywords: "email marketing, campaigns, contacts, automation, HCBS communications",
+  },
+  affiliate: {
+    title: "Affiliate Partner Dashboard",
+    description: "Track referrals, commissions, and performance as a FocusOS affiliate partner.",
+    keywords: "affiliate program, referral tracking, commissions, partner dashboard",
+  },
+  countyBoard: {
+    title: "County Board Partnership Portal",
+    description: "B2B platform connecting Ohio County Boards of DD with certified HCBS providers for referrals and compliance coordination.",
+    keywords: "county board, Ohio DD, B2B portal, provider directory, referral management, partnership",
+  },
+  indiana: {
+    title: "Indiana Regulatory Module",
+    description: "Indiana FSSA/DDRS compliance mapping for Ohio providers expanding to Indiana. Waiver programs, IAC rules, and terminology crosswalk.",
+    keywords: "Indiana DD, FSSA, DDRS, IAC rules, Indiana waiver, Ohio to Indiana compliance",
+  },
+  bulkImport: {
+    title: "CSV/Excel Bulk Import",
+    description: "Import clients, staff, certifications, and consulting data in bulk via CSV files with validation.",
+    keywords: "bulk import, CSV import, data migration, staff import, client import",
+  },
+  compliancePDF: {
+    title: "Weekly Compliance PDF Reports",
+    description: "Generate and schedule weekly compliance summary PDF reports with EVV, billing, certifications, and incident data.",
+    keywords: "compliance PDF, weekly report, automated report, compliance summary, audit report",
+  },
+  payrollIntegrations: {
+    title: "Payroll Integrations",
+    description: "Connect QuickBooks, Gusto, ADP, and Paychex to synchronize payroll and financial data with your agency.",
+    keywords: "payroll integration, QuickBooks, Gusto, ADP, Paychex, financial sync",
+  },
+  changelog: {
+    title: "Changelog & Release Notes",
+    description: "See the latest updates, improvements, and new features added to FocusOS.",
+    keywords: "changelog, release notes, updates, new features, product updates",
+  },
+  notifications: {
+    title: "Notifications Center",
+    description: "View and manage all your compliance alerts, reminders, and system notifications.",
+    keywords: "notifications, alerts, reminders, compliance alerts",
+  },
+  profile: {
+    title: "Profile Settings",
+    description: "Manage your account settings, profile information, and notification preferences.",
+    keywords: "profile, settings, account, preferences",
+  },
+  faq: {
+    title: "Frequently Asked Questions",
+    description: "Find answers to common questions about FocusOS, Ohio DODD compliance, and HCBS provider management.",
+    keywords: "FAQ, help, questions, DODD compliance help, FocusOS support",
+  },
+  achievements: {
+    title: "Achievements & Gamification",
+    description: "Track your compliance milestones, earn badges, and celebrate your agency's progress.",
+    keywords: "achievements, badges, milestones, gamification, compliance progress",
+  },
+  waiverComparison: {
+    title: "Ohio Waiver Comparison Tool",
+    description: "Compare Ohio DD waivers side-by-side — IO, Level One, SELF. Services, eligibility, and budget caps.",
+    keywords: "Ohio waivers, IO waiver, Level One, SELF waiver, waiver comparison, DD waivers",
+  },
+  doddForms: {
+    title: "DODD Forms Library",
+    description: "Access and download official Ohio DODD forms, templates, and compliance documents.",
+    keywords: "DODD forms, Ohio DD forms, compliance forms, templates, official documents",
+  },
+  mcoCredentialing: {
+    title: "MCO Credentialing Guide",
+    description: "Step-by-step MCO credentialing guide for Ohio HCBS providers — Buckeye, Molina, CareSource, UHC, Aetna.",
+    keywords: "MCO credentialing, Buckeye, Molina, CareSource, UHC, provider credentialing, Ohio MCO",
+  },
+  odhLicensure: {
+    title: "ODH Licensure Guide",
+    description: "Complete guide to Ohio Department of Health licensure requirements for home health agencies.",
+    keywords: "ODH licensure, Ohio health license, home health license, agency licensing",
+  },
+  successionPlanning: {
+    title: "Succession Planning",
+    description: "Plan for your agency's future with succession planning tools, valuation frameworks, and transition guides.",
+    keywords: "succession planning, agency transition, business valuation, leadership transition",
+  },
+  trainingMatrix: {
+    title: "Training Matrix",
+    description: "Visual matrix of staff training requirements, completion status, and upcoming deadlines.",
+    keywords: "training matrix, staff training, training tracker, compliance training",
+  },
+  consultantDashboard: {
+    title: "Consultant Hub",
+    description: "Manage consulting clients, pipeline, activities, and revenue from your consultant dashboard.",
+    keywords: "consultant dashboard, consulting CRM, client management, pipeline",
+  },
+  communityForum: {
+    title: "Community Forum",
+    description: "Connect with other Ohio HCBS providers, share best practices, and discuss compliance topics.",
+    keywords: "community forum, provider community, HCBS discussion, compliance forum",
+  },
+  expenseTracker: {
+    title: "Expense Tracker",
+    description: "Track agency expenses, categorize spending, and manage receipts for financial compliance.",
+    keywords: "expense tracker, receipt scanning, financial tracking, agency expenses",
+  },
+  groupCoaching: {
+    title: "Group Coaching Sessions",
+    description: "Join live group coaching sessions for Ohio HCBS agency owners and compliance leaders.",
+    keywords: "group coaching, compliance coaching, agency coaching, live sessions",
+  },
+  first30Days: {
+    title: "Your First 30 Days Roadmap",
+    description: "Guided onboarding roadmap for new FocusOS users — Foundation, Core Operations, Go Live, and Optimize.",
+    keywords: "onboarding roadmap, first 30 days, getting started, new user guide",
+  },
+  install: {
+    title: "Install FocusOS App",
+    description: "Install FocusOS as a mobile app on your phone or tablet. Works offline for field staff.",
+    keywords: "install app, PWA, mobile app, offline, install FocusOS",
+  },
+  referralProgram: {
+    title: "Referral Program",
+    description: "Earn rewards by referring other Ohio HCBS agencies to FocusOS.",
+    keywords: "referral program, refer agencies, earn rewards, agency referrals",
+  },
+  staffVerification: {
+    title: "Staff Verification & QR Codes",
+    description: "Verify staff certifications and credentials via QR code scanning for Ohio DD agencies.",
+    keywords: "staff verification, QR code, credential verification, certification scan",
+  },
+  livePoll: {
+    title: "Live Polls & Voting",
+    description: "Create and participate in real-time polls for team meetings and training sessions.",
+    keywords: "live polls, voting, team engagement, real-time polls",
+  },
+  platformRoadmap: {
+    title: "Platform Roadmap",
+    description: "See what's coming next to FocusOS — upcoming features, integrations, and improvements.",
+    keywords: "roadmap, upcoming features, product roadmap, future plans",
+  },
+  commandCenter: {
+    title: "Command Center Dashboard",
+    description: "Your centralized compliance command center — monitor all agency operations, alerts, and key metrics at a glance.",
+    keywords: "command center, dashboard, compliance overview, agency metrics, monitoring",
   },
 };
 
