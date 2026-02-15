@@ -18,6 +18,7 @@ import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
 import { FloGlobalCoach } from "@/components/FloGlobalCoach";
 import { HIPAAComplianceGate } from "@/components/HIPAAComplianceGate";
+import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { Loader2 } from "lucide-react";
 
 // Keep critical-path pages eagerly loaded
@@ -204,6 +205,7 @@ function SmartHome() {
 function ConditionalLayout({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const location = useLocation();
+  useAutoSEO();
   
   const noSidebarRoutes = [
     '/ad-lander',

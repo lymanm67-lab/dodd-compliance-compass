@@ -10,15 +10,42 @@ const config: CapacitorConfig = {
   },
   plugins: {
     SplashScreen: {
-      launchShowDuration: 2000,
-      backgroundColor: "#1a1a2e",
-      showSpinner: false,
+      launchShowDuration: 2500,
+      launchAutoHide: true,
+      backgroundColor: "#0a1628",
+      androidSplashResourceName: "splash",
+      androidScaleType: "CENTER_CROP",
+      showSpinner: true,
+      spinnerColor: "#2563EB",
+      splashFullScreen: true,
+      splashImmersive: true,
     },
     StatusBar: {
-      style: "dark",
-      backgroundColor: "#1a1a2e"
-    }
-  }
+      style: "DARK",
+      backgroundColor: "#0a1628",
+      overlaysWebView: false,
+    },
+    PushNotifications: {
+      presentationOptions: ["badge", "sound", "alert"],
+    },
+    Keyboard: {
+      resize: "body",
+      resizeOnFullScreen: true,
+    },
+    LocalNotifications: {
+      smallIcon: "ic_stat_icon",
+      iconColor: "#2563EB",
+    },
+  },
+  android: {
+    allowMixedContent: true,
+    backgroundColor: "#0a1628",
+  },
+  ios: {
+    contentInset: "automatic",
+    backgroundColor: "#0a1628",
+    preferredContentMode: "mobile",
+  },
 };
 
 export default config;
