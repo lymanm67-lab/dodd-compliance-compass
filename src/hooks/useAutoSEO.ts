@@ -38,9 +38,9 @@ const ROUTE_SEO_MAP: Record<string, keyof typeof pagesSEO> = {
   "/first-30-days": "first30Days",
   "/install": "install",
   "/referral-program": "referralProgram",
-  "/staff-verification": "staffVerification",
+  "/verify": "staffVerification",
   "/live-polls": "livePoll",
-  "/platform-roadmap": "platformRoadmap",
+  "/roadmap": "platformRoadmap",
   "/command-center": "commandCenter",
 };
 
