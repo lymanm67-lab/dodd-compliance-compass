@@ -13,6 +13,7 @@ import { DigitalLaborGoldenLibrary } from "@/components/digital-labor/DigitalLab
 import { DigitalLaborEvidenceRequirements } from "@/components/digital-labor/DigitalLaborEvidenceRequirements";
 import { DigitalLaborEvaluation } from "@/components/digital-labor/DigitalLaborEvaluation";
 import { RoleGate, ROLE_PERMISSIONS } from "@/components/RoleGate";
+import { AuditReadinessTTSNavigation } from "@/components/digital-labor/AuditReadinessTTSNavigation";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent } from "@/components/ui/card";
@@ -65,6 +66,9 @@ export default function DigitalLaborPage() {
             </div>
           </div>
         </div>
+
+        {/* TTS Narration */}
+        <AuditReadinessTTSNavigation activeTab={activeTab} />
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="flex w-full overflow-x-auto mb-6">
