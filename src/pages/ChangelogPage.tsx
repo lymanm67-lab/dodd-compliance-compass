@@ -31,6 +31,19 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.6.0",
+    date: "2026-02-15",
+    time: "1:30 PM",
+    changes: [
+      { type: "security", description: "Hardened 9 anonymous INSERT RLS policies with field validation (email regex, length limits, required fields)" },
+      { type: "performance", description: "Added 20 composite database indexes on (user_id, created_at) across key tables" },
+      { type: "performance", description: "Implemented React.lazy code splitting for 120+ pages — ~60% smaller initial bundle" },
+      { type: "improvement", description: "Added per-route ErrorBoundary to isolate page crashes" },
+      { type: "fix", description: "Fixed PWA caching /~oauth redirect during authentication" },
+      { type: "improvement", description: "Rate-limiting function added for anonymous form submissions" },
+    ]
+  },
+  {
     version: "1.5.6",
     date: "2026-02-07",
     time: "1:45 PM",
