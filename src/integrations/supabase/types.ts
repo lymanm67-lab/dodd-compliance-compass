@@ -4535,6 +4535,72 @@ export type Database = {
         }
         Relationships: []
       }
+      payroll_corrections: {
+        Row: {
+          applied_at: string | null
+          client_name: string | null
+          corrected_hours: number | null
+          correction_type: string
+          created_at: string
+          employee_name: string
+          id: string
+          notes: string | null
+          original_entry_id: string | null
+          original_hours: number
+          provider: string
+          provider_response: Json | null
+          reason: string
+          service_code: string | null
+          service_date: string
+          status: string
+          submitted_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          applied_at?: string | null
+          client_name?: string | null
+          corrected_hours?: number | null
+          correction_type?: string
+          created_at?: string
+          employee_name: string
+          id?: string
+          notes?: string | null
+          original_entry_id?: string | null
+          original_hours: number
+          provider: string
+          provider_response?: Json | null
+          reason: string
+          service_code?: string | null
+          service_date: string
+          status?: string
+          submitted_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          applied_at?: string | null
+          client_name?: string | null
+          corrected_hours?: number | null
+          correction_type?: string
+          created_at?: string
+          employee_name?: string
+          id?: string
+          notes?: string | null
+          original_entry_id?: string | null
+          original_hours?: number
+          provider?: string
+          provider_response?: Json | null
+          reason?: string
+          service_code?: string | null
+          service_date?: string
+          status?: string
+          submitted_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       peer_benchmarks: {
         Row: {
           comparison_period: string | null

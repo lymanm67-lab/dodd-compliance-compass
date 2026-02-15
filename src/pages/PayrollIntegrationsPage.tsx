@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PayrollCorrections from "@/components/payroll/PayrollCorrections";
 import { useSearchParams } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -263,6 +264,7 @@ export default function PayrollIntegrationsPage() {
       <Tabs defaultValue="providers" className="space-y-4">
         <TabsList>
           <TabsTrigger value="providers">Providers</TabsTrigger>
+          <TabsTrigger value="corrections">Corrections</TabsTrigger>
           <TabsTrigger value="workflow">How It Works</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
@@ -376,6 +378,10 @@ export default function PayrollIntegrationsPage() {
               })}
             </div>
           )}
+        </TabsContent>
+
+        <TabsContent value="corrections" className="space-y-4">
+          <PayrollCorrections />
         </TabsContent>
 
         <TabsContent value="workflow" className="space-y-4">
