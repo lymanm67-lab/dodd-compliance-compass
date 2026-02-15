@@ -27,6 +27,10 @@ import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { toast } from "sonner";
 import { usePayrollConnections, PayrollProvider } from "@/hooks/usePayrollConnections";
 import { format } from "date-fns";
+import { useDemo } from "@/contexts/DemoContext";
+import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
+import { PayrollTTSNavigation } from "@/components/payroll/PayrollTTSNavigation";
+import { DemoDataIndicator } from "@/components/DemoDataBadge";
 
 interface ProviderConfig {
   id: PayrollProvider;
@@ -151,9 +155,33 @@ Step 5: Payment Processing. Your payroll provider processes direct deposits and 
 
 This integration saves over 4 hours per week, reduces errors from manual data entry, enables same-day payroll processing with verified EVV data, and creates a complete audit trail from clock-in to paycheck.`;
 
+// Demo payroll connection data
+const DEMO_CONNECTIONS = [
+  {
+    id: "demo-qb-1",
+    provider: "quickbooks" as PayrollProvider,
+    connected_at: "2026-01-15T10:30:00Z",
+    last_sync_at: "2026-02-15T08:15:00Z",
+    company_name: "Ohio Care Services LLC",
+    sync_enabled: true,
+    sync_frequency: "realtime",
+  },
+  {
+    id: "demo-gusto-1",
+    provider: "gusto" as PayrollProvider,
+    connected_at: "2026-02-01T14:00:00Z",
+    last_sync_at: "2026-02-14T17:45:00Z",
+    company_name: "Buckeye DD Provider Inc",
+    sync_enabled: true,
+    sync_frequency: "realtime",
+  }
+];
+
 export default function PayrollIntegrationsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [isTTSSpeaking, setIsTTSSpeaking] = useState(false);
+  const [activeTab, setActiveTab] = useState("providers");
+  const { isDemoMode } = useDemo();
   const { 
     connections, 
     isLoading, 
@@ -163,6 +191,14 @@ export default function PayrollIntegrationsPage() {
     isConnected, 
     getConnection 
   } = usePayrollConnections();
+
+  // In demo mode, use demo data
+  const effectiveConnections = isDemoMode ? DEMO_CONNECTIONS : connections;
+  const effectiveConnectedCount = effectiveConnections?.length || 0;
+  const effectiveIsConnected = (id: PayrollProvider) => 
+    isDemoMode ? DEMO_CONNECTIONS.some(c => c.provider === id) : isConnected(id);
+  const effectiveGetConnection = (id: PayrollProvider) => 
+    isDemoMode ? DEMO_CONNECTIONS.find(c => c.provider === id) : getConnection(id);
 
   // Handle OAuth callback notifications
   useEffect(() => {
@@ -210,7 +246,7 @@ export default function PayrollIntegrationsPage() {
   };
 
   const getStatusBadge = (provider: ProviderConfig) => {
-    if (isConnected(provider.id)) {
+    if (effectiveIsConnected(provider.id)) {
       return <Badge className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Connected</Badge>;
     }
     if (provider.status === "available") {
@@ -219,10 +255,21 @@ export default function PayrollIntegrationsPage() {
     return <Badge variant="secondary">Coming Soon</Badge>;
   };
 
-  const connectedCount = connections?.length || 0;
+  const connectedCount = effectiveConnectedCount;
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6">
+      {/* Demo Mode Activation Tip */}
+      <DemoModeActivationTip
+        description="sample connected QuickBooks and Gusto accounts with sync history and audio walkthroughs"
+        className="mb-2"
+        onTTSClick={handleTTSToggle}
+        isTTSSpeaking={isTTSSpeaking}
+      />
+
+      {/* Demo Data Indicator */}
+      {isDemoMode && <DemoDataIndicator label="Demo Payroll Data" className="mb-2" />}
+
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
@@ -261,7 +308,10 @@ export default function PayrollIntegrationsPage() {
         </CardContent>
       </Card>
 
-      <Tabs defaultValue="providers" className="space-y-4">
+      {/* TTS Navigation */}
+      <PayrollTTSNavigation activeTab={activeTab} />
+
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <TabsList>
           <TabsTrigger value="providers">Providers</TabsTrigger>
           <TabsTrigger value="corrections">Corrections</TabsTrigger>
@@ -277,7 +327,7 @@ export default function PayrollIntegrationsPage() {
           ) : (
             <div className="grid md:grid-cols-2 gap-4">
               {PAYROLL_PROVIDERS.map((provider) => {
-                const connection = getConnection(provider.id);
+                const connection = effectiveGetConnection(provider.id);
                 const connected = !!connection;
 
                 return (
@@ -512,7 +562,7 @@ export default function PayrollIntegrationsPage() {
                 <h4 className="font-medium mb-3">Connection Status</h4>
                 {connectedCount > 0 ? (
                   <div className="space-y-3">
-                    {connections?.map((conn) => (
+                    {effectiveConnections?.map((conn) => (
                       <div key={conn.id} className="p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2 text-green-800 dark:text-green-200">
