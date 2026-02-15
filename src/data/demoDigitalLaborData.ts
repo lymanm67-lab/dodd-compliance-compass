@@ -1,5 +1,5 @@
 /**
- * Demo seed data for Digital Labor AI — "Week 3 of Service" scenario
+ * Demo seed data for Audit Readiness Specialist — "Week 3 of Service" scenario
  * Shows a realistic agency at 74% audit readiness with active findings
  */
 

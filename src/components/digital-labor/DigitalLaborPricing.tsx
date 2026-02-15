@@ -24,7 +24,7 @@ const ongoingItems = [
 ];
 
 const guaranteeText =
-  "If the Digital Labor worker does not produce the weekly Risk Digest and Missing Evidence List consistently for 30 days after go-live, we keep working at no cost until it does.";
+  "If the Audit Readiness Specialist does not produce the weekly Risk Digest and Missing Evidence List consistently for 30 days after go-live, we keep working at no cost until it does.";
 
 function getScoreColor(score: number) {
   if (score >= 80) return "text-green-600";
@@ -49,10 +49,10 @@ export function DigitalLaborPricing() {
         <CardContent className="py-8">
           <div className="text-center mb-6">
             <Badge variant="outline" className="mb-4 text-primary border-primary/30">
-              Done-For-You Digital Labor
+              Done-For-You Setup
             </Badge>
             <h2 className="text-2xl font-bold tracking-tight mb-2">
-              Compliance Compass Digital Labor Setup
+              Audit Readiness Specialist Setup
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
               Your AI Audit Readiness Specialist — deployed, configured, and optimized for your agency.
@@ -104,7 +104,7 @@ export function DigitalLaborPricing() {
                   Your agency has {openTasks.length} open compliance gap{openTasks.length !== 1 ? "s" : ""}
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Digital Labor catches these automatically every week and drafts fixes before your next review.
+                  The Audit Readiness Specialist catches these automatically every week and drafts fixes before your next review.
                   Each unresolved gap is a potential citation risk.
                 </p>
               </div>
