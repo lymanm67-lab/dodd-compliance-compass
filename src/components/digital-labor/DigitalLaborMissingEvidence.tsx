@@ -2,6 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { FileSearch, AlertCircle, GraduationCap, FileText, Receipt, CalendarCheck, HeartPulse } from "lucide-react";
 import { useDigitalLaborDigests } from "@/hooks/useDigitalLaborDigests";
+import { useDemo } from "@/contexts/DemoContext";
+import { DEMO_DIGEST } from "@/data/demoDigitalLaborData";
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 
@@ -32,8 +34,12 @@ const sourceLabels: Record<string, string> = {
 };
 
 export function DigitalLaborMissingEvidence() {
+  const { isDemoMode } = useDemo();
   const { latestDigest } = useDigitalLaborDigests();
-  const missingEvidence = latestDigest?.missing_evidence || [];
+
+  const missingEvidence = isDemoMode
+    ? (DEMO_DIGEST.missing_evidence || [])
+    : (latestDigest?.missing_evidence || []);
 
   // Group by source
   const grouped = useMemo(() => {
@@ -43,7 +49,6 @@ export function DigitalLaborMissingEvidence() {
       if (!groups[key]) groups[key] = [];
       groups[key].push(item);
     }
-    // Sort groups by priority count (high first)
     return Object.entries(groups).sort(([, a], [, b]) => {
       const highA = a.filter((i: any) => i.priority === "high").length;
       const highB = b.filter((i: any) => i.priority === "high").length;

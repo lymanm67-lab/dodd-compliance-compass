@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Shield, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
+import { DEMO_AUDIT_LOG } from "@/data/demoDigitalLaborData";
 import { format } from "date-fns";
 
 interface AuditEntry {
@@ -17,11 +19,17 @@ interface AuditEntry {
 }
 
 export function DigitalLaborAuditLog() {
+  const { isDemoMode } = useDemo();
   const { user } = useAuth();
   const [entries, setEntries] = useState<AuditEntry[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (isDemoMode) {
+      setEntries(DEMO_AUDIT_LOG as AuditEntry[]);
+      setLoading(false);
+      return;
+    }
     if (!user) return;
     (async () => {
       setLoading(true);
@@ -34,7 +42,7 @@ export function DigitalLaborAuditLog() {
       setEntries((data as AuditEntry[]) || []);
       setLoading(false);
     })();
-  }, [user]);
+  }, [user, isDemoMode]);
 
   if (loading) {
     return (

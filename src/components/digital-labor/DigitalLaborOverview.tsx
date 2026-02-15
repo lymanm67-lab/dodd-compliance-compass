@@ -6,6 +6,8 @@ import { Loader2, ScanLine, AlertTriangle, CheckCircle2, Clock, TrendingUp, Shie
 import { useAuditReadiness } from "@/hooks/useAuditReadiness";
 import { useDigitalLaborDigests } from "@/hooks/useDigitalLaborDigests";
 import { useDigitalLaborTasks } from "@/hooks/useDigitalLaborTasks";
+import { useDemo } from "@/contexts/DemoContext";
+import { DEMO_DIGEST, DEMO_TASKS } from "@/data/demoDigitalLaborData";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -57,6 +59,7 @@ const moduleLabels: Record<string, string> = {
 };
 
 export function DigitalLaborOverview() {
+  const { isDemoMode } = useDemo();
   const { isScanning, runScan, scanResult } = useAuditReadiness();
   const { latestDigest, fetchDigests } = useDigitalLaborDigests();
   const { tasks } = useDigitalLaborTasks();
@@ -66,7 +69,11 @@ export function DigitalLaborOverview() {
     fetchDigests();
   };
 
-  const digest: any = scanResult?.analysis || latestDigest;
+  // Use demo data when demo mode is active
+  const effectiveDigest: any = isDemoMode ? DEMO_DIGEST : (scanResult?.analysis || latestDigest);
+  const effectiveTasks = isDemoMode ? DEMO_TASKS : tasks;
+
+  const digest = effectiveDigest;
   const readyScore = digest?.readyScore ?? digest?.ready_score ?? 0;
   const summary = digest?.summary || "No scan results yet. Run your first audit readiness scan.";
   const riskAreas = digest?.riskAreas ?? digest?.risk_areas ?? [];
@@ -74,13 +81,13 @@ export function DigitalLaborOverview() {
   const moduleScores = digest?.moduleScores ?? digest?.module_scores ?? null;
 
   // Data source info from the latest scan
-  const dataSourceInfo = scanResult?.dataSourceInfo || latestDigest?.stats?.dataSourceInfo || null;
+  const dataSourceInfo = isDemoMode ? null : (scanResult?.dataSourceInfo || latestDigest?.stats?.dataSourceInfo || null);
   const demoModules: string[] = dataSourceInfo?.demoModules || [];
   const liveModules: string[] = dataSourceInfo?.liveModules || [];
 
-  const openTasks = tasks.filter(t => t.status === "open" || t.status === "in_progress");
-  const escalatedTasks = tasks.filter(t => t.status === "escalated");
-  const resolvedTasks = tasks.filter(t => t.status === "resolved");
+  const openTasks = effectiveTasks.filter(t => t.status === "open" || t.status === "in_progress");
+  const escalatedTasks = effectiveTasks.filter(t => t.status === "escalated");
+  const resolvedTasks = effectiveTasks.filter(t => t.status === "resolved");
 
   return (
     <div className="space-y-6">
@@ -91,23 +98,27 @@ export function DigitalLaborOverview() {
             <div>
               <h2 className="font-semibold text-lg">Audit Readiness Scan</h2>
               <p className="text-sm text-muted-foreground">
-                Scans certifications, EHR records, documents, billing, and compliance events for gaps.
+                {isDemoMode
+                  ? "Viewing Week 3 demo scenario. Toggle Demo Mode off to scan your own data."
+                  : "Scans certifications, EHR records, documents, billing, and compliance events for gaps."}
               </p>
             </div>
-            <Button onClick={handleScan} disabled={isScanning} size="lg" className="gap-2">
-              {isScanning ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <ScanLine className="h-4 w-4" />
-              )}
-              {isScanning ? "Scanning..." : "Run Full Scan"}
-            </Button>
+            {!isDemoMode && (
+              <Button onClick={handleScan} disabled={isScanning} size="lg" className="gap-2">
+                {isScanning ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <ScanLine className="h-4 w-4" />
+                )}
+                {isScanning ? "Scanning..." : "Run Full Scan"}
+              </Button>
+            )}
           </div>
         </CardContent>
       </Card>
 
-      {/* Data Source Indicator */}
-      {dataSourceInfo && demoModules.length > 0 && (
+      {/* Data Source Indicator - only for live mode */}
+      {!isDemoMode && dataSourceInfo && demoModules.length > 0 && (
         <Card className="border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/20">
           <CardContent className="py-3">
             <div className="flex items-start gap-2">
@@ -201,7 +212,7 @@ export function DigitalLaborOverview() {
                   const Icon = moduleIcons[key] || FileText;
                   const score = mod?.score ?? 0;
                   const issues = mod?.issues ?? 0;
-                  const isDemo = demoModules.includes(key);
+                  const isDemo = !isDemoMode && demoModules.includes(key);
                   return (
                     <div key={key} className={cn(
                       "flex items-center gap-3 p-3 rounded-lg border bg-card",
@@ -251,9 +262,11 @@ export function DigitalLaborOverview() {
         </CardHeader>
         <CardContent>
           <p className="text-sm leading-relaxed">{summary}</p>
-          {latestDigest && (
+          {(isDemoMode || latestDigest) && (
             <p className="text-xs text-muted-foreground mt-3">
-              Last scan: {format(new Date(latestDigest.generated_at), "MMM d, yyyy 'at' h:mm a")}
+              {isDemoMode
+                ? "Demo scenario: Week 3 of Audit Readiness Specialist service"
+                : `Last scan: ${format(new Date(latestDigest!.generated_at), "MMM d, yyyy 'at' h:mm a")}`}
             </p>
           )}
         </CardContent>

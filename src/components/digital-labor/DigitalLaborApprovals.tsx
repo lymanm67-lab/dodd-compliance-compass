@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useDigitalLaborTasks, DigitalLaborTask } from "@/hooks/useDigitalLaborTasks";
+import { useDemo } from "@/contexts/DemoContext";
+import { DEMO_TASKS } from "@/data/demoDigitalLaborData";
 import { CheckCircle2, XCircle, Send, Bell, RefreshCw, Loader2, ShieldCheck, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -32,12 +34,15 @@ const actionLabels: Record<string, string> = {
 };
 
 export function DigitalLaborApprovals() {
+  const { isDemoMode } = useDemo();
   const { tasks, updateTaskStatus } = useDigitalLaborTasks();
   const [approvalMode, setApprovalMode] = useState(true);
   const [processing, setProcessing] = useState<string | null>(null);
 
+  const effectiveTasks = isDemoMode ? DEMO_TASKS : tasks;
+
   // Generate pending actions from open tasks that have draft fixes
-  const pendingActions: PendingAction[] = tasks
+  const pendingActions: PendingAction[] = effectiveTasks
     .filter(t => (t.status === "open" || t.status === "in_progress") && t.draft_fix)
     .map(t => ({
       id: t.id,
@@ -47,7 +52,7 @@ export function DigitalLaborApprovals() {
       approved: null,
     }));
 
-  const escalatedActions: PendingAction[] = tasks
+  const escalatedActions: PendingAction[] = effectiveTasks
     .filter(t => t.status === "escalated")
     .map(t => ({
       id: `esc-${t.id}`,
@@ -60,8 +65,11 @@ export function DigitalLaborApprovals() {
   const allActions = [...pendingActions, ...escalatedActions];
 
   const handleApprove = async (action: PendingAction) => {
+    if (isDemoMode) {
+      toast.info("Approvals are disabled in Demo Mode");
+      return;
+    }
     setProcessing(action.id);
-    // Simulate applying the action
     await new Promise(r => setTimeout(r, 800));
     
     if (action.actionType === "apply_fix") {
@@ -74,6 +82,10 @@ export function DigitalLaborApprovals() {
   };
 
   const handleReject = (action: PendingAction) => {
+    if (isDemoMode) {
+      toast.info("Rejections are disabled in Demo Mode");
+      return;
+    }
     toast.info("Action rejected. No changes made.");
   };
 
