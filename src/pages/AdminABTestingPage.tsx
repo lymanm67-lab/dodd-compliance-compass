@@ -321,7 +321,7 @@ export default function AdminABTestingPage() {
               </Button>
             </Link>
             <div>
-              <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center gap-2 sm:gap-3 whitespace-nowrap">
+              <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center gap-2 sm:gap-3">
                 <BarChart3 className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
                 A/B Testing
               </h1>

@@ -439,13 +439,13 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
           <div className="flex flex-col gap-2 mb-6">
             <div className="text-center sm:text-left">
               <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2">
-                <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
+                <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                   FocusOS Command Center
                 </h1>
                 <RestartTooltipsButton pageId="dashboard" />
               </div>
               <div className="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-3 mt-1 text-xs sm:text-sm">
-                <p className="text-muted-foreground whitespace-nowrap">
+                <p className="text-muted-foreground">
                   {format(new Date(), "EEE, MMM d")}
                   <span className="hidden sm:inline">, {format(new Date(), "yyyy")}</span>
                 </p>
@@ -859,7 +859,7 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
           ═══════════════════════════════════════════════════════════════════ */}
           <Collapsible className="mb-6">
             <div className="flex items-center justify-between mb-3 gap-2">
-              <h2 className="text-lg font-semibold text-foreground whitespace-nowrap">Billing & Claims</h2>
+              <h2 className="text-lg font-semibold text-foreground truncate">Billing & Claims</h2>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <CollapsibleTrigger asChild>

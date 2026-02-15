@@ -334,7 +334,7 @@ export function AppHeader() {
         <div className="flex-1" />
 
         {/* Right side actions */}
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-0.5 sm:gap-1 overflow-x-auto scrollbar-hide">
           {/* Page-specific Tour Icon */}
           {getTourConfigForRoute(location.pathname) && (
             <Tooltip>

@@ -196,7 +196,7 @@ export function IPDocumentationPage() {
                 <Scale className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground whitespace-nowrap">
+                <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                   IP Documentation
                 </h1>
                 <p className="text-xs sm:text-sm text-muted-foreground">

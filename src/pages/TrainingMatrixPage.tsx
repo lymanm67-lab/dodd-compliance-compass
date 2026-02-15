@@ -32,7 +32,7 @@ export default function TrainingMatrixPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-3">
               <div>
-                <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center gap-2 sm:gap-3 whitespace-nowrap">
+                <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground flex items-center gap-2 sm:gap-3">
                   <Shield className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
                   Training Matrix
                 </h1>

@@ -346,7 +346,7 @@ export default function GamePlanPage() {
                       <Target className="h-8 w-8 text-white" />
                     </div>
                     <div>
-                      <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold bg-gradient-to-r from-primary via-purple-500 to-cyan-500 bg-clip-text text-transparent whitespace-nowrap">
+                      <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold bg-gradient-to-r from-primary via-purple-500 to-cyan-500 bg-clip-text text-transparent">
                         90-Day Game Plan
                       </h1>
                       <p className="text-muted-foreground mt-1 text-xs sm:text-sm md:text-base">
