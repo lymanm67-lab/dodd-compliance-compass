@@ -210,6 +210,22 @@ serve(async (req) => {
     // ─── TRACK CLICK: Record a referral link click (public) ───
     if (action === "track_click") {
       const { referral_code } = await req.json();
+
+      // Input validation
+      if (!referral_code || typeof referral_code !== 'string') {
+        return new Response(JSON.stringify({ error: "Invalid referral code" }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 400,
+        });
+      }
+
+      // Validate format and length to prevent abuse
+      if (referral_code.length > 50 || !/^[A-Za-z0-9\-]+$/.test(referral_code)) {
+        return new Response(JSON.stringify({ error: "Invalid referral code format" }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 400,
+        });
+      }
       
       const { data: affiliate } = await supabaseClient
         .from("affiliate_profiles")
