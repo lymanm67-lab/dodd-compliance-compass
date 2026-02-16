@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { useVideoWorker, VideoApp, ScriptResult, VideoRequest } from "@/hooks/useVideoWorker";
+import { useVideoWorker, VideoApp, VideoProvider, ScriptResult, VideoRequest } from "@/hooks/useVideoWorker";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -10,9 +10,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle, FileText, RotateCcw, Settings, Plus, Trash2 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { toast } from "@/hooks/use-toast";
 
 const COMPASS_TEMPLATES = [
   { value: "micro_training", label: "Micro Training (60-90s)" },
@@ -25,6 +26,12 @@ const SACRED_TEMPLATES = [
   { value: "mini_teaching", label: "PROOF Mini Teaching (2-3min)" },
   { value: "conversation_prep", label: "Conversation Prep (60s)" },
   { value: "devotional", label: "Weekly Devotional (60s)" },
+];
+
+const REPLICATE_MODELS = [
+  { value: "minimax/video-01", label: "MiniMax Video-01 (default)" },
+  { value: "tencent/hunyuan-video", label: "Tencent HunyuanVideo" },
+  { value: "luma/ray", label: "Luma Ray" },
 ];
 
 function StatusBadge({ status }: { status: string }) {
@@ -55,19 +62,14 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
   const [script, setScript] = useState("");
   const [scriptResult, setScriptResult] = useState<ScriptResult | null>(null);
   const [mode, setMode] = useState<"ai" | "manual">("ai");
+  const [provider, setProvider] = useState<VideoProvider>("replicate");
+  const [modelId, setModelId] = useState("minimax/video-01");
 
   const { generateScript } = useVideoWorker();
   const templates = app === "compass" ? COMPASS_TEMPLATES : SACRED_TEMPLATES;
 
   const handleGenerateScript = async () => {
-    const result = await generateScript({
-      app,
-      template,
-      topic,
-      audience: audience || undefined,
-      tone: tone || undefined,
-      notes: notes || undefined,
-    });
+    const result = await generateScript({ app, template, topic, audience: audience || undefined, tone: tone || undefined, notes: notes || undefined });
     if (result) {
       setScriptResult(result);
       setScript(result.script);
@@ -76,17 +78,14 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
 
   const handleSubmit = () => {
     onSubmit({
-      app,
-      template,
-      title: scriptResult?.title || topic,
-      script,
+      app, template, title: scriptResult?.title || topic, script,
       scene_plan: scriptResult?.scene_plan || null,
       duration_seconds: app === "compass" ? 60 : 30,
       aspect_ratio: "16:9",
-      tone: tone || null,
-      audience: audience || null,
-      cta: scriptResult?.cta || null,
-      notes: notes || null,
+      tone: tone || null, audience: audience || null,
+      cta: scriptResult?.cta || null, notes: notes || null,
+      provider,
+      model_id: provider === "replicate" ? modelId : undefined,
     });
   };
 
@@ -100,7 +99,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
         <CardDescription>Generate a training or content video using AI</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-2">
             <Label>App</Label>
             <Select value={app} onValueChange={(v) => { setApp(v as VideoApp); setTemplate(""); }}>
@@ -122,7 +121,31 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
               </SelectContent>
             </Select>
           </div>
+          <div className="space-y-2">
+            <Label>Provider</Label>
+            <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="replicate">Replicate</SelectItem>
+                <SelectItem value="runway">Runway</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
+
+        {provider === "replicate" && (
+          <div className="space-y-2">
+            <Label>Model</Label>
+            <Select value={modelId} onValueChange={setModelId}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {REPLICATE_MODELS.map((m) => (
+                  <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
 
         <div className="space-y-2">
           <Label>Topic / Title</Label>
@@ -155,18 +178,10 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
         </div>
 
         <div className="flex gap-2">
-          <Button
-            variant={mode === "ai" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setMode("ai")}
-          >
+          <Button variant={mode === "ai" ? "default" : "outline"} size="sm" onClick={() => setMode("ai")}>
             <Wand2 className="h-4 w-4 mr-1" /> AI Script
           </Button>
-          <Button
-            variant={mode === "manual" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setMode("manual")}
-          >
+          <Button variant={mode === "manual" ? "default" : "outline"} size="sm" onClick={() => setMode("manual")}>
             Manual Script
           </Button>
         </div>
@@ -219,13 +234,43 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
 }
 
 function VideoLibrary({ requests, onPoll, polling }: { requests: VideoRequest[]; onPoll: (id: string) => void; polling: boolean }) {
-  const { getSignedUrl } = useVideoWorker();
+  const { getSignedUrl, generateTranscript, submitVideoRequest } = useVideoWorker();
   const [playingUrl, setPlayingUrl] = useState<string | null>(null);
+  const [generatingCaption, setGeneratingCaption] = useState<string | null>(null);
+  const [regenerateId, setRegenerateId] = useState<string | null>(null);
+  const [newScript, setNewScript] = useState("");
 
   const handlePlay = async (req: VideoRequest) => {
     if (!req.output_url) return;
     const url = await getSignedUrl(req.output_url);
     if (url) setPlayingUrl(url);
+  };
+
+  const handleGenerateCaption = async (reqId: string) => {
+    setGeneratingCaption(reqId);
+    await generateTranscript(reqId);
+    setGeneratingCaption(null);
+  };
+
+  const handleRegenerate = async (req: VideoRequest) => {
+    const result = await submitVideoRequest({
+      app: req.app as any,
+      template: req.template,
+      title: req.title,
+      script: newScript || req.script,
+      scene_plan: req.scene_plan,
+      duration_seconds: req.duration_seconds,
+      aspect_ratio: req.aspect_ratio,
+      tone: req.tone || undefined,
+      audience: req.audience || undefined,
+      cta: req.cta || undefined,
+      notes: req.notes || undefined,
+      parent_request_id: req.id,
+    });
+    if (result) {
+      setRegenerateId(null);
+      setNewScript("");
+    }
   };
 
   if (requests.length === 0) {
@@ -251,44 +296,316 @@ function VideoLibrary({ requests, onPoll, polling }: { requests: VideoRequest[];
       )}
       {requests.map((req) => (
         <Card key={req.id}>
-          <CardContent className="p-4 flex items-center justify-between gap-4">
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 mb-1">
-                <h4 className="font-medium text-sm truncate">{req.title}</h4>
-                <StatusBadge status={req.status} />
-                <Badge variant="outline" className="text-xs">
-                  {req.app === "compass" ? "Compass" : "Sacred"}
-                </Badge>
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <h4 className="font-medium text-sm truncate">{req.title}</h4>
+                  <StatusBadge status={req.status} />
+                  <Badge variant="outline" className="text-xs">
+                    {req.app === "compass" ? "Compass" : "Sacred"}
+                  </Badge>
+                  <Badge variant="outline" className="text-xs">v{req.version}</Badge>
+                  {req.parent_request_id && (
+                    <Badge variant="secondary" className="text-xs">Revision</Badge>
+                  )}
+                </div>
+                <p className="text-xs text-muted-foreground truncate">{req.script?.substring(0, 100)}...</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {new Date(req.created_at).toLocaleDateString()}
+                </p>
               </div>
-              <p className="text-xs text-muted-foreground truncate">{req.script?.substring(0, 100)}...</p>
-              <p className="text-xs text-muted-foreground mt-1">
-                {new Date(req.created_at).toLocaleDateString()} · v{req.version}
-              </p>
-            </div>
-            <div className="flex gap-2 shrink-0">
-              {(req.status === "queued" || req.status === "processing") && (
-                <Button variant="outline" size="sm" onClick={() => onPoll(req.id)} disabled={polling}>
-                  <RefreshCw className={`h-4 w-4 ${polling ? "animate-spin" : ""}`} />
-                </Button>
-              )}
-              {req.status === "completed" && req.output_url && (
-                <>
-                  <Button variant="outline" size="sm" onClick={() => handlePlay(req)}>
-                    <Play className="h-4 w-4" />
+              <div className="flex gap-1.5 shrink-0 flex-wrap">
+                {(req.status === "queued" || req.status === "processing") && (
+                  <Button variant="outline" size="sm" onClick={() => onPoll(req.id)} disabled={polling}>
+                    <RefreshCw className={`h-4 w-4 ${polling ? "animate-spin" : ""}`} />
                   </Button>
-                  <Button variant="outline" size="sm" onClick={async () => {
-                    const url = await getSignedUrl(req.output_url!);
-                    if (url) window.open(url, "_blank");
-                  }}>
-                    <Download className="h-4 w-4" />
-                  </Button>
-                </>
-              )}
+                )}
+                {req.status === "completed" && req.output_url && (
+                  <>
+                    <Button variant="outline" size="sm" onClick={() => handlePlay(req)}>
+                      <Play className="h-4 w-4" />
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={async () => {
+                      const url = await getSignedUrl(req.output_url!);
+                      if (url) window.open(url, "_blank");
+                    }}>
+                      <Download className="h-4 w-4" />
+                    </Button>
+                    {!req.transcript && (
+                      <Button variant="outline" size="sm" onClick={() => handleGenerateCaption(req.id)}
+                        disabled={generatingCaption === req.id}>
+                        {generatingCaption === req.id
+                          ? <Loader2 className="h-4 w-4 animate-spin" />
+                          : <FileText className="h-4 w-4" />}
+                      </Button>
+                    )}
+                    <Dialog open={regenerateId === req.id} onOpenChange={(o) => { if (!o) setRegenerateId(null); }}>
+                      <DialogTrigger asChild>
+                        <Button variant="outline" size="sm" onClick={() => { setRegenerateId(req.id); setNewScript(req.script); }}>
+                          <RotateCcw className="h-4 w-4" />
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>Regenerate Video (v{req.version + 1})</DialogTitle>
+                        </DialogHeader>
+                        <div className="space-y-3">
+                          <Label>Updated Script</Label>
+                          <Textarea value={newScript} onChange={(e) => setNewScript(e.target.value)} rows={8} />
+                          <Button className="w-full" onClick={() => handleRegenerate(req)}>
+                            <RotateCcw className="h-4 w-4 mr-2" /> Generate New Version
+                          </Button>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  </>
+                )}
+              </div>
             </div>
+            {req.transcript && (
+              <div className="mt-3 p-3 rounded border bg-muted/30">
+                <p className="text-xs font-medium mb-1 flex items-center gap-1">
+                  <FileText className="h-3 w-3" /> Transcript/Captions
+                </p>
+                <pre className="text-xs text-muted-foreground whitespace-pre-wrap max-h-32 overflow-auto">
+                  {req.transcript.substring(0, 500)}{req.transcript.length > 500 ? "..." : ""}
+                </pre>
+              </div>
+            )}
           </CardContent>
         </Card>
       ))}
     </div>
+  );
+}
+
+function AdminBrandPresets() {
+  const [presets, setPresets] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [name, setName] = useState("");
+  const [app, setApp] = useState<VideoApp>("compass");
+  const [logoUrl, setLogoUrl] = useState("");
+  const [primaryColor, setPrimaryColor] = useState("#1e40af");
+  const [fontFamily, setFontFamily] = useState("Inter");
+
+  const fetchPresets = useCallback(async () => {
+    setLoading(true);
+    const { data } = await supabase.from("video_brand_presets" as any).select("*").order("created_at", { ascending: false });
+    setPresets((data || []) as any[]);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => { fetchPresets(); }, [fetchPresets]);
+
+  const handleCreate = async () => {
+    if (!name) return;
+    const { error } = await supabase.from("video_brand_presets" as any).insert({
+      preset_name: name, app, logo_url: logoUrl || null,
+      primary_color: primaryColor, font_family: fontFamily,
+    } as any);
+    if (error) {
+      toast({ title: "Error creating preset", variant: "destructive" });
+    } else {
+      toast({ title: "Preset created!" });
+      setName(""); setLogoUrl("");
+      fetchPresets();
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    await supabase.from("video_brand_presets" as any).delete().eq("id", id);
+    fetchPresets();
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Settings className="h-5 w-5 text-primary" /> Brand Presets
+        </CardTitle>
+        <CardDescription>Manage logos, colors, and fonts for video branding</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="space-y-2">
+            <Label>Preset Name</Label>
+            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., Default Compass Brand" />
+          </div>
+          <div className="space-y-2">
+            <Label>App</Label>
+            <Select value={app} onValueChange={(v) => setApp(v as VideoApp)}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="compass">Compliance Compass</SelectItem>
+                <SelectItem value="sacred">Sacred Greeks Life</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label>Logo URL</Label>
+            <Input value={logoUrl} onChange={(e) => setLogoUrl(e.target.value)} placeholder="https://..." />
+          </div>
+          <div className="space-y-2">
+            <Label>Primary Color</Label>
+            <div className="flex gap-2">
+              <input type="color" value={primaryColor} onChange={(e) => setPrimaryColor(e.target.value)} className="h-9 w-12 rounded border" />
+              <Input value={primaryColor} onChange={(e) => setPrimaryColor(e.target.value)} className="flex-1" />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label>Font Family</Label>
+            <Input value={fontFamily} onChange={(e) => setFontFamily(e.target.value)} placeholder="Inter" />
+          </div>
+        </div>
+        <Button onClick={handleCreate} disabled={!name}>
+          <Plus className="h-4 w-4 mr-2" /> Create Preset
+        </Button>
+
+        {loading ? (
+          <div className="flex justify-center py-4"><Loader2 className="h-6 w-6 animate-spin" /></div>
+        ) : (
+          <div className="space-y-2">
+            {presets.map((p: any) => (
+              <div key={p.id} className="flex items-center justify-between p-3 rounded border">
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded" style={{ backgroundColor: p.primary_color }} />
+                  <div>
+                    <p className="text-sm font-medium">{p.preset_name}</p>
+                    <p className="text-xs text-muted-foreground">{p.app} · {p.font_family}</p>
+                  </div>
+                </div>
+                <Button variant="ghost" size="sm" onClick={() => handleDelete(p.id)}>
+                  <Trash2 className="h-4 w-4 text-destructive" />
+                </Button>
+              </div>
+            ))}
+            {presets.length === 0 && <p className="text-sm text-muted-foreground text-center py-4">No presets yet.</p>}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function AdminContentCards() {
+  const [cards, setCards] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [title, setTitle] = useState("");
+  const [cardType, setCardType] = useState("objection");
+  const [content, setContent] = useState("");
+  const [scriptureRef, setScriptureRef] = useState("");
+
+  const fetchCards = useCallback(async () => {
+    setLoading(true);
+    const { data } = await supabase.from("sg_content_cards" as any).select("*").order("created_at", { ascending: false });
+    setCards((data || []) as any[]);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => { fetchCards(); }, [fetchCards]);
+
+  const handleCreate = async () => {
+    if (!title || !content) return;
+    const { error } = await supabase.from("sg_content_cards" as any).insert({
+      title, card_type: cardType, content,
+      scripture_ref: scriptureRef || null,
+      approval_status: "pending",
+    } as any);
+    if (error) {
+      toast({ title: "Error creating card", variant: "destructive" });
+    } else {
+      toast({ title: "Content card created!" });
+      setTitle(""); setContent(""); setScriptureRef("");
+      fetchCards();
+    }
+  };
+
+  const handleApprove = async (id: string) => {
+    await supabase.from("sg_content_cards" as any).update({ approval_status: "approved" } as any).eq("id", id);
+    fetchCards();
+  };
+
+  const handleReject = async (id: string) => {
+    await supabase.from("sg_content_cards" as any).update({ approval_status: "rejected" } as any).eq("id", id);
+    fetchCards();
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <FileText className="h-5 w-5 text-primary" /> Sacred Greeks Content Cards
+        </CardTitle>
+        <CardDescription>Manage objection cards, PROOF lessons, and scripture references</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="space-y-2">
+            <Label>Title</Label>
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Card title" />
+          </div>
+          <div className="space-y-2">
+            <Label>Type</Label>
+            <Select value={cardType} onValueChange={setCardType}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="objection">Objection Card</SelectItem>
+                <SelectItem value="proof_lesson">PROOF Lesson</SelectItem>
+                <SelectItem value="devotional">Devotional</SelectItem>
+                <SelectItem value="scripture">Scripture Reference</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <Label>Content</Label>
+          <Textarea value={content} onChange={(e) => setContent(e.target.value)} rows={3} placeholder="Card content..." />
+        </div>
+        <div className="space-y-2">
+          <Label>Scripture Reference (optional)</Label>
+          <Input value={scriptureRef} onChange={(e) => setScriptureRef(e.target.value)} placeholder="e.g., John 3:16" />
+        </div>
+        <Button onClick={handleCreate} disabled={!title || !content}>
+          <Plus className="h-4 w-4 mr-2" /> Create Card
+        </Button>
+
+        {loading ? (
+          <div className="flex justify-center py-4"><Loader2 className="h-6 w-6 animate-spin" /></div>
+        ) : (
+          <div className="space-y-2">
+            {cards.map((c: any) => (
+              <div key={c.id} className="p-3 rounded border space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-medium">{c.title}</h4>
+                    <Badge variant={c.approval_status === "approved" ? "default" : c.approval_status === "rejected" ? "destructive" : "secondary"}>
+                      {c.approval_status}
+                    </Badge>
+                    <Badge variant="outline" className="text-xs">{c.card_type}</Badge>
+                  </div>
+                  <div className="flex gap-1">
+                    {c.approval_status !== "approved" && (
+                      <Button variant="outline" size="sm" onClick={() => handleApprove(c.id)}>
+                        <CheckCircle className="h-3.5 w-3.5 text-green-600" />
+                      </Button>
+                    )}
+                    {c.approval_status !== "rejected" && (
+                      <Button variant="outline" size="sm" onClick={() => handleReject(c.id)}>
+                        <XCircle className="h-3.5 w-3.5 text-destructive" />
+                      </Button>
+                    )}
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground">{c.content?.substring(0, 120)}{c.content?.length > 120 ? "..." : ""}</p>
+                {c.scripture_ref && <p className="text-xs font-medium text-primary">{c.scripture_ref}</p>}
+              </div>
+            ))}
+            {cards.length === 0 && <p className="text-sm text-muted-foreground text-center py-4">No content cards yet.</p>}
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 
@@ -301,7 +618,6 @@ export default function VideoWorkerPage() {
   }, [user, fetchRequests]);
 
   const handlePoll = async (requestId: string) => {
-    // Find job for this request
     const { data: jobs } = await supabase
       .from("video_jobs" as any)
       .select("id")
@@ -340,6 +656,7 @@ export default function VideoWorkerPage() {
             <TabsTrigger value="library">
               Library {requests.length > 0 && <Badge variant="secondary" className="ml-1 text-xs">{requests.length}</Badge>}
             </TabsTrigger>
+            <TabsTrigger value="admin">Admin</TabsTrigger>
           </TabsList>
 
           <TabsContent value="create" className="mt-4">
@@ -354,6 +671,11 @@ export default function VideoWorkerPage() {
             ) : (
               <VideoLibrary requests={requests} onPoll={handlePoll} polling={polling} />
             )}
+          </TabsContent>
+
+          <TabsContent value="admin" className="mt-4 space-y-6">
+            <AdminBrandPresets />
+            <AdminContentCards />
           </TabsContent>
         </Tabs>
       </div>
