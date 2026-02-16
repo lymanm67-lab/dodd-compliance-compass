@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 
-export type VideoApp = "compass" | "sacred";
+export type VideoApp = "compass" | "focusos";
 export type VideoProvider = "replicate" | "runway";
 export type VideoJobStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
 
