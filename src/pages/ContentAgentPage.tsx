@@ -14,7 +14,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { toast } from "sonner";
 import { 
   Bot, FileText, Megaphone, Share2, Loader2, CheckCircle, 
-  Clock, Archive, Pencil, Trash2, Eye, Sparkles, Send
+  Clock, Archive, Pencil, Trash2, Eye, Sparkles, Send,
+  TrendingUp, Flame, Zap
 } from "lucide-react";
 
 type ContentType = "blog" | "press_release" | "social_media";
@@ -37,6 +38,16 @@ interface ContentDraft {
   ai_prompt: string | null;
   created_at: string;
   updated_at: string;
+  virality_score: number | null;
+  trend_reasoning: string | null;
+}
+
+interface TrendSuggestion {
+  topic: string;
+  content_type: ContentType;
+  virality_score: number;
+  reasoning: string;
+  target_keyword: string;
 }
 
 const STATUS_ICONS: Record<ContentStatus, React.ReactNode> = {
@@ -77,6 +88,7 @@ export default function ContentAgentPage() {
   const [editingDraft, setEditingDraft] = useState<ContentDraft | null>(null);
   const [editContent, setEditContent] = useState("");
   const [editTitle, setEditTitle] = useState("");
+  const [trendSuggestions, setTrendSuggestions] = useState<TrendSuggestion[]>([]);
 
   // Fetch all drafts
   const { data: drafts = [], isLoading: loadingDrafts } = useQuery({
@@ -172,6 +184,52 @@ export default function ContentAgentPage() {
       queryClient.invalidateQueries({ queryKey: ["content-drafts"] });
     },
   });
+
+  // Suggest trending topics mutation
+  const suggestTrendsMutation = useMutation({
+    mutationFn: async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error("Not authenticated");
+
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-content`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session.access_token}`,
+          },
+          body: JSON.stringify({ content_type: "suggest_topics" }),
+        }
+      );
+
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.error || "Failed to get suggestions");
+      }
+      return response.json();
+    },
+    onSuccess: (data) => {
+      setTrendSuggestions(data.suggestions || []);
+      toast.success("Trending topics loaded!");
+    },
+    onError: (error: Error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const getViralityColor = (score: number) => {
+    if (score >= 80) return "text-red-500";
+    if (score >= 60) return "text-orange-500";
+    if (score >= 40) return "text-yellow-600";
+    return "text-muted-foreground";
+  };
+
+  const getViralityIcon = (score: number) => {
+    if (score >= 80) return <Flame className="h-3.5 w-3.5" />;
+    if (score >= 60) return <TrendingUp className="h-3.5 w-3.5" />;
+    return <Zap className="h-3.5 w-3.5" />;
+  };
 
   const filteredDrafts = (type?: ContentType, status?: ContentStatus) =>
     drafts.filter((d) => (!type || d.content_type === type) && (!status || d.status === status));
@@ -298,35 +356,85 @@ export default function ContentAgentPage() {
             </CardContent>
           </Card>
 
-          {/* Quick topic suggestions */}
+          {/* AI Trend Suggestions */}
           <Card>
-            <CardHeader>
-              <CardTitle className="text-sm">💡 Suggested Topics</CardTitle>
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-primary" /> Trending Topic Suggestions
+              </CardTitle>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => suggestTrendsMutation.mutate()}
+                disabled={suggestTrendsMutation.isPending}
+                className="gap-1.5"
+              >
+                {suggestTrendsMutation.isPending ? (
+                  <><Loader2 className="h-3 w-3 animate-spin" /> Analyzing...</>
+                ) : (
+                  <><Flame className="h-3 w-3" /> Get Trending Topics</>
+                )}
+              </Button>
             </CardHeader>
             <CardContent>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "DODD audit preparation checklist for 2026",
-                  "DSP wage trends in Ohio — what providers need to know",
-                  "How FocusOS reduces audit prep time by 70%",
-                  "5 common compliance gaps Ohio providers miss",
-                  "New DODD rule changes impacting providers",
-                  "Why EVV compliance matters more than ever",
-                ].map((suggestion) => (
-                  <Button
-                    key={suggestion}
-                    variant="outline"
-                    size="sm"
-                    className="text-xs"
-                    onClick={() => {
-                      setTopic(suggestion);
-                      setContentType("blog");
-                    }}
-                  >
-                    {suggestion}
-                  </Button>
-                ))}
-              </div>
+              {trendSuggestions.length > 0 ? (
+                <div className="space-y-3">
+                  {trendSuggestions.map((suggestion, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start gap-3 p-3 rounded-lg border bg-card hover:bg-accent/50 cursor-pointer transition-colors"
+                      onClick={() => {
+                        setTopic(suggestion.topic);
+                        setContentType(suggestion.content_type);
+                      }}
+                    >
+                      <div className={`flex items-center gap-1 font-bold text-sm min-w-[52px] ${getViralityColor(suggestion.virality_score)}`}>
+                        {getViralityIcon(suggestion.virality_score)}
+                        {suggestion.virality_score}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-medium text-sm">{suggestion.topic}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{suggestion.reasoning}</p>
+                        <div className="flex items-center gap-2 mt-1.5">
+                          <Badge variant="outline" className="text-[10px]">
+                            {TYPE_LABELS[suggestion.content_type]}
+                          </Badge>
+                          <Badge variant="secondary" className="text-[10px]">
+                            🎯 {suggestion.target_keyword}
+                          </Badge>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "DODD audit preparation checklist for 2026",
+                    "DSP wage trends in Ohio — what providers need to know",
+                    "How FocusOS reduces audit prep time by 70%",
+                    "5 common compliance gaps Ohio providers miss",
+                    "New DODD rule changes impacting providers",
+                    "Why EVV compliance matters more than ever",
+                  ].map((suggestion) => (
+                    <Button
+                      key={suggestion}
+                      variant="outline"
+                      size="sm"
+                      className="text-xs"
+                      onClick={() => {
+                        setTopic(suggestion);
+                        setContentType("blog");
+                      }}
+                    >
+                      {suggestion}
+                    </Button>
+                  ))}
+                  <p className="text-xs text-muted-foreground w-full mt-2">
+                    Click "Get Trending Topics" for AI-powered suggestions with virality scores
+                  </p>
+                </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>
@@ -363,6 +471,11 @@ export default function ContentAgentPage() {
                             {STATUS_ICONS[draft.status]} {draft.status}
                           </span>
                         </Badge>
+                        {draft.virality_score != null && (
+                          <span className={`flex items-center gap-0.5 text-xs font-semibold ${getViralityColor(draft.virality_score)}`} title={draft.trend_reasoning || "Virality score"}>
+                            {getViralityIcon(draft.virality_score)} {draft.virality_score}
+                          </span>
+                        )}
                       </div>
                       <h3 className="font-semibold truncate">{draft.title}</h3>
                       {draft.excerpt && (

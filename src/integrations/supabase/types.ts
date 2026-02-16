@@ -1163,8 +1163,10 @@ export type Database = {
           status: string
           target_keyword: string | null
           title: string
+          trend_reasoning: string | null
           updated_at: string
           user_id: string
+          virality_score: number | null
         }
         Insert: {
           ai_model?: string | null
@@ -1182,8 +1184,10 @@ export type Database = {
           status?: string
           target_keyword?: string | null
           title: string
+          trend_reasoning?: string | null
           updated_at?: string
           user_id: string
+          virality_score?: number | null
         }
         Update: {
           ai_model?: string | null
@@ -1201,8 +1205,10 @@ export type Database = {
           status?: string
           target_keyword?: string | null
           title?: string
+          trend_reasoning?: string | null
           updated_at?: string
           user_id?: string
+          virality_score?: number | null
         }
         Relationships: []
       }
