@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -8,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Wand2, Download, Image, Pencil, LayoutGrid, Sparkles } from "lucide-react";
+import { Loader2, Wand2, Download, Image, Pencil, LayoutGrid, Sparkles, RefreshCw, Video } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 const THUMBNAIL_PRESETS = [
@@ -22,19 +23,43 @@ const THUMBNAIL_PRESETS = [
 
 interface GeneratedImage {
   image_url: string;
+  storage_url?: string;
+  storage_path?: string;
   description: string;
   prompt: string;
   mode: string;
   timestamp: number;
 }
 
-export function AIImageGenerator() {
+/** Upload a base64 data-url to video-assets bucket, return signed URL + path */
+async function persistToStorage(dataUrl: string, userId: string): Promise<{ signedUrl: string; path: string } | null> {
+  try {
+    const res = await fetch(dataUrl);
+    const blob = await res.blob();
+    const ext = blob.type.includes("png") ? "png" : "jpg";
+    const path = `${userId}/ai-images/${Date.now()}.${ext}`;
+    const { error } = await supabase.storage
+      .from("video-assets")
+      .upload(path, blob, { contentType: blob.type });
+    if (error) throw error;
+    const { data } = await supabase.storage
+      .from("video-assets")
+      .createSignedUrl(path, 60 * 60 * 24 * 7); // 7-day URL
+    return data ? { signedUrl: data.signedUrl, path } : null;
+  } catch (e) {
+    console.error("Storage persist error:", e);
+    return null;
+  }
+}
+
+export function AIImageGenerator({ onSendToVideo }: { onSendToVideo?: (imageUrl: string) => void }) {
+  const { user } = useAuth();
   const [prompt, setPrompt] = useState("");
   const [quality, setQuality] = useState<"fast" | "pro">("fast");
   const [size, setSize] = useState("1024x1024");
   const [generating, setGenerating] = useState(false);
   const [gallery, setGallery] = useState<GeneratedImage[]>([]);
-  
+
   // Edit mode
   const [editPrompt, setEditPrompt] = useState("");
   const [editImageUrl, setEditImageUrl] = useState("");
@@ -48,7 +73,7 @@ export function AIImageGenerator() {
       return;
     }
     if (mode === "edit" && !editImageUrl) {
-      toast({ title: "Please upload a source image", variant: "destructive" });
+      toast({ title: "Please upload or select a source image", variant: "destructive" });
       return;
     }
 
@@ -67,15 +92,23 @@ export function AIImageGenerator() {
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
 
+      // Persist to storage
+      let storageInfo: { signedUrl: string; path: string } | null = null;
+      if (user && data.image_url?.startsWith("data:")) {
+        storageInfo = await persistToStorage(data.image_url, user.id);
+      }
+
       const newImage: GeneratedImage = {
         image_url: data.image_url,
+        storage_url: storageInfo?.signedUrl,
+        storage_path: storageInfo?.path,
         description: data.description || "",
         prompt: activePrompt,
         mode,
         timestamp: Date.now(),
       };
       setGallery((prev) => [newImage, ...prev]);
-      toast({ title: "Image generated!" });
+      toast({ title: "Image generated!", description: storageInfo ? "Saved to project storage." : undefined });
     } catch (e: any) {
       console.error(e);
       toast({ title: "Generation failed", description: e.message || "Unknown error", variant: "destructive" });
@@ -91,6 +124,22 @@ export function AIImageGenerator() {
     const reader = new FileReader();
     reader.onload = () => setEditImageUrl(reader.result as string);
     reader.readAsDataURL(file);
+  };
+
+  /** Refine: feed a generated image back into the edit tab */
+  const handleRefine = (img: GeneratedImage) => {
+    setEditImageUrl(img.storage_url || img.image_url);
+    setEditPrompt("");
+    toast({ title: "Image loaded for refinement", description: "Switch to the Edit Image tab and describe your changes." });
+  };
+
+  /** Send to Image-to-Video tab */
+  const handleSendToVideo = (img: GeneratedImage) => {
+    const url = img.storage_url || img.image_url;
+    if (onSendToVideo) {
+      onSendToVideo(url);
+      toast({ title: "Sent to Image-to-Video", description: "Switch to the Image to Video tab to animate it." });
+    }
   };
 
   const downloadImage = (imageUrl: string, filename: string) => {
@@ -109,7 +158,7 @@ export function AIImageGenerator() {
             AI Image Generator
           </CardTitle>
           <CardDescription>
-            Create photorealistic images, thumbnails, and edit existing photos using AI
+            Two models: ⚡ Fast (Gemini Flash) &amp; ✨ Pro (Gemini Pro) — no extra API keys needed. Images auto-saved to storage.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -142,8 +191,8 @@ export function AIImageGenerator() {
                 <Select value={quality} onValueChange={(v) => setQuality(v as any)}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="fast">Fast (Gemini Flash)</SelectItem>
-                    <SelectItem value="pro">High Quality (Gemini Pro)</SelectItem>
+                    <SelectItem value="fast">⚡ Fast (Gemini Flash)</SelectItem>
+                    <SelectItem value="pro">✨ High Quality (Gemini Pro)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -181,8 +230,8 @@ export function AIImageGenerator() {
                   <Select value={quality} onValueChange={(v) => setQuality(v as any)}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="fast">Fast</SelectItem>
-                      <SelectItem value="pro">High Quality</SelectItem>
+                      <SelectItem value="fast">⚡ Fast</SelectItem>
+                      <SelectItem value="pro">✨ High Quality</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -196,7 +245,7 @@ export function AIImageGenerator() {
             {/* Edit Image */}
             <TabsContent value="edit" className="space-y-4 mt-4">
               <div className="space-y-2">
-                <Label>Upload source image</Label>
+                <Label>Source image {editImageUrl ? "(loaded)" : ""}</Label>
                 <Input
                   ref={fileInputRef}
                   type="file"
@@ -236,26 +285,42 @@ export function AIImageGenerator() {
               Generated Images
               <Badge variant="secondary">{gallery.length}</Badge>
             </CardTitle>
+            <CardDescription>Hover to download, refine, or send to video</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {gallery.map((img, i) => (
                 <div key={img.timestamp} className="rounded-lg border overflow-hidden group relative">
                   <img src={img.image_url} alt={img.prompt} className="w-full h-auto" />
-                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
-                    <div className="flex-1 min-w-0">
-                      <p className="text-white text-xs truncate">{img.prompt}</p>
-                      <Badge variant="outline" className="text-white border-white/40 mt-1 text-xs">
-                        {img.mode === "create" ? "Text to Image" : img.mode === "thumbnail" ? "Thumbnail" : "Edited"}
-                      </Badge>
+                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3 gap-2">
+                    <div className="flex-1 min-w-0 flex items-end">
+                      <div>
+                        <p className="text-white text-xs truncate">{img.prompt}</p>
+                        <div className="flex gap-1 mt-1">
+                          <Badge variant="outline" className="text-white border-white/40 text-xs">
+                            {img.mode === "create" ? "Text to Image" : img.mode === "thumbnail" ? "Thumbnail" : "Edited"}
+                          </Badge>
+                          {img.storage_path && (
+                            <Badge variant="outline" className="text-emerald-300 border-emerald-400/40 text-xs">
+                              Saved
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => downloadImage(img.image_url, `studio-agent-${i}.png`)}
-                    >
-                      <Download className="h-4 w-4" />
-                    </Button>
+                    <div className="flex gap-1.5">
+                      <Button variant="secondary" size="sm" onClick={() => downloadImage(img.image_url, `studio-agent-${i}.png`)}>
+                        <Download className="h-4 w-4 mr-1" /> Download
+                      </Button>
+                      <Button variant="secondary" size="sm" onClick={() => handleRefine(img)}>
+                        <RefreshCw className="h-4 w-4 mr-1" /> Refine
+                      </Button>
+                      {onSendToVideo && (
+                        <Button variant="secondary" size="sm" onClick={() => handleSendToVideo(img)}>
+                          <Video className="h-4 w-4 mr-1" /> Video
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
