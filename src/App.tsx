@@ -165,6 +165,7 @@ const SecurityDocumentationPage = lazy(() => import("./pages/SecurityDocumentati
 const ContentAgentPage = lazy(() => import("./pages/ContentAgentPage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const VideoWorkerPage = lazy(() => import("./pages/VideoWorkerPage"));
+const YouTubeCallbackPage = lazy(() => import("./pages/YouTubeCallbackPage"));
 
 // SEO Landing Pages
 const OhioDODDAuditChecklistPage = lazy(() => import("./pages/seo/OhioDODDAuditChecklistPage"));
@@ -334,6 +335,7 @@ function AnimatedRoutes() {
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/blog/:slug" element={<BlogPage />} />
                 <Route path="/video-worker" element={<VideoWorkerPage />} />
+                <Route path="/youtube-callback" element={<YouTubeCallbackPage />} />
                 {/* Consolidated pages */}
                 <Route path="/dd-services" element={<DDServicesPage />} />
                 <Route path="/dodd-resources" element={<Navigate to="/resources" replace />} />

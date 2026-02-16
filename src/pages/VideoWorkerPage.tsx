@@ -12,10 +12,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle, FileText, RotateCcw, Settings, Plus, Trash2, ImagePlus, Upload, Sparkles, Clapperboard } from "lucide-react";
+import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle, FileText, RotateCcw, Settings, Plus, Trash2, ImagePlus, Upload, Sparkles, Clapperboard, Youtube } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { toast } from "@/hooks/use-toast";
 import { ImageToVideoForm } from "@/components/video/ImageToVideoForm";
+import { YouTubeUploadDialog } from "@/components/video/YouTubeUploadDialog";
 import { VideoUploadEditor } from "@/components/video/VideoUploadEditor";
 import { AIImageGenerator } from "@/components/video/AIImageGenerator";
 import { StoryboardCreator } from "@/components/video/storyboard/StoryboardCreator";
@@ -368,6 +369,18 @@ function VideoLibrary({ requests, onPoll, polling }: { requests: VideoRequest[];
                         </div>
                       </DialogContent>
                     </Dialog>
+                    {req.output_url && (
+                      <YouTubeUploadDialog
+                        videoUrl={req.output_url}
+                        defaultTitle={req.title}
+                        videoRequestId={req.id}
+                        trigger={
+                          <Button variant="outline" size="sm">
+                            <Youtube className="h-4 w-4 text-red-500" />
+                          </Button>
+                        }
+                      />
+                    )}
                   </>
                 )}
               </div>
