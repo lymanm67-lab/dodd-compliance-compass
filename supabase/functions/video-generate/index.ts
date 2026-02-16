@@ -125,13 +125,15 @@ async function callReplicate(params: {
     input.prompt_optimizer = true;
   }
 
-  const response = await fetch("https://api.replicate.com/v1/predictions", {
+  // Use the model-specific endpoint which accepts the model shorthand
+  const response = await fetch(`https://api.replicate.com/v1/models/${modelId}/predictions`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${REPLICATE_API_TOKEN}`,
       "Content-Type": "application/json",
+      "Prefer": "wait",
     },
-    body: JSON.stringify({ model: modelId, input }),
+    body: JSON.stringify({ input }),
   });
 
   if (!response.ok) {
