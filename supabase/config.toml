@@ -179,3 +179,9 @@ verify_jwt = false
 
 [functions.stitch-video]
 verify_jwt = false
+
+[functions.youtube-auth]
+verify_jwt = false
+
+[functions.youtube-upload]
+verify_jwt = false

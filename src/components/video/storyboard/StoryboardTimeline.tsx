@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Plus, Clock, Film, Wand2, Loader2, Link, Play, Download } from "lucide-react";
+import { Plus, Clock, Film, Wand2, Loader2, Link, Play, Download, Youtube } from "lucide-react";
+import { YouTubeUploadDialog } from "@/components/video/YouTubeUploadDialog";
 import { SceneCard } from "./SceneCard";
 import type { StoryboardScene, VideoProvider } from "./types";
 
@@ -129,9 +130,18 @@ export function StoryboardTimeline({
             <Badge variant="default" className="gap-1">
               <Play className="h-3 w-3" /> Final Video Ready
             </Badge>
-            <Button size="sm" variant="outline" className="ml-auto h-7" onClick={() => window.open(finalVideoUrl, "_blank")}>
+            <Button size="sm" variant="outline" className="h-7" onClick={() => window.open(finalVideoUrl, "_blank")}>
               <Download className="h-3.5 w-3.5 mr-1" /> Download
             </Button>
+            <YouTubeUploadDialog
+              videoUrl={finalVideoUrl}
+              defaultTitle="Studio Agent Video"
+              trigger={
+                <Button size="sm" variant="outline" className="h-7 gap-1">
+                  <Youtube className="h-3.5 w-3.5 text-red-500" /> YouTube
+                </Button>
+              }
+            />
           </div>
         </div>
       )}
