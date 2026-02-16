@@ -152,3 +152,6 @@ verify_jwt = false
 
 [functions.blog-feed]
 verify_jwt = false
+
+[functions.scheduled-content-gen]
+verify_jwt = false
