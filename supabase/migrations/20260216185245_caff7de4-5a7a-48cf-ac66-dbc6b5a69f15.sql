@@ -1,0 +1,2 @@
+ALTER TYPE video_app ADD VALUE IF NOT EXISTS 'compass';
+ALTER TYPE video_app ADD VALUE IF NOT EXISTS 'focusos';
