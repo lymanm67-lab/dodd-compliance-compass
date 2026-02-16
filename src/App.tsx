@@ -162,6 +162,8 @@ const BookMeetingPage = lazy(() => import("./pages/BookMeetingPage"));
 const GroupCoachingPage = lazy(() => import("./pages/GroupCoachingPage"));
 const DigitalLaborPage = lazy(() => import("./pages/DigitalLaborPage"));
 const SecurityDocumentationPage = lazy(() => import("./pages/SecurityDocumentationPage"));
+const ContentAgentPage = lazy(() => import("./pages/ContentAgentPage"));
+const BlogPage = lazy(() => import("./pages/BlogPage"));
 
 // SEO Landing Pages
 const OhioDODDAuditChecklistPage = lazy(() => import("./pages/seo/OhioDODDAuditChecklistPage"));
@@ -228,6 +230,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
     '/receipt-scanning',
      '/consulting',
      '/book/',
+     '/blog',
    ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
@@ -326,7 +329,9 @@ function AnimatedRoutes() {
                 <Route path="/group-coaching" element={<GroupCoachingPage />} />
                 <Route path="/white-label" element={<WhiteLabelPage />} />
                 <Route path="/digital-labor" element={<DigitalLaborPage />} />
-                
+                <Route path="/content-agent" element={<ContentAgentPage />} />
+                <Route path="/blog" element={<BlogPage />} />
+                <Route path="/blog/:slug" element={<BlogPage />} />
                 {/* Consolidated pages */}
                 <Route path="/dd-services" element={<DDServicesPage />} />
                 <Route path="/dodd-resources" element={<Navigate to="/resources" replace />} />
