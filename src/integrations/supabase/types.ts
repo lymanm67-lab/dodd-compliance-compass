@@ -7462,6 +7462,8 @@ export type Database = {
         | "proof_mini_teaching"
         | "conversation_prep"
         | "weekly_devotional"
+        | "policy_update"
+        | "evidence_walkthrough"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -7635,6 +7637,8 @@ export const Constants = {
         "proof_mini_teaching",
         "conversation_prep",
         "weekly_devotional",
+        "policy_update",
+        "evidence_walkthrough",
       ],
     },
   },
