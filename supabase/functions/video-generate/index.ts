@@ -46,23 +46,37 @@ async function callRunway(params: {
   prompt: string;
   aspect_ratio: string;
   duration_seconds: number;
+  image_url?: string;
 }): Promise<ProviderResult> {
   const RUNWAY_API_KEY = Deno.env.get("RUNWAY_API_KEY");
   if (!RUNWAY_API_KEY) throw new Error("RUNWAY_API_KEY is not configured");
 
-  const response = await fetch("https://api.dev.runwayml.com/v1/text_to_video", {
+  const isImageToVideo = !!params.image_url;
+  const endpoint = isImageToVideo
+    ? "https://api.dev.runwayml.com/v1/image_to_video"
+    : "https://api.dev.runwayml.com/v1/text_to_video";
+
+  const body: Record<string, unknown> = {
+    model: "gen4_turbo",
+    ratio: params.aspect_ratio === "9:16" ? "720:1280" : "1280:720",
+    duration: Math.min(params.duration_seconds || 10, 10),
+  };
+
+  if (isImageToVideo) {
+    body.image = params.image_url;
+    body.text_prompt = params.prompt.substring(0, 500);
+  } else {
+    body.text_prompt = params.prompt.substring(0, 500);
+  }
+
+  const response = await fetch(endpoint, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${RUNWAY_API_KEY}`,
       "Content-Type": "application/json",
       "X-Runway-Version": "2024-11-06",
     },
-    body: JSON.stringify({
-      model: "gen4_turbo",
-      ratio: params.aspect_ratio === "9:16" ? "720:1280" : "1280:720",
-      duration: Math.min(params.duration_seconds || 10, 10),
-      text_prompt: params.prompt.substring(0, 500),
-    }),
+    body: JSON.stringify(body),
   });
 
   if (!response.ok) {
@@ -76,6 +90,7 @@ async function callRunway(params: {
     taskId: data.id,
     providerConfig: {
       model: "gen4_turbo",
+      mode: isImageToVideo ? "image_to_video" : "text_to_video",
       ratio: params.aspect_ratio === "9:16" ? "720:1280" : "1280:720",
       duration: Math.min(params.duration_seconds || 10, 10),
     },
@@ -87,12 +102,28 @@ async function callReplicate(params: {
   aspect_ratio: string;
   duration_seconds: number;
   model_id?: string;
+  image_url?: string;
 }): Promise<ProviderResult> {
   const REPLICATE_API_TOKEN = Deno.env.get("REPLICATE_API_TOKEN");
   if (!REPLICATE_API_TOKEN) throw new Error("REPLICATE_API_TOKEN is not configured");
 
-  // Default to minimax video-01 – swap model_id to change models without rewriting
-  const modelId = params.model_id || "minimax/video-01";
+  const isImageToVideo = !!params.image_url;
+  // Use stable-video-diffusion for image-to-video, otherwise default model
+  const modelId = isImageToVideo
+    ? "stability-ai/stable-video-diffusion"
+    : (params.model_id || "minimax/video-01");
+
+  const input: Record<string, unknown> = {
+    prompt: params.prompt.substring(0, 1000),
+  };
+
+  if (isImageToVideo) {
+    input.input_image = params.image_url;
+  }
+
+  if (modelId === "minimax/video-01" && !isImageToVideo) {
+    input.prompt_optimizer = true;
+  }
 
   const response = await fetch(`https://api.replicate.com/v1/models/${modelId}/predictions`, {
     method: "POST",
@@ -100,14 +131,7 @@ async function callReplicate(params: {
       Authorization: `Bearer ${REPLICATE_API_TOKEN}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      input: {
-        prompt: params.prompt.substring(0, 1000),
-        ...(modelId === "minimax/video-01" && {
-          prompt_optimizer: true,
-        }),
-      },
-    }),
+    body: JSON.stringify({ input }),
   });
 
   if (!response.ok) {
@@ -121,6 +145,7 @@ async function callReplicate(params: {
     taskId: data.id,
     providerConfig: {
       model: modelId,
+      mode: isImageToVideo ? "image_to_video" : "text_to_video",
       replicate_prediction_id: data.id,
     },
   };
@@ -161,7 +186,7 @@ serve(async (req) => {
       app, template, title, script, scene_plan, duration_seconds,
       aspect_ratio, tone, audience, cta, notes, content_card_ids,
       scripture_refs, provider: requestedProvider, model_id,
-      parent_request_id,
+      parent_request_id, image_url, image_storage_path,
     } = body;
 
     // Default provider is replicate
@@ -269,6 +294,7 @@ serve(async (req) => {
           prompt: script,
           aspect_ratio: aspect_ratio || "16:9",
           duration_seconds: duration_seconds || 10,
+          image_url: image_url || undefined,
         });
       } else {
         providerResult = await callReplicate({
@@ -276,6 +302,7 @@ serve(async (req) => {
           aspect_ratio: aspect_ratio || "16:9",
           duration_seconds: duration_seconds || 10,
           model_id,
+          image_url: image_url || undefined,
         });
       }
     } catch (providerError) {

@@ -11,9 +11,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle, FileText, RotateCcw, Settings, Plus, Trash2 } from "lucide-react";
+import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle, FileText, RotateCcw, Settings, Plus, Trash2, ImagePlus, Upload } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { toast } from "@/hooks/use-toast";
+import { ImageToVideoForm } from "@/components/video/ImageToVideoForm";
+import { VideoUploadEditor } from "@/components/video/VideoUploadEditor";
 
 const COMPASS_TEMPLATES = [
   { value: "micro_training", label: "Micro Training (60-90s)" },
@@ -651,8 +653,14 @@ export default function VideoWorkerPage() {
         </div>
 
         <Tabs defaultValue="create">
-          <TabsList>
+          <TabsList className="flex-wrap">
             <TabsTrigger value="create">Create Video</TabsTrigger>
+            <TabsTrigger value="image">
+              <ImagePlus className="h-3.5 w-3.5 mr-1" /> Image to Video
+            </TabsTrigger>
+            <TabsTrigger value="upload">
+              <Upload className="h-3.5 w-3.5 mr-1" /> Upload & Edit
+            </TabsTrigger>
             <TabsTrigger value="library">
               Library {requests.length > 0 && <Badge variant="secondary" className="ml-1 text-xs">{requests.length}</Badge>}
             </TabsTrigger>
@@ -661,6 +669,14 @@ export default function VideoWorkerPage() {
 
           <TabsContent value="create" className="mt-4">
             <VideoRequestForm onSubmit={submitVideoRequest} generating={generating} />
+          </TabsContent>
+
+          <TabsContent value="image" className="mt-4">
+            <ImageToVideoForm onGenerated={fetchRequests} />
+          </TabsContent>
+
+          <TabsContent value="upload" className="mt-4">
+            <VideoUploadEditor />
           </TabsContent>
 
           <TabsContent value="library" className="mt-4">

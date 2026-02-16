@@ -1,0 +1,228 @@
+import { useState, useRef } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useVideoWorker, VideoApp, VideoProvider } from "@/hooks/useVideoWorker";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ImagePlus, Loader2, Upload, Video, X } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
+
+export function ImageToVideoForm({ onGenerated }: { onGenerated?: () => void }) {
+  const { user } = useAuth();
+  const { submitVideoRequest } = useVideoWorker();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [generating, setGenerating] = useState(false);
+  const [prompt, setPrompt] = useState("");
+  const [title, setTitle] = useState("");
+  const [app, setApp] = useState<VideoApp>("focusos");
+  const [provider, setProvider] = useState<VideoProvider>("runway");
+  const [aspectRatio, setAspectRatio] = useState("16:9");
+  const [duration, setDuration] = useState(5);
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast({ title: "Invalid file", description: "Please select an image file (JPG, PNG, WebP).", variant: "destructive" });
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      toast({ title: "File too large", description: "Image must be under 10MB.", variant: "destructive" });
+      return;
+    }
+    setImageFile(file);
+    const reader = new FileReader();
+    reader.onload = (ev) => setImagePreview(ev.target?.result as string);
+    reader.readAsDataURL(file);
+  };
+
+  const clearImage = () => {
+    setImageFile(null);
+    setImagePreview(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const handleSubmit = async () => {
+    if (!imageFile || !user || !prompt) return;
+    setGenerating(true);
+
+    try {
+      // Upload image to storage
+      setUploading(true);
+      const ext = imageFile.name.split(".").pop();
+      const path = `${user.id}/frames/${Date.now()}.${ext}`;
+      const { error: uploadError } = await supabase.storage
+        .from("video-assets")
+        .upload(path, imageFile, { contentType: imageFile.type });
+      if (uploadError) throw uploadError;
+      setUploading(false);
+
+      // Get signed URL for the uploaded image
+      const { data: signedData } = await supabase.storage
+        .from("video-assets")
+        .createSignedUrl(path, 3600);
+      if (!signedData?.signedUrl) throw new Error("Failed to get signed URL");
+
+      // Submit video request with image_url
+      const result = await submitVideoRequest({
+        app,
+        template: "image_to_video",
+        title: title || "Image-to-Video",
+        script: prompt,
+        duration_seconds: duration,
+        aspect_ratio: aspectRatio,
+        provider,
+        image_url: signedData.signedUrl,
+        image_storage_path: path,
+      } as any);
+
+      if (result) {
+        toast({ title: "Image-to-Video Queued! 🎬", description: "Your still frame is being animated." });
+        clearImage();
+        setPrompt("");
+        setTitle("");
+        onGenerated?.();
+      }
+    } catch (err: any) {
+      console.error("Image-to-video error:", err);
+      toast({ title: "Upload Failed", description: err.message || "Please try again.", variant: "destructive" });
+    } finally {
+      setUploading(false);
+      setGenerating(false);
+    }
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <ImagePlus className="h-5 w-5 text-primary" />
+          Image to Video
+        </CardTitle>
+        <CardDescription>Upload a still frame and animate it into a video</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Image upload zone */}
+        <div className="space-y-2">
+          <Label>Still Frame Image</Label>
+          {imagePreview ? (
+            <div className="relative inline-block">
+              <img src={imagePreview} alt="Preview" className="max-h-48 rounded-lg border object-cover" />
+              <Button
+                variant="destructive"
+                size="icon"
+                className="absolute -top-2 -right-2 h-6 w-6 rounded-full"
+                onClick={clearImage}
+              >
+                <X className="h-3 w-3" />
+              </Button>
+            </div>
+          ) : (
+            <div
+              onClick={() => fileInputRef.current?.click()}
+              className="border-2 border-dashed rounded-lg p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
+            >
+              <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+              <p className="text-sm text-muted-foreground">Click to upload an image (JPG, PNG, WebP)</p>
+              <p className="text-xs text-muted-foreground mt-1">Max 10MB</p>
+            </div>
+          )}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleFileSelect}
+            className="hidden"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label>Title (optional)</Label>
+          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g., Animated training intro" />
+        </div>
+
+        <div className="space-y-2">
+          <Label>Motion Prompt</Label>
+          <Textarea
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Describe how the image should animate, e.g., 'Slow zoom in with gentle motion, professional training video style'"
+            rows={3}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="space-y-2">
+            <Label>App</Label>
+            <Select value={app} onValueChange={(v) => setApp(v as VideoApp)}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="compass">Compliance Compass</SelectItem>
+                <SelectItem value="focusos">FocusOS™ Content</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label>Provider</Label>
+            <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="runway">Runway (recommended)</SelectItem>
+                <SelectItem value="replicate">Replicate</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label>Duration (seconds)</Label>
+            <Select value={String(duration)} onValueChange={(v) => setDuration(Number(v))}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="5">5 seconds</SelectItem>
+                <SelectItem value="10">10 seconds</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label>Aspect Ratio</Label>
+          <Select value={aspectRatio} onValueChange={setAspectRatio}>
+            <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="16:9">16:9 (Landscape)</SelectItem>
+              <SelectItem value="9:16">9:16 (Portrait)</SelectItem>
+              <SelectItem value="1:1">1:1 (Square)</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <Button
+          onClick={handleSubmit}
+          disabled={!imageFile || !prompt || generating}
+          className="w-full"
+          size="lg"
+        >
+          {generating ? (
+            <>
+              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              {uploading ? "Uploading Image..." : "Generating Video..."}
+            </>
+          ) : (
+            <>
+              <Video className="h-4 w-4 mr-2" />
+              Animate Image
+            </>
+          )}
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}
