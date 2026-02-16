@@ -371,7 +371,16 @@ export default function ContentAgentPage() {
                         </p>
                       )}
                       {draft.target_keyword && (
-                        <p className="text-xs text-primary mt-1">🎯 {draft.target_keyword}</p>
+                        <p className="text-xs text-primary mt-1">🎯 <span className="font-medium">Target:</span> {draft.target_keyword}</p>
+                      )}
+                      {draft.meta_keywords && (
+                        <div className="flex flex-wrap gap-1 mt-1.5">
+                          {draft.meta_keywords.split(",").map((kw, i) => (
+                            <Badge key={i} variant="secondary" className="text-[10px] px-1.5 py-0">
+                              {kw.trim()}
+                            </Badge>
+                          ))}
+                        </div>
                       )}
                       <p className="text-xs text-muted-foreground mt-2">
                         {new Date(draft.created_at).toLocaleDateString()}
