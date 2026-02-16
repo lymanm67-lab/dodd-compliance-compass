@@ -21,6 +21,8 @@ import { AIImageGenerator } from "@/components/video/AIImageGenerator";
 import { StoryboardCreator } from "@/components/video/storyboard/StoryboardCreator";
 import { StoryboardTimeline } from "@/components/video/storyboard/StoryboardTimeline";
 import { StoryboardChat } from "@/components/video/storyboard/StoryboardChat";
+import { StudioTTSNavigation } from "@/components/video/StudioTTSNavigation";
+import { useStudioDemo, StudioDemoBanner, StudioDemoToggle } from "@/components/video/StudioDemoMode";
 
 const COMPASS_TEMPLATES = [
   { value: "micro_training", label: "Micro Training (60-90s)" },
@@ -628,11 +630,22 @@ export default function VideoWorkerPage() {
     generateSceneClip, generateAllClips, stitchVideo,
   } = useStoryboard();
 
+  const {
+    isDemoActive, toggleDemo, getDemoStoryboard,
+    getDemoChatMessages, getDemoLibraryRequests, playWalkthrough,
+  } = useStudioDemo();
+
+  // Merge demo data with real data
+  const activeStoryboard = isDemoActive ? getDemoStoryboard() : storyboard;
+  const activeChatMessages = isDemoActive ? getDemoChatMessages() : chatMessages;
+  const activeRequests = isDemoActive ? getDemoLibraryRequests() : requests;
+
   useEffect(() => {
     if (user) fetchRequests();
   }, [user, fetchRequests]);
 
   const handlePoll = async (requestId: string) => {
+    if (isDemoActive) return;
     const { data: jobs } = await supabase
       .from("video_jobs" as any)
       .select("id")
@@ -645,7 +658,7 @@ export default function VideoWorkerPage() {
     }
   };
 
-  if (!user) {
+  if (!user && !isDemoActive) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <p className="text-muted-foreground">Please sign in to use the Video Worker.</p>
@@ -660,10 +673,15 @@ export default function VideoWorkerPage() {
         <meta name="description" content="Generate training and compliance videos using AI" />
       </Helmet>
       <div className="container max-w-5xl mx-auto py-6 px-4 space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold">FocusOS™ Studio Agent</h1>
-          <p className="text-muted-foreground">Create multi-scene videos with AI-powered storyboarding</p>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold">FocusOS™ Studio Agent</h1>
+            <p className="text-muted-foreground">Create multi-scene videos with AI-powered storyboarding</p>
+          </div>
+          <StudioDemoToggle isDemoActive={isDemoActive} onToggle={toggleDemo} />
         </div>
+
+        <StudioDemoBanner isDemoActive={isDemoActive} onToggle={toggleDemo} onPlayWalkthrough={playWalkthrough} />
 
         <Tabs defaultValue="storyboard" value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="flex-wrap">
@@ -681,39 +699,43 @@ export default function VideoWorkerPage() {
               <Sparkles className="h-3.5 w-3.5 mr-1" /> AI Images
             </TabsTrigger>
             <TabsTrigger value="library">
-              Library {requests.length > 0 && <Badge variant="secondary" className="ml-1 text-xs">{requests.length}</Badge>}
+              Library {activeRequests.length > 0 && <Badge variant="secondary" className="ml-1 text-xs">{activeRequests.length}</Badge>}
             </TabsTrigger>
             <TabsTrigger value="admin">Admin</TabsTrigger>
           </TabsList>
 
+          <StudioTTSNavigation activeTab={activeTab} />
+
           <TabsContent value="storyboard" className="mt-4 space-y-4">
-            <StoryboardCreator
-              onGenerate={generateStoryboard}
-              generating={sbGenerating}
-              hasStoryboard={!!storyboard}
-              onReset={resetStoryboard}
-            />
-            {storyboard && (
+            {!isDemoActive && (
+              <StoryboardCreator
+                onGenerate={generateStoryboard}
+                generating={sbGenerating}
+                hasStoryboard={!!activeStoryboard}
+                onReset={resetStoryboard}
+              />
+            )}
+            {activeStoryboard && (
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 <div className="lg:col-span-2">
                   <StoryboardTimeline
-                    scenes={storyboard.scenes}
-                    onUpdateScene={updateScene}
-                    onRemoveScene={removeScene}
-                    onDuplicateScene={duplicateScene}
-                    onAddScene={addScene}
-                    onGenerateClip={generateSceneClip}
-                    onGenerateAll={generateAllClips}
-                    onStitch={stitchVideo}
-                    storyboardStatus={storyboard.status}
-                    finalVideoUrl={storyboard.finalVideoUrl}
+                    scenes={activeStoryboard.scenes}
+                    onUpdateScene={isDemoActive ? () => {} : updateScene}
+                    onRemoveScene={isDemoActive ? () => {} : removeScene}
+                    onDuplicateScene={isDemoActive ? () => {} : duplicateScene}
+                    onAddScene={isDemoActive ? () => {} : addScene}
+                    onGenerateClip={isDemoActive ? undefined : generateSceneClip}
+                    onGenerateAll={isDemoActive ? undefined : generateAllClips}
+                    onStitch={isDemoActive ? undefined : stitchVideo}
+                    storyboardStatus={activeStoryboard.status}
+                    finalVideoUrl={activeStoryboard.finalVideoUrl}
                   />
                 </div>
                 <div>
                   <StoryboardChat
-                    messages={chatMessages}
-                    onSend={sendChatMessage}
-                    loading={chatLoading}
+                    messages={activeChatMessages}
+                    onSend={isDemoActive ? async () => {} : sendChatMessage}
+                    loading={isDemoActive ? false : chatLoading}
                   />
                 </div>
               </div>
@@ -740,12 +762,12 @@ export default function VideoWorkerPage() {
           </TabsContent>
 
           <TabsContent value="library" className="mt-4">
-            {loading ? (
+            {loading && !isDemoActive ? (
               <div className="flex justify-center py-12">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
               </div>
             ) : (
-              <VideoLibrary requests={requests} onPoll={handlePoll} polling={polling} />
+              <VideoLibrary requests={activeRequests} onPoll={handlePoll} polling={polling} />
             )}
           </TabsContent>
 
