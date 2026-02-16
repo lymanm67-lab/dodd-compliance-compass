@@ -21,11 +21,11 @@ const COMPASS_TEMPLATES = [
   { value: "evidence_walkthrough", label: "Evidence Pack Walkthrough (2min)" },
 ];
 
-const SACRED_TEMPLATES = [
-  { value: "objection_short", label: "PROOF Objection Short (30-60s)" },
-  { value: "mini_teaching", label: "PROOF Mini Teaching (2-3min)" },
-  { value: "conversation_prep", label: "Conversation Prep (60s)" },
-  { value: "devotional", label: "Weekly Devotional (60s)" },
+const FOCUSOS_TEMPLATES = [
+  { value: "sop_walkthrough", label: "SOP Walkthrough (60-90s)" },
+  { value: "checklist_review", label: "Checklist Review (60s)" },
+  { value: "audit_prep", label: "Audit Prep Brief (2-3min)" },
+  { value: "staff_onboarding", label: "Staff Onboarding Clip (60s)" },
 ];
 
 const REPLICATE_MODELS = [
@@ -66,7 +66,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
   const [modelId, setModelId] = useState("minimax/video-01");
 
   const { generateScript } = useVideoWorker();
-  const templates = app === "compass" ? COMPASS_TEMPLATES : SACRED_TEMPLATES;
+  const templates = app === "compass" ? COMPASS_TEMPLATES : FOCUSOS_TEMPLATES;
 
   const handleGenerateScript = async () => {
     const result = await generateScript({ app, template, topic, audience: audience || undefined, tone: tone || undefined, notes: notes || undefined });
@@ -106,7 +106,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="compass">Compliance Compass</SelectItem>
-                <SelectItem value="sacred">Sacred Greeks Life</SelectItem>
+                <SelectItem value="focusos">FocusOS™ Content</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -303,7 +303,7 @@ function VideoLibrary({ requests, onPoll, polling }: { requests: VideoRequest[];
                   <h4 className="font-medium text-sm truncate">{req.title}</h4>
                   <StatusBadge status={req.status} />
                   <Badge variant="outline" className="text-xs">
-                    {req.app === "compass" ? "Compass" : "Sacred"}
+                    {req.app === "compass" ? "Compass" : "FocusOS"}
                   </Badge>
                   <Badge variant="outline" className="text-xs">v{req.version}</Badge>
                   {req.parent_request_id && (
@@ -438,7 +438,7 @@ function AdminBrandPresets() {
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="compass">Compliance Compass</SelectItem>
-                <SelectItem value="sacred">Sacred Greeks Life</SelectItem>
+                <SelectItem value="focusos">FocusOS™ Content</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -492,9 +492,9 @@ function AdminContentCards() {
   const [cards, setCards] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [title, setTitle] = useState("");
-  const [cardType, setCardType] = useState("objection");
+  const [cardType, setCardType] = useState("sop");
   const [content, setContent] = useState("");
-  const [scriptureRef, setScriptureRef] = useState("");
+  const [ruleRef, setRuleRef] = useState("");
 
   const fetchCards = useCallback(async () => {
     setLoading(true);
@@ -509,14 +509,14 @@ function AdminContentCards() {
     if (!title || !content) return;
     const { error } = await supabase.from("sg_content_cards" as any).insert({
       title, card_type: cardType, content,
-      scripture_ref: scriptureRef || null,
+      scripture_ref: ruleRef || null,
       approval_status: "pending",
     } as any);
     if (error) {
       toast({ title: "Error creating card", variant: "destructive" });
     } else {
       toast({ title: "Content card created!" });
-      setTitle(""); setContent(""); setScriptureRef("");
+      setTitle(""); setContent(""); setRuleRef("");
       fetchCards();
     }
   };
@@ -535,25 +535,25 @@ function AdminContentCards() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <FileText className="h-5 w-5 text-primary" /> Sacred Greeks Content Cards
+          <FileText className="h-5 w-5 text-primary" /> FocusOS™ Content Cards
         </CardTitle>
-        <CardDescription>Manage objection cards, PROOF lessons, and scripture references</CardDescription>
+        <CardDescription>Manage SOPs, checklists, policy references, and training materials for video grounding</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="space-y-2">
             <Label>Title</Label>
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Card title" />
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g., Incident Report SOP" />
           </div>
           <div className="space-y-2">
             <Label>Type</Label>
             <Select value={cardType} onValueChange={setCardType}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="objection">Objection Card</SelectItem>
-                <SelectItem value="proof_lesson">PROOF Lesson</SelectItem>
-                <SelectItem value="devotional">Devotional</SelectItem>
-                <SelectItem value="scripture">Scripture Reference</SelectItem>
+                <SelectItem value="sop">SOP / Procedure</SelectItem>
+                <SelectItem value="checklist">Checklist</SelectItem>
+                <SelectItem value="policy">Policy Reference</SelectItem>
+                <SelectItem value="training">Training Material</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -563,8 +563,8 @@ function AdminContentCards() {
           <Textarea value={content} onChange={(e) => setContent(e.target.value)} rows={3} placeholder="Card content..." />
         </div>
         <div className="space-y-2">
-          <Label>Scripture Reference (optional)</Label>
-          <Input value={scriptureRef} onChange={(e) => setScriptureRef(e.target.value)} placeholder="e.g., John 3:16" />
+          <Label>Rule / OAC Reference (optional)</Label>
+          <Input value={ruleRef} onChange={(e) => setRuleRef(e.target.value)} placeholder="e.g., OAC 5123-2-02" />
         </div>
         <Button onClick={handleCreate} disabled={!title || !content}>
           <Plus className="h-4 w-4 mr-2" /> Create Card

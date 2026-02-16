@@ -194,13 +194,13 @@ serve(async (req) => {
       }
     }
 
-    // Source grounding check for Sacred Greeks
-    if (app === "sacred") {
+    // Source grounding check for FocusOS
+    if (app === "focusos") {
       if ((!content_card_ids || content_card_ids.length === 0) && (!scripture_refs || scripture_refs.length === 0)) {
         return new Response(
           JSON.stringify({
             error: "Source grounding required",
-            message: "Sacred Greeks videos must cite at least one internal content card or scripture reference.",
+            message: "FocusOS™ videos must cite at least one content card or rule reference.",
           }),
           { status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );

@@ -24,24 +24,26 @@ CRITICAL: No PHI. Use only generic examples.
 Structure: Overview (15s) → Required Evidence Items (60s) → Organization Tips (30s) → Common Mistakes (15s).`,
 };
 
-const SACRED_TEMPLATES: Record<string, string> = {
-  objection_short: `You are writing a 30-60 second PROOF objection response video script for Sacred Greeks Life.
-Address a specific objection using the PROOF method. You MUST cite the provided internal content cards and scripture references.
-Structure: State the Objection (5-10s) → PROOF Response (20-40s) → Scripture Reference (5-10s).
-IMPORTANT: Every claim must be grounded in the provided source material. Do not make historical or theological claims without citation.`,
+const FOCUSOS_TEMPLATES: Record<string, string> = {
+  sop_walkthrough: `You are writing a 60-90 second SOP walkthrough video script for FocusOS™, a DODD compliance platform.
+Walk through a specific Standard Operating Procedure step by step. Reference the provided content cards for accuracy.
+Structure: SOP Overview (10s) → Step-by-Step Walkthrough (40-60s) → Common Mistakes (10s) → CTA (5-10s).
+IMPORTANT: All procedures must be grounded in provided content cards and OAC references. No PHI.`,
 
-  mini_teaching: `You are writing a 2-3 minute PROOF mini teaching video for Sacred Greeks Life.
-Teach a concept from the PROOF framework using the provided content cards and scripture.
-Structure: Introduction (15s) → Teaching Point 1 (45s) → Teaching Point 2 (45s) → Application (30s) → CTA (15s).
-IMPORTANT: All claims must be sourced from provided content cards or scripture references.`,
+  checklist_review: `You are writing a 60 second checklist review video script for FocusOS™.
+Review a compliance checklist item by item, explaining why each matters.
+Structure: Checklist Introduction (10s) → Item Review (35s) → Tips (10s) → CTA (5s).
+IMPORTANT: Reference provided content cards. No PHI.`,
 
-  conversation_prep: `You are writing a 60 second conversation preparation script for Sacred Greeks Life.
-Prepare the viewer to have a specific conversation about faith using PROOF principles.
-Structure: Scenario Setup (10s) → Key Talking Points (35s) → How to Listen (10s) → Encouragement (5s).`,
+  audit_prep: `You are writing a 2-3 minute audit preparation briefing video script for FocusOS™.
+Prepare staff for an upcoming audit by covering what to expect, what evidence to have ready, and common pitfalls.
+Structure: Audit Overview (20s) → Evidence Checklist (60s) → Common Findings (40s) → Action Items (20s) → CTA (10s).
+IMPORTANT: All guidance must be sourced from provided content cards and OAC/ORC references. No PHI.`,
 
-  devotional: `You are writing a 60 second weekly devotional video script for Sacred Greeks Life.
-Provide a brief, encouraging devotional based on the provided scripture references.
-Structure: Scripture Reading (10s) → Reflection (30s) → Application (15s) → Prayer/Closing (5s).`,
+  staff_onboarding: `You are writing a 60 second staff onboarding clip for FocusOS™.
+Introduce a key compliance concept to new DSPs or staff members in an approachable way.
+Structure: Welcome (5s) → Key Concept (35s) → Why It Matters (15s) → Next Steps (5s).
+IMPORTANT: Reference provided content cards. No PHI.`,
 };
 
 serve(async (req) => {
@@ -86,7 +88,7 @@ serve(async (req) => {
     }
 
     // Get template system prompt
-    const templates = app === "compass" ? COMPASS_TEMPLATES : SACRED_TEMPLATES;
+    const templates = app === "compass" ? COMPASS_TEMPLATES : FOCUSOS_TEMPLATES;
     const systemPrompt = templates[template];
     if (!systemPrompt) {
       return new Response(
@@ -95,9 +97,9 @@ serve(async (req) => {
       );
     }
 
-    // For Sacred Greeks, fetch content cards for context
+    // For FocusOS, fetch content cards for context
     let sourceContext = "";
-    if (app === "sacred") {
+    if (app === "focusos") {
       if (content_card_ids && content_card_ids.length > 0) {
         const { data: cards } = await supabase
           .from("sg_content_cards")
