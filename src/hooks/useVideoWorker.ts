@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 
 export type VideoApp = "compass" | "sacred";
+export type VideoProvider = "replicate" | "runway";
 export type VideoJobStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
 
 export interface VideoRequest {
@@ -25,6 +26,7 @@ export interface VideoRequest {
   captions_url: string | null;
   transcript: string | null;
   version: number;
+  parent_request_id: string | null;
   created_at: string;
 }
 
@@ -95,26 +97,16 @@ export function useVideoWorker() {
         const { data, error } = await supabase.functions.invoke("generate-video-script", {
           body: params,
         });
-
         if (error) throw error;
         if (data.error) {
-          toast({
-            title: data.error,
-            description: data.message || "Please try again.",
-            variant: "destructive",
-          });
+          toast({ title: data.error, description: data.message || "Please try again.", variant: "destructive" });
           return null;
         }
-
         toast({ title: "Script Generated! ✍️", description: "Review and edit your script below." });
         return data as ScriptResult;
       } catch (err: any) {
         console.error("Script generation error:", err);
-        toast({
-          title: "Script Generation Failed",
-          description: "Please try again.",
-          variant: "destructive",
-        });
+        toast({ title: "Script Generation Failed", description: "Please try again.", variant: "destructive" });
         return null;
       } finally {
         setGenerating(false);
@@ -138,32 +130,25 @@ export function useVideoWorker() {
       notes?: string;
       content_card_ids?: string[];
       scripture_refs?: string[];
+      provider?: VideoProvider;
+      model_id?: string;
+      parent_request_id?: string;
     }) => {
       try {
         const { data, error } = await supabase.functions.invoke("video-generate", {
           body: params,
         });
-
         if (error) throw error;
         if (data.error) {
-          toast({
-            title: data.error,
-            description: data.message || "Please try again.",
-            variant: "destructive",
-          });
+          toast({ title: data.error, description: data.message || "Please try again.", variant: "destructive" });
           return null;
         }
-
-        toast({ title: "Video Queued! 🎬", description: "Your video is being generated." });
+        toast({ title: "Video Queued! 🎬", description: `Using ${params.provider || "replicate"} provider.` });
         await fetchRequests();
         return data;
       } catch (err: any) {
         console.error("Video generation error:", err);
-        toast({
-          title: "Video Generation Failed",
-          description: "Please try again.",
-          variant: "destructive",
-        });
+        toast({ title: "Video Generation Failed", description: "Please try again.", variant: "destructive" });
         return null;
       }
     },
@@ -177,7 +162,6 @@ export function useVideoWorker() {
         const { data, error } = await supabase.functions.invoke("video-poll", {
           body: { job_id: jobId },
         });
-
         if (error) throw error;
         if (data.status === "completed") {
           toast({ title: "Video Ready! 🎉", description: "Your video has been generated." });
@@ -194,11 +178,33 @@ export function useVideoWorker() {
     [fetchRequests]
   );
 
+  const generateTranscript = useCallback(
+    async (videoRequestId: string) => {
+      try {
+        const { data, error } = await supabase.functions.invoke("generate-transcript", {
+          body: { video_request_id: videoRequestId },
+        });
+        if (error) throw error;
+        if (data.error) {
+          toast({ title: "Transcript Error", description: data.error, variant: "destructive" });
+          return null;
+        }
+        toast({ title: "Captions Generated! 📝" });
+        await fetchRequests();
+        return data;
+      } catch (err) {
+        console.error("Transcript error:", err);
+        toast({ title: "Transcript Failed", description: "Please try again.", variant: "destructive" });
+        return null;
+      }
+    },
+    [fetchRequests]
+  );
+
   const getSignedUrl = useCallback(async (storagePath: string) => {
     const { data, error } = await supabase.storage
       .from("video-assets")
       .createSignedUrl(storagePath, 3600);
-
     if (error) {
       console.error("Signed URL error:", error);
       return null;
@@ -215,6 +221,7 @@ export function useVideoWorker() {
     generateScript,
     submitVideoRequest,
     pollJob,
+    generateTranscript,
     getSignedUrl,
   };
 }

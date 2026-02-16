@@ -6758,6 +6758,7 @@ export type Database = {
           id: string
           input_notes: string | null
           is_script_ai_generated: boolean | null
+          parent_request_id: string | null
           phi_check_passed: boolean | null
           phi_warnings: string[] | null
           scene_plan: Json | null
@@ -6783,6 +6784,7 @@ export type Database = {
           id?: string
           input_notes?: string | null
           is_script_ai_generated?: boolean | null
+          parent_request_id?: string | null
           phi_check_passed?: boolean | null
           phi_warnings?: string[] | null
           scene_plan?: Json | null
@@ -6808,6 +6810,7 @@ export type Database = {
           id?: string
           input_notes?: string | null
           is_script_ai_generated?: boolean | null
+          parent_request_id?: string | null
           phi_check_passed?: boolean | null
           phi_warnings?: string[] | null
           scene_plan?: Json | null
@@ -6828,6 +6831,13 @@ export type Database = {
             columns: ["brand_preset_id"]
             isOneToOne: false
             referencedRelation: "video_brand_presets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "video_requests_parent_request_id_fkey"
+            columns: ["parent_request_id"]
+            isOneToOne: false
+            referencedRelation: "video_requests"
             referencedColumns: ["id"]
           },
         ]

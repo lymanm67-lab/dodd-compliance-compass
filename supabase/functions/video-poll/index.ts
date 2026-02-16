@@ -7,6 +7,71 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+// ── Provider polling adapters ──────────────────────────────────────────
+
+interface PollResult {
+  status: "queued" | "running" | "completed" | "failed";
+  videoUrl?: string;
+  progress?: number;
+  failure?: string;
+  raw?: Record<string, unknown>;
+}
+
+async function pollRunway(taskId: string): Promise<PollResult> {
+  const RUNWAY_API_KEY = Deno.env.get("RUNWAY_API_KEY");
+  if (!RUNWAY_API_KEY) throw new Error("RUNWAY_API_KEY not configured");
+
+  const response = await fetch(`https://api.dev.runwayml.com/v1/tasks/${taskId}`, {
+    headers: {
+      Authorization: `Bearer ${RUNWAY_API_KEY}`,
+      "X-Runway-Version": "2024-11-06",
+    },
+  });
+
+  if (!response.ok) {
+    console.error("Runway poll error:", response.status);
+    return { status: "queued" };
+  }
+
+  const data = await response.json();
+  if (data.status === "SUCCEEDED") {
+    return { status: "completed", videoUrl: data.output?.[0], raw: data };
+  } else if (data.status === "FAILED" || data.status === "CANCELLED") {
+    return { status: "failed", failure: data.failure || "Generation failed", raw: data };
+  } else if (data.status === "RUNNING") {
+    return { status: "running", progress: data.progress || null, raw: data };
+  }
+  return { status: "queued", raw: data };
+}
+
+async function pollReplicate(taskId: string): Promise<PollResult> {
+  const REPLICATE_API_TOKEN = Deno.env.get("REPLICATE_API_TOKEN");
+  if (!REPLICATE_API_TOKEN) throw new Error("REPLICATE_API_TOKEN not configured");
+
+  const response = await fetch(`https://api.replicate.com/v1/predictions/${taskId}`, {
+    headers: { Authorization: `Bearer ${REPLICATE_API_TOKEN}` },
+  });
+
+  if (!response.ok) {
+    console.error("Replicate poll error:", response.status);
+    return { status: "queued" };
+  }
+
+  const data = await response.json();
+  if (data.status === "succeeded") {
+    // Replicate output can be a string URL or array
+    const videoUrl = Array.isArray(data.output) ? data.output[0] : data.output;
+    return { status: "completed", videoUrl, raw: data };
+  } else if (data.status === "failed" || data.status === "canceled") {
+    return { status: "failed", failure: data.error || "Generation failed", raw: data };
+  } else if (data.status === "processing") {
+    return { status: "running", progress: null, raw: data };
+  }
+  return { status: "queued", raw: data };
+}
+
+// ── Main handler ──────────────────────────────────────────────────────
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -16,8 +81,7 @@ serve(async (req) => {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
@@ -29,22 +93,17 @@ serve(async (req) => {
     });
     const supabaseAdmin = createClient(supabaseUrl, serviceKey);
 
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
     const { job_id } = await req.json();
     if (!job_id) {
       return new Response(JSON.stringify({ error: "job_id is required" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
@@ -58,12 +117,10 @@ serve(async (req) => {
 
     if (jobError || !job) {
       return new Response(JSON.stringify({ error: "Job not found" }), {
-        status: 404,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    // If already completed or failed, return current status
     if (job.status === "completed" || job.status === "failed") {
       return new Response(
         JSON.stringify({ status: job.status, job }),
@@ -71,125 +128,93 @@ serve(async (req) => {
       );
     }
 
-    // Poll Runway
-    const RUNWAY_API_KEY = Deno.env.get("RUNWAY_API_KEY");
-    if (!RUNWAY_API_KEY) throw new Error("RUNWAY_API_KEY not configured");
-
-    const pollResponse = await fetch(
-      `https://api.dev.runwayml.com/v1/tasks/${job.provider_task_id}`,
-      {
-        headers: {
-          Authorization: `Bearer ${RUNWAY_API_KEY}`,
-          "X-Runway-Version": "2024-11-06",
-        },
-      }
-    );
-
-    if (!pollResponse.ok) {
-      console.error("Runway poll error:", pollResponse.status);
-      return new Response(
-        JSON.stringify({ status: job.status, message: "Polling failed, will retry" }),
-        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+    // Poll the correct provider
+    const provider = (job as any).provider || "runway";
+    let pollResult: PollResult;
+    if (provider === "replicate") {
+      pollResult = await pollReplicate((job as any).provider_task_id);
+    } else {
+      pollResult = await pollRunway((job as any).provider_task_id);
     }
 
-    const taskData = await pollResponse.json();
-    let newStatus = job.status;
+    // Handle completed
+    if (pollResult.status === "completed" && pollResult.videoUrl) {
+      try {
+        const videoResponse = await fetch(pollResult.videoUrl);
+        const videoBlob = await videoResponse.blob();
+        const videoBuffer = await videoBlob.arrayBuffer();
+        const storagePath = `${user.id}/${(job as any).video_request_id}/${job.id}.mp4`;
 
-    if (taskData.status === "SUCCEEDED") {
-      newStatus = "completed";
+        const { error: uploadError } = await supabaseAdmin.storage
+          .from("video-assets")
+          .upload(storagePath, videoBuffer, { contentType: "video/mp4", upsert: true });
 
-      // Download video and upload to storage
-      const videoUrl = taskData.output?.[0];
-      if (videoUrl) {
-        try {
-          const videoResponse = await fetch(videoUrl);
-          const videoBlob = await videoResponse.blob();
-          const videoBuffer = await videoBlob.arrayBuffer();
+        if (uploadError) {
+          console.error("Storage upload error:", uploadError);
+        } else {
+          await supabase.from("video_jobs").update({
+            status: "completed",
+            completed_at: new Date().toISOString(),
+            output_url: storagePath,
+            provider_response: pollResult.raw || {},
+          }).eq("id", job.id);
 
-          const storagePath = `${user.id}/${job.video_request_id}/${job.id}.mp4`;
+          await supabase.from("video_requests").update({
+            status: "completed", output_url: storagePath,
+          }).eq("id", (job as any).video_request_id);
 
-          const { error: uploadError } = await supabaseAdmin.storage
-            .from("video-assets")
-            .upload(storagePath, videoBuffer, {
-              contentType: "video/mp4",
-              upsert: true,
-            });
+          await supabase.from("video_audit_log").insert({
+            user_id: user.id, action: "generation_completed",
+            video_request_id: (job as any).video_request_id,
+            video_job_id: job.id,
+            details: { provider, storage_path: storagePath },
+          });
 
-          if (uploadError) {
-            console.error("Storage upload error:", uploadError);
-          } else {
-            // Update job with storage path
-            await supabase.from("video_jobs").update({
-              status: "completed",
-              completed_at: new Date().toISOString(),
-              output_url: storagePath,
-              provider_response: { task_status: taskData.status },
-            }).eq("id", job.id);
-
-            // Update request status
-            await supabase.from("video_requests").update({
-              status: "completed",
-              output_url: storagePath,
-            }).eq("id", job.video_request_id);
-
-            // Audit log
-            await supabase.from("video_audit_log").insert({
-              user_id: user.id,
-              action: "generation_completed",
-              video_request_id: job.video_request_id,
-              video_job_id: job.id,
-              details: { provider: "runway", storage_path: storagePath },
-            });
-
-            return new Response(
-              JSON.stringify({ status: "completed", storage_path: storagePath, job_id: job.id }),
-              { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-            );
-          }
-        } catch (dlError) {
-          console.error("Video download error:", dlError);
+          return new Response(
+            JSON.stringify({ status: "completed", storage_path: storagePath, job_id: job.id }),
+            { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
         }
+      } catch (dlError) {
+        console.error("Video download error:", dlError);
       }
-    } else if (taskData.status === "FAILED" || taskData.status === "CANCELLED") {
-      newStatus = "failed";
+    }
 
+    // Handle failed
+    if (pollResult.status === "failed") {
       await supabase.from("video_jobs").update({
         status: "failed",
-        error_message: taskData.failure || "Generation failed",
-        provider_response: taskData,
+        error_message: pollResult.failure || "Generation failed",
+        provider_response: pollResult.raw || {},
       }).eq("id", job.id);
 
-      await supabase.from("video_requests").update({
-        status: "failed",
-      }).eq("id", job.video_request_id);
+      await supabase.from("video_requests").update({ status: "failed" })
+        .eq("id", (job as any).video_request_id);
 
       await supabase.from("video_audit_log").insert({
-        user_id: user.id,
-        action: "generation_failed",
-        video_request_id: job.video_request_id,
+        user_id: user.id, action: "generation_failed",
+        video_request_id: (job as any).video_request_id,
         video_job_id: job.id,
-        details: { provider: "runway", failure: taskData.failure },
+        details: { provider, failure: pollResult.failure },
       });
-    } else if (taskData.status === "RUNNING") {
-      newStatus = "running";
-      if (job.status !== "running") {
-        await supabase.from("video_jobs").update({
-          status: "running",
-          started_at: new Date().toISOString(),
-        }).eq("id", job.id);
+    }
 
-        await supabase.from("video_requests").update({
-          status: "processing",
-        }).eq("id", job.video_request_id);
-      }
+    // Handle running
+    if (pollResult.status === "running" && job.status !== "running") {
+      await supabase.from("video_jobs").update({
+        status: "running", started_at: new Date().toISOString(),
+      }).eq("id", job.id);
+
+      await supabase.from("video_requests").update({ status: "processing" })
+        .eq("id", (job as any).video_request_id);
     }
 
     return new Response(
       JSON.stringify({
-        status: newStatus,
-        provider_status: taskData.status,
-        progress: taskData.progress || null,
+        status: pollResult.status,
+        provider_status: pollResult.raw?.status || pollResult.status,
+        progress: pollResult.progress || null,
+        provider,
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );

@@ -164,3 +164,6 @@ verify_jwt = false
 
 [functions.generate-video-script]
 verify_jwt = false
+
+[functions.generate-transcript]
+verify_jwt = false
