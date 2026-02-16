@@ -17,14 +17,30 @@ async function callReplicate(prompt: string, modelId: string, imageUrl?: string)
   if (isI2V) input.input_image = imageUrl;
   if (model === "minimax/video-01" && !isI2V) input.prompt_optimizer = true;
 
-  const res = await fetch(`https://api.replicate.com/v1/models/${model}/predictions`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ input }),
-  });
-  if (!res.ok) throw new Error(`Replicate error: ${res.status} ${await res.text()}`);
-  const data = await res.json();
-  return { taskId: data.id, provider: "replicate" };
+  const maxRetries = 3;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const res = await fetch(`https://api.replicate.com/v1/models/${model}/predictions`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ input }),
+    });
+
+    if (res.status === 429) {
+      const body = await res.text();
+      const retryAfter = parseInt(body.match(/"retry_after":\s*(\d+)/)?.[1] || "10");
+      if (attempt < maxRetries) {
+        console.log(`Replicate 429 — retrying in ${retryAfter}s (attempt ${attempt + 1}/${maxRetries})`);
+        await new Promise(r => setTimeout(r, retryAfter * 1000));
+        continue;
+      }
+      throw { status: 429, message: `Rate limited by Replicate. Please wait ${retryAfter}s and try again.` };
+    }
+
+    if (!res.ok) throw new Error(`Replicate error: ${res.status} ${await res.text()}`);
+    const data = await res.json();
+    return { taskId: data.id, provider: "replicate" };
+  }
+  throw new Error("Replicate: max retries exceeded");
 }
 
 async function callRunway(prompt: string, imageUrl?: string) {
@@ -109,9 +125,10 @@ serve(async (req) => {
     });
   } catch (error: unknown) {
     console.error("generate-scene-clip error:", error);
-    const msg = error instanceof Error ? error.message : "Unknown error";
-    return new Response(JSON.stringify({ error: msg }), {
-      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    const is429 = typeof error === "object" && error !== null && "status" in error && (error as any).status === 429;
+    const msg = is429 ? (error as any).message : (error instanceof Error ? error.message : "Unknown error");
+    return new Response(JSON.stringify({ error: msg, retryable: is429 }), {
+      status: is429 ? 429 : 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
 });
