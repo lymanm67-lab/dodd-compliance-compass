@@ -44,7 +44,7 @@ const ROUTE_SEO_MAP: Record<string, keyof typeof pagesSEO> = {
   "/command-center": "commandCenter",
 };
 
-const SITE_NAME = "FocusOS™";
+const SITE_NAME = "FocusOS™ DODD Compliance Platform";
 
 /**
  * Auto-applies SEO meta tags for pages that don't explicitly use PageSEOConfig.
