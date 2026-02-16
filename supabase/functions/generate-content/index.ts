@@ -19,6 +19,17 @@ Your articles must:
 - Include a compelling meta description (under 160 chars)
 - Include 5-8 relevant meta keywords
 - Write in a professional but approachable tone
+- IMPORTANT: Include 2-4 internal links to relevant FocusOS pages using markdown links. Available pages:
+  - /compliance-snapshot (Compliance Snapshot assessment)
+  - /first30 (First 30 Days startup guide)
+  - /dodd-updates (DODD regulatory updates)
+  - /dsp-wages (DSP Wage benchmarks)
+  - /evv (EVV tracking)
+  - /billing (Billing & claims)
+  - /ehr (Electronic health records)
+  - /training (Staff training tracker)
+  - /pricing (Pricing page)
+  Use natural anchor text that fits the article context.
 
 Return your response as JSON with these fields:
 - title: SEO-optimized article title (under 60 chars)
@@ -27,7 +38,8 @@ Return your response as JSON with these fields:
 - excerpt: 2-3 sentence summary
 - meta_description: Under 160 chars
 - meta_keywords: Comma-separated keywords
-- target_keyword: The primary keyword targeted`,
+- target_keyword: The primary keyword targeted
+- internal_links: Array of objects with {url, anchor_text} for each internal link used`,
 
   press_release: `You are a PR specialist for FocusOS™, an Ohio DODD compliance technology platform. You write professional press releases about product launches, milestones, partnerships, and industry developments.
 
@@ -227,6 +239,7 @@ serve(async (req) => {
                 platform: { type: "string", description: "Social media platform (social only)" },
                 virality_score: { type: "integer", description: "Estimated virality potential 1-100 based on topic timeliness, search volume, shareability, and practical value" },
                 trend_reasoning: { type: "string", description: "2-3 sentence explanation of why this topic would or would not trend" },
+                internal_links: { type: "array", items: { type: "object", properties: { url: { type: "string" }, anchor_text: { type: "string" } }, required: ["url", "anchor_text"], additionalProperties: false }, description: "Internal links used in the article" },
               },
               required: ["title", "content", "excerpt", "virality_score", "trend_reasoning"],
               additionalProperties: false,
@@ -297,6 +310,7 @@ serve(async (req) => {
         status: "draft",
         virality_score: generated.virality_score || null,
         trend_reasoning: generated.trend_reasoning || null,
+        internal_links: generated.internal_links || null,
       })
       .select()
       .single();

@@ -16,4 +16,8 @@
     <loc>https://focusdrivencompliance.com/sitemap-content.xml</loc>
     <lastmod>2026-02-16</lastmod>
   </sitemap>
+  <sitemap>
+    <loc>https://focusdrivencompliance.com/sitemap-blog.xml</loc>
+    <lastmod>2026-02-16</lastmod>
+  </sitemap>
 </sitemapindex>
