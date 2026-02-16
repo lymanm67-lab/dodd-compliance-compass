@@ -9,8 +9,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Upload, Video, Loader2, Play, Download, Trash2, Scissors, FileText, X } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
+import { Upload, Video, Loader2, Play, Download, Trash2, Scissors, X, Youtube, CheckSquare, XSquare } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { useYouTubeUpload } from "@/hooks/useYouTubeUpload";
+import { BulkYouTubeUploadModal } from "./BulkYouTubeUploadModal";
 
 interface UploadedVideo {
   id: string;
@@ -24,6 +28,7 @@ interface UploadedVideo {
 
 export function VideoUploadEditor() {
   const { user } = useAuth();
+  const { connection } = useYouTubeUpload();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [videos, setVideos] = useState<UploadedVideo[]>([]);
@@ -38,6 +43,11 @@ export function VideoUploadEditor() {
   const [playUrl, setPlayUrl] = useState<string | null>(null);
   const [trimStart, setTrimStart] = useState(0);
   const [trimEnd, setTrimEnd] = useState(100);
+
+  // Bulk selection state
+  const [bulkMode, setBulkMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkModalOpen, setBulkModalOpen] = useState(false);
 
   const fetchVideos = useCallback(async () => {
     if (!user) return;
@@ -140,6 +150,26 @@ export function VideoUploadEditor() {
     return `${(bytes / 1024).toFixed(0)} KB`;
   };
 
+  // Bulk selection helpers
+  const toggleSelect = (id: string) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const selectAll = () => setSelectedIds(new Set(videos.map((v) => v.id)));
+  const clearSelection = () => setSelectedIds(new Set());
+
+  const toggleBulkMode = (on: boolean) => {
+    setBulkMode(on);
+    if (!on) clearSelection();
+  };
+
+  const selectedVideos = videos.filter((v) => selectedIds.has(v.id));
+
   return (
     <div className="space-y-6">
       {/* Upload section */}
@@ -209,12 +239,49 @@ export function VideoUploadEditor() {
       {/* Video library */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Video className="h-5 w-5 text-primary" />
-            Uploaded Videos
-          </CardTitle>
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">
+              <Video className="h-5 w-5 text-primary" />
+              Uploaded Videos
+            </CardTitle>
+            {videos.length > 0 && connection.connected && (
+              <div className="flex items-center gap-2">
+                <Label htmlFor="bulk-mode" className="text-sm text-muted-foreground cursor-pointer">
+                  Bulk Upload
+                </Label>
+                <Switch
+                  id="bulk-mode"
+                  checked={bulkMode}
+                  onCheckedChange={toggleBulkMode}
+                />
+              </div>
+            )}
+          </div>
         </CardHeader>
         <CardContent>
+          {/* Bulk action bar */}
+          {bulkMode && (
+            <div className="flex items-center gap-2 mb-4 p-3 rounded-lg border bg-muted/30 flex-wrap">
+              <Badge variant="secondary">{selectedIds.size} selected</Badge>
+              <Button variant="outline" size="sm" onClick={selectAll}>
+                <CheckSquare className="h-4 w-4 mr-1" /> Select All
+              </Button>
+              <Button variant="outline" size="sm" onClick={clearSelection} disabled={selectedIds.size === 0}>
+                <XSquare className="h-4 w-4 mr-1" /> Clear
+              </Button>
+              <div className="flex-1" />
+              <Button
+                size="sm"
+                disabled={selectedIds.size === 0}
+                onClick={() => setBulkModalOpen(true)}
+                className="gap-1.5"
+              >
+                <Youtube className="h-4 w-4" />
+                Upload to YouTube
+              </Button>
+            </div>
+          )}
+
           {loading ? (
             <div className="flex justify-center py-8">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -227,8 +294,23 @@ export function VideoUploadEditor() {
           ) : (
             <div className="space-y-2">
               {videos.map((v) => (
-                <div key={v.id} className="flex items-center justify-between p-3 rounded-lg border">
-                  <div className="min-w-0 flex-1">
+                <div
+                  key={v.id}
+                  className={`flex items-center justify-between p-3 rounded-lg border transition-colors ${
+                    bulkMode && selectedIds.has(v.id) ? "border-primary bg-primary/5" : ""
+                  }`}
+                >
+                  {bulkMode && (
+                    <Checkbox
+                      checked={selectedIds.has(v.id)}
+                      onCheckedChange={() => toggleSelect(v.id)}
+                      className="mr-3 shrink-0"
+                    />
+                  )}
+                  <div
+                    className="min-w-0 flex-1 cursor-pointer"
+                    onClick={() => bulkMode ? toggleSelect(v.id) : undefined}
+                  >
                     <div className="flex items-center gap-2">
                       <h4 className="text-sm font-medium truncate">{v.title}</h4>
                       <Badge variant="outline" className="text-xs">{formatSize(v.file_size)}</Badge>
@@ -236,17 +318,19 @@ export function VideoUploadEditor() {
                     {v.notes && <p className="text-xs text-muted-foreground truncate mt-1">{v.notes}</p>}
                     <p className="text-xs text-muted-foreground mt-1">{new Date(v.created_at).toLocaleDateString()}</p>
                   </div>
-                  <div className="flex gap-1.5 shrink-0">
-                    <Button variant="outline" size="sm" onClick={() => handlePlay(v)}>
-                      <Play className="h-4 w-4" />
-                    </Button>
-                    <Button variant="outline" size="sm" onClick={() => handleDownload(v)}>
-                      <Download className="h-4 w-4" />
-                    </Button>
-                    <Button variant="outline" size="sm" onClick={() => handleDelete(v)}>
-                      <Trash2 className="h-4 w-4 text-destructive" />
-                    </Button>
-                  </div>
+                  {!bulkMode && (
+                    <div className="flex gap-1.5 shrink-0">
+                      <Button variant="outline" size="sm" onClick={() => handlePlay(v)}>
+                        <Play className="h-4 w-4" />
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={() => handleDownload(v)}>
+                        <Download className="h-4 w-4" />
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={() => handleDelete(v)}>
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -291,6 +375,13 @@ export function VideoUploadEditor() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Bulk YouTube upload modal */}
+      <BulkYouTubeUploadModal
+        open={bulkModalOpen}
+        onOpenChange={setBulkModalOpen}
+        selectedVideos={selectedVideos}
+      />
     </div>
   );
 }
