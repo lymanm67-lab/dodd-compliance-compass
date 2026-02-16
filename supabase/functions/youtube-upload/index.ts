@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { encryptToken, decryptToken } from "../_shared/crypto.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -63,10 +64,36 @@ serve(async (req) => {
       });
     }
 
-    // Refresh token if expired
-    let accessToken = tokenRow.access_token;
+    // Decrypt and refresh token if expired
+    const encryptionKey = Deno.env.get("PAYROLL_ENCRYPTION_KEY");
+    if (!encryptionKey) {
+      return new Response(JSON.stringify({ error: "Encryption key not configured" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    let accessToken: string;
+    try {
+      accessToken = await decryptToken(tokenRow.access_token, encryptionKey);
+    } catch {
+      return new Response(JSON.stringify({ error: "Failed to decrypt token. Please reconnect YouTube." }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     if (new Date(tokenRow.token_expires_at) < new Date()) {
-      const newToken = await refreshAccessToken(tokenRow.refresh_token);
+      let decryptedRefresh: string;
+      try {
+        decryptedRefresh = await decryptToken(tokenRow.refresh_token, encryptionKey);
+      } catch {
+        return new Response(JSON.stringify({ error: "Failed to decrypt refresh token. Please reconnect YouTube." }), {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const newToken = await refreshAccessToken(decryptedRefresh);
       if (!newToken) {
         return new Response(JSON.stringify({ error: "Failed to refresh YouTube token. Please reconnect." }), {
           status: 401,
@@ -74,8 +101,9 @@ serve(async (req) => {
         });
       }
       accessToken = newToken;
+      const encryptedNew = await encryptToken(newToken, encryptionKey);
       await supabaseAdmin.from("youtube_tokens").update({
-        access_token: newToken,
+        access_token: encryptedNew,
         token_expires_at: new Date(Date.now() + 3600 * 1000).toISOString(),
       }).eq("user_id", user.id);
     }

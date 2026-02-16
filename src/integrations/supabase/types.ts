@@ -7319,7 +7319,63 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      group_coaching_sessions_public: {
+        Row: {
+          cohort_name: string | null
+          created_at: string | null
+          created_by: string | null
+          end_time: string | null
+          id: string | null
+          notes: string | null
+          session_date: string | null
+          session_title: string | null
+          start_time: string | null
+          status: string | null
+          updated_at: string | null
+          week_number: number | null
+          zoom_join_url: string | null
+          zoom_meeting_id: number | null
+          zoom_password: string | null
+          zoom_start_url: string | null
+        }
+        Insert: {
+          cohort_name?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          end_time?: string | null
+          id?: string | null
+          notes?: string | null
+          session_date?: string | null
+          session_title?: string | null
+          start_time?: string | null
+          status?: string | null
+          updated_at?: string | null
+          week_number?: number | null
+          zoom_join_url?: never
+          zoom_meeting_id?: never
+          zoom_password?: never
+          zoom_start_url?: never
+        }
+        Update: {
+          cohort_name?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          end_time?: string | null
+          id?: string | null
+          notes?: string | null
+          session_date?: string | null
+          session_title?: string | null
+          start_time?: string | null
+          status?: string | null
+          updated_at?: string | null
+          week_number?: number | null
+          zoom_join_url?: never
+          zoom_meeting_id?: never
+          zoom_password?: never
+          zoom_start_url?: never
+        }
+        Relationships: []
+      }
     }
     Functions: {
       check_insert_rate_limit: {

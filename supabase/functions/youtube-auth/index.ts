@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { encryptToken } from "../_shared/crypto.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -87,13 +88,27 @@ serve(async (req) => {
 
       const expiresAt = new Date(Date.now() + tokenData.expires_in * 1000).toISOString();
 
+      // Encrypt tokens before storage
+      const encryptionKey = Deno.env.get("PAYROLL_ENCRYPTION_KEY");
+      if (!encryptionKey) {
+        return new Response(JSON.stringify({ error: "Encryption key not configured" }), {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      const encryptedAccessToken = await encryptToken(tokenData.access_token, encryptionKey);
+      const encryptedRefreshToken = tokenData.refresh_token
+        ? await encryptToken(tokenData.refresh_token, encryptionKey)
+        : null;
+
       // Upsert token
       const { error: upsertError } = await supabaseAdmin
         .from("youtube_tokens")
         .upsert({
           user_id: user.id,
-          access_token: tokenData.access_token,
-          refresh_token: tokenData.refresh_token,
+          access_token: encryptedAccessToken,
+          refresh_token: encryptedRefreshToken,
           token_expires_at: expiresAt,
           channel_id: channel?.id || null,
           channel_title: channel?.snippet?.title || null,
