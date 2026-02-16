@@ -1,0 +1,1 @@
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'audit_prep';
