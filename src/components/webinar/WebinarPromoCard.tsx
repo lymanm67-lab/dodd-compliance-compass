@@ -67,33 +67,26 @@ export function WebinarPromoCard({ variant = "full", source = "landing", classNa
     const utm_medium = urlParams.get("utm_medium");
     const utm_campaign = urlParams.get("utm_campaign");
 
-    // Track registration in our system
-    const { error } = await supabase.from("webinar_registrations").insert({
-      email,
-      name: name || null,
-      webinar_id: campaign.webinar_id,
-      webinar_name: campaign.name,
-      webinar_url: campaign.registration_url,
-      source,
-      utm_source,
-      utm_medium,
-      utm_campaign,
-    });
-
-    if (error && !error.message.includes("duplicate")) {
-      console.error("Registration tracking error:", error);
-    }
-
-    // Also update lead_behavior_segments
-    await supabase.from("lead_behavior_segments").upsert({
-      email,
-      segment: "webinar_registrant",
-      webinar_registrations: 1,
-      last_webinar_at: new Date().toISOString(),
-      last_activity_at: new Date().toISOString(),
-    }, {
-      onConflict: "email",
-    });
+    // Track registration via edge function (prevents email enumeration)
+    await fetch(
+      `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/public-form-submit`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
+        body: JSON.stringify({
+          form_type: "webinar_registration",
+          email,
+          name: name || null,
+          webinar_id: campaign.webinar_id,
+          webinar_name: campaign.name,
+          webinar_url: campaign.registration_url,
+          source,
+          utm_source,
+          utm_medium,
+          utm_campaign,
+        }),
+      }
+    );
 
     setLoading(false);
     setRegistered(true);
