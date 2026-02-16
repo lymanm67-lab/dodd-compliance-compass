@@ -19,10 +19,10 @@ async function callReplicate(prompt: string, modelId: string, imageUrl?: string)
 
   const maxRetries = 3;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    const res = await fetch(`https://api.replicate.com/v1/models/${model}/predictions`, {
+    const res = await fetch("https://api.replicate.com/v1/predictions", {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ input }),
+      body: JSON.stringify({ model, input }),
     });
 
     if (res.status === 429) {
