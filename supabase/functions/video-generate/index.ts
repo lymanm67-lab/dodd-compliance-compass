@@ -326,12 +326,12 @@ serve(async (req) => {
     const { data: job, error: jobError } = await supabase
       .from("video_jobs")
       .insert({
-        video_request_id: videoRequest.id,
+        request_id: videoRequest.id,
         user_id: user.id,
         provider,
         provider_task_id: providerResult.taskId,
         status: "queued",
-        provider_config: providerResult.providerConfig,
+        metadata: providerResult.providerConfig,
       })
       .select()
       .single();
