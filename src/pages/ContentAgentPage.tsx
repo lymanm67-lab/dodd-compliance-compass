@@ -89,6 +89,7 @@ export default function ContentAgentPage() {
   const [editContent, setEditContent] = useState("");
   const [editTitle, setEditTitle] = useState("");
   const [trendSuggestions, setTrendSuggestions] = useState<TrendSuggestion[]>([]);
+  const [scheduledFor, setScheduledFor] = useState("");
 
   // Fetch all drafts
   const { data: drafts = [], isLoading: loadingDrafts } = useQuery({
@@ -336,6 +337,21 @@ export default function ContentAgentPage() {
                   onChange={(e) => setAdditionalContext(e.target.value)}
                   rows={3}
                 />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Schedule Publish (optional)</label>
+                <Input
+                  type="datetime-local"
+                  value={scheduledFor}
+                  onChange={(e) => setScheduledFor(e.target.value)}
+                  min={new Date().toISOString().slice(0, 16)}
+                />
+                {scheduledFor && (
+                  <p className="text-xs text-muted-foreground">
+                    Will be scheduled for: {new Date(scheduledFor).toLocaleString()}
+                  </p>
+                )}
               </div>
 
               <Button

@@ -641,6 +641,30 @@ export type Database = {
         }
         Relationships: []
       }
+      blog_subscribers: {
+        Row: {
+          email: string
+          id: string
+          source: string | null
+          subscribed_at: string
+          unsubscribed_at: string | null
+        }
+        Insert: {
+          email: string
+          id?: string
+          source?: string | null
+          subscribed_at?: string
+          unsubscribed_at?: string | null
+        }
+        Update: {
+          email?: string
+          id?: string
+          source?: string | null
+          subscribed_at?: string
+          unsubscribed_at?: string | null
+        }
+        Relationships: []
+      }
       business_cards: {
         Row: {
           bio: string | null
@@ -1155,10 +1179,12 @@ export type Database = {
           created_at: string
           excerpt: string | null
           id: string
+          internal_links: Json | null
           meta_description: string | null
           meta_keywords: string | null
           platform: string | null
           published_at: string | null
+          scheduled_for: string | null
           slug: string | null
           status: string
           target_keyword: string | null
@@ -1176,10 +1202,12 @@ export type Database = {
           created_at?: string
           excerpt?: string | null
           id?: string
+          internal_links?: Json | null
           meta_description?: string | null
           meta_keywords?: string | null
           platform?: string | null
           published_at?: string | null
+          scheduled_for?: string | null
           slug?: string | null
           status?: string
           target_keyword?: string | null
@@ -1197,10 +1225,12 @@ export type Database = {
           created_at?: string
           excerpt?: string | null
           id?: string
+          internal_links?: Json | null
           meta_description?: string | null
           meta_keywords?: string | null
           platform?: string | null
           published_at?: string | null
+          scheduled_for?: string | null
           slug?: string | null
           status?: string
           target_keyword?: string | null
