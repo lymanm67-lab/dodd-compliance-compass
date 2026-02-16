@@ -125,13 +125,13 @@ async function callReplicate(params: {
     input.prompt_optimizer = true;
   }
 
-  const response = await fetch(`https://api.replicate.com/v1/models/${modelId}/predictions`, {
+  const response = await fetch("https://api.replicate.com/v1/predictions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${REPLICATE_API_TOKEN}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ input }),
+    body: JSON.stringify({ model: modelId, input }),
   });
 
   if (!response.ok) {
