@@ -22,16 +22,11 @@ User-agent: *
 Allow: /
 Crawl-delay: 2
 
-# Sitemap index location (contains multiple sitemaps)
+# Sitemaps
 Sitemap: https://focusosapp.com/sitemap-index.xml
-
-# Individual sitemaps for better crawling
 Sitemap: https://focusosapp.com/sitemap-main.xml
 Sitemap: https://focusosapp.com/sitemap-features.xml
-Sitemap: https://focusosapp.com/sitemap-tools.xml
 Sitemap: https://focusosapp.com/sitemap-content.xml
-
-# Legacy sitemap (for backward compatibility)
 Sitemap: https://focusosapp.com/sitemap.xml
 
 # Disallow admin and private pages from indexing
