@@ -170,3 +170,12 @@ verify_jwt = false
 
 [functions.generate-image]
 verify_jwt = false
+
+[functions.generate-scene-clip]
+verify_jwt = false
+
+[functions.poll-scene-clip]
+verify_jwt = false
+
+[functions.stitch-video]
+verify_jwt = false

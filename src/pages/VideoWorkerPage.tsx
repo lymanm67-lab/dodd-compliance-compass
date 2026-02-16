@@ -625,6 +625,7 @@ export default function VideoWorkerPage() {
     storyboard, chatMessages, generating: sbGenerating, chatLoading,
     generateStoryboard, updateScene, addScene, removeScene, reorderScenes,
     duplicateScene, sendChatMessage, resetStoryboard,
+    generateSceneClip, generateAllClips, stitchVideo,
   } = useStoryboard();
 
   useEffect(() => {
@@ -701,6 +702,11 @@ export default function VideoWorkerPage() {
                     onRemoveScene={removeScene}
                     onDuplicateScene={duplicateScene}
                     onAddScene={addScene}
+                    onGenerateClip={generateSceneClip}
+                    onGenerateAll={generateAllClips}
+                    onStitch={stitchVideo}
+                    storyboardStatus={storyboard.status}
+                    finalVideoUrl={storyboard.finalVideoUrl}
                   />
                 </div>
                 <div>
