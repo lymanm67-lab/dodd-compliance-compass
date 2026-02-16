@@ -8,9 +8,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import {
   GripVertical, Trash2, Copy, ChevronDown, ChevronUp, Image as ImageIcon,
-  Clock, Type, Film
+  Clock, Loader2, Play, CheckCircle, XCircle, Wand2
 } from "lucide-react";
-import type { StoryboardScene } from "./types";
+import type { StoryboardScene, VideoProvider } from "./types";
 
 interface SceneCardProps {
   scene: StoryboardScene;
@@ -18,14 +18,45 @@ interface SceneCardProps {
   onRemove: (id: string) => void;
   onDuplicate: (id: string) => void;
   onAddAfter: (index: number) => void;
+  onGenerateClip?: (id: string, provider: VideoProvider, modelId?: string) => void;
   isOnly: boolean;
 }
 
-export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, isOnly }: SceneCardProps) {
+const MODELS = [
+  { value: "minimax/video-01", label: "MiniMax" },
+  { value: "tencent/hunyuan-video", label: "Hunyuan" },
+  { value: "luma/ray", label: "Luma Ray" },
+];
+
+function ClipStatusBadge({ status }: { status?: string }) {
+  if (!status || status === "idle") return null;
+  const config: Record<string, { icon: any; variant: "default" | "secondary" | "destructive"; label: string }> = {
+    generating: { icon: Loader2, variant: "secondary", label: "Generating..." },
+    completed: { icon: CheckCircle, variant: "default", label: "Ready" },
+    failed: { icon: XCircle, variant: "destructive", label: "Failed" },
+  };
+  const c = config[status] || config.generating;
+  const Icon = c.icon;
+  return (
+    <Badge variant={c.variant} className="text-xs gap-1">
+      <Icon className={`h-3 w-3 ${status === "generating" ? "animate-spin" : ""}`} />
+      {c.label}
+    </Badge>
+  );
+}
+
+export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, onGenerateClip, isOnly }: SceneCardProps) {
   const [expanded, setExpanded] = useState(false);
+  const [provider, setProvider] = useState<VideoProvider>("replicate");
+  const [modelId, setModelId] = useState("minimax/video-01");
+
+  const isGenerating = scene.clipStatus === "generating";
+  const isCompleted = scene.clipStatus === "completed";
 
   return (
-    <Card className="group relative transition-all hover:shadow-md border-l-4 border-l-primary/40">
+    <Card className={`group relative transition-all hover:shadow-md border-l-4 ${
+      isCompleted ? "border-l-green-500" : isGenerating ? "border-l-yellow-500" : "border-l-primary/40"
+    }`}>
       <CardContent className="p-3 space-y-2">
         {/* Header row */}
         <div className="flex items-center gap-2">
@@ -40,6 +71,7 @@ export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, 
             placeholder="Scene title..."
           />
           <div className="flex items-center gap-1 shrink-0">
+            <ClipStatusBadge status={scene.clipStatus} />
             <Badge variant="secondary" className="text-xs gap-1">
               <Clock className="h-3 w-3" />
               {scene.durationSeconds}s
@@ -50,20 +82,27 @@ export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, 
           </div>
         </div>
 
-        {/* Preview row - always visible */}
+        {/* Preview row */}
         <div className="flex gap-3">
-          {/* Thumbnail */}
           <div className="w-24 h-14 rounded bg-muted/50 border flex items-center justify-center shrink-0 overflow-hidden">
-            {scene.mediaUrl ? (
+            {isCompleted && scene.clipUrl ? (
+              <video src={scene.clipUrl} className="w-full h-full object-cover" muted />
+            ) : scene.mediaUrl ? (
               <img src={scene.mediaUrl} alt="" className="w-full h-full object-cover" />
+            ) : isGenerating ? (
+              <Loader2 className="h-5 w-5 text-yellow-500 animate-spin" />
             ) : (
               <ImageIcon className="h-5 w-5 text-muted-foreground/30" />
             )}
           </div>
-          {/* Narration preview */}
-          <p className="text-xs text-muted-foreground line-clamp-2 flex-1">
-            {scene.narration || "No narration yet..."}
-          </p>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs text-muted-foreground line-clamp-2">
+              {scene.narration || "No narration yet..."}
+            </p>
+            {scene.clipError && (
+              <p className="text-xs text-destructive mt-1">{scene.clipError}</p>
+            )}
+          </div>
         </div>
 
         {/* Expanded editor */}
@@ -71,35 +110,16 @@ export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, 
           <div className="space-y-3 pt-2 border-t">
             <div className="space-y-1.5">
               <Label className="text-xs">Narration / Script</Label>
-              <Textarea
-                value={scene.narration}
-                onChange={(e) => onUpdate(scene.id, { narration: e.target.value })}
-                rows={3}
-                placeholder="What the narrator says during this scene..."
-                className="text-sm resize-none"
-              />
+              <Textarea value={scene.narration} onChange={(e) => onUpdate(scene.id, { narration: e.target.value })} rows={3} placeholder="What the narrator says..." className="text-sm resize-none" />
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs">Visual Description</Label>
-              <Textarea
-                value={scene.visualDescription}
-                onChange={(e) => onUpdate(scene.id, { visualDescription: e.target.value })}
-                rows={2}
-                placeholder="What the viewer sees..."
-                className="text-sm resize-none"
-              />
+              <Textarea value={scene.visualDescription} onChange={(e) => onUpdate(scene.id, { visualDescription: e.target.value })} rows={2} placeholder="What the viewer sees..." className="text-sm resize-none" />
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="space-y-1">
                 <Label className="text-xs">Duration (s)</Label>
-                <Input
-                  type="number"
-                  min={2}
-                  max={30}
-                  value={scene.durationSeconds}
-                  onChange={(e) => onUpdate(scene.id, { durationSeconds: parseInt(e.target.value) || 5 })}
-                  className="h-8 text-sm"
-                />
+                <Input type="number" min={2} max={30} value={scene.durationSeconds} onChange={(e) => onUpdate(scene.id, { durationSeconds: parseInt(e.target.value) || 5 })} className="h-8 text-sm" />
               </div>
               <div className="space-y-1">
                 <Label className="text-xs">Transition</Label>
@@ -115,14 +135,62 @@ export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, 
               </div>
               <div className="space-y-1">
                 <Label className="text-xs">Text Overlay</Label>
-                <Input
-                  value={scene.textOverlay || ""}
-                  onChange={(e) => onUpdate(scene.id, { textOverlay: e.target.value || null })}
-                  className="h-8 text-sm"
-                  placeholder="Optional..."
-                />
+                <Input value={scene.textOverlay || ""} onChange={(e) => onUpdate(scene.id, { textOverlay: e.target.value || null })} className="h-8 text-sm" placeholder="Optional..." />
               </div>
             </div>
+
+            {/* Generation controls */}
+            {onGenerateClip && (
+              <div className="p-3 rounded-lg border bg-muted/30 space-y-2">
+                <Label className="text-xs font-semibold">Generate Clip</Label>
+                <div className="flex gap-2 items-end">
+                  <div className="space-y-1 flex-1">
+                    <Label className="text-xs">Provider</Label>
+                    <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
+                      <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="replicate">Replicate</SelectItem>
+                        <SelectItem value="runway">Runway</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  {provider === "replicate" && (
+                    <div className="space-y-1 flex-1">
+                      <Label className="text-xs">Model</Label>
+                      <Select value={modelId} onValueChange={setModelId}>
+                        <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          {MODELS.map((m) => (
+                            <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
+                  <Button
+                    size="sm"
+                    className="h-8"
+                    disabled={isGenerating || !scene.visualDescription}
+                    onClick={() => onGenerateClip(scene.id, provider, provider === "replicate" ? modelId : undefined)}
+                  >
+                    {isGenerating ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : isCompleted ? (
+                      <>↻ Redo</>
+                    ) : (
+                      <><Wand2 className="h-3.5 w-3.5 mr-1" /> Generate</>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Completed clip preview */}
+            {isCompleted && scene.clipUrl && (
+              <div className="rounded-lg border overflow-hidden">
+                <video src={scene.clipUrl} controls className="w-full max-h-48" />
+              </div>
+            )}
 
             {/* Actions */}
             <div className="flex items-center justify-between pt-1">

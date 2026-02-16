@@ -1,3 +1,6 @@
+export type SceneClipStatus = "idle" | "generating" | "completed" | "failed";
+export type VideoProvider = "replicate" | "runway";
+
 export interface StoryboardScene {
   id: string;
   sceneNumber: number;
@@ -9,6 +12,12 @@ export interface StoryboardScene {
   mediaType?: "image" | "video" | "ai-generated" | null;
   transition?: "cut" | "fade" | "dissolve" | "slide";
   textOverlay?: string | null;
+  // Phase 2: Per-scene generation
+  clipStatus?: SceneClipStatus;
+  clipUrl?: string | null;
+  clipJobId?: string | null;
+  clipProvider?: VideoProvider | null;
+  clipError?: string | null;
 }
 
 export interface Storyboard {
@@ -17,8 +26,11 @@ export interface Storyboard {
   description: string;
   scenes: StoryboardScene[];
   totalDuration: number;
-  status: "draft" | "generating" | "ready" | "rendering";
+  status: "draft" | "generating" | "rendering" | "stitching" | "ready";
   createdAt: string;
+  // Phase 3: Final video
+  finalVideoUrl?: string | null;
+  stitchJobId?: string | null;
 }
 
 export interface ChatMessage {
