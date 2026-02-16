@@ -554,47 +554,41 @@ export default function ContentAgentPage() {
                               <h4 className="font-semibold text-sm flex items-center gap-2">
                                 <Share2 className="h-4 w-4" /> Social Media Pack
                               </h4>
-                              {(["linkedin", "twitter", "facebook"] as const).map((platform) => {
-                                const text = draft.social_media_pack?.[platform];
+                              {(["linkedin", "twitter", "facebook"] as const).map((p) => {
+                                const text = draft.social_media_pack?.[p];
                                 if (!text) return null;
                                 const blogUrl = draft.slug ? `https://focusdrivencompliance.com/blog/${draft.slug}` : "";
                                 const shareUrl =
-                                  platform === "linkedin"
+                                  p === "linkedin"
                                     ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(blogUrl)}`
-                                    : platform === "twitter"
-                                    ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(blogUrl)}`
-                                    : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(blogUrl)}&quote=${encodeURIComponent(text)}`;
+                                    : p === "twitter"
+                                    ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(String(text))}&url=${encodeURIComponent(blogUrl)}`
+                                    : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(blogUrl)}&quote=${encodeURIComponent(String(text))}`;
                                 const labels = { linkedin: "LinkedIn", twitter: "𝕏 / Twitter", facebook: "Facebook" };
                                 return (
-                                  <div key={platform} className="p-3 rounded-lg border bg-muted/50">
+                                  <div key={p} className="p-3 rounded-lg border bg-muted/50">
                                     <div className="flex items-center justify-between mb-1.5">
-                                      <span className="text-xs font-semibold">{labels[platform]}</span>
+                                      <span className="text-xs font-semibold">{labels[p]}</span>
                                       <div className="flex gap-1">
-                                        <Button
-                                          variant="ghost"
-                                          size="sm"
-                                          className="h-7 text-xs"
-                                          onClick={() => {
-                                            navigator.clipboard.writeText(text);
-                                            toast.success(`${labels[platform]} post copied!`);
-                                          }}
-                                        >
-                                          Copy
-                                        </Button>
-                                        <Button
-                                          variant="outline"
-                                          size="sm"
-                                          className="h-7 text-xs gap-1"
-                                          onClick={() => window.open(shareUrl, "_blank", "width=600,height=400")}
-                                        >
-                                          <Share2 className="h-3 w-3" /> Share
-                                        </Button>
+                                        <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => { navigator.clipboard.writeText(String(text)); toast.success(`${labels[p]} post copied!`); }}>Copy</Button>
+                                        <Button variant="outline" size="sm" className="h-7 text-xs gap-1" onClick={() => window.open(shareUrl, "_blank", "width=600,height=400")}><Share2 className="h-3 w-3" /> Share</Button>
                                       </div>
                                     </div>
-                                    <p className="text-xs text-muted-foreground whitespace-pre-wrap">{text}</p>
+                                    <p className="text-xs text-muted-foreground whitespace-pre-wrap">{String(text)}</p>
                                   </div>
                                 );
                               })}
+                              {/* Instagram */}
+                              <div className="p-3 rounded-lg border bg-muted/50">
+                                <div className="flex items-center justify-between mb-1.5">
+                                  <span className="text-xs font-semibold">📸 Instagram</span>
+                                  <div className="flex gap-1">
+                                    <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => { const blogUrl = draft.slug ? `https://focusdrivencompliance.com/blog/${draft.slug}` : ""; navigator.clipboard.writeText(blogUrl); toast.success("Link copied! Paste in your Instagram story or bio."); }}>Copy Link</Button>
+                                    <Button variant="outline" size="sm" className="h-7 text-xs gap-1" onClick={() => window.open("https://instagram.com/focusos", "_blank")}><Share2 className="h-3 w-3" /> Follow Us</Button>
+                                  </div>
+                                </div>
+                                <p className="text-xs text-muted-foreground">Copy the blog link above and paste it into your Instagram story or bio to share with your audience.</p>
+                              </div>
                             </div>
                           )}
                         </DialogContent>
