@@ -118,8 +118,8 @@ describe('SEO Components', () => {
         "@context": "https://schema.org",
         "@type": "Organization",
         name: "Focused Driven Compliance Advisors, LLC",
-        url: "https://focusdrivencompliance.com",
-        logo: "https://focusdrivencompliance.com/favicon.png",
+        url: "https://focusosapp.com",
+        logo: "https://focusosapp.com/favicon.png",
       };
 
       expect(schema["@context"]).toBe("https://schema.org");
@@ -165,7 +165,7 @@ describe('SEO Components', () => {
           "@type": "ListItem",
           position: index + 1,
           name: item.name,
-          item: `https://focusdrivencompliance.com${item.url}`,
+          item: `https://focusosapp.com${item.url}`,
         })),
       };
 
@@ -186,11 +186,11 @@ describe('SEO Components', () => {
     });
 
     it('generates correct canonical URL', () => {
-      const baseUrl = 'https://focusdrivencompliance.com';
+      const baseUrl = 'https://focusosapp.com';
       const path = '/snapshot';
       const canonical = `${baseUrl}${path}`;
 
-      expect(canonical).toBe('https://focusdrivencompliance.com/snapshot');
+      expect(canonical).toBe('https://focusosapp.com/snapshot');
     });
   });
 });

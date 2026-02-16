@@ -135,7 +135,7 @@ export function TransformationMilestoneShare({
   
   const config = milestoneConfigs[milestone];
   const Icon = config.icon;
-  const appUrl = "https://focusdrivencompliance.com";
+  const appUrl = "https://focusosapp.com";
   const shareMessage = customMessage || config.message;
   const hashtagString = config.hashtags.map(tag => `#${tag}`).join(" ");
   const fullMessage = `${config.emoji} ${shareMessage}\n\n${hashtagString}\n\nTry FocusOS: ${appUrl}`;

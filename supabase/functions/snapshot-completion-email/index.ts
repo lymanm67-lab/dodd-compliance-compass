@@ -156,7 +156,7 @@ const handler = async (req: Request): Promise<Response> => {
               <p style="margin: 0 0 20px 0; opacity: 0.9; font-size: 14px;">
                 Our compliance experts are ready to help you address these findings.
               </p>
-              <a href="https://focusdrivencompliance.com/consultation" 
+              <a href="https://focusosapp.com/consultation" 
                  style="display: inline-block; background: #d69e2e; color: #1a365d; padding: 12px 30px; border-radius: 6px; text-decoration: none; font-weight: bold;">
                 Start Your Application →
               </a>
@@ -184,7 +184,7 @@ const handler = async (req: Request): Promise<Response> => {
             <p>Focused Driven Compliance Advisors</p>
             <p>
               <a href="mailto:info@focuseddriven.com" style="color: #6b7280;">info@focuseddriven.com</a> | 
-              <a href="https://focusdrivencompliance.com" style="color: #6b7280;">focusdrivencompliance.com</a>
+              <a href="https://focusosapp.com" style="color: #6b7280;">focusosapp.com</a>
             </p>
           </div>
         </div>

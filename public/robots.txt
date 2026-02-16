@@ -1,5 +1,5 @@
 # Robots.txt for FocusOS
-# https://focusdrivencompliance.com
+# https://focusosapp.com
 
 User-agent: Googlebot
 Allow: /
@@ -23,16 +23,16 @@ Allow: /
 Crawl-delay: 2
 
 # Sitemap index location (contains multiple sitemaps)
-Sitemap: https://focusdrivencompliance.com/sitemap-index.xml
+Sitemap: https://focusosapp.com/sitemap-index.xml
 
 # Individual sitemaps for better crawling
-Sitemap: https://focusdrivencompliance.com/sitemap-main.xml
-Sitemap: https://focusdrivencompliance.com/sitemap-features.xml
-Sitemap: https://focusdrivencompliance.com/sitemap-tools.xml
-Sitemap: https://focusdrivencompliance.com/sitemap-content.xml
+Sitemap: https://focusosapp.com/sitemap-main.xml
+Sitemap: https://focusosapp.com/sitemap-features.xml
+Sitemap: https://focusosapp.com/sitemap-tools.xml
+Sitemap: https://focusosapp.com/sitemap-content.xml
 
 # Legacy sitemap (for backward compatibility)
-Sitemap: https://focusdrivencompliance.com/sitemap.xml
+Sitemap: https://focusosapp.com/sitemap.xml
 
 # Disallow admin and private pages from indexing
 Disallow: /admin

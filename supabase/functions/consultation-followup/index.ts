@@ -140,7 +140,7 @@ const getFollowUpEmail = (data: FollowUpRequest): { subject: string; html: strin
                 <p>Want to see how it works?</p>
                 
                 <p>
-                  <a href="https://focusdrivencompliance.com/scale-effect-blueprint" 
+                  <a href="https://focusosapp.com/scale-effect-blueprint" 
                      style="display: inline-block; background: #1a365d; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">
                     Explore the SCALE Effect Blueprint
                   </a>

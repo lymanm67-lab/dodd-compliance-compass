@@ -278,11 +278,11 @@ function BlogArticle() {
     publisher: {
       "@type": "Organization",
       name: "FocusOS",
-      url: "https://focusdrivencompliance.com",
+      url: "https://focusosapp.com",
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://focusdrivencompliance.com/blog/${post.slug}`,
+      "@id": `https://focusosapp.com/blog/${post.slug}`,
     },
   };
 

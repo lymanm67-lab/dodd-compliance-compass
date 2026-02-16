@@ -160,13 +160,13 @@ export default function ProviderTypeLandingPage() {
         <title>{seoData.title}</title>
         <meta name="description" content={seoData.description} />
         <meta name="keywords" content={seoData.keywords.join(", ")} />
-        <link rel="canonical" href={`https://focusdrivencompliance.com/provider/${providerType}`} />
+        <link rel="canonical" href={`https://focusosapp.com/provider/${providerType}`} />
         
         {/* Open Graph */}
         <meta property="og:title" content={seoData.title} />
         <meta property="og:description" content={seoData.description} />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://focusdrivencompliance.com/provider/${providerType}`} />
+        <meta property="og:url" content={`https://focusosapp.com/provider/${providerType}`} />
         
         {/* Schema.org markup */}
         <script type="application/ld+json">
@@ -182,7 +182,7 @@ export default function ProviderTypeLandingPage() {
             "publisher": {
               "@type": "Organization",
               "name": "Focus Driven Compliance",
-              "url": "https://focusdrivencompliance.com"
+              "url": "https://focusosapp.com"
             }
           })}
         </script>

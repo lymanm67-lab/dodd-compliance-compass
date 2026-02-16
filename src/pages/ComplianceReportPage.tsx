@@ -604,7 +604,7 @@ export default function ComplianceReportPage() {
                 <span className="text-[#1e3a5f] font-semibold">Focused Driven Compliance Advisors, LLC | FocusOS™</span>
                 <span className="text-gray-500">Generated: {format(new Date(), "MMMM d, yyyy")}</span>
               </div>
-              <p className="text-center text-xs text-gray-400 mt-2">www.focusdrivencompliance.com • Part of the CoachLyman Family</p>
+              <p className="text-center text-xs text-gray-400 mt-2">www.focusosapp.com • Part of the CoachLyman Family</p>
             </div>
 
             {/* Back Button */}
