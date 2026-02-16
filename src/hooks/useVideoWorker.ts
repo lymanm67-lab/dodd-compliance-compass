@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
@@ -61,6 +61,17 @@ export function useVideoWorker() {
   const [loading, setLoading] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [polling, setPolling] = useState(false);
+  const pollingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pollingJobIdRef = useRef<string | null>(null);
+
+  // Cleanup polling on unmount
+  useEffect(() => {
+    return () => {
+      if (pollingIntervalRef.current) {
+        clearInterval(pollingIntervalRef.current);
+      }
+    };
+  }, []);
 
   const fetchRequests = useCallback(async () => {
     if (!user) return;
@@ -115,6 +126,49 @@ export function useVideoWorker() {
     []
   );
 
+  const startAutoPolling = useCallback((jobId: string) => {
+    // Stop any existing polling
+    if (pollingIntervalRef.current) {
+      clearInterval(pollingIntervalRef.current);
+    }
+    pollingJobIdRef.current = jobId;
+    setPolling(true);
+    
+    toast({ title: "Processing Video... ⏳", description: "Auto-checking status every 15 seconds." });
+
+    const poll = async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke("video-poll", {
+          body: { job_id: jobId },
+        });
+        if (error) throw error;
+        
+        if (data.status === "completed") {
+          toast({ title: "Video Ready! 🎉", description: "Your video has been generated successfully." });
+          if (pollingIntervalRef.current) clearInterval(pollingIntervalRef.current);
+          pollingIntervalRef.current = null;
+          pollingJobIdRef.current = null;
+          setPolling(false);
+          await fetchRequests();
+        } else if (data.status === "failed") {
+          toast({ title: "Video Failed", description: "Generation failed. Please try again.", variant: "destructive" });
+          if (pollingIntervalRef.current) clearInterval(pollingIntervalRef.current);
+          pollingIntervalRef.current = null;
+          pollingJobIdRef.current = null;
+          setPolling(false);
+          await fetchRequests();
+        }
+        // If still queued/running, keep polling
+      } catch (err) {
+        console.error("Auto-poll error:", err);
+      }
+    };
+
+    // Poll immediately, then every 15 seconds
+    poll();
+    pollingIntervalRef.current = setInterval(poll, 15000);
+  }, [fetchRequests]);
+
   const submitVideoRequest = useCallback(
     async (params: {
       app: VideoApp;
@@ -145,6 +199,12 @@ export function useVideoWorker() {
         }
         toast({ title: "Video Queued! 🎬", description: `Using ${params.provider || "replicate"} provider.` });
         await fetchRequests();
+
+        // Start auto-polling if we got a job_id
+        if (data.job_id) {
+          startAutoPolling(data.job_id);
+        }
+
         return data;
       } catch (err: any) {
         console.error("Video generation error:", err);
