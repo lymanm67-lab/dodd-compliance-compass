@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { motion } from "framer-motion";
 import { GroupCoachingSessionManager } from "@/components/group-coaching/GroupCoachingSessionManager";
 import { GroupCoachingEnrollment } from "@/components/group-coaching/GroupCoachingEnrollment";
@@ -81,10 +81,7 @@ export default function GroupCoachingPage() {
 
   return (
     <div className="container max-w-4xl mx-auto px-4 py-8">
-      <Helmet>
-        <title>FAST Start Orientation | FocusOS Group Coaching</title>
-        <meta name="description" content="Enroll in the FocusOS FAST Start 3-day Lunch & Learn with Dr. Lyman Montgomery. Live Zoom sessions from 11 AM to 12:30 PM." />
-      </Helmet>
+      <PageSEOConfig page="groupCoaching" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}

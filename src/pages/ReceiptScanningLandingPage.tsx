@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { ReceiptScanningHero } from "@/components/landing/ReceiptScanningHero";
 import { ClosingCTA } from "@/components/landing/ClosingCTA";
 import { ObjectionFAQ } from "@/components/landing/ObjectionFAQ";
@@ -61,15 +61,7 @@ const providerTypes = [
 export default function ReceiptScanningLandingPage() {
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>AI Receipt Scanner for HCBS Providers | FocusOS</title>
-        <meta 
-          name="description" 
-          content="Stop manually entering receipts. FLO AI scans, extracts, and categorizes expenses for Ohio HCBS agencies. Generate tax-ready P&L and Cash Flow reports instantly."
-        />
-        <meta name="keywords" content="receipt scanner, expense tracking, HCBS accounting, Medicaid provider finances, healthcare expense management, AI receipt OCR" />
-        <link rel="canonical" href="https://dodd-compliance-compass.lovable.app/receipt-scanning" />
-      </Helmet>
+      <PageSEOConfig page="receiptScanning" />
 
       <main>
         <ReceiptScanningHero />

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,10 +19,7 @@ export default function PollJoinPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Join a Poll | Focused Driven Compliance</title>
-        <meta name="description" content="Join a live poll to participate in real-time audience engagement." />
-      </Helmet>
+      <PageSEOConfig page="pollJoin" />
       <div className="min-h-screen bg-gradient-to-b from-background via-primary/5 to-background flex flex-col">
         <header className="border-b bg-background/80 backdrop-blur-sm p-4">
           <div className="max-w-lg mx-auto flex items-center gap-2">

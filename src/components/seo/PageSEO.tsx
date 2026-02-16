@@ -368,6 +368,61 @@ export const pagesSEO = {
     description: "Your centralized compliance command center — monitor all agency operations, alerts, and key metrics at a glance.",
     keywords: "command center, dashboard, compliance overview, agency metrics, monitoring",
   },
+  sustainingAgency: {
+    title: "Sustaining Your Agency | FocusOS",
+    description: "Operational timelines and checklists for running a successful DD agency in Ohio.",
+    keywords: "sustaining agency, operational checklists, DD agency management, Ohio compliance",
+  },
+  staffingTools: {
+    title: "Staffing Tools | FocusOS",
+    description: "Position templates, salary benchmarks, knowledge loss calculator, and competitor offer comparison tools for Ohio I/DD agencies.",
+    keywords: "staffing tools, salary benchmarks, position templates, knowledge loss, competitor comparison",
+  },
+  industryAnalytics: {
+    title: "Industry Analytics | FocusOS",
+    description: "DSP compensation benchmarks, provider health scores, peer rankings, and ROI calculator for Ohio I/DD agencies.",
+    keywords: "industry analytics, DSP compensation, provider health score, peer benchmarking, ROI calculator",
+  },
+  clientAcquisition: {
+    title: "Client Acquisition Marketplace | FocusOS",
+    description: "Find clients for your HCBS agency through capacity listings, referral requests, and lead management.",
+    keywords: "client acquisition, marketplace, capacity listings, referral requests, HCBS clients",
+  },
+  betaSignup: {
+    title: "Beta Test FocusOS Free for 30 Days | DODD Compliance Software",
+    description: "Join 50 Ohio DODD providers beta testing FocusOS — the all-in-one compliance platform. 30 days free, no credit card required.",
+    keywords: "beta test, free trial, DODD compliance, FocusOS beta, Ohio provider",
+  },
+  webinar: {
+    title: "From 40 Hours to 5: Audit-Proof Your Ohio Agency — Live Demo",
+    description: "Live demo: automate EVV, billing & compliance in one simple platform. Free 30-day beta access.",
+    keywords: "webinar, live demo, EVV automation, compliance demo, audit-proof",
+  },
+  receiptScanning: {
+    title: "AI Receipt Scanner for HCBS Providers | FocusOS",
+    description: "Stop manually entering receipts. FLO AI scans, extracts, and categorizes expenses for Ohio HCBS agencies.",
+    keywords: "receipt scanner, expense tracking, HCBS accounting, Medicaid provider finances, AI receipt OCR",
+  },
+  customSlides: {
+    title: "My Slide Library | FocusOS",
+    description: "Upload and manage custom presentation slides for your compliance training and coaching sessions.",
+    keywords: "slide library, presentations, training slides, custom slides",
+  },
+  projects: {
+    title: "Operational Projects | FocusOS",
+    description: "Manage and track your agency's operational and consulting projects.",
+    keywords: "projects, project management, agency projects, operational tracking",
+  },
+  pollJoin: {
+    title: "Join a Poll | Focused Driven Compliance",
+    description: "Join a live poll to participate in real-time audience engagement.",
+    keywords: "join poll, live voting, audience engagement, real-time poll",
+  },
+  pollVote: {
+    title: "Vote | Live Poll",
+    description: "Cast your vote in a live poll during a training or coaching session.",
+    keywords: "vote, live poll, audience participation, real-time voting",
+  },
 };
 
 // Helper component for common page SEO patterns

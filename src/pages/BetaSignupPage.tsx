@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -104,13 +104,7 @@ export default function BetaSignupPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Beta Test FocusOS Free for 30 Days | DODD Compliance Software</title>
-        <meta
-          name="description"
-          content="Join 50 Ohio DODD providers beta testing FocusOS — the all-in-one compliance platform. 30 days free, no credit card required."
-        />
-      </Helmet>
+      <PageSEOConfig page="betaSignup" />
 
       <div className="min-h-screen bg-gradient-to-b from-background via-primary/5 to-background">
         {/* Header */}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -104,9 +104,7 @@ export default function LivePollsPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Live Polls | Focused Driven Compliance</title>
-      </Helmet>
+      <PageSEOConfig page="livePoll" />
 
       <div className="space-y-6">
         {/* Demo Mode Activation Tip */}

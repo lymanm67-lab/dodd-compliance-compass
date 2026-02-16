@@ -17,6 +17,8 @@ import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
 import { FloGlobalCoach } from "@/components/FloGlobalCoach";
+import { ExitIntentPopup } from "@/components/ExitIntentPopup";
+import { ReEngagementNudge } from "@/components/ReEngagementNudge";
 import { HIPAAComplianceGate } from "@/components/HIPAAComplianceGate";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { Loader2 } from "lucide-react";
@@ -463,6 +465,8 @@ const App = () => (
                               <AnimatedRoutes />
                             </HIPAAComplianceGate>
                             <FloGlobalCoach />
+                            <ExitIntentPopup />
+                            <ReEngagementNudge />
                           </PresentationProvider>
                         </ProviderSelectionProvider>
                       </DemoProvider>

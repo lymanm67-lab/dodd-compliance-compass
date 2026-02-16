@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FAQSectionWithToggle } from "@/components/FAQSectionWithToggle";
 import { ExternalLink, HelpCircle } from "lucide-react";
@@ -80,10 +80,7 @@ const technicalFAQs = [
 export default function FAQPage() {
   return (
     <>
-      <Helmet>
-        <title>FAQ | FocusOS™ - The Compliance Operating System</title>
-        <meta name="description" content="Frequently asked questions about FocusOS™ - answers about the app name, setup, training, audits, security, and more for Ohio HCBS providers." />
-      </Helmet>
+      <PageSEOConfig page="faq" />
       
       <div className="container max-w-4xl py-8 space-y-8">
         <div className="text-center space-y-4">

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { useCustomSlides, CustomSlide } from "@/hooks/useCustomSlides";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -111,9 +111,7 @@ export default function CustomSlidesPage() {
 
   return (
     <>
-      <Helmet>
-        <title>My Slide Library | FocusOS</title>
-      </Helmet>
+      <PageSEOConfig page="customSlides" />
 
       <div className="container max-w-4xl py-6 sm:py-8 space-y-6 px-4 sm:px-6">
         {/* Header */}

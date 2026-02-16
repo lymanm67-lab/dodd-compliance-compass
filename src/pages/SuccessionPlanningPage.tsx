@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Heart, 
@@ -453,10 +453,7 @@ export default function SuccessionPlanningPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Succession Planning | FocusOS</title>
-        <meta name="description" content="Plan your agency exit strategy - succession, sale, or closure guidance for Ohio DD providers" />
-      </Helmet>
+      <PageSEOConfig page="successionPlanning" />
 
       <div className="min-h-screen bg-background">
         {/* Hero Section */}
