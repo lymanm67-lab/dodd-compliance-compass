@@ -144,7 +144,7 @@ export const navCategories: NavCategory[] = [
       { href: "/county-board-portal", label: "County Boards", icon: Building2, iconColor: "text-indigo-500", tier: "agency" },
       // General
       { href: "/projects", label: "Projects", icon: FolderKanban, iconColor: "text-sky-500", tier: "growth" },
-      { href: "/video-worker", label: "AI Video Worker", icon: Video, iconColor: "text-rose-500", tier: "professional" },
+      { href: "/video-worker", label: "Studio Agent", icon: Video, iconColor: "text-rose-500", tier: "professional" },
     ],
   },
   // 6b. Consultant Dashboard (visible only for consultant provider type via nav mapping)
