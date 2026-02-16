@@ -117,6 +117,7 @@ export function useYouTubeUpload() {
     privacy_status?: "private" | "unlisted" | "public";
     tags?: string[];
     video_request_id?: string;
+    playlist_name?: string;
   }) => {
     if (!user) return null;
     setUploading(true);

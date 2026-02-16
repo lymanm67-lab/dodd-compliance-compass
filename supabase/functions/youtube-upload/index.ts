@@ -33,7 +33,7 @@ serve(async (req) => {
   }
 
   try {
-    const { video_url, title, description, privacy_status, tags, video_request_id } = await req.json();
+    const { video_url, title, description, privacy_status, tags, video_request_id, playlist_name } = await req.json();
 
     // Auth
     const authHeader = req.headers.get("Authorization");
@@ -198,6 +198,73 @@ serve(async (req) => {
     const youtubeVideoId = uploadData.id;
     const youtubeUrl = `https://www.youtube.com/watch?v=${youtubeVideoId}`;
 
+    // Add to playlist if specified
+    let playlistId: string | null = null;
+    if (playlist_name && youtubeVideoId) {
+      try {
+        // Search for existing playlist
+        const playlistsRes = await fetch(
+          `https://www.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50`,
+          { headers: { Authorization: `Bearer ${accessToken}` } }
+        );
+        const playlistsData = await playlistsRes.json();
+        const existing = playlistsData.items?.find(
+          (p: any) => p.snippet.title.toLowerCase() === playlist_name.toLowerCase()
+        );
+
+        if (existing) {
+          playlistId = existing.id;
+        } else {
+          // Create new playlist
+          const createRes = await fetch(
+            "https://www.googleapis.com/youtube/v3/playlists?part=snippet,status",
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${accessToken}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                snippet: {
+                  title: playlist_name,
+                  description: `${playlist_name} - Videos from FocusOS™ Studio Agent`,
+                },
+                status: { privacyStatus: privacy_status || "private" },
+              }),
+            }
+          );
+          const createData = await createRes.json();
+          playlistId = createData.id || null;
+        }
+
+        // Add video to playlist
+        if (playlistId) {
+          await fetch(
+            "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet",
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${accessToken}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                snippet: {
+                  playlistId,
+                  resourceId: {
+                    kind: "youtube#video",
+                    videoId: youtubeVideoId,
+                  },
+                },
+              }),
+            }
+          );
+          console.log(`Added video ${youtubeVideoId} to playlist ${playlistId}`);
+        }
+      } catch (playlistErr) {
+        console.error("Playlist error (non-fatal):", playlistErr);
+      }
+    }
+
     // Update record with success
     await supabaseAdmin.from("youtube_uploads").update({
       status: "completed",
@@ -210,6 +277,7 @@ serve(async (req) => {
       youtube_video_id: youtubeVideoId,
       youtube_url: youtubeUrl,
       upload_id: uploadRecord.id,
+      playlist_id: playlistId,
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
