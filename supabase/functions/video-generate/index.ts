@@ -331,7 +331,7 @@ serve(async (req) => {
       await supabase.from("video_requests").update({ status: "failed" }).eq("id", videoRequest.id);
       await supabase.from("video_audit_log").insert({
         user_id: user.id, action: "generation_failed",
-        video_request_id: videoRequest.id,
+        request_id: videoRequest.id,
         details: { provider, error: providerError instanceof Error ? providerError.message : "Unknown" },
       });
       return new Response(
@@ -360,7 +360,7 @@ serve(async (req) => {
 
     await supabase.from("video_audit_log").insert({
       user_id: user.id, action: "generation_started",
-      video_request_id: videoRequest.id, video_job_id: job.id,
+      request_id: videoRequest.id, job_id: job.id,
       details: { provider, task_id: providerResult.taskId, app, template, model_id },
     });
 
