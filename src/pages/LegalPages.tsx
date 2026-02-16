@@ -120,65 +120,152 @@ export function PrivacyPage() {
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">Privacy Policy</h1>
-              <p className="text-xs sm:text-sm text-muted-foreground">Last updated: {currentYear}</p>
+              <p className="text-xs sm:text-sm text-muted-foreground">Effective Date: February 16, 2026 | Last Updated: February 16, 2026</p>
             </div>
           </div>
 
           <Card>
             <CardContent className="prose prose-sm dark:prose-invert max-w-none pt-6">
-              <h2>1. Information We Collect</h2>
               <p>
-                FocusOS™ collects information that you provide directly to us, including:
+                Focused Driven Compliance Advisors, LLC ("Company," "we," "us," or "our") operates the FocusOS™ platform 
+                (the "Service"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information 
+                when you use our Service. By accessing or using FocusOS™, you agree to this Privacy Policy.
               </p>
+
+              <h2>1. Information We Collect</h2>
+              <h3>1.1 Information You Provide</h3>
               <ul>
-                <li>Account information (name, email address)</li>
-                <li>Assessment responses and compliance data</li>
-                <li>Journal entries and goal-setting information</li>
-                <li>Staff and certification tracking data</li>
+                <li><strong>Account Information:</strong> Name, email address, phone number, organization name, provider type, and role.</li>
+                <li><strong>Compliance Data:</strong> Assessment responses, audit documentation, policy records, and regulatory filings.</li>
+                <li><strong>Staff & HR Data:</strong> Employee names, certifications, training records, and credential expiration dates.</li>
+                <li><strong>Client/Individual Records:</strong> Names, dates of birth, Medicaid IDs, diagnosis codes, care plans, and progress notes (collectively, "Protected Health Information" or "PHI").</li>
+                <li><strong>Electronic Visit Verification (EVV):</strong> Visit timestamps, GPS coordinates, caregiver and client identifiers.</li>
+                <li><strong>Payroll Integration Data:</strong> Timesheet hours, pay rates, and employee identifiers synced with third-party payroll providers (e.g., Gusto).</li>
+                <li><strong>Payment Information:</strong> Billing details processed through Stripe; we do not store full credit card numbers.</li>
+              </ul>
+
+              <h3>1.2 Information Collected Automatically</h3>
+              <ul>
+                <li><strong>Usage Data:</strong> Pages visited, features used, session duration, and interaction patterns.</li>
+                <li><strong>Device Information:</strong> Browser type, operating system, IP address, and device identifiers.</li>
+                <li><strong>Cookies & Tracking:</strong> Session cookies for authentication; analytics cookies with your consent.</li>
               </ul>
 
               <h2>2. How We Use Your Information</h2>
-              <p>We use the information we collect to:</p>
               <ul>
-                <li>Provide and maintain the App services</li>
-                <li>Send you reminders and notifications you have opted into</li>
-                <li>Generate compliance reports and assessments</li>
-                <li>Improve our services and develop new features</li>
+                <li>Provide, operate, and maintain the FocusOS™ platform and its compliance tools.</li>
+                <li>Process and manage your account, subscriptions, and billing.</li>
+                <li>Generate compliance reports, audit readiness assessments, and regulatory alerts.</li>
+                <li>Facilitate payroll integrations with authorized third-party providers.</li>
+                <li>Send notifications about compliance deadlines, regulatory changes, and system updates.</li>
+                <li>Improve our services through anonymized, aggregated analytics.</li>
+                <li>Respond to your inquiries and provide customer support.</li>
+                <li>Comply with legal obligations and enforce our Terms of Service.</li>
               </ul>
 
-              <h2>3. Data Storage and Security</h2>
+              <h2>3. HIPAA Compliance</h2>
               <p>
-                Your data is stored securely using industry-standard encryption and security practices. 
-                We use secure cloud infrastructure to protect your information.
-              </p>
-
-              <h2>4. Data Sharing</h2>
-              <p>
-                We do not sell your personal information. We may share your information only in the 
-                following circumstances:
+                FocusOS™ processes Protected Health Information (PHI) on behalf of Ohio HCBS provider agencies. 
+                We maintain HIPAA compliance through the following safeguards:
               </p>
               <ul>
-                <li>With your consent</li>
-                <li>To comply with legal obligations</li>
-                <li>To protect our rights and property</li>
+                <li><strong>Encryption:</strong> AES-256 encryption at rest; TLS 1.2+ encryption in transit for all data.</li>
+                <li><strong>Access Controls:</strong> Row-Level Security (RLS) ensures each user can only access their own organization's data. All database queries are scoped to the authenticated user's <code>auth.uid()</code>.</li>
+                <li><strong>Audit Logging:</strong> All access to and modifications of PHI (EHR records, assessments, care plans, progress notes) are recorded in immutable audit logs with timestamps, user IDs, and action details.</li>
+                <li><strong>Minimum Necessary Standard:</strong> We collect and process only the minimum PHI necessary to provide our services.</li>
+                <li><strong>Business Associate Agreements (BAAs):</strong> We execute BAAs with all subprocessors who handle PHI on our behalf.</li>
+                <li><strong>SSN Protection:</strong> Social Security Numbers are stored only as the last four digits.</li>
               </ul>
 
-              <h2>5. Your Rights</h2>
-              <p>You have the right to:</p>
-              <ul>
-                <li>Access your personal data</li>
-                <li>Request correction of inaccurate data</li>
-                <li>Request deletion of your data</li>
-                <li>Opt out of marketing communications</li>
-              </ul>
-
-              <h2>6. Contact Us</h2>
+              <h2>4. Data Sharing & Third-Party Integrations</h2>
+              <h3>4.1 We Do Not Sell Your Data</h3>
               <p>
-                For privacy-related inquiries, please contact us at{" "}
-                <a href="https://focuseddrivencompliance.com" target="_blank" rel="noopener noreferrer">
-                  focuseddrivencompliance.com
-                </a>
+                We do not sell, rent, or trade your personal information or PHI to any third party for 
+                marketing or advertising purposes.
               </p>
+
+              <h3>4.2 Authorized Third-Party Services</h3>
+              <p>We share data with the following categories of service providers, under contract and subject to confidentiality obligations:</p>
+              <ul>
+                <li><strong>Cloud Infrastructure:</strong> AWS (hosting, compute, storage) — data resides in US regions.</li>
+                <li><strong>Authentication & Database:</strong> Supabase (user authentication, PostgreSQL database, edge functions).</li>
+                <li><strong>Payment Processing:</strong> Stripe (subscription billing, payment processing) — PCI DSS Level 1 compliant.</li>
+                <li><strong>Payroll Integration:</strong> Gusto (timesheet synchronization for authorized provider agencies) — data shared only with explicit user authorization via OAuth 2.0.</li>
+                <li><strong>Email Communications:</strong> Transactional emails for account verification, compliance alerts, and system notifications.</li>
+              </ul>
+
+              <h3>4.3 Legal Disclosures</h3>
+              <p>We may disclose your information if required by law, regulation, legal process, or governmental request, including:</p>
+              <ul>
+                <li>Compliance with DODD audit requirements or regulatory investigations.</li>
+                <li>Response to valid subpoenas, court orders, or law enforcement requests.</li>
+                <li>Protection of the rights, safety, or property of our users or the public.</li>
+              </ul>
+
+              <h2>5. Data Retention & Destruction</h2>
+              <ul>
+                <li><strong>Compliance Records:</strong> Retained for 7 years from the date of creation, consistent with Ohio DODD record retention requirements.</li>
+                <li><strong>Account Data:</strong> Retained for the duration of your active account plus 90 days after account closure.</li>
+                <li><strong>Audit Logs:</strong> Retained for 7 years and are immutable (cannot be modified or deleted).</li>
+                <li><strong>Payment Records:</strong> Retained as required by applicable tax and financial regulations.</li>
+                <li><strong>Destruction:</strong> Upon expiration of retention periods, data is securely deleted using cryptographic erasure methods.</li>
+              </ul>
+
+              <h2>6. Data Security</h2>
+              <ul>
+                <li><strong>Infrastructure:</strong> Serverless architecture on AWS with automatic scaling and redundancy.</li>
+                <li><strong>Input Validation:</strong> Zod schema validation on all API inputs; DOMPurify sanitization to prevent XSS attacks.</li>
+                <li><strong>API Security:</strong> Rate limiting, CORS enforcement, and authentication required on all endpoints.</li>
+                <li><strong>Payroll Token Security:</strong> OAuth tokens for payroll integrations are encrypted with AES-256-GCM.</li>
+                <li><strong>Vulnerability Management:</strong> Regular dependency updates and security reviews of all code changes.</li>
+                <li><strong>Incident Response:</strong> Documented incident response procedures with 24-hour notification SLA for PHI breaches.</li>
+              </ul>
+
+              <h2>7. Your Rights</h2>
+              <p>You have the following rights regarding your personal information:</p>
+              <ul>
+                <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
+                <li><strong>Correction:</strong> Request correction of inaccurate or incomplete data.</li>
+                <li><strong>Deletion:</strong> Request deletion of your personal data, subject to legal retention requirements.</li>
+                <li><strong>Data Portability:</strong> Export your data in standard formats (CSV, JSON) via the platform's export tools.</li>
+                <li><strong>Restriction:</strong> Request restriction of processing in certain circumstances.</li>
+                <li><strong>Withdraw Consent:</strong> Withdraw consent for optional data processing at any time.</li>
+                <li><strong>HIPAA Rights:</strong> If applicable, exercise your rights under HIPAA including access to PHI, amendment requests, and accounting of disclosures.</li>
+              </ul>
+              <p>
+                To exercise any of these rights, contact us at{" "}
+                <a href="mailto:privacy@focusdrivencompliance.com">privacy@focusdrivencompliance.com</a>.
+                We will respond within 30 days.
+              </p>
+
+              <h2>8. Children's Privacy</h2>
+              <p>
+                FocusOS™ is not directed to individuals under the age of 18. We do not knowingly collect 
+                personal information from children. If we become aware that we have collected personal 
+                information from a child, we will take steps to delete it promptly.
+              </p>
+
+              <h2>9. Cookies & Tracking Technologies</h2>
+              <ul>
+                <li><strong>Essential Cookies:</strong> Required for authentication and session management. Cannot be disabled.</li>
+                <li><strong>Analytics Cookies:</strong> Used to understand platform usage patterns. Can be disabled via browser settings.</li>
+                <li><strong>No Third-Party Advertising Cookies:</strong> We do not use advertising cookies or share data with ad networks.</li>
+              </ul>
+
+              <h2>10. Changes to This Policy</h2>
+              <p>
+                We may update this Privacy Policy from time to time. We will notify you of any material 
+                changes by posting the new Privacy Policy on this page and updating the "Last Updated" date. 
+                For significant changes affecting PHI handling, we will provide direct notification via email.
+              </p>
+
+              <h2>11. Contact Information</h2>
+              <p>For questions, concerns, or requests regarding this Privacy Policy:</p>
+              <ul>
+                <li><strong>Company:</strong> Focused Driven Compliance Advisors, LLC</li>
+                <li><strong>Privacy Contact:</strong> <a href="mailto:privacy@focusdrivencompliance.com">privacy@focusdrivencompliance.com</a></li>
+                <li><strong>Website:</strong> <a href="https://focusdrivencompliance.com" target="_blank" rel="noopener noreferrer">focusdrivencompliance.com</a></li>
+              </ul>
 
               <div className="mt-8 p-4 bg-muted rounded-lg">
                 <p className="text-sm text-muted-foreground">
