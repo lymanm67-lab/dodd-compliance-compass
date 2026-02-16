@@ -240,6 +240,17 @@ serve(async (req) => {
                 virality_score: { type: "integer", description: "Estimated virality potential 1-100 based on topic timeliness, search volume, shareability, and practical value" },
                 trend_reasoning: { type: "string", description: "2-3 sentence explanation of why this topic would or would not trend" },
                 internal_links: { type: "array", items: { type: "object", properties: { url: { type: "string" }, anchor_text: { type: "string" } }, required: ["url", "anchor_text"], additionalProperties: false }, description: "Internal links used in the article" },
+                social_media_pack: {
+                  type: "object",
+                  description: "Platform-specific social media posts to promote this content. Generate for all three platforms.",
+                  properties: {
+                    linkedin: { type: "string", description: "Professional LinkedIn post, 150-300 words, thought leadership tone, include 3-5 hashtags" },
+                    twitter: { type: "string", description: "Concise X/Twitter post under 280 chars with 2-3 hashtags and a call to action" },
+                    facebook: { type: "string", description: "Community-focused Facebook post, 100-200 words, conversational and engaging with emojis" },
+                  },
+                  required: ["linkedin", "twitter", "facebook"],
+                  additionalProperties: false,
+                },
               },
               required: ["title", "content", "excerpt", "virality_score", "trend_reasoning"],
               additionalProperties: false,
@@ -311,6 +322,7 @@ serve(async (req) => {
         virality_score: generated.virality_score || null,
         trend_reasoning: generated.trend_reasoning || null,
         internal_links: generated.internal_links || null,
+        social_media_pack: generated.social_media_pack || null,
       })
       .select()
       .single();

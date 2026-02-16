@@ -21,6 +21,13 @@ import {
 type ContentType = "blog" | "press_release" | "social_media";
 type ContentStatus = "draft" | "approved" | "published" | "archived";
 
+interface SocialMediaPack {
+  linkedin?: string;
+  twitter?: string;
+  facebook?: string;
+  [key: string]: unknown;
+}
+
 interface ContentDraft {
   id: string;
   content_type: ContentType;
@@ -40,6 +47,7 @@ interface ContentDraft {
   updated_at: string;
   virality_score: number | null;
   trend_reasoning: string | null;
+  social_media_pack: SocialMediaPack | null;
 }
 
 interface TrendSuggestion {
@@ -538,6 +546,55 @@ export default function ContentAgentPage() {
                           {draft.meta_description && (
                             <div className="mt-4 p-3 rounded bg-muted text-sm">
                               <strong>Meta:</strong> {draft.meta_description}
+                            </div>
+                          )}
+                          {/* Social Media Pack */}
+                          {draft.social_media_pack && (
+                            <div className="mt-6 space-y-3">
+                              <h4 className="font-semibold text-sm flex items-center gap-2">
+                                <Share2 className="h-4 w-4" /> Social Media Pack
+                              </h4>
+                              {(["linkedin", "twitter", "facebook"] as const).map((platform) => {
+                                const text = draft.social_media_pack?.[platform];
+                                if (!text) return null;
+                                const blogUrl = draft.slug ? `https://focusdrivencompliance.com/blog/${draft.slug}` : "";
+                                const shareUrl =
+                                  platform === "linkedin"
+                                    ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(blogUrl)}`
+                                    : platform === "twitter"
+                                    ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(blogUrl)}`
+                                    : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(blogUrl)}&quote=${encodeURIComponent(text)}`;
+                                const labels = { linkedin: "LinkedIn", twitter: "𝕏 / Twitter", facebook: "Facebook" };
+                                return (
+                                  <div key={platform} className="p-3 rounded-lg border bg-muted/50">
+                                    <div className="flex items-center justify-between mb-1.5">
+                                      <span className="text-xs font-semibold">{labels[platform]}</span>
+                                      <div className="flex gap-1">
+                                        <Button
+                                          variant="ghost"
+                                          size="sm"
+                                          className="h-7 text-xs"
+                                          onClick={() => {
+                                            navigator.clipboard.writeText(text);
+                                            toast.success(`${labels[platform]} post copied!`);
+                                          }}
+                                        >
+                                          Copy
+                                        </Button>
+                                        <Button
+                                          variant="outline"
+                                          size="sm"
+                                          className="h-7 text-xs gap-1"
+                                          onClick={() => window.open(shareUrl, "_blank", "width=600,height=400")}
+                                        >
+                                          <Share2 className="h-3 w-3" /> Share
+                                        </Button>
+                                      </div>
+                                    </div>
+                                    <p className="text-xs text-muted-foreground whitespace-pre-wrap">{text}</p>
+                                  </div>
+                                );
+                              })}
                             </div>
                           )}
                         </DialogContent>

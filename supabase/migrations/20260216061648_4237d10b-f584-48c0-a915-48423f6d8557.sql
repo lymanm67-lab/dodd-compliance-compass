@@ -1,0 +1,1 @@
+ALTER TABLE public.content_drafts ADD COLUMN social_media_pack JSONB DEFAULT NULL;
