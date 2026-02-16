@@ -221,8 +221,9 @@ serve(async (req) => {
       }
     }
 
-    // Source grounding check for FocusOS
-    if (app === "focusos") {
+    // Source grounding check for FocusOS — skip if a pre-generated script is provided
+    // (the script was already grounded during the generate-video-script step)
+    if (app === "focusos" && !script) {
       if ((!content_card_ids || content_card_ids.length === 0) && (!scripture_refs || scripture_refs.length === 0)) {
         return new Response(
           JSON.stringify({
