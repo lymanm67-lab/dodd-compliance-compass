@@ -252,7 +252,7 @@ export default function ContentAgentPage() {
           <Bot className="h-6 w-6 text-primary" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold">AI Content Agent</h1>
+          <h1 className="text-2xl font-bold">Growth Writer</h1>
           <p className="text-muted-foreground text-sm">
             Your SEO specialist, PR writer &amp; social media manager
           </p>
