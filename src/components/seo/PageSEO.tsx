@@ -424,9 +424,9 @@ export const pagesSEO = {
     keywords: "vote, live poll, audience participation, real-time voting",
   },
   contentAgent: {
-    title: "AI Content Agent | FocusOS™",
+    title: "Growth Writer | FocusOS™",
     description: "AI-powered SEO specialist, PR writer, and social media manager for FocusOS. Generate blog posts, press releases, and social content.",
-    keywords: "AI content agent, SEO writer, PR automation, social media AI, content marketing",
+    keywords: "growth writer, SEO writer, PR automation, social media AI, content marketing",
   },
   blog: {
     title: "Blog — FocusOS™ | Ohio DODD Compliance Insights",
