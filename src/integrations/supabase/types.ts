@@ -5522,6 +5522,54 @@ export type Database = {
           },
         ]
       }
+      sg_content_cards: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          card_type: Database["public"]["Enums"]["content_card_type"]
+          content: string
+          created_at: string
+          id: string
+          scripture_ref: string | null
+          source_citation: string | null
+          status: Database["public"]["Enums"]["content_card_status"]
+          tags: string[] | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          card_type: Database["public"]["Enums"]["content_card_type"]
+          content: string
+          created_at?: string
+          id?: string
+          scripture_ref?: string | null
+          source_citation?: string | null
+          status?: Database["public"]["Enums"]["content_card_status"]
+          tags?: string[] | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          card_type?: Database["public"]["Enums"]["content_card_type"]
+          content?: string
+          created_at?: string
+          id?: string
+          scripture_ref?: string | null
+          source_citation?: string | null
+          status?: Database["public"]["Enums"]["content_card_status"]
+          tags?: string[] | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       site_prep_progress: {
         Row: {
           assigned_to: string | null
@@ -6501,6 +6549,289 @@ export type Database = {
         }
         Relationships: []
       }
+      video_audit_log: {
+        Row: {
+          action: string
+          app: Database["public"]["Enums"]["video_app"] | null
+          created_at: string
+          details: Json | null
+          id: string
+          job_id: string | null
+          phi_blocked: boolean | null
+          request_id: string | null
+          source_grounding_failed: boolean | null
+          user_id: string
+        }
+        Insert: {
+          action: string
+          app?: Database["public"]["Enums"]["video_app"] | null
+          created_at?: string
+          details?: Json | null
+          id?: string
+          job_id?: string | null
+          phi_blocked?: boolean | null
+          request_id?: string | null
+          source_grounding_failed?: boolean | null
+          user_id: string
+        }
+        Update: {
+          action?: string
+          app?: Database["public"]["Enums"]["video_app"] | null
+          created_at?: string
+          details?: Json | null
+          id?: string
+          job_id?: string | null
+          phi_blocked?: boolean | null
+          request_id?: string | null
+          source_grounding_failed?: boolean | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_audit_log_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "video_jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "video_audit_log_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "video_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_brand_presets: {
+        Row: {
+          app: Database["public"]["Enums"]["video_app"]
+          created_at: string
+          default_cta: string | null
+          font_family: string | null
+          id: string
+          intro_text: string | null
+          is_default: boolean | null
+          logo_url: string | null
+          outro_text: string | null
+          preset_name: string
+          primary_color: string | null
+          secondary_color: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          app: Database["public"]["Enums"]["video_app"]
+          created_at?: string
+          default_cta?: string | null
+          font_family?: string | null
+          id?: string
+          intro_text?: string | null
+          is_default?: boolean | null
+          logo_url?: string | null
+          outro_text?: string | null
+          preset_name: string
+          primary_color?: string | null
+          secondary_color?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          app?: Database["public"]["Enums"]["video_app"]
+          created_at?: string
+          default_cta?: string | null
+          font_family?: string | null
+          id?: string
+          intro_text?: string | null
+          is_default?: boolean | null
+          logo_url?: string | null
+          outro_text?: string | null
+          preset_name?: string
+          primary_color?: string | null
+          secondary_color?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      video_jobs: {
+        Row: {
+          captions_srt: string | null
+          captions_vtt: string | null
+          completed_at: string | null
+          cost_cents: number | null
+          created_at: string
+          duration_ms: number | null
+          error_message: string | null
+          failed_at: string | null
+          id: string
+          metadata: Json | null
+          prompt_sent: string | null
+          provider: string
+          provider_model: string | null
+          provider_status: string | null
+          provider_task_id: string | null
+          request_id: string
+          started_at: string | null
+          status: Database["public"]["Enums"]["video_job_status"]
+          thumbnail_url: string | null
+          transcript: string | null
+          updated_at: string
+          user_id: string
+          version: number
+          video_storage_path: string | null
+          video_url: string | null
+        }
+        Insert: {
+          captions_srt?: string | null
+          captions_vtt?: string | null
+          completed_at?: string | null
+          cost_cents?: number | null
+          created_at?: string
+          duration_ms?: number | null
+          error_message?: string | null
+          failed_at?: string | null
+          id?: string
+          metadata?: Json | null
+          prompt_sent?: string | null
+          provider?: string
+          provider_model?: string | null
+          provider_status?: string | null
+          provider_task_id?: string | null
+          request_id: string
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["video_job_status"]
+          thumbnail_url?: string | null
+          transcript?: string | null
+          updated_at?: string
+          user_id: string
+          version?: number
+          video_storage_path?: string | null
+          video_url?: string | null
+        }
+        Update: {
+          captions_srt?: string | null
+          captions_vtt?: string | null
+          completed_at?: string | null
+          cost_cents?: number | null
+          created_at?: string
+          duration_ms?: number | null
+          error_message?: string | null
+          failed_at?: string | null
+          id?: string
+          metadata?: Json | null
+          prompt_sent?: string | null
+          provider?: string
+          provider_model?: string | null
+          provider_status?: string | null
+          provider_task_id?: string | null
+          request_id?: string
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["video_job_status"]
+          thumbnail_url?: string | null
+          transcript?: string | null
+          updated_at?: string
+          user_id?: string
+          version?: number
+          video_storage_path?: string | null
+          video_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_jobs_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "video_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_requests: {
+        Row: {
+          app: Database["public"]["Enums"]["video_app"]
+          audience: string | null
+          brand_preset_id: string | null
+          citations: Json | null
+          content_card_ids: string[] | null
+          created_at: string
+          cta: string | null
+          id: string
+          input_notes: string | null
+          is_script_ai_generated: boolean | null
+          phi_check_passed: boolean | null
+          phi_warnings: string[] | null
+          scene_plan: Json | null
+          script: string | null
+          source_grounding_passed: boolean | null
+          source_grounding_warnings: string[] | null
+          status: Database["public"]["Enums"]["video_job_status"]
+          target_length_seconds: number | null
+          template: Database["public"]["Enums"]["video_template"]
+          title: string
+          tone: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          app: Database["public"]["Enums"]["video_app"]
+          audience?: string | null
+          brand_preset_id?: string | null
+          citations?: Json | null
+          content_card_ids?: string[] | null
+          created_at?: string
+          cta?: string | null
+          id?: string
+          input_notes?: string | null
+          is_script_ai_generated?: boolean | null
+          phi_check_passed?: boolean | null
+          phi_warnings?: string[] | null
+          scene_plan?: Json | null
+          script?: string | null
+          source_grounding_passed?: boolean | null
+          source_grounding_warnings?: string[] | null
+          status?: Database["public"]["Enums"]["video_job_status"]
+          target_length_seconds?: number | null
+          template: Database["public"]["Enums"]["video_template"]
+          title: string
+          tone?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          app?: Database["public"]["Enums"]["video_app"]
+          audience?: string | null
+          brand_preset_id?: string | null
+          citations?: Json | null
+          content_card_ids?: string[] | null
+          created_at?: string
+          cta?: string | null
+          id?: string
+          input_notes?: string | null
+          is_script_ai_generated?: boolean | null
+          phi_check_passed?: boolean | null
+          phi_warnings?: string[] | null
+          scene_plan?: Json | null
+          script?: string | null
+          source_grounding_passed?: boolean | null
+          source_grounding_warnings?: string[] | null
+          status?: Database["public"]["Enums"]["video_job_status"]
+          target_length_seconds?: number | null
+          template?: Database["public"]["Enums"]["video_template"]
+          title?: string
+          tone?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_requests_brand_preset_id_fkey"
+            columns: ["brand_preset_id"]
+            isOneToOne: false
+            referencedRelation: "video_brand_presets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       webinar_campaigns: {
         Row: {
           attendance_points: number | null
@@ -6881,6 +7212,11 @@ export type Database = {
     Enums: {
       app_role: "admin" | "user"
       connection_status: "pending" | "accepted" | "declined"
+      content_card_status: "draft" | "approved" | "archived"
+      content_card_type:
+        | "objection_card"
+        | "proof_lesson"
+        | "scripture_reference"
       digital_labor_severity: "critical" | "high" | "medium" | "low" | "info"
       digital_labor_source:
         | "certifications"
@@ -6898,6 +7234,24 @@ export type Database = {
         | "resolved"
         | "escalated"
         | "dismissed"
+      video_app: "compliance_compass" | "sacred_greeks"
+      video_job_status:
+        | "draft"
+        | "queued"
+        | "generating_script"
+        | "generating_video"
+        | "processing"
+        | "completed"
+        | "failed"
+        | "cancelled"
+      video_template:
+        | "micro_training"
+        | "policy_update_brief"
+        | "evidence_pack_walkthrough"
+        | "proof_objection_short"
+        | "proof_mini_teaching"
+        | "conversation_prep"
+        | "weekly_devotional"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -7027,6 +7381,12 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "user"],
       connection_status: ["pending", "accepted", "declined"],
+      content_card_status: ["draft", "approved", "archived"],
+      content_card_type: [
+        "objection_card",
+        "proof_lesson",
+        "scripture_reference",
+      ],
       digital_labor_severity: ["critical", "high", "medium", "low", "info"],
       digital_labor_source: [
         "certifications",
@@ -7045,6 +7405,26 @@ export const Constants = {
         "resolved",
         "escalated",
         "dismissed",
+      ],
+      video_app: ["compliance_compass", "sacred_greeks"],
+      video_job_status: [
+        "draft",
+        "queued",
+        "generating_script",
+        "generating_video",
+        "processing",
+        "completed",
+        "failed",
+        "cancelled",
+      ],
+      video_template: [
+        "micro_training",
+        "policy_update_brief",
+        "evidence_pack_walkthrough",
+        "proof_objection_short",
+        "proof_mini_teaching",
+        "conversation_prep",
+        "weekly_devotional",
       ],
     },
   },
