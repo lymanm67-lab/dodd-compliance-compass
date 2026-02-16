@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useVideoWorker, VideoApp, VideoProvider } from "@/hooks/useVideoWorker";
@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ImagePlus, Loader2, Upload, Video, X } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
-export function ImageToVideoForm({ onGenerated }: { onGenerated?: () => void }) {
+export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated?: () => void; preloadImageUrl?: string | null }) {
   const { user } = useAuth();
   const { submitVideoRequest } = useVideoWorker();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -26,6 +26,14 @@ export function ImageToVideoForm({ onGenerated }: { onGenerated?: () => void }) 
   const [provider, setProvider] = useState<VideoProvider>("runway");
   const [aspectRatio, setAspectRatio] = useState("16:9");
   const [duration, setDuration] = useState(5);
+
+  // Handle preloaded image URL from AI Images tab
+  useEffect(() => {
+    if (preloadImageUrl) {
+      setImagePreview(preloadImageUrl);
+      setImageFile(null); // It's a URL, not a file
+    }
+  }, [preloadImageUrl]);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -51,25 +59,34 @@ export function ImageToVideoForm({ onGenerated }: { onGenerated?: () => void }) 
   };
 
   const handleSubmit = async () => {
-    if (!imageFile || !user || !prompt) return;
+    if (!imagePreview || !user || !prompt) return;
     setGenerating(true);
 
     try {
-      // Upload image to storage
-      setUploading(true);
-      const ext = imageFile.name.split(".").pop();
-      const path = `${user.id}/frames/${Date.now()}.${ext}`;
-      const { error: uploadError } = await supabase.storage
-        .from("video-assets")
-        .upload(path, imageFile, { contentType: imageFile.type });
-      if (uploadError) throw uploadError;
-      setUploading(false);
+      let signedUrl: string;
+      let storagePath: string | undefined;
 
-      // Get signed URL for the uploaded image
-      const { data: signedData } = await supabase.storage
-        .from("video-assets")
-        .createSignedUrl(path, 3600);
-      if (!signedData?.signedUrl) throw new Error("Failed to get signed URL");
+      if (imageFile) {
+        // Upload image to storage
+        setUploading(true);
+        const ext = imageFile.name.split(".").pop();
+        const path = `${user.id}/frames/${Date.now()}.${ext}`;
+        const { error: uploadError } = await supabase.storage
+          .from("video-assets")
+          .upload(path, imageFile, { contentType: imageFile.type });
+        if (uploadError) throw uploadError;
+        setUploading(false);
+
+        const { data: signedData } = await supabase.storage
+          .from("video-assets")
+          .createSignedUrl(path, 3600);
+        if (!signedData?.signedUrl) throw new Error("Failed to get signed URL");
+        signedUrl = signedData.signedUrl;
+        storagePath = path;
+      } else {
+        // Preloaded URL (from AI Images)
+        signedUrl = imagePreview!;
+      }
 
       // Submit video request with image_url
       const result = await submitVideoRequest({
@@ -80,8 +97,8 @@ export function ImageToVideoForm({ onGenerated }: { onGenerated?: () => void }) 
         duration_seconds: duration,
         aspect_ratio: aspectRatio,
         provider,
-        image_url: signedData.signedUrl,
-        image_storage_path: path,
+        image_url: signedUrl,
+        image_storage_path: storagePath,
       } as any);
 
       if (result) {
@@ -206,7 +223,7 @@ export function ImageToVideoForm({ onGenerated }: { onGenerated?: () => void }) 
 
         <Button
           onClick={handleSubmit}
-          disabled={!imageFile || !prompt || generating}
+          disabled={!imagePreview || !prompt || generating}
           className="w-full"
           size="lg"
         >

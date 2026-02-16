@@ -614,6 +614,8 @@ function AdminContentCards() {
 
 export default function VideoWorkerPage() {
   const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState("create");
+  const [preloadImageUrl, setPreloadImageUrl] = useState<string | null>(null);
   const { requests, loading, generating, polling, fetchRequests, submitVideoRequest, pollJob } = useVideoWorker();
 
   useEffect(() => {
@@ -653,7 +655,7 @@ export default function VideoWorkerPage() {
           <p className="text-muted-foreground">Generate micro training, policy updates, and compliance content videos</p>
         </div>
 
-        <Tabs defaultValue="create">
+        <Tabs defaultValue="create" value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="flex-wrap">
             <TabsTrigger value="create">Create Video</TabsTrigger>
             <TabsTrigger value="image">
@@ -676,7 +678,7 @@ export default function VideoWorkerPage() {
           </TabsContent>
 
           <TabsContent value="image" className="mt-4">
-            <ImageToVideoForm onGenerated={fetchRequests} />
+            <ImageToVideoForm onGenerated={fetchRequests} preloadImageUrl={preloadImageUrl} />
           </TabsContent>
 
           <TabsContent value="upload" className="mt-4">
@@ -684,7 +686,10 @@ export default function VideoWorkerPage() {
           </TabsContent>
 
           <TabsContent value="images" className="mt-4">
-            <AIImageGenerator />
+            <AIImageGenerator onSendToVideo={(url) => {
+              setPreloadImageUrl(url);
+              setActiveTab("image");
+            }} />
           </TabsContent>
 
           <TabsContent value="library" className="mt-4">
