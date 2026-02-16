@@ -125,32 +125,50 @@ async function callReplicate(params: {
     input.prompt_optimizer = true;
   }
 
-  // Use the model-specific endpoint which accepts the model shorthand
-  const response = await fetch(`https://api.replicate.com/v1/models/${modelId}/predictions`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${REPLICATE_API_TOKEN}`,
-      "Content-Type": "application/json",
-      "Prefer": "wait",
-    },
-    body: JSON.stringify({ input }),
-  });
+  // Retry with backoff for rate limits (429)
+  const maxRetries = 4;
+  let lastError = "";
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const response = await fetch(`https://api.replicate.com/v1/models/${modelId}/predictions`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${REPLICATE_API_TOKEN}`,
+        "Content-Type": "application/json",
+        "Prefer": "wait",
+      },
+      body: JSON.stringify({ input }),
+    });
 
-  if (!response.ok) {
-    const errorText = await response.text();
-    console.error("Replicate API error:", response.status, errorText);
-    throw new Error(`Replicate API error: ${response.status}`);
+    if (response.status === 429) {
+      const errorText = await response.text();
+      const retryAfter = parseInt(errorText.match(/"retry_after":\s*(\d+)/)?.[1] || "5");
+      const waitTime = Math.max(retryAfter, 3) * 1000;
+      console.log(`Replicate 429 — attempt ${attempt + 1}/${maxRetries + 1}, waiting ${waitTime / 1000}s`);
+      lastError = errorText;
+      if (attempt < maxRetries) {
+        await new Promise(r => setTimeout(r, waitTime));
+        continue;
+      }
+      throw new Error(`Replicate rate limited after ${maxRetries + 1} attempts. Please wait and try again.`);
+    }
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Replicate API error:", response.status, errorText);
+      throw new Error(`Replicate API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return {
+      taskId: data.id,
+      providerConfig: {
+        model: modelId,
+        mode: isImageToVideo ? "image_to_video" : "text_to_video",
+        replicate_prediction_id: data.id,
+      },
+    };
   }
-
-  const data = await response.json();
-  return {
-    taskId: data.id,
-    providerConfig: {
-      model: modelId,
-      mode: isImageToVideo ? "image_to_video" : "text_to_video",
-      replicate_prediction_id: data.id,
-    },
-  };
+  throw new Error(`Replicate: max retries exceeded`);
 }
 
 // ── Main handler ──────────────────────────────────────────────────────
