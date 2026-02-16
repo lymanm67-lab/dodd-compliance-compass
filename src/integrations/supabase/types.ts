@@ -1146,6 +1146,66 @@ export type Database = {
         }
         Relationships: []
       }
+      content_drafts: {
+        Row: {
+          ai_model: string | null
+          ai_prompt: string | null
+          content: string
+          content_type: string
+          created_at: string
+          excerpt: string | null
+          id: string
+          meta_description: string | null
+          meta_keywords: string | null
+          platform: string | null
+          published_at: string | null
+          slug: string | null
+          status: string
+          target_keyword: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_model?: string | null
+          ai_prompt?: string | null
+          content: string
+          content_type: string
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          meta_description?: string | null
+          meta_keywords?: string | null
+          platform?: string | null
+          published_at?: string | null
+          slug?: string | null
+          status?: string
+          target_keyword?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_model?: string | null
+          ai_prompt?: string | null
+          content?: string
+          content_type?: string
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          meta_description?: string | null
+          meta_keywords?: string | null
+          platform?: string | null
+          published_at?: string | null
+          slug?: string | null
+          status?: string
+          target_keyword?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       custom_slides: {
         Row: {
           created_at: string

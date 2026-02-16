@@ -423,6 +423,16 @@ export const pagesSEO = {
     description: "Cast your vote in a live poll during a training or coaching session.",
     keywords: "vote, live poll, audience participation, real-time voting",
   },
+  contentAgent: {
+    title: "AI Content Agent | FocusOS™",
+    description: "AI-powered SEO specialist, PR writer, and social media manager for FocusOS. Generate blog posts, press releases, and social content.",
+    keywords: "AI content agent, SEO writer, PR automation, social media AI, content marketing",
+  },
+  blog: {
+    title: "Blog — FocusOS™ | Ohio DODD Compliance Insights",
+    description: "Expert articles on Ohio DODD compliance, DSP management, billing best practices, and provider agency operations from FocusOS.",
+    keywords: "DODD compliance blog, Ohio DD provider articles, DSP management tips, compliance insights",
+  },
 };
 
 // Helper component for common page SEO patterns
