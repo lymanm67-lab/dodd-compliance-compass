@@ -6749,20 +6749,26 @@ export type Database = {
       video_requests: {
         Row: {
           app: Database["public"]["Enums"]["video_app"]
+          aspect_ratio: string | null
           audience: string | null
           brand_preset_id: string | null
+          captions_url: string | null
           citations: Json | null
           content_card_ids: string[] | null
           created_at: string
           cta: string | null
+          duration_seconds: number | null
           id: string
           input_notes: string | null
           is_script_ai_generated: boolean | null
+          notes: string | null
+          output_url: string | null
           parent_request_id: string | null
           phi_check_passed: boolean | null
           phi_warnings: string[] | null
           scene_plan: Json | null
           script: string | null
+          scripture_refs: string[] | null
           source_grounding_passed: boolean | null
           source_grounding_warnings: string[] | null
           status: Database["public"]["Enums"]["video_job_status"]
@@ -6770,25 +6776,33 @@ export type Database = {
           template: Database["public"]["Enums"]["video_template"]
           title: string
           tone: string | null
+          transcript: string | null
           updated_at: string
           user_id: string
+          version: number | null
         }
         Insert: {
           app: Database["public"]["Enums"]["video_app"]
+          aspect_ratio?: string | null
           audience?: string | null
           brand_preset_id?: string | null
+          captions_url?: string | null
           citations?: Json | null
           content_card_ids?: string[] | null
           created_at?: string
           cta?: string | null
+          duration_seconds?: number | null
           id?: string
           input_notes?: string | null
           is_script_ai_generated?: boolean | null
+          notes?: string | null
+          output_url?: string | null
           parent_request_id?: string | null
           phi_check_passed?: boolean | null
           phi_warnings?: string[] | null
           scene_plan?: Json | null
           script?: string | null
+          scripture_refs?: string[] | null
           source_grounding_passed?: boolean | null
           source_grounding_warnings?: string[] | null
           status?: Database["public"]["Enums"]["video_job_status"]
@@ -6796,25 +6810,33 @@ export type Database = {
           template: Database["public"]["Enums"]["video_template"]
           title: string
           tone?: string | null
+          transcript?: string | null
           updated_at?: string
           user_id: string
+          version?: number | null
         }
         Update: {
           app?: Database["public"]["Enums"]["video_app"]
+          aspect_ratio?: string | null
           audience?: string | null
           brand_preset_id?: string | null
+          captions_url?: string | null
           citations?: Json | null
           content_card_ids?: string[] | null
           created_at?: string
           cta?: string | null
+          duration_seconds?: number | null
           id?: string
           input_notes?: string | null
           is_script_ai_generated?: boolean | null
+          notes?: string | null
+          output_url?: string | null
           parent_request_id?: string | null
           phi_check_passed?: boolean | null
           phi_warnings?: string[] | null
           scene_plan?: Json | null
           script?: string | null
+          scripture_refs?: string[] | null
           source_grounding_passed?: boolean | null
           source_grounding_warnings?: string[] | null
           status?: Database["public"]["Enums"]["video_job_status"]
@@ -6822,8 +6844,10 @@ export type Database = {
           template?: Database["public"]["Enums"]["video_template"]
           title?: string
           tone?: string | null
+          transcript?: string | null
           updated_at?: string
           user_id?: string
+          version?: number | null
         }
         Relationships: [
           {
