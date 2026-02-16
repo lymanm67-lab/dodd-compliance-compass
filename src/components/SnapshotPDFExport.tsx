@@ -574,7 +574,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             <h3>🚨 Most Critical Issue Identified: ${mostCriticalDomain.title}</h3>
             <p>${domainProblems[mostCriticalDomain.id].problem}</p>
             <p><strong>Recommended Action:</strong> Schedule a FREE consultation with our compliance experts to develop a remediation plan before this becomes a survey finding.</p>
-            <a href="https://focusdrivencompliance.com/consultation" class="cta-button">Request Free Consultation →</a>
+            <a href="https://focusosapp.com/consultation" class="cta-button">Request Free Consultation →</a>
           </div>
         ` : ''}
 
@@ -600,7 +600,7 @@ export function SnapshotPDFExport({ results, snapshotDate }: SnapshotPDFExportPr
             </div>
             <a href="https://${PDF_BRANDING.website}/consultation" target="_blank">Schedule Your Free Consultation</a>
             <div class="contact-info">
-              <p>📧 info@focusdrivencompliance.com | 🌐 ${PDF_BRANDING.website}</p>
+              <p>📧 info@focusosapp.com | 🌐 ${PDF_BRANDING.website}</p>
             </div>
           </div>
         </div>

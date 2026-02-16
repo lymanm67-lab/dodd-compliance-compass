@@ -4,7 +4,7 @@
  * Run with: npx ts-node scripts/generate-sitemap.ts
  */
 
-const BASE_URL = 'https://focusdrivencompliance.com';
+const BASE_URL = 'https://focusosapp.com';
 
 interface SitemapEntry {
   url: string;

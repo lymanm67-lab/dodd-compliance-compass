@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const BASE_URL = "https://focusdrivencompliance.com";
+const BASE_URL = "https://focusosapp.com";
 
 // FAQ Schema for rich snippets
 export function FAQSchema({
@@ -123,7 +123,7 @@ export function LocalBusinessSchema() {
     logo: `${BASE_URL}/favicon.png`,
     image: `${BASE_URL}/og-image.png`,
     telephone: "",
-    email: "info@focusdrivencompliance.com",
+    email: "info@focusosapp.com",
     address: {
       "@type": "PostalAddress",
       addressRegion: "OH",

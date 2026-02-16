@@ -234,7 +234,7 @@ export function PrivacyPage() {
               </ul>
               <p>
                 To exercise any of these rights, contact us at{" "}
-                <a href="mailto:privacy@focusdrivencompliance.com">privacy@focusdrivencompliance.com</a>.
+                <a href="mailto:privacy@focusosapp.com">privacy@focusosapp.com</a>.
                 We will respond within 30 days.
               </p>
 
@@ -263,8 +263,8 @@ export function PrivacyPage() {
               <p>For questions, concerns, or requests regarding this Privacy Policy:</p>
               <ul>
                 <li><strong>Company:</strong> Focused Driven Compliance Advisors, LLC</li>
-                <li><strong>Privacy Contact:</strong> <a href="mailto:privacy@focusdrivencompliance.com">privacy@focusdrivencompliance.com</a></li>
-                <li><strong>Website:</strong> <a href="https://focusdrivencompliance.com" target="_blank" rel="noopener noreferrer">focusdrivencompliance.com</a></li>
+                <li><strong>Privacy Contact:</strong> <a href="mailto:privacy@focusosapp.com">privacy@focusosapp.com</a></li>
+                <li><strong>Website:</strong> <a href="https://focusosapp.com" target="_blank" rel="noopener noreferrer">focusosapp.com</a></li>
               </ul>
 
               <div className="mt-8 p-4 bg-muted rounded-lg">

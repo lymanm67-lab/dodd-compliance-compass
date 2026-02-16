@@ -82,7 +82,7 @@ const getFollowUpEmail = (data: {
                 </div>
                 <p>That's exactly what our SCALE Effect Blueprint helps agencies achieve.</p>
                 ${budgetRange ? `<p>Based on your budget range of <strong>${budgetRange}</strong>, we can tailor a program specifically for your agency.</p>` : ''}
-                <p><a href="https://focusdrivencompliance.com/scale-effect-blueprint" style="display: inline-block; background: #1a365d; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Explore the SCALE Effect Blueprint</a></p>
+                <p><a href="https://focusosapp.com/scale-effect-blueprint" style="display: inline-block; background: #1a365d; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Explore the SCALE Effect Blueprint</a></p>
                 <p style="margin-top: 24px;">Best,<br><strong>The Focused Driven Compliance Team</strong></p>
               </div>
               <div style="background: #f3f4f6; padding: 16px; text-align: center; font-size: 12px; color: #666;">

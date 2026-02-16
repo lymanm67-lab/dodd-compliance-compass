@@ -557,7 +557,7 @@ export default function ContentAgentPage() {
                               {(["linkedin", "twitter", "facebook"] as const).map((p) => {
                                 const text = draft.social_media_pack?.[p];
                                 if (!text) return null;
-                                const blogUrl = draft.slug ? `https://focusdrivencompliance.com/blog/${draft.slug}` : "";
+                                const blogUrl = draft.slug ? `https://focusosapp.com/blog/${draft.slug}` : "";
                                 const shareUrl =
                                   p === "linkedin"
                                     ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(blogUrl)}`
@@ -583,7 +583,7 @@ export default function ContentAgentPage() {
                                 <div className="flex items-center justify-between mb-1.5">
                                   <span className="text-xs font-semibold">📸 Instagram</span>
                                   <div className="flex gap-1">
-                                    <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => { const blogUrl = draft.slug ? `https://focusdrivencompliance.com/blog/${draft.slug}` : ""; navigator.clipboard.writeText(blogUrl); toast.success("Link copied! Paste in your Instagram story or bio."); }}>Copy Link</Button>
+                                    <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => { const blogUrl = draft.slug ? `https://focusosapp.com/blog/${draft.slug}` : ""; navigator.clipboard.writeText(blogUrl); toast.success("Link copied! Paste in your Instagram story or bio."); }}>Copy Link</Button>
                                     <Button variant="outline" size="sm" className="h-7 text-xs gap-1" onClick={() => window.open("https://instagram.com/focusos", "_blank")}><Share2 className="h-3 w-3" /> Follow Us</Button>
                                   </div>
                                 </div>

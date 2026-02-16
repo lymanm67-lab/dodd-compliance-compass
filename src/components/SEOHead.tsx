@@ -16,7 +16,7 @@ interface SEOHeadProps {
   noIndex?: boolean;
 }
 
-const BASE_URL = "https://focusdrivencompliance.com";
+const BASE_URL = "https://focusosapp.com";
 const DEFAULT_IMAGE = "/og-image.png";
 const SITE_NAME = "FocusOS™ DODD Compliance Platform";
 const DEFAULT_DESCRIPTION = "Comprehensive compliance platform for Ohio HCBS providers — DD agencies, Home Health, Medical Transportation, Adult Day Services & more. Stay audit-ready 24/7 with AI-powered compliance tools.";
@@ -205,7 +205,7 @@ export function BreadcrumbSchema({ items }: { items: Array<{ name: string; url: 
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `https://focusdrivencompliance.com${item.url}`,
+      item: `https://focusosapp.com${item.url}`,
     })),
   };
 

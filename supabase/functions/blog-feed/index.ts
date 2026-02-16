@@ -33,7 +33,7 @@ serve(async (req) => {
       return new Response("Internal error", { status: 500 });
     }
 
-    const baseUrl = "https://focusdrivencompliance.com";
+    const baseUrl = "https://focusosapp.com";
 
     if (format === "rss") {
       const items = (posts || []).map((p) => `
