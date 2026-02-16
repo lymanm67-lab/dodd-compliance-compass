@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useVideoWorker, VideoApp, VideoProvider, ScriptResult, VideoRequest } from "@/hooks/useVideoWorker";
+import { useStoryboard } from "@/hooks/useStoryboard";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -11,12 +12,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle, FileText, RotateCcw, Settings, Plus, Trash2, ImagePlus, Upload, Sparkles } from "lucide-react";
+import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle, FileText, RotateCcw, Settings, Plus, Trash2, ImagePlus, Upload, Sparkles, Clapperboard } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { toast } from "@/hooks/use-toast";
 import { ImageToVideoForm } from "@/components/video/ImageToVideoForm";
 import { VideoUploadEditor } from "@/components/video/VideoUploadEditor";
 import { AIImageGenerator } from "@/components/video/AIImageGenerator";
+import { StoryboardCreator } from "@/components/video/storyboard/StoryboardCreator";
+import { StoryboardTimeline } from "@/components/video/storyboard/StoryboardTimeline";
+import { StoryboardChat } from "@/components/video/storyboard/StoryboardChat";
 
 const COMPASS_TEMPLATES = [
   { value: "micro_training", label: "Micro Training (60-90s)" },
@@ -614,9 +618,14 @@ function AdminContentCards() {
 
 export default function VideoWorkerPage() {
   const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState("create");
+  const [activeTab, setActiveTab] = useState("storyboard");
   const [preloadImageUrl, setPreloadImageUrl] = useState<string | null>(null);
   const { requests, loading, generating, polling, fetchRequests, submitVideoRequest, pollJob } = useVideoWorker();
+  const {
+    storyboard, chatMessages, generating: sbGenerating, chatLoading,
+    generateStoryboard, updateScene, addScene, removeScene, reorderScenes,
+    duplicateScene, sendChatMessage, resetStoryboard,
+  } = useStoryboard();
 
   useEffect(() => {
     if (user) fetchRequests();
@@ -649,14 +658,17 @@ export default function VideoWorkerPage() {
         <title>Studio Agent | FocusOS™</title>
         <meta name="description" content="Generate training and compliance videos using AI" />
       </Helmet>
-      <div className="container max-w-4xl mx-auto py-6 px-4 space-y-6">
+      <div className="container max-w-5xl mx-auto py-6 px-4 space-y-6">
         <div>
           <h1 className="text-2xl font-bold">FocusOS™ Studio Agent</h1>
-          <p className="text-muted-foreground">Generate micro training, policy updates, and compliance content videos</p>
+          <p className="text-muted-foreground">Create multi-scene videos with AI-powered storyboarding</p>
         </div>
 
-        <Tabs defaultValue="create" value={activeTab} onValueChange={setActiveTab}>
+        <Tabs defaultValue="storyboard" value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="flex-wrap">
+            <TabsTrigger value="storyboard">
+              <Clapperboard className="h-3.5 w-3.5 mr-1" /> Storyboard
+            </TabsTrigger>
             <TabsTrigger value="create">Create Video</TabsTrigger>
             <TabsTrigger value="image">
               <ImagePlus className="h-3.5 w-3.5 mr-1" /> Image to Video
@@ -672,6 +684,35 @@ export default function VideoWorkerPage() {
             </TabsTrigger>
             <TabsTrigger value="admin">Admin</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="storyboard" className="mt-4 space-y-4">
+            <StoryboardCreator
+              onGenerate={generateStoryboard}
+              generating={sbGenerating}
+              hasStoryboard={!!storyboard}
+              onReset={resetStoryboard}
+            />
+            {storyboard && (
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="lg:col-span-2">
+                  <StoryboardTimeline
+                    scenes={storyboard.scenes}
+                    onUpdateScene={updateScene}
+                    onRemoveScene={removeScene}
+                    onDuplicateScene={duplicateScene}
+                    onAddScene={addScene}
+                  />
+                </div>
+                <div>
+                  <StoryboardChat
+                    messages={chatMessages}
+                    onSend={sendChatMessage}
+                    loading={chatLoading}
+                  />
+                </div>
+              </div>
+            )}
+          </TabsContent>
 
           <TabsContent value="create" className="mt-4">
             <VideoRequestForm onSubmit={submitVideoRequest} generating={generating} />
