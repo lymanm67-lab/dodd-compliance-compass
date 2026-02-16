@@ -86,29 +86,25 @@ export default function WebinarPage() {
 
     const urlParams = new URLSearchParams(window.location.search);
 
-    const { error } = await supabase.from("webinar_registrations").insert({
-      email,
-      name: name || null,
-      webinar_id: campaign.webinar_id,
-      webinar_name: campaign.name,
-      webinar_url: campaign.registration_url,
-      source: "dedicated-page",
-      utm_source: urlParams.get("utm_source"),
-      utm_medium: urlParams.get("utm_medium"),
-      utm_campaign: urlParams.get("utm_campaign"),
-    });
-
-    if (error && !error.message.includes("duplicate")) {
-      console.error("Registration error:", error);
-    }
-
-    await supabase.from("lead_behavior_segments").upsert({
-      email,
-      segment: "webinar_registrant",
-      webinar_registrations: 1,
-      last_webinar_at: new Date().toISOString(),
-      last_activity_at: new Date().toISOString(),
-    }, { onConflict: "email" });
+    await fetch(
+      `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/public-form-submit`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
+        body: JSON.stringify({
+          form_type: "webinar_registration",
+          email,
+          name: name || null,
+          webinar_id: campaign.webinar_id,
+          webinar_name: campaign.name,
+          webinar_url: campaign.registration_url,
+          source: "dedicated-page",
+          utm_source: urlParams.get("utm_source"),
+          utm_medium: urlParams.get("utm_medium"),
+          utm_campaign: urlParams.get("utm_campaign"),
+        }),
+      }
+    );
 
     setLoading(false);
     setRegistered(true);

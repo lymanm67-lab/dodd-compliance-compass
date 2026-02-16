@@ -34,11 +34,15 @@ function BlogEmailSignup() {
     if (!email.trim()) return;
     setSubmitting(true);
     try {
-      const { error } = await supabase.from("blog_subscribers").insert({
-        email: email.trim(),
-        source: "blog-signup",
-      });
-      if (error && !error.message.includes("duplicate")) throw error;
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/public-form-submit`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
+          body: JSON.stringify({ form_type: "blog_subscribe", email: email.trim(), source: "blog-signup" }),
+        }
+      );
+      if (!response.ok) throw new Error("Submit failed");
       toast.success("Subscribed! You'll get our latest compliance insights.");
       setEmail("");
     } catch {
