@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { motion } from "framer-motion";
 import { 
   BarChart3, 
@@ -525,10 +526,7 @@ Remember: an honest self-assessment is your first line of defense against compli
 
   return (
     <>
-      <Helmet>
-        <title>Sustaining Your Agency | FocusOS</title>
-        <meta name="description" content="Operational timelines and checklists for running a successful DD agency in Ohio" />
-      </Helmet>
+      <PageSEOConfig page="sustainingAgency" />
 
       <div className="min-h-screen bg-background">
         {/* Hero Section */}

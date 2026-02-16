@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -133,13 +133,7 @@ export default function WebinarPage() {
 
   return (
     <>
-      <Helmet>
-        <title>From 40 Hours to 5: Audit-Proof Your Ohio Agency — Live Demo</title>
-        <meta 
-          name="description" 
-          content="Live demo: automate EVV, billing & compliance in one simple platform. Feb 24 at 11 AM EST. Free 30-day beta access." 
-        />
-      </Helmet>
+      <PageSEOConfig page="webinar" />
 
       <div className="min-h-screen bg-gradient-to-b from-background via-primary/5 to-background">
         {/* Header */}

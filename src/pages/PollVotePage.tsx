@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -37,9 +37,7 @@ export default function PollVotePage() {
 
   return (
     <>
-      <Helmet>
-        <title>Vote | Live Poll</title>
-      </Helmet>
+      <PageSEOConfig page="pollVote" />
       <div className="min-h-screen bg-gradient-to-b from-background via-primary/5 to-background flex flex-col">
         <header className="border-b bg-background/80 backdrop-blur-sm p-4">
           <div className="max-w-lg mx-auto flex items-center justify-between">

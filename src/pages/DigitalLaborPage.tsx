@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Bot, BarChart3, ListChecks, FileSearch, Shield, CheckSquare, Map, DollarSign, BookOpen, ClipboardList, TrendingUp } from "lucide-react";
 import { DigitalLaborOverview } from "@/components/digital-labor/DigitalLaborOverview";
@@ -39,10 +39,7 @@ export default function DigitalLaborPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Audit Readiness Specialist | FocusOS</title>
-        <meta name="description" content="AI-powered Audit Readiness Specialist for Ohio DODD compliance" />
-      </Helmet>
+      <PageSEOConfig page="digitalLabor" />
 
       <RoleGate allowed={ROLE_PERMISSIONS.digitalLabor} fallback={accessDeniedFallback}>
       <div className="container mx-auto px-4 py-6 max-w-7xl">

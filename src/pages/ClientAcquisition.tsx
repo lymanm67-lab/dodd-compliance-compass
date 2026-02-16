@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { HelmetProvider, Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { ClientAcquisitionDashboard } from "@/components/marketplace/ClientAcquisitionDashboard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -68,11 +68,8 @@ export default function ClientAcquisition() {
   const acquisitionTips = selectedProvider ? PROVIDER_ACQUISITION_TIPS[selectedProvider] : null;
 
   return (
-    <HelmetProvider>
-      <Helmet>
-        <title>Client Acquisition Marketplace | FocusOS</title>
-        <meta name="description" content="Find clients for your HCBS agency through capacity listings, referral requests, and lead management." />
-      </Helmet>
+    <>
+      <PageSEOConfig page="clientAcquisition" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -229,6 +226,6 @@ export default function ClientAcquisition() {
           demoLeads={filteredLeads}
         />
       </motion.div>
-    </HelmetProvider>
+    </>
   );
 }

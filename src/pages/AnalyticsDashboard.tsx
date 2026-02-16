@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   BarChart3, DollarSign, Activity, Trophy, 
@@ -33,10 +33,7 @@ export default function AnalyticsDashboard() {
 
   return (
     <>
-      <Helmet>
-        <title>Industry Analytics | FocusOS</title>
-        <meta name="description" content="DSP compensation benchmarks, provider health scores, peer rankings, and ROI calculator for Ohio I/DD agencies." />
-      </Helmet>
+      <PageSEOConfig page="industryAnalytics" />
 
       <div className="container mx-auto px-4 py-8 max-w-6xl">
         <div className="flex items-center gap-4 mb-6">

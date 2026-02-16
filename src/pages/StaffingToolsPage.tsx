@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Users, Calculator, Scale, ArrowLeft, Brain } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,10 +34,7 @@ export default function StaffingToolsPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Staffing Tools | FocusOS</title>
-        <meta name="description" content="Position templates, salary benchmarks, knowledge loss calculator, and competitor offer comparison tools for Ohio I/DD agencies." />
-      </Helmet>
+      <PageSEOConfig page="staffingTools" />
 
       <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-8 max-w-6xl">
         <div className="flex items-center gap-2 sm:gap-4 mb-4 sm:mb-6">
