@@ -7444,7 +7444,7 @@ export type Database = {
         | "resolved"
         | "escalated"
         | "dismissed"
-      video_app: "compliance_compass" | "sacred_greeks"
+      video_app: "compliance_compass" | "sacred_greeks" | "compass" | "focusos"
       video_job_status:
         | "draft"
         | "queued"
@@ -7616,7 +7616,7 @@ export const Constants = {
         "escalated",
         "dismissed",
       ],
-      video_app: ["compliance_compass", "sacred_greeks"],
+      video_app: ["compliance_compass", "sacred_greeks", "compass", "focusos"],
       video_job_status: [
         "draft",
         "queued",
