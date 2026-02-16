@@ -641,13 +641,13 @@ export default function VideoWorkerPage() {
   return (
     <>
       <Helmet>
-        <title>AI Video Worker | Compliance Compass</title>
-        <meta name="description" content="Generate training and content videos using AI" />
+        <title>Studio Agent | FocusOS™</title>
+        <meta name="description" content="Generate training and compliance videos using AI" />
       </Helmet>
       <div className="container max-w-4xl mx-auto py-6 px-4 space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">AI Video Worker</h1>
-          <p className="text-muted-foreground">Generate micro training, policy updates, and content videos</p>
+          <h1 className="text-2xl font-bold">FocusOS™ Studio Agent</h1>
+          <p className="text-muted-foreground">Generate micro training, policy updates, and compliance content videos</p>
         </div>
 
         <Tabs defaultValue="create">
