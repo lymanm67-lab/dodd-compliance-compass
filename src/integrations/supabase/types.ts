@@ -1186,6 +1186,7 @@ export type Database = {
           published_at: string | null
           scheduled_for: string | null
           slug: string | null
+          social_media_pack: Json | null
           status: string
           target_keyword: string | null
           title: string
@@ -1209,6 +1210,7 @@ export type Database = {
           published_at?: string | null
           scheduled_for?: string | null
           slug?: string | null
+          social_media_pack?: Json | null
           status?: string
           target_keyword?: string | null
           title: string
@@ -1232,6 +1234,7 @@ export type Database = {
           published_at?: string | null
           scheduled_for?: string | null
           slug?: string | null
+          social_media_pack?: Json | null
           status?: string
           target_keyword?: string | null
           title?: string
