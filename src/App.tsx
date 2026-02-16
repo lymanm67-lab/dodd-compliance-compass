@@ -159,6 +159,7 @@ const First30DaysPage = lazy(() => import("./pages/First30DaysPage"));
 const BookMeetingPage = lazy(() => import("./pages/BookMeetingPage"));
 const GroupCoachingPage = lazy(() => import("./pages/GroupCoachingPage"));
 const DigitalLaborPage = lazy(() => import("./pages/DigitalLaborPage"));
+const SecurityDocumentationPage = lazy(() => import("./pages/SecurityDocumentationPage"));
 
 // SEO Landing Pages
 const OhioDODDAuditChecklistPage = lazy(() => import("./pages/seo/OhioDODDAuditChecklistPage"));
@@ -414,6 +415,7 @@ function AnimatedRoutes() {
                 <Route path="/disclaimer" element={<DisclaimerPage />} />
                 <Route path="/ip-documentation" element={<IPDocumentationPage />} />
                 <Route path="/trademark-tracking" element={<TrademarkTrackingPage />} />
+                <Route path="/security-documentation" element={<SecurityDocumentationPage />} />
                 
                 {/* Legacy redirects */}
                 <Route path="/dashboard" element={<Navigate to="/" replace />} />
