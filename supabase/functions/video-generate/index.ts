@@ -129,14 +129,13 @@ async function callReplicate(params: {
   const maxRetries = 4;
   let lastError = "";
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    const response = await fetch(`https://api.replicate.com/v1/models/${modelId}/predictions`, {
+    const response = await fetch("https://api.replicate.com/v1/predictions", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${REPLICATE_API_TOKEN}`,
         "Content-Type": "application/json",
-        "Prefer": "wait",
       },
-      body: JSON.stringify({ input }),
+      body: JSON.stringify({ model: modelId, input }),
     });
 
     if (response.status === 429) {
