@@ -75,7 +75,8 @@ async function pollShotstack(taskId: string): Promise<PollResult> {
   const SHOTSTACK_API_KEY = Deno.env.get("SHOTSTACK_API_KEY");
   if (!SHOTSTACK_API_KEY) throw new Error("SHOTSTACK_API_KEY not configured");
 
-  const response = await fetch(`https://api.shotstack.io/v1/render/${taskId}`, {
+  const shotStackEnv = Deno.env.get("SHOTSTACK_ENV") || "stage";
+  const response = await fetch(`https://api.shotstack.io/${shotStackEnv}/render/${taskId}`, {
     headers: { "x-api-key": SHOTSTACK_API_KEY },
   });
 
