@@ -175,10 +175,12 @@ export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, 
                     <Select value={outputDimensions} onValueChange={setOutputDimensions}>
                       <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="1920x1080">1920×1080</SelectItem>
-                        <SelectItem value="1080x1080">1080×1080</SelectItem>
-                        <SelectItem value="1080x1920">1080×1920</SelectItem>
-                        <SelectItem value="1280x720">1280×720</SelectItem>
+                        <SelectItem value="1080x1920">9:16 (1080×1920)</SelectItem>
+                        <SelectItem value="1920x1080">16:9 (1920×1080)</SelectItem>
+                        <SelectItem value="1080x1080">1:1 (1080×1080)</SelectItem>
+                        <SelectItem value="1280x720">720p Landscape</SelectItem>
+                        <SelectItem value="720x1280">720p Portrait</SelectItem>
+                        <SelectItem value="640x480">SD 480p</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>

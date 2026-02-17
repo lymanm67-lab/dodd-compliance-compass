@@ -51,6 +51,8 @@ async function callShotstack(params: {
   scene_plan?: any;
   title?: string;
   image_url?: string;
+  output_width?: number;
+  output_height?: number;
 }): Promise<ProviderResult> {
   const SHOTSTACK_API_KEY = Deno.env.get("SHOTSTACK_API_KEY");
   if (!SHOTSTACK_API_KEY) throw new Error("SHOTSTACK_API_KEY is not configured");
@@ -109,11 +111,10 @@ async function callShotstack(params: {
     },
     output: {
       format: "mp4",
-      resolution: "hd",
-      aspectRatio: params.aspect_ratio === "9:16" ? "9:16" : "16:9",
+      resolution: (params.output_width || 1920) >= 1920 ? "hd" : "sd",
       size: {
-        width: params.aspect_ratio === "9:16" ? 720 : 1920,
-        height: params.aspect_ratio === "9:16" ? 1280 : 1080,
+        width: params.output_width || (params.aspect_ratio === "9:16" ? 720 : 1920),
+        height: params.output_height || (params.aspect_ratio === "9:16" ? 1280 : 1080),
       },
     },
   };
@@ -318,6 +319,7 @@ serve(async (req) => {
       aspect_ratio, tone, audience, cta, notes, content_card_ids,
       scripture_refs, provider: requestedProvider, model_id,
       parent_request_id, image_url, image_storage_path,
+      output_width, output_height,
     } = body;
 
     // Default provider is shotstack (most reliable)
@@ -429,6 +431,8 @@ serve(async (req) => {
           scene_plan: scene_plan || null,
           title,
           image_url: image_url || undefined,
+          output_width: output_width || undefined,
+          output_height: output_height || undefined,
         });
       } else if (provider === "runway") {
         providerResult = await callRunway({
