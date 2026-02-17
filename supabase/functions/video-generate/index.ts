@@ -42,6 +42,111 @@ interface ProviderResult {
   providerConfig: Record<string, unknown>;
 }
 
+// ── ShotStack provider ────────────────────────────────────────────────
+
+async function callShotstack(params: {
+  prompt: string;
+  aspect_ratio: string;
+  duration_seconds: number;
+  scene_plan?: any;
+  title?: string;
+  image_url?: string;
+}): Promise<ProviderResult> {
+  const SHOTSTACK_API_KEY = Deno.env.get("SHOTSTACK_API_KEY");
+  if (!SHOTSTACK_API_KEY) throw new Error("SHOTSTACK_API_KEY is not configured");
+
+  const scenes = params.scene_plan || [];
+  const clips: any[] = [];
+  let currentStart = 0;
+
+  if (Array.isArray(scenes) && scenes.length > 0) {
+    for (const scene of scenes) {
+      const durationSec = parseInt(scene.duration_seconds || scene.duration) || 5;
+      const clip: any = {
+        asset: {
+          type: "html",
+          html: `<div style="padding:40px;color:white;font-family:sans-serif;font-size:36px;text-align:center;background:linear-gradient(135deg,#1a1a2e,#16213e);width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><div>${scene.visual_description || scene.narration || ""}</div></div>`,
+          width: params.aspect_ratio === "9:16" ? 720 : 1280,
+          height: params.aspect_ratio === "9:16" ? 1280 : 720,
+        },
+        start: currentStart,
+        length: durationSec,
+        effect: "zoomIn",
+      };
+      clips.push(clip);
+      currentStart += durationSec;
+    }
+  } else {
+    // Fallback: single title card from script
+    clips.push({
+      asset: {
+        type: "html",
+        html: `<div style="padding:40px;color:white;font-family:sans-serif;font-size:32px;text-align:center;background:linear-gradient(135deg,#1a1a2e,#16213e);width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><div>${(params.title || params.prompt).slice(0, 200)}</div></div>`,
+        width: params.aspect_ratio === "9:16" ? 720 : 1280,
+        height: params.aspect_ratio === "9:16" ? 1280 : 720,
+      },
+      start: 0,
+      length: params.duration_seconds || 10,
+      effect: "zoomIn",
+    });
+  }
+
+  // If an input image is provided, use it as background for single-clip
+  if (params.image_url && clips.length <= 1) {
+    clips[0] = {
+      asset: { type: "image", src: params.image_url },
+      start: 0,
+      length: params.duration_seconds || 10,
+      fit: "cover",
+      effect: "slowZoomIn",
+    };
+  }
+
+  const editPayload = {
+    timeline: {
+      background: "#000000",
+      tracks: [{ clips }],
+    },
+    output: {
+      format: "mp4",
+      resolution: "hd",
+      aspectRatio: params.aspect_ratio === "9:16" ? "9:16" : "16:9",
+      size: {
+        width: params.aspect_ratio === "9:16" ? 720 : 1920,
+        height: params.aspect_ratio === "9:16" ? 1280 : 1080,
+      },
+    },
+  };
+
+  const response = await fetch("https://api.shotstack.io/v1/render", {
+    method: "POST",
+    headers: {
+      "x-api-key": SHOTSTACK_API_KEY,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(editPayload),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    console.error("ShotStack API error:", response.status, errText);
+    throw new Error(`ShotStack API error: ${response.status}`);
+  }
+
+  const data = await response.json();
+  const renderId = data.response?.id;
+  if (!renderId) throw new Error("ShotStack did not return a render ID");
+
+  return {
+    taskId: renderId,
+    providerConfig: {
+      provider: "shotstack",
+      mode: params.image_url ? "image_to_video" : "template",
+      scene_count: clips.length,
+    },
+  };
+}
+
 async function callRunway(params: {
   prompt: string;
   aspect_ratio: string;
@@ -214,8 +319,8 @@ serve(async (req) => {
       parent_request_id, image_url, image_storage_path,
     } = body;
 
-    // Default provider is replicate
-    const provider = requestedProvider || "replicate";
+    // Default provider is shotstack (most reliable)
+    const provider = requestedProvider || "shotstack";
 
     if (!app || !template || !title || !script) {
       return new Response(
@@ -315,7 +420,16 @@ serve(async (req) => {
     // Call the selected provider
     let providerResult: ProviderResult;
     try {
-      if (provider === "runway") {
+      if (provider === "shotstack") {
+        providerResult = await callShotstack({
+          prompt: script,
+          aspect_ratio: aspect_ratio || "16:9",
+          duration_seconds: duration_seconds || 10,
+          scene_plan: scene_plan || null,
+          title,
+          image_url: image_url || undefined,
+        });
+      } else if (provider === "runway") {
         providerResult = await callRunway({
           prompt: script,
           aspect_ratio: aspect_ratio || "16:9",

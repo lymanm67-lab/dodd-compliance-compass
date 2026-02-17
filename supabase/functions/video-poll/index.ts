@@ -71,6 +71,31 @@ async function pollReplicate(taskId: string): Promise<PollResult> {
   return { status: "queued", raw: data };
 }
 
+async function pollShotstack(taskId: string): Promise<PollResult> {
+  const SHOTSTACK_API_KEY = Deno.env.get("SHOTSTACK_API_KEY");
+  if (!SHOTSTACK_API_KEY) throw new Error("SHOTSTACK_API_KEY not configured");
+
+  const response = await fetch(`https://api.shotstack.io/v1/render/${taskId}`, {
+    headers: { "x-api-key": SHOTSTACK_API_KEY },
+  });
+
+  if (!response.ok) {
+    console.error("ShotStack poll error:", response.status);
+    return { status: "queued" };
+  }
+
+  const data = await response.json();
+  const renderStatus = data.response?.status;
+
+  if (renderStatus === "done" && data.response?.url) {
+    return { status: "completed", videoUrl: data.response.url, raw: data };
+  }
+  if (renderStatus === "failed") {
+    return { status: "failed", failure: data.response?.error || "Render failed", raw: data };
+  }
+  return { status: renderStatus === "rendering" ? "running" : "queued", progress: renderStatus === "rendering" ? 0.5 : 0.2, raw: data };
+}
+
 // ── Main handler ──────────────────────────────────────────────────────
 
 serve(async (req) => {
@@ -135,7 +160,9 @@ serve(async (req) => {
     // Poll the correct provider
     const provider = (job as any).provider || "replicate";
     let pollResult: PollResult;
-    if (provider === "replicate") {
+    if (provider === "shotstack") {
+      pollResult = await pollShotstack((job as any).provider_task_id);
+    } else if (provider === "replicate") {
       pollResult = await pollReplicate((job as any).provider_task_id);
     } else {
       pollResult = await pollRunway((job as any).provider_task_id);

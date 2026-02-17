@@ -48,7 +48,7 @@ function ClipStatusBadge({ status }: { status?: string }) {
 
 export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, onGenerateClip, isOnly }: SceneCardProps) {
   const [expanded, setExpanded] = useState(false);
-  const [provider, setProvider] = useState<VideoProvider>("replicate");
+  const [provider, setProvider] = useState<VideoProvider>("shotstack");
   const [modelId, setModelId] = useState("luma/ray");
 
   const isGenerating = scene.clipStatus === "generating";
@@ -150,6 +150,7 @@ export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, 
                     <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
                       <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
                       <SelectContent>
+                        <SelectItem value="shotstack">ShotStack</SelectItem>
                         <SelectItem value="replicate">Replicate</SelectItem>
                         <SelectItem value="runway">Runway</SelectItem>
                       </SelectContent>

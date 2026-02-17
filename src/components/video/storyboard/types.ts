@@ -1,5 +1,5 @@
 export type SceneClipStatus = "idle" | "generating" | "completed" | "failed";
-export type VideoProvider = "replicate" | "runway";
+export type VideoProvider = "replicate" | "runway" | "shotstack";
 
 export interface StoryboardScene {
   id: string;
