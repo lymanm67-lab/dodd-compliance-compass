@@ -143,6 +143,7 @@ export const navCategories: NavCategory[] = [
       { href: "/odjfs-compliance", label: "ODJFS Calendar", icon: Calendar, iconColor: "text-purple-500", tier: "growth" },
       { href: "/county-board-portal", label: "County Boards", icon: Building2, iconColor: "text-indigo-500", tier: "agency" },
       // General
+      { href: "/ots-tracking", label: "OTS Tracking", icon: ClipboardList, iconColor: "text-teal-500", tier: "growth" },
       { href: "/projects", label: "Projects", icon: FolderKanban, iconColor: "text-sky-500", tier: "growth" },
       { href: "/video-worker", label: "Studio Agent", icon: Video, iconColor: "text-rose-500", tier: "professional" },
     ],

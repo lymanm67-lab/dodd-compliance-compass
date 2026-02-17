@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useDemo } from "@/contexts/DemoContext";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Briefcase, Users, MapPin, Bus, FileCheck, Plus, 
@@ -21,6 +22,9 @@ import {
   ClipboardList, ExternalLink, Calendar, BarChart3
 } from "lucide-react";
 import { format } from "date-fns";
+import { OTS_DEMO_INDIVIDUALS, OTS_DEMO_REPORTS } from "@/data/otsDemoData";
+import { OTSDemoContent } from "@/components/ots/OTSDemoContent";
+import { OTSTTSNavigation } from "@/components/ots/OTSTTSNavigation";
 
 // PPCE Status options per DODD OTS
 const PPCE_OPTIONS = [
@@ -72,6 +76,7 @@ function getCurrentQuarter(): string {
 
 export default function OTSTrackingPage() {
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -104,8 +109,9 @@ export default function OTSTrackingPage() {
 
   // Fetch individuals
   const { data: individuals = [], isLoading: loadingIndividuals } = useQuery({
-    queryKey: ["ots-individuals", user?.id],
+    queryKey: ["ots-individuals", user?.id, isDemoMode],
     queryFn: async () => {
+      if (isDemoMode) return OTS_DEMO_INDIVIDUALS;
       if (!user) return [];
       const { data, error } = await supabase
         .from("ots_individuals")
@@ -116,13 +122,14 @@ export default function OTSTrackingPage() {
       if (error) throw error;
       return data || [];
     },
-    enabled: !!user,
+    enabled: !!user || isDemoMode,
   });
 
   // Fetch all reports
   const { data: reports = [] } = useQuery({
-    queryKey: ["ots-reports", user?.id],
+    queryKey: ["ots-reports", user?.id, isDemoMode],
     queryFn: async () => {
+      if (isDemoMode) return OTS_DEMO_REPORTS;
       if (!user) return [];
       const { data, error } = await supabase
         .from("ots_reports")
@@ -132,7 +139,7 @@ export default function OTSTrackingPage() {
       if (error) throw error;
       return data || [];
     },
-    enabled: !!user,
+    enabled: !!user || isDemoMode,
   });
 
   // Add individual
@@ -269,6 +276,7 @@ export default function OTSTrackingPage() {
                 Open OTS Portal
               </a>
             </Button>
+            {!isDemoMode && (
             <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
               <DialogTrigger asChild>
                 <Button size="sm"><Plus className="h-4 w-4 mr-1" /> Add Individual</Button>
@@ -297,8 +305,15 @@ export default function OTSTrackingPage() {
                 </div>
               </DialogContent>
             </Dialog>
+            )}
           </div>
         </div>
+
+        {/* TTS Navigation */}
+        <OTSTTSNavigation activeTab={activeTab} />
+
+        {/* Demo Content */}
+        <OTSDemoContent />
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="flex-wrap h-auto gap-1">
