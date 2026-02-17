@@ -17,12 +17,14 @@ async function callReplicate(prompt: string, modelId: string, imageUrl?: string)
   if (isI2V) input.input_image = imageUrl;
   if (model === "minimax/video-01" && !isI2V) input.prompt_optimizer = true;
 
+  // Official models use /v1/models/{owner}/{name}/predictions
+  const apiUrl = `https://api.replicate.com/v1/models/${model}/predictions`;
   const maxRetries = 3;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    const res = await fetch("https://api.replicate.com/v1/predictions", {
+    const res = await fetch(apiUrl, {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model, input }),
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "Prefer": "respond-async" },
+      body: JSON.stringify({ input }),
     });
 
     if (res.status === 429) {
@@ -53,7 +55,7 @@ async function callRunway(prompt: string, imageUrl?: string) {
     : "https://api.dev.runwayml.com/v1/text_to_video";
 
   const body: Record<string, unknown> = {
-    model: "gen4_turbo",
+    model: "gen4.5",
     ratio: "1280:720",
     duration: 10,
     text_prompt: prompt.substring(0, 500),
