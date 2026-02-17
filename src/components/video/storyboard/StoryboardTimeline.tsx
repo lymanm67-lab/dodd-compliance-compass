@@ -39,7 +39,7 @@ export function StoryboardTimeline({
   const isStitching = storyboardStatus === "stitching";
 
   const [bulkProvider, setBulkProvider] = useState<VideoProvider>("replicate");
-  const [bulkModel, setBulkModel] = useState("minimax/video-01");
+  const [bulkModel, setBulkModel] = useState("luma/ray");
 
   return (
     <div className="space-y-3">
@@ -85,9 +85,10 @@ export function StoryboardTimeline({
             <Select value={bulkModel} onValueChange={setBulkModel}>
               <SelectTrigger className="h-8 w-32 text-sm"><SelectValue /></SelectTrigger>
               <SelectContent>
+                <SelectItem value="luma/ray">Luma Ray</SelectItem>
                 <SelectItem value="minimax/video-01">MiniMax</SelectItem>
                 <SelectItem value="tencent/hunyuan-video">Hunyuan</SelectItem>
-                <SelectItem value="luma/ray">Luma Ray</SelectItem>
+                <SelectItem value="kling-ai/kling-v2.1-standard">Kling v2.1</SelectItem>
               </SelectContent>
             </Select>
           )}

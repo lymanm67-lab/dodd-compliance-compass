@@ -111,7 +111,7 @@ async function callReplicate(params: {
   // Use stable-video-diffusion for image-to-video, otherwise default model
   const modelId = isImageToVideo
     ? "stability-ai/stable-video-diffusion"
-    : (params.model_id || "minimax/video-01");
+    : (params.model_id || "luma/ray");
 
   const input: Record<string, unknown> = {
     prompt: params.prompt.substring(0, 1000),
@@ -123,6 +123,9 @@ async function callReplicate(params: {
 
   if (modelId === "minimax/video-01" && !isImageToVideo) {
     input.prompt_optimizer = true;
+  }
+  if (modelId === "luma/ray" && !isImageToVideo) {
+    input.loop = false;
   }
 
   // Retry with backoff for rate limits (429)
