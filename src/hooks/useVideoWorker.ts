@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 
 export type VideoApp = "compass" | "focusos";
-export type VideoProvider = "replicate" | "runway" | "shotstack";
+export type VideoProvider = "replicate" | "runway" | "shotstack" | "puter";
 export type VideoJobStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
 
 export interface VideoRequest {
@@ -187,7 +187,101 @@ export function useVideoWorker() {
       provider?: VideoProvider;
       model_id?: string;
       parent_request_id?: string;
+      image_url?: string;
+      image_storage_path?: string;
     }) => {
+      // ── Puter (Wan AI) — client-side generation ──
+      if (params.provider === "puter") {
+        try {
+          if (typeof puter === "undefined") {
+            toast({ title: "Puter.js not loaded", description: "Please refresh the page and try again.", variant: "destructive" });
+            return null;
+          }
+
+          toast({ title: "Generating with Wan AI... 🎬", description: "This may take 1-3 minutes. Please wait." });
+
+          let videoElement: HTMLVideoElement;
+          if (params.image_url) {
+            videoElement = await puter.ai.img2vid(params.image_url, params.script, {
+              model: "Wan-AI/Wan2.2-I2V-A14B",
+            });
+          } else {
+            videoElement = await puter.ai.txt2vid(params.script, {
+              model: "Wan-AI/Wan2.2-T2V-A14B",
+            });
+          }
+
+          // Extract video blob from the HTMLVideoElement
+          const videoSrc = videoElement.src;
+          const response = await fetch(videoSrc);
+          const videoBlob = await response.blob();
+          const videoBuffer = await videoBlob.arrayBuffer();
+
+          // Create video_request record
+          const { data: videoRequest, error: reqError } = await supabase
+            .from("video_requests" as any)
+            .insert({
+              user_id: user!.id,
+              app: params.app,
+              template: params.template,
+              title: params.title,
+              script: params.script,
+              scene_plan: params.scene_plan || null,
+              duration_seconds: params.duration_seconds || 60,
+              aspect_ratio: params.aspect_ratio || "16:9",
+              tone: params.tone || null,
+              audience: params.audience || null,
+              cta: params.cta || null,
+              notes: params.notes || null,
+              status: "completed",
+              version: 1,
+              parent_request_id: params.parent_request_id || null,
+            })
+            .select()
+            .single();
+
+          if (reqError) throw reqError;
+
+          // Upload to storage
+          const storagePath = `${user!.id}/puter/${(videoRequest as any).id}.mp4`;
+          const { error: uploadError } = await supabase.storage
+            .from("video-assets")
+            .upload(storagePath, videoBuffer, { contentType: "video/mp4", upsert: true });
+
+          if (uploadError) throw uploadError;
+
+          // Update request with output path
+          await supabase
+            .from("video_requests" as any)
+            .update({ output_url: storagePath })
+            .eq("id", (videoRequest as any).id);
+
+          // Create completed job record
+          await supabase
+            .from("video_jobs" as any)
+            .insert({
+              request_id: (videoRequest as any).id,
+              user_id: user!.id,
+              provider: "puter",
+              provider_task_id: `puter-${Date.now()}`,
+              status: "completed",
+              completed_at: new Date().toISOString(),
+              video_storage_path: storagePath,
+              video_url: storagePath,
+              metadata: { model: params.image_url ? "Wan-AI/Wan2.2-I2V-A14B" : "Wan-AI/Wan2.2-T2V-A14B", mode: params.image_url ? "image_to_video" : "text_to_video" },
+            });
+
+          toast({ title: "Video Ready! 🎉", description: "Generated with Wan AI (free & unlimited)." });
+          await fetchRequests();
+          return { success: true, video_request_id: (videoRequest as any).id, provider: "puter", status: "completed" };
+        } catch (err: any) {
+          console.error("Puter generation error:", err);
+          toast({ title: "Wan AI Generation Failed", description: err.message || "Please try again.", variant: "destructive" });
+          return null;
+        }
+      }
+
+      // ── Other providers — edge function flow ──
       try {
         const { data, error } = await supabase.functions.invoke("video-generate", {
           body: params,
@@ -197,7 +291,7 @@ export function useVideoWorker() {
           toast({ title: data.error, description: data.message || "Please try again.", variant: "destructive" });
           return null;
         }
-        toast({ title: "Video Queued! 🎬", description: `Using ${params.provider || "replicate"} provider.` });
+        toast({ title: "Video Queued! 🎬", description: `Using ${params.provider || "shotstack"} provider.` });
         await fetchRequests();
 
         // Start auto-polling if we got a job_id
@@ -212,7 +306,7 @@ export function useVideoWorker() {
         return null;
       }
     },
-    [fetchRequests]
+    [fetchRequests, user, startAutoPolling]
   );
 
   const pollJob = useCallback(
