@@ -78,6 +78,7 @@ const EHRPage = lazy(() => import("./pages/EHRPage"));
 const ExpenseTrackerPage = lazy(() => import("./pages/ExpenseTrackerPage"));
 const ReceiptScanningLandingPage = lazy(() => import("./pages/ReceiptScanningLandingPage"));
 const ClientAcquisitionPage = lazy(() => import("./pages/ClientAcquisition"));
+const OTSTrackingPage = lazy(() => import("./pages/OTSTrackingPage"));
 
 const TeamsPage = lazy(() => import("./pages/TeamsPage"));
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
@@ -419,6 +420,7 @@ function AnimatedRoutes() {
                 <Route path="/odh-licensure" element={<ODHLicensurePage />} />
                 <Route path="/mco-credentialing" element={<MCOCredentialingPage />} />
                 <Route path="/odjfs-compliance" element={<ODJFSCompliancePage />} />
+                <Route path="/ots-tracking" element={<OTSTrackingPage />} />
                 
                 {/* Legal pages */}
                 <Route path="/terms" element={<TermsPage />} />

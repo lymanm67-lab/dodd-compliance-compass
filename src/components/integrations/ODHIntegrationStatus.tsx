@@ -52,6 +52,15 @@ const odhModules: IntegrationModule[] = [
     href: "/odjfs-compliance"
   },
   {
+    id: "ots-tracking",
+    name: "DODD Outcome Tracking (OTS)",
+    description: "Prepare OTS reports — PPCE status, employment, community engagement, and day services",
+    status: "live",
+    progress: 100,
+    icon: <FileCheck className="h-5 w-5" />,
+    href: "/ots-tracking"
+  },
+  {
     id: "odm-billing",
     name: "ODM Billing Integration",
     description: "Direct claim submission and remittance tracking with Ohio Medicaid",
