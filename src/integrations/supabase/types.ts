@@ -7465,6 +7465,17 @@ export type Database = {
         | "policy_update"
         | "evidence_walkthrough"
         | "audit_prep"
+        | "sop_walkthrough"
+        | "checklist_review"
+        | "staff_onboarding"
+        | "policy_explainer"
+        | "incident_response"
+        | "client_rights"
+        | "med_admin"
+        | "safety_drill"
+        | "supervisor_tip"
+        | "documentation_guide"
+        | "evv_training"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -7641,6 +7652,17 @@ export const Constants = {
         "policy_update",
         "evidence_walkthrough",
         "audit_prep",
+        "sop_walkthrough",
+        "checklist_review",
+        "staff_onboarding",
+        "policy_explainer",
+        "incident_response",
+        "client_rights",
+        "med_admin",
+        "safety_drill",
+        "supervisor_tip",
+        "documentation_guide",
+        "evv_training",
       ],
     },
   },
