@@ -80,7 +80,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
   const [script, setScript] = useState("");
   const [scriptResult, setScriptResult] = useState<ScriptResult | null>(null);
   const [mode, setMode] = useState<"ai" | "manual">("ai");
-  const [provider, setProvider] = useState<VideoProvider>("replicate");
+  const [provider, setProvider] = useState<VideoProvider>("shotstack");
   const [modelId, setModelId] = useState("minimax/video-01");
 
   const { generateScript } = useVideoWorker();
@@ -134,6 +134,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
             <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
+                <SelectItem value="shotstack">ShotStack</SelectItem>
                 <SelectItem value="replicate">Replicate</SelectItem>
                 <SelectItem value="runway">Runway</SelectItem>
               </SelectContent>
