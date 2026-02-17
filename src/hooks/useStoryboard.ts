@@ -253,12 +253,45 @@ export function useStoryboard() {
     setStoryboard((prev) => prev ? { ...prev, status: "stitching" } : prev);
 
     try {
+      // Step 1: Generate narration audio for scenes that have narration text
+      const scenesWithNarration = completedScenes.filter((s) => s.narration && s.narration.trim() !== "");
+      let narrationMap: Record<number, string> = {};
+
+      if (scenesWithNarration.length > 0) {
+        toast({ title: "Generating narration... 🎙️", description: `Creating audio for ${scenesWithNarration.length} scenes` });
+        try {
+          const { data: narrationData, error: narrationError } = await supabase.functions.invoke("generate-narration", {
+            body: {
+              scenes: scenesWithNarration.map((s) => ({
+                scene_number: s.sceneNumber,
+                narration: s.narration,
+              })),
+            },
+          });
+
+          if (!narrationError && narrationData?.narrations) {
+            for (const n of narrationData.narrations) {
+              if (n.audio_url) {
+                narrationMap[n.scene_number] = n.audio_url;
+              }
+            }
+          }
+        } catch (narrationErr) {
+          console.warn("Narration generation failed, continuing without narration:", narrationErr);
+        }
+      }
+
+      // Step 2: Build clips array with all assets
       const clips = completedScenes.map((s) => ({
         url: s.clipUrl!,
         duration: s.durationSeconds,
         transition: s.transition || "cut",
+        type: (s.mediaType === "image" ? "image" : "video") as "video" | "image",
+        narration_url: narrationMap[s.sceneNumber] || null,
+        text_overlay: s.textOverlay || null,
       }));
 
+      // Step 3: Stitch video with all tracks
       const { data, error } = await supabase.functions.invoke("stitch-video", {
         body: { clips },
       });

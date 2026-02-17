@@ -8,6 +8,15 @@ const corsHeaders = {
 
 const SHOTSTACK_API_URL = "https://api.shotstack.io/edit/v1";
 
+interface SceneClip {
+  url: string;
+  duration: number;
+  transition?: string;
+  type?: "video" | "image";
+  narration_url?: string | null;
+  text_overlay?: string | null;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -19,7 +28,7 @@ serve(async (req) => {
       });
     }
 
-    const { action, render_id, clips, transitions } = await req.json();
+    const { action, render_id, clips, transitions, music_url, output_width, output_height } = await req.json();
 
     // Poll an existing render
     if (action === "poll" && render_id) {
@@ -45,40 +54,123 @@ serve(async (req) => {
       });
     }
 
-    // Build Shotstack timeline from clips
+    // ── Build multi-track Shotstack timeline ──────────────────────────
+    // Track 1 (top): Text overlays
+    // Track 2: Video clips / images (main visual)
+    // Track 3: Narration audio per scene
+    // Track 4 (bottom): Background music
+
     let offset = 0;
-    const videoClips = clips.map((clip: { url: string; duration: number; transition?: string }, i: number) => {
-      const entry: Record<string, unknown> = {
-        asset: { type: "video", src: clip.url },
+    const videoClips: Record<string, unknown>[] = [];
+    const narrationClips: Record<string, unknown>[] = [];
+    const textOverlayClips: Record<string, unknown>[] = [];
+
+    (clips as SceneClip[]).forEach((clip, i) => {
+      const duration = clip.duration || 5;
+      const isImage = clip.type === "image";
+
+      // Video or image asset
+      const visualEntry: Record<string, unknown> = {
+        asset: isImage
+          ? { type: "image", src: clip.url, fit: "cover" }
+          : { type: "video", src: clip.url },
         start: offset,
-        length: clip.duration || 5,
+        length: duration,
       };
+
+      // Add Ken Burns effect for images
+      if (isImage) {
+        visualEntry.effect = "zoomIn";
+      }
 
       // Add transition if specified
       const trans = transitions?.[i] || clip.transition;
       if (trans && trans !== "cut") {
-        entry.transition = {
+        visualEntry.transition = {
           in: trans === "fade" ? "fade" : trans === "dissolve" ? "fade" : "slideLeft",
           out: trans === "fade" ? "fade" : trans === "dissolve" ? "fade" : "slideRight",
         };
       }
 
-      offset += clip.duration || 5;
-      return entry;
+      videoClips.push(visualEntry);
+
+      // Narration audio asset
+      if (clip.narration_url) {
+        narrationClips.push({
+          asset: { type: "audio", src: clip.narration_url, volume: 1 },
+          start: offset,
+          length: duration,
+        });
+      }
+
+      // Text overlay
+      if (clip.text_overlay) {
+        textOverlayClips.push({
+          asset: {
+            type: "html",
+            html: `<p style="font-family: Arial, sans-serif; font-size: 28px; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); text-align: center; padding: 20px;">${clip.text_overlay}</p>`,
+            position: "bottom",
+          },
+          start: offset,
+          length: duration,
+          position: "bottom",
+          offset: { y: -0.1 },
+        });
+      }
+
+      offset += duration;
     });
 
+    // Build tracks array (top to bottom layer order)
+    const tracks: Record<string, unknown>[][] = [];
+
+    // Text overlays on top
+    if (textOverlayClips.length > 0) {
+      tracks.push(textOverlayClips);
+    }
+
+    // Main visual track (video/images)
+    tracks.push(videoClips);
+
+    // Narration audio track
+    if (narrationClips.length > 0) {
+      tracks.push(narrationClips);
+    }
+
+    // Background music track (spans entire video, lower volume)
+    if (music_url) {
+      tracks.push([{
+        asset: { type: "audio", src: music_url, volume: 0.3 },
+        start: 0,
+        length: offset, // total duration
+      }]);
+    }
+
     const timeline = {
-      tracks: [{ clips: videoClips }],
+      tracks: tracks.map((clips) => ({ clips })),
     };
 
-    const editBody = {
-      timeline,
-      output: {
-        format: "mp4",
-        resolution: "hd",
-        aspectRatio: "16:9",
-      },
+    // Determine output settings
+    const outputConfig: Record<string, unknown> = {
+      format: "mp4",
+      resolution: "hd",
+      aspectRatio: "16:9",
     };
+
+    if (output_width && output_height) {
+      outputConfig.size = { width: output_width, height: output_height };
+      outputConfig.resolution = output_width >= 1080 ? "hd" : "sd";
+      // Derive aspect ratio from dimensions
+      const ratio = output_width / output_height;
+      if (Math.abs(ratio - 16 / 9) < 0.1) outputConfig.aspectRatio = "16:9";
+      else if (Math.abs(ratio - 9 / 16) < 0.1) outputConfig.aspectRatio = "9:16";
+      else if (Math.abs(ratio - 1) < 0.1) outputConfig.aspectRatio = "1:1";
+      else if (Math.abs(ratio - 4 / 3) < 0.1) outputConfig.aspectRatio = "4:3";
+    }
+
+    const editBody = { timeline, output: outputConfig };
+
+    console.log("Shotstack stitch payload:", JSON.stringify(editBody, null, 2));
 
     const res = await fetch(`${SHOTSTACK_API_URL}/render`, {
       method: "POST",
