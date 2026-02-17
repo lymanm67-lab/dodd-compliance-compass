@@ -1,0 +1,11 @@
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'sop_walkthrough';
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'checklist_review';
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'staff_onboarding';
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'policy_explainer';
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'incident_response';
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'client_rights';
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'med_admin';
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'safety_drill';
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'supervisor_tip';
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'documentation_guide';
+ALTER TYPE video_template ADD VALUE IF NOT EXISTS 'evv_training';
