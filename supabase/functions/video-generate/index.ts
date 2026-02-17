@@ -57,7 +57,7 @@ async function callRunway(params: {
     : "https://api.dev.runwayml.com/v1/text_to_video";
 
   const body: Record<string, unknown> = {
-    model: "gen4_turbo",
+    model: "gen4.5",
     ratio: params.aspect_ratio === "9:16" ? "720:1280" : "1280:720",
     duration: Math.min(params.duration_seconds || 10, 10),
   };
@@ -89,7 +89,7 @@ async function callRunway(params: {
   return {
     taskId: data.id,
     providerConfig: {
-      model: "gen4_turbo",
+      model: "gen4.5",
       mode: isImageToVideo ? "image_to_video" : "text_to_video",
       ratio: params.aspect_ratio === "9:16" ? "720:1280" : "1280:720",
       duration: Math.min(params.duration_seconds || 10, 10),
