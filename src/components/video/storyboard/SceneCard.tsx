@@ -50,6 +50,7 @@ export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, 
   const [expanded, setExpanded] = useState(false);
   const [provider, setProvider] = useState<VideoProvider>("shotstack");
   const [modelId, setModelId] = useState("luma/ray");
+  const [outputDimensions, setOutputDimensions] = useState("1920x1080");
 
   const isGenerating = scene.clipStatus === "generating";
   const isCompleted = scene.clipStatus === "completed";
@@ -169,6 +170,18 @@ export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, 
                       </Select>
                     </div>
                   )}
+                  <div className="space-y-1 flex-1">
+                    <Label className="text-xs">Dimensions</Label>
+                    <Select value={outputDimensions} onValueChange={setOutputDimensions}>
+                      <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="1920x1080">1920×1080</SelectItem>
+                        <SelectItem value="1080x1080">1080×1080</SelectItem>
+                        <SelectItem value="1080x1920">1080×1920</SelectItem>
+                        <SelectItem value="1280x720">1280×720</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                   <Button
                     size="sm"
                     className="h-8"

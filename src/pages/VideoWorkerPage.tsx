@@ -82,6 +82,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
   const [mode, setMode] = useState<"ai" | "manual">("ai");
   const [provider, setProvider] = useState<VideoProvider>("shotstack");
   const [modelId, setModelId] = useState("minimax/video-01");
+  const [outputDimensions, setOutputDimensions] = useState("1920x1080");
   const [isGeneratingScript, setIsGeneratingScript] = useState(false);
 
   const { generateScript } = useVideoWorker();
@@ -101,11 +102,15 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
   };
 
   const handleSubmit = () => {
+    const [width, height] = outputDimensions.split("x").map(Number);
+    const autoAspectRatio = height > width ? "9:16" : width === height ? "1:1" : "16:9";
     onSubmit({
       app, template, title: scriptResult?.title || topic, script,
       scene_plan: scriptResult?.scene_plan || null,
       duration_seconds: app === "compass" ? 60 : 30,
-      aspect_ratio: "16:9",
+      aspect_ratio: autoAspectRatio,
+      output_width: width,
+      output_height: height,
       tone: tone || null, audience: audience || null,
       cta: scriptResult?.cta || null, notes: notes || null,
       provider,
@@ -161,6 +166,19 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
             </Select>
           </div>
         )}
+
+        <div className="space-y-2">
+          <Label>Output Dimensions</Label>
+          <Select value={outputDimensions} onValueChange={setOutputDimensions}>
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="1920x1080">1920×1080 (YouTube / HD)</SelectItem>
+              <SelectItem value="1080x1080">1080×1080 (Instagram Square)</SelectItem>
+              <SelectItem value="1080x1920">1080×1920 (TikTok / Reels)</SelectItem>
+              <SelectItem value="1280x720">1280×720 (720p)</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
 
         <div className="space-y-2">
           <Label>Topic / Title</Label>

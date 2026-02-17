@@ -26,6 +26,7 @@ export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated
   const [provider, setProvider] = useState<VideoProvider>("shotstack");
   const [aspectRatio, setAspectRatio] = useState("16:9");
   const [duration, setDuration] = useState(5);
+  const [outputDimensions, setOutputDimensions] = useState("1920x1080");
 
   // Handle preloaded image URL from AI Images tab
   useEffect(() => {
@@ -209,16 +210,30 @@ export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated
           </div>
         </div>
 
-        <div className="space-y-2">
-          <Label>Aspect Ratio</Label>
-          <Select value={aspectRatio} onValueChange={setAspectRatio}>
-            <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="16:9">16:9 (Landscape)</SelectItem>
-              <SelectItem value="9:16">9:16 (Portrait)</SelectItem>
-              <SelectItem value="1:1">1:1 (Square)</SelectItem>
-            </SelectContent>
-          </Select>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label>Aspect Ratio</Label>
+            <Select value={aspectRatio} onValueChange={setAspectRatio}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="16:9">16:9 (Landscape)</SelectItem>
+                <SelectItem value="9:16">9:16 (Portrait)</SelectItem>
+                <SelectItem value="1:1">1:1 (Square)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label>Output Dimensions</Label>
+            <Select value={outputDimensions} onValueChange={setOutputDimensions}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="1920x1080">1920×1080 (YouTube / HD)</SelectItem>
+                <SelectItem value="1080x1080">1080×1080 (Instagram Square)</SelectItem>
+                <SelectItem value="1080x1920">1080×1920 (TikTok / Reels)</SelectItem>
+                <SelectItem value="1280x720">1280×720 (720p)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
         <Button
